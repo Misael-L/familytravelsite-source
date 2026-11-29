@@ -1,0 +1,388 @@
+{
+  "format": "family-s08d2-exact-managed-release-readiness-v1",
+  "date": "2026-11-29",
+  "status": "exact_packet_prepared_explicit_production_approval_required_by_automatic_review",
+  "implementation_commit": "847f21fa0cc95b3c9d33df2495f193908413aa87",
+  "precedence_finding": {
+    "old_180_second_profile_not_production_qualified_for_actual_data_volume": true,
+    "initial_full_archive_about_seconds": 160,
+    "live_readonly_capacity": {
+      "format": "family-hosted-readonly-full-capture-capacity-v1",
+      "source_commit": "847f21fa0cc95b3c9d33df2495f193908413aa87",
+      "full_live_database_archive": true,
+      "archive_bytes": 33407230,
+      "archive_sha256": "956d8d4d82e46344fd4a00241e21fa579304b30822285532fb754ab07aaa1c6f",
+      "elapsed_seconds": 129.873,
+      "capture_deadline_seconds": 240,
+      "custom_archive_decodes": true,
+      "receipt_sealed_and_reverified": true,
+      "read_only_capture_only": true,
+      "API_admission_paused": false,
+      "frozen_cutover_capture_acceptance": false,
+      "release_journal_created": false,
+      "application_or_Auth_or_Edge_mutations": 0,
+      "production_snapshot_reused_for_rollout": false,
+      "credential_persisted": false
+    },
+    "capacity_cleanup": {
+      "temporary_archive_and_receipt_removed": true,
+      "capture_child_reaped": true,
+      "hosted_mutations": 0
+    }
+  },
+  "execution_profile": {
+    "capture_allowance_seconds": 240,
+    "deadline_extension_allowed": false,
+    "driver_kwargs": {
+      "credential_lifetime_seconds": 300,
+      "maximum_release_seconds": 600
+    },
+    "format": "family-release193-execution-profile-v1",
+    "journal_duration_seconds": 600,
+    "live_readonly_capacity_sha256": "5da6684f9f79ddf447fc91f4b38198097d7530150173d5b3a68e0503f474211a",
+    "minimum_credential_runway_seconds": 240,
+    "native_normal_phase_boundary_sha256": "922929ef6c8949e31fa775595c368ab7d90d5539251ea37e668c407d3393a6da",
+    "native_qualification_sha256": "02d81ea0b0318023e6a8db05bebb1db82a2d927b131eaf4b881beeb99909a45f",
+    "phase1": {
+      "stop_after": "database"
+    },
+    "required_explicit_handoff": "Issue new standard CLI credential only after phase1 owner shutdown; rebind paused193 context in the same original journal before Edge/Auth installation.",
+    "silent_credential_renewal_allowed": false,
+    "source_commit": "847f21fa0cc95b3c9d33df2495f193908413aa87"
+  },
+  "focused_tests": {
+    "release_IO": 13,
+    "driver": 20,
+    "sequence": 33,
+    "seven_file_maintenance": 13,
+    "explicit_recovery": 4,
+    "admission_TLS_and_session": 31,
+    "packet_with_pinned_offline_SDK": 14,
+    "website_component_exporter": 27,
+    "total": 155,
+    "skipped_in_final_selection": 0
+  },
+  "native_slow_capture_and_lost_database_result": {
+    "checks": 40,
+    "source_commit": "847f21fa0cc95b3c9d33df2495f193908413aa87",
+    "elapsed_seconds": 149.51,
+    "actual_dumper_delay_seconds": 125,
+    "SQL_assertions": 204,
+    "explicit_expiry_and_loss_reconciliation_passed": true,
+    "normal_database_phase_stop_checked": false,
+    "proof_sha256": "02d81ea0b0318023e6a8db05bebb1db82a2d927b131eaf4b881beeb99909a45f",
+    "cleanup": {
+      "owned_containers_removed": 6,
+      "owned_RAM_volumes_removed": 3,
+      "owned_networks_removed": 1,
+      "all_original_containers_volumes_networks_preserved": true,
+      "synthetic_dump_parts_removed": 2,
+      "source_backup_touched": false
+    }
+  },
+  "native_normal_database_phase_stop": {
+    "checks": 39,
+    "source_commit": "847f21fa0cc95b3c9d33df2495f193908413aa87",
+    "elapsed_seconds": 25.007,
+    "SQL_assertions": 204,
+    "explicit_database_phase_stop_retains_closed_admission": true,
+    "old_owner_closed_before_new_credential_and_same_journal_rebind": true,
+    "proof_sha256": "922929ef6c8949e31fa775595c368ab7d90d5539251ea37e668c407d3393a6da",
+    "cleanup": {
+      "owned_containers_removed": 6,
+      "owned_RAM_volumes_removed": 3,
+      "owned_networks_removed": 1,
+      "all_original_containers_volumes_networks_preserved": true,
+      "synthetic_dump_parts_removed": 2,
+      "source_backup_touched": false
+    }
+  },
+  "fresh_backup": {
+    "format": "family-independent-backup-verification-v1",
+    "separate_verifier_exit": 0,
+    "generation": "pre-security-cutover-20261129-2",
+    "database_dump_sha256": "3686b325d6871fe69db50def4c4830752dd43ffde700d25dc8e52d2139e0e987",
+    "object_manifest_sha256": "6e07975fc315c002b6378d874cd86458d8da67030ee4c5f6d5268049aca3bf8e",
+    "verified_objects": 77040,
+    "recorded_media_bytes": 30091759257,
+    "all_source_and_database_and_media_bytes_rehashed": true,
+    "generation_receipt_unchanged": true,
+    "hosted_mutations": 0
+  },
+  "fresh_archived_replay": {
+    "seven_file_failure_and_reopen_checks": 18,
+    "SQL_assertions": 204,
+    "preservation": {
+      "format": "family-migration-preservation-v1",
+      "archived_projections_preserved": 276,
+      "archived_rows_preserved": 300490,
+      "old_migration_ledger_rows_preserved": 186,
+      "new_migration_ledger_rows": 7,
+      "new_columns_excluded_from_original_projection": true,
+      "all_original_projection_multisets_match": true,
+      "original_role_records_preserved": 32,
+      "original_memberships_preserved": 22,
+      "archived_sequence_states_preserved": 6,
+      "production_mutations": 0
+    },
+    "cleanup": {
+      "only_task_created_target_removed": true,
+      "ram_copy_discarded": true,
+      "decoded_plaintext_archive_removed": true,
+      "new_persistent_volumes_created": 0,
+      "docker_disk_allocation_changed": false,
+      "all_preexisting_resources_preserved": true,
+      "target_removed_confirmed": true,
+      "source_backup_unchanged": true,
+      "production_mutations": 0
+    },
+    "archived_database_only_not_full_media_recovery_acceptance": true
+  },
+  "prepared_release": {
+    "format": "family-exact193-prepared-release-binding-v1",
+    "source_commit": "847f21fa0cc95b3c9d33df2495f193908413aa87",
+    "source_tree": "91b4985f4b478ce33456cabda40dd26d1ddfc4b0",
+    "staged_version": "0aa61189-66e3-4efe-a144-80edab6e865d",
+    "public_source_tag": "source-20261129-847f21f",
+    "target_sha256": "7f9c44d43862c3d7b3bd57cbb24e053b67437372ec8393cd3e28502c91f22e90",
+    "inputs_sha256": "43a7fda4a5adfa659e2b65e4da81332d3433298e181677617dd4ff767a3461cc",
+    "runtime_acceptance_sha256": "6cd0e4a8f43985fe4ada6b238b592486a663b323cdda1f6d440b057e1ba36da8",
+    "source_companion": {
+      "public_tag": "source-20261129-847f21f",
+      "private_source_commit": "847f21fa0cc95b3c9d33df2495f193908413aa87",
+      "bound_workers_version": "0aa61189-66e3-4efe-a144-80edab6e865d",
+      "retained_files": 18892,
+      "private_exclusions": 671,
+      "retained_manifest_sha256": "8213bbe63871b00d23b1909a59a472a3a00dd0ef46bcac7ec68c7e97d83c192b",
+      "exclusion_manifest_sha256": "f7ffaa5b1502fa59a66e55c19a8c053202896f88d6e142a990b5354decb14b2b",
+      "bound_export_matches_fresh_built_source": true,
+      "version_bound_scan_passed": true,
+      "published": false
+    },
+    "complete_Edge_candidates": 4,
+    "candidate_files": 16,
+    "migration_files": 7,
+    "Auth_one_field_patch": true,
+    "evidence": {
+      "website": {
+        "sha256": "1ee3131ca9a16b117a785b5fa1cce4764b841bcee173b5aa0036e69ec8391a26",
+        "bytes": 2041
+      },
+      "runtime": {
+        "sha256": "6cd0e4a8f43985fe4ada6b238b592486a663b323cdda1f6d440b057e1ba36da8",
+        "bytes": 1546
+      },
+      "recovery": {
+        "sha256": "87626ddd18dee6903f4fafcb27ff1dd5dd87317b717952933bdf10204808f47a",
+        "bytes": 8267
+      }
+    },
+    "repeated_input_binding_identical": true,
+    "frozen_source_clean": true,
+    "runtime_scope": "Existing admitted-profile real-service fixture qualification; exact production artifact and live environment are separate evidence.",
+    "final_hosted_acceptance": false,
+    "journal_created": false,
+    "release_action_executed": false,
+    "production_activated": false,
+    "source_published": false,
+    "fresh_external_state_required_at_cutover": true,
+    "execution_profile": {
+      "format": "family-release193-execution-profile-v1",
+      "source_commit": "847f21fa0cc95b3c9d33df2495f193908413aa87",
+      "journal_duration_seconds": 600,
+      "driver_kwargs": {
+        "maximum_release_seconds": 600,
+        "credential_lifetime_seconds": 300
+      },
+      "capture_allowance_seconds": 240,
+      "minimum_credential_runway_seconds": 240,
+      "phase1": {
+        "stop_after": "database"
+      },
+      "required_explicit_handoff": "Issue new standard CLI credential only after phase1 owner shutdown; rebind paused193 context in the same original journal before Edge/Auth installation.",
+      "silent_credential_renewal_allowed": false,
+      "deadline_extension_allowed": false,
+      "native_qualification_sha256": "02d81ea0b0318023e6a8db05bebb1db82a2d927b131eaf4b881beeb99909a45f",
+      "native_normal_phase_boundary_sha256": "922929ef6c8949e31fa775595c368ab7d90d5539251ea37e668c407d3393a6da",
+      "live_readonly_capacity_sha256": "5da6684f9f79ddf447fc91f4b38198097d7530150173d5b3a68e0503f474211a"
+    },
+    "execution_profile_sha256": "4009c69e72310ba9661432d6df99ac94a8684aa09469f7c1b1f2697201318257"
+  },
+  "actual_preview_Access": {
+    "fresh_Chrome_context": true,
+    "personal_profile_or_cookies_used": false,
+    "responses": [
+      {
+        "status": 302,
+        "host": "0aa61189-familytravelsite.lmisael0721.workers.dev",
+        "locationHost": "long-wood-8bec.cloudflareaccess.com"
+      }
+    ],
+    "finalHost": "dash.cloudflare.com",
+    "Access_unchanged": true
+  },
+  "exact_artifact_browser": {
+    "desktop_and_phone_checks": 4,
+    "failed": 0,
+    "skipped": 0,
+    "scope": "Actual production-configured artifact headers, HEIC decoder, worker, image preview and print frame; service traffic intercepted. Does not establish live full-product acceptance."
+  },
+  "final_readonly_driver_preflight": {
+    "format": "family-exact193-managed-readonly-driver-preflight-v1",
+    "source_commit": "847f21fa0cc95b3c9d33df2495f193908413aa87",
+    "baseline_schema": 186,
+    "exact_four_Edge_preimages_current": true,
+    "complete_Auth_policy_current": true,
+    "direct_CLI_target_and_admission_guard_passed": true,
+    "exact_prepared_source_and_inputs_verified": true,
+    "release_journal_created": false,
+    "release_actions_executed": 0,
+    "credentials_persisted": false,
+    "full_hosted_acceptance": false,
+    "fresh_CLI_runway_seconds": 299,
+    "maximum_release_seconds": 600,
+    "capture_allowance_seconds": 240,
+    "credential_lifetime_seconds": 300,
+    "minimum_admission_seconds": 240,
+    "operator_only_qualification_not_final_production_packet": false,
+    "prepared_input_sha256": "43a7fda4a5adfa659e2b65e4da81332d3433298e181677617dd4ff767a3461cc",
+    "staged_version": "0aa61189-66e3-4efe-a144-80edab6e865d"
+  },
+  "final_inventory": {
+    "migration_count": 186,
+    "last": {
+      "version": "20261126191518",
+      "name": "family_flexible_trip_planner_bridge"
+    },
+    "functions": [
+      {
+        "slug": "dispatch-storage-cleanup",
+        "id": "7be1af97-e736-4bd5-9a79-02bc2882c40c",
+        "version": 3,
+        "bundle": "5a2d7a4333fca3fa4e784b8aea701076216bd6e8d1e39c386c45f7badcf1e7aa",
+        "verify_jwt": false
+      },
+      {
+        "slug": "get-family-export-download",
+        "id": "81a541e9-456f-486b-918f-33a11b2fae3a",
+        "version": 1,
+        "bundle": "802571ecdedc524a85c117cd9eaeae96993bf103b6bc00cc25d9834c610e76c2",
+        "verify_jwt": true
+      },
+      {
+        "slug": "approve-access-request",
+        "id": "b3a2ccb6-e0eb-429e-a125-99b7e6b7bbf4",
+        "version": 5,
+        "bundle": "ea6999a3918999ba8abae72a61ac5682d4af8118eb295f541f165c7966120f0a",
+        "verify_jwt": true
+      },
+      {
+        "slug": "dispatch-family-exports",
+        "id": "876c6e02-36a3-4bd8-aeea-053d5ed024fb",
+        "version": 1,
+        "bundle": "14b03094f0c4fabf174c9cf5b7764d898a14d5760cd0b9b016d6f73c94078d3b",
+        "verify_jwt": false
+      },
+      {
+        "slug": "maps-pois",
+        "id": "ff1cd4d2-6be9-4578-a34c-9f93c31bd993",
+        "version": 4,
+        "bundle": "793bf4aeb710ca3461d0589aebc397c217f15fa16c8ca7bc7b06f95a6ee4d79f",
+        "verify_jwt": false
+      },
+      {
+        "slug": "finalize-private-upload",
+        "id": "c3c77110-792e-4835-bb5a-70099e5654fb",
+        "version": 7,
+        "bundle": "6da7d5775b502acb102db0d0f5419a67e90ec7e190158ba7ce00a04bd773a38b",
+        "verify_jwt": true
+      },
+      {
+        "slug": "manage-calendar-feed",
+        "id": "84d9f822-6082-4f63-99af-e47aa8d7cfca",
+        "version": 4,
+        "bundle": "269e4fb6463e46e42a01be2b49e2d03b919ec0e546cc69e25fbaa92f1f423159",
+        "verify_jwt": true
+      },
+      {
+        "slug": "save-trip-cover",
+        "id": "34527474-89ab-486e-83fb-7a7d98d186eb",
+        "version": 1,
+        "bundle": "221eb2ec57f36a40a2256f8b38c4c9b32abf6d3dd4e3f3bd7a3b4874de2e64d2",
+        "verify_jwt": true
+      },
+      {
+        "slug": "fx-rates",
+        "id": "ce997515-ec2e-4f6a-9e2d-9b4653a55ecb",
+        "version": 2,
+        "bundle": "fa7dc65a910f98d078345c458558a06735cb456804ce69ee30d78bbecb18b702",
+        "verify_jwt": true
+      },
+      {
+        "slug": "search-unsplash",
+        "id": "bc639b58-3767-4b96-98b3-636840c34c4e",
+        "version": 4,
+        "bundle": "15c1d2ff862115446bf1ec88798d3319a78d401a318b5ec28a6bb375d9757bda",
+        "verify_jwt": true
+      },
+      {
+        "slug": "calendar-feed",
+        "id": "e010073f-864e-40e4-b58c-660d64dd36b5",
+        "version": 3,
+        "bundle": "ca5d1a8d3fce6ccd33adf11a83764acff5cb376a1316e4ad286e0cc92f87cd06",
+        "verify_jwt": false
+      },
+      {
+        "slug": "deny-access-request",
+        "id": "981fd32a-928a-4f28-ab00-df003e294ce3",
+        "version": 5,
+        "bundle": "9b92bd17c8c0f649a52d7b3b13da9fb44cd65001a7d56ce433195576105e3820",
+        "verify_jwt": true
+      }
+    ],
+    "status": "ACTIVE_HEALTHY",
+    "mirror_main_lease": "e3eefc3c7f149b7f7e49917863163b0103056dc2",
+    "no_application_schema_Auth_Edge_mutations": true,
+    "source_published": false,
+    "production_activated": false,
+    "all_12_function_ids_versions_bundles_JWT_flags_unchanged": true
+  },
+  "publication_boundaries": {
+    "private_exclusions": 671,
+    "existing_exclusion_rows_refreshed_with_hash_and_bytes": 7,
+    "new_private_exclusions": 0,
+    "version_bound_export_and_scans_passed": true,
+    "website_runtime_migrations_and_Edge_runtime_changed_in_this_operator_revision": false
+  },
+  "production": {
+    "active_Worker": "55b5e0a2-4d51-40cb-b6c7-e6d128344a3e",
+    "schema": 186,
+    "application_schema_Auth_Edge_mutations": 0,
+    "source_published": false,
+    "production_activated": false,
+    "final_hosted_acceptance": false
+  },
+  "remaining": [
+    "Exact production review for seven migrations/four Edge replacements/one-field Auth patch/source publication/Worker activation.",
+    "Fresh live QA/session, preimages, Auth and credential checks at cutover; pause, frozen capture and atomic seven-file transaction.",
+    "Explicit post-database credential handoff within the unchanged original journal, four exact Edge installations, one-field HIBP patch, paused acceptance and guarded reopen.",
+    "Publish actual-version source before website activation; run scoped production smoke checks and retire approved synthetic QA sessions."
+  ],
+  "scope_limit": "Existing admitted-profile real-service proofs remain separate from exact-artifact checks and live-read checks. Full Family feature work and v5.2.2 reconciliation remain unfinished; v5.2.2 is deferred.",
+  "production_approval_review": {
+    "cutover_process_started": false,
+    "rejected_before_launch": true,
+    "reason": "Production migrations, four Edge replacements, Auth policy and maintenance downtime require explicit approval for this exact batch. The user continuation was not accepted by automatic approval review.",
+    "journal_created": false,
+    "source_published": false,
+    "website_activated": false,
+    "independent_readonly_post_refusal": {
+      "schema": 186,
+      "maintenance_window_present": false,
+      "synthetic_QA_disabled": true,
+      "synthetic_QA_sessions": 0
+    },
+    "local_only_preparation": "Current exact-source phased operator and existing QA browser recipe prepared and Python syntax-checked; no release action executed.",
+    "no_reexecution_or_indirect_workaround_attempted": true
+  }
+}

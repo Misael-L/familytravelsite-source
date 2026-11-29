@@ -1,7 +1,7 @@
 import api from '../../api/client';
-import { offlineDb } from '../../db/offlineDb';
 import { generateUUID } from '../../sync/mutationQueue';
 import { isEffectivelyOffline } from '../../sync/networkMode';
+import { captureQueueSession } from '../../sync/queueSession';
 import type { Reservation } from '../../types';
 import {
   bookingDetailContext,
@@ -67,7 +67,8 @@ export async function openObservedBookingEditor(
 ) {
   if (isEffectivelyOffline())
     throw new FamilyApiError(503, 'booking_form_offline', 'Open the observed booking form online.');
-  const session = await repo.session(),
+  const owner = captureQueueSession(),
+    session = await repo.session(),
     trip = await repo.tripUuid(tripId),
     ids = (await repo.views()).ids,
     booking = ids.uuid('reservation', original.id),
@@ -76,6 +77,7 @@ export async function openObservedBookingEditor(
     url = `/trips/${trip}/family/booking-details/${booking}`;
   let closed = false;
   const fence = async () => {
+    owner.assertCurrent();
     const now = await repo.session();
     if (
       closed ||
@@ -88,9 +90,11 @@ export async function openObservedBookingEditor(
       now.personId !== session.personId
     )
       throw new FamilyApiError(409, 'booking_form_session', 'Original booking form changed. Reopen it.');
+    owner.assertCurrent();
   };
   await fence();
-  const queued = await offlineDb.mutationQueue.toArray();
+  const queued = await owner.db.mutationQueue.toArray();
+  await fence();
   assertNoPendingBooking(queued, [String(tripId), String(ids.register('trip', trip)), trip]);
   const context = savedLocationResponse(bookingDetailContext, (await api.get(url)).data);
   await fence();

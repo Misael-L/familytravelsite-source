@@ -238,6 +238,13 @@ afterEach(() => {
 });
 
 describe('TourTerrainMap', () => {
+  it.each([false, true])('keeps elevation credits reachable without a grade legend (water=%s)', async (water) => {
+    await renderTerrain({ samples: [], water });
+    expect(screen.queryByRole('button', { name: 'Grade mix' })).toBeNull();
+    const credit = screen.getByRole('link', { name: 'Mapzen Terrain Tiles' });
+    expect(credit).toHaveAttribute('href', '/legal/DATA-NOTICE.md');
+    expect(credit).toBeVisible();
+  });
   it('FE-COMP-TERRAIN-001: opens a pitched GL map with the planner base layer and the layer pill in 3D', async () => {
     const onExit = vi.fn();
     await renderTerrain({ onExit });
@@ -472,15 +479,16 @@ describe('TourTerrainMap', () => {
     expect(gl.map.addLayer).toHaveBeenCalledTimes(3);
   });
 
-  it('FE-COMP-TERRAIN-013b: a map on terms shows its credit above the controls, the others none (MAP-01, BIK-06)', async () => {
+  it('FE-COMP-TERRAIN-013b: keeps base-map credits alongside elevation credits (MAP-01, BIK-06)', async () => {
     const { rerender } = await renderTerrain({ samples: TOUR, baseLayer: 'cycle' });
     const credit = screen.getByTestId('base-map-credit');
     expect(credit).toHaveTextContent('CyclOSM');
-    expect(credit.querySelectorAll('a')).toHaveLength(2);
+    expect(credit.querySelectorAll('a')).toHaveLength(3);
     rerender(<TourTerrainMap {...props({ samples: TOUR, baseLayer: 'hiking' })} />);
     expect(screen.getByTestId('base-map-credit')).toHaveTextContent('Donation');
     rerender(<TourTerrainMap {...props({ samples: TOUR, baseLayer: 'topo' })} />);
-    expect(screen.queryByTestId('base-map-credit')).toBeNull();
+    expect(screen.getByTestId('base-map-credit').querySelectorAll('a')).toHaveLength(1);
+    expect(screen.getByTestId('base-map-credit')).toHaveTextContent('Mapzen Terrain Tiles');
   });
 
   it('FE-COMP-TERRAIN-014: removes the map with the view', async () => {

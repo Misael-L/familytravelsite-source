@@ -16,6 +16,7 @@ const sizeClasses: Record<string, string> = {
   xl: 'max-w-2xl',
   '2xl': 'max-w-4xl',
   '3xl': 'max-w-5xl',
+  wide: 'max-w-[960px]',
 };
 
 export type ModalFocusScope = {
@@ -163,13 +164,15 @@ export default function Modal({
 
   if (!isOpen) return null;
 
+  const width = header && size !== 'wide' ? 'max-w-[720px]' : sizeClasses[size] || sizeClasses.md;
+  const rounding = size === 'wide' ? 'rounded-[22px]' : 'rounded-2xl';
   const panel = (
     <div
       ref={panelRef}
       role={hasScope ? 'dialog' : undefined}
       aria-labelledby={hasScope ? titleId : undefined}
       tabIndex={hasScope ? -1 : undefined}
-      className={`trek-modal-enter w-full overflow-hidden rounded-2xl shadow-2xl ${header ? 'max-w-[720px]' : sizeClasses[size] || sizeClasses.md} flex max-h-[calc(100dvh-var(--bottom-nav-h)-90px)] flex-col bg-surface-card sm:max-h-[calc(100dvh-90px)] ${hasScope ? 'outline-none' : ''} `}
+      className={`trek-modal-enter w-full overflow-hidden ${rounding} shadow-2xl ${width} flex max-h-[calc(100dvh-var(--bottom-nav-h)-90px)] flex-col bg-surface-card sm:max-h-[calc(100dvh-90px)] ${hasScope ? 'outline-none' : ''} `}
       onClick={(e) => e.stopPropagation()}
     >
       {header ? (

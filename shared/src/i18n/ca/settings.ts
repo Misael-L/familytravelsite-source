@@ -1,6 +1,7 @@
 import type { TranslationStrings } from '../types';
 
 const settings: TranslationStrings = {
+  'settings.about.licenses': 'Llicències i crèdits',
   'settings.offline.deviceRecovery': 'Recupera el treball sense atribució d’aquest dispositiu',
   'settings.title': 'Configuració',
   'settings.subtitle': 'Configura els teus paràmetres personals',
@@ -49,6 +50,11 @@ const settings: TranslationStrings = {
   'settings.mapStyle': 'Estil de mapa',
   'settings.mapStylePlaceholder': 'Selecciona un estil de Mapbox',
   'settings.mapStyleHint': 'Predefinit o la teva pròpia URL mapbox://styles/USUARI/ID',
+  'settings.mapTilted3d': 'Vista 3D inclinada',
+  'settings.mapSmoothEdges': 'Vores del mapa més suaus',
+  'settings.mapRetainedChoice': "Es conserva la selecció desada de Mapbox. En aquesta versió es mostra {map}.",
+  'settings.mapGlobeView': 'Vista del globus',
+  'settings.mapTerrainRelief': 'Relleu del terreny',
   'settings.map3dBuildings': 'Edificis 3D i terreny',
   'settings.map3dHint':
     "Inclinació + extrusions 3D reals d'edificis — funciona amb tots els estils, incloent-hi satèl·lit.",

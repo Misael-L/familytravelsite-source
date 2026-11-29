@@ -1,0 +1,2104 @@
+{
+  "format": "family-library-marker-surface-qualification-v1",
+  "status": "s07d2c3c2_local_tested_widget_prerequisites",
+  "client_date": "2026-11-27",
+  "implementation_commit": "4d863fb4abe70c012221d487771af9057cece212",
+  "main_fix_commit": "c9ba19c36ec1cb4bd3bb432d1dcb21e1f5af6799",
+  "original_commit": "fc7c58a317e05e591550578a3798c89a760e30fd",
+  "production_mutations": 0,
+  "supabase_mutations": 0,
+  "publications": 0,
+  "outside_chat_action_needed_for_next_local_chunk": false,
+  "source_sha256": {
+    "client/scripts/check-browser-bootstrap.mjs": "8cf2cb70e4fff6b8e3883ba35f981d758e9fd2b7ca4cb487319e3f901cb83fc6",
+    "client/scripts/check-maplibre-browser.mjs": "cd69f981b26c1ccd2b85d6506b6f1fa4ec9300333aa3b3c6402ffcd84a5a1a12",
+    "client/scripts/map-browser-fixture.mjs": "84928025e52599a449354ded5b0df68e9da1dcd09739a357200b095eaaae2255",
+    "client/src/components/Journey/JourneyMap.test.tsx": "1e349e13f4cf55c55bf0111a11ad01561721b8efb9cd25ad8734afe5ac2a48e6",
+    "client/src/components/Journey/JourneyMap.tsx": "47b8856733a3067e623f312028013040ab78630244a1a212bc1fdc8a9f7b2315",
+    "client/src/components/Journey/JourneyMapGL.test.tsx": "8bb8b4326c137803824737c2d3fe15e39fb297eec1294dad6302d77e3929d33f",
+    "client/src/components/Journey/JourneyMapGL.tsx": "d246ac2ab596b85f721c8d5b4a7bdf376061e5ddc8e3ce44fa705013b9e1f394",
+    "client/src/components/Journey/journeyGeo.test.ts": "93bcafc102d682cf5a19c24044821ce7617a5dd1ac36b46ef606cbd9b7c6dc7f",
+    "client/src/components/Journey/journeyGeo.ts": "b3901dc81fabe54f558a2c1ccc5f6eceff1dfaeea072ae5e6e17735aee681c6b",
+    "client/src/components/Map/engines/maplibre.ts": "3a5ba159752ee37fd85e06d38a5b38db7f445cdfa4341e40787044c41cb0a12e",
+    "client/src/components/Map/engines/markerVisibility.css": "52271657d2653efbc83046b14109bcc7f92f04065c55525eee59bfe3d2fa5aa2",
+    "client/src/main.tsx": "6e716b7122b31b0cc4ffd3755077d21e1a1a009f8be7faee22ed7006ed3e6b11",
+    "client/src/validationRuntime.ts": "4b55f450e96766bdfdf7c5e200782c2a076874ec2ac352541eceb6cbfea6f511",
+    "client/tests/fixtures/libraryMarkerProbes.ts": "d435ff0139ef9bafcbe4575afe43ab4d30ff96ba53b5142475e2455175c76051",
+    "client/tests/fixtures/maplibreBrowser.css": "0b5bf9932c3e4f3a0357dc553266591fe0fde9cd160e275ca17e320e5ce0f38c",
+    "client/tests/fixtures/maplibreBrowser.ts": "5e6cec63ea6acb2c69b8d20141098bd10b22d80a1a9bb371a3f63837ac5aaac8",
+    "client/vite.config.js": "d08cc558a465142631c61216bc41169241ab2bd7d806b7ab429859a43bad5a7d"
+  },
+  "red_before_green": {
+    "coordinate_cases_failed": 5,
+    "covered_sdk_marker": {
+      "visible": true,
+      "covered": true,
+      "opacity": "0.2",
+      "csp_violations": []
+    },
+    "actual_compiled_sign_in_before_vendor_order_fix": {
+      "rendered": true,
+      "page_errors": [],
+      "csp_violations": [
+        "script-src"
+      ]
+    },
+    "original_widget_schema_probe_csp_violations": [
+      "script-src"
+    ]
+  },
+  "tests": {
+    "focused_total": 531,
+    "focused_files": 28,
+    "focused_skips": 0,
+    "final_coordinate_helper_cases": 2,
+    "actual_component_sdk_boundary_mocked": true
+  },
+  "types": {
+    "included_client": "passed",
+    "scoped_strict": {
+      "new_scope_files": [
+        "client/src/validationRuntime.ts",
+        "client/tests/fixtures/libraryMarkerProbes.ts",
+        "client/src/components/Journey/journeyGeo.ts"
+      ],
+      "new_scope_errors": 0,
+      "other_dependency_diagnostics": 1,
+      "whole_workspace_strict_claim": false,
+      "messages": []
+    },
+    "whole_workspace_strict_claim": false
+  },
+  "lint": {
+    "files": 11,
+    "errors": 0,
+    "before_warnings": 73,
+    "after_warnings": 73,
+    "new_baseline_allowances": 0,
+    "mjs_follow_up": "prettier check + actual builds and CLI/browser regressions; no whole-workspace lint claim"
+  },
+  "gates": {
+    "layer": {
+      "exit": 0,
+      "output": "layers: 72 import(s) against the layering in 58 file(s), baseline allows 72\n"
+    },
+    "offline": {
+      "exit": 0,
+      "output": "offline: 145 view file(s) import src/api/ directly, 145 listed in the baseline\n"
+    },
+    "size": {
+      "exit": 0,
+      "output": "size: 5718 file(s), 22 past their limit held at their baseline\n"
+    },
+    "format": {
+      "exit": 0,
+      "output": "format: 2134 unformatted file(s), 2134 listed in the baseline\n"
+    },
+    "theme": {
+      "exit": 0,
+      "output": "theme: 3388 styling bypass(es) in 310 file(s), baseline allows 3388; 147 line(s) marked theme-lint-disable, baseline allows 147\n"
+    },
+    "rtl": {
+      "exit": 0,
+      "output": "rtl: 273 physical side(s) in 102 file(s), baseline allows 273; 12 line(s) marked rtl-lint-disable, baseline allows 12\n"
+    },
+    "dup": {
+      "exit": 0,
+      "output": "dup: 0 line(s) in copied blocks in 0 file(s), baseline allows 0\n"
+    },
+    "pairs": {
+      "exit": 0,
+      "output": "pairs: 143 shared feature(s), 83 phone-only screen file(s), 0 problem(s)\n"
+    },
+    "skip": {
+      "exit": 0,
+      "output": "skips: 35 skipped or todo test(s), baseline allows 35; 0 file(s) with .only\n"
+    },
+    "i18n-keys": {
+      "exit": 0,
+      "output": "i18n keys: 7708 literal and 349 template reference(s) checked against 13864 en keys; 722 en key(s) reached by neither, baseline allows 722 (--unused lists them)\n"
+    }
+  },
+  "baseline_changes": 0,
+  "browser": {
+    "qualification_only": true,
+    "application_integration": false,
+    "results": [
+      {
+        "viewport": "desktop",
+        "passed": true,
+        "checks": [
+          "WebGL2 and actual worker",
+          "application antialias on/off measured from real WebGL context",
+          "application globe pin visibility and reversal without recreation",
+          "application dateline and polar pins",
+          "application render-frame pin cadence",
+          "non-flat terrain pins match SDK and actual GPU ground pixels",
+          "terrain off/on pin alignment",
+          "nearer terrain ridge hides the pin and clearing terrain restores it",
+          "clickable attribution",
+          "literal popup content",
+          "mouse/touch pin drag",
+          "zoom control",
+          "3D extrusion",
+          "application OpenMapTiles building helper on real vector tiles",
+          "translated names and empty/missing fallbacks on actual vector tiles",
+          "repeated language changes preserve camera, map and road refs",
+          "style reload reapplies the selected label language",
+          "interpreter preserves coordinate validation under the strict CSP",
+          "covered SDK markers leave click, focus and accessibility exposure",
+          "camera reversal preserves SDK marker identity and application layer hiding",
+          "passive SDK terrain anchors and actual booking manager align after idle",
+          "actual booking callback and layer/source teardown",
+          "SDK ridge hiding and terrain removal restoration",
+          "terrain elevation 1234m",
+          "globe round trip",
+          "container resize",
+          "map removal/recreation",
+          "cached font and terrain",
+          "uncached resource rejection"
+        ],
+        "state": {
+          "localizedLabels": [],
+          "camera": {
+            "center": [
+              2.3522,
+              48.8566
+            ],
+            "zoom": 14,
+            "pitch": 0,
+            "bearing": 0
+          },
+          "library": {
+            "validation": {
+              "zero": true,
+              "unset": true,
+              "invalid": false
+            },
+            "pins": [],
+            "bookings": [],
+            "bookingSource": false,
+            "bookingLayer": false,
+            "clicks": []
+          },
+          "projectedPins": {
+            "cadence": null,
+            "coveredReference": null,
+            "groundPixel": null,
+            "maxReferenceDrift": 0,
+            "groundElevation": null,
+            "reference": null,
+            "pins": []
+          },
+          "epoch": 5,
+          "removed": 4,
+          "drags": 1,
+          "lateResizes": 0,
+          "cached": true,
+          "protocolRequests": [
+            "trek-offline://tiles.openfreemap.org/maplibre-fixture/style.json",
+            "trek-offline://tiles.openfreemap.org/maplibre-fixture/fixture-font.ttf",
+            "trek-offline://tiles.openfreemap.org/maplibre-fixture/dem/0/0/0.png"
+          ],
+          "missingRejected": true,
+          "errors": [],
+          "ready": true,
+          "zoom": 14,
+          "pitch": 0,
+          "terrain": true,
+          "applicationBuildings": false,
+          "applicationHeight": null,
+          "elevation": 1234,
+          "labels": [
+            "Paris",
+            "ירושלים",
+            "القاهرة"
+          ],
+          "buildingFeatures": 0,
+          "pin": [
+            2.3522,
+            48.8566
+          ],
+          "canvas": [
+            1264,
+            540
+          ],
+          "webgl2": true,
+          "antialias": false,
+          "canvasCount": 1
+        },
+        "applicationState": {
+          "localizedLabels": [],
+          "camera": {
+            "center": [
+              2.3522,
+              48.8566
+            ],
+            "zoom": 14,
+            "pitch": 45,
+            "bearing": 0
+          },
+          "library": {
+            "validation": {
+              "zero": true,
+              "unset": true,
+              "invalid": false
+            },
+            "pins": [],
+            "bookings": [],
+            "bookingSource": false,
+            "bookingLayer": false,
+            "clicks": []
+          },
+          "projectedPins": {
+            "cadence": null,
+            "coveredReference": null,
+            "groundPixel": null,
+            "maxReferenceDrift": 0,
+            "groundElevation": null,
+            "reference": null,
+            "pins": []
+          },
+          "epoch": 6,
+          "removed": 5,
+          "drags": 1,
+          "lateResizes": 0,
+          "cached": true,
+          "protocolRequests": [
+            "trek-offline://tiles.openfreemap.org/maplibre-fixture/style.json",
+            "trek-offline://tiles.openfreemap.org/maplibre-fixture/fixture-font.ttf",
+            "trek-offline://tiles.openfreemap.org/maplibre-fixture/dem/0/0/0.png"
+          ],
+          "missingRejected": true,
+          "errors": [],
+          "ready": true,
+          "zoom": 14,
+          "pitch": 45,
+          "terrain": false,
+          "applicationBuildings": true,
+          "applicationHeight": [
+            "max",
+            0,
+            [
+              "coalesce",
+              [
+                "get",
+                "render_height"
+              ],
+              0
+            ]
+          ],
+          "elevation": null,
+          "labels": [],
+          "buildingFeatures": 1,
+          "pin": [
+            2.3522,
+            48.8566
+          ],
+          "canvas": [
+            1264,
+            540
+          ],
+          "webgl2": true,
+          "antialias": false,
+          "canvasCount": 1
+        },
+        "languageChecks": [
+          [
+            {
+              "id": "city",
+              "labels": [
+                "Fallback city",
+                "Ville"
+              ]
+            },
+            {
+              "id": "road-ref",
+              "labels": [
+                "A12",
+                "B34"
+              ]
+            }
+          ],
+          [
+            {
+              "id": "city",
+              "labels": [
+                "Ort",
+                "Stadt"
+              ]
+            },
+            {
+              "id": "road-ref",
+              "labels": [
+                "A12",
+                "B34"
+              ]
+            }
+          ],
+          [
+            {
+              "id": "city",
+              "labels": [
+                "Fallback city",
+                "Local city"
+              ]
+            },
+            {
+              "id": "road-ref",
+              "labels": [
+                "A12",
+                "B34"
+              ]
+            }
+          ],
+          [
+            {
+              "id": "city",
+              "labels": [
+                "Fallback city",
+                "繁體"
+              ]
+            },
+            {
+              "id": "road-ref",
+              "labels": [
+                "A12",
+                "B34"
+              ]
+            }
+          ],
+          [
+            {
+              "id": "city",
+              "labels": [
+                "Fallback city",
+                "繁體"
+              ]
+            },
+            {
+              "id": "road-ref",
+              "labels": [
+                "A12",
+                "B34"
+              ]
+            }
+          ]
+        ],
+        "libraryChecks": [
+          {
+            "validation": {
+              "zero": true,
+              "unset": true,
+              "invalid": false
+            },
+            "pins": [
+              {
+                "id": "library-near",
+                "identity": 1,
+                "visible": true,
+                "covered": false,
+                "opacity": "1",
+                "error": 0
+              },
+              {
+                "id": "library-far",
+                "identity": 2,
+                "visible": false,
+                "covered": true,
+                "opacity": "0.2",
+                "error": 0
+              }
+            ],
+            "bookings": [],
+            "bookingSource": false,
+            "bookingLayer": false,
+            "clicks": [
+              "library-near"
+            ]
+          },
+          {
+            "validation": {
+              "zero": true,
+              "unset": true,
+              "invalid": false
+            },
+            "pins": [
+              {
+                "id": "library-near",
+                "identity": 1,
+                "visible": true,
+                "covered": false,
+                "opacity": "1",
+                "error": 0
+              },
+              {
+                "id": "library-far",
+                "identity": 2,
+                "visible": false,
+                "covered": true,
+                "opacity": "0.2",
+                "error": 0
+              }
+            ],
+            "bookings": [],
+            "bookingSource": false,
+            "bookingLayer": false,
+            "clicks": [
+              "library-near"
+            ]
+          },
+          {
+            "validation": {
+              "zero": true,
+              "unset": true,
+              "invalid": false
+            },
+            "pins": [
+              {
+                "id": "library-bottom",
+                "identity": 3,
+                "visible": true,
+                "covered": false,
+                "opacity": "1",
+                "error": 0.24604155835582442
+              },
+              {
+                "id": "library-center",
+                "identity": 4,
+                "visible": true,
+                "covered": false,
+                "opacity": "1",
+                "error": 0.4154209997684489
+              }
+            ],
+            "bookings": [
+              {
+                "id": "Widget A",
+                "visible": true,
+                "covered": false,
+                "opacity": "1",
+                "error": 0.24604155835582442
+              },
+              {
+                "id": "Widget B",
+                "visible": true,
+                "covered": false,
+                "opacity": "1",
+                "error": 0.36690380219218127
+              }
+            ],
+            "bookingSource": true,
+            "bookingLayer": true,
+            "clicks": [
+              "library-near",
+              9001
+            ]
+          },
+          {
+            "validation": {
+              "zero": true,
+              "unset": true,
+              "invalid": false
+            },
+            "pins": [
+              {
+                "id": "library-bottom",
+                "identity": 3,
+                "visible": true,
+                "covered": false,
+                "opacity": "1",
+                "error": 0.24604155835582442
+              },
+              {
+                "id": "library-center",
+                "identity": 4,
+                "visible": true,
+                "covered": false,
+                "opacity": "1",
+                "error": 0.4154209997684489
+              }
+            ],
+            "bookings": [],
+            "bookingSource": false,
+            "bookingLayer": false,
+            "clicks": [
+              "library-near",
+              9001
+            ]
+          },
+          {
+            "ridge": {
+              "validation": {
+                "zero": true,
+                "unset": true,
+                "invalid": false
+              },
+              "pins": [
+                {
+                  "id": "library-front",
+                  "identity": 5,
+                  "visible": true,
+                  "covered": false,
+                  "opacity": "1",
+                  "error": 1.5174860373259997e-10
+                },
+                {
+                  "id": "library-covered",
+                  "identity": 6,
+                  "visible": false,
+                  "covered": true,
+                  "opacity": "0.2",
+                  "error": 0.2927808915925709
+                }
+              ],
+              "bookings": [],
+              "bookingSource": false,
+              "bookingLayer": false,
+              "clicks": [
+                "library-near",
+                9001
+              ]
+            },
+            "flat": {
+              "validation": {
+                "zero": true,
+                "unset": true,
+                "invalid": false
+              },
+              "pins": [
+                {
+                  "id": "library-front",
+                  "identity": 5,
+                  "visible": true,
+                  "covered": false,
+                  "opacity": "1",
+                  "error": 0
+                },
+                {
+                  "id": "library-covered",
+                  "identity": 6,
+                  "visible": true,
+                  "covered": false,
+                  "opacity": "1",
+                  "error": 0.2927808915595165
+                }
+              ],
+              "bookings": [],
+              "bookingSource": false,
+              "bookingLayer": false,
+              "clicks": [
+                "library-near",
+                9001
+              ]
+            }
+          }
+        ],
+        "pinChecks": {
+          "globe": {
+            "cadence": null,
+            "coveredReference": null,
+            "groundPixel": null,
+            "maxReferenceDrift": 0,
+            "groundElevation": null,
+            "reference": null,
+            "pins": [
+              {
+                "id": "near",
+                "identity": 1,
+                "position": {
+                  "lng": 0,
+                  "lat": 0
+                },
+                "visible": true,
+                "actual": [
+                  640,
+                  402
+                ],
+                "projected": [
+                  640,
+                  402
+                ],
+                "transform": "translate(-50%, -50%) translate(632px, 270px)"
+              },
+              {
+                "id": "far",
+                "identity": 2,
+                "position": {
+                  "lng": 180,
+                  "lat": 0
+                },
+                "visible": false,
+                "actual": [
+                  0,
+                  0
+                ],
+                "projected": [
+                  640,
+                  402
+                ],
+                "transform": "translate(-50%, -50%) translate(4.14013e+06px, 1.30865e+06px)"
+              }
+            ]
+          },
+          "reverse": {
+            "cadence": null,
+            "coveredReference": null,
+            "groundPixel": null,
+            "maxReferenceDrift": 0,
+            "groundElevation": null,
+            "reference": null,
+            "pins": [
+              {
+                "id": "near",
+                "identity": 1,
+                "position": {
+                  "lng": 0,
+                  "lat": 0
+                },
+                "visible": false,
+                "actual": [
+                  0,
+                  0
+                ],
+                "projected": [
+                  640,
+                  402
+                ],
+                "transform": "translate(-50%, -50%) translate(632px, 270px)"
+              },
+              {
+                "id": "far",
+                "identity": 2,
+                "position": {
+                  "lng": 180,
+                  "lat": 0
+                },
+                "visible": true,
+                "actual": [
+                  640,
+                  402
+                ],
+                "projected": [
+                  640,
+                  402
+                ],
+                "transform": "translate(-50%, -50%) translate(632px, 270px)"
+              }
+            ]
+          },
+          "dateline": {
+            "cadence": null,
+            "coveredReference": null,
+            "groundPixel": null,
+            "maxReferenceDrift": 0,
+            "groundElevation": null,
+            "reference": null,
+            "pins": [
+              {
+                "id": "dateline",
+                "identity": 3,
+                "position": {
+                  "lng": -179.9,
+                  "lat": 35
+                },
+                "visible": true,
+                "actual": [
+                  640.4994506835938,
+                  401.99951171875
+                ],
+                "projected": [
+                  640.499451941534,
+                  401.99950000827624
+                ],
+                "transform": "translate(-50%, -50%) translate(632.499px, 270px)"
+              }
+            ]
+          },
+          "pole": {
+            "cadence": null,
+            "coveredReference": null,
+            "groundPixel": null,
+            "maxReferenceDrift": 0,
+            "groundElevation": null,
+            "reference": null,
+            "pins": [
+              {
+                "id": "pole",
+                "identity": 4,
+                "position": {
+                  "lng": 180,
+                  "lat": 89.999
+                },
+                "visible": true,
+                "actual": [
+                  640,
+                  371.7646179199219
+                ],
+                "projected": [
+                  640,
+                  371.7646121399284
+                ],
+                "transform": "translate(-50%, -50%) translate(632px, 239.765px)"
+              }
+            ]
+          },
+          "cadence": {
+            "cadence": {
+              "before": "translate(-50%, -50%) translate(725.207px, 340.83px)",
+              "immediate": "translate(-50%, -50%) translate(725.207px, 340.83px)"
+            },
+            "coveredReference": null,
+            "groundPixel": null,
+            "maxReferenceDrift": 0,
+            "groundElevation": null,
+            "reference": null,
+            "pins": [
+              {
+                "id": "ground",
+                "identity": 5,
+                "position": {
+                  "lng": 2.3562,
+                  "lat": 48.8546
+                },
+                "visible": true,
+                "actual": [
+                  686.6033935546875,
+                  472.8302001953125
+                ],
+                "projected": [
+                  686.6033777784418,
+                  472.8302150708658
+                ],
+                "transform": "translate(-50%, -50%) translate(678.603px, 340.83px)"
+              }
+            ]
+          },
+          "Probe terrain pins": {
+            "cadence": {
+              "before": "translate(-50%, -50%) translate(725.207px, 340.83px)",
+              "immediate": "translate(-50%, -50%) translate(725.207px, 340.83px)"
+            },
+            "coveredReference": null,
+            "groundPixel": [
+              255,
+              0,
+              255,
+              255
+            ],
+            "maxReferenceDrift": 9.066307898637081,
+            "groundElevation": 1269.9466468750686,
+            "reference": [
+              740.8809814453125,
+              441.7846374511719
+            ],
+            "pins": [
+              {
+                "id": "ground",
+                "identity": 6,
+                "position": {
+                  "lng": 2.3562,
+                  "lat": 48.8546
+                },
+                "visible": true,
+                "actual": [
+                  740.8809814453125,
+                  441.7846374511719
+                ],
+                "projected": [
+                  740.8810021416889,
+                  441.7846492206758
+                ],
+                "transform": "translate(-50%, -50%) translate(732.881px, 309.785px)"
+              }
+            ]
+          },
+          "Probe flat pins": {
+            "cadence": {
+              "before": "translate(-50%, -50%) translate(725.207px, 340.83px)",
+              "immediate": "translate(-50%, -50%) translate(725.207px, 340.83px)"
+            },
+            "coveredReference": null,
+            "groundPixel": [
+              255,
+              0,
+              255,
+              255
+            ],
+            "maxReferenceDrift": 9.066307898637081,
+            "groundElevation": null,
+            "reference": [
+              739.8986206054688,
+              450.7975769042969
+            ],
+            "pins": [
+              {
+                "id": "ground",
+                "identity": 6,
+                "position": {
+                  "lng": 2.3562,
+                  "lat": 48.8546
+                },
+                "visible": true,
+                "actual": [
+                  739.8986206054688,
+                  450.7975769042969
+                ],
+                "projected": [
+                  739.8986177229636,
+                  450.79756434926946
+                ],
+                "transform": "translate(-50%, -50%) translate(731.899px, 318.798px)"
+              }
+            ]
+          },
+          "Restore terrain pins": {
+            "cadence": {
+              "before": "translate(-50%, -50%) translate(725.207px, 340.83px)",
+              "immediate": "translate(-50%, -50%) translate(725.207px, 340.83px)"
+            },
+            "coveredReference": null,
+            "groundPixel": [
+              255,
+              0,
+              255,
+              255
+            ],
+            "maxReferenceDrift": 9.066307898637081,
+            "groundElevation": 1269.9466468750686,
+            "reference": [
+              740.8809814453125,
+              441.7846374511719
+            ],
+            "pins": [
+              {
+                "id": "ground",
+                "identity": 6,
+                "position": {
+                  "lng": 2.3562,
+                  "lat": 48.8546
+                },
+                "visible": true,
+                "actual": [
+                  740.8809814453125,
+                  441.7846374511719
+                ],
+                "projected": [
+                  740.8810021416889,
+                  441.7846492206758
+                ],
+                "transform": "translate(-50%, -50%) translate(732.881px, 309.785px)"
+              }
+            ]
+          },
+          "ridge": {
+            "localizedLabels": [],
+            "camera": {
+              "center": [
+                2.3522,
+                48.8566
+              ],
+              "zoom": 13,
+              "pitch": 60,
+              "bearing": 0
+            },
+            "library": {
+              "validation": {
+                "zero": true,
+                "unset": true,
+                "invalid": false
+              },
+              "pins": [],
+              "bookings": [],
+              "bookingSource": false,
+              "bookingLayer": false,
+              "clicks": []
+            },
+            "projectedPins": {
+              "cadence": {
+                "before": "translate(-50%, -50%) translate(725.207px, 340.83px)",
+                "immediate": "translate(-50%, -50%) translate(725.207px, 340.83px)"
+              },
+              "coveredReference": true,
+              "groundPixel": null,
+              "maxReferenceDrift": 9.066307898637081,
+              "groundElevation": null,
+              "reference": null,
+              "pins": [
+                {
+                  "id": "before-ridge",
+                  "identity": 7,
+                  "position": {
+                    "lng": 2.3522,
+                    "lat": 48.8566
+                  },
+                  "visible": true,
+                  "actual": [
+                    640,
+                    402
+                  ],
+                  "projected": [
+                    639.9999999998528,
+                    402.0000000000368
+                  ],
+                  "transform": "translate(-50%, -50%) translate(632px, 270px)"
+                },
+                {
+                  "id": "behind-ridge",
+                  "identity": 8,
+                  "position": {
+                    "lng": 2.3522,
+                    "lat": 48.8626
+                  },
+                  "visible": false,
+                  "actual": [
+                    0,
+                    0
+                  ],
+                  "projected": [
+                    639.9999999999484,
+                    354.29278089159254
+                  ],
+                  "transform": "translate(-50%, -50%) translate(632px, 364.793px)"
+                }
+              ]
+            },
+            "epoch": 3,
+            "removed": 2,
+            "drags": 1,
+            "lateResizes": 0,
+            "cached": false,
+            "protocolRequests": [],
+            "missingRejected": false,
+            "errors": [],
+            "ready": true,
+            "zoom": 13,
+            "pitch": 60,
+            "projection": "mercator",
+            "terrain": true,
+            "applicationBuildings": false,
+            "applicationHeight": null,
+            "elevation": 1234,
+            "labels": [
+              "Paris",
+              "ירושלים",
+              "القاهرة"
+            ],
+            "buildingFeatures": 1,
+            "pin": [
+              2.3534874603286653,
+              48.85617645861143
+            ],
+            "canvas": [
+              1264,
+              540
+            ],
+            "webgl2": true,
+            "antialias": false,
+            "canvasCount": 1
+          },
+          "ridgeRemoved": {
+            "cadence": {
+              "before": "translate(-50%, -50%) translate(725.207px, 340.83px)",
+              "immediate": "translate(-50%, -50%) translate(725.207px, 340.83px)"
+            },
+            "coveredReference": false,
+            "groundPixel": null,
+            "maxReferenceDrift": 9.066307898637081,
+            "groundElevation": null,
+            "reference": null,
+            "pins": [
+              {
+                "id": "before-ridge",
+                "identity": 7,
+                "position": {
+                  "lng": 2.3522,
+                  "lat": 48.8566
+                },
+                "visible": true,
+                "actual": [
+                  640,
+                  402
+                ],
+                "projected": [
+                  640,
+                  402
+                ],
+                "transform": "translate(-50%, -50%) translate(632px, 270px)"
+              },
+              {
+                "id": "behind-ridge",
+                "identity": 8,
+                "position": {
+                  "lng": 2.3522,
+                  "lat": 48.8626
+                },
+                "visible": true,
+                "actual": [
+                  640,
+                  354.29278564453125
+                ],
+                "projected": [
+                  640.0000000000805,
+                  354.2927808915595
+                ],
+                "transform": "translate(-50%, -50%) translate(632px, 222.293px)"
+              }
+            ]
+          }
+        },
+        "initialWorkerCount": 1,
+        "cachedWorkerCount": 1,
+        "final_worker_count": 0,
+        "final_canvas_count": 0,
+        "blocked_fixture_requests": [
+          "https://tiles.openfreemap.org/maplibre-fixture/missing.png",
+          "https://tiles.openfreemap.org/maplibre-fixture/style.json",
+          "https://tiles.openfreemap.org/maplibre-fixture/labels.json",
+          "https://tiles.openfreemap.org/maplibre-fixture/labels.json"
+        ],
+        "page_errors": [],
+        "csp_violations": []
+      },
+      {
+        "viewport": "phone",
+        "passed": true,
+        "checks": [
+          "WebGL2 and actual worker",
+          "application antialias on/off measured from real WebGL context",
+          "application globe pin visibility and reversal without recreation",
+          "application dateline and polar pins",
+          "application render-frame pin cadence",
+          "non-flat terrain pins match SDK and actual GPU ground pixels",
+          "terrain off/on pin alignment",
+          "nearer terrain ridge hides the pin and clearing terrain restores it",
+          "clickable attribution",
+          "literal popup content",
+          "mouse/touch pin drag",
+          "zoom control",
+          "3D extrusion",
+          "application OpenMapTiles building helper on real vector tiles",
+          "translated names and empty/missing fallbacks on actual vector tiles",
+          "repeated language changes preserve camera, map and road refs",
+          "style reload reapplies the selected label language",
+          "interpreter preserves coordinate validation under the strict CSP",
+          "covered SDK markers leave click, focus and accessibility exposure",
+          "camera reversal preserves SDK marker identity and application layer hiding",
+          "passive SDK terrain anchors and actual booking manager align after idle",
+          "actual booking callback and layer/source teardown",
+          "SDK ridge hiding and terrain removal restoration",
+          "terrain elevation 1234m",
+          "globe round trip",
+          "container resize",
+          "map removal/recreation",
+          "cached font and terrain",
+          "uncached resource rejection"
+        ],
+        "state": {
+          "localizedLabels": [],
+          "camera": {
+            "center": [
+              2.3522,
+              48.8566
+            ],
+            "zoom": 14,
+            "pitch": 0,
+            "bearing": 0
+          },
+          "library": {
+            "validation": {
+              "zero": true,
+              "unset": true,
+              "invalid": false
+            },
+            "pins": [],
+            "bookings": [],
+            "bookingSource": false,
+            "bookingLayer": false,
+            "clicks": []
+          },
+          "projectedPins": {
+            "cadence": null,
+            "coveredReference": null,
+            "groundPixel": null,
+            "maxReferenceDrift": 0,
+            "groundElevation": null,
+            "reference": null,
+            "pins": []
+          },
+          "epoch": 5,
+          "removed": 4,
+          "drags": 1,
+          "lateResizes": 0,
+          "cached": true,
+          "protocolRequests": [
+            "trek-offline://tiles.openfreemap.org/maplibre-fixture/style.json",
+            "trek-offline://tiles.openfreemap.org/maplibre-fixture/fixture-font.ttf",
+            "trek-offline://tiles.openfreemap.org/maplibre-fixture/dem/0/0/0.png"
+          ],
+          "missingRejected": true,
+          "errors": [],
+          "ready": true,
+          "zoom": 14,
+          "pitch": 0,
+          "terrain": true,
+          "applicationBuildings": false,
+          "applicationHeight": null,
+          "elevation": 1234,
+          "labels": [
+            "Paris",
+            "ירושלים",
+            "القاهرة"
+          ],
+          "buildingFeatures": 0,
+          "pin": [
+            2.3522,
+            48.8566
+          ],
+          "canvas": [
+            374,
+            506
+          ],
+          "webgl2": true,
+          "antialias": false,
+          "canvasCount": 1
+        },
+        "applicationState": {
+          "localizedLabels": [],
+          "camera": {
+            "center": [
+              2.3522,
+              48.8566
+            ],
+            "zoom": 14,
+            "pitch": 45,
+            "bearing": 0
+          },
+          "library": {
+            "validation": {
+              "zero": true,
+              "unset": true,
+              "invalid": false
+            },
+            "pins": [],
+            "bookings": [],
+            "bookingSource": false,
+            "bookingLayer": false,
+            "clicks": []
+          },
+          "projectedPins": {
+            "cadence": null,
+            "coveredReference": null,
+            "groundPixel": null,
+            "maxReferenceDrift": 0,
+            "groundElevation": null,
+            "reference": null,
+            "pins": []
+          },
+          "epoch": 6,
+          "removed": 5,
+          "drags": 1,
+          "lateResizes": 0,
+          "cached": true,
+          "protocolRequests": [
+            "trek-offline://tiles.openfreemap.org/maplibre-fixture/style.json",
+            "trek-offline://tiles.openfreemap.org/maplibre-fixture/fixture-font.ttf",
+            "trek-offline://tiles.openfreemap.org/maplibre-fixture/dem/0/0/0.png"
+          ],
+          "missingRejected": true,
+          "errors": [],
+          "ready": true,
+          "zoom": 14,
+          "pitch": 45,
+          "terrain": false,
+          "applicationBuildings": true,
+          "applicationHeight": [
+            "max",
+            0,
+            [
+              "coalesce",
+              [
+                "get",
+                "render_height"
+              ],
+              0
+            ]
+          ],
+          "elevation": null,
+          "labels": [],
+          "buildingFeatures": 1,
+          "pin": [
+            2.3522,
+            48.8566
+          ],
+          "canvas": [
+            374,
+            506
+          ],
+          "webgl2": true,
+          "antialias": false,
+          "canvasCount": 1
+        },
+        "languageChecks": [
+          [
+            {
+              "id": "city",
+              "labels": [
+                "Fallback city",
+                "Ville"
+              ]
+            },
+            {
+              "id": "road-ref",
+              "labels": [
+                "A12",
+                "B34"
+              ]
+            }
+          ],
+          [
+            {
+              "id": "city",
+              "labels": [
+                "Ort",
+                "Stadt"
+              ]
+            },
+            {
+              "id": "road-ref",
+              "labels": [
+                "A12",
+                "B34"
+              ]
+            }
+          ],
+          [
+            {
+              "id": "city",
+              "labels": [
+                "Fallback city",
+                "Local city"
+              ]
+            },
+            {
+              "id": "road-ref",
+              "labels": [
+                "A12",
+                "B34"
+              ]
+            }
+          ],
+          [
+            {
+              "id": "city",
+              "labels": [
+                "Fallback city",
+                "繁體"
+              ]
+            },
+            {
+              "id": "road-ref",
+              "labels": [
+                "A12",
+                "B34"
+              ]
+            }
+          ],
+          [
+            {
+              "id": "city",
+              "labels": [
+                "Fallback city",
+                "繁體"
+              ]
+            },
+            {
+              "id": "road-ref",
+              "labels": [
+                "A12",
+                "B34"
+              ]
+            }
+          ]
+        ],
+        "libraryChecks": [
+          {
+            "validation": {
+              "zero": true,
+              "unset": true,
+              "invalid": false
+            },
+            "pins": [
+              {
+                "id": "library-near",
+                "identity": 1,
+                "visible": true,
+                "covered": false,
+                "opacity": "1",
+                "error": 0
+              },
+              {
+                "id": "library-far",
+                "identity": 2,
+                "visible": false,
+                "covered": true,
+                "opacity": "0.2",
+                "error": 0
+              }
+            ],
+            "bookings": [],
+            "bookingSource": false,
+            "bookingLayer": false,
+            "clicks": [
+              "library-near"
+            ]
+          },
+          {
+            "validation": {
+              "zero": true,
+              "unset": true,
+              "invalid": false
+            },
+            "pins": [
+              {
+                "id": "library-near",
+                "identity": 1,
+                "visible": true,
+                "covered": false,
+                "opacity": "1",
+                "error": 0
+              },
+              {
+                "id": "library-far",
+                "identity": 2,
+                "visible": false,
+                "covered": true,
+                "opacity": "0.2",
+                "error": 0
+              }
+            ],
+            "bookings": [],
+            "bookingSource": false,
+            "bookingLayer": false,
+            "clicks": [
+              "library-near"
+            ]
+          },
+          {
+            "validation": {
+              "zero": true,
+              "unset": true,
+              "invalid": false
+            },
+            "pins": [
+              {
+                "id": "library-bottom",
+                "identity": 3,
+                "visible": true,
+                "covered": false,
+                "opacity": "1",
+                "error": 0.4422656546160356
+              },
+              {
+                "id": "library-center",
+                "identity": 4,
+                "visible": true,
+                "covered": false,
+                "opacity": "1",
+                "error": 0.207891345264653
+              }
+            ],
+            "bookings": [
+              {
+                "id": "Widget A",
+                "visible": true,
+                "covered": false,
+                "opacity": "1",
+                "error": 0.4422656546160356
+              },
+              {
+                "id": "Widget B",
+                "visible": true,
+                "covered": false,
+                "opacity": "1",
+                "error": 0.588078413275362
+              }
+            ],
+            "bookingSource": true,
+            "bookingLayer": true,
+            "clicks": [
+              "library-near",
+              9001
+            ]
+          },
+          {
+            "validation": {
+              "zero": true,
+              "unset": true,
+              "invalid": false
+            },
+            "pins": [
+              {
+                "id": "library-bottom",
+                "identity": 3,
+                "visible": true,
+                "covered": false,
+                "opacity": "1",
+                "error": 0.4422656546160356
+              },
+              {
+                "id": "library-center",
+                "identity": 4,
+                "visible": true,
+                "covered": false,
+                "opacity": "1",
+                "error": 0.207891345264653
+              }
+            ],
+            "bookings": [],
+            "bookingSource": false,
+            "bookingLayer": false,
+            "clicks": [
+              "library-near",
+              9001
+            ]
+          },
+          {
+            "ridge": {
+              "validation": {
+                "zero": true,
+                "unset": true,
+                "invalid": false
+              },
+              "pins": [
+                {
+                  "id": "library-front",
+                  "identity": 5,
+                  "visible": true,
+                  "covered": false,
+                  "opacity": "1",
+                  "error": 3.927880243281834e-11
+                },
+                {
+                  "id": "library-covered",
+                  "identity": 6,
+                  "visible": false,
+                  "covered": true,
+                  "opacity": "0.2",
+                  "error": 0.38242704136652605
+                }
+              ],
+              "bookings": [],
+              "bookingSource": false,
+              "bookingLayer": false,
+              "clicks": [
+                "library-near",
+                9001
+              ]
+            },
+            "flat": {
+              "validation": {
+                "zero": true,
+                "unset": true,
+                "invalid": false
+              },
+              "pins": [
+                {
+                  "id": "library-front",
+                  "identity": 5,
+                  "visible": true,
+                  "covered": false,
+                  "opacity": "1",
+                  "error": 3.927880243281834e-11
+                },
+                {
+                  "id": "library-covered",
+                  "identity": 6,
+                  "visible": true,
+                  "covered": false,
+                  "opacity": "1",
+                  "error": 0.38242704136652605
+                }
+              ],
+              "bookings": [],
+              "bookingSource": false,
+              "bookingLayer": false,
+              "clicks": [
+                "library-near",
+                9001
+              ]
+            }
+          }
+        ],
+        "pinChecks": {
+          "globe": {
+            "cadence": null,
+            "coveredReference": null,
+            "groundPixel": null,
+            "maxReferenceDrift": 0,
+            "groundElevation": null,
+            "reference": null,
+            "pins": [
+              {
+                "id": "near",
+                "identity": 1,
+                "position": {
+                  "lng": 0,
+                  "lat": 0
+                },
+                "visible": true,
+                "actual": [
+                  195,
+                  601
+                ],
+                "projected": [
+                  195,
+                  601
+                ],
+                "transform": "translate(-50%, -50%) translate(187px, 253px)"
+              },
+              {
+                "id": "far",
+                "identity": 2,
+                "position": {
+                  "lng": 180,
+                  "lat": 0
+                },
+                "visible": false,
+                "actual": [
+                  0,
+                  0
+                ],
+                "projected": [
+                  195,
+                  601
+                ],
+                "transform": "translate(-50%, -50%) translate(4.13968e+06px, 1.30864e+06px)"
+              }
+            ]
+          },
+          "reverse": {
+            "cadence": null,
+            "coveredReference": null,
+            "groundPixel": null,
+            "maxReferenceDrift": 0,
+            "groundElevation": null,
+            "reference": null,
+            "pins": [
+              {
+                "id": "near",
+                "identity": 1,
+                "position": {
+                  "lng": 0,
+                  "lat": 0
+                },
+                "visible": false,
+                "actual": [
+                  0,
+                  0
+                ],
+                "projected": [
+                  194.99999999999997,
+                  601
+                ],
+                "transform": "translate(-50%, -50%) translate(187px, 253px)"
+              },
+              {
+                "id": "far",
+                "identity": 2,
+                "position": {
+                  "lng": 180,
+                  "lat": 0
+                },
+                "visible": true,
+                "actual": [
+                  195,
+                  601
+                ],
+                "projected": [
+                  195,
+                  601
+                ],
+                "transform": "translate(-50%, -50%) translate(187px, 253px)"
+              }
+            ]
+          },
+          "dateline": {
+            "cadence": null,
+            "coveredReference": null,
+            "groundPixel": null,
+            "maxReferenceDrift": 0,
+            "groundElevation": null,
+            "reference": null,
+            "pins": [
+              {
+                "id": "dateline",
+                "identity": 3,
+                "position": {
+                  "lng": -179.9,
+                  "lat": 35
+                },
+                "visible": true,
+                "actual": [
+                  195.49945068359375,
+                  600.99951171875
+                ],
+                "projected": [
+                  195.4994519119488,
+                  600.9995000083059
+                ],
+                "transform": "translate(-50%, -50%) translate(187.499px, 253px)"
+              }
+            ]
+          },
+          "pole": {
+            "cadence": null,
+            "coveredReference": null,
+            "groundPixel": null,
+            "maxReferenceDrift": 0,
+            "groundElevation": null,
+            "reference": null,
+            "pins": [
+              {
+                "id": "pole",
+                "identity": 4,
+                "position": {
+                  "lng": 180,
+                  "lat": 89.999
+                },
+                "visible": true,
+                "actual": [
+                  195,
+                  570.771240234375
+                ],
+                "projected": [
+                  195,
+                  570.7712461266947
+                ],
+                "transform": "translate(-50%, -50%) translate(187px, 222.771px)"
+              }
+            ]
+          },
+          "cadence": {
+            "cadence": {
+              "before": "translate(-50%, -50%) translate(280.207px, 323.83px)",
+              "immediate": "translate(-50%, -50%) translate(280.207px, 323.83px)"
+            },
+            "coveredReference": null,
+            "groundPixel": null,
+            "maxReferenceDrift": 0,
+            "groundElevation": null,
+            "reference": null,
+            "pins": [
+              {
+                "id": "ground",
+                "identity": 5,
+                "position": {
+                  "lng": 2.3562,
+                  "lat": 48.8546
+                },
+                "visible": true,
+                "actual": [
+                  241.60337829589844,
+                  671.8302001953125
+                ],
+                "projected": [
+                  241.60337777822542,
+                  671.8302150708728
+                ],
+                "transform": "translate(-50%, -50%) translate(233.603px, 323.83px)"
+              }
+            ]
+          },
+          "Probe terrain pins": {
+            "cadence": {
+              "before": "translate(-50%, -50%) translate(280.207px, 323.83px)",
+              "immediate": "translate(-50%, -50%) translate(280.207px, 323.83px)"
+            },
+            "coveredReference": null,
+            "groundPixel": [
+              255,
+              0,
+              255,
+              255
+            ],
+            "maxReferenceDrift": 9.090077823074848,
+            "groundElevation": 1269.9466468750686,
+            "reference": [
+              296.4422302246094,
+              641.0059814453125
+            ],
+            "pins": [
+              {
+                "id": "ground",
+                "identity": 6,
+                "position": {
+                  "lng": 2.3562,
+                  "lat": 48.8546
+                },
+                "visible": true,
+                "actual": [
+                  296.4422302246094,
+                  641.0059814453125
+                ],
+                "projected": [
+                  296.44222522509966,
+                  641.0059799279682
+                ],
+                "transform": "translate(-50%, -50%) translate(288.442px, 293.006px)"
+              }
+            ]
+          },
+          "Probe flat pins": {
+            "cadence": {
+              "before": "translate(-50%, -50%) translate(280.207px, 323.83px)",
+              "immediate": "translate(-50%, -50%) translate(280.207px, 323.83px)"
+            },
+            "coveredReference": null,
+            "groundPixel": [
+              255,
+              0,
+              255,
+              255
+            ],
+            "maxReferenceDrift": 9.090077823074848,
+            "groundElevation": null,
+            "reference": [
+              295.38287353515625,
+              650.0341186523438
+            ],
+            "pins": [
+              {
+                "id": "ground",
+                "identity": 6,
+                "position": {
+                  "lng": 2.3562,
+                  "lat": 48.8546
+                },
+                "visible": true,
+                "actual": [
+                  295.38287353515625,
+                  650.0341186523438
+                ],
+                "projected": [
+                  295.3828878514638,
+                  650.034116198986
+                ],
+                "transform": "translate(-50%, -50%) translate(287.383px, 302.034px)"
+              }
+            ]
+          },
+          "Restore terrain pins": {
+            "cadence": {
+              "before": "translate(-50%, -50%) translate(280.207px, 323.83px)",
+              "immediate": "translate(-50%, -50%) translate(280.207px, 323.83px)"
+            },
+            "coveredReference": null,
+            "groundPixel": [
+              255,
+              0,
+              255,
+              255
+            ],
+            "maxReferenceDrift": 9.090077823074848,
+            "groundElevation": 1269.9466468750686,
+            "reference": [
+              296.4422302246094,
+              641.0059814453125
+            ],
+            "pins": [
+              {
+                "id": "ground",
+                "identity": 6,
+                "position": {
+                  "lng": 2.3562,
+                  "lat": 48.8546
+                },
+                "visible": true,
+                "actual": [
+                  296.4422302246094,
+                  641.0059814453125
+                ],
+                "projected": [
+                  296.44222522509966,
+                  641.0059799279682
+                ],
+                "transform": "translate(-50%, -50%) translate(288.442px, 293.006px)"
+              }
+            ]
+          },
+          "ridge": {
+            "localizedLabels": [],
+            "camera": {
+              "center": [
+                2.3522,
+                48.8566
+              ],
+              "zoom": 13,
+              "pitch": 60,
+              "bearing": 0
+            },
+            "library": {
+              "validation": {
+                "zero": true,
+                "unset": true,
+                "invalid": false
+              },
+              "pins": [],
+              "bookings": [],
+              "bookingSource": false,
+              "bookingLayer": false,
+              "clicks": []
+            },
+            "projectedPins": {
+              "cadence": {
+                "before": "translate(-50%, -50%) translate(280.207px, 323.83px)",
+                "immediate": "translate(-50%, -50%) translate(280.207px, 323.83px)"
+              },
+              "coveredReference": true,
+              "groundPixel": null,
+              "maxReferenceDrift": 9.090077823074848,
+              "groundElevation": null,
+              "reference": null,
+              "pins": [
+                {
+                  "id": "before-ridge",
+                  "identity": 7,
+                  "position": {
+                    "lng": 2.3522,
+                    "lat": 48.8566
+                  },
+                  "visible": true,
+                  "actual": [
+                    195,
+                    601
+                  ],
+                  "projected": [
+                    195,
+                    601.0000000000393
+                  ],
+                  "transform": "translate(-50%, -50%) translate(187px, 253px)"
+                },
+                {
+                  "id": "behind-ridge",
+                  "identity": 8,
+                  "position": {
+                    "lng": 2.3522,
+                    "lat": 48.8626
+                  },
+                  "visible": false,
+                  "actual": [
+                    0,
+                    0
+                  ],
+                  "projected": [
+                    195.00000000001396,
+                    553.6175729586334
+                  ],
+                  "transform": "translate(-50%, -50%) translate(187px, 346.596px)"
+                }
+              ]
+            },
+            "epoch": 3,
+            "removed": 2,
+            "drags": 1,
+            "lateResizes": 0,
+            "cached": false,
+            "protocolRequests": [],
+            "missingRejected": false,
+            "errors": [],
+            "ready": true,
+            "zoom": 13,
+            "pitch": 60,
+            "projection": "mercator",
+            "terrain": true,
+            "applicationBuildings": false,
+            "applicationHeight": null,
+            "elevation": 1234,
+            "labels": [
+              "Paris",
+              "ירושלים",
+              "القاهرة"
+            ],
+            "buildingFeatures": 1,
+            "pin": [
+              2.353487460327642,
+              48.85617645861183
+            ],
+            "canvas": [
+              374,
+              506
+            ],
+            "webgl2": true,
+            "antialias": false,
+            "canvasCount": 1
+          },
+          "ridgeRemoved": {
+            "cadence": {
+              "before": "translate(-50%, -50%) translate(280.207px, 323.83px)",
+              "immediate": "translate(-50%, -50%) translate(280.207px, 323.83px)"
+            },
+            "coveredReference": false,
+            "groundPixel": null,
+            "maxReferenceDrift": 9.090077823074848,
+            "groundElevation": null,
+            "reference": null,
+            "pins": [
+              {
+                "id": "before-ridge",
+                "identity": 7,
+                "position": {
+                  "lng": 2.3522,
+                  "lat": 48.8566
+                },
+                "visible": true,
+                "actual": [
+                  195,
+                  601
+                ],
+                "projected": [
+                  195,
+                  601.0000000000393
+                ],
+                "transform": "translate(-50%, -50%) translate(187px, 253px)"
+              },
+              {
+                "id": "behind-ridge",
+                "identity": 8,
+                "position": {
+                  "lng": 2.3522,
+                  "lat": 48.8626
+                },
+                "visible": true,
+                "actual": [
+                  195,
+                  553.6175537109375
+                ],
+                "projected": [
+                  195.00000000001396,
+                  553.6175729586334
+                ],
+                "transform": "translate(-50%, -50%) translate(187px, 205.618px)"
+              }
+            ]
+          }
+        },
+        "initialWorkerCount": 1,
+        "cachedWorkerCount": 1,
+        "final_worker_count": 0,
+        "final_canvas_count": 0,
+        "blocked_fixture_requests": [
+          "https://tiles.openfreemap.org/maplibre-fixture/missing.png",
+          "https://tiles.openfreemap.org/maplibre-fixture/style.json",
+          "https://tiles.openfreemap.org/maplibre-fixture/labels.json",
+          "https://tiles.openfreemap.org/maplibre-fixture/labels.json"
+        ],
+        "page_errors": [],
+        "csp_violations": []
+      }
+    ]
+  },
+  "cold_bootstrap": {
+    "scope": "cold sign-in rendering from the compiled fixture build; not authentication, hosted or native acceptance",
+    "source_commit": "4d863fb4abe70c012221d487771af9057cece212",
+    "service_workers_blocked": true,
+    "page_errors": [],
+    "csp_violations": [],
+    "blocked_external_origin_sha256": [
+      "0b2c84084990656dbdcc2bb2254f68421b75a4d3f6369b2e192ed56692c4b1e6"
+    ],
+    "sign_in_visible": true
+  },
+  "qualification_scope": "SDK marker anchor/covered classes and production booking manager on actual renderer; actual Journey components at SDK boundary. Synthetic data/viewport emulation, not full hosted Journey/auth/device acceptance.",
+  "library_behavior": {
+    "application_resync_loops_added": 0,
+    "settled_anchor_tolerance_css_pixels": 1,
+    "occlusion_api": "public maplibregl-marker-covered class",
+    "css_scope": "MapLibre engine only; preserves application display and SDK marker identity",
+    "fixture_only_structural_casts_for_mapbox_typed_booking_manager": 2
+  },
+  "validation_runtime": {
+    "option": "jitless:true",
+    "entry": "client/src/validationRuntime.ts",
+    "compiled_configuration_chunk": "assets/vendor-core-COSQyica.js",
+    "compiled_zod_chunk": "assets/vendor-core-COSQyica.js",
+    "csp_relaxed": false,
+    "schemas_modified": false,
+    "dependency_versions_changed": false
+  },
+  "runtime": {
+    "context": {
+      "source_commit": "4d863fb4abe70c012221d487771af9057cece212",
+      "profile": "isolated-task-planner-packing-v1",
+      "representative_family_fixture": true,
+      "production_release_build": false,
+      "metadata_shipped_as_browser_asset": false,
+      "external_runtime_services_invoked": false
+    },
+    "packages": 182,
+    "verified_package_files": 2980,
+    "chunks": 396,
+    "css_count": 13,
+    "unchanged_css_count": 12,
+    "old_maplibre_css": [
+      "maplibre-4BNucudu.css"
+    ],
+    "new_maplibre_css": [
+      "maplibre-DGQhwHGJ.css"
+    ],
+    "css_sha256": {
+      "assistant-F_V9leAs.css": "6ace229c8286a03b91bfc0b0d278b171e30cc17d26658b4ed1f6676c1ce774a3",
+      "index-CwQzkF6r.css": "b90861bd74a2d3a41248db117e6c8f1aca1269bb1077450d4d9754d7697f0a7b",
+      "usePresence-Dnc5TBva.css": "101a086efa5e1795f2baf19ace175da59c8b328b271b71686de554286b3772a9",
+      "useTripPlannerPage-DU0WNo1j.css": "0a911c884ac5b0b712534a8e3b067d99716b6b701e4e025a90f5eec1a5922956",
+      "TripPlannerPage-DRex2w_E.css": "791ec7019d2d594299b5557438988a4768fddec9911225b417f6ff3d619ec19e",
+      "CollectionsPage-DjBpVf-k.css": "f04a1b9a8aac45ce7b8adc4aefc574b9e3a030699ced0ef16a0fd5fa697ac6ff",
+      "maplibre-DGQhwHGJ.css": "e9789d3890351f1f82c2c4cf9bfc2d78044ccb047815dc2c5a027fd05b019417",
+      "MarkerCluster-d9yiDMe6.css": "b6beb88688a9ad468bf2ecdcc8aeac433fa027fa942b2cea47d85968a0423725",
+      "poiDropTarget-bW57Z6ns.css": "3af6637b10f775384784646c35bbcf4068c592d5b59f609104bb0f7a47bbf1cc",
+      "mapbox-BZ0Nf5rg.css": "a660f493717d687d2bbe712f7544150a8f7e7cec6b8c7b773d0014f627f261b8",
+      "dashboard-DSerTjRj.css": "50f24679427b290710121cd6614e97582adad70a5dab9a97ce52244deb132380",
+      "VideoPlayer-D7cUirPU.css": "b2e06cb9716bfba5a187159f98cc21f62053074423d0c02361646592ff435597",
+      "JourneyStudioPage-B08Z4BTM.css": "d790bffb6f2b50ada495e8214dc15c63a6c599369182b26ed2b8a32c90c6b534"
+    },
+    "headers_identical_to_c1": true,
+    "headers_sha256": "56cbcf5e451cea305c533232461c5d44de7fdcbf51415a2ed2941ccecee30322",
+    "foreign_project_modules": 0,
+    "stock_node_server_modules": 0,
+    "gl_split": "passed",
+    "artifact_scan": "passed (447 files)"
+  },
+  "browser_provenance": {
+    "packages": 6,
+    "verified_package_files": 59,
+    "chunks": 2,
+    "sri_verified": true
+  },
+  "commands": [
+    "cd client && node ../node_modules/vitest/vitest.mjs run src/components/Journey/journeyGeo.test.ts src/components/Map/reservationsMapbox.test.ts src/components/Map/basemapLabels.test.ts src/components/Map/useBasemapLanguage.test.ts tests/integration/mapProviderSettings.test.tsx src/components/Settings/useMapSettingsForm.test.ts src/components/Settings/MapSettingsTab.test.tsx src/components/Settings/mapSettingsModel.test.ts src/components/Settings/MapboxPreview.test.tsx src/components/Map/glProviders.test.ts src/components/Map/glSupport.test.ts src/components/Map/offlineBasemap.test.ts src/components/Map/MapViewAuto.offline.test.tsx src/components/Map/MapViewAuto.webgl.test.tsx src/components/Map/mapboxSetup.test.ts src/components/Map/MapViewGL.test.tsx src/components/Journey/JourneyMapGL.test.tsx src/components/Journey/JourneyMap.test.tsx src/native/offlineTiles.test.ts src/native/glSchemes.test.ts src/native/tileCache.test.ts src/utils/webgl.test.ts tests/unit/sync/glPrefetcher.test.ts src/sync/openCacheStorage.test.ts src/integrations/family/familyMapSettings.test.tsx src/components/Map/maplibreBuildings.test.ts src/components/Map/renderPlacePin.test.ts src/utils/geo.test.ts --maxWorkers=4",
+    "cd client && node ../node_modules/typescript/bin/tsc --noEmit",
+    "scoped TypeScript strictNullChecks/noImplicitAny for validationRuntime, libraryMarkerProbes and journeyGeo; dependency diagnostics reported separately",
+    "paired ESLint against fc7c58a on eleven touched TS files",
+    "node client/scripts/check-browser-bootstrap.mjs <fresh-output> <guarded-fixture-build-root>",
+    "node client/scripts/check-maplibre-browser.mjs <fresh-output> <qualified-dist>",
+    "node scripts/family/collect-runtime.mjs <fresh-output>",
+    "python3 scripts/family/runtime_inventory.py --module-map <modules.json> --dist <dist> --cache <existing-offline-cache> --out <private-record>",
+    "bash scripts/publish-corresponding-source.sh --check --out <fresh-private-output>"
+  ],
+  "references": [
+    "https://maplibre.org/maplibre-gl-js/docs/API/classes/Marker/",
+    "https://zod.dev/compile"
+  ],
+  "remaining": [
+    "actual terrain/provider-data controls",
+    "distributable GL/provider route and retained Mapbox visual-product decisions",
+    "S07d3 publication review",
+    "hosted Edge/Auth, recovery/staging and official-app/device acceptance"
+  ],
+  "source_check_scope": {
+    "mode": "check-only",
+    "when": "after documentation commit",
+    "source_publication": false,
+    "fixture_origin_reporting": "Exact SHA-256 of the expected blocked fixture origin is checked and retained; endpoint literals are omitted from the public record. Scanner rules are unchanged."
+  }
+}

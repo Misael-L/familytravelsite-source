@@ -338,7 +338,9 @@ describe('P04at real Family boundary ownership and permissions', () => {
     await permitted();
     expect(screen.getByTestId('native-id')).toHaveTextContent(String((await repo.views()).ids.register('trip', trip)));
     expect(screen.getByTestId('legacy')).toHaveTextContent('false');
-    expect(() => loadFamilyPlanExport(trip)).toThrow('published plan is not ready');
+    const reads = sdk.rpc.mock.calls.length;
+    expect(loadFamilyPlanExport(trip).days.map((day) => day.id)).toEqual(days.map((day) => day.id));
+    expect(sdk.rpc.mock.calls).toHaveLength(reads);
     expect(repo.core).not.toHaveBeenCalled();
     expectOnlyCountedCompanionReads();
   });

@@ -47,13 +47,13 @@ import { join } from 'node:path';
 // exact pattern every domain file uses. Keys may hold a colon themselves
 // (admin.plugins.perm.db:read:trips); without it in the class those keys were
 // never compared, and two locales lacked dozens of them unnoticed.
-const TOP_LEVEL_KEY_RE = /^\s*'([a-z][a-zA-Z0-9.\-_:]*)'\s*:/gm;
+const TOP_LEVEL_KEY_RE = /^\s*(['"])([a-z][a-zA-Z0-9.\-_:]*)\1\s*:/gm;
 
 function extractKeys(locale, file) {
   const content = readFileSync(join(I18N_ROOT, locale, file), 'utf8');
   const keys = new Set();
   for (const match of content.matchAll(TOP_LEVEL_KEY_RE)) {
-    keys.add(match[1]);
+    keys.add(match[2]);
   }
   return keys;
 }

@@ -1,6 +1,10 @@
 import type { TranslationStrings } from '../types';
 
 const dashboard: TranslationStrings = {
+  'dashboard.confirm.copy.retry': '重試複製',
+  'dashboard.confirm.copy.familyBudget': '預算項目',
+  'dashboard.confirm.copy.familyOmissions': '自駕路線、遊覽和旅行日誌',
+  'dashboard.confirm.copy.familyScope': '複製的預訂將處於待處理狀態。新的打包清單包含全家共用物品。',
   'dashboard.title': '我的旅行',
   'dashboard.subtitle.loading': '載入旅行中...',
   'dashboard.subtitle.trips': '{count} 個旅行（其中 {archived} 個已歸檔）',

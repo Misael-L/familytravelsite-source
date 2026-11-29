@@ -1,5 +1,12 @@
 import { defineConfig, mergeConfig } from 'vite'
 import original from './vite.config.js'
+import { realpathSync } from 'node:fs'
+import { dirname, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { createRequire } from 'node:module'
+const fixtureRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..')
+const fixtureRequire = createRequire(import.meta.url)
+const fontRoots = ['@fontsource/poppins', '@fontsource/geist-sans', '@fontsource/museomoderno'].map(name => realpathSync(dirname(fixtureRequire.resolve(name + '/package.json'))))
 /** Fake backend only. Production never imports this configuration or its recorder. */
 export default defineConfig(async env => mergeConfig(typeof original === 'function' ? await original(env) : original, {
   envDir: false,
@@ -16,5 +23,5 @@ export default defineConfig(async env => mergeConfig(typeof original === 'functi
       return Promise.reject(error);
     });\n`
   }}],
-  server: {host:'127.0.0.1',port:5791,strictPort:true,proxy:{}},
+  server: {host:'127.0.0.1',port:5791,strictPort:true,proxy:{},fs:{allow:[fixtureRoot,realpathSync(resolve(fixtureRoot,'node_modules')),...fontRoots]}},
 }))

@@ -83,7 +83,7 @@ function dayCivil(days: FamilyTripDay[], dayId: string | null | undefined): stri
 
 function spineByCivil(days: FamilyTripDay[]): Map<string, FamilyTripDay> {
   const map = new Map<string, FamilyTripDay>();
-  for (const day of [...days].sort((a, b) => a.dayIndex - b.dayIndex)) map.set(day.civilDay, day);
+  for (const day of [...days].sort((a, b) => a.dayIndex - b.dayIndex)) if (day.civilDay) map.set(day.civilDay, day);
   return map;
 }
 

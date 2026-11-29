@@ -1,6 +1,9 @@
+import { useTripStore } from '../../store/tripStore';
 import { notesByCivilDay } from './legacy/data/supabase/dayNotes';
 import { groupScheduleByCivilDay } from './legacy/data/supabase/scheduleItems';
 import type { FamilyPlanExportInput } from './legacy/lib/plan/familyPlanIcs';
+import { currentPlannerBoundaryOwner } from './plannerBoundaryOwner';
+import { projectPublishedPlanExport } from './publishedPlanExport';
 import { familyFrontend } from './repository';
 import { useFamilyUiPermissions } from './uiPermissions';
 
@@ -18,6 +21,22 @@ export class FamilyPlanNotReady extends Error {
  * A missing controller or a failed partial load cannot export.
  */
 export function loadFamilyPlanExport(tripId: number | string): FamilyPlanExportInput {
+  const owner = currentPlannerBoundaryOwner();
+  if (owner) {
+    const publication = owner.get();
+    if (!publication || publication.layer !== 'published' || !publication.current()) throw new FamilyPlanNotReady();
+    let selected: string;
+    try {
+      selected = publication.ids.uuid('trip', tripId);
+    } catch {
+      throw new FamilyPlanNotReady();
+    }
+    if (selected !== publication.trip) throw new FamilyPlanNotReady();
+    const result = projectPublishedPlanExport(useTripStore.getState(), publication.trip, publication.ids);
+    if (!publication.current() || currentPlannerBoundaryOwner() !== owner || owner.get() !== publication)
+      throw new FamilyPlanNotReady();
+    return result;
+  }
   const controller = useFamilyUiPermissions.getState().controller;
   if (
     !controller?.core ||

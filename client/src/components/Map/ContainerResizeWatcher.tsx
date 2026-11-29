@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { useMap } from 'react-leaflet';
+import { useMap } from './leafletBinding';
 
 import { frameLng } from '../../utils/lngFrame';
 import { computeMapViewport, TILE_SIZE_RASTER } from '../../utils/mapViewport';

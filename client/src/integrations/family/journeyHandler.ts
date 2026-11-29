@@ -3,9 +3,13 @@ import * as recoveryBackend from './journeyRecovery';
 import * as journeysBackend from './legacy/data/supabase/journeys';
 import type { GalleryPhoto, Journey, JourneyDetail, JourneyEntry, JourneyPhoto } from './legacy/store/journeyStore';
 import { NOT_HANDLED } from './listHandler';
+import { handlePreviewJournalPhoto } from './previewJournalPhoto';
+import { readPreviewJournal } from './previewJournalReads';
+import { handlePreviewJournalText } from './previewJournalText';
 import type { FamilyFrontendRepository } from './repository';
 import { FamilyApiError } from './repository';
 import { scopeFamilyOperations } from './requestContext';
+import { routePlanningPreviewTripId } from './routePlanningPreview';
 import type { FamilyRequest } from './transport';
 
 const entryOwners = new WeakMap<FamilyIdentityRegistry, Map<string, string>>();
@@ -64,6 +68,8 @@ async function handleJourney(repo: FamilyFrontendRepository, request: FamilyRequ
     b = bodyObject(request.body);
   const context: JourneyHandlerContext = { ...createJourneyContext(v), request, s, v, m, parts, b, journeys, recovery };
   const { uuid, view, array } = context;
+  const previewTripId = routePlanningPreviewTripId();
+  if (previewTripId) return handlePreviewJourney(repo, context, previewTripId);
   const route = new JourneyRoutes(parts, m);
   if (route.root()) {
     if (m === 'GET') return { journeys: (await journeys.listFamilyJourneys(s.familyId)).map(view) };
@@ -106,6 +112,34 @@ async function handleJourney(repo: FamilyFrontendRepository, request: FamilyRequ
   }
   if (route.entries()) return handleJourneyEntry(context, route);
   return handleJourneyRecord(context, route);
+}
+
+function handlePreviewJourney(repo: FamilyFrontendRepository, context: JourneyHandlerContext, tripId: string) {
+  const { parts, uuid, request, v, view } = context;
+  const resource = parts[1];
+  if (
+    !/^\d+$/.test(parts[0]) ||
+    parts.length > 2 ||
+    (parts.length === 2 && !['preview-text', 'preview-photo'].includes(resource))
+  )
+    throw new FamilyApiError(
+      404,
+      'journal_preview_unavailable',
+      'Only the linked Journal is available in this preview.'
+    );
+  const id = uuid('journey', parts[0]);
+  const preview = repo.captureContext(tripId, { revision: resource !== 'preview-photo' });
+  if (resource === 'preview-text') return preview.perform(() => handlePreviewJournalText(request, v.ids, tripId, id));
+  if (resource === 'preview-photo')
+    return preview.perform(() => handlePreviewJournalPhoto(request, repo, v.ids, tripId, id));
+  return preview.perform(async () => {
+    const result = await readPreviewJournal(tripId, request, id);
+    if (result.link?.journey_id !== id || result.journal?.id !== id)
+      throw new FamilyApiError(503, 'journal_read_unavailable', 'The Journal is temporarily unavailable.');
+    const detail = await journeysBackend.hydrateDetail(result.journal);
+    preview.assertCurrent();
+    return view(detail);
+  });
 }
 
 export async function handleFamilyJourney(repo: FamilyFrontendRepository, request: FamilyRequest) {

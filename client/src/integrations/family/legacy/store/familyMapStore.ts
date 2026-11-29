@@ -1,4 +1,5 @@
 import { create } from '@family/zustand-v4';
+import { maplibreOnlyBuild } from '../../../../utils/mapDistribution';
 import { captureFamilyActor, observeFamilyActor } from '../../actorContext';
 import { onFamilyActorChange } from '../../actorEvents';
 import { legacyProviderToOptionId, optionIsUsable } from '../components/Map/mapRegistry';
@@ -96,6 +97,8 @@ async function maybeMigrateLegacyProvider(
   settings: EffectiveMapSettings,
   context: ReturnType<typeof captureFamilyActor>
 ): Promise<EffectiveMapSettings> {
+  // This candidate projects a different renderer; it must not migrate or erase old choices/credentials.
+  if (maplibreOnlyBuild()) return settings;
   if (isPublicMapIsolatedPath(typeof window !== 'undefined' ? window.location.pathname : '')) {
     return settings;
   }

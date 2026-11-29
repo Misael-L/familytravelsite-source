@@ -1,8 +1,8 @@
 import L from 'leaflet'
 import { createElement, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
-import { MapContainer, Marker, Polyline, TileLayer, Tooltip, useMap } from 'react-leaflet'
-import MarkerClusterGroup from 'react-leaflet-cluster'
+import { MapContainer, Marker, Polyline, TileLayer, Tooltip, useMap } from '../../components/Map/leafletBinding'
+import MarkerClusterGroup from '../../components/Map/leafletBinding/MarkerClusterGroup'
 // MapView brings these sheets for the planner, and this page never mounts it.
 import 'leaflet.markercluster/dist/MarkerCluster.css'
 import 'leaflet.markercluster/dist/MarkerCluster.Default.css'

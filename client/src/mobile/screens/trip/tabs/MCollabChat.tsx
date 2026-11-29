@@ -5,6 +5,9 @@ import MDancingTrek from '../../../components/MDancingTrek'
 import { edgeFadeClass, useEdgeFade } from '../../../components/useEdgeFade'
 import CollabAssistantBadge from '../../../../components/Collab/CollabAssistantBadge'
 import { useCollabChatData } from '../../../../components/Collab/useCollabChatData'
+import { usePreviewChatImage } from '../../../../components/Collab/usePreviewChatImage'
+import { PreviewChatRefresh } from '../../../../components/Collab/PreviewChatRefresh'
+import { CollabRecovery } from '../../../../components/Collab/CollabRecovery'
 import { useAuthStore } from '../../../../store/authStore'
 import { useKeyboardInset } from '../../../../hooks/useKeyboardInset'
 import MImageViewer from '../../../components/MImageViewer'
@@ -22,6 +25,7 @@ import {
   isSameSender,
   shouldShowChatDateSeparator,
   type ChatMessage,
+  type ChatAttachment,
 } from '../../../../components/Collab/collabModel'
 
 const LONG_PRESS_MS = 500
@@ -36,6 +40,8 @@ const POPOVER_MARGIN = 8
 
 interface MCollabChatProps {
   planner: TripPlanner
+  previewChat?: boolean
+  chatVisible?: boolean
 }
 
 /**
@@ -47,19 +53,23 @@ interface MCollabChatProps {
  * Layout deviates from the other tabs on purpose (spec 03 §6.1): its own
  * flex-column, not TabScroller, so the composer can sit flush above the dock.
  */
-export default function MCollabChat({ planner }: MCollabChatProps) {
+export default function MCollabChat({ planner, previewChat = false, chatVisible = true }: MCollabChatProps) {
   const { t, tripId, toast } = planner
   const { locale } = useTranslation()
   const { user } = useAuthStore()
-  const canEdit = planner.can('collab_edit', planner.trip)
+  const canEdit = !previewChat && planner.can('collab_edit', planner.trip)
   const is12h = planner.settings.time_format === '12h'
   const currentUserId = user?.id ?? null
 
   const {
-    messages, loading, hasMore, loadingMore, text, replyTo, setReplyTo, sending, images,
-    scrollRef, textareaRef, isAtBottom, scrollToBottom, checkAtBottom, handleLoadMore, handleTextChange, addImageFiles, handleSend,
+    messages, loading, loadFailed, previewCanSend, refresh, recovery, hasMore, loadingMore, text, replyTo, setReplyTo, sending, images,
+    scrollRef, textareaRef, isAtBottom, scrollToBottom, checkAtBottom, handleLoadMore, handleTextChange, addImageFiles, removeImageFile, handleSend,
     deleteMessage, reactToMessage,
-  } = useCollabChatData({ tripId, t, toast, toastLoadMoreErrors: true, canSend: canEdit })
+  } = useCollabChatData({ tripId, t, toast, toastLoadMoreErrors: true, canSend: canEdit, previewChat, chatVisible })
+  const canSend = previewChat ? !loading && previewCanSend : canEdit
+  const canReact = previewChat ? canSend : canEdit
+  const canReply = previewChat && canSend && !sending
+  const showReadOnly = !previewChat || (!loading && !loadFailed)
   // The trip shell is a fixed layer the app's keyboard does not shrink, so the
   // composer is lifted by the keyboard itself; reading the latest message, the
   // list follows it up.
@@ -68,7 +78,7 @@ export default function MCollabChat({ planner }: MCollabChatProps) {
     if (keyboard > 0 && isAtBottom.current) scrollToBottom()
   }, [keyboard, isAtBottom, scrollToBottom])
   const [popover, setPopover] = useState<{ msg: ChatMessage; x: number; y: number } | null>(null)
-  const [viewing, setViewing] = useState<{ src: string; alt: string } | null>(null)
+  const popoverMessage = popover && messages.find(row => row.id === popover.msg.id && !row._deleted)
   const [list, setList] = useState<HTMLDivElement | null>(null)
   const listFade = useEdgeFade(list, 'y')
   const imageInputRef = useRef<HTMLInputElement>(null)
@@ -94,11 +104,13 @@ export default function MCollabChat({ planner }: MCollabChatProps) {
       className="flex h-full flex-col px-4 pb-[var(--bottom-nav-h,84px)] pt-[calc(var(--m-safe-top,12px)+58px)] wide:mx-auto wide:w-full wide:max-w-[808px] wide:px-6 wide:pb-[calc(var(--bottom-nav-h,0px)+12px)]"
       style={keyboard > 0 ? { paddingBottom: keyboard + 8 } : undefined}
     >
+      {previewChat && !loading && <PreviewChatRefresh failed={loadFailed} busy={sending || loadingMore} onRefresh={refresh}
+        onOpenTrash={recovery.enabled ? recovery.openTrash : undefined} />}
       {loading ? (
         <div className="flex flex-1 items-center justify-center">
           <Loader2 size={22} strokeWidth={2} className="animate-spin text-m-faint" />
         </div>
-      ) : messages.length === 0 ? (
+      ) : loadFailed ? <div className="flex-1" /> : messages.length === 0 ? (
         <div className="flex flex-1 flex-col items-center justify-center px-8 py-10 text-center">
           <MDancingTrek scene="chat" className="mb-2" />
           <p className="font-geist text-[0.8125rem] font-medium text-m-muted">{t('collab.chat.empty')}</p>
@@ -109,6 +121,7 @@ export default function MCollabChat({ planner }: MCollabChatProps) {
         // left as a sliver of a bubble under the controls.
         <div
           ref={el => { scrollRef.current = el; setList(el) }}
+          data-chat-scroll
           onScroll={checkAtBottom}
           className={`mt-3 min-h-0 flex-1 overflow-y-auto [--m-fade-reach-y:32px] ${edgeFadeClass(listFade, 'y')}`}
         >
@@ -131,7 +144,7 @@ export default function MCollabChat({ planner }: MCollabChatProps) {
             const nextMsg = messages[idx + 1]
             const isNewGroup = !isSameSender(msg, prevMsg) || shouldShowChatDateSeparator(msg, prevMsg)
             const isLastInGroup = !nextMsg || !isSameSender(msg, nextMsg) || shouldShowChatDateSeparator(nextMsg, msg)
-            const own = currentUserId != null && String(msg.user_id) === String(currentUserId)
+            const own = msg.viewer_owned ?? (currentUserId != null && String(msg.user_id) === String(currentUserId))
 
             return (
               <div key={msg.id}>
@@ -156,11 +169,13 @@ export default function MCollabChat({ planner }: MCollabChatProps) {
                     isLastInGroup={isLastInGroup}
                     marginTop={isNewGroup ? 10 : 2}
                     is12h={is12h}
-                    canEdit={canEdit}
+                    canReact={canReact}
+                    previewChat={previewChat}
                     t={t}
                     onOpenActions={(x, y) => setPopover({ msg, x, y })}
-                    onReactBadgeTap={emoji => canEdit && handleReact(msg.id, emoji)}
-                    onOpenImage={setViewing}
+                    onReactBadgeTap={emoji => canReact && handleReact(msg.id, emoji)}
+                    onReply={canReply ? () => openReply(msg) : undefined}
+                    onTrash={recovery.enabled && own ? () => recovery.requestTrash(msg) : undefined}
                   />
                 )}
               </div>
@@ -170,16 +185,18 @@ export default function MCollabChat({ planner }: MCollabChatProps) {
       )}
 
       <div className="mt-[10px] flex flex-none flex-col gap-2">
-        {replyTo && (
+        {replyTo && (!previewChat || canSend) && (
           <div className="flex items-center gap-2 rounded-[12px] border-s-[3px] border-m-act bg-[color:var(--m-ic)] px-[10px] py-[6px]">
             <Reply size={12} strokeWidth={2} className="flex-none text-m-faint" />
             <span className="min-w-0 flex-1 truncate font-geist text-[0.71875rem] text-m-muted">
-              <strong className="text-m-ink">{replyTo.username}</strong>: {replyTo.text.slice(0, 60)}
+              {previewChat && replyTo._deleted ? 'Original message moved to Trash.' :
+                <><strong className="text-m-ink">{replyTo.username}</strong>: {(replyTo.text || replyTo.attachments?.[0]?.original_name || '').slice(0, 60)}</>}
             </span>
             <button
               type="button"
               onClick={() => setReplyTo(null)}
-              aria-label={t('common.close')}
+              disabled={previewChat && sending}
+              aria-label={previewChat ? 'Cancel reply' : t('common.close')}
               className="flex-none font-geist text-[0.75rem] font-bold text-m-faint"
             >
               ×
@@ -187,28 +204,29 @@ export default function MCollabChat({ planner }: MCollabChatProps) {
           </div>
         )}
 
-        {canEdit ? (
+        {canSend ? (
           <>
             {images.previews.length > 0 && (
               <div className="flex gap-2 overflow-x-auto">
                 {images.previews.map((url, i) => (
                   <div key={url} className="relative">
                     <img src={url} alt="" className="h-14 w-14 rounded-lg object-cover" />
-                    <button type="button" aria-label={t('places.removeImage')} onClick={() => images.remove(i)} className="absolute -end-1 -top-1 h-4 w-4 rounded-full bg-m-ink text-[10px] text-m-bg">×</button>
+                    <button type="button" aria-label={t('places.removeImage')} disabled={previewChat && sending} onClick={() => removeImageFile(i)} className="absolute -end-1 -top-1 h-4 w-4 rounded-full bg-m-ink text-[10px] text-m-bg">×</button>
                   </div>
                 ))}
               </div>
             )}
             <div className="flex items-end gap-2">
             <input ref={imageInputRef} type="file" accept="image/jpeg,image/png,image/gif,image/webp" multiple hidden onChange={e => { if (e.target.files) addImageFiles(e.target.files); e.currentTarget.value = '' }} />
-            <button type="button" aria-label={t('collab.chat.attachImages')} onClick={() => imageInputRef.current?.click()} className="flex h-[42px] w-[42px] flex-none items-center justify-center rounded-full text-m-muted">
-              <ImagePlus size={18} strokeWidth={2.2} />
-            </button>
+              <button type="button" aria-label={t('collab.chat.attachImages')} disabled={previewChat && sending} onClick={() => imageInputRef.current?.click()} className="flex h-[42px] w-[42px] flex-none items-center justify-center rounded-full text-m-muted">
+                <ImagePlus size={18} strokeWidth={2.2} />
+              </button>
             <textarea
               ref={textareaRef}
               dir="auto"
               rows={1}
               value={text}
+              readOnly={previewChat && sending}
               onChange={handleTextChange}
               onPaste={e => { if (e.clipboardData.files.length) addImageFiles(e.clipboardData.files) }}
               placeholder={t('collab.chat.placeholder')}
@@ -218,7 +236,7 @@ export default function MCollabChat({ planner }: MCollabChatProps) {
             <button
               type="button"
               onClick={handleSend}
-              disabled={(!text.trim() && !images.files.length) || sending}
+              disabled={(!text.trim() && !images.files.length) || sending || Boolean(previewChat && replyTo?._deleted)}
               aria-label={t('collab.chat.send')}
               className="flex h-[42px] w-[42px] flex-none items-center justify-center rounded-full bg-m-act text-m-actfg disabled:opacity-40"
             >
@@ -226,22 +244,22 @@ export default function MCollabChat({ planner }: MCollabChatProps) {
             </button>
           </div>
           </>
-        ) : (
+        ) : showReadOnly && (
           <div className="rounded-full border border-[color:var(--m-rowbr)] bg-[color:var(--m-ic)] px-[14px] py-[11px] text-center font-geist text-[0.75rem] text-m-faint">
             {t('collab.chat.readOnly')}
           </div>
         )}
       </div>
 
-      {viewing && <MImageViewer src={viewing.src} alt={viewing.alt} onClose={() => setViewing(null)} />}
-      {popover && (
+      {previewChat && <CollabRecovery board="chat" {...recovery.dialog} />}
+      {popover && (!previewChat || (canReact && popoverMessage)) && (
         <MessageActionsPopover
           x={popover.x}
           y={popover.y}
           canDeleteOwn={canEdit && currentUserId != null && String(popover.msg.user_id) === String(currentUserId)}
           t={t}
           onReact={emoji => handleReact(popover.msg.id, emoji)}
-          onReply={() => openReply(popover.msg)}
+          onReply={() => openReply(popoverMessage || popover.msg)}
           onDelete={() => handleDelete(popover.msg.id)}
           onClose={() => setPopover(null)}
         />
@@ -252,18 +270,20 @@ export default function MCollabChat({ planner }: MCollabChatProps) {
 
 /* ------------------------------------------------------------------ */
 
-function ChatBubbleRow({ msg, own, showHeader, isLastInGroup, marginTop, is12h, canEdit, t, onOpenActions, onReactBadgeTap, onOpenImage }: {
+function ChatBubbleRow({ msg, own, showHeader, isLastInGroup, marginTop, is12h, canReact, previewChat, t, onOpenActions, onReactBadgeTap, onReply, onTrash }: {
   msg: ChatMessage
   own: boolean
   showHeader: boolean
   isLastInGroup: boolean
   marginTop: number
   is12h: boolean
-  canEdit: boolean
+  canReact: boolean
+  previewChat: boolean
   t: TripPlanner['t']
   onOpenActions: (x: number, y: number) => void
   onReactBadgeTap: (emoji: string) => void
-  onOpenImage: (image: { src: string; alt: string }) => void
+  onReply?: () => void
+  onTrash?: () => void
 }) {
   const pressTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const firedRef = useRef(false)
@@ -275,13 +295,13 @@ function ChatBubbleRow({ msg, own, showHeader, isLastInGroup, marginTop, is12h, 
   }
 
   const onPointerDown = (e: React.PointerEvent) => {
-    if (!canEdit) return
+    if (!canReact) return
     firedRef.current = false
     startRef.current = { x: e.clientX, y: e.clientY }
     pressTimer.current = setTimeout(() => {
       firedRef.current = true
       pressHaptic()
-      onOpenActions(e.clientX, e.clientY)
+      if (!previewChat) onOpenActions(e.clientX, e.clientY)
     }, LONG_PRESS_MS)
   }
   const onPointerMove = (e: React.PointerEvent) => {
@@ -291,10 +311,10 @@ function ChatBubbleRow({ msg, own, showHeader, isLastInGroup, marginTop, is12h, 
     if (Math.hypot(dx, dy) > MOVE_CANCEL_PX) clearPress()
   }
   const onPointerUp = (e: React.PointerEvent) => {
-    if (!canEdit) return
+    if (!canReact) return
     const wasLongPress = firedRef.current
     clearPress()
-    if (wasLongPress) return
+    if (previewChat || wasLongPress) return
     const now = Date.now()
     if (now - lastTapRef.current < DOUBLE_TAP_MS) {
       lastTapRef.current = 0
@@ -303,11 +323,23 @@ function ChatBubbleRow({ msg, own, showHeader, isLastInGroup, marginTop, is12h, 
       lastTapRef.current = now
     }
   }
+  const onPreviewBubbleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+    if (!canReact) return
+    if (event.detail === 0) {
+      const rect = event.currentTarget.getBoundingClientRect()
+      onOpenActions(rect.left + rect.width / 2, rect.top)
+      return
+    }
+    const now = Date.now()
+    const open = firedRef.current || now - lastTapRef.current < DOUBLE_TAP_MS
+    lastTapRef.current = open ? 0 : now
+    if (open) onOpenActions(event.clientX, event.clientY)
+  }
 
-  const bigEmoji = isEmojiOnlyText(msg.text)
   // A reply to a since-deleted message keeps reply_to but loses the quoted
   // text — no quote box then instead of an empty one.
   const hasReply = !!msg.reply_text
+  const bigEmoji = isEmojiOnlyText(msg.text) && !(previewChat && hasReply)
   const initial = (msg.username || '?')[0]?.toUpperCase() || '?'
 
   return (
@@ -341,12 +373,14 @@ function ChatBubbleRow({ msg, own, showHeader, isLastInGroup, marginTop, is12h, 
 
         {bubbleShown(msg, bigEmoji, hasReply) && <button
           type="button"
-          aria-label={canEdit ? t('collab.chat.messageOptions') : undefined}
+          aria-label={canReact ? t('collab.chat.messageOptions') : undefined}
+          onClick={previewChat ? onPreviewBubbleClick : undefined}
+          onContextMenu={previewChat && canReact ? event => event.preventDefault() : undefined}
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
           onPointerUp={onPointerUp}
           onPointerCancel={clearPress}
-          className="max-w-full text-start"
+          className={`max-w-full text-start ${previewChat && canReact ? 'touch-manipulation' : ''}`}
         >
           {bigEmoji ? (
             <div className="py-[2px] text-[2.5rem] leading-[1.15]">{msg.text}</div>
@@ -373,8 +407,7 @@ function ChatBubbleRow({ msg, own, showHeader, isLastInGroup, marginTop, is12h, 
         <ChatImages
           attachments={msg.attachments}
           t={t}
-          press={{ onPointerDown, onPointerMove, clearPress, fired: firedRef }}
-          onOpen={onOpenImage}
+          press={{ onPointerDown, onPointerMove, clearPress, fired: firedRef, onOpenActions }}
         />
 
         {msg.reactions.length > 0 && (
@@ -384,7 +417,11 @@ function ChatBubbleRow({ msg, own, showHeader, isLastInGroup, marginTop, is12h, 
                 key={r.emoji}
                 type="button"
                 onClick={() => onReactBadgeTap(r.emoji)}
-                className="inline-flex items-center gap-1 rounded-full border border-[color:var(--m-rowbr)] bg-m-card px-[7px] py-[2px] text-[0.75rem]"
+                aria-disabled={previewChat && !canReact ? true : undefined}
+                aria-pressed={previewChat && canReact ? r.selected : undefined}
+                aria-label={previewChat ? `${r.emoji}, ${r.count}` : undefined}
+                data-selected={previewChat && r.selected ? true : undefined}
+                className="inline-flex items-center gap-1 rounded-full border border-[color:var(--m-rowbr)] bg-m-card px-[7px] py-[2px] text-[0.75rem] data-[selected]:border-m-act"
               >
                 <span>{r.emoji}</span>
                 {r.count > 1 && <span className="font-geist text-[0.625rem] font-bold text-m-muted">{r.count}</span>}
@@ -399,6 +436,22 @@ function ChatBubbleRow({ msg, own, showHeader, isLastInGroup, marginTop, is12h, 
           </span>
         )}
       </div>
+      {(onReply || onTrash) && (
+        <div className="flex flex-none flex-col self-end gap-1">
+          {onReply && (
+            <button type="button" aria-label={t('collab.chat.reply')} onClick={onReply}
+              className="grid size-8 place-items-center rounded-full bg-[color:var(--m-ic)] text-m-muted">
+              <Reply size={14} aria-hidden="true" />
+            </button>
+          )}
+          {onTrash && (
+            <button type="button" aria-label="Move to Trash" onClick={onTrash}
+              className="grid size-8 place-items-center rounded-full bg-[color:var(--m-ic)] text-m-muted">
+              <Trash2 size={14} aria-hidden="true" />
+            </button>
+          )}
+        </div>
+      )}
     </div>
   )
 }
@@ -408,43 +461,38 @@ function bubbleShown(msg: ChatMessage, bigEmoji: boolean, hasReply: boolean): bo
   return bigEmoji || hasReply || !!msg.text?.trim()
 }
 
-/** A message's pictures, each opened large on a tap; a long press opens the message's actions, as on the bubble. */
-function ChatImages({ attachments, t, press, onOpen }: {
-  attachments: ChatMessage['attachments']
-  t: TripPlanner['t']
-  press: {
-    onPointerDown: (e: React.PointerEvent) => void
-    onPointerMove: (e: React.PointerEvent) => void
-    clearPress: () => void
-    fired: React.RefObject<boolean>
-  }
-  onOpen: (image: { src: string; alt: string }) => void
-}) {
-  if (!attachments?.length) return null
-  return (
-    <>
-      {attachments.map(att => {
-        const alt = att.original_name || t('collab.chat.attachedImage')
-        return (
-          <button
-            key={att.id}
-            type="button"
-            onPointerDown={press.onPointerDown}
-            onPointerMove={press.onPointerMove}
-            onPointerUp={press.clearPress}
-            onPointerCancel={press.clearPress}
-            onClick={() => {
-              if (!press.fired.current) onOpen({ src: att.url, alt })
-            }}
-            aria-label={alt}
-            className="mt-1 block w-full max-w-[260px] overflow-hidden rounded-[12px]"
-          >
-            <img src={att.url} alt="" className="max-h-52 w-full object-cover" />
-          </button>
-        )
-      })}
-    </>
-  )
+type ImagePress = {
+  onPointerDown: (e: React.PointerEvent) => void
+  onPointerMove: (e: React.PointerEvent) => void
+  clearPress: () => void
+  fired: React.RefObject<boolean>
+  onOpenActions: (x: number, y: number) => void
+}
+
+function ChatImages({ attachments, t, press }: { attachments: ChatMessage['attachments']; t: TripPlanner['t']; press: ImagePress }) {
+  return attachments?.map(attachment => <ChatImage key={attachment.id} attachment={attachment} t={t} press={press} />)
+}
+
+function ChatImage({ attachment, t, press }: { attachment: ChatAttachment; t: TripPlanner['t']; press: ImagePress }) {
+  const { placeholder, src, failed, retry } = usePreviewChatImage(attachment)
+  const [open, setOpen] = useState(false)
+  const alt = attachment.original_name || t('collab.chat.attachedImage')
+  if (attachment.privatePath && !src) return <span ref={placeholder} className="mt-1 grid h-36 w-[248px] max-w-full place-items-center text-body">
+    {failed ? <button type="button" onClick={retry}>{t('trip.load.retry')}</button> : t('common.loading')}
+  </span>
+  return <>
+    <button type="button" onPointerDown={press.onPointerDown} onPointerMove={press.onPointerMove}
+      onPointerUp={press.clearPress} onPointerCancel={press.clearPress}
+      onContextMenu={attachment.privatePath ? event => event.preventDefault() : undefined}
+      onClick={event => {
+        if (!press.fired.current || event.detail === 0) setOpen(true)
+        else if (attachment.privatePath) press.onOpenActions(event.clientX, event.clientY)
+      }}
+      aria-label={alt} className={`mt-1 block overflow-hidden rounded-[12px] ${attachment.privatePath ? 'h-36 w-[248px] max-w-full' : 'w-full max-w-[260px]'}`}>
+      <img src={src} alt="" className={`w-full object-cover ${attachment.privatePath ? 'h-full' : 'max-h-52'}`} />
+    </button>
+    {open && <MImageViewer src={src} alt={alt} onClose={() => setOpen(false)} />}
+  </>
 }
 
 function MessageActionsPopover({ x, y, canDeleteOwn, t, onReact, onReply, onDelete, onClose }: {

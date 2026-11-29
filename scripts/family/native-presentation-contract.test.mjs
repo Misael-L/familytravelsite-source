@@ -6,6 +6,7 @@ import ts from "typescript";
 import {
   EXACT_NATIVE_FILES,
   FAMILY_TRANSPORT_NATIVE_OVERLAYS,
+  FAMILY_WAYPOINT_MAP_OVERLAY,
   PROTECTED_NATIVE_FILES,
   SIDEBAR_REORDER_OVERLAY,
   deriveSidebarReorderTypeOverlay,
@@ -46,6 +47,9 @@ const transportReviewed = FAMILY_TRANSPORT_NATIVE_OVERLAYS.map(({ path }) => [
   path,
   readFileSync(new URL(path, root)),
 ]);
+const waypointMapPath = FAMILY_WAYPOINT_MAP_OVERLAY.path;
+const waypointMapUpstream = execFileSync("git", ["show", `${manifest.upstream_commit}:${waypointMapPath}`], { cwd: root });
+const waypointMapReviewed = readFileSync(new URL(waypointMapPath, root));
 function fixture() {
   const upstream = new Map(
     EXACT_NATIVE_FILES.map((name) => [
@@ -55,9 +59,11 @@ function fixture() {
   );
   upstream.set(SIDEBAR_REORDER_OVERLAY.path, original);
   for (const [path, bytes] of transportUpstream) upstream.set(path, bytes);
+  upstream.set(waypointMapPath, waypointMapUpstream);
   const current = new Map(upstream);
   current.set(SIDEBAR_REORDER_OVERLAY.path, sidebarWithTimeline);
   for (const [path, bytes] of transportReviewed) current.set(path, bytes);
+  current.set(waypointMapPath, waypointMapReviewed);
   return {
     current,
     upstream,
@@ -75,17 +81,27 @@ test("retains all twelve protected files with fixed, reviewed overlays", () => {
     ...EXACT_NATIVE_FILES,
     SIDEBAR_REORDER_OVERLAY.path,
     ...FAMILY_TRANSPORT_NATIVE_OVERLAYS.map(({ path }) => path),
+    waypointMapPath,
   ];
   assert.equal(PROTECTED_NATIVE_FILES.length, 12);
   assert.equal(new Set(covered).size, 12);
   assert.deepEqual(covered.sort(), [...PROTECTED_NATIVE_FILES].sort());
   assert.deepEqual(verifyNativePresentation(manifest, fixture().io), {
     protectedFiles: 12,
-    exactUpstreamFiles: 7,
+    exactUpstreamFiles: 6,
     fixedTypeOnlyOverlays: 1,
     fixedFamilyTransportOverlays: 4,
     fixedFamilyTimelineOverlays: 1,
+    fixedFamilyWaypointMapOverlays: 1,
   });
+});
+test("requires the fixed waypoint gate without allowing unrelated map changes", () => {
+  const f = fixture();
+  f.current.set(waypointMapPath, waypointMapUpstream);
+  assert.throws(() => verifyNativePresentation(manifest, f.io), /Family waypoint map differs/);
+  const altered = structuredClone(manifest);
+  altered.family_waypoint_map_overlay.derived_sha256 = "0".repeat(64);
+  assert.throws(() => validateNativePresentationManifest(altered), /reviewed Family waypoint map overlay/);
 });
 test("the reviewed type edit produces byte-identical emitted JavaScript", () => {
   const options = {

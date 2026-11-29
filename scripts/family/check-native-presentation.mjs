@@ -29,5 +29,5 @@ const result = verifyNativePresentation(manifest, {
   readCurrent: (path) => readFileSync(resolve(root, path)),
 });
 process.stdout.write(
-  `native_presentation_ok files=${result.protectedFiles} upstream_exact=${result.exactUpstreamFiles} fixed_type_overlays=${result.fixedTypeOnlyOverlays} fixed_family_transport_overlays=${result.fixedFamilyTransportOverlays} fixed_family_timeline_overlays=${result.fixedFamilyTimelineOverlays} upstream=${manifest.upstream_commit}\n`,
+  `native_presentation_ok files=${result.protectedFiles} upstream_exact=${result.exactUpstreamFiles} fixed_type_overlays=${result.fixedTypeOnlyOverlays} fixed_family_transport_overlays=${result.fixedFamilyTransportOverlays} fixed_family_timeline_overlays=${result.fixedFamilyTimelineOverlays} fixed_family_waypoint_map_overlays=${result.fixedFamilyWaypointMapOverlays} upstream=${manifest.upstream_commit}\n`,
 );

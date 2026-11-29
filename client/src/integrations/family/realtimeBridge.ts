@@ -2,6 +2,7 @@ import type { FrontendRealtimeDriver } from '../../api/websocket';
 import { useInAppNotificationStore } from '../../store/inAppNotificationStore';
 import { captureFamilyActor } from './actorContext';
 import { familyRealtime } from './legacy/data/supabase/familyRealtime';
+import { afterPlannerSave } from './plannerRealtimeHold';
 import { familyAuthStore, familyFrontend, type FamilyFrontendRepository } from './repository';
 
 /** Cancellation and ownership stay outside the unchanged carried Supabase channel controller. */
@@ -59,8 +60,16 @@ export function createFamilyRealtimeDriver(repo: FamilyFrontendRepository = fami
             } catch {
               return;
             }
-            repo.invalidate(uuid);
-            refetch?.(String(value));
+            afterPlannerSave(uuid, () => {
+              if (!current()) return;
+              try {
+                owner.assertCurrent();
+              } catch {
+                return;
+              }
+              repo.invalidate(uuid);
+              refetch?.(String(value));
+            });
           },
         });
       } catch (error) {

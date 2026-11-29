@@ -1,17 +1,25 @@
 import { Map } from 'lucide-react';
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import Section from '../../../../../components/Settings/Section';
 import ToggleSwitch from '../../../../../components/Settings/ToggleSwitch';
 import { useToast } from '../../../../../components/shared/Toast';
 import { useTranslation } from '../../../../../i18n';
 import { MSetCard } from '../../../../../mobile/screens/settings/MSettingsUi';
 import { useSettingsStore } from '../../../../../store/settingsStore';
+import {
+  map3dEnabled,
+  mapAntialiasEnabled,
+  mapDisplayPatch,
+  mapGlobeEnabled,
+  mapTerrainEnabled,
+} from '../../../../../utils/mapDisplaySettings';
+import { mapEngineAvailable } from '../../../../../utils/mapDistribution';
 import { captureFamilyActor } from '../../../actorContext';
 import type { FamilyMapErrorKind } from '../../data/supabase/familyMaps';
 import { useFamilyMapStore } from '../../store/familyMapStore';
 import { FAMILY_MAP_OPTIONS, optionIsUsable, type FamilyMapOptionId } from '../Map/mapRegistry';
 import { useEffectiveMapConfig } from '../Map/useEffectiveMapConfig';
-import FamilyMapPreview from './FamilyMapPreview';
+import FamilyMapPreview, { FamilyMapBuildNotice } from './FamilyMapPreview';
 
 function errorCopy(
   kind: FamilyMapErrorKind | null,
@@ -37,13 +45,12 @@ export default function FamilyMapPicker({ phone = false }: { phone?: boolean }):
   const error = useFamilyMapStore((s) => s.error);
   const errorKind = useFamilyMapStore((s) => s.errorKind);
   const selectOption = useFamilyMapStore((s) => s.selectOption);
-  const [mapbox3d, setMapbox3d] = useState(settings.mapbox_3d_enabled !== false);
-  const [mapboxQuality, setMapboxQuality] = useState(settings.mapbox_quality_mode === true);
-
-  useEffect(() => {
-    setMapbox3d(settings.mapbox_3d_enabled !== false);
-    setMapboxQuality(settings.mapbox_quality_mode === true);
-  }, [settings.mapbox_3d_enabled, settings.mapbox_quality_mode]);
+  const enable3d = map3dEnabled(settings, map.engine);
+  const quality = mapAntialiasEnabled(settings, map.engine);
+  const globe = mapGlobeEnabled(settings, map.engine);
+  const terrain = mapTerrainEnabled(settings, map.engine);
+  const threeDLabel = t(map.engine === 'maplibre-gl' ? 'settings.mapTilted3d' : 'settings.map3dBuildings');
+  const qualityLabel = t(map.engine === 'maplibre-gl' ? 'settings.mapSmoothEdges' : 'settings.mapHighQuality');
 
   const credentials = useMemo(
     () => ({
@@ -54,7 +61,8 @@ export default function FamilyMapPicker({ phone = false }: { phone?: boolean }):
   );
   const enabled = family?.enabledOptionIds ?? ['osm'];
   const usableOptions = FAMILY_MAP_OPTIONS.filter(
-    (option) => enabled.includes(option.id) && optionIsUsable(option.id, credentials)
+    (option) =>
+      mapEngineAvailable(option.engine) && enabled.includes(option.id) && optionIsUsable(option.id, credentials)
   );
   const sourceLabel =
     map.source === 'member'
@@ -75,11 +83,28 @@ export default function FamilyMapPicker({ phone = false }: { phone?: boolean }):
   };
 
   const saveDeviceToggles = async (next3d: boolean, nextQuality: boolean) => {
-    setMapbox3d(next3d);
-    setMapboxQuality(nextQuality);
+    const actor = captureFamilyActor();
+    const previous = mapDisplayPatch(map.engine, enable3d, quality);
+    const patch = mapDisplayPatch(map.engine, next3d, nextQuality);
     try {
-      await updateSettings({ mapbox_3d_enabled: next3d, mapbox_quality_mode: nextQuality });
+      await updateSettings(patch);
     } catch (err: unknown) {
+      if (!actor.current()) return;
+      useSettingsStore.setState(({ settings: current }) => ({
+        settings: { ...current, ...previous },
+      }));
+      toast.error(err instanceof Error ? err.message : t('common.error'));
+    }
+  };
+
+  const saveSurface = async (key: 'maplibre_globe_enabled' | 'maplibre_terrain_enabled', value: boolean) => {
+    const actor = captureFamilyActor();
+    const previous = settings[key];
+    try {
+      await updateSettings({ [key]: value });
+    } catch (err: unknown) {
+      if (!actor.current()) return;
+      useSettingsStore.setState(({ settings: current }) => ({ settings: { ...current, [key]: previous } }));
       toast.error(err instanceof Error ? err.message : t('common.error'));
     }
   };
@@ -87,6 +112,7 @@ export default function FamilyMapPicker({ phone = false }: { phone?: boolean }):
   return (
     <Card title={t('settings.map')} icon={Map}>
       <p className="text-caption text-content-muted">{t('settings.mapFamilyHint')}</p>
+      <FamilyMapBuildNotice map={map} />
       <p className="text-caption text-content-muted">
         {t('settings.mapSource.label')}: {sourceLabel}
       </p>
@@ -134,38 +160,52 @@ export default function FamilyMapPicker({ phone = false }: { phone?: boolean }):
           {t('settings.mapResetToFamily')}
         </button>
       )}
-      {map.engine === 'mapbox-gl' && (
+      {map.engine !== 'leaflet' && (
         <>
           <div className="flex items-start gap-3 rounded-lg border border-edge p-3 dark:border-edge">
             <div className="flex-1">
-              <div className="text-body font-medium text-content dark:text-inverse-text">
-                {t('settings.map3dBuildings')}
-              </div>
+              <div className="text-body font-medium text-content dark:text-inverse-text">{threeDLabel}</div>
               <div className="mt-0.5 text-caption text-content-muted">{t('settings.mapDeviceLocalHint')}</div>
             </div>
             <ToggleSwitch
-              label={t('settings.map3dBuildings')}
-              on={mapbox3d}
-              onToggle={() => void saveDeviceToggles(!mapbox3d, mapboxQuality)}
+              label={threeDLabel}
+              on={enable3d}
+              onToggle={() => void saveDeviceToggles(!enable3d, quality)}
             />
           </div>
           <div className="flex items-start gap-3 rounded-lg border border-edge p-3 dark:border-edge">
             <div className="flex-1">
-              <div className="text-body font-medium text-content dark:text-inverse-text">
-                {t('settings.mapHighQuality')}
-              </div>
+              <div className="text-body font-medium text-content dark:text-inverse-text">{qualityLabel}</div>
               <div className="mt-0.5 text-caption text-content-muted">{t('settings.mapDeviceLocalHint')}</div>
             </div>
             <ToggleSwitch
-              label={t('settings.mapHighQuality')}
-              on={mapboxQuality}
-              onToggle={() => void saveDeviceToggles(mapbox3d, !mapboxQuality)}
+              label={qualityLabel}
+              on={quality}
+              onToggle={() => void saveDeviceToggles(enable3d, !quality)}
             />
           </div>
         </>
       )}
+      {map.engine === 'maplibre-gl' && (
+        <>
+          {(
+            [
+              ['maplibre_globe_enabled', 'settings.mapGlobeView', globe],
+              ['maplibre_terrain_enabled', 'settings.mapTerrainRelief', terrain],
+            ] as const
+          ).map(([key, label, on]) => (
+            <div key={key} className="flex items-start gap-3 rounded-lg border border-edge p-3 dark:border-edge">
+              <div className="flex-1">
+                <div className="text-body font-medium text-content dark:text-inverse-text">{t(label)}</div>
+                <div className="mt-0.5 text-caption text-content-muted">{t('settings.mapDeviceLocalHint')}</div>
+              </div>
+              <ToggleSwitch label={t(label)} on={on} onToggle={() => void saveSurface(key, !on)} />
+            </div>
+          ))}
+        </>
+      )}
       <div style={{ position: 'relative', inset: 0, height: '200px', width: '100%' }}>
-        <FamilyMapPreview map={map} enable3d={mapbox3d} quality={mapboxQuality} />
+        <FamilyMapPreview map={map} enable3d={enable3d} quality={quality} globe={globe} terrain={terrain} />
       </div>
     </Card>
   );

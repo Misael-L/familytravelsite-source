@@ -70,6 +70,9 @@ const login: TranslationStrings = {
   'login.resetPasswordVerify': 'Verify & reset',
   'login.resetPasswordSuccessTitle': 'Password updated',
   'login.resetPasswordSuccessBody': 'You can now sign in with your new password.',
+  'login.resetPasswordUnconfirmedTitle': 'Password update not confirmed',
+  'login.resetPasswordUnconfirmedBody':
+    'Your password may have changed, but we did not receive confirmation. Request a new reset link to complete a confirmed update.',
   'login.resetPasswordInvalidLink': 'Invalid reset link',
   'login.resetPasswordInvalidLinkBody': 'This link is missing or broken. Request a new one to continue.',
   'login.resetPasswordFailed': 'Reset failed. The link may have expired.',

@@ -73,6 +73,9 @@ const login: TranslationStrings = {
   'login.resetPasswordVerify': 'Επαλήθευση & επαναφορά',
   'login.resetPasswordSuccessTitle': 'Ο κωδικός ενημερώθηκε',
   'login.resetPasswordSuccessBody': 'Μπορείτε τώρα να συνδεθείτε με τον νέο σας κωδικό.',
+  'login.resetPasswordUnconfirmedTitle': 'Η αλλαγή κωδικού δεν επιβεβαιώθηκε',
+  'login.resetPasswordUnconfirmedBody':
+    'Ο κωδικός σας μπορεί να άλλαξε, αλλά δεν λάβαμε επιβεβαίωση. Ζητήστε νέο σύνδεσμο επαναφοράς για να ολοκληρώσετε μια επιβεβαιωμένη αλλαγή.',
   'login.resetPasswordInvalidLink': 'Μη έγκυρος σύνδεσμος επαναφοράς',
   'login.resetPasswordInvalidLinkBody': 'Αυτός ο σύνδεσμος λείπει ή έχει χαλάσει. Ζητήστε έναν νέο για να συνεχίσετε.',
   'login.resetPasswordFailed': 'Η επαναφορά απέτυχε. Ο σύνδεσμος μπορεί να έχει λήξει.',

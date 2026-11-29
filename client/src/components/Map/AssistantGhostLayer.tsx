@@ -1,8 +1,8 @@
 import L from 'leaflet';
 import { useEffect, useLayoutEffect, useRef } from 'react';
-import { useMap } from 'react-leaflet';
 import { frameLng } from '../../utils/lngFrame';
 import { GHOST_SIZE, mountGhosts, setGhostHot, type GhostHandlers } from './assistantGhostMarker';
+import { useMap } from './leafletBinding';
 import { useLngFrame } from './lngFrameContext';
 import type { AssistantGhost } from './mapViewContract';
 

@@ -1,4 +1,5 @@
-import React, { useEffect, useMemo } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
+import { useShallow } from 'zustand/react/shallow'
 import { avatarSrc } from '../../utils/avatarSrc'
 import { useTripStore } from '../../store/tripStore'
 import { useSettingsStore } from '../../store/settingsStore'
@@ -9,7 +10,7 @@ import CollabPanelHead from './CollabPanelHead'
 import EmptyState from '../shared/EmptyState'
 import { localToday } from '../Planner/today'
 import { useTripStays } from '../Planner/useTripStays'
-import { stayStartingOn } from '../../utils/dayMerge'
+import { upcomingStops, type WhatsNextMember } from './whatsNextVisits'
 
 function formatTime(timeStr, is12h) {
   if (!timeStr) return ''
@@ -22,8 +23,7 @@ function formatTime(timeStr, is12h) {
   return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`
 }
 
-function formatDayLabel(date, t, locale) {
-  const now = new Date()
+function formatDayLabel(date, t, locale, now: Date) {
   // Day dates are plain calendar strings, so "today"/"tomorrow" have to be
   // compared against the local calendar day, not the UTC one.
   const nowDate = localToday(now)
@@ -35,72 +35,52 @@ function formatDayLabel(date, t, locale) {
   return new Date(date + 'T00:00:00Z').toLocaleDateString(locale || undefined, { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' })
 }
 
-interface TripMember {
-  id: number
-  username: string
-  avatar?: string | null
-  avatar_url?: string | null
+function useUpcomingClock() {
+  const [now, setNow] = useState(() => new Date())
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout>
+    function update() {
+      clearTimeout(timer)
+      if (document.visibilityState === 'hidden') return
+      const current = new Date()
+      setNow(current)
+      timer = setTimeout(update, 60000 - current.getTime() % 60000)
+    }
+    update()
+    document.addEventListener('visibilitychange', update)
+    return () => {
+      clearTimeout(timer)
+      document.removeEventListener('visibilitychange', update)
+    }
+  }, [])
+  return now
 }
 
 interface WhatsNextWidgetProps {
-  tripMembers?: TripMember[]
+  tripId?: number
+  tripMembers?: WhatsNextMember[]
 }
 
-export default function WhatsNextWidget({ tripMembers = [] }: WhatsNextWidgetProps) {
-  const { days, assignments } = useTripStore()
+export default function WhatsNextWidget({ tripId, tripMembers = [] }: WhatsNextWidgetProps) {
+  const { days, assignments, loadedTripId } = useTripStore(useShallow(s => ({
+    days: s.days, assignments: s.assignments, loadedTripId: s.trip?.id ?? 0,
+  })))
   const { t, locale } = useTranslation()
+  const title = t('collab.whatsNext.title') || "What's Next"
   const is12h = useSettingsStore(s => s.settings.time_format) === '12h'
-  // A hotel on the day its stay begins is timed by the check-in when the stop has no time of its own.
-  const tripId = useTripStore(s => s.trip?.id ?? 0)
-  const { tripAccommodations, loadAccommodations } = useTripStays(tripId)
+  const now = useUpcomingClock()
+  const belongsToTrip = tripId === undefined || tripId === loadedTripId
+  const { tripAccommodations, loadAccommodations } = useTripStays(belongsToTrip ? loadedTripId : 0)
   useEffect(() => { loadAccommodations() }, [loadAccommodations])
 
-  const upcoming = useMemo(() => {
-    const now = new Date()
-    const nowDate = localToday(now)
-    const nowTime = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`
-    const items = []
-
-    for (const day of (days || [])) {
-      if (!day.date) continue
-      const dayAssignments = assignments[String(day.id)] || []
-      for (const a of dayAssignments) {
-        if (!a.place) continue
-        const time = a.place.place_time || stayStartingOn(tripAccommodations, a.place.id, day.id)?.check_in || null
-        // Include: today (not started yet, or still running) + all future days
-        const isFutureDay = day.date > nowDate
-        const isTodayFuture = day.date === nowDate && (!time || time >= nowTime || (!!a.place.end_time && a.place.end_time >= nowTime))
-        if (isFutureDay || isTodayFuture) {
-          items.push({
-            id: a.id,
-            name: a.place.name,
-            time,
-            endTime: a.place.end_time,
-            date: day.date,
-            dayTitle: day.title,
-            category: a.place.category,
-            participants: (a.participants && a.participants.length > 0)
-              ? a.participants
-              : tripMembers.map(m => ({ user_id: m.id, username: m.username, avatar: m.avatar })),
-            address: a.place.address,
-          })
-        }
-      }
-    }
-
-    items.sort((a, b) => {
-      const da = a.date + (a.time || '99:99')
-      const db = b.date + (b.time || '99:99')
-      return da.localeCompare(db)
-    })
-
-    return items.slice(0, 8)
-  }, [days, assignments, tripMembers, tripAccommodations])
+  const upcoming = useMemo(() => belongsToTrip
+    ? upcomingStops({ days, assignments, stays: tripAccommodations, members: tripMembers, now })
+    : [], [belongsToTrip, days, assignments, tripAccommodations, tripMembers, now])
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden' }}>
+    <section aria-label={title} style={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden' }}>
       {/* Header */}
-      <CollabPanelHead icon={Sparkles} title={t('collab.whatsNext.title') || "What's Next"} count={upcoming.length} />
+      <CollabPanelHead icon={Sparkles} title={title} count={upcoming.length} />
 
       {/* List: one card per stop, grouped under its day like the planner's days */}
       <div className="chat-scroll" style={{ flex: 1, overflowY: 'auto', padding: 12 }}>
@@ -117,7 +97,7 @@ export default function WhatsNextWidget({ tripMembers = [] }: WhatsNextWidgetPro
                   {showDayHeader && (
                     <div className={`flex min-w-0 items-center gap-2 px-1 pb-0.5 ${idx === 0 ? '' : 'pt-2.5'}`}>
                       <span className="flex-none font-geist font-bold uppercase tracking-[.08em] text-content-faint" style={fs(9.5)}>
-                        {formatDayLabel(item.date, t, locale)}
+                        {formatDayLabel(item.date, t, locale, now)}
                       </span>
                       {item.dayTitle && <span className="truncate font-semibold text-content-muted" style={fs(11)}>{item.dayTitle}</span>}
                     </div>
@@ -163,7 +143,7 @@ export default function WhatsNextWidget({ tripMembers = [] }: WhatsNextWidgetPro
                             <span key={p.user_id} className="flex items-center gap-1 rounded-full border border-edge-faint bg-surface-secondary py-[2px] ps-[2px] pe-2">
                               <span className="grid h-4 w-4 flex-none place-items-center overflow-hidden rounded-full bg-surface-tertiary font-bold text-content-muted" style={fs(7)}>
                                 {p.avatar
-                                  ? <img src={avatarSrc(p.avatar)!} alt="" className="h-full w-full object-cover" />
+                                  ? <img src={avatarSrc(p.avatar) ?? undefined} alt="" className="h-full w-full object-cover" />
                                   : p.username?.[0]?.toUpperCase()
                                 }
                               </span>
@@ -180,6 +160,6 @@ export default function WhatsNextWidget({ tripMembers = [] }: WhatsNextWidgetPro
           </div>
         )}
       </div>
-    </div>
+    </section>
   )
 }

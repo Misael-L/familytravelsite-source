@@ -15,8 +15,13 @@ export function ReactionMenu({ x, y, onReact, onClose }: ReactionMenuProps) {
 
   useEffect(() => {
     const close = (e) => { if (ref.current && !ref.current.contains(e.target)) onClose() }
+    const dismiss = (event: KeyboardEvent) => { if (event.key === 'Escape') onClose() }
     document.addEventListener('mousedown', close)
-    return () => document.removeEventListener('mousedown', close)
+    document.addEventListener('keydown', dismiss)
+    return () => {
+      document.removeEventListener('mousedown', close)
+      document.removeEventListener('keydown', dismiss)
+    }
   }, [onClose])
 
   // Clamp to viewport
@@ -25,7 +30,7 @@ export function ReactionMenu({ x, y, onReact, onClose }: ReactionMenuProps) {
 
   return (
     <div ref={ref} style={{
-      position: 'fixed', top: y - 80, left: clampedLeft, transform: 'translateX(-50%)', zIndex: 10000,
+      position: 'fixed', top: Math.max(8, y - 80), left: clampedLeft, transform: 'translateX(-50%)', zIndex: 10000,
       background: 'var(--bg-card)', border: '1px solid var(--border-faint)', borderRadius: 16,
       boxShadow: '0 8px 24px rgba(0,0,0,0.18)', padding: '6px 8px',
       display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 2, width: menuWidth,

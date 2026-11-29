@@ -7,22 +7,22 @@ import { useCollabChatData } from './useCollabChatData'
 import { isEmojiOnlyText } from './collabModel'
 import { useToast } from '../shared/Toast'
 
-export function useCollabChat(tripId: any, currentUser: any) {
+export function useCollabChat(tripId: any, currentUser: any, previewChat = false) {
   const { t } = useTranslation()
   const toast = useToast()
   const is12h = useSettingsStore(s => s.settings.time_format) === '12h'
   const can = useCanDo()
   const trip = useTripStore((s) => s.trip)
-  const canEdit = can('collab_edit', trip)
+  const canEdit = !previewChat && can('collab_edit', trip)
 
   const [hoveredId, setHoveredId] = useState(null)
   const [showEmoji, setShowEmoji] = useState(false)
-  const [reactMenu, setReactMenu] = useState(null) // { msgId, x, y }
+  const [reactMenu, setReactMenu] = useState<{ msgId: number; x: number; y: number } | null>(null)
   const [deletingIds, setDeletingIds] = useState(new Set())
   const deleteTimersRef = useRef<ReturnType<typeof setTimeout>[]>([])
   const hideEmoji = useCallback(() => setShowEmoji(false), [])
   const chat = useCollabChatData({
-    tripId, t, toast, scrollOnRemoteDelete: true, trackUploadProgress: true, onSent: hideEmoji,
+    tripId, t, toast, scrollOnRemoteDelete: true, trackUploadProgress: true, onSent: hideEmoji, previewChat,
   })
   const {
     messages, setMessages, loading, setLoading, hasMore, setHasMore, loadingMore, setLoadingMore,
@@ -39,7 +39,7 @@ export function useCollabChat(tripId: any, currentUser: any) {
   const emojiBtnRef = useRef(null)
   const imageInputRef = useRef<HTMLInputElement>(null)
 
-  const removeImage = images.remove
+  const removeImage = chat.removeImageFile
   const handlePaste = useCallback((e: ClipboardEvent) => { if (e.clipboardData.files.length) addImageFiles(e.clipboardData.files) }, [addImageFiles])
   const handleDrop = useCallback((e: DragEvent) => { e.preventDefault(); addImageFiles(e.dataTransfer.files) }, [addImageFiles])
 
@@ -68,10 +68,12 @@ export function useCollabChat(tripId: any, currentUser: any) {
     textareaRef.current?.focus()
   }, [setText, textareaRef])
 
-  const isOwn = (msg) => String(msg.user_id) === String(currentUser.id)
+  const isOwn = (msg) => msg.viewer_owned ?? String(msg.user_id) === String(currentUser.id)
 
   // Check if message is only emoji (1-3 emojis, no other text)
   const isEmojiOnly = isEmojiOnlyText
 
-  return { currentUser, tripId, t, is12h, can, trip, canEdit, messages, setMessages, loading, setLoading, hasMore, setHasMore, loadingMore, setLoadingMore, text, setText, replyTo, setReplyTo, hoveredId, setHoveredId, sending, setSending, showEmoji, setShowEmoji, reactMenu, setReactMenu, deletingIds, setDeletingIds, deleteTimersRef, containerRef, messagesRef, scrollRef, textareaRef, emojiBtnRef, imageInputRef, imageFiles: images.files, imagePreviews: images.previews, uploadProgress, addImageFiles, removeImage, handlePaste, handleDrop, isAtBottom, scrollToBottom, checkAtBottom, handleLoadMore, handleTextChange, handleSend, handleKeyDown, handleDelete, handleReact, handleEmojiSelect, isOwn, isEmojiOnly }
+  return { currentUser, tripId, t, is12h, can, trip, canEdit, previewChat,
+    canSend: previewChat ? chat.previewCanSend : canEdit, refresh: chat.refresh, loadFailed: chat.loadFailed, recovery: chat.recovery,
+    messages, setMessages, loading, setLoading, hasMore, setHasMore, loadingMore, setLoadingMore, text, setText, replyTo, setReplyTo, hoveredId, setHoveredId, sending, setSending, showEmoji, setShowEmoji, reactMenu, setReactMenu, deletingIds, setDeletingIds, deleteTimersRef, containerRef, messagesRef, scrollRef, textareaRef, emojiBtnRef, imageInputRef, imageFiles: images.files, imagePreviews: images.previews, uploadProgress, addImageFiles, removeImage, handlePaste, handleDrop, isAtBottom, scrollToBottom, checkAtBottom, handleLoadMore, handleTextChange, handleSend, handleKeyDown, handleDelete, handleReact, handleEmojiSelect, isOwn, isEmojiOnly }
 }

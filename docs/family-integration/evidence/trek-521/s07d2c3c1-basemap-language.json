@@ -1,0 +1,1696 @@
+{
+  "format": "family-basemap-label-language-qualification-v1",
+  "status": "s07d2c3c1_local_tested_language_scope",
+  "client_date": "2026-11-27",
+  "implementation_commit": "63695fbbe4c7a3e5202f36219ee6062d96379f8e",
+  "main_fix_commit": "755a7c60714e68fc37680d1965bc2912226c4146",
+  "original_commit": "bb62c4c12351d94cf263f2b9e15e8dd4f0ad57cd",
+  "production_mutations": 0,
+  "supabase_mutations": 0,
+  "publications": 0,
+  "outside_chat_action_needed_for_next_local_chunk": false,
+  "scope": [
+    "planner/Journey/preview basemap language lifecycle",
+    "OpenFreeMap named presets and OpenMapTiles name fields",
+    "preserved Mapbox Standard config and classic/raster behavior",
+    "rendered vector labels, fallback, reload and camera preservation"
+  ],
+  "source_sha256": {
+    "client/scripts/check-maplibre-browser.mjs": "462fcd085500660e930ae70781b6a4ea12cdf03e7fefc7b88a3148fff8cf0c54",
+    "client/scripts/eslint-baseline.json": "797458d2ae64dc9a7584b0ddd42cbe79435f4bbc382a5b41d20e402dfbb793a6",
+    "client/scripts/size-baseline.json": "16973f0013b24d2959de756da67b97db899aef55d005b658b36c1ed504bd2f94",
+    "client/src/components/Journey/JourneyMapGL.test.tsx": "852b9489cbe8efe23b47645ed514a33dc4dc4960af5180072a16dbec96d62e2e",
+    "client/src/components/Journey/JourneyMapGL.tsx": "38a0a559a01eda2700a4157c88d410771ec9f8b18e749985b85f12f8aaabe6d4",
+    "client/src/components/Map/MapViewGL.test.tsx": "eb6b2180eeb263a23a3be2b97beba47b6fb3828ecc9db6b067769c4866188a13",
+    "client/src/components/Map/MapViewGL.tsx": "d0967f4d987af637db93abb32b7c39219f094fe2e598873dbd95de7773a8af27",
+    "client/src/components/Map/basemapLabels.test.ts": "a3567a07cc453858a6e1e2215332609d7bf616ac5c089ee48f58ac0de30b26a6",
+    "client/src/components/Map/basemapLabels.ts": "9efc43649f2aae0b719af85ba8c1173a6d5feda721c638dd121e4d54cfec4dc7",
+    "client/src/components/Map/glProviders.test.ts": "0c9d4d4d91e98b0a2fd950381b6996911c48f70a2e48abf4db1c7467857584b8",
+    "client/src/components/Map/glProviders.ts": "02145857aca52516f1c78ce1aaf253b991ae1e064364ae886fb189995471f4cd",
+    "client/src/components/Map/useBasemapLanguage.test.ts": "5bf977544963dddf559b06844700a9231f9503a359076e11e1808e321ba2891d",
+    "client/src/components/Map/useBasemapLanguage.ts": "32d4c42eb451a737702994a35797cd69b470efc7960d0dd7452759c8e878f788",
+    "client/src/components/Settings/MapboxPreview.test.tsx": "9793af10b87d00dd493c0a02e283f27b11085bdb4ce8d16ef9e272af38fcffcc",
+    "client/src/components/Settings/MapboxPreview.tsx": "9585bfa00ea1b49da694e5047310daa40a06b3791c5c0a54b2c8e3eb146fcefd",
+    "client/src/integrations/family/familyMapSettings.test.tsx": "0b4653a1edfb996f22dd3f90603b5dda95304bd60aee61f9bcd3592f9c86d9aa",
+    "client/tests/fixtures/basemapLabelsScene.ts": "35b92482e735efae98f6dda1579d076cbfd39b12e3171feeb87538c6434a1a69",
+    "client/tests/fixtures/maplibreBrowser.ts": "3ef3a92dccfd0631d2f4632a034b8628b765d2616cd9241ee3100209ac9f777f"
+  },
+  "red_before_green": {
+    "previous_view_code_failed_cases": 3,
+    "other_cases_filtered_not_new_skips": 200
+  },
+  "tests": {
+    "focused_total": 474,
+    "focused_files": 26,
+    "focused_skips": 0,
+    "final_helper_total": 16,
+    "component_sdk_mocked": true,
+    "real_renderer_separate": true
+  },
+  "types": {
+    "included_client": "passed",
+    "new_scope_strict": {
+      "new_scope_files": [
+        "client/src/components/Map/basemapLabels.test.ts",
+        "client/src/components/Map/basemapLabels.ts",
+        "client/src/components/Map/useBasemapLanguage.test.ts",
+        "client/src/components/Map/useBasemapLanguage.ts",
+        "client/tests/fixtures/basemapLabelsScene.ts"
+      ],
+      "new_scope_errors": 0,
+      "other_dependency_diagnostics": 34,
+      "whole_workspace_strict_claim": false,
+      "messages": []
+    },
+    "whole_workspace_strict_claim": false
+  },
+  "lint": {
+    "files": 15,
+    "errors": 0,
+    "before_warnings": 114,
+    "after_warnings": 108,
+    "warning_allowances_lowered": {
+      "src/react-hooks/refs": 1,
+      "tests/no-explicit-any": 5
+    }
+  },
+  "size_allowance": {
+    "src/components/Map/MapViewGL.tsx": {
+      "before": 2070,
+      "after": 2063
+    },
+    "src/components/Map/MapViewGL.test.tsx": {
+      "before": 2895,
+      "after": 2884
+    }
+  },
+  "gates": {
+    "layer": {
+      "exit": 0,
+      "output": "layers: 72 import(s) against the layering in 58 file(s), baseline allows 72\n"
+    },
+    "offline": {
+      "exit": 0,
+      "output": "offline: 145 view file(s) import src/api/ directly, 145 listed in the baseline\n"
+    },
+    "size": {
+      "exit": 0,
+      "output": "size: 5715 file(s), 22 past their limit held at their baseline\n"
+    },
+    "format": {
+      "exit": 0,
+      "output": "format: 2134 unformatted file(s), 2134 listed in the baseline\n",
+      "scope": "rechecked after restoring unrelated formatting; committed source"
+    },
+    "theme": {
+      "exit": 0,
+      "output": "theme: 3388 styling bypass(es) in 310 file(s), baseline allows 3388; 147 line(s) marked theme-lint-disable, baseline allows 147\n"
+    },
+    "rtl": {
+      "exit": 0,
+      "output": "rtl: 273 physical side(s) in 102 file(s), baseline allows 273; 12 line(s) marked rtl-lint-disable, baseline allows 12\n"
+    },
+    "dup": {
+      "exit": 0,
+      "output": "dup: 0 line(s) in copied blocks in 0 file(s), baseline allows 0\n"
+    },
+    "pairs": {
+      "exit": 0,
+      "output": "pairs: 143 shared feature(s), 83 phone-only screen file(s), 0 problem(s)\n"
+    },
+    "skip": {
+      "exit": 0,
+      "output": "skips: 35 skipped or todo test(s), baseline allows 35; 0 file(s) with .only\n"
+    },
+    "i18n-keys": {
+      "exit": 0,
+      "output": "i18n keys: 7708 literal and 349 template reference(s) checked against 13864 en keys; 722 en key(s) reached by neither, baseline allows 722 (--unused lists them)\n"
+    }
+  },
+  "public_style_contracts": [
+    {
+      "preset": "liberty",
+      "url": "https://tiles.openfreemap.org/styles/liberty",
+      "sha256": "6df572dc30853e7280367b17c6586113d34e66986ae477c124a115841742493e",
+      "translated_name_layers": 20,
+      "unchanged_symbol_fields": [
+        {
+          "id": "highway-shield-non-us",
+          "field": [
+            "to-string",
+            [
+              "get",
+              "ref"
+            ]
+          ]
+        },
+        {
+          "id": "highway-shield-us-interstate",
+          "field": [
+            "to-string",
+            [
+              "get",
+              "ref"
+            ]
+          ]
+        },
+        {
+          "id": "road_shield_us",
+          "field": [
+            "to-string",
+            [
+              "get",
+              "ref"
+            ]
+          ]
+        }
+      ],
+      "repeat_switch": true,
+      "only_name_fields_changed": true
+    },
+    {
+      "preset": "bright",
+      "url": "https://tiles.openfreemap.org/styles/bright",
+      "sha256": "31ca760ba4bac1d2e1be7099f18d5313f503f959c9950110be39da0d80c05ac6",
+      "translated_name_layers": 20,
+      "unchanged_symbol_fields": [
+        {
+          "id": "highway-shield-non-us",
+          "field": [
+            "to-string",
+            [
+              "get",
+              "ref"
+            ]
+          ]
+        },
+        {
+          "id": "highway-shield-us-interstate",
+          "field": [
+            "to-string",
+            [
+              "get",
+              "ref"
+            ]
+          ]
+        },
+        {
+          "id": "road_shield_us",
+          "field": [
+            "to-string",
+            [
+              "get",
+              "ref"
+            ]
+          ]
+        }
+      ],
+      "repeat_switch": true,
+      "only_name_fields_changed": true
+    },
+    {
+      "preset": "positron",
+      "url": "https://tiles.openfreemap.org/styles/positron",
+      "sha256": "c94a5b724dfdfed6c63ba17f4d64c63b4b8ca834394bd8f684f817d19d0409b2",
+      "translated_name_layers": 16,
+      "unchanged_symbol_fields": [
+        {
+          "id": "highway-shield-non-us",
+          "field": [
+            "to-string",
+            [
+              "get",
+              "ref"
+            ]
+          ]
+        },
+        {
+          "id": "highway-shield-us-interstate",
+          "field": [
+            "to-string",
+            [
+              "get",
+              "ref"
+            ]
+          ]
+        },
+        {
+          "id": "road_shield_us",
+          "field": [
+            "to-string",
+            [
+              "get",
+              "ref"
+            ]
+          ]
+        }
+      ],
+      "repeat_switch": true,
+      "only_name_fields_changed": true
+    }
+  ],
+  "browser": {
+    "qualification_only": true,
+    "application_integration": false,
+    "results": [
+      {
+        "viewport": "desktop",
+        "passed": true,
+        "checks": [
+          "WebGL2 and actual worker",
+          "application antialias on/off measured from real WebGL context",
+          "application globe pin visibility and reversal without recreation",
+          "application dateline and polar pins",
+          "application render-frame pin cadence",
+          "non-flat terrain pins match SDK and actual GPU ground pixels",
+          "terrain off/on pin alignment",
+          "nearer terrain ridge hides the pin and clearing terrain restores it",
+          "clickable attribution",
+          "literal popup content",
+          "mouse/touch pin drag",
+          "zoom control",
+          "3D extrusion",
+          "application OpenMapTiles building helper on real vector tiles",
+          "translated names and empty/missing fallbacks on actual vector tiles",
+          "repeated language changes preserve camera, map and road refs",
+          "style reload reapplies the selected label language",
+          "terrain elevation 1234m",
+          "globe round trip",
+          "container resize",
+          "map removal/recreation",
+          "cached font and terrain",
+          "uncached resource rejection"
+        ],
+        "state": {
+          "localizedLabels": [],
+          "camera": {
+            "center": [
+              2.3522,
+              48.8566
+            ],
+            "zoom": 14,
+            "pitch": 0,
+            "bearing": 0
+          },
+          "projectedPins": {
+            "cadence": null,
+            "coveredReference": null,
+            "groundPixel": null,
+            "maxReferenceDrift": 0,
+            "groundElevation": null,
+            "reference": null,
+            "pins": []
+          },
+          "epoch": 5,
+          "removed": 4,
+          "drags": 1,
+          "lateResizes": 0,
+          "cached": true,
+          "protocolRequests": [
+            "trek-offline://tiles.openfreemap.org/maplibre-fixture/style.json",
+            "trek-offline://tiles.openfreemap.org/maplibre-fixture/fixture-font.ttf",
+            "trek-offline://tiles.openfreemap.org/maplibre-fixture/dem/0/0/0.png"
+          ],
+          "missingRejected": true,
+          "errors": [],
+          "ready": true,
+          "zoom": 14,
+          "pitch": 0,
+          "terrain": true,
+          "applicationBuildings": false,
+          "applicationHeight": null,
+          "elevation": 1234,
+          "labels": [
+            "Paris",
+            "ירושלים",
+            "القاهرة"
+          ],
+          "buildingFeatures": 0,
+          "pin": [
+            2.3522,
+            48.8566
+          ],
+          "canvas": [
+            1264,
+            540
+          ],
+          "webgl2": true,
+          "antialias": false,
+          "canvasCount": 1
+        },
+        "applicationState": {
+          "localizedLabels": [],
+          "camera": {
+            "center": [
+              2.3522,
+              48.8566
+            ],
+            "zoom": 14,
+            "pitch": 45,
+            "bearing": 0
+          },
+          "projectedPins": {
+            "cadence": null,
+            "coveredReference": null,
+            "groundPixel": null,
+            "maxReferenceDrift": 0,
+            "groundElevation": null,
+            "reference": null,
+            "pins": []
+          },
+          "epoch": 6,
+          "removed": 5,
+          "drags": 1,
+          "lateResizes": 0,
+          "cached": true,
+          "protocolRequests": [
+            "trek-offline://tiles.openfreemap.org/maplibre-fixture/style.json",
+            "trek-offline://tiles.openfreemap.org/maplibre-fixture/fixture-font.ttf",
+            "trek-offline://tiles.openfreemap.org/maplibre-fixture/dem/0/0/0.png"
+          ],
+          "missingRejected": true,
+          "errors": [],
+          "ready": true,
+          "zoom": 14,
+          "pitch": 45,
+          "terrain": false,
+          "applicationBuildings": true,
+          "applicationHeight": [
+            "max",
+            0,
+            [
+              "coalesce",
+              [
+                "get",
+                "render_height"
+              ],
+              0
+            ]
+          ],
+          "elevation": null,
+          "labels": [],
+          "buildingFeatures": 1,
+          "pin": [
+            2.3522,
+            48.8566
+          ],
+          "canvas": [
+            1264,
+            540
+          ],
+          "webgl2": true,
+          "antialias": false,
+          "canvasCount": 1
+        },
+        "languageChecks": [
+          [
+            {
+              "id": "city",
+              "labels": [
+                "Fallback city",
+                "Ville"
+              ]
+            },
+            {
+              "id": "road-ref",
+              "labels": [
+                "A12",
+                "B34"
+              ]
+            }
+          ],
+          [
+            {
+              "id": "city",
+              "labels": [
+                "Ort",
+                "Stadt"
+              ]
+            },
+            {
+              "id": "road-ref",
+              "labels": [
+                "A12",
+                "B34"
+              ]
+            }
+          ],
+          [
+            {
+              "id": "city",
+              "labels": [
+                "Fallback city",
+                "Local city"
+              ]
+            },
+            {
+              "id": "road-ref",
+              "labels": [
+                "A12",
+                "B34"
+              ]
+            }
+          ],
+          [
+            {
+              "id": "city",
+              "labels": [
+                "Fallback city",
+                "繁體"
+              ]
+            },
+            {
+              "id": "road-ref",
+              "labels": [
+                "A12",
+                "B34"
+              ]
+            }
+          ],
+          [
+            {
+              "id": "city",
+              "labels": [
+                "Fallback city",
+                "繁體"
+              ]
+            },
+            {
+              "id": "road-ref",
+              "labels": [
+                "A12",
+                "B34"
+              ]
+            }
+          ]
+        ],
+        "pinChecks": {
+          "globe": {
+            "cadence": null,
+            "coveredReference": null,
+            "groundPixel": null,
+            "maxReferenceDrift": 0,
+            "groundElevation": null,
+            "reference": null,
+            "pins": [
+              {
+                "id": "near",
+                "identity": 1,
+                "position": {
+                  "lng": 0,
+                  "lat": 0
+                },
+                "visible": true,
+                "actual": [
+                  640,
+                  373
+                ],
+                "projected": [
+                  640,
+                  373
+                ],
+                "transform": "translate(-50%, -50%) translate(632px, 270px)"
+              },
+              {
+                "id": "far",
+                "identity": 2,
+                "position": {
+                  "lng": 180,
+                  "lat": 0
+                },
+                "visible": false,
+                "actual": [
+                  0,
+                  0
+                ],
+                "projected": [
+                  640,
+                  373
+                ],
+                "transform": "translate(-50%, -50%) translate(4.14013e+06px, 1.30865e+06px)"
+              }
+            ]
+          },
+          "reverse": {
+            "cadence": null,
+            "coveredReference": null,
+            "groundPixel": null,
+            "maxReferenceDrift": 0,
+            "groundElevation": null,
+            "reference": null,
+            "pins": [
+              {
+                "id": "near",
+                "identity": 1,
+                "position": {
+                  "lng": 0,
+                  "lat": 0
+                },
+                "visible": false,
+                "actual": [
+                  0,
+                  0
+                ],
+                "projected": [
+                  640,
+                  373
+                ],
+                "transform": "translate(-50%, -50%) translate(632px, 270px)"
+              },
+              {
+                "id": "far",
+                "identity": 2,
+                "position": {
+                  "lng": 180,
+                  "lat": 0
+                },
+                "visible": true,
+                "actual": [
+                  640,
+                  373
+                ],
+                "projected": [
+                  640,
+                  373
+                ],
+                "transform": "translate(-50%, -50%) translate(632px, 270px)"
+              }
+            ]
+          },
+          "dateline": {
+            "cadence": null,
+            "coveredReference": null,
+            "groundPixel": null,
+            "maxReferenceDrift": 0,
+            "groundElevation": null,
+            "reference": null,
+            "pins": [
+              {
+                "id": "dateline",
+                "identity": 3,
+                "position": {
+                  "lng": -179.9,
+                  "lat": 35
+                },
+                "visible": true,
+                "actual": [
+                  640.4994506835938,
+                  372.99951171875
+                ],
+                "projected": [
+                  640.499451941534,
+                  372.99950000827624
+                ],
+                "transform": "translate(-50%, -50%) translate(632.499px, 270px)"
+              }
+            ]
+          },
+          "pole": {
+            "cadence": null,
+            "coveredReference": null,
+            "groundPixel": null,
+            "maxReferenceDrift": 0,
+            "groundElevation": null,
+            "reference": null,
+            "pins": [
+              {
+                "id": "pole",
+                "identity": 4,
+                "position": {
+                  "lng": 180,
+                  "lat": 89.999
+                },
+                "visible": true,
+                "actual": [
+                  640,
+                  342.7646179199219
+                ],
+                "projected": [
+                  640,
+                  342.7646121399284
+                ],
+                "transform": "translate(-50%, -50%) translate(632px, 239.765px)"
+              }
+            ]
+          },
+          "cadence": {
+            "cadence": {
+              "before": "translate(-50%, -50%) translate(725.207px, 340.83px)",
+              "immediate": "translate(-50%, -50%) translate(725.207px, 340.83px)"
+            },
+            "coveredReference": null,
+            "groundPixel": null,
+            "maxReferenceDrift": 0,
+            "groundElevation": null,
+            "reference": null,
+            "pins": [
+              {
+                "id": "ground",
+                "identity": 5,
+                "position": {
+                  "lng": 2.3562,
+                  "lat": 48.8546
+                },
+                "visible": true,
+                "actual": [
+                  686.6033935546875,
+                  443.8302001953125
+                ],
+                "projected": [
+                  686.6033777784418,
+                  443.8302150708658
+                ],
+                "transform": "translate(-50%, -50%) translate(678.603px, 340.83px)"
+              }
+            ]
+          },
+          "Probe terrain pins": {
+            "cadence": {
+              "before": "translate(-50%, -50%) translate(725.207px, 340.83px)",
+              "immediate": "translate(-50%, -50%) translate(725.207px, 340.83px)"
+            },
+            "coveredReference": null,
+            "groundPixel": [
+              255,
+              0,
+              255,
+              255
+            ],
+            "maxReferenceDrift": 9.066307898637081,
+            "groundElevation": 1269.9466468750686,
+            "reference": [
+              740.8809814453125,
+              412.7846374511719
+            ],
+            "pins": [
+              {
+                "id": "ground",
+                "identity": 6,
+                "position": {
+                  "lng": 2.3562,
+                  "lat": 48.8546
+                },
+                "visible": true,
+                "actual": [
+                  740.8809814453125,
+                  412.7846374511719
+                ],
+                "projected": [
+                  740.8810021416889,
+                  412.7846492206758
+                ],
+                "transform": "translate(-50%, -50%) translate(732.881px, 309.785px)"
+              }
+            ]
+          },
+          "Probe flat pins": {
+            "cadence": {
+              "before": "translate(-50%, -50%) translate(725.207px, 340.83px)",
+              "immediate": "translate(-50%, -50%) translate(725.207px, 340.83px)"
+            },
+            "coveredReference": null,
+            "groundPixel": [
+              255,
+              0,
+              255,
+              255
+            ],
+            "maxReferenceDrift": 9.066307898637081,
+            "groundElevation": null,
+            "reference": [
+              739.8986206054688,
+              421.7975769042969
+            ],
+            "pins": [
+              {
+                "id": "ground",
+                "identity": 6,
+                "position": {
+                  "lng": 2.3562,
+                  "lat": 48.8546
+                },
+                "visible": true,
+                "actual": [
+                  739.8986206054688,
+                  421.7975769042969
+                ],
+                "projected": [
+                  739.8986177229636,
+                  421.79756434926946
+                ],
+                "transform": "translate(-50%, -50%) translate(731.899px, 318.798px)"
+              }
+            ]
+          },
+          "Restore terrain pins": {
+            "cadence": {
+              "before": "translate(-50%, -50%) translate(725.207px, 340.83px)",
+              "immediate": "translate(-50%, -50%) translate(725.207px, 340.83px)"
+            },
+            "coveredReference": null,
+            "groundPixel": [
+              255,
+              0,
+              255,
+              255
+            ],
+            "maxReferenceDrift": 9.066307898637081,
+            "groundElevation": 1269.9466468750686,
+            "reference": [
+              740.8809814453125,
+              412.7846374511719
+            ],
+            "pins": [
+              {
+                "id": "ground",
+                "identity": 6,
+                "position": {
+                  "lng": 2.3562,
+                  "lat": 48.8546
+                },
+                "visible": true,
+                "actual": [
+                  740.8809814453125,
+                  412.7846374511719
+                ],
+                "projected": [
+                  740.8810021416889,
+                  412.7846492206758
+                ],
+                "transform": "translate(-50%, -50%) translate(732.881px, 309.785px)"
+              }
+            ]
+          },
+          "ridge": {
+            "localizedLabels": [],
+            "camera": {
+              "center": [
+                2.3522,
+                48.8566
+              ],
+              "zoom": 13,
+              "pitch": 60,
+              "bearing": 0
+            },
+            "projectedPins": {
+              "cadence": {
+                "before": "translate(-50%, -50%) translate(725.207px, 340.83px)",
+                "immediate": "translate(-50%, -50%) translate(725.207px, 340.83px)"
+              },
+              "coveredReference": true,
+              "groundPixel": null,
+              "maxReferenceDrift": 9.066307898637081,
+              "groundElevation": null,
+              "reference": null,
+              "pins": [
+                {
+                  "id": "before-ridge",
+                  "identity": 7,
+                  "position": {
+                    "lng": 2.3522,
+                    "lat": 48.8566
+                  },
+                  "visible": true,
+                  "actual": [
+                    640,
+                    373
+                  ],
+                  "projected": [
+                    639.9999999998528,
+                    373.0000000000368
+                  ],
+                  "transform": "translate(-50%, -50%) translate(632px, 270px)"
+                },
+                {
+                  "id": "behind-ridge",
+                  "identity": 8,
+                  "position": {
+                    "lng": 2.3522,
+                    "lat": 48.8626
+                  },
+                  "visible": false,
+                  "actual": [
+                    0,
+                    0
+                  ],
+                  "projected": [
+                    639.9999999999484,
+                    325.29278089159254
+                  ],
+                  "transform": "translate(-50%, -50%) translate(632px, 364.793px)"
+                }
+              ]
+            },
+            "epoch": 3,
+            "removed": 2,
+            "drags": 1,
+            "lateResizes": 0,
+            "cached": false,
+            "protocolRequests": [],
+            "missingRejected": false,
+            "errors": [],
+            "ready": true,
+            "zoom": 13,
+            "pitch": 60,
+            "projection": "mercator",
+            "terrain": true,
+            "applicationBuildings": false,
+            "applicationHeight": null,
+            "elevation": 1234,
+            "labels": [
+              "Paris",
+              "ירושלים",
+              "القاهرة"
+            ],
+            "buildingFeatures": 1,
+            "pin": [
+              2.3534874603286653,
+              48.85617645861143
+            ],
+            "canvas": [
+              1264,
+              540
+            ],
+            "webgl2": true,
+            "antialias": false,
+            "canvasCount": 1
+          },
+          "ridgeRemoved": {
+            "cadence": {
+              "before": "translate(-50%, -50%) translate(725.207px, 340.83px)",
+              "immediate": "translate(-50%, -50%) translate(725.207px, 340.83px)"
+            },
+            "coveredReference": false,
+            "groundPixel": null,
+            "maxReferenceDrift": 9.066307898637081,
+            "groundElevation": null,
+            "reference": null,
+            "pins": [
+              {
+                "id": "before-ridge",
+                "identity": 7,
+                "position": {
+                  "lng": 2.3522,
+                  "lat": 48.8566
+                },
+                "visible": true,
+                "actual": [
+                  640,
+                  373
+                ],
+                "projected": [
+                  640,
+                  373
+                ],
+                "transform": "translate(-50%, -50%) translate(632px, 270px)"
+              },
+              {
+                "id": "behind-ridge",
+                "identity": 8,
+                "position": {
+                  "lng": 2.3522,
+                  "lat": 48.8626
+                },
+                "visible": true,
+                "actual": [
+                  640,
+                  325.29278564453125
+                ],
+                "projected": [
+                  640.0000000000805,
+                  325.2927808915595
+                ],
+                "transform": "translate(-50%, -50%) translate(632px, 222.293px)"
+              }
+            ]
+          }
+        },
+        "initialWorkerCount": 1,
+        "cachedWorkerCount": 1,
+        "final_worker_count": 0,
+        "final_canvas_count": 0,
+        "blocked_fixture_requests": [
+          "https://tiles.openfreemap.org/maplibre-fixture/missing.png",
+          "https://tiles.openfreemap.org/maplibre-fixture/style.json",
+          "https://tiles.openfreemap.org/maplibre-fixture/labels.json",
+          "https://tiles.openfreemap.org/maplibre-fixture/labels.json"
+        ],
+        "page_errors": [],
+        "csp_violations": []
+      },
+      {
+        "viewport": "phone",
+        "passed": true,
+        "checks": [
+          "WebGL2 and actual worker",
+          "application antialias on/off measured from real WebGL context",
+          "application globe pin visibility and reversal without recreation",
+          "application dateline and polar pins",
+          "application render-frame pin cadence",
+          "non-flat terrain pins match SDK and actual GPU ground pixels",
+          "terrain off/on pin alignment",
+          "nearer terrain ridge hides the pin and clearing terrain restores it",
+          "clickable attribution",
+          "literal popup content",
+          "mouse/touch pin drag",
+          "zoom control",
+          "3D extrusion",
+          "application OpenMapTiles building helper on real vector tiles",
+          "translated names and empty/missing fallbacks on actual vector tiles",
+          "repeated language changes preserve camera, map and road refs",
+          "style reload reapplies the selected label language",
+          "terrain elevation 1234m",
+          "globe round trip",
+          "container resize",
+          "map removal/recreation",
+          "cached font and terrain",
+          "uncached resource rejection"
+        ],
+        "state": {
+          "localizedLabels": [],
+          "camera": {
+            "center": [
+              2.3522,
+              48.8566
+            ],
+            "zoom": 14,
+            "pitch": 0,
+            "bearing": 0
+          },
+          "projectedPins": {
+            "cadence": null,
+            "coveredReference": null,
+            "groundPixel": null,
+            "maxReferenceDrift": 0,
+            "groundElevation": null,
+            "reference": null,
+            "pins": []
+          },
+          "epoch": 5,
+          "removed": 4,
+          "drags": 1,
+          "lateResizes": 0,
+          "cached": true,
+          "protocolRequests": [
+            "trek-offline://tiles.openfreemap.org/maplibre-fixture/style.json",
+            "trek-offline://tiles.openfreemap.org/maplibre-fixture/fixture-font.ttf",
+            "trek-offline://tiles.openfreemap.org/maplibre-fixture/dem/0/0/0.png"
+          ],
+          "missingRejected": true,
+          "errors": [],
+          "ready": true,
+          "zoom": 14,
+          "pitch": 0,
+          "terrain": true,
+          "applicationBuildings": false,
+          "applicationHeight": null,
+          "elevation": 1234,
+          "labels": [
+            "Paris",
+            "ירושלים",
+            "القاهرة"
+          ],
+          "buildingFeatures": 0,
+          "pin": [
+            2.3522,
+            48.8566
+          ],
+          "canvas": [
+            374,
+            506
+          ],
+          "webgl2": true,
+          "antialias": false,
+          "canvasCount": 1
+        },
+        "applicationState": {
+          "localizedLabels": [],
+          "camera": {
+            "center": [
+              2.3522,
+              48.8566
+            ],
+            "zoom": 14,
+            "pitch": 45,
+            "bearing": 0
+          },
+          "projectedPins": {
+            "cadence": null,
+            "coveredReference": null,
+            "groundPixel": null,
+            "maxReferenceDrift": 0,
+            "groundElevation": null,
+            "reference": null,
+            "pins": []
+          },
+          "epoch": 6,
+          "removed": 5,
+          "drags": 1,
+          "lateResizes": 0,
+          "cached": true,
+          "protocolRequests": [
+            "trek-offline://tiles.openfreemap.org/maplibre-fixture/style.json",
+            "trek-offline://tiles.openfreemap.org/maplibre-fixture/fixture-font.ttf",
+            "trek-offline://tiles.openfreemap.org/maplibre-fixture/dem/0/0/0.png"
+          ],
+          "missingRejected": true,
+          "errors": [],
+          "ready": true,
+          "zoom": 14,
+          "pitch": 45,
+          "terrain": false,
+          "applicationBuildings": true,
+          "applicationHeight": [
+            "max",
+            0,
+            [
+              "coalesce",
+              [
+                "get",
+                "render_height"
+              ],
+              0
+            ]
+          ],
+          "elevation": null,
+          "labels": [],
+          "buildingFeatures": 1,
+          "pin": [
+            2.3522,
+            48.8566
+          ],
+          "canvas": [
+            374,
+            506
+          ],
+          "webgl2": true,
+          "antialias": false,
+          "canvasCount": 1
+        },
+        "languageChecks": [
+          [
+            {
+              "id": "city",
+              "labels": [
+                "Fallback city",
+                "Ville"
+              ]
+            },
+            {
+              "id": "road-ref",
+              "labels": [
+                "A12",
+                "B34"
+              ]
+            }
+          ],
+          [
+            {
+              "id": "city",
+              "labels": [
+                "Ort",
+                "Stadt"
+              ]
+            },
+            {
+              "id": "road-ref",
+              "labels": [
+                "A12",
+                "B34"
+              ]
+            }
+          ],
+          [
+            {
+              "id": "city",
+              "labels": [
+                "Fallback city",
+                "Local city"
+              ]
+            },
+            {
+              "id": "road-ref",
+              "labels": [
+                "A12",
+                "B34"
+              ]
+            }
+          ],
+          [
+            {
+              "id": "city",
+              "labels": [
+                "Fallback city",
+                "繁體"
+              ]
+            },
+            {
+              "id": "road-ref",
+              "labels": [
+                "A12",
+                "B34"
+              ]
+            }
+          ],
+          [
+            {
+              "id": "city",
+              "labels": [
+                "Fallback city",
+                "繁體"
+              ]
+            },
+            {
+              "id": "road-ref",
+              "labels": [
+                "A12",
+                "B34"
+              ]
+            }
+          ]
+        ],
+        "pinChecks": {
+          "globe": {
+            "cadence": null,
+            "coveredReference": null,
+            "groundPixel": null,
+            "maxReferenceDrift": 0,
+            "groundElevation": null,
+            "reference": null,
+            "pins": [
+              {
+                "id": "near",
+                "identity": 1,
+                "position": {
+                  "lng": 0,
+                  "lat": 0
+                },
+                "visible": true,
+                "actual": [
+                  195,
+                  530
+                ],
+                "projected": [
+                  195,
+                  530
+                ],
+                "transform": "translate(-50%, -50%) translate(187px, 253px)"
+              },
+              {
+                "id": "far",
+                "identity": 2,
+                "position": {
+                  "lng": 180,
+                  "lat": 0
+                },
+                "visible": false,
+                "actual": [
+                  0,
+                  0
+                ],
+                "projected": [
+                  195,
+                  530
+                ],
+                "transform": "translate(-50%, -50%) translate(4.13968e+06px, 1.30864e+06px)"
+              }
+            ]
+          },
+          "reverse": {
+            "cadence": null,
+            "coveredReference": null,
+            "groundPixel": null,
+            "maxReferenceDrift": 0,
+            "groundElevation": null,
+            "reference": null,
+            "pins": [
+              {
+                "id": "near",
+                "identity": 1,
+                "position": {
+                  "lng": 0,
+                  "lat": 0
+                },
+                "visible": false,
+                "actual": [
+                  0,
+                  0
+                ],
+                "projected": [
+                  194.99999999999997,
+                  530
+                ],
+                "transform": "translate(-50%, -50%) translate(187px, 253px)"
+              },
+              {
+                "id": "far",
+                "identity": 2,
+                "position": {
+                  "lng": 180,
+                  "lat": 0
+                },
+                "visible": true,
+                "actual": [
+                  195,
+                  530
+                ],
+                "projected": [
+                  195,
+                  530
+                ],
+                "transform": "translate(-50%, -50%) translate(187px, 253px)"
+              }
+            ]
+          },
+          "dateline": {
+            "cadence": null,
+            "coveredReference": null,
+            "groundPixel": null,
+            "maxReferenceDrift": 0,
+            "groundElevation": null,
+            "reference": null,
+            "pins": [
+              {
+                "id": "dateline",
+                "identity": 3,
+                "position": {
+                  "lng": -179.9,
+                  "lat": 35
+                },
+                "visible": true,
+                "actual": [
+                  195.49945068359375,
+                  529.99951171875
+                ],
+                "projected": [
+                  195.4994519119488,
+                  529.9995000083059
+                ],
+                "transform": "translate(-50%, -50%) translate(187.499px, 253px)"
+              }
+            ]
+          },
+          "pole": {
+            "cadence": null,
+            "coveredReference": null,
+            "groundPixel": null,
+            "maxReferenceDrift": 0,
+            "groundElevation": null,
+            "reference": null,
+            "pins": [
+              {
+                "id": "pole",
+                "identity": 4,
+                "position": {
+                  "lng": 180,
+                  "lat": 89.999
+                },
+                "visible": true,
+                "actual": [
+                  195,
+                  499.771240234375
+                ],
+                "projected": [
+                  195,
+                  499.77124612669473
+                ],
+                "transform": "translate(-50%, -50%) translate(187px, 222.771px)"
+              }
+            ]
+          },
+          "cadence": {
+            "cadence": {
+              "before": "translate(-50%, -50%) translate(280.207px, 323.83px)",
+              "immediate": "translate(-50%, -50%) translate(280.207px, 323.83px)"
+            },
+            "coveredReference": null,
+            "groundPixel": null,
+            "maxReferenceDrift": 0,
+            "groundElevation": null,
+            "reference": null,
+            "pins": [
+              {
+                "id": "ground",
+                "identity": 5,
+                "position": {
+                  "lng": 2.3562,
+                  "lat": 48.8546
+                },
+                "visible": true,
+                "actual": [
+                  241.60337829589844,
+                  600.8302001953125
+                ],
+                "projected": [
+                  241.60337777822542,
+                  600.8302150708728
+                ],
+                "transform": "translate(-50%, -50%) translate(233.603px, 323.83px)"
+              }
+            ]
+          },
+          "Probe terrain pins": {
+            "cadence": {
+              "before": "translate(-50%, -50%) translate(280.207px, 323.83px)",
+              "immediate": "translate(-50%, -50%) translate(280.207px, 323.83px)"
+            },
+            "coveredReference": null,
+            "groundPixel": [
+              255,
+              0,
+              255,
+              255
+            ],
+            "maxReferenceDrift": 9.090077823074848,
+            "groundElevation": 1269.9466468750686,
+            "reference": [
+              296.4422302246094,
+              570.0059814453125
+            ],
+            "pins": [
+              {
+                "id": "ground",
+                "identity": 6,
+                "position": {
+                  "lng": 2.3562,
+                  "lat": 48.8546
+                },
+                "visible": true,
+                "actual": [
+                  296.4422302246094,
+                  570.0059814453125
+                ],
+                "projected": [
+                  296.44222522509966,
+                  570.0059799279682
+                ],
+                "transform": "translate(-50%, -50%) translate(288.442px, 293.006px)"
+              }
+            ]
+          },
+          "Probe flat pins": {
+            "cadence": {
+              "before": "translate(-50%, -50%) translate(280.207px, 323.83px)",
+              "immediate": "translate(-50%, -50%) translate(280.207px, 323.83px)"
+            },
+            "coveredReference": null,
+            "groundPixel": [
+              255,
+              0,
+              255,
+              255
+            ],
+            "maxReferenceDrift": 9.090077823074848,
+            "groundElevation": null,
+            "reference": [
+              295.38287353515625,
+              579.0341186523438
+            ],
+            "pins": [
+              {
+                "id": "ground",
+                "identity": 6,
+                "position": {
+                  "lng": 2.3562,
+                  "lat": 48.8546
+                },
+                "visible": true,
+                "actual": [
+                  295.38287353515625,
+                  579.0341186523438
+                ],
+                "projected": [
+                  295.3828878514638,
+                  579.034116198986
+                ],
+                "transform": "translate(-50%, -50%) translate(287.383px, 302.034px)"
+              }
+            ]
+          },
+          "Restore terrain pins": {
+            "cadence": {
+              "before": "translate(-50%, -50%) translate(280.207px, 323.83px)",
+              "immediate": "translate(-50%, -50%) translate(280.207px, 323.83px)"
+            },
+            "coveredReference": null,
+            "groundPixel": [
+              255,
+              0,
+              255,
+              255
+            ],
+            "maxReferenceDrift": 9.090077823074848,
+            "groundElevation": 1269.9466468750686,
+            "reference": [
+              296.4422302246094,
+              570.0059814453125
+            ],
+            "pins": [
+              {
+                "id": "ground",
+                "identity": 6,
+                "position": {
+                  "lng": 2.3562,
+                  "lat": 48.8546
+                },
+                "visible": true,
+                "actual": [
+                  296.4422302246094,
+                  570.0059814453125
+                ],
+                "projected": [
+                  296.44222522509966,
+                  570.0059799279682
+                ],
+                "transform": "translate(-50%, -50%) translate(288.442px, 293.006px)"
+              }
+            ]
+          },
+          "ridge": {
+            "localizedLabels": [],
+            "camera": {
+              "center": [
+                2.3522,
+                48.8566
+              ],
+              "zoom": 13,
+              "pitch": 60,
+              "bearing": 0
+            },
+            "projectedPins": {
+              "cadence": {
+                "before": "translate(-50%, -50%) translate(280.207px, 323.83px)",
+                "immediate": "translate(-50%, -50%) translate(280.207px, 323.83px)"
+              },
+              "coveredReference": true,
+              "groundPixel": null,
+              "maxReferenceDrift": 9.090077823074848,
+              "groundElevation": null,
+              "reference": null,
+              "pins": [
+                {
+                  "id": "before-ridge",
+                  "identity": 7,
+                  "position": {
+                    "lng": 2.3522,
+                    "lat": 48.8566
+                  },
+                  "visible": true,
+                  "actual": [
+                    195,
+                    530
+                  ],
+                  "projected": [
+                    195,
+                    530.0000000000393
+                  ],
+                  "transform": "translate(-50%, -50%) translate(187px, 253px)"
+                },
+                {
+                  "id": "behind-ridge",
+                  "identity": 8,
+                  "position": {
+                    "lng": 2.3522,
+                    "lat": 48.8626
+                  },
+                  "visible": false,
+                  "actual": [
+                    0,
+                    0
+                  ],
+                  "projected": [
+                    195.00000000001396,
+                    482.61757295863345
+                  ],
+                  "transform": "translate(-50%, -50%) translate(187px, 346.596px)"
+                }
+              ]
+            },
+            "epoch": 3,
+            "removed": 2,
+            "drags": 1,
+            "lateResizes": 0,
+            "cached": false,
+            "protocolRequests": [],
+            "missingRejected": false,
+            "errors": [],
+            "ready": true,
+            "zoom": 13,
+            "pitch": 60,
+            "projection": "mercator",
+            "terrain": true,
+            "applicationBuildings": false,
+            "applicationHeight": null,
+            "elevation": 1234,
+            "labels": [
+              "Paris",
+              "ירושלים",
+              "القاهرة"
+            ],
+            "buildingFeatures": 1,
+            "pin": [
+              2.353487460327642,
+              48.85617645861183
+            ],
+            "canvas": [
+              374,
+              506
+            ],
+            "webgl2": true,
+            "antialias": false,
+            "canvasCount": 1
+          },
+          "ridgeRemoved": {
+            "cadence": {
+              "before": "translate(-50%, -50%) translate(280.207px, 323.83px)",
+              "immediate": "translate(-50%, -50%) translate(280.207px, 323.83px)"
+            },
+            "coveredReference": false,
+            "groundPixel": null,
+            "maxReferenceDrift": 9.090077823074848,
+            "groundElevation": null,
+            "reference": null,
+            "pins": [
+              {
+                "id": "before-ridge",
+                "identity": 7,
+                "position": {
+                  "lng": 2.3522,
+                  "lat": 48.8566
+                },
+                "visible": true,
+                "actual": [
+                  195,
+                  530
+                ],
+                "projected": [
+                  195,
+                  530.0000000000393
+                ],
+                "transform": "translate(-50%, -50%) translate(187px, 253px)"
+              },
+              {
+                "id": "behind-ridge",
+                "identity": 8,
+                "position": {
+                  "lng": 2.3522,
+                  "lat": 48.8626
+                },
+                "visible": true,
+                "actual": [
+                  195,
+                  482.6175537109375
+                ],
+                "projected": [
+                  195.00000000001396,
+                  482.61757295863345
+                ],
+                "transform": "translate(-50%, -50%) translate(187px, 205.618px)"
+              }
+            ]
+          }
+        },
+        "initialWorkerCount": 1,
+        "cachedWorkerCount": 1,
+        "final_worker_count": 0,
+        "final_canvas_count": 0,
+        "blocked_fixture_requests": [
+          "https://tiles.openfreemap.org/maplibre-fixture/missing.png",
+          "https://tiles.openfreemap.org/maplibre-fixture/style.json",
+          "https://tiles.openfreemap.org/maplibre-fixture/labels.json",
+          "https://tiles.openfreemap.org/maplibre-fixture/labels.json"
+        ],
+        "page_errors": [],
+        "csp_violations": []
+      }
+    ]
+  },
+  "browser_scope": "real pinned renderer + production helper + generated local vector tiles; evaluated public queryRenderedFeatures text fields; viewport emulation, not hosted Family/native acceptance",
+  "runtime": {
+    "context": {
+      "source_commit": "63695fbbe4c7a3e5202f36219ee6062d96379f8e",
+      "profile": "isolated-task-planner-packing-v1",
+      "representative_family_fixture": true,
+      "production_release_build": false,
+      "metadata_shipped_as_browser_asset": false,
+      "external_runtime_services_invoked": false
+    },
+    "packages": 182,
+    "verified_package_files": 2980,
+    "chunks": 395,
+    "css_sha256": {
+      "assets/assistant-F_V9leAs.css": "6ace229c8286a03b91bfc0b0d278b171e30cc17d26658b4ed1f6676c1ce774a3",
+      "assets/index-CwQzkF6r.css": "b90861bd74a2d3a41248db117e6c8f1aca1269bb1077450d4d9754d7697f0a7b",
+      "assets/usePresence-Dnc5TBva.css": "101a086efa5e1795f2baf19ace175da59c8b328b271b71686de554286b3772a9",
+      "assets/useTripPlannerPage-DU0WNo1j.css": "0a911c884ac5b0b712534a8e3b067d99716b6b701e4e025a90f5eec1a5922956",
+      "assets/TripPlannerPage-DRex2w_E.css": "791ec7019d2d594299b5557438988a4768fddec9911225b417f6ff3d619ec19e",
+      "assets/CollectionsPage-DjBpVf-k.css": "f04a1b9a8aac45ce7b8adc4aefc574b9e3a030699ced0ef16a0fd5fa697ac6ff",
+      "assets/MarkerCluster-d9yiDMe6.css": "b6beb88688a9ad468bf2ecdcc8aeac433fa027fa942b2cea47d85968a0423725",
+      "assets/maplibre-4BNucudu.css": "85640307398d5379465e406c49db636d303dc005543b2535d97a43fb1205fa53",
+      "assets/poiDropTarget-bW57Z6ns.css": "3af6637b10f775384784646c35bbcf4068c592d5b59f609104bb0f7a47bbf1cc",
+      "assets/mapbox-BZ0Nf5rg.css": "a660f493717d687d2bbe712f7544150a8f7e7cec6b8c7b773d0014f627f261b8",
+      "assets/dashboard-DSerTjRj.css": "50f24679427b290710121cd6614e97582adad70a5dab9a97ce52244deb132380",
+      "assets/VideoPlayer-D7cUirPU.css": "b2e06cb9716bfba5a187159f98cc21f62053074423d0c02361646592ff435597",
+      "assets/JourneyStudioPage-B08Z4BTM.css": "d790bffb6f2b50ada495e8214dc15c63a6c599369182b26ed2b8a32c90c6b534"
+    },
+    "css_identical_to_b1": true,
+    "headers_identical_to_b1": true,
+    "headers_sha256": "56cbcf5e451cea305c533232461c5d44de7fdcbf51415a2ed2941ccecee30322",
+    "foreign_project_modules": 0,
+    "stock_node_server_modules": 0,
+    "gl_split": "passed",
+    "artifact_scan": "passed (446 files)"
+  },
+  "browser_provenance": {
+    "packages": 4,
+    "verified_package_files": 17,
+    "chunks": 2,
+    "sri_verified": true
+  },
+  "commands": [
+    "cd client && node ../node_modules/vitest/vitest.mjs run src/components/Map/basemapLabels.test.ts src/components/Map/useBasemapLanguage.test.ts tests/integration/mapProviderSettings.test.tsx src/components/Settings/useMapSettingsForm.test.ts src/components/Settings/MapSettingsTab.test.tsx src/components/Settings/mapSettingsModel.test.ts src/components/Settings/MapboxPreview.test.tsx src/components/Map/glProviders.test.ts src/components/Map/glSupport.test.ts src/components/Map/offlineBasemap.test.ts src/components/Map/MapViewAuto.offline.test.tsx src/components/Map/MapViewAuto.webgl.test.tsx src/components/Map/mapboxSetup.test.ts src/components/Map/MapViewGL.test.tsx src/components/Journey/JourneyMapGL.test.tsx src/components/Journey/JourneyMap.test.tsx src/native/offlineTiles.test.ts src/native/glSchemes.test.ts src/native/tileCache.test.ts src/utils/webgl.test.ts tests/unit/sync/glPrefetcher.test.ts src/sync/openCacheStorage.test.ts src/integrations/family/familyMapSettings.test.tsx src/components/Map/maplibreBuildings.test.ts src/components/Map/renderPlacePin.test.ts src/utils/geo.test.ts --maxWorkers=4",
+    "cd client && node ../node_modules/typescript/bin/tsc --noEmit",
+    "scoped TypeScript program: strictNullChecks/noImplicitAny on all five new files, dependency diagnostics reported separately",
+    "paired ESLint against bb62c4c, all fifteen touched TS files",
+    "node client/scripts/check-maplibre-browser.mjs <fresh-output> <qualified-dist>",
+    "node scripts/family/collect-runtime.mjs <fresh-output>",
+    "python3 scripts/family/runtime_inventory.py --module-map <modules.json> --dist <dist> --cache <existing-offline-cache> --out <private-record>",
+    "bash scripts/publish-corresponding-source.sh --check --out <fresh-private-output>"
+  ],
+  "references": [
+    "https://maplibre.org/maplibre-gl-js/docs/examples/change-a-maps-language/",
+    "https://openmaptiles.org/docs/schema/",
+    "https://maplibre.org/maplibre-style-spec/expressions/"
+  ],
+  "remaining": [
+    "S07d2c3c2 actual terrain/provider data and controls",
+    "Journey/reservation library-marker acceptance",
+    "style/product decisions and distributable provider route",
+    "S07d3 publication review, hosted Edge/Auth, recovery/staging and official-device acceptance"
+  ],
+  "source_check_scope": {
+    "mode": "check-only",
+    "when": "after documentation commit",
+    "source_publication": false
+  }
+}

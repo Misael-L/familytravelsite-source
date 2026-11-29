@@ -1,5 +1,8 @@
 # Integration preview cutover and fallback
 
+The next user-facing preview also requires the [Route Planning, Tours, linked Journal and Collab acceptance checks](trek-5.1.4-preview-feature-acceptance.md). The production preflight below is a historical checkpoint for the supported-core build.
+
+
 The website source can recover scoped task and packing saves on schema 155. Production and integration preview still run releases that call the direct table writers and legacy packing RPCs. Schema 155 refuses those operations. Promotion therefore needs an ordered database and website cutover across every client that uses the target project. A preview-only Worker change offers no protection to older tabs that send requests straight to Supabase. [Observed hosted versions](supported-core-readiness/recheck-20261121-schema154/hosted-postgres1712-and-worker-binding.json)
 
 ## Local rehearsal
@@ -115,6 +118,30 @@ After replaying the 67 migrations, the scoped APIs were exercised again. Chrome 
 The browser helper accepts one preselected trip, one operation ID and one target ID at a time and uses the existing restricted APIs. Use a fresh operator browser context and verify the exact HTML URL and bytes before handing it a short-lived MFA session in memory. Save operation and target IDs before invoking the helper so a lost reply can be reconciled. Keep the recovery page's `connect-src 'none'` policy. Generate a separate acceptance page with a policy pinned to the exact Supabase origin. The preview package dry run verified static asset handling with that page included. Its loopback configuration is a fixture and has no deployment or corresponding-source binding. [Acceptance browser helper](../../scripts/family/scoped-acceptance-client.mjs)
 
 Before another cutover window, prepare a source-bound preview asset with the approved API origin and confirm delivery to an isolated browser context. During an explicitly approved preflight on schema 88, capture the existing managed API setting and active Worker versions. Pause and drain writers. Expose only the inert test profile, compare direct ordinary requests with the designated MFA probe, and confirm the GraphQL and other write routes independently. Restore the exact original setting, verify both websites and remove the temporary profile after its removal propagates. Run zero migrations in this preflight. Stop on imperfect propagation or reversal. A successful preflight and a fresh verified X8 capture are prerequisites for the migration window.
+
+## Verified preview acceptance package
+
+The maintenance configuration targets the integration preview and uses the read-only recovery build from `4b9ea419a`. The Worker serves the exact `/release-acceptance.html` path only on that preview origin. It verifies the pinned Supabase origin and the fallback asset's source commit before generating the page. The response exposes its source commit in `X-Family-Acceptance-Source`. It is uncached and includes no credentials, client scripts, app startup or service-worker registration. The separate recovery tool keeps its original network policy. [Package and delivery evidence](supported-core-readiness/recheck-20261121-schema154/cloudflare-preview-acceptance-binding.json)
+
+The fallback build, 15 Worker contract checks, both Wrangler dry runs and the source and artifact scans passed. Local Wrangler and Chrome verified the acceptance page's exact URL, source header, bytes and destination restriction. A stale build, the production origin and an incorrect method were refused. The normal fallback configuration served no acceptance page. No hosted software or setting was changed. [Maintenance configuration](../../wrangler.acceptance.jsonc)
+
+For hosted preflight, obtain approval to upload and temporarily activate this preview version, publish corresponding source for the exact build, and switch the shared API to an inert test schema and back. Before any hosted change, record the current Worker versions, API settings including the exact exposed schemas, and ordinary authenticated reads. Verify the uploaded bytes, source header and lack of redirect in a fresh browser context before registering the designated QA session or starting the settings switch. Confirm the schema 88 ledger and pause and drain the applicable write routes. After the probe, restore the original API setting, export and Storage admission, and Worker versions. Verify both sites and the GraphQL response, then remove the temporary test schema after the original exposure has propagated. This preflight runs zero migrations.
+
+## Hosted preview rehearsal and database approval checkpoint
+
+The acceptance version briefly served the integration preview. Cloudflare served the pinned HTML and source header at the exact URL, and the public source tag `source-20261122-4b9ea41` matches that Worker version. A fresh Chrome window loaded the page. An existing service worker answered the same navigation with the older app shell, so keep using a fresh context for acceptance. Production traffic stayed on its earlier version. [Hosted observations](supported-core-readiness/recheck-20261121-schema154/hosted-preflight-attempt.json)
+
+A disposable QA account passed the ordinary and MFA-authenticated baseline REST checks. Automatic review refused the proposed production SQL at the Run action. That transaction would create an inert, session-restricted smoke schema, pause the export schedule and temporarily revoke two export RPC grants. It requires explicit approval at action time. The SQL did not run, and the Data API schema switch did not start.
+
+The original preview version and both sites' entry and service-worker bytes were verified. The API still exposes `public` and `graphql_public`, and the GraphQL response still indicates the extension is disabled. The 88-entry ledger, active export schedule and both grants matched the original state. The temporary QA account and its profile were removed. The verified Worker version and public source tag are available for a retry when the specific SQL is approved. The API switch rehearsal still remains, and it runs zero migrations.
+
+## Hosted Data API preflight passed
+
+The approved production transaction installed one inert session-restricted function in an empty temporary schema and paused scheduled exports and their two service-role permissions. With the schema selected as the sole Data API exposure, the designated MFA session reached the test function. The ordinary session and direct application read and write routes were denied. The GraphQL endpoint served no application data. [Hosted preflight evidence](supported-core-readiness/recheck-20261121-schema154/hosted-preflight-pass.json)
+
+The original `public` and `graphql_public` exposure and normal REST and GraphQL responses were verified after restoration. Scheduled exports and their original two grants are active again. The temporary schema, QA account and associated profile were removed. The ledger still contains 88 versions, and no migration ran. Both Cloudflare Workers still serve their previous versions. The existing integration preview opens the sign-in screen and does not serve the newer release candidate.
+
+The verified upstream TREK 5.1.4 commit is in the Family integration history. The supported planner, Tasks and Packing behavior has local signed-in browser evidence. The current hosted preview uses the earlier release. The 67-version migration and coordinated website activation belong in a separately authorized window with a fresh verified X8 recovery point. [Preview feature scope and local evidence](core-release-prerequisites.md#scope-of-the-first-preview)
 
 ## Cutover decisions
 

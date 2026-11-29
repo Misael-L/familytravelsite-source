@@ -6,7 +6,7 @@ const item = (id: string): NavItemDef => ({ id, to: `/${id}`, label: id, icon: L
 const ids = (xs: NavItemDef[]) => xs.map((x) => x.id)
 
 // Dashboard + four global addons in store order.
-const items = [item('dashboard'), item('vacay'), item('atlas'), item('journey'), item('collections')]
+const items = [item('dashboard'), item('vacay'), item('atlas'), item('collections'), item('journey')]
 
 describe('buildNavItems', () => {
   const t = (k: string) => k // untranslated → falls back to the addon/plugin name
@@ -28,9 +28,8 @@ describe('splitMobileNav', () => {
   it('docks the top two enabled defaults when there is no config', () => {
     for (const cfg of [undefined, { bar: [], more: [] }]) {
       const s = splitMobileNav(items, cfg)
-      expect(ids(s.bar)).toEqual(['dashboard', 'vacay', 'journey'])
-      // Atlas is still reachable, one tap further under More.
-      expect(ids(s.more)).toEqual(['atlas', 'collections'])
+      expect(ids(s.bar)).toEqual(['dashboard', 'vacay', 'atlas'])
+      expect(ids(s.more)).toEqual(['collections', 'journey'])
     }
   })
 
@@ -41,9 +40,9 @@ describe('splitMobileNav', () => {
   })
 
   it('fills the free slot from the next default rather than leaving it empty', () => {
-    const s = splitMobileNav([item('dashboard'), item('atlas'), item('journey')], undefined)
-    expect(ids(s.bar)).toEqual(['dashboard', 'journey', 'atlas'])
-    expect(ids(s.more)).toEqual([])
+    const s = splitMobileNav([item('dashboard'), item('atlas'), item('collections'), item('journey')], undefined)
+    expect(ids(s.bar)).toEqual(['dashboard', 'atlas', 'collections'])
+    expect(ids(s.more)).toEqual(['journey'])
   })
 
   it('leaves an account that picked its own dock alone', () => {

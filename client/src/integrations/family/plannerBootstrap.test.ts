@@ -8,8 +8,13 @@ const cohort = vi.hoisted(() => ({
   install: vi.fn(),
   dispose: vi.fn(),
   release: vi.fn(),
+  mode: undefined as 'write' | 'read' | 'blocked' | undefined,
+  options: [] as Array<{ bookingCreation?: boolean | 'native' }>,
 }));
-vi.mock('./plannerCohort', () => ({ createFamilyPlannerCohort: () => cohort }));
+vi.mock('./plannerCohort', () => ({ createFamilyPlannerCohort: (_repo: unknown, options: { bookingCreation?: boolean | 'native' }) => {
+  cohort.options.push(options); return cohort;
+} }));
+vi.mock('./corePrimaryProfile', () => ({ primaryCoreMode: () => cohort.mode }));
 const repository = {} as FamilyFrontendRepository;
 const request = (pathname: string): FamilyRequest => ({
   method: 'GET',
@@ -17,9 +22,15 @@ const request = (pathname: string): FamilyRequest => ({
   query: new URLSearchParams(),
   body: undefined,
 });
-afterEach(() => vi.resetAllMocks());
+afterEach(() => { vi.resetAllMocks(); cohort.mode = undefined; cohort.options.length = 0; });
 
 describe('ordinary Family planner composition', () => {
+  it.each(['write', 'read', 'blocked', undefined] as const)('only the bound primary writer selects native booking admission: %s', (mode) => {
+    cohort.mode = mode; cohort.install.mockReturnValue(cohort.release);
+    const binding = installFamilyPlanner(repository, vi.fn());
+    expect(cohort.options[0].bookingCreation).toBe(mode === 'write' ? 'native' : false);
+    binding.dispose();
+  });
   it('keeps auth/public/account startup outside the private planner session', async () => {
     const app = vi.fn().mockResolvedValue({ account: true });
     cohort.install.mockReturnValue(cohort.release);
@@ -87,6 +98,32 @@ describe('ordinary Family planner composition', () => {
     await binding.handle(r);
     expect(cohort.handle.mock.calls[0][0]).toBe(r);
     expect(app).not.toHaveBeenCalled();
+    binding.dispose();
+  });
+  it('routes receipt-based copy and Trash listing and restore to the application', async () => {
+    cohort.install.mockReturnValue(cohort.release);
+    cohort.handle.mockResolvedValue({ owned: true });
+    const app = vi.fn().mockResolvedValue({ trip: 'saved' });
+    const binding = installFamilyPlanner(repository, app);
+    const copy = {
+      ...request('/trips/abc/copy'),
+      method: 'POST',
+      body: { operation_id: 'original', title: 'Copy' },
+    };
+    const restore = {
+      ...request('/trips/abc/restore'),
+      method: 'POST',
+      body: { expected_revision: 7 },
+    };
+
+    for (const command of [copy, request('/trips/recovery'), restore]) {
+      await expect(binding.handle(command)).resolves.toEqual({ trip: 'saved' });
+      expect(app.mock.lastCall?.[0]).toBe(command);
+    }
+    const legacyCopy = { ...copy, body: { title: 'Copy' } };
+    await expect(binding.handle(legacyCopy)).resolves.toEqual({ owned: true });
+    expect(cohort.handle.mock.lastCall?.[0]).toBe(legacyCopy);
+    expect(app).toHaveBeenCalledTimes(3);
     binding.dispose();
   });
   it('refuses all dispatch after release instead of falling back to legacy', async () => {

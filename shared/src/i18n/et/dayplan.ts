@@ -1,6 +1,19 @@
 import type { TranslationStrings } from '../types';
 
 const dayplan: TranslationStrings = {
+  'planner.relativeDays.one': '{count} päev · Kuupäevad valimata',
+  'planner.relativeDatesHelp.one':
+    'Vali oma {count}-päevase reisi algus. Päevad, külastused ja märkmed jäävad oma kohale.',
+  'planner.relativeDays': '{count} päeva · Kuupäevad valimata',
+  'planner.chooseTripDates': 'Vali reisi kuupäevad',
+  'planner.chooseDates': 'Vali kuupäevad',
+  'planner.relativeDatesHelp': 'Vali oma {count}-päevase reisi algus. Päevad, külastused ja märkmed jäävad oma kohale.',
+  'planner.assignedEnd': 'Lõpeb {date}',
+  'planner.saveDates': 'Salvesta kuupäevad',
+  'planner.retryDateSave': 'Proovi uuesti salvestada',
+  'planner.reloadDates': 'Enne kuupäevade valimist laadi reis uuesti.',
+  'planner.saveDatesError': 'Reisi kuupäevi ei saanud salvestada. Proovi uuesti.',
+  'planner.tripStartDate': 'Reisi alguskuupäev',
   'dayplan.icsTooltip': 'Ekspordi kalender (ICS)',
   'dayplan.emptyDay': 'Sellele päevale pole kohti plaanitud',
   'dayplan.addPlaceHere': 'Lisa koht sellele päevale',

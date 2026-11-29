@@ -1,0 +1,1010 @@
+{
+  "format": "family-baseline-network-inventory-v1",
+  "review_path": "docs/family-integration/baseline-network-traces.json",
+  "scope": "Syntactic direct fetch and WebSocket/EventSource/XMLHttpRequest constructors in tracked client and Supabase data modules, including dormant branches and locally shadowed names. Import paths include literal dynamic imports, not proof of function or feature execution. Excludes aliases, arbitrary object/dependency fetch methods, SDK/native internals and other entry points; runtime reviews and existing adapter tests qualify those boundaries separately.",
+  "summary": {
+    "direct_declarations": 57,
+    "source_files": 43,
+    "operations": {
+      "WebSocket": 2,
+      "fetch": 55
+    },
+    "surfaces": {
+      "current_source": 38,
+      "family_backend": 2,
+      "retained_legacy_adapter": 17
+    },
+    "groups": {
+      "assistant_and_stock_services": 5,
+      "calendar_export": 2,
+      "calendar_subscription": 3,
+      "native_deferred": 5,
+      "private_bytes": 9,
+      "public_map_resources": 6,
+      "public_reference_data": 6,
+      "public_routing": 7,
+      "realtime": 4,
+      "retained_geocoder": 1,
+      "session_and_connectivity": 7,
+      "static_shell_and_fonts": 2
+    },
+    "declarations_with_potential_main_import_path": 50
+  },
+  "groups": {
+    "family_transport": {
+      "owner": "B01",
+      "disposition": "Family bootstrap installs both Axios and same-origin /api fetch adapters before startNativeApp and React render. Non-/api or different-origin requests delegate to wrapped native fetch. Refused handlers return typed errors without falling through to a stock Node server. SDK fetch is separately wrapped by the planner/task boundary. Source ordering and local fixtures only."
+    },
+    "assistant_and_stock_services": {
+      "owner": "R05",
+      "disposition": "Assistant SSE, local-LLM pull and stock backup downloads are source declarations, not installed Family services. Managed assistant status routes are disabled. If manually reached, same-origin /api requests meet the same Family adapter; missing handlers/refused writes do not establish SSE, LLM or stock backup support. The Family export service is a different B03 path."
+    },
+    "realtime": {
+      "owner": "B01",
+      "disposition": "Current connect/reconnect/joinTrip/leaveTrip select the installed Family realtimeBridge, which owns the retained Supabase familyRealtime controller and context generations. Stock /auth/ws-token and /ws construction are bypassed. Studio book/cursor operations have no corresponding Family driver API and do not establish book presence support. Retained stock websocket source must not be mistaken for another running server."
+    },
+    "private_bytes": {
+      "owner": "B03",
+      "disposition": "Current file open URLs are /api/family/files/:id/open and are intercepted by applicationHandler, observeFile and readObservedFile; signed Storage fetch omits credentials and rejects redirects, with observation checks through asynchronous body consumption. useFilePreview installs the Family lease port, retires on actor/session/trip/route changes and supplies temporary blob URLs to markdown/image/PDF views. Generic resource-token fallback is not a grant of access: the original Family file URL still traverses the adapter. Current/retained sync and download helpers preserve their own caller/cache ownership; their imports do not qualify the full upload/download feature. External place pictures and prepared offline bytes remain separate from file authorization."
+    },
+    "public_routing": {
+      "owner": "B11",
+      "disposition": "OSRM/Valhalla direct requests send route coordinates to the selected routing provider and obey their source signal/profile/retry/fallback rules. The same-origin Valhalla relay goes through the Family adapter and is unavailable without a Family service; installing MapLibre is not a routing backend. Retained RouteCalculator exports are reviewed as potential imports, not evidence that old editor UI executes them. Provider qualification and source-distribution review remain the existing recorded map work, not a new routing implementation."
+    },
+    "public_map_resources": {
+      "owner": "B11",
+      "disposition": "Current and retained tile/gl/terrain prefetch and native offline protocol loaders read provider styles/tiles/glyphs/elevation resources; these are public map assets, not Family commands. Native offline loading is capability gated; browser renderer/SW paths are separate. Existing cache/terrain attribution tests qualify their local behavior, not provider uptime or hosted routing."
+    },
+    "public_reference_data": {
+      "owner": "B08",
+      "disposition": "Current/retained FX hooks call public Frankfurter using currency codes and cached rates; this does not save trip currency or expenses. Family weather calls use the capped Open-Meteo adapter, country geometry is a bundled static asset, and Nager country/holiday requests use the backend source deadline/byte cap with credentials omitted. Account-specific writes remain the Family settings/expense/proposal contracts, not these public fetches."
+    },
+    "calendar_subscription": {
+      "owner": "B11",
+      "disposition": "Dashboard Family mode mounts retained FamilyCalendarSubscribeModal with observed Family/person scope and manage-calendar-feed Edge service. Stock user-token dialog is the non-Family branch. Desktop and phone per-trip feed dialogs require !isFamilyFrontendActive(); token GET/POST/PUT/DELETE therefore do not establish a Family per-trip feed. The Family helper uses JWT and publishable key directly for Edge GET and SDK invoke for writes. Hosted Edge/SQL acceptance remains a separate requirement."
+    },
+    "calendar_export": {
+      "owner": "B11",
+      "disposition": "Family ICS export uses loadFamilyPlanExport/buildFamilyPlanIcs and source action ownership before delivery. Both stock raw export.ics and export.gpx fetches are after Family branches; Family GPX is explicitly disabled/refused. The presence of raw GET declarations is not support for the stock export endpoints."
+    },
+    "native_deferred": {
+      "owner": "A02",
+      "disposition": "startNativeApp runs after installFamilyFrontend and returns early outside native. Its in-page /api/health/features fetch is therefore intercepted in Family mode. Official shell pre-load server discovery is outside this JavaScript shim and still needs a real deployed capability endpoint and later A02 acceptance. Wallet actions gate native capabilities/OS but their stock pass endpoints are not Family services. Widget cover/weather persistence belongs to native widgets; source imports do not qualify private native storage or cross-account retirement."
+    },
+    "session_and_connectivity": {
+      "owner": "B08",
+      "disposition": "Current logout raw POST passes through Family applicationHandler to Family Auth; stock OIDC exchange is not Supabase OAuth acceptance and Family config does not advertise that stock SSO flow. Current /api/health is specially bridged to Supabase Auth health. Retained connectivity has its own Supabase health target and stop/start lifecycle; both source modules can be imported without both controllers running. Raw push DELETE is bounded best-effort teardown, not a working Family push subscription backend. Existing auth/private-session fixtures check local cancellation and retirement; no hosted sign-in claim."
+    },
+    "static_shell_and_fonts": {
+      "owner": "B01",
+      "disposition": "serviceWorkerShell fetch repairs declared same-origin static shell assets using deadline/cache/redirect rules; it does not cache Family JSON or private uploads. Studio snapshotFonts fetches chosen font assets for document rendering and does not implement the assistant service. SDK-internal font/map/image requests and browser-generated requests remain outside the direct-call inventory."
+    },
+    "retained_geocoder": {
+      "owner": "B09",
+      "disposition": "Retained journeys.ts exports a Mapbox geocoder conditional on a configured token; module import alone does not imply that export is called. Its retained JourneyDetailPageEntryEditor caller must be checked independently from current Journey UI. The selected MapLibre candidate does not promise Mapbox styles or this old geocoder; preserving saved Mapbox preferences is not authorization to activate a token/provider."
+    }
+  },
+  "runtime_review": {
+    "status": "source_boundary_review_complete_not_product_acceptance",
+    "entry": "client/src/main.tsx",
+    "order": [
+      "installFamilyFrontend",
+      "startNativeApp",
+      "React createRoot render"
+    ],
+    "feature_boundary": "Family application addons/config/profile plus current navbar/controller capability checks select the visible surface; compiled Family feature defaults and effective-family hydration remain distinct from the production write profile and server permission. A visible feature or passing frontend guard is never equivalent to a supported mutation.",
+    "retained": "Static paths show potentially linked modules, including re-export barrels and unused functions. Retained Family Auth, realtime, settings, calendar and backend facades remain intentional imports. Retained full pages and stock clients are not declared active merely because a data module is linked.",
+    "incomplete_features": "Existing declaration workflow traces retain the exact handler/model/permission/save/reload gaps under B02–B11. B01 inventory closure does not enable them or require resolving deferred A02/R05 services.",
+    "limits": [
+      "No application module, SDK or HTTP request is executed by this inventory.",
+      "Aliases, callback delegates, arbitrary object fetch methods, SDK internals, native shell discovery and renderer-generated requests require their separate reviewed boundaries.",
+      "Literal import graph covers only the tracked source scopes and includes dormant branches; no global whole-program runtime reachability claim."
+    ]
+  },
+  "declarations": [
+    {
+      "file": "client/src/api/assistant.ts",
+      "line": 89,
+      "operation": "fetch",
+      "expression": "fetch",
+      "destination_expression": "`/api${path}`",
+      "options_expression": "{\n    method: 'POST',\n    credentials: 'include',\n    headers,\n    body: form ? body : JSON.stringify(body),\n    signal,\n  }",
+      "surface": "current_source",
+      "potential_import_path": [
+        "client/src/main.tsx",
+        "client/src/App.tsx",
+        "client/src/components/Assistant/AssistantHost.tsx",
+        "client/src/store/assistantStore.ts",
+        "client/src/api/assistant.ts"
+      ],
+      "review": "assistant_and_stock_services"
+    },
+    {
+      "file": "client/src/api/authUrl.ts",
+      "line": 4,
+      "operation": "fetch",
+      "expression": "fetch",
+      "destination_expression": "'/api/auth/resource-token'",
+      "options_expression": "{\n      method: 'POST',\n      headers: { 'Content-Type': 'application/json' },\n      credentials: 'include',\n      body: JSON.stringify({ purpose }),\n    }",
+      "surface": "current_source",
+      "potential_import_path": [
+        "client/src/main.tsx",
+        "client/src/integrations/family/bootstrap.ts",
+        "client/src/repo/filePreview.ts",
+        "client/src/api/authUrl.ts"
+      ],
+      "review": "private_bytes"
+    },
+    {
+      "file": "client/src/api/authUrl.ts",
+      "line": 40,
+      "operation": "fetch",
+      "expression": "fetch",
+      "destination_expression": "url",
+      "options_expression": "{ credentials: 'include' }",
+      "surface": "current_source",
+      "potential_import_path": [
+        "client/src/main.tsx",
+        "client/src/integrations/family/bootstrap.ts",
+        "client/src/repo/filePreview.ts",
+        "client/src/api/authUrl.ts"
+      ],
+      "review": "private_bytes"
+    },
+    {
+      "file": "client/src/api/client.ts",
+      "line": 627,
+      "operation": "fetch",
+      "expression": "fetch",
+      "destination_expression": "'/api/admin/llm/local/pull'",
+      "options_expression": "{\n      method: 'POST',\n      credentials: 'include',\n      headers: { 'content-type': 'application/json' },\n      body: JSON.stringify({ baseUrl, model }),\n    }",
+      "surface": "current_source",
+      "potential_import_path": [
+        "client/src/main.tsx",
+        "client/src/App.tsx",
+        "client/src/api/client.ts"
+      ],
+      "review": "assistant_and_stock_services"
+    },
+    {
+      "file": "client/src/api/client.ts",
+      "line": 1562,
+      "operation": "fetch",
+      "expression": "fetch",
+      "destination_expression": "`/api/backup/download/${filename}`",
+      "options_expression": "{\n      credentials: 'include',\n    }",
+      "surface": "current_source",
+      "potential_import_path": [
+        "client/src/main.tsx",
+        "client/src/App.tsx",
+        "client/src/api/client.ts"
+      ],
+      "review": "assistant_and_stock_services"
+    },
+    {
+      "file": "client/src/api/valhallaRelay.ts",
+      "line": 12,
+      "operation": "fetch",
+      "expression": "fetch",
+      "destination_expression": "`/api/routing/valhalla/${action}`",
+      "options_expression": "{\n    method: 'POST',\n    credentials: 'include',\n    headers: { 'Content-Type': 'application/json' },\n    body: JSON.stringify(body),\n    signal,\n  }",
+      "surface": "current_source",
+      "potential_import_path": [
+        "client/src/main.tsx",
+        "client/src/App.tsx",
+        "client/src/mobile/screens/trip/MTripShell.tsx",
+        "client/src/mobile/screens/trip/sheets/MTripSheets.tsx",
+        "client/src/mobile/screens/trip/roadtrip/MRtInfoSheet.tsx",
+        "client/src/components/Map/valhallaRoute.ts",
+        "client/src/repo/valhallaRelayRepo.ts",
+        "client/src/api/valhallaRelay.ts"
+      ],
+      "review": "public_routing"
+    },
+    {
+      "file": "client/src/api/websocket.ts",
+      "line": 80,
+      "operation": "fetch",
+      "expression": "fetch",
+      "destination_expression": "'/api/auth/ws-token'",
+      "options_expression": "{\n      method: 'POST',\n      credentials: 'include',\n    }",
+      "surface": "current_source",
+      "potential_import_path": [
+        "client/src/main.tsx",
+        "client/src/integrations/family/bootstrap.ts",
+        "client/src/api/websocket.ts"
+      ],
+      "review": "realtime"
+    },
+    {
+      "file": "client/src/api/websocket.ts",
+      "line": 144,
+      "operation": "WebSocket",
+      "expression": "WebSocket",
+      "destination_expression": "url",
+      "options_expression": null,
+      "surface": "current_source",
+      "potential_import_path": [
+        "client/src/main.tsx",
+        "client/src/integrations/family/bootstrap.ts",
+        "client/src/api/websocket.ts"
+      ],
+      "review": "realtime"
+    },
+    {
+      "file": "client/src/components/Dashboard/useCurrencyConverter.ts",
+      "line": 43,
+      "operation": "fetch",
+      "expression": "fetch",
+      "destination_expression": "`https://api.frankfurter.dev/v2/rates?base=${encodeURIComponent(from)}`",
+      "options_expression": "{ signal: requestSignal }",
+      "surface": "current_source",
+      "potential_import_path": [
+        "client/src/main.tsx",
+        "client/src/App.tsx",
+        "client/src/pages/DashboardPage.tsx",
+        "client/src/components/Dashboard/useCurrencyConverter.ts"
+      ],
+      "review": "public_reference_data"
+    },
+    {
+      "file": "client/src/components/Files/FileManagerMarkdownPreviewModal.tsx",
+      "line": 16,
+      "operation": "fetch",
+      "expression": "fetch",
+      "destination_expression": "url",
+      "options_expression": "{ credentials: 'include' }",
+      "surface": "current_source",
+      "potential_import_path": [
+        "client/src/main.tsx",
+        "client/src/App.tsx",
+        "client/src/pages/FilesPage.tsx",
+        "client/src/components/Files/FileManager.tsx",
+        "client/src/components/Files/FileManagerMarkdownPreviewModal.tsx"
+      ],
+      "review": "private_bytes"
+    },
+    {
+      "file": "client/src/components/Map/RouteCalculator.ts",
+      "line": 112,
+      "operation": "fetch",
+      "expression": "fetch",
+      "destination_expression": "asked",
+      "options_expression": "{ signal }",
+      "surface": "current_source",
+      "potential_import_path": [
+        "client/src/main.tsx",
+        "client/src/App.tsx",
+        "client/src/pages/TripPlannerPage.tsx",
+        "client/src/components/Planner/DayPlanSidebar.tsx",
+        "client/src/components/Map/RouteCalculator.ts"
+      ],
+      "review": "public_routing"
+    },
+    {
+      "file": "client/src/components/Map/RouteCalculator.ts",
+      "line": 117,
+      "operation": "fetch",
+      "expression": "fetch",
+      "destination_expression": "plain",
+      "options_expression": "{ signal }",
+      "surface": "current_source",
+      "potential_import_path": [
+        "client/src/main.tsx",
+        "client/src/App.tsx",
+        "client/src/pages/TripPlannerPage.tsx",
+        "client/src/components/Planner/DayPlanSidebar.tsx",
+        "client/src/components/Map/RouteCalculator.ts"
+      ],
+      "review": "public_routing"
+    },
+    {
+      "file": "client/src/components/Map/valhallaRoute.ts",
+      "line": 578,
+      "operation": "fetch",
+      "expression": "fetch",
+      "destination_expression": "`${host}/${action}`",
+      "options_expression": "{\n    method: 'POST',\n    // A browser cannot set User-Agent, so this is the whole of what FOSSGIS asks a\n    // client to identify itself with. It costs a preflight, which is answered.\n    headers: { 'Content-Type': 'application/json', 'X-Client-Id': 'trek' },\n    body: JSON.stringify(body),\n    // An own Valhalla routes every day, so one that hangs would hold each of them up.\n    signal: host === FOSSGIS_VALHALLA ? signal : withDeadline(action, signal),\n  }",
+      "surface": "current_source",
+      "potential_import_path": [
+        "client/src/main.tsx",
+        "client/src/App.tsx",
+        "client/src/mobile/screens/trip/MTripShell.tsx",
+        "client/src/mobile/screens/trip/sheets/MTripSheets.tsx",
+        "client/src/mobile/screens/trip/roadtrip/MRtInfoSheet.tsx",
+        "client/src/components/Map/valhallaRoute.ts"
+      ],
+      "review": "public_routing"
+    },
+    {
+      "file": "client/src/components/Planner/IcsSubscribeModal.tsx",
+      "line": 57,
+      "operation": "fetch",
+      "expression": "fetch",
+      "destination_expression": "tokenUrl",
+      "options_expression": "{ credentials: 'include', signal: request.signal }",
+      "surface": "current_source",
+      "potential_import_path": [
+        "client/src/main.tsx",
+        "client/src/App.tsx",
+        "client/src/mobile/screens/dashboard/MDashboard.tsx",
+        "client/src/components/Dashboard/useDashboardCalendarSubscription.tsx",
+        "client/src/components/Planner/IcsSubscribeModal.tsx"
+      ],
+      "review": "calendar_subscription"
+    },
+    {
+      "file": "client/src/components/Planner/IcsSubscribeModal.tsx",
+      "line": 72,
+      "operation": "fetch",
+      "expression": "fetch",
+      "destination_expression": "tokenUrl",
+      "options_expression": "{ method, credentials: 'include' }",
+      "surface": "current_source",
+      "potential_import_path": [
+        "client/src/main.tsx",
+        "client/src/App.tsx",
+        "client/src/mobile/screens/dashboard/MDashboard.tsx",
+        "client/src/components/Dashboard/useDashboardCalendarSubscription.tsx",
+        "client/src/components/Planner/IcsSubscribeModal.tsx"
+      ],
+      "review": "calendar_subscription"
+    },
+    {
+      "file": "client/src/components/Planner/useTripExport.ts",
+      "line": 232,
+      "operation": "fetch",
+      "expression": "fetch",
+      "destination_expression": "`/api/trips/${tripId}/export.ics`",
+      "options_expression": "{ credentials: 'include' }",
+      "surface": "current_source",
+      "potential_import_path": [
+        "client/src/main.tsx",
+        "client/src/App.tsx",
+        "client/src/mobile/screens/trip/MTripShell.tsx",
+        "client/src/mobile/screens/trip/sheets/MTripSheets.tsx",
+        "client/src/mobile/screens/trip/sheets/MExportSheet.tsx",
+        "client/src/components/Planner/useTripExport.ts"
+      ],
+      "review": "calendar_export"
+    },
+    {
+      "file": "client/src/components/Planner/useTripExport.ts",
+      "line": 256,
+      "operation": "fetch",
+      "expression": "fetch",
+      "destination_expression": "`/api/trips/${tripId}/places/export.gpx${query}`",
+      "options_expression": "{ credentials: 'include' }",
+      "surface": "current_source",
+      "potential_import_path": [
+        "client/src/main.tsx",
+        "client/src/App.tsx",
+        "client/src/mobile/screens/trip/MTripShell.tsx",
+        "client/src/mobile/screens/trip/sheets/MTripSheets.tsx",
+        "client/src/mobile/screens/trip/sheets/MExportSheet.tsx",
+        "client/src/components/Planner/useTripExport.ts"
+      ],
+      "review": "calendar_export"
+    },
+    {
+      "file": "client/src/components/Studio/snapshotFonts.ts",
+      "line": 196,
+      "operation": "fetch",
+      "expression": "fetch",
+      "destination_expression": "url",
+      "options_expression": "{\n    credentials: 'same-origin',\n    cache: 'force-cache',\n    signal: AbortSignal.timeout(8_000),\n  }",
+      "surface": "current_source",
+      "potential_import_path": [
+        "client/src/main.tsx",
+        "client/src/App.tsx",
+        "client/src/pages/JourneyStudioPage.tsx",
+        "client/src/components/Studio/StudioShell.tsx",
+        "client/src/components/Studio/StudioAssistantPanel.tsx",
+        "client/src/components/Studio/pageSnapshot.ts",
+        "client/src/components/Studio/snapshotFonts.ts"
+      ],
+      "review": "static_shell_and_fonts"
+    },
+    {
+      "file": "client/src/components/Tours/terrain/terrainPrefetch.ts",
+      "line": 105,
+      "operation": "fetch",
+      "expression": "fetch",
+      "destination_expression": "url",
+      "options_expression": "{ signal: attempt.signal, mode: 'cors', cache: 'force-cache' }",
+      "surface": "current_source",
+      "potential_import_path": [
+        "client/src/main.tsx",
+        "client/src/App.tsx",
+        "client/src/pages/TripPlannerPage.tsx",
+        "client/src/pages/tripPlanner/TourPlannerMapStage.tsx",
+        "client/src/components/Tours/terrain/TourTerrainMap.tsx",
+        "client/src/components/Tours/terrain/useTourTerrain.ts",
+        "client/src/components/Tours/terrain/useTerrainPrefetch.ts",
+        "client/src/components/Tours/terrain/terrainPrefetch.ts"
+      ],
+      "review": "public_map_resources"
+    },
+    {
+      "file": "client/src/hooks/useExchangeRates.ts",
+      "line": 47,
+      "operation": "fetch",
+      "expression": "fetch",
+      "destination_expression": "`https://api.frankfurter.dev/v2/rates?base=${encodeURIComponent(upper)}`",
+      "options_expression": "{ signal: stop.signal }",
+      "surface": "current_source",
+      "potential_import_path": [
+        "client/src/main.tsx",
+        "client/src/App.tsx",
+        "client/src/pages/SharedTripPage.tsx",
+        "client/src/pages/sharedTrip/SharedListsViews.tsx",
+        "client/src/hooks/useExchangeRates.ts"
+      ],
+      "review": "public_reference_data"
+    },
+    {
+      "file": "client/src/integrations/family/applicationCountryGeo.ts",
+      "line": 11,
+      "operation": "fetch",
+      "expression": "fetch",
+      "destination_expression": "countryGeoUrl",
+      "options_expression": null,
+      "surface": "current_source",
+      "potential_import_path": [
+        "client/src/main.tsx",
+        "client/src/integrations/family/bootstrap.ts",
+        "client/src/integrations/family/applicationHandler.ts",
+        "client/src/integrations/family/applicationCountryGeo.ts"
+      ],
+      "review": "public_reference_data"
+    },
+    {
+      "file": "client/src/integrations/family/legacy/api/authUrl.ts",
+      "line": 4,
+      "operation": "fetch",
+      "expression": "fetch",
+      "destination_expression": "'/api/auth/resource-token'",
+      "options_expression": "{\n      method: 'POST',\n      headers: { 'Content-Type': 'application/json' },\n      credentials: 'include',\n      body: JSON.stringify({ purpose }),\n    }",
+      "surface": "retained_legacy_adapter",
+      "potential_import_path": null,
+      "review": "private_bytes"
+    },
+    {
+      "file": "client/src/integrations/family/legacy/api/authUrl.ts",
+      "line": 40,
+      "operation": "fetch",
+      "expression": "fetch",
+      "destination_expression": "url",
+      "options_expression": "{ credentials: 'include' }",
+      "surface": "retained_legacy_adapter",
+      "potential_import_path": null,
+      "review": "private_bytes"
+    },
+    {
+      "file": "client/src/integrations/family/legacy/api/client.ts",
+      "line": 240,
+      "operation": "fetch",
+      "expression": "fetch",
+      "destination_expression": "'/api/admin/llm/local/pull'",
+      "options_expression": "{\n      method: 'POST',\n      credentials: 'include',\n      headers: { 'content-type': 'application/json' },\n      body: JSON.stringify({ baseUrl, model }),\n    }",
+      "surface": "retained_legacy_adapter",
+      "potential_import_path": [
+        "client/src/main.tsx",
+        "client/src/App.tsx",
+        "client/src/integrations/family/legacy/store/authStore.ts",
+        "client/src/integrations/family/legacy/api/client.ts"
+      ],
+      "review": "assistant_and_stock_services"
+    },
+    {
+      "file": "client/src/integrations/family/legacy/api/client.ts",
+      "line": 819,
+      "operation": "fetch",
+      "expression": "fetch",
+      "destination_expression": "`/api/backup/download/${filename}`",
+      "options_expression": "{\n      credentials: 'include',\n    }",
+      "surface": "retained_legacy_adapter",
+      "potential_import_path": [
+        "client/src/main.tsx",
+        "client/src/App.tsx",
+        "client/src/integrations/family/legacy/store/authStore.ts",
+        "client/src/integrations/family/legacy/api/client.ts"
+      ],
+      "review": "assistant_and_stock_services"
+    },
+    {
+      "file": "client/src/integrations/family/legacy/api/websocket.ts",
+      "line": 50,
+      "operation": "fetch",
+      "expression": "fetch",
+      "destination_expression": "'/api/auth/ws-token'",
+      "options_expression": "{\n      method: 'POST',\n      credentials: 'include',\n    }",
+      "surface": "retained_legacy_adapter",
+      "potential_import_path": [
+        "client/src/main.tsx",
+        "client/src/App.tsx",
+        "client/src/integrations/family/legacy/store/authStore.ts",
+        "client/src/integrations/family/legacy/api/websocket.ts"
+      ],
+      "review": "realtime"
+    },
+    {
+      "file": "client/src/integrations/family/legacy/api/websocket.ts",
+      "line": 113,
+      "operation": "WebSocket",
+      "expression": "WebSocket",
+      "destination_expression": "url",
+      "options_expression": null,
+      "surface": "retained_legacy_adapter",
+      "potential_import_path": [
+        "client/src/main.tsx",
+        "client/src/App.tsx",
+        "client/src/integrations/family/legacy/store/authStore.ts",
+        "client/src/integrations/family/legacy/api/websocket.ts"
+      ],
+      "review": "realtime"
+    },
+    {
+      "file": "client/src/integrations/family/legacy/components/Map/RouteCalculator.ts",
+      "line": 34,
+      "operation": "fetch",
+      "expression": "fetch",
+      "destination_expression": "url",
+      "options_expression": "{ signal }",
+      "surface": "retained_legacy_adapter",
+      "potential_import_path": null,
+      "review": "public_routing"
+    },
+    {
+      "file": "client/src/integrations/family/legacy/components/Map/RouteCalculator.ts",
+      "line": 225,
+      "operation": "fetch",
+      "expression": "fetch",
+      "destination_expression": "url",
+      "options_expression": "{ signal }",
+      "surface": "retained_legacy_adapter",
+      "potential_import_path": null,
+      "review": "public_routing"
+    },
+    {
+      "file": "client/src/integrations/family/legacy/components/Map/RouteCalculator.ts",
+      "line": 259,
+      "operation": "fetch",
+      "expression": "fetch",
+      "destination_expression": "url",
+      "options_expression": "{ signal }",
+      "surface": "retained_legacy_adapter",
+      "potential_import_path": null,
+      "review": "public_routing"
+    },
+    {
+      "file": "client/src/integrations/family/legacy/data/supabase/journeys.ts",
+      "line": 576,
+      "operation": "fetch",
+      "expression": "fetch",
+      "destination_expression": "url.toString()",
+      "options_expression": null,
+      "surface": "retained_legacy_adapter",
+      "potential_import_path": [
+        "client/src/main.tsx",
+        "client/src/integrations/family/bootstrap.ts",
+        "client/src/integrations/family/applicationHandler.ts",
+        "client/src/integrations/family/journeyHandler.ts",
+        "client/src/integrations/family/legacy/data/supabase/journeys.ts"
+      ],
+      "review": "retained_geocoder"
+    },
+    {
+      "file": "client/src/integrations/family/legacy/hooks/useExchangeRates.ts",
+      "line": 43,
+      "operation": "fetch",
+      "expression": "fetch",
+      "destination_expression": "`https://api.frankfurter.dev/v2/rates?base=${encodeURIComponent(upper)}`",
+      "options_expression": null,
+      "surface": "retained_legacy_adapter",
+      "potential_import_path": null,
+      "review": "public_reference_data"
+    },
+    {
+      "file": "client/src/integrations/family/legacy/pages/login/useLogin.ts",
+      "line": 150,
+      "operation": "fetch",
+      "expression": "fetch",
+      "destination_expression": "'/api/auth/oidc/exchange?code=' + encodeURIComponent(oidcCode)",
+      "options_expression": "{ credentials: 'include' }",
+      "surface": "retained_legacy_adapter",
+      "potential_import_path": null,
+      "review": "session_and_connectivity"
+    },
+    {
+      "file": "client/src/integrations/family/legacy/store/authStore.ts",
+      "line": 398,
+      "operation": "fetch",
+      "expression": "fetch",
+      "destination_expression": "'/api/auth/logout'",
+      "options_expression": "{ method: 'POST', credentials: 'include' }",
+      "surface": "retained_legacy_adapter",
+      "potential_import_path": [
+        "client/src/main.tsx",
+        "client/src/App.tsx",
+        "client/src/integrations/family/legacy/store/authStore.ts"
+      ],
+      "review": "session_and_connectivity"
+    },
+    {
+      "file": "client/src/integrations/family/legacy/sync/connectivity.ts",
+      "line": 74,
+      "operation": "fetch",
+      "expression": "fetch",
+      "destination_expression": "target.url",
+      "options_expression": "{\n      method: 'GET',\n      credentials: familyPlane ? 'omit' : 'include',\n      cache: 'no-store',\n      headers: target.headers,\n      redirect: 'manual',\n      signal: ctrl.signal,\n    }",
+      "surface": "retained_legacy_adapter",
+      "potential_import_path": [
+        "client/src/main.tsx",
+        "client/src/App.tsx",
+        "client/src/integrations/family/legacy/store/authStore.ts",
+        "client/src/integrations/family/legacy/api/client.ts",
+        "client/src/integrations/family/legacy/api/transport.ts",
+        "client/src/integrations/family/legacy/sync/connectivity.ts"
+      ],
+      "review": "session_and_connectivity"
+    },
+    {
+      "file": "client/src/integrations/family/legacy/sync/tilePrefetcher.ts",
+      "line": 169,
+      "operation": "fetch",
+      "expression": "fetch",
+      "destination_expression": "url",
+      "options_expression": "{ mode: 'no-cors' }",
+      "surface": "retained_legacy_adapter",
+      "potential_import_path": [
+        "client/src/main.tsx",
+        "client/src/integrations/family/bootstrap.ts",
+        "client/src/integrations/family/legacy/store/familyMapStore.ts",
+        "client/src/integrations/family/legacy/sync/tilePrefetcher.ts"
+      ],
+      "review": "public_map_resources"
+    },
+    {
+      "file": "client/src/integrations/family/legacy/sync/tripSyncManager.ts",
+      "line": 134,
+      "operation": "fetch",
+      "expression": "fetch",
+      "destination_expression": "file.url!",
+      "options_expression": "{ credentials: 'include' }",
+      "surface": "retained_legacy_adapter",
+      "potential_import_path": [
+        "client/src/main.tsx",
+        "client/src/App.tsx",
+        "client/src/integrations/family/legacy/store/authStore.ts",
+        "client/src/integrations/family/legacy/sync/tripSyncManager.ts"
+      ],
+      "review": "private_bytes"
+    },
+    {
+      "file": "client/src/integrations/family/legacy/utils/fileDownload.ts",
+      "line": 72,
+      "operation": "fetch",
+      "expression": "fetch",
+      "destination_expression": "url",
+      "options_expression": "{ credentials: direct ? 'omit' : 'include' }",
+      "surface": "retained_legacy_adapter",
+      "potential_import_path": [
+        "client/src/main.tsx",
+        "client/src/App.tsx",
+        "client/src/integrations/family/FamilyAdminPage.tsx",
+        "client/src/integrations/family/legacy/pages/AdminPage.tsx",
+        "client/src/integrations/family/legacy/pages/admin/FamilyDataExportPanel.tsx",
+        "client/src/integrations/family/legacy/pages/admin/useFamilyExport.ts",
+        "client/src/integrations/family/legacy/utils/fileDownload.ts"
+      ],
+      "review": "private_bytes"
+    },
+    {
+      "file": "client/src/integrations/family/upstream/weatherService.ts",
+      "line": 36,
+      "operation": "fetch",
+      "expression": "fetch",
+      "destination_expression": "url",
+      "options_expression": "{ signal: AbortSignal.timeout(WEATHER_TIMEOUT_MS) }",
+      "surface": "current_source",
+      "potential_import_path": [
+        "client/src/main.tsx",
+        "client/src/integrations/family/bootstrap.ts",
+        "client/src/integrations/family/applicationHandler.ts",
+        "client/src/integrations/family/upstream/weatherService.ts"
+      ],
+      "review": "public_reference_data"
+    },
+    {
+      "file": "client/src/native/nativeApp.ts",
+      "line": 113,
+      "operation": "fetch",
+      "expression": "fetch",
+      "destination_expression": "'/api/health/features'",
+      "options_expression": "{ credentials: 'same-origin', signal: AbortSignal.timeout(8000) }",
+      "surface": "current_source",
+      "potential_import_path": [
+        "client/src/main.tsx",
+        "client/src/native/nativeApp.ts"
+      ],
+      "review": "native_deferred"
+    },
+    {
+      "file": "client/src/native/offlineTiles.ts",
+      "line": 100,
+      "operation": "fetch",
+      "expression": "fetch",
+      "destination_expression": "url",
+      "options_expression": "{ mode: 'cors', signal }",
+      "surface": "current_source",
+      "potential_import_path": [
+        "client/src/main.tsx",
+        "client/src/App.tsx",
+        "client/src/mobile/screens/atlas/MAtlas.tsx",
+        "client/src/pages/atlas/useAtlas.ts",
+        "client/src/components/Map/VectorBasemap.tsx",
+        "client/src/native/offlineTiles.ts"
+      ],
+      "review": "public_map_resources"
+    },
+    {
+      "file": "client/src/native/wallet.ts",
+      "line": 52,
+      "operation": "fetch",
+      "expression": "fetch",
+      "destination_expression": "`/api/trips/${tripId}/reservations/${reservationId}/wallet-pass?lang=${encodeURIComponent(language)}`",
+      "options_expression": "{ credentials: 'include' }",
+      "surface": "current_source",
+      "potential_import_path": [
+        "client/src/main.tsx",
+        "client/src/App.tsx",
+        "client/src/api/client.ts",
+        "client/src/utils/fileDownload.ts",
+        "client/src/native/nativeFiles.ts",
+        "client/src/native/wallet.ts"
+      ],
+      "review": "native_deferred"
+    },
+    {
+      "file": "client/src/native/wallet.ts",
+      "line": 95,
+      "operation": "fetch",
+      "expression": "fetch",
+      "destination_expression": "`/api/trips/${tripId}/reservations/google-wallet`",
+      "options_expression": "{ credentials: 'include' }",
+      "surface": "current_source",
+      "potential_import_path": [
+        "client/src/main.tsx",
+        "client/src/App.tsx",
+        "client/src/api/client.ts",
+        "client/src/utils/fileDownload.ts",
+        "client/src/native/nativeFiles.ts",
+        "client/src/native/wallet.ts"
+      ],
+      "review": "native_deferred"
+    },
+    {
+      "file": "client/src/native/wallet.ts",
+      "line": 144,
+      "operation": "fetch",
+      "expression": "fetch",
+      "destination_expression": "`/api/trips/${tripId}/reservations/${reservationId}/wallet-pass/google?lang=${encodeURIComponent(language)}`",
+      "options_expression": "{ credentials: 'include' }",
+      "surface": "current_source",
+      "potential_import_path": [
+        "client/src/main.tsx",
+        "client/src/App.tsx",
+        "client/src/api/client.ts",
+        "client/src/utils/fileDownload.ts",
+        "client/src/native/nativeFiles.ts",
+        "client/src/native/wallet.ts"
+      ],
+      "review": "native_deferred"
+    },
+    {
+      "file": "client/src/native/widgetMedia.ts",
+      "line": 86,
+      "operation": "fetch",
+      "expression": "fetch",
+      "destination_expression": "url",
+      "options_expression": "{ credentials: 'include', signal: AbortSignal.timeout(10_000) }",
+      "surface": "current_source",
+      "potential_import_path": [
+        "client/src/main.tsx",
+        "client/src/App.tsx",
+        "client/src/components/Layout/NativeWidgetsSync.tsx",
+        "client/src/native/widgetMedia.ts"
+      ],
+      "review": "native_deferred"
+    },
+    {
+      "file": "client/src/pages/login/useLogin.ts",
+      "line": 226,
+      "operation": "fetch",
+      "expression": "fetch",
+      "destination_expression": "'/api/auth/oidc/exchange?code=' + encodeURIComponent(oidcCode)",
+      "options_expression": "{ credentials: 'include' }",
+      "surface": "current_source",
+      "potential_import_path": [
+        "client/src/main.tsx",
+        "client/src/App.tsx",
+        "client/src/pages/LoginPage.tsx",
+        "client/src/pages/login/useLogin.ts"
+      ],
+      "review": "session_and_connectivity"
+    },
+    {
+      "file": "client/src/push/webPush.ts",
+      "line": 331,
+      "operation": "fetch",
+      "expression": "fetch",
+      "destination_expression": "PUSH_SUBSCRIPTIONS_URL",
+      "options_expression": "{\n      method: 'DELETE',\n      credentials: 'include',\n      headers: { 'Content-Type': 'application/json' },\n      body: JSON.stringify(body),\n      signal: abort.signal,\n    }",
+      "surface": "current_source",
+      "potential_import_path": [
+        "client/src/main.tsx",
+        "client/src/App.tsx",
+        "client/src/mobile/components/MPushPrompt.tsx",
+        "client/src/push/webPush.ts"
+      ],
+      "review": "session_and_connectivity"
+    },
+    {
+      "file": "client/src/store/authStore.ts",
+      "line": 381,
+      "operation": "fetch",
+      "expression": "fetch",
+      "destination_expression": "'/api/auth/logout'",
+      "options_expression": "{ method: 'POST', credentials: 'include', signal: AbortSignal.timeout(8000) }",
+      "surface": "current_source",
+      "potential_import_path": [
+        "client/src/main.tsx",
+        "client/src/App.tsx",
+        "client/src/store/authStore.ts"
+      ],
+      "review": "session_and_connectivity"
+    },
+    {
+      "file": "client/src/sync/connectivity.ts",
+      "line": 24,
+      "operation": "fetch",
+      "expression": "fetch",
+      "destination_expression": "'/api/health'",
+      "options_expression": "{\n      method: 'GET',\n      credentials: 'include',\n      cache: 'no-store',\n      // Surface a cross-origin auth redirect (CF Access) as an opaque redirect\n      // instead of letting it throw — that's a positive proxy signal, not offline.\n      redirect: 'manual',\n      signal: ctrl.signal,\n    }",
+      "surface": "current_source",
+      "potential_import_path": [
+        "client/src/main.tsx",
+        "client/src/sync/connectivity.ts"
+      ],
+      "review": "session_and_connectivity"
+    },
+    {
+      "file": "client/src/sync/glPrefetcher.ts",
+      "line": 125,
+      "operation": "fetch",
+      "expression": "fetch",
+      "destination_expression": "url",
+      "options_expression": "{ mode: 'cors' }",
+      "surface": "current_source",
+      "potential_import_path": [
+        "client/src/main.tsx",
+        "client/src/sync/tilePrefetcher.ts",
+        "client/src/sync/glPrefetcher.ts"
+      ],
+      "review": "public_map_resources"
+    },
+    {
+      "file": "client/src/sync/glPrefetcher.ts",
+      "line": 153,
+      "operation": "fetch",
+      "expression": "fetch",
+      "destination_expression": "url",
+      "options_expression": "{ mode: 'cors' }",
+      "surface": "current_source",
+      "potential_import_path": [
+        "client/src/main.tsx",
+        "client/src/sync/tilePrefetcher.ts",
+        "client/src/sync/glPrefetcher.ts"
+      ],
+      "review": "public_map_resources"
+    },
+    {
+      "file": "client/src/sync/tilePrefetcher.ts",
+      "line": 363,
+      "operation": "fetch",
+      "expression": "fetch",
+      "destination_expression": "url",
+      "options_expression": "{ mode: 'no-cors' }",
+      "surface": "current_source",
+      "potential_import_path": [
+        "client/src/main.tsx",
+        "client/src/sync/tilePrefetcher.ts"
+      ],
+      "review": "public_map_resources"
+    },
+    {
+      "file": "client/src/sync/tripSyncManager.ts",
+      "line": 224,
+      "operation": "fetch",
+      "expression": "fetch",
+      "destination_expression": "file.url!",
+      "options_expression": "{ credentials: 'include' }",
+      "surface": "current_source",
+      "potential_import_path": [
+        "client/src/main.tsx",
+        "client/src/App.tsx",
+        "client/src/store/authStore.ts",
+        "client/src/sync/tripSyncManager.ts"
+      ],
+      "review": "private_bytes"
+    },
+    {
+      "file": "client/src/utils/fileDownload.ts",
+      "line": 59,
+      "operation": "fetch",
+      "expression": "fetch",
+      "destination_expression": "url",
+      "options_expression": "{ credentials: 'include' }",
+      "surface": "current_source",
+      "potential_import_path": [
+        "client/src/main.tsx",
+        "client/src/App.tsx",
+        "client/src/api/client.ts",
+        "client/src/utils/fileDownload.ts"
+      ],
+      "review": "private_bytes"
+    },
+    {
+      "file": "client/src/utils/serviceWorkerShell.ts",
+      "line": 136,
+      "operation": "fetch",
+      "expression": "fetch",
+      "destination_expression": "url.href",
+      "options_expression": "{ cache: 'no-store', credentials: 'same-origin', redirect: 'error', signal: ctrl.signal }",
+      "surface": "current_source",
+      "potential_import_path": [
+        "client/src/main.tsx",
+        "client/src/utils/serviceWorkerShell.ts"
+      ],
+      "review": "static_shell_and_fonts"
+    },
+    {
+      "file": "family-backend/src/data/supabase/calendarFeed.ts",
+      "line": 47,
+      "operation": "fetch",
+      "expression": "fetch",
+      "destination_expression": "url.toString()",
+      "options_expression": "{\n    method: 'GET',\n    headers: {\n      Authorization: `Bearer ${accessToken}`,\n      apikey: getSupabaseAnonKey(),\n    },\n  }",
+      "surface": "family_backend",
+      "potential_import_path": [
+        "client/src/main.tsx",
+        "client/src/App.tsx",
+        "client/src/mobile/screens/dashboard/MDashboard.tsx",
+        "client/src/components/Dashboard/useDashboardCalendarSubscription.tsx",
+        "client/src/integrations/family/legacy/components/Planner/family/FamilyCalendarSubscribeModal.tsx",
+        "client/src/integrations/family/legacy/data/supabase/calendarFeed.ts",
+        "family-backend/src/data/supabase/calendarFeed.ts"
+      ],
+      "review": "calendar_subscription"
+    },
+    {
+      "file": "family-backend/src/data/supabase/nagerHolidays.ts",
+      "line": 73,
+      "operation": "fetch",
+      "expression": "fetch",
+      "destination_expression": "NAGER_BASE + path",
+      "options_expression": "{\n          signal: controller.signal,\n          headers: { Accept: 'application/json' },\n          credentials: 'omit',\n          referrerPolicy: 'no-referrer',\n          redirect: 'error',\n        }",
+      "surface": "family_backend",
+      "potential_import_path": [
+        "client/src/main.tsx",
+        "client/src/integrations/family/bootstrap.ts",
+        "client/src/integrations/family/applicationHandler.ts",
+        "client/src/integrations/family/vacayHandler.ts",
+        "client/src/integrations/family/legacy/data/supabase/nagerHolidays.ts",
+        "family-backend/src/data/supabase/nagerHolidays.ts"
+      ],
+      "review": "public_reference_data"
+    }
+  ]
+}

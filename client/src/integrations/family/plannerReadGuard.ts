@@ -1,4 +1,5 @@
 import Dexie from 'dexie';
+import { BOOKING_CREATION_ARCHIVE_KEY, bookingCreationArchiveEntries } from '../../db/bookingCreationArchive';
 import { CREATION_TERMINAL_ARCHIVE_KEY, hasPendingCreationTerminal } from '../../db/creationTerminalArchive';
 import type { QueuedMutation, TrekOfflineDb } from '../../db/offlineDb';
 import { isEffectivelyOffline } from '../../sync/networkMode';
@@ -92,6 +93,9 @@ async function fingerprint(
 ): Promise<string> {
   if (trip.blockImports && (await db.importFiles.count())) throw blocked();
   if (hasPendingCreationTerminal(await db.syncMeta.get(CREATION_TERMINAL_ARCHIVE_KEY), trip.uuid)) throw blocked();
+  const bookingDecisions = bookingCreationArchiveEntries(await db.syncMeta.get(BOOKING_CREATION_ARCHIVE_KEY));
+  if (!bookingDecisions || bookingDecisions.some((e) => e.state === 'pending' && creationAffects(e.row, trip.uuid, trip.native)))
+    throw blocked();
   const rows = await db.mutationQueue.toArray();
   if (
     retained &&

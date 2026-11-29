@@ -1,6 +1,23 @@
 import type { TranslationStrings } from '../types';
 
 const dayplan: TranslationStrings = {
+  'planner.relativeDays.one': '{count} den · Termín zatím není vybrán',
+  'planner.relativeDatesHelp.one':
+    'Vyberte začátek svého itineráře na {count} den. Dny, návštěvy a poznámky zůstanou na svých místech.',
+  'planner.relativeDays.few': '{count} dny · Termín zatím není vybrán',
+  'planner.relativeDatesHelp.few':
+    'Vyberte začátek svého itineráře na {count} dny. Dny, návštěvy a poznámky zůstanou na svých místech.',
+  'planner.relativeDays': '{count} dní · Termín zatím není vybrán',
+  'planner.chooseTripDates': 'Vybrat termín cesty',
+  'planner.chooseDates': 'Vybrat termín',
+  'planner.relativeDatesHelp':
+    'Vyberte začátek svého itineráře na {count} dní. Dny, návštěvy a poznámky zůstanou na svých místech.',
+  'planner.assignedEnd': 'Končí {date}',
+  'planner.saveDates': 'Uložit termín',
+  'planner.retryDateSave': 'Zkusit uložení znovu',
+  'planner.reloadDates': 'Před výběrem termínu načtěte cestu znovu.',
+  'planner.saveDatesError': 'Termín cesty se nepodařilo uložit. Zkuste to znovu.',
+  'planner.tripStartDate': 'Datum začátku cesty',
   'dayplan.icsTooltip': 'Exportovat kalendář (ICS)',
   'dayplan.emptyDay': 'Na tento den nejsou naplánována žádná místa',
   'dayplan.addPlaceHere': 'Přidat místo k tomuto dni',

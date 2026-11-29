@@ -1,5 +1,6 @@
 import { useCanDo } from '../../store/permissionsStore'
 import { useTripStore } from '../../store/tripStore'
+import { isHostedRoadtripToursReadOnly } from '../../integrations/family/routePlanningPreview'
 
 export interface TourPermissionProps {
   canEdit?: boolean
@@ -10,8 +11,9 @@ export function useTourPermissions({ canEdit, canAssign, tripId }: TourPermissio
   const can = useCanDo()
   const trip = useTripStore(state => state.trip)
   const hasTrip = trip != null && (tripId == null || String(trip.id) === String(tripId))
+  const readOnly = isHostedRoadtripToursReadOnly()
   return {
-    canEdit: canEdit ?? (hasTrip && can('place_edit', trip)),
-    canAssign: canAssign ?? (hasTrip && can('day_edit', trip)),
+    canEdit: !readOnly && (canEdit ?? (hasTrip && can('place_edit', trip))),
+    canAssign: !readOnly && (canAssign ?? (hasTrip && can('day_edit', trip))),
   }
 }

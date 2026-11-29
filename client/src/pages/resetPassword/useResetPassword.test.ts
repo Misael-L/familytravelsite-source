@@ -35,7 +35,10 @@ const submitEvent = () => ({ preventDefault: vi.fn() }) as unknown as FormEvent;
 
 /** Fills both password fields and submits. */
 async function submit(result: { current: ReturnType<typeof useResetPassword> }, pw: string, pw2 = pw) {
-  act(() => { result.current.setPw(pw); result.current.setPw2(pw2); });
+  act(() => {
+    result.current.setPw(pw);
+    result.current.setPw2(pw2);
+  });
   await act(() => result.current.handleSubmit(submitEvent()));
 }
 
@@ -121,7 +124,9 @@ describe('useResetPassword', () => {
     await act(() => result.current.handleSubmit(submitEvent()));
 
     expect(authApi.resetPassword).toHaveBeenLastCalledWith({
-      token: 'abc123', new_password: 'Longenough1!', mfa_code: '123456',
+      token: 'abc123',
+      new_password: 'Longenough1!',
+      mfa_code: '123456',
     });
     expect(result.current.success).toBe(true);
   });
@@ -175,20 +180,30 @@ describe('useResetPassword', () => {
   it('FE-PAGE-RESET-013: ignores a second submit while one is in flight', async () => {
     let release: (() => void) | undefined;
     vi.mocked(authApi.resetPassword).mockReturnValue(
-      new Promise(res => { release = () => res({ success: true } as never); }) as never,
+      new Promise((res) => {
+        release = () => res({ success: true } as never);
+      }) as never
     );
 
     const { result } = renderHook(() => useResetPassword());
-    act(() => { result.current.setPw('Longenough1!'); result.current.setPw2('Longenough1!'); });
+    act(() => {
+      result.current.setPw('Longenough1!');
+      result.current.setPw2('Longenough1!');
+    });
 
     let first: Promise<void>;
-    act(() => { first = result.current.handleSubmit(submitEvent()) as Promise<void>; });
+    act(() => {
+      first = result.current.handleSubmit(submitEvent()) as Promise<void>;
+    });
     expect(result.current.isLoading).toBe(true);
 
     await act(() => result.current.handleSubmit(submitEvent()));
     expect(authApi.resetPassword).toHaveBeenCalledTimes(1);
 
-    await act(async () => { release!(); await first; });
+    await act(async () => {
+      release!();
+      await first;
+    });
     expect(result.current.success).toBe(true);
   });
 
@@ -236,6 +251,41 @@ describe('useResetPassword', () => {
     expect(authApi.resetPassword).not.toHaveBeenCalled();
   });
 
+  it('offers recovery after an unconfirmed Family update without replaying the password', async () => {
+    familyState.on = true;
+    familyState.session = Promise.resolve({ access_token: 'recovery' });
+    search = new URLSearchParams();
+    vi.mocked(authApi.resetPassword).mockRejectedValue({ response: { data: { code: 'update_unconfirmed' } } });
+    const { result } = renderHook(() => useResetPassword());
+    await waitFor(() => expect(result.current.familyRecoveryReady).toBe(true));
+    await submit(result, 'Longenough1!');
+    expect(result.current.unconfirmed).toBe(true);
+    expect(result.current.success).toBe(false);
+    expect(result.current.pw).toBe('');
+    expect(result.current.pw2).toBe('');
+    await submit(result, 'Longenough1!');
+    expect(authApi.resetPassword).toHaveBeenCalledOnce();
+  });
+
+  it.each(['session_invalid', 'session_required', 'stale_auth_session'])(
+    'retires the Family form after %s',
+    async (code) => {
+      familyState.on = true;
+      familyState.session = Promise.resolve({ access_token: 'recovery' });
+      search = new URLSearchParams();
+      vi.mocked(authApi.resetPassword).mockRejectedValue({ response: { data: { code } } });
+      const { result } = renderHook(() => useResetPassword());
+      await waitFor(() => expect(result.current.familyRecoveryReady).toBe(true));
+      await submit(result, 'Longenough1!');
+      expect(result.current.familyRecoveryReady).toBe(false);
+      expect(result.current.unconfirmed).toBe(false);
+      expect(result.current.success).toBe(false);
+      expect(result.current.pw).toBe('');
+      await submit(result, 'Anotherpass1!');
+      expect(authApi.resetPassword).toHaveBeenCalledOnce();
+    }
+  );
+
   it('FE-PAGE-RESET-018: a Family update error stays on the form', async () => {
     familyState.on = true;
     familyState.session = Promise.resolve({ access_token: 'recovery' });
@@ -248,5 +298,17 @@ describe('useResetPassword', () => {
     expect(result.current.error).toBe('update_failed');
     expect(result.current.success).toBe(false);
     expect(result.current.isLoading).toBe(false);
+  });
+  it('a legacy query token cannot make a missing Family recovery session look ready', async () => {
+    familyState.on = true;
+    familyState.session = Promise.resolve(null);
+    search = new URLSearchParams('token=legacy-only');
+    const { result } = renderHook(() => useResetPassword());
+    await waitFor(() => expect(result.current.familyRecoveryPending).toBe(false));
+    expect(result.current.familyRecoveryReady).toBe(false);
+    expect(result.current.token).toBe('');
+    expect(result.current.error).toBe('login.resetPasswordInvalidLink');
+    await submit(result, 'Longenough1!');
+    expect(authApi.resetPassword).not.toHaveBeenCalled();
   });
 });

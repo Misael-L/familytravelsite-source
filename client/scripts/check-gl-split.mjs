@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync, statSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 
 /**
@@ -18,6 +18,11 @@ import { join } from 'node:path'
 const DIR = 'dist/assets'
 const MAPBOX = 'events.mapbox.com' // 1 hit in mapbox-gl, 0 in maplibre-gl
 const MAPLIBRE = 'maplibregl-canvas' // 2 hits in maplibre-gl, 0 in mapbox-gl
+const profile = existsSync('dist/family-map-profile.json')
+  ? JSON.parse(readFileSync('dist/family-map-profile.json', 'utf8')).engine_profile : 'dual-v1'
+if (process.argv[2] === '--maplibre-only' && profile !== 'maplibre-only-v1') {
+  throw new Error('Expected an explicit MapLibre-only build profile')
+}
 
 let mixed = 0
 let found = 0
@@ -27,6 +32,10 @@ for (const file of readdirSync(DIR).filter(f => f.endsWith('.js'))) {
   const src = readFileSync(path, 'utf8')
   const hasMapbox = src.includes(MAPBOX)
   const hasMaplibre = src.includes(MAPLIBRE)
+  if (profile === 'maplibre-only-v1' && hasMapbox) {
+    console.error(`FAIL  Mapbox runtime in MapLibre-only candidate: ${file}`)
+    mixed++
+  }
   if (!hasMapbox && !hasMaplibre) continue
 
   found++

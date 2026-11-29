@@ -13,7 +13,11 @@ import { sortTripsByRelevance } from '../../utils/heroTrip'
 // endpoints (it already carries the computed day_count/place_count/is_owner/
 // owner_username/shared_count fields). Kept as a named alias so the existing
 // imports stay stable.
-export type DashboardTrip = Trip
+export type DashboardTrip = Trip & {
+  created_by_person_id?: string | null
+  traveler_count?: number
+  hub_members?: { id: number; personId: string; displayName: string; avatarUrl: string | null }[]
+}
 
 export interface Member { id: number; username: string; avatar_url?: string | null }
 export interface Place {

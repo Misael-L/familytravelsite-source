@@ -47,6 +47,16 @@ beforeEach(() => {
 })
 
 describe('ResetPasswordPage', () => {
+  it('shows an unconfirmed update with a fresh-link action and no password form', () => {
+    setReset({ unconfirmed: true, familyRecoveryReady: true, token: '' });
+    render(<ResetPasswordPage />);
+    expect(screen.getByRole('heading', { name: 'Password update not confirmed' })).toBeInTheDocument();
+    expect(screen.queryByPlaceholderText('••••••••')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Send reset link' }));
+    expect(navigate).toHaveBeenCalledWith('/forgot-password');
+    expect(handleSubmit).not.toHaveBeenCalled();
+  });
+
   it('FE-PAGE-RESETUI-001: renders the password form for a valid token', () => {
     setReset()
     render(<ResetPasswordPage />)

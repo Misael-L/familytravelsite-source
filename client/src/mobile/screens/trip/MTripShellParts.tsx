@@ -138,7 +138,7 @@ export function HeaderActions({
 interface CollabSegmentProps {
   active: MTripCollabTab;
   onPick: (tab: MTripCollabTab) => void;
-  features: { chat: boolean; notes: boolean; links: boolean; polls: boolean };
+  features: { chat: boolean; notes: boolean; links: boolean; polls: boolean; previewNotes?: boolean };
   split: boolean;
   t: (key: string) => string;
 }
@@ -150,13 +150,14 @@ interface CollabSegmentProps {
  */
 export function CollabSegment({ active, onPick, features, split, t }: CollabSegmentProps) {
   const sideBySide = collabSideBySide(split, features);
-  const current = sideBySide ? collabBoardFor(active, features) : active;
+  const current =
+    sideBySide || (features.previewNotes && !features[active]) ? collabBoardFor(active, features) : active;
   const segments = [
     { value: 'chat' as const, label: t('collab.tabs.chat') },
     { value: 'notes' as const, label: t('collab.tabs.notes') },
     { value: 'links' as const, label: t('collab.tabs.links') },
     { value: 'polls' as const, label: t('collab.tabs.polls') },
-  ].filter((seg) => !sideBySide || seg.value !== 'chat');
+  ].filter((seg) => (!sideBySide || seg.value !== 'chat') && (!features.previewNotes || features[seg.value]));
   const pill = (
     <GlassSegment activeKey={`${current}:${segments.map((seg) => seg.label).join('|')}`}>
       {segments.map((seg) => (

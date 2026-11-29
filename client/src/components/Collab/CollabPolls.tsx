@@ -18,6 +18,8 @@ import EmptyState from '../shared/EmptyState'
 import type { User } from '../../types'
 import type { CollabPollCreateRequest } from '@trek/shared'
 import { useCollabPolls } from './useCollabPolls'
+import { CollabRecovery } from './CollabRecovery'
+import { PreviewChatRefresh } from './PreviewChatRefresh'
 import { hasUserVoted, isPollActive, pollMaxVoteCount, splitPolls, totalPollVotes, type CollabPollData } from './collabModel'
 
 const FONT = "var(--font-system)"
@@ -156,13 +158,14 @@ interface PollCardProps {
   poll: CollabPollData
   currentUser: User
   canEdit: boolean
+  canVote?: boolean
   onVote: (pollId: number, optionId: number) => Promise<void>
   onClose: (pollId: number) => Promise<void>
   onDelete: (pollId: number) => Promise<void>
   t: (key: string, params?: Record<string, string | number>) => string
 }
 
-function PollCard({ poll, currentUser, canEdit, onVote, onClose, onDelete, t }: PollCardProps) {
+function PollCard({ poll, currentUser, canEdit, canVote = true, onVote, onClose, onDelete, t }: PollCardProps) {
   const total = totalPollVotes(poll)
   const isClosed = !isPollActive(poll)
   const remaining = timeRemaining(poll.deadline)
@@ -202,7 +205,7 @@ function PollCard({ poll, currentUser, canEdit, onVote, onClose, onDelete, t }: 
         {(poll.options || []).map((opt, idx) => {
           const count = opt.voters?.length || 0
           const pct = total > 0 ? Math.round((count / total) * 100) : 0
-          const myVote = (opt.voters || []).some(v => String(v.user_id) === String(currentUser.id))
+          const myVote = opt.selected ?? (opt.voters || []).some(v => String(v.user_id) === String(currentUser.id))
           const isWinner = isClosed && count > 0 && count === topCount
 
           return (
@@ -214,7 +217,7 @@ function PollCard({ poll, currentUser, canEdit, onVote, onClose, onDelete, t }: 
               winner={isWinner}
               showResults={hasVoted || isClosed}
               voters={(opt.voters || []).map((v, vi) => ({ key: v.user_id || vi, name: v.username || '?', src: v.avatar_url }))}
-              disabled={isClosed}
+              disabled={isClosed || !canVote}
               onClick={() => onVote(poll.id, idx)}
             />
           )
@@ -228,18 +231,21 @@ function PollCard({ poll, currentUser, canEdit, onVote, onClose, onDelete, t }: 
 interface CollabPollsProps {
   tripId: number
   currentUser: User
+  previewPolls?: boolean
 }
 
-export default function CollabPolls({ tripId, currentUser }: CollabPollsProps) {
+export default function CollabPolls({ tripId, currentUser, previewPolls = false }: CollabPollsProps) {
   const { t } = useTranslation()
   const toast = useToast()
   const can = useCanDo()
   const trip = useTripStore((s) => s.trip)
-  const canEdit = can('collab_edit', trip)
   const [showForm, setShowForm] = useState(false)
-  const { polls, loading, createPoll, votePoll: handleVote, closePoll: handleClose, deletePoll: handleDelete } = useCollabPolls({
-    tripId, t, toast, resetOnLoadError: true,
+  const { polls, loading, canEdit: previewCanEdit, busy, failed, refresh, openTrash, recovery,
+    createPoll, votePoll: handleVote, closePoll: handleClose, deletePoll: handleDelete } = useCollabPolls({
+    tripId, t, toast, resetOnLoadError: true, previewPolls,
   })
+  const canEdit = previewCanEdit ?? can('collab_edit', trip)
+  const canVote = !previewPolls || (canEdit && !busy)
 
   const handleCreate = useCallback(async (data: CollabPollCreateRequest) => {
     await createPoll(data)
@@ -265,20 +271,21 @@ export default function CollabPolls({ tripId, currentUser }: CollabPollsProps) {
         title={t('collab.polls.title')}
         count={polls.length}
         actions={canEdit && (
-          <button type="button" onClick={() => setShowForm(true)} className={HEAD_ACTION}>
+          <button type="button" disabled={busy} onClick={() => setShowForm(true)} className={HEAD_ACTION}>
             <Plus size={12} /> {t('collab.polls.new')}
           </button>
         )}
       />
+      {refresh && <PreviewChatRefresh board="Polls" failed={failed} busy={busy} onRefresh={refresh} onOpenTrash={canEdit ? openTrash : undefined} />}
 
       {/* Content */}
       <div className="chat-scroll" style={{ flex: 1, overflowY: 'auto', padding: 12 }}>
-        {polls.length === 0 ? (
+        {failed && !polls.length ? null : polls.length === 0 ? (
           <EmptyState scene="polls" title={t('collab.polls.empty')} />
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             {activePolls.length > 0 && activePolls.map(poll => (
-              <PollCard key={poll.id} poll={poll} currentUser={currentUser} canEdit={canEdit} onVote={handleVote} onClose={handleClose} onDelete={handleDelete} t={t} />
+              <PollCard key={poll.id} poll={poll} currentUser={currentUser} canEdit={canEdit && !busy} canVote={canVote} onVote={handleVote} onClose={handleClose} onDelete={handleDelete} t={t} />
             ))}
             {closedPolls.length > 0 && (
               <>
@@ -288,7 +295,7 @@ export default function CollabPolls({ tripId, currentUser }: CollabPollsProps) {
                   </div>
                 )}
                 {closedPolls.map(poll => (
-                  <PollCard key={poll.id} poll={poll} currentUser={currentUser} canEdit={canEdit} onVote={handleVote} onClose={handleClose} onDelete={handleDelete} t={t} />
+                  <PollCard key={poll.id} poll={poll} currentUser={currentUser} canEdit={canEdit && !busy} canVote={canVote} onVote={handleVote} onClose={handleClose} onDelete={handleDelete} t={t} />
                 ))}
               </>
             )}
@@ -297,7 +304,8 @@ export default function CollabPolls({ tripId, currentUser }: CollabPollsProps) {
       </div>
 
       {/* Create Modal */}
-      {showForm && <CreatePollModal onClose={() => setShowForm(false)} onCreate={handleCreate} t={t} />}
+      {showForm && (!previewPolls || canEdit) && <CreatePollModal onClose={() => setShowForm(false)} onCreate={handleCreate} t={t} />}
+      {recovery && <CollabRecovery board="polls" {...recovery} />}
     </div>
   )
 }

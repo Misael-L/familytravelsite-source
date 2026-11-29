@@ -5,9 +5,9 @@
 import { wrapLongitude } from '@trek/shared';
 import L from 'leaflet';
 import { useEffect, useRef } from 'react';
-import { useMap } from 'react-leaflet';
 import { frameLng, type LngFrame } from '../../utils/lngFrame';
 import { bboxOnRealWorld } from '../../utils/worldCopy';
+import { useMap } from './leafletBinding';
 import { useLngFrame } from './lngFrameContext';
 import type { MapViewProps } from './mapViewContract';
 import { bindPoiDropTarget } from './poiDropTarget';

@@ -48,6 +48,8 @@ vi.mock('../../components/Journey/JourneyMap', () => ({
 }));
 class PreviewMap {
   private events: Record<string, () => void> = {};
+  private handlers = new Map<string, Set<() => void>>();
+  private sources = new Map<string, unknown>();
 
   constructor(options: { container: HTMLElement }, provider: 'mapbox' | 'maplibre') {
     if (webgl.refuseContext) throw new Error('Failed to initialize WebGL');
@@ -56,12 +58,35 @@ class PreviewMap {
   }
 
   on(event: string, listener: () => void) {
-    this.events[event] = listener;
+    if (!this.handlers.has(event)) this.handlers.set(event, new Set());
+    this.handlers.get(event)?.add(listener);
+    this.events[event] = () => this.handlers.get(event)?.forEach((handler) => handler());
+  }
+
+  off(event: string, listener: () => void) {
+    this.handlers.get(event)?.delete(listener);
+  }
+  isStyleLoaded() {
+    return true;
   }
 
   jumpTo() {}
   remove() {}
   setTerrain() {}
+  setProjection() {}
+  getSource(id: string) {
+    return this.sources.get(id);
+  }
+  addSource(id: string, source: unknown) {
+    this.sources.set(id, source);
+  }
+  getStyle() {
+    return { version: 8, sources: {}, layers: [] };
+  }
+  getLayer() {
+    return undefined;
+  }
+  addLayer() {}
 }
 
 vi.mock('../../components/Map/engines/mapbox', () => ({
@@ -238,12 +263,48 @@ afterEach(() => {
   traffic.length = 0;
   localStorage.clear();
   vi.unstubAllEnvs();
+  vi.unstubAllGlobals();
 });
 
 describe.each([
   { shell: 'Desktop', Settings: SettingsPage },
   { shell: 'Phone', Settings: MSettings },
 ])('$shell Family map preferences', ({ Settings }) => {
+  it('renders the MapLibre-only candidate without overwriting a saved Mapbox choice or token', async () => {
+    vi.stubGlobal('__FAMILY_MAPLIBRE_ONLY__', true);
+    selected = 'mapbox-standard';
+    mapboxToken = 'pk.local-map-fixture';
+    localStorage.setItem('fta_map_provider', 'mapbox-gl');
+    localStorage.setItem('fta_mapbox_access_token', mapboxToken);
+    await useFamilyMapStore.getState().hydrate(session.familyId);
+    await nativeSettings.getState().loadSettings();
+    render(
+      <>
+        <Settings />
+        <MapViewAuto places={[]} />
+        <JourneyMapAuto checkins={[]} entries={[]} />
+      </>,
+      { initialEntries: ['/settings?tab=map'] }
+    );
+    expect(await screen.findByTestId('trip-maplibre')).toBeInTheDocument();
+    expect(screen.getByTestId('journey-maplibre')).toBeInTheDocument();
+    expect(await screen.findByTestId('gl-preview')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /mapbox/i })).toBeNull();
+    expect(screen.getByText(/Your saved Mapbox choice is retained/)).toBeInTheDocument();
+    expect(previews).toHaveBeenLastCalledWith(
+      'maplibre',
+      expect.objectContaining({ style: bright }),
+      expect.any(Object)
+    );
+    expect(useFamilyMapStore.getState().settings).toMatchObject({
+      selectedOptionId: 'mapbox-standard',
+      mapboxPublicToken: mapboxToken,
+    });
+    expect(localStorage.getItem('fta_map_provider')).toBe('mapbox-gl');
+    expect(localStorage.getItem('fta_mapbox_access_token')).toBe(mapboxToken);
+    expect(rpc.mock.calls.some(([name]) => name === 'update_my_map_preference')).toBe(false);
+  });
+
   it('previews the built-in raster map when WebGL2 is unavailable', async () => {
     webgl.available = false;
     await nativeSettings.getState().loadSettings();
@@ -327,6 +388,84 @@ describe.each([
     expect(screen.getByRole('button', { name: /carto.*dark/i, pressed: true })).toBeInTheDocument();
     expect(nativeSettings.getState().settings.map_base_layer).toBe('satellite');
     expect(rpc.mock.calls.some(([name]) => name === 'update_my_map_preference')).toBe(false);
+  });
+
+  it('isolates MapLibre display controls from Mapbox and restores them after reload', async () => {
+    mapboxToken = 'pk.local-map-fixture';
+    await useFamilyMapStore.getState().hydrate(session.familyId);
+    localStorage.setItem('fta_mapbox_3d_enabled', 'false');
+    localStorage.setItem('fta_mapbox_quality_mode', 'true');
+    await nativeSettings.getState().loadSettings();
+    const view = render(<Settings />, { initialEntries: ['/settings?tab=map'] });
+    await screen.findByTestId('gl-preview');
+    expect(previews).toHaveBeenLastCalledWith(
+      'maplibre',
+      expect.objectContaining({ pitch: 0, canvasContextAttributes: { antialias: false } }),
+      expect.any(Object)
+    );
+    const rpcCount = rpc.mock.calls.length;
+    fireEvent.click(screen.getByRole('button', { name: 'Tilted 3D view', pressed: false }));
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: 'Tilted 3D view', pressed: true })).toBeInTheDocument()
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Smoother map edges', pressed: false }));
+    await waitFor(() =>
+      expect(previews).toHaveBeenLastCalledWith(
+        'maplibre',
+        expect.objectContaining({ pitch: 45, canvasContextAttributes: { antialias: true }, aroundCenter: false }),
+        expect.any(Object)
+      )
+    );
+    expect(localStorage.getItem('fta_maplibre_3d_enabled')).toBe('true');
+    expect(localStorage.getItem('fta_maplibre_quality_mode')).toBe('true');
+    expect(localStorage.getItem('fta_mapbox_3d_enabled')).toBe('false');
+    expect(localStorage.getItem('fta_mapbox_quality_mode')).toBe('true');
+    expect(rpc).toHaveBeenCalledTimes(rpcCount);
+    expect(traffic.filter(({ method, path }) => method === 'POST' && path === '/settings/bulk')).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ body: { settings: { maplibre_3d_enabled: true, maplibre_quality_mode: false } } }),
+        expect.objectContaining({ body: { settings: { maplibre_3d_enabled: true, maplibre_quality_mode: true } } }),
+      ])
+    );
+    view.unmount();
+    familySettingsStore.setState(origLegacyPrefs, true);
+    await nativeSettings.getState().loadSettings();
+    render(<Settings />, { initialEntries: ['/settings?tab=map'] });
+    await screen.findByTestId('gl-preview');
+    expect(screen.getByRole('button', { name: 'Tilted 3D view', pressed: true })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Smoother map edges', pressed: true })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Mapbox.*Standard/i }));
+    await waitFor(() => expect(screen.getByRole('button', { name: /quality/i, pressed: true })).toBeInTheDocument());
+    await waitFor(() =>
+      expect(previews).toHaveBeenLastCalledWith(
+        'mapbox',
+        expect.objectContaining({ pitch: 0, antialias: true, projection: 'globe' }),
+        expect.any(Object)
+      )
+    );
+  });
+
+  it('persists MapLibre globe and terrain on this device without a Family RPC', async () => {
+    await useFamilyMapStore.getState().hydrate(session.familyId);
+    await nativeSettings.getState().loadSettings();
+    const view = render(<Settings />, { initialEntries: ['/settings?tab=map'] });
+    await screen.findByTestId('gl-preview');
+    const rpcCount = rpc.mock.calls.length;
+    fireEvent.click(screen.getByRole('button', { name: 'Globe view', pressed: false }));
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Globe view', pressed: true })).toBeInTheDocument());
+    fireEvent.click(screen.getByRole('button', { name: 'Terrain relief', pressed: false }));
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: 'Terrain relief', pressed: true })).toBeInTheDocument()
+    );
+    expect(localStorage.getItem('fta_maplibre_globe_enabled')).toBe('true');
+    expect(localStorage.getItem('fta_maplibre_terrain_enabled')).toBe('true');
+    expect(rpc).toHaveBeenCalledTimes(rpcCount);
+    view.unmount();
+    familySettingsStore.setState(origLegacyPrefs, true);
+    await nativeSettings.getState().loadSettings();
+    render(<Settings />, { initialEntries: ['/settings?tab=map'] });
+    expect(await screen.findByRole('button', { name: 'Globe view', pressed: true })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Terrain relief', pressed: true })).toBeInTheDocument();
   });
 
   it('uses the native Mapbox preview and keeps quality changes device-local', async () => {

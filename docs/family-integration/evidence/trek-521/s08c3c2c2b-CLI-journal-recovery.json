@@ -1,0 +1,416 @@
+{
+  "format": "family-s08c3c2c2b-CLI-journal-recovery-v1",
+  "date": "2026-11-28",
+  "status": "local_service_tested",
+  "implementation_commit": "4ff6d89b83568d3c67990a5559b3850fa70f797b",
+  "helper_tests": {
+    "format": "family-release-rebind-helper-tests-v1",
+    "tests": {
+      "family/maintenance_replay": 4,
+      "family/media_barrier": 2,
+      "family/media_control": 20,
+      "family/release_maintenance": 13,
+      "family/recovery_migration": 4,
+      "family/recovery_target": 4,
+      "family/release_recovery": 4,
+      "backend/psql_channel": 19,
+      "backend/edge_release_inputs": 9,
+      "backend/release_auth_policy": 5,
+      "backend/edge_offline_artifact": 9,
+      "backend/auth_transport": 23,
+      "backend/edge_transport": 21,
+      "backend/release_sequence": 31,
+      "backend/release_packet": 8,
+      "family/website_component_source": 27
+    },
+    "helper_total": 176,
+    "exporter_regressions": 27,
+    "skipped": 0,
+    "all_passed": true
+  },
+  "native_sequence": {
+    "format": "family-release193-combined-local-sequence-v1",
+    "checks": {
+      "actual_expired_credential_refused_and_renewed_186": {
+        "passed": true
+      },
+      "pre_capture_rebind_keeps_the_pause": {
+        "passed": true
+      },
+      "rebind_preserves_prior_receipts_and_original_deadline_0": {
+        "passed": true
+      },
+      "restart_0_cannot_replay": {
+        "passed": true
+      },
+      "recovery_1_uses_only_fresh_inspection": {
+        "passed": true
+      },
+      "durable_uncertain_database": {
+        "passed": true
+      },
+      "API_stays_paused_after_loss_1": {
+        "passed": true
+      },
+      "restart_1_cannot_replay": {
+        "passed": true
+      },
+      "actual_expired_credential_refused_and_renewed_193": {
+        "passed": true
+      },
+      "lost_context_reply_is_durable": {
+        "passed": true
+      },
+      "rebind_preserves_prior_receipts_and_original_deadline_2": {
+        "passed": true
+      },
+      "restart_2_cannot_replay": {
+        "passed": true
+      },
+      "recovery_3_uses_only_fresh_inspection": {
+        "passed": true
+      },
+      "durable_uncertain_edge_finalize-private-upload": {
+        "passed": true
+      },
+      "API_stays_paused_after_loss_3": {
+        "passed": true
+      },
+      "restart_3_cannot_replay": {
+        "passed": true
+      },
+      "recovery_4_uses_only_fresh_inspection": {
+        "passed": true
+      },
+      "durable_uncertain_auth": {
+        "passed": true
+      },
+      "API_stays_paused_after_loss_4": {
+        "passed": true
+      },
+      "restart_4_cannot_replay": {
+        "passed": true
+      },
+      "recovery_5_uses_only_fresh_inspection": {
+        "passed": true
+      },
+      "actual_expired_credential_refused_and_renewed_post_reopen": {
+        "passed": true
+      },
+      "durable_uncertain_reopen": {
+        "passed": true
+      },
+      "restart_5_cannot_replay": {
+        "passed": true
+      },
+      "recovery_6_uses_only_fresh_inspection": {
+        "passed": true
+      },
+      "combined_sequence_completes_all_nine_steps": {
+        "passed": true
+      },
+      "no_database_or_network_mutation_is_repeated": {
+        "passed": true
+      },
+      "all_five_injected_losses_were_seen": {
+        "passed": true
+      },
+      "two_context_rebinds_and_three_credential_renewals": {
+        "passed": true
+      },
+      "exactly_four_TLS_deployments_and_one_Auth_patch": {
+        "passed": true
+      },
+      "secure_reopen_matches_the_precomputed_complete_poststate": {
+        "passed": true
+      },
+      "permanent_hook_retired_ACLs_and_scheduler_survive_reopen": {
+        "passed": true
+      },
+      "all_owned_SQL_clients_are_reaped": {
+        "passed": true
+      }
+    },
+    "check_count": 33,
+    "journal_sha256": "6bc083bb890a4498f2d96f4b3c7dbf2b1e158f4e71d7fee4cdff8df099fa763e",
+    "manifest_sha256": "1b793bcd420af2ee8ab0d4d652e6cb80f4e2aa396547bf2c8839d08956c0c7d7",
+    "ordered_actions": [
+      "pause",
+      "context_rebind:186",
+      "database",
+      "context_rebind:193",
+      "edge:approve-access-request",
+      "edge:finalize-private-upload",
+      "edge:get-family-export-download",
+      "edge:dispatch-family-exports",
+      "auth",
+      "acceptance",
+      "reopen"
+    ],
+    "real_PostgreSQL_and_HTTP_admission": true,
+    "real_loopback_TLS_Management_contract": true,
+    "complete_Edge_candidate_files": 16,
+    "TLS_deployments": 4,
+    "TLS_Auth_PATCHes": 1,
+    "source_migrations": 7,
+    "qualified_engine": "17.12.0.000",
+    "synthetic_only": true,
+    "hosted_mutations": 0,
+    "scope_limitations": [
+      "Native COMMIT acknowledgement loss is already separately qualified; this fixture loses the result after native acknowledgement but before durable journal acceptance.",
+      "Journal ownership is reopened between driver instances; separate unit tests cover an actual process exit and cross-process ownership.",
+      "The acceptance receipt covers fixture schema/admission and transport state, not authenticated product flows or hosted installation.",
+      "Credential renewal and uncertain reopen are qualified on this synthetic native fixture; exact website/source and authenticated product acceptance remain pending."
+    ]
+  },
+  "identity_fingerprint": {
+    "checks": [
+      {
+        "case": "CLI_expiry_only",
+        "passed": true
+      },
+      {
+        "case": "CLI_oid",
+        "passed": true
+      },
+      {
+        "case": "CLI_rolsuper",
+        "passed": true
+      },
+      {
+        "case": "CLI_rolcanlogin",
+        "passed": true
+      },
+      {
+        "case": "CLI_rolinherit",
+        "passed": true
+      },
+      {
+        "case": "CLI_rolcreaterole",
+        "passed": true
+      },
+      {
+        "case": "CLI_rolbypassrls",
+        "passed": true
+      },
+      {
+        "case": "postgres_expiry",
+        "passed": true
+      },
+      {
+        "case": "profile",
+        "passed": true
+      },
+      {
+        "case": "requested_login",
+        "passed": true
+      },
+      {
+        "case": "session_user",
+        "passed": true
+      },
+      {
+        "case": "current_user",
+        "passed": true
+      },
+      {
+        "case": "memberships",
+        "passed": true
+      }
+    ],
+    "cases": 13,
+    "only_CLI_expiry_is_excluded": true,
+    "fingerprint_transform_only": true,
+    "full_paused_context_guard_unchanged": true,
+    "synthetic_only": true,
+    "hosted_changes": 0
+  },
+  "post_reopen_SQL": {
+    "format": "family-journal-post-reopen-SQL-v1",
+    "schema": 193,
+    "existing_member_bootstrap_resumes": true,
+    "suites": [
+      {
+        "file": "supabase/tests/family_export_attempt_fencing.sql",
+        "source_sha256": "10f723b14fed9bfe8f7bfb70102d4ec7ea7230c9a903e615155e581bf272f207",
+        "assertions": 24,
+        "all_passed": true,
+        "fixtures_rolled_back": true
+      },
+      {
+        "file": "supabase/tests/family_export_artifact_retention.sql",
+        "source_sha256": "c6b359682f450c48f54c2123a720f4e4e37ac3aff463e2ad06755e966cc78596",
+        "assertions": 34,
+        "all_passed": true,
+        "fixtures_rolled_back": true
+      },
+      {
+        "file": "supabase/tests/family_security_session_boundary.sql",
+        "source_sha256": "5ba4a2c4f97fb41ca38643463559cd4e204d40ea975c978f58d0ed1cbd8f49c8",
+        "assertions": 74,
+        "all_passed": true,
+        "fixtures_rolled_back": true
+      },
+      {
+        "file": "supabase/tests/family_private_api_assurance.sql",
+        "source_sha256": "b3337c4091470e1a3cbe7deb5f985f0e4692d388547c37e9ecef37df0d9fa13e",
+        "assertions": 36,
+        "all_passed": true,
+        "fixtures_rolled_back": true
+      },
+      {
+        "file": "supabase/tests/family_flexible_trip_calendar.sql",
+        "source_sha256": "77639a532531e40d4b44ea2e19b60ac81a33af3605faf4ab4bf24dc896ea4c96",
+        "assertions": 30,
+        "all_passed": true,
+        "fixtures_rolled_back": true
+      },
+      {
+        "file": "supabase/tests/family_new_trip_cover.sql",
+        "source_sha256": "fab4e542216f7bfb6bb9658bf282a3040b0e6b85f24f97a2f0d47b48d6dd8de7",
+        "assertions": 6,
+        "all_passed": true,
+        "fixtures_rolled_back": true
+      }
+    ],
+    "total_SQL_assertions": 204
+  },
+  "local_packet_binding": {
+    "format": "family-release193-exact-local-packet-binding-v1",
+    "source_commit": "4ff6d89b83568d3c67990a5559b3850fa70f797b",
+    "source_tree": "addea4e3739ade4290c4affa3751368e8f158201",
+    "target_sha256": "7f9c44d43862c3d7b3bd57cbb24e053b67437372ec8393cd3e28502c91f22e90",
+    "inputs_sha256": "22426141c3bfcbbd45c3e02f1ef2e16a16179eb94caf5418a71a0d6d19b6c02e",
+    "pinned_direct_TLS_target": true,
+    "same_database_Edge_Auth_project": true,
+    "CA_rehashed_locally": true,
+    "migrations": 7,
+    "complete_function_preimages": 4,
+    "complete_candidate_files": 16,
+    "complete_Auth_fields": 244,
+    "evidence_sha256": {
+      "website": "c8a8f38fbb298e2cb2b152b7170b371e4700f588746315772b8547e938777911",
+      "runtime": "531066ee27f123443266b4add7544d4b891f97031c9902904a4327a7a6667dab",
+      "recovery": "e1fa8e7a1520f3070db17efe6b7894719016e5b48cd1ee9ae6519b1c7830a039"
+    },
+    "repeated_binding_identical": true,
+    "acceptance_established": false,
+    "evidence_is_current_release_acceptance": false,
+    "fresh_hosted_preimages_required": true,
+    "production_driver_integrated": false,
+    "network_requests": 0,
+    "credential_issuance": 0,
+    "hosted_changes": 0
+  },
+  "publication_scope": {
+    "source_commit": "4ff6d89b83568d3c67990a5559b3850fa70f797b",
+    "added_paths": [
+      "scripts/backend/release_packet.py",
+      "scripts/backend/release_packet.test.py"
+    ],
+    "updated_paths": [
+      "scripts/backend/psql_channel.py",
+      "scripts/backend/release_journal.py",
+      "scripts/backend/release_sequence.py",
+      "scripts/backend/release_sequence.test.py"
+    ],
+    "exclusions": 663,
+    "other_existing_rows_unchanged": 657,
+    "mandatory_website_material_unchanged": true,
+    "scanner_rules_unchanged": true,
+    "exclusions_sha256": "f005f25e6dc68d984ca226f6913b5f9d5abb60d2dbfe83c410468406471bb185"
+  },
+  "cleanup": {
+    "owned_containers_removed": 6,
+    "owned_RAM_volumes_removed": 3,
+    "owned_networks_removed": 1,
+    "all_original_containers_volumes_networks_preserved": true,
+    "synthetic_dump_parts_removed": 2,
+    "source_backup_touched": false
+  },
+  "contracts": {
+    "explicit_context_rebind_inside_original_600_second_budget": true,
+    "accepted_receipts_remain_immutable": true,
+    "historical_receipt_contexts_reconstructed_from_log": true,
+    "at_most_three_explicit_rebinds": true,
+    "uncertain_database_or_other_action_refuses_rebind": true,
+    "old_capture_is_never_silently_reused": true,
+    "lost_rebind_reply_requires_audit_and_full_state_readback": true,
+    "expired_run_accepts_readback_only": true,
+    "normal_paused_context_guard_unchanged": true,
+    "post_reopen_identity_omits_only_CLI_expiry": true,
+    "fresh_actual_credential_guard_still_required": true,
+    "same_project_for_direct_TLS_database_Edge_and_Auth": true,
+    "clean_commit_and_complete_packet_rehashed": true,
+    "external_evidence_hashes_are_not_acceptance_attestations": true
+  },
+  "scope_limitations": [
+    "The real SQL/HTTP/TLS rehearsal uses only synthetic local data, functions and credentials. It does not qualify hosted candidate installation or authenticated product flows.",
+    "The local binder uses the existing pinned target CA and saved preimage/evidence files without issuing credentials or contacting the target. It expressly does not mark those files as fresh current-release acceptance.",
+    "The combined fixture closes/reopens the journal between driver instances. Separate journal tests cover actual process exit and cross-process ownership.",
+    "Native COMMIT-result loss after acknowledgement remains distinct from the earlier lower-level missing COMMIT-acknowledgement qualification.",
+    "Thirteen identity cases test the SQL fingerprint transform against actual synthetic role catalog rows through an admin reader; the combined sequence separately exercises actual expired and renewed CLI authentication.",
+    "Production-facing adapter integration and carried SQL/HTTP/capture I/O budgets remain pending; no silent extension of the original journal deadline is provided.",
+    "The removed synthetic capture is test material and is not a deployment recovery backup."
+  ],
+  "fixture_corrections": [
+    "The first preparation could not probe ports in the sandbox, so preparation was completed with scoped loopback permission before startup.",
+    "The first native qualification omitted the SDK environment and stopped before journal creation or migration. The same unchanged186 fixture was resumed with the pinned cache.",
+    "An initial fingerprint diagnostic used the admin reader context and therefore did not select the CLI role rows. The corrected transform diagnostic selects actual CLI rows, and all13 cases pass."
+  ],
+  "private_proofs": [
+    {
+      "path": "/private/tmp/family-release-rebind-20261128/helper-proof.json",
+      "sha256": "8b9522dfb1adc8e93b01380bb99724bb30e43438187064a0600f2b9ebd7d8c02"
+    },
+    {
+      "path": "/private/tmp/family-release-rebind-20261128/combined-proof.json",
+      "sha256": "e1fa8e7a1520f3070db17efe6b7894719016e5b48cd1ee9ae6519b1c7830a039"
+    },
+    {
+      "path": "/private/tmp/family-release-rebind-20261128/engine-proof.json",
+      "sha256": "8fffc07166c783fb50eb404911d8c3ced899ee7e5658465c63b574e1ff4051b3"
+    },
+    {
+      "path": "/private/tmp/family-release-rebind-20261128/initial-HTTP-proof.json",
+      "sha256": "e3bf329dd7f6641b736b49ce39ce3f97b7191449d3cee67770466a4108fc5738"
+    },
+    {
+      "path": "/private/tmp/family-release-rebind-20261128/post-reopen-proof.json",
+      "sha256": "85e5a1d85cfcd8373852a13ac5bfd7efa01d9d266cf7add8e6a49038cd1cd23a"
+    },
+    {
+      "path": "/private/tmp/family-release-rebind-20261128/identity-proof.json",
+      "sha256": "0885bef4a712a3972e283059545932ea099d82529c007b613b89605457dd2f05"
+    },
+    {
+      "path": "/private/tmp/family-release-rebind-20261128/packet-binding-proof.json",
+      "sha256": "6f1582c78f2e4901838ce3220f8161194f8f8a5bc841b8f01d9b5ac3b8c80f7f"
+    },
+    {
+      "path": "/private/tmp/family-release-rebind-20261128/cleanup-proof.json",
+      "sha256": "c57db115c1d4db3069532f727b8c1c98fa4d2e09665edbe7d228fc6b640c4fe5"
+    },
+    {
+      "path": "/private/tmp/family-release-rebind-20261128/source-scope-proof.json",
+      "sha256": "7daa1c5098722d23723ac711377a749b31dd6468e0fcf64d7598033d6801a9f0"
+    }
+  ],
+  "private_recipe_hashes": {
+    "qualify-sequence.py": "1274ed3843d0e00a9fe546194e774aacbfd4829f1c82e5338295638258f4e3a3",
+    "identity-checks.py": "6f179b0c19a119cbd3a657568c4d9398613b7c1d46d77e35b61985ed4f68187f",
+    "bind-packet.py": "6450d2f90587d637fd51965911773ae24e6b6672eb8e24edc278bc5214e2fa46",
+    "post-checks.py": "fa5acdc48721595243aa841de7e9a93e3e893d470cb53525c1ada701b7f15def",
+    "start-services.py": "3f833491708283ee9b14af2cac272378c6fa42ea6ec7bf4fb8cf65b84ec589f4",
+    "service_support.py": "46e88e7c3d465a81373c381d3133c1799e1d073b680d9d775486b4e48b624640"
+  },
+  "hosted_changes": {
+    "credential_issuance": 0,
+    "database_migrations": 0,
+    "application_data": 0,
+    "Auth_policy": 0,
+    "Edge_deployments": 0,
+    "Cloudflare_activations": 0
+  },
+  "next": "Integrate the qualified target/input binder, explicit CLI rebind and uncertain-reopen reader into the production-facing driver with one carried I/O budget. Then finish authenticated/prior-client/forward-failure acceptance and refresh the exact website/source and recovery packet before hosted rollout."
+}

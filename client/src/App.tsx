@@ -1,6 +1,5 @@
 import { FamilyStartupBoundary } from './integrations/family/FamilyStartupBoundary'
 import { accountDataReady, hideAccountWidgets } from './integrations/family/authReadiness'
-import { FamilyTripRecoveryBoundary } from './integrations/family/FamilyTripRecoveryBoundary'
 import React, { useEffect, useState, useRef, ReactNode, Suspense } from 'react'
 import { Routes, Route, Navigate, useLocation, useNavigationType } from 'react-router'
 import { FamilyDomainBoundary } from './integrations/family/FamilyDomainBoundary'
@@ -399,7 +398,7 @@ export default function App() {
       // The version this page starts out with, before the realtime socket reports.
       useServerVersionStore.getState().note(config?.version)
       // Last, since a new release reloads the page from here.
-      await reconcileAppVersion(config?.version)
+      await reconcileAppVersion(config?.version, isFamilyFrontendActive())
     }).catch(() => {})
     return () => {
       cancelled = true
@@ -510,7 +509,7 @@ export default function App() {
             path="/dashboard"
             element={
               <ProtectedRoute>
-                <FamilyTripRecoveryBoundary><ViewportRoute phone={MDashboardScreen} desktop={DashboardPage} /></FamilyTripRecoveryBoundary>
+                <ViewportRoute phone={MDashboardScreen} desktop={DashboardPage} />
               </ProtectedRoute>
             }
           />

@@ -30,6 +30,7 @@ free **if they follow the contract below**.
 | Status | `--success/-soft`, `--danger/-soft`, `--warning/-soft`, `--info/-soft` · `bg-danger-soft text-danger` etc.; `--danger-text` for text on a solid `bg-danger` |
 | Elevation | `--shadow-sm/md/lg/card/elevated/modal/dropdown/popover` · `shadow-modal` etc. |
 | Overlay / inverse | `--overlay` · `--bg-inverse` / `--text-inverse` · `bg-inverse text-inverse-text` |
+| Controls over photos | `--photo-overlay` / `--photo-overlay-text` · `bg-photo-overlay text-photo-overlay-text` keep contrast in both themes |
 | Type tiers | `text-title` / `text-subtitle` / `text-body` / `text-caption` (scale with the user's per-tier multipliers) |
 
 ## Layering

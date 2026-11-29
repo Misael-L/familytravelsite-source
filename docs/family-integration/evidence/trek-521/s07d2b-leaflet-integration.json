@@ -1,0 +1,589 @@
+{
+  "format": "family-leaflet-integration-qualification-v1",
+  "implementation_commit": "d18901d90962a9b2e8d526209c7047459a76346c",
+  "original_application_commit": "648d6e522826c36d0af7fc07b648a322edc89742",
+  "status": "application_integrated_local_tested_not_deployed",
+  "production_mutations": 0,
+  "publications": 0,
+  "outside_chat_input_needed_for_next_local_chunk": false,
+  "basis": [
+    "Existing application call sites",
+    "Leaflet 1.9.4 public API",
+    "markercluster 1.5.3 public API",
+    "React 19 public hooks/portals; no modern React Leaflet implementation copied"
+  ],
+  "source_sha256": {
+    "client/familyLegalAssets.mjs": "da8df0d9a7ebeed8256014a2874a90e75de27239cfa3bfecdf3ba415bed11fe2",
+    "client/familyLegalAssets.test.mjs": "98e52a68426788e4265618198edb1e25f3dacc1d54098057cd2450686c2c6418",
+    "client/package.json": "bdb631e59ce52137fd52d729525df6b4be672b5a2ebfcfbd776c5a14101738dd",
+    "client/scripts/check-leaflet-binding-browser.mjs": "6731c2081d842cf86ad95eb814d9907fcb818709105a8484a6f437f7d6193745",
+    "client/src/components/Ferratas/FerrataLayerLeaflet.test.tsx": "53145b4ee3c83d427fa0ef5d07ede01a5e3972c1778827e9c3b5e98549758044",
+    "client/src/components/Ferratas/FerrataLayerLeaflet.tsx": "ba0dc8cd23317b8723511586d618bb19e509afe7e4746daf3434a2e7f6b9a4cf",
+    "client/src/components/Map/AssistantCameraController.tsx": "a9612d10efd33f567c3182fca8a7692b7c0a05d709da7584d8a63ee15d9f81cc",
+    "client/src/components/Map/AssistantGhostLayer.tsx": "af07d50b1564e1e0a0541ba1e1a6274c674ca99683c3a6e79d9ccb148d845622",
+    "client/src/components/Map/AssistantGhostLineLayer.test.tsx": "b71950d745d6ee2f50024045d0c891d8ca1b78da019d0d0703404e19c87c08bc",
+    "client/src/components/Map/AssistantGhostLineLayer.tsx": "3113e22d975a3f052e3028eab507bdaca6d05048ca1c0853f8655b2758b3a52e",
+    "client/src/components/Map/AssistantMapLeaflet.test.tsx": "d2606ec73d264bb06f3c1079840b914c2e320c4665168086d0590dbed83c8236",
+    "client/src/components/Map/ClusteredPois.tsx": "a137d5d9b59970675db3c4088a6b0d262cae19cd24d8ebb1e817322e7749e110",
+    "client/src/components/Map/ContainerResizeWatcher.test.tsx": "7a8f3ae10f436eb2ce3efd1405d208a405d91079b434900e2e747dbf19941289",
+    "client/src/components/Map/ContainerResizeWatcher.tsx": "1a1de127bebb504cf6e1be14e8d8f04b37e4256f9bb84c9ac08dc6551f245127",
+    "client/src/components/Map/DawarichTrailLayer.test.tsx": "0e4326faf96e345d694bb865d581c6bb2fd4661d9282c0c61b6b52825eb99df5",
+    "client/src/components/Map/DawarichTrailLayer.tsx": "3e5480fa7dd75cef64dd88499f238d107da52c04b62b5f40663fc2e3196ae346",
+    "client/src/components/Map/HazardLayers.tsx": "64d358f885e9ec415c14a2ef61e81168eb64736d6458819f473da319ce75256e",
+    "client/src/components/Map/MapPluginLayers.test.tsx": "b93a74f3b1dd3a50d4f0ad311cb2fe325acf871faa30f49d72996685bbedb153",
+    "client/src/components/Map/MapPluginLayers.tsx": "b4383ffc61d4915f6bd790f1e488744d1234bf51e7f9ec9779aac2c686a1a54e",
+    "client/src/components/Map/MapPluginMarkers.tsx": "2d6e578ccd042aa524339d9e89122825d9af4697740837b9af36263b919bdf99",
+    "client/src/components/Map/MapView.test.tsx": "d0ad488173c5aa5ade9d6de95573737000ac996fe145477f2aedd57f5fbfc1bd",
+    "client/src/components/Map/MapView.tsx": "f27831aa0bdc33a18f7d60b50581013e96f66770b8ec122fc2b91da75e32a1e8",
+    "client/src/components/Map/NightPauseDrag.tsx": "97d798341a409a2644ded82fe459233bcd96c250a1eb9ba214984de4622ff289",
+    "client/src/components/Map/PlannerWaypointMarker.tsx": "88eba8a26d4af3a22e7a7a4f7472a8741a4d20484d29222f48033498171c2f71",
+    "client/src/components/Map/PoiMarkers.tsx": "c88da906f21551aaf0d12c374bb0901854104f197f5e1eeaff210bd8fc19de47",
+    "client/src/components/Map/RasterOverlayLeaflet.tsx": "7b1a221e75010b2fa7d85db04b6997cb2564b75defea6c9059cdd8857503780c",
+    "client/src/components/Map/ReservationOverlay.test.tsx": "f618b8641e6c20596bf224d3b7a06e8eb1727376b877f0775da51b9364e01253",
+    "client/src/components/Map/ReservationOverlay.tsx": "02f77a5b83f9626abaef8860e62c6a18b3651243aab097cef1d4227895c5f6d1",
+    "client/src/components/Map/RoadtripViaMarkers.tsx": "1a48b5342921668041de3e0fc3defb8296ab13fb844fd05859b3f814ad6efa43",
+    "client/src/components/Map/RouteHitBand.test.tsx": "91cb03bb5a2f12f1c02f31777c3f5f383f960fbb7e3848655fd8f5df9952ef47",
+    "client/src/components/Map/RouteHitBand.tsx": "3082497789f308a2be4f01cfa562b0d3ec20c7e528bd8e449af8a7d52fa9904f",
+    "client/src/components/Map/SelectionController.tsx": "9794708b8ca50fe6ac3993562c6c135ecbd4d79703384004dc2113cecd5ac9ae",
+    "client/src/components/Map/TrackLines.tsx": "e38b231906b05426ab805a389afd42112bd4ba79171903a6e1de967d4d6d9f83",
+    "client/src/components/Map/VectorBasemap.test.tsx": "b6a22947a3822b8b006ce9a573cd37e8320bcbc1b6cb92ec689f570e588485fc",
+    "client/src/components/Map/VectorBasemap.tsx": "e71aa799e316c4be04bf613c4aceb89fff4c6fb805f7bcd848c23cdf9b56f29c",
+    "client/src/components/Map/assistantViewport.ts": "e048de0fa2d20e3f0de4afc4a2fb501507921604ce12db30cea3375108a71157",
+    "client/src/components/Map/leafletBinding/LayerChildren.tsx": "f9722fb01d1a56bbab35d3debf4de2a5c635b99b2aa5399cbc661dd534fe36a9",
+    "client/src/components/Map/leafletBinding/MarkerClusterGroup.tsx": "56991ea738c24d7466ddd30466d1fbd467fe604afa4bf2880e61d1ca4b682693",
+    "client/src/components/Map/leafletBinding/cluster.test.tsx": "2618f3399df1de0e5a3a403c14dce0397340c7c73bbf0a2d80f3307e95cdc179",
+    "client/src/components/Map/leafletBinding/clusterMembership.ts": "e2b4a82c7143fd2418d91016ed4cefdf482b7e2aa76015cf7ae55c19af902ee1",
+    "client/src/components/Map/leafletBinding/index.ts": "a06c213eb022f2730cdcedb08a5967ee63a8a6d9cfdd84fd53903975fc7e429f",
+    "client/src/components/Map/leafletBinding/layers.tsx": "a82496ad9a8c90b708da2edfa5634b9a5846a99009b02a3cd20d7d203583c4c3",
+    "client/src/components/Map/leafletBinding/scope.ts": "8149c4172caf297657100c9736dd39ccf96cf1c680dea7004de8013daa161705",
+    "client/src/components/Map/leafletMapBridges.tsx": "625efad515d8412dffadab7d13b9dd534c7939616e3ee6e2eddbf1ad0878c09e",
+    "client/src/components/Tours/paddle/PaddleLayerLeaflet.test.tsx": "4e2df902ff68e96d7afd4c15848f1de58c08b6abb56161b0ba01bb22bc267f5a",
+    "client/src/components/Tours/paddle/PaddleLayerLeaflet.tsx": "cc5e782d743de63be51ba697f666e40427ae6617f3bb86d1e9a5d2d9fcd0468c",
+    "client/src/integrations/family/legacy/components/Settings/FamilyMapPreview.tsx": "ae25827522d11c9e3cb0f290b47bd372b9a1b63fd5515ac0417692e0ea003925",
+    "client/src/pages/JourneyDetailPage.test.tsx": "889c11918eea2dd7236c940e29ee63fad88d911a1928f82fd84f39ba75992fed",
+    "client/src/pages/JourneyPublicPage.test.tsx": "d34d2467e70982473467e30bea0f0ee5736992fd44c0692b6cdd0785632fa2f8",
+    "client/src/pages/SharedTripPage.test.tsx": "2bd7ffea98d25c7db289c4dde1a8a601d0429f850463e97c8ec241ec70395f69",
+    "client/src/pages/TripPlannerPage.test.tsx": "1af58e450219366b8c5dce1ade1330dca4a3e8c95fa98b4b77109efad5800923",
+    "client/src/pages/sharedTrip/SharedMap.test.tsx": "32606bb75cdc48e089be23d7a09ef4346523c0ab64d08352a94e0dc69938b1a3",
+    "client/src/pages/sharedTrip/SharedMap.tsx": "d6be9ca495e80a4578552f9b50836a0b1315238083860ab530822bc509cc4da1",
+    "client/tests/fixtures/leafletBindingBrowser.css": "8fff83d3e6aa31098f48639c593eceedf1d475c5c93697728fa14a22c241ccab",
+    "client/tests/fixtures/leafletBindingBrowser.tsx": "b3139c75d91226c990521445e7cb0b5bf7bda7aae060ddfb00a5a09e01283fdd",
+    "client/verifyLegalAssets.mjs": "10257b62b6f2c38130e71f9fe7102eb47a09e50293b0e4d4862e4d7e4789b42e",
+    "licenses/leaflet.markercluster-1.5.3.LICENSE.txt": "3133dacd38250bd1f524d8166cc60a016a382522e062fce143691c65bf5e4b3d",
+    "package-lock.json": "b86390852a145fba88e568773025a458998ae63fbcf045519a5886b756f96319",
+    "scripts/family/runtime_inventory.py": "1a75a69a9e98cabc880014d553df09082873bf194e80583b2a2dbc4fba5233a6",
+    "scripts/family/runtime_inventory.test.py": "09b67ceb2eead259af3b8c3dcc47131d08597c0d056e34df85718246e085ffbd"
+  },
+  "implementation": {
+    "owned_chunk_queue": true,
+    "plugin_chunk_timer_disabled": true,
+    "plugin_public_methods_only": true,
+    "cleanup": [
+      "component teardown",
+      "Leaflet unload before layer detach"
+    ],
+    "chunk_batch_size": 200,
+    "fan_preserved_on_equal_declared_coordinates": true,
+    "global_map_registry": false,
+    "plugin_source_patched": false,
+    "application_cluster_options_unchanged": true
+  },
+  "import_migration": {
+    "format": "family-leaflet-import-staging-v1",
+    "pre_stage_head": "648d6e522826c36d0af7fc07b648a322edc89742",
+    "changed_paths": [
+      "client/src/pages/JourneyDetailPage.test.tsx",
+      "client/src/pages/SharedTripPage.test.tsx",
+      "client/src/pages/TripPlannerPage.test.tsx",
+      "client/src/pages/JourneyPublicPage.test.tsx",
+      "client/src/pages/sharedTrip/SharedMap.tsx",
+      "client/src/pages/sharedTrip/SharedMap.test.tsx",
+      "client/src/components/Ferratas/FerrataLayerLeaflet.tsx",
+      "client/src/components/Ferratas/FerrataLayerLeaflet.test.tsx",
+      "client/src/components/Map/VectorBasemap.tsx",
+      "client/src/components/Map/VectorBasemap.test.tsx",
+      "client/src/components/Map/HazardLayers.tsx",
+      "client/src/components/Map/AssistantGhostLineLayer.tsx",
+      "client/src/components/Map/ReservationOverlay.tsx",
+      "client/src/components/Map/PlannerWaypointMarker.tsx",
+      "client/src/components/Map/AssistantGhostLineLayer.test.tsx",
+      "client/src/components/Map/DawarichTrailLayer.tsx",
+      "client/src/components/Map/AssistantMapLeaflet.test.tsx",
+      "client/src/components/Map/ReservationOverlay.test.tsx",
+      "client/src/components/Map/TrackLines.tsx",
+      "client/src/components/Map/MapPluginLayers.tsx",
+      "client/src/components/Map/ClusteredPois.tsx",
+      "client/src/components/Map/ContainerResizeWatcher.tsx",
+      "client/src/components/Map/ContainerResizeWatcher.test.tsx",
+      "client/src/components/Map/MapPluginLayers.test.tsx",
+      "client/src/components/Map/RasterOverlayLeaflet.tsx",
+      "client/src/components/Map/RouteHitBand.tsx",
+      "client/src/components/Map/AssistantGhostLayer.tsx",
+      "client/src/components/Map/AssistantCameraController.tsx",
+      "client/src/components/Map/MapView.tsx",
+      "client/src/components/Map/leafletMapBridges.tsx",
+      "client/src/components/Map/MapPluginMarkers.tsx",
+      "client/src/components/Map/PoiMarkers.tsx",
+      "client/src/components/Map/NightPauseDrag.tsx",
+      "client/src/components/Map/assistantViewport.ts",
+      "client/src/components/Map/SelectionController.tsx",
+      "client/src/components/Map/RouteHitBand.test.tsx",
+      "client/src/components/Map/MapView.test.tsx",
+      "client/src/components/Map/DawarichTrailLayer.test.tsx",
+      "client/src/components/Map/RoadtripViaMarkers.tsx",
+      "client/src/components/Tours/paddle/PaddleLayerLeaflet.tsx",
+      "client/src/components/Tours/paddle/PaddleLayerLeaflet.test.tsx",
+      "client/src/integrations/family/legacy/components/Settings/FamilyMapPreview.tsx"
+    ],
+    "production_activation": false,
+    "non_import_ast_unchanged_after_module_and_mock_specifier_mapping": true,
+    "application_and_legacy_renderer_files": 26,
+    "test_files": 16,
+    "legacy_renderer_scope": "Included in fresh Vite build; existing TypeScript/lint exclusion unchanged"
+  },
+  "regression_selection": {
+    "command": "cd client && node ../node_modules/vitest/vitest.mjs run --maxWorkers=4 src/components/Map src/components/Ferratas/FerrataLayerLeaflet.test.tsx src/components/Tours/paddle/PaddleLayerLeaflet.test.tsx src/pages/sharedTrip/SharedMap.test.tsx src/pages/JourneyPublicPage.test.tsx src/pages/JourneyDetailPage.test.tsx src/pages/TripPlannerPage.test.tsx src/pages/SharedTripPage.test.tsx src/integrations/family/familyMapSettings.test.tsx",
+    "original": {
+      "files_passed": 98,
+      "tests_passed": 1538,
+      "tests_skipped": 38
+    },
+    "candidate": {
+      "files_passed": 98,
+      "tests_passed": 1538,
+      "tests_skipped": 38
+    },
+    "new_real_leaflet_binding_and_cluster_cases": 24,
+    "existing_selected_cases": 1514,
+    "new_cluster_cases": 7,
+    "original_selection_also_contains_independent_new_binding_tests": true,
+    "existing_assertions_unchanged": true,
+    "full_suite_claimed": false,
+    "fan_red_before_green_log_sha256": "9aed0a7f0646dd88ef23d91818e830139b1c25a26556f2ca1eb3725d45b100d2"
+  },
+  "component_browser": {
+    "qualification_only": true,
+    "application_integration": false,
+    "results": [
+      {
+        "viewport": "desktop",
+        "real_drag": "mouse",
+        "passed": true,
+        "page_errors": 0,
+        "external_requests": 0,
+        "csp_violations": 0,
+        "counted_cluster_reveal_and_redraw": true,
+        "pending_chunk_cancellation_and_remount": true
+      },
+      {
+        "viewport": "phone",
+        "real_drag": "touch",
+        "passed": true,
+        "page_errors": 0,
+        "external_requests": 0,
+        "csp_violations": 0,
+        "counted_cluster_reveal_and_redraw": true,
+        "pending_chunk_cancellation_and_remount": true
+      }
+    ],
+    "stress_load_pins": 1200,
+    "csp": "Unchanged qualified S07d2a website CSP",
+    "fixture_assets_sha256": {
+      "assets/binding-fixture.js": "312691fe57c04f2901569e94861ed64d32beb2dade03a446e7d695a4828e2a1e",
+      "assets/client.css": "3d3d2e95928dd75e54aa55d4e50700afdae160d113639888eec289e1edd630c4"
+    },
+    "csp_headers_sha256": "56cbcf5e451cea305c533232461c5d44de7fdcbf51415a2ed2941ccecee30322",
+    "prototype_packages": 5,
+    "prototype_verified_files": 23,
+    "application_browser_flow_claimed": false,
+    "hosted_or_official_app_acceptance_claimed": false
+  },
+  "type_and_quality_checks": {
+    "client_typecheck": "passed; existing include/exclude policy",
+    "new_scope_standalone_strict_types": "passed",
+    "new_binding_fixture_eslint_warnings": 0,
+    "new_binding_fixture_eslint_errors": 0,
+    "paired_touched_eslint_existing_warnings": 212,
+    "paired_touched_eslint_errors": 0,
+    "paired_warning_signatures_identical": true,
+    "layers": {
+      "passed": true,
+      "boundaries": 72
+    },
+    "offline": {
+      "passed": true,
+      "boundaries": 145
+    },
+    "size": {
+      "passed": true,
+      "files": 5698,
+      "historical_allowances": 22
+    },
+    "format": {
+      "passed": true,
+      "existing_baseline_entries": 2134
+    },
+    "theme": {
+      "passed": true,
+      "files": 3388,
+      "markers": 147
+    },
+    "rtl": {
+      "passed": true,
+      "files": 273,
+      "markers": 12
+    },
+    "duplication": {
+      "passed": true,
+      "blocks": 0,
+      "baseline": 0
+    },
+    "baseline_changes": false,
+    "scoped_unused_inventory": {
+      "new_scope_file_entries": 0,
+      "other_issue_file_entries": 157,
+      "full_ratchet_claimed": false
+    },
+    "full_workspace_warning_or_strict_ratchet_claimed": false
+  },
+  "dependency_change": {
+    "promoted_existing_pin": {
+      "name": "leaflet.markercluster",
+      "version": "1.5.3"
+    },
+    "removed_packages": [
+      "@react-leaflet/core",
+      "react-leaflet",
+      "react-leaflet-cluster"
+    ],
+    "new_resolved_packages": 0,
+    "remaining_versions_integrities_unchanged": true,
+    "lockfile_sha256": "b86390852a145fba88e568773025a458998ae63fbcf045519a5886b756f96319",
+    "only_retained_lock_record_changed": "client workspace dependency declarations",
+    "offline_lock_operations": true,
+    "npm_advisory_request": false,
+    "fresh_install_performed": false
+  },
+  "default_website": {
+    "source_commit": "d18901d90962a9b2e8d526209c7047459a76346c",
+    "profile": "isolated-task-planner-packing-v1",
+    "representative_family_fixture": true,
+    "production_release_build": false,
+    "metadata_shipped_as_browser_asset": false,
+    "external_runtime_services_invoked": false,
+    "verified_packages": 182,
+    "verified_files_including_metadata": 2980,
+    "chunks": 394,
+    "first_party_binding_in_emitted_graph": true,
+    "retired_binding_module_ids": [],
+    "foreign_project_modules": 0,
+    "stock_node_server_modules": 0,
+    "css_files": 13,
+    "css_byte_identical_to_s07d2a": true,
+    "css_sha256": {
+      "assets/CollectionsPage-DjBpVf-k.css": "f04a1b9a8aac45ce7b8adc4aefc574b9e3a030699ced0ef16a0fd5fa697ac6ff",
+      "assets/JourneyStudioPage-B08Z4BTM.css": "d790bffb6f2b50ada495e8214dc15c63a6c599369182b26ed2b8a32c90c6b534",
+      "assets/MarkerCluster-d9yiDMe6.css": "b6beb88688a9ad468bf2ecdcc8aeac433fa027fa942b2cea47d85968a0423725",
+      "assets/TripPlannerPage-DRex2w_E.css": "791ec7019d2d594299b5557438988a4768fddec9911225b417f6ff3d619ec19e",
+      "assets/VideoPlayer-D7cUirPU.css": "b2e06cb9716bfba5a187159f98cc21f62053074423d0c02361646592ff435597",
+      "assets/assistant-F_V9leAs.css": "6ace229c8286a03b91bfc0b0d278b171e30cc17d26658b4ed1f6676c1ce774a3",
+      "assets/dashboard-DSerTjRj.css": "50f24679427b290710121cd6614e97582adad70a5dab9a97ce52244deb132380",
+      "assets/index-CwQzkF6r.css": "b90861bd74a2d3a41248db117e6c8f1aca1269bb1077450d4d9754d7697f0a7b",
+      "assets/mapbox-BZ0Nf5rg.css": "a660f493717d687d2bbe712f7544150a8f7e7cec6b8c7b773d0014f627f261b8",
+      "assets/maplibre-4BNucudu.css": "85640307398d5379465e406c49db636d303dc005543b2535d97a43fb1205fa53",
+      "assets/poiDropTarget-bW57Z6ns.css": "3af6637b10f775384784646c35bbcf4068c592d5b59f609104bb0f7a47bbf1cc",
+      "assets/usePresence-Dnc5TBva.css": "101a086efa5e1795f2baf19ace175da59c8b328b271b71686de554286b3772a9",
+      "assets/useTripPlannerPage-DU0WNo1j.css": "0a911c884ac5b0b712534a8e3b067d99716b6b701e4e025a90f5eec1a5922956"
+    },
+    "artifact_scan_files": 445,
+    "artifact_scan": "passed",
+    "gl_split": "passed",
+    "mixed_engine_chunks": [],
+    "mapbox_and_maplibre_retained": true,
+    "module_graph_sha256": "bd6c560cafd6231b2e3f451a8d651f30430dc905a31613d06fa43ee25f208dd3"
+  },
+  "license_delivery": {
+    "path": "licenses/leaflet.markercluster-1.5.3.LICENSE.txt",
+    "sha256": "3133dacd38250bd1f524d8166cc60a016a382522e062fce143691c65bf5e4b3d",
+    "original_package_filename": "MIT-LICENCE.txt",
+    "offline_sri_archive_verified": true,
+    "emitted_in": "third-party-licenses.md",
+    "full_notice_matches_verbatim": true,
+    "legal_asset_unit_tests": 17,
+    "provenance_tool_unit_tests": 11,
+    "static_asset_validation": {
+      "verified_legal_documents": 6,
+      "verified_legal_index": true,
+      "decoder_versions_in_notices": 1,
+      "utf8_text_rules": 7,
+      "sha256": {
+        "legal/AGPL-3.0.txt": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
+        "legal/GPL-3.0.txt": "c61f12da7cdad526bdcbed47a4c0a603e60dbbfdaf8b66933cd088e9132c303f",
+        "legal/LGPL-3.0.txt": "cfbd94ea9bfe6d0809fd2bebe2e0979cc8de9aca77f1a49eae11c474400e309e",
+        "legal/DATA-NOTICE.md": "3a2b9af84be7a5f843e224c632cfc6bae22f6a1fa268605c3588c214b1a6394d",
+        "legal/HEIC-NOTICE.md": "92f80e993f5147197eb5c5bea8ea09071107f72c4ecd991d7c9d60f8d2f8f942",
+        "legal/HEIC-LICENSE.txt": "dbd7222d8026e5d6ca6991d1e6a205de927f300840433c2e90a60644a9980c75"
+      }
+    },
+    "browser": {
+      "checks": [
+        {
+          "device": "desktop",
+          "offline": false,
+          "path": "legal/index.html",
+          "passed": true
+        },
+        {
+          "device": "desktop",
+          "offline": false,
+          "path": "legal/AGPL-3.0.txt",
+          "passed": true
+        },
+        {
+          "device": "desktop",
+          "offline": false,
+          "path": "legal/GPL-3.0.txt",
+          "passed": true
+        },
+        {
+          "device": "desktop",
+          "offline": false,
+          "path": "legal/LGPL-3.0.txt",
+          "passed": true
+        },
+        {
+          "device": "desktop",
+          "offline": false,
+          "path": "legal/DATA-NOTICE.md",
+          "passed": true
+        },
+        {
+          "device": "desktop",
+          "offline": false,
+          "path": "legal/HEIC-NOTICE.md",
+          "passed": true
+        },
+        {
+          "device": "desktop",
+          "offline": false,
+          "path": "legal/HEIC-LICENSE.txt",
+          "passed": true
+        },
+        {
+          "device": "desktop",
+          "offline": false,
+          "path": "third-party-licenses.md",
+          "passed": true
+        },
+        {
+          "device": "desktop",
+          "offline": false,
+          "path": "legal/heic-codec-source.tar.gz",
+          "exact_source_download": true,
+          "passed": true
+        },
+        {
+          "device": "desktop",
+          "offline": true,
+          "path": "legal/index.html",
+          "passed": true
+        },
+        {
+          "device": "desktop",
+          "offline": true,
+          "path": "legal/AGPL-3.0.txt",
+          "passed": true
+        },
+        {
+          "device": "desktop",
+          "offline": true,
+          "path": "legal/GPL-3.0.txt",
+          "passed": true
+        },
+        {
+          "device": "desktop",
+          "offline": true,
+          "path": "legal/LGPL-3.0.txt",
+          "passed": true
+        },
+        {
+          "device": "desktop",
+          "offline": true,
+          "path": "legal/DATA-NOTICE.md",
+          "passed": true
+        },
+        {
+          "device": "desktop",
+          "offline": true,
+          "path": "legal/HEIC-NOTICE.md",
+          "passed": true
+        },
+        {
+          "device": "desktop",
+          "offline": true,
+          "path": "legal/HEIC-LICENSE.txt",
+          "passed": true
+        },
+        {
+          "device": "desktop",
+          "offline": true,
+          "path": "third-party-licenses.md",
+          "passed": true
+        },
+        {
+          "device": "phone",
+          "offline": false,
+          "path": "legal/index.html",
+          "passed": true
+        },
+        {
+          "device": "phone",
+          "offline": false,
+          "path": "legal/AGPL-3.0.txt",
+          "passed": true
+        },
+        {
+          "device": "phone",
+          "offline": false,
+          "path": "legal/GPL-3.0.txt",
+          "passed": true
+        },
+        {
+          "device": "phone",
+          "offline": false,
+          "path": "legal/LGPL-3.0.txt",
+          "passed": true
+        },
+        {
+          "device": "phone",
+          "offline": false,
+          "path": "legal/DATA-NOTICE.md",
+          "passed": true
+        },
+        {
+          "device": "phone",
+          "offline": false,
+          "path": "legal/HEIC-NOTICE.md",
+          "passed": true
+        },
+        {
+          "device": "phone",
+          "offline": false,
+          "path": "legal/HEIC-LICENSE.txt",
+          "passed": true
+        },
+        {
+          "device": "phone",
+          "offline": false,
+          "path": "third-party-licenses.md",
+          "passed": true
+        },
+        {
+          "device": "phone",
+          "offline": false,
+          "path": "legal/heic-codec-source.tar.gz",
+          "exact_source_download": true,
+          "passed": true
+        },
+        {
+          "device": "phone",
+          "offline": true,
+          "path": "legal/index.html",
+          "passed": true
+        },
+        {
+          "device": "phone",
+          "offline": true,
+          "path": "legal/AGPL-3.0.txt",
+          "passed": true
+        },
+        {
+          "device": "phone",
+          "offline": true,
+          "path": "legal/GPL-3.0.txt",
+          "passed": true
+        },
+        {
+          "device": "phone",
+          "offline": true,
+          "path": "legal/LGPL-3.0.txt",
+          "passed": true
+        },
+        {
+          "device": "phone",
+          "offline": true,
+          "path": "legal/DATA-NOTICE.md",
+          "passed": true
+        },
+        {
+          "device": "phone",
+          "offline": true,
+          "path": "legal/HEIC-NOTICE.md",
+          "passed": true
+        },
+        {
+          "device": "phone",
+          "offline": true,
+          "path": "legal/HEIC-LICENSE.txt",
+          "passed": true
+        },
+        {
+          "device": "phone",
+          "offline": true,
+          "path": "third-party-licenses.md",
+          "passed": true
+        }
+      ],
+      "external_requests": 0,
+      "production_mutations": 0
+    },
+    "legal_endpoint_or_csp_relaxation": false
+  },
+  "toolchain": {
+    "node": "24.22.2",
+    "vite": "8.3.6",
+    "vitest": "4.1.12",
+    "browser": "Local Chrome through Playwright; desktop mouse and phone CDP touch"
+  },
+  "reproduction_commands": [
+    "cd client && node ../node_modules/vitest/vitest.mjs run --maxWorkers=4 src/components/Map src/components/Ferratas/FerrataLayerLeaflet.test.tsx src/components/Tours/paddle/PaddleLayerLeaflet.test.tsx src/pages/sharedTrip/SharedMap.test.tsx src/pages/JourneyPublicPage.test.tsx src/pages/JourneyDetailPage.test.tsx src/pages/TripPlannerPage.test.tsx src/pages/SharedTripPage.test.tsx src/integrations/family/familyMapSettings.test.tsx",
+    "node --test client/familyLegalAssets.test.mjs",
+    "python3 scripts/family/runtime_inventory.test.py",
+    "node scripts/family/collect-runtime.mjs <fresh-private-output>",
+    "node client/scripts/check-leaflet-binding-browser.mjs <fresh-private-output> <qualified-website-dist>",
+    "node scripts/family/check-legal-browser.mjs <qualified-website-dist>"
+  ],
+  "private_logs": {
+    "root": "/private/tmp/family-trek-521-delivery-20261126",
+    "sha256": {
+      "s07d2b-original-map-tests.log": "a425f5e191709882f6f1044c094a54ee4be6208d63746e91803eb1d0cfea4901",
+      "s07d2b-candidate-map-tests.log": "50f7ce8a6e02014b4516f2b55e0e171f5569889d6987395b50812fb59311323e",
+      "s07d2b-fan-regression-before.log": "9aed0a7f0646dd88ef23d91818e830139b1c25a26556f2ca1eb3725d45b100d2",
+      "s07d2b-client-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "s07d2b-new-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "s07d2b-binding-lint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "s07d2b-touched-lint.log": "b441d41d6ad186cc95caf2807fef981fff0a29bee7c77e5542fbed0cda93d2be",
+      "s07d2b-client-format.log": "50485a582cdf925cb6d93b1d71b7aef1eb424d889451aba3017d87a140b3d9cf",
+      "s07d2b-legal-tests.log": "c6fcddc3189c002479d7b2524018e49cf3eeded56af9a58f97c802bcd52f29f0",
+      "s07d2b-provenance-tests.log": "5e765c14cb31806ec19aa555dca730c7006c90817928b2b8c24f5e110aab020a",
+      "s07d2b-build.log": "df267b2234e0ff8f42f3c894e0dec2489a94f24ed833f65ffa7e00072f4816ff",
+      "s07d2b-dist-scan.log": "e6e440360ec647f16ed0bebb57f1e571f25ade652ec4a21dc993bd52799aaca6",
+      "s07d2b-final-browser.log": "3aea5a8de7f986ce8b609e5fc21137e9d7f80da3fa58576db3e6aec23477c66f",
+      "s07d2b-legal-browser.log": "18e8caf64c17e8e11636244b56835a964abd9be9de6b811c888a306bad2cd844",
+      "s07d2b-knip-client.json": "b32209df6964a9b2f843feac9f56d5aef6158f21f60f97f0e971ebc46dd8b7a5",
+      "s07d2b-lock-validate.log": "b4085894dec1df530abaa771ee29356aae809539f7db98fab7bed9da1de6de22",
+      "s07d2b-lock-remove.log": "a104f19708fb0941d112a715e45752eedf71fe33a023c97dd4fc4c16e3a81ed6"
+    }
+  },
+  "remaining": [
+    "S07d2c: GL/provider compatibility, Mapbox-specific settings/styles and terms",
+    "S07d3: component/excerpt obligations and exact source-publication behavior",
+    "Hosted Edge/Auth, S08 recovery/staging and broader release acceptance"
+  ],
+  "scope_limits": [
+    "No complete map-stack or source-publication clearance",
+    "No new map-provider, settings, schema, Auth, Storage, Edge or production change",
+    "No network advisory lookup or external inventory disclosure",
+    "Private-backend publication guard unchanged; no public source offer authorized by this receipt"
+  ]
+}

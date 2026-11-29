@@ -1,0 +1,353 @@
+{
+  "format": "family-s08d5-replacement-exact-binding-v1",
+  "date": "2026-11-29",
+  "status": "replacement_exact_packet_staged_and_readonly_preflight_verified_explicit_production_review_required",
+  "implementation_commit": "7fabee12e004da933bd7d82f8abdc4546276171d",
+  "build": {
+    "source_commit": "7fabee12e004da933bd7d82f8abdc4546276171d",
+    "release_id": "family-2026.11.29.4-rc.1",
+    "writer_profile": "primary-core-production-v1",
+    "map_profile": "maplibre-only-v1",
+    "fresh_source_export_and_npm_ci": true,
+    "source_and_dist_scans_passed": true,
+    "descriptor_entry": {
+      "path": "/assets/index-DT9GAFyY.js",
+      "bytes": 1237275,
+      "sha256": "7294395e1f162c9c1967bced0f713d67439d9b7761062c540e8bb0680f957ffa"
+    },
+    "files": 3798,
+    "asset_manifest_sha256": "f869cd9b8468b5a7e809b81c9afc75b55b8179516aec2180961e694fa56be94b",
+    "settlement_cache_fix_source_sha256": "f25b35df23e9a08b24bc42afe964520658037602e6851e18d1b42ac0c974bbf3",
+    "original_staged_directory_untouched": true,
+    "cloudflare_version_uploaded": false,
+    "source_published": false,
+    "production_changed": false
+  },
+  "exact_artifact_qualification": {
+    "source_commit": "7fabee12e004da933bd7d82f8abdc4546276171d",
+    "release_id": "family-2026.11.29.4-rc.1",
+    "asset_manifest_sha256": "f869cd9b8468b5a7e809b81c9afc75b55b8179516aec2180961e694fa56be94b",
+    "cloudflare_dry_run_passed": true,
+    "wrangler_version": "4.169.0",
+    "wrangler_entry_sha256": "d35986bcb0dc16bf6b9515fd2ba0d431b5705c80730702b764f0286a3b825414",
+    "browser_runs": [
+      {
+        "group": "artifact-browser",
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0,
+        "report_sha256": "aa398fae70ad739528cd7c3f1981975a10ba643b0877ad8d74982783ff0b28e9"
+      },
+      {
+        "group": "smoke-browser",
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0,
+        "report_sha256": "19d31acc85f2b8c281e6431e53ca89be00001563abbde53d3f5b84013916d0b9"
+      }
+    ],
+    "browser_checks": 8,
+    "desktop_and_phone": true,
+    "production_service_requests": 0,
+    "production_mutations": 0,
+    "source_published": false,
+    "cloudflare_version_uploaded": false,
+    "scope": "Exact local production-profile artifacts: headers/descriptor, HEIC decoder/worker/print and closed-network sign-in/routing smoke. No authenticated hosted trip or financial acceptance."
+  },
+  "cloudflare": {
+    "source_commit": "7fabee12e004da933bd7d82f8abdc4546276171d",
+    "release_id": "family-2026.11.29.4-rc.1",
+    "cloudflare_version": "8f5f3438-696d-4e1b-a230-c69c30a8bccd",
+    "asset_manifest_sha256": "f869cd9b8468b5a7e809b81c9afc75b55b8179516aec2180961e694fa56be94b",
+    "inactive_version_uploaded": true,
+    "dry_run_passed": true,
+    "preview_Access_challenged": true,
+    "complete_headers_config_read_back": true,
+    "static_only_bindings_read_back": true,
+    "active_deployment_unchanged": true,
+    "active_version": "55b5e0a2-4d51-40cb-b6c7-e6d128344a3e",
+    "source_published": false,
+    "production_activated": false,
+    "hosted_database_Auth_and_Edge_changed": false,
+    "artifact_browser_checks": 8,
+    "current_App_local_auth_checks": 32,
+    "full_hosted_acceptance": false
+  },
+  "source_companion": {
+    "public_tag": "source-20261129-7fabee1",
+    "private_source_commit": "7fabee12e004da933bd7d82f8abdc4546276171d",
+    "bound_workers_version": "8f5f3438-696d-4e1b-a230-c69c30a8bccd",
+    "retained_files": 18899,
+    "private_exclusions": 671,
+    "retained_manifest_sha256": "a652ea1db5867988bb41b0d138adb648909419f12ad73d54b29477591a98004a",
+    "exclusion_manifest_sha256": "6d83fad03ea432b6fa9abb9b096cd8467cc4319c90b2ffcb51b7399bb893707a",
+    "bound_export_matches_fresh_built_source": true,
+    "version_bound_scan_passed": true,
+    "release_manifest_sha256": "22b97047d36a1f6a9251a3700b7b546b42cc97d4fb246165947ccd3a6c3deba8",
+    "published": false,
+    "production_activated": false
+  },
+  "prepared_release": {
+    "format": "family-replacement193-prepared-release-binding-v1",
+    "source_commit": "7fabee12e004da933bd7d82f8abdc4546276171d",
+    "source_tree": "92717b67e3629bc39fc23870f7bef3bf9851dd44",
+    "staged_version": "8f5f3438-696d-4e1b-a230-c69c30a8bccd",
+    "public_source_tag": "source-20261129-7fabee1",
+    "target_sha256": "7f9c44d43862c3d7b3bd57cbb24e053b67437372ec8393cd3e28502c91f22e90",
+    "inputs_sha256": "3414df67923356a05cb16dfc40d59cd05ccc490a7d458a4e12c7f7eff8ef2d11",
+    "runtime_acceptance_sha256": "f2445d7a227c6ef1ce0469b3a7252eafff7491549ad51fb02df5f90e3a6ee8d7",
+    "source_companion": {
+      "public_tag": "source-20261129-7fabee1",
+      "private_source_commit": "7fabee12e004da933bd7d82f8abdc4546276171d",
+      "bound_workers_version": "8f5f3438-696d-4e1b-a230-c69c30a8bccd",
+      "retained_files": 18899,
+      "private_exclusions": 671,
+      "retained_manifest_sha256": "a652ea1db5867988bb41b0d138adb648909419f12ad73d54b29477591a98004a",
+      "exclusion_manifest_sha256": "6d83fad03ea432b6fa9abb9b096cd8467cc4319c90b2ffcb51b7399bb893707a",
+      "bound_export_matches_fresh_built_source": true,
+      "version_bound_scan_passed": true,
+      "release_manifest_sha256": "22b97047d36a1f6a9251a3700b7b546b42cc97d4fb246165947ccd3a6c3deba8",
+      "published": false,
+      "production_activated": false
+    },
+    "complete_Edge_candidates": 4,
+    "candidate_files": 16,
+    "migration_files": 7,
+    "Auth_one_field_patch": true,
+    "evidence": {
+      "website": {
+        "sha256": "4f4e2a2b6bcfe9b0fdb4f5b7ee3fee416f2f133c693904f930ca2a3bd5484a66",
+        "bytes": 3894
+      },
+      "runtime": {
+        "sha256": "f2445d7a227c6ef1ce0469b3a7252eafff7491549ad51fb02df5f90e3a6ee8d7",
+        "bytes": 1713
+      },
+      "recovery": {
+        "sha256": "e9f05e82576c8e62b64e758aa0c950d0531851299556c1d334587ae257b6ff50",
+        "bytes": 76727
+      }
+    },
+    "repeated_input_binding_identical": true,
+    "frozen_source_clean": true,
+    "runtime_scope": "Current App real-service local authentication refresh plus unchanged prior admitted-profile witnesses; exact local artifact checks and hosted acceptance remain distinct.",
+    "historical_recovery_and_native_counts_not_rerun": true,
+    "source_continuity_sha256": "8b77b8e807b67458c13885756825526be9ebc1abdeb357d64bff2b72c0b28d08",
+    "final_hosted_acceptance": false,
+    "journal_created": false,
+    "release_action_executed": false,
+    "production_activated": false,
+    "source_published": false,
+    "fresh_external_state_required_at_cutover": true,
+    "execution_profile": {
+      "capture_allowance_seconds": 240,
+      "deadline_extension_allowed": false,
+      "driver_kwargs": {
+        "credential_lifetime_seconds": 300,
+        "maximum_release_seconds": 600
+      },
+      "format": "family-release193-execution-profile-v1",
+      "journal_duration_seconds": 600,
+      "live_readonly_capacity_sha256": "5da6684f9f79ddf447fc91f4b38198097d7530150173d5b3a68e0503f474211a",
+      "minimum_credential_runway_seconds": 240,
+      "native_normal_phase_boundary_sha256": "922929ef6c8949e31fa775595c368ab7d90d5539251ea37e668c407d3393a6da",
+      "native_qualification_sha256": "02d81ea0b0318023e6a8db05bebb1db82a2d927b131eaf4b881beeb99909a45f",
+      "phase1": {
+        "stop_after": "database"
+      },
+      "required_explicit_handoff": "Issue new standard CLI credential only after phase1 owner shutdown; rebind paused193 context in the same original journal before Edge/Auth installation.",
+      "silent_credential_renewal_allowed": false,
+      "source_commit": "7fabee12e004da933bd7d82f8abdc4546276171d",
+      "source_continuity_sha256": "8b77b8e807b67458c13885756825526be9ebc1abdeb357d64bff2b72c0b28d08",
+      "historical_native_qualification_source": "847f21fa0cc95b3c9d33df2495f193908413aa87",
+      "historical_native_qualification_not_rerun": true
+    },
+    "execution_profile_sha256": "ba64cadd3cb70e847d97bc1b9626d10d2be604d7d230876dd207defc0e3e5dfa"
+  },
+  "live_readonly_driver_preflight": {
+    "format": "family-exact193-managed-readonly-driver-preflight-v1",
+    "source_commit": "7fabee12e004da933bd7d82f8abdc4546276171d",
+    "baseline_schema": 186,
+    "exact_four_Edge_preimages_current": true,
+    "complete_Auth_policy_current": true,
+    "direct_CLI_target_and_admission_guard_passed": true,
+    "exact_prepared_source_and_inputs_verified": true,
+    "release_journal_created": false,
+    "release_actions_executed": 0,
+    "credentials_persisted": false,
+    "full_hosted_acceptance": false,
+    "fresh_CLI_runway_seconds": 299,
+    "maximum_release_seconds": 600,
+    "capture_allowance_seconds": 240,
+    "credential_lifetime_seconds": 300,
+    "minimum_admission_seconds": 240,
+    "operator_only_qualification_not_final_production_packet": false,
+    "prepared_input_sha256": "3414df67923356a05cb16dfc40d59cd05ccc490a7d458a4e12c7f7eff8ef2d11",
+    "staged_version": "8f5f3438-696d-4e1b-a230-c69c30a8bccd"
+  },
+  "source_continuity": {
+    "historical_source": "847f21fa0cc95b3c9d33df2495f193908413aa87",
+    "unchanged_backend_and_SQL_files": 500,
+    "changed_release_files": [
+      "scripts/backend/release_packet.py",
+      "scripts/backend/release_packet.test.py"
+    ],
+    "source_continuity_sha256": "8b77b8e807b67458c13885756825526be9ebc1abdeb357d64bff2b72c0b28d08",
+    "historical_native_and_recovery_counts_not_rerun": true
+  },
+  "current_App_local_product_qualification": {
+    "App_inputs_sha256": "39a69a5c02d5dd74ae6ae5e06215275c5fd52c8320b53cb980d79767c073a71d",
+    "required_audited_proofs": [
+      {
+        "name": "s08c3c3b-mfa-trip-flows.json",
+        "sha256": "ce0c91069c0ce21f8537e0179b3d85c901ec19a5cecc9afc3f60a3e08a214eb5",
+        "bytes": 5901
+      },
+      {
+        "name": "s08c3c3b-current-Edge-runtime.json",
+        "sha256": "e84c76f04b3b0d4ba4903c7fce89e108a6b0e7d73ce11c43a9e66017df496b6c",
+        "bytes": 10907
+      },
+      {
+        "name": "s08c3c3b-recovery-prior-client.json",
+        "sha256": "d66ddc6eaf1ac9177da2a8f9c60011e725f72b73d483d5225a6e2e31ec0c8905",
+        "bytes": 25002
+      },
+      {
+        "name": "s08c3c3b-invitation-worker-flows.json",
+        "sha256": "e283146bafb3a894c227c186320d91256bdfd3ec477563372ed56eb5f3f29fbf",
+        "bytes": 31091
+      },
+      {
+        "name": "s08c3c3b-auth-failure-recovery.json",
+        "sha256": "b2d0142919d9cbe0c429b8fbfcab391fc1d8adbc4c7fc462c765da9f76d3556b",
+        "bytes": 40696
+      },
+      {
+        "name": "s08d4-auth-product-refresh.json",
+        "sha256": "b701aca2a20ac3e4365e518e387554743bf925fdaba5aa95727504a3e36e86c5",
+        "bytes": 43039
+      }
+    ],
+    "qualification_sha256": "f2445d7a227c6ef1ce0469b3a7252eafff7491549ad51fb02df5f90e3a6ee8d7",
+    "fresh_auth_checks_executed_in": "S08d4",
+    "fresh_auth_checks_count": 32,
+    "new_auth_checks_executed_in_this_batch": 0,
+    "full_product_acceptance": false,
+    "hosted_acceptance": false
+  },
+  "exact_production_batch": {
+    "from_schema": 186,
+    "to_schema": 193,
+    "migrations": {
+      "20261127043658_family_security_session_and_profile_boundary.sql": "f77790bf739ccd979ecc712d2eb7dce3623875d28b890c24baaa4fabcc5b6ab1",
+      "20261127053613_family_private_api_assurance.sql": "e32c47523811b565a270deb61ad50dbdb236b09b4b522e8f8879dc0763c56fa0",
+      "20261127062547_family_invitation_request_boundary.sql": "2a77834224be67474008a7b26fbc237aeb7c56d722d51e566792030391f74ba8",
+      "20261127064913_family_trip_file_read_boundary.sql": "0bbdd056ee4a79126e4109d1b841fc16f88005c2fb49e06ca34a43cc94c81d15",
+      "20261127071209_family_registered_image_boundary.sql": "7b7eaefd7b33bd6d0bd8f86c4d0914098db7a233189a9bd0671b07779be23058",
+      "20261128223911_family_export_attempt_fencing.sql": "f7fe8b9b50114130437809fa1498b7166294b4474c4b11540ad63c56ad6d2e6b",
+      "20261128230529_family_export_artifact_retention.sql": "e4191f71ef08d3015c363c3339eb317700effa2477d8ae30340ddb1236886708"
+    },
+    "Edge_replacements": [
+      "approve-access-request",
+      "finalize-private-upload",
+      "get-family-export-download",
+      "dispatch-family-exports"
+    ],
+    "Auth_patch": {
+      "password_hibp_enabled": true
+    },
+    "journal_seconds": 600,
+    "capture_allowance_seconds": 240,
+    "explicit_post_database_credential_handoff": true,
+    "bounded_maintenance_window": true,
+    "source_tag": "source-20261129-7fabee1",
+    "Worker_version": "8f5f3438-696d-4e1b-a230-c69c30a8bccd",
+    "activation_only_after_database_Edge_Auth_and_hosted_acceptance": true,
+    "project_reference_sha256": "a428721b274afc92c03c940e8852e00f21ae3a15caf065c63c14ece954f4c4ce"
+  },
+  "prepared_operator": {
+    "prepared_files": {
+      "run-approved-cutover.py": {
+        "template_sha256": "672ba93b02d4a7cf60789c516384bfaadef526b10eb26793307ab0e5a4f01a4a",
+        "prepared_sha256": "020b8ba03f804bc88af2fec131c1bf0dd4ee81e3d132496e90a132eff9e66f37"
+      },
+      "qa-prefix.py": {
+        "template_sha256": "04d41b3e7db28ebaba295d71f84d5b71e10385d0c36bb4c06d01555134048969",
+        "prepared_sha256": "17c1758dbc29703ffb2546b0813edfbbca03076997fc035f53c219cd1e7793a5"
+      },
+      "candidate-hosted-browser.mjs": {
+        "template_sha256": "d9bfe4d76fa239e8851eefecd989d1ec96eb537677fc5329a549cdcc4590813f",
+        "prepared_sha256": "0f06ad202b2a4672995123a1c504b4732666fe7cd39ef375ef3f5ada6392dc7f"
+      }
+    },
+    "changes": "Only pinned source/version, matching local artifact/qualification paths and QA label references; driver and durable sequence unchanged.",
+    "Python_syntax_passed": true,
+    "Node_syntax_passed": true,
+    "executed": false,
+    "QA_reactivated": false,
+    "production_approval_still_required": true
+  },
+  "build_recipe_correction": {
+    "initial_attempt": "Source scan stopped before dependency installation: frozen tree intentionally has no installed TypeScript.",
+    "correction": "Run byte-identical pinned trusted publisher/scanner from the dependency-equipped working tree, exporting exclusively the isolated frozen source via --source-repo. The fresh candidate still runs its own npm ci.",
+    "dependency_symlinks_added_to_frozen_tree": false,
+    "frozen_source_clean": true,
+    "hosted_changes": 0
+  },
+  "private_proof_sha256": {
+    "build-proof.json": "0a1526be81e34211f9822159d3aa4327e91a9abf203da0b834e08301cb8d5775",
+    "artifact-qualification-proof.json": "b40639a3c055bb22f19487e2b843192b2466736f15e8c8b0281e42a2f5059aed",
+    "cloudflare-stage-proof.json": "e5ea6bd28e47efc7d43d137e02a6fdfb9951d77f7375d8ec5b1decef6645f45a",
+    "source-companion-proof.json": "c69b3b1c26db20984c244420e5383995b7aebc0f74938678a9f9f3e9566ba9ee",
+    "prepared-release-proof.json": "679c61133bcc1638cf5877413fae1278703fd7a20d821cdb385c88d44f447561",
+    "driver-preflight-proof.json": "5d7ec2696739ada32b48578dd07c36683a8415054a458fab771dfe3aeca67e48",
+    "operator-preparation-proof.json": "32d1e959b56fc65b1c14027cfbfb9129be51df8cbd5da13a82ea339dd56dbe06",
+    "final-staging-readback.json": "f375c9513096cf1d75d1eecd25bba80a1d5fdcf20a584f88882e9e766cdffdce"
+  },
+  "private_operator_sha256": {
+    "bind-source.py": "42044b5beaaecd3454f22e93cde4172b77133b717b29967cc6c4d74b1def6e5b",
+    "build-candidate.py": "aa4f5be29e43d2dd8d6439c481978fa70f702552763e9c6906f505d2540a08e5",
+    "cloudflare-readonly.py": "94bbeeb3d91e353c55816b682d0547965d6c4bf7fce822b1602b23e9bfef88ea",
+    "hosted-readonly-preflight.py": "240c95dc32d2cbe82754c834700306fa572606bc4acb073109d96d4be4766837",
+    "prepare-review.py": "c998194dc197291c94117303b17011f77c197c7231f3da2dfb8829b6a7f7c980",
+    "qualify-artifact.py": "91b7113b95c039263cde404f8d15f7ecc02a6d85b0598270e81cccf784bd2418",
+    "record-readiness.py": "04f89b4a04df2914dc71a8f06d5d4cb7207e6aeeb2ce11a5b80b47aaaaf4a408",
+    "stage-candidate.py": "a319fceb13c0b086c2fce26b2b9505b30d543458d60b0fb96bce193be95c0b20"
+  },
+  "approval": {
+    "required": true,
+    "prior_automatic_review_rejection": "Earlier exact production batch was rejected before launch because migrations, four Edge replacements, Auth policy and maintenance downtime required explicit batch approval. Generic continuation did not satisfy it.",
+    "new_cutover_attempted": false,
+    "approval_requested_for_this_exact_candidate": false
+  },
+  "production": {
+    "active_Worker": "55b5e0a2-4d51-40cb-b6c7-e6d128344a3e",
+    "schema": 186,
+    "schema_Edge_Auth_mutations": 0,
+    "journal_created": false,
+    "maintenance_admission_paused": false,
+    "QA_reactivated": false,
+    "source_published": false,
+    "website_activated": false
+  },
+  "remaining": [
+    "Explicit approval for this exact seven-migration/four-Edge/Auth/source/Worker batch and bounded maintenance window.",
+    "Repeat live target, preimages, Auth, backup destination and approved QA session checks immediately before the guarded rollout.",
+    "Freeze/capture current state during the qualified pause, apply all seven migrations atomically, explicitly hand off the CLI credential in the original journal, install/read back the four Edge artifacts and one Auth field, and pass current paused acceptance before guarded reopening.",
+    "Pass the exact local-artifact desktop/phone flow against hosted schema193, publish actual-version source before Worker activation, run scoped live smoke checks and globally retire the approved QA login."
+  ],
+  "limitations": [
+    "Eight exact-artifact local desktop/phone checks were newly executed here; S08d4 supplies the unchanged current-App thirty-two real-service authentication checks.",
+    "Earlier native rollout and recovery results remain historical; source continuity and the fresh exact driver checkpoint establish their bounded reuse, not a new restore or production capture.",
+    "A protected inactive preview and read-only checkpoint do not establish hosted schema193 product or full Family functionality acceptance.",
+    "Existing gated Family features and the TREK upgrade remain separate unfinished work; v5.2.2 stays deferred."
+  ],
+  "final_staging_readback": {
+    "active_version": "55b5e0a2-4d51-40cb-b6c7-e6d128344a3e",
+    "inactive_version": "8f5f3438-696d-4e1b-a230-c69c30a8bccd",
+    "candidate_still_Access_challenged": true,
+    "source_manifest_hash_unchanged": true,
+    "hosted_mutations": 0
+  }
+}

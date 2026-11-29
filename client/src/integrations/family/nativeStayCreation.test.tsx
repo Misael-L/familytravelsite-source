@@ -35,6 +35,11 @@ it('maps an original manual lodging and calendar without fabricating midnight or
   expect(d.confirmation).toBeNull();
   expect(d.stay.time_zone).toBeNull();
 });
+it.each(['arrival', 'departure'] as const)('refuses an undated %s instead of fabricating a stay date', (which) => {
+  const { core, ids, body } = fixture();
+  core.days[which === 'arrival' ? 0 : core.days.length - 1].civil_day = null;
+  expect(() => nativeStayCreationDraft(body, core, ids)).toThrow('original Trip calendar');
+});
 it('keeps explicit midnight and local guidance separate from visit instants', () => {
   const { core, ids, body } = fixture();
   core.planner.state.locations[0].time_zone = 'America/Mexico_City';

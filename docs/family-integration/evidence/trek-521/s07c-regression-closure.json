@@ -1,0 +1,560 @@
+{
+  "format": "family-regression-closure-v1",
+  "validated_at_utc": "2026-11-27T23:10:30.622975+00:00",
+  "functional_commit": "02fe94845b357004cd14e9f933f6de56cd765d73",
+  "qualified_build_commit": "f9e909f4f9ca8f10d576ced2e0f1760900b03bef",
+  "status": "S07c1_c2_c3_local_tested_client_format_followup_open",
+  "production_mutations": 0,
+  "database_changes": 0,
+  "public_source_push": false,
+  "publisher_guard_changed": false,
+  "regressions": {
+    "previous_unresolved_assertions": 37,
+    "previous_failed_files": [
+      "src/components/Settings/useMobileNavEditor.test.tsx",
+      "src/pages/tripPlanner/b4a-wiring.test.ts",
+      "tests/unit/i18n/i18nKeysScript.test.ts",
+      "tests/unit/i18n/parity.test.ts",
+      "tests/unit/mobile/MBottomNav.test.tsx",
+      "tests/unit/mobile/settings/MMobileNavCustomizer.test.tsx",
+      "tests/unit/mobile/trip/MPlacesBrowser.test.tsx",
+      "tests/unit/scripts/theme-lint.test.ts"
+    ],
+    "all_previous_failed_files_requalified": true,
+    "remaining_known_assertions_from_that_run": 0,
+    "full2174file_suite_rerun": false,
+    "scope": "Focused reruns close the known failures; no fresh full-suite or live-service acceptance claim."
+  },
+  "changes": {
+    "navigation": "Update stale default-dock assertions to Vacay/Atlas and exercise a Journey overflow destination; owner-approved order and customized docks retained.",
+    "tours": "Use the actual permission hook and planner toursEnabled fixture. No permission checks or mutation gates relaxed.",
+    "catalog_reader": "Recognize both quote styles for keys; malformed nonliteral values remain refused.",
+    "catalog_ownership": "An explicit native translation-provider import uses the merged catalog. Legacy/unknown Family ownership retains its existing strict scope. Missing-key refusal and unused-key checks remain on.",
+    "localization": "Missing copy/date/license messages filled in27 locales. All28 locale exports, required integer plural categories and quantity placeholders pass. Two itinerary strings now form real plural groups, including singular/few/many variants.",
+    "theme": "Replace38 new theme exceptions with existing type tiers and a fixed photo-overlay token pair; preserve black55percent/white contrast in both themes.",
+    "format": "Format touched modules in a separate commit and fix three shared formatting failures; no baseline allowance increased."
+  },
+  "tests": {
+    "s07c-final-client-tests.log": {
+      "passed_files": 19,
+      "passed_tests": 277,
+      "skipped_tests": 0,
+      "sha256": "27a63544578f1ef854012523cbbae30e465dc2eff93acab563b9df94063ae898"
+    },
+    "s07c-ui-neighbors.log": {
+      "passed_files": 9,
+      "passed_tests": 287,
+      "skipped_tests": 38,
+      "sha256": "15db99e4e528e31feacddf66dfd21d26b8461228551bce40149fcb16fdb1d343"
+    },
+    "s07c-shared-i18n-final.log": {
+      "passed_files": 12,
+      "passed_tests": 164,
+      "skipped_tests": 0,
+      "sha256": "d44730b139f1db2e02e8164c7495422be2cd97efdff09de5d70535b7706d1d44"
+    },
+    "s07c-post-format-tests.log": {
+      "passed_files": 6,
+      "passed_tests": 74,
+      "skipped_tests": 0,
+      "sha256": "8c460e5a2b894561b8c2ca79529b627189a6b50c69a6eaabdca9aea5d91f2d04"
+    }
+  },
+  "unique_focused_passes_before_format_rerun": 728,
+  "post_format_passes_overlap_prior_suites": 74,
+  "typescript": {
+    "client": "passed",
+    "family_adapter": "passed",
+    "shared": "passed"
+  },
+  "gates": {
+    "strict_locale_parity": "passed:files,keys,plurals,count strings,untranslated ratchet",
+    "client_i18n_keys": "passed:13862 en keys,722 unused at unchanged722 allowance",
+    "theme": "passed:3388 at unchanged3388 allowance;147 markers unchanged",
+    "rtl": "passed:273 at unchanged273 allowance;12 markers unchanged",
+    "shared_format": "passed:0 unformatted,0 baseline",
+    "client_format": "fails92 existing above-baseline files;next prerequisite",
+    "baselines_modified": false
+  },
+  "browsers": {
+    "theme": {
+      "checks": [
+        {
+          "device": "desktop",
+          "dark": false,
+          "scale": 1,
+          "photoContrastPreserved": true,
+          "typePreferenceApplied": true,
+          "horizontalOverflow": false
+        },
+        {
+          "device": "desktop",
+          "dark": false,
+          "scale": 1.5,
+          "photoContrastPreserved": true,
+          "typePreferenceApplied": true,
+          "horizontalOverflow": false
+        },
+        {
+          "device": "desktop",
+          "dark": true,
+          "scale": 1,
+          "photoContrastPreserved": true,
+          "typePreferenceApplied": true,
+          "horizontalOverflow": false
+        },
+        {
+          "device": "desktop",
+          "dark": true,
+          "scale": 1.5,
+          "photoContrastPreserved": true,
+          "typePreferenceApplied": true,
+          "horizontalOverflow": false
+        },
+        {
+          "device": "phone",
+          "dark": false,
+          "scale": 1,
+          "photoContrastPreserved": true,
+          "typePreferenceApplied": true,
+          "horizontalOverflow": false
+        },
+        {
+          "device": "phone",
+          "dark": false,
+          "scale": 1.5,
+          "photoContrastPreserved": true,
+          "typePreferenceApplied": true,
+          "horizontalOverflow": false
+        },
+        {
+          "device": "phone",
+          "dark": true,
+          "scale": 1,
+          "photoContrastPreserved": true,
+          "typePreferenceApplied": true,
+          "horizontalOverflow": false
+        },
+        {
+          "device": "phone",
+          "dark": true,
+          "scale": 1.5,
+          "photoContrastPreserved": true,
+          "typePreferenceApplied": true,
+          "horizontalOverflow": false
+        }
+      ],
+      "external_requests": 0,
+      "production_mutations": 0
+    },
+    "decoder": {
+      "checks": [
+        {
+          "device": "desktop",
+          "offline": false,
+          "decoded_fixture": true,
+          "csp_violations": 0,
+          "native_libheif": "1.23.7",
+          "native_libde265": "1.1.3",
+          "worker_terminated": true
+        },
+        {
+          "device": "desktop",
+          "offline": true,
+          "decoded_fixture": true,
+          "csp_violations": 0,
+          "native_libheif": "1.23.7",
+          "native_libde265": "1.1.3",
+          "worker_terminated": true
+        },
+        {
+          "device": "phone",
+          "offline": false,
+          "decoded_fixture": true,
+          "csp_violations": 0,
+          "native_libheif": "1.23.7",
+          "native_libde265": "1.1.3",
+          "worker_terminated": true
+        },
+        {
+          "device": "phone",
+          "offline": true,
+          "decoded_fixture": true,
+          "csp_violations": 0,
+          "native_libheif": "1.23.7",
+          "native_libde265": "1.1.3",
+          "worker_terminated": true
+        }
+      ],
+      "decoder_modules": 1,
+      "external_requests": 0,
+      "production_mutations": 0
+    },
+    "legal": {
+      "checks": [
+        {
+          "device": "desktop",
+          "offline": false,
+          "path": "legal/index.html",
+          "passed": true
+        },
+        {
+          "device": "desktop",
+          "offline": false,
+          "path": "legal/AGPL-3.0.txt",
+          "passed": true
+        },
+        {
+          "device": "desktop",
+          "offline": false,
+          "path": "legal/GPL-3.0.txt",
+          "passed": true
+        },
+        {
+          "device": "desktop",
+          "offline": false,
+          "path": "legal/LGPL-3.0.txt",
+          "passed": true
+        },
+        {
+          "device": "desktop",
+          "offline": false,
+          "path": "legal/DATA-NOTICE.md",
+          "passed": true
+        },
+        {
+          "device": "desktop",
+          "offline": false,
+          "path": "legal/HEIC-NOTICE.md",
+          "passed": true
+        },
+        {
+          "device": "desktop",
+          "offline": false,
+          "path": "legal/HEIC-LICENSE.txt",
+          "passed": true
+        },
+        {
+          "device": "desktop",
+          "offline": false,
+          "path": "third-party-licenses.md",
+          "passed": true
+        },
+        {
+          "device": "desktop",
+          "offline": false,
+          "path": "legal/heic-codec-source.tar.gz",
+          "exact_source_download": true,
+          "passed": true
+        },
+        {
+          "device": "desktop",
+          "offline": true,
+          "path": "legal/index.html",
+          "passed": true
+        },
+        {
+          "device": "desktop",
+          "offline": true,
+          "path": "legal/AGPL-3.0.txt",
+          "passed": true
+        },
+        {
+          "device": "desktop",
+          "offline": true,
+          "path": "legal/GPL-3.0.txt",
+          "passed": true
+        },
+        {
+          "device": "desktop",
+          "offline": true,
+          "path": "legal/LGPL-3.0.txt",
+          "passed": true
+        },
+        {
+          "device": "desktop",
+          "offline": true,
+          "path": "legal/DATA-NOTICE.md",
+          "passed": true
+        },
+        {
+          "device": "desktop",
+          "offline": true,
+          "path": "legal/HEIC-NOTICE.md",
+          "passed": true
+        },
+        {
+          "device": "desktop",
+          "offline": true,
+          "path": "legal/HEIC-LICENSE.txt",
+          "passed": true
+        },
+        {
+          "device": "desktop",
+          "offline": true,
+          "path": "third-party-licenses.md",
+          "passed": true
+        },
+        {
+          "device": "phone",
+          "offline": false,
+          "path": "legal/index.html",
+          "passed": true
+        },
+        {
+          "device": "phone",
+          "offline": false,
+          "path": "legal/AGPL-3.0.txt",
+          "passed": true
+        },
+        {
+          "device": "phone",
+          "offline": false,
+          "path": "legal/GPL-3.0.txt",
+          "passed": true
+        },
+        {
+          "device": "phone",
+          "offline": false,
+          "path": "legal/LGPL-3.0.txt",
+          "passed": true
+        },
+        {
+          "device": "phone",
+          "offline": false,
+          "path": "legal/DATA-NOTICE.md",
+          "passed": true
+        },
+        {
+          "device": "phone",
+          "offline": false,
+          "path": "legal/HEIC-NOTICE.md",
+          "passed": true
+        },
+        {
+          "device": "phone",
+          "offline": false,
+          "path": "legal/HEIC-LICENSE.txt",
+          "passed": true
+        },
+        {
+          "device": "phone",
+          "offline": false,
+          "path": "third-party-licenses.md",
+          "passed": true
+        },
+        {
+          "device": "phone",
+          "offline": false,
+          "path": "legal/heic-codec-source.tar.gz",
+          "exact_source_download": true,
+          "passed": true
+        },
+        {
+          "device": "phone",
+          "offline": true,
+          "path": "legal/index.html",
+          "passed": true
+        },
+        {
+          "device": "phone",
+          "offline": true,
+          "path": "legal/AGPL-3.0.txt",
+          "passed": true
+        },
+        {
+          "device": "phone",
+          "offline": true,
+          "path": "legal/GPL-3.0.txt",
+          "passed": true
+        },
+        {
+          "device": "phone",
+          "offline": true,
+          "path": "legal/LGPL-3.0.txt",
+          "passed": true
+        },
+        {
+          "device": "phone",
+          "offline": true,
+          "path": "legal/DATA-NOTICE.md",
+          "passed": true
+        },
+        {
+          "device": "phone",
+          "offline": true,
+          "path": "legal/HEIC-NOTICE.md",
+          "passed": true
+        },
+        {
+          "device": "phone",
+          "offline": true,
+          "path": "legal/HEIC-LICENSE.txt",
+          "passed": true
+        },
+        {
+          "device": "phone",
+          "offline": true,
+          "path": "third-party-licenses.md",
+          "passed": true
+        }
+      ],
+      "external_requests": 0,
+      "production_mutations": 0
+    }
+  },
+  "browser_check_count": 46,
+  "build": {
+    "source_commit": "f9e909f4f9ca8f10d576ced2e0f1760900b03bef",
+    "profile": "isolated-task-planner-packing-v1",
+    "representative_family_fixture": true,
+    "production_release_build": false,
+    "metadata_shipped_as_browser_asset": false,
+    "external_runtime_services_invoked": false
+  },
+  "runtime_provenance": {
+    "mapped_chunks": 396,
+    "verified_external_packages": 185,
+    "verified_files": 3009,
+    "versions_and_integrities_unchanged": true,
+    "foreign_project_modules": 0,
+    "external_dependency_lookup": false
+  },
+  "release_checks": {
+    "artifact_scan": "447 files passed",
+    "wrangler_version": "4.169.0",
+    "asset_only_dry_run": "passed;no deployment/account credentials",
+    "backend_carryover": "120 source files;12 revisions;108 baselines;20 patches;42 additions,unchanged"
+  },
+  "source_sha256": {
+    "client/scripts/i18n-keys.mjs": "69baf88fcc810a3206fb23f473cd3509959d3b2f0a07a5991c57bdc62a88db80",
+    "client/src/components/Collab/CollabChatAttachment.tsx": "a9efa743a2834d78346c4bc3765d3891a476099633b42a9ccd93a68150ebb907",
+    "client/src/components/Collab/CollabLinks.tsx": "fab2feb5b258d0e01bdf2243c750150c21a156e37422bf01aa2c16c193a82fb7",
+    "client/src/components/Collab/CollabRecovery.tsx": "a47957688a348b10f3ce2304599c4b9856164d5498b9841bdfde54b4c69d1df4",
+    "client/src/components/Collab/PreviewChatRefresh.tsx": "525b7ffbcbc604d184394468e87b267a589aa7710eb4dca30a0a6c094cdd3a90",
+    "client/src/components/Settings/useMobileNavEditor.test.tsx": "b922e44c632d459ce90ada18e2878333fc8fad232d382406e0ea90826e355653",
+    "client/src/components/Tours/planner/PreviewTourEditors.tsx": "8c143ad403e26676b1d1b1c02ee5783fee97e17921f988a7dc54b984cbce5a4b",
+    "client/src/components/Tours/planner/PreviewTourStationEditor.tsx": "ff3e1b3b3c471e4f09910ca57d0508325a5032920ffc50698b153b0932617e2f",
+    "client/src/components/Tours/planner/PreviewTourTrackEditor.tsx": "d9642fba0af4aa4d25adbfee20cb2a1176c01e7698a03933418c8fd3e28ac802",
+    "client/src/components/shared/CopyTripDialog.tsx": "84a40f26b11de675a8514cbb46ba6c2af271796ec729b25a5d7ccad6e2f7ba23",
+    "client/src/i18n/resolveTemplate.test.ts": "a71c645598a1e42dcf5dbc2db848a6f324502d904ece5aed33d7d04d0bcaaa09",
+    "client/src/index.css": "767607d13a190c81cda6936309b051b9e979812424f048cbd9b982d172facf43",
+    "client/src/integrations/family/PreviewJournalEditor.tsx": "0bdf01c92937a21f861232edfba18454deba47d09a52e7106b8f93cd04930fea",
+    "client/src/integrations/family/PreviewJournalPhotoLinks.tsx": "a11c350cb395d8a2c94343390f61ef5e6c9cedc9ebdebd9a1680ec806dfb47f6",
+    "client/src/integrations/family/legacy/components/Trips/FamilyProposeTripModal.tsx": "1ed03c0ca39d41897676bc75796355c7900c1800c104c30454a191a4bf56d3bf",
+    "client/src/mobile/screens/trip/tabs/MCollabChat.tsx": "55ad2f75b2b0338eab1701ad246b0ffea7c47a45310e8b3585d5eaa714423cbd",
+    "client/src/pages/JourneyDetailPage.tsx": "e8a5af91b04daf03444f9c7e9f0601f716c747ea36467b66f0a994b6decb1baa",
+    "client/src/pages/tripPlanner/b4a-wiring.test.ts": "e13e4edf336bca2194a656d5961453a889fa9758cf88fb27ba976be5c33b731f",
+    "client/src/theme/README.md": "3d937c07bf30c265214189384b5cf4e1146a2dc42e4f224ff459fab33291cd44",
+    "client/tailwind.config.js": "c2dd9d6f273e47b08a2c6e6b929d47e63b7dbedff5aa8fe17294f6727913967d",
+    "client/tests/unit/mobile/MBottomNav.test.tsx": "6e933be455d3735c84fad604931448b3b539bbd6d66f1cad7f2e802ec6241afc",
+    "client/tests/unit/mobile/settings/MMobileNavCustomizer.test.tsx": "a73ea7890c26acd05f2e4c0dfcdb5d34a5356b9675055131ca0bfdbd0b9fa6d0",
+    "client/tests/unit/mobile/trip/MPlacesBrowser.test.tsx": "729e7c5756cad173c72a3ddc73308ea8351549494f016d044b72f5f012b76375",
+    "client/tests/unit/scripts/family-scanner-ownership.test.ts": "b657c443bc82e4c0116138d7b794aae27be7c3cf3e92fe79413d25916072930b",
+    "scripts/family/check-theme-browser.mjs": "654e01ba38244fe20a3fbff47cee77e9d5ffed9ebd2c34f7f23ecb1f5c433d10",
+    "shared/scripts/i18n-catalog.mjs": "363da5a589288e9d6e4fbe862b5b5690093203a5aae24d48a91043212ae91758",
+    "shared/scripts/i18n-parity.mjs": "88f3cab9cfafb503ccd9c8eddbe8395afaba6dd66d8da0246c23742f64bf9340",
+    "shared/src/i18n/ar/dashboard.ts": "e0faba85ad9534c46abfd1c9ea573d3e22563a5b648956ef384d4a5f42c93398",
+    "shared/src/i18n/ar/dayplan.ts": "25076855ea987ec46f643dd9bcf385470f82e107aa76c0b1cb2efb7a8d120266",
+    "shared/src/i18n/ar/settings.ts": "04400c343870b2f39d57972398c7ef326f1c85eadaa681777b84a90417240c72",
+    "shared/src/i18n/az/dashboard.ts": "2c34315610b1f86ecaacd59e11aeadcc1206eeee2a9a631b493cee5ff113282a",
+    "shared/src/i18n/az/dayplan.ts": "115da9ce434c8417147b3fc2a7ddff07e73642fcb652d03bf609a8db32b36d82",
+    "shared/src/i18n/az/settings.ts": "e413fdb82a0da6dfec4aad5f925c93964c07259ac306cbbf6922369041737e48",
+    "shared/src/i18n/br/dashboard.ts": "7c64dd694456fef38f959dc6b52f03de0563ea3756dec0e1dc2f19cc712f5ae7",
+    "shared/src/i18n/br/dayplan.ts": "a602bd55c8a97072e2d4f7a8662fe335849e59580937cb1d1a37b26f16c04277",
+    "shared/src/i18n/br/settings.ts": "32284aa20dc9ec8f03838c0827d263b36dea265778c0e924a4440dd2b3c6de51",
+    "shared/src/i18n/ca/dashboard.ts": "b669f4bf1073444fc6b9f805e8d1e4153853c1dae8e0f8cfcf399b63bb8d8259",
+    "shared/src/i18n/ca/dayplan.ts": "12260416d878a09c07b776a0bbfa554206337653a4cfc1d9e2a027b9871ae32b",
+    "shared/src/i18n/ca/settings.ts": "ff35ad255f35e5b5f18cc5c5e2a826bea57eb3d179e03ce50237e1840f8a541b",
+    "shared/src/i18n/cs/dashboard.ts": "e0c4c4a3436177743ea0affa94b02cb4755e0d680a3847e79e1301b84a18973d",
+    "shared/src/i18n/cs/dayplan.ts": "847a337ffed19ae3f25cf199f958bb1fc874c05b4ed70e54e0ffeb54a18c5d64",
+    "shared/src/i18n/cs/settings.ts": "e2fb759dc858055b5b4b5f932a97c0851d942b24d023cedcb8f6b67be326245a",
+    "shared/src/i18n/de/dashboard.ts": "498f826eb53b533be28a7d2750ff86c8d34c1f0ab1fae9118d9992af6d3dc562",
+    "shared/src/i18n/de/dayplan.ts": "22710ec969e532fc0835524d648a36d5e2ee568368fcef6e8a6f83f63ee5620d",
+    "shared/src/i18n/de/settings.ts": "151d7a7ebccbd630788f1010557188da7b7f34c262be54a99c3192b54976c5a9",
+    "shared/src/i18n/en/dashboard.ts": "594fe941b69ac5c2e82fa528de770eda8dcfe5915d7c3d3e4e70cc24a58d4d55",
+    "shared/src/i18n/en/dayplan.ts": "1b78d7fcded23965acb4845e33ba0dc1bdf1280f11d3b3766d091d2c601430c4",
+    "shared/src/i18n/en/settings.ts": "68d9dba319575b5042ae7bba4b43de692b2fb839bf569074890ae4ecc4f02ab4",
+    "shared/src/i18n/es/dashboard.ts": "9108ef138e0880016965db04063f5ce04d745907ad07a4aaf3ca34bc067ad178",
+    "shared/src/i18n/es/dayplan.ts": "901afd771a4777736db2ba42c562860ad0621d1e53733b6d780698520bc0a398",
+    "shared/src/i18n/et/dashboard.ts": "35558eb330c70b47176133b27ef3bf18767e35d87556932bcc2e079cb370d7e7",
+    "shared/src/i18n/et/dayplan.ts": "ffe6b509566b57011a9d6c166f1eb4c6db4e1961c69d85daeb5bcab5a8fd9710",
+    "shared/src/i18n/et/settings.ts": "b377a3bcd3b2fc06153850d57d210d34995f155255a10fd01e5c88aed739d8ba",
+    "shared/src/i18n/fr/dashboard.ts": "bd468a47d7dc5e0dd0d5c497de0e6aa55199415ca46a7d7305efd6d305fcbbb1",
+    "shared/src/i18n/fr/dayplan.ts": "7b466e4c97b29404b5a71614cc1df77afdf473b27d3c9a7516760d75587ec21f",
+    "shared/src/i18n/fr/settings.ts": "45a0a9bf05c25a355bb6183dd4f3c06e1ca2e431541e440b81aee0bb62077ebb",
+    "shared/src/i18n/gr/dashboard.ts": "e8aa0498613b2ac457e8a91b0004adfe8ceb440e6fc6e359229ffb85eaafc0da",
+    "shared/src/i18n/gr/dayplan.ts": "2f20286244dc6807e86679c88d1e1b9503ac0b6ccd7d85abd91f653092af7a31",
+    "shared/src/i18n/gr/settings.ts": "f4f9229ac944308454170318b28e986eda9fdd21ec607e8ca58e36229946cfa6",
+    "shared/src/i18n/he/dashboard.ts": "678e49d8cbdf2667ad436e061d594501698a5a14b60356e09cf9341b97315a40",
+    "shared/src/i18n/he/dayplan.ts": "6e9b32a5254b367b43c9b45873c4774fe3372f98f7a9374787ae55437fc1ab7d",
+    "shared/src/i18n/he/settings.ts": "bdbf74b7f9a9d91d08b3d218f17ee80443e5a400eee507a983b37c21b672f173",
+    "shared/src/i18n/hu/dashboard.ts": "ea3f8308f05b24e2e3cf317375474f1cfb4dcb1da44a7091a14727c67a8a2ba6",
+    "shared/src/i18n/hu/dayplan.ts": "422308afb0c42019b5e22032e8d49838edf188a52c958b798a17e75cfe840361",
+    "shared/src/i18n/hu/settings.ts": "fbfc48aec5ac6f98e45f010efcfeaa413705739691c485673425537bcedc9075",
+    "shared/src/i18n/i18n-catalog.spec.ts": "6d0a5ee48feb89b3706f9d4a711bdb7b09584ed800a55617db05b8f6ceffad9c",
+    "shared/src/i18n/id/dashboard.ts": "925f6e39aecfe5839524c2355414a1bc1d3fb8af136317deab8d234a7a8bc18f",
+    "shared/src/i18n/id/dayplan.ts": "d4938e61434113de88c7a8759a83f9183c627cb948ebd8c6b8bce4d577daff75",
+    "shared/src/i18n/id/settings.ts": "70fd10512c444fe7c1c3f852d1104c56616c59375db26ffd09888c52fba35fa0",
+    "shared/src/i18n/it/dashboard.ts": "a59a521e99a242d3b9719565a4c769e7c60ac502e166a6521647733a8d71be22",
+    "shared/src/i18n/it/dayplan.ts": "3cc815a635cc9d8831e400ab9325fb57263a288b0073b801aceff3279fb1b961",
+    "shared/src/i18n/it/settings.ts": "db149cbf3224353204c4f3e3e4b2e552fdae8fa2b086e5bf02b5d11a28456080",
+    "shared/src/i18n/ja/dashboard.ts": "32a95596d8fa4b455aecef733412608f5a12d3ccc2296fb4fc39cf4db49f7ed4",
+    "shared/src/i18n/ja/dayplan.ts": "315e2228aa30a06f236ae5bc52ae3832d5aeb0384ae6ff8b25fbc8f827e1d98b",
+    "shared/src/i18n/ja/settings.ts": "116b5b8c8d5c1ff68b00737fd866de94f5bcfcfb06e07b060b07fbec5946b9d5",
+    "shared/src/i18n/ko/dashboard.ts": "e44940708b0fce4eeaa4999a0fc33bb7aed87db2004a30a09957d328756f7b23",
+    "shared/src/i18n/ko/dayplan.ts": "6b6ee71ce23db878be0c1153473e655a2c22855e6216486328d801667db86937",
+    "shared/src/i18n/ko/settings.ts": "b42e93123ce193834999796e5fb63788877b5d48fe1c0096bf8ec1a7bfe02d1a",
+    "shared/src/i18n/nl/dashboard.ts": "72fc7601b25a3c4a37ec2e3b4ec275bd6bf21c80071b4fabad4b5c4c9c67bb22",
+    "shared/src/i18n/nl/dayplan.ts": "5eafbc942c27db01be5a070e5749e313f0d0b32ae0ec5252c6ebfa4e7e817a28",
+    "shared/src/i18n/nl/settings.ts": "f263a6f08828ce5b7fd656fc288ffe81fe7e25fbbc3883a52b421f88c922ca62",
+    "shared/src/i18n/pl/dashboard.ts": "34c516276ced8c7ca3dcc9d3c398cb73f8980369b347b83858c6caa290d0cad7",
+    "shared/src/i18n/pl/dayplan.ts": "d21b99ba7643a4eab9053a4c3cf71b7e323fdb5b5510bcc029b61ca053d1df21",
+    "shared/src/i18n/pl/settings.ts": "88b5d42afefb61b39528c16086d06d6338c9299399c07b0be808922b69bb8520",
+    "shared/src/i18n/ru/dashboard.ts": "5bd2eed93e451c810627c6b5480328eade46c157fe20db82f9f16f5e09e0dd16",
+    "shared/src/i18n/ru/dayplan.ts": "4602c143ef5113f2bf9f2e47ff8f8e06eadc53b2b1c76665e4f19e281be21da4",
+    "shared/src/i18n/ru/settings.ts": "1b354d1533f8e67f6f529cf58832f35c1e6c818f89bae8797179aad801587d6d",
+    "shared/src/i18n/sk/dashboard.ts": "45483fe9c94b9fe379eeae13b010af6d9536b3797d52fcde9d44525f41c37d50",
+    "shared/src/i18n/sk/dayplan.ts": "eaa6d1738fb497ea33a3d811ffecc2163bd2c1f0e09292786a5bcec06d5c698e",
+    "shared/src/i18n/sk/settings.ts": "946dc755fcbfefeda528e1bcac7d1c2ef0f3869a486c114faed0df22b45ec564",
+    "shared/src/i18n/sv/dashboard.ts": "dd7fc2f5f40d9723a66bc43c551fa0b5fe232dc72326d0d6cd11dd2ee62b7d5c",
+    "shared/src/i18n/sv/dayplan.ts": "4a61a8cb7eb202b60b61b120dda622240ea3b42cd3e72b84cd68bbd2d17e6f77",
+    "shared/src/i18n/sv/settings.ts": "d54e2830fd95322e03b28ffbc99427e0f641ff5ce33257f104392217948431b3",
+    "shared/src/i18n/th/dashboard.ts": "f4c07e33bc44e984d8e44f0be519ad31754bdb15e11c04ebcdad173c862b10d3",
+    "shared/src/i18n/th/dayplan.ts": "e369890f4339d35821920b3a5cd9d6b0d69a0b3055ef15d48497fcc4e0466966",
+    "shared/src/i18n/th/settings.ts": "50df43ccc360204b7ae44e646418dea9a0df7cf9872d1c33fc809af3c56b94bd",
+    "shared/src/i18n/tr/dashboard.ts": "cf98ad91c178ea91ebd2637883b69b6aa213bbc4aed7ffaa03512dd062695107",
+    "shared/src/i18n/tr/dayplan.ts": "92f9d62c2c4328708614f89fa3148467d094132c5ceb4b5cce3a525dbc27e07a",
+    "shared/src/i18n/tr/settings.ts": "1fb9f19f14bca6a2a188b124d3fddf49c2a19827aed8b3bac9ef42389c9b6e9c",
+    "shared/src/i18n/uk/dashboard.ts": "92c51ac9f6759ed2da7953bc30fb98f6afd89e22840c7e63404dc885f090fbe6",
+    "shared/src/i18n/uk/dayplan.ts": "008a5d6695ce0b452a16d9aae83e199d5477064bc8c63c87f2a67165b9a5c51a",
+    "shared/src/i18n/uk/settings.ts": "a6b459c46727917d020cd061243da61f5863d543ef73e7e33fcc32daeb5a174e",
+    "shared/src/i18n/vi/dashboard.ts": "5dd868ba7ece11b7871e9fbb94fc2f8b0c4aceadb96f0988d0dfc3dcb2ea4e97",
+    "shared/src/i18n/vi/dayplan.ts": "730a1bebad1d9a3cc0c76529545a12c4d278593828294d456f499387c234816f",
+    "shared/src/i18n/vi/settings.ts": "adc4c975e3da1a9f5aa2efc82261e5d7f5604c0a37d8b488b8258a5a9814a334",
+    "shared/src/i18n/zh-TW/dashboard.ts": "23a3bf2a4baaf090e9e47d2cf1a446f9a0a221849c10f8778af46418377e2cb1",
+    "shared/src/i18n/zh-TW/dayplan.ts": "ffc87c547f779ee42a522f5514f015955b9cc3676f456ec8eb954739977712e4",
+    "shared/src/i18n/zh-TW/settings.ts": "f1cc537c05267daf958146e9404ad3073fba4c2dd7037c17bfd3f8e92f54fcf2",
+    "shared/src/i18n/zh/dashboard.ts": "d9bd3136cf31fea3177d78a6873df4983f06d6fb089a4cd6eade94f4babbfb77",
+    "shared/src/i18n/zh/dayplan.ts": "93acd3e4ff1fad3748898648d670af66c29d3015c498dc1a561069aa512e06ad",
+    "shared/src/i18n/zh/settings.ts": "8f9ced10d21c12ae2f523574a8731390384845c0bd8dab199af673eecf518078",
+    "shared/src/roadtrip/assemble.ts": "f5396761312080da899daee29a7237167dfdf6fd295da90f380c1086fbd07f80"
+  },
+  "evidence_log_sha256": {
+    "s07c-parity-final.log": "aaaa0dbce015f1e8e2b16d4a840ed862d9cf1674342ee242d6e44c9bdcacfee8",
+    "s07c-i18n-final.log": "a289b15bc30c794e2ed33396426011bae8f9a0e91dfd17b198f3b5d0d97d6b6c",
+    "s07c-theme-final.log": "3d77f3b2bd3999ecd73acded1f46dfa7a1c05c9b9828f4bda115926d52a2f415",
+    "s07c-rtl-final.log": "04ead33d4540ada7630d1f08043a8e9b23f66c92cc9ccf5768204add4e6d58cb",
+    "s07c-client-format.log": "97f5c4585cd93e4fdc43e715c23eb080e7219ad4fed487fe38f751e7e7b48070",
+    "s07c-shared-format-final.log": "60b986ce4b9e38824e85c1ade5c9da66f13b30cd8597d2305a7a3782ca5e3115",
+    "s07c-qualified-build.log": "cb9b9b7bb1eceb4df879db274bd10e68b7ecda0a75df020bdc159d8eb663bec1",
+    "s07c-wrangler-dry-run.log": "853ee3d8687294c8cff0037f801592eda358afbe52167deca7378db4828dab65",
+    "s07c-dist-scan.log": "d1a4563df52e7c5b8e7ccc7b344a58828a6ebd160f8d469d1b568e5cd41c04ab"
+  },
+  "next": [
+    "Format the92 unchanged client files as a separate mechanical batch,retain baseline limits and recheck source contracts.",
+    "Finish exact website publication policy/map-library terms before any publisher-guard change.",
+    "Hosted Edge/Auth qualification and recovery/staging remain separate release gates."
+  ],
+  "owner_action_pending": false
+}

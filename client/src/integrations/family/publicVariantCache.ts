@@ -134,7 +134,7 @@ function webpDimensions(bytes: Uint8Array, body: number, kind: string, size: num
     const bits = view.getUint32(body + 1, true);
     width = (bits & 0x3fff) + 1;
     height = ((bits >>> 14) & 0x3fff) + 1;
-  } else if (kind === 'VP8X' && size === 10 && !(bytes[body] & 2)) {
+  } else if (kind === 'VP8X' && size === 10 && !(bytes[body] & 0x0e)) {
     const u24 = (i: number) => bytes[i] + bytes[i + 1] * 256 + bytes[i + 2] * 65536;
     width = u24(body + 4) + 1;
     height = u24(body + 7) + 1;
@@ -165,7 +165,9 @@ function webp(bytes: Uint8Array) {
     if (at === 12) {
       ({ width, height } = webpDimensions(bytes, body, kind, size));
     }
-    if (kind === 'ANIM' || kind === 'ANMF') fail('response');
+    // Cache only static raster/color data, never EXIF, XMP, animation or
+    // unrecognized payloads. Originals are untouched by this admission check.
+    if (!['VP8X', 'VP8 ', 'VP8L', 'ALPH', 'ICCP'].includes(kind)) fail('response');
     if (kind === 'VP8 ' || kind === 'VP8L') {
       const frame = webpDimensions(bytes, body, kind, size);
       if (frame.width !== width || frame.height !== height) fail('response');

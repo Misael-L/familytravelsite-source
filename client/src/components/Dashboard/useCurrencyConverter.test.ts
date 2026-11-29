@@ -22,7 +22,7 @@ function seedSettings(over: Record<string, unknown> = {}, isLoaded = true) {
 }
 
 function respond(body: unknown) {
-  return Promise.resolve({ json: () => Promise.resolve(body) } as Response);
+  return Promise.resolve(Response.json(body));
 }
 
 beforeEach(() => {
@@ -119,7 +119,7 @@ describe('useCurrencyConverter', () => {
     fetchMock.mockImplementation((url: string) =>
       url.endsWith('base=EUR')
         ? new Promise((resolve) => {
-            resolveEur = (body) => resolve({ json: () => Promise.resolve(body) } as Response);
+            resolveEur = (body) => resolve({ ok: true, json: () => Promise.resolve(body) } as Response);
           })
         : respond([{ quote: 'USD', rate: 1.3 }])
     );

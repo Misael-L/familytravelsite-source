@@ -104,7 +104,7 @@ test('B4A Tours tab is readable, desktop-only off a large screen, and absent wit
   assert.equal(branch.whenFalse.getText(hook), '[]')
   assert.match(branch.whenTrue.getText(hook), /desktopOnly: tourTab\.desktopOnly/)
   assert.doesNotMatch(tabs.getText(hook), /\bcan\b|canPlaceEdit|canDayEdit/)
-  assert.match(hookText, /!validTabIds\.includes\(activeTab\)[\s\S]*?setActiveTab\('plan'\)/)
+  assert.match(hookText, /!validTabIds\.includes\(selectedTab\)[\s\S]*?setActiveTab\('plan'\)/)
   assert.match(pageText, /activeTab === 'tour-planner' && enabledAddons\.tours && !isMobile/)
   // The app counts as a phone shell on an iPad too: the workspace follows its tab, not the phone test.
   assert.equal(initializer(workspace, 'workspaceUp').getText(workspace), "activeTab === 'tour-planner' && (!isMobile || largeTouch)")
@@ -156,16 +156,22 @@ test('B4A desktop page delegates Tours state and permissions to its page hook', 
   // And the desktop's own hook is that same state over a planner of its own.
   assert.match(pageControllerText, /return useTripPlannerPageOf\(useTripPlanner\(\)\)/)
 
-  const permissions = initializer(pageController, 'canPlaceEdit')
-  const permissionCalls = collect(pageController, node => ts.isCallExpression(node)
-    && ts.isIdentifier(node.expression) && node.expression.text === 'can')
-  for (const action of ['place_edit', 'day_edit']) {
-    assert.ok(permissionCalls.some(node => ts.isCallExpression(node)
-      && ts.isStringLiteral(node.arguments[0]) && node.arguments[0].text === action
-      && ts.isIdentifier(node.arguments[1]) && node.arguments[1].text === 'trip'))
+  // Both raw rights pass through the hosted read-only gate before reaching Tours.
+  const permissions = callNamed(pageController, 'useTourPermissions')
+  assert.ok(permissions && ts.isObjectLiteralExpression(permissions.arguments[0]))
+  const permissionOptions = permissions.arguments[0]
+  for (const [name, action] of [['canEdit', 'place_edit'], ['canAssign', 'day_edit']]) {
+    const value = propertyValue(permissionOptions, name)
+    assert.ok(value && ts.isCallExpression(value)
+      && ts.isIdentifier(value.expression) && value.expression.text === 'can'
+      && ts.isStringLiteral(value.arguments[0]) && value.arguments[0].text === action
+      && ts.isIdentifier(value.arguments[1]) && value.arguments[1].text === 'trip')
   }
-  assert.ok(ts.isCallExpression(permissions) && ts.isIdentifier(permissions.expression)
-    && permissions.expression.text === 'can')
+  const permissionBindings = permissions.parent
+  assert.ok(ts.isVariableDeclaration(permissionBindings) && ts.isObjectBindingPattern(permissionBindings.name))
+  assert.deepEqual(permissionBindings.name.elements.map(binding => [
+    binding.propertyName?.getText(pageController), binding.name.getText(pageController),
+  ]), [['canEdit', 'canPlaceEdit'], ['canAssign', 'canDayEdit']])
 
   // The page hook hands both rights to the tours workspace, which hands them to the planner.
   const workspaceCall = callNamed(pageController, 'useTourWorkspace')
@@ -224,7 +230,7 @@ test('B4A dedicated desktop controller retains GPX, draft, focus, and saved rail
   for (const mode of ['new-draft', 'edit-saved']) assert.ok(mapPointsText.includes(`tourPlanner.mode.type === '${mode}'`))
   assert.match(pageControllerText, /readOnlyGpxAnalysis\?\.routeCoordinates/)
   assert.match(mapStageText, /routeProfileFocus=\{tourPlanner\.routeProfileFocus\}/)
-  assert.match(workspaceText, /viewGpxTour\(tour, place\?\.route_geometry \?\? null\)/)
+  assert.match(workspaceText, /viewGpxTour\(tour, previewTourTrack\(tour\) \?\? place\?\.route_geometry \?\? null\)/)
   assert.match(pageText, /onViewGpxTour=\{viewImportedTour\}/)
   assert.match(workspaceText, /onSaved:[\s\S]*?upsertTour\(result\.tour\)/)
   assert.doesNotMatch(pageText, /setSelectedPlaceId\(result\.tour/)

@@ -24,6 +24,14 @@ const READ_RPCS = new Set([
   'get_my_effective_features',
   'get_my_effective_map_settings',
   'get_my_effective_preferences',
+  'get_my_profile_display_preferences',
+  'list_family_trip_cover_paths_v1',
+  'list_family_trip_trash',
+  'get_family_trip_planner_view_v1',
+  'get_family_trip_booking_view_v1',
+  'get_family_trip_tasks_v1',
+  'get_family_trip_packing_v1',
+  'get_family_plan_governance_v1',
   'list_my_notifications',
   'count_my_unread_notifications',
   'sync_trip_days',
@@ -168,6 +176,128 @@ function outcomes(member: DaysMember): Record<string, string> {
 }
 
 function readRpcBody(name: string, member: DaysMember): unknown {
+  const identity = { trip_id: DAYS_TRIP_ID, family_id: DAYS_FAMILY_ID, user_id: USER_ID, person_id: DAYS_PERSON_ID };
+  const scope = { version: 1, ...identity, layer: 'published', trip_lifecycle_revision: 1 };
+  const stamp = '2026-12-01T00:00:00.000Z';
+  const days = [{ id: DAY_ID, revision: 1, civil_day: '2026-12-01', day_index: 1, title: 'Harbor morning' }];
+  if (name === 'list_family_trip_cover_paths_v1') return [];
+  if (name === 'list_family_trip_trash') return [];
+  if (name === 'get_family_plan_governance_v1')
+    return {
+      version: 1,
+      scope: { version: 1, ...identity, layer: 'published' },
+      permissions: { can_mutate: member === 'direct', can_draft: true, outcomes: outcomes(member) },
+      draft: null,
+      requests: [],
+    };
+  if (name === 'get_family_trip_tasks_v1')
+    return { version: 1, scope, collection_revision: 0, tasks: [], trash_count: 0 };
+  if (name === 'get_family_trip_packing_v1')
+    return {
+      version: 1,
+      scope,
+      collection_revision: 0,
+      items: [],
+      bags: [],
+      category_assignees: {},
+      unassigned_weight_grams: 0,
+      trash_count: 0,
+    };
+  if (name === 'get_family_trip_booking_view_v1') {
+    const records = tableBody('trip_reservations', undefined) as Record<string, unknown>[];
+    return {
+      version: 1,
+      ...identity,
+      trip_revision: 1,
+      days,
+      bookings: records.map((record) => ({
+        record,
+        dates: {
+          reservation_id: record.id,
+          trip_id: DAYS_TRIP_ID,
+          revision: 1,
+          start_date: '2026-12-01',
+          end_date: '2026-12-01',
+          start_day_id: DAY_ID,
+          end_day_id: DAY_ID,
+        },
+        visit_state: 'none',
+        endpoints: [],
+        legs: [],
+      })),
+    };
+  }
+  if (name === 'get_family_trip_planner_view_v1') {
+    const location = {
+      id: PLACE_ID,
+      trip_id: DAYS_TRIP_ID,
+      revision: 1,
+      deleted_at: null,
+      source: { kind: 'place', id: PLACE_ID },
+      source_archived: false,
+      name: 'City museum',
+      description: null,
+      notes: null,
+      latitude: 19.43,
+      longitude: -99.13,
+      is_located: true,
+      address: null,
+      website: null,
+      phone: null,
+      context_place_id: null,
+      context_place_name: null,
+      country_id: null,
+      country_name: null,
+      country_code: null,
+      time_zone: 'America/Mexico_City',
+      source_type_label: null,
+      cover_media_id: null,
+      category: null,
+      overrides: {},
+      created_at: stamp,
+      updated_at: stamp,
+    };
+    const records = tableBody('schedule_items', undefined) as Record<string, unknown>[];
+    const visits = records.map((record, index) => ({
+      ...record,
+      explanations: null,
+      updated_at: stamp,
+      plan_location_id: index ? PLACE_ID : null,
+      location: index ? location : null,
+      timing_kind: 'timed',
+      trip_day_id: DAY_ID,
+      revision: 1,
+      deleted_at: null,
+      time_zone: 'America/Mexico_City',
+      planning_day: '2026-12-01',
+      start_local: index ? '2026-12-01T12:00:00' : '2026-12-01T10:00:00',
+      end_local: null,
+    }));
+    const notes = (tableBody('day_notes', undefined) as Record<string, unknown>[]).map((note) => ({
+      ...note,
+      trip_day_id: DAY_ID,
+      updated_at: stamp,
+    }));
+    return {
+      version: 1,
+      scope: { ...identity, layer: 'published' },
+      state: {
+        version: 1,
+        trip_id: DAYS_TRIP_ID,
+        family_id: DAYS_FAMILY_ID,
+        trip_revision: 1,
+        locations: [location],
+        visits,
+        days: days.map((day) => ({ ...day, trip_id: DAYS_TRIP_ID, updated_at: stamp })),
+        notes,
+        destinations: [{ source_place_id: PLACE_ID, location_id: PLACE_ID, legacy_category_id: null }],
+      },
+      operations: [],
+      bindings: [],
+      draft_token: null,
+      readiness: { ready: true, blockers: [] },
+    };
+  }
   if (name === 'get_my_auth_bootstrap') {
     return {
       user_id: USER_ID,
@@ -228,6 +358,7 @@ function readRpcBody(name: string, member: DaysMember): unknown {
     };
   }
   if (name === 'list_my_notifications') return { items: [], next_cursor: null };
+  if (name === 'get_my_profile_display_preferences') return { date_format: 'auto', week_start: 'monday' };
   if (name === 'count_my_unread_notifications') return 0;
   if (name === 'sync_trip_days') return null;
   if (name === 'catalog_media_urls') return [];
@@ -626,15 +757,18 @@ export async function installTransportDetailFixture(opts: {
   member: DaysMember;
   log: DaysRequestLog;
   failBookingReads?: number;
+  /** Hold booking reads until the test explicitly releases backend recovery. */
+  holdBookingReads?: boolean;
   /** When false, the page starts signed out. */
   session?: boolean;
   /** Hold the reset page on its pending state until `family-recovery-release`. */
   holdRecovery?: boolean;
   /** Fail the trip's schedule read so the controller stays partial. */
   failScheduleItems?: boolean;
-}): Promise<void> {
+}): Promise<{ releaseBookingReads: () => void }> {
   const { page, member, log } = opts;
   let bookingFails = opts.failBookingReads ?? 0;
+  let holdBookingReads = opts.holdBookingReads ?? false;
   await page.addInitScript(() => {
     (window as unknown as { __adapterErrors: unknown[] }).__adapterErrors = [];
   });
@@ -682,7 +816,10 @@ export async function installTransportDetailFixture(opts: {
       }
     }
     const url = new URL(request.url());
-    if (opts.failScheduleItems && request.url().includes('schedule_items')) {
+    if (
+      opts.failScheduleItems &&
+      (request.url().includes('schedule_items') || request.url().endsWith('/get_family_trip_planner_view_v1'))
+    ) {
       log.reads.push(`failed ${method} ${url.pathname}`);
       await route.fulfill({
         status: 500,
@@ -692,12 +829,13 @@ export async function installTransportDetailFixture(opts: {
       return;
     }
     if (
-      bookingFails > 0 &&
-      method === 'GET' &&
-      url.pathname.includes('/rest/v1/trip_reservations') &&
-      decodeURIComponent(url.search).includes('hotel')
+      (bookingFails > 0 || holdBookingReads) &&
+      ((method === 'POST' && rpcName(url.pathname) === 'get_family_trip_booking_view_v1') ||
+        (method === 'GET' && url.pathname.includes('/rest/v1/trip_reservations') &&
+          decodeURIComponent(url.search).includes('hotel')))
     ) {
-      bookingFails -= 1;
+      if (bookingFails > 0) bookingFails -= 1;
+      log.reads.push(`failed ${method} ${url.pathname}`);
       await route.fulfill({
         status: 500,
         contentType: 'application/json',
@@ -727,6 +865,7 @@ export async function installTransportDetailFixture(opts: {
     }
     await route.fulfill({ status: verdict.status, contentType: verdict.contentType, body: verdict.body });
   });
+  return { releaseBookingReads: () => { holdBookingReads = false; bookingFails = 0; } };
 }
 
 export const DAYS_UUID = UUID;

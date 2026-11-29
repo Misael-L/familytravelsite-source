@@ -1,0 +1,150 @@
+{
+  "format": "family-s08c3c2c2b-Edge-transport-v1",
+  "date": "2026-11-28",
+  "status": "local_upload_and_hosted_read_tested",
+  "implementation_commit": "301ec3f92d5015ab1bab3f180b1de916b88e33f3",
+  "helper_tests": {
+    "format": "family-Edge-transport-helper-tests-v1",
+    "tests": {
+      "family/maintenance_replay": 4,
+      "family/media_barrier": 2,
+      "family/media_control": 20,
+      "family/release_maintenance": 13,
+      "family/recovery_migration": 4,
+      "family/recovery_target": 4,
+      "family/release_recovery": 4,
+      "backend/psql_channel": 19,
+      "backend/edge_release_inputs": 9,
+      "backend/release_auth_policy": 5,
+      "backend/edge_offline_artifact": 9,
+      "backend/auth_transport": 23,
+      "backend/edge_transport": 21,
+      "family/website_component_source": 27
+    },
+    "helper_total": 137,
+    "exporter_regressions": 27,
+    "skipped": 0,
+    "all_passed": true
+  },
+  "local_TLS_contract": {
+    "test_methods": 21,
+    "functions_uploaded_and_verified": 4,
+    "complete_artifact_files": 16,
+    "synthetic_credentials_only": true,
+    "listener": "loopback only",
+    "curl": "8.7.1",
+    "response_limit_bytes": 8388608,
+    "upload_limit_bytes": 2097152,
+    "request_budget_seconds_max": 60,
+    "per_function_cutover_budget_seconds_max": 300,
+    "metadata_source_metadata_read_window": true,
+    "bundle_project_function_and_version_checked": true,
+    "full_file_SDK_and_selected_map_compared": true,
+    "no_automatic_retry_or_redirect": true,
+    "coverage": [
+      "Exact source/config/SDK bytes for all four functions, read-only/writer separation and concurrent activation refusal.",
+      "Lost deployment reply, HTTP429, acknowledged but unapplied deployment and a timed-out applied upload remain inspection-only.",
+      "Preimage helper drift, installed source drift, unexpected intermediate versions and an incorrect selected import-map path refuse acceptance.",
+      "A version change during readback, another function response, escaping/duplicate/truncated multipart source and a wrong bundle identity are refused.",
+      "The explicit relative entrypoint/file representation matches the hosted wire contract without arbitrary path normalization.",
+      "Packet mutation before upload, bad CA, redirects, malformed JSON, response overflow and expired acceptance are refused."
+    ]
+  },
+  "hosted_read_only": {
+    "final_GET_requests": 12,
+    "functions": 4,
+    "complete_source_files": 7,
+    "all_preimages_still_current": true,
+    "each_bundle_identity_matches_metadata": true,
+    "additional_diagnostic_GET_requests": 23,
+    "total_GET_requests_this_checkpoint": 35,
+    "credential_or_raw_source_response_persisted": false,
+    "point_in_time_only": true,
+    "fresh_release_capture_required": true
+  },
+  "precedence_corrections": {
+    "relative_bundle_entrypoint": "The first fixture assumed absolute bundle metadata. Real readback uses a relative entrypoint and slug-prefixed filenames; the parser now accepts explicit closed representations and verifies deployment identity.",
+    "selected_map_path": "Installed acceptance now requires import_map_path to select the bound function-local deno.json, in addition to exact map/SDK bytes.",
+    "saved_receipt_shape": {
+      "format": "family-explicit-preimage-receipt-shape-review-v1",
+      "prior_records_sha256": "ede5ab6f0f8b35360dabf70b00bb0e2d658fcd7cc4a0728f15b435b682bdca79",
+      "current_records_sha256": "781700dc006abb3dedfb8a15b7a3b1b39f1739e182831c5d0ad9919bc9404a96",
+      "functions": 4,
+      "only_record_shape_change": "Add explicit import_map=false, already required by the source-v1 validator and verified by all four fresh readbacks.",
+      "identities_versions_bundles_JWT_and_source_hashes_unchanged": true,
+      "runtime_comparator_not_relaxed": true,
+      "fresh_release_capture_still_required": true,
+      "hosted_changes": 0
+    },
+    "test_expectation": "A wrong selected map makes the source read fail, leaving the one-attempt cutover paused for explicit inspection. It does not authorize another upload.",
+    "diagnostic_review": "Automatic approval review refused retaining binding objects. The replacement persisted only an explicit whitelist of hashes, counts, field names and booleans."
+  },
+  "publication_scope": {
+    "source_commit": "301ec3f92d5015ab1bab3f180b1de916b88e33f3",
+    "added_paths": [
+      "scripts/backend/edge_transport.py",
+      "scripts/backend/edge_transport.test.py"
+    ],
+    "updated_paths": [
+      "scripts/backend/edge_offline_artifact.test.py",
+      "scripts/backend/edge_release_inputs.py"
+    ],
+    "exclusions": 658,
+    "other_existing_rows_unchanged": 654,
+    "mandatory_website_material_unchanged": true,
+    "scanner_rules_unchanged": true,
+    "exclusions_sha256": "eb3c8b4b2b31ff85bd851767faf56807c0c6832dcc58f3e3db8e23d12b11c5bb"
+  },
+  "private_proofs": [
+    {
+      "path": "/private/tmp/family-edge-transport-20261128/helper-proof.json",
+      "sha256": "c2a08eb8ec1617c07d098b2fcc0b049feed88dacca965962fdcd6a8cd11520d5"
+    },
+    {
+      "path": "/private/tmp/family-edge-transport-20261128/hosted-read-final-proof.json",
+      "sha256": "36a3e0586614f43e5f9ca84908270bd87b1a955287c8401477260af8a6efe3f9"
+    },
+    {
+      "path": "/private/tmp/family-edge-transport-20261128/receipt-shape-review.json",
+      "sha256": "f5cb66d13f115ba5fa8d7242867512c1f1d36d120051100c8676b83c4eaa70c2"
+    },
+    {
+      "path": "/private/tmp/family-edge-transport-20261128/cli-transport-source-proof.json",
+      "sha256": "44bd41f0cf0a52748d0aacc61ea9be40f6fb9b3a21e7156ebef6fc74d39194c2"
+    },
+    {
+      "path": "/private/tmp/family-edge-transport-20261128/source-scope-proof.json",
+      "sha256": "763d762a96c9e3ec66d1351b92ea623b990d16c7510117b94c639bfc84759ba8"
+    }
+  ],
+  "unchanged_inputs": {
+    "seven_migrations": true,
+    "canonical_Edge_entrypoints_and_helpers": true,
+    "offline_artifact_files": true,
+    "website_API_and_build_inputs": true,
+    "Auth_transport_and_policy": true,
+    "scanner_rules": true
+  },
+  "scope_limitations": [
+    "The upload, installed-source comparison and uncertain-result paths are qualified against local TLS fixtures. No hosted deployment or installed-candidate/runtime acceptance occurred.",
+    "A strict source match is separate from authenticated Family flow acceptance.",
+    "The one-attempt state is in memory. A durable release journal, global deadline, database lease/recovery integration and combined rehearsal remain pending.",
+    "The API has no cross-function transaction or conditional deployment lock here; fresh preimages and post-deployment checks do not make four uploads atomic."
+  ],
+  "cleanup": {
+    "TLS_and_generated_SDK_fixtures_removed_by_suite": true,
+    "owned_curl_children_reaped": true,
+    "Docker_resources_created": 0,
+    "original_Docker_resources_preserved": true,
+    "source_backups_untouched": true
+  },
+  "hosted_changes": {
+    "credential_issuance": 0,
+    "database_migrations": 0,
+    "application_data": 0,
+    "Auth_policy": 0,
+    "Edge_deployments": 0,
+    "Cloudflare_activations": 0
+  },
+  "next": "Finish S08c3c2c2b durable release journaling and bounded database/Edge/Auth orchestration with uncertain-result and expiry recovery. Then S08c3c3 verifies authenticated/prior-client/forward-failure flows and the exact website/source candidate."
+}

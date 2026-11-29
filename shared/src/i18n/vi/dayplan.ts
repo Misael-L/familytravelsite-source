@@ -1,6 +1,17 @@
 import type { TranslationStrings } from '../types';
 
 const dayplan: TranslationStrings = {
+  'planner.relativeDays': '{count} ngày · Chưa chọn ngày',
+  'planner.chooseTripDates': 'Chọn ngày đi',
+  'planner.chooseDates': 'Chọn ngày',
+  'planner.relativeDatesHelp':
+    'Chọn ngày bắt đầu cho lịch trình {count} ngày. Các ngày, điểm ghé thăm và ghi chú vẫn giữ nguyên vị trí.',
+  'planner.assignedEnd': 'Kết thúc vào {date}',
+  'planner.saveDates': 'Lưu ngày',
+  'planner.retryDateSave': 'Thử lưu lại',
+  'planner.reloadDates': 'Tải lại chuyến đi trước khi chọn ngày.',
+  'planner.saveDatesError': 'Không thể lưu ngày đi. Vui lòng thử lại.',
+  'planner.tripStartDate': 'Ngày bắt đầu chuyến đi',
   'dayplan.icsTooltip': 'Xuất lịch (ICS)',
   'dayplan.emptyDay': 'Không có địa điểm nào được lên kế hoạch cho ngày này',
   'dayplan.addPlaceHere': 'Thêm địa điểm vào ngày này',

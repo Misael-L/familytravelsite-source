@@ -1,6 +1,7 @@
 import type { TranslationStrings } from '../types';
 
 const settings: TranslationStrings = {
+  'settings.about.licenses': 'التراخيص والشكر',
   'settings.offline.deviceRecovery': 'استعادة العمل غير المنسوب على هذا الجهاز',
   'settings.title': 'الإعدادات',
   'settings.subtitle': 'ضبط إعداداتك الشخصية',
@@ -57,6 +58,11 @@ const settings: TranslationStrings = {
   'settings.mapStyleHint': 'إعداد مسبق أو عنوان URL mapbox://styles/USER/ID خاص بك',
   'settings.mapOpenFreeMapStylePlaceholder': 'اختر نمط OpenFreeMap',
   'settings.mapOpenFreeMapStyleHint': 'إعداد مسبق أو عنوان URL لنمط OpenFreeMap. تعمل أنماط OpenFreeMap بدون رمز.',
+  'settings.mapTilted3d': 'عرض ثلاثي الأبعاد مائل',
+  'settings.mapSmoothEdges': 'حواف خريطة أكثر سلاسة',
+  'settings.mapRetainedChoice': "تم الاحتفاظ باختيار Mapbox المحفوظ. يتم عرض {map} في هذا الإصدار.",
+  'settings.mapGlobeView': 'عرض الكرة الأرضية',
+  'settings.mapTerrainRelief': 'تضاريس الأرض',
   'settings.map3dBuildings': 'مبانٍ ثلاثية الأبعاد وتضاريس',
   'settings.map3dHint': 'إمالة + مبانٍ ثلاثية الأبعاد حقيقية — يعمل مع كل نمط بما في ذلك الأقمار الصناعية.',
   'settings.mapHighQuality': 'وضع الجودة العالية',

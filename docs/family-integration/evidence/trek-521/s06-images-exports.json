@@ -1,0 +1,763 @@
+{
+  "format": "family-image-export-boundary-acceptance-v1",
+  "validated_at_utc": "2026-11-27T07:22:30.076727+00:00",
+  "status": "S06b_local_tested_not_deployed",
+  "base_source": "1bebf5550fbad1b017a56fa2d116135f09460751",
+  "production_mutations": 0,
+  "schema_migrations": 191,
+  "historical_imported_migrations_unchanged": 186,
+  "baseline_reproductions": [
+    {
+      "scope": "owned local Storage, schema190, synthetic avatar/accounts",
+      "failure": "peer_cannot_read_pending_avatar; status 200"
+    },
+    {
+      "scope": "client unit tests using a synthetic public WebP fixture",
+      "failure": "EXIF, XMP and unknown PRIV chunks accepted rather than rejected; three failing cases"
+    },
+    {
+      "scope": "real SDK export handler with closed in-memory transport",
+      "failure": "89 seconds remaining received expires_in 120"
+    }
+  ],
+  "hosted_read_only_export_inventory": {
+    "version": 1,
+    "verify_jwt": true,
+    "bundle_sha256": "802571ecdedc524a85c117cd9eaeae96993bf103b6bc00cc25d9834c610e76c2",
+    "observed": "Signer uses FAMILY_EXPORT_SIGNED_SECONDS; guards set it to 120; neither file reads expires_at. No live reproduction or mutation."
+  },
+  "changes": [
+    "Pending Family avatar/list bytes require the uploader until media registration; existing private list and current Family/session policies still compose.",
+    "Registered family originals cannot be directly overwritten or deleted through browser Storage; service cleanup remains separately fenced.",
+    "Public cache admits static WebP raster/color chunks and rejects EXIF/XMP/unknown chunks and animation/metadata flags on new and warm reads; originals untouched.",
+    "Export signing validates UUIDs, current caller authorization, exact Family/job/path/digest/size binding, and the remaining job lifetime before signing."
+  ],
+  "qualification": {
+    "file_image_export_cleanup_checks": {
+      "owner_account_created": {
+        "passed": true,
+        "status": 200
+      },
+      "owner_password_login": {
+        "passed": true,
+        "status": 200
+      },
+      "owner_totp_enroll": {
+        "passed": true,
+        "status": 200
+      },
+      "owner_totp_challenge": {
+        "passed": true,
+        "status": 200
+      },
+      "owner_totp_verified": {
+        "passed": true,
+        "status": 200
+      },
+      "writer_account_created": {
+        "passed": true,
+        "status": 200
+      },
+      "writer_password_login": {
+        "passed": true,
+        "status": 200
+      },
+      "viewer_account_created": {
+        "passed": true,
+        "status": 200
+      },
+      "viewer_password_login": {
+        "passed": true,
+        "status": 200
+      },
+      "outsider_account_created": {
+        "passed": true,
+        "status": 200
+      },
+      "outsider_password_login": {
+        "passed": true,
+        "status": 200
+      },
+      "owner_creates_file_trip": {
+        "passed": true,
+        "status": 200
+      },
+      "writer_uploads_own_candidate": {
+        "passed": true,
+        "status": 200
+      },
+      "writer_registers_trip_file": {
+        "passed": true,
+        "status": 200
+      },
+      "registered_original_cannot_be_directly_deleted": {
+        "passed": true,
+        "status": 200
+      },
+      "registered_original_bytes_retained": {
+        "passed": true,
+        "status": 200
+      },
+      "viewer_reads_registered_family_file": {
+        "passed": true,
+        "status": 200
+      },
+      "viewer_signs_registered_family_file": {
+        "passed": true,
+        "status": 200
+      },
+      "viewer_signed_download_matches": {
+        "passed": true,
+        "status": 200
+      },
+      "writer_reads_registered_family_file": {
+        "passed": true,
+        "status": 200
+      },
+      "writer_signs_registered_family_file": {
+        "passed": true,
+        "status": 200
+      },
+      "writer_signed_download_matches": {
+        "passed": true,
+        "status": 200
+      },
+      "owner_reads_registered_family_file": {
+        "passed": true,
+        "status": 200
+      },
+      "owner_signs_registered_family_file": {
+        "passed": true,
+        "status": 200
+      },
+      "owner_signed_download_matches": {
+        "passed": true,
+        "status": 200
+      },
+      "anonymous_registered_file_denied": {
+        "passed": true,
+        "status": 400
+      },
+      "anonymous_registered_file_denied_cannot_sign": {
+        "passed": true,
+        "status": 400
+      },
+      "foreign_family_registered_file_denied": {
+        "passed": true,
+        "status": 400
+      },
+      "foreign_family_registered_file_denied_cannot_sign": {
+        "passed": true,
+        "status": 400
+      },
+      "stale_aal1_registered_file_denied": {
+        "passed": true,
+        "status": 400
+      },
+      "stale_aal1_registered_file_denied_cannot_sign": {
+        "passed": true,
+        "status": 400
+      },
+      "private_bucket_has_no_public_download": {
+        "passed": true,
+        "status": 400
+      },
+      "writer_uploads_pending_candidate": {
+        "passed": true,
+        "status": 200
+      },
+      "uploader_can_read_pending_candidate": {
+        "passed": true,
+        "status": 200
+      },
+      "peer_cannot_read_unregistered_candidate": {
+        "passed": true,
+        "status": 400
+      },
+      "peer_cannot_read_unregistered_candidate_cannot_sign": {
+        "passed": true,
+        "status": 400
+      },
+      "gallery_candidate_uploads": {
+        "passed": true,
+        "status": 200
+      },
+      "registered_gallery_reference_stays_readable": {
+        "passed": true,
+        "status": 200
+      },
+      "service_uploads_cover_candidate": {
+        "passed": true,
+        "status": 200
+      },
+      "unregistered_service_cover_denied": {
+        "passed": true,
+        "status": 400
+      },
+      "unregistered_service_cover_denied_cannot_sign": {
+        "passed": true,
+        "status": 400
+      },
+      "owner_registers_new_trip_cover": {
+        "passed": true,
+        "status": 200
+      },
+      "registered_service_cover_readable": {
+        "passed": true,
+        "status": 200
+      },
+      "read_only_cannot_upload": {
+        "passed": true,
+        "status": 400
+      },
+      "read_only_cannot_register": {
+        "passed": true,
+        "status": 403
+      },
+      "foreign_family_cannot_upload": {
+        "passed": true,
+        "status": 400
+      },
+      "foreign_family_cannot_register": {
+        "passed": true,
+        "status": 403
+      },
+      "registered_original_cannot_be_overwritten": {
+        "passed": true,
+        "status": 400
+      },
+      "overwrite_failure_preserves_bytes": {
+        "passed": true,
+        "status": 200
+      },
+      "owner_trashes_file": {
+        "passed": true,
+        "status": 200
+      },
+      "trashed_file_download_denied": {
+        "passed": true,
+        "status": 400
+      },
+      "trashed_file_download_denied_cannot_sign": {
+        "passed": true,
+        "status": 400
+      },
+      "uploader_cannot_read_trashed_file": {
+        "passed": true,
+        "status": 400
+      },
+      "uploader_cannot_read_trashed_file_cannot_sign": {
+        "passed": true,
+        "status": 400
+      },
+      "owner_restores_file": {
+        "passed": true,
+        "status": 200
+      },
+      "restored_file_download_succeeds": {
+        "passed": true,
+        "status": 200
+      },
+      "lost_upload_permission_denies_new_bytes": {
+        "passed": true,
+        "status": 400
+      },
+      "lost_upload_permission_denies_registration": {
+        "passed": true,
+        "status": 403
+      },
+      "suspended_member_file_denied": {
+        "passed": true,
+        "status": 400
+      },
+      "suspended_member_file_denied_cannot_sign": {
+        "passed": true,
+        "status": 400
+      },
+      "owner_trashes_file_trip": {
+        "passed": true,
+        "status": 200
+      },
+      "trashed_trip_file_denied": {
+        "passed": true,
+        "status": 400
+      },
+      "trashed_trip_file_denied_cannot_sign": {
+        "passed": true,
+        "status": 400
+      },
+      "trashed_trip_gallery_denied": {
+        "passed": true,
+        "status": 400
+      },
+      "trashed_trip_gallery_denied_cannot_sign": {
+        "passed": true,
+        "status": 400
+      },
+      "trashed_trip_cover_denied": {
+        "passed": true,
+        "status": 400
+      },
+      "trashed_trip_cover_denied_cannot_sign": {
+        "passed": true,
+        "status": 400
+      },
+      "owner_restores_file_trip": {
+        "passed": true,
+        "status": 200
+      },
+      "trip_restore_preserves_original": {
+        "passed": true,
+        "status": 200
+      },
+      "avatar_uploader_inserts_candidate": {
+        "passed": true,
+        "status": 200
+      },
+      "avatar_uploader_reads_own_pending": {
+        "passed": true,
+        "status": 200
+      },
+      "peer_cannot_read_pending_avatar": {
+        "passed": true,
+        "status": 400
+      },
+      "peer_cannot_read_pending_avatar_cannot_sign": {
+        "passed": true,
+        "status": 400
+      },
+      "writer_registers_avatar": {
+        "passed": true,
+        "status": 200
+      },
+      "avatar_registration_uses_storage_mime_and_size": {
+        "passed": true
+      },
+      "family_peer_reads_registered_avatar": {
+        "passed": true,
+        "status": 200
+      },
+      "foreign_family_avatar_denied": {
+        "passed": true,
+        "status": 400
+      },
+      "foreign_family_avatar_denied_cannot_sign": {
+        "passed": true,
+        "status": 400
+      },
+      "anonymous_avatar_denied": {
+        "passed": true,
+        "status": 400
+      },
+      "anonymous_avatar_denied_cannot_sign": {
+        "passed": true,
+        "status": 400
+      },
+      "registered_avatar_cannot_be_removed": {
+        "passed": true,
+        "delete_status": 200
+      },
+      "family_list_created": {
+        "passed": true,
+        "status": 200
+      },
+      "family_cover_candidate_uploaded": {
+        "passed": true,
+        "status": 200
+      },
+      "peer_cannot_read_pending_list_cover": {
+        "passed": true,
+        "status": 400
+      },
+      "peer_cannot_read_pending_list_cover_cannot_sign": {
+        "passed": true,
+        "status": 400
+      },
+      "family_list_cover_registered": {
+        "passed": true,
+        "status": 200
+      },
+      "family_list_owner_reads_cover": {
+        "passed": true,
+        "status": 200
+      },
+      "family_member_reads_registered_list_cover": {
+        "passed": true,
+        "status": 200
+      },
+      "family_cover_foreign_family_denied": {
+        "passed": true,
+        "status": 400
+      },
+      "family_cover_foreign_family_denied_cannot_sign": {
+        "passed": true,
+        "status": 400
+      },
+      "family_registered_cover_cannot_be_removed": {
+        "passed": true,
+        "delete_status": 200
+      },
+      "family_registered_cover_immutable": {
+        "passed": true,
+        "status": 400
+      },
+      "private_list_created": {
+        "passed": true,
+        "status": 200
+      },
+      "private_cover_candidate_uploaded": {
+        "passed": true,
+        "status": 200
+      },
+      "private_list_cover_registered": {
+        "passed": true,
+        "status": 200
+      },
+      "private_list_owner_reads_cover": {
+        "passed": true,
+        "status": 200
+      },
+      "peer_private_list_cover_denied": {
+        "passed": true,
+        "status": 400
+      },
+      "peer_private_list_cover_denied_cannot_sign": {
+        "passed": true,
+        "status": 400
+      },
+      "private_cover_foreign_family_denied": {
+        "passed": true,
+        "status": 400
+      },
+      "private_cover_foreign_family_denied_cannot_sign": {
+        "passed": true,
+        "status": 400
+      },
+      "private_registered_cover_cannot_be_removed": {
+        "passed": true,
+        "delete_status": 200
+      },
+      "private_registered_cover_immutable": {
+        "passed": true,
+        "status": 400
+      },
+      "journey_editor_uploads_pending_image": {
+        "passed": true,
+        "status": 200
+      },
+      "journey_viewer_cannot_read_pending": {
+        "passed": true,
+        "status": 400
+      },
+      "journey_viewer_cannot_read_pending_cannot_sign": {
+        "passed": true,
+        "status": 400
+      },
+      "journey_image_registered": {
+        "passed": true,
+        "status": 200
+      },
+      "journey_viewer_reads_registered_image": {
+        "passed": true,
+        "status": 200
+      },
+      "family_nonmember_journey_image_denied": {
+        "passed": true,
+        "status": 400
+      },
+      "family_nonmember_journey_image_denied_cannot_sign": {
+        "passed": true,
+        "status": 400
+      },
+      "foreign_family_journey_image_denied": {
+        "passed": true,
+        "status": 400
+      },
+      "foreign_family_journey_image_denied_cannot_sign": {
+        "passed": true,
+        "status": 400
+      },
+      "registered_journey_original_cannot_be_removed": {
+        "passed": true,
+        "delete_status": 200
+      },
+      "removed_journey_viewer_image_denied": {
+        "passed": true,
+        "status": 400
+      },
+      "removed_journey_viewer_image_denied_cannot_sign": {
+        "passed": true,
+        "status": 400
+      },
+      "journey_owner_trashes_image_journey": {
+        "passed": true,
+        "status": 200
+      },
+      "trashed_journey_image_denied": {
+        "passed": true,
+        "status": 400
+      },
+      "trashed_journey_image_denied_cannot_sign": {
+        "passed": true,
+        "status": 400
+      },
+      "journey_owner_restores_image_journey": {
+        "passed": true,
+        "status": 200
+      },
+      "restored_journey_image_readable": {
+        "passed": true,
+        "status": 200
+      },
+      "family_head_requests_export": {
+        "passed": true,
+        "status": 200
+      },
+      "synthetic_export_artifact_uploaded": {
+        "passed": true,
+        "status": 200
+      },
+      "family_head_authorizes_completed_export": {
+        "passed": true,
+        "status": 200
+      },
+      "client_export_authorization_omits_storage_path": {
+        "passed": true
+      },
+      "guest_export_authorization_denied": {
+        "passed": true,
+        "status": 403
+      },
+      "guest_direct_export_object_denied": {
+        "passed": true,
+        "status": 400
+      },
+      "guest_direct_export_object_denied_cannot_sign": {
+        "passed": true,
+        "status": 400
+      },
+      "child_export_authorization_denied": {
+        "passed": true,
+        "status": 403
+      },
+      "child_direct_export_object_denied": {
+        "passed": true,
+        "status": 400
+      },
+      "child_direct_export_object_denied_cannot_sign": {
+        "passed": true,
+        "status": 400
+      },
+      "foreign_family_export_authorization_denied": {
+        "passed": true,
+        "status": 403
+      },
+      "foreign_family_direct_export_object_denied": {
+        "passed": true,
+        "status": 400
+      },
+      "foreign_family_direct_export_object_denied_cannot_sign": {
+        "passed": true,
+        "status": 400
+      },
+      "stale_aal1_export_authorization_denied": {
+        "passed": true,
+        "status": 403
+      },
+      "stale_aal1_direct_export_object_denied": {
+        "passed": true,
+        "status": 400
+      },
+      "stale_aal1_direct_export_object_denied_cannot_sign": {
+        "passed": true,
+        "status": 400
+      },
+      "family_head_direct_export_object_denied": {
+        "passed": true,
+        "status": 400
+      },
+      "family_head_direct_export_object_denied_cannot_sign": {
+        "passed": true,
+        "status": 400
+      },
+      "client_cannot_peek_export_storage_path": {
+        "passed": true,
+        "status": 403
+      },
+      "client_cannot_read_service_export_table": {
+        "passed": true,
+        "status": 403
+      },
+      "current_head_foreign_family_export_denied": {
+        "passed": true,
+        "status": 403
+      },
+      "current_head_foreign_job_export_denied": {
+        "passed": true,
+        "status": 403
+      },
+      "unavailable_export_status_denied": {
+        "passed": true,
+        "status": 403
+      },
+      "unavailable_export_expires_at_denied": {
+        "passed": true,
+        "status": 403
+      },
+      "suspended_export_manager_denied": {
+        "passed": true,
+        "status": 403
+      },
+      "lost_export_management_role_denied": {
+        "passed": true,
+        "status": 403
+      },
+      "restored_export_authority_succeeds": {
+        "passed": true,
+        "status": 200
+      },
+      "suspended_avatar_denied": {
+        "passed": true,
+        "status": 400
+      },
+      "suspended_avatar_denied_cannot_sign": {
+        "passed": true,
+        "status": 400
+      },
+      "suspended_list_cover_denied": {
+        "passed": true,
+        "status": 400
+      },
+      "suspended_list_cover_denied_cannot_sign": {
+        "passed": true,
+        "status": 400
+      },
+      "suspended_journey_denied": {
+        "passed": true,
+        "status": 400
+      },
+      "suspended_journey_denied_cannot_sign": {
+        "passed": true,
+        "status": 400
+      },
+      "export_head_globally_signed_out": {
+        "passed": true,
+        "status": 204
+      },
+      "retired_export_manager_denied": {
+        "passed": true,
+        "status": 403
+      },
+      "retired_avatar_reader_denied": {
+        "passed": true,
+        "status": 400
+      },
+      "retired_avatar_reader_denied_cannot_sign": {
+        "passed": true,
+        "status": 400
+      },
+      "retired_list_cover_reader_denied": {
+        "passed": true,
+        "status": 400
+      },
+      "retired_list_cover_reader_denied_cannot_sign": {
+        "passed": true,
+        "status": 400
+      },
+      "short_lived_signed_download_created": {
+        "passed": true,
+        "status": 200
+      },
+      "viewer_globally_signed_out": {
+        "passed": true,
+        "status": 204
+      },
+      "retired_session_file_denied": {
+        "passed": true,
+        "status": 400
+      },
+      "retired_session_file_denied_cannot_sign": {
+        "passed": true,
+        "status": 400
+      },
+      "issued_signature_remains_valid_until_expiry": {
+        "passed": true,
+        "status": 200
+      },
+      "issued_signature_rejected_after_expiry": {
+        "passed": true,
+        "status": 400
+      },
+      "all_denials_preserve_original": {
+        "passed": true,
+        "status": 200
+      },
+      "synthetic_file_accounts_retired": {
+        "passed": true
+      },
+      "cleanup_queue_fixture": {
+        "passed": true,
+        "historical_assertions_preserved": true
+      },
+      "cleanup_reference_safety_fixture": {
+        "passed": true,
+        "historical_assertions_preserved": true
+      }
+    },
+    "edge_tests": 40,
+    "targeted_client_tests": 216,
+    "export_adapter_tests": 5,
+    "sql_checks": 110,
+    "real_auth_api_checks": 40,
+    "core_command_checks": 120,
+    "workflow_import_safety_tests": 16,
+    "local_security_advisors_warn_or_higher": "none",
+    "sql_function_lint_error_level": "passed",
+    "generated_types_delta": "one private helper signature",
+    "source_import": "472 immutable imported files verified via seven reversible hashed patches; 186 historical migrations preserved",
+    "typescript": {
+      "client": "passed with 8192 MiB heap after default heap exhausted",
+      "backend": "passed",
+      "plan_canvas": "passed"
+    }
+  },
+  "signed_links": {
+    "export_requested_seconds_max": 120,
+    "export_requested_seconds_bounded_by_remaining_job_lifetime": true,
+    "check_after_service_lookup": true,
+    "direct_export_read_and_client_signing": "denied even to current Family head",
+    "new_authorization_after_role_or_session_loss": "denied",
+    "already_issued_bearer_link_instantly_revoked": false,
+    "absolute_expiry_caveat": "Storage issues a relative TTL; signing/network latency can affect the absolute expiration. No server-wide maximum signing duration claimed."
+  },
+  "scope_limits": [
+    "Export artifact and users are synthetic; no export/email/push worker invoked.",
+    "Public Trip sharing stays disabled; previous unchanged S06a route denial proof retained. No backend private-to-public derivative pipeline added.",
+    "Public cache admission does not sanitize arbitrary public-bucket objects. Future sharing/derivative generation requires separate scoped metadata/revocation verification."
+  ],
+  "source_sha256": {
+    "supabase/migrations/20261127071209_family_registered_image_boundary.sql": "7b7eaefd7b33bd6d0bd8f86c4d0914098db7a233189a9bd0671b07779be23058",
+    "supabase/types/database.ts": "48e34c387d4b941107a9a552108e977590a83f5d7100c649e3046ec54475670b",
+    "supabase/functions/get-family-export-download/index.ts": "05a36c7373a44e8e436c90e7353f9c09abf60666345b371554cb626314798b38",
+    "supabase/functions/get-family-export-download/guards.ts": "f7d18ef679d057f17ccb451d573a7a25c514a137dc6a4c5fb4f4dfa3c524dab3",
+    "supabase/functions/get-family-export-download/guards.test.ts": "66c8e7dc2231171cc85a96c14c762e87798d82c659b8dd310b96a7d03322e293",
+    "supabase/functions/get-family-export-download/index.test.ts": "a2fa30daf6ba3daf27b597a0ba02670eacf455fb099b208fff8b7debf93840d9",
+    "supabase/functions/get-family-export-download/README.md": "01213e26cee93c6ec6bf0c67b6af14b5dea06fe65a402825fa04e8000f1c2385",
+    "client/src/integrations/family/publicVariantCache.ts": "c4110f389ea9fd3bc59b2154bbe91998034e3aceaf2494008d279acc27464e89",
+    "client/src/integrations/family/publicVariantCache.test.ts": "7b943747cbbff2ce881b99f6f801dbb3053d81e7122da746283ff84b4ec41e51",
+    "scripts/backend/file_http.py": "77d67adfade2f5dafdbe566642535a06a996056abe2ec1e23b59249e3ca62b55",
+    "scripts/backend/media_export_http.py": "e57e93c44390ddc5cab331d7374e70edea1976c7a3667f71b7c8a07aa36238e5"
+  },
+  "cleanup": {
+    "synthetic_sessions_remaining": 0,
+    "unretired_synthetic_accounts": 0,
+    "owned_baseline_and_candidate_stacks_stopped_without_backup": true,
+    "other_operator_stacks_untouched": true,
+    "production_cleanup_scheduler_changed": false
+  },
+  "remaining": [
+    "S07 runtime/dependency/secret and private backend source-publication/license boundary review.",
+    "Hosted Auth/operator inventory and recovery/staging gates remain before exact production approval/activation.",
+    "Cleanup scheduler remains paused; production source/schema/functions unchanged."
+  ]
+}

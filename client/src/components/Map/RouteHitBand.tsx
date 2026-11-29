@@ -1,5 +1,5 @@
-import { Polyline } from 'react-leaflet';
 import { onRealWorld } from '../../utils/worldCopy';
+import { Polyline } from './leafletBinding';
 
 /**
  * P2A-03: an invisible band along a route segment on the Leaflet map, wider
@@ -16,6 +16,7 @@ export function RouteHitBand({
   return (
     <Polyline
       positions={positions}
+      className="cursor-copy"
       // Leaflet hands a path's click to the map as well unless the path says not to;
       // stopping the DOM event does not reach that, and the map's click would add a
       // point at the end of the tour under the shaping point (as TrackLines does).
@@ -26,7 +27,6 @@ export function RouteHitBand({
         opacity: 0,
         lineCap: 'round',
         lineJoin: 'round',
-        className: 'cursor-copy',
       }}
       eventHandlers={{
         click: (e: { latlng: { lat: number; lng: number }; originalEvent: MouseEvent }) => {

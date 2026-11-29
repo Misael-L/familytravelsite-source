@@ -42,7 +42,11 @@ diff --git a/family-backend/src/data/supabase/privateUploads.ts b/family-backend
    }
    if (error instanceof Error && error.message.trim()) return error.message.trim()
    return 'finalize_failed'
-@@ -35,23 +44,30 @@
+@@ -32,26 +41,35 @@
+   listId?: string
+   journeyId?: string
+   entryId?: string
++  expectedRevision?: number
    originalName?: string
    filename?: string
  }): Promise<Record<string, unknown>> {
@@ -76,6 +80,7 @@ diff --git a/family-backend/src/data/supabase/privateUploads.ts b/family-backend
 +        list_id: body.listId,
 +        journey_id: body.journeyId,
 +        entry_id: body.entryId,
++        expected_revision: body.expectedRevision,
 +        original_name: body.originalName,
 +        filename: body.filename,
 +      },

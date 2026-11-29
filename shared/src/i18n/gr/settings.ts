@@ -1,6 +1,7 @@
 import type { TranslationStrings } from '../types';
 
 const settings: TranslationStrings = {
+  'settings.about.licenses': 'Άδειες και ευχαριστίες',
   'settings.offline.deviceRecovery': 'Ανάκτηση μη αποδιδόμενης εργασίας σε αυτήν τη συσκευή',
   'settings.title': 'Ρυθμίσεις',
   'settings.subtitle': 'Διαμορφώστε τις προσωπικές σας ρυθμίσεις',
@@ -65,6 +66,11 @@ const settings: TranslationStrings = {
   'settings.mapOpenFreeMapStylePlaceholder': 'Επιλέξτε ένα στυλ OpenFreeMap',
   'settings.mapOpenFreeMapStyleHint':
     'Προκαθορισμένο ή URL στυλ OpenFreeMap. Τα στυλ OpenFreeMap λειτουργούν χωρίς token.',
+  'settings.mapTilted3d': 'Κεκλιμένη προβολή 3D',
+  'settings.mapSmoothEdges': 'Πιο ομαλές ακμές χάρτη',
+  'settings.mapRetainedChoice': "Η αποθηκευμένη επιλογή Mapbox διατηρείται. Σε αυτή την έκδοση εμφανίζεται το {map}.",
+  'settings.mapGlobeView': 'Προβολή υδρογείου',
+  'settings.mapTerrainRelief': 'Ανάγλυφο εδάφους',
   'settings.map3dBuildings': '3D Κτίρια & Ανάγλυφο',
   'settings.map3dHint':
     'Κλίση + πραγματικές 3D προεξοχές κτιρίων — λειτουργεί σε κάθε στυλ, συμπεριλαμβανομένου του δορυφορικού.',

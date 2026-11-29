@@ -11,20 +11,21 @@ import type { CollabNote } from './CollabNotes.types'
 // ── New Note Modal (portal to body) ─────────────────────────────────────────
 interface NoteFormModalProps {
   onClose: () => void
-  onSubmit: (data: { title: string; content: string; category: string | null; website: string | null; color?: string | null; _pendingFiles?: File[]; files?: File[] }) => Promise<void>
+  onSubmit: (data: { title: string; content: string; category: string | null; website: string | null; color?: string | null; _pendingFiles?: File[]; files?: File[] }, operationId?: string) => Promise<void>
   onDeleteFile?: (noteId: number, fileId: number) => Promise<void>
   existingCategories: string[]
   categoryColors: Record<string, string>
   getCategoryColor: (category: string) => string
   note: CollabNote | null
   tripId: number
+  textOnly?: boolean
   t: (key: string) => string
 }
 
-export function NoteFormModal({ onClose, onSubmit, onDeleteFile, existingCategories, categoryColors, getCategoryColor, note, tripId, t }: NoteFormModalProps) {
+export function NoteFormModal({ onClose, onSubmit, onDeleteFile, existingCategories, categoryColors, getCategoryColor, note, tripId, textOnly = false, t }: NoteFormModalProps) {
   const can = useCanDo()
   const tripObj = useTripStore((s) => s.trip)
-  const canUploadFiles = can('file_upload', tripObj)
+  const canUploadFiles = !textOnly && can('file_upload', tripObj)
   const isEdit = !!note
   const allCategories = [...new Set([...existingCategories, ...Object.keys(categoryColors || {})])].filter(Boolean)
 
@@ -38,23 +39,27 @@ export function NoteFormModal({ onClose, onSubmit, onDeleteFile, existingCategor
   const [removedFileIds, setRemovedFileIds] = useState<number[]>([])
   const [submitting, setSubmitting] = useState(false)
   const fileRef = useRef(null)
+  const operation = useRef<string | null>(null)
 
   const finalCategory = category
   const labelId = useId()
 
   const handleSubmit = async (e?: React.FormEvent) => {
     e?.preventDefault()
-    if (!title.trim()) return
+    if (!title.trim() || submitting) return
+    if (textOnly) operation.current ??= crypto.randomUUID()
     setSubmitting(true)
     try {
-      await onSubmit({
+      const data = {
         title: title.trim(),
         content: content.trim(),
         category: finalCategory || null,
         color: getCategoryColor(finalCategory),
         website: website.trim() || null,
         _pendingFiles: pendingFiles,
-      })
+      }
+      if (textOnly) await onSubmit(data, operation.current ?? undefined)
+      else await onSubmit(data)
       if (onDeleteFile && note) {
         for (const fileId of removedFileIds) await onDeleteFile(note.id, fileId)
       }
@@ -72,13 +77,15 @@ export function NoteFormModal({ onClose, onSubmit, onDeleteFile, existingCategor
   }
 
   const canSubmit = title.trim() && !submitting
+  const savingText = textOnly && submitting
+  const dismiss = () => { if (!savingText) onClose() }
 
   const tint = category ? `color-mix(in srgb, ${getCategoryColor(category)} 12%, transparent)` : NEUTRAL_TINT
   const chip = 'flex items-center gap-1 rounded-full border border-edge-faint bg-surface-secondary px-2 py-[3px] text-content-muted'
 
   return (
     <DialogShell
-      onClose={onClose}
+      onClose={dismiss}
       labelledBy={labelId}
       // Only the close button takes a note away: a stray click or key must not lose what was written.
       blocked
@@ -100,13 +107,15 @@ export function NoteFormModal({ onClose, onSubmit, onDeleteFile, existingCategor
           tile={<DialogTile><StickyNote size={20} strokeWidth={1.9} style={{ color: category ? getCategoryColor(category) : 'var(--text-muted)' }} /></DialogTile>}
           tint={tint}
           labelId={labelId}
-          onClose={onClose}
+          onClose={dismiss}
           eyebrow={isEdit ? t('collab.notes.edit') : t('collab.notes.new')}
           titleInput={{
             value: title,
             onChange: setTitle,
             label: t('collab.notes.titlePlaceholder'),
             placeholder: t('collab.notes.titlePlaceholder'),
+            maxLength: textOnly ? 160 : undefined,
+            readOnly: savingText,
             autoFocus: true,
             onKeyDown: e => { if (e.key === 'Enter') void handleSubmit() },
           }}
@@ -115,7 +124,7 @@ export function NoteFormModal({ onClose, onSubmit, onDeleteFile, existingCategor
       footer={(
         <DialogFooter>
           <FooterSpacer />
-          <DialogButton onClick={onClose}>{t('common.cancel')}</DialogButton>
+          <DialogButton onClick={dismiss} disabled={savingText}>{t('common.cancel')}</DialogButton>
           <DialogButton variant="primary" onClick={() => void handleSubmit()} disabled={!canSubmit}>
             {submitting ? '...' : isEdit ? t('collab.notes.save') : t('collab.notes.create')}
           </DialogButton>
@@ -125,7 +134,7 @@ export function NoteFormModal({ onClose, onSubmit, onDeleteFile, existingCategor
       <form className="flex flex-col gap-5" onSubmit={handleSubmit}>
         <EditorField label={t('collab.notes.content')} htmlFor={`${labelId}-content`}>
           <textarea id={`${labelId}-content`} value={content} onChange={e => setContent(e.target.value)} placeholder={t('collab.notes.contentPlaceholder')}
-            rows={7} className={`${TEXTAREA} resize-y`} />
+            rows={7} maxLength={textOnly ? 20000 : undefined} readOnly={savingText} className={`${TEXTAREA} resize-y`} />
         </EditorField>
 
         {allCategories.length > 0 && (
@@ -135,7 +144,7 @@ export function NoteFormModal({ onClose, onSubmit, onDeleteFile, existingCategor
                 const c = getCategoryColor(cat)
                 const active = category === cat
                 return (
-                  <button key={cat} type="button" onClick={() => setCategory(active ? '' : cat)} aria-pressed={active}
+                  <button key={cat} type="button" disabled={savingText} onClick={() => setCategory(active ? '' : cat)} aria-pressed={active}
                     className="rounded-full px-3 py-1 font-semibold"
                     style={{ ...fs(12, 'body'), border: active ? `1.5px solid ${c}` : '1px solid var(--border-faint)', background: active ? `color-mix(in srgb, ${c} 12%, transparent)` : 'var(--bg-card)', color: active ? c : 'var(--text-muted)' }}>
                     {cat}
@@ -146,9 +155,9 @@ export function NoteFormModal({ onClose, onSubmit, onDeleteFile, existingCategor
           </EditorField>
         )}
 
-        <EditorField label={t('collab.notes.website')} htmlFor={`${labelId}-website`}>
+        {!textOnly && <EditorField label={t('collab.notes.website')} htmlFor={`${labelId}-website`}>
           <input id={`${labelId}-website`} value={website} onChange={e => setWebsite(e.target.value)} placeholder={t('collab.notes.websitePlaceholder')} className={INPUT} />
-        </EditorField>
+        </EditorField>}
 
         {canUploadFiles && (
           <EditorField label={t('collab.notes.attachFiles')}>

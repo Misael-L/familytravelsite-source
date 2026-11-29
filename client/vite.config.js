@@ -8,6 +8,10 @@ import { withoutRuntimeFonts } from './bookFontPrecache.js';
 import { familyBuildDescriptor } from './buildDescriptorPlugin.mjs';
 import { ICON_CHUNK } from './iconChunk.js';
 import { familyPublicClientConfig } from './publicClientConfig.mjs';
+import { familySecurityHeaders } from './familySecurityHeaders.mjs';
+import { familyLegalAssets } from './familyLegalAssets.mjs';
+import { familyMapDistribution } from './familyMapDistribution.mjs';
+import primaryPolicy from './corePrimaryProfiles.json' with { type: 'json' };
 import { plyrSpriteAlias, rtlTextAlias } from './rtlTextAlias.js';
 import {
   deviceRecoveryQualified,
@@ -84,12 +88,28 @@ function deviceRecoveryEntry() {
   };
 }
 
+function mexicoPreviewTrip(mode) {
+  const profile = loadEnv(mode, process.cwd())[primaryPolicy.field];
+  if (profile !== primaryPolicy.mexicoPreview) return null;
+  const trip = process.env.FAMILY_MEXICO_PREVIEW_TRIP;
+  if (!trip || !/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(trip)) {
+    throw new Error('The Mexico preview build requires the designated trip UUID in FAMILY_MEXICO_PREVIEW_TRIP.');
+  }
+  return trip;
+}
+
 export default defineConfig(({ mode }) => ({
-  define: { __TREK_UI_VERSION__: JSON.stringify(UI_VERSION) },
+  define: {
+    __TREK_UI_VERSION__: JSON.stringify(UI_VERSION),
+    __FAMILY_MEXICO_PREVIEW_TRIP__: JSON.stringify(mexicoPreviewTrip(mode)),
+  },
   plugins: [
     react(),
+    familyMapDistribution(),
     familyBuildDescriptor(UI_VERSION, process.env.FAMILY_RELEASE_BUILD === '1'),
     familyPublicClientConfig(UI_VERSION, process.env.FAMILY_SOURCE_COMMIT),
+    familySecurityHeaders(),
+    familyLegalAssets(),
     mode === 'analyze' && visualizer({ filename: 'dist/stats.html', gzipSize: true, brotliSize: true }),
     VitePWA({
       registerType: 'autoUpdate',
@@ -142,7 +162,7 @@ export default defineConfig(({ mode }) => ({
         // comment is the only record of what the install actually costs. Anything
         // matching the globs below is fetched at service-worker install by every
         // user, whether or not they ever reach the code.
-        globPatterns: ['**/*.{js,css,html,svg,png,woff,woff2,ttf}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,woff,woff2,ttf}', 'assets/libheif-*.wasm', 'legal/*.{txt,md}', 'third-party-licenses.md'],
         // Except most of the book's typefaces: of thirty four families only the
         // latin files of the seven the book first shipped with are installed,
         // the rest wait in the book-fonts rule below for a book that uses them
@@ -157,6 +177,8 @@ export default defineConfig(({ mode }) => ({
         navigateFallbackDenylist: [
           /^\/family-build\.json(?:[?#]|$)/,
           /^\/device-work-recovery\.html(?:[?#]|$)/,
+          /^\/legal(?:\/|$)/,
+          /^\/third-party-licenses\.md(?:[?#]|$)/,
           /^\/api/,
           /^\/uploads/,
           /^\/mcp/,
@@ -371,6 +393,8 @@ export default defineConfig(({ mode }) => ({
   ].filter(Boolean),
   resolve: { alias: [rtlTextAlias, plyrSpriteAlias] },
   build: {
+    // Ship the actual bundled packages' notices alongside the browser assets.
+    license: { fileName: 'third-party-licenses.md' },
     // Pin the output level instead of inheriting whatever the current Vite default
     // is, so a toolchain bump can't silently change which browsers still work.
     target: 'es2022',
@@ -416,7 +440,10 @@ export default defineConfig(({ mode }) => ({
               // not: it resolves to shared/dist without a node_modules segment,
               // and its contract code changes with every release anyway.
               tags: ['$initial'],
-              test: /[\\/]node_modules[\\/](zustand|dexie|axios|zod|dompurify|isomorphic-dompurify)[\\/]/,
+              // Run interpreter configuration with Zod, before schema-bearing app
+              // chunks evaluate. Keeping it in the entry executes too late after
+              // this explicit vendor split, despite its source import order.
+              test: /[\\/]node_modules[\\/](zustand|dexie|axios|zod|dompurify|isomorphic-dompurify)[\\/]|[\\/]src[\\/]validationRuntime\.ts$/,
             },
             ICON_CHUNK,
           ],

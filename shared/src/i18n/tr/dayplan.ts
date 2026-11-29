@@ -1,6 +1,20 @@
 import type { TranslationStrings } from '../types';
 
 const dayplan: TranslationStrings = {
+  'planner.relativeDays.one': '{count} gün · Tarihler seçilmedi',
+  'planner.relativeDatesHelp.one':
+    '{count} günlük planınızın başlangıcını seçin. Günler, ziyaretler ve notlar yerlerini korur.',
+  'planner.relativeDays': '{count} gün · Tarihler seçilmedi',
+  'planner.chooseTripDates': 'Seyahat tarihlerini seç',
+  'planner.chooseDates': 'Tarihleri seç',
+  'planner.relativeDatesHelp':
+    '{count} günlük planınızın başlangıcını seçin. Günler, ziyaretler ve notlar yerlerini korur.',
+  'planner.assignedEnd': 'Bitiş: {date}',
+  'planner.saveDates': 'Tarihleri kaydet',
+  'planner.retryDateSave': 'Kaydetmeyi yeniden dene',
+  'planner.reloadDates': 'Tarih seçmeden önce seyahati yeniden yükleyin.',
+  'planner.saveDatesError': 'Seyahat tarihleri kaydedilemedi. Yeniden deneyin.',
+  'planner.tripStartDate': 'Seyahat başlangıç tarihi',
   'dayplan.icsTooltip': 'İhracat takvimi (ICS)',
   'dayplan.emptyDay': 'Bu gün için planlanmış yer yok',
   'dayplan.addPlaceHere': 'Bu güne yer ekle',

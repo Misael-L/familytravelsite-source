@@ -1,6 +1,26 @@
 import type { TranslationStrings } from '../types';
 
 const dayplan: TranslationStrings = {
+  'planner.relativeDays.one': '{count} dzień · Nie wybrano dat',
+  'planner.relativeDatesHelp.one':
+    'Wybierz początek planu na {count} dzień. Dni, wizyty i notatki pozostaną na swoich miejscach.',
+  'planner.relativeDays.few': '{count} dni · Nie wybrano dat',
+  'planner.relativeDatesHelp.few':
+    'Wybierz początek planu na {count} dni. Dni, wizyty i notatki pozostaną na swoich miejscach.',
+  'planner.relativeDays.many': '{count} dni · Nie wybrano dat',
+  'planner.relativeDatesHelp.many':
+    'Wybierz początek planu na {count} dni. Dni, wizyty i notatki pozostaną na swoich miejscach.',
+  'planner.relativeDays': '{count} dni · Nie wybrano dat',
+  'planner.chooseTripDates': 'Wybierz daty podróży',
+  'planner.chooseDates': 'Wybierz daty',
+  'planner.relativeDatesHelp':
+    'Wybierz początek planu na {count} dni. Dni, wizyty i notatki pozostaną na swoich miejscach.',
+  'planner.assignedEnd': 'Koniec: {date}',
+  'planner.saveDates': 'Zapisz daty',
+  'planner.retryDateSave': 'Ponów zapisywanie',
+  'planner.reloadDates': 'Przed wybraniem dat odśwież podróż.',
+  'planner.saveDatesError': 'Nie udało się zapisać dat podróży. Spróbuj ponownie.',
+  'planner.tripStartDate': 'Data rozpoczęcia podróży',
   'dayplan.icsTooltip': 'Eksportuj kalendarz (ICS)',
   'dayplan.emptyDay': 'Brak miejsc zaplanowanych na ten dzień',
   'dayplan.addPlaceHere': 'Dodaj miejsce do tego dnia',

@@ -1,4 +1,5 @@
 import { CREATION_TERMINAL_ARCHIVE_KEY, hasPendingCreationTerminal } from '../db/creationTerminalArchive'
+import { BOOKING_CREATION_ARCHIVE_KEY, hasPendingBookingCreation } from '../db/bookingCreationArchive'
 import { pendingTerminalDecision, retryRetainedFailures } from './retainedQueueGuards'
 import { packingDependencyProtectedIds } from '../db/packingDependencyProtection'
 import { SOURCE_PAUSE_KEY, sourceDatabaseName } from '../db/sourceDatabase'
@@ -40,6 +41,7 @@ import {
 } from './mutationQueueValues';
 // No generic replay/rebinding for session-bound stays or aggregate packing commands.
 const originalProtocols = [
+  /^\/trips\/[^/]+\/family\/booking-create(?:\/|$)/,
   /^\/trips\/[^/]+\/family\/planner-create-command(?:\/|$)/,
   /^\/family\/collections(?:\/|$)/,
   /^\/trips\/[^/]+\/family\/stays(?:\/|$)/,
@@ -915,6 +917,7 @@ export const mutationQueue = {
     await db.transaction('rw', db.mutationQueue, db.syncMeta, async () => {
     if (JSON.stringify(await db.mutationQueue.get(id)) !== JSON.stringify(m)) throw new RetainedCommandError('The original queued command changed. Reload before explicit recovery.')
     if (hasPendingCreationTerminal(await db.syncMeta.get(CREATION_TERMINAL_ARCHIVE_KEY)) && isRetainedCommand(m)) throw new RetainedCommandError('Resolve the original creation cancellation before retrying this command.')
+    if (hasPendingBookingCreation(await db.syncMeta.get(BOOKING_CREATION_ARCHIVE_KEY)) && isRetainedCommand(m)) throw new RetainedCommandError('Resolve the original booking cancellation before retrying this command.')
     if (packingDependencyProtectedIds(await db.mutationQueue.toArray()).has(id)) throw new RetainedCommandError('Resolve the original bag dependency before retrying this command.')
     const latestPause = sourceDatabaseName(db.name) ? await db.syncMeta.get(SOURCE_PAUSE_KEY) : undefined
     if (latestPause) await db.syncMeta.put({ ...latestPause, sourcePaused: latestPause.sourcePaused?.filter(key => key !== id) })

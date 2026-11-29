@@ -71,6 +71,9 @@ const login: TranslationStrings = {
   'login.resetPasswordVerify': 'Ellenőrzés és visszaállítás',
   'login.resetPasswordSuccessTitle': 'Jelszó frissítve',
   'login.resetPasswordSuccessBody': 'Mostantól bejelentkezhetsz az új jelszavaddal.',
+  'login.resetPasswordUnconfirmedTitle': 'A jelszó módosítása nincs megerősítve',
+  'login.resetPasswordUnconfirmedBody':
+    'Lehet, hogy a jelszavad megváltozott, de nem kaptunk megerősítést. Kérj új jelszó-visszaállítási hivatkozást a megerősített módosítás befejezéséhez.',
   'login.resetPasswordInvalidLink': 'Érvénytelen visszaállítási link',
   'login.resetPasswordInvalidLinkBody': 'A link hiányzik vagy sérült. A folytatáshoz kérj egy újat.',
   'login.resetPasswordFailed': 'A visszaállítás nem sikerült. A link lehet, hogy lejárt.',

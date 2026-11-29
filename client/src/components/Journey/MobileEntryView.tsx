@@ -8,7 +8,7 @@ import type { CSSProperties } from 'react'
 import JournalBody from './JournalBody'
 import { useTranslation } from '../../i18n'
 import { formatLocationName } from '../../utils/formatters'
-import { posterlessVideo } from '../../pages/journeyDetail/JourneyDetailPage.helpers'
+import { photoUrl as journalPhotoUrl, posterlessVideo } from '../../pages/journeyDetail/JourneyDetailPage.helpers'
 import type { JourneyEntry, JourneyPhoto } from '../../store/journeyStore'
 
 // Labels are translation keys, like the desktop tables in
@@ -37,7 +37,7 @@ function photoUrl(
   builder?: (id: number, size?: 'thumbnail' | 'original') => string
 ): string {
   if (builder) return builder(p.photo_id, size)
-  return `/api/photos/${p.photo_id}/${size}`
+  return journalPhotoUrl(p, size)
 }
 
 /**

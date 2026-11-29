@@ -1,6 +1,7 @@
 import type { TranslationStrings } from '../types';
 
 const settings: TranslationStrings = {
+  'settings.about.licenses': 'Lisensi dan kredit',
   'settings.offline.deviceRecovery': 'Pulihkan pekerjaan tanpa atribusi di perangkat ini',
   'settings.title': 'Pengaturan',
   'settings.subtitle': 'Atur pengaturan pribadimu',
@@ -61,6 +62,11 @@ const settings: TranslationStrings = {
   'settings.mapStyleHint': 'Preset atau URL mapbox://styles/USER/ID milikmu',
   'settings.mapOpenFreeMapStylePlaceholder': 'Pilih gaya OpenFreeMap',
   'settings.mapOpenFreeMapStyleHint': 'Preset atau URL gaya OpenFreeMap. Gaya OpenFreeMap berfungsi tanpa token.',
+  'settings.mapTilted3d': 'Tampilan 3D miring',
+  'settings.mapSmoothEdges': 'Tepi peta lebih halus',
+  'settings.mapRetainedChoice': "Pilihan Mapbox tersimpan Anda tetap dipertahankan. Versi ini menampilkan {map}.",
+  'settings.mapGlobeView': 'Tampilan globe',
+  'settings.mapTerrainRelief': 'Relief medan',
   'settings.map3dBuildings': 'Bangunan 3D & medan',
   'settings.map3dHint': 'Kemiringan + ekstrusi bangunan 3D nyata — bekerja di semua gaya, termasuk satelit.',
   'settings.mapHighQuality': 'Mode kualitas tinggi',

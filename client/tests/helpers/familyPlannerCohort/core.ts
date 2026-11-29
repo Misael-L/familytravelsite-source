@@ -31,7 +31,7 @@ export function visitRecord() {
     plan_location_id: location,
     timing_kind: 'untimed' as 'timed' | 'untimed',
     trip_day_id: day,
-    planning_day: '2027-04-01',
+    planning_day: '2027-04-01' as string | null,
     revision: 1,
     duration_minutes: null,
     planned_duration_minutes: null,

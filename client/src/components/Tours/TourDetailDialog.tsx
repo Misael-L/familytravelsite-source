@@ -613,13 +613,13 @@ export default function TourDetailDialog({
 
   const footer = (
     <>
-      {canAssign &&
+      {dayAssignment.canAssign &&
         selectedDayId != null &&
         (assignment
           ? onRemoveAssignment && (
               <DialogButton
                 onClick={() => {
-                  if (canAssign) onRemoveAssignment(selectedDayId, assignment.id);
+                  if (dayAssignment.canAssign) onRemoveAssignment(selectedDayId, assignment.id);
                 }}
                 icon={<Minus size={14} strokeWidth={2} />}
                 aria-label={t('inspector.removeFromDay')}

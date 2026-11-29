@@ -10,22 +10,21 @@ import {
 } from './legacy/data/supabase/tripProposals';
 import { TranslationProvider, useTranslation } from './legacy/i18n';
 import { familyAuthStore, familyFrontend } from './repository';
-export function FamilyProposalDialog(props: { open: boolean; trip?: Pick<Trip, 'id'> | null; onClose: () => void }) {
+type FamilyProposalDialogProps = {
+  open: boolean;
+  trip?: Pick<Trip, 'id'> | null;
+  onClose: () => void;
+  wideCreate?: boolean;
+};
+
+export function FamilyProposalDialog(props: FamilyProposalDialogProps) {
   return (
     <TranslationProvider>
       <ProposalDialog {...props} />
     </TranslationProvider>
   );
 }
-function ProposalDialog({
-  open,
-  trip,
-  onClose,
-}: {
-  open: boolean;
-  trip?: Pick<Trip, 'id'> | null;
-  onClose: () => void;
-}) {
+function ProposalDialog({ open, trip, onClose, wideCreate }: FamilyProposalDialogProps) {
   const familyId = familyAuthStore((s) => s.familyId),
     personId = familyAuthStore((s) => s.personId);
   const [action, setAction] = useState<{
@@ -91,6 +90,7 @@ function ProposalDialog({
       isOpen
       familyId={familyId}
       personId={personId}
+      wideCreate={wideCreate && action.kind === 'create'}
       editingProposalId={action.proposalId}
       editingTripId={action.tripId}
       onClose={onClose}

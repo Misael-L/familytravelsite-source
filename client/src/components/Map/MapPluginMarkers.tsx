@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Marker, Popup } from 'react-leaflet'
+import { Marker, Popup } from './leafletBinding'
 import L from 'leaflet'
 import { pluginsApi, type PluginMapMarker } from '../../api/client'
 import { useLngFrame } from './lngFrameContext'

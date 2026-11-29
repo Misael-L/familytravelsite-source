@@ -102,6 +102,15 @@ beforeEach(() => {
 // ── Tests ────────────────────────────────────────────────────────────────────
 
 describe('journeyStore', () => {
+  it('discards an in-flight detail response after the actor changes', async () => {
+    server.use(http.get('/api/journeys/7', () => HttpResponse.json(buildJourneyDetail({ id: 7 }))));
+    const store = useJourneyStore.getState();
+    const previous = store.loadJourney(7);
+    store.clear();
+    await previous;
+    expect(useJourneyStore.getState().current).toBeNull();
+  });
+
   // ── loadJourneys ─────────────────────────────────────────────────────────
 
   it('FE-STORE-JOURNEY-001: loadJourneys populates store', async () => {

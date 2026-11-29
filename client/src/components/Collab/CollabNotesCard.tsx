@@ -20,6 +20,7 @@ interface NoteCardProps {
   note: CollabNote
   currentUser: User
   canEdit: boolean
+  textOnly?: boolean
   onUpdate: (noteId: number, data: Partial<CollabNote>) => Promise<void>
   onDelete: (noteId: number) => void
   onEdit: (note: CollabNote) => void
@@ -42,7 +43,7 @@ const LINK_BTN = 'grid h-[26px] w-[26px] flex-none place-items-center rounded-fu
  * its category, carrying the category dot, the title, its link, the actions
  * behind "…" and who wrote it; under it the text and the files.
  */
-export function NoteCard({ note, canEdit, onUpdate, onDelete, onEdit, onView, onPreviewFile, getCategoryColor, t }: NoteCardProps) {
+export function NoteCard({ note, canEdit, textOnly = false, onUpdate, onDelete, onEdit, onView, onPreviewFile, getCategoryColor, t }: NoteCardProps) {
   const author = note.author || note.user || { username: note.username, avatar: note.avatar_url || avatarSrc(note.avatar) }
   const color = getCategoryColor ? getCategoryColor(note.category) : (note.color || '#6366f1')
   const attachments = note.attachments || []
@@ -63,11 +64,11 @@ export function NoteCard({ note, canEdit, onUpdate, onDelete, onEdit, onView, on
 
   const menuItems = [
     ...(note.content ? [{ label: t('common.expand'), icon: Maximize2, onClick: () => onView?.(note) }] : []),
+    ...(canEdit && !textOnly ? [{ label: note.pinned ? t('collab.notes.unpin') : t('collab.notes.pin'), icon: note.pinned ? PinOff : Pin, onClick: handleTogglePin }] : []),
+    ...(canEdit ? [{ label: t('collab.notes.edit'), icon: Pencil, onClick: () => onEdit?.(note) }] : []),
     ...(canEdit ? [
-      { label: note.pinned ? t('collab.notes.unpin') : t('collab.notes.pin'), icon: note.pinned ? PinOff : Pin, onClick: handleTogglePin },
-      { label: t('collab.notes.edit'), icon: Pencil, onClick: () => onEdit?.(note) },
       { divider: true },
-      { label: t('collab.notes.delete'), icon: Trash2, onClick: handleDelete, danger: true },
+      { label: textOnly ? 'Move to Trash' : t('collab.notes.delete'), icon: Trash2, onClick: handleDelete, danger: true },
     ] : []),
   ]
 

@@ -1,0 +1,480 @@
+{
+  "base_commit": "46d7ed7dfbee25e8dd67ab807f209f3d5dbcf5a9",
+  "fixed_files": [
+    "scripts/i18n-keys.mjs",
+    "src/components/Collab/CollabRecovery.tsx",
+    "src/components/Collab/PreviewChatRefresh.tsx",
+    "src/components/Tours/planner/PreviewTourEditors.tsx",
+    "src/components/Tours/planner/PreviewTourStationEditor.tsx",
+    "src/components/Tours/planner/PreviewTourTrackEditor.tsx",
+    "src/integrations/family/PreviewJournalEditor.tsx",
+    "src/integrations/family/PreviewJournalPhotoLinks.tsx",
+    "src/integrations/family/legacy/components/Trips/FamilyProposeTripModal.tsx",
+    "tests/unit/scripts/family-scanner-ownership.test.ts"
+  ],
+  "remaining_files": [
+    {
+      "path": "client/src/App.familyStartup.test.tsx",
+      "sha256": "f5b605da8496e05e4f103b42e63580fb43b064430b06780696110f0fbbfd25b5",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/components/Collab/CollabLinkChip.tsx",
+      "sha256": "ef44cea06076210cd5e25483fcae0371c4cd86462f1ed71cd18347cdfe5dc986",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/components/Collab/collabModel.ts",
+      "sha256": "5925066078147fc65ee74222807345adf98f5303c9b76e6e3918ea6ca5527813",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/components/Collab/useCollabChatData.ts",
+      "sha256": "69dc1309c0c79964f14d1817ee2241f61102d98d5b9059f4c4eaa41b21aeeff5",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/components/Collab/useCollabLinkActions.ts",
+      "sha256": "643002f64ab2b1f815d936fd65f10e26e0fed8270c6bb54fa271592619020bc1",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/components/Collab/useCollabNotesData.ts",
+      "sha256": "5d5100eee9a866b5ce35d43b2df92af535e7bf2886eaf9315f489736c265eb60",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/components/Collab/useCollabPolls.ts",
+      "sha256": "ecc1139e6ac66fdbe17ec04b17fe920111052d512206c38071a95f84090164e3",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/components/Collab/usePreviewChatImage.ts",
+      "sha256": "735763853eb46b407fab9cd0b2fd0798eb807dfe71d792b840afc91d1ced0299",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/components/Collab/usePreviewChatReaction.ts",
+      "sha256": "01f9c92b1468526eaffac036a7c4c34363d85504ed111336c9c7e387a86b20e7",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/components/Collab/usePreviewChatRecovery.ts",
+      "sha256": "8d01dee33a8235d1bb8d3c074ccb43a5bc71d49c759cee393a46408313de35c5",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/components/Collab/usePreviewChatSend.test.ts",
+      "sha256": "fb5a0d4264536e64fa77fa80ea0b0f238e98d9f286fd926b6d11c42539b98665",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/components/Collab/usePreviewChatSend.ts",
+      "sha256": "4846f43b474b68655181ad752ecaa7d1d2ff41e7a2d9c86e1d91065188771eeb",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/components/Collab/usePreviewChatUpdates.test.ts",
+      "sha256": "075b57eba1a24fd084e5bffb425986df20f4dff25f431f13d923a4c47636a824",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/components/Collab/usePreviewChatUpdates.ts",
+      "sha256": "ceda129d44757a4671057005eacdae6c12b64365bb07721bc4150207fae94ac0",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/components/Collab/usePreviewCollabPolls.test.ts",
+      "sha256": "44d9c95d6206e558ff2add8f71f49915da8d28a87fc21129a0ae2de4288a7960",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/components/Collab/usePreviewCollabPolls.ts",
+      "sha256": "55ef57dff10b509dc1c794eb0f582c5459ee7005af484e3f058df344fafdb9f8",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/components/Collab/whatsNextVisits.ts",
+      "sha256": "9c05d99006f82838846c24299aeedab5bf99bed6a9a847c0125e66df45edae5b",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/components/Roadtrip/FamilyRouteWaypointPanel.tsx",
+      "sha256": "3fb177c5aefeb42f339e0dfbf79293f41a64914ae9cdf896bd3da6dd4f4a11d1",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/components/Tours/planner/PreviewTourMapContext.ts",
+      "sha256": "0866fc7f5f0d9b3eca1188f506c8072e250e094ed1164adc45b640adf0129ee1",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/components/Tours/planner/PreviewTourMapProvider.tsx",
+      "sha256": "9af49a8fdd7c6d2bfed6639e9f113e6090b1122921e43b9db33d6a622d2ef030",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/components/Tours/planner/previewTourMapDraft.test.ts",
+      "sha256": "47325614bf3ce32d22395ac2f2bc8969d1eca6dbd058ae9bee47be327a1dccef",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/components/Tours/planner/previewTourMapDraft.ts",
+      "sha256": "bca52e06c614fd8b415084de90cfe27efb78f10338308b063bc467f2d4101f3a",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/hooks/usePreviewRoadtripReorder.ts",
+      "sha256": "1656555fc7b0f5d2a5307e51cbdd49adb6484874e4d7c0cd461dcb78b300d4b5",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/hooks/usePreviewRouteWaypoints.ts",
+      "sha256": "7e27392b762a079b80fbf799f86dfa80637edba36cf27eea1767b918de1263ca",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/integrations/family/FamilyAggregateTrash.tsx",
+      "sha256": "23aa7d38ff8ba5574920829f0fee595ead2fe4d4ac6803e349f7e511b9dcf983",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/integrations/family/FamilyProposalDialog.dates.test.tsx",
+      "sha256": "e5ef1df373ad85b98889ef27c8a1be5927020e6c838ef6e644f1cffe9eaff623",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/integrations/family/FamilyProposalDialog.tsx",
+      "sha256": "14385bae2e04fe521314ca490df225bb384a038111633b7a719914f9e21112ae",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/integrations/family/FamilyTripDatesControl.tsx",
+      "sha256": "1d236984e0631353f02ee3333b35e3c5b45b8b4dbb5bc0f23cf376791b09dfac",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/integrations/family/applicationHandler.nav.test.ts",
+      "sha256": "de09f31f18947d072158c5425c66c456216ea4296c07fb562d3dc2f936c18766",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/integrations/family/backendOperations.test.ts",
+      "sha256": "55987201bc95fabc6de1a8a323360658ffcf1c4e30dbd128e27f651575e0ebcd",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/integrations/family/coreHttpsPlannerPackingBoundary.test.ts",
+      "sha256": "1a10bf65be113f283eb754f94784cd12ccd44a743cfcff1f196c4848fe9a1fda",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/integrations/family/coreHttpsPlannerPackingBoundary.ts",
+      "sha256": "276231a9a8c9998aeda1db28ce96d10785a6f29a8fc94f8c296f6b6c4d38e344",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/integrations/family/corePrimaryProfile.ts",
+      "sha256": "949bff1f4a3e43d2aad62fb064ff2c7881dbdfad4f343b4056d4d48c4e93e7d6",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/integrations/family/familyRealtimeContext.test.ts",
+      "sha256": "d9939c6840bff7cdf851dc641409dc7b6a19ed0731e15e58dfba2b997cbe9de1",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/integrations/family/flexibleTripProposal.test.ts",
+      "sha256": "333687f5df687df4f7c5b1f4381ff66e20b9f17396e094349582d277ea99bae6",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/integrations/family/flexibleTripProposal.ts",
+      "sha256": "1d8d0471d149cce63490dee5f4f903032f7c74526580847c968614392737b684",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/integrations/family/journeyHandler.ts",
+      "sha256": "477150e4769dfd491b104c857eb556252ef59e8cbff2f1ec4a0beb6d103c1ece",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/integrations/family/plannerActionAvailability.test.tsx",
+      "sha256": "0051303ec22692e08565e8626797df141235ad0bafe4f6a72432c483db9ee7a3",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/integrations/family/plannerActionAvailability.ts",
+      "sha256": "4805ce1f6a28eb487840e073b4345d2be929db8a105d89a5e92dabf6d39b6ca0",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/integrations/family/plannerArrangementContract.ts",
+      "sha256": "aa90c58398f09c972b79615d6350afdea67e080a35f908adda9cf7787eb85ea7",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/integrations/family/plannerBootstrap.ts",
+      "sha256": "5b1091cbb2c13b5f0df12f9ca5f3cdccac09c2072d785c0b0d6e670a35b16abd",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/integrations/family/plannerCalendarHandler.ts",
+      "sha256": "73a112e9df122a06fe2c5c919469c5f73759562a546928a3eb108261b0abb4c2",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/integrations/family/plannerCohort.contentRecovery.test.tsx",
+      "sha256": "a22acfe8ca7acf19aee0300b300907091ff8cc8efdc2ae7d060008ae343c785f",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/integrations/family/plannerCohort.ts",
+      "sha256": "80c17dab57fdb100d47050313d0e12139a44b7d14100dc1226b92dc8eee74f13",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/integrations/family/plannerCohortCalendar.ts",
+      "sha256": "56b4329b1ef0408841900498a446e09e4cfd2e79998444967110701c8e44bb6c",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/integrations/family/plannerCohortCreation.ts",
+      "sha256": "7bb21edfe2ce977df5ef3ec29b3d061949359fe186a157de3df374d7c9d9e12b",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/integrations/family/plannerCohortReads.ts",
+      "sha256": "9cb29043f31ef35803c070427a641dfe21545c624d242185af06cc78777aec0d",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/integrations/family/plannerCreationContract.ts",
+      "sha256": "4accf12ffafaf0205c8c372e47d139d6facd35021ee18e9eec428c465508d44f",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/integrations/family/plannerDayNotes.test.ts",
+      "sha256": "d6117c896eb32edc5bdaa4a67f5bc70adcb773d06c9019c7475b1a5cd05ae5f9",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/integrations/family/plannerDayNotes.ts",
+      "sha256": "4d9e0ab7ee6c3e06e74125d62e5a4ec0d224ae2a8d077922d48078bd2f0a606a",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/integrations/family/plannerProjection.ts",
+      "sha256": "78c5cf25796db8ba4cc8f43bd7729a3eb241e19b1ff340d80746d2a818745bf4",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/integrations/family/plannerRealtimeHold.test.ts",
+      "sha256": "27ca7bd634ca0c77dc025704796d03c29975b4f1f3d54ae0218e533dbae2f160",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/integrations/family/plannerRealtimeHold.ts",
+      "sha256": "dddd0aef61ea91a3e3e616b749fbb81c7a6dbecc3ebc614dbd151eb9c86c45b5",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/integrations/family/plannerState.test.ts",
+      "sha256": "1521644839dd77663316d26990974dbc53c1f9c747bf330507d6b45720b8b8ca",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/integrations/family/plannerStateValidation.ts",
+      "sha256": "20dbc8ea6234864687c1994f037bf5f044d60813ee61040d75670414c30ea2e7",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/integrations/family/previewCollabChat.ts",
+      "sha256": "7379e2cb57c59cb1cc70bf580e29458f9fe43656d67f1be9b86e7720ceb37c1d",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/integrations/family/previewCollabChatImages.ts",
+      "sha256": "35e5ae10387393bca23c6bd05835b1d519519a55396ed765e9a8d2e315356007",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/integrations/family/previewCollabLinks.ts",
+      "sha256": "30b437eb2870a033b3ea472ffbd300faf609851e8ba5130b0a656c34ebe5fb77",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/integrations/family/previewCollabNotes.ts",
+      "sha256": "f11bf3ddf0b9464655f2bedfe038090d316446c12b6013885371d525b6034f69",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/integrations/family/previewCollabPolls.ts",
+      "sha256": "6d8060ef409db4830150e13f9dbcf981642b4d8cf8f87f623c108b14a721a48f",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/integrations/family/previewJournalPhoto.test.ts",
+      "sha256": "8edfb62e8db75597ef459da7dc75c69ce9b912f450381fb599316e891bd0daaf",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/integrations/family/previewJournalPhoto.ts",
+      "sha256": "22a6c1fe0a362c0d1e6d3c7f8448c9a326230f98842ab6a6e29aa5b7787896d8",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/integrations/family/previewTourAssignment.ts",
+      "sha256": "cc96f52454a444738821de5e830bd13a8999da5494d51442ca30c3afa33130e7",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/integrations/family/previewTourReads.test.ts",
+      "sha256": "cdf5c489083e8d485f97bef6998f6748c676c77ccd3678d3d1a2676664e3f025",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/integrations/family/previewTourReads.ts",
+      "sha256": "8567f12c2d6bbf1be7fa00e2566b880a9f77fa6788474b09efded93feb5abb9b",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/integrations/family/previewTourTrack.ts",
+      "sha256": "8086af5ab9484ba8c719ce7f9e72b3dd299e18bea41386b1f0060fd04b22758b",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/integrations/family/realtimeBridge.ts",
+      "sha256": "4cf46eb2dcf8c6db2b3c09c2c3e535f5400d136bdd92ca94f297bb9602645b6c",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/integrations/family/routePlanningPreview.test.ts",
+      "sha256": "65e88139814306b18aac99de0e86635959e41ee6667395d2a5ac5021e0309a9f",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/integrations/family/routePlanningPreview.ts",
+      "sha256": "9081c1c2391dcf1a7583176cf83480adbc2143dda21dc6b8af76d4ecae126ae1",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/integrations/family/routePreferences.ts",
+      "sha256": "4ae460a4ea3c7f266ced67e2def574519ae21268cb716bb88aa9c577829e71f3",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/integrations/family/routePreferencesContract.ts",
+      "sha256": "edad9acf7c28e61a40f0a41f10b409df48629ebc9cb903ace12ce71e83fefd49",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/integrations/family/routeWaypointContract.ts",
+      "sha256": "b07fbd8a249136f25dc81927cb71661b489a5c356d8ce86a3194cac516e159c7",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/integrations/family/routeWaypointPreviewData.test.ts",
+      "sha256": "70668a4175edb238392a0c7aaae5a0255e627eecea9c5274c1dcdf002c34144f",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/integrations/family/routeWaypointPreviewData.ts",
+      "sha256": "2707751ad0f9f299caddb01e9f673c348963370eb9be0f1c6b16d7ac10474448",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/integrations/family/routeWaypoints.ts",
+      "sha256": "23ced686ea603b0550a94a705bffb4ddb3fa9dadbebb068cac38b1ac848cf114",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/integrations/family/tripCopyReceipt.ts",
+      "sha256": "ffa51e47e37af60b1a6b4cb85d615fc8703ce2aad556f01c1415f6c67d2a7ba4",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/integrations/family/tripProposalReceipt.ts",
+      "sha256": "a364d2416be63668fb4b5dae7c3b2386e26e5f48e307f55b277f9bf44a8d613c",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/integrations/family/uiPermissions.ts",
+      "sha256": "3e59352f84f148dc71056dc714498eba17807d8fe50a9e4f32e4d4e6afa88d98",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/mobile/screens/trip/MTripShellParts.tsx",
+      "sha256": "75e64719751f791cb526aa7d960a2dcb8d5d1478b90c11a6dff26e1eb6f563cb",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/pages/tripPlanner/TourPlannerMapStage.test.tsx",
+      "sha256": "bbee84fdac0716ca0e10299799cc3cba5847ec013cac878c26d9eceba8183ebd",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/pages/tripPlanner/TourPlannerMapStage.tsx",
+      "sha256": "20ac1e6fb3ba29198d10e7c8f0ada4cd1285ba211c56c766a3dd4f8ad70d76ee",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/pages/tripPlanner/usePreviewWalkMap.ts",
+      "sha256": "c485d70f85063e6c00763ec377a329f8207a2712283def9644fe0959c1f2dd2e",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/pages/tripPlanner/usePreviewWaypointGestures.test.ts",
+      "sha256": "f577222a061af46cfcb8515911b414991ba7075b4530faf90ea882efbc250964",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/pages/tripPlanner/usePreviewWaypointGestures.ts",
+      "sha256": "03d73345dd2e04b1bfbdc6635bdb3a330bee9c1db8d46e32c779d27be2eaa7d7",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/pages/tripPlanner/useTourMapPoints.ts",
+      "sha256": "41ff4a243768e4d6128564ed5132173eb0476ebe21dfcf826c78c678507ec7c7",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/pages/tripPlanner/useTourWorkspace.ts",
+      "sha256": "ad52246f7378f4945c6e2b6ad43bf1033a5e50d482781d18b6b7bbac31cbc5d1",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/repo/dayNoteRepo.ts",
+      "sha256": "6c062ecf224552854e1de675c8bc7267670237c19450859fc3380f1896671bd2",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/repo/plannerDayNotePort.ts",
+      "sha256": "d5c1e8efd1061b5aa0345750d77fbdbb6337fc55368d0cc9068f9ddf7dbaec41",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/repo/sessionRead.ts",
+      "sha256": "aceacd4b4f120f288a46bcc4a8ffc773e39ad8a5cddf7d3241bcf182fdc5b25c",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/utils/dayRouteVias.test.ts",
+      "sha256": "eb9e065e4abf706959b7389691cd3aec42d4d59e178b43e9585a21eef19852c7",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/utils/dayRouteVias.ts",
+      "sha256": "e2d55e745a29b9464f2641c19553b80eab93cda6b5bf45c87ec0dae93abc363a",
+      "unchanged_since_base": true
+    },
+    {
+      "path": "client/src/utils/paddleTrackMarks.ts",
+      "sha256": "3e6e8b2495881c78a9640757d73c9c144a8eb401b20e4450c1204e187a3a10ea",
+      "unchanged_since_base": true
+    }
+  ],
+  "baseline_changed": false,
+  "global_client_format_gate": "fails_existing92files",
+  "qualification": "The same Prettier version/configuration and format comparison recheck all102 above-baseline paths. Ten touched files now pass;92 remaining bodies equal the prior checkpoint."
+}

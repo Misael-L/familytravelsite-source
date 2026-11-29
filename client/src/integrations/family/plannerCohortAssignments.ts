@@ -283,10 +283,18 @@ function observeDay(state: NativeSnapshot, id: number, ids: Registry, trip: stri
       'The selected day does not have a usable date. Reload the trip before arranging visits.'
     );
   const uuid = ids.uuid('day', id),
-    rows = [...(state.assignments[String(id)] ?? [])].sort(
-      (a, b) =>
-        a.order_index - b.order_index || ids.uuid('assignment', a.id).localeCompare(ids.uuid('assignment', b.id))
+    canonical = plannerStateSchema.shape.days.element.safeParse('family_day' in d ? d.family_day : undefined);
+  if (!canonical.success || canonical.data.id !== uuid || canonical.data.trip_id !== trip)
+    throw new FamilyApiError(409, 'arrangement_day', 'The selected day is not a checked planner record. Reload.');
+  if (canonical.data.civil_day !== date.data)
+    throw new FamilyApiError(
+      409,
+      'arrangement_day_date',
+      'The displayed date no longer matches the checked day. Reload.'
     );
+  const rows = [...(state.assignments[String(id)] ?? [])].sort(
+    (a, b) => a.order_index - b.order_index || ids.uuid('assignment', a.id).localeCompare(ids.uuid('assignment', b.id))
+  );
   const observed = rows.map((a) => occurrence(a, ids, trip, uuid));
   return { id: uuid, civil_day: date.data, observed, order: observed.map((v) => v.id) };
 }

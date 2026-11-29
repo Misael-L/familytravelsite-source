@@ -3,6 +3,7 @@ import type { PlannableTourType, TourListItem } from '@trek/shared'
 import { AlertTriangle, ArrowLeft, History, Loader2, MapPin, Mountain, Plus, Redo2, Route, Trash2, Undo2 } from 'lucide-react'
 import type { Day } from '../../../types'
 import { useTranslation } from '../../../i18n'
+import { previewTourTrack, type PreviewTourSaved } from '../../../integrations/family/previewTourTrack'
 import { useSettingsStore } from '../../../store/settingsStore'
 import { useTourFerrataCrossingStore } from '../../../store/tourFerrataCrossingStore'
 import { formatDistance } from '../../../utils/units'
@@ -65,6 +66,7 @@ import { TourScopeSummary } from '../TourScopeSummary'
 import { useTourListFilters } from '../useTourListFilters'
 import { useTourUndoShortcut } from './useTourUndoShortcut'
 import { TourEditorRailFooter } from './TourEditorRailFooter'
+import PreviewTourEditors from './PreviewTourEditors'
 import { TourPoiSearchCard } from '../poi/TourPoiSearchCard'
 import { BikeWaysCard } from '../bike/BikeWaysCard'
 import { RunWaysCard } from '../run/RunWaysCard'
@@ -200,6 +202,7 @@ function GpxViewRail({
   trackPaddlePlan,
   paddleChecklist,
   skiClassification,
+  onPreviewTourSaved,
 }: {
   planner: TourPlannerController
   canEdit: boolean
@@ -207,6 +210,7 @@ function GpxViewRail({
   trackPaddlePlan?: TrackPaddlePlan
   paddleChecklist?: PaddleChecklist
   skiClassification?: SkiClassification
+  onPreviewTourSaved?: PreviewTourSaved
 }) {
   const railHead = useRailHeadProps()
   const { t } = useTranslation()
@@ -214,6 +218,7 @@ function GpxViewRail({
   const { readOnlyGpxTour } = planner
   if (planner.mode.type !== 'view-gpx' || !readOnlyGpxTour) return null
   const { tour } = readOnlyGpxTour
+  const savedPreviewTrack = previewTourTrack(tour)
   const fromWanderer = tourSource(tour) === 'wanderer'
   const analysis = planner.readOnlyGpxAnalysis
   const extra =
@@ -237,11 +242,11 @@ function GpxViewRail({
             <ArrowLeft size={16} strokeWidth={2} />
           </BarButton>
           <RailTitle
-            title={t(fromWanderer ? 'wanderer.tourTitle' : 'tours.planner.gpxTitle')}
+            title={t(savedPreviewTrack ? 'family.previewTour.title' : fromWanderer ? 'wanderer.tourTitle' : 'tours.planner.gpxTitle')}
             sub={tour.name}
             aside={<SoftPill>{hikeSourceBadgeLabel(tour, t)}</SoftPill>}
           />
-          {tour.place_id > 0 && (
+          {tour.place_id > 0 && !savedPreviewTrack && (
             <>
               <TourGpxExportBarButton target={{ tripId: planner.tripId, placeId: tour.place_id, name: tour.name, revision: tour.revision, facts: tourShareFactsOf(tour, analysis) }} unsaved={false} />
               <TourSaveToCollectionBarButton target={{ tripId: planner.tripId, placeId: tour.place_id, name: tour.name }} unsaved={false} />
@@ -249,6 +254,7 @@ function GpxViewRail({
           )}
         </div>
         <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-3 py-3">
+          <PreviewTourEditors tripId={planner.tripId} tour={tour} onSaved={onPreviewTourSaved} />
           {conversion && <TourConversionSection conversion={conversion} />}
           {skiClassification && <SkiTrackCard ski={skiClassification} />}
           {trackPaddlePlan && <TrackPaddlePlanCards plan={trackPaddlePlan} tour={tour} />}
@@ -314,7 +320,9 @@ export function TourPlannerRail({ planner,
   onOpenWanderer,
   conversion,
   paddleChecklist,
-  recordedTrack, trackPaddlePlan, skiClassification, tourPlaceIds, canEdit: editPermission, canAssign: assignPermission }: { planner: TourPlannerController
+  recordedTrack, trackPaddlePlan, skiClassification, tourPlaceIds, onPreviewTourSaved,
+  canEdit: editPermission, canAssign: assignPermission }: { planner: TourPlannerController
+  onPreviewTourSaved?: PreviewTourSaved
   /** Planning an editable tour from the import in view. */
   conversion?: GpxConversion
   /** The way back to the recorded track of an import planned over in place. */
@@ -360,7 +368,7 @@ export function TourPlannerRail({ planner,
           />
   if (planner.mode.type === 'view-gpx')
     return <GpxViewRail planner={planner} canEdit={canEdit} conversion={conversion} trackPaddlePlan={trackPaddlePlan}
-      paddleChecklist={paddleChecklist} skiClassification={skiClassification} />
+      paddleChecklist={paddleChecklist} skiClassification={skiClassification} onPreviewTourSaved={onPreviewTourSaved} />
 
   const isSavedEdit = planner.mode.type === 'edit-saved'
 
@@ -716,7 +724,7 @@ export function TourPlannerToursRail({ planner, tours, days, loading, onAssignTo
 
   const selectTour = (tour: TourListItem) => {
     // An import (a GPX file, a wanderer snapshot) has no waypoints of its own and is viewed as it came in.
-    if (tour.has_waypoints === false) onViewGpxTour(tour)
+    if (tour.has_waypoints === false || previewTourTrack(tour)) onViewGpxTour(tour)
     else void openTour(tour)
   }
 
@@ -793,9 +801,9 @@ export function TourPlannerToursRail({ planner, tours, days, loading, onAssignTo
                     selected={(planner.mode.type === 'edit-saved' || planner.mode.type === 'view-gpx') && planner.mode.placeId === tour.place_id}
                     onSelect={requestOpenTour}
                     fold={stagesFold(tour, stageRail, t)}
-                    action={((canAssign && days.length > 0) || (canEdit && onDeleteTour)) ? (
+                    action={((dayAssignment.canAssign && days.length > 0) || (canEdit && onDeleteTour)) ? (
                       <>
-                        {canAssign && days.length > 0 && (
+                        {dayAssignment.canAssign && days.length > 0 && (
                           <TourDayMenu
                             days={days}
                             placeId={tour.place_id}

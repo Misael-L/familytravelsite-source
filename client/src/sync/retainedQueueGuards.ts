@@ -1,4 +1,5 @@
 import { CREATION_TERMINAL_ARCHIVE_KEY, hasPendingCreationTerminal } from '../db/creationTerminalArchive';
+import { BOOKING_CREATION_ARCHIVE_KEY, hasPendingBookingCreation } from '../db/bookingCreationArchive';
 import { packingDependencyProtectedIds } from '../db/packingDependencyProtection';
 import { PACKING_TERMINAL_ARCHIVE_KEY, hasPendingPackingTerminal } from '../db/packingTerminalArchive';
 import { SOURCE_PAUSE_KEY, sourceDatabaseName } from '../db/sourceDatabase';
@@ -9,7 +10,8 @@ import { isRetainedCommand, isUnscopedFamilyWrite } from './retainedCommand';
 export async function pendingTerminalDecision(db: ReturnType<typeof captureQueueSession>['db']): Promise<boolean> {
   return (
     hasPendingPackingTerminal(await db.syncMeta.get(PACKING_TERMINAL_ARCHIVE_KEY)) ||
-    hasPendingCreationTerminal(await db.syncMeta.get(CREATION_TERMINAL_ARCHIVE_KEY))
+    hasPendingCreationTerminal(await db.syncMeta.get(CREATION_TERMINAL_ARCHIVE_KEY)) ||
+    hasPendingBookingCreation(await db.syncMeta.get(BOOKING_CREATION_ARCHIVE_KEY))
   );
 }
 export async function retryRetainedFailures(session: ReturnType<typeof captureQueueSession>): Promise<void> {
@@ -18,6 +20,7 @@ export async function retryRetainedFailures(session: ReturnType<typeof captureQu
   await db.transaction('rw', db.mutationQueue, db.syncMeta, async () => {
     const dependencyIds = packingDependencyProtectedIds(await db.mutationQueue.toArray());
     const pendingCreation = hasPendingCreationTerminal(await db.syncMeta.get(CREATION_TERMINAL_ARCHIVE_KEY));
+    const pendingBooking = hasPendingBookingCreation(await db.syncMeta.get(BOOKING_CREATION_ARCHIVE_KEY));
     const paused = new Set(
       sourceDatabaseName(db.name) ? ((await db.syncMeta.get(SOURCE_PAUSE_KEY))?.sourcePaused ?? []) : []
     );
@@ -31,7 +34,7 @@ export async function retryRetainedFailures(session: ReturnType<typeof captureQu
           !dependencyIds.has(m.id) &&
           !isUnscopedFamilyWrite(m) &&
           !paused.has(m.id) &&
-          !(pendingCreation && isRetainedCommand(m))
+          !((pendingCreation || pendingBooking) && isRetainedCommand(m))
       )
       .modify((m) => {
         m.status = 'pending';

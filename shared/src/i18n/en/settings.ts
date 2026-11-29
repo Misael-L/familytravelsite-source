@@ -1,6 +1,7 @@
 import type { TranslationStrings } from '../types';
 
 const settings: TranslationStrings = {
+  'settings.about.licenses': 'Licenses and credits',
   'settings.title': 'Settings',
   'settings.subtitle': 'Configure your personal settings',
   'settings.tabs.display': 'General',
@@ -69,6 +70,11 @@ const settings: TranslationStrings = {
   'settings.mapStyleHint': 'Preset or your own mapbox://styles/USER/ID URL',
   'settings.mapOpenFreeMapStylePlaceholder': 'Select an OpenFreeMap style',
   'settings.mapOpenFreeMapStyleHint': 'Preset or OpenFreeMap style URL. OpenFreeMap styles work without a token.',
+  'settings.mapTilted3d': 'Tilted 3D view',
+  'settings.mapSmoothEdges': 'Smoother map edges',
+  'settings.mapRetainedChoice': "Your saved Mapbox choice is retained. Displaying {map} in this build.",
+  'settings.mapGlobeView': 'Globe view',
+  'settings.mapTerrainRelief': 'Terrain relief',
   'settings.map3dBuildings': '3D Buildings & Terrain',
   'settings.map3dHint': 'Pitch + real 3D building extrusions — works on every style, including satellite.',
   'settings.mapHighQuality': 'High Quality Mode',
@@ -573,8 +579,10 @@ const settings: TranslationStrings = {
   'settings.offline.notice.nothing': 'Nothing to store. Switch on the trips you want to keep.',
   'settings.offline.notice.busy': 'A sync is already running. Try again in a moment.',
   'settings.offline.notice.offline': 'No connection. Connect to store trips for offline use.',
-  'settings.offline.notice.plannerScope': 'Full offline preparation is not connected for this planner. Scoped planner views remain separate from the shared trip cache.',
-  'settings.offline.notice.localChanges': 'Some trips were not refreshed to preserve local edits. Resolve pending work, then sync again.',
+  'settings.offline.notice.plannerScope':
+    'Full offline preparation is not connected for this planner. Scoped planner views remain separate from the shared trip cache.',
+  'settings.offline.notice.localChanges':
+    'Some trips were not refreshed to preserve local edits. Resolve pending work, then sync again.',
   'settings.offline.notice.signedOut': 'Your session has ended. Sign in again to sync.',
   'settings.offline.notice.failed': 'The download could not finish. Check your connection and try again.',
   'settings.offline.notice.loadFailed':

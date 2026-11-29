@@ -3,6 +3,7 @@ import { useRef, useState, type DragEvent, type ReactNode } from 'react';
 import { useTranslation } from '../../i18n';
 import { fs } from '../shared/DialogShell';
 import TourGpxPreviewDialog from './TourGpxPreviewDialog';
+import { PreviewTourMapProvider } from './planner/PreviewTourMapProvider';
 import type { TourGpxImport } from './useTourGpxImport';
 
 /** Only a drag of files from the desktop; a waypoint or a tour row being dragged is not one. */
@@ -64,7 +65,7 @@ export default function TourGpxDropZone({
         if (canEdit) void gpxImport.importFiles(Array.from(event.dataTransfer.files));
       }}
     >
-      {children}
+      <PreviewTourMapProvider>{children}</PreviewTourMapProvider>
       <TourGpxPreviewDialog gpxImport={gpxImport} />
       {(over || gpxImport.importing) && (
         <div

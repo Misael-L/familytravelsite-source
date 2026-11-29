@@ -18,8 +18,9 @@ export function FamilyCreationRecoveryActions({
   const button = 'rounded-lg border border-edge px-3 py-2 text-content disabled:opacity-50';
   const controls = task.creation;
   if (!controls) return null;
+  const booking = task.domain === 'booking';
   return (
-    <div className="flex flex-col gap-3" aria-label="Original place save decision">
+    <div className="flex flex-col gap-3" aria-label={booking ? 'Original booking save decision' : 'Original place save decision'}>
       {!decision ? (
         <button
           type="button"
@@ -32,12 +33,12 @@ export function FamilyCreationRecoveryActions({
             })
           }
         >
-          Cancel original planner save…
+          {booking ? 'Cancel original booking save…' : 'Cancel original planner save…'}
         </button>
       ) : (
         <div className="flex flex-col gap-2" role="group" aria-label="Confirm cancellation of original save">
           <p>
-            Cancel this original place or visit save? If it already saved, it will stay saved. Its original will be kept
+            Cancel this original {booking ? 'booking' : 'place or visit'} save? If it already saved, it will stay saved. Its original will be kept
             for export. A corrected save must be started separately after the Trip refreshes.
           </p>
           <div className="flex flex-wrap gap-2">

@@ -1,0 +1,665 @@
+{
+  "format": "family-upstream-patch-assessment-v1",
+  "client_date": "2026-11-28",
+  "purpose": "Update the deferred upgrade plan; baseline closure remains active.",
+  "family_delivery_checkpoint": "2a166fb297501bdc6c76dbda99571bb6e0ed7f9d",
+  "release": {
+    "tag": "v5.2.2",
+    "commit": "a4446f16bed419279182f02a2684d737cdb01b2e",
+    "annotated_tag_object": "62fd47d180896a6cf5ac23342d69b24eb16e2407",
+    "published_at_utc": "2026-11-28T13:25:13Z",
+    "url": "https://github.com/liketrek/TREK/releases/tag/v5.2.2",
+    "compare_url": "https://github.com/liketrek/TREK/compare/v5.2.1...v5.2.2",
+    "release_snapshot_sha256": "c4a20a7e94dd61a49818ef9e084f6c423bd767000494fd50a1e46016d4b1d449"
+  },
+  "comparison": {
+    "base_tag": "v5.2.1",
+    "base_commit": "13910464e54ac06c0f1874ef0a6060708dbc702f",
+    "target_commit": "a4446f16bed419279182f02a2684d737cdb01b2e",
+    "base_is_ancestor": true,
+    "commits": 99,
+    "files": 418,
+    "additions": 11779,
+    "deletions": 2859,
+    "renames": "disabled for deterministic file counts",
+    "path_group_counts": {
+      ".github": 3,
+      "charts": 4,
+      "client": 155,
+      "package-lock.json": 1,
+      "package.json": 1,
+      "scripts": 2,
+      "server": 128,
+      "shared": 118,
+      "sonar-project.properties": 1,
+      "wiki": 5
+    },
+    "github_summary_file_limit_observed": 300,
+    "full_local_inventory_sha256": "b41b23b6262f494ff75cc7dcc70bc3f3395148ec771baea3448495b13c8b605e",
+    "full_local_patch_sha256": "bb034fddb3e0dd7a3607c816a89cb2409d44b57941220c3ee135454cbe2d2eba"
+  },
+  "inspection_depth": "Full local file/commit inventory plus targeted implementation/test diffs for the release areas; not an exhaustive audit, merged-candidate build or production qualification.",
+  "source_blob_oids": {
+    ".github/workflows/native-release.yml": "18d9a7d5d1e2b3d862ae18bd94bbc4fd203e26df",
+    "charts/trek/templates/extra-objects.yaml": "a5d4147ddc50c8882f4250cb8f733cc489438649",
+    "client/android/app/src/main/java/com/liketrek/trek/MainActivity.java": "213270a934ea3f5f52d39e1499bac77efbdc6467",
+    "client/e2e/tour-type-popover.spec.ts": "e8a16e6de4a15a9d7a8fb2537976caf59c0c5d85",
+    "client/native-shell/main.ts": "1bd1e6c9faab82719b62b585ae5be5bc27466ae3",
+    "client/native-shell/shell.css": "71e55501ee812b13e776accb45aee677be2213dc",
+    "client/package.json": "dd72a130101d7a72d3a27bba6515b223b9c7df54",
+    "client/src/components/Admin/useDefaultUserSettings.ts": "278a15180d808b68d5df10818c8c1b3b1b9d097f",
+    "client/src/components/Collections/CollectionPlaceDetail.tsx": "c4612f9e5bfd8ae3c4d43a5475d048a8b6e15015",
+    "client/src/components/Collections/useCollectionPlaceForm.ts": "7af75304cc3aeaf4ed73a1ecbe04bf3203f7057a",
+    "client/src/components/Files/useFileManager.ts": "b40afe43481315d9980726cb388442bcb8f0285c",
+    "client/src/components/Journey/PhotoLightbox.tsx": "383c76990ced4b6890a53c29086811007154c9ba",
+    "client/src/components/Map/RouteCalculator.ts": "4c35c1b6d881f5272ff9f48b91089804b5760587",
+    "client/src/components/Map/TripRouteOverview.tsx": "d7205af37c17dec5d01779cc213e061206ad42b5",
+    "client/src/components/Map/routeStore.ts": "731594aac1fe90f16a65cdba9ccae3ed061c4943",
+    "client/src/components/PDF/TripPDF.tsx": "7eb89e3abc61ed8c3383824074ac7cdf869124e6",
+    "client/src/components/PDF/pdfMarkdown.ts": "9e2ed9c39ab5a6950bda512004b74a6edb4c4487",
+    "client/src/components/PDF/tripPdfDay.ts": "ed432068a567c2861086ea71d5106fdfe2cd74f3",
+    "client/src/components/Planner/BookingCostsSection.tsx": "5c96f11cf0ddb025164732d03e86b7a859f272ce",
+    "client/src/components/Planner/bookings/bookingsModel.ts": "f370efe9e3a5c2756cee9145bf2b39c49a6fc143",
+    "client/src/components/Planner/bookings/useReservationListFilter.ts": "ac8ff4c2e67c1350ed865d9d3ef3dfc4235caa53",
+    "client/src/components/Planner/parsedItemToDraft.ts": "5ec6190e8ccda1b2c32b6645b166830434e8316e",
+    "client/src/components/Planner/stopNumbers.ts": "b14e2f0097d887c031f3a7284128b8c0a6048643",
+    "client/src/components/Settings/useTripOfflineStatus.ts": "720b6b297e2916deef1cc830923f48522baad6c0",
+    "client/src/components/Tours/walk/WalkStations.tsx": "abaf0a0eac9b956e9eaa0110a70dda9952f20bb0",
+    "client/src/components/shared/useAnchoredPopover.ts": "e50801706cf3e3d9ab5d38ed52eafc2155a8c2db",
+    "client/src/hooks/useAnchoredPosition.ts": "e711f3d8b2c9f7438ddee471cf1a2e16ad5545bb",
+    "client/src/hooks/useWritesInOrder.ts": "61b4635c809e9342aa3d0c9a8eaaaf2589fe8f44",
+    "client/src/mobile/components/NativeImportSheet.tsx": "9f01fd28d4e19b12bd9432a54516ec4028880a33",
+    "client/src/mobile/screens/collections/MCollPlaceSheet.tsx": "02b1bc80b4b2605d0359c0585573b5d5bd5c3815",
+    "client/src/mobile/screens/journey/MJourneyDetail.tsx": "cf13ce631bca0a09656bbbef28fe6ab087b92d23",
+    "client/src/mobile/screens/journey/MJourneyEntrySheet.tsx": "2bf01cb1249b6a3e95a9a137830f2cbd0f63f03a",
+    "client/src/mobile/screens/trip/plan/MPlanTimelineRows.tsx": "bd319461fbb2510e72e333363e64393a6dab3b82",
+    "client/src/mobile/screens/trip/sheets/MMehrSheet.tsx": "e19557cfac509941cb11026de489fc19ccf30baa",
+    "client/src/mobile/screens/trip/sheets/MPlaceSheet.tsx": "c58d9e074ee376d2b8f58f62f67784519e8b9523",
+    "client/src/mobile/screens/trip/tabs/MBookingsTab.tsx": "79e3c6e6950abe54547c337e616778814b950841",
+    "client/src/mobile/screens/trip/tabs/MFileLightbox.tsx": "a45ad72511cfd6659049df0945318f64cf2d8e9e",
+    "client/src/native/appBoot.ts": "0dc8cdaf906e11eaa6b1818ea2bc97540b1b30ad",
+    "client/src/native/sharedFiles.ts": "2f1c0d8edcb404182dec2c43dce0d351f374b13b",
+    "client/src/native/useSharedIntoTrip.ts": "ac84c40ea9feb2fc336c6dbd301a19a0cc46637d",
+    "client/src/pages/login/AppLogin.tsx": "399ad70d86b6bcbe26f75e2fad613587da5b7ca0",
+    "client/src/pages/login/useLogin.ts": "ba76b0b8759a9c5202d18e6661afafa897001281",
+    "client/src/pages/tripPlanner/useMapPlaces.ts": "636affd655a651ecc592dd84ba8cb58d5e4cc4d6",
+    "client/src/pages/tripPlanner/useTripMapCards.ts": "c296f90f9993cccec9f0bf59de8a9544a0810810",
+    "client/src/repo/routeCacheRepo.ts": "ebf7e307116d1a101813e8ce6fa7358e46f058af",
+    "client/src/utils/fileDownload.ts": "ce7d0d48fbee2ff4cd74bd75e53e0788c99e9b43",
+    "package-lock.json": "b151b3af3285ddf47825e7c6700ed7482e6f6dfc",
+    "scripts/ci/android-apk-release.mjs": "87b1def6623696e180c7996eac8e2d2dc417224c",
+    "server/package.json": "336ffaf52a7c41e2cc91d7ec0e21c8cf300c41c7",
+    "server/src/db/engine/postgres/pg-process.ts": "53c03837021e1f3706d7f028cd182fe535e076c5",
+    "server/src/db/engine/postgres/ssl.ts": "13cda53b8bd897fefa4c5e173393790a52e076e5",
+    "server/src/db/migrations/Migration20200101046510_a_session_knows_its_provider_session.ts": "6a42cca7b49f9f1c44bd423fa23f0df50f6e52ba",
+    "server/src/db/migrations/Migration20200101046520_a_reset_link_belongs_to_the_address_it_was_sent_to.ts": "82a9d1bc80f2a103beb5bb4918dcd612cba4bf5d",
+    "server/src/db/repositories/PasswordResetTokens.repository.ts": "d2c2d3ce67a07c7e168a68b8249fd57179b0226a",
+    "server/src/nest/ai-connections/providers/anthropic-messages.client.ts": "7426b81ed231b2c8ecc7b6f893a2536414ac1e50",
+    "server/src/nest/assistant/assistant-tool-offer.ts": "6d48be1aa0176496010358a4560f2364169dfa93",
+    "server/src/nest/assistant/assistant-tools.service.ts": "40a73490cb2a937ae26c5c09a4a8d213f54fb70a",
+    "server/src/nest/auth/auth.service.ts": "310e7326c21aa1a544d983ce37df885caa0dfab9",
+    "server/src/nest/auth/login-session.service.ts": "530dfda166be0edd830d30187dcd3937cc5cc7c9",
+    "server/src/nest/booking-import/kitinerary-mapper.ts": "294e97c90fd8dc4d7de5734fe5fc07cb1dc0dc6a",
+    "server/src/nest/native-auth/native-auth.service.ts": "136ef80e44c71427659e85a4833d395859f5e9cd",
+    "server/src/nest/oauth/oauth.service.ts": "438330a1a9af8ab045a0cf342eb1dd00550eed80",
+    "server/src/nest/oidc/oidc-backchannel.controller.ts": "54661bc74a208c8858291bffffea37fd1ab172f1",
+    "server/src/nest/oidc/oidc-backchannel.service.ts": "70abf4f5c8c99f305064fe38cb036261569d099b",
+    "server/src/nest/realtime/realtime.gateway.ts": "b010d7b71a23d4f38d84a49accffa68a6ecc5c0f",
+    "server/src/nest/realtime/ws-state.ts": "bcc6293e0359d14a02a195bf49bdedf322ffa2d5",
+    "server/src/nest/weather/weather.impl.ts": "39432243a07acc921df960a011e7a6f4af2da57b",
+    "server/tests/integration/password-reset-link-retirement.test.ts": "42afc790f92db9fcd236cd1cfeca9482fb331d7e",
+    "server/tests/unit/nest/ai-connections/provider-adapters.test.ts": "4ff1b2cd5391d9618694e5ff2c905b7bc9f3c2fc",
+    "server/tests/unit/nest/assistant/assistant-tool-cap.test.ts": "a2d26d611a25916a737d103da83f379967032644",
+    "server/tests/unit/nest/weather/weather.impl.test.ts": "4e014fe86d14886d9de2e83783c04a30824e36d6",
+    "server/tests/websocket/room-revocation.test.ts": "200863a1828bd48d35a22566698af5fe6f06e6f2",
+    "shared/src/oidc/oidc.schema.ts": "081e66a25a57d85eee21fc8c4d71f0651df459d2",
+    "shared/src/reservation/ki-reservation.schema.ts": "3a3caf297197467ed38e2484cbf40b21d4758092",
+    "shared/src/reservation/reservation-types.ts": "f709502fdd2a81b96cad95dc970fa8ca2418b12d",
+    "wiki/Database-Postgres.md": "b30deb38678bc1637cf58ae7215a2b53d305f3f7",
+    "wiki/Native-Apps.md": "d945f08aedaa180dbb87a9d8062303e12434b1a9"
+  },
+  "parked_521_checkpoint": {
+    "branch": "codex/trek-v5.2.1-family-reconcile",
+    "unresolved_files": 98,
+    "files_changed_again_in_522": 17,
+    "overlap_paths": [
+      ".github/dependabot.yml",
+      ".github/workflows/test.yml",
+      "client/package.json",
+      "client/scripts/eslint-baseline.json",
+      "client/scripts/size-baseline.json",
+      "client/scripts/theme-baseline.json",
+      "client/src/components/PDF/TripPDF.test.ts",
+      "client/src/components/PDF/TripPDF.tsx",
+      "client/src/mobile/components/NativeImportSheet.test.tsx",
+      "client/src/mobile/components/NativeImportSheet.tsx",
+      "client/src/mobile/screens/trip/MTripShell.tsx",
+      "client/src/mobile/screens/trip/plan/MPlanTimeline.tsx",
+      "client/src/pages/tripPlanner/useTripPlanner.ts",
+      "client/tests/unit/mobile/trip/MBookingsTab.test.tsx",
+      "client/tests/unit/mobile/trip/MTransportsTab.test.tsx",
+      "package-lock.json",
+      "package.json"
+    ],
+    "worktree_changed": false,
+    "conflict_count_for_522": "not measured; no v5.2.2 merge attempted"
+  },
+  "recommended_sequence": [
+    "Complete S08c/S08d and B01–B12 against the existing Family baseline, respecting current dependencies and exact release gates.",
+    "After baseline closure and owner resume, create a fresh codex integration branch from the completed baseline and merge pinned v5.2.2 directly; it includes v5.2.1 ancestry.",
+    "Preserve the unresolved v5.2.1 worktree as a historical reference. Reuse useful analysis, not a stale merge resolution ahead of newer fixes.",
+    "Resolve/build the actual v5.2.2 client/shared candidate before API/schema gap inventory and before official-app acceptance.",
+    "Design only required Family extensions, then verify complete browser/native flows, recovery, source publication and deployment readiness."
+  ],
+  "stock_migrations": [
+    {
+      "file": "server/src/db/migrations/Migration20200101046510_a_session_knows_its_provider_session.ts",
+      "effect": "Nullable user_sessions.oidc_sid and lookup index for provider logout.",
+      "family_disposition": "Do not execute. Design verified provider-session binding only when Family OIDC is introduced."
+    },
+    {
+      "file": "server/src/db/migrations/Migration20200101046520_a_reset_link_belongs_to_the_address_it_was_sent_to.ts",
+      "effect": "Nullable password_reset_tokens.email for reset-link address binding.",
+      "family_disposition": "Do not execute. Family uses Supabase Auth; verify that actual recovery behavior without creating a parallel stock token authority."
+    }
+  ],
+  "family_runtime_paths_inspected": [
+    "client/src/integrations/family/realtimeBridge.ts",
+    "family-backend/src/data/supabase/familyRealtime.ts",
+    "family-backend/src/data/supabase/auth.ts",
+    "client/src/pages/login/useLogin.ts",
+    "client/src/App.tsx"
+  ],
+  "baseline_security_triage": "The stock Node reset/session/room implementations are not our deployed authority. Carry equivalent checks for active Family recovery and Realtime through existing S03/S04/S08 gates. Native/MCP code redemption and OIDC logout must be qualified when those features are implemented. No live vulnerability or complete security acceptance is inferred from release notes.",
+  "release_entry_mapping": [
+    {
+      "release_entry": 1,
+      "change": "Extra Kubernetes objects in Helm",
+      "disposition": "not_applicable_to_current_hosting",
+      "chunks": [
+        "R01"
+      ],
+      "acceptance": "Preserve upstream source; no Helm release or Kubernetes backup deployment is needed for Cloudflare/Supabase.",
+      "source_paths": [
+        "charts/trek/templates/extra-objects.yaml"
+      ]
+    },
+    {
+      "release_entry": 2,
+      "change": "Client certificates for TREK’s PostgreSQL connector",
+      "disposition": "not_applicable_to_current_hosting",
+      "chunks": [
+        "R01",
+        "R03"
+      ],
+      "acceptance": "Do not introduce TREK_DB_URL or stock startup migrations into Family. Keep current HTTPS and managed database connections; a device/client certificate is not a new requirement.",
+      "source_paths": [
+        "server/src/db/engine/postgres/ssl.ts",
+        "server/src/db/engine/postgres/pg-process.ts",
+        "wiki/Database-Postgres.md"
+      ]
+    },
+    {
+      "release_entry": 3,
+      "change": "Reset-link retirement after email/password changes",
+      "disposition": "family_behavior_verification",
+      "chunks": [
+        "S03",
+        "S08",
+        "R02"
+      ],
+      "acceptance": "Family uses Supabase Auth, not TREK reset-token tables. Qualify the actual recovery flow and retirement guarantees before claiming parity; the stock advisory alone does not establish a Family vulnerability.",
+      "source_paths": [
+        "server/src/nest/auth/auth.service.ts",
+        "server/src/db/repositories/PasswordResetTokens.repository.ts",
+        "server/tests/integration/password-reset-link-retirement.test.ts"
+      ]
+    },
+    {
+      "release_entry": 4,
+      "change": "Retire live updates after access/session loss",
+      "disposition": "family_behavior_verification",
+      "chunks": [
+        "S04",
+        "S08",
+        "F14",
+        "F21"
+      ],
+      "acceptance": "Verify current Family Postgres Changes/RLS and refetch behavior after member removal, suspension and session retirement, including an already-open connection. Require the same guarantee for later Journey presence; do not copy Node room machinery.",
+      "source_paths": [
+        "server/src/nest/realtime/ws-state.ts",
+        "server/src/nest/realtime/realtime.gateway.ts",
+        "server/tests/websocket/room-revocation.test.ts"
+      ]
+    },
+    {
+      "release_entry": 5,
+      "change": "Bind mobile/MCP codes to their issuing session",
+      "disposition": "required_when_implementing_feature",
+      "chunks": [
+        "A03",
+        "A04",
+        "E01"
+      ],
+      "acceptance": "Reject redemption after issuer logout, password reset/change or session revocation, including a code issued just before; retain one-use/verifier binding and UUID Family identities.",
+      "source_paths": [
+        "server/src/nest/native-auth/native-auth.service.ts",
+        "server/src/nest/auth/login-session.service.ts",
+        "server/src/nest/oauth/oauth.service.ts"
+      ]
+    },
+    {
+      "release_entry": 6,
+      "change": "OIDC provider logout retires local sessions",
+      "disposition": "conditional_provider_feature",
+      "chunks": [
+        "A03",
+        "A04",
+        "R03"
+      ],
+      "acceptance": "When an OIDC provider is enabled, design verified logout handling and provider-session binding for the Family session model. Do not add stock user_sessions.oidc_sid to Supabase Auth tables blindly.",
+      "source_paths": [
+        "server/src/nest/oidc/oidc-backchannel.service.ts",
+        "server/src/nest/oidc/oidc-backchannel.controller.ts",
+        "shared/src/oidc/oidc.schema.ts"
+      ]
+    },
+    {
+      "release_entry": 7,
+      "change": "Native sign-in continuity and device language",
+      "disposition": "applicable_ui_after_reconciliation",
+      "chunks": [
+        "A03",
+        "A07",
+        "R05"
+      ],
+      "acceptance": "Reuse the native sign-in presentation with Family password/TOTP gates, recovery/continuation routes and server identity. Verify boot/handover without a white flash or duplicate takeoff.",
+      "source_paths": [
+        "client/src/pages/login/AppLogin.tsx",
+        "client/src/pages/login/useLogin.ts",
+        "client/src/native/appBoot.ts"
+      ]
+    },
+    {
+      "release_entry": 8,
+      "change": "Full-screen media and safe-area file viewers",
+      "disposition": "applicable_ui_after_reconciliation",
+      "chunks": [
+        "A07",
+        "F02",
+        "F14"
+      ],
+      "acceptance": "On phone portrait/landscape, close and navigation controls remain reachable under notch/status bars; private file authorization and focus/scroll restoration remain intact.",
+      "source_paths": [
+        "client/src/components/Journey/PhotoLightbox.tsx",
+        "client/src/mobile/screens/trip/tabs/MFileLightbox.tsx"
+      ]
+    },
+    {
+      "release_entry": 9,
+      "change": "Tap addresses to open directions",
+      "disposition": "applicable_ui_after_reconciliation",
+      "chunks": [
+        "F01",
+        "F10",
+        "A07"
+      ],
+      "acceptance": "Place and booking addresses open the intended directions target by touch and keyboard, with validated location context.",
+      "source_paths": [
+        "client/src/mobile/screens/trip/sheets/MPlaceSheet.tsx",
+        "client/src/mobile/screens/trip/tabs/MBookingsTab.tsx"
+      ]
+    },
+    {
+      "release_entry": 10,
+      "change": "Past bookings and transports section",
+      "disposition": "applicable_ui_after_reconciliation",
+      "chunks": [
+        "F01",
+        "F20"
+      ],
+      "acceptance": "Correctly classify past/current/upcoming bookings with local dates, time zones, overnight and undated cases; changing the view must not mutate booking state.",
+      "source_paths": [
+        "client/src/components/Planner/bookings/bookingsModel.ts",
+        "client/src/components/Planner/bookings/useReservationListFilter.ts"
+      ]
+    },
+    {
+      "release_entry": 11,
+      "change": "Move a stop between days from its sheet",
+      "disposition": "family_command_adapter_required",
+      "chunks": [
+        "F10",
+        "R02",
+        "R05"
+      ],
+      "acceptance": "Use Family’s durable move command; preserve assignment/day identity, time and notes, including undated days, concurrent changes, denied moves and retries.",
+      "source_paths": [
+        "client/src/mobile/screens/trip/sheets/MPlaceSheet.tsx"
+      ]
+    },
+    {
+      "release_entry": 12,
+      "change": "Read a journal entry before editing",
+      "disposition": "applicable_ui_after_reconciliation",
+      "chunks": [
+        "F14"
+      ],
+      "acceptance": "Existing entries open without editable controls; the pencil enters authorized editing without losing content or changing read-only permissions.",
+      "source_paths": [
+        "client/src/mobile/screens/journey/MJourneyEntrySheet.tsx",
+        "client/src/mobile/screens/journey/MJourneyDetail.tsx"
+      ]
+    },
+    {
+      "release_entry": 13,
+      "change": "Touch reorder of journal photos",
+      "disposition": "family_command_adapter_required",
+      "chunks": [
+        "F14",
+        "R02"
+      ],
+      "acceptance": "Long-press reorder persists stable asset associations and supports retry/conflict handling; private/read-only assets cannot be changed.",
+      "source_paths": [
+        "client/src/mobile/screens/journey/MJourneyEntrySheet.tsx"
+      ]
+    },
+    {
+      "release_entry": 14,
+      "change": "Keep planner list and map stop numbers aligned",
+      "disposition": "applicable_ui_after_reconciliation",
+      "chunks": [
+        "F11",
+        "R05"
+      ],
+      "acceptance": "Use assignment identity/stored order consistently across MapLibre, Leaflet and phone lists; service stops do not consume a numbered pin.",
+      "source_paths": [
+        "client/src/components/Planner/stopNumbers.ts",
+        "client/src/mobile/screens/trip/plan/MPlanTimelineRows.tsx",
+        "client/src/pages/tripPlanner/useMapPlaces.ts"
+      ]
+    },
+    {
+      "release_entry": 15,
+      "change": "Import a shared map link as a place",
+      "disposition": "family_command_adapter_required",
+      "chunks": [
+        "A05",
+        "A07",
+        "F10"
+      ],
+      "acceptance": "Shared Google Maps/Amap links prefill the selected authorized trip’s place sheet; server/account switching retires the import and retry cannot create duplicates.",
+      "source_paths": [
+        "client/src/native/sharedFiles.ts",
+        "client/src/native/useSharedIntoTrip.ts",
+        "client/src/mobile/components/NativeImportSheet.tsx"
+      ]
+    },
+    {
+      "release_entry": 16,
+      "change": "Show offline save status and age in trip menu",
+      "disposition": "applicable_ui_after_reconciliation",
+      "chunks": [
+        "A06",
+        "A07",
+        "F20"
+      ],
+      "acceptance": "Display off/pending/saved and actual snapshot age for the current server/actor only, with a route to offline settings.",
+      "source_paths": [
+        "client/src/components/Settings/useTripOfflineStatus.ts",
+        "client/src/mobile/screens/trip/sheets/MMehrSheet.tsx"
+      ]
+    },
+    {
+      "release_entry": 17,
+      "change": "Android initial-screen navigation insets",
+      "disposition": "official_binary_and_web_ui",
+      "chunks": [
+        "A07",
+        "A08"
+      ],
+      "acceptance": "Use the official compatible app build; qualify its three-button bar and older/newer WebView insets together with our delivered web UI. No custom app publication is planned.",
+      "source_paths": [
+        "client/native-shell/main.ts",
+        "client/native-shell/shell.css",
+        "client/android/app/src/main/java/com/liketrek/trek/MainActivity.java"
+      ]
+    },
+    {
+      "release_entry": 18,
+      "change": "Restore road geometry immediately from device cache",
+      "disposition": "applicable_ui_after_reconciliation",
+      "chunks": [
+        "F11",
+        "F15",
+        "R05"
+      ],
+      "acceptance": "Warm reopen draws stored geometry; failed Valhalla requests may use the separate time-bounded OSRM stand-in without violating avoidance settings. Preserve our qualified renderer/offline route.",
+      "source_paths": [
+        "client/src/components/Map/RouteCalculator.ts",
+        "client/src/components/Map/routeStore.ts",
+        "client/src/repo/routeCacheRepo.ts"
+      ]
+    },
+    {
+      "release_entry": 19,
+      "change": "Prevent day/overview map-card overlap",
+      "disposition": "applicable_ui_after_reconciliation",
+      "chunks": [
+        "F11",
+        "R05"
+      ],
+      "acceptance": "Measure available map space, retain last-opened card when needed and preserve the user’s overview choice through panel resizing.",
+      "source_paths": [
+        "client/src/pages/tripPlanner/useTripMapCards.ts",
+        "client/src/components/Map/TripRouteOverview.tsx"
+      ]
+    },
+    {
+      "release_entry": 20,
+      "change": "Bound tour dropdowns to the scrolling panel",
+      "disposition": "applicable_ui_after_reconciliation",
+      "chunks": [
+        "F16",
+        "R05"
+      ],
+      "acceptance": "Menus choose space above/below, scroll internally and close when the anchor leaves the visible panel; check touch/keyboard and RTL.",
+      "source_paths": [
+        "client/src/components/shared/useAnchoredPopover.ts",
+        "client/src/hooks/useAnchoredPosition.ts",
+        "client/e2e/tour-type-popover.spec.ts"
+      ]
+    },
+    {
+      "release_entry": 21,
+      "change": "Show linked walk-stop details",
+      "disposition": "family_read_adapter_required",
+      "chunks": [
+        "F16",
+        "F10"
+      ],
+      "acceptance": "Authorized place description/address/website are available in the walk station without navigating away or exposing hidden place data.",
+      "source_paths": [
+        "client/src/components/Tours/walk/WalkStations.tsx"
+      ]
+    },
+    {
+      "release_entry": 22,
+      "change": "Show and edit saved Collection place notes",
+      "disposition": "family_command_adapter_required",
+      "chunks": [
+        "F09",
+        "R02",
+        "R03"
+      ],
+      "acceptance": "Keep traveler notes distinct from description and persist them through authorized Family reads/writes and reload on phone/desktop; inspect existing fields before adding DDL.",
+      "source_paths": [
+        "client/src/components/Collections/useCollectionPlaceForm.ts",
+        "client/src/components/Collections/CollectionPlaceDetail.tsx",
+        "client/src/mobile/screens/collections/MCollPlaceSheet.tsx"
+      ]
+    },
+    {
+      "release_entry": 23,
+      "change": "Preserve confirmed status from booking imports",
+      "disposition": "family_command_adapter_required",
+      "chunks": [
+        "F01",
+        "M04",
+        "M06",
+        "M07"
+      ],
+      "acceptance": "Structured file, mail and assistant imports share status normalization and save the intended state; cancellations/ambiguity cannot be promoted to confirmed accidentally.",
+      "source_paths": [
+        "shared/src/reservation/reservation-types.ts",
+        "shared/src/reservation/ki-reservation.schema.ts",
+        "client/src/components/Planner/parsedItemToDraft.ts",
+        "server/src/nest/booking-import/kitinerary-mapper.ts"
+      ]
+    },
+    {
+      "release_entry": 24,
+      "change": "Describe automatic imported-expense creation accurately",
+      "disposition": "applicable_ui_after_reconciliation",
+      "chunks": [
+        "F06",
+        "M07"
+      ],
+      "acceptance": "The review hint matches atomic booking/expense save behavior and never implies that saving merely opens an editor.",
+      "source_paths": [
+        "client/src/components/Planner/BookingCostsSection.tsx"
+      ]
+    },
+    {
+      "release_entry": 25,
+      "change": "Render note Markdown in trip PDF",
+      "disposition": "applicable_ui_after_reconciliation",
+      "chunks": [
+        "F17",
+        "F18",
+        "S06"
+      ],
+      "acceptance": "Render day/booking notes and day intro through the sanitized Markdown pipeline, with Family-authorized data and readable dated/undated output.",
+      "source_paths": [
+        "client/src/components/PDF/pdfMarkdown.ts",
+        "client/src/components/PDF/tripPdfDay.ts",
+        "client/src/components/PDF/TripPDF.tsx"
+      ]
+    },
+    {
+      "release_entry": 26,
+      "change": "Use an offline document when the network stalls",
+      "disposition": "family_file_cache_adapter_required",
+      "chunks": [
+        "A06",
+        "A07",
+        "F02",
+        "S06"
+      ],
+      "acceptance": "A stored authorized copy can win after the bounded wait; received HTTP denials remain errors. Keep server/actor cache separation and logout cleanup; do not bypass the qualified Family downloader with a stock relative URL.",
+      "source_paths": [
+        "client/src/utils/fileDownload.ts"
+      ]
+    },
+    {
+      "release_entry": 27,
+      "change": "Keep assistant requests within provider tool limits",
+      "disposition": "required_when_implementing_feature",
+      "chunks": [
+        "M01",
+        "E01"
+      ],
+      "acceptance": "Bound the full offered tool set and load/evict groups on demand; preserve Family authorization and deterministic retry for held actions.",
+      "source_paths": [
+        "server/src/nest/assistant/assistant-tool-offer.ts",
+        "server/src/nest/assistant/assistant-tools.service.ts",
+        "server/tests/unit/nest/assistant/assistant-tool-cap.test.ts"
+      ]
+    },
+    {
+      "release_entry": 28,
+      "change": "Recover Anthropic follow-up/retry conversations",
+      "disposition": "required_when_implementing_feature",
+      "chunks": [
+        "M01"
+      ],
+      "acceptance": "Only replay provider thinking blocks when their recorded request prefix remains valid; otherwise retain usable text/tools without invalid signatures. Keep provider state private.",
+      "source_paths": [
+        "server/src/nest/ai-connections/providers/anthropic-messages.client.ts",
+        "server/tests/unit/nest/ai-connections/provider-adapters.test.ts"
+      ]
+    },
+    {
+      "release_entry": 29,
+      "change": "Handle weather’s forecast/climate boundary",
+      "disposition": "family_service_adapter_required",
+      "chunks": [
+        "R02",
+        "R04",
+        "F20"
+      ],
+      "acceptance": "Use calendar-day/coordinate semantics and a bounded climate fallback when forecast range is rejected; qualify the Family provider path rather than assuming a Node change is active.",
+      "source_paths": [
+        "server/src/nest/weather/weather.impl.ts",
+        "server/tests/unit/nest/weather/weather.impl.test.ts"
+      ]
+    },
+    {
+      "release_entry": 30,
+      "change": "Serialize settings save and key reset",
+      "disposition": "family_command_adapter_required",
+      "chunks": [
+        "F20",
+        "R02"
+      ],
+      "acceptance": "A blur save followed by reset leaves the key cleared after reload; preserve the selected MapLibre-only distribution and saved inactive Mapbox preferences.",
+      "source_paths": [
+        "client/src/components/Admin/useDefaultUserSettings.ts",
+        "client/src/hooks/useWritesInOrder.ts"
+      ]
+    },
+    {
+      "release_entry": 31,
+      "change": "Official APK distribution outside Google Play",
+      "disposition": "upstream_distribution_information",
+      "chunks": [
+        "E07",
+        "A08"
+      ],
+      "acceptance": "Document the official signed APK source where relevant; no custom Android signing/release pipeline. Verify provider/device requirements before advertising push support without Play services.",
+      "source_paths": [
+        "scripts/ci/android-apk-release.mjs",
+        ".github/workflows/native-release.yml",
+        "wiki/Native-Apps.md"
+      ]
+    },
+    {
+      "release_entry": 32,
+      "change": "Dependency and upload/test API updates",
+      "disposition": "mixed_dependency_qualification",
+      "chunks": [
+        "R01",
+        "R05",
+        "S07"
+      ],
+      "acceptance": "Review actual emitted/runtime dependencies after merge. Qualify react-dropzone20 paste/drag behavior, msw3 and Node type compatibility; stock Express/Nest/MikroORM/SQLite upgrades do not become deployed Cloudflare services.",
+      "source_paths": [
+        "client/package.json",
+        "server/package.json",
+        "package-lock.json",
+        "client/src/components/Files/useFileManager.ts"
+      ]
+    }
+  ],
+  "actions": {
+    "public_tag_fetched": true,
+    "application_source_merged_or_modified": false,
+    "parked_worktree_modified": false,
+    "dependencies_installed_or_updated": false,
+    "family_migrations_changed_or_applied": false,
+    "hosted_settings_changed": false,
+    "website_deployed": false
+  },
+  "next_active_work": "S08c: fresh recovery capture, exact staged baseline candidate and rollback preparation.",
+  "plan_and_evidence_paths_retained": "Existing v5.2.1 filenames remain stable to preserve links; target metadata and visible labels now name v5.2.2."
+}

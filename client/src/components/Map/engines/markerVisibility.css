@@ -1,0 +1,7 @@
+/* The SDK's covered state defaults to dimming. Hidden locations must also leave
+   hit testing, keyboard navigation and the accessibility tree. The SDK removes
+   this class when the location is visible again; keep application display rules. */
+.maplibregl-marker-covered {
+  visibility: hidden;
+  pointer-events: none;
+}

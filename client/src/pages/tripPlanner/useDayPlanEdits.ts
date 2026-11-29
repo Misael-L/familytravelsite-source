@@ -2,6 +2,9 @@ import { currentPlannerCalendarPort, recordCalendarUndo } from '../../repo/plann
 import { currentPlannerAssignmentPort } from '../../repo/plannerAssignmentPort'
 import { currentPlannerCreationPort } from '../../repo/plannerCreationPort'
 import { useCallback } from 'react'
+import { refreshPreviewRouteWaypoints } from '../../hooks/usePreviewRouteWaypoints'
+import { canAssignPreviewTour } from '../../integrations/family/previewTourAssignment'
+import { isFamilyRoutePlanningPreview } from '../../integrations/family/routePlanningPreview'
 import { reanchorAfterRemove, reanchorByStopOrder } from '../../components/Roadtrip/roadtripModel'
 import type { useRouteCalculation } from '../../hooks/useRouteCalculation'
 import type { useTourPlaceIds } from '../../hooks/useTourPlaceIds'
@@ -46,14 +49,39 @@ export function useDayPlanEdits(options: DayPlanEditsOptions) {
     tripId, tripActions, toast, t, selectedDayId, storedAssignments, places, tripAccommodations,
     isTourPlace, reloadTourPlaceIds, pushUndo, updateRouteForDay, roadtripVias, roadtripStopsOf, viasAfterInsert,
   } = options
+  const refreshPreviewTour = useCallback(async (dayId: number) => {
+    refreshPreviewRouteWaypoints(tripId)
+    updateRouteForDay(dayId)
+    await reloadTourPlaceIds()
+  }, [tripId, updateRouteForDay, reloadTourPlaceIds])
+
   const handleAssignToDay = useCallback(async (placeId: number, dayId?: number, position?: number) => {
     const target = dayId || selectedDayId
     if (!target) { toast.error(t('trip.toast.selectDay')); return false }
+    const preview = isFamilyRoutePlanningPreview()
+    const tour = isTourPlace(placeId)
+    if (preview) {
+      const state = useTripStore.getState()
+      if (!tour || !canAssignPreviewTour() || state.trip?.id !== tripId || !state.days.some(day => day.id === target)) return false
+      if (isTourOnDay(state.assignments, placeId, target)) { toast.info(t('tours.alreadyOnDay')); return false }
+    }
     if (currentPlannerCreationPort()) {
       try {
-        if (isTourPlace(placeId)) throw new Error('Tour stages are not connected to this planner cohort.')
-        await tripActions.assignPlaceToDay(tripId, target, placeId, position)
-        toast.success(t('trip.toast.assignedToDay'))
+        if (tour && !preview) throw new Error('Tour stages are not connected to this planner cohort.')
+        const assignment = await tripActions.assignPlaceToDay(tripId, target, placeId, position)
+        if (preview) {
+          if (!assignment) return false
+          await refreshPreviewTour(target)
+          toast.success(t('tours.addedToDay', { n: dayNumberOf(target) }))
+          pushUndo(t('undo.assignPlace'), async () => {
+            const planner = currentPlannerAssignmentPort()
+            if (!planner || !canAssignPreviewTour()) throw new Error(t('common.unknownError'))
+            await planner.execute({ action: 'remove', trip: tripId, day: target, visit: assignment.id })
+            await refreshPreviewTour(target)
+          }, [target], [placeId])
+        } else {
+          toast.success(t('trip.toast.assignedToDay'))
+        }
         return true
       } catch (error: unknown) {
         toast.error(error instanceof Error ? error.message : t('common.unknownError'))
@@ -90,7 +118,7 @@ export function useDayPlanEdits(options: DayPlanEditsOptions) {
     }
     updateRouteForDay(target)
     return true
-  }, [selectedDayId, tripId, toast, updateRouteForDay, pushUndo, t, places, isTourPlace, reloadTourPlaceIds, storedAssignments, tripAccommodations, roadtripVias, viasAfterInsert])
+  }, [selectedDayId, tripId, toast, updateRouteForDay, pushUndo, t, places, isTourPlace, reloadTourPlaceIds, storedAssignments, tripAccommodations, roadtripVias, viasAfterInsert, refreshPreviewTour])
 
   /**
    * Moves a stop from the day list onto another day, at a row of that day or at its
@@ -112,10 +140,21 @@ export function useDayPlanEdits(options: DayPlanEditsOptions) {
 
   const handleRemoveAssignment = useCallback(async (dayId: number, assignmentId: number) => {
     const planner=currentPlannerAssignmentPort()
+    const preview = isFamilyRoutePlanningPreview()
+    if (preview) {
+      const state = useTripStore.getState()
+      const visit = state.assignments[String(dayId)]?.find(item => item.id === assignmentId)
+      if (!planner || !canAssignPreviewTour() || state.trip?.id !== tripId || !visit || !isTourPlace(visit.place_id)) return
+    }
     if(planner){
       try {
         const result=await planner.execute({action:'remove',trip:tripId,day:dayId,visit:assignmentId})
-        if(result.undo)pushUndo(t('undo.removeAssignment'),result.undo,[dayId])
+        if (preview) await refreshPreviewTour(dayId)
+        const undo = result.undo
+        if (undo) pushUndo(t('undo.removeAssignment'), preview ? async () => {
+          await undo()
+          await refreshPreviewTour(dayId)
+        } : undo, [dayId])
       } catch(error:unknown){toast.error(error instanceof Error?error.message:t('common.unknownError'))}
       return
     }
@@ -152,7 +191,7 @@ export function useDayPlanEdits(options: DayPlanEditsOptions) {
       }
     }
     catch (err: unknown) { toast.error(err instanceof Error ? err.message : t('common.unknownError')) }
-  }, [tripId, toast, updateRouteForDay, pushUndo, t, roadtripVias, roadtripStopsOf, reloadTourPlaceIds, isTourPlace])
+  }, [tripId, toast, updateRouteForDay, pushUndo, t, roadtripVias, roadtripStopsOf, reloadTourPlaceIds, isTourPlace, refreshPreviewTour])
 
   const handleReorder = useCallback((dayId: number, orderedIds: number[]) => {
     const assignmentsBefore = useTripStore.getState().assignments[String(dayId)] || []

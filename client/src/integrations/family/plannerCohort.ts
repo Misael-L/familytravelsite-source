@@ -3,6 +3,7 @@ import { installPlannerAssignmentPort } from '../../repo/plannerAssignmentPort';
 import { installPlannerBookingPort } from '../../repo/plannerBookingPort';
 import { installPlannerCalendarPort } from '../../repo/plannerCalendarPort';
 import { installPlannerCreationPort } from '../../repo/plannerCreationPort';
+import { installPlannerDayNotePort } from '../../repo/plannerDayNotePort';
 import { installPlannerEditorPort, type PlannerEditorRequest } from '../../repo/plannerEditorPort';
 import { installPlannerGovernancePort } from '../../repo/plannerGovernancePort';
 import { installPlannerPackingPort } from '../../repo/plannerPackingPort';
@@ -45,6 +46,7 @@ import { PlannerCohortGovernance } from './plannerCohortGovernance';
 import { PlannerCohortPacking } from './plannerCohortPacking';
 import { PlannerCohortReads } from './plannerCohortReads';
 import { PlannerCohortTasks } from './plannerCohortTasks';
+import { PlannerDayNotes } from './plannerDayNotes';
 import { createPlannerPackingHandler, createPlannerPackingReader } from './plannerPacking';
 import { createPlannerTaskHandler, createPlannerTaskReader } from './plannerTasks';
 import { createPlannerViewReader } from './plannerView';
@@ -62,6 +64,8 @@ type Options = Parameters<typeof createPlannerViewReader>[1] & {
   categoryAggregates?: boolean;
   bagManagement?: boolean;
   bagRecovery?: boolean;
+  /** true is the explicit protocol fixture; native also requires the backend declaration. */
+  bookingCreation?: boolean | 'native';
 };
 /** Native planner composition: the same ports and handler serve explicit fixtures and normal bootstrap. */
 export function createFamilyPlannerCohort(repo: FamilyFrontendRepository, options: Options) {
@@ -74,8 +78,9 @@ export function createFamilyPlannerCohort(repo: FamilyFrontendRepository, option
   const editor = new PlannerCohortEditor(repo, reader, refreshPlanner, () => disposed, source);
   const creation = new PlannerCohortCreation(repo, reader, editor, refreshPlanner, source);
   const assignments = new PlannerCohortAssignments(repo, refreshPlanner, source, () => disposed);
+  const dayNotes = new PlannerDayNotes(repo, hydrateTrip);
   const calendar = new PlannerCohortCalendar(repo, hydrateTrip, source, () => disposed);
-  const bookings = new PlannerCohortBookings(repo, hydrateTrip, () => disposed, source);
+  const bookings = new PlannerCohortBookings(repo, hydrateTrip, () => disposed, source, options.bookingCreation ?? false);
   const governance = cohortGovernance(repo, source, () => disposed, hydrateTrip, loadTrip);
   const boundary = new PlannerBoundaryOwner(repo, governance);
   const taskWrites = new PlannerCohortTasks(repo, {
@@ -120,6 +125,7 @@ export function createFamilyPlannerCohort(repo: FamilyFrontendRepository, option
       creation.dispose();
       assignments.reset();
       calendar.reset();
+      dayNotes.reset();
     },
   });
   function loadTrip(value: number | string) {
@@ -146,7 +152,24 @@ export function createFamilyPlannerCohort(repo: FamilyFrontendRepository, option
       writers: { editor, creation, assignments, calendar, bookings, reportError: options.reportError },
       readPort: cohortReadPort(reads, coherentStays, { loadTrip, refreshPlanner, hydrateTrip }),
     });
-    const finish = withStayWriter(repo, source, reads, () => disposed, release);
+    let releaseNotes: () => void;
+    try {
+      releaseNotes = installPlannerDayNotePort(dayNotes);
+    } catch (error) {
+      release();
+      throw error;
+    }
+    const finish = withStayWriter(
+      repo,
+      source,
+      reads,
+      () => disposed,
+      () => {
+        releaseNotes();
+        dayNotes.reset();
+        release();
+      }
+    );
     installed = true;
     return () => {
       if (!installed) return;

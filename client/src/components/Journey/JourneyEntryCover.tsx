@@ -1,7 +1,7 @@
 import { MapPin, Play, Plus } from 'lucide-react'
 import { useTranslation } from '../../i18n'
 import { moodMeta, weatherMeta } from '../../mobile/screens/journey/mobileJourneyMeta'
-import { posterlessVideo } from '../../pages/journeyDetail/JourneyDetailPage.helpers'
+import { photoUrl, posterlessVideo } from '../../pages/journeyDetail/JourneyDetailPage.helpers'
 import CountryFlag from '../shared/CountryFlag'
 import { cardDateLabel, cardPhotoId, cardPlace, cardTitle, type CardPhoto } from './journeyCard'
 import type { JourneyEntry } from '../../store/journeyStore'
@@ -30,6 +30,7 @@ import type { JourneyEntry } from '../../store/journeyStore'
 export interface CoverPhoto extends CardPhoto {
   media_type?: string | null
   provider?: string | null
+  file_path?: string | null
   thumbnail_path?: string | null
 }
 
@@ -56,6 +57,7 @@ interface Props {
   dayColor: string
   isActive: boolean
   onClick: () => void
+  showSuggestionAction?: boolean
   /** Off when the journey has put that field away (journey settings). */
   showMood?: boolean
   showWeather?: boolean
@@ -75,6 +77,7 @@ export default function JourneyEntryCover({
   dayColor,
   isActive,
   onClick,
+  showSuggestionAction = true,
   showMood = true,
   showWeather = true,
   photoUrlFor,
@@ -91,7 +94,8 @@ export default function JourneyEntryCover({
   // A clip without a poster has no picture to fill the card with; its thumbnail
   // route 404s and an <img> pointed at it would draw the broken glyph (#2341).
   const posterless = first != null && posterlessVideo(first)
-  const src = photoId == null || posterless ? null : photoUrlFor ? photoUrlFor(photoId) : `/api/photos/${photoId}/thumbnail`
+  const src = photoId == null || posterless ? null : photoUrlFor ? photoUrlFor(photoId)
+    : photoUrl({ ...first, photo_id: photoId })
 
   const title = cardTitle(entry, t)
   const place = cardPlace(entry)
@@ -176,7 +180,7 @@ export default function JourneyEntryCover({
           136px card and pushed the date off it. The plus is the same promise the
           desktop suggestion card makes with its Add Entry button, and the card's
           italic, dimmed title carries the rest. */}
-      {isSuggestion && (
+      {isSuggestion && showSuggestionAction && (
         <span
           className={`absolute top-2 ${entry.country_code ? 'start-[30px]' : 'start-2'} ${badgeDot}`}
           title={t('journey.entry.suggestion')}

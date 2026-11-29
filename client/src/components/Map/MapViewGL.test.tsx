@@ -1,3 +1,8 @@
+import { labelsStyle } from '../../../tests/fixtures/basemapLabelsScene'
+import { basemapNameExpression } from './basemapLabels'
+import { buildMapPlace, makePlannerMarkerDouble, makePlannerPopupDouble, makePlannerBoundsDouble, makePlannerMapDouble, type FakeMarker, type FakePopup } from '../../../tests/helpers/plannerGlFixtures'
+import { addMaplibreBuildings } from './maplibreBuildings'
+vi.mock('./maplibreBuildings', () => ({ addMaplibreBuildings: vi.fn() }))
 import React from 'react'
 import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest'
 import { http, HttpResponse } from 'msw'
@@ -22,119 +27,27 @@ import type { RouteVia } from '../../types'
 // container is a single element so listeners registered by the component are
 // reachable from tests via dispatchEvent.
 const glCanvasContainer = vi.hoisted(() => document.createElement('div'))
-const glMap = vi.hoisted(() => ({
-  on: vi.fn(),
-  off: vi.fn(),
-  once: vi.fn(),
-  loaded: vi.fn().mockReturnValue(true),
-  fitBounds: vi.fn(),
-  flyTo: vi.fn(),
-  jumpTo: vi.fn(),
-  getZoom: vi.fn().mockReturnValue(10),
-  getCenter: vi.fn(() => ({ lng: 0, lat: 0 })),
-  addControl: vi.fn(),
-  removeControl: vi.fn(),
-  remove: vi.fn(),
-  addSource: vi.fn(),
-  getSource: vi.fn().mockReturnValue(null),
-  addLayer: vi.fn(),
-  // Every overlay that adds a layer takes it away again on cleanup; a real
-  // MapLibre/Mapbox map has both halves, and a double with only the adding half
-  // fails the teardown rather than the behaviour under test.
-  removeLayer: vi.fn(),
-  removeSource: vi.fn(),
-  setLayoutProperty: vi.fn(),
-  getStyle: vi.fn().mockReturnValue({ layers: [] }),
-  isStyleLoaded: vi.fn().mockReturnValue(true),
-  getCanvasContainer: vi.fn(() => glCanvasContainer),
-  getLayer: vi.fn().mockReturnValue(null),
-  queryRenderedFeatures: vi.fn().mockReturnValue([]),
-  querySourceFeatures: vi.fn().mockReturnValue([]),
-  unproject: vi.fn(() => ({ lng: 2.3522, lat: 48.8566 })),
-  // The MapLibre place pins position themselves with this, so a mock without it
-  // never exercises the path the real map takes.
-  project: vi.fn((lngLat: [number, number]) => ({ x: lngLat[0] * 10, y: lngLat[1] * 10 })),
-  getBounds: vi.fn(() => ({ getSouth: () => 0, getWest: () => 0, getNorth: () => 1, getEast: () => 1 })),
-  easeTo: vi.fn(),
-  getCanvas: vi.fn(() => document.createElement('canvas')),
-  getBearing: vi.fn(() => 0),
-  setTerrain: vi.fn(),
-  setConfigProperty: vi.fn(),
-  queryTerrainElevation: vi.fn((): number | null => null),
-}))
+const glMap = makePlannerMapDouble(glCanvasContainer)
 
-const glBounds = vi.hoisted(() => {
-  const state = {
-    instances: [] as Array<{ extend: ReturnType<typeof vi.fn> }>,
-  }
-  return {
-    get instances() { return state.instances },
-    clear: () => { state.instances = [] },
-    create: () => {
-      const bounds = {
-        extend: vi.fn(() => bounds),
-      }
-      state.instances.push(bounds)
-      return bounds
-    },
-  }
-})
+const glBounds = makePlannerBoundsDouble()
 
 // Markers and popups are created through the mocked GL constructors, so the
 // tests can reach the very instances the component built (their DOM element,
 // the coordinates they were placed at, the popup content they were given).
-interface FakeMarker {
-  element: HTMLElement
-  lngLat: number[] | null
-  setLngLat: (ll: number[]) => FakeMarker
-  getLngLat: () => { lng: number; lat: number }
-  addTo: (map: unknown) => FakeMarker
-  remove: () => void
-  getElement: () => HTMLElement
-}
-
-interface FakePopup {
-  setLngLat: (ll: unknown) => FakePopup
-  setHTML: (html: string) => FakePopup
-  setText: (text: string) => FakePopup
-  setDOMContent: (node: HTMLElement) => FakePopup
-  addTo: (map: unknown) => FakePopup
-  remove: () => void
-}
-
 const glMarkers = vi.hoisted(() => {
   const created: FakeMarker[] = []
   return {
     get created() { return created },
     clear: () => { created.length = 0 },
     make: (opts?: { element?: HTMLElement }): FakeMarker => {
-      const element = opts?.element ?? document.createElement('div')
-      const marker: FakeMarker = {
-        element,
-        lngLat: null,
-        setLngLat: vi.fn((ll: number[]) => { marker.lngLat = ll; return marker }),
-        getLngLat: vi.fn(() => ({ lng: Number(marker.lngLat?.[0] ?? 0), lat: Number(marker.lngLat?.[1] ?? 0) })),
-        addTo: vi.fn((_map: unknown) => marker),
-        remove: vi.fn(),
-        getElement: vi.fn(() => element),
-      }
+      const marker = makePlannerMarkerDouble(opts)
       created.push(marker)
       return marker
     },
   }
 })
 
-const glPopup = vi.hoisted((): FakePopup => {
-  const popup: FakePopup = {
-    setLngLat: vi.fn((_ll: unknown) => popup),
-    setHTML: vi.fn((_html: string) => popup),
-    setText: vi.fn((_text: string) => popup),
-    setDOMContent: vi.fn((_node: HTMLElement) => popup),
-    addTo: vi.fn((_map: unknown) => popup),
-    remove: vi.fn(),
-  }
-  return popup
-})
+const glPopup: FakePopup = makePlannerPopupDouble()
 
 vi.mock('mapbox-gl', () => ({
   default: {
@@ -235,17 +148,10 @@ import * as mapboxSetup from './mapboxSetup'
 import * as photoService from '../../services/photoService'
 import { ReservationMapboxOverlay } from './reservationsMapbox'
 
-function buildMapPlace(overrides: Record<string, any> = {}) {
-  return {
-    ...buildPlace(),
-    category_name: null,
-    category_color: null,
-    category_icon: null,
-    ...overrides,
-  } as any
-}
-
 beforeEach(() => {
+  glMap.getTerrain.mockReturnValue(null)
+  glMap.getProjection.mockReturnValue({ type: 'mercator' })
+  glMap.unproject.mockReturnValue({ lng: 2.3522, lat: 48.8566 })
   glMap.on.mockImplementation(() => glMap)
   glMap.off.mockImplementation(() => glMap)
   glMap.once.mockImplementation(() => glMap)
@@ -295,6 +201,40 @@ afterEach(() => {
 })
 
 describe('MapViewGL', () => {
+  it('applies opted-in MapLibre globe and terrain independently of Mapbox quality', () => {
+    useSettingsStore.setState(({ settings }) => ({ settings: {
+      ...settings, maplibre_globe_enabled: true, maplibre_terrain_enabled: true,
+      maplibre_quality_mode: false, mapbox_quality_mode: false,
+    } }))
+    render(<MapViewGL places={[]} glProvider="maplibre-gl" />)
+    expect(glMap.setProjection).toHaveBeenCalledWith({ type: 'globe' })
+    expect(glMap.addSource).toHaveBeenCalledWith('family-mapzen-terrain', expect.objectContaining({
+      type: 'raster-dem', encoding: 'terrarium', attribution: expect.stringContaining('/legal/DATA-NOTICE.md'),
+    }))
+    expect(glMap.setTerrain).toHaveBeenCalledWith({ source: 'family-mapzen-terrain', exaggeration: 1 })
+  })
+  it('uses only MapLibre display flags for camera and antialiasing', async () => {
+    useSettingsStore.setState(({ settings }) => ({ settings: {
+      ...settings, mapbox_3d_enabled: true, mapbox_quality_mode: true,
+      maplibre_3d_enabled: false, maplibre_quality_mode: false,
+    } }))
+    render(<MapViewGL places={[]} glProvider="maplibre-gl" />)
+    let options = vi.mocked(maplibregl.Map).mock.calls.slice(-1)[0]?.[0]
+    expect(options).toMatchObject({ pitch: 0, canvasContextAttributes: { antialias: false }, aroundCenter: false })
+    expect(options).not.toHaveProperty('projection')
+    await act(async () => useSettingsStore.setState(({ settings }) => ({ settings: {
+      ...settings, mapbox_3d_enabled: false, mapbox_quality_mode: false,
+      maplibre_3d_enabled: true, maplibre_quality_mode: true,
+    } })))
+    options = vi.mocked(maplibregl.Map).mock.calls.slice(-1)[0]?.[0]
+    expect(options).toMatchObject({ pitch: 45, canvasContextAttributes: { antialias: true }, aroundCenter: false })
+    expect(options).not.toHaveProperty('projection')
+    await act(async () => { (glMap.on.mock.calls.filter(([event]) => event === 'load').slice(-1)[0]?.[1] as (() => void) | undefined)?.() })
+    expect(addMaplibreBuildings).toHaveBeenCalledWith(glMap, true)
+    expect(glMap.setTerrain).not.toHaveBeenCalled()
+    expect(mapboxSetup.addTerrainAndSky).not.toHaveBeenCalled()
+  })
+
   it('FE-COMP-MAPVIEWGL-001: opening place inspector does not refit bounds (issue #921)', async () => {
     const places = [
       buildMapPlace({ id: 1, lat: 48.8584, lng: 2.2945 }),
@@ -349,17 +289,14 @@ describe('MapViewGL', () => {
     expect(glMap.fitBounds.mock.calls.length).toBeGreaterThan(after_first)
   })
 
-  it('FE-COMP-MAPVIEWGL-004: renders with the MapLibre provider and no token', async () => {
+  it('FE-COMP-MAPVIEWGL-004: tokenless MapLibre follows the language', async () => {
     const mapboxgl = (await import('mapbox-gl')).default
     const maplibregl = await import('maplibre-gl')
-    useSettingsStore.setState({
-      settings: {
-        ...useSettingsStore.getState().settings,
-        map_provider: 'maplibre-gl',
-        mapbox_access_token: '', // MapLibre/OpenFreeMap is tokenless — must not short-circuit
-        maplibre_style: 'https://tiles.openfreemap.org/styles/liberty',
-      },
-    } as any)
+    useSettingsStore.setState(({ settings }) => ({ settings: { ...settings,
+      map_provider: 'maplibre-gl', mapbox_access_token: '', language: 'fr',
+      maplibre_style: 'https://tiles.openfreemap.org/styles/liberty',
+    } }))
+    glMap.getStyle.mockReturnValue(labelsStyle(''))
     const places = [buildMapPlace({ id: 1, lat: 48.8584, lng: 2.2945 })]
 
     render(<MapViewGL places={places} fitKey={1} glProvider="maplibre-gl" />)
@@ -368,19 +305,19 @@ describe('MapViewGL', () => {
     // The MapLibre engine builds the map even without a token; Mapbox is not used.
     expect(maplibregl.Map).toHaveBeenCalled()
     expect(mapboxgl.Map).not.toHaveBeenCalled()
+    expect(glMap.setLayoutProperty).toHaveBeenCalledWith('city', 'text-field', basemapNameExpression('fr'))
+    await act(async () => useSettingsStore.setState(({ settings }) => ({ settings: { ...settings, language: 'de' } })))
+    expect(glMap.setLayoutProperty).toHaveBeenLastCalledWith('city', 'text-field', basemapNameExpression('de'))
+    expect(maplibregl.Map).toHaveBeenCalledTimes(1)
   })
 
   it('FE-COMP-MAPVIEWGL-014: MapLibre maps disable the around-center mouse rotate (#1545)', async () => {
     const mapboxgl = (await import('mapbox-gl')).default
     const maplibregl = await import('maplibre-gl')
-    useSettingsStore.setState({
-      settings: {
-        ...useSettingsStore.getState().settings,
-        map_provider: 'maplibre-gl',
-        mapbox_access_token: '',
-        maplibre_style: 'https://tiles.openfreemap.org/styles/liberty',
-      },
-    } as any)
+    useSettingsStore.setState(({ settings }) => ({ settings: { ...settings,
+      map_provider: 'maplibre-gl', mapbox_access_token: '',
+      maplibre_style: 'https://tiles.openfreemap.org/styles/liberty',
+    } }))
     const places = [buildMapPlace({ id: 1, lat: 48.8584, lng: 2.2945 })]
 
     render(<MapViewGL places={places} fitKey={1} glProvider="maplibre-gl" />)
@@ -408,14 +345,10 @@ describe('MapViewGL', () => {
       if (event === 'load' && typeof handlerOrLayer === 'function') (handlerOrLayer as () => void)()
       return glMap
     })
-    useSettingsStore.setState({
-      settings: {
-        ...useSettingsStore.getState().settings,
-        map_provider: 'maplibre-gl',
-        mapbox_access_token: '',
-        maplibre_style: 'https://tiles.openfreemap.org/styles/liberty',
-      },
-    } as any)
+    useSettingsStore.setState(({ settings }) => ({ settings: { ...settings,
+      map_provider: 'maplibre-gl', mapbox_access_token: '',
+      maplibre_style: 'https://tiles.openfreemap.org/styles/liberty',
+    } }))
 
     render(<MapViewGL places={[buildMapPlace({ id: 1, lat: 48.8584, lng: 2.2945 })]} fitKey={1} glProvider="maplibre-gl" />)
     await act(async () => {})
@@ -430,19 +363,19 @@ describe('MapViewGL', () => {
     expect(glMap.addLayer).toHaveBeenCalledWith(expect.objectContaining({ id: 'trip-place-clusters-count' }))
   })
 
-  it('FE-COMP-MAPVIEWGL-070: MapLibre place pins are positioned from the map render, not from pointer moves', async () => {
+  it.each(['mercator', 'globe', 'terrain'])('FE-COMP-MAPVIEWGL-070: %s pins use the rendered frame and hide covered locations', async (projection) => {
+    glMap.project.mockImplementation((ll: [number, number]) => ({ x: ll[0] * 10, y: ll[1] * 10 }))
+    glMap.getProjection.mockReturnValue({ type: projection === 'terrain' ? 'mercator' : projection })
+    if (projection === 'terrain') glMap.getTerrain.mockReturnValue({ source: 'fixture-dem' })
+    glMap.unproject.mockReturnValue({ lng: -178, lat: -3 })
     glMap.on.mockImplementation((event: string, handlerOrLayer: unknown) => {
       if (event === 'load' && typeof handlerOrLayer === 'function') (handlerOrLayer as () => void)()
       return glMap
     })
-    useSettingsStore.setState({
-      settings: {
-        ...useSettingsStore.getState().settings,
-        map_provider: 'maplibre-gl',
-        mapbox_access_token: '',
-        maplibre_style: 'https://tiles.openfreemap.org/styles/liberty',
-      },
-    } as any)
+    useSettingsStore.setState(({ settings }) => ({ settings: { ...settings,
+      map_provider: 'maplibre-gl', mapbox_access_token: '',
+      maplibre_style: 'https://tiles.openfreemap.org/styles/liberty',
+    } }))
 
     render(<MapViewGL places={[buildMapPlace({ id: 1, lat: 3, lng: 2 })]} fitKey={1} glProvider="maplibre-gl" />)
     await act(async () => {})
@@ -456,7 +389,9 @@ describe('MapViewGL', () => {
     expect(layer!.children).toHaveLength(1)
     const pin = layer!.children[0] as HTMLElement
     // project() is mocked as lng*10 / lat*10.
-    expect(pin.style.transform).toContain('translate(20px, 30px)')
+    if (projection !== 'mercator') expect(pin.style.display).toBe('none')
+    else expect(pin.style.transform).toContain('translate(20px, 30px)')
+    glMap.unproject.mockReturnValue({ lng: 2, lat: 3 })
 
     // Moving the camera and drawing a frame moves the pin with it.
     glMap.project.mockReturnValue({ x: 90, y: 70 })
@@ -464,6 +399,7 @@ describe('MapViewGL', () => {
     expect(render1).toBeTypeOf('function')
     act(() => { render1!() })
     expect(pin.style.transform).toContain('translate(90px, 70px)')
+    expect(pin.style.display).not.toBe('none')
   })
 
   function touchEvent(type: string, touches: Array<{ clientX: number; clientY: number }>) {
@@ -1400,9 +1336,7 @@ describe('MapViewGL', () => {
 
   it('FE-COMP-MAPVIEWGL-037: markers stay put while the terrain DEM is still streaming in', async () => {
     loadOnAttach()
-    useSettingsStore.setState({
-      settings: { ...useSettingsStore.getState().settings, mapbox_3d_enabled: true },
-    } as any)
+    useSettingsStore.setState(({ settings }) => ({ settings: { ...settings, mapbox_3d_enabled: true } }))
     glMap.queryTerrainElevation.mockImplementation(() => { throw new Error('terrain not ready') })
 
     render(<MapViewGL places={[buildMapPlace({ id: 52, lat: 48.5, lng: 2.5 })]} fitKey={1} />)

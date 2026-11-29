@@ -74,7 +74,9 @@ function reject(action, message) {
 test("actual carryover command reconstructs recorded patches against trusted Git history", () => {
   const r = run();
   assert.equal(r.status, 0, r.stderr);
-  assert.match(r.stdout, /9 verified local patches; 38 recorded additions/);
+  assert.ok(r.stdout.includes(
+    `${manifest.localPatches.length} verified local patches; ${manifest.additions.length} recorded additions`,
+  ));
 });
 test("rejects changed carried source", () => {
   const path = manifest.files.find(
@@ -155,7 +157,7 @@ test("default command resolves its checkout independently of caller cwd", () => 
     },
   );
   assert.equal(r.status, 0, r.stderr);
-  assert.match(r.stdout, /9 verified local patches/);
+  assert.ok(r.stdout.includes(`${manifest.localPatches.length} verified local patches`));
 });
 
 for (const name of ["nagerHolidays.ts", "nagerHolidays.test.ts"]) {

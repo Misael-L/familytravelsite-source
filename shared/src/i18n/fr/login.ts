@@ -59,6 +59,9 @@ const login: TranslationStrings = {
   'login.resetPasswordVerify': 'Vérifier et réinitialiser',
   'login.resetPasswordSuccessTitle': 'Mot de passe mis à jour',
   'login.resetPasswordSuccessBody': 'Vous pouvez maintenant vous connecter avec votre nouveau mot de passe.',
+  'login.resetPasswordUnconfirmedTitle': 'Modification du mot de passe non confirmée',
+  'login.resetPasswordUnconfirmedBody':
+    'Votre mot de passe a peut-être été modifié, mais nous n’avons pas reçu de confirmation. Demandez un nouveau lien de réinitialisation pour effectuer une modification confirmée.',
   'login.resetPasswordInvalidLink': 'Lien de réinitialisation invalide',
   'login.resetPasswordInvalidLinkBody': 'Ce lien est manquant ou invalide. Demandez-en un nouveau pour continuer.',
   'login.resetPasswordFailed': 'Échec de la réinitialisation. Le lien a peut-être expiré.',

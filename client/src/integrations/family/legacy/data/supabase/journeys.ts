@@ -314,7 +314,7 @@ export function mapFamilyJourneySummary(raw: Record<string, unknown>, signed: Re
   };
 }
 
-async function hydrateDetail(raw: Record<string, unknown>): Promise<JourneyDetail> {
+export async function hydrateDetail(raw: Record<string, unknown>): Promise<JourneyDetail> {
   const signed = await signPaths(collectPaths(raw));
   return mapFamilyJourneyDetail(raw, signed);
 }
@@ -527,22 +527,25 @@ export async function uploadJourneyImage(opts: {
   journeyId: string;
   file: File;
   entryId?: string | null;
+  linkedEntry?: { tripId: string; expectedRevision: number; uploadId: string };
 }): Promise<Record<string, unknown>> {
   const operationContext = captureFamilyOperation();
   const file = await operationContext.perform(() => normalizeImageFile(opts.file));
   if (file.size > JOURNEY_IMAGE_MAX_BYTES) throw new Error('too-large');
   const mime = (file.type || '').toLowerCase();
   if (!(JOURNEY_IMAGE_MIME as readonly string[]).includes(mime)) throw new Error('bad-type');
-  const filename = `${crypto.randomUUID()}.${coverExt(mime)}`;
+  const filename = `${opts.linkedEntry?.uploadId ?? crypto.randomUUID()}.${coverExt(mime)}`;
   const path = `${opts.familyId}/journeys/${opts.journeyId}/${filename}`;
   const sb = getSupabaseBrowserClient();
+  const payload = opts.linkedEntry ? await operationContext.perform(() => file.arrayBuffer()) : file;
   const { error: upErr } = await operationContext.perform(() =>
-    sb.storage.from(JOURNEY_MEDIA_BUCKET).upload(path, file, {
+    sb.storage.from(JOURNEY_MEDIA_BUCKET).upload(path, payload, {
       contentType: mime,
       upsert: false,
     })
   );
-  if (upErr) throw upErr;
+  const repeat = opts.linkedEntry && upErr && 'statusCode' in upErr && String(upErr.statusCode) === '409';
+  if (upErr && !repeat) throw upErr;
   // A finalizer error may follow committed registration. Retain the uploaded source.
   return await operationContext.perform(() =>
     finalizePrivateUpload({
@@ -550,6 +553,7 @@ export async function uploadJourneyImage(opts: {
       path,
       journeyId: opts.journeyId,
       entryId: opts.entryId ?? undefined,
+      ...(opts.linkedEntry && { tripId: opts.linkedEntry.tripId, expectedRevision: opts.linkedEntry.expectedRevision }),
       filename,
     })
   );

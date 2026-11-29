@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { offlineStyle } from '../../native/offlineTiles';
+import { mapProviderForBuild } from '../../utils/mapDistribution';
 import { hasWebGL, reportWebGLFailure, subscribeWebGL, webGLFailures } from '../../utils/webgl';
 import type { GlMapProvider } from './glProviders';
 
@@ -22,6 +23,7 @@ export function pickGlRenderer(
   mapboxToken: string | null | undefined,
   webgl2: () => boolean = hasWebGL
 ): GlMapProvider | null {
+  provider = mapProviderForBuild(provider);
   const wanted: GlMapProvider | null =
     provider === 'maplibre-gl' ? 'maplibre-gl' : provider === 'mapbox-gl' && mapboxToken ? 'mapbox-gl' : null;
   // Asked only for a GL provider: a Leaflet user never pays for the probe's context.

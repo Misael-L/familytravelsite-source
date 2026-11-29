@@ -4,6 +4,7 @@ import type { useOutsidePressGuard } from '../../components/Ferratas/useOutsideP
 import { paddleRolesById } from '../../components/Tours/planner/paddlePlanOf';
 import type { TourPlannerController } from '../../components/Tours/planner/useTourPlanner';
 import { useWaypointPlaceNames } from '../../components/Tours/planner/useWaypointPlaceNames';
+import type { TerrainWaypoints } from '../../components/Tours/terrain/useTerrainPins';
 import { useTranslation } from '../../i18n';
 import { usePlacedPointHint } from './usePlacedPointHint';
 import { useTourMapPlacing, type TourMapMode } from './useTourMapPlacing';
@@ -39,6 +40,7 @@ interface Options {
   guard: ReturnType<typeof useOutsidePressGuard>['guard'];
   /** Control points of an editable version previewed over an import: shown, never moved. */
   previewPoints?: readonly { lat: number; lng: number }[] | null;
+  savedWaypoints?: TerrainWaypoints | null;
 }
 
 /**
@@ -47,7 +49,15 @@ interface Options {
  * after a point went in. A click places a point only while the tool is on,
  * only when it was a click and not a drag, and never when it closed a card.
  */
-export function useTourMapPoints({ tourPlanner, canPlaceEdit, mode, cardOpen, guard, previewPoints }: Options) {
+export function useTourMapPoints({
+  tourPlanner,
+  canPlaceEdit,
+  mode,
+  cardOpen,
+  guard,
+  previewPoints,
+  savedWaypoints,
+}: Options) {
   const { t } = useTranslation();
   const editing = tourPlanner.mode.type === 'new-draft' || tourPlanner.mode.type === 'edit-saved';
   // The same lookup as the waypoint list, so a pin is named on hover as its row is.
@@ -118,7 +128,7 @@ export function useTourMapPoints({ tourPlanner, canPlaceEdit, mode, cardOpen, gu
   }, [editing, isPaddle, waypoints, placeNames, previewPoints, t]);
 
   return {
-    waypoints: {
+    waypoints: savedWaypoints ?? {
       points,
       selectedId: editing ? tourPlanner.selectedWaypointId : null,
       onSelect: tourPlanner.setSelectedWaypointId,

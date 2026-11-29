@@ -1,0 +1,191 @@
+{
+  "format": "family-s08c3c3b-qualified-product-binding-v1",
+  "date": "2026-11-29",
+  "status": "local_product_binding_and_actual_session_reader_tested",
+  "implementation_commit": "ff639ff73f9b6a226607cde2e4e11d12003145b2",
+  "native_source_commit": "519dc270d0b8fc2344ffec4db51bc2b3711d5c12",
+  "publication_digest_correction_commit": "49ddaf86f5feb54ceea411425270d79644ea6b7c",
+  "only_policy_digest_changed_after_native_source": true,
+  "qualification": {
+    "source_commit": "519dc270d0b8fc2344ffec4db51bc2b3711d5c12",
+    "qualification_sha256": "8abb2a7c5d20c6563dc9ee51854e92f69498c7700616bfd405275d6a2777f409",
+    "seconds": 3.19,
+    "proofs": 5,
+    "website": {
+      "files": 3487,
+      "sha256": "721d39182ddace2cca14cc2a88ad2f08758e688d0a84a66303ac549b802e4274"
+    },
+    "App_inputs_sha256": "e5f18e604b21ddfe4e51779f8cbab727af592bf1e7bbe0be516f29fb5b94cebd",
+    "Edge_manifest_sha256": "4feac63e18984a0371783101eb2fb8d9bffc6227218883d7f028e6e34d90471a",
+    "hosted_acceptance": false,
+    "full_product_acceptance": false,
+    "final_refresh_required": true
+  },
+  "native_reader": {
+    "format": "family-qualified-product193-native-reader-v1",
+    "complete": true,
+    "source_commit": "519dc270d0b8fc2344ffec4db51bc2b3711d5c12",
+    "checks": [
+      {
+        "name": "exact_real_website_Edge_source_and_five_qualified_proofs_bound",
+        "passed": true
+      },
+      {
+        "name": "actual_release_driver_rebinds_the_complete_input_packet",
+        "passed": true
+      },
+      {
+        "name": "actual_release_reader_accepts_qualified_bytes_and_live_Auth_Family_GETs",
+        "passed": true
+      },
+      {
+        "name": "changed_qualification_refused_before_live_HTTP",
+        "passed": true
+      },
+      {
+        "name": "restored_packet_rebind_is_identical",
+        "passed": true
+      },
+      {
+        "name": "actual_GoTrue_global_signout",
+        "passed": true
+      },
+      {
+        "name": "qualified_evidence_cannot_restore_a_real_revoked_session",
+        "passed": true
+      },
+      {
+        "name": "driver_reader_issued_only_fixed_read_only_requests",
+        "passed": true
+      }
+    ],
+    "count": 8,
+    "runtime_sha256": "8abb2a7c5d20c6563dc9ee51854e92f69498c7700616bfd405275d6a2777f409",
+    "input_sha256": "b0b026794a90fba3ca355fff61b2abe16af674a998d6bd168ce8574a7bc7e833",
+    "forwarded": [
+      {
+        "method": "GET",
+        "path": "/auth/v1/user",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/rest/v1/rpc/get_my_auth_bootstrap",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/auth/v1/user",
+        "status": 403
+      }
+    ],
+    "elapsed_combined_seconds": [
+      4.379
+    ],
+    "actual_Auth_PostgREST": true,
+    "actual_qualified_website_Edge_bytes": true,
+    "live_HTTP_responses_fabricated": false,
+    "TLS_gateway_issuer_expectation_adapted_to_loopback_only": true,
+    "synthetic_Auth_policy_and_target_binding": true,
+    "archived_preimages_are_not_fresh_hosted_state": true,
+    "SQL_or_release_actions_executed": 0,
+    "temporary_TLS_key_and_certificate_removed": true,
+    "hosted_changes": 0,
+    "full_product_acceptance": false
+  },
+  "tests": {
+    "counts": {
+      "packet": 14,
+      "reader": 31,
+      "driver": 13,
+      "sequence": 31,
+      "exporter": 27
+    },
+    "total": 116,
+    "new_cases": 14,
+    "skipped": 0,
+    "all_passed": true
+  },
+  "source_scope_review": {
+    "source_commit": "ff639ff73f9b6a226607cde2e4e11d12003145b2",
+    "updated_paths": [
+      "scripts/backend/release_admission.py",
+      "scripts/backend/release_admission.test.py",
+      "scripts/backend/release_packet.py",
+      "scripts/backend/release_packet.test.py"
+    ],
+    "added_paths": [],
+    "removed_paths": [],
+    "exclusions": 671,
+    "other_existing_rows_unchanged": 667,
+    "mandatory_website_material_unchanged": true,
+    "scanner_rules_unchanged": true,
+    "exclusions_sha256": "6b1b6b1b91f730d08d4ea87c7e1948efaa62221eeb7c4467de931346761b0319"
+  },
+  "cleanup": {
+    "format": "family-qualified-product193-cleanup-v1",
+    "base": {
+      "owned_containers_removed": 6,
+      "owned_RAM_volumes_removed": 3,
+      "owned_networks_removed": 1,
+      "all_original_containers_volumes_networks_preserved": true,
+      "synthetic_dump_parts_removed": 0,
+      "source_backup_touched": false
+    },
+    "all_task_containers_removed": 6,
+    "synthetic_users_retired": 1,
+    "all_synthetic_sessions_revoked": true,
+    "private_actor_credentials_erased": true,
+    "ephemeral_TLS_key_certificate_and_gateway_removed": true,
+    "all_original_resources_preserved": true,
+    "hosted_changes": 0
+  },
+  "architectural_decisions": [
+    "Use the existing packet binder and concrete ProbeClient; no new schema, service or mutation endpoint.",
+    "Require the exact five reviewed local proof hashes, complete current App input hash and actual retained website/Edge artifact bytes.",
+    "Require a fresh real Auth/Family session observation in addition to local qualifications, with one carried deadline and checks before and after the reads.",
+    "Keep the admitted baseline profile distinct from all Family features, final hosted acceptance and exact release refresh.",
+    "Keep installed database, Edge and Auth verification in the existing independent driver checkpoint."
+  ],
+  "fixture_corrections": [
+    "Resolve macOS temporary-directory aliases in test fixtures while retaining strict nonsymlink input checks.",
+    "The first native gateway command omitted curl stdin configuration and performed no HTTP; the corrected gateway consumes the existing production configuration.",
+    "The first source check rejected the stale aggregate exclusion digest; refresh that digest for the same reviewed671 rows without changing publisher rules."
+  ],
+  "limitations": [
+    "No release action, SQL capture/migration group, Edge upload or Auth policy change is executed by this checkpoint.",
+    "Native reader uses actual disposable Auth/Data and retained artifacts through a bounded loopback TLS gateway; only issuer expectation and key mapping adapt to the local fixture.",
+    "The local driver input packet uses a synthetic project/Auth binding and archived function preimages; fresh hosted identities and the complete Auth policy remain required in the final refresh.",
+    "The retained website has fixture public configuration; this does not qualify the final Cloudflare environment, installed gateway or external mail.",
+    "The native-only frozen source records the exact prior policy metadata; final source publication uses the corrected aggregate digest. All runtime operator/App/Edge inputs are unchanged by that metadata correction."
+  ],
+  "S08c3c3b_local_admitted_profile_qualified": true,
+  "full_product_acceptance": false,
+  "hosted_acceptance": false,
+  "final_website_Worker_source_recovery_refresh_required": true,
+  "outside_chat_action_required": false,
+  "source_published": false,
+  "hosted_changes": 0,
+  "proof_sha256": {
+    "native-reader-proof.json": "bd8a701b6bf5485cad71d78464c7bace5a96dcf1f620a8e353128db88d4bfd38",
+    "qualification-proof.json": "0dd328478b3741b4afa166226a9c72d69f3ad0f5def37b4a0d10f96111c0ba4c",
+    "cleanup-proof.json": "ac36aab8b6133f8a1e195baa59ec2167b0e8c6c1117063218b0008a00e3bbdd2",
+    "source-scope-proof.json": "4872a83a212d45994d9e930359bc53dcf78ae505b673c3d5f96da8c8891bbcb2"
+  },
+  "private_operator_sha256": {
+    "qualify-product-reader.py": "98ee418f44dd95be8b8282ce97bd6418a5b85707e3a15469048dc6041a99b28c",
+    "finish-product-reader.py": "7189526c8d16d3d0945408ab94a35655a48bbfae2b4b1dc5f03328c8a2c338d2",
+    "bind-qualified.py": "f614bf4ebec58fdeb680d5c3e0858bb8dd6664e12296b1285444a2454977c084",
+    "review-source.py": "b062a5ee0746c1ddf28436ff47cca62a2b17c6bf18ab278034f88a6269bb454b"
+  },
+  "publication_check": {
+    "source_commit": "49ddaf86f5feb54ceea411425270d79644ea6b7c",
+    "artifact_scan_file_counts": [
+      16709,
+      16710
+    ],
+    "clean": true,
+    "check_only": true,
+    "published": false
+  }
+}

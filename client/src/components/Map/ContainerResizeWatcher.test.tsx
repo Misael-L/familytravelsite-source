@@ -15,7 +15,7 @@ const map = vi.hoisted(() => ({
   on: vi.fn(),
   off: vi.fn(),
 }));
-vi.mock('react-leaflet', () => ({ useMap: () => map }));
+vi.mock('./leafletBinding', () => ({ useMap: () => map }));
 vi.mock('./lngFrameContext', () => ({ useLngFrame: () => null }));
 
 import { computeMapViewport, TILE_SIZE_RASTER } from '../../utils/mapViewport';

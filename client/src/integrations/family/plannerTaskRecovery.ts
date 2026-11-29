@@ -20,7 +20,7 @@ import { acknowledgeTaskIntent, parkTaskRefusal, taskIntentUrl, taskJson } from 
 import { checkTaskAcknowledgement, createTaskTransport, type TaskRpc } from './taskTransport';
 
 export type RetainedTask = {
-  domain?: 'task' | 'packing' | 'stay' | 'planner';
+  domain?: 'task' | 'packing' | 'stay' | 'planner' | 'booking';
   intent?: 'cancel-restore' | 'cancel-command';
   terminal?: PackingTerminalControls;
   creation?: { operation_id: string; prepare: () => Promise<CreationTerminalDecision> };
@@ -38,7 +38,7 @@ export type PlannerTaskRecovery = {
   replacements?: (visible?: () => boolean, offset?: number) => Promise<PackingReplacementPage>;
   replacement?: (id: string, visible?: () => boolean) => ReturnType<PackingTerminalControls['replacement']>;
 
-  inspect: (visible?: () => boolean) => Promise<RetainedTask | null>;
+  inspect: (visible?: () => boolean, signal?: AbortSignal) => Promise<RetainedTask | null>;
   export: (visible?: () => boolean) => Promise<void>;
 };
 const supportedKeys = new Set([

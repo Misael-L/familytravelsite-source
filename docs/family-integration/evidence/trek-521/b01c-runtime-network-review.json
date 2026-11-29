@@ -1,0 +1,190 @@
+{
+  "format": "family-b01c-runtime-source-review-v1",
+  "date": "2026-11-29",
+  "network_inventory": "docs/family-integration/baseline-network.json",
+  "network_review": "docs/family-integration/baseline-network-traces.json",
+  "result": "B01 source/runtime-boundary inventory complete; no application defect reproduced and no feature admission or product acceptance changed.",
+  "local_regressions": {
+    "group": "B01c local runtime boundaries",
+    "passed": 597,
+    "failed": 0,
+    "skipped": 0,
+    "suites": [
+      {
+        "file": "client/src/native/nativeApp.test.ts",
+        "sha256": "79fc001f32191361c4460dbd504c8737677f2b289d925fc905e019ea2bef41df",
+        "passed": 17
+      },
+      {
+        "file": "client/src/sync/connectivity.probe.test.ts",
+        "sha256": "18e03d5bcf7bf30e8b2279fe67d7fb9a316a70cc03eaad359458725599b8cd76",
+        "passed": 8
+      },
+      {
+        "file": "client/src/store/authStore.validation.test.ts",
+        "sha256": "8026b1a700e0d285edde9809f5c6dd178726eeb17a516a564e78b009ec9822d5",
+        "passed": 8
+      },
+      {
+        "file": "client/src/repo/placePictureRepo.test.ts",
+        "sha256": "60b99a9ad476523af944b4aea1cd6ada53276500eedf9007812ad6a26fd62188",
+        "passed": 2
+      },
+      {
+        "file": "client/src/utils/serviceWorkerShell.test.ts",
+        "sha256": "c2b08ae99ddb16d3af16f0684f6a7f80413c26385f1bdb89c3c34873462433b0",
+        "passed": 29
+      },
+      {
+        "file": "client/src/components/Files/FileManagerPreviewDialog.test.tsx",
+        "sha256": "b9af56d4fa9bfe5aefeeaaf32372e1cc0d7a724697756c2eba1fe40ff9e10826",
+        "passed": 4
+      },
+      {
+        "file": "client/src/components/Files/FileManagerPreviewModals.test.tsx",
+        "sha256": "7a65e73a80699edf44821e0ebdb4919c89353e6603bc1dce942c0b9d4d724155",
+        "passed": 15
+      },
+      {
+        "file": "client/src/components/Layout/navItems.hook.test.tsx",
+        "sha256": "cc2c91283feb2b013bca49c030c4799e0c989220070865691bc82b0a660b46b0",
+        "passed": 5
+      },
+      {
+        "file": "client/src/components/Layout/navItems.test.ts",
+        "sha256": "e01e736742d400522dbe9d7f2aa29745257ade82f982b32b3d6a1f35e3316957",
+        "passed": 9
+      },
+      {
+        "file": "client/src/components/Planner/IcsSubscribeModal.test.tsx",
+        "sha256": "70eb90b1cd9010cbf185ed1bf0d3b75fc95df841d98dc49f238b998fb150eb9d",
+        "passed": 31
+      },
+      {
+        "file": "client/src/components/Planner/TripExportModal.test.tsx",
+        "sha256": "d8f517744616d1f978807bebd85ba54271d53fa5fe9970dc5c250632d528b90b",
+        "passed": 21
+      },
+      {
+        "file": "client/src/components/Planner/useTripExport.test.ts",
+        "sha256": "796e25c5945abf57b9d138240110587277f621aad977eca227aebf7aab684dcd",
+        "passed": 18
+      },
+      {
+        "file": "client/src/pages/login/useLogin.test.tsx",
+        "sha256": "fb768fb577cb7d21260024a8a1f6a0d8f298b4f193c0984bd82e6ee955afede9",
+        "passed": 74
+      },
+      {
+        "file": "client/src/integrations/family/applicationHandler.nav.test.ts",
+        "sha256": "1423f26d2913d044b52efc780624452a577b124dbc3e9ec8154ffe6b8b570e06",
+        "passed": 5
+      },
+      {
+        "file": "client/src/integrations/family/bootstrap.planner.test.ts",
+        "sha256": "1a71af79c83485716ea7aad7a9f90bf863411ab061f52dcd0b191ebb31111424",
+        "passed": 6
+      },
+      {
+        "file": "client/src/integrations/family/bootstrap.test.ts",
+        "sha256": "2a609865cdd92095e8a4475cae71d20201e42cb8b422306f8f300ca765bf8103",
+        "passed": 1
+      },
+      {
+        "file": "client/src/integrations/family/coreHttpsPlannerPackingBoundary.test.ts",
+        "sha256": "96475dad430358600a93883c99256db5f7f1f557e1ce4db153c00ee9189ff9ee",
+        "passed": 106
+      },
+      {
+        "file": "client/src/integrations/family/familyRealtimeContext.test.ts",
+        "sha256": "565304142652bb98bf7752bd0016067e93a6d8711d27829943b687f598276aa2",
+        "passed": 14
+      },
+      {
+        "file": "client/src/integrations/family/filePreview.test.tsx",
+        "sha256": "0e4a86630dd6aabbac64b59b354d817bedd0001c77eac70d5c504dc0970f4ff0",
+        "passed": 56
+      },
+      {
+        "file": "client/src/integrations/family/nativeSourceOwnership.test.ts",
+        "sha256": "162af815fea2e104bc7dda757d8082902a2474cc438fb721353c9e06e2d5beac",
+        "passed": 21
+      },
+      {
+        "file": "client/src/integrations/family/navigation.test.tsx",
+        "sha256": "fab4d197b5946337edd51f0bd7fcf651b3357f3197e892ee358004b3f3dfa6a2",
+        "passed": 6
+      },
+      {
+        "file": "client/src/integrations/family/plannerRealtimeHold.test.ts",
+        "sha256": "23bf791fd3fcd928e0e49a8f25e090e356b5aa85b1f9120f0e8c2d3c5a1b3cc1",
+        "passed": 5
+      },
+      {
+        "file": "client/src/integrations/family/privateFileAcquisition.test.ts",
+        "sha256": "d1aa3a8b6f8e7f32bcb24a8017d57c1860012392f9840bba1ce5b4a78aaf624b",
+        "passed": 49
+      },
+      {
+        "file": "client/src/integrations/family/privateFilePreparationRead.test.ts",
+        "sha256": "d35bfa90cae5761b1536e7455058e797a250160f497cad0fe354f55428e8ed76",
+        "passed": 20
+      },
+      {
+        "file": "client/src/integrations/family/serviceCompatibility.test.ts",
+        "sha256": "74ed8c9f00aac3afd4505e29d79090d99e43f6be49aaaae53ee4ed24e9e64b30",
+        "passed": 10
+      },
+      {
+        "file": "client/src/integrations/family/transport.test.ts",
+        "sha256": "304cf681e0d02e4bf0f0bbb40194710be45751cc33301ef04feedf1e445e3e4c",
+        "passed": 5
+      },
+      {
+        "file": "client/tests/unit/api/authUrl.test.ts",
+        "sha256": "00d01a3f4d9ffdf921654f85bbefcc966b199cd442bf828341ddbfb79c6efbd1",
+        "passed": 12
+      },
+      {
+        "file": "client/tests/unit/utils/fileDownload.native.test.ts",
+        "sha256": "30c6dc51b3ad9b62c97e0573cb285b9ce89a2ba497b8ba21101d066f0db69007",
+        "passed": 4
+      },
+      {
+        "file": "client/tests/unit/utils/fileDownload.test.ts",
+        "sha256": "8bd808fb0c24461748dd8494ac8b85621e00e44640db5644d751129d64216b38",
+        "passed": 16
+      },
+      {
+        "file": "client/tests/unit/mobile/trip/MExportSheet.test.tsx",
+        "sha256": "5b7fca675e5f74afdbbb0a42371cb260bda20ce15617cc97acb911c00ff30304",
+        "passed": 20
+      }
+    ],
+    "raw_report_sha256": "7edec2bf85a98a1b9f6ee8ac843329b3e8767915c531cdd1500e299d41d4e4b1",
+    "scope": "Only the 30 executed local mocked/in-process test files. Separately recorded three unconfigured live-service cases are not counted as passed or as zero-skipped full-suite acceptance."
+  },
+  "unexecuted_live_cases": [
+    {
+      "file": "client/src/integrations/family/filePreview.live.test.ts",
+      "sha256": "4ea1db33e94155e5a92668f70871f32c3ecfa274ea5195573219492e191afc79",
+      "cases": [
+        "Family previews with actual disposable Auth MFA, Data API and Storage bytes authorizes real metadata and delivers exactly the uploaded private bytes through a preview lease",
+        "Family previews with actual disposable Auth MFA, Data API and Storage bytes the actual Family fetch handler returns the same real private file bytes",
+        "Family previews with actual disposable Auth MFA, Data API and Storage bytes real Storage and metadata policies refuse a signed-in outsider without granting a preview"
+      ],
+      "reason": "Live disposable Auth/MFA/Data API/Storage test environment was not configured for this local-only regression run. These cases were not exercised."
+    }
+  ],
+  "analyzer_tests": {
+    "passed": 28,
+    "failed": 0,
+    "skipped": 0
+  },
+  "corrected_source_fact": "Website main installs Family transport before startNativeApp; only official shell pre-load server discovery is outside that in-page interceptor.",
+  "retained_imports": "The generated literal main import paths confirm retained Family Auth, calendar, realtime and data facades remain linked. Five raw-containing retained files have no path within the bounded main import graph; this is not a general dead-code or native-entry-point claim.",
+  "next": "B02: qualify booking/transport/stay commands, starting with original-operation booking creation and normalized companions; hosted feature admission remains separate.",
+  "external_mutations": 0,
+  "production_changed": false,
+  "application_inputs_changed": false
+}

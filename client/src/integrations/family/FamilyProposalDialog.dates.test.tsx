@@ -4,7 +4,9 @@ import { act, fireEvent, render, screen, waitFor, within } from '../../../tests/
 import TripFormModal from '../../components/Trips/TripFormModal';
 import MNewTripSheet from '../../mobile/screens/dashboard/MNewTripSheet';
 import { useSettingsStore } from '../../store/settingsStore';
+import * as primaryProfile from './corePrimaryProfile';
 import type { OpenTripProposal, TripProposalEditSource } from './legacy/data/supabase/tripProposals';
+import { useAuthStore as useFamilyAuthStore } from './legacy/store/authStore';
 import { useSettingsStore as useFamilySettingsStore } from './legacy/store/settingsStore';
 
 const io = vi.hoisted(() => ({
@@ -13,14 +15,22 @@ const io = vi.hoisted(() => ({
   proposals: vi.fn<(id: string) => Promise<OpenTripProposal[]>>(),
   editSource: vi.fn<(id: string) => Promise<TripProposalEditSource>>(),
   rpc: vi.fn(),
+  invoke: vi.fn(),
+  heicTo: vi.fn(),
 }));
+
+vi.mock('./tripCurrencies', () => ({ listTripCurrencies: async () => ['USD', 'EUR', 'MXN'] }));
+
+vi.mock('heic-to/csp', () => ({ isHeic: async () => true, heicTo: io.heicTo }));
 
 vi.mock('./runtime', () => ({ isFamilyFrontendActive: () => true }));
 vi.mock('./repository', () => ({
   familyAuthStore: (select: (state: typeof io.identity) => unknown) => select(io.identity),
   familyFrontend: { tripUuid: io.tripUuid },
 }));
-vi.mock('@family/backend/supabase/client', () => ({ getSupabaseBrowserClient: () => ({ rpc: io.rpc }) }));
+vi.mock('@family/backend/supabase/client', () => ({
+  getSupabaseBrowserClient: () => ({ rpc: io.rpc, functions: { invoke: io.invoke } }),
+}));
 vi.mock('./legacy/data/supabase/tripProposals', async (original) => ({
   ...(await original<typeof import('./legacy/data/supabase/tripProposals')>()),
   listOpenTripProposals: io.proposals,
@@ -76,12 +86,15 @@ beforeEach(() => {
     travelerPersonIds: ['person-a'],
   });
   io.rpc.mockReset().mockResolvedValue({ data: { proposal_id: 'proposal-a', trip_id: 'trip-a' }, error: null });
+  io.invoke.mockReset();
+  io.heicTo.mockReset().mockResolvedValue(new Blob(['converted'], { type: 'image/jpeg' }));
 });
 
 afterEach(() => {
   useSettingsStore.setState({ settings: original });
   useFamilySettingsStore.setState({ settings: familyOriginal });
   vi.useRealTimers();
+  vi.restoreAllMocks();
 });
 
 function open(layout: 'desktop' | 'phone', editing = false) {
@@ -107,6 +120,216 @@ async function review(selectCountry = true) {
   advance();
   await screen.findByRole('heading', { name: 'Review' });
 }
+
+describe('New Trip with a submission receipt', () => {
+  const initialAuth = useFamilyAuthStore.getState();
+  const receipt = {
+    proposal_id: '12345678-1234-4abc-8def-1234567890ab',
+    trip_id: '12345678-1234-4abc-8def-1234567890cd',
+  };
+
+  beforeEach(() => {
+    useFamilyAuthStore.setState({
+      ...io.identity,
+      authUserId: 'auth-a',
+      isAuthenticated: true,
+      authGate: 'ok',
+    });
+    vi.spyOn(primaryProfile, 'primaryCoreMode').mockReturnValue('write');
+    io.rpc.mockResolvedValue({ data: receipt, error: null });
+  });
+
+  afterEach(() => useFamilyAuthStore.setState(initialAuth));
+
+  async function openReview(layout: 'desktop' | 'phone') {
+    const callbacks = open(layout);
+    await screen.findByRole('heading', { name: 'New Trip' });
+    fireEvent.change(screen.getByPlaceholderText('e.g. Summer in Japan'), { target: { value: 'Mexico' } });
+    if (layout === 'desktop') {
+      expect(screen.getByRole('heading', { name: 'Name and description' })).toBeVisible();
+      expect(screen.queryByRole('textbox', { name: 'Search countries' })).not.toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Continue' })).toBeEnabled();
+    }
+    await review();
+    return callbacks;
+  }
+
+  it('stages a dropped cover and retries its upload without submitting a second trip', async () => {
+    vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:trip-cover');
+    const close = open('desktop').onClose;
+    await screen.findByRole('heading', { name: 'New Trip' });
+    const drop = screen.getByRole('button', { name: 'Add cover image (or drag & drop)' });
+    fireEvent.drop(drop, { dataTransfer: { files: [new File(['invalid'], 'file.txt', { type: 'text/plain' })] } });
+    expect(screen.getByText(/Choose a JPEG/)).toBeVisible();
+    const file = new File(['cover bytes'], 'cover.png', { type: 'image/png' });
+    fireEvent.drop(drop, { dataTransfer: { files: [file] } });
+    expect(await screen.findByRole('button', { name: 'Clear' })).toBeVisible();
+    fireEvent.change(screen.getByPlaceholderText('e.g. Summer in Japan'), { target: { value: 'Mexico' } });
+    await review();
+    io.invoke
+      .mockResolvedValueOnce({ error: new Error('request failed') })
+      .mockResolvedValueOnce({ data: { trip_id: receipt.trip_id }, error: null });
+    fireEvent.click(screen.getByRole('button', { name: 'Propose trip' }));
+    const retry = await screen.findByRole('button', { name: 'Retry cover upload' });
+    expect(screen.getByRole('alert')).toHaveTextContent('Your trip was created.');
+    fireEvent.click(retry);
+    await waitFor(() => expect(close).toHaveBeenCalledOnce());
+    const calls = io.rpc.mock.calls.filter(([method]) => method === 'create_family_trip_proposal_v2');
+    expect(calls).toHaveLength(1);
+    expect(calls[0][1].p_cover_url).toBeNull();
+    expect(io.invoke).toHaveBeenCalledTimes(2);
+    expect(io.invoke.mock.calls[0]).toEqual([
+      'save-trip-cover',
+      {
+        body: file,
+        headers: { 'Content-Type': 'image/png', 'x-family-operation-id': calls[0][1].p_operation_id },
+      },
+    ]);
+    expect(io.invoke.mock.calls[1]).toEqual(io.invoke.mock.calls[0]);
+  });
+
+  it('converts a pasted HEIC and sends the JPEG through the New Trip cover upload', async () => {
+    vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:converted-cover');
+    const close = open('desktop').onClose;
+    const title = await screen.findByPlaceholderText('e.g. Summer in Japan');
+    const heic = new File(['heic bytes'], 'photo.heic', { type: 'image/heic' });
+    fireEvent.paste(title, { clipboardData: { items: [{ type: heic.type, getAsFile: () => heic }] } });
+    expect(await screen.findByRole('button', { name: 'Change' })).toBeVisible();
+    expect(io.heicTo).toHaveBeenCalledWith({ blob: heic, type: 'image/jpeg', quality: 0.92 });
+    fireEvent.change(title, { target: { value: 'Pasted cover' } });
+    await review();
+    io.invoke.mockResolvedValueOnce({ data: { trip_id: receipt.trip_id }, error: null });
+    fireEvent.click(screen.getByRole('button', { name: 'Propose trip' }));
+    await waitFor(() => expect(close).toHaveBeenCalledOnce());
+    const [name, options] = io.invoke.mock.calls[0];
+    expect(name).toBe('save-trip-cover');
+    expect(options.body).toMatchObject({ name: 'photo.jpg', type: 'image/jpeg' });
+    expect(options.headers['Content-Type']).toBe('image/jpeg');
+  });
+
+  it('keeps the newest cover when an earlier HEIC conversion finishes later', async () => {
+    let finish: (value: Blob) => void;
+    io.heicTo.mockReturnValueOnce(
+      new Promise<Blob>((resolve) => {
+        finish = resolve;
+      })
+    );
+    const objectUrl = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:latest-cover');
+    open('desktop');
+    await screen.findByPlaceholderText('e.g. Summer in Japan');
+    const input = screen.getByLabelText('Add cover image (or drag & drop)', { selector: 'input' });
+    fireEvent.change(input, { target: { files: [new File(['heic'], 'old.heic', { type: 'image/heic' })] } });
+    await waitFor(() => expect(io.heicTo).toHaveBeenCalledOnce());
+    const latest = new File(['jpeg'], 'latest.jpg', { type: 'image/jpeg' });
+    fireEvent.change(input, { target: { files: [latest] } });
+    await screen.findByRole('button', { name: 'Change' });
+    await act(async () => finish(new Blob(['old jpeg'], { type: 'image/jpeg' })));
+    expect(objectUrl).toHaveBeenCalledExactlyOnceWith(latest);
+  });
+
+  it('shows conversion errors and lets a new selection recover', async () => {
+    io.heicTo.mockRejectedValueOnce(new Error('Invalid image'));
+    vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:recovered');
+    open('desktop');
+    await screen.findByPlaceholderText('e.g. Summer in Japan');
+    const input = screen.getByLabelText('Add cover image (or drag & drop)', { selector: 'input' });
+    fireEvent.change(input, { target: { files: [new File(['bad'], 'bad.heic', { type: 'image/heic' })] } });
+    await screen.findByText('This photo could not be converted. Try a JPEG or PNG image.');
+    fireEvent.change(input, { target: { files: [new File(['png'], 'good.png', { type: 'image/png' })] } });
+    await screen.findByRole('button', { name: 'Change' });
+    expect(screen.queryByText('This photo could not be converted. Try a JPEG or PNG image.')).not.toBeInTheDocument();
+  });
+
+  it.each(['desktop', 'phone'] as const)(
+    'recovers a lost reply from the %s form using the same submission',
+    async (layout) => {
+      vi.setSystemTime(new Date('2026-11-23T23:59:00Z'));
+      io.rpc.mockResolvedValueOnce({ data: null, error: { code: '', message: 'Failed to fetch' } });
+      const callbacks = await openReview(layout);
+      fireEvent.click(screen.getByRole('button', { name: 'Propose trip' }));
+      const retry = await screen.findByRole('button', { name: 'Retry submission' });
+      expect(screen.getByText(/We couldn’t confirm your trip was saved/)).toBeVisible();
+      expect(screen.getByRole('button', { name: 'Back' })).toBeDisabled();
+      expect(callbacks.onClose).not.toHaveBeenCalled();
+      expect(io.rpc).toHaveBeenCalledExactlyOnceWith(
+        'create_family_trip_proposal_v2',
+        expect.objectContaining({
+          p_operation_id: expect.stringMatching(/^[0-9a-f-]{36}$/),
+          p_family_id: 'family-a',
+          p_country_ids: ['mx'],
+          p_start_date: null,
+          p_end_date: null,
+          p_day_count: 7,
+          p_currency_code: expect.any(String),
+        })
+      );
+
+      vi.setSystemTime(new Date('2026-11-24T00:01:00Z'));
+      fireEvent.click(retry);
+      await waitFor(() => expect(callbacks.onClose).toHaveBeenCalledOnce());
+      expect(io.rpc).toHaveBeenCalledTimes(2);
+      expect(io.rpc.mock.calls[1]).toEqual(io.rpc.mock.calls[0]);
+    }
+  );
+
+  it('starts a fresh submission after the database definitively rejects the first attempt', async () => {
+    io.rpc.mockResolvedValueOnce({
+      data: null,
+      error: { code: '22023', message: 'Choose travelers from this Family' },
+    });
+    const callbacks = await openReview('desktop');
+    fireEvent.click(screen.getByRole('button', { name: 'Propose trip' }));
+    expect(await screen.findByText('Choose travelers from this Family')).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Back' })).toBeEnabled();
+    fireEvent.click(screen.getByRole('button', { name: 'Propose trip' }));
+    await waitFor(() => expect(callbacks.onClose).toHaveBeenCalledOnce());
+    expect(io.rpc).toHaveBeenCalledTimes(2);
+    expect(io.rpc.mock.calls[1][1].p_operation_id).not.toBe(io.rpc.mock.calls[0][1].p_operation_id);
+  });
+
+  it('does not send a second request during submit and retries a missing receipt with the same ID', async () => {
+    let finish: () => void = () => {
+      throw new Error('Submission did not start');
+    };
+    io.rpc.mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          finish = () => resolve({ data: { trip_id: receipt.trip_id }, error: null });
+        })
+    );
+    const callbacks = await openReview('desktop');
+    const submit = screen.getByRole('button', { name: 'Propose trip' });
+    fireEvent.click(submit);
+    fireEvent.click(submit);
+    expect(io.rpc).toHaveBeenCalledOnce();
+    expect(screen.getByRole('button', { name: /Saving/ })).toBeDisabled();
+    finish();
+    fireEvent.click(await screen.findByRole('button', { name: 'Retry submission' }));
+    await waitFor(() => expect(callbacks.onClose).toHaveBeenCalledOnce());
+    expect(io.rpc.mock.calls[1]).toEqual(io.rpc.mock.calls[0]);
+  });
+
+  it('ignores a receipt after the account changes and refuses to resend it', async () => {
+    let finish: () => void = () => {
+      throw new Error('Submission did not start');
+    };
+    io.rpc.mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          finish = () => resolve({ data: receipt, error: null });
+        })
+    );
+    const callbacks = await openReview('phone');
+    fireEvent.click(screen.getByRole('button', { name: 'Propose trip' }));
+    useFamilyAuthStore.setState({ authUserId: 'auth-b', personId: 'person-b' });
+    finish();
+    await screen.findByText(/The Family account or access context changed/);
+    fireEvent.click(screen.getByRole('button', { name: 'Retry submission' }));
+    await screen.findByText(/The Family account or access context changed/);
+    expect(callbacks.onClose).not.toHaveBeenCalled();
+    expect(io.rpc).toHaveBeenCalledOnce();
+  });
+});
 
 describe('Family proposal dates through the dashboard forms', () => {
   it.each(['desktop', 'phone'] as const)(

@@ -41,6 +41,7 @@ export async function finalizePrivateUpload(body: {
   listId?: string
   journeyId?: string
   entryId?: string
+  expectedRevision?: number
   originalName?: string
   filename?: string
 }): Promise<Record<string, unknown>> {
@@ -59,6 +60,7 @@ export async function finalizePrivateUpload(body: {
         list_id: body.listId,
         journey_id: body.journeyId,
         entry_id: body.entryId,
+        expected_revision: body.expectedRevision,
         original_name: body.originalName,
         filename: body.filename,
       },

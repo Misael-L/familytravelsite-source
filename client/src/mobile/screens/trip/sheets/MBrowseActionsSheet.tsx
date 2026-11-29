@@ -36,6 +36,7 @@ export default function MBrowseActionsSheet({ planner, shell }: MTripSheetsProps
   const [daysOpen, setDaysOpen] = useState(false)
   // A tour goes onto a day by the rules every tour list shares (PR1-18); a place keeps its own way.
   const dayAssignment = useTourDayAssignment({ canAssign: canEditDays, onAssignToDay: planner.handleAssignToDay })
+  const canAddToDay = livePlace && isTourPlace(livePlace.id) ? dayAssignment.canAssign : canEditDays
   useEffect(() => { setDaysOpen(open && Boolean(payload.dayPicker)) }, [open, payload.dayPicker])
 
   // Hold the last place so the card content survives the exit animation.
@@ -110,7 +111,7 @@ export default function MBrowseActionsSheet({ planner, shell }: MTripSheetsProps
             {t('inspector.saveToCollection')}
           </button>
         )}
-        {canEditDays && planner.days.length > 0 && (
+        {canAddToDay && planner.days.length > 0 && (
           <>
             <button type="button" onClick={() => setDaysOpen(v => !v)} aria-expanded={daysOpen} className={rowCls}>
               <Calendar size={16} strokeWidth={2} className="flex-none text-m-muted" />

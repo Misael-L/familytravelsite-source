@@ -1,6 +1,7 @@
 import type { TranslationStrings } from '../types';
 
 const settings: TranslationStrings = {
+  'settings.about.licenses': 'Licencias y créditos',
   'settings.title': 'Ajustes',
   'settings.subtitle': 'Configura tus ajustes personales',
   'settings.tabs.display': 'Pantalla',

@@ -1,6 +1,11 @@
 import type { TranslationStrings } from '../types';
 
 const dashboard: TranslationStrings = {
+  'dashboard.confirm.copy.retry': 'Másolás újrapróbálása',
+  'dashboard.confirm.copy.familyBudget': 'Költségvetési tételek',
+  'dashboard.confirm.copy.familyOmissions': 'Autós útvonalak, túrák és napló',
+  'dashboard.confirm.copy.familyScope':
+    'A másolt foglalások függő állapotban indulnak. Az új csomaglista tartalmazza a család közös tételeit.',
   'dashboard.title': 'Utazásaim',
   'dashboard.subtitle.loading': 'Utazások betöltése...',
   'dashboard.subtitle.trips': '{count} utazás ({archived} archivált)',

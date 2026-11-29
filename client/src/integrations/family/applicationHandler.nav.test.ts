@@ -41,9 +41,9 @@ const originalAdapter = apiClient.defaults.adapter;
 const initialFeatures = useFamilyFeatureStore.getState();
 const pages = [
   { id: 'vacay', label: /vacay/i },
-  { id: 'journey', label: /journey/i },
   { id: 'atlas', label: /atlas/i },
   { id: 'collections', label: /collections/i },
+  { id: 'journey', label: /journey/i },
 ];
 
 function RouteLocation() {
@@ -85,9 +85,9 @@ describe('Family /addons through the real API adapter and add-on store', () => {
     expect(addons.map((addon) => addon.id)).not.toContain('roadtrip');
     expect(addons.filter((addon) => addon.type === 'global').map((addon) => addon.icon)).toEqual([
       'CalendarDays',
-      'Compass',
       'Globe',
       'Bookmark',
+      'Compass',
     ]);
   });
 
@@ -116,8 +116,14 @@ describe.each(surfaces)('Family handler-to-navigation: $name', ({ component, rol
       initialEntries: ['/dashboard'],
     });
     if (overflow) fireEvent.click(await screen.findByRole('button', { name: /^more$/i }));
-    for (const page of pages) {
-      expect(await screen.findByRole(role, { name: page.label })).toBeInTheDocument();
+    const links = await Promise.all(
+      [/my trips/i, ...pages.map((page) => page.label)].map((name) => screen.findByRole(role, { name }))
+    );
+    const groups = overflow ? [links.slice(0, 3), links.slice(3)] : [links];
+    for (const group of groups) {
+      group.slice(1).forEach((link, i) => {
+        expect(group[i].compareDocumentPosition(link) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      });
     }
     expect(screen.queryByRole(role, { name: /^tours$/i })).not.toBeInTheDocument();
     expect(screen.queryByRole(role, { name: /^packing$/i })).not.toBeInTheDocument();

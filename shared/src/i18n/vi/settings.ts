@@ -1,6 +1,7 @@
 import type { TranslationStrings } from '../types';
 
 const settings: TranslationStrings = {
+  'settings.about.licenses': 'Giấy phép và ghi nhận',
   'settings.offline.deviceRecovery': 'Khôi phục công việc chưa xác định chủ sở hữu trên thiết bị này',
   'settings.title': 'Cài đặt',
   'settings.subtitle': 'Định cấu hình cài đặt cá nhân của bạn',
@@ -63,6 +64,11 @@ const settings: TranslationStrings = {
   'settings.mapOpenFreeMapStylePlaceholder': 'Chọn kiểu OpenFreeMap',
   'settings.mapOpenFreeMapStyleHint':
     'Đặt trước hoặc kiểu OpenFreeMap URL. Kiểu OpenFreeMap hoạt động mà không cần mã thông báo.',
+  'settings.mapTilted3d': 'Chế độ xem 3D nghiêng',
+  'settings.mapSmoothEdges': 'Đường viền bản đồ mượt hơn',
+  'settings.mapRetainedChoice': "Lựa chọn Mapbox đã lưu được giữ nguyên. Bản dựng này hiển thị {map}.",
+  'settings.mapGlobeView': 'Chế độ xem địa cầu',
+  'settings.mapTerrainRelief': 'Địa hình',
   'settings.map3dBuildings': 'Tòa nhà & địa hình 3D',
   'settings.map3dHint': 'Cao độ + ép đùn tòa nhà 3D thực - hoạt động trên mọi phong cách, bao gồm cả vệ tinh.',
   'settings.mapHighQuality': 'Chế độ chất lượng cao',

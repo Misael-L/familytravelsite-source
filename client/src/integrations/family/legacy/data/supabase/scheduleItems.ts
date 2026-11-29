@@ -159,7 +159,7 @@ export function groupScheduleByCivilDay(
 
   const result = new Map<string, FamilyScheduleItem[]>();
   for (const day of days) {
-    const list = byCivil.get(day.civilDay) ?? [];
+    const list = day.civilDay ? (byCivil.get(day.civilDay) ?? []) : [];
     list.sort((a, b) => {
       if (a.sortOrder !== b.sortOrder) return a.sortOrder - b.sortOrder;
       return a.activity.localeCompare(b.activity);

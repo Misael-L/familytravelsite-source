@@ -151,6 +151,21 @@ describe('automatic daily travel times', () => {
 })
 
 describe('useRoadtripRoutes', () => {
+  it('keeps saved stops in order without offering or calling the router', () => {
+    const days = [day(1, 1), day(2, 2)]
+    const assignments = {
+      ...map(1, [{ id: 1, at: HAMBURG }, { id: 2, at: BERLIN }]),
+      ...map(2, [{ id: 3, at: LUENEBURG }]),
+    }
+    const { result } = renderHook(() =>
+      useRoadtripRoutes(7, days, assignments, 'driving', undefined, undefined, undefined, undefined, false))
+    expect(result.current.days.map(day => day.stops.map(stop => stop.assignmentId))).toEqual([[1, 2], [3]])
+    expect(result.current.loading).toBe(false)
+    expect(result.current.legRouter).toBeUndefined()
+    expect(result.current.reroute).toBeUndefined()
+    expect(calculateRouteWithLegs).not.toHaveBeenCalled()
+  })
+
   it('FE-ROADTRIP-ROUTES-001: routes a whole day in one request, not one per leg', async () => {
     const days = [day(1, 1)]
     const stops: StopSpec[] = [

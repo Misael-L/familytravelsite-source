@@ -68,5 +68,6 @@ describe('glProviders', () => {
     // Falls back to English when unset.
     expect(basemapLanguage(undefined)).toBe('en')
     expect(basemapLanguage('')).toBe('en')
+    expect(basemapLanguage('   ')).toBe('en')
   })
 })

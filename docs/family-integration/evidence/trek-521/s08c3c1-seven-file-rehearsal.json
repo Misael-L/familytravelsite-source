@@ -1,0 +1,456 @@
+{
+  "format": "family-seven-file-release-rehearsal-v1",
+  "client_date": "2026-11-28",
+  "baseline_commit": "335ad492b41a0ff802befcc282b2d6003998ffa4",
+  "source_sha256": {
+    "scripts/family/release_maintenance.py": "7dbe42c1ca2d98d6b11727324ecfe3f7f89f16528cf9c5d713cec65b65f5d6c8",
+    "scripts/family/release_media.py": "c7fea2113e2522f0f09cf05f1e777c49866c0c4ccc27021586aab9bc8a05c418",
+    "scripts/family/release_maintenance.test.py": "9af27c63922349dc7488415f717d466c7dffd38abd35f9a6d183ace45c99ff0c",
+    "scripts/family/media_control.py": "f59edb1fb95a78ba08022390bbfea5d126d5acb226fffee37ad5c403975e998b",
+    "scripts/family/media_control.test.py": "9945defca279fffdfbb950e3803fb46963566a077f1bd28391e9d71dd1e3710d",
+    "scripts/family/maintenance_replay.py": "01720e1382f313842b11e774523f9c3e4b9b203d48d56194c00c98d066156b13",
+    "scripts/family/recovery_migration.py": "d256a92d87d4dacd26a0b741071ec016e42e0b3ebad6b17086ff9464f640c644",
+    "docs/backend-origin/forward-migrations.json": "ec86942487fbad70aa2f9ce1358425e36523010d02c3019a8d7d3c4ee9b4edd9"
+  },
+  "new_migrations": 0,
+  "forward_migrations": [
+    {
+      "file": "20261127043658_family_security_session_and_profile_boundary.sql",
+      "sha256": "f77790bf739ccd979ecc712d2eb7dce3623875d28b890c24baaa4fabcc5b6ab1"
+    },
+    {
+      "file": "20261127053613_family_private_api_assurance.sql",
+      "sha256": "e32c47523811b565a270deb61ad50dbdb236b09b4b522e8f8879dc0763c56fa0"
+    },
+    {
+      "file": "20261127062547_family_invitation_request_boundary.sql",
+      "sha256": "2a77834224be67474008a7b26fbc237aeb7c56d722d51e566792030391f74ba8"
+    },
+    {
+      "file": "20261127064913_family_trip_file_read_boundary.sql",
+      "sha256": "0bbdd056ee4a79126e4109d1b841fc16f88005c2fb49e06ca34a43cc94c81d15"
+    },
+    {
+      "file": "20261127071209_family_registered_image_boundary.sql",
+      "sha256": "7b7eaefd7b33bd6d0bd8f86c4d0914098db7a233189a9bd0671b07779be23058"
+    },
+    {
+      "file": "20261128223911_family_export_attempt_fencing.sql",
+      "sha256": "f7fe8b9b50114130437809fa1498b7166294b4474c4b11540ad63c56ad6d2e6b"
+    },
+    {
+      "file": "20261128230529_family_export_artifact_retention.sql",
+      "sha256": "e4191f71ef08d3015c363c3339eb317700effa2477d8ae30340ddb1236886708"
+    }
+  ],
+  "target_schema": 193,
+  "source_migration_and_Edge_files_unchanged": true,
+  "qualification": {
+    "seven_file_window_and_controller": "local_service_tested",
+    "archived_data_combined_replay": "local_tested",
+    "production_physical_session_adapter": false,
+    "hosted_Edge_binding": false,
+    "prior_client_and_forward_failure_release_sequence": false,
+    "new_website_source_binding": false,
+    "production_rollout": false
+  },
+  "native_service_proof": {
+    "format": "family-seven-file-native-v1",
+    "checks": {
+      "abort186_restores_all_original_command_privileges": {
+        "passed": true
+      },
+      "abort186_restores_scheduler_and_removes_window": {
+        "passed": true
+      },
+      "grant_option_baseline_refused_without_changing_original_state": {
+        "passed": true
+      },
+      "concurrent_export_between_check_and_capture_refuses_pause": {
+        "passed": true
+      },
+      "refused_pause_preserves_original_controls_after_test_job_cleanup": {
+        "passed": true
+      },
+      "pause_closes_all_six_baseline_commands_and_three_API_roles": {
+        "passed": true
+      },
+      "job_fingerprint_accepts_identical_rows_from_another_timezone": {
+        "passed": true
+      },
+      "changed_baseline_receipt_refused": {
+        "passed": true
+      },
+      "changed_export_job_refused": {
+        "passed": true
+      },
+      "unexpected_worker_privilege_refused": {
+        "passed": true
+      },
+      "modified_scheduler_refused": {
+        "passed": true
+      },
+      "modified_storage_fence_refused": {
+        "passed": true
+      },
+      "foreign_window_refused": {
+        "passed": true
+      },
+      "failure_after_file_1_rolls_back_every_source_receipt_and_control": {
+        "passed": true
+      },
+      "failure_after_file_2_rolls_back_every_source_receipt_and_control": {
+        "passed": true
+      },
+      "failure_after_file_3_rolls_back_every_source_receipt_and_control": {
+        "passed": true
+      },
+      "failure_after_file_4_rolls_back_every_source_receipt_and_control": {
+        "passed": true
+      },
+      "failure_after_file_5_rolls_back_every_source_receipt_and_control": {
+        "passed": true
+      },
+      "failure_after_file_6_rolls_back_every_source_receipt_and_control": {
+        "passed": true
+      },
+      "failure_after_file_7_rolls_back_every_source_receipt_and_control": {
+        "passed": true
+      },
+      "seven_file_owner_loss_stops_and_quarantines_dump": {
+        "passed": true
+      },
+      "all_seven_sources_remain_uncommitted_on_same_owner": {
+        "passed": true
+      },
+      "real_controller_acknowledges_schema193_commit": {
+        "passed": true
+      },
+      "historical_method_refusal_preserves_real_committed_result": {
+        "passed": true
+      },
+      "all_thirteen_commands_and_API_remain_paused_at193": {
+        "passed": true
+      },
+      "legacy_completed_export_path_and_attempt_preserved": {
+        "passed": true
+      },
+      "partial186_abort_refused_after193_commit": {
+        "passed": true
+      },
+      "unsettled_cleanup_lease_refuses_secure_reopen": {
+        "passed": true
+      },
+      "secure_reopen_keeps_four_retired_commands_disabled": {
+        "passed": true
+      },
+      "secure_reopen_restores_only_intended_nine_worker_commands": {
+        "passed": true
+      },
+      "secure_reopen_retains_permanent_session_hook_and_scheduler": {
+        "passed": true
+      },
+      "real_member_bootstrap_reopens_under_permanent_hook": {
+        "passed": true
+      }
+    },
+    "schema": 193,
+    "actual_controller_and_pg_dump": true,
+    "actual_API_and_Storage_services": true,
+    "synthetic_only": true,
+    "hosted_changes": 0,
+    "dispatcher_binding": "synthetic recipe attestation only; hosted Edge binding unqualified",
+    "production_adapter_qualified": false
+  },
+  "native_service_proof_sha256": "4cf4ee1f4e839d3bc60c38cd8a48ecf62a467303f409f3da55422e646cd95d33",
+  "HTTP_admission_proof": {
+    "format": "family-maintenance-initial-http-probe-v1",
+    "checks": {
+      "synthetic_auth_user_created": {
+        "passed": true
+      },
+      "real_password_sign_in": {
+        "passed": true
+      },
+      "API_read_before_pause": {
+        "passed": true
+      },
+      "API_read_RPC_POST_before_pause": {
+        "passed": true
+      },
+      "Storage_authenticated_upload_before_pause": {
+        "passed": true
+      },
+      "Storage_signed_upload_issued_before_pause": {
+        "passed": true
+      },
+      "PostgREST_reload_installs_PT503_pause": {
+        "passed": true
+      },
+      "API_POST_closed_anon": {
+        "passed": true
+      },
+      "API_POST_closed_member": {
+        "passed": true
+      },
+      "API_POST_closed_service": {
+        "passed": true
+      },
+      "API_GET_read_kept_during_pause": {
+        "passed": true
+      },
+      "Storage_authenticated_upload_closed_during_pause": {
+        "passed": true
+      },
+      "Storage_preissued_signed_upload_probe_completed": {
+        "passed": true,
+        "status": 200,
+        "accepted_during_RLS_pause": true
+      },
+      "Storage_service_role_upload_probe_completed": {
+        "passed": true,
+        "status": 200,
+        "accepted_during_RLS_pause": true
+      },
+      "Storage_new_ordinary_signed_upload_admission_closed": {
+        "passed": true
+      }
+    },
+    "baseline": 186,
+    "real_PostgREST": true,
+    "real_GoTrue": true,
+    "real_Storage": true,
+    "only_synthetic_data": true,
+    "hosted_changes": 0,
+    "window_left_paused_for_followup": true
+  },
+  "HTTP_admission_proof_sha256": "e3bf329dd7f6641b736b49ce39ce3f97b7191449d3cee67770466a4108fc5738",
+  "archived_data_replay": {
+    "format": "family-seven-file-archived-replay-v1",
+    "checks": {
+      "archived_abort186_restores_exact_schema_receipts_exports_cron_hook_and_ACLs": {
+        "passed": true
+      },
+      "archived_failure_after_file_1_rolls_back_entire_group": {
+        "passed": true
+      },
+      "archived_failure_after_file_2_rolls_back_entire_group": {
+        "passed": true
+      },
+      "archived_failure_after_file_3_rolls_back_entire_group": {
+        "passed": true
+      },
+      "archived_failure_after_file_4_rolls_back_entire_group": {
+        "passed": true
+      },
+      "archived_failure_after_file_5_rolls_back_entire_group": {
+        "passed": true
+      },
+      "archived_failure_after_file_6_rolls_back_entire_group": {
+        "passed": true
+      },
+      "archived_failure_after_file_7_rolls_back_entire_group": {
+        "passed": true
+      },
+      "archived_exact_group_commits_all_seven_receipts": {
+        "passed": true
+      },
+      "archived_commit_keeps_all_thirteen_commands_and_scheduler_paused": {
+        "passed": true
+      },
+      "archived_abort186_refused_after193_commit": {
+        "passed": true
+      },
+      "archived_active_unsettled_cleanup_blocks_reopen": {
+        "passed": true
+      },
+      "archived_expired_unsettled_cleanup_blocks_reopen": {
+        "passed": true
+      },
+      "archived_settled_does_not_block_secure_reopen": {
+        "passed": true
+      },
+      "archived_unclaimed_retry_does_not_block_secure_reopen": {
+        "passed": true
+      },
+      "archived_secure_reopen_keeps_four_retired_commands_disabled": {
+        "passed": true
+      },
+      "archived_secure_reopen_restores_nine_intended_worker_commands": {
+        "passed": true
+      },
+      "archived_secure_reopen_preserves_permanent_hook_and_cron": {
+        "passed": true
+      }
+    },
+    "backup_dump_sha256": "9712d0a626bde1a2b712f16b013a94b5619b142b5cbd202b196fc70e5dfd4886",
+    "schema": 193,
+    "exact_forward_files": 7,
+    "all_failure_rollbacks": true,
+    "same_owner_transaction_group": true,
+    "no_HTTP_or_Storage_services_attached": true,
+    "no_network_or_ports": true,
+    "hosted_changes": 0,
+    "dispatcher_binding": "synthetic recipe attestation only; no Edge deployed",
+    "media_bytes_uploaded": false
+  },
+  "archived_data_replay_sha256": "ca099b9c7ac1524b1ab17edf47c10ccbdcec117de031ca34f4f147985c1d94d6",
+  "SQL_contracts": {
+    "format": "family-restored-candidate-contracts-v1",
+    "sql_suites": [
+      {
+        "file": "supabase/tests/family_export_attempt_fencing.sql",
+        "source_sha256": "10f723b14fed9bfe8f7bfb70102d4ec7ea7230c9a903e615155e581bf272f207",
+        "assertions": 24,
+        "all_passed": true,
+        "fixtures_rolled_back": true,
+        "test_source_unchanged": true
+      },
+      {
+        "file": "supabase/tests/family_export_artifact_retention.sql",
+        "source_sha256": "c6b359682f450c48f54c2123a720f4e4e37ac3aff463e2ad06755e966cc78596",
+        "assertions": 34,
+        "all_passed": true,
+        "fixtures_rolled_back": true,
+        "test_source_unchanged": true
+      },
+      {
+        "file": "supabase/tests/family_security_session_boundary.sql",
+        "source_sha256": "5ba4a2c4f97fb41ca38643463559cd4e204d40ea975c978f58d0ed1cbd8f49c8",
+        "assertions": 74,
+        "all_passed": true,
+        "fixtures_rolled_back": true,
+        "test_source_unchanged": true
+      },
+      {
+        "file": "supabase/tests/family_private_api_assurance.sql",
+        "source_sha256": "b3337c4091470e1a3cbe7deb5f985f0e4692d388547c37e9ecef37df0d9fa13e",
+        "assertions": 36,
+        "all_passed": true,
+        "fixtures_rolled_back": true,
+        "test_source_unchanged": true
+      },
+      {
+        "file": "supabase/tests/family_flexible_trip_calendar.sql",
+        "source_sha256": "77639a532531e40d4b44ea2e19b60ac81a33af3605faf4ab4bf24dc896ea4c96",
+        "assertions": 30,
+        "all_passed": true,
+        "fixtures_rolled_back": true,
+        "test_source_unchanged": true
+      },
+      {
+        "file": "supabase/tests/family_new_trip_cover.sql",
+        "source_sha256": "fab4e542216f7bfb6bb9658bf282a3040b0e6b85f24f97a2f0d47b48d6dd8de7",
+        "assertions": 6,
+        "all_passed": true,
+        "fixtures_rolled_back": true,
+        "test_source_unchanged": true
+      }
+    ],
+    "total_sql_assertions": 204,
+    "unchanged_archived_storage_object_policies": 29,
+    "added_restrictive_authenticated_storage_policies": 4,
+    "auth_storage_http_services_attached": false,
+    "hosted_acceptance_claimed": false,
+    "production_mutations": 0
+  },
+  "SQL_contracts_sha256": "090a0bb442b31eb896a3ee4df0e6c1ea936d820c271d2d062225298cf6aefe3a",
+  "preservation": {
+    "format": "family-migration-preservation-v1",
+    "archived_projections_preserved": 276,
+    "archived_rows_preserved": 300227,
+    "old_migration_ledger_rows_preserved": 186,
+    "new_migration_ledger_rows": 7,
+    "new_columns_excluded_from_original_projection": true,
+    "all_original_projection_multisets_match": true,
+    "original_role_records_preserved": 32,
+    "original_memberships_preserved": 22,
+    "archived_sequence_states_preserved": 6,
+    "production_mutations": 0
+  },
+  "preservation_sha256": "26437ca05435d3a2b1429dd40bddfdc16ed67ca436d16fa8bc376e55a5d9d3b4",
+  "helper_tests": {
+    "new_profile_cases": 8,
+    "existing_cases": 34,
+    "total": 42,
+    "all_passed": true
+  },
+  "review_corrections": [
+    {
+      "issue": "Export arrives after the first admission check.",
+      "resolution": "Recheck when recording and validating snapshot. Real second connection commits a queued job in the gap; pause refuses and preserves it."
+    },
+    {
+      "issue": "Timestamp JSON fingerprint varies by session TimeZone.",
+      "resolution": "Pin UTC in session, acquisition, window and restore paths; real controller starts in Pacific/Honolulu and commits successfully."
+    },
+    {
+      "issue": "Service grant options or nonowner grantor cannot be reconstructed by plain GRANT.",
+      "resolution": "Refuse unsupported baseline before pause commits; exact original state remains intact."
+    },
+    {
+      "issue": "Historical method rejection mutates a committed controller.",
+      "resolution": "Terminal phase check preserves committed phase, capture digest and accepted capture."
+    }
+  ],
+  "scope_limits": [
+    "Reopen requires a pinned dispatcher attestation; fixture attestation is synthetic, not hosted deployment verification.",
+    "Source receipt uses one original file text-array element, not a claim to reproduce CLI statement splitting.",
+    "Media locks and API admission checks do not establish a global Auth/platform freeze or full external-byte recovery.",
+    "Existing verified backup is restored freshly; no new hosted backup was captured in this checkpoint.",
+    "Original five-file proofs remain historical; this profile explicitly qualifies the combined seven-file local group.",
+    "Hosted acceptance, previous-client behavior, exact production adapter/deadlines, four Edge replacements and website/source binding remain pending."
+  ],
+  "first_iteration": {
+    "counted_native_checks": 26,
+    "invalid_cleanup_fixture_assertion_excluded": true,
+    "excluded_reason": "Nonexistent attempt column produced42703, not a valid refusal; final corrected fixture requires55000 and passes.",
+    "four_review_findings_fixed_before_final_rehearsal": true,
+    "earlier_proof_sha256": "93b71b0fe6d80fb79f53064230ad4da63b9c3d599db83be4fa48eb84b3f6362b"
+  },
+  "resource_interruption": {
+    "Docker_enumeration_timed_out_before_new_offline_target_created": true,
+    "pinned_Engine_API": "1.51",
+    "completed_owned_fixtures_released_before_retry": true,
+    "Docker_restarted": false,
+    "Docker_pruned_or_resized": false,
+    "final_rehearsal_completed": true
+  },
+  "private_recipe_sha256": {
+    "native": "15a0e0726c69530399124a462873c18c986bf327149c98050622b1af5df1f973",
+    "native_transport": "cc50fe46185b30267019a74f06f70cab9a6952164f63cc7aba5448ed12e68437",
+    "offline_restore": "0dd822003874be5253492867e9960bb0dad08f0058126a9c31d5d41cec798851",
+    "offline_qualification": "f50f036dd7b20f806212f5bea0a4bfe5d32f7f992964464a18aa02b120f45e68",
+    "offline_contracts": "bb6a12fe0619265e552266ebb412d744da0c57d57707373ab8e08a362f28c8e9",
+    "offline_preservation": "db0b199e089afe14b02fb56a6a3a2983375a257e74a5c55c3f21a09c10c59efc"
+  },
+  "fixture_cleanup": {
+    "iterations": 2,
+    "owned_containers_removed": 14,
+    "owned_RAM_volumes_removed": 6,
+    "owned_scoped_networks_removed": 2,
+    "all_task_resources_removed": true,
+    "all_resources_preexisting_task_preserved": true,
+    "images_preserved": true,
+    "later_snapshot_difference": "Only earlier fixtures owned by this same task were deliberately removed; original snapshots are unmodified.",
+    "original_backup_dump_sha256": "9712d0a626bde1a2b712f16b013a94b5619b142b5cbd202b196fc70e5dfd4886",
+    "original_backup_unchanged": true,
+    "generated_plain_SQL_copies_removed": true,
+    "Docker_restart_prune_or_resize": false,
+    "hosted_changes": 0
+  },
+  "service_images": {
+    "images": [
+      "\"public.ecr.aws/supabase/gotrue:v2.192.0\" \"sha256:55317705734c469aa56fde1b0915480102863e3cc2a50b8431d451b1d838d687\"",
+      "\"public.ecr.aws/supabase/kong:2.8.1\" \"sha256:a5957d67fc55af3d11bdbd87de76f7480e3c4d8bcb715d6cfd01922780f46ea9\"",
+      "\"public.ecr.aws/supabase/postgres:17.12.0.000\" \"sha256:7f9767b254b1c1fbb6621fa2224d1a7dc11b9d149c554ea749643bb1d921559f\"",
+      "\"public.ecr.aws/supabase/postgrest:v14.14\" \"sha256:b9d08b0ef5306d50304e6e05bfc88ca35a04bcddc7a1c3d38950b8df70a5ebda\"",
+      "\"public.ecr.aws/supabase/storage-api:v1.62.5\" \"sha256:e6d99645dcd8e8c2e3cb9a70c75c90bd291ba4d2a418cd6feca3b3ab87e639ac\"",
+      "\"sha256:7f9767b254b1c1fbb6621fa2224d1a7dc11b9d149c554ea749643bb1d921559f\" \"sha256:7f9767b254b1c1fbb6621fa2224d1a7dc11b9d149c554ea749643bb1d921559f\""
+    ]
+  },
+  "hosted_changes": 0,
+  "source_published": false,
+  "Cloudflare_uploaded_or_activated": false,
+  "owner_action_required": false
+}

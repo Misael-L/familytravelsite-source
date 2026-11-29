@@ -1,20 +1,20 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { useTranslation } from '../../i18n';
 import { useAuthStore } from '../../store/authStore';
 import { useSettingsStore } from '../../store/settingsStore';
 import type { Place } from '../../types';
-import { normalizeStyleForProvider } from '../Map/glProviders';
+import { normalizeStyleForProvider, type GlMapProvider } from '../Map/glProviders';
 import { useWebGL2 } from '../Map/glSupport';
 import { useToast } from '../shared/Toast';
 import {
-  type MapProvider,
   mapboxOffered,
   mapPresetsFor,
   normalizeProvider,
   previewPlace,
   slotStyle,
   styleForProvider,
+  type MapProvider,
 } from './mapSettingsModel';
 
 export interface MapSettingsFormOptions {
@@ -46,10 +46,12 @@ export function useMapSettingsForm({ mirrorStyleBeforeSave = false }: MapSetting
   const [mapboxStyle, setMapboxStyle] = useState<string>(
     styleForProvider(initialProvider, slotStyle(initialProvider, settings))
   );
+  const styleDrafts = useRef<Partial<Record<GlMapProvider, string>>>({});
   const [mapbox3d, setMapbox3d] = useState<boolean>(settings.mapbox_3d_enabled !== false);
   const [mapboxQuality, setMapboxQuality] = useState<boolean>(settings.mapbox_quality_mode === true);
 
   useEffect(() => {
+    styleDrafts.current = {};
     const nextProvider = normalizeProvider(settings.map_provider);
     setProvider(nextProvider);
     setMapTileUrl(settings.map_tile_url || '');
@@ -73,7 +75,12 @@ export function useMapSettingsForm({ mirrorStyleBeforeSave = false }: MapSetting
       const glStyle = provider === 'leaflet' ? mapboxStyle : normalizeStyleForProvider(provider, mapboxStyle);
       if (mirrorStyleBeforeSave) setMapboxStyle(glStyle);
       // Save into the active provider's own slot so the other provider's style survives.
-      const stylePatch = provider === 'maplibre-gl' ? { maplibre_style: glStyle } : { mapbox_style: glStyle };
+      const stylePatch =
+        provider === 'leaflet'
+          ? {}
+          : provider === 'maplibre-gl'
+            ? { maplibre_style: glStyle }
+            : { mapbox_style: glStyle };
       await updateSettings({
         map_provider: provider,
         map_tile_url: mapTileUrl,
@@ -94,8 +101,13 @@ export function useMapSettingsForm({ mirrorStyleBeforeSave = false }: MapSetting
   };
 
   const changeProvider = (nextProvider: MapProvider) => {
+    if (provider !== 'leaflet') styleDrafts.current[provider] = mapboxStyle;
     setProvider(nextProvider);
-    if (nextProvider !== 'leaflet') setMapboxStyle(styleForProvider(nextProvider, mapboxStyle));
+    if (nextProvider !== 'leaflet') {
+      setMapboxStyle(
+        styleDrafts.current[nextProvider] ?? styleForProvider(nextProvider, slotStyle(nextProvider, settings))
+      );
+    }
   };
 
   // Only CARTO burns a watermark into keyless tiles, so the nudge is scoped to its hosts.

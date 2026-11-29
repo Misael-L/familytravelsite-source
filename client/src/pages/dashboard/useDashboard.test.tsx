@@ -13,6 +13,7 @@ import { buildUser, buildTrip } from '../../../tests/helpers/factories';
 import { addListener } from '../../api/websocket';
 import { TranslationProvider } from '../../i18n/TranslationContext';
 import { useAuthStore } from '../../store/authStore';
+import * as familyRuntime from '../../integrations/family/runtime';
 import { useDashboard } from './useDashboard';
 import type { DashboardTrip } from './dashboardModel';
 
@@ -299,6 +300,33 @@ describe('useDashboard', () => {
     expect(toastCalls).toContainEqual(['Failed to restore trip', 'error']);
   });
 
+  it('keeps a Family copy dialog open and retries the same request after a lost reply', async () => {
+    const family = vi.spyOn(familyRuntime, 'isFamilyFrontendActive').mockReturnValue(true);
+    try {
+      const requests: unknown[] = [];
+      server.use(http.post('/api/trips/:id/copy', async ({ request }) => {
+        const body = await request.json() as { title: string; operation_id?: string };
+        requests.push(body);
+        if (requests.length === 1) return HttpResponse.error();
+        return HttpResponse.json({ trip: { ...PARIS, id: 300, title: body.title } });
+      }));
+      const { result } = await mountLoaded();
+      act(() => { result.current.setCopyTrip(PARIS); });
+      await act(async () => { await result.current.confirmCopy(); });
+
+      expect(result.current.copyTrip?.id).toBe(PARIS.id);
+      expect(result.current.copyRetry).toBe(true);
+      expect(requests).toEqual([expect.objectContaining({
+        title: 'Paris Adventure (copy)', operation_id: expect.stringMatching(/^[0-9a-f-]{36}$/),
+      })]);
+      await act(async () => { await result.current.confirmCopy(); });
+      expect(requests[1]).toEqual(requests[0]);
+      expect(result.current.copyTrip).toBeNull();
+    } finally {
+      family.mockRestore();
+    }
+  });
+
   it('FE-HOOK-DASH-019: copying adds the duplicate and clears the dialog', async () => {
     server.use(http.post('/api/trips/:id/copy', async ({ request }) => {
       const body = await request.json() as { title: string };
@@ -448,6 +476,19 @@ describe('useDashboard', () => {
 });
 
 describe('useDashboard: trips changed elsewhere', () => {
+  it('shows a submitted Family proposal without reloading the dashboard', async () => {
+    const view = await mountLoaded();
+    const proposal = buildTrip({ id: 104, title: 'Mexico City Weekend', start_date: '2028-08-01', end_date: '2028-08-05' });
+    server.use(http.get('/api/trips', ({ request }) => HttpResponse.json({
+      trips: new URL(request.url).searchParams.has('archived') ? [ROME] : [PARIS, TOKYO, proposal],
+    })));
+    act(() => window.dispatchEvent(new CustomEvent('family:trips-changed')));
+    await waitFor(() => expect(
+      [view.result.current.spotlight, ...view.result.current.gridTrips].some((trip) => trip?.id === proposal.id)
+    ).toBe(true));
+    expect(view.result.current.isLoading).toBe(false);
+  });
+
   it('FE-BCAST-018: trips:changed reads the list again quietly, once per burst', async () => {
     vi.mocked(addListener).mockClear();
     const view = await mountLoaded();

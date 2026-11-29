@@ -196,7 +196,7 @@ function waitForTakeover(reg: ServiceWorkerRegistration, version: string): Promi
  * lost signal in that window could no longer start it offline, and it threw
  * away the map tiles and files the user had downloaded on purpose.
  */
-export async function reconcileAppVersion(reported: unknown): Promise<void> {
+export async function reconcileAppVersion(reported: unknown, compareBundleVersion = false): Promise<void> {
   const version = asReleaseTag(reported)
   if (!version) return
   // The app's sign-in runs in this browser: a reload now could land on an older
@@ -209,12 +209,16 @@ export async function reconcileAppVersion(reported: unknown): Promise<void> {
   } catch {
     return
   }
-  if (!storedVersion) {
+  // A Family release descriptor and its bundle share one version. The marker
+  // belongs to the origin, so another tab may have advanced it before this
+  // tab finishes loading HTML from the previous worker.
+  const staleWorkerPage = compareBundleVersion && servedBy !== null && !!BUNDLE_VERSION && version !== BUNDLE_VERSION
+  if (!storedVersion && !staleWorkerPage) {
     // The first launch on this device runs whatever the server just served.
     markApplied(version)
     return
   }
-  if (storedVersion === version) return
+  if (storedVersion === version && !staleWorkerPage) return
 
   let reg: ServiceWorkerRegistration | undefined
   try {

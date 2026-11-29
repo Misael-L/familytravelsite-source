@@ -17,6 +17,7 @@ import type { RoadtripVias } from '../../components/Roadtrip/useRoadtripVias'
 import { roadtripStopList } from '../../utils/dayRouteVias'
 import { useLoadRoadtripSettings } from '../../hooks/useRoadtripSettings'
 import { roadtripPreferencesRepo } from '../../repo/roadtripPreferencesRepo'
+import { hostedRoadtripToursTripId, isFamilyRoadtripToursPreview, isHostedRoadtripToursReadOnly } from '../../integrations/family/routePlanningPreview'
 import { useAuthStore } from '../../store/authStore'
 import { publishRoadtripPreferences } from '../../store/roadtripPreferencesStore'
 import type { TripStoreState } from '../../store/tripStore'
@@ -87,6 +88,8 @@ export function useRoadtripFeed(options: RoadtripFeedOptions) {
   if (activeTab === 'roadtrip') roadtripTabSeen.current = true
   const roadtripFeedActive = !!enabledAddons.roadtrip
     && (roadtripMode || (isMobile && (activeTab === 'roadtrip' || roadtripTabSeen.current)))
+  const savedRouteOnly = isHostedRoadtripToursReadOnly()
+  const planReady = !hostedRoadtripToursTripId() || trip?.id === tripId
   const roadtripPreferencesState = useLoadRoadtripSettings(tripId, !!enabledAddons.roadtrip)
   useEffect(() => {
     if (roadtripPreferencesState.failed) toast.error(t('common.error'))
@@ -94,7 +97,7 @@ export function useRoadtripFeed(options: RoadtripFeedOptions) {
   const dailyTimesActive = !!dayWindow(roadtripSettings.roadtrip_day_start, roadtripSettings.roadtrip_day_end)
   // Fed from the same flag as the routing round: without the boundaries the phone
   // would draw a drive that never ends for the night.
-  const dayBoundaries = useDayBoundaries(tripId, roadtripFeedActive && dailyTimesActive, assignments)
+  const dayBoundaries = useDayBoundaries(tripId, roadtripFeedActive && dailyTimesActive && !savedRouteOnly, assignments)
   useEffect(() => { if (dayBoundaries.stale) toast.error(t('trip.toast.loadError')) }, [dayBoundaries.stale, toast, t])
   const resetDayBoundaries = dayBoundaries.editable && dayBoundaries.boundaries.length && can('day_edit', trip) ? async () => {
     try {
@@ -104,7 +107,7 @@ export function useRoadtripFeed(options: RoadtripFeedOptions) {
   const refuel = useRefuelSearch()
   const roadtripRoutes = useRoadtripRoutes(
     tripId,
-    roadtripFeedActive && roadtripPreferencesState.ready ? days : EMPTY_DAYS,
+    roadtripFeedActive && roadtripPreferencesState.ready && planReady ? days : EMPTY_DAYS,
     // Deliberately the stored list, not the filtered one: the drive wants the
     // service stops and the night a lodging booking put on the map, and the filter
     // useTripPlanner puts on `assignments` only exists to keep those out of a day list
@@ -115,6 +118,7 @@ export function useRoadtripFeed(options: RoadtripFeedOptions) {
     dayBoundaries.boundaries,
     tripAccommodations,
     roadtripFeedActive ? reservations : EMPTY_RESERVATIONS,
+    !savedRouteOnly,
   )
   /**
    * The bookings the drive is seamed by, drawn as their own arcs beside the roads: a
@@ -322,17 +326,22 @@ export function useRoadtripFeed(options: RoadtripFeedOptions) {
    * per-user preferences on the settings table, the same path the map provider and the
    * distance unit take, and they are read locally the moment they change.
    */
+  const roadtripSettingsEditable = roadtripPreferencesState.ready && (
+    isFamilyRoadtripToursPreview() ? roadtripPreferencesState.editable : can('day_edit', trip)
+  )
   const saveRoadtripLimit = useCallback(async (key: string, value: number | string | boolean) => {
     try {
-      if (!can('day_edit', trip) || !roadtripPreferencesState.ready) return
+      if (!roadtripSettingsEditable) return
       const userId = useAuthStore.getState().user?.id
       if (!userId) return
       const preferences = await roadtripPreferencesRepo.update(tripId, { [key]: value })
       publishRoadtripPreferences(userId, tripId, preferences)
-    } catch {
-      toast.error(t('places.saveError'))
+    } catch (error) {
+      const code = (error as { response?: { data?: { code?: string } } } | null)?.response?.data?.code
+      const conflict = code === 'route_preferences_conflict'
+      toast.error(t(conflict ? 'family.routePlanning.conflict' : 'places.saveError'))
     }
-  }, [tripId, trip, can, roadtripPreferencesState.ready, toast, t])
+  }, [tripId, roadtripSettingsEditable, toast, t])
 
   const dayBoundaryControls = useMemo<DayBoundaryControls | undefined>(() => {
     if (!dayBoundaries.editable || !can('day_edit', trip) || !roadtripRoutes.boundaryPath?.length) return undefined
@@ -351,7 +360,7 @@ export function useRoadtripFeed(options: RoadtripFeedOptions) {
   }, [dayBoundaries.editable, dayBoundaries.boundaries, dayBoundaries.save, can, trip, roadtripRoutes, t, toast])
 
   return {
-    roadtripActive, roadtripFeedActive, roadtripPreferencesState, dailyTimesActive, dayBoundaries, resetDayBoundaries,
+    roadtripActive, roadtripFeedActive, roadtripPreferencesState, roadtripSettingsEditable, dailyTimesActive, dayBoundaries, resetDayBoundaries,
     roadtripVias, refuel, roadtripRoutes, roadtripConnections, roadtripCorridor, followTrack, roadtripViaCounts,
     roadtripStopsOf, viaLiesBefore, viasAfterInsert, collapsedRoadtripDays, toggleRoadtripDay,
     roadtripMapLines, roadtripMapPlaces, dawarichHiddenDates, roadtripLineColors, saveRoadtripLimit, dayBoundaryControls,

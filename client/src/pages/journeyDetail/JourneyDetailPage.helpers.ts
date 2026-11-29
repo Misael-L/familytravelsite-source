@@ -1,6 +1,7 @@
 import { PROVIDER_SELECT_ALL_MAX_PAGES } from '@trek/shared';
 import { isValidGeoPoint, type GeoPoint } from '../../components/Journey/journeyGeo';
-import type { JourneyEntry } from '../../store/journeyStore';
+import { getSupabaseUrl } from '../../integrations/family/legacy/data/supabase/env';
+import type { JourneyEntry, JourneyPhoto } from '../../store/journeyStore';
 import { localIsoDate } from '../../utils/localDate';
 import { GRADIENTS } from './JourneyDetailPage.constants';
 
@@ -85,8 +86,23 @@ export function formatDate(d: string, locale?: string): { weekday: string; month
   };
 }
 
-export function photoUrl(p: { photo_id: number }, size: 'thumbnail' | 'original' = 'thumbnail'): string {
-  return `/api/photos/${p.photo_id}/${size}`;
+export function photoUrl(
+  p: Pick<JourneyPhoto, 'photo_id' | 'file_path' | 'thumbnail_path'> & { provider?: string | null },
+  size: 'thumbnail' | 'original' = 'thumbnail'
+): string {
+  const fallback = `/api/photos/${p.photo_id}/${size}`;
+  if (p.provider === 'family') {
+    const signed = size === 'thumbnail' ? p.thumbnail_path ?? p.file_path : p.file_path ?? p.thumbnail_path;
+    if (signed) {
+      try {
+        const source = getSupabaseUrl().replace(/\/+$/, '');
+        if (signed.startsWith(`${source}/storage/v1/object/sign/journey-media/`)) return signed;
+      } catch {
+        return fallback;
+      }
+    }
+  }
+  return fallback;
 }
 
 /**

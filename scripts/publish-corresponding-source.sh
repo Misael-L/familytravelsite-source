@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # FamilyTravelSite §39 / §47 — sanitized AGPL corresponding-source snapshot.
-# Tracked files only (git archive). Never copies .env*, .wrangler, dist, or untracked plans.
+# Tracked files only (archive, or verified Git objects for the website component).
+# Never copies .env*, .wrangler, dist, or untracked plans.
 # Mirror publication is atomic (main + source tag). Never a partial main/tag state.
 set -euo pipefail
 umask 077
@@ -12,6 +13,7 @@ CHECK_ONLY=0
 VERIFY_BUILD=0
 PUSH=0
 ORPHAN=0
+WEBSITE_ONLY=0
 OUT_DIR=""
 REMOTE="${SOURCE_MIRROR_REMOTE:-https://github.com/Misael-L/familytravelsite-source.git}"
 WORKERS_BUILD_UUID="${WORKERS_BUILD_UUID:-}"
@@ -29,6 +31,7 @@ Usage: scripts/publish-corresponding-source.sh [options]
   --check                     Archive + artifact secret scan only (default when --push is omitted)
   --origin <url>              Exact approved production or integration-preview origin
   --verify-build              Run npm ci && npm run build:web in a clean extract, then scan dist
+  --website-only              Export the reviewed website component; --push requires --verify-build
   --push                      Atomically push mirror main and source tag to SOURCE_MIRROR_REMOTE
   --expected-main-oid <sha>   Required when the mirror already has main (lease)
   --orphan                    Replace mirror main; requires --expected-main-oid; force-with-lease only
@@ -60,6 +63,10 @@ while [[ $# -gt 0 ]]; do
       ;;
     --verify-build)
       VERIFY_BUILD=1
+      shift
+      ;;
+    --website-only)
+      WEBSITE_ONLY=1
       shift
       ;;
     --push)
@@ -97,6 +104,10 @@ done
 if [[ "$PUSH" -eq 0 ]]; then
   CHECK_ONLY=1
 fi
+if [[ "$WEBSITE_ONLY" -eq 1 && "$PUSH" -eq 1 && "$VERIFY_BUILD" -ne 1 ]]; then
+  echo "Website-only publication requires --verify-build; nothing was pushed." >&2
+  exit 2
+fi
 
 if [[ "$ORPHAN" -eq 1 && -z "$EXPECTED_MAIN_OID" ]]; then
   echo "Refusing orphan replacement without --expected-main-oid" >&2
@@ -110,6 +121,12 @@ fi
 
 cd "$SOURCE_ROOT"
 FULL_SHA="$(git rev-parse --verify --end-of-options "${COMMIT}^{commit}")"
+# A backend import is not permission to publish its private origin source.
+# Resolve this boundary deliberately before the next public release.
+if [[ "$PUSH" -eq 1 && "$WEBSITE_ONLY" -eq 0 ]] && git cat-file -e "${FULL_SHA}:docs/backend-origin/import-manifest.json" 2>/dev/null; then
+  echo "Refusing public publication: consolidated backend source/license boundary requires explicit review; nothing was pushed." >&2
+  exit 2
+fi
 SHORT_SHA="$(git rev-parse --short=7 "$FULL_SHA")"
 SUBJECT="$(git log -1 --format='%s' "$FULL_SHA")"
 STAMP="$(date -u +%Y%m%d)"
@@ -120,11 +137,11 @@ fi
 
 # Inspect the immutable Git tree and all tar members before creating source files.
 # Only this reviewed operational plan may be omitted; changed content needs review.
-OUT_DIR="$(python3 - "$SOURCE_ROOT" "$FULL_SHA" "$OUT_DIR" "$DEPLOYMENT_ORIGIN" "$PUSH" "$REMOTE" <<'ARCHIVE_PY'
+OUT_DIR="$(python3 - "$SOURCE_ROOT" "$FULL_SHA" "$OUT_DIR" "$DEPLOYMENT_ORIGIN" "$PUSH" "$REMOTE" "$WEBSITE_ONLY" "$SCRIPT_ROOT/scripts/family" <<'ARCHIVE_PY'
 from pathlib import Path, PurePosixPath
 import hashlib, json, os, re, subprocess, sys, tarfile, tempfile
 from urllib.parse import urlsplit
-source, commit, output, origin, push, remote = sys.argv[1:]
+source, commit, output, origin, push, remote, website_only, driver_scripts = sys.argv[1:]
 # Public metadata must not embed remote credentials or signed query strings.
 if any(c in remote for c in ('\n', '\r', '\x00')):
     raise SystemExit('Invalid source mirror remote')
@@ -156,6 +173,13 @@ root = root.resolve(strict=True)
 extract = root / 'extract'
 if any(os.path.lexists(root / name) for name in ('extract', 'mirror', 'build', 'source-archive.json')):
     raise SystemExit('Output already contains publication work; choose a fresh --out')
+if website_only == '1':
+    # Load the trusted driver, never execute code from --source-repo.
+    sys.path.insert(0, driver_scripts)
+    from website_component_source import export_component
+    export_component(source, commit, root)
+    print(root)
+    raise SystemExit(0)
 plan = '.cursor/plans/existing-family-backend-integration.plan.md'
 plan_hash = 'c4677c13b949e3f714fe3f07f58f10c0a54af72a23537d7bb43e356240512449'
 raw = subprocess.check_output(['git', '-C', source, 'ls-tree', '-r', '-z', commit])
@@ -279,6 +303,12 @@ manifest = {
     'deploymentBinding': 'caller-supplied-version' if version else 'check-only-unbound',
     'sanitization': json.loads(Path(receipt).read_text()),
 }
+if manifest['sanitization']['policy'] == 'family.website-component.v1':
+    manifest['sourceComponent'] = 'website'
+    manifest['buildEnvironment'] = {
+        'FAMILY_MAP_DISTRIBUTION': manifest['sanitization']['requiredMapProfile'],
+        'FAMILY_SOURCE_COMMIT': commit,
+    }
 (root / 'RELEASE_MANIFEST.json').write_text(json.dumps(manifest, indent=2) + '\n')
 MANIFEST_PY
 scan_archive "$EXTRACT"
@@ -292,6 +322,9 @@ if [[ "$VERIFY_BUILD" -eq 1 ]]; then
   echo "Verifying npm ci + npm run build:web in $BUILD_DIR"
   (
     cd "$BUILD_DIR"
+    if [[ "$WEBSITE_ONLY" -eq 1 ]]; then
+      export FAMILY_MAP_DISTRIBUTION=maplibre-only-v1
+    fi
     npm ci
     FAMILY_SOURCE_COMMIT="$FULL_SHA" npm run build:web
   )
@@ -300,6 +333,9 @@ if [[ "$VERIFY_BUILD" -eq 1 ]]; then
     exit 1
   fi
   scan_dist "$BUILD_DIR/client/dist"
+  if [[ "$WEBSITE_ONLY" -eq 1 ]]; then
+    (cd "$BUILD_DIR/client" && node "$SCRIPT_ROOT/client/scripts/check-gl-split.mjs" --maplibre-only)
+  fi
   echo "Build + dist scan clean"
 fi
 

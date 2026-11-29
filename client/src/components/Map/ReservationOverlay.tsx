@@ -1,6 +1,6 @@
 import { Fragment, createElement, useMemo, useState } from 'react'
 import { renderIconMarkup } from '../../utils/iconMarkup'
-import { Marker, Polyline, Tooltip, useMap, useMapEvents } from 'react-leaflet'
+import { Marker, Polyline, Tooltip, useMap, useMapEvents } from './leafletBinding'
 import L from 'leaflet'
 import { escapeHtml } from '@trek/shared'
 import { getTransitMapSegments, type TransitMapSegment } from './transitGeometry'

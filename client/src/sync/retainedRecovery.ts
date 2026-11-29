@@ -1,4 +1,5 @@
 import { CREATION_TERMINAL_ARCHIVE_KEY, creationTerminalArchiveCount } from '../db/creationTerminalArchive';
+import { BOOKING_CREATION_ARCHIVE_KEY, bookingCreationArchiveCount } from '../db/bookingCreationArchive';
 import { currentOfflineDatabase, offlineSessionEpoch } from '../db/offlineDb';
 import { PACKING_TERMINAL_ARCHIVE_KEY, packingTerminalArchiveCount } from '../db/packingTerminalArchive';
 import { assertSourceDatabase } from '../db/sourceDatabase';
@@ -69,10 +70,11 @@ export async function retainedWorkCount(): Promise<number> {
   const db = currentOfflineDatabase(),
     epoch = offlineSessionEpoch();
   assertSourceDatabase(db.name);
-  const { rows, archived, creationArchived } = await db.transaction('r', db.mutationQueue, db.syncMeta, async () => ({
+  const { rows, archived, creationArchived, bookingArchived } = await db.transaction('r', db.mutationQueue, db.syncMeta, async () => ({
     rows: await db.mutationQueue.toArray(),
     archived: await db.syncMeta.get(PACKING_TERMINAL_ARCHIVE_KEY),
     creationArchived: await db.syncMeta.get(CREATION_TERMINAL_ARCHIVE_KEY),
+    bookingArchived: await db.syncMeta.get(BOOKING_CREATION_ARCHIVE_KEY),
   }));
   if (db !== currentOfflineDatabase() || !db.isOpen() || epoch !== offlineSessionEpoch())
     throw new RetainedExportError('The active account changed. Reopen offline settings.');
@@ -80,7 +82,7 @@ export async function retainedWorkCount(): Promise<number> {
   return (
     rows.filter(isProtectedQueueWork).length +
     packingTerminalArchiveCount(archived, rows) +
-    creationTerminalArchiveCount(creationArchived, rows)
+    creationTerminalArchiveCount(creationArchived, rows) + bookingCreationArchiveCount(bookingArchived, rows)
   );
 }
 /** Read the complete active queue together, including dependencies. Never enumerates other account databases. */
@@ -88,10 +90,11 @@ export async function prepareRetainedWorkExport() {
   const db = currentOfflineDatabase(),
     epoch = offlineSessionEpoch();
   assertSourceDatabase(db.name);
-  const { rows, archived, creationArchived } = await db.transaction('r', db.mutationQueue, db.syncMeta, async () => ({
+  const { rows, archived, creationArchived, bookingArchived } = await db.transaction('r', db.mutationQueue, db.syncMeta, async () => ({
     rows: await db.mutationQueue.orderBy('createdAt').toArray(),
     archived: await db.syncMeta.get(PACKING_TERMINAL_ARCHIVE_KEY),
     creationArchived: await db.syncMeta.get(CREATION_TERMINAL_ARCHIVE_KEY),
+    bookingArchived: await db.syncMeta.get(BOOKING_CREATION_ARCHIVE_KEY),
   }));
   const assertCurrent = () => {
     if (db !== currentOfflineDatabase() || !db.isOpen() || epoch !== offlineSessionEpoch())
@@ -100,7 +103,7 @@ export async function prepareRetainedWorkExport() {
   };
   assertCurrent();
   const retained = rows.filter(isProtectedQueueWork).length;
-  if (!retained && !archived && !creationArchived)
+  if (!retained && !archived && !creationArchived && !bookingArchived)
     throw new RetainedExportError('There is no retained Family work to export.');
   if (rows.length > MAX_ROWS)
     throw new RetainedExportError('The retained-work export exceeds its bound. Nothing was removed.');
@@ -117,7 +120,7 @@ export async function prepareRetainedWorkExport() {
           retained_count:
             retained +
             packingTerminalArchiveCount(archived, rows) +
-            creationTerminalArchiveCount(creationArchived, rows),
+            creationTerminalArchiveCount(creationArchived, rows) + bookingCreationArchiveCount(bookingArchived, rows),
           rows: data,
           ...(archived
             ? {
@@ -141,6 +144,8 @@ export async function prepareRetainedWorkExport() {
                 ),
               }
             : {}),
+          ...(bookingArchived ? { booking_creation_terminal_originals: encode(bookingArchived,
+            ['booking_creation_terminal_originals'], undefinedPaths, new Set(), negativeZeroPaths) } : {}),
           undefined_paths: undefinedPaths,
           ...(negativeZeroPaths.length ? { negative_zero_paths: negativeZeroPaths } : {}),
           automatic_replay: false,

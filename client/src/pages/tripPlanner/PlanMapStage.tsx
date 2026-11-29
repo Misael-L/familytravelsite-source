@@ -82,6 +82,7 @@ export function PlanMapStage({
     enabled: !roadtripActive && !overviewActive && !isMobile,
     places, mapPlaces, route, routeWalking, selectedPlaceId,
   })
+  const canEditWaypoints = roadtripVias.preview?.editable ?? can('day_edit', trip)
   return (
     <>
       <MapView
@@ -142,7 +143,7 @@ export function PlanMapStage({
         onPoiDropOnRoute={roadtripActive ? dropPoiOnRoute : undefined}
         // Clicking the drawn route puts a via there; only in road trip mode, where
         // the route is the thing being worked on.
-        onRouteClick={roadtripActive && can('day_edit', trip) ? addRoadtripVia : undefined}
+        onRouteClick={roadtripActive && canEditWaypoints ? addRoadtripVia : undefined}
         roadtripVias={roadtripActive ? roadtripVias.byDay : undefined}
         alternativeRoutes={alternativeOverlays}
         focusPoints={overviewActive ? tripOverview.focusPoints : mapFocusPoints}
@@ -150,8 +151,8 @@ export function PlanMapStage({
         activeAlternative={highlightedAlternative}
         onChooseAlternative={chooseRouteAlternative}
         onHighlightAlternative={setHighlightedAlternative}
-        onMoveVia={can('day_edit', trip) ? moveRoadtripVia : undefined}
-        onRemoveVia={can('day_edit', trip) ? removeRoadtripVia : undefined}
+        onMoveVia={canEditWaypoints ? moveRoadtripVia : undefined}
+        onRemoveVia={canEditWaypoints ? removeRoadtripVia : undefined}
         onViewportChange={tourMap.captureViewport}
         onMapReady={setGlMap}
         // The assistant's suggestions, camera and pin marks (useAssistantMapLink).

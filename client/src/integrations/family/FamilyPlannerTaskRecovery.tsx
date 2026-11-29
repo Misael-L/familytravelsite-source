@@ -8,6 +8,8 @@ import type { PackingReplacementPage, PlannerTaskRecovery, RetainedTask } from '
 
 function settlementMessage(task: RetainedTask, result: 'committed' | 'cancelled') {
   if (result === 'committed') return `The original ${task.domain} save is confirmed. Loading the current Trip…`;
+  if (task.domain === 'booking')
+    return 'The original booking save was cancelled and archived. Loading the current Trip…';
   if (task.domain === 'planner')
     return 'The original place or visit save was cancelled and archived. Loading the current Trip…';
   if (task.intent !== 'cancel-command')
@@ -34,7 +36,8 @@ export function FamilyPlannerTaskRecovery({
     [message, setMessage] = useState(''),
     live = useRef(false),
     flight = useRef(false),
-    generation = useRef(0);
+    generation = useRef(0),
+    inspectionAbort = useRef<AbortController | null>(null);
   const run = async (work: () => Promise<unknown>) => {
     if (flight.current || !live.current || !problem.current()) return;
     flight.current = true;
@@ -58,7 +61,10 @@ export function FamilyPlannerTaskRecovery({
   };
   const inspect = async () => {
     const token = ++generation.current;
-    const result = await recovery.inspect(() => live.current && generation.current === token && problem.current());
+    inspectionAbort.current?.abort();
+    const abort = new AbortController();
+    inspectionAbort.current = abort;
+    const result = await recovery.inspect(() => live.current && generation.current === token && problem.current(), abort.signal);
     const page = recovery.replacements
       ? await recovery.replacements(() => live.current && generation.current === token && problem.current())
       : null;
@@ -77,6 +83,7 @@ export function FamilyPlannerTaskRecovery({
   const retire = useEffectEvent(() => {
     live.current = false;
     generation.current++;
+    inspectionAbort.current?.abort();
   });
   useEffect(() => {
     live.current = true;
@@ -160,10 +167,12 @@ export function FamilyPlannerTaskRecovery({
             replacementPage?.next_offset !== null && replacementPage?.next_offset !== undefined
               ? async () => {
                   if (!recovery.replacements) return;
+                  const offset = replacementPage.next_offset;
+                  if (offset === null) return;
                   const token = generation.current;
                   const page = await recovery.replacements(
                     () => live.current && generation.current === token && problem.current(),
-                    replacementPage.next_offset!
+                    offset
                   );
                   if (live.current && generation.current === token && problem.current())
                     setReplacementPage((old) => ({

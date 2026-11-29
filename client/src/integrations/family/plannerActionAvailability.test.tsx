@@ -5,6 +5,7 @@ import { resetAllStores } from '../../../tests/helpers/store';
 import type { TripPlanner } from '../../mobile/screens/trip/MTripShell';
 import MTaskSheet from '../../mobile/screens/trip/tabs/MTaskSheet';
 import MTodoListTab from '../../mobile/screens/trip/tabs/MTodoListTab';
+import { installPlannerCalendarPort } from '../../repo/plannerCalendarPort';
 import type { TodoItem } from '../../types';
 import { writeModeForCapability } from './legacy/pages/familyTripWorkspace/workspaceGovernanceModel';
 import { plannerActionAvailable } from './plannerActionAvailability';
@@ -196,5 +197,20 @@ describe('real native phone task permission consumers', () => {
     );
     expect(actions.updateTodoItem).not.toHaveBeenCalled();
     expect(actions.deleteTodoItem).not.toHaveBeenCalled();
+  });
+});
+
+describe('relative calendar assignment availability', () => {
+  it('requires an installed calendar and direct published metadata and schedule authority', () => {
+    expect(familyCanDo('trip_assign_dates', controller('published', 'direct', true))).toBe(false);
+    const release = installPlannerCalendarPort({} as never);
+    try {
+      expect(familyCanDo('trip_assign_dates', controller('published', 'direct', true))).toBe(true);
+      expect(familyCanDo('trip_assign_dates', controller('published', 'propose', true))).toBe(false);
+      expect(familyCanDo('trip_assign_dates', controller('published', 'deny', true))).toBe(false);
+      expect(familyCanDo('trip_assign_dates', controller('myDraft', 'direct', true))).toBe(false);
+    } finally {
+      release();
+    }
   });
 });

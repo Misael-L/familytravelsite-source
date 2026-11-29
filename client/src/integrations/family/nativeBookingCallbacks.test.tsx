@@ -11,7 +11,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor, within } from '../../
 import { resetAllStores } from '../../../tests/helpers/store';
 import api from '../../api/client';
 import { ReservationModal } from '../../components/Planner/ReservationModal';
-import { offlineDb } from '../../db/offlineDb';
+import { invalidateOfflineSession, offlineDb } from '../../db/offlineDb';
 import type { TripPlanner } from '../../mobile/screens/trip/MTripShell';
 import MReservationSheet from '../../mobile/screens/trip/sheets/MReservationSheet';
 import { installPlannerBookingPort } from '../../repo/plannerBookingPort';
@@ -731,6 +731,112 @@ describe('P04r immediate companion actions and late completions', () => {
   });
 });
 describe('P04r durable original booking intent', () => {
+  async function opening() {
+    const original = structuredClone(useTripStore.getState().reservations[0]);
+    const request = { tripId: tripKey, original, accommodations: [], places: [], withCheckInEnd: false };
+    return { request, values: { ...nativeBookingBaseline(original, request), notes: 'Original queue session' } };
+  }
+  it('a session retired during the opening queue read cannot open an editor in its successor', async () => {
+    const { request } = await opening();
+    const table = offlineDb.mutationQueue;
+    const read = table.toArray.bind(table);
+    const scan = vi.spyOn(table, 'toArray').mockImplementationOnce(() =>
+      read().then((rows) => {
+        invalidateOfflineSession();
+        return rows;
+      })
+    );
+    try {
+      await expect(manager.open(request)).rejects.toThrow(/original.*session/i);
+      expect(saves()).toHaveLength(0);
+      expect(await table.count()).toBe(0);
+    } finally {
+      scan.mockRestore();
+    }
+  });
+  it('a session retired during retention cannot enqueue or send the original intent', async () => {
+    const { request, values } = await opening();
+    const editor = await manager.open(request);
+    const table = offlineDb.mutationQueue;
+    const read = table.toArray.bind(table);
+    const scan = vi.spyOn(table, 'toArray').mockImplementationOnce(() =>
+      read().then((rows) => {
+        invalidateOfflineSession();
+        return rows;
+      })
+    );
+    try {
+      await expect(editor.save(values, [])).rejects.toThrow(/original.*session/i);
+      expect(saves()).toHaveLength(0);
+      expect(await table.count()).toBe(0);
+    } finally {
+      scan.mockRestore();
+    }
+  });
+  it('a session retired during acknowledgement preserves the committed original for recovery', async () => {
+    const { request, values } = await opening();
+    const editor = await manager.open(request);
+    const table = offlineDb.mutationQueue;
+    const read = table.get.bind(table);
+    const lookup = vi.spyOn(table, 'get').mockImplementationOnce((...args) =>
+      read(...args).then((row) => {
+        invalidateOfflineSession();
+        return row;
+      })
+    );
+    try {
+      await expect(editor.save(values, [])).rejects.toThrow(/original.*session/i);
+      expect(saves()).toHaveLength(1);
+      expect(saved.size).toBe(1);
+      const rows = await table.toArray();
+      expect(rows).toHaveLength(1);
+      expect(rows[0].status).toBe('pending');
+      expect(rows[0].body).toMatchObject({ changes: { notes: values.notes } });
+    } finally {
+      lookup.mockRestore();
+    }
+  });
+  it('a session retired after local persistence rolls back retention before sending', async () => {
+    const { request, values } = await opening();
+    const editor = await manager.open(request);
+    const table = offlineDb.mutationQueue;
+    const write = table.put.bind(table);
+    const persist = vi.spyOn(table, 'put').mockImplementationOnce((...args) =>
+      write(...args).then((id) => {
+        invalidateOfflineSession();
+        return id;
+      })
+    );
+    try {
+      await expect(editor.save(values, [])).rejects.toThrow(/original.*session/i);
+      expect(saves()).toHaveLength(0);
+      expect(await table.count()).toBe(0);
+    } finally {
+      persist.mockRestore();
+    }
+  });
+  it('a session retired during refusal handling cannot rewrite the original recovery row', async () => {
+    const { request, values } = await opening();
+    const editor = await manager.open(request);
+    const table = offlineDb.mutationQueue;
+    const read = table.get.bind(table);
+    const lookup = vi.spyOn(table, 'get').mockImplementationOnce((...args) =>
+      read(...args).then((row) => {
+        invalidateOfflineSession();
+        return row;
+      })
+    );
+    boundary.rpc.mockResolvedValueOnce({ data: null, error: { code: '42501', message: 'Permission denied' } });
+    try {
+      await expect(editor.save(values, [])).rejects.toThrow();
+      const rows = await table.toArray();
+      expect(rows).toHaveLength(1);
+      expect(rows[0].status).toBe('pending');
+      expect(rows[0].body).toMatchObject({ changes: { notes: values.notes } });
+    } finally {
+      lookup.mockRestore();
+    }
+  });
   it('opening an edit retains the original reservation even if the caller changes it before the read completes', async () => {
     const original = structuredClone(useTripStore.getState().reservations[0]);
     const originalId = original.id;

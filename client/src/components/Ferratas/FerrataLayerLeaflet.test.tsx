@@ -30,7 +30,7 @@ const zoomEnd: { handler: (() => void) | null } = { handler: null };
 type Handlers = Record<string, ((event: { latlng: { lat: number; lng: number } }) => void) | undefined>;
 const at = { latlng: { lat: 46.505, lng: 11.705 } };
 
-vi.mock('react-leaflet', () => ({
+vi.mock('../Map/leafletBinding', () => ({
   Polyline: ({
     positions,
     pathOptions,

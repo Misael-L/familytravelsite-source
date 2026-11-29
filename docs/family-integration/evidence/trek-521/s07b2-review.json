@@ -1,0 +1,155 @@
+{
+  "format": "family-source-boundary-embedded-decoder-review-v1",
+  "validated_at_utc": "2026-11-27T21:54:08.867262+00:00",
+  "status": "S07b2a_local_tested_embedded_codec_followup_open",
+  "implementation_commit": "aa3f02d852ff3cd279f610e9aaf71e9d2ab5abc1",
+  "production_mutations": 0,
+  "database_changes": 0,
+  "source_publication": false,
+  "source_relicensing": false,
+  "public_publisher_guard_changed": false,
+  "fix": {
+    "family_decoder_from": "heic-to1.5.2 /libheif1.22.2",
+    "both_browser_consumers_to": "heic-to1.6.7 /libheif1.23.7",
+    "still_embedded": "libde2651.0.16",
+    "new_javascript_chunks": 396,
+    "verified_browser_packages": 186,
+    "verified_files": 3012,
+    "module_map_javascript_matches_canonical_build": true,
+    "other_package_versions_or_integrities_changed": false,
+    "npm_scope": "Only isolated dependency metadata sent to registry.npmjs.org under the earlier explicit inventory consent. No source/credentials/Family records; lifecycle scripts disabled. The existing1.6.7 package was already included in the approved advisory lookup; this lock change removes the older duplicate.",
+    "mapped_javascript_chunks_compared_to_canonical": 396,
+    "service_worker_scope": "Canonical full/reduced SW bytes match. Direct module-only build has a different precache after canonical icon generation; it is not used to assert canonical SW correspondence."
+  },
+  "advisories": [
+    {
+      "id": "GHSA-jvmp-j3cw-84mh",
+      "component": "libheif",
+      "affected": ">=1.19.0 <=1.22.2",
+      "patched": ">=1.23.0",
+      "status": "inspected_version_finding_addressed_by1.23.7",
+      "source": "https://github.com/strukturag/libheif/security/advisories/GHSA-jvmp-j3cw-84mh"
+    },
+    {
+      "id": "GHSA-48p4-gj45-w9v6",
+      "component": "libheif",
+      "affected": ">=1.0.0 <1.23.7",
+      "patched": "1.23.7",
+      "status": "inspected_version_finding_addressed_by1.23.7",
+      "source": "https://github.com/strukturag/libheif/security/advisories/GHSA-48p4-gj45-w9v6"
+    },
+    {
+      "id": "GHSA-wqrf-6rf5-v78r",
+      "component": "libde265",
+      "affected": "<=1.0.16",
+      "patched": ">=1.0.17",
+      "status": "embedded_version_present_remaining_browser_applicability_and_patched_build_not_qualified",
+      "source": "https://github.com/strukturag/libde265/security/advisories/GHSA-wqrf-6rf5-v78r"
+    },
+    {
+      "id": "GHSA-653q-9f73-8hvg",
+      "component": "libde265",
+      "affected": "<=1.0.16",
+      "patched": ">=1.0.17",
+      "status": "embedded_version_present_remaining_browser_applicability_and_patched_build_not_qualified",
+      "source": "https://github.com/strukturag/libde265/security/advisories/GHSA-653q-9f73-8hvg"
+    }
+  ],
+  "native_impact_limit": "The shipped decoder is compiled JavaScript in a worker. Native-code advisory behavior does not establish a browser sandbox escape. No hostile samples used; no full decoder clearance claimed.",
+  "upstream_source_commits": {
+    "heic-to1.6.7": "78345a3fcdb4a1d70d513fce2646aeff0127f7ba",
+    "libheif1.23.7": "12a259a5882dd99d45ec5fc77e296a3b620d1e2e",
+    "libde2651.0.16": "7ba65889d3d6d8a0d99b5360b028243ba843be3a"
+  },
+  "source_boundary": {
+    "format": "family-source-boundary-build-proof-v1",
+    "source_commit": "aa3f02d852ff3cd279f610e9aaf71e9d2ab5abc1",
+    "scope": "Private review extracts; no source offer, licence grant or publication. Third-party dependencies reused from verified caches; all workspace links redirected to the respective extract. Not a clean npm install or live-backend qualification.",
+    "canonical_backend_files_removed": 509,
+    "additional_exact_copy_paths_removed": 126,
+    "private_plan_omitted_by_existing_pinned_policy": true,
+    "retained_source_files": 18655,
+    "omission_manifest_sha256": "23df86dc8769b390c220b22f1651833760272a2095e811eca2dad67ce7bd2f0e",
+    "full_and_reduced_builds_identical": true,
+    "identical_asset_files": 3477,
+    "asset_manifest_sha256": "941caa5901be619f7522e006f969b7e9585aec79fae1869455ea06f6dec2153f",
+    "foreign_project_modules": 0,
+    "raw_private_backend_files_in_website": 0,
+    "source_files_sent_to_external_services": 0,
+    "production_mutations": 0,
+    "canonical_build_command": "npm run build:web",
+    "canonical_build_includes_icon_generation_and_precompression": true,
+    "canonical_full_and_reduced_assets_identical": true,
+    "canonical_asset_files": 3797,
+    "canonical_asset_manifest_sha256": "6821be72e1ec191b6dd85e4636d4511a8331e626ef8a46e4cf35e18c03f0c56c"
+  },
+  "source_policy_scope": "Technical private review extracts only; complete application roots and public API/build contracts retained. Exact-copy inventory does not settle rights to older published copies or detect all modified excerpts. Source offer/guard change remains separate.",
+  "licence_review": {
+    "heic_embedded_notices_added": true,
+    "GNU_texts_changed": false,
+    "Hippocratic2.1": "Exact installed terms retained; no blanket AGPL compatibility assertion or relicensing.",
+    "Mapbox": "Installed full SDK licence and current public terms inspected. No map/provider/account change or operator-account status assertion.",
+    "LGPL_source_recombination": "Immutable upstream references and recipe recorded. Compiler reproduction, maintained embedded codec and corresponding source delivery still open."
+  },
+  "validation": {
+    "node": "24.22.2",
+    "client_tests": 206,
+    "legal_asset_tests": 9,
+    "protected_copy_tests": 5,
+    "legal_browser_checks": 28,
+    "real_decoder_browser_checks": 2,
+    "decoder_browser_external_requests": 0,
+    "decoder_CSP_violations": 0,
+    "client_typescript": "passed",
+    "family_adapter_typescript": "passed",
+    "artifact_scan": "445 files passed",
+    "Wrangler4.169.0_asset_only_dry_run": "passed",
+    "canonical_website_builds_compared": 2,
+    "backend_import": "472 files/186 immutable+5 forward migrations/7 verified patches unchanged",
+    "backend_carryover": "120 original entries/12 audited revisions/108 original baselines/20 patches/42 additions unchanged"
+  },
+  "remaining": [
+    "Qualify a maintained libde265 build and browser resource/cancellation behavior.",
+    "Reproduce decoder source/build delivery and finish third-party/publication terms.",
+    "Implement and review the exact corresponding-source policy without granting private backend rights implicitly.",
+    "Hosted Auth/Edge qualification and recovery/staging remain before deployment."
+  ],
+  "source_sha256": {
+    "client/package.json": "99df690b9fb41f2c4573f839bb2797e95102939b7aa56b4f89c2e29aeb02dd82",
+    "family-backend/package.json": "6894de3f8be7217ea7e3a03edd5e641dde1e8bb448443888b0b59b3de0f06afa",
+    "package-lock.json": "0a12af615a8f332afd1652405a6742dfd4fe3911571e82a8d3102ce551f8616c",
+    "client/familyLegalAssets.mjs": "a647110285e0ff2ed23e8ad6c2819f864654186004a604d7bedfc3fdd5616de3",
+    "client/verifyLegalAssets.mjs": "ad523ab6e41271ed8667dc1673ab7bef4a77e8c45fa0160dc0cc2adc0c38cb79",
+    "client/familyLegalAssets.test.mjs": "f851cf44762b51e2322bbaeee24c91955a6e1e45a9cfc742776c6f3a0d0bf9a2",
+    "client/public/_headers": "73c83783dac1d15eec7ed2807323e35c9bee9f7b58a969fa3eee8692594ad57e",
+    "client/publicClientConfig.mjs": "d82dc2e2036e850c0cc3d1deaaa7c2dfa108a1daec848adfd6999fb0ea148638",
+    "scripts/family/check-legal-browser.mjs": "3e6822aa8da8999de55a4f21cab19ff817ab6e45e7e0c84aedd9f17fe2337ef9",
+    "scripts/family/check-decoder-browser.mjs": "8b655636e0d5883565bd586e344fd30036cd00a02c33a513db10bc46f671a5ce",
+    "scripts/family/source_boundary.py": "04147f3f77031c8a16a58c7bc1c2b57a74a54c35e0eb44b5a0a6456bc2251005",
+    "scripts/family/source_boundary.test.py": "c56327e38ef28cf55141c87603fee47a7fbd7c6361945dc930f84c7601bed97d",
+    "licenses/HEIC-NOTICE.md": "091e61ab1df2ff2f8e91c2ad4464fbf29bc8f01c61cd520ced4544c145fc5d72",
+    "licenses/HEIC-REBUILD.md": "573f485a978a24251bfd7871dfc858b0ac1631083d6a86f9e3baf94e9c78b3d2",
+    "licenses/README.md": "2cd784a6991645624579ddc13a9cf7ff982c480bffdd2f7b862ede3720ec0703"
+  },
+  "raw_receipts_sha256": {
+    "s07b2-source-build-proof.json": "afac4c282d153da3afb82d3557874d0ffcd36ed82dd3edb6d114fa0ef88e7eb6",
+    "s07b2-legal-browser.json": "1ce1e83f1a728fd724ab91d5eb3b3e7100be806c5368fe4d50143cfbb6a3a3f0",
+    "s07b2-decoder-browser.json": "5fc66f835d5dbc1c8a66cd8075baafce8e9e0e88198a6eb16f731d74ecb8e71e",
+    "s07b2-client-tests.log": "50f2a0579c9fc1b36d0cb3789fe75419576f3d60158eb3fc00bdae65988056df",
+    "s07b2-final-legal-tests.log": "46f6ddc370e28d67eab16a5ae44a0fe2255ea7192e476ff04970a82c4164bcce",
+    "s07b2-secret-scan.log": "e6e440360ec647f16ed0bebb57f1e571f25ade652ec4a21dc993bd52799aaca6",
+    "s07b2-wrangler-dry-run.log": "12630750fa13c438853255bbe2f8381651fa84f20a399cb6699fa12b2227b31b",
+    "s07b2-heic-lock-state.json": "98b46381287f53eacd51330c1371f03c5838132eb86c363205c7c7709748d5ad",
+    "s07b2-canonical-full.log": "42ddccf872a09fb4396babf044bad1b521882bd208bc1d076a749c9076f436e8",
+    "s07b2-canonical-website.log": "2c489c87b761e26205dc9da740527aafaeba7477376ca0d00702befa90fb719d"
+  },
+  "recipe_sha256": {
+    "s07b2-source-extract.recipe.py": "38ebb860befe720befda72f92085472b21b252a9e148164ed951dbf25f183c34",
+    "s07b2-canonical-build.recipe.py": "34e91b0763fc7a6c1104acae8d017ec7bca0e6427d62ca1cf52a57339490d093"
+  },
+  "executed_recipe_sha256": {
+    "source-boundary-proof.py": "8a7523fbaff220ecec27cc80bff4395fb40f75b652bd01c91ec30ecccc44a921",
+    "canonical-source-proof.py": "355e00d911bc59307e3f1d657c1b79ac1484947f011466686fa377c8c49c1885"
+  },
+  "recipe_scope": "Archived replay templates replace the literal synthetic fixture URL with explicit FAMILY_REVIEW_FIXTURE_URL input. Exact executed recipe hashes are separate; no template is claimed byte-identical to the run script. The fixture configuration is defined in scripts/family/collect-runtime.mjs; no extra URL exemption or scanner relaxation."
+}

@@ -186,7 +186,7 @@ export interface MapViewProps {
   dawarichHiddenDates?: ReadonlySet<string> | null;
   /** Via points to draw as draggable handles, keyed by day (#1797). */
   roadtripVias?: Record<number, RoadtripVia[]>;
-  onMoveVia?: (dayId: number, id: number, lat: number, lng: number) => void;
+  onMoveVia?: (dayId: number, id: number, lat: number, lng: number) => void | Promise<boolean | void>;
   onRemoveVia?: (dayId: number, id: number) => void;
   /**
    * The visible area after every move, and the zoom on the 256 px tile scale

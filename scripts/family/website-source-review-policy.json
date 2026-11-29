@@ -1,0 +1,39 @@
+{
+  "format": "family-website-source-review-policy-v1",
+  "purpose": "Private technical review of a proposed website component; not a corresponding-source offer or a licence grant.",
+  "eligible_for_publication": false,
+  "default_action": "retain_exact_git_blob_and_executable_bit",
+  "candidate_exclusions": "Canonical private-backend inventory and all additional exact nonempty blob copies from source_boundary.py; no modified-excerpt inference.",
+  "mandatory_prefixes": [
+    "client/",
+    "family-backend/",
+    "family-shared/",
+    "shared/",
+    "heic-codec/",
+    "licenses/",
+    "server/assets/atlas/"
+  ],
+  "mandatory_files": [
+    "LICENSE",
+    "NOTICE.md",
+    "package.json",
+    "package-lock.json",
+    ".nvmrc",
+    "client/package.json",
+    "client/vite.config.js",
+    "family-backend/package.json",
+    "family-shared/package.json",
+    "shared/package.json",
+    "heic-codec/package.json",
+    "scripts/family/source_boundary.py",
+    "scripts/family/website_source_review.py",
+    "scripts/family/website-source-review-policy.json",
+    "scripts/publish-corresponding-source.sh"
+  ],
+  "private_plan": {
+    "path": ".cursor/plans/existing-family-backend-integration.plan.md",
+    "sha256": "c4677c13b949e3f714fe3f07f58f10c0a54af72a23537d7bb43e356240512449",
+    "mode": "100644"
+  },
+  "publication_gate": "Keep the public publisher backend guard unchanged. Resolve component/source obligations, modified excerpts and map dependency terms before considering a public offer. Passing a build alone does not resolve these questions."
+}

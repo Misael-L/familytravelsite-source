@@ -162,3 +162,28 @@ Passed:
 
 
 
+
+
+## S02 browser security and integration acceptance
+
+The assets-only Cloudflare candidate now emits its own browser policy. Published PDF/ICS export uses the active planner snapshot; date-only fallback writers refuse undated targets, and native arrangement/Undo requires a consistent day observation. The phone GPX action follows the desktop gate. No database, Edge Function, Auth or production website change was made.
+
+Local verification: 26 desktop/phone browser checks, 6682 client tests, seven shared calendar tests, four header tests, client/backend typechecks, strict ratchet at the lowered 460-error baseline, artifact scan (438 files), and both carryover/import checks passed. 382 live-service tests remain skipped. Phone coverage is Chromium emulation; actual official-app/device qualification is separate.
+
+Use npm run verify:family-security after dependency installation; it builds both shared workspaces, creates an isolated fixture build and runs the desktop/phone checks under local Wrangler. Run it before other checks consuming shared/dist. PLAYWRIGHT_CHROMIUM_CHANNEL=chrome selects installed Chrome. Outputs and server state remain in a new temporary directory. Never deploy that loopback fixture.
+
+Evidence: evidence/trek-521/s02-browser-security.json. The initial read-only hosted review is evidence/trek-521/security-review.json. Hosted Auth configuration, callable-command/RLS qualification, file/share checks and the private backend publication boundary remain open in the canonical ledger.
+
+
+## S03/S04 local session and profile acceptance
+
+The forward session/profile correction reconstructed with all 187 migrations; original history remains immutable. Passed: 70 SQL checks, 28 genuine local Auth/MFA/API checks, 30 trip/planner regressions, eight concurrency/capacity observations, ten local-runtime safety tests, database lint, and local security advisors. Runtime ports were verified as 127.0.0.1 and acceptance repeated after rebinding. Synthetic Auth accounts were retired and owned stacks stopped. Generated schema types add only the request-hook RPC.
+
+See session-profile-security-handoff.md and evidence/trek-521/s03-session-profile-security.json for scope, source hash and remaining gates. No production mutation or production QA reactivation occurred. Hosted management-only Auth settings, remaining commands, anonymous abuse limits, file/share boundaries, source-publication review and recovery qualification are still open. The 6,682 frontend unit tests belong to the preceding S02 batch and were not rerun for this SQL-only product change. After sanitizing test fixture URLs, all 26 desktop/phone browser checks and four security-header unit tests passed again. The unchanged scanner also passed the full 17,060-file source archive; private-backend licensing/publication review remains open.
+
+
+## S04 private API assurance and approval ordering
+
+The schema188 candidate passed 110 SQL checks, 40 real Auth/API checks, 30 trip/planner regressions with concurrency/capacity observations, all 38 Edge Function tests and 16 runtime/import guard tests. Database lint and local security advisors passed. Schema types regenerated on the isolated Docker network and stayed byte-identical. The local runtime now retains db/kong aliases when narrowing ports; the new alias regression test and real type generation qualify that repair.
+
+The approval handler uses the same membership-management authority as finalization before sending an invitation. Its new real-SDK handler test uses only in-memory HTTP fixtures, so it sends no invitations. An explicit source-patch manifest preserves the original backend import hashes and supports verification without Git history. No production schema, Edge Function, website, account or media change was made. See private-api-assurance-handoff.md and evidence/trek-521/s04-private-api-assurance.json. Broader command-domain, abuse-limit, file, Auth management and publication/recovery gates remain open.

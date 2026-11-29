@@ -4,6 +4,9 @@ import api from '../../api/client';
 import { fs } from '../../components/shared/DialogShell';
 import Modal from '../../components/shared/Modal';
 import { useTranslation } from '../../i18n';
+import { coreHttpsPlannerPackingProfileEnabled } from './coreHttpsPlannerPackingProfile';
+import { primaryCoreMode } from './corePrimaryProfile';
+import { isFamilyFrontendActive } from './runtime';
 
 function failed(e: unknown) {
   const failure = e as { response?: { data?: { error?: string } }; message?: string };
@@ -19,12 +22,41 @@ type Page = {
   trips?: Item[];
 };
 type Item = { id: number; title: string; revision: number };
+export function FamilyTripTrash({
+  onRestored,
+  className,
+  showLabel = false,
+}: {
+  onRestored: () => Promise<void>;
+  className: string;
+  showLabel?: boolean;
+}) {
+  if (!isFamilyFrontendActive()) return null;
+  const mode = primaryCoreMode();
+  if (mode === 'blocked' || (!mode && coreHttpsPlannerPackingProfileEnabled())) return null;
+  return (
+    <FamilyAggregateTrash
+      domain="trips"
+      onRestored={onRestored}
+      triggerClassName={className}
+      showLabel={showLabel}
+      readOnly={mode === 'read'}
+    />
+  );
+}
+
 export function FamilyAggregateTrash({
   domain,
   onRestored,
+  triggerClassName,
+  showLabel = false,
+  readOnly = false,
 }: {
   domain: 'journeys' | 'trips';
   onRestored: () => Promise<void>;
+  triggerClassName?: string;
+  showLabel?: boolean;
+  readOnly?: boolean;
 }) {
   const { t } = useTranslation();
   const [page, setPage] = useState<Page | null>(null);
@@ -78,15 +110,21 @@ export function FamilyAggregateTrash({
     <>
       <button
         type="button"
-        className="fixed bottom-20 end-4 z-40 rounded-full bg-surface-card px-4 py-2 text-content shadow-lg ring-1 ring-edge-faint"
-        style={fs(13, 'body')}
+        className={
+          triggerClassName ??
+          'fixed bottom-20 end-4 z-40 rounded-full bg-surface-card px-4 py-2 text-content shadow-lg ring-1 ring-edge-faint'
+        }
+        style={triggerClassName ? undefined : fs(13, 'body')}
+        aria-label={title}
+        title={triggerClassName ? t('files.trash') : undefined}
+        aria-haspopup="dialog"
         onClick={() => {
           setOpen(true);
           void run(() => refresh());
         }}
       >
-        <Trash2 className="me-2 inline" size={16} />
-        {title}
+        <Trash2 className={triggerClassName ? undefined : 'me-2 inline'} size={16} aria-hidden />
+        {triggerClassName ? showLabel && t('files.trash') : title}
       </button>
       <Modal isOpen={open} onClose={() => setOpen(false)} title={title} size="xl">
         <div className="space-y-4 p-4" aria-busy={busy}>
@@ -96,21 +134,23 @@ export function FamilyAggregateTrash({
             {page?.[domain]?.map((journey) => (
               <li key={journey.id} className="flex items-center justify-between gap-4">
                 <span>{journey.title}</span>
-                <button
-                  type="button"
-                  disabled={busy}
-                  onClick={() => {
-                    void run(async () => {
-                      const request = generation.current;
-                      await api.post(`/${domain}/${journey.id}/restore`, { expected_revision: journey.revision });
-                      if (request !== generation.current) return;
-                      await onRestored();
-                      if (request === generation.current) await refresh();
-                    });
-                  }}
-                >
-                  {t('files.restore')}
-                </button>
+                {!readOnly && (
+                  <button
+                    type="button"
+                    disabled={busy}
+                    onClick={() => {
+                      void run(async () => {
+                        const request = generation.current;
+                        await api.post(`/${domain}/${journey.id}/restore`, { expected_revision: journey.revision });
+                        if (request !== generation.current) return;
+                        await onRestored();
+                        if (request === generation.current) await refresh();
+                      });
+                    }}
+                  >
+                    {t('files.restore')}
+                  </button>
+                )}
               </li>
             ))}
           </ul>

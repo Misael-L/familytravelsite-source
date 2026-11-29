@@ -1,6 +1,6 @@
 import L from 'leaflet';
 import { useMemo, useState } from 'react';
-import { Marker, Polyline, Tooltip, useMap, useMapEvents } from 'react-leaflet';
+import { Marker, Polyline, Tooltip, useMap, useMapEvents } from '../Map/leafletBinding';
 
 import { useTranslation } from '../../i18n';
 import { frameLine, frameLng } from '../../utils/lngFrame';

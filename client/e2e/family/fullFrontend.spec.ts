@@ -6,7 +6,7 @@ import {
   installTransportDetailFixture,
   installWeatherFixture,
 } from './fullFrontend.fixture';
-test('the native TREK planner loads with the Family backend and native map', async ({ page }) => {
+test('the native TREK planner loads with the Family backend and native map', async ({ page, isMobile }) => {
   const log = emptyTransportLog();
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.stack ?? e.message));
@@ -22,9 +22,19 @@ test('the native TREK planner loads with the Family backend and native map', asy
       fs.writeFileSync(test.info().outputPath('diagnostics.json'), JSON.stringify({ errors, log }, null, 2));
       throw e;
     });
-  await expect(page.getByRole('button', { name: 'Add Place/Activity', exact: true })).toBeVisible();
+  await expect(
+    isMobile
+      ? page.getByRole('button', { name: 'City museum 12:00', exact: true })
+      : page.getByRole('option', { name: 'City museum', exact: true })
+  ).toBeVisible();
   for (const name of ['Transports', 'Bookings', 'Lists', 'Costs', 'Files', 'Plan']) {
-    await page.getByRole('button', { name, exact: true }).first().click();
+    if (isMobile && name === 'Files') await page.getByRole('button', { name: 'More', exact: true }).click();
+    const button = isMobile
+      ? name === 'Files'
+        ? page.getByRole('dialog', { name: 'More', exact: true }).getByRole('button', { name: /^Files\b/ })
+        : page.getByRole('navigation').getByRole('button', { name, exact: true })
+      : page.getByRole('button', { name, exact: true }).first();
+    await button.click();
     await page.waitForTimeout(300);
   }
 

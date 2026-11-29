@@ -46,7 +46,7 @@ const zoomEnd: { handler: (() => void) | null } = { handler: null };
 const leafletClick = { originalEvent: new MouseEvent('click') };
 type Handlers = Record<string, ((event: typeof leafletClick) => void) | undefined>;
 
-vi.mock('react-leaflet', () => ({
+vi.mock('../../Map/leafletBinding', () => ({
   Polyline: ({
     positions,
     pathOptions,

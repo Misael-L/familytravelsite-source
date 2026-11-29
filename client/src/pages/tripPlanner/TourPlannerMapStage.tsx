@@ -30,6 +30,7 @@ import { publishTourMapViewport } from '../../store/tourMapViewportStore';
 import { subscribeWebGL } from '../../utils/webgl';
 import { useFerrataAdopt } from './useFerrataAdopt';
 import { useOneCornerCard } from './useOneCornerCard';
+import { usePreviewWalkMap } from './usePreviewWalkMap';
 import { useTourMapPoints } from './useTourMapPoints';
 import { useTourStageLayers } from './useTourStageLayers';
 import { useTrackLinePick } from './useTrackLinePick';
@@ -116,10 +117,17 @@ export function TourPlannerMapStage({
   assistantRoutes,
 }: Readonly<TourPlannerMapStageProps>): ReactElement {
   const [terrainAsked, setTerrain3d] = useState(false);
+  // The click that closes a ferrata's or a paddle obstacle's card must not also add a waypoint under it.
+  const closingPress = useOutsidePressGuard();
   // The terrain is a MapLibre map, so it needs WebGL2. Without it, or once its GPU
   // refused the context, the stage stays on the 2D map and says why.
   const webgl2 = useWebGL2();
-  const terrain3d = terrainAsked && webgl2;
+  const { previewProps, savedWaypoints, terrain3d } = usePreviewWalkMap(
+    tripId,
+    tourPlanner,
+    closingPress.guard,
+    terrainAsked && webgl2
+  );
   const toast = useToast();
   const openTerrain = useCallback(() => {
     if (webgl2) setTerrain3d(true);
@@ -182,8 +190,6 @@ export function TourPlannerMapStage({
     );
   }, [analysis, ferrataCrossings, tourWaypoints, translate]);
   useEffect(() => () => publishTourFerrataCrossings([]), []);
-  // The click that closes a ferrata's or a paddle obstacle's card must not also add a waypoint under it.
-  const closingPress = useOutsidePressGuard();
   const paddleOpen = usePaddleObstacleStore((state) => state.selectedRef !== null);
   const adoptFerrata = useFerrataAdopt(tourPlanner, canPlaceEdit, ferrata.close);
   const placeFromCard = paddlePlaceFromCard(tourPlanner, canPlaceEdit);
@@ -197,6 +203,7 @@ export function TourPlannerMapStage({
     cardOpen: !!ferrataSelected || paddleOpen,
     guard: closingPress.guard,
     previewPoints: tourMap.previewPoints,
+    savedWaypoints,
   });
   // PAD-03 on a recorded paddle track: with a marking tool on, a click on the line marks the spot on it.
   const { pickOnLine, onAddOrMark } = useTrackLinePick(tourPlanner, canPlaceEdit, closingPress.guard, waypoints.onAdd);
@@ -287,11 +294,7 @@ export function TourPlannerMapStage({
             routeWalking={lines.routeWalking}
             routeColors={lines.routeColors}
             followSelection={false}
-            onMapClick={
-              onAddOrMark
-                ? ({ latlng }: { latlng: { lat: number; lng: number } }) => onAddOrMark(latlng.lat, latlng.lng)
-                : undefined
-            }
+            onMapClick={onAddOrMark ? ({ latlng }) => onAddOrMark(latlng.lat, latlng.lng) : undefined}
             tileUrl={mapTileUrl}
             leftWidth={leftPanelPx}
             rightWidth={rightPanelPx}
@@ -299,7 +302,7 @@ export function TourPlannerMapStage({
             focusKey={tourMap.focusKey}
             plannerWaypoints={waypoints.points}
             selectedPlannerWaypointId={waypoints.selectedId}
-            onPlannerWaypointClick={tourPlanner.setSelectedWaypointId}
+            onPlannerWaypointClick={waypoints.onSelect}
             onPlannerWaypointMove={waypoints.onMove}
             onRouteClick={shapeAt}
             routeProfileFocus={tourPlanner.routeProfileFocus}
@@ -312,6 +315,7 @@ export function TourPlannerMapStage({
             placeTool={placeTool}
             {...poiMarkers}
             {...assistantRoutes}
+            {...previewProps}
           />
         )}
       </div>

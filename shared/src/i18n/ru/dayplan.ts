@@ -1,6 +1,26 @@
 import type { TranslationStrings } from '../types';
 
 const dayplan: TranslationStrings = {
+  'planner.relativeDays.one': '{count} день · Даты не выбраны',
+  'planner.relativeDatesHelp.one':
+    'Выберите начало маршрута на {count} день. Дни, посещения и заметки останутся на своих местах.',
+  'planner.relativeDays.few': '{count} дня · Даты не выбраны',
+  'planner.relativeDatesHelp.few':
+    'Выберите начало маршрута на {count} дня. Дни, посещения и заметки останутся на своих местах.',
+  'planner.relativeDays.many': '{count} дней · Даты не выбраны',
+  'planner.relativeDatesHelp.many':
+    'Выберите начало маршрута на {count} дней. Дни, посещения и заметки останутся на своих местах.',
+  'planner.relativeDays': '{count} дней · Даты не выбраны',
+  'planner.chooseTripDates': 'Выбрать даты поездки',
+  'planner.chooseDates': 'Выбрать даты',
+  'planner.relativeDatesHelp':
+    'Выберите начало маршрута на {count} дней. Дни, посещения и заметки останутся на своих местах.',
+  'planner.assignedEnd': 'Окончание: {date}',
+  'planner.saveDates': 'Сохранить даты',
+  'planner.retryDateSave': 'Повторить сохранение',
+  'planner.reloadDates': 'Перед выбором дат обновите поездку.',
+  'planner.saveDatesError': 'Не удалось сохранить даты поездки. Попробуйте ещё раз.',
+  'planner.tripStartDate': 'Дата начала поездки',
   'dayplan.icsTooltip': 'Экспорт календаря (ICS)',
   'dayplan.emptyDay': 'На этот день мест не запланировано',
   'dayplan.addPlaceHere': 'Добавить место в этот день',

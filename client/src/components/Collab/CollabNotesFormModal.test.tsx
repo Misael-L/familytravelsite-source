@@ -52,6 +52,7 @@ interface ModalOverrides {
   onDeleteFile?: (noteId: number, fileId: number) => Promise<void>
   existingCategories?: string[]
   categoryColors?: Record<string, string>
+  textOnly?: boolean
   t?: (key: string) => string
 }
 
@@ -74,6 +75,7 @@ function renderModal(overrides: ModalOverrides = {}) {
       onDeleteFile={overrides.onDeleteFile}
       existingCategories={overrides.existingCategories ?? []}
       categoryColors={overrides.categoryColors as Record<string, string>}
+      textOnly={overrides.textOnly}
       getCategoryColor={(cat: string) => (cat === 'Food' ? '#ef4444' : '#6366f1')}
       t={overrides.t ?? identity}
     />,
@@ -155,6 +157,33 @@ describe('NoteFormModal', () => {
     await waitFor(() => expect(onSubmit).toHaveBeenCalled())
     expect(onClose).not.toHaveBeenCalled()
     expect(submit).toBeEnabled()
+  })
+
+  it('keeps a preview draft during a pending save and retries with the same operation', async () => {
+    const user = userEvent.setup()
+    let rejectReply: (reason: Error) => void = () => {}
+    const pendingReply = new Promise<void>((_resolve, reject) => { rejectReply = reject })
+    const onSubmit = vi.fn(async () => {}).mockImplementationOnce(() => pendingReply)
+    const { onClose } = renderModal({ onSubmit, textOnly: true, existingCategories: ['Food'] })
+    const title = screen.getByPlaceholderText('collab.notes.titlePlaceholder')
+    const content = screen.getByPlaceholderText('collab.notes.contentPlaceholder')
+    await user.type(title, 'Dinner')
+    await user.type(content, 'Book a table')
+    await user.click(screen.getByRole('button', { name: 'collab.notes.create' }))
+    expect(title).toHaveAttribute('readonly')
+    expect(content).toHaveAttribute('readonly')
+    expect(screen.getByRole('button', { name: 'Food' })).toBeDisabled()
+    await user.click(screen.getByRole('button', { name: 'Close' }))
+    expect(onClose).not.toHaveBeenCalled()
+
+    rejectReply(new Error('The response was lost'))
+    const retry = await screen.findByRole('button', { name: 'collab.notes.create' })
+    expect(content).toHaveValue('Book a table')
+    await user.click(retry)
+    expect(onSubmit).toHaveBeenCalledTimes(2)
+    expect(onSubmit.mock.calls[0]).toEqual(onSubmit.mock.calls[1])
+    expect(onSubmit).toHaveBeenLastCalledWith(expect.objectContaining({ title: 'Dinner' }), expect.any(String))
+    expect(onClose).toHaveBeenCalledTimes(1)
   })
 
   it('FE-W5CNF-006: edit mode prefills the fields and uses the save label', () => {

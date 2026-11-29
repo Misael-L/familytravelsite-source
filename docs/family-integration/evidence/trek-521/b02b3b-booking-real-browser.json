@@ -1,0 +1,239 @@
+{
+  "format": "family-b02b3b-booking-real-browser.v1",
+  "date": "2026-11-29",
+  "baseline_source_commit": "7f8cbdee43560e7f12a9645549fb7feaa04f572b",
+  "status": "local_cohort_browser_qualified_default_App_and_admission_pending",
+  "qualification": {
+    "format": "family-booking-real-browser-proof.v1",
+    "passed": 24,
+    "failed": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "profile": "desktop",
+        "label": "real browser password/TOTP sign-in and Family bootstrap",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "actual native form creates an untimed booking and canonical reread supplies its row",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "cold page reload restores real Auth session and identical canonical booking ID",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "lost committed HTTP response retains the exact intent and generic flush never replays it",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "cold reload recovers committed outcome without another create or duplicate",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "lost cancellation reply preserves its original queue row and durable pending decision",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "cold reload settles cancellation atomically with a preserved original",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "real cache cleanup and original-work export preserve booking decisions",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "two real tabs serialize retry/cancel with Web Locks to one terminal decision",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "global sign-out preserves originals; successor real login refuses execution of an older-session intent",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "successor login can explicitly cancel its actor-owned original",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "native callbacks never invoke the ordinary stock booking fallback",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "real browser password/TOTP sign-in and Family bootstrap",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "actual native form creates an untimed booking and canonical reread supplies its row",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "cold page reload restores real Auth session and identical canonical booking ID",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "lost committed HTTP response retains the exact intent and generic flush never replays it",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "cold reload recovers committed outcome without another create or duplicate",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "lost cancellation reply preserves its original queue row and durable pending decision",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "cold reload settles cancellation atomically with a preserved original",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "real cache cleanup and original-work export preserve booking decisions",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "two real tabs serialize retry/cancel with Web Locks to one terminal decision",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "global sign-out preserves originals; successor real login refuses execution of an older-session intent",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "successor login can explicitly cancel its actor-owned original",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "native callbacks never invoke the ordinary stock booking fallback",
+        "passed": true
+      }
+    ],
+    "faults": [
+      {
+        "profile": "desktop",
+        "kind": "committed-response-lost"
+      },
+      {
+        "profile": "desktop",
+        "kind": "request-blocked-before-send"
+      },
+      {
+        "profile": "desktop",
+        "kind": "cancelled-response-lost"
+      },
+      {
+        "profile": "desktop",
+        "kind": "request-blocked-before-send"
+      },
+      {
+        "profile": "desktop",
+        "kind": "request-blocked-before-send"
+      },
+      {
+        "profile": "phone",
+        "kind": "committed-response-lost"
+      },
+      {
+        "profile": "phone",
+        "kind": "request-blocked-before-send"
+      },
+      {
+        "profile": "phone",
+        "kind": "cancelled-response-lost"
+      },
+      {
+        "profile": "phone",
+        "kind": "request-blocked-before-send"
+      },
+      {
+        "profile": "phone",
+        "kind": "request-blocked-before-send"
+      }
+    ],
+    "unexpected_origins": [],
+    "unhandled_errors": [],
+    "actual_native_desktop_phone": true,
+    "real_Auth_PostgREST": true,
+    "synthetic_SDK_responses": false,
+    "real_IndexedDB": true,
+    "real_Web_Locks": true,
+    "service_worker_exercised": false,
+    "default_App_bootstrap_exercised": false,
+    "production_controls_enabled": false,
+    "hosted_mutations": 0,
+    "application_inputs_sha256": "00f3b9727433203139ba4f0357d18f598194c51a9c064d436d7ce2620738e652",
+    "fixture_source_sha256": {
+      "client/tests/browser/booking-create/fixture.tsx": "43c6485dac74f2e3f4177a28ef5e80fd32adcd2f0a6f4b2a57b275a684baa90f",
+      "client/tests/browser/booking-create/index.html": "68e46d2fa744b943e74569795f0f2ae660bbf68eb60b6b8d04e3fb5ebd601ce0",
+      "client/tests/browser/booking-create/run.mjs": "fa723963f0be46bdea8c6bbd7b192ff7859c1f527c53382edc573efe00ce8867",
+      "supabase/tests/booking_creation_browser.py": "c217a8d159547bee2f4cb5e08961ce6a060a891a1f0f281d82419de5e15ac84c",
+      "supabase/tests/booking_creation_http.py": "8112901f90a433c9bc0811eb992f40af07b4f4e7b8f962e81955082736f0b745",
+      "supabase/tests/booking_creation_http_fixture.py": "1c18f16a6d3dd9e7c75808eac96ddcfc378c1d28a960ae02cab99f0337fbce72"
+    },
+    "compiled_artifact_binding": {
+      "files": 1738,
+      "manifest_sha256": "a46ed6b2d79c0bbc3aae2f081a5254e4d61d84af327c8505da9e8bea04a1ce08"
+    }
+  },
+  "raw_proof_sha256": "1d456ee49d4bf813a81699928fb1ce65509345024adad2bb34923e7b812ffd2e",
+  "cleanup": {
+    "only_owned_resources_removed": true,
+    "RAM_released": true,
+    "source_untouched": true,
+    "hosted_changes": 0
+  },
+  "compilation": "Actual native forms/SDK/coordinator with production-mode Vite; standalone test composition, not the default App production build.",
+  "visual_review": "Desktop and phone captures inspected after opening animations; actual mobile stylesheet included.",
+  "application_input_binding_scope": "Browser-runner tracked application inputs; separate from the exact release operator App/artifact binding.",
+  "application_changes": false,
+  "migration_changes": false,
+  "production_controls_enabled": false,
+  "hosted_mutations": 0,
+  "deployments": 0,
+  "source_publications": 0,
+  "limits": [
+    "Real headless desktop Chrome and phone emulation with IndexedDB/Web Locks; not physical Safari or official native app.",
+    "Actual password/TOTP SDK and real Family bootstrap; login UI and default App/source-database composition are separate acceptance.",
+    "Recovery coordinator is driven by test-only fixture controls. Normal product recovery controls and production request/RPC scope remain unadmitted.",
+    "No installed service worker, hosted setting, final Cloudflare artifact or exact deployment is qualified by this batch."
+  ],
+  "next": "B02b3c: normal App/bootstrap and recovery-control integration, reconcile native_controls metadata and request/RPC admission, then refresh the exact release qualification.",
+  "post_cleanup_verification": {
+    "preexisting_container_ids_preserved": true,
+    "new_container_ids_absent": true,
+    "owned_network_absent": true,
+    "source_still_schema187": true,
+    "actor_and_service_credential_files_removed": true
+  },
+  "client_typecheck": "passed",
+  "targeted_lint": "passed_0_errors_0_warnings",
+  "visual_capture_sha256": {
+    "desktop": "0485dc8491dc5e8bc6f7805dc9c1a31f815690e4e1781265ef36856a32946a7b",
+    "phone": "8fec94244fa7481c00c102f56275f4cf17a5f30ae62626369600716805c94f23"
+  },
+  "source_scan": "passed_changed_sources",
+  "inventory_checks": "passed_workflow_and_direct_network",
+  "canvas_typecheck": "passed"
+}

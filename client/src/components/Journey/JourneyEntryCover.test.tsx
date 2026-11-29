@@ -19,6 +19,12 @@ function buildEntry(overrides: Partial<CoverEntry> = {}): CoverEntry {
 }
 
 describe('JourneyEntryCover', () => {
+  it('shows the planned place without a write affordance when suggestions are read-only', () => {
+    const { container } = render(<JourneyEntryCover entry={buildEntry({ type: 'skeleton' })} dayColor="#6366f1"
+      isActive={false} onClick={() => {}} showSuggestionAction={false} />)
+    expect(container.querySelector('svg.lucide-plus')).toBeNull()
+    expect(container.querySelector('button')).toBeVisible()
+  })
   it('FE-JRN-COVER-001: the photo fills the card, with the name and place on it', () => {
     // Queried by tag: the photo is decoration behind the words, so it carries an
     // empty alt and no img role.

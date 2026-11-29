@@ -71,6 +71,9 @@ const login: TranslationStrings = {
   'login.resetPasswordVerify': 'Doğrula ve sıfırla',
   'login.resetPasswordSuccessTitle': 'Şifre güncellendi',
   'login.resetPasswordSuccessBody': 'Artık yeni şifrenizle giriş yapabilirsiniz.',
+  'login.resetPasswordUnconfirmedTitle': 'Parola güncellemesi onaylanmadı',
+  'login.resetPasswordUnconfirmedBody':
+    'Parolanız değişmiş olabilir, ancak onay alamadık. Onaylanmış bir güncellemeyi tamamlamak için yeni bir sıfırlama bağlantısı isteyin.',
   'login.resetPasswordInvalidLink': 'Geçersiz sıfırlama bağlantısı',
   'login.resetPasswordInvalidLinkBody': 'Bu bağlantı eksik veya bozuk. Devam etmek için yeni bir tane isteyin.',
   'login.resetPasswordFailed': 'Sıfırlama başarısız oldu. Bağlantının süresi dolmuş olabilir.',

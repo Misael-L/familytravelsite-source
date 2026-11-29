@@ -1,6 +1,11 @@
 import type { TranslationStrings } from '../types';
 
 const dashboard: TranslationStrings = {
+  'dashboard.confirm.copy.retry': 'Kopie erneut versuchen',
+  'dashboard.confirm.copy.familyBudget': 'Budgetposten',
+  'dashboard.confirm.copy.familyOmissions': 'Roadtrip-Routen, Touren und Journal',
+  'dashboard.confirm.copy.familyScope':
+    'Kopierte Buchungen beginnen als ausstehend. Die neue Packliste enthält familienweite Einträge.',
   'dashboard.title': 'Meine Reisen',
   'dashboard.subtitle.loading': 'Reisen werden geladen...',
   'dashboard.subtitle.trips': '{count} Reisen ({archived} archiviert)',

@@ -1,0 +1,190 @@
+{
+  "format": "family-s08c3c2c1-expiry-recovery-v1",
+  "date": "2026-11-28",
+  "implementation_commit": "e3c05e7f858a57bdcebd108abfd91c97e9fe14a8",
+  "status": "local_service_tested",
+  "real_database_checks": {
+    "original_private_receipt_binds_paused186_and_generation0": {
+      "passed": true
+    },
+    "ordinary_runner_refuses_renewed_role_metadata": {
+      "passed": true
+    },
+    "recovery_refuses_a_live_previous_owner_without_terminating_it": {
+      "passed": true
+    },
+    "refused_recovery_preserves_original_owner_process": {
+      "passed": true
+    },
+    "interrupted_owner_capture_is_invalidated_before_recovery": {
+      "passed": true
+    },
+    "unrelated_role_attribute_drift_cannot_be_rebound": {
+      "passed": true
+    },
+    "membership_drift_cannot_be_rebound": {
+      "passed": true
+    },
+    "foreign_private_context_digest_cannot_be_rebound": {
+      "passed": true
+    },
+    "foreign_nonce_cannot_be_rebound": {
+      "passed": true
+    },
+    "incorrect_recovery_generation_cannot_be_rebound": {
+      "passed": true
+    },
+    "missing_storage_fence_prevents_recovery": {
+      "passed": true
+    },
+    "idle_prior_CLI_connection_prevents_recovery": {
+      "passed": true
+    },
+    "renewed_CLI_expiry_rebinds_only_operator_context_with_audit": {
+      "passed": true
+    },
+    "recovery_at186_keeps_writes_closed_and_requires_new_capture": {
+      "passed": true
+    },
+    "old_recovery_request_is_not_replayed": {
+      "passed": true
+    },
+    "unchanged_context_cannot_create_a_fake_recovery": {
+      "passed": true
+    },
+    "recovered186_window_can_securely_abort_without_applying_DDL": {
+      "passed": true
+    },
+    "fresh_owner_capture_and_seven_file_commit_remain_qualified": {
+      "passed": true
+    },
+    "uncertain_rebind_ack_is_resolved_by_fresh_readback_at193": {
+      "passed": true
+    },
+    "rebind_after193_cannot_replay_a_lost_ack": {
+      "passed": true
+    },
+    "recovery_after193_preserves_all_paused_export_commands": {
+      "passed": true
+    },
+    "context_recovery_does_not_supply_missing_dispatcher_attestation": {
+      "passed": true
+    },
+    "secure_reopen_after193_recovery_keeps_permanent_session_checks": {
+      "passed": true
+    },
+    "all_owned_recovery_SQL_clients_reaped": {
+      "passed": true
+    }
+  },
+  "database_check_count": 24,
+  "real_HTTP_admission_cases": 15,
+  "helper_tests": {
+    "historical_maintenance": 4,
+    "historical_media_barrier": 2,
+    "media_controller": 20,
+    "release_maintenance_and_CLI": 13,
+    "recovery_migration": 4,
+    "recovery_target": 4,
+    "framed_transport_and_target": 19,
+    "complete_Edge_binding": 9,
+    "explicit_expiry_recovery": 4,
+    "Auth_readback_validator": 5,
+    "total": 84
+  },
+  "source_exporter_regressions": 27,
+  "recovery_contract": {
+    "allowed_schemas": [
+      186,
+      193
+    ],
+    "prior_private_context_digest_required": true,
+    "generation_bound": [
+      0,
+      1,
+      2
+    ],
+    "finite_new_credential_runway_minutes": 20,
+    "only_permitted_catalog_change": "cli_login_postgres.rolvaliduntil",
+    "prior_CLI_connections_must_be_closed": true,
+    "window_and_storage_locks": "NOWAIT",
+    "audit_generation_and_context_hashes_recorded": true,
+    "writes_remain_paused": true,
+    "schema186_requires_new_capture_and_owner": true,
+    "schema193_does_not_replay_migrations": true,
+    "reopening_still_requires_complete_release_acceptance": true
+  },
+  "Auth_validator": {
+    "candidate_patch": {
+      "password_hibp_enabled": true
+    },
+    "whole_in_memory_GET_compared_to_one_field_outcome": true,
+    "raw_config_persisted": false,
+    "PATCH_ack_alone_refused": true,
+    "unrelated_policy_or_secret_drift_refused": true,
+    "actual_hosted_PATCH_or_installation_qualified": false
+  },
+  "transport_fix": {
+    "observed_local_failure": "psql exited between poll and process-group signal; group signal returned EPERM and masked the SQL refusal",
+    "fix": "recheck/reap an exited owned child, close pipes in finally, and treat a still-live signal denial as unconfirmed shutdown",
+    "new_regression_cases": 2,
+    "complete_rehearsal_rerun_after_fixture_secure_abort_reset": true
+  },
+  "private_proofs": [
+    {
+      "path": "/private/tmp/family-security-s08c3c2c1-20261128/recovery-proof.json",
+      "sha256": "2304852b2d73b447ed3d48f3a0b3ae4b2a9479b387f45c5ffec0c2034682e18d"
+    },
+    {
+      "path": "/private/tmp/family-security-s08c3c2c1-20261128/initial-HTTP-proof.json",
+      "sha256": "e3bf329dd7f6641b736b49ce39ce3f97b7191449d3cee67770466a4108fc5738"
+    },
+    {
+      "path": "/private/tmp/family-security-s08c3c2c1-20261128/cleanup-proof.json",
+      "sha256": "2aa53316ea0c671ef8bc7203c4f4d14237c49c7c496a4c8ec108f54783244d63"
+    },
+    {
+      "path": "/private/tmp/family-security-s08c3c2c1-20261128/source-scope-proof.json",
+      "sha256": "9a25a55f781a7c448dbe63379fd26eef8e9b3bc5e3b1c1c0673e165e12e1aa0c"
+    }
+  ],
+  "cleanup": {
+    "owned_containers_removed": 6,
+    "owned_RAM_volumes_removed": 3,
+    "owned_networks_removed": 1,
+    "all_original_containers_volumes_networks_preserved": true,
+    "synthetic_dump_parts_removed": 8,
+    "source_backup_touched": false
+  },
+  "publication_scope": {
+    "source_commit": "e3c05e7f858a57bdcebd108abfd91c97e9fe14a8",
+    "added_paths": [
+      "scripts/backend/release_auth_policy.py",
+      "scripts/backend/release_auth_policy.test.py"
+    ],
+    "updated_paths": [
+      "scripts/backend/psql_channel.py",
+      "scripts/backend/psql_channel.test.py"
+    ],
+    "exclusions": 651,
+    "other_existing_rows_unchanged": 647,
+    "mandatory_website_material_unchanged": true,
+    "scanner_rules_unchanged": true,
+    "exclusions_sha256": "f7eb9ac3aa93b897d3af4499bcb1ad8e4472323389da16ccadcc98cbd1451949"
+  },
+  "unchanged_inputs": {
+    "seven_migration_files": true,
+    "Edge_sources": true,
+    "website_and_build_inputs": true,
+    "historical_direct_guard_policy": true
+  },
+  "hosted_changes": {
+    "credential_issuance": 0,
+    "database_migrations": 0,
+    "application_data": 0,
+    "Auth_policy": 0,
+    "Edge_deployments": 0,
+    "Cloudflare_activations": 0
+  },
+  "next": "S08c3c2c2: qualify complete Edge module-graph/build/runtime and Auth transport acceptance plus release-wide bounded sequencing. Then S08c3c3 prior-client/forward-failure and the exact website/source candidate."
+}

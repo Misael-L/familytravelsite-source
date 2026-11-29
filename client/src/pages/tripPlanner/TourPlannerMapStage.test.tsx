@@ -6,6 +6,11 @@ import { idleLegVariants, idleRoundHikes } from '../../../tests/helpers/tourPlan
 import { useTripFerratas } from '../../components/Ferratas/useTripFerratas';
 import type { MapViewProps } from '../../components/Map/mapViewContract';
 import { ToastContainer } from '../../components/shared/Toast';
+import {
+  usePublishPreviewTourMap,
+  type PreviewTourMapDraft,
+} from '../../components/Tours/planner/PreviewTourMapContext';
+import { PreviewTourMapProvider } from '../../components/Tours/planner/PreviewTourMapProvider';
 import { useTourMapView } from '../../components/Tours/planner/useTourMapView';
 import { clearPaddleObstacles, publishPaddleObstacles, selectPaddleObstacle } from '../../store/paddleObstacleStore';
 import { useSettingsStore } from '../../store/settingsStore';
@@ -51,6 +56,7 @@ const stage = vi.hoisted(() => {
     remove: vi.fn(),
     fitBounds: vi.fn(),
     setTerrain: vi.fn(),
+    setSky: vi.fn(),
     setStyle: vi.fn(),
     getSource: vi.fn(),
   };
@@ -61,7 +67,7 @@ const stage = vi.hoisted(() => {
     Map: vi.fn(function () {
       return map;
     }),
-    Marker: vi.fn(function () {
+    Marker: vi.fn(function (_options?: { element?: HTMLElement; draggable?: boolean }) {
       return marker;
     }),
   };
@@ -172,6 +178,25 @@ function renderStage(tourPlanner: Planner, canPlaceEdit = true) {
   return render(<TourPlannerMapStage {...stageProps(tourPlanner, canPlaceEdit)} />);
 }
 
+function savedWalk(revision: number, stationIndex = 2) {
+  return {
+    place_id: 9,
+    tour_type: 'walk',
+    revision,
+    previewTrack: JSON.stringify([
+      [46, 7],
+      [46.1, 7.1],
+      [46.2, 7.2],
+      [46.3, 7.3],
+    ]),
+    previewStations: [
+      { key: 'the-start', name: 'Start', index: 0, stay_minutes: 0 },
+      { key: 'the-plaza', name: 'Plaza', index: stationIndex, stay_minutes: 10 },
+      { key: 'the-finish', name: 'Finish', index: 3, stay_minutes: 5 },
+    ],
+  };
+}
+
 function pointer(type: string, x: number, y: number): Event {
   const event = new Event(type, { bubbles: true, cancelable: true });
   Object.defineProperties(event, { clientX: { value: x }, clientY: { value: y }, pointerId: { value: 1 } });
@@ -268,6 +293,81 @@ describe('the paddle checklist in the obstacle card (PAD-06)', () => {
 });
 
 describe('TourPlannerMapStage', () => {
+  it('uses a pending walk’s map controls only for the matching saved revision', () => {
+    const draft: PreviewTourMapDraft = {
+      tripId: 7,
+      placeId: 9,
+      revision: 4,
+      line: [
+        [46, 7],
+        [46.1, 7.1],
+      ],
+      plannerWaypoints: [{ id: '1', lat: 46.1, lng: 7.1, shaping: true }],
+      selectedPlannerWaypointId: '1',
+      onPlannerWaypointMove: vi.fn(() => true),
+    };
+    function Publish() {
+      usePublishPreviewTourMap(draft);
+      return null;
+    }
+    function workspace(revision: number) {
+      return (
+        <PreviewTourMapProvider>
+          <Publish />
+          <TourPlannerMapStage
+            {...stageProps(planner('view-gpx', { readOnlyGpxTour: { tour: savedWalk(revision) } }))}
+          />
+        </PreviewTourMapProvider>
+      );
+    }
+    const view = render(workspace(4));
+    expect(stage.flatMap.props?.route).toEqual([draft.line]);
+    expect(stage.flatMap.props?.plannerWaypoints).toBe(draft.plannerWaypoints);
+    expect(stage.flatMap.props?.onPlannerWaypointMove).toBe(draft.onPlannerWaypointMove);
+    expect(stage.flatMap.props?.onToggleTerrain3d).toBeUndefined();
+    view.rerender(workspace(5));
+    expect(stage.flatMap.props?.onPlannerWaypointMove).toBeUndefined();
+    expect(stage.flatMap.props?.onPlannerWaypointClick).toBeUndefined();
+    expect(stage.flatMap.props?.plannerWaypoints?.map((point) => point.id)).toEqual([
+      'the-start',
+      'the-plaza',
+      'the-finish',
+    ]);
+    expect(stage.flatMap.props?.onToggleTerrain3d).toBeDefined();
+  });
+
+  it('shows saved station coordinates and stays without exposing editing callbacks to a guest', () => {
+    const viewOf = (tour: ReturnType<typeof savedWalk>) => planner('view-gpx', { readOnlyGpxTour: { tour } });
+    const view = renderStage(viewOf(savedWalk(4)), false);
+    expect(stage.flatMap.props?.plannerWaypoints).toEqual([
+      { id: 'the-start', lat: 46, lng: 7, label: '1', name: 'Start', detail: '0 min' },
+      { id: 'the-plaza', lat: 46.2, lng: 7.2, label: '2', name: 'Plaza', detail: '10 min' },
+      { id: 'the-finish', lat: 46.3, lng: 7.3, label: '3', name: 'Finish', detail: '5 min' },
+    ]);
+    expect(stage.flatMap.props?.onPlannerWaypointClick).toBeUndefined();
+    expect(stage.flatMap.props?.onPlannerWaypointMove).toBeUndefined();
+    expect(stage.flatMap.props?.onMapClick).toBeUndefined();
+    view.rerender(<TourPlannerMapStage {...stageProps(viewOf(savedWalk(5, 1)), false)} />);
+    expect(stage.flatMap.props?.plannerWaypoints?.[1]).toMatchObject({ id: 'the-plaza', lat: 46.1, lng: 7.1 });
+    view.rerender(<TourPlannerMapStage {...stageProps(planner('neutral'), false)} />);
+    expect(stage.flatMap.props?.plannerWaypoints).toEqual([]);
+  });
+
+  it('passes the saved stations to the terrain map as non-draggable pins', async () => {
+    renderStage(planner('view-gpx', { readOnlyGpxTour: { tour: savedWalk(4) } }), false);
+    await openTerrain();
+    act(() => stage.fire('style.load'));
+    const stations = stage.engine.Marker.mock.calls.flatMap(([options]) => {
+      const name = options?.element?.getAttribute('aria-label');
+      return name ? [[name, options?.draggable]] : [];
+    });
+    expect(stations).toEqual([
+      ['Start', false],
+      ['Plaza', false],
+      ['Finish', false],
+    ]);
+  });
+
   it('FE-PAGE-TOURSTAGE-001: the flat map adds and moves control points while a tour is edited', () => {
     const tourPlanner = planner('new-draft');
     renderStage(tourPlanner);

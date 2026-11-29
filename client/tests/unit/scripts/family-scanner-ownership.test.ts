@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { evaluate } from '../../../scripts/i18n-keys.mjs';
+import { evaluate, scanSource } from '../../../scripts/i18n-keys.mjs';
 import {
   isUnreachableFamilyEntry,
   reachableFromApp,
@@ -20,6 +20,24 @@ afterEach(() => {
 });
 
 describe('family scanner ownership', () => {
+  it('checks an explicit native provider against the merged catalogs and still refuses missing keys', () => {
+    const scan = scanSource(
+      `import { useTranslation } from '../../i18n';
+      t('settings.about.licenses'); t('family.only'); t('missing.key');`,
+      'integrations/family/FamilyLegalLink.tsx'
+    );
+    const verdict = evaluate(scan, new Set(['settings.about.licenses']), [], undefined, new Set(['family.only']));
+    expect(verdict.missing.map((reference: { key: string }) => reference.key)).toEqual(['missing.key']);
+    expect(verdict.unused).toEqual([]);
+    const legacy = scanSource(
+      `import { useTranslation } from '../../i18n';
+      t('settings.about.licenses');`,
+      'integrations/family/legacy/pages/Probe.tsx'
+    );
+    expect(
+      evaluate(legacy, new Set(['settings.about.licenses']), [], undefined, new Set(['family.only'])).missing
+    ).toHaveLength(1);
+  });
   it('does not exclude a file the member app can import', () => {
     const reached = new Set(reachableFromApp(SRC));
     expect(reached.has('main.tsx')).toBe(true);

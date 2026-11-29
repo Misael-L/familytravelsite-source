@@ -1,6 +1,7 @@
 import type { TranslationStrings } from '../types';
 
 const settings: TranslationStrings = {
+  'settings.about.licenses': 'ライセンスと謝辞',
   'settings.offline.deviceRecovery': 'この端末の所有者不明の作業を復元',
   'settings.title': '設定',
   'settings.subtitle': '個人設定を管理',
@@ -62,6 +63,11 @@ const settings: TranslationStrings = {
   'settings.mapOpenFreeMapStylePlaceholder': 'OpenFreeMapスタイルを選択',
   'settings.mapOpenFreeMapStyleHint':
     'プリセットまたは OpenFreeMap スタイルのURL。OpenFreeMap スタイルはトークンなしで動作します。',
+  'settings.mapTilted3d': '傾斜した3D表示',
+  'settings.mapSmoothEdges': '地図の輪郭を滑らかに',
+  'settings.mapRetainedChoice': "保存したMapboxの選択は保持されます。このビルドでは{map}を表示します。",
+  'settings.mapGlobeView': '地球儀表示',
+  'settings.mapTerrainRelief': '地形の起伏',
   'settings.map3dBuildings': '3D建物・地形',
   'settings.map3dHint': 'ピッチ＋実際の3D押し出し表示。衛星含む全スタイルで動作。',
   'settings.mapHighQuality': '高品質モード',

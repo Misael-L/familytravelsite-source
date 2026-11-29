@@ -118,4 +118,58 @@ describe('useMapSettingsForm', () => {
     await act(() => result.current.save());
     expect(toast.error).toHaveBeenCalledWith('common.error');
   });
+
+  it("restores each provider's saved style when switching in either direction", () => {
+    const mapbox = 'mapbox://styles/me/family';
+    const maplibre = 'https://tiles.openfreemap.org/styles/bright';
+    seed({ map_provider: 'mapbox-gl', mapbox_style: mapbox, maplibre_style: maplibre });
+    const { result } = renderHook(() => useMapSettingsForm());
+
+    act(() => result.current.changeProvider('maplibre-gl'));
+    expect(result.current.mapboxStyle).toBe(maplibre);
+    act(() => result.current.changeProvider('mapbox-gl'));
+    expect(result.current.mapboxStyle).toBe(mapbox);
+    expect(updateSettings).not.toHaveBeenCalled();
+  });
+
+  it('keeps independent unsaved styles while visiting both providers and Leaflet', () => {
+    seed({ map_provider: 'mapbox-gl' });
+    const { result } = renderHook(() => useMapSettingsForm());
+    const mapboxDraft = 'mapbox://styles/me/draft';
+    const maplibreDraft = 'https://tiles.openfreemap.org/styles/positron';
+
+    act(() => result.current.setMapboxStyle(mapboxDraft));
+    act(() => result.current.changeProvider('maplibre-gl'));
+    act(() => result.current.setMapboxStyle(maplibreDraft));
+    act(() => result.current.changeProvider('leaflet'));
+    act(() => result.current.changeProvider('mapbox-gl'));
+    expect(result.current.mapboxStyle).toBe(mapboxDraft);
+    act(() => result.current.changeProvider('maplibre-gl'));
+    expect(result.current.mapboxStyle).toBe(maplibreDraft);
+  });
+
+  it('saving Leaflet after MapLibre leaves both persisted GL style slots alone', async () => {
+    seed({
+      map_provider: 'maplibre-gl',
+      mapbox_style: 'mapbox://styles/me/family',
+      maplibre_style: 'https://tiles.openfreemap.org/styles/bright',
+    });
+    const { result } = renderHook(() => useMapSettingsForm());
+    act(() => result.current.changeProvider('leaflet'));
+    await act(() => result.current.save());
+
+    expect(updateSettings).toHaveBeenCalledWith(expect.objectContaining({ map_provider: 'leaflet' }));
+    expect(updateSettings.mock.calls[0][0]).not.toHaveProperty('mapbox_style');
+    expect(updateSettings.mock.calls[0][0]).not.toHaveProperty('maplibre_style');
+  });
+
+  it('refreshes saved styles without retaining drafts from the previous settings', () => {
+    seed({ map_provider: 'mapbox-gl', mapbox_style: 'mapbox://styles/me/old' });
+    const { result } = renderHook(() => useMapSettingsForm());
+    act(() => result.current.setMapboxStyle('mapbox://styles/me/discarded'));
+    act(() => result.current.changeProvider('maplibre-gl'));
+    act(() => seed({ map_provider: 'maplibre-gl', mapbox_style: 'mapbox://styles/me/refreshed' }));
+    act(() => result.current.changeProvider('mapbox-gl'));
+    expect(result.current.mapboxStyle).toBe('mapbox://styles/me/refreshed');
+  });
 });

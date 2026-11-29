@@ -58,6 +58,9 @@ const login: TranslationStrings = {
   'login.resetPasswordVerify': 'Проверить и сбросить',
   'login.resetPasswordSuccessTitle': 'Пароль обновлён',
   'login.resetPasswordSuccessBody': 'Теперь вы можете войти с новым паролем.',
+  'login.resetPasswordUnconfirmedTitle': 'Изменение пароля не подтверждено',
+  'login.resetPasswordUnconfirmedBody':
+    'Возможно, ваш пароль изменился, но мы не получили подтверждения. Запросите новую ссылку для сброса, чтобы завершить изменение с подтверждением.',
   'login.resetPasswordInvalidLink': 'Неверная ссылка сброса',
   'login.resetPasswordInvalidLinkBody': 'Ссылка отсутствует или повреждена. Запросите новую, чтобы продолжить.',
   'login.resetPasswordFailed': 'Сброс не удался. Возможно, срок действия ссылки истёк.',

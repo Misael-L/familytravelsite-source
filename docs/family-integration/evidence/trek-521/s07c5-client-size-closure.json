@@ -1,0 +1,784 @@
+{
+  "format": "family-client-size-closure-v1",
+  "date": "2026-11-27",
+  "base_commit": "07c64a51f64b389705011e37c837247bfe43a27d",
+  "implementation_commit": "a6d05b02ed4c986ca3d97ca2e748149b7ac8b4fa",
+  "scope": "Extract pure view composition, request configuration/values and asset loading, map cluster data, sidebar types, roadtrip test data and ordered range styles. Preserve lifecycle, retry receipts, actor/request binding, permissions and existing UI layout. No database/server change or new test cases.",
+  "size_gate": {
+    "status": "passed",
+    "covered_files": 5681,
+    "historical_long_files": 22,
+    "resolved_failures": [
+      {
+        "path": "client/src/components/Map/MapViewGL.tsx",
+        "before_wrapped_lines": 2128,
+        "before_allowed_lines": 2125,
+        "after_wrapped_lines": 2111,
+        "sha256": "f14cd0c097c91beff8dcee2f841e5ecc072cf8ad2d0c0948a0d0e618ed03293b"
+      },
+      {
+        "path": "client/src/components/Planner/DayPlanSidebar.tsx",
+        "before_wrapped_lines": 2912,
+        "before_allowed_lines": 2910,
+        "after_wrapped_lines": 2810,
+        "sha256": "dc7bb4fbd3558e04f58f299648e9920cd35d768a75ef891bdf87632c5bbd0948"
+      },
+      {
+        "path": "client/src/index.css",
+        "before_wrapped_lines": 1638,
+        "before_allowed_lines": 1636,
+        "after_wrapped_lines": 1605,
+        "sha256": "83f77ef3855b7592876bbaa1b333b8c12b5556edb1353010668c2cc817e9cf87"
+      },
+      {
+        "path": "client/src/integrations/family/applicationHandler.ts",
+        "before_wrapped_lines": 1066,
+        "before_allowed_lines": 1000,
+        "after_wrapped_lines": 992,
+        "sha256": "2c0357812e82d9dce0ada995b371e1da1875f00efdcf8e7c169d95618580a5b2"
+      },
+      {
+        "path": "client/src/integrations/family/legacy/components/Trips/FamilyProposeTripModal.tsx",
+        "before_wrapped_lines": 1394,
+        "before_allowed_lines": 1000,
+        "after_wrapped_lines": 895,
+        "sha256": "5cb8031cd769af5a145d9011d711e47172974e90f317b725d3eb7d9c06384e76"
+      },
+      {
+        "path": "client/src/pages/tripPlanner/useTripPlanner.roadtrip.test.tsx",
+        "before_wrapped_lines": 3533,
+        "before_allowed_lines": 3518,
+        "after_wrapped_lines": 3466,
+        "sha256": "a50adf32151f9d01dd6a23b2b60dd3eb60636894dc3268aa24c306f79cb3b1b0"
+      }
+    ],
+    "allowances_lowered": [
+      {
+        "path": "src/components/Map/MapViewGL.tsx",
+        "before": 2125,
+        "after": 2111
+      },
+      {
+        "path": "src/components/Planner/DayPlanSidebar.tsx",
+        "before": 2910,
+        "after": 2810
+      },
+      {
+        "path": "src/index.css",
+        "before": 1636,
+        "after": 1605
+      },
+      {
+        "path": "src/pages/tripPlanner/useTripPlanner.roadtrip.test.tsx",
+        "before": 3518,
+        "after": 3466
+      }
+    ],
+    "allowances_raised": false
+  },
+  "files": [
+    {
+      "path": "client/scripts/size-baseline.json",
+      "sha256": "9501ff591f50068cae95315a6632ee127650e26b35909060fdb2d58c84991b5e"
+    },
+    {
+      "path": "client/src/components/Map/MapViewGL.tsx",
+      "sha256": "f14cd0c097c91beff8dcee2f841e5ecc072cf8ad2d0c0948a0d0e618ed03293b"
+    },
+    {
+      "path": "client/src/components/Planner/DayPlanSidebar.tsx",
+      "sha256": "dc7bb4fbd3558e04f58f299648e9920cd35d768a75ef891bdf87632c5bbd0948"
+    },
+    {
+      "path": "client/src/index.css",
+      "sha256": "83f77ef3855b7592876bbaa1b333b8c12b5556edb1353010668c2cc817e9cf87"
+    },
+    {
+      "path": "client/src/integrations/family/applicationHandler.ts",
+      "sha256": "2c0357812e82d9dce0ada995b371e1da1875f00efdcf8e7c169d95618580a5b2"
+    },
+    {
+      "path": "client/src/integrations/family/legacy/components/Trips/FamilyProposeTripModal.tsx",
+      "sha256": "5cb8031cd769af5a145d9011d711e47172974e90f317b725d3eb7d9c06384e76"
+    },
+    {
+      "path": "client/src/main.tsx",
+      "sha256": "cc4ef3b05c6bc4daea714ca587fbd334d9a897ba6ea943de9e8486d115644971"
+    },
+    {
+      "path": "client/src/pages/tripPlanner/useTripPlanner.roadtrip.test.tsx",
+      "sha256": "a50adf32151f9d01dd6a23b2b60dd3eb60636894dc3268aa24c306f79cb3b1b0"
+    },
+    {
+      "path": "client/tests/browser/planner-application/fixture.mjs",
+      "sha256": "c3097f729d7ce794c6d14176d6364ff44e96318747239608982ec3fcf7b6a05d"
+    },
+    {
+      "path": "client/tests/browser/planner-availability/fixture.mjs",
+      "sha256": "2034bb01d7c958db7f87139d50495e69bc435376452b3989082639a9eb697570"
+    },
+    {
+      "path": "client/tests/browser/planner-boundary/fixture.mjs",
+      "sha256": "0904c3daa02261d354a5c5c1f4e77413554854b3c22e140a75950264788a6faa"
+    },
+    {
+      "path": "client/src/components/Map/placeClusterData.ts",
+      "sha256": "8e31a41abf95fe7c2250d1b1ddd09430db3da9c498158a94553625a2e5b49171"
+    },
+    {
+      "path": "client/src/components/Planner/DayPlanSidebar.types.ts",
+      "sha256": "a48fed37d9a78aa3420a7b4599fd565f7984e1c592e5649046ff313f17d5f5d0"
+    },
+    {
+      "path": "client/src/integrations/family/applicationCapabilities.ts",
+      "sha256": "e71215a329aba3d592d68223b8ae879c2087ee5f6092deca797807740baf50b1"
+    },
+    {
+      "path": "client/src/integrations/family/applicationCountryGeo.ts",
+      "sha256": "57e0e84062d353b04dfdd7ac97eed652079793914700739833ab97478fb0ea83"
+    },
+    {
+      "path": "client/src/integrations/family/applicationValues.ts",
+      "sha256": "b480550e30cf2d34b18965751f2e6df0314db4e75b4136d0341f755abb50109e"
+    },
+    {
+      "path": "client/src/integrations/family/legacy/components/Trips/FamilyProposalFields.tsx",
+      "sha256": "309a1e3dbbeb8f9ccd1a2f4003abc065f394dd488bdc15723a094a39bcad626f"
+    },
+    {
+      "path": "client/src/integrations/family/legacy/components/Trips/FamilyProposalSectionHeading.tsx",
+      "sha256": "32f6d5d2a402c8ce5bcaa51de3d78089f0409a9d1bea835e183c2f8ed236b650"
+    },
+    {
+      "path": "client/src/styles/rangeSlider.css",
+      "sha256": "bc76715f9f6cd32325a8804c25e73f67609befe1a230b8350766815d4febea59"
+    },
+    {
+      "path": "client/tests/helpers/roadtripPlanner.ts",
+      "sha256": "b1130a8d53164493b534fa485994ed0d5d9e52ebe8c7b50785cc8e8913e337ff"
+    }
+  ],
+  "equivalence": {
+    "format": "family-size-extraction-equivalence-v1",
+    "checks": 28,
+    "passed": [
+      "familyCountryGeo",
+      "APP_CONFIG",
+      "object",
+      "text",
+      "optionalText",
+      "number",
+      "array",
+      "hasValidCoords",
+      "buildPlaceClusterData",
+      "DayPlanSidebarProps",
+      "makeActions",
+      "stopAt",
+      "placeless",
+      "poi",
+      "via",
+      "SectionHeading",
+      "OCCASION_KEYS",
+      "JSX:footer",
+      "JSX:coverFields",
+      "JSX:nameFields",
+      "JSX:scheduleFields",
+      "JSX:travelerFields",
+      "createBasics",
+      "ordered CSS declarations",
+      "CSS import:client/src/main.tsx",
+      "CSS import:client/tests/browser/planner-application/fixture.mjs",
+      "CSS import:client/tests/browser/planner-availability/fixture.mjs",
+      "CSS import:client/tests/browser/planner-boundary/fixture.mjs"
+    ],
+    "scope": "Existing declaration bodies and JSX initializers compared with canonical formatting; footer receipt condition renamed to its render-time boolean. CSS selectors/declarations retain their original order across the two consecutive imports. Functional suites qualify wiring and lifecycle separately."
+  },
+  "validation": {
+    "focused_tests": {
+      "files": 31,
+      "passed": 894,
+      "failed": 0
+    },
+    "final_proposal_tests": {
+      "files": 2,
+      "passed": 32,
+      "overlaps_focused_tests": true
+    },
+    "client_typecheck": "passed_after_final_heading_split",
+    "format": {
+      "status": "passed_full_gate_and_final_14_changed_files",
+      "historical_exceptions": 2134,
+      "allowance_changed": false
+    },
+    "i18n_keys": {
+      "status": "passed",
+      "english_keys": 13862,
+      "unused": 722,
+      "allowance": 722
+    },
+    "theme": {
+      "status": "passed",
+      "exceptions": 3388,
+      "allowance": 3388,
+      "markers": 147
+    },
+    "rtl": {
+      "status": "passed",
+      "exceptions": 273,
+      "allowance": 273,
+      "markers": 12
+    },
+    "feature_pairs": {
+      "status": "passed",
+      "features": 143,
+      "phone_only": 83
+    },
+    "eslint": {
+      "scope": "Targeted changed files; explicit --no-ignore check of the extracted legacy UI and heading plus final sidebar/helper checks. Existing global ignores are unchanged. No claim of a full-workspace warning-ratchet pass.",
+      "errors": 0,
+      "new_view_heading_and_test_helper_warnings": 0,
+      "existing_sidebar_warnings": 104
+    },
+    "layers": {
+      "status": "fails_existing_1_import",
+      "found": 73,
+      "allowance": 72,
+      "new_failures_from_batch": 0
+    },
+    "offline": {
+      "status": "fails_existing_9_files",
+      "found": 154,
+      "allowance": 145,
+      "new_failures_from_batch": 0
+    },
+    "fixture_build": {
+      "source_commit": "a6d05b02ed4c986ca3d97ca2e748149b7ac8b4fa",
+      "status": "passed",
+      "production_release": false,
+      "browser_checks": {
+        "theme": {
+          "checks": [
+            {
+              "device": "desktop",
+              "dark": false,
+              "scale": 1,
+              "photoContrastPreserved": true,
+              "typePreferenceApplied": true,
+              "horizontalOverflow": false
+            },
+            {
+              "device": "desktop",
+              "dark": false,
+              "scale": 1.5,
+              "photoContrastPreserved": true,
+              "typePreferenceApplied": true,
+              "horizontalOverflow": false
+            },
+            {
+              "device": "desktop",
+              "dark": true,
+              "scale": 1,
+              "photoContrastPreserved": true,
+              "typePreferenceApplied": true,
+              "horizontalOverflow": false
+            },
+            {
+              "device": "desktop",
+              "dark": true,
+              "scale": 1.5,
+              "photoContrastPreserved": true,
+              "typePreferenceApplied": true,
+              "horizontalOverflow": false
+            },
+            {
+              "device": "phone",
+              "dark": false,
+              "scale": 1,
+              "photoContrastPreserved": true,
+              "typePreferenceApplied": true,
+              "horizontalOverflow": false
+            },
+            {
+              "device": "phone",
+              "dark": false,
+              "scale": 1.5,
+              "photoContrastPreserved": true,
+              "typePreferenceApplied": true,
+              "horizontalOverflow": false
+            },
+            {
+              "device": "phone",
+              "dark": true,
+              "scale": 1,
+              "photoContrastPreserved": true,
+              "typePreferenceApplied": true,
+              "horizontalOverflow": false
+            },
+            {
+              "device": "phone",
+              "dark": true,
+              "scale": 1.5,
+              "photoContrastPreserved": true,
+              "typePreferenceApplied": true,
+              "horizontalOverflow": false
+            }
+          ],
+          "external_requests": 0,
+          "production_mutations": 0
+        },
+        "decoder": {
+          "checks": [
+            {
+              "device": "desktop",
+              "offline": false,
+              "decoded_fixture": true,
+              "csp_violations": 0,
+              "native_libheif": "1.23.7",
+              "native_libde265": "1.1.3",
+              "worker_terminated": true
+            },
+            {
+              "device": "desktop",
+              "offline": true,
+              "decoded_fixture": true,
+              "csp_violations": 0,
+              "native_libheif": "1.23.7",
+              "native_libde265": "1.1.3",
+              "worker_terminated": true
+            },
+            {
+              "device": "phone",
+              "offline": false,
+              "decoded_fixture": true,
+              "csp_violations": 0,
+              "native_libheif": "1.23.7",
+              "native_libde265": "1.1.3",
+              "worker_terminated": true
+            },
+            {
+              "device": "phone",
+              "offline": true,
+              "decoded_fixture": true,
+              "csp_violations": 0,
+              "native_libheif": "1.23.7",
+              "native_libde265": "1.1.3",
+              "worker_terminated": true
+            }
+          ],
+          "decoder_modules": 1,
+          "external_requests": 0,
+          "production_mutations": 0
+        },
+        "legal": {
+          "checks": [
+            {
+              "device": "desktop",
+              "offline": false,
+              "path": "legal/index.html",
+              "passed": true
+            },
+            {
+              "device": "desktop",
+              "offline": false,
+              "path": "legal/AGPL-3.0.txt",
+              "passed": true
+            },
+            {
+              "device": "desktop",
+              "offline": false,
+              "path": "legal/GPL-3.0.txt",
+              "passed": true
+            },
+            {
+              "device": "desktop",
+              "offline": false,
+              "path": "legal/LGPL-3.0.txt",
+              "passed": true
+            },
+            {
+              "device": "desktop",
+              "offline": false,
+              "path": "legal/DATA-NOTICE.md",
+              "passed": true
+            },
+            {
+              "device": "desktop",
+              "offline": false,
+              "path": "legal/HEIC-NOTICE.md",
+              "passed": true
+            },
+            {
+              "device": "desktop",
+              "offline": false,
+              "path": "legal/HEIC-LICENSE.txt",
+              "passed": true
+            },
+            {
+              "device": "desktop",
+              "offline": false,
+              "path": "third-party-licenses.md",
+              "passed": true
+            },
+            {
+              "device": "desktop",
+              "offline": false,
+              "path": "legal/heic-codec-source.tar.gz",
+              "exact_source_download": true,
+              "passed": true
+            },
+            {
+              "device": "desktop",
+              "offline": true,
+              "path": "legal/index.html",
+              "passed": true
+            },
+            {
+              "device": "desktop",
+              "offline": true,
+              "path": "legal/AGPL-3.0.txt",
+              "passed": true
+            },
+            {
+              "device": "desktop",
+              "offline": true,
+              "path": "legal/GPL-3.0.txt",
+              "passed": true
+            },
+            {
+              "device": "desktop",
+              "offline": true,
+              "path": "legal/LGPL-3.0.txt",
+              "passed": true
+            },
+            {
+              "device": "desktop",
+              "offline": true,
+              "path": "legal/DATA-NOTICE.md",
+              "passed": true
+            },
+            {
+              "device": "desktop",
+              "offline": true,
+              "path": "legal/HEIC-NOTICE.md",
+              "passed": true
+            },
+            {
+              "device": "desktop",
+              "offline": true,
+              "path": "legal/HEIC-LICENSE.txt",
+              "passed": true
+            },
+            {
+              "device": "desktop",
+              "offline": true,
+              "path": "third-party-licenses.md",
+              "passed": true
+            },
+            {
+              "device": "phone",
+              "offline": false,
+              "path": "legal/index.html",
+              "passed": true
+            },
+            {
+              "device": "phone",
+              "offline": false,
+              "path": "legal/AGPL-3.0.txt",
+              "passed": true
+            },
+            {
+              "device": "phone",
+              "offline": false,
+              "path": "legal/GPL-3.0.txt",
+              "passed": true
+            },
+            {
+              "device": "phone",
+              "offline": false,
+              "path": "legal/LGPL-3.0.txt",
+              "passed": true
+            },
+            {
+              "device": "phone",
+              "offline": false,
+              "path": "legal/DATA-NOTICE.md",
+              "passed": true
+            },
+            {
+              "device": "phone",
+              "offline": false,
+              "path": "legal/HEIC-NOTICE.md",
+              "passed": true
+            },
+            {
+              "device": "phone",
+              "offline": false,
+              "path": "legal/HEIC-LICENSE.txt",
+              "passed": true
+            },
+            {
+              "device": "phone",
+              "offline": false,
+              "path": "third-party-licenses.md",
+              "passed": true
+            },
+            {
+              "device": "phone",
+              "offline": false,
+              "path": "legal/heic-codec-source.tar.gz",
+              "exact_source_download": true,
+              "passed": true
+            },
+            {
+              "device": "phone",
+              "offline": true,
+              "path": "legal/index.html",
+              "passed": true
+            },
+            {
+              "device": "phone",
+              "offline": true,
+              "path": "legal/AGPL-3.0.txt",
+              "passed": true
+            },
+            {
+              "device": "phone",
+              "offline": true,
+              "path": "legal/GPL-3.0.txt",
+              "passed": true
+            },
+            {
+              "device": "phone",
+              "offline": true,
+              "path": "legal/LGPL-3.0.txt",
+              "passed": true
+            },
+            {
+              "device": "phone",
+              "offline": true,
+              "path": "legal/DATA-NOTICE.md",
+              "passed": true
+            },
+            {
+              "device": "phone",
+              "offline": true,
+              "path": "legal/HEIC-NOTICE.md",
+              "passed": true
+            },
+            {
+              "device": "phone",
+              "offline": true,
+              "path": "legal/HEIC-LICENSE.txt",
+              "passed": true
+            },
+            {
+              "device": "phone",
+              "offline": true,
+              "path": "third-party-licenses.md",
+              "passed": true
+            }
+          ],
+          "external_requests": 0,
+          "production_mutations": 0
+        }
+      },
+      "external_services_invoked": false
+    },
+    "runtime": {
+      "packages": 185,
+      "verified_files": 3009,
+      "mapped_chunks": 396,
+      "versions_and_integrities_unchanged": true,
+      "foreign_project_modules": 0,
+      "stock_node_server_modules": 0
+    },
+    "asset_scan": {
+      "status": "passed",
+      "files": 447
+    },
+    "cloudflare_dry_run": {
+      "status": "passed",
+      "wrangler_version": "4.169.0",
+      "asset_files": 3875,
+      "credentials_available": false,
+      "uploaded": false
+    },
+    "other_baselines": "unchanged",
+    "full_client_suite": "not_rerun",
+    "hosted_services": "not_qualified_by_this_batch",
+    "stylesheet_split": {
+      "source_declaration_and_import_order": "passed",
+      "compiled_rules": 3859,
+      "rules_added_or_removed": 0,
+      "compiled_bytes_identical": false,
+      "only_slider_rule_position_changes": true,
+      "current_slider_usage_comparison": {
+        "checks": [
+          {
+            "dark": false,
+            "scale": 1,
+            "className": "trek-range",
+            "computed_styles_equal": true,
+            "width": "400px",
+            "height": "5px"
+          },
+          {
+            "dark": false,
+            "scale": 1,
+            "className": "trek-range !w-20",
+            "computed_styles_equal": true,
+            "width": "80px",
+            "height": "5px"
+          },
+          {
+            "dark": false,
+            "scale": 1.5,
+            "className": "trek-range",
+            "computed_styles_equal": true,
+            "width": "400px",
+            "height": "5px"
+          },
+          {
+            "dark": false,
+            "scale": 1.5,
+            "className": "trek-range !w-20",
+            "computed_styles_equal": true,
+            "width": "80px",
+            "height": "5px"
+          },
+          {
+            "dark": true,
+            "scale": 1,
+            "className": "trek-range",
+            "computed_styles_equal": true,
+            "width": "400px",
+            "height": "5px"
+          },
+          {
+            "dark": true,
+            "scale": 1,
+            "className": "trek-range !w-20",
+            "computed_styles_equal": true,
+            "width": "80px",
+            "height": "5px"
+          },
+          {
+            "dark": true,
+            "scale": 1.5,
+            "className": "trek-range",
+            "computed_styles_equal": true,
+            "width": "400px",
+            "height": "5px"
+          },
+          {
+            "dark": true,
+            "scale": 1.5,
+            "className": "trek-range !w-20",
+            "computed_styles_equal": true,
+            "width": "80px",
+            "height": "5px"
+          }
+        ],
+        "blocked_requests": 0,
+        "actual_usage_files": [
+          "client/src/components/Tours/terrain/TourTerrainMap.tsx",
+          "client/src/components/Settings/AppearanceSettingsTab.tsx"
+        ],
+        "all_rules_and_unrelated_rule_order_identical": true,
+        "qualification": "The extracted slider rules follow generated utilities in the new compiled file. All three current uses have the same computed control/thumb styles in both themes and text scales; the terrain width remains important. This is a local synthetic DOM comparison, not a live app acceptance run."
+      },
+      "future_class_combinations": "not qualified by current-usage comparison"
+    }
+  },
+  "logs": [
+    {
+      "name": "s07c5-tests-vitest.log",
+      "sha256": "90ef77de827905b2419c3a54b56d56721fe659b0e8d62e89165c76c75f92f61f"
+    },
+    {
+      "name": "s07c5-final-proposal.log",
+      "sha256": "fe0a46e587b3a2fef08491d1957ed077e17408b13d4ff1a2f272ada17d43a199"
+    },
+    {
+      "name": "s07c5-final-typecheck.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "s07c5-size-size-lint.log",
+      "sha256": "e5369a3e368788bc237b8eeb63c4acc6f7c53eee3c1a1c4e528890e5bc03feb5"
+    },
+    {
+      "name": "s07c5-final-scoped-eslint.json",
+      "sha256": "d0ffbae1e55e361b38246a7e74d61c1043ce42c654c16e759a0075c28bbdbef9"
+    },
+    {
+      "name": "s07c5-final-format-files.json",
+      "sha256": "ab746144b64fcf6453d482cc83818527531ad09e1c4fc883d2009152a8dd8bda"
+    },
+    {
+      "name": "s07c5-extraction-proof.json",
+      "sha256": "662610011b9b6308b1325a0f4d3359121a2930e619871906502f1d34883777ae"
+    },
+    {
+      "name": "s07c5-build.log",
+      "sha256": "73cf057939006af01b606b6704c289f53e571eb492f542b0eb7f2d042e359f17"
+    },
+    {
+      "name": "s07c5-artifact-scan.log",
+      "sha256": "d1a4563df52e7c5b8e7ccc7b344a58828a6ebd160f8d469d1b568e5cd41c04ab"
+    },
+    {
+      "name": "s07c5-wrangler-dry-run.log",
+      "sha256": "6c60ea86c7d228ad0987851682d7b1e08e9a25f5fc70bcf2637b69742109f86c"
+    },
+    {
+      "name": "s07c5-gates-format-lint.log",
+      "sha256": "50485a582cdf925cb6d93b1d71b7aef1eb424d889451aba3017d87a140b3d9cf"
+    },
+    {
+      "name": "s07c5-gates-i18n-keys.log",
+      "sha256": "a289b15bc30c794e2ed33396426011bae8f9a0e91dfd17b198f3b5d0d97d6b6c"
+    },
+    {
+      "name": "s07c5-gates-theme-lint.log",
+      "sha256": "3d77f3b2bd3999ecd73acded1f46dfa7a1c05c9b9828f4bda115926d52a2f415"
+    },
+    {
+      "name": "s07c5-gates-rtl-lint.log",
+      "sha256": "04ead33d4540ada7630d1f08043a8e9b23f66c92cc9ccf5768204add4e6d58cb"
+    },
+    {
+      "name": "s07c5-gates-layer-lint.log",
+      "sha256": "056b36d938ba7c6956ffb683446eb562d50b70c1754e681e7ed4554c647854fa"
+    },
+    {
+      "name": "s07c5-gates-offline-lint.log",
+      "sha256": "c962c599d2fcce58f441e885b6be1ee0f23240519389e3a00650dde2e4aa8cf4"
+    },
+    {
+      "name": "s07c5-gates-pairs-lint.log",
+      "sha256": "63097f91047522273e4d92892cd1e558aaab99a7929028de81bd5c9013107c1c"
+    },
+    {
+      "name": "s07c5-range-browser.json",
+      "sha256": "a238b665515ae5e378b5b8600e37c56c42637a57b5d906ee8732d6eaf71bd321"
+    },
+    {
+      "name": "s07c5-compiled-css-comparison.json",
+      "sha256": "2669dc49059b5beac1b7b871da70f94dda3185941a83328412b38fe2760bd21b"
+    },
+    {
+      "name": "s07c5-compiled-css-rule-diff.json",
+      "sha256": "8f3cca0e6fa5a607e7605b321e73352f73c37823856b16a04570d57ce5826548"
+    },
+    {
+      "name": "s07c5-compiled-css-order.json",
+      "sha256": "2e17bd30d1358ca2c16752d3f72f7a1680a42736d71908a6ec4b76978473fd6b"
+    }
+  ],
+  "production_mutations": 0,
+  "database_mutations": 0,
+  "public_source_pushed": false,
+  "publisher_backend_guard_changed": false,
+  "next": "S07c6: clear the ten existing layer/offline violations without expanding allowances; then S07d source policy/terms and hosted/recovery gates. No outside-chat action is needed for the next local work."
+}

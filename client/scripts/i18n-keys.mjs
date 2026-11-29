@@ -7,9 +7,9 @@
  * it compares the locales with en, not en with the code. This check reads
  * src/ (tests aside). Native files resolve against the merged catalogs
  * (shared/src/i18n/en and @family/shared-compat/i18n/en). Files under
- * integrations/family/ resolve against the Family catalog only. The unused
- * ratchet still counts TREK en keys. A Family file does not mark a TREK key
- * reached.
+ * integrations/family/ default to the Family catalog. An explicit import of
+ * the native translation provider uses the merged catalogs, just as at runtime.
+ * The unused ratchet counts native en keys reached through that provider.
  *
  *   t('x.y'), tHtml('x.y'), tr('x.y')   every string literal in the first
  *                                       argument, so both sides of a
@@ -391,6 +391,22 @@ export function scanSource(text, file = '<source>') {
       if (KEY_RE.test(m[2])) literal.push({ file, line: lineAt(text, m.index), key: m[2] });
     }
   }
+  if (isFamilyCatalogFile(file)) {
+    const nativeProvider = join(SRC, 'i18n');
+    const nativeImports = [
+      ...text.matchAll(/\bimport\s*\{[^}]*\b(?:useTranslation|TransHtml)\b[^}]*\}\s*from\s*['"]([^'"]+)['"]/g),
+    ].some((match) => {
+      if (!match[1].startsWith('.')) return false;
+      const target = join(dirname(join(SRC, file)), match[1]).replace(/\.(?:tsx?|jsx?)$/, '');
+      return [
+        nativeProvider,
+        join(nativeProvider, 'index'),
+        join(nativeProvider, 'TranslationContext'),
+        join(nativeProvider, 'TransHtml'),
+      ].includes(target);
+    });
+    if (nativeImports) for (const reference of [...literal, ...dynamic]) reference.catalog = 'merged';
+  }
   return { literal, dynamic };
 }
 
@@ -466,12 +482,16 @@ export function evaluate(
 ) {
   const family = familyKeys instanceof Set ? familyKeys : null;
   const merged = family ? new Set([...enKeys, ...family]) : enKeys;
+  const nativeFamilyFiles = new Set(
+    [...scan.literal, ...scan.dynamic, ...elsewhere.literal, ...elsewhere.dynamic]
+      .filter((reference) => reference.catalog === 'merged')
+      .map((reference) => reference.file)
+  );
   const catalogFor = (file) => {
     if (!family) return enKeys;
-    return isFamilyCatalogFile(file) ? family : merged;
+    return isFamilyCatalogFile(file) && !nativeFamilyFiles.has(file) ? family : merged;
   };
-  // Family runtime reads @family/shared-compat, so those references do not use a TREK en key.
-  const countsTowardTrek = (file) => !family || !isFamilyCatalogFile(file);
+  const countsTowardTrek = (file) => !family || !isFamilyCatalogFile(file) || nativeFamilyFiles.has(file);
   const missing = scan.literal.filter(
     ({ file, key }) => !isUnreachableFamilyEntry(file) && !hasKey(catalogFor(file), key)
   );

@@ -1,0 +1,2076 @@
+{
+  "format": "family-source-boundary-review-v1",
+  "source_commit": "ce5f3ccc03c130805e769a882db288919c203f50",
+  "status": "rights_review_pending_no_publication_authorized",
+  "website_license": "AGPL-3.0-only",
+  "backend_origin_commit": "fda19805c0dfe1c90a1736237b255cb4e4946aa9",
+  "backend_origin_license": "Private, non-commercial family use; prior written permission required for distribution.",
+  "original_licenses_and_hashes_preserved": true,
+  "publication_guard": "unchanged; --push refuses a backend import",
+  "pending_file_count": 508,
+  "pending_bytes": 7529077,
+  "pending_manifest_sha256": "22fb5579d99b1592c459b64757fa20195cf9542891ab5170762ce5375955a5f5",
+  "pending_files": {
+    "docs/admin-governance.md": {
+      "blob": "8ba5c8b46833d15ce42d075b117393929b87779d",
+      "bytes": 67489
+    },
+    "docs/airtable-schema-inventory.md": {
+      "blob": "60068b402806a609f1a30fd40e66a8cc212ddd9b",
+      "bytes": 29316
+    },
+    "docs/architecture.md": {
+      "blob": "5abf322cf94852d15a271fd393cd81e513bbb8b6",
+      "bytes": 6193
+    },
+    "docs/atlas-geo-data-architecture.md": {
+      "blob": "a26a7a387c9a9a5c971ca8bfcc7cb849396b48c3",
+      "bytes": 7952
+    },
+    "docs/atlas.md": {
+      "blob": "3f21ef9332b129d0bac25b0748f9c98ba00ac047",
+      "bytes": 30050
+    },
+    "docs/backend-modernization/family-flexible-trip-calendar.md": {
+      "blob": "ea9e093a1cdde9a11f9c53a4869b11d1cbf8a924",
+      "bytes": 19964
+    },
+    "docs/backend-modernization/family-trip-ticket-avatar-20261126.md": {
+      "blob": "bba3ee60576d00bd3a3fdf72dc20a51596ee4216",
+      "bytes": 3570
+    },
+    "docs/backend-origin/LICENSE": {
+      "blob": "f980bfdfb7b633b60f179c9570da34700d6765d7",
+      "bytes": 281
+    },
+    "docs/backend-origin/NOTICE.md": {
+      "blob": "f755b59b00f6969e86aed8fc9951e6a2429ec215",
+      "bytes": 613
+    },
+    "docs/backend-origin/README.md": {
+      "blob": "aaac17af04833a7f885a9022d351f830b0b073fb",
+      "bytes": 8289
+    },
+    "docs/backend-origin/forward-migrations.json": {
+      "blob": "0625e4e2a13b750378c3099c7f02eaea9ba9dff1",
+      "bytes": 2053
+    },
+    "docs/backend-origin/import-manifest.json": {
+      "blob": "ea4e8ea0c2190be236ee2ef9dee1ba3681a2a8fc",
+      "bytes": 347390
+    },
+    "docs/backend-origin/local-patches.json": {
+      "blob": "50d3cdf51bff8270b2afdd6f7259e5024929f9c0",
+      "bytes": 4460
+    },
+    "docs/backend-origin/patches/approve-access-request-authority.patch": {
+      "blob": "ba11e4a2402eaa54c1a3c07bb068f0a397111e76",
+      "bytes": 1454
+    },
+    "docs/backend-origin/patches/export-download-README-md.patch": {
+      "blob": "17ff40bbc190ef657fc8fcb599bf81e00b26322b",
+      "bytes": 1592
+    },
+    "docs/backend-origin/patches/export-download-guards-test-ts.patch": {
+      "blob": "eb9fdb3134244ddf85b61ed53847c68f98eadaab",
+      "bytes": 1006
+    },
+    "docs/backend-origin/patches/export-download-guards-ts.patch": {
+      "blob": "e584eda68100bf9b144f8ca43edb6ffc6f3927b2",
+      "bytes": 3073
+    },
+    "docs/backend-origin/patches/export-download-index-ts.patch": {
+      "blob": "621b07b36361c664011d3abe7579deb312a5c287",
+      "bytes": 2671
+    },
+    "docs/backend-origin/patches/finalize-private-upload-cleanup-docs.patch": {
+      "blob": "8a93062d485e379539d00aa9154993efa7045a1c",
+      "bytes": 1880
+    },
+    "docs/backend-origin/patches/finalize-private-upload-preserve-originals.patch": {
+      "blob": "4145f5554501a0c104288a237aca9d05f8747702",
+      "bytes": 8493
+    },
+    "docs/datetime-architecture.md": {
+      "blob": "ec7f151cb6fcca5b688082d26016dfe098fb6c71",
+      "bytes": 2644
+    },
+    "docs/family-travel-schema.dbml": {
+      "blob": "15764b9676f384a96cac8012aa475b56eeb55af7",
+      "bytes": 76661
+    },
+    "docs/invite-only-access.md": {
+      "blob": "06c3b6151c684dfdf89a15662588f87b07dbcd0c",
+      "bytes": 1692
+    },
+    "docs/mapbox-attribution.md": {
+      "blob": "5719b737435563597d0724f3becccf36a4817574",
+      "bytes": 718
+    },
+    "docs/navigation.md": {
+      "blob": "6d9f3e753a165468b1e52c76c4766a92f8ad9b06",
+      "bytes": 7065
+    },
+    "docs/next-steps-auth.md": {
+      "blob": "b4c1475a53762ba54b07c4f054cd3420a65c6ae3",
+      "bytes": 3271
+    },
+    "docs/product-plan.md": {
+      "blob": "052b4afaf3fcd847f5e7e824b879adbe764b22aa",
+      "bytes": 24261
+    },
+    "docs/proposal-lifecycle.md": {
+      "blob": "eddd3c27fbd6e4a81c53f19080b61c6d18213df1",
+      "bytes": 7336
+    },
+    "docs/schema-design.md": {
+      "blob": "232e46b4d8ccaa51bc7a11f05aea42bf86ac2707",
+      "bytes": 65664
+    },
+    "docs/screenshots/.gitkeep": {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0
+    },
+    "docs/workspace-explore-locks.md": {
+      "blob": "8268225a9e699b0b252d1fda3a339709c2e184ac",
+      "bytes": 15152
+    },
+    "scripts/47r11-disposable-env.sh": {
+      "blob": "4cc10aaac219987b5940823155649aee8f84a8d6",
+      "bytes": 10781
+    },
+    "scripts/47r11-disposable-env.test.sh": {
+      "blob": "39f6d52ca25f6f9b73c5d49f1390da7b47035e6b",
+      "bytes": 5538
+    },
+    "scripts/backend/cleanup_fixture.py": {
+      "blob": "a4db533b1496fae7a0740e8fd490ddf7fbdbfd65",
+      "bytes": 1726
+    },
+    "scripts/backend/command_http.py": {
+      "blob": "4236dd4fdfabe59b4489ecdba0f59f0716db21d6",
+      "bytes": 24274
+    },
+    "scripts/backend/file_http.py": {
+      "blob": "3bf06ca8809e7fcb465c9270791871a095700887",
+      "bytes": 15737
+    },
+    "scripts/backend/invitation_http.py": {
+      "blob": "92c79d9875c33d6a893af04deca1ca377f456b88",
+      "bytes": 15388
+    },
+    "scripts/backend/local.py": {
+      "blob": "76cf4de9a6ce490345b63e66255bc6fe7168dd18",
+      "bytes": 14366
+    },
+    "scripts/backend/local.test.py": {
+      "blob": "67dabd236707586edfd3a42a7a32e4c3d30b8b4d",
+      "bytes": 3951
+    },
+    "scripts/backend/local_bindings.py": {
+      "blob": "33b2f84b377097d03f0c1a1ee828f8324880d285",
+      "bytes": 3183
+    },
+    "scripts/backend/local_bindings.test.py": {
+      "blob": "0e1e8ea947735ddb2968cb7d1413f9015cfff6d8",
+      "bytes": 3457
+    },
+    "scripts/backend/media_export_http.py": {
+      "blob": "de791d0b3d711dd9cefbbc8ef0261e5a2905439a",
+      "bytes": 10894
+    },
+    "scripts/backend/migration_catalog.py": {
+      "blob": "be0c4c8c0410908e0fb559772c75904f52f678ad",
+      "bytes": 1625
+    },
+    "scripts/backend/migration_catalog.test.py": {
+      "blob": "3870a651ed52f46b1ea0a4e1219d78dd4b3bb9f3",
+      "bytes": 2617
+    },
+    "scripts/backend/session_http.py": {
+      "blob": "94ed393a399d0a68c7659b13a7eb8fe2e7185024",
+      "bytes": 10861
+    },
+    "scripts/backfill_place_time_zones.py": {
+      "blob": "eb426b8ac0d290bbd37cc5103606f40fe022086e",
+      "bytes": 5692
+    },
+    "scripts/family/check-backend-import.py": {
+      "blob": "e2acf29e6c73c09b827fd8b0830d19ce2ab2131f",
+      "bytes": 4901
+    },
+    "scripts/family/check-backend-import.test.py": {
+      "blob": "378390f5007acb60e261d89b01065795d06d5f78",
+      "bytes": 3053
+    },
+    "scripts/fill_workspace_es419.py": {
+      "blob": "cdebfc01d5f566ab1dea58acd4821b74c05e0210",
+      "bytes": 15617
+    },
+    "scripts/rehearse_phase35_enforcement.sh": {
+      "blob": "46ca1b216b0a80fb91b44f48d8bb993a6e6bdb80",
+      "bytes": 2802
+    },
+    "scripts/run-47r11-disposable.sh": {
+      "blob": "fb0b058b9099d13426deac30f204195fcf2463ea",
+      "bytes": 7134
+    },
+    "scripts/verify_cleanup_dispatch.sh": {
+      "blob": "dba33761a384940040e5db48fc7dbfed5449fa63",
+      "bytes": 1621
+    },
+    "supabase/config.toml": {
+      "blob": "955c28bb68c73865178964d21cf03d314cd342ab",
+      "bytes": 1352
+    },
+    "supabase/functions/approve-access-request/index.test.ts": {
+      "blob": "9632374339dc0a87ed4d25d6f19f7480b370b37a",
+      "bytes": 4354
+    },
+    "supabase/functions/approve-access-request/index.ts": {
+      "blob": "566eeacd806a77d71d0fb73185d955bd4b1f7f65",
+      "bytes": 5234
+    },
+    "supabase/functions/approve-access-request/lookup.test.ts": {
+      "blob": "c05b705797c02df07c9d98aa19ba5307109978c4",
+      "bytes": 1080
+    },
+    "supabase/functions/calendar-feed/index.ts": {
+      "blob": "77b832566244cfca5a31a617ba02f11b006b1901",
+      "bytes": 5617
+    },
+    "supabase/functions/deny-access-request/index.ts": {
+      "blob": "8288a26d22e3adefe98d2c6ef853bb142bf34903",
+      "bytes": 1651
+    },
+    "supabase/functions/dispatch-family-exports/README.md": {
+      "blob": "b5ec31a08b0bfc43ba0bf91b38e19e009976fca8",
+      "bytes": 754
+    },
+    "supabase/functions/dispatch-family-exports/guards.test.ts": {
+      "blob": "0ec521beb6c4f6d61515c3e6d0228dcb82b13269",
+      "bytes": 2008
+    },
+    "supabase/functions/dispatch-family-exports/guards.ts": {
+      "blob": "06415609815d267cc1bfd4f3d00e5659193b19a6",
+      "bytes": 1519
+    },
+    "supabase/functions/dispatch-family-exports/index.ts": {
+      "blob": "f0a72a1cf646fcb828e609166e4d1fc435417365",
+      "bytes": 4375
+    },
+    "supabase/functions/dispatch-notifications/README.md": {
+      "blob": "99bf59c66c0c9726b404180c23aef0a94689f3af",
+      "bytes": 904
+    },
+    "supabase/functions/dispatch-notifications/apns.test.ts": {
+      "blob": "156171a23dd65f8cf34431aeec660050fbad74b2",
+      "bytes": 3340
+    },
+    "supabase/functions/dispatch-notifications/apns.ts": {
+      "blob": "317d3b8b9fdc8c84b76d6c64cf3f3ccde644f55e",
+      "bytes": 4741
+    },
+    "supabase/functions/dispatch-notifications/index.ts": {
+      "blob": "eec91c8ad65ef55adb14662094cc099f3e46e791",
+      "bytes": 4368
+    },
+    "supabase/functions/dispatch-storage-cleanup/README.md": {
+      "blob": "4176ec3e8005a4eed3b99896f36e2cf1cc53ac55",
+      "bytes": 1853
+    },
+    "supabase/functions/dispatch-storage-cleanup/index.ts": {
+      "blob": "efc211e911c2516b93ec889a6853f5b5ae406005",
+      "bytes": 2138
+    },
+    "supabase/functions/dispatch-storage-cleanup/worker.test.ts": {
+      "blob": "309905ac7c884479b9d462bcbf71772f4f5417a9",
+      "bytes": 7629
+    },
+    "supabase/functions/dispatch-storage-cleanup/worker.ts": {
+      "blob": "4bbac866dce19603a988ef26fc10bd5a54edb9c7",
+      "bytes": 4743
+    },
+    "supabase/functions/finalize-private-upload/README.md": {
+      "blob": "0f822a75fb6c38e889d7a559eb36b0e1aed02e4f",
+      "bytes": 1420
+    },
+    "supabase/functions/finalize-private-upload/index.test.ts": {
+      "blob": "e6e5dc98d5f485974aeefd0d35d2889bd582a275",
+      "bytes": 6948
+    },
+    "supabase/functions/finalize-private-upload/index.ts": {
+      "blob": "cb351a1cd3cd297978442b1f4c5a4ef1cc0d87b1",
+      "bytes": 12063
+    },
+    "supabase/functions/finalize-private-upload/inspect.test.ts": {
+      "blob": "ff1b81216184968614887b9a786ea2440d9ff389",
+      "bytes": 5741
+    },
+    "supabase/functions/finalize-private-upload/inspect.ts": {
+      "blob": "9834e50d1a0428bbd085ced810ba877ce740a393",
+      "bytes": 7190
+    },
+    "supabase/functions/fx-rates/index.ts": {
+      "blob": "dc4fd36074a01741f5bef505196b92a398476b02",
+      "bytes": 3359
+    },
+    "supabase/functions/get-family-export-download/README.md": {
+      "blob": "d67e8197e852e5763f3c64cc963261112e324920",
+      "bytes": 1105
+    },
+    "supabase/functions/get-family-export-download/guards.test.ts": {
+      "blob": "adba6732637a6c68606e0e1a25054689b66db093",
+      "bytes": 1078
+    },
+    "supabase/functions/get-family-export-download/guards.ts": {
+      "blob": "430fa0ebf015e6f1745393337ec49cd40dafd964",
+      "bytes": 2450
+    },
+    "supabase/functions/get-family-export-download/index.test.ts": {
+      "blob": "7087441d7a0a3378c593f00ee8cf377124db66a5",
+      "bytes": 6681
+    },
+    "supabase/functions/get-family-export-download/index.ts": {
+      "blob": "a8ae45061ebba8570f71812af9bf6813f66b9509",
+      "bytes": 3071
+    },
+    "supabase/functions/manage-calendar-feed/index.ts": {
+      "blob": "0c5436593140b526ba14ed9ec4014b007e8be835",
+      "bytes": 4573
+    },
+    "supabase/functions/maps-pois/index.ts": {
+      "blob": "397c24bd2bec1ba3070c4eb9f6aaa74b9148daa4",
+      "bytes": 7469
+    },
+    "supabase/functions/save-trip-cover/index.ts": {
+      "blob": "d86cd9e8e03806b03e8bd67923b2f02e6eeb4667",
+      "bytes": 4246
+    },
+    "supabase/functions/search-unsplash/index.ts": {
+      "blob": "79062cdfd887d5bca283f4adf6a970e1c259b0ad",
+      "bytes": 3100
+    },
+    "supabase/gated-migrations/20260821140200_family_identity_file_enforcement.sql": {
+      "blob": "98cca126c9f19b99258742f729b1453eedf3b777",
+      "bytes": 6222
+    },
+    "supabase/gated-migrations/rollback_family_identity_file_enforcement.sql": {
+      "blob": "ce43df53f69e34d946091771b82d850255fa48f5",
+      "bytes": 2055
+    },
+    "supabase/migrations/20260713000000_auth_family_core.sql": {
+      "blob": "a8a69ec875e52c616b20b9e520e02e67a893bab4",
+      "bytes": 9065
+    },
+    "supabase/migrations/20260713000001_seed_admin_template.sql": {
+      "blob": "23c39ada713b78d71f1a657a9f009e4cc99690bf",
+      "bytes": 1480
+    },
+    "supabase/migrations/20260713595900_fix_table_ownership.sql": {
+      "blob": "dbd0a915c6b99fec1945e3a3a2f9db4e0c48fbce",
+      "bytes": 1185
+    },
+    "supabase/migrations/20260714000000_invite_only_access_requests.sql": {
+      "blob": "78cd7948242234019c4d094e871055b233dc72c4",
+      "bytes": 5400
+    },
+    "supabase/migrations/20260714150000_additive_travel_enums_auth_people.sql": {
+      "blob": "e703025d65fefde5be13bebbf5b74ae756208e83",
+      "bytes": 5932
+    },
+    "supabase/migrations/20260714150100_additive_travel_geography.sql": {
+      "blob": "a2e2fa76eb75d929c016bf7ad8b2af39ef76e472",
+      "bytes": 3727
+    },
+    "supabase/migrations/20260714150200_additive_travel_poi.sql": {
+      "blob": "1553b66b780e894aa093571ed5f2e2ca4cca098f",
+      "bytes": 8824
+    },
+    "supabase/migrations/20260714150300_additive_travel_trips_planning.sql": {
+      "blob": "b8411c299f6572dc717a1616fed2b1df7a8589cc",
+      "bytes": 12004
+    },
+    "supabase/migrations/20260714150400_additive_travel_rls_views.sql": {
+      "blob": "d234ab3c2933881a6a0ea0f76339d00e4865533a",
+      "bytes": 31127
+    },
+    "supabase/migrations/20260714150500_revoke_anon_helper_rpc.sql": {
+      "blob": "5bcbf657854b499cb9b2d2fc3c2e6208301225c6",
+      "bytes": 1408
+    },
+    "supabase/migrations/20260714180000_etl_sync_state.sql": {
+      "blob": "619164931637fb67a39b20d10ceb64952f3966ac",
+      "bytes": 933
+    },
+    "supabase/migrations/20260716000000_additive_trip_places_stats.sql": {
+      "blob": "7ad860885207e9038017efa47d6fee418844b696",
+      "bytes": 2577
+    },
+    "supabase/migrations/20260716000100_additive_vacay_calendar.sql": {
+      "blob": "a006bfcad2b28aeb1e748ba5c4ee0eb89c30338d",
+      "bytes": 3211
+    },
+    "supabase/migrations/20260716140000_additive_propose_trip_rpcs.sql": {
+      "blob": "660de0cb80c91983eb4d6d0eea39112e126f96ba",
+      "bytes": 6933
+    },
+    "supabase/migrations/20260716150000_additive_trip_occasion.sql": {
+      "blob": "59f3987ab1d16b797c52c1ac72edae6f8af9bda2",
+      "bytes": 4741
+    },
+    "supabase/migrations/20260716160000_additive_trip_cover_reminder.sql": {
+      "blob": "77763d5702ebccdb4d5db788197d3d949cf226c3",
+      "bytes": 5057
+    },
+    "supabase/migrations/20260716170000_additive_people_calendar_feed_token.sql": {
+      "blob": "0d2d9b58cc413577aa5d0075e9b2c5dcdbe29b7e",
+      "bytes": 570
+    },
+    "supabase/migrations/20260716171000_additive_resolve_my_person_id.sql": {
+      "blob": "6f431b6e9b7a666cc813759f63c0f127e30a8896",
+      "bytes": 1758
+    },
+    "supabase/migrations/20260716223727_additive_people_accent_hex.sql": {
+      "blob": "289c3da5c0fbd98bbe476c9d843202d2f2b4db0e",
+      "bytes": 798
+    },
+    "supabase/migrations/20260717000000_additive_play_game_schema.sql": {
+      "blob": "fcbf62a299dd0acef1f97258e62348d9dd26d4d8",
+      "bytes": 6865
+    },
+    "supabase/migrations/20260717000100_migrate_reward_ledger.sql": {
+      "blob": "3efd0d179c765269b7e74fd434c02f41d2be8dae",
+      "bytes": 3158
+    },
+    "supabase/migrations/20260717010000_additive_family_person_relationships.sql": {
+      "blob": "881dca57e95d17fa8eb3100d62e4ef67392fdd8a",
+      "bytes": 4593
+    },
+    "supabase/migrations/20260717120000_family_tree_soft_rels_and_seed.sql": {
+      "blob": "d49b2949652e8cb79cabf47a335462ee238d005e",
+      "bytes": 6964
+    },
+    "supabase/migrations/20260717220000_traveler_preset_branches.sql": {
+      "blob": "54004981fa42711228a781e50259ec2e5b61a722",
+      "bytes": 4205
+    },
+    "supabase/migrations/20260717230000_datetime_foundation_zones.sql": {
+      "blob": "0707336574b884b3ac866d7826e632428c053eb7",
+      "bytes": 1203
+    },
+    "supabase/migrations/20260718010000_update_trip_proposal.sql": {
+      "blob": "918e6a47bcf52ba871526c6d4e5e5d9f6ed1a39e",
+      "bytes": 4849
+    },
+    "supabase/migrations/20260718020000_travel_stats_completed_and_person.sql": {
+      "blob": "b54dc8e1f1372a0f369d28878889d1e9d7a56354",
+      "bytes": 2089
+    },
+    "supabase/migrations/20260718221510_places_destination_coordinates.sql": {
+      "blob": "61cd46e37646fb26db9e12c0e099984424b5c314",
+      "bytes": 1875
+    },
+    "supabase/migrations/20260718225411_schedule_sort_order_and_day_notes.sql": {
+      "blob": "95051e6a71931b6816a72845855216cc345a357e",
+      "bytes": 2311
+    },
+    "supabase/migrations/20260718234420_trip_days_spine.sql": {
+      "blob": "90d2e96e5772a21424cbaea4818e61259122771d",
+      "bytes": 134
+    },
+    "supabase/migrations/20260718234610_trip_days_table_and_sync.sql": {
+      "blob": "e5299ab195928a3273207c63f1116a3408016e3d",
+      "bytes": 4433
+    },
+    "supabase/migrations/20260718234638_trip_days_create_proposal_hook.sql": {
+      "blob": "87c14d95a5ccbd3a73edf5581bac4ecd56123c88",
+      "bytes": 4428
+    },
+    "supabase/migrations/20260718234927_trip_days_update_proposal_hook.sql": {
+      "blob": "aa004e05ee7156f35acb5fa65d743dbf9d1837ea",
+      "bytes": 4855
+    },
+    "supabase/migrations/20260720012200_places_coord_provenance.sql": {
+      "blob": "4538f787ad9458ddd00063ba5d8c674a43494612",
+      "bytes": 2812
+    },
+    "supabase/migrations/20260722040053_profile_clock_zones.sql": {
+      "blob": "0ce0449f508a083c00b5e2a04eea3d87722fb957",
+      "bytes": 18661
+    },
+    "supabase/migrations/20260722044346_trip_reservations_transport.sql": {
+      "blob": "1a4178dc7aba203257213689c35c1be8961a858c",
+      "bytes": 8104
+    },
+    "supabase/migrations/20260724213522_media_assets_storage.sql": {
+      "blob": "eeeea0d2855557b1b37661183174c650d12dc047",
+      "bytes": 13783
+    },
+    "supabase/migrations/20260725211059_sync_trip_days_strict_spine.sql": {
+      "blob": "796b7c7ba8bb1da1c36a4b44bbe210d4847c5782",
+      "bytes": 6534
+    },
+    "supabase/migrations/20260727032453_trip_reservations_day_integrity.sql": {
+      "blob": "41171b08bfb4ed774785eca16cceb1d6a5339cf1",
+      "bytes": 2380
+    },
+    "supabase/migrations/20260727032506_day_accommodations.sql": {
+      "blob": "1628deb55fe1d8644f4d84c2dee95c290d0cd5d4",
+      "bytes": 246
+    },
+    "supabase/migrations/20260728012441_trip_expenses_costs.sql": {
+      "blob": "969c500d0c71a76ba63adfeed851f5bc1892b82d",
+      "bytes": 9994
+    },
+    "supabase/migrations/20260728012759_seed_common_currencies.sql": {
+      "blob": "05d281335a3acd0af3b2aaf43cc7d0dbdb507809",
+      "bytes": 1178
+    },
+    "supabase/migrations/20260728190638_settle_trip_expense_flows.sql": {
+      "blob": "7cde65b637a6b1d91e4c9f290b6249bf9cc6d4f9",
+      "bytes": 2910
+    },
+    "supabase/migrations/20260729002628_proposal_governance_foundations.sql": {
+      "blob": "91aa71445d6f8099f7ce02dd7b3ba25d8935ee3e",
+      "bytes": 15790
+    },
+    "supabase/migrations/20260729005901_proposal_governance_rpcs.sql": {
+      "blob": "df3473a97e6d75c0fa31f7f3a865cb5a02da6ec9",
+      "bytes": 18432
+    },
+    "supabase/migrations/20260729053857_workspace_can_mutate_trip.sql": {
+      "blob": "8c60da72951e5954417798b4929925f8b9966bec",
+      "bytes": 8880
+    },
+    "supabase/migrations/20260729053910_workspace_change_request_schema.sql": {
+      "blob": "ad191fbf65daa85161212512f7403025c5d3749c",
+      "bytes": 10219
+    },
+    "supabase/migrations/20260729053940_workspace_change_request_rpcs.sql": {
+      "blob": "1f9a088061f9f09e61b2ac35cb4cbea36937b3ec",
+      "bytes": 24725
+    },
+    "supabase/migrations/20260729193904_trip_reservations_schedule_item_id.sql": {
+      "blob": "30fb5044706105061476d0c5994378710a10bf2e",
+      "bytes": 1000
+    },
+    "supabase/migrations/20260730024000_apply_reservation_update_confirmation_url.sql": {
+      "blob": "cb03f3dba57fd8534c186520314d32765f3a9199",
+      "bytes": 9479
+    },
+    "supabase/migrations/20260730202820_people_avatar_refs_view.sql": {
+      "blob": "b549c48a1d626001942325e1aa67f6bf7b6d2ccb",
+      "bytes": 673
+    },
+    "supabase/migrations/20260802221015_catalog_explore_cover_media.sql": {
+      "blob": "5713dc79cd8201048f75b9583a3f5f548364d3df",
+      "bytes": 10896
+    },
+    "supabase/migrations/20260802231100_explore_media_images_only.sql": {
+      "blob": "3d2d477319f5e7f34e88d762a66fcf9e84d77599",
+      "bytes": 6513
+    },
+    "supabase/migrations/20260803214500_explore_p5_add_to_trip.sql": {
+      "blob": "75acd48f3d2fafbee3600e33cb139f7247092659",
+      "bytes": 1032
+    },
+    "supabase/migrations/20260807210000_explore_p51_purview_trip_place.sql": {
+      "blob": "70f53ccb8cec70a70ceede802f9aa0a39b7370d7",
+      "bytes": 13301
+    },
+    "supabase/migrations/20260807230000_explore_p6_person_catalog_saves.sql": {
+      "blob": "fc53fc11e19541a23aee9101c9c8603f99dbfa9b",
+      "bytes": 5878
+    },
+    "supabase/migrations/20260815003454_trip_tracks.sql": {
+      "blob": "6c0bc0628b949120a17c4a130e7f559ff3a1e8e4",
+      "bytes": 4280
+    },
+    "supabase/migrations/20260815183000_duplicate_trip.sql": {
+      "blob": "c3b22233d770e7d6d4c5ae12b4e6383932ea7ecd",
+      "bytes": 3041
+    },
+    "supabase/migrations/20260816031500_family_vacay_web.sql": {
+      "blob": "eb9644adc8634d6896f3c802bcef223c3c8f8a33",
+      "bytes": 5804
+    },
+    "supabase/migrations/20260816180000_places_cover_media.sql": {
+      "blob": "29fc305d80502ca44517f5549c62918cbd9bd979",
+      "bytes": 7543
+    },
+    "supabase/migrations/20260817190000_vacay_calendar_rbac.sql": {
+      "blob": "da9854a6a85fc73e76d80ceacd1053e4c0eda230",
+      "bytes": 24534
+    },
+    "supabase/migrations/20260817230317_list_my_catalog_saves_in_countries.sql": {
+      "blob": "6e942c9081ab46abccca946864007f98895b2645",
+      "bytes": 2938
+    },
+    "supabase/migrations/20260818030002_workspace_lists_and_files.sql": {
+      "blob": "a8f8d2a9c105d291aa1cb9704582aeae080da59e",
+      "bytes": 29623
+    },
+    "supabase/migrations/20260818201512_family_named_lists.sql": {
+      "blob": "9306d85ae1c9bfb99ad2220e58fdfa4ec3da54af",
+      "bytes": 23558
+    },
+    "supabase/migrations/20260818223636_family_list_cover_upload.sql": {
+      "blob": "0459c7193be16bed8d62c7fec084e399da9aa2ec",
+      "bytes": 9932
+    },
+    "supabase/migrations/20260820223819_register_person_avatar.sql": {
+      "blob": "636d65bffc5973d2f483a44720991984bd0dbef9",
+      "bytes": 3571
+    },
+    "supabase/migrations/20260821000210_family_admin_foundation_indexes.sql": {
+      "blob": "7388594acd8a48215dfa1e924581cfd31b3b13ad",
+      "bytes": 479
+    },
+    "supabase/migrations/20260821013508_family_permission_matrix_audit.sql": {
+      "blob": "599edfbf311439b1c47ff090861ae2af0231bdf0",
+      "bytes": 75552
+    },
+    "supabase/migrations/20260821023842_family_auth_search_path.sql": {
+      "blob": "41355e0b4fd77f3775994d79ae71a67235dd9f8d",
+      "bytes": 497
+    },
+    "supabase/migrations/20260821030307_family_packing_templates_admin.sql": {
+      "blob": "cc265b223fdf721082334d5e8150accec85572c2",
+      "bytes": 15431
+    },
+    "supabase/migrations/20260821033128_family_place_categories_admin.sql": {
+      "blob": "63ce22c0b2c1c16ae1ea9d9262da4ca37d8d1339",
+      "bytes": 14049
+    },
+    "supabase/migrations/20260821040259_family_preference_inheritance.sql": {
+      "blob": "80f05a94359d36ccfda8f610aff8cd1ca6129999",
+      "bytes": 20191
+    },
+    "supabase/migrations/20260821130000_family_notification_delivery.sql": {
+      "blob": "4b8ca89c4de71bd4ff91d03883af7d85b1ec31de",
+      "bytes": 50025
+    },
+    "supabase/migrations/20260821130100_family_notification_emitters.sql": {
+      "blob": "5f0f3add294437c9b24b0cdc02988dcef26e227f",
+      "bytes": 4321
+    },
+    "supabase/migrations/20260821140000_family_identity_assurance.sql": {
+      "blob": "494a6acf9aedfe5d22fee86077385f99a6b1aa10",
+      "bytes": 26524
+    },
+    "supabase/migrations/20260821140100_family_private_file_policy.sql": {
+      "blob": "f0f659c3d2188a1889dab1745d8f9c1ed4dd1f02",
+      "bytes": 33103
+    },
+    "supabase/migrations/20260821192652_storage_cleanup_jobs_deny_client.sql": {
+      "blob": "85da14b725d44d7764d4a0a50a8acbd8690865b9",
+      "bytes": 407
+    },
+    "supabase/migrations/20260821202732_family_identity_file_enforcement.sql": {
+      "blob": "6325f8b545cee0b2c4c3d57db2da94790d41e2c7",
+      "bytes": 21348
+    },
+    "supabase/migrations/20260822020836_workspace_place_categories.sql": {
+      "blob": "38cdc0564e7b543b73fab1a589d3625f1edbd234",
+      "bytes": 18538
+    },
+    "supabase/migrations/20260822022800_family_feature_rollouts.sql": {
+      "blob": "9361e918d7f11b8c41e15b44b1a08a6242e1478d",
+      "bytes": 19895
+    },
+    "supabase/migrations/20260822044105_family_data_export.sql": {
+      "blob": "6a2d24c868b069494e3a2eba0b76ddc133a0d1fb",
+      "bytes": 48656
+    },
+    "supabase/migrations/20260823235509_get_private_upload_object_stat.sql": {
+      "blob": "5d75b92fec2db73b6cbc3094f8a0e3daba4a8ade",
+      "bytes": 1709
+    },
+    "supabase/migrations/20260828015138_storage_cleanup_safety.sql": {
+      "blob": "2f549ee8ff20a5457fb34abacfc386ac4e54a1fe",
+      "bytes": 24910
+    },
+    "supabase/migrations/20260828201624_register_person_avatar_reconciliation.sql": {
+      "blob": "079157315a558237346a46f98a19295fbe25806e",
+      "bytes": 6640
+    },
+    "supabase/migrations/20260829015000_family_journey_journal.sql": {
+      "blob": "df11946755389531b2e8fa761b543bb6fd0866e4",
+      "bytes": 105331
+    },
+    "supabase/migrations/20260829222052_family_realtime_publication.sql": {
+      "blob": "c1dc77954a2b014df3d9c71749187d5cc0c1720c",
+      "bytes": 509
+    },
+    "supabase/migrations/20260905050119_family_map_settings.sql": {
+      "blob": "09b801c6be969fd247dde1d7c2e92d3c49b3e235",
+      "bytes": 58249
+    },
+    "supabase/migrations/20261010222112_media_variants.sql": {
+      "blob": "2decc34956225e7151663ae97f691a44460af132",
+      "bytes": 19097
+    },
+    "supabase/migrations/20261104175741_journey_entry_recovery.sql": {
+      "blob": "351bf4b27d48be49fe6d26ef07eaa9b5968fedf3",
+      "bytes": 25391
+    },
+    "supabase/migrations/20261104192908_journey_aggregate_recovery.sql": {
+      "blob": "4a0af0ea6be2499aa819083f8194ae8198155b1c",
+      "bytes": 15597
+    },
+    "supabase/migrations/20261104200550_trip_aggregate_recovery.sql": {
+      "blob": "91020028b423bfd4339ef25c7a5de3c70c811e03",
+      "bytes": 62927
+    },
+    "supabase/migrations/20261104230709_trip_plan_locations.sql": {
+      "blob": "4ac73e5d5e62d08c1a77c82d7abd775e756777b7",
+      "bytes": 23516
+    },
+    "supabase/migrations/20261104233950_trip_visit_location_bridge.sql": {
+      "blob": "06b8b9a6f4fa5c2ffaf6d2f7f8036306ba17db9c",
+      "bytes": 13358
+    },
+    "supabase/migrations/20261105001102_trip_untimed_visit_commands.sql": {
+      "blob": "8498287a36834a5f99a10b52bd55a8f8c64a0fda",
+      "bytes": 25378
+    },
+    "supabase/migrations/20261105004710_typed_plan_change_proposals.sql": {
+      "blob": "5804db8d94d11d5666ca5a125de5dac10092e068",
+      "bytes": 29486
+    },
+    "supabase/migrations/20261105012509_legacy_visit_time_classification.sql": {
+      "blob": "3334df6cf187de892c6ac2704ae356319821cf0a",
+      "bytes": 12739
+    },
+    "supabase/migrations/20261105015237_named_zone_visit_timing.sql": {
+      "blob": "dfafdf0c02631fa43548b1e4edd9a9bb1d923515",
+      "bytes": 44284
+    },
+    "supabase/migrations/20261105030029_visit_timing_proposals.sql": {
+      "blob": "434b5086ac09d9a74ea73a27767178fd3c8e6793",
+      "bytes": 18495
+    },
+    "supabase/migrations/20261105040722_visit_partial_time_semantics.sql": {
+      "blob": "415acf66cc9e13f0f605a3bf52aa82189ccf5289",
+      "bytes": 8562
+    },
+    "supabase/migrations/20261105054629_atomic_trip_plan_entries.sql": {
+      "blob": "3c67d043a51456bedb03919ce634b3b014da3b15",
+      "bytes": 19974
+    },
+    "supabase/migrations/20261105194324_trip_planner_state_snapshot.sql": {
+      "blob": "9f317ef7ccaf4957fe36f6c0ea023cc758b873fe",
+      "bytes": 4021
+    },
+    "supabase/migrations/20261105201625_trip_destination_location_bridge.sql": {
+      "blob": "5f0012d80272a17c765638e685cee521d1504d97",
+      "bytes": 7023
+    },
+    "supabase/migrations/20261105205015_trip_location_form_commands.sql": {
+      "blob": "6a499a7646c3638cdb9096eaa7bee8007ea6dbf8",
+      "bytes": 12546
+    },
+    "supabase/migrations/20261105212614_trip_visit_form_commands.sql": {
+      "blob": "f53c352d6f82d52e937bb9c524f6a1748ba6f221",
+      "bytes": 42230
+    },
+    "supabase/migrations/20261106005109_trip_private_planner_snapshot.sql": {
+      "blob": "800026dbc849cc3e117ec46208cab64159235748",
+      "bytes": 15850
+    },
+    "supabase/migrations/20261106023651_native_planner_creation.sql": {
+      "blob": "af803ca17a3215088b06ec454dc08a07b74cbd62",
+      "bytes": 8626
+    },
+    "supabase/migrations/20261106030729_native_visit_arrangements.sql": {
+      "blob": "3623cd0fa2b7cc3cf6f9cf9108154fddb339ae6b",
+      "bytes": 36636
+    },
+    "supabase/migrations/20261106035504_observed_trip_calendar.sql": {
+      "blob": "fc4b1f136be73a1305ec3e8d737425a81c2b5cce",
+      "bytes": 14518
+    },
+    "supabase/migrations/20261106043206_recoverable_trip_day_order.sql": {
+      "blob": "e58628099f68a7ea507dafc0355140a4654d8b83",
+      "bytes": 24431
+    },
+    "supabase/migrations/20261106185358_recoverable_trip_day_insertion.sql": {
+      "blob": "195ffea696a8838fd762db7cc0bd9bc48d7dd1e9",
+      "bytes": 22918
+    },
+    "supabase/migrations/20261106193124_recoverable_unreferenced_trip_days.sql": {
+      "blob": "fbf90c39110b0a0afda71ab664918d041c884d58",
+      "bytes": 39104
+    },
+    "supabase/migrations/20261106201143_recoverable_trip_day_contents.sql": {
+      "blob": "879372b042ee16b5147e3da3aeb027e490bb353d",
+      "bytes": 40127
+    },
+    "supabase/migrations/20261106213759_recoverable_trip_day_file_links.sql": {
+      "blob": "6bd2a6c1899edf7ef4e011406851c89cc665c4e0",
+      "bytes": 25019
+    },
+    "supabase/migrations/20261106222223_booking_calendar_date_facts.sql": {
+      "blob": "1b68cb4d3652995fcfb606f78ca823be22d62919",
+      "bytes": 49966
+    },
+    "supabase/migrations/20261106230656_recoverable_day_booking_bindings.sql": {
+      "blob": "3d9947904085027e6f0fa7539e8e83085504a6ca",
+      "bytes": 25959
+    },
+    "supabase/migrations/20261106234140_observed_booking_detail_commands.sql": {
+      "blob": "e171a8ea995cbe39bc00cf0df77e242be19192f0",
+      "bytes": 9269
+    },
+    "supabase/migrations/20261107021228_observed_plan_governance.sql": {
+      "blob": "9ccb49d8968d11440dab3befb3780555bad05501",
+      "bytes": 13707
+    },
+    "supabase/migrations/20261109000220_observed_trip_task_commands.sql": {
+      "blob": "bdcb173c5f7df9789102431ba6c058bac4503272",
+      "bytes": 23549
+    },
+    "supabase/migrations/20261109032335_observed_trip_packing_commands.sql": {
+      "blob": "d7811d0c7cf1dd100d38c4884cb094d80c219570",
+      "bytes": 44563
+    },
+    "supabase/migrations/20261111201637_observed_trip_packing_groups.sql": {
+      "blob": "f500cebbc07718f18872da929309e28028f3541b",
+      "bytes": 16303
+    },
+    "supabase/migrations/20261111234537_normalized_trip_packing_categories.sql": {
+      "blob": "e37def1570f5910cb53a13e733d23f89fbdb72a5",
+      "bytes": 77163
+    },
+    "supabase/migrations/20261112005447_observed_trip_packing_categories.sql": {
+      "blob": "7cf52cf3824b43bd68e2cce06ae85efc8b272cc6",
+      "bytes": 20344
+    },
+    "supabase/migrations/20261112050004_normalized_packing_category_lifecycle.sql": {
+      "blob": "d771e14d4bf3e5a491ce80388507b7eec0e4da83",
+      "bytes": 52034
+    },
+    "supabase/migrations/20261112055647_category_bound_packing_items.sql": {
+      "blob": "a4f0c0e7e3bf7defb77f8b0c93ea33671352c3d3",
+      "bytes": 23892
+    },
+    "supabase/migrations/20261112084121_packing_category_aggregate_commands.sql": {
+      "blob": "113607162f239b3c65ff7f68b99fd67fda50fbb0",
+      "bytes": 49442
+    },
+    "supabase/migrations/20261112112956_observed_trip_packing_bags.sql": {
+      "blob": "057f55b1e0dcbcf71532be901cbb6dda9b3b144b",
+      "bytes": 39110
+    },
+    "supabase/migrations/20261112132958_terminal_trip_packing_restore_cancellation.sql": {
+      "blob": "e378ab529a1916363e15abf44a186803c238036d",
+      "bytes": 21073
+    },
+    "supabase/migrations/20261112162520_terminal_trip_packing_bag_commands.sql": {
+      "blob": "eaf7f7059d1ee39ddecff14532510262794110f0",
+      "bytes": 14993
+    },
+    "supabase/migrations/20261112235203_reconcile_family_api_privileges.sql": {
+      "blob": "050836452bfb2b2ebd8bf41057bfd649b3663eac",
+      "bytes": 5155
+    },
+    "supabase/migrations/20261113032434_trip_stay_read_foundation.sql": {
+      "blob": "085efb0f76a0518320f39f77111b78f6dcce6cf2",
+      "bytes": 19860
+    },
+    "supabase/migrations/20261113220230_observed_trip_stay_commands.sql": {
+      "blob": "d6a52c7de99851eab84863f9ce5dd460cd26e164",
+      "bytes": 26769
+    },
+    "supabase/migrations/20261113225457_original_stay_command_outcomes.sql": {
+      "blob": "f2d71c61ccced8f3faaf21de2ca319039db03494",
+      "bytes": 10602
+    },
+    "supabase/migrations/20261113234914_coherent_booking_stay_read.sql": {
+      "blob": "e941006caad526f494f89cc10aa0a2868a7a82dd",
+      "bytes": 4892
+    },
+    "supabase/migrations/20261114051232_atomic_stay_booking_bundle.sql": {
+      "blob": "3ed2121a94020025208418c15c91995a4cc2c273",
+      "bytes": 22209
+    },
+    "supabase/migrations/20261114070706_native_stay_arrival_recovery.sql": {
+      "blob": "e7c70cc244a25fae8af35a54f28c1aa54e782a0a",
+      "bytes": 32465
+    },
+    "supabase/migrations/20261114110052_native_stay_calendar_consistency.sql": {
+      "blob": "4dafad5549f63c1ca5616c054e37e18cf89ae76e",
+      "bytes": 3710
+    },
+    "supabase/migrations/20261114230948_recoverable_family_collections.sql": {
+      "blob": "ea335094181dd6ca87a5bf36d575dbaadc776cf9",
+      "bytes": 59455
+    },
+    "supabase/migrations/20261115000913_collection_manual_item_kind.sql": {
+      "blob": "69a2cf332a50ad705c8df52ecc38311ec39c35cb",
+      "bytes": 149
+    },
+    "supabase/migrations/20261115000914_normalized_collection_location_content.sql": {
+      "blob": "0af209bf1e84d9cf1fff412287ad0d2449fde4a2",
+      "bytes": 26860
+    },
+    "supabase/migrations/20261115010522_bounded_family_collection_content_reads.sql": {
+      "blob": "7eb2e53672aed673f70792da6020adfea0505fc3",
+      "bytes": 19095
+    },
+    "supabase/migrations/20261115015406_observed_family_collection_item_authoring.sql": {
+      "blob": "dfe098d12797d86e7de19df0c139f44bd6d52aed",
+      "bytes": 46749
+    },
+    "supabase/migrations/20261115021715_bounded_family_collection_library_reads.sql": {
+      "blob": "2d6c4862cd49eb9e1171bb134dec07d3b7463e48",
+      "bytes": 6937
+    },
+    "supabase/migrations/20261115052800_cancel_unprepared_family_collection_requests.sql": {
+      "blob": "1d4f2ccc54ddde24123025c35297764648bc2814",
+      "bytes": 26733
+    },
+    "supabase/migrations/20261115122753_correct_completed_travel_statistics_grain.sql": {
+      "blob": "9f73132e0c1c49a5f5756096411e7c3bfb10d64e",
+      "bytes": 3321
+    },
+    "supabase/migrations/20261116053245_task_current_session_boundary.sql": {
+      "blob": "18670a4c6fcd7f66a4a9f2a80291854630e3f6c2",
+      "bytes": 15034
+    },
+    "supabase/migrations/20261116074325_core_current_session_boundary.sql": {
+      "blob": "ec0aec4fc7606f6f1af0ae8c3c609fcaeb4f7c6c",
+      "bytes": 105554
+    },
+    "supabase/migrations/20261116092657_native_plan_receipt_reader.sql": {
+      "blob": "1d0be2445fd8c5d5c189d69ef33aa665d7a0f5dc",
+      "bytes": 6337
+    },
+    "supabase/migrations/20261116105805_native_plan_semantic_conflicts.sql": {
+      "blob": "5c833e6e70996e7194aae6ff585034e60864b79f",
+      "bytes": 8929
+    },
+    "supabase/migrations/20261116114653_native_plan_terminal_cancellation.sql": {
+      "blob": "9b0fcec1d4de4b81d7db54ffdfea8f71c8e18293",
+      "bytes": 23428
+    },
+    "supabase/migrations/20261116142011_planner_editor_receipt_readers.sql": {
+      "blob": "970cb2fa8037cd9d133b7460fdfa369633a0e65b",
+      "bytes": 9695
+    },
+    "supabase/migrations/20261116161133_planner_arrangement_receipts.sql": {
+      "blob": "3b01ea59e61ceea1b0d180ca8add60a8e5e52617",
+      "bytes": 29034
+    },
+    "supabase/migrations/20261119233622_profile_display_preferences.sql": {
+      "blob": "71a44303688af797378babde76455ce5c185c1e7",
+      "bytes": 5239
+    },
+    "supabase/migrations/20261120043029_family_holiday_calendar_authenticated_grants.sql": {
+      "blob": "6a93f7b563374d22eb2b9b89a7fd18a91cdb44d4",
+      "bytes": 255
+    },
+    "supabase/migrations/20261120044024_family_vacay_calendar_entry_grants.sql": {
+      "blob": "ef559807d6707bd323622305dfb5af50f576a5b7",
+      "bytes": 666
+    },
+    "supabase/migrations/20261121184611_qualify_vacay_permissions_and_collection_authoring_index.sql": {
+      "blob": "7f534eb64d0f5d8e4303e3d47035ca57f2c57760",
+      "bytes": 750
+    },
+    "supabase/migrations/20261122050845_family_route_preferences.sql": {
+      "blob": "e7227a92d8f812483aa5e216a16fa668ac41a4fa",
+      "bytes": 6637
+    },
+    "supabase/migrations/20261122053010_family_route_waypoints.sql": {
+      "blob": "1feb6e03e918ced393e40f19d8d6fa2be0c0e979",
+      "bytes": 6677
+    },
+    "supabase/migrations/20261122061522_family_trip_tour_reads.sql": {
+      "blob": "636f6dac055e5d1726f9ec83d5a5ebf62b5ba163",
+      "bytes": 3047
+    },
+    "supabase/migrations/20261122062910_family_tour_day_guard.sql": {
+      "blob": "fb15617cbe0957df41b03ee126cdd5c29eeb76e8",
+      "bytes": 1645
+    },
+    "supabase/migrations/20261122064412_family_trip_journal_preview_read.sql": {
+      "blob": "86e35cd3990761a771f5341dee02a350404f4ff8",
+      "bytes": 3032
+    },
+    "supabase/migrations/20261122065923_family_trip_journal_text_commands.sql": {
+      "blob": "c6a509aab446f3af9e23c5c30d73927d2d2e0446",
+      "bytes": 5061
+    },
+    "supabase/migrations/20261122071723_family_trip_journal_text_creation.sql": {
+      "blob": "ed61d83f9fc3ab66c28d19f03ab2effa15a79ea3",
+      "bytes": 4656
+    },
+    "supabase/migrations/20261122072515_family_trip_collab_notes_read.sql": {
+      "blob": "3011e7d0ee67cc91ec6f77cdf9c0a3d171b08aed",
+      "bytes": 3123
+    },
+    "supabase/migrations/20261122073434_family_trip_collab_note_commands.sql": {
+      "blob": "3413de17dd879b6ed282316369ee3ab1a9d49945",
+      "bytes": 7849
+    },
+    "supabase/migrations/20261122074842_family_trip_collab_note_trash.sql": {
+      "blob": "1a0d0976d178a34d55a51eaf8a14e123a973af25",
+      "bytes": 10607
+    },
+    "supabase/migrations/20261122075522_family_trip_collab_links.sql": {
+      "blob": "de9cf4bd5d2273fadc64a4e134e3c9685202bd94",
+      "bytes": 7597
+    },
+    "supabase/migrations/20261122080605_family_trip_collab_link_actions.sql": {
+      "blob": "afd46fef127e3a37180ffa2b22a16b920886430c",
+      "bytes": 8436
+    },
+    "supabase/migrations/20261122081424_family_trip_collab_chat.sql": {
+      "blob": "8713d45d5f1c71b73e9548eed7433bba74392b79",
+      "bytes": 6268
+    },
+    "supabase/migrations/20261122094358_family_trip_collab_chat_updates.sql": {
+      "blob": "80cc711d8393fa366a9f9065507014a5dc42b25e",
+      "bytes": 4639
+    },
+    "supabase/migrations/20261122095242_family_trip_collab_chat_replies.sql": {
+      "blob": "15057abbbcf1167b6e19b2d895d57e7518772dd5",
+      "bytes": 4971
+    },
+    "supabase/migrations/20261122190901_family_trip_collab_chat_recovery.sql": {
+      "blob": "1e495d1f52daac477e382f242ad6687e53c9e515",
+      "bytes": 14277
+    },
+    "supabase/migrations/20261122192032_family_trip_collab_chat_reactions.sql": {
+      "blob": "4d82b0646d5c6ce8f773df782b763499a629868b",
+      "bytes": 12256
+    },
+    "supabase/migrations/20261122193408_family_trip_collab_chat_images.sql": {
+      "blob": "dc8929303cfe587f4e27adca75c26a073fc09e99",
+      "bytes": 16979
+    },
+    "supabase/migrations/20261122195812_family_trip_collab_polls.sql": {
+      "blob": "870a304ec6938e2f5a7ed767b135760fd2ffa2d2",
+      "bytes": 13781
+    },
+    "supabase/migrations/20261122202505_family_trip_tour_track_edit.sql": {
+      "blob": "1cd809a7a7b93deb0541ff13d8f06a64b551998c",
+      "bytes": 4957
+    },
+    "supabase/migrations/20261122204555_family_trip_journal_photo.sql": {
+      "blob": "aa0d1fb370600edbf87a62830c565b17c5a63e4c",
+      "bytes": 4813
+    },
+    "supabase/migrations/20261122211225_family_trip_journal_photo_links.sql": {
+      "blob": "c32d80611859924a89d9c56548d69ef79c1eaf04",
+      "bytes": 6689
+    },
+    "supabase/migrations/20261122212126_family_trip_tour_track_shape.sql": {
+      "blob": "ea95dcf05e5595785597fa12229935b6a0a0fd67",
+      "bytes": 5410
+    },
+    "supabase/migrations/20261122214518_family_trip_tour_station_edit.sql": {
+      "blob": "493d279a0ad6107698050b36416449f6fd69d2c3",
+      "bytes": 4461
+    },
+    "supabase/migrations/20261122221354_family_trip_tour_station_membership.sql": {
+      "blob": "5d991a1d1b8981099a59991a50a54cec53cd17fa",
+      "bytes": 6626
+    },
+    "supabase/migrations/20261122222205_family_trip_tour_station_move.sql": {
+      "blob": "3b6b1c4b2e780e1afe04bab7487d78c927e5a2b7",
+      "bytes": 5732
+    },
+    "supabase/migrations/20261123221046_trip_proposal_receipt.sql": {
+      "blob": "4e22cbfbb978587b158d995c0dcbd6bd0d7988bb",
+      "bytes": 10111
+    },
+    "supabase/migrations/20261125235223_family_trip_copy_receipt.sql": {
+      "blob": "cdf97b37270231623d26b678020979eb86e064c9",
+      "bytes": 16514
+    },
+    "supabase/migrations/20261126010207_family_new_trip_cover.sql": {
+      "blob": "955c9b35227e70f3379fc8f447978c63d24bef12",
+      "bytes": 8545
+    },
+    "supabase/migrations/20261126045856_family_flexible_trip_calendar.sql": {
+      "blob": "267f5f74d73b9d66910a96134a91e17b7e97b593",
+      "bytes": 64294
+    },
+    "supabase/migrations/20261126191518_family_flexible_trip_planner_bridge.sql": {
+      "blob": "7c269a618a057b70d838b3029ec7c531c2596c69",
+      "bytes": 84844
+    },
+    "supabase/migrations/20261127043658_family_security_session_and_profile_boundary.sql": {
+      "blob": "8c3fec72f3bcde9cd30bb541c64a2f19543c7e49",
+      "bytes": 11548
+    },
+    "supabase/migrations/20261127053613_family_private_api_assurance.sql": {
+      "blob": "4542336696ed4b45e81d38cbd384d0bc5c1128ad",
+      "bytes": 5822
+    },
+    "supabase/migrations/20261127062547_family_invitation_request_boundary.sql": {
+      "blob": "73e9c9108dde8bc94e1196fec89bf5fcc4269ad6",
+      "bytes": 5695
+    },
+    "supabase/migrations/20261127064913_family_trip_file_read_boundary.sql": {
+      "blob": "71688bf499f71682b08fb8e340af6b6fdb61521e",
+      "bytes": 2364
+    },
+    "supabase/migrations/20261127071209_family_registered_image_boundary.sql": {
+      "blob": "982d559dc5604a6bf3ddde568283f427d143ffa1",
+      "bytes": 2318
+    },
+    "supabase/tests/atomic_plan_entries.py": {
+      "blob": "4ea2d0155b1c2642d021c3de1db9ef2a0fa6993e",
+      "bytes": 17741
+    },
+    "supabase/tests/audit_packing_categories.py": {
+      "blob": "ebdb6bc5524240122eed1ae589d2d21e5f553774",
+      "bytes": 8771
+    },
+    "supabase/tests/booking_calendar_dates.py": {
+      "blob": "1c9c92eaf9f27c1ca634abbe24eeebcbc0077ced",
+      "bytes": 26153
+    },
+    "supabase/tests/booking_details.py": {
+      "blob": "767f4018987e59f0d3256d0cc950d694f6ac0403",
+      "bytes": 15190
+    },
+    "supabase/tests/booking_stay_read.py": {
+      "blob": "3d4159221a314dc0214d6644db99ad16725bacd2",
+      "bytes": 13298
+    },
+    "supabase/tests/booking_stay_read_guard.py": {
+      "blob": "f3bcb8a3701d9c2b52db0b77a4e2f8a4d745c3ac",
+      "bytes": 3541
+    },
+    "supabase/tests/category_model_prototype.sql": {
+      "blob": "034ebddf0ce6187daea52760c978af137909c03a",
+      "bytes": 11406
+    },
+    "supabase/tests/collection_authoring_guard.py": {
+      "blob": "5fbdf7c08f5a190728a4327432ecd4e4f4b1ce75",
+      "bytes": 3966
+    },
+    "supabase/tests/collection_authoring_regressions.py": {
+      "blob": "1dd1379d9b07d3667d6041f160cc8dc2c9948ace",
+      "bytes": 3700
+    },
+    "supabase/tests/collection_authoring_schema_contract.sql": {
+      "blob": "973e7ef4eff01e5a7a258330ca782552611e8d5f",
+      "bytes": 3593
+    },
+    "supabase/tests/collection_authoring_support.py": {
+      "blob": "3076038a8d5b2a7175f1b4e69827bace76c26bb5",
+      "bytes": 8592
+    },
+    "supabase/tests/collection_authoring_tests.py": {
+      "blob": "33c3eb7d5be359d2a61d566213b1749daae90916",
+      "bytes": 29326
+    },
+    "supabase/tests/collection_library_guard.py": {
+      "blob": "4f16944d9acd67a510d292de9d2614cdd0205137",
+      "bytes": 3928
+    },
+    "supabase/tests/collection_library_schema_contract.sql": {
+      "blob": "b0d8d1349259088f3231cf4a7ef2465f2fae8fb3",
+      "bytes": 1628
+    },
+    "supabase/tests/collection_library_support.py": {
+      "blob": "70f9076e7027556cf09815b6b41373eaf7611a2e",
+      "bytes": 8588
+    },
+    "supabase/tests/collection_library_tests.py": {
+      "blob": "14acdde69e18ff344d2e93447109f19d35bfc787",
+      "bytes": 12184
+    },
+    "supabase/tests/collection_location_guard.py": {
+      "blob": "2d7513fcc773c9902edbb53708adcd40affa1b8a",
+      "bytes": 3979
+    },
+    "supabase/tests/collection_location_recovery_regressions.py": {
+      "blob": "4d7231920c1b26fc4389fabef4a36bf6c0c90dee",
+      "bytes": 1949
+    },
+    "supabase/tests/collection_location_schema_contract.sql": {
+      "blob": "d1ed11fe8ecb49233788ad37bf7a17806c699d65",
+      "bytes": 6978
+    },
+    "supabase/tests/collection_location_support.py": {
+      "blob": "8ec1d939c26a3733235ecbf993496c57ffdcbfe0",
+      "bytes": 4670
+    },
+    "supabase/tests/collection_location_tests.py": {
+      "blob": "9b12ff64f082c0a3aa1f9a97606eaa8f824df13e",
+      "bytes": 22912
+    },
+    "supabase/tests/collection_read_guard.py": {
+      "blob": "69da8afc482a640dd70e9366a98e29fd5fc8b8ae",
+      "bytes": 3942
+    },
+    "supabase/tests/collection_read_regressions.py": {
+      "blob": "c0d114ff33a93ac8191a2196e07893dc38e85ed5",
+      "bytes": 2633
+    },
+    "supabase/tests/collection_read_schema_contract.sql": {
+      "blob": "ed2de39a4be3cd19c0ce1801d0ee61afd56cef9f",
+      "bytes": 2335
+    },
+    "supabase/tests/collection_read_support.py": {
+      "blob": "ad22192dcf32319fb47bff46423a51fe48b5203e",
+      "bytes": 4664
+    },
+    "supabase/tests/collection_read_tests.py": {
+      "blob": "128579879716c36d69a46c4d0c0c8a0c6b44b477",
+      "bytes": 22155
+    },
+    "supabase/tests/collection_recovery_engine.py": {
+      "blob": "703ef3bb091f17ddec6f5b044f98647b32ebfb4e",
+      "bytes": 1949
+    },
+    "supabase/tests/collection_recovery_guard.py": {
+      "blob": "865f1e080cb9be0bf5e8f9e679383baff637e7a1",
+      "bytes": 3918
+    },
+    "supabase/tests/collection_recovery_paging_seed.py": {
+      "blob": "34e73a4f320f5ad2291684165301cf85e7b7633e",
+      "bytes": 3607
+    },
+    "supabase/tests/collection_recovery_paging_tests.py": {
+      "blob": "eb93513841b94f363c47882512b8354c70c3ba87",
+      "bytes": 6517
+    },
+    "supabase/tests/collection_recovery_schema_contract.sql": {
+      "blob": "d365e924d8530cb19018dd5e9daf8b6897a6584b",
+      "bytes": 4236
+    },
+    "supabase/tests/collection_recovery_support.py": {
+      "blob": "703d27a2f59b6bad05aef996ddb7f74b51b19f40",
+      "bytes": 4671
+    },
+    "supabase/tests/collection_recovery_tests.py": {
+      "blob": "3229305cf8bf284463cdd1a3b3d42c71d49868c0",
+      "bytes": 33445
+    },
+    "supabase/tests/collection_request_cancellation_tests.py": {
+      "blob": "1d175996326ab71993af49b3f794c6c4074e516d",
+      "bytes": 13405
+    },
+    "supabase/tests/core_session_boundary.py": {
+      "blob": "908e7d00e699f8218188d891fd3daff18bdfa6c7",
+      "bytes": 23376
+    },
+    "supabase/tests/core_session_support.py": {
+      "blob": "95bf2451327bbe913a947ef7cbe1bbcd406e5653",
+      "bytes": 16658
+    },
+    "supabase/tests/destination_bridge.py": {
+      "blob": "780009e9f2e36856e67c440c30f0e3a1bc504ff3",
+      "bytes": 14612
+    },
+    "supabase/tests/family_flexible_trip_calendar.sql": {
+      "blob": "a9ee36bd849496ce44879271920188a5df551549",
+      "bytes": 20778
+    },
+    "supabase/tests/family_flexible_trip_calendar_concurrency.py": {
+      "blob": "8c930ef1a2ae6f55b1fa862c96f1e6517bfd357e",
+      "bytes": 6709
+    },
+    "supabase/tests/family_holiday_calendar_grants.sql": {
+      "blob": "f073604d28db555c59c0a0d1bda6130bfd30d236",
+      "bytes": 8584
+    },
+    "supabase/tests/family_new_trip_cover.sql": {
+      "blob": "4b2a181a00e5abf82fea2a9ad1a992c3a511d2ac",
+      "bytes": 6808
+    },
+    "supabase/tests/family_private_api_assurance.sql": {
+      "blob": "32545718fc6eb8f30a1abd02b7926304b94ee141",
+      "bytes": 7899
+    },
+    "supabase/tests/family_security_session_boundary.sql": {
+      "blob": "ce17b416be10b7d45e329484936e69ae9a29eb07",
+      "bytes": 13648
+    },
+    "supabase/tests/family_vacay_calendar_entry_grants.sql": {
+      "blob": "7b2e6b3297fabf3447d6da6eae14c74d4813b237",
+      "bytes": 4251
+    },
+    "supabase/tests/journey_aggregate_recovery.py": {
+      "blob": "b43760b47d77d2fdae4f518ccc062b57c1f174ef",
+      "bytes": 16486
+    },
+    "supabase/tests/journey_entry_recovery.py": {
+      "blob": "8e506e281014b39339466bddae10b7c98dff3ee7",
+      "bytes": 20414
+    },
+    "supabase/tests/legacy_visit_classification.py": {
+      "blob": "40c2787b7f1ea39f3774bcc27a6f44c0fc1da9aa",
+      "bytes": 17307
+    },
+    "supabase/tests/location_forms.py": {
+      "blob": "a7631d71f166684e1c2cd97dab7f61dd3e2a64f2",
+      "bytes": 15660
+    },
+    "supabase/tests/media_variants.sql": {
+      "blob": "9a5350dea473486215c4e63af11ba9b21d2b6653",
+      "bytes": 16015
+    },
+    "supabase/tests/media_variants_publication_retry.sql": {
+      "blob": "f4281df9578850cd0edb53926699438be289c9f5",
+      "bytes": 3534
+    },
+    "supabase/tests/native_creation.py": {
+      "blob": "13ddfe8aef6054aae0b31608ac710a25eda32e48",
+      "bytes": 13864
+    },
+    "supabase/tests/native_plan_cancellation.py": {
+      "blob": "78ca407a8f633106337c5268016ed4990ceeda54",
+      "bytes": 26793
+    },
+    "supabase/tests/native_plan_receipt.py": {
+      "blob": "6968c5aef8fd5189b9278de334675e31433ca729",
+      "bytes": 17370
+    },
+    "supabase/tests/native_plan_semantic_conflicts.py": {
+      "blob": "d8d2f664b75c8eb1f0c63bcff3454816bd0904cf",
+      "bytes": 9352
+    },
+    "supabase/tests/packing_bag_cancellation_guard.py": {
+      "blob": "a7c44fad074b0c8cef26e9ceb25a54f759ebd9c5",
+      "bytes": 2793
+    },
+    "supabase/tests/packing_bag_cancellation_migration_prefix.json": {
+      "blob": "8da5bf32b077e4934245e2d0979563034bcc6a34",
+      "bytes": 15132
+    },
+    "supabase/tests/packing_bag_cancellation_rollback.sql": {
+      "blob": "5ad8b979b9fc4247b38d51a1b72993272dcaafdb",
+      "bytes": 1103
+    },
+    "supabase/tests/packing_bag_cancellation_schema.json": {
+      "blob": "bc7e8a806daeddf28628a4526da17f952d13acf5",
+      "bytes": 193968
+    },
+    "supabase/tests/packing_bag_cancellation_schema_contract.sql": {
+      "blob": "7572734676f87b9617a9c7dd457d55900321d06a",
+      "bytes": 4645
+    },
+    "supabase/tests/packing_bag_cancellation_test_scope.py": {
+      "blob": "0695f51f7c5f79500b3afa83021c0d2cdfed3da4",
+      "bytes": 1493
+    },
+    "supabase/tests/packing_bag_cancellations.py": {
+      "blob": "0f5ea031d8ba478a657a6144ab29ac046a531e9a",
+      "bytes": 15085
+    },
+    "supabase/tests/packing_bag_guard.py": {
+      "blob": "41ca295f24c3247e7f531f0198580aa0afd9cdf8",
+      "bytes": 2704
+    },
+    "supabase/tests/packing_bag_migration_prefix.json": {
+      "blob": "1c00aac157603a8cfb480f1067fc063d1fa3cb50",
+      "bytes": 14878
+    },
+    "supabase/tests/packing_bag_rollback.sql": {
+      "blob": "8c8df421f5d6f95e9cf7b853bb7b7a89362d11b1",
+      "bytes": 10270
+    },
+    "supabase/tests/packing_bag_schema.json": {
+      "blob": "d47d84398c6e642027f4db7186fece29e4cff400",
+      "bytes": 14925
+    },
+    "supabase/tests/packing_bag_schema_contract.sql": {
+      "blob": "a95082e700008807da48cc2f0d70dce6514e64a2",
+      "bytes": 4020
+    },
+    "supabase/tests/packing_bag_test_scope.py": {
+      "blob": "39b5a18c41a0190efa252cd5f65e0f283092d3ea",
+      "bytes": 779
+    },
+    "supabase/tests/packing_bags.py": {
+      "blob": "e04369fd29232e2359028693ff11e60f3de5b021",
+      "bytes": 30976
+    },
+    "supabase/tests/packing_categories.py": {
+      "blob": "22f3b7c505d386e2a422fff565f4cb31764687fc",
+      "bytes": 22859
+    },
+    "supabase/tests/packing_category_aggregate.py": {
+      "blob": "81f416b2cc6678b166310c4e7483f386a2b15e5c",
+      "bytes": 78093
+    },
+    "supabase/tests/packing_category_aggregate_guard.py": {
+      "blob": "a4253356216e97cabea100f0d42fd282956f2a60",
+      "bytes": 2753
+    },
+    "supabase/tests/packing_category_aggregate_migration_prefix.json": {
+      "blob": "70fbbc15817d0ef3bf2a858cf41d9293dec478d8",
+      "bytes": 14750
+    },
+    "supabase/tests/packing_category_aggregate_rollback.sql": {
+      "blob": "efd7a022b5c99a12c3e9dd722b169dcb86f3dddb",
+      "bytes": 7797
+    },
+    "supabase/tests/packing_category_aggregate_schema.json": {
+      "blob": "febc23a9117a9b755e0aded1aebcaf9ea9c8f27b",
+      "bytes": 12619
+    },
+    "supabase/tests/packing_category_aggregate_schema_contract.sql": {
+      "blob": "2c2f5e6ef13c38a665a81ce38cf00a97b132db63",
+      "bytes": 3730
+    },
+    "supabase/tests/packing_category_bound.py": {
+      "blob": "d3f8ce30cebe2aa8a508382852d7bf8109ebd792",
+      "bytes": 35229
+    },
+    "supabase/tests/packing_category_bound_guard.py": {
+      "blob": "9f3b66daba8650a6483b013c99ec6fe7e6be8ebf",
+      "bytes": 2748
+    },
+    "supabase/tests/packing_category_bound_migration_prefix.json": {
+      "blob": "5db02a0baf7ab9e63069ce66895955da41b29c07",
+      "bytes": 14629
+    },
+    "supabase/tests/packing_category_bound_rollback.sql": {
+      "blob": "bb4fe720cfced8b09067e71206696ae4e20683f0",
+      "bytes": 6851
+    },
+    "supabase/tests/packing_category_bound_schema.json": {
+      "blob": "122d8892a23ed406b86295f3078b8e25486f5780",
+      "bytes": 10001
+    },
+    "supabase/tests/packing_category_bound_schema_contract.sql": {
+      "blob": "fb9572771ff123906c67ff6931cc8ca20839a8ec",
+      "bytes": 2902
+    },
+    "supabase/tests/packing_category_command_guard.py": {
+      "blob": "0133bd8f91fd02a937e17fb895922a73d4da92b9",
+      "bytes": 2570
+    },
+    "supabase/tests/packing_category_command_migration_prefix.json": {
+      "blob": "f970062a0eaccc7bb8cc9d5d755c2497a676885c",
+      "bytes": 14373
+    },
+    "supabase/tests/packing_category_command_schema.json": {
+      "blob": "eb52d8c6a24e65c6e3119984cf02e37b8c0c6fcd",
+      "bytes": 4208
+    },
+    "supabase/tests/packing_category_command_schema_contract.sql": {
+      "blob": "a1cdf7feddf4268b88b511b60712759f6247b9c6",
+      "bytes": 4199
+    },
+    "supabase/tests/packing_category_command_test_scope.py": {
+      "blob": "f6fd3d024f40d69632dd9354523cca5fea506071",
+      "bytes": 759
+    },
+    "supabase/tests/packing_category_commands.py": {
+      "blob": "a66cf93482aa4358ec9f1ab3540814bc7215cd29",
+      "bytes": 27694
+    },
+    "supabase/tests/packing_category_guard.py": {
+      "blob": "9e6c827f414bef5130e9a275e75945a064823945",
+      "bytes": 2546
+    },
+    "supabase/tests/packing_category_lifecycle.py": {
+      "blob": "92f6aacc10ca95f22b6fab942c1d5c9752bd6276",
+      "bytes": 33035
+    },
+    "supabase/tests/packing_category_lifecycle_guard.py": {
+      "blob": "e3f2572ec224ddada22bf391952f01c4be3cf6a5",
+      "bytes": 2761
+    },
+    "supabase/tests/packing_category_lifecycle_migration_prefix.json": {
+      "blob": "16a05dbb9e659a39497d5e64ec2f707c9cbd48b0",
+      "bytes": 14499
+    },
+    "supabase/tests/packing_category_lifecycle_rollback.sql": {
+      "blob": "da2009706ee56f1a16cbcef746d412447be3be39",
+      "bytes": 23596
+    },
+    "supabase/tests/packing_category_lifecycle_schema.json": {
+      "blob": "16d5257400479bfeb0a27e006c6017dc7b5a45c0",
+      "bytes": 9239
+    },
+    "supabase/tests/packing_category_lifecycle_schema_contract.sql": {
+      "blob": "658c9f504ff49e9d18d9f6be63636bda545c1d06",
+      "bytes": 2875
+    },
+    "supabase/tests/packing_category_migration_prefix.json": {
+      "blob": "679436470432dd2e370f0c5bb9a4ccd56b6c2165",
+      "bytes": 14247
+    },
+    "supabase/tests/packing_category_schema.json": {
+      "blob": "13d580ac795e24a5c0c4a16256a47ecaaa2556e0",
+      "bytes": 3983
+    },
+    "supabase/tests/packing_category_schema_contract.sql": {
+      "blob": "0f62908edf2c9639b47a6cc42549fead7976d0e7",
+      "bytes": 3454
+    },
+    "supabase/tests/packing_category_test_scope.py": {
+      "blob": "4c38f6bc2d010552e954e4547666589962e8fbad",
+      "bytes": 855
+    },
+    "supabase/tests/packing_commands.py": {
+      "blob": "a247cd65f362e7d8bc6c5127edf91dc19d3edb04",
+      "bytes": 40651
+    },
+    "supabase/tests/packing_commands_rollback.sql": {
+      "blob": "5dfb75e96046d510515e88f3b020f8a9a8e2fcd9",
+      "bytes": 44671
+    },
+    "supabase/tests/packing_group_guard.py": {
+      "blob": "9fd3af3f92e71d00a897b156f5896915dd4581c4",
+      "bytes": 2488
+    },
+    "supabase/tests/packing_group_migration_prefix.json": {
+      "blob": "7968ac01879f4ac793891b2181cb24e61016418e",
+      "bytes": 14126
+    },
+    "supabase/tests/packing_group_schema.json": {
+      "blob": "9ba6c00daefa66b3431e081b9ca6e55abd79de6e",
+      "bytes": 1198
+    },
+    "supabase/tests/packing_groups.py": {
+      "blob": "91652715a92806f981b093fbb39d612ba5e0cc00",
+      "bytes": 22527
+    },
+    "supabase/tests/packing_restore_cancellation_guard.py": {
+      "blob": "f127d71fcc3d8d760a1a5ca2625f10092c67925f",
+      "bytes": 2817
+    },
+    "supabase/tests/packing_restore_cancellation_identity.py": {
+      "blob": "01eabcdc58265e1e812bf3d2f3113d81690c1c6f",
+      "bytes": 2955
+    },
+    "supabase/tests/packing_restore_cancellation_migration_prefix.json": {
+      "blob": "b17cbb7f7725ef2322f15ae99aa21f08fea9537f",
+      "bytes": 14743
+    },
+    "supabase/tests/packing_restore_cancellation_schema.json": {
+      "blob": "2ad2a1225439f119eb0d2530c1db4b1e8b93122e",
+      "bytes": 192114
+    },
+    "supabase/tests/packing_restore_cancellation_schema_contract.sql": {
+      "blob": "7572734676f87b9617a9c7dd457d55900321d06a",
+      "bytes": 4645
+    },
+    "supabase/tests/packing_restore_cancellation_test_scope.py": {
+      "blob": "38966fa43668ee0815413fd62f0eb436d669073b",
+      "bytes": 795
+    },
+    "supabase/tests/packing_restore_cancellations.py": {
+      "blob": "030f9c91af9512ed9c81ef915cb2bfc18d08a65a",
+      "bytes": 18807
+    },
+    "supabase/tests/partial_visit_times.py": {
+      "blob": "c7e03ea7d32c4ea16529148fc0a3c2b2922dd654",
+      "bytes": 11034
+    },
+    "supabase/tests/phase1b_permission_matrix.sql": {
+      "blob": "88527342c2fd5c52fbb5592a7ba3334aacfaee58",
+      "bytes": 1314
+    },
+    "supabase/tests/phase1c_packing_templates.sql": {
+      "blob": "1dc8981bf89ef049ed08811f812401f036d8ad85",
+      "bytes": 5302
+    },
+    "supabase/tests/phase1d_place_categories.sql": {
+      "blob": "d8381406a708a0996b649f761a416f37502721a5",
+      "bytes": 6094
+    },
+    "supabase/tests/phase1e_family_defaults.sql": {
+      "blob": "a5b85b33d63c746eb85cbb29ac407a6df3fcc542",
+      "bytes": 8155
+    },
+    "supabase/tests/phase1g_family_feature_rollouts.sql": {
+      "blob": "e62e27e095f066cc4633125bc484de485f99b76e",
+      "bytes": 17743
+    },
+    "supabase/tests/phase1h_family_export.sql": {
+      "blob": "e3c583455a2db734ca93160342716b855d073b51",
+      "bytes": 18223
+    },
+    "supabase/tests/phase34_family_notifications.sql": {
+      "blob": "381eab2a6ee282646dbbad2c8b36b81deb3df550",
+      "bytes": 4574
+    },
+    "supabase/tests/phase35a_identity_assurance.sql": {
+      "blob": "22200b1251edf4c8c5bfac7de751f5458aa0db06",
+      "bytes": 4052
+    },
+    "supabase/tests/phase35b_private_files.sql": {
+      "blob": "71f6b685a2992917268ad4860e4ded6e9f97819b",
+      "bytes": 2906
+    },
+    "supabase/tests/phase35c_avatar_repair.sql": {
+      "blob": "50cdfe46edbd722042731008a23d384aa79cc64a",
+      "bytes": 14079
+    },
+    "supabase/tests/phase35c_cleanup_queue.sql": {
+      "blob": "48eef6e91d89397d1ac7f25a2ef1aab6f5119065",
+      "bytes": 5842
+    },
+    "supabase/tests/phase35c_cleanup_safety.sql": {
+      "blob": "323dd941a545f55b05e2fc8cc496eb896a77e67f",
+      "bytes": 14078
+    },
+    "supabase/tests/phase35c_identity_file_enforcement.sql": {
+      "blob": "bf6368881a91a467679977770d6f97f28cee4df6",
+      "bytes": 5371
+    },
+    "supabase/tests/phase35c_role_impersonation.sql": {
+      "blob": "baaa1a45540a6952fbe8fbf53421e6adab6dba34",
+      "bytes": 11387
+    },
+    "supabase/tests/phase36_workspace_place_categories.sql": {
+      "blob": "1837f55cc2fda34d318b511346a016e70d9bef05",
+      "bytes": 12854
+    },
+    "supabase/tests/phase3_realtime_publication.sql": {
+      "blob": "a9ef4f2ef24d9437a589f6bbd68d950848ec3c2e",
+      "bytes": 641
+    },
+    "supabase/tests/phase40_family_journey.sql": {
+      "blob": "12c0788c67faafd8c3a4c39dcef582cd4b57dc7d",
+      "bytes": 17065
+    },
+    "supabase/tests/phase47_family_maps.sql": {
+      "blob": "31a8aa914961658036fec3d1b0682eb1f07cdb0c",
+      "bytes": 26387
+    },
+    "supabase/tests/phase47r_map_concurrency.sh": {
+      "blob": "03418be40c1a97acfded64ec4734bf0f9409e1a2",
+      "bytes": 7799
+    },
+    "supabase/tests/plan_governance.py": {
+      "blob": "2673f48c8aa529e72a29e028fb7a9b12839ad319",
+      "bytes": 12200
+    },
+    "supabase/tests/plan_proposals.py": {
+      "blob": "300ceb017feb3e8c2f2812fae66d1cf074a53edb",
+      "bytes": 17407
+    },
+    "supabase/tests/planner_arrangement_receipts.py": {
+      "blob": "6db57c88268a7191147f980731b8362ced43d916",
+      "bytes": 24838
+    },
+    "supabase/tests/planner_editor_receipts.py": {
+      "blob": "eadaf7966faa03abe7e2db59362e8cc129158dd8",
+      "bytes": 21309
+    },
+    "supabase/tests/planner_state.py": {
+      "blob": "6009ad780ef9165a9aea10df2c801cea973b4a93",
+      "bytes": 9461
+    },
+    "supabase/tests/planner_views.py": {
+      "blob": "a1d22b1aa65779a2f70a1487eac0ff4feef02e53",
+      "bytes": 12486
+    },
+    "supabase/tests/prepare_application_entry.py": {
+      "blob": "a40838d20665c3a04ebc15096b91b46b293ca746",
+      "bytes": 3013
+    },
+    "supabase/tests/prepare_governance_controls.py": {
+      "blob": "52f692b63a95022b7a08cf5b6bb0e0c1d947828b",
+      "bytes": 991
+    },
+    "supabase/tests/prepare_logout_recovery.py": {
+      "blob": "c0f0ab73589677b78679e991b5d6c976b1fc5644",
+      "bytes": 1761
+    },
+    "supabase/tests/prepare_native_booking_callbacks.py": {
+      "blob": "34e5c53dfafc39ab5597b6d757b16de0f5868e1e",
+      "bytes": 1530
+    },
+    "supabase/tests/prepare_native_file_booking_entry.py": {
+      "blob": "3d63fe93ccf56690cb78481d4557ece3612068ad",
+      "bytes": 4646
+    },
+    "supabase/tests/prepare_packing_category_sdk.py": {
+      "blob": "6cb38b2cbbd8b307cea12b4ffee0a1769ae0a45a",
+      "bytes": 4366
+    },
+    "supabase/tests/prepare_packing_commands_web.py": {
+      "blob": "ffe904268d0180e542bd8bf0edb99e517f45d869",
+      "bytes": 2920
+    },
+    "supabase/tests/prepare_packing_group_sdk.py": {
+      "blob": "c616cc0280549822960af9135d660a131c69587c",
+      "bytes": 3133
+    },
+    "supabase/tests/prepare_packing_readers.py": {
+      "blob": "3aa2f40354876af57543053f4d1023cfb089f311",
+      "bytes": 2429
+    },
+    "supabase/tests/prepare_planner_entry.py": {
+      "blob": "a1fd07730077b1061cfe7f6f4b4eb0ee63af036b",
+      "bytes": 5373
+    },
+    "supabase/tests/prepare_pwa_entry.py": {
+      "blob": "b13be8d31a0ec5185902f8966be285e0f7fc93cd",
+      "bytes": 1097
+    },
+    "supabase/tests/prepare_task_readers.py": {
+      "blob": "aa6a7e535326f83f6895f91670a466385fa56405",
+      "bytes": 1931
+    },
+    "supabase/tests/prepare_trip_recovery_browser.py": {
+      "blob": "e3817238a9d7aeaaee7cc9e8631c8eb4aabe5395",
+      "bytes": 1453
+    },
+    "supabase/tests/profile_display_preferences.sql": {
+      "blob": "16341217093637687c3ebb5462cacfa636bc6373",
+      "bytes": 6641
+    },
+    "supabase/tests/rehearse_atomic_plan_entries.py": {
+      "blob": "6dd2acc89859feecd5b37d04c59948e5d5a7965a",
+      "bytes": 14774
+    },
+    "supabase/tests/rehearse_booking_calendar_dates.py": {
+      "blob": "5c845dff8a4cf812b11751f76d3bbcb027d2cdfb",
+      "bytes": 13549
+    },
+    "supabase/tests/rehearse_booking_details.py": {
+      "blob": "043fadaf3465d5a8238b902b193da49ce66306a7",
+      "bytes": 14652
+    },
+    "supabase/tests/rehearse_destination_bridge.py": {
+      "blob": "bbe8d74163b7df91365fdcebd3c4ab7c0e0fb71f",
+      "bytes": 15356
+    },
+    "supabase/tests/rehearse_legacy_classification.py": {
+      "blob": "f8a67fab16bc7e075354968c29d4615bb9cdd0db",
+      "bytes": 10706
+    },
+    "supabase/tests/rehearse_location_forms.py": {
+      "blob": "237f33237f8e9cb4eed05ebbeb76a3c4bc8a2d20",
+      "bytes": 16209
+    },
+    "supabase/tests/rehearse_native_creation.py": {
+      "blob": "f58ec5738dfda4d28fb44dc2e7c7fc5bde9fe9df",
+      "bytes": 17251
+    },
+    "supabase/tests/rehearse_packing_bag_cancellations.py": {
+      "blob": "996c8ea984de029edfb92ee5ad3537e5bbd0603d",
+      "bytes": 1445
+    },
+    "supabase/tests/rehearse_packing_bags.py": {
+      "blob": "1804bca0d4e68f0dc2e3c680ee0c66d115024cf9",
+      "bytes": 2493
+    },
+    "supabase/tests/rehearse_packing_categories.py": {
+      "blob": "aedd9b5425b9fbceda412863d9f227b741b052df",
+      "bytes": 2336
+    },
+    "supabase/tests/rehearse_packing_category_aggregate.py": {
+      "blob": "2f40b8fe72b8b6d1a79f5763c16b4048a4f00f7b",
+      "bytes": 3015
+    },
+    "supabase/tests/rehearse_packing_category_bound.py": {
+      "blob": "38043989fc87b1edeb801b3fc7ccbbf29564057c",
+      "bytes": 2818
+    },
+    "supabase/tests/rehearse_packing_category_commands.py": {
+      "blob": "f441857bf066199aecf4a0ff2790348916e4a05e",
+      "bytes": 2401
+    },
+    "supabase/tests/rehearse_packing_category_lifecycle.py": {
+      "blob": "15d5a6d2f040674eab78dfb22a783cf95ccd73f2",
+      "bytes": 2773
+    },
+    "supabase/tests/rehearse_packing_commands.py": {
+      "blob": "0d01fb74c25f4ae572543e675eb0a70ade7a2b33",
+      "bytes": 20606
+    },
+    "supabase/tests/rehearse_packing_groups.py": {
+      "blob": "8c8879be43eb8c217e41be59665895e495107fc0",
+      "bytes": 2095
+    },
+    "supabase/tests/rehearse_packing_restore_cancellations.py": {
+      "blob": "2bec58e6c02d892adbaff7bfece88bede8f52239",
+      "bytes": 1148
+    },
+    "supabase/tests/rehearse_partial_visit_times.py": {
+      "blob": "aed6b3d9b6f92760aa192b6f748812053e142b34",
+      "bytes": 13796
+    },
+    "supabase/tests/rehearse_plan_governance.py": {
+      "blob": "c44cddb37244ada5a70169c9c12abb71cb156d92",
+      "bytes": 9033
+    },
+    "supabase/tests/rehearse_plan_proposals.py": {
+      "blob": "93e7859493a59961f6425cd3ebcd2ecd3330e2e2",
+      "bytes": 10325
+    },
+    "supabase/tests/rehearse_planner_cohort.py": {
+      "blob": "be64d7dbc6ab4f1963709e3567baa0d0e07d46cc",
+      "bytes": 4123
+    },
+    "supabase/tests/rehearse_planner_state.py": {
+      "blob": "59dab50fdc2c5dbcf01229a72d345f35e166cd80",
+      "bytes": 13493
+    },
+    "supabase/tests/rehearse_planner_views.py": {
+      "blob": "9808eae4847b5774c9873fa94cbb02082581dd9c",
+      "bytes": 16799
+    },
+    "supabase/tests/rehearse_saved_locations.py": {
+      "blob": "96f28de4d50f886e5e6d7d837783552e59cd0d52",
+      "bytes": 8389
+    },
+    "supabase/tests/rehearse_task_commands.py": {
+      "blob": "359b6b662be9bec6b6842f145d6863a4ebe66e90",
+      "bytes": 11684
+    },
+    "supabase/tests/rehearse_timed_visits.py": {
+      "blob": "574b4cbb053122f3e08aedc0b7fc3b9d79461bce",
+      "bytes": 11361
+    },
+    "supabase/tests/rehearse_timing_proposals.py": {
+      "blob": "b6580a9580779e57fc8f641a56f16831773dec59",
+      "bytes": 13149
+    },
+    "supabase/tests/rehearse_trip_calendar.py": {
+      "blob": "c37482eb60f734380cf445a08514fb94cd430a70",
+      "bytes": 17834
+    },
+    "supabase/tests/rehearse_trip_day_bookings.py": {
+      "blob": "195f1cb65f7654add9b17edc3cd5e3f52be217f8",
+      "bytes": 14573
+    },
+    "supabase/tests/rehearse_trip_day_contents.py": {
+      "blob": "bf3134beee033a0a557c63d7989d82a423105b65",
+      "bytes": 20921
+    },
+    "supabase/tests/rehearse_trip_day_files.py": {
+      "blob": "afec2b063d5269680538aab0c29b3e3e84a1d847",
+      "bytes": 22943
+    },
+    "supabase/tests/rehearse_trip_day_insertion.py": {
+      "blob": "e3a50bff003128c84b463ea7d9bb74bee27a3462",
+      "bytes": 18074
+    },
+    "supabase/tests/rehearse_trip_day_order.py": {
+      "blob": "131e17420db46ad8f75e032bed4d7cd4b807fba1",
+      "bytes": 17611
+    },
+    "supabase/tests/rehearse_trip_day_recovery.py": {
+      "blob": "6ce70436e4f30efc5b41a521d7912dc3ada5d0ac",
+      "bytes": 18132
+    },
+    "supabase/tests/rehearse_trip_recovery.py": {
+      "blob": "d77173e76283809e8452338b689498323121fa21",
+      "bytes": 6488
+    },
+    "supabase/tests/rehearse_untimed_visits.py": {
+      "blob": "b6d2fad91b77d917f13b8ab994b5d17664e1a44f",
+      "bytes": 10084
+    },
+    "supabase/tests/rehearse_visit_arrangements.py": {
+      "blob": "473e929d5596f2afea02e1fbf6991e9fd6768260",
+      "bytes": 17481
+    },
+    "supabase/tests/rehearse_visit_forms.py": {
+      "blob": "3b9c75d4cd797675a8adb3759cbaf2500f1584c5",
+      "bytes": 16371
+    },
+    "supabase/tests/rehearse_visit_locations.py": {
+      "blob": "56c0a09f8739ce1b6e8031c3e0a811fe8601ed3e",
+      "bytes": 12032
+    },
+    "supabase/tests/saved_locations.py": {
+      "blob": "188419f3251be7e26aeac3ecef1f3bcad41dfc19",
+      "bytes": 20736
+    },
+    "supabase/tests/source_acl_correction_contract.sql": {
+      "blob": "2205e6967ed82bf74e8a2f3655e94387cc32ce3c",
+      "bytes": 2999
+    },
+    "supabase/tests/task_commands.py": {
+      "blob": "8fa9416e95edb44046dcb954b5b100d8e276b6eb",
+      "bytes": 33189
+    },
+    "supabase/tests/task_commands_rollback.sql": {
+      "blob": "78cea0664fdfd2138242fc9ac2535b0681eaa6e5",
+      "bytes": 1999
+    },
+    "supabase/tests/task_session_boundary.py": {
+      "blob": "62e82a46b56389629bbd5aab74a635b73cf14019",
+      "bytes": 21301
+    },
+    "supabase/tests/timed_visits.py": {
+      "blob": "1109da645c370dd24b5f3d8c07e7ba7840bed02d",
+      "bytes": 22416
+    },
+    "supabase/tests/timing_proposals.py": {
+      "blob": "0d467ce94053f7210b940f44dd9e9d5992e9f104",
+      "bytes": 14530
+    },
+    "supabase/tests/travel_stats_aggregate.py": {
+      "blob": "1a0a0de0374dcbde5d40a2e8f0da90e97d0a78a1",
+      "bytes": 7791
+    },
+    "supabase/tests/travel_stats_fixture_support.py": {
+      "blob": "08e5843fe264ed8ec7252525086fd1f4fceff983",
+      "bytes": 4683
+    },
+    "supabase/tests/travel_stats_http.py": {
+      "blob": "55b0c234098baf8f4ed0328378d4276253a17186",
+      "bytes": 4109
+    },
+    "supabase/tests/trip_aggregate_recovery.py": {
+      "blob": "78a5f9f0c722aa67b63eea1a7911459a4c407aab",
+      "bytes": 24526
+    },
+    "supabase/tests/trip_calendar.py": {
+      "blob": "1b156c245e4476d9b9416ce3860a8b6a2bfa3341",
+      "bytes": 14201
+    },
+    "supabase/tests/trip_copy_receipt.sql": {
+      "blob": "6eec4be848b29e4e238bf693dae985baf6fa65dc",
+      "bytes": 14990
+    },
+    "supabase/tests/trip_day_bookings.py": {
+      "blob": "7690d2eae725e1dea0ba15a413efb1a2c7b9bb91",
+      "bytes": 18777
+    },
+    "supabase/tests/trip_day_contents.py": {
+      "blob": "93442c3d40dff8ad41940245cb98f04ee8d74bac",
+      "bytes": 26295
+    },
+    "supabase/tests/trip_day_files.py": {
+      "blob": "fe45db04648baeecbe573faa4be8489fff0283b0",
+      "bytes": 18927
+    },
+    "supabase/tests/trip_day_insertion.py": {
+      "blob": "f017c848929c3c416f925c0e4ea2152bffcfa6ae",
+      "bytes": 17453
+    },
+    "supabase/tests/trip_day_order.py": {
+      "blob": "38e0cfdb41101d5b6a7911160838f9468391a9db",
+      "bytes": 18609
+    },
+    "supabase/tests/trip_day_recovery.py": {
+      "blob": "98122eaec7f6aa9d49d29ce24797c48de69777f3",
+      "bytes": 14504
+    },
+    "supabase/tests/trip_native_stay_calendar.py": {
+      "blob": "cc4d4b6b6f6506ceeb1a165a203106190e75fff9",
+      "bytes": 10992
+    },
+    "supabase/tests/trip_native_stay_calendar_guard.py": {
+      "blob": "e574dcd9ec51e2663f4088fcf6f08abe17a72cdf",
+      "bytes": 3833
+    },
+    "supabase/tests/trip_native_stays.py": {
+      "blob": "f3aa0daf75914cd736662fb0c3ae56f783c7fb20",
+      "bytes": 26378
+    },
+    "supabase/tests/trip_native_stays_guard.py": {
+      "blob": "161ca5c82f80df339b6a1af8e79a3dbd76494a99",
+      "bytes": 3831
+    },
+    "supabase/tests/trip_proposal_receipt.sql": {
+      "blob": "9d40b7ea7ed1f7523efeff2387fc46e5846c4c77",
+      "bytes": 11514
+    },
+    "supabase/tests/trip_stay_adapters_guard.py": {
+      "blob": "b00a077219eab0692a90fbed2daaf02cb94e2b11",
+      "bytes": 3553
+    },
+    "supabase/tests/trip_stay_bundle.py": {
+      "blob": "7cffbda12d189f53d8c4b86b47158a344ec31465",
+      "bytes": 27840
+    },
+    "supabase/tests/trip_stay_bundle_guard.py": {
+      "blob": "97634befd858fed1938404d76f924d47018f0f1d",
+      "bytes": 3894
+    },
+    "supabase/tests/trip_stay_commands.py": {
+      "blob": "ac5ad4f3065155edacc1fec9d032938e89d6bad0",
+      "bytes": 27840
+    },
+    "supabase/tests/trip_stay_commands_guard.py": {
+      "blob": "5475018db649e2deb8db68b45402e88fdc022017",
+      "bytes": 3489
+    },
+    "supabase/tests/trip_stay_foundation.py": {
+      "blob": "8a1032e82a5fc83e40dbecdd197484ef61bac580",
+      "bytes": 23167
+    },
+    "supabase/tests/trip_stay_foundation_guard.py": {
+      "blob": "436d570c0e9dc71738bf72eda557f20762ef6b83",
+      "bytes": 3485
+    },
+    "supabase/tests/trip_stay_outcomes.py": {
+      "blob": "aa7eb3c5a2456880cdb8d963528779e424e0104a",
+      "bytes": 10746
+    },
+    "supabase/tests/untimed_visits.py": {
+      "blob": "80c012046f6137e64f23061c7d67e3ee70706310",
+      "bytes": 20910
+    },
+    "supabase/tests/verify_native_booking_callbacks.py": {
+      "blob": "76d58ed867e86b1332f4be14de63f8a2fac23b46",
+      "bytes": 4190
+    },
+    "supabase/tests/verify_trip_recovery_browser.py": {
+      "blob": "1ad38ec2cd6da92260063872395621f097ab2822",
+      "bytes": 3072
+    },
+    "supabase/tests/visit_arrangements.py": {
+      "blob": "742c95dde5ee3c8d3fa2a1b240bd89223a22aebd",
+      "bytes": 19359
+    },
+    "supabase/tests/visit_form_replay_authority.py": {
+      "blob": "27e01bc6560b5226857b537c036186a2ba312089",
+      "bytes": 3436
+    },
+    "supabase/tests/visit_forms.py": {
+      "blob": "e058cc8a6d9baa7e2315e565dc218961953a3e1f",
+      "bytes": 21868
+    },
+    "supabase/tests/visit_locations.py": {
+      "blob": "b65134b6caba23768e2078283f52f2c106d73210",
+      "bytes": 13477
+    },
+    "supabase/types/database.ts": {
+      "blob": "90f471d7fbe1e54f849e552c73531a3178b0080f",
+      "bytes": 470525
+    }
+  },
+  "pending_scope_counts": {
+    "imported docs/scripts": 27,
+    "docs/backend-origin": 13,
+    "scripts/backend": 12,
+    "supabase/config.toml": 1,
+    "supabase/functions": 32,
+    "supabase/gated-migrations": 2,
+    "supabase/migrations": 191,
+    "supabase/tests": 229,
+    "supabase/types": 1
+  },
+  "recommended_owner_decision": "If you control the necessary copyrights, authorize a compatible AGPL-3.0-only source grant for the reviewed backend code and required build/test material, while retaining original notices. Prepare the exact public-source policy after that approval.",
+  "no_approval_inferred_from": [
+    "source consolidation",
+    "local verification",
+    "prior website releases",
+    "this report"
+  ],
+  "excluded_from_any_proposed_source_offer": [
+    "live database contents",
+    "media library",
+    "credentials",
+    "local service linkage",
+    "private operational plans"
+  ],
+  "sources": [
+    "https://www.gnu.org/licenses/agpl-3.0.html",
+    "https://www.gnu.org/licenses/gpl-faq.html#HeardOtherLicense"
+  ]
+}

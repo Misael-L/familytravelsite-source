@@ -78,4 +78,13 @@ describe('tripJournalLinkStore', () => {
     await expect(useTripJournalLinkStore.getState().link(4, 9, [])).rejects.toBeTruthy();
     expect(useTripJournalLinkStore.getState().byTrip['4']).toEqual(EMPTY);
   });
+
+  it('discards an in-flight link response after the actor changes', async () => {
+    server.use(http.get('/api/trips/4/journal', () => HttpResponse.json(LINKED)));
+    const store = useTripJournalLinkStore.getState();
+    const previous = store.refresh(4);
+    store.clear();
+    await previous;
+    expect(useTripJournalLinkStore.getState().byTrip).toEqual({});
+  });
 });

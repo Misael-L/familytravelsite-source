@@ -1,4 +1,6 @@
 import { useCallback, useRef, useState } from 'react';
+import { useCanAssignPreviewTour } from '../../integrations/family/previewTourAssignment';
+import { isFamilyRoutePlanningPreview } from '../../integrations/family/routePlanningPreview';
 import { useTripStore } from '../../store/tripStore';
 import type { AssignmentsMap } from '../../types';
 import type { TourDayHow } from './stages/stageSpread';
@@ -35,7 +37,9 @@ interface TourDayAssignmentOptions {
  * a day from it on (MDT-02), as the menu asked. The write itself is the plan's
  * one assignment path, which also says what happened.
  */
-export function useTourDayAssignment({ canAssign, onAssignToDay }: TourDayAssignmentOptions) {
+export function useTourDayAssignment({ canAssign: permitted, onAssignToDay }: TourDayAssignmentOptions) {
+  const previewPermission = useCanAssignPreviewTour();
+  const canAssign = isFamilyRoutePlanningPreview() ? previewPermission : permitted;
   const assignments = useTripStore((state) => state.assignments);
   const [pending, setPending] = useState<ReadonlySet<string>>(() => new Set());
   // Read before the state has rendered: two clicks in one frame still send once.

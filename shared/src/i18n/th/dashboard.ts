@@ -1,6 +1,11 @@
 import type { TranslationStrings } from '../types';
 
 const dashboard: TranslationStrings = {
+  'dashboard.confirm.copy.retry': 'ลองคัดลอกอีกครั้ง',
+  'dashboard.confirm.copy.familyBudget': 'รายการงบประมาณ',
+  'dashboard.confirm.copy.familyOmissions': 'เส้นทางขับรถ ทัวร์ และบันทึกการเดินทาง',
+  'dashboard.confirm.copy.familyScope':
+    'การจองที่คัดลอกจะเริ่มต้นในสถานะรอดำเนินการ รายการจัดกระเป๋าใหม่จะรวมสิ่งของที่ใช้ร่วมกันในครอบครัว',
   'dashboard.title': 'การเดินทางของฉัน',
   'dashboard.subtitle.loading': 'กำลังโหลดการเดินทาง...',
   'dashboard.subtitle.trips': '{count} ทริป (เก็บถาวรแล้ว {archived} ทริป)',

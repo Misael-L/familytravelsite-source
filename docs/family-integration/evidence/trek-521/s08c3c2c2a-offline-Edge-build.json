@@ -1,0 +1,244 @@
+{
+  "format": "family-s08c3c2c2a-offline-Edge-build-v1",
+  "date": "2026-11-28",
+  "status": "local_build_and_boot_tested",
+  "implementation_commit": "d5679b955f555bce1c7ec015e7c421fb1a35db62",
+  "helper_tests": {
+    "format": "family-offline-Edge-helper-tests-v1",
+    "tests": {
+      "family/maintenance_replay": 4,
+      "family/media_barrier": 2,
+      "family/media_control": 20,
+      "family/release_maintenance": 13,
+      "family/recovery_migration": 4,
+      "family/recovery_target": 4,
+      "family/release_recovery": 4,
+      "backend/psql_channel": 19,
+      "backend/edge_release_inputs": 9,
+      "backend/release_auth_policy": 5,
+      "backend/edge_offline_artifact": 8
+    },
+    "total": 92,
+    "skipped": 0,
+    "all_passed": true
+  },
+  "source_exporter_regressions": 27,
+  "exact_payload": {
+    "functions": 4,
+    "canonical_source_files_unchanged": 8,
+    "complete_source_config_SDK_files": 16,
+    "SDK_input_modules": 17,
+    "SDK_lock_sha256": "4dbd23326bd268b1d19357221d23785f0af8ff304271f96666771229ad586bb3",
+    "SDK_bundle_sha256": "d9f371683cbc5a3396d5766fa2608e6a8333281f7b97da241d3a68b06a076be7",
+    "SDK_bundle_bytes": 587207,
+    "build_tool": {
+      "node": "24.22.2",
+      "esbuild": "0.28.1",
+      "esbuild_loader_sha256": "8331fe1d8b3a07381f33cc425fcfaa94776e263113653f80ec3ba433e9657e73",
+      "esbuild_native_sha256": "e2dc9a52440a2a34f09434a2f4843cb1e30f84e40dcf238976ec61ef8cd7f36a"
+    },
+    "external_runtime_builtins": [
+      "node:buffer",
+      "node:crypto",
+      "node:events",
+      "node:http",
+      "node:https",
+      "node:net",
+      "node:process",
+      "node:punycode",
+      "node:querystring",
+      "node:stream",
+      "node:tls",
+      "node:url",
+      "node:util",
+      "node:zlib"
+    ],
+    "compiler_warnings": [
+      {
+        "id": "equals-negative-zero",
+        "text": "Comparison with -0 using the \"===\" operator will also match 0"
+      }
+    ],
+    "artifact_manifest_sha256": "4feac63e18984a0371783101eb2fb8d9bffc6227218883d7f028e6e34d90471a"
+  },
+  "real_Edge_checks": {
+    "approve-access-request_builds_with_network_none": {
+      "passed": true
+    },
+    "approve-access-request_exact_eszip_denies_anonymous_POST": {
+      "passed": true
+    },
+    "approve-access-request_OPTIONS_behavior_unchanged": {
+      "passed": true
+    },
+    "approve-access-request_DELETE_behavior_unchanged": {
+      "passed": true
+    },
+    "dispatch-family-exports_builds_with_network_none": {
+      "passed": true
+    },
+    "dispatch-family-exports_exact_eszip_denies_anonymous_POST": {
+      "passed": true
+    },
+    "dispatch-family-exports_OPTIONS_behavior_unchanged": {
+      "passed": true
+    },
+    "dispatch-family-exports_DELETE_behavior_unchanged": {
+      "passed": true
+    },
+    "finalize-private-upload_builds_with_network_none": {
+      "passed": true
+    },
+    "finalize-private-upload_exact_eszip_denies_anonymous_POST": {
+      "passed": true
+    },
+    "finalize-private-upload_OPTIONS_behavior_unchanged": {
+      "passed": true
+    },
+    "finalize-private-upload_DELETE_behavior_unchanged": {
+      "passed": true
+    },
+    "get-family-export-download_builds_with_network_none": {
+      "passed": true
+    },
+    "get-family-export-download_exact_eszip_denies_anonymous_POST": {
+      "passed": true
+    },
+    "get-family-export-download_OPTIONS_behavior_unchanged": {
+      "passed": true
+    },
+    "get-family-export-download_DELETE_behavior_unchanged": {
+      "passed": true
+    }
+  },
+  "real_Edge_check_count": 16,
+  "real_unbundle_closure_checks": 4,
+  "graph_checks": {
+    "approve-access-request": {
+      "module_count": 16,
+      "remote_executable_modules": 0,
+      "fresh_cache": true,
+      "canonical_sources_preserved": 1,
+      "unbundled_file_names_verified": 3,
+      "SDK_and_map_bytes_preserved": true
+    },
+    "finalize-private-upload": {
+      "module_count": 17,
+      "remote_executable_modules": 0,
+      "fresh_cache": true,
+      "canonical_sources_preserved": 2,
+      "unbundled_file_names_verified": 4,
+      "SDK_and_map_bytes_preserved": true
+    },
+    "get-family-export-download": {
+      "module_count": 17,
+      "remote_executable_modules": 0,
+      "fresh_cache": true,
+      "canonical_sources_preserved": 2,
+      "unbundled_file_names_verified": 4,
+      "SDK_and_map_bytes_preserved": true
+    },
+    "dispatch-family-exports": {
+      "module_count": 18,
+      "remote_executable_modules": 0,
+      "fresh_cache": true,
+      "canonical_sources_preserved": 3,
+      "unbundled_file_names_verified": 5,
+      "SDK_and_map_bytes_preserved": true
+    }
+  },
+  "network_for_build_and_boot": "none",
+  "published_ports": 0,
+  "hosted_requests": 0,
+  "installation_contract": {
+    "fresh_packet_check_required_before_upload": true,
+    "complete_original_source_config_and_SDK_compared": true,
+    "original_and_emitted_hashes_not_silently_normalized": true,
+    "local_unbundle_emits_JS_and_is_recorded_as_separate_audit": true,
+    "config_explicitly_included_as_only_static_file": true,
+    "four_closed_raw_source_readback_models_pass": true,
+    "fresh_hosted_source_readback_pending": true,
+    "dispatcher_canonical_entrypoint_hash_preserved": true
+  },
+  "scope_limitations": [
+    "Runtime probes cover build, boot, CORS and unauthenticated/method branches, not authorized Family operations.",
+    "The pinned cached1.74.2 runtime is tested; hosted runtime acceptance and exact source-upload/download transport remain pending.",
+    "Bounded Auth transport and release-wide orchestration remain pending."
+  ],
+  "private_proofs": [
+    {
+      "path": "/private/tmp/family-edge-build-20261128/cli-source-proof.json",
+      "sha256": "dd41fb6494a920f2ab628d649f061ba97405e5a0800569c3d9dcc6fa0b53a04a"
+    },
+    {
+      "path": "/private/tmp/family-edge-build-20261128/cli-static-source-proof.json",
+      "sha256": "fb8b08bd57a0cee0eac5aabce08ad353e7ce85a98049b7e935bc45007238a406"
+    },
+    {
+      "path": "/private/tmp/family-edge-build-20261128/helper-proof.json",
+      "sha256": "d3457280a7b954007a3a944ffef4c978ec620ca1aa55d84a66239a56f87980d5"
+    },
+    {
+      "path": "/private/tmp/family-edge-build-20261128/final-preparation-proof.json",
+      "sha256": "2c8088aa550764b897c165a6525632db3fa7c621a09a1de08f9fcd4af04a1dee"
+    },
+    {
+      "path": "/private/tmp/family-edge-build-20261128/prototype/static-runtime-proof.json",
+      "sha256": "ba91d81d677c2c254111042a1aa127e422834123e40ec96e28910e37485d4741"
+    },
+    {
+      "path": "/private/tmp/family-edge-build-20261128/prototype/static-unbundle-proof.json",
+      "sha256": "94e891d80d0fea6e12130823d87368b4ada36b84e33860ba4efbdf3870123a84"
+    },
+    {
+      "path": "/private/tmp/family-edge-build-20261128/prototype/static-cleanup-proof.json",
+      "sha256": "c23e874f5f533b0abace545205c03ecc11901f76c0df0105cd354008555057ea"
+    },
+    {
+      "path": "/private/tmp/family-edge-build-20261128/candidate-final/artifact.json",
+      "sha256": "4feac63e18984a0371783101eb2fb8d9bffc6227218883d7f028e6e34d90471a"
+    },
+    {
+      "path": "/private/tmp/family-edge-build-20261128/source-scope-proof.json",
+      "sha256": "f511aaf597f81c8d8fcb65bb153d1d2e891b5a870dc6efa76a86e9b17caad3f0"
+    }
+  ],
+  "cleanup": {
+    "final_rehearsal_containers_removed": 12,
+    "final_rehearsal_new_volumes": 0,
+    "final_rehearsal_new_networks": 0,
+    "all_original_Docker_resources_preserved": true,
+    "exploratory_resources_removed_by_exact_receipts": true,
+    "source_backups_untouched": true
+  },
+  "publication_scope": {
+    "source_commit": "d5679b955f555bce1c7ec015e7c421fb1a35db62",
+    "added_paths": [
+      "scripts/backend/build_edge_sdk.mjs",
+      "scripts/backend/edge_offline_artifact.py",
+      "scripts/backend/edge_offline_artifact.test.py"
+    ],
+    "updated_paths": [
+      "scripts/backend/edge_release_inputs.py"
+    ],
+    "exclusions": 654,
+    "other_existing_rows_unchanged": 650,
+    "mandatory_website_material_unchanged": true,
+    "scanner_rules_unchanged": true,
+    "exclusions_sha256": "1fdfbe6ec20fc7b59d416b131738c4386b562ce830cd7fc169cf3aaa275e2bbc"
+  },
+  "unchanged_inputs": {
+    "seven_migrations": true,
+    "canonical_Edge_entrypoints_and_helpers": true,
+    "website_API_and_build_inputs": true
+  },
+  "hosted_changes": {
+    "credential_issuance": 0,
+    "database_migrations": 0,
+    "application_data": 0,
+    "Auth_policy": 0,
+    "Edge_deployments": 0,
+    "Cloudflare_activations": 0
+  },
+  "next": "S08c3c2c2b: qualify bounded Auth transport, exact offline source-upload/readback and release-wide orchestration. S08c3c3 then verifies authenticated/prior-client/forward-failure flows and the exact website/source candidate."
+}

@@ -18,6 +18,7 @@
 import { computeBbox, tileRange, type TileBbox } from './tilePrefetcher'
 import type { Place } from '../types'
 import { openCacheStorage } from './openCacheStorage'
+import { mapFontFaceUrls } from '../utils/glFontFaces'
 import { isNativeIos } from '../native/platform'
 
 /** OpenFreeMap serves vector tiles up to z14 and overzooms from there. */
@@ -110,6 +111,7 @@ interface TileSource {
 }
 
 interface StyleDoc {
+  'font-faces'?: unknown
   sprite?: string
   glyphs?: string
   sources?: Record<string, StyleSource>
@@ -232,6 +234,14 @@ async function prefetchStyle(styleUrl: string, bbox: TileBbox | null = null): Pr
   const style = await fetchJson<StyleDoc>(styleUrl)
   if (!style) return null
   await warm(cache, styleUrl)
+
+  const families = new Set((style.layers ?? []).flatMap(layer => layer.layout?.['text-font'] ?? []))
+  const files = new Set<string>()
+  mapFontFaceUrls(style['font-faces'], (url, family) => {
+    if (families.has(family) && !url.startsWith('data:')) files.add(url)
+    return url
+  })
+  await inPool([...files], url => warm(cache, url))
 
   if (style.sprite) {
     // Both densities, both parts: a style asks for whichever matches the screen.

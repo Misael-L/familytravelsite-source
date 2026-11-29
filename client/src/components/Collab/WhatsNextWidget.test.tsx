@@ -1,4 +1,4 @@
-import { render, screen } from '../../../tests/helpers/render'
+import { act, render, screen } from '../../../tests/helpers/render'
 import { http, HttpResponse } from 'msw'
 import { server } from '../../../tests/helpers/msw/server'
 import { buildTrip } from '../../../tests/helpers/factories'
@@ -186,6 +186,58 @@ describe('WhatsNextWidget', () => {
     render(<WhatsNextWidget />)
     expect(await screen.findByText('15:00')).toBeInTheDocument()
     expect(screen.queryByText('TBD')).not.toBeInTheDocument()
+  })
+
+  it('uses each visit clock for repeated places instead of sharing the place clock', () => {
+    const late = makeAssignment(91, { name: 'Puebla', place_time: '07:00', end_time: '07:30' })
+    const early = makeAssignment(92, { name: 'Puebla', place_time: '07:00', end_time: '07:30' })
+    seedStore(useTripStore, {
+      days: [{ id: 1, trip_id: 1, date: tomorrow, title: null, day_number: 1, assignments: [], notes_items: [], notes: null }],
+      assignments: {
+        '1': [
+          { ...late, assignment_time: '16:30', assignment_end_time: '17:00' },
+          { ...early, assignment_time: '13:00', assignment_end_time: '14:00' },
+        ],
+      },
+    })
+    render(<WhatsNextWidget />)
+    expect(screen.getAllByText('Puebla')).toHaveLength(2)
+    expect(screen.queryByText('07:00')).toBeNull()
+    expect(screen.getByText('13:00').compareDocumentPosition(screen.getByText('16:30'))).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
+    expect(screen.getByText('17:00')).toBeVisible()
+  })
+
+  it('keeps a Family visit until its stored end instant even past midnight on the device', () => {
+    vi.useFakeTimers()
+    try {
+      vi.setSystemTime(new Date('2027-04-02T00:00:00Z'))
+      const visit = {
+        ...makeAssignment(93, { name: 'Puebla evening walk' }),
+        assignment_time: '17:30',
+        assignment_end_time: '18:01',
+        family_visit: { timing_kind: 'timed', starts_at: '2027-04-01T23:30:00Z', ends_at: '2027-04-02T00:01:00Z' },
+      }
+      seedStore(useTripStore, {
+        days: [{ id: 1, trip_id: 1, date: '2027-04-01', title: null, day_number: 1, assignments: [], notes_items: [], notes: null }],
+        assignments: { '1': [visit] },
+      })
+      render(<WhatsNextWidget />)
+      expect(screen.getByText('Puebla evening walk')).toBeVisible()
+      act(() => vi.advanceTimersByTime(120000))
+      expect(screen.queryByText('Puebla evening walk')).toBeNull()
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('reads activities only after the requested trip owns the displayed itinerary', () => {
+    seedStore(useTripStore, {
+      trip: buildTrip({ id: 1 }),
+      days: [{ id: 1, trip_id: 1, date: tomorrow, title: null, day_number: 1, assignments: [], notes_items: [], notes: null }],
+      assignments: { '1': [makeAssignment(94, { name: 'Previous trip activity' })] },
+    })
+    render(<WhatsNextWidget tripId={2} />)
+    expect(screen.queryByText('Previous trip activity')).toBeNull()
   })
 
   it('FE-COMP-WHATSNEXT-009: renders address when provided', () => {

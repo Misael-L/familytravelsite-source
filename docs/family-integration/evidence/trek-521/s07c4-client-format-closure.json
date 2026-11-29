@@ -1,0 +1,1044 @@
+{
+  "format": "family-client-format-closure-v1",
+  "date": "2026-11-27",
+  "base_commit": "8eec02b05215d69ae4e81abe636a69c5767e0950",
+  "implementation_commit": "7426436bce6f2586c0e27456b2ae689e1ac0a278",
+  "scope": "Exactly the 92 previously recorded client files; mechanical formatting only. One unused default React import is removed from a test using the automatic JSX runtime. Runtime import bindings are retained. No new test cases or service calls.",
+  "formatting": {
+    "prettier_version": "3.9.10",
+    "files_changed": 92,
+    "debug_check": "passed_all_92",
+    "idempotent": "all_92",
+    "global_client_gate": "passed",
+    "remaining_baseline_exceptions": 2134,
+    "fresh_format_failures": 0,
+    "baseline_changed": false,
+    "formatter_configuration_changed": false,
+    "dependency_lock_changed": false,
+    "body_comparison": {
+      "files": 92,
+      "comparison": "Remove import declarations through TypeScript source ranges, then compare canonical core/Tailwind formatting of entire remaining source including comments and JSX; import bindings compared separately",
+      "body_mismatches": [],
+      "import_adjustments": [
+        {
+          "path": "client/src/App.familyStartup.test.tsx",
+          "removed": [
+            {
+              "module": "react",
+              "name": "default",
+              "local": "React",
+              "type_only": false
+            }
+          ],
+          "added": []
+        }
+      ]
+    }
+  },
+  "files": [
+    {
+      "path": "client/src/App.familyStartup.test.tsx",
+      "before_sha256": "f5b605da8496e05e4f103b42e63580fb43b064430b06780696110f0fbbfd25b5",
+      "after_sha256": "f32db39961af698369c2f4718ebb9271391a2514254b98e3da6e8cd87af475d4",
+      "changed": true
+    },
+    {
+      "path": "client/src/components/Collab/CollabLinkChip.tsx",
+      "before_sha256": "ef44cea06076210cd5e25483fcae0371c4cd86462f1ed71cd18347cdfe5dc986",
+      "after_sha256": "54441b75d8ab81b6d2034da21c6e3eb435f7990be6475fcbdb281aaf29a0d53a",
+      "changed": true
+    },
+    {
+      "path": "client/src/components/Collab/collabModel.ts",
+      "before_sha256": "5925066078147fc65ee74222807345adf98f5303c9b76e6e3918ea6ca5527813",
+      "after_sha256": "ae31af112bc1350a991f8650db18b6ad53a4adafd5922bb77ad8a30718cb742c",
+      "changed": true
+    },
+    {
+      "path": "client/src/components/Collab/useCollabChatData.ts",
+      "before_sha256": "69dc1309c0c79964f14d1817ee2241f61102d98d5b9059f4c4eaa41b21aeeff5",
+      "after_sha256": "45dd3e7ee1512e09e6404b067e949776c005fe0c4ae967e66fd17df64bd25800",
+      "changed": true
+    },
+    {
+      "path": "client/src/components/Collab/useCollabLinkActions.ts",
+      "before_sha256": "643002f64ab2b1f815d936fd65f10e26e0fed8270c6bb54fa271592619020bc1",
+      "after_sha256": "e785275d426dce44d85209da963582257f4de1c6b1fac9b72d9452e2edfdd623",
+      "changed": true
+    },
+    {
+      "path": "client/src/components/Collab/useCollabNotesData.ts",
+      "before_sha256": "5d5100eee9a866b5ce35d43b2df92af535e7bf2886eaf9315f489736c265eb60",
+      "after_sha256": "331eb44dbbcad9103a80b8ced8096de3a24c65a5a287ec531b082f3adf4f198d",
+      "changed": true
+    },
+    {
+      "path": "client/src/components/Collab/useCollabPolls.ts",
+      "before_sha256": "ecc1139e6ac66fdbe17ec04b17fe920111052d512206c38071a95f84090164e3",
+      "after_sha256": "beee1ff7c301d2974b3b82f047b46fefe2b1a70186ccadb5b4c449f1d483c6ac",
+      "changed": true
+    },
+    {
+      "path": "client/src/components/Collab/usePreviewChatImage.ts",
+      "before_sha256": "735763853eb46b407fab9cd0b2fd0798eb807dfe71d792b840afc91d1ced0299",
+      "after_sha256": "1321a16a65b0de556bba4dfc2603541f0fb116e90ec06625990b9ecbe9f4bc5b",
+      "changed": true
+    },
+    {
+      "path": "client/src/components/Collab/usePreviewChatReaction.ts",
+      "before_sha256": "01f9c92b1468526eaffac036a7c4c34363d85504ed111336c9c7e387a86b20e7",
+      "after_sha256": "bc467e9ff38ebf7eaed6408e0c0b0c298dbc33f2d61326299233bcce11bef546",
+      "changed": true
+    },
+    {
+      "path": "client/src/components/Collab/usePreviewChatRecovery.ts",
+      "before_sha256": "8d01dee33a8235d1bb8d3c074ccb43a5bc71d49c759cee393a46408313de35c5",
+      "after_sha256": "7fa85fbfe9587eb7e44f0e57d873f1368df727f607f81df5e8f06218bd874b5d",
+      "changed": true
+    },
+    {
+      "path": "client/src/components/Collab/usePreviewChatSend.test.ts",
+      "before_sha256": "fb5a0d4264536e64fa77fa80ea0b0f238e98d9f286fd926b6d11c42539b98665",
+      "after_sha256": "af3507a31a3be4fa34752efe03bc29d45a5c36bca28f23193c93507a4f51f5ee",
+      "changed": true
+    },
+    {
+      "path": "client/src/components/Collab/usePreviewChatSend.ts",
+      "before_sha256": "4846f43b474b68655181ad752ecaa7d1d2ff41e7a2d9c86e1d91065188771eeb",
+      "after_sha256": "e2a60698cb88993344fd2315df2f2227c71c2398edbad5f873fa5c8bce4489b8",
+      "changed": true
+    },
+    {
+      "path": "client/src/components/Collab/usePreviewChatUpdates.test.ts",
+      "before_sha256": "075b57eba1a24fd084e5bffb425986df20f4dff25f431f13d923a4c47636a824",
+      "after_sha256": "03cbe1167cb5fbafb1c7a7e6014c84d88626d952381ef32732e56ad221672156",
+      "changed": true
+    },
+    {
+      "path": "client/src/components/Collab/usePreviewChatUpdates.ts",
+      "before_sha256": "ceda129d44757a4671057005eacdae6c12b64365bb07721bc4150207fae94ac0",
+      "after_sha256": "f9371248abe03336139be625836c9ed2ad0a03ad15973c63cc5e8737c6d0350b",
+      "changed": true
+    },
+    {
+      "path": "client/src/components/Collab/usePreviewCollabPolls.test.ts",
+      "before_sha256": "44d9c95d6206e558ff2add8f71f49915da8d28a87fc21129a0ae2de4288a7960",
+      "after_sha256": "5a9a4d292dd7b91a913fe8862d4e60223b9c6a636a5d7bd49f23d671f1eedec3",
+      "changed": true
+    },
+    {
+      "path": "client/src/components/Collab/usePreviewCollabPolls.ts",
+      "before_sha256": "55ef57dff10b509dc1c794eb0f582c5459ee7005af484e3f058df344fafdb9f8",
+      "after_sha256": "57892a2f4c8198bca53a5e90d4a7895b16a548f3dc1a33feebc97ef3fe205692",
+      "changed": true
+    },
+    {
+      "path": "client/src/components/Collab/whatsNextVisits.ts",
+      "before_sha256": "9c05d99006f82838846c24299aeedab5bf99bed6a9a847c0125e66df45edae5b",
+      "after_sha256": "98045ce34387476b5f3c300b3ef750dc176fb91087b3134efd56704d8ef8cf4d",
+      "changed": true
+    },
+    {
+      "path": "client/src/components/Roadtrip/FamilyRouteWaypointPanel.tsx",
+      "before_sha256": "3fb177c5aefeb42f339e0dfbf79293f41a64914ae9cdf896bd3da6dd4f4a11d1",
+      "after_sha256": "b225ae53f42b6cb2b6be6498737bfcccb54c011fd5351e7b801b8016eb575c8a",
+      "changed": true
+    },
+    {
+      "path": "client/src/components/Tours/planner/PreviewTourMapContext.ts",
+      "before_sha256": "0866fc7f5f0d9b3eca1188f506c8072e250e094ed1164adc45b640adf0129ee1",
+      "after_sha256": "4df1d1f7d95fdf1535feaf8be5d9c02ee58d06169d28e615f734fa8ed539f58a",
+      "changed": true
+    },
+    {
+      "path": "client/src/components/Tours/planner/PreviewTourMapProvider.tsx",
+      "before_sha256": "9af49a8fdd7c6d2bfed6639e9f113e6090b1122921e43b9db33d6a622d2ef030",
+      "after_sha256": "85bf5cc107c0040048d4490af65f2e8e26aa7753968d87b44c79ab707793aa61",
+      "changed": true
+    },
+    {
+      "path": "client/src/components/Tours/planner/previewTourMapDraft.test.ts",
+      "before_sha256": "47325614bf3ce32d22395ac2f2bc8969d1eca6dbd058ae9bee47be327a1dccef",
+      "after_sha256": "ea2411f4fa62b66ca668eb8303ac8c5db744c6ba9c5b35fb69b14f49d7874d66",
+      "changed": true
+    },
+    {
+      "path": "client/src/components/Tours/planner/previewTourMapDraft.ts",
+      "before_sha256": "bca52e06c614fd8b415084de90cfe27efb78f10338308b063bc467f2d4101f3a",
+      "after_sha256": "1847aa9d90e86d11bc7b2051baf7ee43eae2d0ed22fd7808936b977ee02b17fa",
+      "changed": true
+    },
+    {
+      "path": "client/src/hooks/usePreviewRoadtripReorder.ts",
+      "before_sha256": "1656555fc7b0f5d2a5307e51cbdd49adb6484874e4d7c0cd461dcb78b300d4b5",
+      "after_sha256": "d3a2482081d875fe82f49b3f76712da07ca7b05cd94b6dafada08c62b48c273d",
+      "changed": true
+    },
+    {
+      "path": "client/src/hooks/usePreviewRouteWaypoints.ts",
+      "before_sha256": "7e27392b762a079b80fbf799f86dfa80637edba36cf27eea1767b918de1263ca",
+      "after_sha256": "26c7bf9d67916e2f8db14a6c6bad8a029e2d68e6b06c2484cfe194e6aacc185f",
+      "changed": true
+    },
+    {
+      "path": "client/src/integrations/family/FamilyAggregateTrash.tsx",
+      "before_sha256": "23aa7d38ff8ba5574920829f0fee595ead2fe4d4ac6803e349f7e511b9dcf983",
+      "after_sha256": "55e7bb2a098b75374e5c0bec3654b902502cdf559d239578e085cfab884722fb",
+      "changed": true
+    },
+    {
+      "path": "client/src/integrations/family/FamilyProposalDialog.dates.test.tsx",
+      "before_sha256": "e5ef1df373ad85b98889ef27c8a1be5927020e6c838ef6e644f1cffe9eaff623",
+      "after_sha256": "5f8c1888e5542d52895708d8a1006b2191084e8f1c9d59d8face76776ceb8bcb",
+      "changed": true
+    },
+    {
+      "path": "client/src/integrations/family/FamilyProposalDialog.tsx",
+      "before_sha256": "14385bae2e04fe521314ca490df225bb384a038111633b7a719914f9e21112ae",
+      "after_sha256": "48da6fd280345a79a7796e7dae45207c39966d1a0061f3ab6c3eb029db752f38",
+      "changed": true
+    },
+    {
+      "path": "client/src/integrations/family/FamilyTripDatesControl.tsx",
+      "before_sha256": "1d236984e0631353f02ee3333b35e3c5b45b8b4dbb5bc0f23cf376791b09dfac",
+      "after_sha256": "61e7e68a78915cc9b0822bb10b4e75bea7d894aec8e87227be54d7bd379f9a8a",
+      "changed": true
+    },
+    {
+      "path": "client/src/integrations/family/applicationHandler.nav.test.ts",
+      "before_sha256": "de09f31f18947d072158c5425c66c456216ea4296c07fb562d3dc2f936c18766",
+      "after_sha256": "1423f26d2913d044b52efc780624452a577b124dbc3e9ec8154ffe6b8b570e06",
+      "changed": true
+    },
+    {
+      "path": "client/src/integrations/family/backendOperations.test.ts",
+      "before_sha256": "55987201bc95fabc6de1a8a323360658ffcf1c4e30dbd128e27f651575e0ebcd",
+      "after_sha256": "e1cd67f1222c663d8535bcfaa8b9ba4b8460561922f9d29588aa099ae19ff080",
+      "changed": true
+    },
+    {
+      "path": "client/src/integrations/family/coreHttpsPlannerPackingBoundary.test.ts",
+      "before_sha256": "1a10bf65be113f283eb754f94784cd12ccd44a743cfcff1f196c4848fe9a1fda",
+      "after_sha256": "bfccafd5f33b4ebf6e13b279b5aa1c78b0a14c9467369defb3a719e16ac70f08",
+      "changed": true
+    },
+    {
+      "path": "client/src/integrations/family/coreHttpsPlannerPackingBoundary.ts",
+      "before_sha256": "276231a9a8c9998aeda1db28ce96d10785a6f29a8fc94f8c296f6b6c4d38e344",
+      "after_sha256": "3e4d8af0cf64b0c8b55da6261d794d8f64551943ee03d147eb029c28f80605db",
+      "changed": true
+    },
+    {
+      "path": "client/src/integrations/family/corePrimaryProfile.ts",
+      "before_sha256": "949bff1f4a3e43d2aad62fb064ff2c7881dbdfad4f343b4056d4d48c4e93e7d6",
+      "after_sha256": "b79614d652b64de1f753de4f574beca17815d7436876fe929bfa9bd6810bc284",
+      "changed": true
+    },
+    {
+      "path": "client/src/integrations/family/familyRealtimeContext.test.ts",
+      "before_sha256": "d9939c6840bff7cdf851dc641409dc7b6a19ed0731e15e58dfba2b997cbe9de1",
+      "after_sha256": "565304142652bb98bf7752bd0016067e93a6d8711d27829943b687f598276aa2",
+      "changed": true
+    },
+    {
+      "path": "client/src/integrations/family/flexibleTripProposal.test.ts",
+      "before_sha256": "333687f5df687df4f7c5b1f4381ff66e20b9f17396e094349582d277ea99bae6",
+      "after_sha256": "a6dd5d8be3d6659734fb224448f0ec85614b9282abdd600951eeeb5f83065cbb",
+      "changed": true
+    },
+    {
+      "path": "client/src/integrations/family/flexibleTripProposal.ts",
+      "before_sha256": "1d8d0471d149cce63490dee5f4f903032f7c74526580847c968614392737b684",
+      "after_sha256": "21c5943cd38a693f91396c415d35806432fe029aff2d0b8a14f003fc116598ab",
+      "changed": true
+    },
+    {
+      "path": "client/src/integrations/family/journeyHandler.ts",
+      "before_sha256": "477150e4769dfd491b104c857eb556252ef59e8cbff2f1ec4a0beb6d103c1ece",
+      "after_sha256": "42ef1664c3762c395484c22204eb957de711ffa95cd27217e50af07194d11863",
+      "changed": true
+    },
+    {
+      "path": "client/src/integrations/family/plannerActionAvailability.test.tsx",
+      "before_sha256": "0051303ec22692e08565e8626797df141235ad0bafe4f6a72432c483db9ee7a3",
+      "after_sha256": "38f41ad4ac54da54f2ba272421886f3daa3c2ad397a3b263b2bccb4a03a2bded",
+      "changed": true
+    },
+    {
+      "path": "client/src/integrations/family/plannerActionAvailability.ts",
+      "before_sha256": "4805ce1f6a28eb487840e073b4345d2be929db8a105d89a5e92dabf6d39b6ca0",
+      "after_sha256": "4311f5b55f3357bc042ccfbfc1aa5b0a96ce894cec3594bab6a06fa8d94499b5",
+      "changed": true
+    },
+    {
+      "path": "client/src/integrations/family/plannerArrangementContract.ts",
+      "before_sha256": "aa90c58398f09c972b79615d6350afdea67e080a35f908adda9cf7787eb85ea7",
+      "after_sha256": "31ba8d644f6ff445a7f78359c92acaae80256abc122a7a336a00b1f789c3cf6e",
+      "changed": true
+    },
+    {
+      "path": "client/src/integrations/family/plannerBootstrap.ts",
+      "before_sha256": "5b1091cbb2c13b5f0df12f9ca5f3cdccac09c2072d785c0b0d6e670a35b16abd",
+      "after_sha256": "c4b63edaa364274d1cb1ea7f546e136be1df47e5ec13bd7e2a5ceb938c24c4d9",
+      "changed": true
+    },
+    {
+      "path": "client/src/integrations/family/plannerCalendarHandler.ts",
+      "before_sha256": "73a112e9df122a06fe2c5c919469c5f73759562a546928a3eb108261b0abb4c2",
+      "after_sha256": "948961a3556032c99f123ec0b2157b5f081aa069781fac88f6e47273f5c614fd",
+      "changed": true
+    },
+    {
+      "path": "client/src/integrations/family/plannerCohort.contentRecovery.test.tsx",
+      "before_sha256": "a22acfe8ca7acf19aee0300b300907091ff8cc8efdc2ae7d060008ae343c785f",
+      "after_sha256": "51357c1e5f434c8d0ef391b4018a0cf109ef4c2b7252cf8fadab8a4e335f6778",
+      "changed": true
+    },
+    {
+      "path": "client/src/integrations/family/plannerCohort.ts",
+      "before_sha256": "80c17dab57fdb100d47050313d0e12139a44b7d14100dc1226b92dc8eee74f13",
+      "after_sha256": "e07f2a91077def0c37755d52f4435bb820159411f3c2c2065edc7a8eb71a7c1e",
+      "changed": true
+    },
+    {
+      "path": "client/src/integrations/family/plannerCohortCalendar.ts",
+      "before_sha256": "56b4329b1ef0408841900498a446e09e4cfd2e79998444967110701c8e44bb6c",
+      "after_sha256": "2c7af9a0fa79449b8f79dfafb9af18dc54526c30b0599e6c3c024229ba2a89f3",
+      "changed": true
+    },
+    {
+      "path": "client/src/integrations/family/plannerCohortCreation.ts",
+      "before_sha256": "7bb21edfe2ce977df5ef3ec29b3d061949359fe186a157de3df374d7c9d9e12b",
+      "after_sha256": "ccd8f006bffa4da5fe30f7f569f78455b6d5cc729919023705a8122327f38dfd",
+      "changed": true
+    },
+    {
+      "path": "client/src/integrations/family/plannerCohortReads.ts",
+      "before_sha256": "9cb29043f31ef35803c070427a641dfe21545c624d242185af06cc78777aec0d",
+      "after_sha256": "121f14a071c1e84421d271020d93503b6c55823cbc485dee1c3a46ee4bdb6fcb",
+      "changed": true
+    },
+    {
+      "path": "client/src/integrations/family/plannerCreationContract.ts",
+      "before_sha256": "4accf12ffafaf0205c8c372e47d139d6facd35021ee18e9eec428c465508d44f",
+      "after_sha256": "faead4729226da88cc4c6bfd75db06945ec3cb3234eb5f9d93b9ef2ac4f3738c",
+      "changed": true
+    },
+    {
+      "path": "client/src/integrations/family/plannerDayNotes.test.ts",
+      "before_sha256": "d6117c896eb32edc5bdaa4a67f5bc70adcb773d06c9019c7475b1a5cd05ae5f9",
+      "after_sha256": "691c4792141fdd3d13560a5b2e01cf567dc755e86fd678bb14814badd3fb5a4f",
+      "changed": true
+    },
+    {
+      "path": "client/src/integrations/family/plannerDayNotes.ts",
+      "before_sha256": "4d9e0ab7ee6c3e06e74125d62e5a4ec0d224ae2a8d077922d48078bd2f0a606a",
+      "after_sha256": "c4f3c74c8eece01d067921521c06e8dd977434ff2bc55584e9f937ef7706d8b2",
+      "changed": true
+    },
+    {
+      "path": "client/src/integrations/family/plannerProjection.ts",
+      "before_sha256": "78c5cf25796db8ba4cc8f43bd7729a3eb241e19b1ff340d80746d2a818745bf4",
+      "after_sha256": "59b0174df5c60af3de82f9edc1965a4d7a07406943020b67106452399876ae91",
+      "changed": true
+    },
+    {
+      "path": "client/src/integrations/family/plannerRealtimeHold.test.ts",
+      "before_sha256": "27ca7bd634ca0c77dc025704796d03c29975b4f1f3d54ae0218e533dbae2f160",
+      "after_sha256": "23bf791fd3fcd928e0e49a8f25e090e356b5aa85b1f9120f0e8c2d3c5a1b3cc1",
+      "changed": true
+    },
+    {
+      "path": "client/src/integrations/family/plannerRealtimeHold.ts",
+      "before_sha256": "dddd0aef61ea91a3e3e616b749fbb81c7a6dbecc3ebc614dbd151eb9c86c45b5",
+      "after_sha256": "6fde802934b776ba565deb5bc7974bb6f8077771dab04c0933f2715f7616f7e0",
+      "changed": true
+    },
+    {
+      "path": "client/src/integrations/family/plannerState.test.ts",
+      "before_sha256": "1521644839dd77663316d26990974dbc53c1f9c747bf330507d6b45720b8b8ca",
+      "after_sha256": "a23c3ef2168b32b9f6ab03f183ef324785dc6c05b503fcdbbae8675deb713b04",
+      "changed": true
+    },
+    {
+      "path": "client/src/integrations/family/plannerStateValidation.ts",
+      "before_sha256": "20dbc8ea6234864687c1994f037bf5f044d60813ee61040d75670414c30ea2e7",
+      "after_sha256": "1368739907442df25520dcb8c114ebd6645e9027065951b706afc8bfd54499ae",
+      "changed": true
+    },
+    {
+      "path": "client/src/integrations/family/previewCollabChat.ts",
+      "before_sha256": "7379e2cb57c59cb1cc70bf580e29458f9fe43656d67f1be9b86e7720ceb37c1d",
+      "after_sha256": "2c283d0bebe7394ff684989206f14c1feb437816d81d7bd3bd0654a1ed238c15",
+      "changed": true
+    },
+    {
+      "path": "client/src/integrations/family/previewCollabChatImages.ts",
+      "before_sha256": "35e5ae10387393bca23c6bd05835b1d519519a55396ed765e9a8d2e315356007",
+      "after_sha256": "d2e1998a4fcfaac1c38a9cb1339510d59563ad9dd56a577786b925edeeb7590d",
+      "changed": true
+    },
+    {
+      "path": "client/src/integrations/family/previewCollabLinks.ts",
+      "before_sha256": "30b437eb2870a033b3ea472ffbd300faf609851e8ba5130b0a656c34ebe5fb77",
+      "after_sha256": "1aea5c6f5e35113216f9a12e3ab7494dd0f246fa8da51266658e635bf8ef3952",
+      "changed": true
+    },
+    {
+      "path": "client/src/integrations/family/previewCollabNotes.ts",
+      "before_sha256": "f11bf3ddf0b9464655f2bedfe038090d316446c12b6013885371d525b6034f69",
+      "after_sha256": "ea104b60e6e93ee425c7992f9900a100272bd01adfb1487f775b944178c1a918",
+      "changed": true
+    },
+    {
+      "path": "client/src/integrations/family/previewCollabPolls.ts",
+      "before_sha256": "6d8060ef409db4830150e13f9dbcf981642b4d8cf8f87f623c108b14a721a48f",
+      "after_sha256": "c10382dc13bfc43aa5efa43ebcb6cc429896f1073874ad81d93c0614f89f5cee",
+      "changed": true
+    },
+    {
+      "path": "client/src/integrations/family/previewJournalPhoto.test.ts",
+      "before_sha256": "8edfb62e8db75597ef459da7dc75c69ce9b912f450381fb599316e891bd0daaf",
+      "after_sha256": "0a1b634e582c2f5f78c2448e94c628ba45d601e8aeddfd0556949be51250abc5",
+      "changed": true
+    },
+    {
+      "path": "client/src/integrations/family/previewJournalPhoto.ts",
+      "before_sha256": "22a6c1fe0a362c0d1e6d3c7f8448c9a326230f98842ab6a6e29aa5b7787896d8",
+      "after_sha256": "a43384f72977cb3fb36094bde129bf812970f8b719458b4663b0196e89c57606",
+      "changed": true
+    },
+    {
+      "path": "client/src/integrations/family/previewTourAssignment.ts",
+      "before_sha256": "cc96f52454a444738821de5e830bd13a8999da5494d51442ca30c3afa33130e7",
+      "after_sha256": "23c4c4d339dea3fe60866dba5e5ffe16f2913f7d3bb303c20a224a1e982dbdd8",
+      "changed": true
+    },
+    {
+      "path": "client/src/integrations/family/previewTourReads.test.ts",
+      "before_sha256": "cdf5c489083e8d485f97bef6998f6748c676c77ccd3678d3d1a2676664e3f025",
+      "after_sha256": "32e8fe5fca7d7ed0767e18edd97dada6433ad50fefaf8d4a706e98351a4d1c0e",
+      "changed": true
+    },
+    {
+      "path": "client/src/integrations/family/previewTourReads.ts",
+      "before_sha256": "8567f12c2d6bbf1be7fa00e2566b880a9f77fa6788474b09efded93feb5abb9b",
+      "after_sha256": "45c727a5619f1e0e20950c8c4531aeb8e8609f5f68a28a3bc66e0d5aafe7aa09",
+      "changed": true
+    },
+    {
+      "path": "client/src/integrations/family/previewTourTrack.ts",
+      "before_sha256": "8086af5ab9484ba8c719ce7f9e72b3dd299e18bea41386b1f0060fd04b22758b",
+      "after_sha256": "c2aa08349932a067245d7c21653155eb0e1745bb6a7e10b6d60a5ae1defb67e2",
+      "changed": true
+    },
+    {
+      "path": "client/src/integrations/family/realtimeBridge.ts",
+      "before_sha256": "4cf46eb2dcf8c6db2b3c09c2c3e535f5400d136bdd92ca94f297bb9602645b6c",
+      "after_sha256": "a38999621ae6fa67829a0b60dc9101d59243aff1cc8f6fabdb580ca449fe2bcd",
+      "changed": true
+    },
+    {
+      "path": "client/src/integrations/family/routePlanningPreview.test.ts",
+      "before_sha256": "65e88139814306b18aac99de0e86635959e41ee6667395d2a5ac5021e0309a9f",
+      "after_sha256": "1580026ab4e462a128e8733b2f238aed393946f07d3a53dbe6dff6c38872bbd6",
+      "changed": true
+    },
+    {
+      "path": "client/src/integrations/family/routePlanningPreview.ts",
+      "before_sha256": "9081c1c2391dcf1a7583176cf83480adbc2143dda21dc6b8af76d4ecae126ae1",
+      "after_sha256": "805a0da4c03bf39e8764d51f38d96b04692cea333543d8e7451541f98f156fb5",
+      "changed": true
+    },
+    {
+      "path": "client/src/integrations/family/routePreferences.ts",
+      "before_sha256": "4ae460a4ea3c7f266ced67e2def574519ae21268cb716bb88aa9c577829e71f3",
+      "after_sha256": "42097dd31c7091fff94d3a3877e29fd047bf19779c42df4a4e604607fa917375",
+      "changed": true
+    },
+    {
+      "path": "client/src/integrations/family/routePreferencesContract.ts",
+      "before_sha256": "edad9acf7c28e61a40f0a41f10b409df48629ebc9cb903ace12ce71e83fefd49",
+      "after_sha256": "3ae67abfc8aae950da09d382b6ed4343e10e0abc1a0fd902c0e256d4463b1425",
+      "changed": true
+    },
+    {
+      "path": "client/src/integrations/family/routeWaypointContract.ts",
+      "before_sha256": "b07fbd8a249136f25dc81927cb71661b489a5c356d8ce86a3194cac516e159c7",
+      "after_sha256": "6d88dd687c60bcc995b9cb237516b366c2f9c358a2aa8989b3bef2fe375d2cb1",
+      "changed": true
+    },
+    {
+      "path": "client/src/integrations/family/routeWaypointPreviewData.test.ts",
+      "before_sha256": "70668a4175edb238392a0c7aaae5a0255e627eecea9c5274c1dcdf002c34144f",
+      "after_sha256": "99436b94dbcb7ee63c7877eab0cb85905d8bf71a4c641b36047b7cf3fdf56e08",
+      "changed": true
+    },
+    {
+      "path": "client/src/integrations/family/routeWaypointPreviewData.ts",
+      "before_sha256": "2707751ad0f9f299caddb01e9f673c348963370eb9be0f1c6b16d7ac10474448",
+      "after_sha256": "a538049ae6dacac9e6bca4cb800e35eac8e7644c595d19f78409cf5cabe3d67a",
+      "changed": true
+    },
+    {
+      "path": "client/src/integrations/family/routeWaypoints.ts",
+      "before_sha256": "23ced686ea603b0550a94a705bffb4ddb3fa9dadbebb068cac38b1ac848cf114",
+      "after_sha256": "7cbefbcc4f462bf48b39c6027b26790562b99c19415f117a2d34a0efac3c2a46",
+      "changed": true
+    },
+    {
+      "path": "client/src/integrations/family/tripCopyReceipt.ts",
+      "before_sha256": "ffa51e47e37af60b1a6b4cb85d615fc8703ce2aad556f01c1415f6c67d2a7ba4",
+      "after_sha256": "10f5889040205a5382dec4d1e75b835375f1276958d872e821500bc2b829704e",
+      "changed": true
+    },
+    {
+      "path": "client/src/integrations/family/tripProposalReceipt.ts",
+      "before_sha256": "a364d2416be63668fb4b5dae7c3b2386e26e5f48e307f55b277f9bf44a8d613c",
+      "after_sha256": "167dcad76ddd7ea51d483a24d962727854868ae6e92436596b59119f23dece4b",
+      "changed": true
+    },
+    {
+      "path": "client/src/integrations/family/uiPermissions.ts",
+      "before_sha256": "3e59352f84f148dc71056dc714498eba17807d8fe50a9e4f32e4d4e6afa88d98",
+      "after_sha256": "2e8a1d839d21cd192fa735b5521d8ee7e4255a3b4b1b9d71dcf0291a085857b9",
+      "changed": true
+    },
+    {
+      "path": "client/src/mobile/screens/trip/MTripShellParts.tsx",
+      "before_sha256": "75e64719751f791cb526aa7d960a2dcb8d5d1478b90c11a6dff26e1eb6f563cb",
+      "after_sha256": "8cce5ca2862c020f2ed0f753e240800812985f091986c03635903240452c3988",
+      "changed": true
+    },
+    {
+      "path": "client/src/pages/tripPlanner/TourPlannerMapStage.test.tsx",
+      "before_sha256": "bbee84fdac0716ca0e10299799cc3cba5847ec013cac878c26d9eceba8183ebd",
+      "after_sha256": "2ac0c0d22a61874062572b33a42788a4fe4094fffd49b322c9f149e3fee52547",
+      "changed": true
+    },
+    {
+      "path": "client/src/pages/tripPlanner/TourPlannerMapStage.tsx",
+      "before_sha256": "20ac1e6fb3ba29198d10e7c8f0ada4cd1285ba211c56c766a3dd4f8ad70d76ee",
+      "after_sha256": "864a45e7e4201d6caf303a0cc1f58446b42f7ddfd135d8447b887f822638d7ee",
+      "changed": true
+    },
+    {
+      "path": "client/src/pages/tripPlanner/usePreviewWalkMap.ts",
+      "before_sha256": "c485d70f85063e6c00763ec377a329f8207a2712283def9644fe0959c1f2dd2e",
+      "after_sha256": "5437db50537543eee9854d488b403bcaa6ee99b2f0bf9abc851ac1de6b733cb6",
+      "changed": true
+    },
+    {
+      "path": "client/src/pages/tripPlanner/usePreviewWaypointGestures.test.ts",
+      "before_sha256": "f577222a061af46cfcb8515911b414991ba7075b4530faf90ea882efbc250964",
+      "after_sha256": "03cf68176010d64aef208b323680d164e87848066bf066c4f81afae0a8e32dd3",
+      "changed": true
+    },
+    {
+      "path": "client/src/pages/tripPlanner/usePreviewWaypointGestures.ts",
+      "before_sha256": "03d73345dd2e04b1bfbdc6635bdb3a330bee9c1db8d46e32c779d27be2eaa7d7",
+      "after_sha256": "d2b3981629bbc4492d874d7db015f8a997c6f2bd1b17805b607b1b853ed02955",
+      "changed": true
+    },
+    {
+      "path": "client/src/pages/tripPlanner/useTourMapPoints.ts",
+      "before_sha256": "41ff4a243768e4d6128564ed5132173eb0476ebe21dfcf826c78c678507ec7c7",
+      "after_sha256": "59ed0b22a43dbd723ac5a69fb747b3c2f3d7ebaa8ab531a935b7bbfe6e4d579a",
+      "changed": true
+    },
+    {
+      "path": "client/src/pages/tripPlanner/useTourWorkspace.ts",
+      "before_sha256": "ad52246f7378f4945c6e2b6ad43bf1033a5e50d482781d18b6b7bbac31cbc5d1",
+      "after_sha256": "0ade31cb2d4db319bd6994ffdf34bb4bea178065c7c851cc16c98a351f388dbc",
+      "changed": true
+    },
+    {
+      "path": "client/src/repo/dayNoteRepo.ts",
+      "before_sha256": "6c062ecf224552854e1de675c8bc7267670237c19450859fc3380f1896671bd2",
+      "after_sha256": "b5d74e665b53db0487dd4a0b49f81f93b2f5c225a6223d4bb70ab0c9fe5b7106",
+      "changed": true
+    },
+    {
+      "path": "client/src/repo/plannerDayNotePort.ts",
+      "before_sha256": "d5c1e8efd1061b5aa0345750d77fbdbb6337fc55368d0cc9068f9ddf7dbaec41",
+      "after_sha256": "692f66c4059554713299377c6f9c6a48080d32ce8455d49b5aa3803613730bea",
+      "changed": true
+    },
+    {
+      "path": "client/src/repo/sessionRead.ts",
+      "before_sha256": "aceacd4b4f120f288a46bcc4a8ffc773e39ad8a5cddf7d3241bcf182fdc5b25c",
+      "after_sha256": "bff791766486f9d94c9c722291d97e14132b3c92e428277e63e28badaa4251d9",
+      "changed": true
+    },
+    {
+      "path": "client/src/utils/dayRouteVias.test.ts",
+      "before_sha256": "eb9e065e4abf706959b7389691cd3aec42d4d59e178b43e9585a21eef19852c7",
+      "after_sha256": "e65c293c314bd2ffdb13c3f413567c8a60d3cd07c2873b4a13aeb40b0adf4927",
+      "changed": true
+    },
+    {
+      "path": "client/src/utils/dayRouteVias.ts",
+      "before_sha256": "e2d55e745a29b9464f2641c19553b80eab93cda6b5bf45c87ec0dae93abc363a",
+      "after_sha256": "4e15114068b91e9b34befcfc9e45811b8b42d9dcccf92668bb0f74039ce2004c",
+      "changed": true
+    },
+    {
+      "path": "client/src/utils/paddleTrackMarks.ts",
+      "before_sha256": "3e6e8b2495881c78a9640757d73c9c144a8eb401b20e4450c1204e187a3a10ea",
+      "after_sha256": "3cdf8d55084d695b7d043fef3b92c804ccd4da3ec8e10304f3ca92bd7ca6b165",
+      "changed": true
+    }
+  ],
+  "validation": {
+    "client_tests": {
+      "files": 25,
+      "passed": 538,
+      "failed": 0
+    },
+    "source_contract_tests": {
+      "files": 2,
+      "passed": 15,
+      "failed": 0
+    },
+    "focused_tests_total": 553,
+    "client_typecheck": "passed",
+    "i18n_keys": {
+      "status": "passed",
+      "english_keys": 13862,
+      "unused": 722,
+      "allowance": 722
+    },
+    "theme": {
+      "status": "passed",
+      "exceptions": 3388,
+      "allowance": 3388,
+      "markers": 147
+    },
+    "rtl": {
+      "status": "passed",
+      "exceptions": 273,
+      "allowance": 273,
+      "markers": 12
+    },
+    "size": {
+      "status": "fails_existing_6_files",
+      "new_failures_from_formatted_files": 0,
+      "followup": "s07c4-client-size-followup.json"
+    },
+    "fixture_build": {
+      "status": "passed",
+      "source_commit": "7426436bce6f2586c0e27456b2ae689e1ac0a278",
+      "production_release": false,
+      "browser_checks": {
+        "theme": {
+          "checks": [
+            {
+              "device": "desktop",
+              "dark": false,
+              "scale": 1,
+              "photoContrastPreserved": true,
+              "typePreferenceApplied": true,
+              "horizontalOverflow": false
+            },
+            {
+              "device": "desktop",
+              "dark": false,
+              "scale": 1.5,
+              "photoContrastPreserved": true,
+              "typePreferenceApplied": true,
+              "horizontalOverflow": false
+            },
+            {
+              "device": "desktop",
+              "dark": true,
+              "scale": 1,
+              "photoContrastPreserved": true,
+              "typePreferenceApplied": true,
+              "horizontalOverflow": false
+            },
+            {
+              "device": "desktop",
+              "dark": true,
+              "scale": 1.5,
+              "photoContrastPreserved": true,
+              "typePreferenceApplied": true,
+              "horizontalOverflow": false
+            },
+            {
+              "device": "phone",
+              "dark": false,
+              "scale": 1,
+              "photoContrastPreserved": true,
+              "typePreferenceApplied": true,
+              "horizontalOverflow": false
+            },
+            {
+              "device": "phone",
+              "dark": false,
+              "scale": 1.5,
+              "photoContrastPreserved": true,
+              "typePreferenceApplied": true,
+              "horizontalOverflow": false
+            },
+            {
+              "device": "phone",
+              "dark": true,
+              "scale": 1,
+              "photoContrastPreserved": true,
+              "typePreferenceApplied": true,
+              "horizontalOverflow": false
+            },
+            {
+              "device": "phone",
+              "dark": true,
+              "scale": 1.5,
+              "photoContrastPreserved": true,
+              "typePreferenceApplied": true,
+              "horizontalOverflow": false
+            }
+          ],
+          "external_requests": 0,
+          "production_mutations": 0
+        },
+        "decoder": {
+          "checks": [
+            {
+              "device": "desktop",
+              "offline": false,
+              "decoded_fixture": true,
+              "csp_violations": 0,
+              "native_libheif": "1.23.7",
+              "native_libde265": "1.1.3",
+              "worker_terminated": true
+            },
+            {
+              "device": "desktop",
+              "offline": true,
+              "decoded_fixture": true,
+              "csp_violations": 0,
+              "native_libheif": "1.23.7",
+              "native_libde265": "1.1.3",
+              "worker_terminated": true
+            },
+            {
+              "device": "phone",
+              "offline": false,
+              "decoded_fixture": true,
+              "csp_violations": 0,
+              "native_libheif": "1.23.7",
+              "native_libde265": "1.1.3",
+              "worker_terminated": true
+            },
+            {
+              "device": "phone",
+              "offline": true,
+              "decoded_fixture": true,
+              "csp_violations": 0,
+              "native_libheif": "1.23.7",
+              "native_libde265": "1.1.3",
+              "worker_terminated": true
+            }
+          ],
+          "decoder_modules": 1,
+          "external_requests": 0,
+          "production_mutations": 0
+        },
+        "legal": {
+          "checks": [
+            {
+              "device": "desktop",
+              "offline": false,
+              "path": "legal/index.html",
+              "passed": true
+            },
+            {
+              "device": "desktop",
+              "offline": false,
+              "path": "legal/AGPL-3.0.txt",
+              "passed": true
+            },
+            {
+              "device": "desktop",
+              "offline": false,
+              "path": "legal/GPL-3.0.txt",
+              "passed": true
+            },
+            {
+              "device": "desktop",
+              "offline": false,
+              "path": "legal/LGPL-3.0.txt",
+              "passed": true
+            },
+            {
+              "device": "desktop",
+              "offline": false,
+              "path": "legal/DATA-NOTICE.md",
+              "passed": true
+            },
+            {
+              "device": "desktop",
+              "offline": false,
+              "path": "legal/HEIC-NOTICE.md",
+              "passed": true
+            },
+            {
+              "device": "desktop",
+              "offline": false,
+              "path": "legal/HEIC-LICENSE.txt",
+              "passed": true
+            },
+            {
+              "device": "desktop",
+              "offline": false,
+              "path": "third-party-licenses.md",
+              "passed": true
+            },
+            {
+              "device": "desktop",
+              "offline": false,
+              "path": "legal/heic-codec-source.tar.gz",
+              "exact_source_download": true,
+              "passed": true
+            },
+            {
+              "device": "desktop",
+              "offline": true,
+              "path": "legal/index.html",
+              "passed": true
+            },
+            {
+              "device": "desktop",
+              "offline": true,
+              "path": "legal/AGPL-3.0.txt",
+              "passed": true
+            },
+            {
+              "device": "desktop",
+              "offline": true,
+              "path": "legal/GPL-3.0.txt",
+              "passed": true
+            },
+            {
+              "device": "desktop",
+              "offline": true,
+              "path": "legal/LGPL-3.0.txt",
+              "passed": true
+            },
+            {
+              "device": "desktop",
+              "offline": true,
+              "path": "legal/DATA-NOTICE.md",
+              "passed": true
+            },
+            {
+              "device": "desktop",
+              "offline": true,
+              "path": "legal/HEIC-NOTICE.md",
+              "passed": true
+            },
+            {
+              "device": "desktop",
+              "offline": true,
+              "path": "legal/HEIC-LICENSE.txt",
+              "passed": true
+            },
+            {
+              "device": "desktop",
+              "offline": true,
+              "path": "third-party-licenses.md",
+              "passed": true
+            },
+            {
+              "device": "phone",
+              "offline": false,
+              "path": "legal/index.html",
+              "passed": true
+            },
+            {
+              "device": "phone",
+              "offline": false,
+              "path": "legal/AGPL-3.0.txt",
+              "passed": true
+            },
+            {
+              "device": "phone",
+              "offline": false,
+              "path": "legal/GPL-3.0.txt",
+              "passed": true
+            },
+            {
+              "device": "phone",
+              "offline": false,
+              "path": "legal/LGPL-3.0.txt",
+              "passed": true
+            },
+            {
+              "device": "phone",
+              "offline": false,
+              "path": "legal/DATA-NOTICE.md",
+              "passed": true
+            },
+            {
+              "device": "phone",
+              "offline": false,
+              "path": "legal/HEIC-NOTICE.md",
+              "passed": true
+            },
+            {
+              "device": "phone",
+              "offline": false,
+              "path": "legal/HEIC-LICENSE.txt",
+              "passed": true
+            },
+            {
+              "device": "phone",
+              "offline": false,
+              "path": "third-party-licenses.md",
+              "passed": true
+            },
+            {
+              "device": "phone",
+              "offline": false,
+              "path": "legal/heic-codec-source.tar.gz",
+              "exact_source_download": true,
+              "passed": true
+            },
+            {
+              "device": "phone",
+              "offline": true,
+              "path": "legal/index.html",
+              "passed": true
+            },
+            {
+              "device": "phone",
+              "offline": true,
+              "path": "legal/AGPL-3.0.txt",
+              "passed": true
+            },
+            {
+              "device": "phone",
+              "offline": true,
+              "path": "legal/GPL-3.0.txt",
+              "passed": true
+            },
+            {
+              "device": "phone",
+              "offline": true,
+              "path": "legal/LGPL-3.0.txt",
+              "passed": true
+            },
+            {
+              "device": "phone",
+              "offline": true,
+              "path": "legal/DATA-NOTICE.md",
+              "passed": true
+            },
+            {
+              "device": "phone",
+              "offline": true,
+              "path": "legal/HEIC-NOTICE.md",
+              "passed": true
+            },
+            {
+              "device": "phone",
+              "offline": true,
+              "path": "legal/HEIC-LICENSE.txt",
+              "passed": true
+            },
+            {
+              "device": "phone",
+              "offline": true,
+              "path": "third-party-licenses.md",
+              "passed": true
+            }
+          ],
+          "external_requests": 0,
+          "production_mutations": 0
+        }
+      },
+      "external_services_invoked": false
+    },
+    "runtime": {
+      "external_packages": 185,
+      "verified_files": 3009,
+      "mapped_chunks": 396,
+      "versions_and_integrities_unchanged_since_s07c": true,
+      "foreign_project_modules": 0,
+      "stock_node_server_modules": 0,
+      "advisories_queried": false
+    },
+    "asset_scan": {
+      "status": "passed",
+      "files": 447
+    },
+    "cloudflare_dry_run": {
+      "status": "passed",
+      "wrangler_version": "4.169.0",
+      "asset_files": 3875,
+      "account_credentials_available": false,
+      "uploaded": false
+    },
+    "all_other_baselines": "unchanged",
+    "full_client_suite": "not_rerun; historical full-suite counts remain in earlier evidence",
+    "hosted_services": "not_qualified_by_this_batch"
+  },
+  "logs": [
+    {
+      "name": "s07c4-debug-check.log",
+      "sha256": "88d41a27c29e9e029f5908ff00332920c755f4ef885a99af6f53ed96d156f369"
+    },
+    {
+      "name": "s07c4-tests-vitest.log",
+      "sha256": "0a320b7fd27414e70d805d5dfee12e591efe5015811a675b1206360dd7b6f5a7"
+    },
+    {
+      "name": "s07c4-source-contracts.log",
+      "sha256": "00f24913649b5a709effbf933bcdbb1b8954f96978e6eceed3d2562a5cd47e7a"
+    },
+    {
+      "name": "s07c4-format-format-lint.log",
+      "sha256": "50485a582cdf925cb6d93b1d71b7aef1eb424d889451aba3017d87a140b3d9cf"
+    },
+    {
+      "name": "s07c4-typecheck---max-old-space-size=8192.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "s07c4-build.log",
+      "sha256": "5f21aa3241253d0c94504a64510ff82a1aa94adf51c868187a62427bccdcc5ee"
+    },
+    {
+      "name": "s07c4-artifact-scan.log",
+      "sha256": "d1a4563df52e7c5b8e7ccc7b344a58828a6ebd160f8d469d1b568e5cd41c04ab"
+    },
+    {
+      "name": "s07c4-wrangler-dry-run.log",
+      "sha256": "b34349ff420812899ace3a14b1235e535d95e2df6755f1b39f673ceb9c58b3ba"
+    },
+    {
+      "name": "s07c4-provenance.log",
+      "sha256": "03335c62b9950c8527b9bb1ea2abc995f54c1f76129a1770ebb4c37e9872cbbe"
+    },
+    {
+      "name": "s07c4-gates-i18n-keys.log",
+      "sha256": "a289b15bc30c794e2ed33396426011bae8f9a0e91dfd17b198f3b5d0d97d6b6c"
+    },
+    {
+      "name": "s07c4-gates-theme-lint.log",
+      "sha256": "3d77f3b2bd3999ecd73acded1f46dfa7a1c05c9b9828f4bda115926d52a2f415"
+    },
+    {
+      "name": "s07c4-gates-rtl-lint.log",
+      "sha256": "04ead33d4540ada7630d1f08043a8e9b23f66c92cc9ccf5768204add4e6d58cb"
+    },
+    {
+      "name": "s07c4-gates-size-lint.log",
+      "sha256": "19dcce08360afe03cc01a2ae4cec010296b10e14e785f2b83c8377cbfaafd339"
+    }
+  ],
+  "production_mutations": 0,
+  "database_mutations": 0,
+  "public_source_pushed": false,
+  "publisher_backend_guard_changed": false,
+  "next": "S07c5: clear the six existing client size-gate failures, then S07d publication policy/remaining terms, hosted Edge/Auth and S08 recovery/staging. No outside-chat action is needed for the next local prerequisite."
+}

@@ -9,6 +9,18 @@ import {
 
 const SOURCE = 'https://github.com/Misael-L/familytravelsite-source';
 
+test('password sign-in reaches the Family dashboard through the approved backend', async ({ page }) => {
+  const log = emptyTransportLog();
+  await installTransportDetailFixture({ page, member: 'direct', log, session: false });
+  await page.goto('/login');
+  await page.locator('input[type="email"]').fill('days-e2e@example.test');
+  await page.locator('input[type="password"]').fill('Fixture-sign-in-123!');
+  await page.getByRole('button', { name: 'Sign In', exact: true }).click();
+  await expect(page).toHaveURL(/\/dashboard$/);
+  await expect(page.getByRole('button', { name: 'New Trip', exact: true })).toBeVisible();
+  expect(log.unexpected).toEqual([]);
+});
+
 test('a recovery session without a token waits, then accepts a new password', async ({ page }) => {
   test.setTimeout(90_000);
   const log = emptyTransportLog();
@@ -45,23 +57,37 @@ test('a rejected password update stays on the form', async ({ page }) => {
   expect(log.unexpected).toEqual([]);
 });
 
-test('Family integrations stay closed and the published plan exports without Nest GPX', async ({ page }) => {
+test('Family integrations stay closed and the published plan exports without Nest GPX', async ({ page, isMobile }) => {
   test.setTimeout(120_000);
   const log = emptyTransportLog();
   await installTransportDetailFixture({ page, member: 'direct', log });
   await installWeatherFixture(page);
   await page.goto('/settings');
-  await page.getByRole('button', { name: 'Integrations', exact: true }).click();
-  await expect(page.getByText('This setting uses the legacy TREK server')).toBeVisible();
+  if (isMobile) {
+    await page.getByRole('button', { name: 'General', exact: true }).click();
+    await expect(page.getByRole('button', { name: 'Integrations', exact: true })).toHaveCount(0);
+  } else {
+    await page.getByRole('button', { name: 'Integrations', exact: true }).click();
+    await expect(page.getByText('This setting uses the legacy TREK server')).toBeVisible();
+  }
   await expect(page.getByRole('button', { name: 'Create key' })).toHaveCount(0);
   expect(log.unexpected.join('\n')).not.toContain('/auth/api-tokens');
 
   await page.goto(`/trips/${DAYS_TRIP_ID}`);
-  await page.getByRole('button', { name: 'Export', exact: true }).click();
-  await expect(page.getByRole('button', { name: /My plan as PDF/ })).toBeDisabled();
+  const openExport = async () => {
+    if (isMobile) await page.getByRole('button', { name: 'More', exact: true }).click();
+    await page.getByRole('button', { name: 'Export', exact: true }).click();
+  };
+  await openExport();
+  if (isMobile) {
+    await expect(page.getByRole('button', { name: /My plan as PDF/ })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: /Places only|Days as routes/ })).toHaveCount(0);
+  } else {
+    await expect(page.getByRole('button', { name: /My plan as PDF/ })).toBeDisabled();
+    await expect(page.getByRole('button', { name: /Places only/ })).toBeDisabled();
+    await expect(page.getByRole('button', { name: /Days as routes/ })).toBeDisabled();
+  }
   await expect(page.getByRole('button', { name: /Whole trip/ })).toBeDisabled();
-  await expect(page.getByRole('button', { name: /Places only/ })).toBeDisabled();
-  await expect(page.getByRole('button', { name: /Days as routes/ })).toBeDisabled();
   await expect(page.getByRole('button', { name: 'Subscribe to calendar' })).toHaveCount(0);
 
   await page.getByRole('button', { name: /^PDF/ }).click();
@@ -71,7 +97,7 @@ test('Family integrations stay closed and the published plan exports without Nes
   await page.locator('#family-pdf-close-btn').click();
 
   const downloadPromise = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'Export', exact: true }).click();
+  if (!isMobile) await openExport();
   await page.getByRole('button', { name: 'Download .ics' }).click();
   const download = await downloadPromise;
   const calendar = fs.readFileSync(await download.path(), 'utf8');
@@ -96,18 +122,10 @@ test('a failed schedule read does not export the published plan', async ({ page 
   await installTransportDetailFixture({ page, member: 'direct', log, failScheduleItems: true });
   await installWeatherFixture(page);
   await page.goto(`/trips/${DAYS_TRIP_ID}`);
-  await expect(page.getByText('Could not load part of this trip').first()).toBeVisible({ timeout: 20000 });
-  await page.getByRole('button', { name: 'Export', exact: true }).click();
-  const dialog = page.getByRole('dialog', { name: 'Export' });
-  await expect(dialog).toBeVisible();
-  await page.getByRole('button', { name: /^PDF/ }).click();
+  await expect(page.getByRole('alert')).toBeVisible({ timeout: 20000 });
+  await expect(page.getByRole('button', { name: 'Try again', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Export', exact: true })).toHaveCount(0);
   await expect(page.locator('#family-pdf-preview-overlay')).toHaveCount(0);
-  await expect(dialog).toBeVisible();
-  await expect(page.getByRole('button', { name: /^PDF/ })).toBeEnabled();
-  await page.getByRole('button', { name: 'Download .ics' }).click();
-  await expect(page.locator('#family-pdf-preview-overlay')).toHaveCount(0);
-  await expect(dialog).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Download .ics' })).toBeEnabled();
   expect(log.unexpected.join('\n')).not.toMatch(/export\.gpx|export\.ics/);
 });
 

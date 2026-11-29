@@ -1,6 +1,32 @@
 import type { TranslationStrings } from '../types';
 
 const dayplan: TranslationStrings = {
+  'planner.relativeDays.zero': '{count} يوم · لم تُحدَّد التواريخ',
+  'planner.relativeDatesHelp.zero':
+    'اختر بداية برنامجك الممتد على {count} يوم. ستبقى الأيام والزيارات والملاحظات في أماكنها.',
+  'planner.relativeDays.one': '{count} يوم · لم تُحدَّد التواريخ',
+  'planner.relativeDatesHelp.one':
+    'اختر بداية برنامجك الممتد على {count} يوم. ستبقى الأيام والزيارات والملاحظات في أماكنها.',
+  'planner.relativeDays.two': '{count} يومان · لم تُحدَّد التواريخ',
+  'planner.relativeDatesHelp.two':
+    'اختر بداية برنامجك الممتد على {count} يومين. ستبقى الأيام والزيارات والملاحظات في أماكنها.',
+  'planner.relativeDays.few': '{count} أيام · لم تُحدَّد التواريخ',
+  'planner.relativeDatesHelp.few':
+    'اختر بداية برنامجك الممتد على {count} أيام. ستبقى الأيام والزيارات والملاحظات في أماكنها.',
+  'planner.relativeDays.many': '{count} يومًا · لم تُحدَّد التواريخ',
+  'planner.relativeDatesHelp.many':
+    'اختر بداية برنامجك الممتد على {count} يومًا. ستبقى الأيام والزيارات والملاحظات في أماكنها.',
+  'planner.relativeDays': '{count} أيام · لم تُحدَّد التواريخ',
+  'planner.chooseTripDates': 'اختيار تواريخ الرحلة',
+  'planner.chooseDates': 'اختيار التواريخ',
+  'planner.relativeDatesHelp':
+    'اختر بداية برنامجك الممتد على {count} أيام. ستبقى الأيام والزيارات والملاحظات في أماكنها.',
+  'planner.assignedEnd': 'تنتهي في {date}',
+  'planner.saveDates': 'حفظ التواريخ',
+  'planner.retryDateSave': 'إعادة محاولة الحفظ',
+  'planner.reloadDates': 'أعد تحميل الرحلة قبل اختيار التواريخ.',
+  'planner.saveDatesError': 'تعذّر حفظ تواريخ الرحلة. حاول مجددًا.',
+  'planner.tripStartDate': 'تاريخ بدء الرحلة',
   'dayplan.icsTooltip': 'تصدير التقويم (ICS)',
   'dayplan.emptyDay': 'لا توجد أماكن مخططة لهذا اليوم',
   'dayplan.addPlaceHere': 'أضف مكانًا إلى هذا اليوم',

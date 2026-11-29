@@ -1,5 +1,6 @@
 import { liveQuery } from 'dexie';
 import { CREATION_TERMINAL_ARCHIVE_KEY, creationTerminalArchiveCount } from '../db/creationTerminalArchive';
+import { BOOKING_CREATION_ARCHIVE_KEY, bookingCreationArchiveCount } from '../db/bookingCreationArchive';
 import type { QueuedMutation } from '../db/offlineDb';
 import { PACKING_TERMINAL_ARCHIVE_KEY, packingTerminalArchiveCount } from '../db/packingTerminalArchive';
 import { SOURCE_PAUSE_KEY, sourceDatabaseName } from '../db/sourceDatabase';
@@ -27,6 +28,7 @@ export async function readQueueStatus(
     paused,
     archived,
     creationArchived,
+    bookingArchived,
   } = await db.transaction(
     'r',
     [db.mutationQueue, db.syncMeta, ...(includeImportSources ? [db.importFiles] : [])],
@@ -34,6 +36,7 @@ export async function readQueueStatus(
       rows: await db.mutationQueue.toArray(),
       archived: await db.syncMeta.get(PACKING_TERMINAL_ARCHIVE_KEY),
       creationArchived: await db.syncMeta.get(CREATION_TERMINAL_ARCHIVE_KEY),
+      bookingArchived: await db.syncMeta.get(BOOKING_CREATION_ARCHIVE_KEY),
       paused: new Set(
         sourceDatabaseName(db.name) ? ((await db.syncMeta.get(SOURCE_PAUSE_KEY))?.sourcePaused ?? []) : []
       ),
@@ -50,7 +53,8 @@ export async function readQueueStatus(
       rows.filter((row) => paused.has(row.id) || isProtectedQueueWork(row)).length +
       sources +
       packingTerminalArchiveCount(archived, originals) +
-      creationTerminalArchiveCount(creationArchived, originals),
+      creationTerminalArchiveCount(creationArchived, originals) +
+      bookingCreationArchiveCount(bookingArchived, originals),
   };
 }
 /** Dexie observes same-origin tabs; retiring the owner clears data and unsubscribes synchronously. */

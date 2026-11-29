@@ -93,8 +93,8 @@ export function checkCompleteTripRelations(data: CompleteTripData) {
   }
   if (data.header.start_date && data.header.end_date && data.header.start_date > data.header.end_date) invalid();
   const { start_date, end_date } = data.header;
-  if (start_date && state.days.some((d) => d.civil_day < start_date)) invalid();
-  if (end_date && state.days.some((d) => d.civil_day > end_date)) invalid();
+  if (start_date && state.days.some((d) => d.civil_day === null || d.civil_day < start_date)) invalid();
+  if (end_date && state.days.some((d) => d.civil_day === null || d.civil_day > end_date)) invalid();
 }
 
 function unique(keys: string[]) {

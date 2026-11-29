@@ -33,6 +33,10 @@ interface CollabFeatures {
   links?: boolean
   polls: boolean
   whatsnext: boolean
+  previewNotes?: boolean
+  previewLinks?: boolean
+  previewChat?: boolean
+  previewPolls?: boolean
 }
 
 interface CollabPanelProps {
@@ -86,10 +90,10 @@ export default function CollabPanel({ tripId, tripMembers = [], collabFeatures }
   // those copies did not list it.
   const renderPanel = (p: string) => (
     <>
-      {p === 'notes' && <CollabNotes tripId={tripId} currentUser={user} />}
-      {p === 'links' && <CollabLinks tripId={tripId} />}
-      {p === 'polls' && <CollabPolls tripId={tripId} currentUser={user} />}
-      {p === 'whatsnext' && <WhatsNextWidget tripMembers={tripMembers} />}
+      {p === 'notes' && <CollabNotes tripId={tripId} currentUser={user} previewNotes={features.previewNotes} />}
+      {p === 'links' && <CollabLinks key={features.previewLinks ? tripId : undefined} tripId={tripId} previewLinks={features.previewLinks} />}
+      {p === 'polls' && <CollabPolls key={features.previewPolls ? tripId : undefined} tripId={tripId} currentUser={user} previewPolls={features.previewPolls} />}
+      {p === 'whatsnext' && <WhatsNextWidget tripId={tripId} tripMembers={tripMembers} />}
     </>
   )
   // The chat carries the same head band as the panels beside it.
@@ -97,7 +101,8 @@ export default function CollabPanel({ tripId, tripMembers = [], collabFeatures }
     <>
       <CollabPanelHead icon={MessageCircle} title={t('collab.tabs.chat') || 'Chat'} />
       <div className="flex min-h-0 flex-1 flex-col">
-        <CollabChat tripId={tripId} currentUser={user} />
+        <CollabChat key={features.previewChat ? tripId : undefined} tripId={tripId}
+          currentUser={user} previewChat={features.previewChat} />
       </div>
     </>
   )
@@ -185,11 +190,12 @@ export default function CollabPanel({ tripId, tripMembers = [], collabFeatures }
       </div>
 
       <div style={{ flex: 1, overflow: 'hidden', minHeight: 0 }}>
-        {mobileTab === 'chat' && features.chat && <CollabChat tripId={tripId} currentUser={user} />}
-        {mobileTab === 'notes' && features.notes && <CollabNotes tripId={tripId} currentUser={user} />}
-        {mobileTab === 'links' && features.links && <CollabLinks tripId={tripId} />}
-        {mobileTab === 'polls' && features.polls && <CollabPolls tripId={tripId} currentUser={user} />}
-        {mobileTab === 'next' && features.whatsnext && <WhatsNextWidget tripMembers={tripMembers} />}
+        {mobileTab === 'chat' && features.chat && <CollabChat key={features.previewChat ? tripId : undefined}
+          tripId={tripId} currentUser={user} previewChat={features.previewChat} />}
+        {mobileTab === 'notes' && features.notes && <CollabNotes tripId={tripId} currentUser={user} previewNotes={features.previewNotes} />}
+        {mobileTab === 'links' && features.links && <CollabLinks key={features.previewLinks ? tripId : undefined} tripId={tripId} previewLinks={features.previewLinks} />}
+        {mobileTab === 'polls' && features.polls && <CollabPolls key={features.previewPolls ? tripId : undefined} tripId={tripId} currentUser={user} previewPolls={features.previewPolls} />}
+        {mobileTab === 'next' && features.whatsnext && <WhatsNextWidget tripId={tripId} tripMembers={tripMembers} />}
       </div>
     </div>
   )

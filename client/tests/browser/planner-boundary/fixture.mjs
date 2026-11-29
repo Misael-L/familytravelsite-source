@@ -1,3 +1,6 @@
+// organize-imports-ignore
+// sort-imports-ignore
+// Keep global and range-slider CSS in their original cascade order.
 import Dexie from 'dexie';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
@@ -8,6 +11,7 @@ import { ToastContainer } from '../../../src/components/shared/Toast';
 import { offlineDb } from '../../../src/db/offlineDb';
 import { TranslationProvider } from '../../../src/i18n/TranslationContext';
 import '../../../src/index.css';
+import '../../../src/styles/rangeSlider.css';
 import { createFamilyApplicationHandler } from '../../../src/integrations/family/applicationHandler';
 import { FamilyTripBoundary } from '../../../src/integrations/family/FamilyTripBoundary';
 import { FamilyNavigationBoundary } from '../../../src/integrations/family/navigation';

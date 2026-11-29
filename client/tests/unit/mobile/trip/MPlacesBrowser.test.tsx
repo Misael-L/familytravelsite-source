@@ -373,6 +373,7 @@ describe('MPlacesBrowser', () => {
     const planner = makePlanner({
       places: [...PLACES, TOUR],
       tours: [ridge],
+      toursEnabled: true,
       isTourPlace: vi.fn((placeId: number) => placeId === TOUR.id),
     })
     const { shell } = renderBrowser(planner)

@@ -7,11 +7,11 @@
  * the pop on a real pin.
  */
 import L from 'leaflet';
-import { MapContainer } from 'react-leaflet';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { act, render } from '../../../tests/helpers/render';
 import { MAX_ZOOM_RASTER } from '../../utils/mapViewport';
 import { AssistantMapLeaflet } from './AssistantMapLeaflet';
+import { MapContainer } from './leafletBinding';
 import type { AssistantCamera, AssistantMapProps } from './mapViewContract';
 
 const PADDING = { top: 60, right: 40, bottom: 60, left: 40 };

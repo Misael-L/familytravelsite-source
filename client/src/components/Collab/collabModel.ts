@@ -1,3 +1,13 @@
+import type { ChatMessage, CollabPollData } from '../../types/collab';
+export type {
+  ChatAttachment,
+  ChatMessage,
+  ChatReaction,
+  ChatReactionUser,
+  CollabPollData,
+  PollOptionData,
+  PollVoter,
+} from '../../types/collab';
 /**
  * Collab view model: types and pure helpers shared by the desktop Collab panel
  * and the phone's MCollabChat/Notes/Polls.
@@ -17,43 +27,10 @@ export type Translate = (key: string, params?: Record<string, string | number>) 
 /*  Chat                                                                */
 /* ------------------------------------------------------------------ */
 
-export interface ChatReactionUser {
-  user_id: number;
-  username: string;
-}
-
-export interface ChatReaction {
-  emoji: string;
-  users: ChatReactionUser[];
-  count: number;
-}
-
-export interface ChatMessage {
-  id: number;
-  trip_id: number;
-  user_id: number;
-  text: string;
-  reply_to: number | null;
-  reply_text?: string | null;
-  reply_username?: string | null;
-  username: string;
-  avatar: string | null;
-  avatar_url: string | null;
-  user_avatar?: string | null;
-  created_at: string;
-  deleted?: number | boolean;
-  reactions: ChatReaction[];
-  attachments?: Array<{ id: number; url: string; original_name?: string; mime_type?: string }>;
-  /** Set by the server when the message was shared from an assistant answer. */
-  origin?: string | null;
-  /** Client-only: set once a delete (own or via WS) has landed. */
-  _deleted?: boolean;
-}
-
 /** The 8 quick-tap reactions (long-press / double-tap popover). Same set the
  *  desktop right-click menu offers — kept in sync for cross-platform muscle
  *  memory. */
-export const QUICK_REACTIONS = ['❤️', '😂', '👍', '😮', '😢', '🔥', '👏', '🎉'];
+export { QUICK_REACTIONS } from './CollabChat.constants';
 
 /** Bubble corner radii, spec 03 §6.1 — constant per sender, not per group
  *  position (grouping is expressed through spacing + a single trailing
@@ -166,6 +143,8 @@ export interface CollabNoteData {
   avatar_url: string | null;
   created_at: string;
   updated_at?: string;
+  revision?: number;
+  trashed_at?: string | null;
   attachments: CollabNoteFile[];
 }
 
@@ -224,37 +203,8 @@ export function sortNotes(notes: CollabNoteData[], activeCategory: string | null
 /*  Polls                                                               */
 /* ------------------------------------------------------------------ */
 
-export interface PollVoter {
-  id: number;
-  user_id: number;
-  username: string;
-  avatar: string | null;
-  avatar_url: string | null;
-}
-
-export interface PollOptionData {
-  text: string;
-  label: string;
-  voters: PollVoter[];
-}
-
-export interface CollabPollData {
-  id: number;
-  trip_id: number;
-  user_id: number;
-  question: string;
-  options: PollOptionData[];
-  multiple_choice: boolean;
-  is_closed: boolean;
-  deadline: string | null;
-  username: string;
-  avatar: string | null;
-  avatar_url: string | null;
-  created_at: string;
-}
-
 export function totalPollVotes(poll: CollabPollData): number {
-  return (poll.options || []).reduce((sum, o) => sum + (o.voters?.length || 0), 0);
+  return poll.total_votes ?? (poll.options || []).reduce((sum, o) => sum + (o.voters?.length || 0), 0);
 }
 
 /** Highest single-option vote count — used to mark the winning option once closed. */
@@ -263,7 +213,9 @@ export function pollMaxVoteCount(poll: CollabPollData): number {
 }
 
 export function hasUserVoted(poll: CollabPollData, userId: number): boolean {
-  return (poll.options || []).some((o) => (o.voters || []).some((v) => String(v.user_id) === String(userId)));
+  return (poll.options || []).some(
+    (o) => o.selected ?? (o.voters || []).some((v) => String(v.user_id) === String(userId))
+  );
 }
 
 export function isPollExpired(deadline: string | null): boolean {

@@ -23,6 +23,7 @@ import type { PlannerCohortEditor } from './plannerCohortEditor';
 import { refuseOlderQueue } from './plannerCohortEditor';
 import type { CreationReceipt } from './plannerCreationContract';
 import { creationPacket, type CreationPacket } from './plannerCreationContract';
+import { holdPlannerRealtime } from './plannerRealtimeHold';
 import type { createPlannerViewReader } from './plannerView';
 import { FamilyApiError, type FamilyFrontendRepository } from './repository';
 
@@ -294,7 +295,8 @@ export class PlannerCohortCreation {
     const key = intent.packet.operation_id,
       prior = this.inFlight.get(key);
     if (prior !== undefined) return prior;
-    const pending = this.execute(intent);
+    const releaseLive = holdPlannerRealtime(intent.packet.scope.trip_id);
+    const pending = this.execute(intent).finally(releaseLive);
     this.inFlight.set(key, pending);
     // Callers await the original pending promise, including its rejection. Both handlers only clear the registry.
     const clear = () => {

@@ -1,0 +1,27 @@
+.binding-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-block: 8px;
+}
+
+.binding-map {
+  inline-size: 100%;
+  block-size: 65vh;
+}
+
+.binding-narrow {
+  inline-size: 70%;
+}
+
+output {
+  display: inline-block;
+  padding-inline: 8px;
+}
+
+.binding-cluster {
+  display: grid;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}

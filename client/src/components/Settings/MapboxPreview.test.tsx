@@ -1,5 +1,8 @@
+import { labelsStyle } from '../../../tests/fixtures/basemapLabelsScene';
+import { useSettingsStore } from '../../store/settingsStore';
+import { basemapNameExpression } from '../Map/basemapLabels';
 // FE-COMP-GLPREVIEW-001 to FE-COMP-GLPREVIEW-014
-import { render, screen, act } from '../../../tests/helpers/render';
+import { act, render, screen } from '../../../tests/helpers/render';
 
 type ClickHandler = (e: { lngLat: { lat: number; lng: number } }) => void;
 
@@ -16,21 +19,39 @@ const glHandlers = vi.hoisted(() => ({
 
 const glMap = vi.hoisted(() => ({
   on: vi.fn((event: string, cb: unknown) => {
-    if (event === 'load') glHandlers.load = cb as () => void;
+    if (event === 'load') {
+      const previous = glHandlers.load;
+      glHandlers.load = () => {
+        previous?.();
+        (cb as () => void)();
+      };
+    }
     if (event === 'error') glHandlers.error = cb as () => void;
     if (event === 'click') glHandlers.click = cb as ClickHandler;
   }),
+  off: vi.fn(),
+  isStyleLoaded: vi.fn(() => true),
+  getStyle: vi.fn(() => labelsStyle('')),
+  setConfigProperty: vi.fn(),
+  setLayoutProperty: vi.fn(),
   remove: vi.fn(),
   jumpTo: vi.fn(),
   setTerrain: vi.fn(),
+  setProjection: vi.fn(),
+  getSource: vi.fn(() => null),
+  addSource: vi.fn(),
 }));
 
-const mapboxCtor = vi.hoisted(() => vi.fn(function (_options: Record<string, unknown>) {
-  return glMap;
-}));
-const maplibreCtor = vi.hoisted(() => vi.fn(function (_options: Record<string, unknown>) {
-  return glMap;
-}));
+const mapboxCtor = vi.hoisted(() =>
+  vi.fn(function (_options: Record<string, unknown>) {
+    return glMap;
+  })
+);
+const maplibreCtor = vi.hoisted(() =>
+  vi.fn(function (_options: Record<string, unknown>) {
+    return glMap;
+  })
+);
 const mapboxModule = vi.hoisted(() => ({ accessToken: '', Map: mapboxCtor }));
 
 vi.mock('mapbox-gl', () => ({ default: mapboxModule }));
@@ -38,17 +59,18 @@ vi.mock('mapbox-gl/dist/mapbox-gl.css', () => ({}));
 vi.mock('maplibre-gl', () => ({ Map: maplibreCtor }));
 vi.mock('maplibre-gl/dist/maplibre-gl.css', () => ({}));
 
-vi.mock('../Map/mapboxSetup', () => ({
+vi.mock('../Map/mapboxSetup', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../Map/mapboxSetup')>()),
   isStandardFamily: vi.fn(() => false),
   supportsCustom3d: vi.fn(() => true),
   addCustom3dBuildings: vi.fn(),
   addTerrainAndSky: vi.fn(),
 }));
 
-import { isStandardFamily, supportsCustom3d, addCustom3dBuildings, addTerrainAndSky } from '../Map/mapboxSetup';
-import { MAPBOX_DEFAULT_STYLE, OPENFREEMAP_DEFAULT_STYLE } from '../Map/glProviders';
 import mapboxgl from 'mapbox-gl';
 import * as maplibregl from 'maplibre-gl';
+import { MAPBOX_DEFAULT_STYLE, OPENFREEMAP_DEFAULT_STYLE } from '../Map/glProviders';
+import { addCustom3dBuildings, addTerrainAndSky, isStandardFamily, supportsCustom3d } from '../Map/mapboxSetup';
 import GlMapPreviewWithEngine from './MapboxPreview';
 
 // The engine is a prop now, not a module import — that is what keeps mapbox-gl and
@@ -76,8 +98,59 @@ beforeEach(() => {
 });
 
 describe('GlMapPreview', () => {
+  it('rebuilds the MapLibre preview when globe or terrain changes and leaves Mapbox configuration separate', () => {
+    const props = {
+      provider: 'maplibre-gl',
+      style: OPENFREEMAP_DEFAULT_STYLE,
+      lat: 48,
+      lng: 2,
+      zoom: 14,
+      enable3d: false,
+    };
+    const { rerender } = render(<GlMapPreview {...props} globe terrain />);
+    expect(glMap.setProjection).toHaveBeenCalledWith({ type: 'globe' });
+    expect(glMap.setTerrain).toHaveBeenCalledWith({ source: 'family-mapzen-terrain', exaggeration: 1 });
+    const created = maplibreCtor.mock.calls.length;
+    rerender(<GlMapPreview {...props} globe={false} terrain={false} />);
+    expect(maplibreCtor).toHaveBeenCalledTimes(created + 1);
+    expect(glMap.remove).toHaveBeenCalled();
+    expect(glMap.off).toHaveBeenCalledWith('style.load', expect.any(Function));
+    glMap.setProjection.mockClear();
+    glMap.setTerrain.mockClear();
+    rerender(<GlMapPreview {...props} provider="mapbox-gl" token="pk.fixture" globe terrain />);
+    expect(glMap.setProjection).not.toHaveBeenCalled();
+    expect(glMap.addSource).not.toHaveBeenCalledWith('mapbox-dem', expect.anything());
+  });
+  it('updates OpenFreeMap preview names without replacing the camera or map', () => {
+    useSettingsStore.setState(({ settings }) => ({ settings: { ...settings, language: 'fr' } }));
+    render(
+      <GlMapPreview
+        provider="maplibre-gl"
+        style={OPENFREEMAP_DEFAULT_STYLE}
+        lat={48}
+        lng={2}
+        zoom={14}
+        enable3d={false}
+      />
+    );
+    expect(glMap.setLayoutProperty).toHaveBeenCalledWith('city', 'text-field', basemapNameExpression('fr'));
+    act(() => useSettingsStore.setState(({ settings }) => ({ settings: { ...settings, language: 'br' } })));
+    expect(glMap.setLayoutProperty).toHaveBeenLastCalledWith('city', 'text-field', basemapNameExpression('br'));
+    expect(maplibreCtor).toHaveBeenCalledTimes(1);
+  });
+
   it.each(['mapbox-gl', 'maplibre-gl'])('reports %s startup errors and clears them when the map loads', (provider) => {
-    render(<GlMapPreview provider={provider} token="pk.test" style={STREETS} lat={48.8} lng={2.3} zoom={16} enable3d={false} />);
+    render(
+      <GlMapPreview
+        provider={provider}
+        token="pk.test"
+        style={STREETS}
+        lat={48.8}
+        lng={2.3}
+        zoom={16}
+        enable3d={false}
+      />
+    );
 
     act(() => glHandlers.error?.());
     expect(screen.getByRole('alert')).toHaveTextContent('Map preview failed to load. Check the style URL and token.');
@@ -149,22 +222,15 @@ describe('GlMapPreview', () => {
     expect(mapOptions(mapboxCtor)).toMatchObject({ projection: 'globe', antialias: true });
   });
 
-  it('FE-COMP-GLPREVIEW-005: MapLibre needs no token and never asks for a projection', () => {
+  it('FE-COMP-GLPREVIEW-005: MapLibre supports a tilted view without a token or globe projection', () => {
     render(
-      <GlMapPreview
-        provider="maplibre-gl"
-        style={OPENFREEMAP_DEFAULT_STYLE}
-        lat={48.8}
-        lng={2.3}
-        zoom={16}
-        enable3d
-      />,
+      <GlMapPreview provider="maplibre-gl" style={OPENFREEMAP_DEFAULT_STYLE} lat={48.8} lng={2.3} zoom={16} enable3d />
     );
 
     expect(maplibreCtor).toHaveBeenCalledTimes(1);
     expect(mapboxCtor).not.toHaveBeenCalled();
     const opts = mapOptions(maplibreCtor);
-    expect(opts).toMatchObject({ aroundCenter: false, style: OPENFREEMAP_DEFAULT_STYLE, pitch: 0 });
+    expect(opts).toMatchObject({ aroundCenter: false, style: OPENFREEMAP_DEFAULT_STYLE, pitch: 45 });
     expect(opts).not.toHaveProperty('projection');
   });
 
@@ -174,14 +240,34 @@ describe('GlMapPreview', () => {
     expect(mapOptions(maplibreCtor).style).toBe(OPENFREEMAP_DEFAULT_STYLE);
   });
 
-  it('FE-COMP-GLPREVIEW-007: loading a 3D-capable custom style adds terrain and buildings', () => {
-    render(<GlMapPreview token="pk.test" style={STREETS} lat={48.8} lng={2.3} zoom={16} enable3d />);
+  it('FE-COMP-GLPREVIEW-007: loading a terrain-capable style adds terrain and buildings', () => {
+    render(
+      <GlMapPreview
+        token="pk.test"
+        style="mapbox://styles/mapbox/satellite-v9"
+        lat={48.8}
+        lng={2.3}
+        zoom={16}
+        enable3d
+      />
+    );
     act(() => glHandlers.load?.());
 
     expect(addTerrainAndSky).toHaveBeenCalledWith(glMap);
     expect(addCustom3dBuildings).toHaveBeenCalledWith(glMap, false);
     expect(glMap.setTerrain).not.toHaveBeenCalled();
   });
+
+  it.each([STREETS, 'mapbox://styles/mapbox/light-v11', 'mapbox://styles/mapbox/dark-v11'])(
+    'keeps the %s preview flat like the planner and Journey',
+    (style) => {
+      render(<GlMapPreview token="pk.test" style={style} lat={48.8} lng={2.3} zoom={16} enable3d />);
+      act(() => glHandlers.load?.());
+
+      expect(addTerrainAndSky).not.toHaveBeenCalled();
+      expect(addCustom3dBuildings).toHaveBeenCalledWith(glMap, false);
+    }
+  );
 
   it('FE-COMP-GLPREVIEW-008: dark mode is passed through to the 3D building colours', () => {
     document.documentElement.classList.add('dark');
@@ -207,7 +293,9 @@ describe('GlMapPreview', () => {
     glMap.setTerrain.mockImplementationOnce(() => {
       throw new Error('no terrain');
     });
-    render(<GlMapPreview token="pk.test" style={MAPBOX_DEFAULT_STYLE} lat={48.8} lng={2.3} zoom={16} enable3d={false} />);
+    render(
+      <GlMapPreview token="pk.test" style={MAPBOX_DEFAULT_STYLE} lat={48.8} lng={2.3} zoom={16} enable3d={false} />
+    );
 
     expect(() => act(() => glHandlers.load?.())).not.toThrow();
   });
@@ -222,7 +310,9 @@ describe('GlMapPreview', () => {
 
   it('FE-COMP-GLPREVIEW-012: a map click reports the picked coordinates', () => {
     const onClick = vi.fn();
-    render(<GlMapPreview token="pk.test" style={STREETS} lat={48.8} lng={2.3} zoom={16} enable3d={false} onClick={onClick} />);
+    render(
+      <GlMapPreview token="pk.test" style={STREETS} lat={48.8} lng={2.3} zoom={16} enable3d={false} onClick={onClick} />
+    );
 
     act(() => glHandlers.click?.({ lngLat: { lat: 51.5, lng: -0.12 } }));
 
@@ -231,7 +321,7 @@ describe('GlMapPreview', () => {
 
   it('FE-COMP-GLPREVIEW-013: moving the centre recenters instead of rebuilding the map', () => {
     const { rerender } = render(
-      <GlMapPreview token="pk.test" style={STREETS} lat={48.8} lng={2.3} zoom={16} enable3d={false} />,
+      <GlMapPreview token="pk.test" style={STREETS} lat={48.8} lng={2.3} zoom={16} enable3d={false} />
     );
     glMap.jumpTo.mockClear();
 
@@ -246,7 +336,7 @@ describe('GlMapPreview', () => {
       throw new Error('not ready');
     });
     const { unmount } = render(
-      <GlMapPreview token="pk.test" style={STREETS} lat={48.8} lng={2.3} zoom={16} enable3d={false} />,
+      <GlMapPreview token="pk.test" style={STREETS} lat={48.8} lng={2.3} zoom={16} enable3d={false} />
     );
 
     expect(glMap.jumpTo).toHaveBeenCalled();

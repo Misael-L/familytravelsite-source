@@ -2,7 +2,7 @@ import { Eye, EyeOff, Map } from 'lucide-react';
 import React, { useMemo, useState } from 'react';
 import { FAMILY_MAP_OPTIONS, optionIsUsable, type FamilyMapOptionId } from '../../components/Map/mapRegistry';
 import { renderFromOption } from '../../components/Map/resolveMapRender';
-import FamilyMapPreview from '../../components/Settings/FamilyMapPreview';
+import FamilyMapPreview, { FamilyMapBuildNotice } from '../../components/Settings/FamilyMapPreview';
 import { useTranslation } from '../../i18n';
 import { useFamilyMapSettings } from './useFamilyMapSettings';
 
@@ -283,9 +283,12 @@ export default function FamilyMapSettingsManager(): React.ReactElement {
         </div>
 
         {preview && (
-          <div style={{ position: 'relative', height: 200, width: '100%' }}>
-            <FamilyMapPreview map={preview} enable3d />
-          </div>
+          <>
+            <FamilyMapBuildNotice map={preview} />
+            <div style={{ position: 'relative', height: 200, width: '100%' }}>
+              <FamilyMapPreview map={preview} enable3d />
+            </div>
+          </>
         )}
       </div>
     </div>

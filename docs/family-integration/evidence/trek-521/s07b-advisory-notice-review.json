@@ -1,0 +1,550 @@
+{
+  "format": "family-s07b-advisory-notice-review-v1",
+  "validated_at_utc": "2026-11-27T21:31:29.605669+00:00",
+  "status": "S07b1_local_tested_S07b2_source_terms_open",
+  "base_source": "52fa077538c746af0d4e7386ff0bd4e0e49da2bf",
+  "source_scope": "Final representative fixture built from the base plus the exact worktree source hashes below; not a production release.",
+  "production_mutations": 0,
+  "consent": {
+    "user_response": "I approve sending the dependency inventory to npm",
+    "destination": "https://registry.npmjs.org",
+    "scope": "Dependency package names, versions and relationships only. Isolated manifests; clean npm configuration; no source files, credentials or Family records sent; lifecycle scripts disabled.",
+    "previous_automatic_rejection": "Resolved by this explicit user approval; not a current blocker."
+  },
+  "advisory_results": {
+    "repository_before": {
+      "info": 0,
+      "low": 0,
+      "moderate": 19,
+      "high": 4,
+      "critical": 0,
+      "total": 23
+    },
+    "repository_after": {
+      "info": 0,
+      "low": 0,
+      "moderate": 16,
+      "high": 0,
+      "critical": 0,
+      "total": 16
+    },
+    "before_package_findings": [
+      "@eslint/config-array",
+      "@hono/node-server",
+      "@trivago/prettier-plugin-sort-imports",
+      "@typescript-eslint/eslint-plugin",
+      "@typescript-eslint/parser",
+      "@typescript-eslint/type-utils",
+      "@typescript-eslint/typescript-estree",
+      "@typescript-eslint/utils",
+      "@vitest/mocker",
+      "eslint",
+      "glob",
+      "hono",
+      "miniflare",
+      "minimatch",
+      "rimraf",
+      "sharp",
+      "typescript-eslint",
+      "undici",
+      "vite",
+      "vite-plugin-pwa",
+      "vitest",
+      "workbox-build",
+      "wrangler"
+    ],
+    "remaining_package_findings": [
+      "@eslint/config-array",
+      "@hono/node-server",
+      "@trivago/prettier-plugin-sort-imports",
+      "@typescript-eslint/eslint-plugin",
+      "@typescript-eslint/parser",
+      "@typescript-eslint/type-utils",
+      "@typescript-eslint/typescript-estree",
+      "@typescript-eslint/utils",
+      "eslint",
+      "glob",
+      "hono",
+      "minimatch",
+      "rimraf",
+      "typescript-eslint",
+      "vite-plugin-pwa",
+      "workbox-build"
+    ],
+    "emitted_browser_packages": 187,
+    "browser_package_names_in_repository_findings": [],
+    "browser_versions_and_integrity_unchanged": 187,
+    "patched_cli": {
+      "version": "4.169.0",
+      "lock_entries_match_reviewed_repository": 133,
+      "audit": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "scope": "133 locked cross-platform entries; 78 packages installed for the current machine. Empty operator configuration; no Cloudflare account calls. Only task-owned dependency symlinks changed."
+    },
+    "edge_query": {
+      "@supabase/auth-js": [
+        "2.68.0"
+      ],
+      "@supabase/functions-js": [
+        "2.4.4"
+      ],
+      "@supabase/node-fetch": [
+        "2.6.15"
+      ],
+      "@supabase/postgrest-js": [
+        "1.19.2"
+      ],
+      "@supabase/realtime-js": [
+        "2.11.2"
+      ],
+      "@supabase/storage-js": [
+        "2.7.1"
+      ],
+      "@supabase/supabase-js": [
+        "2.49.1"
+      ],
+      "tr46": [
+        "0.0.3"
+      ],
+      "webidl-conversions": [
+        "3.0.1"
+      ],
+      "whatwg-url": [
+        "5.0.0"
+      ],
+      "ws": [
+        "8.23.0"
+      ]
+    },
+    "edge_findings": {
+      "@supabase/auth-js": [
+        {
+          "id": 1117663,
+          "url": "https://github.com/advisories/GHSA-8r88-6cj9-9fh5",
+          "title": "auth-js Vulnerable to Insecure Path Routing from Malformed User Input",
+          "severity": "low",
+          "vulnerable_versions": "<=2.69.1",
+          "cwe": [
+            "CWE-22"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          }
+        }
+      ]
+    },
+    "advisory_records": {
+      "GHSA-rmxm-3fg6-px4f": {
+        "name": "@hono/node-server",
+        "title": "@hono/node-server: `serveStatic` decodes the request path a second time, leading to bypass of middleware on static paths",
+        "url": "https://github.com/advisories/GHSA-rmxm-3fg6-px4f",
+        "severity": "moderate",
+        "range": ">=1.19.10 <2.1.3"
+      },
+      "GHSA-jpvv-r467-5p4w": {
+        "name": "@hono/node-server",
+        "title": "@hono/node-server: Backslash in the request path is parsed as a path separator, bypassing path-based access control at a reverse proxy",
+        "url": "https://github.com/advisories/GHSA-jpvv-r467-5p4w",
+        "severity": "moderate",
+        "range": "<1.19.18"
+      },
+      "GHSA-qxg6-89mg-rqv8": {
+        "name": "@vitest/mocker",
+        "title": "Vitest: Code injection via unauthenticated manual mock registration",
+        "url": "https://github.com/advisories/GHSA-qxg6-89mg-rqv8",
+        "severity": "moderate",
+        "range": ">=2.1.0-beta.7 <4.1.12"
+      },
+      "GHSA-xp26-3454-mjgp": {
+        "name": "@vitest/mocker",
+        "title": "Vitest: Windows backslash traversal bypasses the @vitest/mocker redirect allowlist fix",
+        "url": "https://github.com/advisories/GHSA-xp26-3454-mjgp",
+        "severity": "moderate",
+        "range": ">=4.1.11 <4.1.12"
+      },
+      "GHSA-3g3m-2fjr-6pw4": {
+        "name": "glob",
+        "title": "Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal",
+        "url": "https://github.com/advisories/GHSA-3g3m-2fjr-6pw4",
+        "severity": "moderate",
+        "range": ">=9.0.0 <=14.0.1"
+      },
+      "GHSA-4m76-xfj5-7975": {
+        "name": "hono",
+        "title": "Hono: `mount()` and `app.mount()` can forward a path that bypasses middleware scoped inside the mount prefix",
+        "url": "https://github.com/advisories/GHSA-4m76-xfj5-7975",
+        "severity": "moderate",
+        "range": "<4.13.16"
+      },
+      "GHSA-h7mg-cq63-vhpq": {
+        "name": "hono",
+        "title": "Hono: RegExpRouter skips wildcard middleware for some route sets and for paths with an encoded line terminator",
+        "url": "https://github.com/advisories/GHSA-h7mg-cq63-vhpq",
+        "severity": "moderate",
+        "range": ">=4.1.4 <=4.13.15"
+      },
+      "GHSA-3gg2-335m-rxc6": {
+        "name": "hono",
+        "title": "Hono: `css` helper does not escape a closing tag split between the template and an interpolated value, allowing HTML injection",
+        "url": "https://github.com/advisories/GHSA-3gg2-335m-rxc6",
+        "severity": "low",
+        "range": ">=3.12.0 <=4.13.15"
+      },
+      "GHSA-46wx-v44x-9hh2": {
+        "name": "hono",
+        "title": "Hono: `csrf()` does not check requests sent by hyperlink auditing (`text/ping`)",
+        "url": "https://github.com/advisories/GHSA-46wx-v44x-9hh2",
+        "severity": "moderate",
+        "range": "<4.13.16"
+      },
+      "GHSA-4h7h-rv7c-7m2v": {
+        "name": "hono",
+        "title": "Hono: `validator('form')` skips validation for `multipart/form-data` requests with extra parameters",
+        "url": "https://github.com/advisories/GHSA-4h7h-rv7c-7m2v",
+        "severity": "moderate",
+        "range": ">=4.5.1 <=4.13.15"
+      },
+      "GHSA-g3hv-75wg-m249": {
+        "name": "minimatch",
+        "title": "minimatch has potential denial of service via globparts amplification",
+        "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+        "severity": "moderate",
+        "range": ">=7.0.0 <11.0.1"
+      },
+      "GHSA-rgj7-g3m4-5g8c": {
+        "name": "sharp",
+        "title": "sharp: Vulnerabilities in libheif: GHSA-g89c-p67h-r497 and GHSA-2jg2-4ch7-h545",
+        "url": "https://github.com/advisories/GHSA-rgj7-g3m4-5g8c",
+        "severity": "high",
+        "range": "<0.35.4"
+      },
+      "GHSA-wq5f-xc86-pv6w": {
+        "name": "sharp",
+        "title": "sharp : Vulnerability in librsvg dependency CVE-2026-96889",
+        "url": "https://github.com/advisories/GHSA-wq5f-xc86-pv6w",
+        "severity": "high",
+        "range": "<0.35.5"
+      },
+      "GHSA-3wwx-pv8p-q78v": {
+        "name": "undici",
+        "title": "undici vulnerable to Denial of Service via unhandled error in WebSocket permessage-deflate decompression",
+        "url": "https://github.com/advisories/GHSA-3wwx-pv8p-q78v",
+        "severity": "moderate",
+        "range": ">=7.28.0 <7.29.1"
+      },
+      "GHSA-pmjh-fq2x-6v4x": {
+        "name": "undici",
+        "title": "undici vulnerable to Denial of Service via orphaned RetryHandler response body",
+        "url": "https://github.com/advisories/GHSA-pmjh-fq2x-6v4x",
+        "severity": "moderate",
+        "range": ">=7.11.0 <7.29.1"
+      },
+      "GHSA-r53p-7pc4-xj5r": {
+        "name": "undici",
+        "title": "undici vulnerable to downstream response splitting via retry interceptor",
+        "url": "https://github.com/advisories/GHSA-r53p-7pc4-xj5r",
+        "severity": "low",
+        "range": ">=7.0.0 <7.29.1"
+      },
+      "GHSA-rfgv-xxqx-mfg5": {
+        "name": "undici",
+        "title": "undici vulnerable to Denial of Service via unrequested WebSocket subprotocol",
+        "url": "https://github.com/advisories/GHSA-rfgv-xxqx-mfg5",
+        "severity": "high",
+        "range": ">=7.0.0 <7.29.1"
+      },
+      "GHSA-3xpg-4rpp-hhhm": {
+        "name": "undici",
+        "title": "undici vulnerable to Denial of Service via unbounded decompression of compressed responses",
+        "url": "https://github.com/advisories/GHSA-3xpg-4rpp-hhhm",
+        "severity": "moderate",
+        "range": ">=7.15.0 <7.29.1"
+      },
+      "GHSA-2jfj-6hjv-fm6j": {
+        "name": "undici",
+        "title": "undici vulnerable to cross-user cookie disclosure via Set-Cookie caching in shared caches",
+        "url": "https://github.com/advisories/GHSA-2jfj-6hjv-fm6j",
+        "severity": "moderate",
+        "range": ">=7.0.0 <7.29.1"
+      },
+      "GHSA-2gqq-gqf2-x968": {
+        "name": "undici",
+        "title": "undici vulnerable to response truncation via oversized chunked responses in the dump interceptor",
+        "url": "https://github.com/advisories/GHSA-2gqq-gqf2-x968",
+        "severity": "low",
+        "range": ">=7.1.0 <7.29.1"
+      },
+      "GHSA-w293-vg96-wgc3": {
+        "name": "undici",
+        "title": "undici vulnerable to TLS certificate validation bypass via dropped connect options in BalancedPool",
+        "url": "https://github.com/advisories/GHSA-w293-vg96-wgc3",
+        "severity": "high",
+        "range": ">=7.24.1 <7.29.1"
+      },
+      "GHSA-8436-99hf-9mmv": {
+        "name": "undici",
+        "title": "undici vulnerable to caching and replay of unsafe HTTP method responses",
+        "url": "https://github.com/advisories/GHSA-8436-99hf-9mmv",
+        "severity": "low",
+        "range": ">=7.0.0 <7.29.1"
+      },
+      "GHSA-rx4f-c7p8-82vq": {
+        "name": "undici",
+        "title": "undici vulnerable to Denial of Service via WebSocketStream unclean close",
+        "url": "https://github.com/advisories/GHSA-rx4f-c7p8-82vq",
+        "severity": "moderate",
+        "range": ">=7.0.0 <7.29.1"
+      },
+      "GHSA-4qv8-2p9j-2685": {
+        "name": "undici",
+        "title": "undici vulnerable to Denial of Service via unbounded memory in the EventSource parser",
+        "url": "https://github.com/advisories/GHSA-4qv8-2p9j-2685",
+        "severity": "moderate",
+        "range": ">=7.0.0 <7.30.1"
+      },
+      "GHSA-f72v-6w45-q472": {
+        "name": "undici",
+        "title": "undici vulnerable to Subresource Integrity bypass via non-lowercase algorithm tokens",
+        "url": "https://github.com/advisories/GHSA-f72v-6w45-q472",
+        "severity": "moderate",
+        "range": ">=7.15.0 <7.30.1"
+      },
+      "GHSA-xjj6-f33q-929c": {
+        "name": "undici",
+        "title": "undici vulnerable to Denial of Service via unhandled error on excessive content-encodings",
+        "url": "https://github.com/advisories/GHSA-xjj6-f33q-929c",
+        "severity": "high",
+        "range": ">=7.18.0 <7.30.1"
+      },
+      "GHSA-4w7w-5xrc-9h26": {
+        "name": "undici",
+        "title": "undici vulnerable to cache poisoning and cross-user disclosure via cross-origin redirects",
+        "url": "https://github.com/advisories/GHSA-4w7w-5xrc-9h26",
+        "severity": "high",
+        "range": ">=7.0.0 <7.30.1"
+      },
+      "GHSA-2m5v-pch6-74hx": {
+        "name": "undici",
+        "title": "undici vulnerable to TLS certificate validation bypass via dropped tls options in Agent",
+        "url": "https://github.com/advisories/GHSA-2m5v-pch6-74hx",
+        "severity": "high",
+        "range": ">=7.0.0 <7.30.1"
+      },
+      "GHSA-qrxm-fqhp-jwvm": {
+        "name": "undici",
+        "title": "undici vulnerable to Denial of Service via TLS 1.2 certificate-changing renegotiation",
+        "url": "https://github.com/advisories/GHSA-qrxm-fqhp-jwvm",
+        "severity": "high",
+        "range": ">=7.0.0 <7.30.1"
+      },
+      "GHSA-9fm3-97px-rjf6": {
+        "name": "undici",
+        "title": "undici WebSocket client vulnerable to Denial of Service via unbounded automatic PONG buffering",
+        "url": "https://github.com/advisories/GHSA-9fm3-97px-rjf6",
+        "severity": "moderate",
+        "range": ">=7.0.0 <7.30.1"
+      },
+      "GHSA-55wc-3pg8-jfw6": {
+        "name": "undici",
+        "title": "undici vulnerable to Denial of Service via unhandled exception in the decompress interceptor",
+        "url": "https://github.com/advisories/GHSA-55wc-3pg8-jfw6",
+        "severity": "moderate",
+        "range": ">=7.15.0 <7.30.1"
+      },
+      "GHSA-698v-4r3x-3vcv": {
+        "name": "vite",
+        "title": "launch-editor: escapeCmdArgs() omits % escaping on Windows",
+        "url": "https://github.com/advisories/GHSA-698v-4r3x-3vcv",
+        "severity": "moderate",
+        "range": ">=8.3.0 <=8.3.2"
+      },
+      "GHSA-r825-w8mm-5pxw": {
+        "name": "vite",
+        "title": "launch-editor: Editor CLI flag misinterpretation causing arbitrary command execution for some editors",
+        "url": "https://github.com/advisories/GHSA-r825-w8mm-5pxw",
+        "severity": "moderate",
+        "range": ">=8.3.0 <=8.3.2"
+      },
+      "GHSA-587h-7wmj-h5pm": {
+        "name": "vite",
+        "title": "launch-editor: `fs.existsSync()` existence check can be bypassed on Windows",
+        "url": "https://github.com/advisories/GHSA-587h-7wmj-h5pm",
+        "severity": "high",
+        "range": ">=8.3.0 <=8.3.2"
+      },
+      "GHSA-9jrq-w75r-8gcw": {
+        "name": "vite",
+        "title": "Vite: Cross origin script execution through Vite custom middleware",
+        "url": "https://github.com/advisories/GHSA-9jrq-w75r-8gcw",
+        "severity": "low",
+        "range": ">=8.3.0 <=8.3.2"
+      },
+      "GHSA-rq7h-c2jc-7f22": {
+        "name": "vite",
+        "title": "Vite: Files outside `server.fs.allow` could be served when project paths match system paths on non-Windows machine",
+        "url": "https://github.com/advisories/GHSA-rq7h-c2jc-7f22",
+        "severity": "moderate",
+        "range": ">=8.3.0 <=8.3.2"
+      },
+      "GHSA-vfpm-58rq-9qcg": {
+        "name": "vite",
+        "title": "Vite: First 4 bytes of files outside of `server.fs` setting is exposed by `?vite-wasm-instance`",
+        "url": "https://github.com/advisories/GHSA-vfpm-58rq-9qcg",
+        "severity": "moderate",
+        "range": ">=8.3.0 <=8.3.2"
+      },
+      "GHSA-8r88-6cj9-9fh5": {
+        "id": 1117663,
+        "url": "https://github.com/advisories/GHSA-8r88-6cj9-9fh5",
+        "title": "auth-js Vulnerable to Insecure Path Routing from Malformed User Input",
+        "severity": "low",
+        "vulnerable_versions": "<=2.69.1",
+        "cwe": [
+          "CWE-22"
+        ],
+        "cvss": {
+          "score": 0,
+          "vectorString": null
+        }
+      }
+    }
+  },
+  "fixes": {
+    "wrangler": {
+      "from": "4.125.0",
+      "to": "4.169.0"
+    },
+    "family_backend_vite": {
+      "from": "8.3.0",
+      "to": "8.3.6",
+      "note": "Reuses already-qualified root Vite pin."
+    },
+    "family_backend_vitest": {
+      "from": "4.1.11",
+      "to": "4.1.12",
+      "note": "Reuses already-qualified root Vitest pin."
+    },
+    "lock_resolution": "Only the selected tool closures and deduplication changed. No browser package version or integrity changed. No automatic forced audit fix or PWA downgrade."
+  },
+  "dispositions": [
+    {
+      "packages": [
+        "@hono/node-server",
+        "hono"
+      ],
+      "status": "not_in_deployed_runtime",
+      "reason": "Stock TREK Node server is absent from the asset-only Worker and emitted browser graph. Family Edge imports use their separately checked SDK closure. No stock Node security issue is treated as a live Family vulnerability."
+    },
+    {
+      "packages": [
+        "glob"
+      ],
+      "status": "retained_build_only_with_scoped_disposition",
+      "reason": "Workbox get-file-details uses globSync with versioned build glob patterns and no AbortSignal. The cited issue concerns aborted async walks on attacker-influenced patterns/trees. rimraf is a local tooling dependency, not a Family HTTP endpoint. No user-data glob input is accepted by this build flow. Patched glob14 would cross dependent majors; no forced override or PWA downgrade."
+    },
+    {
+      "packages": [
+        "minimatch"
+      ],
+      "status": "retained_build_lint_only_with_scoped_disposition",
+      "reason": "The affected optimization processes attacker-controlled patterns. Current build/lint patterns are repository-controlled, never supplied by Family requests; none of the affected package names is emitted. The prescribed11.0.1 change crosses dependent majors; defer a compatible upstream tool update rather than force an unqualified override."
+    },
+    {
+      "packages": [
+        "@supabase/auth-js@2.68.0"
+      ],
+      "status": "affected_package_present_but_reported_methods_not_used",
+      "advisory": "GHSA-8r88-6cj9-9fh5",
+      "reason": "None of 13 local handlers calls getUserById/deleteUser/updateUserById/listFactors/deleteFactor. The invitation handler uses inviteUserByEmail; caller validation uses getUser. No SDK/authentication rewrite made. Exact hosted bundle enforcement remains separate."
+    }
+  ],
+  "notices": {
+    "family_settings_source_link_fixed_on_phone": true,
+    "family_legal_link_in_desktop_and_phone": true,
+    "languages": [
+      "en",
+      "es"
+    ],
+    "assets": [
+      "legal/index.html",
+      "legal/AGPL-3.0.txt",
+      "legal/GPL-3.0.txt",
+      "legal/LGPL-3.0.txt",
+      "legal/DATA-NOTICE.md",
+      "third-party-licenses.md"
+    ],
+    "license_copies_exact_source_bytes": true,
+    "text_UTF8_rules": 5,
+    "service_worker_excludes_legal_paths_from_SPA_fallback": true,
+    "offline_legal_documents_precached": true,
+    "scope": "GNU copies and third-party notices preserve terms; they do not grant rights or establish license compatibility."
+  },
+  "source_and_terms": {
+    "typescript_program_files": 10276,
+    "private_backend_files_in_typescript_program": [],
+    "file_list_sha256": "cf1565161272f17d385ff50163ff10b047cb3ed1920f6bdd6ccf9d3871254212",
+    "scope": "Technical compile evidence only, not a legal component classification.",
+    "source_policy": "Preserve private backend by default; assess complete website source offer with public API/build material. An owner-controlled compatible source grant is an alternative, not inferred authority.",
+    "publisher_guard": "Unchanged; refuses public backend publication.",
+    "remaining": [
+      "Verify exact website/private-backend publication boundary and reproduction of public website source.",
+      "Finish Hippocratic, Mapbox account/service terms and LGPL source/recombination obligations.",
+      "Hosted Edge/Auth qualification and recovery/staging before release."
+    ]
+  },
+  "validation": {
+    "node": "24.22.2",
+    "client_tests": 211,
+    "backend_adapter_tests": 549,
+    "node_script_tests": 8,
+    "browser_document_checks": 24,
+    "browser_external_requests": 0,
+    "client_typescript": "passed",
+    "backend_adapter_typescript": "passed",
+    "browser_chunks": 397,
+    "package_provenance_verified_files": 3015,
+    "artifact_secret_scan": "passed445 files",
+    "wrangler_local_dry_run": "passed4.169.0, no bindings, no activation",
+    "backend_carryover": "120 original entries,12 audited revisions,108 original baselines,20 verified patches,42 additions",
+    "raw_backend_import": "472 files,186 historical plus5 forward migrations,7 verified patches; no schema execution"
+  },
+  "raw_receipts_sha256": {
+    "s07b1-npm-audit.json": "72ffc3fe1251f6018a894fc907359bf64952db4b44d446f5a0f365ea830b3965",
+    "s07b1-npm-audit-patched.json": "867f90771394dd0cb4ee443f37e6d5eb3141374f771648cbf371115fea220b7e",
+    "s07b1-edge-npm-query.json": "7c739de141b4e1b134b9f5f22470a32fd5dc4e56c6e715941e7a364659b0f42e",
+    "s07b1-edge-npm-advisories.json": "6cd0eaa48db094415d816e00b296c188a406dddb0b971aca44d02340b7ec512e",
+    "s07b1-patched-cli-audit.json": "74f902d42e66a13dcb2720f00f6124c9b079511265342ee200aa83d25120017a",
+    "s07b1-browser-final.json": "cfdce2e1e1387149565c36beb3e9af1e3a29c68682177b873ff1093ad2434e94",
+    "s07b1-wrangler-dry-run.log": "7dbc45b146711602a2bc2d5a52cca4a44f0b574677f33442d5f98fc8a370a0f6",
+    "s07b1-final-node-tests.log": "77251e4d9880ae4fe954e6efc524c566b09070128faa449eead615c87133ad14",
+    "s07b1-client-tests-node24.log": "2a06d7b2d697af2dda92caba1a7f9b31a0a8c33ff8eb91aff998301bbf02d187",
+    "s07b1-family-tests-node24.log": "d4bb82967720564cdb1f3f5098e99122b9bdf38551799ee70332eba4772859ec"
+  },
+  "source_sha256": {
+    "package.json": "220c4ed36bc7d46886a90e120c8de52de5387a85b5d50c163b34c06f936fd80b",
+    "package-lock.json": "f102666e8910dc2e8e4fc441ff1db18c0d2c84b1c9f67253a130ac986bf476c6",
+    "family-backend/package.json": "82d9bce426cb0fe58c4ca0ae55d99eb5b9714e26e796a40af14723f9ae9624be",
+    "client/vite.config.js": "f3ffb86ab59ec2c9c32e68e601c7028087875833988aee1b4caea18aba0a538b",
+    "client/public/_headers": "9b0d76cee83b36b93d9605480450db7e89b0714be7bc69aba0dbb738beff6e60",
+    "client/publicClientConfig.mjs": "c693b7bd61c20c25414eff202708036d964159da077cf02e2b30e0e77739e19c",
+    "client/familyLegalAssets.mjs": "8777557fe2dd02b9e68f0d5880237b79ecc2ca7ea2b276fd22f807c3cd0d9aa6",
+    "client/verifyLegalAssets.mjs": "5fdb06c01c7b1521f0579f0dd83ac19982632155c4614910df2bf2fcc5144925",
+    "client/familyLegalAssets.test.mjs": "b659797984c275165130c1b10dbabbd6166d3d3b5d20ef0128f251997d23cb73",
+    "client/src/integrations/family/FamilyLegalLink.tsx": "b0fdbeb1b89f82e66cbe9eb0d8a0246266c951425e9cd0a7273f27157394d5d5",
+    "client/src/integrations/family/FamilyLegalSettings.test.tsx": "2bbe17cb318b0be5c817c539c11c7e11b30c6f3df9974e241f35e1a70d35165d",
+    "client/src/mobile/screens/settings/MSettings.tsx": "ea23d8e19eadf10a448de40089a7296928c5910305028aa5c590887d42dfd33d",
+    "client/src/pages/SettingsPage.tsx": "4eca29de1a86672189a3c595e568b217ce5d47a792e345ae88e01337ff483285",
+    "scripts/family/check-legal-browser.mjs": "64a2ebcd7ce8a7a95b6d5230b81a55bb097405f8d634ae09b89b39afb9715629",
+    "scripts/family/source_boundary.py": "95e495965afd6827a7383d4fb80af8736337fb88706824c2601eb102c576cbf7",
+    "licenses/GPL-3.0.txt": "c61f12da7cdad526bdcbed47a4c0a603e60dbbfdaf8b66933cd088e9132c303f",
+    "licenses/LGPL-3.0.txt": "cfbd94ea9bfe6d0809fd2bebe2e0979cc8de9aca77f1a49eae11c474400e309e",
+    "licenses/source-record.json": "9ff853b6a240a4a2b156bcabfc82fe4e603758cd013491f4ae6f3a4fc3314e0e"
+  }
+}

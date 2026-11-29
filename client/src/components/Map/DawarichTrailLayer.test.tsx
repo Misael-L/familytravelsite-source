@@ -34,7 +34,7 @@ import { DAWARICH_DAY_COLORS, DAWARICH_TRAIL_CASING } from './dawarichTrail'
 // Leaflet itself is irrelevant here. What is under test is which polylines are
 // asked for and with what options, so the mock reflects the props back as data
 // attributes and the assertions read them in render order.
-vi.mock('react-leaflet', () => ({
+vi.mock('./leafletBinding', () => ({
   Polyline: ({
     positions,
     pathOptions,

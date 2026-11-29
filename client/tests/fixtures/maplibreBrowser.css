@@ -1,0 +1,39 @@
+.gl-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-block: 8px;
+}
+.gl-map {
+  inline-size: 100%;
+  block-size: 60vh;
+}
+.gl-status {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.gl-pin {
+  font: inherit;
+}
+.render-pin-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.render-pin {
+  font: inherit;
+  inline-size: 28px;
+  block-size: 28px;
+}
+.render-reference {
+  inline-size: 12px;
+  block-size: 12px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.library-pin {
+  inline-size: 28px;
+  block-size: 36px;
+  overflow: hidden;
+}

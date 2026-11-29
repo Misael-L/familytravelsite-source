@@ -1,6 +1,20 @@
 import type { TranslationStrings } from '../types';
 
 const dayplan: TranslationStrings = {
+  'planner.relativeDays.one': '{count} nap · Még nincsenek dátumok',
+  'planner.relativeDatesHelp.one':
+    'Válaszd ki a {count} napos útiterv kezdetét. A napok, látogatások és jegyzetek a helyükön maradnak.',
+  'planner.relativeDays': '{count} nap · Még nincsenek dátumok',
+  'planner.chooseTripDates': 'Utazási dátumok kiválasztása',
+  'planner.chooseDates': 'Dátumok kiválasztása',
+  'planner.relativeDatesHelp':
+    'Válaszd ki a {count} napos útiterv kezdetét. A napok, látogatások és jegyzetek a helyükön maradnak.',
+  'planner.assignedEnd': 'Befejezés: {date}',
+  'planner.saveDates': 'Dátumok mentése',
+  'planner.retryDateSave': 'Mentés újrapróbálása',
+  'planner.reloadDates': 'A dátumok kiválasztása előtt töltsd újra az utazást.',
+  'planner.saveDatesError': 'Az utazási dátumok mentése nem sikerült. Próbáld újra.',
+  'planner.tripStartDate': 'Utazás kezdőnapja',
   'dayplan.icsTooltip': 'Naptár exportálása (ICS)',
   'dayplan.emptyDay': 'Nincs tervezett hely erre a napra',
   'dayplan.addPlaceHere': 'Hely hozzáadása ehhez a naphoz',

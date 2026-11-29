@@ -10,8 +10,10 @@ import { useAddonStore } from '../../store/addonStore';
 import { useAuthStore } from '../../store/authStore';
 import { useBackgroundTasksStore } from '../../store/backgroundTasksStore';
 import { useInAppNotificationStore } from '../../store/inAppNotificationStore';
+import { useJourneyStore } from '../../store/journeyStore';
 import { useSettingsStore } from '../../store/settingsStore';
 import { useTripStore } from '../../store/tripStore';
+import { useTripJournalLinkStore } from '../../store/tripJournalLinkStore';
 import { isAuthed } from '../../sync/authGate';
 import { captureFamilyActor, observeFamilyActor } from './actorContext';
 import { onFamilyActorChange } from './actorEvents';
@@ -22,6 +24,7 @@ import { clearFamilyImportJobs } from './bookingImportJobs';
 import { createFamilyFilePreviewPort } from './filePreview';
 import { subscribeNativeFamilyMapSettings } from './familyMapProjection';
 import { FamilyIdentityRegistry } from './identity';
+import { routeFamilyInvitationCallback } from './invitationCallback';
 import { onSupabaseAuthStateChange } from './legacy/data/supabase/auth';
 import { getDataPlane, getSupabaseAnonKey, getSupabaseUrl } from './legacy/data/supabase/env';
 import { useFamilyFeatureStore } from './legacy/store/familyFeatureStore';
@@ -123,6 +126,8 @@ function resetNativeActorState() {
   useTripStore.getState().resetTrip();
   useSettingsStore.getState().resetSettings();
   useAddonStore.getState().resetAddons();
+  useTripJournalLinkStore.getState().clear();
+  useJourneyStore.getState().clear();
   clearFamilyImportJobs();
   useBackgroundTasksStore.setState({ tasks: [] });
   useInAppNotificationStore.setState({
@@ -137,6 +142,7 @@ function resetNativeActorState() {
 /** Install backend connections before the copied frontend starts its boot probes. */
 export function installFamilyFrontend() {
   if (getDataPlane() !== 'supabase') return;
+  routeFamilyInvitationCallback();
   uninstall?.();
   const releaseSourceOwner = installFamilyNativeSourceOwnership();
   const releaseDatabaseGuard = installFamilyOfflineDatabaseGuard();

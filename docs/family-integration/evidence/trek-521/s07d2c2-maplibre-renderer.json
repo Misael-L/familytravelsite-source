@@ -1,0 +1,527 @@
+{
+  "format": "family-maplibre-renderer-qualification-v1",
+  "status": "renderer_primitives_local_tested_application_provider_transition_pending",
+  "implementation_commit": "a50edd233915fd070fe108a1fc4fa2713416901b",
+  "application_fix_commit": "4e712574b466b123c6f49460810ad7c4f96dcdd0",
+  "original_commit": "c7be70a5748e97f1973cb8a0a2091cf0584b9f51",
+  "production_mutations": 0,
+  "publications": 0,
+  "outside_chat_action_needed_for_next_local_work": false,
+  "source_sha256": {
+    "client/package.json": "6b873e229ca1f6d1a9227db1c0a57a91adeb38090830425f912a721234e682d0",
+    "client/scripts/check-leaflet-binding-browser.mjs": "b314e267cbe3242b096ed92a8aa4b178f341da34d9ba57b31ead2acdbfb358eb",
+    "client/scripts/check-maplibre-browser.mjs": "2cc9dfa90cf148ef03a00008296b27e0a018ae5ed232e1477fb325f4488d14a9",
+    "client/scripts/map-browser-fixture.mjs": "fa178fe6adbd751ed4e6def65a2773e2f4dd85e46ec48ffd921ac81c3ab21db2",
+    "client/src/native/offlineTiles.test.ts": "6d17c53c5f74a904759494d9d80f6e74694313f99242f7697af1418ff794d062",
+    "client/src/native/offlineTiles.ts": "dcf615275aca134a72fa05b770c766c5582a5a628b0a38c79d8f315efbc78a8e",
+    "client/src/sync/glPrefetcher.ts": "2740dfba5830553e2b49b58486975085776cbce2405049fd4901077aae3d47c8",
+    "client/src/utils/glFontFaces.ts": "9a08bb3ead68662661bc942c062138b50c7676c13a8edb3f63a2fe2c34b86146",
+    "client/tests/fixtures/maplibreBrowser.css": "cafc0b2820885f461bd41cebb5645363ac30d4fab53fa53a00b436da2045cfaa",
+    "client/tests/fixtures/maplibreBrowser.ts": "b4fc22b5a282bcc83baf90e59f933bbf69862e75e80bed98c90b7e72d42addfa",
+    "client/tests/fixtures/maplibreScene.ts": "a17ecdb111bfdab3c0d2acccf9fc7c70928244ab9922b7a82a09ef1aa29f078a",
+    "client/tests/unit/sync/glPrefetcher.test.ts": "de35de9ce2c37e24987d2462cc562e17e306cf3575ebba7071443c6d0be1d384"
+  },
+  "font_defect": {
+    "observed": "Cached font-faces URLs escaped the protocol; style preparation did not cache declared font files",
+    "before_fix_unit_cases": {
+      "failed": 2,
+      "passed": 28
+    },
+    "after_fix_unit_cases": {
+      "passed": 30,
+      "failed": 0
+    },
+    "contract": [
+      "Visit shorthand/ranged declarations without mutation or lost Unicode-range metadata",
+      "Cache only referenced families and deduplicate file URLs using the existing pool/CORS policy",
+      "Preserve malformed values and embedded data fonts; rewrite declared HTTPS files onto the protocol"
+    ],
+    "real_browser_regression": "Requires a protocol font request and refuses any escaped font HTTPS request"
+  },
+  "regressions": {
+    "files": [
+      {
+        "path": "tests/integration/mapProviderSettings.test.tsx",
+        "tests": 4
+      },
+      {
+        "path": "src/components/Journey/JourneyMap.test.tsx",
+        "tests": 65
+      },
+      {
+        "path": "src/components/Settings/MapSettingsTab.test.tsx",
+        "tests": 33
+      },
+      {
+        "path": "src/components/Journey/JourneyMapGL.test.tsx",
+        "tests": 52
+      },
+      {
+        "path": "src/components/Map/MapViewGL.test.tsx",
+        "tests": 124
+      },
+      {
+        "path": "src/components/Settings/MapboxPreview.test.tsx",
+        "tests": 21
+      },
+      {
+        "path": "src/components/Map/MapViewAuto.offline.test.tsx",
+        "tests": 7
+      },
+      {
+        "path": "tests/unit/sync/glPrefetcher.test.ts",
+        "tests": 17
+      },
+      {
+        "path": "src/components/Settings/useMapSettingsForm.test.ts",
+        "tests": 12
+      },
+      {
+        "path": "src/components/Map/MapViewAuto.webgl.test.tsx",
+        "tests": 3
+      },
+      {
+        "path": "src/components/Map/mapboxSetup.test.ts",
+        "tests": 14
+      },
+      {
+        "path": "src/components/Map/glSupport.test.ts",
+        "tests": 15
+      },
+      {
+        "path": "src/utils/webgl.test.ts",
+        "tests": 6
+      },
+      {
+        "path": "src/native/offlineTiles.test.ts",
+        "tests": 13
+      },
+      {
+        "path": "src/native/glSchemes.test.ts",
+        "tests": 2
+      },
+      {
+        "path": "src/components/Map/glProviders.test.ts",
+        "tests": 8
+      },
+      {
+        "path": "src/native/tileCache.test.ts",
+        "tests": 5
+      },
+      {
+        "path": "src/components/Map/offlineBasemap.test.ts",
+        "tests": 4
+      },
+      {
+        "path": "src/components/Settings/mapSettingsModel.test.ts",
+        "tests": 4
+      },
+      {
+        "path": "src/sync/openCacheStorage.test.ts",
+        "tests": 2
+      }
+    ],
+    "test_files_passed": 20,
+    "tests_passed": 411,
+    "tests_skipped": 0,
+    "new_contract_cases": 2,
+    "full_suite_claimed": false
+  },
+  "gl_browser": {
+    "qualification_only": true,
+    "application_integration": false,
+    "results": [
+      {
+        "viewport": "desktop",
+        "passed": true,
+        "checks": [
+          "WebGL2 and actual worker",
+          "clickable attribution",
+          "literal popup content",
+          "mouse/touch pin drag",
+          "zoom control",
+          "3D extrusion",
+          "terrain elevation 1234m",
+          "globe round trip",
+          "container resize",
+          "map removal/recreation",
+          "cached font and terrain",
+          "uncached resource rejection"
+        ],
+        "state": {
+          "epoch": 3,
+          "removed": 2,
+          "drags": 1,
+          "lateResizes": 0,
+          "cached": true,
+          "protocolRequests": [
+            "trek-offline://tiles.openfreemap.org/maplibre-fixture/style.json",
+            "trek-offline://tiles.openfreemap.org/maplibre-fixture/fixture-font.ttf",
+            "trek-offline://tiles.openfreemap.org/maplibre-fixture/dem/0/0/0.png"
+          ],
+          "missingRejected": true,
+          "errors": [],
+          "ready": true,
+          "zoom": 14,
+          "pitch": 0,
+          "terrain": true,
+          "elevation": 1234,
+          "labels": [
+            "Paris",
+            "\u05d9\u05e8\u05d5\u05e9\u05dc\u05d9\u05dd",
+            "\u0627\u0644\u0642\u0627\u0647\u0631\u0629"
+          ],
+          "buildingFeatures": 0,
+          "pin": [
+            2.3522,
+            48.8566
+          ],
+          "canvas": [
+            1264,
+            540
+          ],
+          "webgl2": true,
+          "canvasCount": 1
+        },
+        "initialWorkerCount": 1,
+        "cachedWorkerCount": 1,
+        "final_worker_count": 0,
+        "final_canvas_count": 0,
+        "blocked_fixture_requests": [
+          "https://tiles.openfreemap.org/maplibre-fixture/missing.png",
+          "https://tiles.openfreemap.org/maplibre-fixture/style.json"
+        ],
+        "page_errors": [],
+        "csp_violations": []
+      },
+      {
+        "viewport": "phone",
+        "passed": true,
+        "checks": [
+          "WebGL2 and actual worker",
+          "clickable attribution",
+          "literal popup content",
+          "mouse/touch pin drag",
+          "zoom control",
+          "3D extrusion",
+          "terrain elevation 1234m",
+          "globe round trip",
+          "container resize",
+          "map removal/recreation",
+          "cached font and terrain",
+          "uncached resource rejection"
+        ],
+        "state": {
+          "epoch": 3,
+          "removed": 2,
+          "drags": 1,
+          "lateResizes": 0,
+          "cached": true,
+          "protocolRequests": [
+            "trek-offline://tiles.openfreemap.org/maplibre-fixture/style.json",
+            "trek-offline://tiles.openfreemap.org/maplibre-fixture/fixture-font.ttf",
+            "trek-offline://tiles.openfreemap.org/maplibre-fixture/dem/0/0/0.png"
+          ],
+          "missingRejected": true,
+          "errors": [],
+          "ready": true,
+          "zoom": 14,
+          "pitch": 0,
+          "terrain": true,
+          "elevation": 1234,
+          "labels": [
+            "Paris",
+            "\u05d9\u05e8\u05d5\u05e9\u05dc\u05d9\u05dd",
+            "\u0627\u0644\u0642\u0627\u0647\u0631\u0629"
+          ],
+          "buildingFeatures": 0,
+          "pin": [
+            2.3522,
+            48.8566
+          ],
+          "canvas": [
+            374,
+            506
+          ],
+          "webgl2": true,
+          "canvasCount": 1
+        },
+        "initialWorkerCount": 1,
+        "cachedWorkerCount": 1,
+        "final_worker_count": 0,
+        "final_canvas_count": 0,
+        "blocked_fixture_requests": [
+          "https://tiles.openfreemap.org/maplibre-fixture/missing.png",
+          "https://tiles.openfreemap.org/maplibre-fixture/style.json"
+        ],
+        "page_errors": [],
+        "csp_violations": []
+      }
+    ],
+    "real_engine": "maplibre-gl@6.16.0",
+    "checkpoint_count_per_viewport": 12,
+    "real_webgl2": true,
+    "real_tile_worker": true,
+    "mocked_engine": false,
+    "cache_storage": "Real isolated Chrome Cache Storage, explicitly seeded",
+    "protocol_registration": "Manual browser probe; native platform gate not emulated",
+    "manual_visual_review": [
+      "Desktop synthetic buildings and Latin/Arabic/Hebrew labels",
+      "Globe silhouette"
+    ],
+    "successful_external_network_requests": 0,
+    "expected_aborted_https_requests_per_viewport": 2,
+    "native_or_hosted_acceptance_claimed": false,
+    "fixture_assets_sha256": {
+      "assets/client.css": "2278e90492bd64502a12f069b4fbe981a4bac303a213b9f3d66c4cd462346586",
+      "assets/gl-fixture.js": "f6886e23d83e53c6a304339990ebc7d57aac0c5b10498262c2bb4948fc13f61b",
+      "assets/maplibre-gl-worker-BslLc_p7.js": "0e13eedb49688356b94d44725aa875052efe2b9a917627e7f2aa063a51e7143b"
+    },
+    "screenshots_sha256": {
+      "phone-buildings.png": "2b8f3f3213134e44025ec28accbb766ed175bb8a30bd1eabd64930e7a6b87b95",
+      "phone-globe.png": "1a659a8a160d13e918efd58a0fa00e14ae470531090ca3a2bd4b5603f390850d",
+      "desktop-globe.png": "658bee158b7ba6b4d45efa4435e8d25b316f4491b4c8e3affe5557deeea92bde",
+      "desktop-buildings.png": "036aa0af321b91219a5b4bac46af46fe81dce9ef67c5383ef98ace972b597b10"
+    },
+    "private_module_map_sha256": "776a6eb1568585fd89db3e88cee99d5669e4188568522faabb5b12b8b90df612",
+    "verified_packages": 4,
+    "verified_dependency_files": 17,
+    "verified_js_chunks": 2
+  },
+  "leaflet_browser": {
+    "qualification_only": true,
+    "application_integration": false,
+    "results": [
+      {
+        "viewport": "desktop",
+        "real_drag": "mouse",
+        "passed": true,
+        "page_errors": 0,
+        "external_requests": 0,
+        "csp_violations": 0,
+        "counted_cluster_reveal_and_redraw": true,
+        "pending_chunk_cancellation_and_remount": true
+      },
+      {
+        "viewport": "phone",
+        "real_drag": "touch",
+        "passed": true,
+        "page_errors": 0,
+        "external_requests": 0,
+        "csp_violations": 0,
+        "counted_cluster_reveal_and_redraw": true,
+        "pending_chunk_cancellation_and_remount": true
+      }
+    ],
+    "body_assertion_proof": {
+      "body_assertions": 24,
+      "assertion_asts_unchanged": true
+    },
+    "fixture_assets_byte_identical_to_s07d2b": true,
+    "fixture_assets_sha256": {
+      "assets/binding-fixture.js": "312691fe57c04f2901569e94861ed64d32beb2dade03a446e7d695a4828e2a1e",
+      "assets/client.css": "3d3d2e95928dd75e54aa55d4e50700afdae160d113639888eec289e1edd630c4"
+    },
+    "verified_packages": 5,
+    "verified_dependency_files": 23
+  },
+  "resource_fixtures": {
+    "font_path": "client/public/fonts/Poppins-Regular.ttf",
+    "font_sha256": "7e65201e9b79159e2300267cc885e16c8dcef2424cdfa09a29bfb0980a94a7ba",
+    "font_already_in_repository": true,
+    "terrain": "256px in-memory Terrarium tile, RGB 132/210/0, 1234m; no provider data"
+  },
+  "quality": {
+    "client_types": "passed; existing include/exclude policy",
+    "new_helper_fixture_standalone_strict_types": "passed",
+    "touched_new_ts_files": 7,
+    "targeted_eslint_errors": 0,
+    "targeted_eslint_warnings": 0,
+    "browser_driver_eslint_scope": "Existing scripts exclusion; syntax and runtime checked",
+    "mjs_syntax_checks": "passed",
+    "gates": [
+      {
+        "gate": "layer",
+        "exit_code": 0,
+        "log": "/private/tmp/family-trek-521-delivery-20261126/s07d2c2-layer-gate.log",
+        "sha256": "6fbacc6851074d77a8d57fb0eedb0212869a115d2e12194647a8cddaae3dbfd2"
+      },
+      {
+        "gate": "offline",
+        "exit_code": 0,
+        "log": "/private/tmp/family-trek-521-delivery-20261126/s07d2c2-offline-gate.log",
+        "sha256": "be8cab0f68dfdc6a1a9b1eccdc89aa9c9b4991d423fe93d1e900effcc4e7c55c"
+      },
+      {
+        "gate": "size",
+        "exit_code": 0,
+        "log": "/private/tmp/family-trek-521-delivery-20261126/s07d2c2-size-gate.log",
+        "sha256": "ecb6a4f41466b52d1e5e75f7c34d3bd06d606b040d59408078d5033511aec8ed"
+      },
+      {
+        "gate": "format",
+        "exit_code": 0,
+        "log": "/private/tmp/family-trek-521-delivery-20261126/s07d2c2-format-gate.log",
+        "sha256": "50485a582cdf925cb6d93b1d71b7aef1eb424d889451aba3017d87a140b3d9cf"
+      },
+      {
+        "gate": "theme",
+        "exit_code": 0,
+        "log": "/private/tmp/family-trek-521-delivery-20261126/s07d2c2-theme-gate.log",
+        "sha256": "3d77f3b2bd3999ecd73acded1f46dfa7a1c05c9b9828f4bda115926d52a2f415"
+      },
+      {
+        "gate": "rtl",
+        "exit_code": 0,
+        "log": "/private/tmp/family-trek-521-delivery-20261126/s07d2c2-rtl-gate.log",
+        "sha256": "04ead33d4540ada7630d1f08043a8e9b23f66c92cc9ccf5768204add4e6d58cb"
+      },
+      {
+        "gate": "dup",
+        "exit_code": 0,
+        "log": "/private/tmp/family-trek-521-delivery-20261126/s07d2c2-dup-gate.log",
+        "sha256": "6bfd2e561ab643895f2140c89e93e3baf03fcfe775593360b3c121a6d1b60ef7"
+      },
+      {
+        "gate": "pairs",
+        "exit_code": 0,
+        "log": "/private/tmp/family-trek-521-delivery-20261126/s07d2c2-pairs-gate.log",
+        "sha256": "63097f91047522273e4d92892cd1e558aaab99a7929028de81bd5c9013107c1c"
+      },
+      {
+        "gate": "skip",
+        "exit_code": 0,
+        "log": "/private/tmp/family-trek-521-delivery-20261126/s07d2c2-skip-gate.log",
+        "sha256": "44b933383bdb0440d61646c10e4aa2be1d6cfc27817be66d3f346716bf45545c"
+      }
+    ],
+    "baselines_changed": false,
+    "unused_inventory": {
+      "other_issue_file_entries": 157,
+      "new_scope_file_entries": 0,
+      "full_ratchet_claimed": false
+    },
+    "full_workspace_warning_strict_ratchets_claimed": false
+  },
+  "default_website": {
+    "source_commit": "a50edd233915fd070fe108a1fc4fa2713416901b",
+    "profile": "isolated-task-planner-packing-v1",
+    "representative_family_fixture": true,
+    "production_release_build": false,
+    "metadata_shipped_as_browser_asset": false,
+    "external_runtime_services_invoked": false,
+    "verified_packages": 182,
+    "verified_dependency_files": 2980,
+    "chunks": 394,
+    "package_versions_integrities_unchanged": true,
+    "css_files": 13,
+    "css_byte_identical_to_s07d2c1": true,
+    "css_sha256": {
+      "assets/CollectionsPage-DjBpVf-k.css": "f04a1b9a8aac45ce7b8adc4aefc574b9e3a030699ced0ef16a0fd5fa697ac6ff",
+      "assets/JourneyStudioPage-B08Z4BTM.css": "d790bffb6f2b50ada495e8214dc15c63a6c599369182b26ed2b8a32c90c6b534",
+      "assets/MarkerCluster-d9yiDMe6.css": "b6beb88688a9ad468bf2ecdcc8aeac433fa027fa942b2cea47d85968a0423725",
+      "assets/TripPlannerPage-DRex2w_E.css": "791ec7019d2d594299b5557438988a4768fddec9911225b417f6ff3d619ec19e",
+      "assets/VideoPlayer-D7cUirPU.css": "b2e06cb9716bfba5a187159f98cc21f62053074423d0c02361646592ff435597",
+      "assets/assistant-F_V9leAs.css": "6ace229c8286a03b91bfc0b0d278b171e30cc17d26658b4ed1f6676c1ce774a3",
+      "assets/dashboard-DSerTjRj.css": "50f24679427b290710121cd6614e97582adad70a5dab9a97ce52244deb132380",
+      "assets/index-CwQzkF6r.css": "b90861bd74a2d3a41248db117e6c8f1aca1269bb1077450d4d9754d7697f0a7b",
+      "assets/mapbox-BZ0Nf5rg.css": "a660f493717d687d2bbe712f7544150a8f7e7cec6b8c7b773d0014f627f261b8",
+      "assets/maplibre-4BNucudu.css": "85640307398d5379465e406c49db636d303dc005543b2535d97a43fb1205fa53",
+      "assets/poiDropTarget-bW57Z6ns.css": "3af6637b10f775384784646c35bbcf4068c592d5b59f609104bb0f7a47bbf1cc",
+      "assets/usePresence-Dnc5TBva.css": "101a086efa5e1795f2baf19ace175da59c8b328b271b71686de554286b3772a9",
+      "assets/useTripPlannerPage-DU0WNo1j.css": "0a911c884ac5b0b712534a8e3b067d99716b6b701e4e025a90f5eec1a5922956"
+    },
+    "csp_headers_byte_identical_to_s07d2c1": true,
+    "csp_headers_sha256": "56cbcf5e451cea305c533232461c5d44de7fdcbf51415a2ed2941ccecee30322",
+    "fixtures_in_emitted_graph": false,
+    "foreign_project_modules": 0,
+    "stock_node_server_modules": 0,
+    "gl_split": "passed; no mixed engine chunk",
+    "artifact_scan": "passed",
+    "artifact_scan_files": 445,
+    "module_map_sha256": "df5a3e83454a7e9b169ece6e5ac0c07d04b64857209708818cf65bef2571d839"
+  },
+  "harness_provenance_correction": {
+    "worker_capture_hook": "generateBundle",
+    "reason": "Vite worker generation does not invoke writeBundle; capture the generated worker graph rather than only its URL import",
+    "worker_graph_guard": true,
+    "runtime_fixture_assets_unchanged_by_inventory_fix": true
+  },
+  "compatibility_rows": [
+    {
+      "area": "Saved provider styles",
+      "current": "S07d2c1 preserves separate saved/draft slots; its settings flows remain in the 411 passing tests.",
+      "remaining": "Production save/reload acceptance remains a hosted gate."
+    },
+    {
+      "area": "Buildings and terrain",
+      "current": "Real MapLibre fixtures render an 80m extrusion and read 1,234m synthetic terrain, including from cache, in both viewports.",
+      "remaining": "Wire and verify application controls, provider geometry and terrain data before transition."
+    },
+    {
+      "area": "Globe and quality",
+      "current": "The real renderer passes a globe/Mercator round trip; the application still keeps its existing provider-specific controls.",
+      "remaining": "Integrate the chosen app control/camera behavior and preserve saved choices."
+    },
+    {
+      "area": "Styles, labels and fonts",
+      "current": "Latin/Arabic/Hebrew fixture labels render. Declared font files now prepare/cache/rewrite correctly; cached font HTTPS escape is rejected.",
+      "remaining": "Application basemap language/style choices and Mapbox Standard disposition remain separate."
+    },
+    {
+      "area": "Native and offline maps",
+      "current": "Real browser Cache Storage/protocol requests pass for fonts and terrain; cold misses fail as expected.",
+      "remaining": "This manually registered browser probe is not native availability or device acceptance."
+    },
+    {
+      "area": "Controls and lifecycle",
+      "current": "Actual mouse/touch dragging, attribution, zoom, resize, worker/canvas teardown and recreation pass; Leaflet workflows/24 assertions remain intact.",
+      "remaining": "Full planner/Journey/settings integration and hosted acceptance precede rollout."
+    }
+  ],
+  "commands": [
+    "cd client && npm run check:maplibre-browser -- <fresh-private-output> <qualified-website-dist>",
+    "cd client && npm run check:leaflet-binding -- <fresh-private-output> <qualified-website-dist>",
+    "node scripts/family/collect-runtime.mjs <fresh-private-output>",
+    "python3 scripts/family/runtime_inventory.py --module-map <build>/chunks.json --dist <build>/dist --cache <existing-npm-cache>/_cacache --out <private-provenance>"
+  ],
+  "toolchain": {
+    "node": "24.22.2",
+    "vite": "8.3.6",
+    "vitest": "4.1.12",
+    "browser": "Local headless Chrome through Playwright; desktop and phone CDP touch"
+  },
+  "private_logs": {
+    "root": "/private/tmp/family-trek-521-delivery-20261126",
+    "sha256": {
+      "s07d2c2-font-regression-before.log": "46267f4b649a3d2dc8e3d36b01068621538cb7a2ab8e36030dac009bbf888962",
+      "s07d2c2-font-regression-after.log": "69cdf70262063a43abdbe196265cd12aa117347afaa133d2fe27e5ebd4c6a461",
+      "s07d2c2-regressions.log": "68dd3db23cfe7bb78605fa359e6825b9b16067efe06a22ad74d67e7ca2085732",
+      "s07d2c2-client-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "s07d2c2-new-strict-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "s07d2c2-original-lint.json": "55ab256e531a6e25e00f55904c4b339d997e8e33d98a9f7c1fe60315b634c90e",
+      "s07d2c2-candidate-lint.json": "ed8b2c4d034f3f2e6c27e9ddaf7cba6ed43a53a3043fa77996c3beff6327c784",
+      "s07d2c2-quality-gates.json": "acb9312d47a5188db879845685358211cf2e1d9d2055ba19a9e6ad38ca32f3aa",
+      "s07d2c2-knip-client.json": "6fcf38c1d9cccab7673a3010c0f702dbb0ef5c48f076faf1170c92bc76583eb1",
+      "s07d2c2-final-build.log": "2edb10752ea9fca6f97b2dc065ec4651995a563d60e8ab3df3f222a28187b9ce",
+      "s07d2c2-qualified-gl-browser.log": "adbbc153c255b73559d3a90eda6a384e5f67d9c02f966e45efeee12fd891d6a3",
+      "s07d2c2-qualified-leaflet-browser.log": "189e1d0ffcc5b3fcf1e887d0133ddae0a312c7ae4d43f02fa52d87b5a09fc3cb",
+      "s07d2c2-final-provenance.log": "a22757a7b3670ee4aaa63730440f627ef371e70e8506eb790c7484e36c0b6819",
+      "s07d2c2-qualified-gl-provenance.log": "a6e7934eeb6191bf0fc97665c3c02b9127a97e7a452e1bd4b4dd028acb1aecff",
+      "s07d2c2-qualified-leaflet-provenance.log": "05fa32215ddacb43fe308d0c86c86b5e637c6c47c68578cc0c5b2a0e3d77df03",
+      "s07d2c2-final-dist-scan.log": "e6e440360ec647f16ed0bebb57f1e571f25ade652ec4a21dc993bd52799aaca6",
+      "s07d2c2-final-gl-split.log": "644cbbaf7b3a9fe0ec745497ef6e14f3d868ca2768cd6751599be26d45d1965b"
+    }
+  },
+  "remaining": [
+    "S07d2c3: choose/integrate distributable GL/provider route and verify application controls, styles, terrain, language and offline parity",
+    "S07d3: exact component/source-publication obligations and publisher behavior",
+    "Hosted/recovery gates and later official native-device acceptance"
+  ],
+  "scope_limits": [
+    "No app provider migration or new MapLibre UI controls enabled",
+    "Synthetic scene/protocol primitives; not complete Mapbox Standard or native-device equivalence",
+    "No service/distribution right inferred; private-backend publisher guard unchanged",
+    "No dependency install/advisory lookup, schema, Auth, Storage, Edge or production change"
+  ]
+}

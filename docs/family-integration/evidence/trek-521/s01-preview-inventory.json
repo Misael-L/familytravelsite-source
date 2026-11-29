@@ -1,0 +1,312 @@
+{
+  "format": "family-s01-preview-inventory-v2",
+  "status": "access_protection_verified",
+  "observed_at": "2026-11-27T02:27:06.456218+00:00",
+  "completed": "Owner enabled Zero Trust and approved the separate Cloudflare CLI connection; two exact-email Access applications were applied and anonymously verified.",
+  "workers": [
+    {
+      "name": "familytravelsite",
+      "modified_on": "2026-11-26T22:07:08.648834Z",
+      "created_on": "2026-08-22T17:58:15.876619Z"
+    },
+    {
+      "name": "familytravelsite-integration-preview",
+      "modified_on": "2026-11-25T22:21:40.283629Z",
+      "created_on": "2026-10-31T21:12:42.722074Z"
+    }
+  ],
+  "routing": [
+    {
+      "worker": "familytravelsite",
+      "status": 200,
+      "result": {
+        "enabled": true,
+        "previews_enabled": true
+      },
+      "errors": []
+    },
+    {
+      "worker": "familytravelsite-integration-preview",
+      "status": 200,
+      "result": {
+        "enabled": true,
+        "previews_enabled": true
+      },
+      "errors": []
+    }
+  ],
+  "access_service": {
+    "status": 200,
+    "applications": [
+      {
+        "name": "Family production version previews - owner only",
+        "type": "self_hosted",
+        "target_worker": "familytravelsite",
+        "traffic_scope": "preview_worker",
+        "allow_rule": "Exact verified Cloudflare owner email only",
+        "allowed_identity_provider": "Cloudflare account",
+        "session_duration": "8h",
+        "app_launcher_visible": false,
+        "bypass_policies": 0
+      },
+      {
+        "name": "Family integration preview - owner only",
+        "type": "self_hosted",
+        "target_worker": "familytravelsite-integration-preview",
+        "traffic_scope": "worker",
+        "allow_rule": "Exact verified Cloudflare owner email only",
+        "allowed_identity_provider": "Cloudflare account",
+        "session_duration": "8h",
+        "app_launcher_visible": false,
+        "bypass_policies": 0
+      }
+    ]
+  },
+  "management_authorization": {
+    "client": "Official Cloudflare CLI cf@1.0.0-rc.6",
+    "approved_in_browser": true,
+    "scope": "Access management plus identity/account read and OAuth session renewal",
+    "credential_storage": "CLI-managed encrypted configuration using the OS keychain; credentials remain outside the repository."
+  },
+  "verification": {
+    "anonymous_preview_urls_checked": 24,
+    "anonymous_preview_urls_challenged": 24,
+    "normal_production_urls_checked": 3,
+    "normal_production_responses_unchanged": true,
+    "production_entry_sha256": "0188efd766cfbea51c3a92761d9e206c66a7257306e70a5acf5d8d1246f26d65",
+    "exact_email_rule_read_back": true,
+    "covered_entry_points": [
+      "Integration Worker main URL and dashboard",
+      "Ten recent version URLs for each Worker",
+      "Named Mexico route alias",
+      "Direct integration JavaScript entry asset"
+    ],
+    "probes": [
+      {
+        "url": "https://familytravelsite.lmisael0721.workers.dev/",
+        "status": 200,
+        "content_type": "text/html",
+        "sha256": "9dbc5e5635fca08ddc8a65db110c5f7d79cf9940838f16b58da032dabd7a7060",
+        "access_challenge": false
+      },
+      {
+        "url": "https://familytravelsite.lmisael0721.workers.dev/dashboard",
+        "status": 200,
+        "content_type": "text/html",
+        "sha256": "9dbc5e5635fca08ddc8a65db110c5f7d79cf9940838f16b58da032dabd7a7060",
+        "access_challenge": false
+      },
+      {
+        "url": "https://familytravelsite-integration-preview.lmisael0721.workers.dev/",
+        "status": 302,
+        "content_type": "text/html; charset=UTF-8",
+        "sha256": "12755429beb15d5eb57eafa45b8dba326343dd099bf0552038694c3856e8860e",
+        "access_challenge": true
+      },
+      {
+        "url": "https://familytravelsite-integration-preview.lmisael0721.workers.dev/dashboard",
+        "status": 302,
+        "content_type": "text/html; charset=UTF-8",
+        "sha256": "12755429beb15d5eb57eafa45b8dba326343dd099bf0552038694c3856e8860e",
+        "access_challenge": true
+      },
+      {
+        "url": "https://55b5e0a2-familytravelsite.lmisael0721.workers.dev/",
+        "status": 302,
+        "content_type": "text/html; charset=UTF-8",
+        "sha256": "12755429beb15d5eb57eafa45b8dba326343dd099bf0552038694c3856e8860e",
+        "access_challenge": true
+      },
+      {
+        "url": "https://25fadb2c-familytravelsite.lmisael0721.workers.dev/",
+        "status": 302,
+        "content_type": "text/html; charset=UTF-8",
+        "sha256": "12755429beb15d5eb57eafa45b8dba326343dd099bf0552038694c3856e8860e",
+        "access_challenge": true
+      },
+      {
+        "url": "https://68ac231e-familytravelsite.lmisael0721.workers.dev/",
+        "status": 302,
+        "content_type": "text/html; charset=UTF-8",
+        "sha256": "12755429beb15d5eb57eafa45b8dba326343dd099bf0552038694c3856e8860e",
+        "access_challenge": true
+      },
+      {
+        "url": "https://248c6cee-familytravelsite.lmisael0721.workers.dev/",
+        "status": 302,
+        "content_type": "text/html; charset=UTF-8",
+        "sha256": "12755429beb15d5eb57eafa45b8dba326343dd099bf0552038694c3856e8860e",
+        "access_challenge": true
+      },
+      {
+        "url": "https://47654fa2-familytravelsite.lmisael0721.workers.dev/",
+        "status": 302,
+        "content_type": "text/html; charset=UTF-8",
+        "sha256": "12755429beb15d5eb57eafa45b8dba326343dd099bf0552038694c3856e8860e",
+        "access_challenge": true
+      },
+      {
+        "url": "https://0e6dfe04-familytravelsite.lmisael0721.workers.dev/",
+        "status": 302,
+        "content_type": "text/html; charset=UTF-8",
+        "sha256": "12755429beb15d5eb57eafa45b8dba326343dd099bf0552038694c3856e8860e",
+        "access_challenge": true
+      },
+      {
+        "url": "https://0c5b8ab4-familytravelsite.lmisael0721.workers.dev/",
+        "status": 302,
+        "content_type": "text/html; charset=UTF-8",
+        "sha256": "12755429beb15d5eb57eafa45b8dba326343dd099bf0552038694c3856e8860e",
+        "access_challenge": true
+      },
+      {
+        "url": "https://4d8dafbe-familytravelsite.lmisael0721.workers.dev/",
+        "status": 302,
+        "content_type": "text/html; charset=UTF-8",
+        "sha256": "12755429beb15d5eb57eafa45b8dba326343dd099bf0552038694c3856e8860e",
+        "access_challenge": true
+      },
+      {
+        "url": "https://5392267c-familytravelsite.lmisael0721.workers.dev/",
+        "status": 302,
+        "content_type": "text/html; charset=UTF-8",
+        "sha256": "12755429beb15d5eb57eafa45b8dba326343dd099bf0552038694c3856e8860e",
+        "access_challenge": true
+      },
+      {
+        "url": "https://bbf6e56e-familytravelsite.lmisael0721.workers.dev/",
+        "status": 302,
+        "content_type": "text/html; charset=UTF-8",
+        "sha256": "12755429beb15d5eb57eafa45b8dba326343dd099bf0552038694c3856e8860e",
+        "access_challenge": true
+      },
+      {
+        "url": "https://2ec409fe-familytravelsite-integration-preview.lmisael0721.workers.dev/",
+        "status": 302,
+        "content_type": "text/html; charset=UTF-8",
+        "sha256": "12755429beb15d5eb57eafa45b8dba326343dd099bf0552038694c3856e8860e",
+        "access_challenge": true
+      },
+      {
+        "url": "https://93268165-familytravelsite-integration-preview.lmisael0721.workers.dev/",
+        "status": 302,
+        "content_type": "text/html; charset=UTF-8",
+        "sha256": "12755429beb15d5eb57eafa45b8dba326343dd099bf0552038694c3856e8860e",
+        "access_challenge": true
+      },
+      {
+        "url": "https://14147a66-familytravelsite-integration-preview.lmisael0721.workers.dev/",
+        "status": 302,
+        "content_type": "text/html; charset=UTF-8",
+        "sha256": "12755429beb15d5eb57eafa45b8dba326343dd099bf0552038694c3856e8860e",
+        "access_challenge": true
+      },
+      {
+        "url": "https://a81d9086-familytravelsite-integration-preview.lmisael0721.workers.dev/",
+        "status": 302,
+        "content_type": "text/html; charset=UTF-8",
+        "sha256": "12755429beb15d5eb57eafa45b8dba326343dd099bf0552038694c3856e8860e",
+        "access_challenge": true
+      },
+      {
+        "url": "https://d77e0809-familytravelsite-integration-preview.lmisael0721.workers.dev/",
+        "status": 302,
+        "content_type": "text/html; charset=UTF-8",
+        "sha256": "12755429beb15d5eb57eafa45b8dba326343dd099bf0552038694c3856e8860e",
+        "access_challenge": true
+      },
+      {
+        "url": "https://cd1ba385-familytravelsite-integration-preview.lmisael0721.workers.dev/",
+        "status": 302,
+        "content_type": "text/html; charset=UTF-8",
+        "sha256": "12755429beb15d5eb57eafa45b8dba326343dd099bf0552038694c3856e8860e",
+        "access_challenge": true
+      },
+      {
+        "url": "https://34fd2611-familytravelsite-integration-preview.lmisael0721.workers.dev/",
+        "status": 302,
+        "content_type": "text/html; charset=UTF-8",
+        "sha256": "12755429beb15d5eb57eafa45b8dba326343dd099bf0552038694c3856e8860e",
+        "access_challenge": true
+      },
+      {
+        "url": "https://f88dab8e-familytravelsite-integration-preview.lmisael0721.workers.dev/",
+        "status": 302,
+        "content_type": "text/html; charset=UTF-8",
+        "sha256": "12755429beb15d5eb57eafa45b8dba326343dd099bf0552038694c3856e8860e",
+        "access_challenge": true
+      },
+      {
+        "url": "https://mexico-road-trip-familytravelsite-integration-preview.lmisael0721.workers.dev/",
+        "status": 302,
+        "content_type": "text/html; charset=UTF-8",
+        "sha256": "12755429beb15d5eb57eafa45b8dba326343dd099bf0552038694c3856e8860e",
+        "access_challenge": true
+      },
+      {
+        "url": "https://2c8b1c1d-familytravelsite-integration-preview.lmisael0721.workers.dev/",
+        "status": 302,
+        "content_type": "text/html; charset=UTF-8",
+        "sha256": "12755429beb15d5eb57eafa45b8dba326343dd099bf0552038694c3856e8860e",
+        "access_challenge": true
+      },
+      {
+        "url": "https://126d17b3-familytravelsite-integration-preview.lmisael0721.workers.dev/",
+        "status": 302,
+        "content_type": "text/html; charset=UTF-8",
+        "sha256": "12755429beb15d5eb57eafa45b8dba326343dd099bf0552038694c3856e8860e",
+        "access_challenge": true
+      },
+      {
+        "url": "https://familytravelsite.lmisael0721.workers.dev/assets/index-Btk94gYK.js",
+        "status": 200,
+        "content_type": "text/javascript",
+        "sha256": "0188efd766cfbea51c3a92761d9e206c66a7257306e70a5acf5d8d1246f26d65",
+        "access_challenge": false
+      },
+      {
+        "url": "https://familytravelsite-integration-preview.lmisael0721.workers.dev/assets/index-DrBtC42C.js",
+        "status": 302,
+        "content_type": "text/html; charset=UTF-8",
+        "sha256": "12755429beb15d5eb57eafa45b8dba326343dd099bf0552038694c3856e8860e",
+        "access_challenge": true
+      }
+    ]
+  },
+  "limitations": [
+    "The Access control-plane owner-email rule and anonymous challenges were verified; an interactive owner login through the new application has not been exercised.",
+    "Official-app WebView/identity-provider compatibility remains A03/A08; no Access gate was added to normal production.",
+    "Access protects entry to a preview; it does not isolate its backend data or replace Family authorization."
+  ],
+  "remaining_s01": [
+    "Complete the retained previews backend-target and hosted Auth-redirect inventory before closing the broader S01 chunk."
+  ],
+  "rollback": {
+    "method": "Remove only the two task-created Access applications using their private creation receipt. No Worker version or routing change is needed.",
+    "creation_receipt_retained_outside_git": true,
+    "automatic_production_response_guard_passed": true
+  },
+  "history": {
+    "previous_status": "awaiting_external_setup",
+    "previous_access_service": {
+      "status": 403,
+      "success": false,
+      "errors": [
+        {
+          "code": 9999,
+          "message": "access.api.error.not_enabled: Access is not enabled. Visit the Access dashboard at https://dash.cloudflare.com/ and click the 'Enable Access' button."
+        }
+      ],
+      "applications": null
+    },
+    "resolution": "Owner completed onboarding and explicitly authorized Access management; the external setup boundary is resolved."
+  },
+  "cloudflare_mutations": {
+    "access_applications_created": 2,
+    "worker_code_or_versions_changed": 0,
+    "worker_route_toggles_changed": 0,
+    "normal_production_access_gates_added": 0
+  },
+  "supabase_mutations": 0,
+  "credentials_recorded": false
+}

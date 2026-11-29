@@ -68,6 +68,9 @@ const login: TranslationStrings = {
   'login.resetPasswordVerify': 'تحقق وأعد التعيين',
   'login.resetPasswordSuccessTitle': 'تم تحديث كلمة المرور',
   'login.resetPasswordSuccessBody': 'يمكنك الآن تسجيل الدخول بكلمة المرور الجديدة.',
+  'login.resetPasswordUnconfirmedTitle': 'لم يتم تأكيد تحديث كلمة المرور',
+  'login.resetPasswordUnconfirmedBody':
+    'ربما تغيرت كلمة مرورك، لكننا لم نتلق تأكيدًا. اطلب رابط إعادة تعيين جديدًا لإكمال تحديث مؤكد.',
   'login.resetPasswordInvalidLink': 'رابط إعادة تعيين غير صالح',
   'login.resetPasswordInvalidLinkBody': 'هذا الرابط مفقود أو تالف. اطلب رابطًا جديدًا للمتابعة.',
   'login.resetPasswordFailed': 'فشلت إعادة التعيين. ربما انتهت صلاحية الرابط.',

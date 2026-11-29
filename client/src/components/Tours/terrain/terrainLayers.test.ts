@@ -1,5 +1,7 @@
 import type { Map as MapLibreMap } from 'maplibre-gl';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { glMapsThroughAppSchemes } from '../../../native/glSchemes';
+import { isNativeIos } from '../../../native/platform';
 import { OPENFREEMAP_DEFAULT_STYLE } from '../../Map/glProviders';
 import {
   addTerrainLayers,
@@ -15,6 +17,15 @@ import {
   waypointPinElement,
 } from './terrainLayers';
 import { GRADE_BANDS } from './tourTerrainModel';
+
+vi.mock('../../../native/platform', () => ({ isNativeIos: vi.fn(() => false) }));
+vi.mock('../../../native/glSchemes', () => ({ glMapsThroughAppSchemes: vi.fn(() => false) }));
+
+beforeEach(() => {
+  vi.mocked(isNativeIos).mockReturnValue(false);
+  vi.mocked(glMapsThroughAppSchemes).mockReturnValue(false);
+});
+afterEach(() => vi.unstubAllGlobals());
 
 const climb = Array.from({ length: 4 }, (_, i) => ({
   distanceMeters: i * 100,
@@ -37,6 +48,30 @@ function fakeMap(sources: Record<string, unknown> = {}) {
 }
 
 describe('styleFor', () => {
+  it('reads tour styles and elevation through the native offline protocol only when active', () => {
+    vi.stubGlobal('caches', {});
+    vi.mocked(isNativeIos).mockReturnValue(true);
+    vi.mocked(glMapsThroughAppSchemes).mockReturnValue(true);
+    expect(styleFor('default')).toBe('trek-offline://tiles.openfreemap.org/styles/liberty');
+    const style = styleFor('topo');
+    if (typeof style === 'string') throw new Error('expected raster style');
+    expect(JSON.stringify(style.sources)).toContain('trek-offline://');
+    expect(JSON.stringify(style.sources)).not.toContain('https://');
+    const { map, gl } = fakeMap();
+    addTerrainLayers(gl, trackData([], null, 'grade', '#0a84ff'), 1.5);
+    expect(map.addSource).toHaveBeenCalledWith(
+      DEM_SOURCE,
+      expect.objectContaining({
+        tiles: ['trek-offline://elevation-tiles-prod.s3.amazonaws.com/terrarium/{z}/{x}/{y}.png'],
+      })
+    );
+    expect(loadedTemplates(gl).find((source) => source.url.includes('terrarium'))?.url).toBe(
+      'https://elevation-tiles-prod.s3.amazonaws.com/terrarium/{z}/{x}/{y}.png'
+    );
+    vi.mocked(glMapsThroughAppSchemes).mockReturnValue(false);
+    expect(styleFor('default')).toBe(OPENFREEMAP_DEFAULT_STYLE);
+    expect(JSON.stringify(styleFor('topo'))).not.toContain('trek-offline://');
+  });
   it('drapes the planner base layers over the terrain', () => {
     expect(styleFor('default')).toBe(OPENFREEMAP_DEFAULT_STYLE);
     const topo = styleFor('topo');
@@ -192,6 +227,21 @@ describe('camera and markers', () => {
 });
 
 describe('map layers', () => {
+  it('keeps the elevation provider credit with both DEM source copies', () => {
+    const { map, gl } = fakeMap();
+    addTerrainLayers(gl, trackData([], null, 'grade', '#0a84ff'), 1.5);
+    for (const id of [DEM_SOURCE, 'tour-terrain-hillshade-dem']) {
+      expect(map.addSource).toHaveBeenCalledWith(
+        id,
+        expect.objectContaining({
+          attribution: expect.stringContaining('/legal/DATA-NOTICE.md'),
+          encoding: 'terrarium',
+          tileSize: 256,
+          maxzoom: 15,
+        })
+      );
+    }
+  });
   it('adds the elevation model, the hillshade and the track with its casing', () => {
     const { map, gl } = fakeMap();
     const data = trackData(climb, null, 'grade', '#0a84ff');

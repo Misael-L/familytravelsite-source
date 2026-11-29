@@ -23,6 +23,7 @@ describe('i18n catalogue reader', () => {
         `  'a.three': "It's",`,
         "  'a.four': 'Don\\'t \\u00e9',",
         "  'a.five': 'Status', // same-as-en",
+        '  "a.six": "Six",',
       ].join('\r\n'),
     );
     expect(entries.map((e: Entry) => [e.key, e.value, e.marked, e.same])).toEqual([
@@ -31,6 +32,7 @@ describe('i18n catalogue reader', () => {
       ['a.three', "It's", false, false],
       ['a.four', "Don't é", false, false],
       ['a.five', 'Status', false, true],
+      ['a.six', 'Six', false, false],
     ]);
   });
 
@@ -40,6 +42,7 @@ describe('i18n catalogue reader', () => {
     );
     expect(() => parseCatalog("  'a.one': `One`,", 'x.ts')).toThrow(/not a single string literal/);
     expect(() => parseCatalog("  'a.one': 'unterminated,", 'x.ts')).toThrow(/not a single string literal/);
+    expect(() => parseCatalog('  "a.one": "One" + "Two",', 'x.ts')).toThrow(/not a single string literal/);
   });
 
   it('lists locales and domain files and reads a table from disk', () => {

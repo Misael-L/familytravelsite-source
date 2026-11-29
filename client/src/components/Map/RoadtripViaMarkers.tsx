@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
-import { Marker, Tooltip, useMap } from 'react-leaflet'
+import { Marker, Tooltip, useMap } from './leafletBinding'
 import L from 'leaflet'
 import { useTranslation } from '../../i18n/TranslationContext'
 import { useStableVias } from './viaMarkerState'
@@ -7,6 +7,7 @@ import { useLngFrame } from './lngFrameContext'
 import { frameLng } from '../../utils/lngFrame'
 import { onRealWorld } from '../../utils/worldCopy'
 import type { RoadtripVia } from '@trek/shared'
+import type { MapViewProps } from './mapViewContract'
 
 /**
  * The handles that shape a drive.
@@ -29,7 +30,7 @@ const VIA_ICON = L.divIcon({
 
 interface RoadtripViaMarkersProps {
   viasByDay: Record<number, RoadtripVia[]>
-  onMoveVia?: (dayId: number, id: number, lat: number, lng: number) => void
+  onMoveVia?: MapViewProps['onMoveVia']
   onRemoveVia?: (dayId: number, id: number) => void
 }
 
@@ -72,10 +73,16 @@ export default function RoadtripViaMarkers({
     via,
     position: [via.lat, frameLng(frame, via.lng)] as [number, number],
     handlers: {
-      dragend: (e: { target: { getLatLng: () => { lat: number; lng: number } } }) => {
+      dragend: ({ target }: { target: L.Marker }) => {
         // Saved on the real world, whichever copy of it the handle was dragged on (#2976).
-        const at = onRealWorld(e.target.getLatLng())
-        handlersRef.current.onMoveVia?.(via.day_id, via.id, at.lat, at.lng)
+        const dropped = target.getLatLng()
+        const at = onRealWorld(dropped)
+        const saved = handlersRef.current.onMoveVia?.(via.day_id, via.id, at.lat, at.lng)
+        if (saved) void saved.then(accepted => {
+          if (accepted === false && target.getLatLng().equals(dropped)) {
+            target.setLatLng([via.lat, frameLng(frame, via.lng)])
+          }
+        })
       },
       // Right-click rather than a delete handle: a 12px dot has no room for one,
       // and the same gesture removes things elsewhere on the map.

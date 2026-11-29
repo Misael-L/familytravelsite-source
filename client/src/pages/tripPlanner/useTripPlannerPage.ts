@@ -1,6 +1,7 @@
 import { currentPlannerEditorPort } from '../../repo/plannerEditorPort'
 import { useCallback, useEffect, useMemo, useRef, useLayoutEffect } from 'react'
 import { usePoiExplore, type Bbox } from '../../components/Map/usePoiExplore'
+import { useTourPermissions } from '../../components/Tours/useTourPermissions'
 import { placeActions } from '../../components/Planner/usePlaceActions'
 import { tourRouteStyle } from '../../components/Tours/planner/tourRouteStyle'
 import { usePaddlePaint } from '../../components/Tours/paddle/paddlePaint'
@@ -60,8 +61,9 @@ export function useTripPlannerPageOf(planner: ReturnType<typeof useTripPlanner>)
     tripActions,
     tripId } = planner
 
-  const canPlaceEdit = can('place_edit', trip)
-  const canDayEdit = can('day_edit', trip)
+  const { canEdit: canPlaceEdit, canAssign: canDayEdit } = useTourPermissions({
+    tripId, canEdit: can('place_edit', trip), canAssign: can('day_edit', trip),
+  })
   const workspace = useTourWorkspace(planner, canPlaceEdit, canDayEdit)
   const { tourPlanner, viewImportedTour, tourGpxImport, wandererBrowser, tourConversion, recordedTrack, trackPaddlePlan, paddleChecklist, skiClassification, tourDetailActions } =
     workspace
@@ -166,6 +168,7 @@ export function useTripPlannerPageOf(planner: ReturnType<typeof useTripPlanner>)
     tourGpxImport,
     wandererBrowser,
     viewImportedTour,
+    onPreviewTourSaved: workspace.onPreviewTourSaved,
     tourDetails: { openerRef: tourDetailOpenerRef, onSelectTour },
     tourConversion,
     recordedTrack,

@@ -89,21 +89,21 @@ describe('MBottomNav', () => {
     expect(screen.getByRole('button', { name: 'Manual Booking' })).toBeInTheDocument();
   });
 
-  it('FE-MOB-NAV-006: atlas and collections live in the More popover, not the dock', () => {
+  it('FE-MOB-NAV-006: journey and collections live in the More popover', () => {
     seedAddons(['vacay', 'atlas', 'journey', 'collections']);
     render(<MBottomNav />, { initialEntries: ['/dashboard'] });
 
-    expect(screen.queryByRole('button', { name: 'Atlas' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Journey' })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { expanded: false }));
-    expect(screen.getByRole('button', { name: /Atlas/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Journey/ })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Collections/ })).toBeInTheDocument();
   });
 
-  it('FE-MOB-NAV-006b: the dock keeps Journey next to Vacay when both are enabled', () => {
+  it('FE-MOB-NAV-006b: the dock keeps Atlas next to Vacay when all destinations are enabled', () => {
     seedAddons(['vacay', 'atlas', 'journey', 'collections']);
     render(<MBottomNav />, { initialEntries: ['/dashboard'] });
 
-    expect(screen.getByRole('button', { name: 'Journey' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Atlas' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Vacay' })).toBeInTheDocument();
   });
 
@@ -139,14 +139,15 @@ describe('MBottomNav', () => {
 
   it('FE-MOB-NAV-011: choosing a More entry navigates and closes the popover', () => {
     seedAddons(['vacay', 'atlas', 'journey', 'collections']);
-    render(<MBottomNav />, { initialEntries: ['/dashboard'] });
+    nav('/dashboard');
 
     fireEvent.click(screen.getByRole('button', { name: 'More' }));
-    fireEvent.click(screen.getByRole('button', { name: /Atlas/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Journey/ }));
 
     const more = screen.getByRole('button', { name: 'More' });
     expect(more).toHaveAttribute('aria-expanded', 'false');
     expect(more).toHaveAttribute('aria-current', 'page');
+    expect(at()).toBe('/journey');
   });
 
   it('FE-MOB-NAV-012: tapping the scrim closes the More popover again', () => {
@@ -262,7 +263,7 @@ describe('MBottomNav', () => {
 
   it("FE-MOB-NAV-020: More is marked for its screens with a ring, not the centre button's fill", () => {
     seedAddons(['vacay', 'atlas', 'journey', 'collections']);
-    nav('/atlas');
+    nav('/journey');
     const more = screen.getByRole('button', { name: 'More' });
     expect(more).toHaveAttribute('aria-current', 'page');
     expect(more.className).toContain('ring-[color:var(--m-act)]');

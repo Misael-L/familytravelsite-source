@@ -1,0 +1,313 @@
+{
+  "format": "family-s08c3a-maintenance-qualification-v1",
+  "client_date": "2026-11-28",
+  "status": "local_tested; service_drain_and_hosted_sequencer_pending",
+  "starting_source_commit": "b03f08df8906afeb8a07889823b5175b5a12338b",
+  "problem": "The first pinned security migration correctly refuses an unrecognized existing Data API hook. The older schema181 maintenance recipe is not composable with this release unchanged.",
+  "solution": "Nonce-bound operator SQL detaches the temporary role setting only inside the first migration transaction, executes the unchanged pinned body and ledger receipt, and reinstates the temporary hook before commit. Other sessions continue to observe the committed pause.",
+  "source_files_sha256": {
+    "scripts/family/maintenance_replay.py": "af21441f7d121d9a42af02224213e0d1a9b2906bd1f2798025a17d3fa7c710c5",
+    "scripts/family/maintenance_replay.test.py": "0b49ef7dabf68fd5562216fd55676ac2b220a69d699141555b2a2192c40e0def",
+    "scripts/family/recovery_target.py": "aa61b5bfe56833792355e78e6c7500fbd0d894d79330fb16f25fc0f3e041af0b",
+    "scripts/family/recovery_migration.py": "d256a92d87d4dacd26a0b741071ec016e42e0b3ebad6b17086ff9464f640c644"
+  },
+  "source_migrations": [
+    {
+      "file": "20261127043658_family_security_session_and_profile_boundary.sql",
+      "sha256": "f77790bf739ccd979ecc712d2eb7dce3623875d28b890c24baaa4fabcc5b6ab1",
+      "injected_failure_rollback": true,
+      "foreign_window_refused": true,
+      "applied_while_paused": true,
+      "count": 187
+    },
+    {
+      "file": "20261127053613_family_private_api_assurance.sql",
+      "sha256": "e32c47523811b565a270deb61ad50dbdb236b09b4b522e8f8879dc0763c56fa0",
+      "injected_failure_rollback": true,
+      "foreign_window_refused": true,
+      "applied_while_paused": true,
+      "count": 188
+    },
+    {
+      "file": "20261127062547_family_invitation_request_boundary.sql",
+      "sha256": "2a77834224be67474008a7b26fbc237aeb7c56d722d51e566792030391f74ba8",
+      "injected_failure_rollback": true,
+      "foreign_window_refused": true,
+      "applied_while_paused": true,
+      "count": 189
+    },
+    {
+      "file": "20261127064913_family_trip_file_read_boundary.sql",
+      "sha256": "0bbdd056ee4a79126e4109d1b841fc16f88005c2fb49e06ca34a43cc94c81d15",
+      "injected_failure_rollback": true,
+      "foreign_window_refused": true,
+      "applied_while_paused": true,
+      "count": 190
+    },
+    {
+      "file": "20261127071209_family_registered_image_boundary.sql",
+      "sha256": "7b7eaefd7b33bd6d0bd8f86c4d0914098db7a233189a9bd0671b07779be23058",
+      "injected_failure_rollback": true,
+      "foreign_window_refused": true,
+      "applied_while_paused": true,
+      "count": 191
+    }
+  ],
+  "source_catalog_or_migrations_modified": false,
+  "qualification": {
+    "format": "family-offline-maintenance-qualification-v1",
+    "source_baseline": 186,
+    "candidate": 191,
+    "checks": [
+      "storage-positive-fixtures-before-pause",
+      "request-anon-POST-PT503",
+      "request-anon-PATCH-PT503",
+      "request-anon-DELETE-PT503",
+      "request-anon-None-PT503",
+      "request-authenticated-POST-PT503",
+      "request-authenticated-PATCH-PT503",
+      "request-authenticated-DELETE-PT503",
+      "request-authenticated-None-PT503",
+      "request-service_role-POST-PT503",
+      "request-service_role-PATCH-PT503",
+      "request-service_role-DELETE-PT503",
+      "request-service_role-None-PT503",
+      "request-anon-GET-allowed",
+      "request-anon-HEAD-allowed",
+      "request-anon-OPTIONS-allowed",
+      "ordinary-storage-insert-update-delete-closed",
+      "service-role-bypass-explicitly-outside-storage-policy-freeze",
+      "foreign-window-restore-refused",
+      "modified-storage-fence-refused",
+      "modified-request-guard-refused",
+      "schema186-abort-restores-exact-schema-ledger-cron-ACL-hook-state",
+      "uncomposed-first-migration-refused",
+      "request-service_role-POST-PT503",
+      "second-connection-stays-paused-during-uncommitted-hook-detach",
+      "20261127043658_family_security_session_and_profile_boundary.sql.failure-rollback",
+      "20261127043658_family_security_session_and_profile_boundary.sql.foreign-window",
+      "request-anon-POST-PT503",
+      "request-authenticated-POST-PT503",
+      "request-service_role-POST-PT503",
+      "partial-release-restore-refused-False",
+      "partial-release-restore-refused-True",
+      "migration-committed-with-write-pause-187",
+      "20261127053613_family_private_api_assurance.sql.failure-rollback",
+      "20261127053613_family_private_api_assurance.sql.foreign-window",
+      "request-anon-POST-PT503",
+      "request-authenticated-POST-PT503",
+      "request-service_role-POST-PT503",
+      "migration-committed-with-write-pause-188",
+      "20261127062547_family_invitation_request_boundary.sql.failure-rollback",
+      "20261127062547_family_invitation_request_boundary.sql.foreign-window",
+      "request-anon-POST-PT503",
+      "request-authenticated-POST-PT503",
+      "request-service_role-POST-PT503",
+      "migration-committed-with-write-pause-189",
+      "20261127064913_family_trip_file_read_boundary.sql.failure-rollback",
+      "20261127064913_family_trip_file_read_boundary.sql.foreign-window",
+      "request-anon-POST-PT503",
+      "request-authenticated-POST-PT503",
+      "request-service_role-POST-PT503",
+      "migration-committed-with-write-pause-190",
+      "20261127071209_family_registered_image_boundary.sql.failure-rollback",
+      "20261127071209_family_registered_image_boundary.sql.foreign-window",
+      "request-anon-POST-PT503",
+      "request-authenticated-POST-PT503",
+      "request-service_role-POST-PT503",
+      "migration-committed-with-write-pause-191",
+      "request-authenticated-GET-42501",
+      "request-anon-GET-allowed",
+      "new-session-hook-enforced-on-maintenance-reads",
+      "schema191-reopen-preserves-exact-security-candidate-and-original-export-state"
+    ],
+    "passed_checks": 61,
+    "migrations": [
+      {
+        "file": "20261127043658_family_security_session_and_profile_boundary.sql",
+        "sha256": "f77790bf739ccd979ecc712d2eb7dce3623875d28b890c24baaa4fabcc5b6ab1",
+        "injected_failure_rollback": true,
+        "foreign_window_refused": true,
+        "applied_while_paused": true,
+        "count": 187
+      },
+      {
+        "file": "20261127053613_family_private_api_assurance.sql",
+        "sha256": "e32c47523811b565a270deb61ad50dbdb236b09b4b522e8f8879dc0763c56fa0",
+        "injected_failure_rollback": true,
+        "foreign_window_refused": true,
+        "applied_while_paused": true,
+        "count": 188
+      },
+      {
+        "file": "20261127062547_family_invitation_request_boundary.sql",
+        "sha256": "2a77834224be67474008a7b26fbc237aeb7c56d722d51e566792030391f74ba8",
+        "injected_failure_rollback": true,
+        "foreign_window_refused": true,
+        "applied_while_paused": true,
+        "count": 189
+      },
+      {
+        "file": "20261127064913_family_trip_file_read_boundary.sql",
+        "sha256": "0bbdd056ee4a79126e4109d1b841fc16f88005c2fb49e06ca34a43cc94c81d15",
+        "injected_failure_rollback": true,
+        "foreign_window_refused": true,
+        "applied_while_paused": true,
+        "count": 190
+      },
+      {
+        "file": "20261127071209_family_registered_image_boundary.sql",
+        "sha256": "7b7eaefd7b33bd6d0bd8f86c4d0914098db7a233189a9bd0671b07779be23058",
+        "injected_failure_rollback": true,
+        "foreign_window_refused": true,
+        "applied_while_paused": true,
+        "count": 191
+      }
+    ],
+    "source_SQL_modified": false,
+    "managed_direct_login": true,
+    "second_connection_visibility_tested": true,
+    "ordinary_storage_SQL_RLS_tested": true,
+    "service_role_storage_bypass_remains": true,
+    "live_HTTP_or_Storage_freeze_claimed": false,
+    "post_activation_database_downgrade_claimed": false,
+    "schema191_digest": "ca272cfde63cf4da7e4bced8d57ff4ea7ab0f93edb78e1c0992e7ec4dc70fc28",
+    "production_mutations": 0,
+    "remaining": "Edge/Storage and HTTP drain, production sequencer, old-client/hosted acceptance remain unqualified."
+  },
+  "post_maintenance_contracts": {
+    "format": "family-restored-candidate-contracts-v1",
+    "sql_suites": [
+      {
+        "file": "supabase/tests/family_security_session_boundary.sql",
+        "source_sha256": "5ba4a2c4f97fb41ca38643463559cd4e204d40ea975c978f58d0ed1cbd8f49c8",
+        "assertions": 74,
+        "all_passed": true,
+        "fixtures_rolled_back": true,
+        "test_source_unchanged": true
+      },
+      {
+        "file": "supabase/tests/family_private_api_assurance.sql",
+        "source_sha256": "b3337c4091470e1a3cbe7deb5f985f0e4692d388547c37e9ecef37df0d9fa13e",
+        "assertions": 36,
+        "all_passed": true,
+        "fixtures_rolled_back": true,
+        "test_source_unchanged": true
+      },
+      {
+        "file": "supabase/tests/family_flexible_trip_calendar.sql",
+        "source_sha256": "77639a532531e40d4b44ea2e19b60ac81a33af3605faf4ab4bf24dc896ea4c96",
+        "assertions": 30,
+        "all_passed": true,
+        "fixtures_rolled_back": true,
+        "test_source_unchanged": true
+      },
+      {
+        "file": "supabase/tests/family_new_trip_cover.sql",
+        "source_sha256": "fab4e542216f7bfb6bb9658bf282a3040b0e6b85f24f97a2f0d47b48d6dd8de7",
+        "assertions": 6,
+        "all_passed": true,
+        "fixtures_rolled_back": true,
+        "test_source_unchanged": true
+      }
+    ],
+    "total_sql_assertions": 146,
+    "unchanged_archived_storage_object_policies": 29,
+    "added_restrictive_authenticated_storage_policies": 4,
+    "auth_storage_http_services_attached": false,
+    "hosted_acceptance_claimed": false,
+    "production_mutations": 0
+  },
+  "original_data_preservation": {
+    "format": "family-migration-preservation-v1",
+    "archived_projections_preserved": 276,
+    "archived_rows_preserved": 300227,
+    "old_migration_ledger_rows_preserved": 186,
+    "new_migration_ledger_rows": 5,
+    "new_columns_excluded_from_original_projection": true,
+    "all_original_projection_multisets_match": true,
+    "original_role_records_preserved": 32,
+    "original_memberships_preserved": 22,
+    "archived_sequence_states_preserved": 6,
+    "production_mutations": 0
+  },
+  "cleanup": {
+    "only_task_created_target_removed": true,
+    "ram_copy_discarded": true,
+    "new_persistent_volumes_created": 0,
+    "docker_disk_allocation_changed": false,
+    "preexisting_resources_pruned": false,
+    "target_removed_confirmed": true,
+    "hosted_changes": 0,
+    "final_schema_matches_qualified_191": true,
+    "temporary_cutover_schema_removed": true
+  },
+  "unit_verification": {
+    "test_files": [
+      "scripts/family/recovery_target.test.py",
+      "scripts/family/recovery_migration.test.py",
+      "scripts/family/maintenance_replay.test.py"
+    ],
+    "passed_test_methods": 12,
+    "test_discovery": "Direct execution of the three .test.py files; generic unittest discovery did not collect dotted filenames."
+  },
+  "environment_corrections": [
+    "Initial explicit PATH omitted Docker; no target existed yet. Corrected the executable path before restoring.",
+    "Synthetic Storage delete fixtures require the restored platform storage.allow_delete_query setting. It is local to rollback-only fixtures; platform triggers and policies remain installed.",
+    "A SELECT set_config result initially contaminated the fixture row-count output; switched to SET LOCAL. No application or permission workaround was introduced."
+  ],
+  "read_only_hosted_observation": {
+    "schema_count": 186,
+    "latest_migration": "20261126191518",
+    "media_objects": 77040,
+    "active_export_jobs": 0,
+    "multipart_uploads": 0,
+    "prepared_transactions": 0,
+    "nonempty_request_hook_settings": 0,
+    "export_cron_active": true,
+    "cleanup_cron_active": false
+  },
+  "retained_staging": {
+    "website_source": "fe36f1a5ec5c33c97b203da101fa6b1b1152eb8a",
+    "inactive_cloudflare_version": "0b939906-1e8c-48c5-91dc-9aee6875127e",
+    "production_version": "55b5e0a2-4d51-40cb-b6c7-e6d128344a3e",
+    "website_assets_rebuilt_or_uploaded_this_batch": false,
+    "source_published": false,
+    "production_activated": false
+  },
+  "private_recipe_sha256": {
+    "rehearse.py": "0dd822003874be5253492867e9960bb0dad08f0058126a9c31d5d41cec798851",
+    "configure-managed-role.py": "1eba7f4e40067b3b11d792b4f738f617e53753e824cdc44908f269781ae06f2f",
+    "run-setup.py": "5b05534e9f2bdb15d4e3c3f72832a12016ac5c9f3bc661a09cefeb8369a509a1",
+    "qualify-maintenance.py": "d2043340654509d09e7c67e1ae0150155e34b405878852b365530c6fd947f8fd",
+    "finish-qualification.py": "4b7bad05db91ca34ccf66b7c58b3bc80da5a429a381272089516916bb3d25e83",
+    "verify-projections.py": "f534593223fb8395c15b5a9d070600299b4301f4ca60d2f8751f3323479fd966",
+    "verify-catalog.py": "4b3496e821dee485825245d03a6a4cc5254bd4a7644cd7a52a41fcf6621ba8d8",
+    "verify-contracts.py": "757b52a2cc811ae1e30eb3622608ad8cfe960a51cddf6925858214e05d6c92bf",
+    "verify-preservation.py": "0d64e6cc0130bead18996bfa07fdaed479e46555e6092c6c4da0ccfac3728dd9"
+  },
+  "private_proof_sha256": {
+    "cold-restore-result.json": "d3a1c005ad2d4c45b85c530c1ac95f66bf88584638114ddd69badb3ec4503fad",
+    "cold-recovery-proof.json": "7710e3ce05170aec0b9d2e37298502aa82c19ba23f55962ef44f50492489a2d8",
+    "maintenance-proof.json": "4bfb04273d072f783b9fae0e50853eb75790e8d02e08eab7654f34d71e884f1a",
+    "contracts-proof.json": "f036fdfa9b6d55ae4b45c68a4788bc68d18821c9661ad9206c68b8d141a14972",
+    "preservation-proof.json": "05bfb203c06d85f528314a83117843f9386533fb1b9a3e24d4caaad3b953ce90",
+    "cleanup-proof.json": "3f167ada9b0ed563e11073913d1a6c8606a0cb6ff1885d0bacdeb9f5966612c3"
+  },
+  "limits": [
+    "This module generates SQL only. Physical target validation and an approved execution adapter are mandatory; it is not a hosted deployment command.",
+    "No real Auth, Storage HTTP server, Edge runtime or PostgREST was attached to the restored data. SQL claim/role fixtures and cross-connection catalog visibility do not establish HTTP cache-reload or full-service acceptance.",
+    "Ordinary anon/authenticated Storage SQL writes are restricted. service_role bypasses RLS, so already admitted Edge/media jobs require a separate qualified drain. Two empty database polls are insufficient.",
+    "Signed/resumable upload admission and any outstanding upload tokens must be covered by service qualification; no current application call site creating signed uploads was found, which does not establish their global absence.",
+    "The 186 abort path restores its exact prior schema, ledger, ACLs, scheduler and hook setting. Partial counts 187–190 intentionally remain paused. The 191 reopen keeps the new session hook and all restrictive policies; it is not a database or security downgrade.",
+    "The original data comparisons exclude new fields from the old projections; candidate DDL and 146 contract assertions cover those separately.",
+    "The prior replay record used for schema191 comparison is reference evidence, not an additional migration run in this batch."
+  ],
+  "remaining": [
+    "S08c3b: qualify API/Storage/Edge admissions and drain with synthetic service-backed fixtures, including in-flight cover/export work and cache reloads.",
+    "S08c3c: qualify the exact release sequencer, prior-client compatibility and forward failure recovery before hosted acceptance and activation."
+  ],
+  "hosted_mutations": 0,
+  "outside_chat_action_needed_now": false,
+  "documentation_reference": "docs/family-integration/security-release-recovery.md#s08c3bc-remaining-service-and-release-qualification"
+}

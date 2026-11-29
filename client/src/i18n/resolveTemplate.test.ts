@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import type { TranslationStrings } from '@trek/shared/i18n'
 import { resolveTemplate } from './resolveTemplate'
+import en from '@trek/shared/i18n/en'
+import russian from '@trek/shared/i18n/ru'
+import french from '@trek/shared/i18n/fr'
+import familyEnglish from '@family/shared-compat/i18n/en'
 
 const ru = {
   'x.places': '{count} места',
@@ -10,6 +14,19 @@ const ru = {
 } as unknown as TranslationStrings
 
 describe('resolveTemplate', () => {
+  it('inflects the shipped undated itinerary messages through the native and Family catalog merge', () => {
+    const familyFallback = Object.fromEntries(Object.entries(familyEnglish)
+      .filter((entry): entry is [string, string] => typeof entry[1] === 'string'))
+    const english = { ...familyFallback, ...en }
+    expect(resolveTemplate(english, 'en', 'planner.relativeDays', { count: 1 })).toBe('{count} day · Dates not chosen')
+    expect(resolveTemplate(english, 'en', 'planner.relativeDays', { count: 7 })).toBe('{count} days · Dates not chosen')
+    const ruMessages = { ...familyFallback, ...russian }
+    expect(resolveTemplate(ruMessages, 'ru', 'planner.relativeDays', { count: 21 })).toBe('{count} день · Даты не выбраны')
+    expect(resolveTemplate(ruMessages, 'ru', 'planner.relativeDays', { count: 3 })).toBe('{count} дня · Даты не выбраны')
+    const frMessages = { ...familyFallback, ...french }
+    expect(resolveTemplate(frMessages, 'fr', 'planner.relativeDatesHelp', { count: 1 })).toContain('{count} jour.')
+    expect(resolveTemplate(frMessages, 'fr', 'planner.relativeDatesHelp', { count: 2 })).toContain('{count} jours.')
+  })
   it('picks the form the language selects, not count === 1', () => {
     expect(resolveTemplate(ru, 'ru', 'x.places', { count: 1 })).toBe('{count} место')
     expect(resolveTemplate(ru, 'ru', 'x.places', { count: 21 })).toBe('{count} место')

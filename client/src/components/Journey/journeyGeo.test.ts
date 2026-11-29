@@ -21,6 +21,9 @@ describe('journeyGeo', () => {
     expect(isValidGeoPoint({ lat: 0, lng: -181 })).toBe(false);
     expect(isValidGeoPoint({ lat: Number.NaN, lng: 0 })).toBe(false);
     expect(isValidGeoPoint({ lat: 0 })).toBe(false);
+    expect(isValidGeoPoint({ lat: 0, lng: 0 })).toBe(true);
+    expect(isValidGeoPoint({ lat: null, lng: null })).toBe(false);
+    expect(isValidGeoPoint({ lat: '0', lng: 0 })).toBe(false);
     expect(isValidGeoPoint(null)).toBe(false);
     expect(isValidGeoPoint(undefined)).toBe(false);
   });

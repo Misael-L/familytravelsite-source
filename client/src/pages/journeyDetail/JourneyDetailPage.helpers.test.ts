@@ -7,6 +7,7 @@ import {
   fetchRemainingProviderPages,
   groupPhotosByDate,
   matchJourneyEntries,
+  photoUrl,
   posterlessVideo,
   PROVIDER_SEARCH_LAST_PAGE,
   PROVIDER_SEARCH_PAGE_SIZE,
@@ -36,6 +37,21 @@ function inTimeZone<T>(tz: string, fn: () => T): T {
 
 beforeAll(() => setTimeZone('UTC'));
 afterAll(() => setTimeZone(runnerTimeZone));
+
+it('uses the configured Family Storage signature for Journal images', () => {
+  const origin = 'http://127.0.0.1:55671';
+  const path = '/storage/v1/object/sign/journey-media/example.png?token=test';
+  vi.stubEnv('VITE_SUPABASE_URL', origin);
+  try {
+    const photo = { photo_id: 7, provider: 'family', file_path: origin + path };
+    expect(photoUrl(photo)).toBe(origin + path);
+    expect(photoUrl(photo, 'original')).toBe(origin + path);
+    expect(photoUrl({ ...photo, file_path: 'https://unrelated.invalid' + path })).toBe('/api/photos/7/thumbnail');
+    expect(photoUrl({ ...photo, provider: 'local' })).toBe('/api/photos/7/thumbnail');
+  } finally {
+    vi.unstubAllEnvs();
+  }
+});
 
 describe('Journey provider photo ranking', () => {
   it('places GPS photos nearest the selected Journey location and keeps photos without GPS', () => {

@@ -320,8 +320,12 @@ export default function FamilyFrontendController({ children }: React.PropsWithCh
   const notesByDay = useMemo(() => groupNotesByCivilDay(dayNotes), [dayNotes]);
   const noteDay = useMemo(() => days.find((d) => d.id === noteDayId) ?? null, [days, noteDayId]);
   const noteExisting = useMemo(
-    () => (noteDay ? (notesByDay.get(noteDay.civilDay) ?? null) : null),
-    [noteDay, notesByDay]
+    () =>
+      noteDay
+        ? (dayNotes.find((note) => note.tripDayId === noteDay.id) ??
+          (noteDay.civilDay ? (notesByDay.get(noteDay.civilDay) ?? null) : null))
+        : null,
+    [noteDay, dayNotes, notesByDay]
   );
   const noteDayIndexLabel = useMemo(() => retainedDayIndex(days, noteDay), [days, noteDay]);
 

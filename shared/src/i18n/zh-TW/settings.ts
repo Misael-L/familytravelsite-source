@@ -1,6 +1,7 @@
 import type { TranslationStrings } from '../types';
 
 const settings: TranslationStrings = {
+  'settings.about.licenses': '授權條款與致謝',
   'settings.offline.deviceRecovery': '復原此裝置上歸屬不明的工作',
   'settings.title': '設定',
   'settings.subtitle': '配置你的個人設定',
@@ -61,6 +62,11 @@ const settings: TranslationStrings = {
   'settings.mapStyleHint': '預設或您自己的 mapbox://styles/USER/ID URL',
   'settings.mapOpenFreeMapStylePlaceholder': '選擇 OpenFreeMap 樣式',
   'settings.mapOpenFreeMapStyleHint': '預設或 OpenFreeMap 樣式 URL。OpenFreeMap 樣式無需權杖即可使用。',
+  'settings.mapTilted3d': '傾斜的3D檢視',
+  'settings.mapSmoothEdges': '平滑地圖邊緣',
+  'settings.mapRetainedChoice': "已保留您儲存的 Mapbox 選擇。此版本顯示 {map}。",
+  'settings.mapGlobeView': '地球檢視',
+  'settings.mapTerrainRelief': '地形起伏',
   'settings.map3dBuildings': '3D 建築和地形',
   'settings.map3dHint': '傾斜 + 真實 3D 建築拉伸 — 適用於所有樣式,包括衛星。',
   'settings.mapHighQuality': '高畫質模式',

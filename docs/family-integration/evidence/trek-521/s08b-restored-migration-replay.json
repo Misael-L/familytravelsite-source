@@ -1,0 +1,296 @@
+{
+  "format": "family-s08b-restored-migration-replay-v1",
+  "validated_at_utc": "2026-11-28T20:08:51.067995+00:00",
+  "status": "S08b_local_tested_not_deployed",
+  "source_commit": "aacdd26f00331b12217844e0ca3dd0bec75606ee",
+  "scope": "Replay the ten pinned files after backup schema181 onto an isolated restored candidate191, then prove rollback, data preservation and SQL contracts. No new application or hosted migration changes.",
+  "cold_restore": {
+    "format": "family-offline-cold-recovery-proof-v1",
+    "source_backup_snapshot": "2026-11-25T21:06:06.894369+00:00",
+    "backup_dump_sha256": "89fde4280dd8c5cbeb981d23c3113fbaf96fc1ae7647004c90454d1e6c00f18d",
+    "verified_objects_manifest_sha256": "6e07975fc315c002b6378d874cd86458d8da67030ee4c5f6d5268049aca3bf8e",
+    "archive_copy_projections": 273,
+    "archived_rows": 298940,
+    "all_archive_projections_identical": true,
+    "multiset_sha256_with_duplicate_multiplicity": true,
+    "projection_manifest_sha256": "0dc9c4cb14e28be1ee379aa40e2ce28c1f71602a50d858e986a5364b1aaab667",
+    "source_role_attributes_identical": 32,
+    "source_memberships_identical": 22,
+    "restore_mode": "bounded-ram-v1; no persistent mount, network or published port",
+    "media_bytes_uploaded": false,
+    "full_project_recovery_acceptance": false,
+    "production_mutations": 0,
+    "independent_sql_projection_row_count": 298940,
+    "archived_sequence_values_identical": 6,
+    "catalog_checks_passed": true
+  },
+  "managed_permission_model": {
+    "postgresql_server": "17.12",
+    "supautils_version": "4.0.0",
+    "supautils_hosted_effective_settings_matched": 20,
+    "settings_source": "Read-only hosted pg_settings inventory; details and hash retained privately.",
+    "settings_inventory_sha256": "ae8f182dc62bef8f94bc36db579c3fa45016f5529b43bfe01018ce8b2a3efc8c",
+    "direct_session_user_and_current_user": "postgres",
+    "is_superuser": false,
+    "role_flags": {
+      "superuser": false,
+      "create_db": true,
+      "create_role": true,
+      "replication": true,
+      "bypass_rls": true
+    },
+    "migration_role_attributes_or_memberships_changed": false,
+    "platform_role_elevation_refused": true,
+    "policy_delegation_positive_and_negative_probes_passed": true,
+    "local_configuration": "Hosted Supautils settings reproduced by local ALTER SYSTEM/reload and role-specific session preload. Empty defaults retained and all effective values compared. No server restart or hosted configuration mutation.",
+    "restore_only_elevation": "Copied postgres is temporarily superuser only inside the initial archive-restore transaction and returns to NOSUPERUSER before commit. No migration runs in that state.",
+    "platform_limit": "Local bootstrap extension ownership and the absence of hosted services remain explicit differences. Managed-project parity and hosted acceptance are not claimed."
+  },
+  "replay": {
+    "format": "family-offline-exact-replay-v1",
+    "catalog_count": 191,
+    "baseline_count": 181,
+    "replayed_migrations": [
+      {
+        "file": "20261123221046_trip_proposal_receipt.sql",
+        "sha256": "e820147064e429d2350e5a0b54adb8c5ec899c2ff4c0719964c064badb79f677",
+        "direct_managed_login": true,
+        "injected_failure_sqlstate": "22012",
+        "failed_schema_unchanged": true,
+        "failed_ledger_unchanged": true,
+        "applied": true,
+        "migration_count": 182
+      },
+      {
+        "file": "20261125235223_family_trip_copy_receipt.sql",
+        "sha256": "632aa6bacaeb9dfe2c0b8dd57084a22904a8e24d379bec0b5134deb9e05f678b",
+        "direct_managed_login": true,
+        "injected_failure_sqlstate": "22012",
+        "failed_schema_unchanged": true,
+        "failed_ledger_unchanged": true,
+        "applied": true,
+        "migration_count": 183
+      },
+      {
+        "file": "20261126010207_family_new_trip_cover.sql",
+        "sha256": "6318f131a484df8e2d96398eecb02840e179d3ea4cf8341caea115c65702c348",
+        "direct_managed_login": true,
+        "injected_failure_sqlstate": "22012",
+        "failed_schema_unchanged": true,
+        "failed_ledger_unchanged": true,
+        "applied": true,
+        "migration_count": 184
+      },
+      {
+        "file": "20261126045856_family_flexible_trip_calendar.sql",
+        "sha256": "bc497ccd3734904d9055a1f8c64ef429505c76f82c82066a88a2cc7950298b0b",
+        "direct_managed_login": true,
+        "injected_failure_sqlstate": "22012",
+        "failed_schema_unchanged": true,
+        "failed_ledger_unchanged": true,
+        "applied": true,
+        "migration_count": 185
+      },
+      {
+        "file": "20261126191518_family_flexible_trip_planner_bridge.sql",
+        "sha256": "bc74b82cb6eb075d004357c18f1af3546eaff59673f9ac6f86bd908326e9ad44",
+        "direct_managed_login": true,
+        "injected_failure_sqlstate": "22012",
+        "failed_schema_unchanged": true,
+        "failed_ledger_unchanged": true,
+        "applied": true,
+        "migration_count": 186
+      },
+      {
+        "file": "20261127043658_family_security_session_and_profile_boundary.sql",
+        "sha256": "f77790bf739ccd979ecc712d2eb7dce3623875d28b890c24baaa4fabcc5b6ab1",
+        "direct_managed_login": true,
+        "injected_failure_sqlstate": "22012",
+        "failed_schema_unchanged": true,
+        "failed_ledger_unchanged": true,
+        "applied": true,
+        "migration_count": 187
+      },
+      {
+        "file": "20261127053613_family_private_api_assurance.sql",
+        "sha256": "e32c47523811b565a270deb61ad50dbdb236b09b4b522e8f8879dc0763c56fa0",
+        "direct_managed_login": true,
+        "injected_failure_sqlstate": "22012",
+        "failed_schema_unchanged": true,
+        "failed_ledger_unchanged": true,
+        "applied": true,
+        "migration_count": 188
+      },
+      {
+        "file": "20261127062547_family_invitation_request_boundary.sql",
+        "sha256": "2a77834224be67474008a7b26fbc237aeb7c56d722d51e566792030391f74ba8",
+        "direct_managed_login": true,
+        "injected_failure_sqlstate": "22012",
+        "failed_schema_unchanged": true,
+        "failed_ledger_unchanged": true,
+        "applied": true,
+        "migration_count": 189
+      },
+      {
+        "file": "20261127064913_family_trip_file_read_boundary.sql",
+        "sha256": "0bbdd056ee4a79126e4109d1b841fc16f88005c2fb49e06ca34a43cc94c81d15",
+        "direct_managed_login": true,
+        "injected_failure_sqlstate": "22012",
+        "failed_schema_unchanged": true,
+        "failed_ledger_unchanged": true,
+        "applied": true,
+        "migration_count": 190
+      },
+      {
+        "file": "20261127071209_family_registered_image_boundary.sql",
+        "sha256": "7b7eaefd7b33bd6d0bd8f86c4d0914098db7a233189a9bd0671b07779be23058",
+        "direct_managed_login": true,
+        "injected_failure_sqlstate": "22012",
+        "failed_schema_unchanged": true,
+        "failed_ledger_unchanged": true,
+        "applied": true,
+        "migration_count": 191
+      }
+    ],
+    "schema191_digest": "186370317e8914e23badaf5fe6c15698b97328f2f3fad60777e8e08422e758f0",
+    "source_sql_modified": false,
+    "migration_role_elevated": false,
+    "ledger_original_source_one_array_element": true,
+    "exact_cli_statement_array_reproduction": false,
+    "production_mutations": 0
+  },
+  "failure_proof": "For each pinned file, inject division-by-zero after its DDL and ledger insert but before commit. SQLSTATE 22012 is required and the full schema (owners/ACLs included) and ledger fingerprints must match the prior state. Then apply the same pinned file successfully as the direct nonsuperuser migration login.",
+  "ledger_representation": "The original 181 rows remain identical. Each rehearsal receipt stores its complete original source file as one text[] element in the same transaction as the DDL. Supabase CLI statement-array splitting is not reproduced.",
+  "preservation_after_rollback_only_contract_suites": {
+    "format": "family-migration-preservation-v1",
+    "archived_projections_preserved": 273,
+    "archived_rows_preserved": 298940,
+    "old_migration_ledger_rows_preserved": 181,
+    "new_migration_ledger_rows": 10,
+    "new_columns_excluded_from_original_projection": true,
+    "all_original_projection_multisets_match": true,
+    "original_role_records_preserved": 32,
+    "original_memberships_preserved": 22,
+    "archived_sequence_states_preserved": 6,
+    "production_mutations": 0
+  },
+  "intended_schema_changes": "Nullable civil days, new normalized day-note linkage/backfill and numeric note ordering are accepted through their immutable migration files. Comparisons use each original archived column projection; new columns/tables and ten new ledger rows are accounted for separately.",
+  "contracts": {
+    "format": "family-restored-candidate-contracts-v1",
+    "sql_suites": [
+      {
+        "file": "supabase/tests/family_security_session_boundary.sql",
+        "source_sha256": "5ba4a2c4f97fb41ca38643463559cd4e204d40ea975c978f58d0ed1cbd8f49c8",
+        "assertions": 74,
+        "all_passed": true,
+        "fixtures_rolled_back": true,
+        "test_source_unchanged": true
+      },
+      {
+        "file": "supabase/tests/family_private_api_assurance.sql",
+        "source_sha256": "b3337c4091470e1a3cbe7deb5f985f0e4692d388547c37e9ecef37df0d9fa13e",
+        "assertions": 36,
+        "all_passed": true,
+        "fixtures_rolled_back": true,
+        "test_source_unchanged": true
+      },
+      {
+        "file": "supabase/tests/family_flexible_trip_calendar.sql",
+        "source_sha256": "77639a532531e40d4b44ea2e19b60ac81a33af3605faf4ab4bf24dc896ea4c96",
+        "assertions": 30,
+        "all_passed": true,
+        "fixtures_rolled_back": true,
+        "test_source_unchanged": true
+      },
+      {
+        "file": "supabase/tests/family_new_trip_cover.sql",
+        "source_sha256": "fab4e542216f7bfb6bb9658bf282a3040b0e6b85f24f97a2f0d47b48d6dd8de7",
+        "assertions": 6,
+        "all_passed": true,
+        "fixtures_rolled_back": true,
+        "test_source_unchanged": true
+      }
+    ],
+    "total_sql_assertions": 146,
+    "unchanged_archived_storage_object_policies": 28,
+    "added_restrictive_authenticated_storage_policies": 8,
+    "auth_storage_http_services_attached": false,
+    "hosted_acceptance_claimed": false,
+    "production_mutations": 0
+  },
+  "final": {
+    "final_schema_identical_after_rollback_only_suites": true,
+    "final_migration_count": 191,
+    "bootstrap_replay_refused": true,
+    "set_role_from_bootstrap_replay_refused": true,
+    "original_data_after_contract_suites_verified": true,
+    "target_guard_revalidated": true
+  },
+  "operator_helper_tests": {
+    "physical_target_methods": 4,
+    "physical_target_refusal_scenarios": 45,
+    "pinned_replay_methods": 4,
+    "hash_name_and_transaction_refusals": "passed",
+    "actual_bootstrap_and_set_role_refusals": "passed"
+  },
+  "source_sha256": {
+    "scripts/family/recovery_target.py": "aa61b5bfe56833792355e78e6c7500fbd0d894d79330fb16f25fc0f3e041af0b",
+    "scripts/family/recovery_target.test.py": "8e87bee3da0e1f1a72a91bd17582b3fc5d04048a5769c89a27fdc4aea5359530",
+    "scripts/family/recovery_migration.py": "d256a92d87d4dacd26a0b741071ec016e42e0b3ebad6b17086ff9464f640c644",
+    "scripts/family/recovery_migration.test.py": "97e7bbc58f9bc461e479394468dd6894ee035591bdc656de74e9da8cdb7d053d",
+    "scripts/backend/migration_catalog.py": "075db32792b8e7d2633c554bdbe758b6f310838628573557e9d4024f80bf73c4"
+  },
+  "private_recipe_sha256": {
+    "rehearse.py": "2f98418560c7f837f29d1647cceb73b42418c0a8051e76a1ecc121c955105189",
+    "configure-managed-role.py": "1eba7f4e40067b3b11d792b4f738f617e53753e824cdc44908f269781ae06f2f",
+    "verify-projections.py": "70af867fabe6fa06003579d687157fac54193b98c1857e3d0a86ed4bba1d2268",
+    "verify-catalog.py": "4b3496e821dee485825245d03a6a4cc5254bd4a7644cd7a52a41fcf6621ba8d8",
+    "replay-exact.py": "0208947ab9e557968c92a50f9741aa6c36c1e242217221138efc5156926d4edc",
+    "verify-preservation.py": "1c0b37705b5989f685136c6a37bd62272f0e2d016e42952afb5d7f65471193e0",
+    "verify-contracts.py": "aaa6965db35ac63d125083953094524d45fbc2c15ee46475bdeef82aa7dd7faf",
+    "finalize-proof-executed.py": "91cc7c8de0f74147181f4128f8109bef5de8f0759c9cceed4a4f64cd34fd992b",
+    "cleanup-stopped.py": "9240db6966eb51871329b3e1bd3caa44b1b10b24a2b563b5bb954b1ff71fc827"
+  },
+  "private_proof_sha256": {
+    "cold-recovery-proof.json": "4343e40739aa0a281e5bb7befe24998ba7795457737fce851cd8b2c9e93b330b",
+    "managed-role-proof-private.json": "5bf75ed831e0b7bc768d98aab7405dc7310413f377ace000e0f85c50c69c3297",
+    "migration-replay-proof.json": "5d4625cb0468f36067836f11aad56e9b4f2c315a1e3f9a74f89e8350b51e8a39",
+    "preservation-proof.json": "840f99a2f6de2d2fb393fbfc3260ba01a510fa1074a4705e4f49715b41ce7c2a",
+    "contracts-proof.json": "d33491747b84c93bad6f02b70ff51e82f1ffb7d8954eeeb899fadc0636286a27",
+    "final-proof.json": "e0285ec194819cfcfd137e6c31d76de30dd74e4dd6e822126a442699ad082c23",
+    "cleanup-proof.json": "ebd2ff141b6e145b90635b9ea6fcfa09add8c073b639a90573abb1db891a1b73"
+  },
+  "cleanup": {
+    "only_task_created_target_removed": true,
+    "ram_copy_discarded": true,
+    "new_persistent_volumes_created": 0,
+    "docker_disk_allocation_changed": false,
+    "preexisting_resources_pruned": false,
+    "target_removed_confirmed": true,
+    "hosted_changes": 0
+  },
+  "cleanup_recipe_note": "The initial finalizer completed all database checks and stopped the target, then the database-access guard correctly refused the stopped target. A separate immutable-ID/nonce check completed removal without restarting it. The original executed finalizer and cleanup completion recipes are both hashed.",
+  "docker_disk_question": {
+    "configured_limit_mib": 61035,
+    "images_reported": "15.76 GB",
+    "volumes_reported": "40.76 GB",
+    "total_volumes": 141,
+    "volumes_in_use": 132,
+    "image_reclaimable_reported": "4.899 GB",
+    "volume_reclaimable_reported": "339.3 MB",
+    "cause": "Retained local volumes and cached images leave too little of the approximately 64 GB Docker VM disk for another restored database. No exact per-volume attribution claimed.",
+    "allocation_changed": false,
+    "pruning_performed": false,
+    "official_settings_guide": "https://docs.docker.com/desktop/settings-and-maintenance/settings/#vm-resources"
+  },
+  "hosted_changes": 0,
+  "external_publication": false,
+  "limits": [
+    "The November 25 archive is older than current production. This successful replay is not a fresh production backup or a substitute for a pre-cutover capture.",
+    "No media byte restore or rehash, Auth/Storage HTTP service, Edge deployment or browser flow was performed in this batch. Their prior synthetic qualification is separate evidence.",
+    "Failed-transaction rollback is proven. A post-activation schema downgrade or full managed-project disaster recovery is not proven by these checks.",
+    "The RAM copy was discarded. Existing containers/volumes, Docker allocation, backup files, production accounts, hosted schema186 and website version55b5e0a2 remain unchanged.",
+    "The v5.2.1 merge remains deferred; existing gated Family workflows are not completed by this recovery checkpoint."
+  ],
+  "next": "S08c: prepare fresh pre-cutover recovery capture and media protection, the exact staged database/Edge/website candidate, source companion and rollback. S08d hosted acceptance/activation remains later."
+}

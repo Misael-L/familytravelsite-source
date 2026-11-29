@@ -49,6 +49,7 @@ export function assembleRoadtrip({
   connectDays,
   boundaries,
   labels,
+  includeSingleStopDays = false,
 }: {
   plan: PlanDay[];
   quietDays: QuietDay[];
@@ -63,6 +64,7 @@ export function assembleRoadtrip({
   connectDays: boolean;
   boundaries: RoadtripDayBoundary[];
   labels: { start: string; end: string };
+  includeSingleStopDays?: boolean;
 }): RoadtripRoutes {
   // A night spent at one hotel is a leg going nowhere, whatever was fetched for the pair:
   // the hotel in the evening and the same hotel the next morning are one spot.
@@ -322,7 +324,12 @@ export function assembleRoadtrip({
       dayWarning: drive.day,
     });
   }
-  const drives = out.filter((d) => standsAsDay(d.stops) || !!d.spills?.length || d.stops.some((s) => s.automaticNight));
+  const isStage = (d: RoadtripDay) =>
+    (includeSingleStopDays && d.stops.length > 0) ||
+    standsAsDay(d.stops) ||
+    !!d.spills?.length ||
+    d.stops.some((s) => s.automaticNight);
+  const drives = out.filter(isStage);
   const originalStops = [...plan, ...quietDays].sort((a, b) => a.dayNumber - b.dayNumber).flatMap((day) => day.stops);
   const boundaryPath = originalStops.slice(0, -1).flatMap((from, position) => {
     const to = originalStops[position + 1]!;
@@ -363,7 +370,7 @@ export function assembleRoadtrip({
     // A quiet day lists what could be moved onto it, and a bookend is nothing anybody moves:
     // it is left behind alone only when every stop after it went on past midnight.
     quietDays: out
-      .filter((d) => !standsAsDay(d.stops) && !d.spills?.length && !d.stops.some((s) => s.automaticNight))
+      .filter((d) => !isStage(d))
       .map((d) => ({
         dayId: d.dayId,
         dayNumber: d.dayNumber,

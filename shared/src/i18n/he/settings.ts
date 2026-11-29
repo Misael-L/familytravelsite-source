@@ -1,6 +1,7 @@
 import type { TranslationStrings } from '../types';
 
 const settings: TranslationStrings = {
+  'settings.about.licenses': 'רישיונות וקרדיטים',
   'settings.offline.deviceRecovery': 'שחזור עבודה ללא שיוך במכשיר זה',
   'settings.title': 'הגדרות',
   'settings.subtitle': 'הגדרת ההעדפות האישיות שלכם',
@@ -71,6 +72,11 @@ const settings: TranslationStrings = {
   'settings.mapOpenFreeMapStylePlaceholder': 'בחירת סגנון OpenFreeMap',
   'settings.mapOpenFreeMapStyleHint':
     'סגנון מוכן או כתובת סגנון של OpenFreeMap. סגנונות OpenFreeMap עובדים בלי אסימון.',
+  'settings.mapTilted3d': 'תצוגת תלת־ממד מוטה',
+  'settings.mapSmoothEdges': 'קצוות מפה חלקים יותר',
+  'settings.mapRetainedChoice': "בחירת Mapbox השמורה נשמרת. בגרסה זו מוצגת {map}.",
+  'settings.mapGlobeView': 'תצוגת כדור הארץ',
+  'settings.mapTerrainRelief': 'תבליט פני השטח',
   'settings.map3dBuildings': 'בניינים ותבליט בתלת-ממד',
   'settings.map3dHint': 'הטיה ובניינים אמיתיים בתלת-ממד — עובד בכל סגנון, כולל לוויין.',
   'settings.mapHighQuality': 'מצב איכות גבוהה',

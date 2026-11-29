@@ -1,0 +1,472 @@
+{
+  "format": "family-s08c3c3c-exact-release-refresh-v1",
+  "date": "2026-11-29",
+  "status": "exact_build_source_recovery_and_inactive_staging_tested",
+  "candidate": {
+    "source_commit": "8950f6401cf0591ab9b8552628d112dfcace7236",
+    "release_id": "family-2026.11.29.1-rc.1",
+    "cloudflare_version": "0dcbdae4-3536-4a40-ae03-eaa57be6e41a",
+    "dry_run_passed": true,
+    "inactive_version_uploaded": true,
+    "candidate_preview_access_challenged": true,
+    "active_deployment_unchanged": true,
+    "active_version": "55b5e0a2-4d51-40cb-b6c7-e6d128344a3e",
+    "source_published": false,
+    "production_activated": false,
+    "hosted_database_and_edge_changed": false
+  },
+  "website_build": {
+    "source_commit": "8950f6401cf0591ab9b8552628d112dfcace7236",
+    "release_id": "family-2026.11.29.1-rc.1",
+    "writer_profile": "primary-core-production-v1",
+    "map_profile": "maplibre-only-v1",
+    "fresh_source_export_and_npm_ci": true,
+    "source_and_dist_scans_passed": true,
+    "descriptor_entry": {
+      "path": "/assets/index-aT3iwJUX.js",
+      "bytes": 1237275,
+      "sha256": "f3b77dcd6551b8bf746d0ee2b52a67399f1f0fd6e941e18646500c8d519506db"
+    },
+    "files": 3798,
+    "asset_manifest_sha256": "ae534cde5674c0d66b3969b97bdf4bc6bb22bb69ee45f12923bd818df162584f",
+    "cloudflare_version_uploaded": false,
+    "published": false
+  },
+  "source_companion": {
+    "public_tag": "source-20261129-8950f64",
+    "private_source_commit": "8950f6401cf0591ab9b8552628d112dfcace7236",
+    "bound_workers_version": "0dcbdae4-3536-4a40-ae03-eaa57be6e41a",
+    "retained_files": 18889,
+    "private_exclusions": 671,
+    "retained_manifest_sha256": "3e5321f79eb53bb20425d75245b94e7c345a7b2b90004691eaa0586f8368aee9",
+    "exclusion_manifest_sha256": "6b1b6b1b91f730d08d4ea87c7e1948efaa62221eeb7c4467de931346761b0319",
+    "bound_export_matches_fresh_built_source": true,
+    "version_bound_scan_passed": true,
+    "published": false
+  },
+  "prepared_release": {
+    "format": "family-exact193-prepared-release-binding-v1",
+    "source_commit": "8950f6401cf0591ab9b8552628d112dfcace7236",
+    "source_tree": "e562c6c97a79089b32ae62e9576f6b8505a55653",
+    "staged_version": "0dcbdae4-3536-4a40-ae03-eaa57be6e41a",
+    "public_source_tag": "source-20261129-8950f64",
+    "target_sha256": "7f9c44d43862c3d7b3bd57cbb24e053b67437372ec8393cd3e28502c91f22e90",
+    "inputs_sha256": "063c46f758a521dec12f577c3a0a0721474d7f8b069e39150fc59bd50d2f8cef",
+    "runtime_acceptance_sha256": "2a583305318d935864608245875179aae143a8308da3584589b383fe37f0ff6f",
+    "source_companion": {
+      "public_tag": "source-20261129-8950f64",
+      "private_source_commit": "8950f6401cf0591ab9b8552628d112dfcace7236",
+      "bound_workers_version": "0dcbdae4-3536-4a40-ae03-eaa57be6e41a",
+      "retained_files": 18889,
+      "private_exclusions": 671,
+      "retained_manifest_sha256": "3e5321f79eb53bb20425d75245b94e7c345a7b2b90004691eaa0586f8368aee9",
+      "exclusion_manifest_sha256": "6b1b6b1b91f730d08d4ea87c7e1948efaa62221eeb7c4467de931346761b0319",
+      "bound_export_matches_fresh_built_source": true,
+      "version_bound_scan_passed": true,
+      "published": false
+    },
+    "complete_Edge_candidates": 4,
+    "candidate_files": 16,
+    "migration_files": 7,
+    "Auth_one_field_patch": true,
+    "evidence": {
+      "website": {
+        "sha256": "0218457e48d4dd0d2655fc27ba788dfe0c3cdfbec048d64e12e1cbf69285f622",
+        "bytes": 2041
+      },
+      "runtime": {
+        "sha256": "2a583305318d935864608245875179aae143a8308da3584589b383fe37f0ff6f",
+        "bytes": 1546
+      },
+      "recovery": {
+        "sha256": "9f30c1ac0b0bfd39c4c72ffb66f5e97a9b1dee1ed771cbaeeacb266c68946c38",
+        "bytes": 7230
+      }
+    },
+    "repeated_input_binding_identical": true,
+    "frozen_source_clean": true,
+    "runtime_scope": "Existing admitted-profile real-service fixture qualification; exact production artifact and live environment are separate evidence.",
+    "final_hosted_acceptance": false,
+    "journal_created": false,
+    "release_action_executed": false,
+    "production_activated": false,
+    "source_published": false,
+    "fresh_external_state_required_at_cutover": true
+  },
+  "fresh_hosted_readonly_preflight": {
+    "format": "family-refresh-hosted-readonly-preflight-v1",
+    "read_only": true,
+    "Auth_policy": {
+      "format": "family-one-field-Auth-policy-v1",
+      "patch": {
+        "password_hibp_enabled": true
+      },
+      "before_sha256": "3b301ead192d2bd30d02e1432df1c4eb17b72ad6a501ea3abae94ec4c0d6cb99",
+      "expected_sha256": "7545e96656ac6160b35ab8df62de2ff5a8441b875e0aa2b715cc349aad9398dc",
+      "complete_field_count": 244,
+      "raw_values_persisted": false
+    },
+    "Auth_stable_across_two_GETs": true,
+    "signup_closed": true,
+    "HIBP_currently_enabled": false,
+    "current_callback_origin_matches": true,
+    "organization_owner_count": 1,
+    "all_organization_owners_MFA_enabled": true,
+    "exact_production_public_key_current": true,
+    "raw_Auth_or_members_saved": false,
+    "credentials_persisted": false,
+    "hosted_mutations": 0
+  },
+  "final_Supabase_readback": {
+    "migration_count": 186,
+    "latest_migration": "20261126191518",
+    "all_twelve_function_identities_versions_sources_and_JWT_flags_unchanged": true,
+    "production_schema_changed": false
+  },
+  "fresh_Edge_and_Auth_inputs": {
+    "read_only": true,
+    "pending_migrations": 7,
+    "functions": [
+      {
+        "slug": "approve-access-request",
+        "previous_version": 5,
+        "previous_bundle_sha256": "ea6999a3918999ba8abae72a61ac5682d4af8118eb295f541f165c7966120f0a",
+        "previous_file_set_sha256": "c4c0c850bb1b6468c8d7e0ee18e349a2b42c723157e8298631626a4c54229edf",
+        "candidate_file_set_sha256": "c020d76f2555dafe327fe4ce517765ca698ca5a9290d5a229697496e614f62b4"
+      },
+      {
+        "slug": "finalize-private-upload",
+        "previous_version": 7,
+        "previous_bundle_sha256": "6da7d5775b502acb102db0d0f5419a67e90ec7e190158ba7ce00a04bd773a38b",
+        "previous_file_set_sha256": "98c809966e05eebeb261a9077874197d5d53dbe0f9763971c7d325d74bc9bb90",
+        "candidate_file_set_sha256": "287e6ddc0360317ac990347343d83265f4e731e9e2e97970a1dcbd3e065c6761"
+      },
+      {
+        "slug": "get-family-export-download",
+        "previous_version": 1,
+        "previous_bundle_sha256": "802571ecdedc524a85c117cd9eaeae96993bf103b6bc00cc25d9834c610e76c2",
+        "previous_file_set_sha256": "18aab27ac1d4dab87269449fcef3b053002ed2a62e0877c28ff1e6c69e7b5f4a",
+        "candidate_file_set_sha256": "e7ff8dd7151d0890ea54a008cee52999e536ab912b55af553aaff6f4af3fa5a2"
+      },
+      {
+        "slug": "dispatch-family-exports",
+        "previous_version": 1,
+        "previous_bundle_sha256": "14b03094f0c4fabf174c9cf5b7764d898a14d5760cd0b9b016d6f73c94078d3b",
+        "previous_file_set_sha256": "2ec50bcc558d8116f2eaaf1de8092ed62f32582217655f46ffc783eda0ef83ea",
+        "candidate_file_set_sha256": "e9d444725fb99748a14ba6f773372c25df5cac3674fe3f8349ce19fe55725894"
+      }
+    ],
+    "complete_candidate_files": 16,
+    "Auth_binding": {
+      "format": "family-one-field-Auth-policy-v1",
+      "patch": {
+        "password_hibp_enabled": true
+      },
+      "before_sha256": "3b301ead192d2bd30d02e1432df1c4eb17b72ad6a501ea3abae94ec4c0d6cb99",
+      "expected_sha256": "7545e96656ac6160b35ab8df62de2ff5a8441b875e0aa2b715cc349aad9398dc",
+      "complete_field_count": 244,
+      "raw_values_persisted": false
+    },
+    "hosted_mutations": 0
+  },
+  "backup": {
+    "format": "family-fresh-independent-backup-verification-v1",
+    "generation": "pre-security-cutover-20261129",
+    "snapshot_created_at": "2026-11-29T07:22:15.559605+00:00",
+    "complete_sha256": "5b5745dd9ffdd9c3515bf1b3ba05bc51d33d474eac54ba5ab50422c009d1adcc",
+    "database_dump_sha256": "627ecf99e073d2eef7cc1994f782ab653374f4c283347fc4d53aad668a89ac94",
+    "object_manifest_sha256": "6e07975fc315c002b6378d874cd86458d8da67030ee4c5f6d5268049aca3bf8e",
+    "verified_objects": 77040,
+    "recorded_media_bytes": 30091759257,
+    "separate_verifier_exit": 0,
+    "generation_modified": false,
+    "production_mutations": 0,
+    "dump_bytes": 33400594,
+    "completed_at_utc": "2026-11-29T07:25:44.690312+00:00",
+    "incremental_media": {
+      "prior_files_unavailable_or_invalid": 0,
+      "resumed_here": 0,
+      "reused_from_previous": 77040,
+      "to_transfer": 0
+    },
+    "previous_generations_preserved": true,
+    "database_and_storage_metadata_share_one_readonly_snapshot": true,
+    "credentials_from_documented_CLI_profile_used_only_in_memory": true,
+    "temporary_CLI_platform_credential_management_is_separate_from_app_mutations": true,
+    "tooling_source_sha256": {
+      "family_backup.py": "a57bf24b1e586ac2a1b908ae52a536d824d3c151acec0ca44ce99c322f0d9278",
+      "incremental_backup.py": "9f47f4a1784b4a0b74115bb7d26444e6ad2a38f717faa2c87b10881063a113de"
+    }
+  },
+  "fresh_cold_restore": {
+    "format": "family-offline-cold-recovery-proof-v1",
+    "source_backup_snapshot": "2026-11-29T07:22:15.559605+00:00",
+    "backup_dump_sha256": "627ecf99e073d2eef7cc1994f782ab653374f4c283347fc4d53aad668a89ac94",
+    "verified_objects_manifest_sha256": "6e07975fc315c002b6378d874cd86458d8da67030ee4c5f6d5268049aca3bf8e",
+    "archive_copy_projections": 276,
+    "archived_rows": 300362,
+    "all_archive_projections_identical": true,
+    "multiset_sha256_with_duplicate_multiplicity": true,
+    "projection_manifest_sha256": "f921da411a71c2bcb5b328f026382334d1545d8e54127424584ce1dcb7227bc9",
+    "source_role_attributes_identical": 32,
+    "source_memberships_identical": 22,
+    "restore_mode": "bounded-ram-v1; no persistent mount, network or published port",
+    "media_bytes_uploaded": false,
+    "full_project_recovery_acceptance": false,
+    "production_mutations": 0,
+    "independent_sql_projection_row_count": 300362,
+    "archived_sequence_values_identical": 6,
+    "catalog_checks_passed": true
+  },
+  "fresh_seven_file_group": {
+    "format": "family-seven-file-archived-replay-v1",
+    "checks": {
+      "archived_abort186_restores_exact_schema_receipts_exports_cron_hook_and_ACLs": {
+        "passed": true
+      },
+      "archived_failure_after_file_1_rolls_back_entire_group": {
+        "passed": true
+      },
+      "archived_failure_after_file_2_rolls_back_entire_group": {
+        "passed": true
+      },
+      "archived_failure_after_file_3_rolls_back_entire_group": {
+        "passed": true
+      },
+      "archived_failure_after_file_4_rolls_back_entire_group": {
+        "passed": true
+      },
+      "archived_failure_after_file_5_rolls_back_entire_group": {
+        "passed": true
+      },
+      "archived_failure_after_file_6_rolls_back_entire_group": {
+        "passed": true
+      },
+      "archived_failure_after_file_7_rolls_back_entire_group": {
+        "passed": true
+      },
+      "archived_exact_group_commits_all_seven_receipts": {
+        "passed": true
+      },
+      "archived_commit_keeps_all_thirteen_commands_and_scheduler_paused": {
+        "passed": true
+      },
+      "archived_abort186_refused_after193_commit": {
+        "passed": true
+      },
+      "archived_active_unsettled_cleanup_blocks_reopen": {
+        "passed": true
+      },
+      "archived_expired_unsettled_cleanup_blocks_reopen": {
+        "passed": true
+      },
+      "archived_settled_does_not_block_secure_reopen": {
+        "passed": true
+      },
+      "archived_unclaimed_retry_does_not_block_secure_reopen": {
+        "passed": true
+      },
+      "archived_secure_reopen_keeps_four_retired_commands_disabled": {
+        "passed": true
+      },
+      "archived_secure_reopen_restores_nine_intended_worker_commands": {
+        "passed": true
+      },
+      "archived_secure_reopen_preserves_permanent_hook_and_cron": {
+        "passed": true
+      }
+    },
+    "backup_dump_sha256": "627ecf99e073d2eef7cc1994f782ab653374f4c283347fc4d53aad668a89ac94",
+    "schema": 193,
+    "exact_forward_files": 7,
+    "all_failure_rollbacks": true,
+    "same_owner_transaction_group": true,
+    "no_HTTP_or_Storage_services_attached": true,
+    "no_network_or_ports": true,
+    "hosted_changes": 0,
+    "dispatcher_binding": "synthetic recipe attestation only; no Edge deployed",
+    "media_bytes_uploaded": false
+  },
+  "fresh_SQL_contracts": {
+    "format": "family-restored-candidate-contracts-v1",
+    "sql_suites": [
+      {
+        "file": "supabase/tests/family_export_attempt_fencing.sql",
+        "source_sha256": "10f723b14fed9bfe8f7bfb70102d4ec7ea7230c9a903e615155e581bf272f207",
+        "assertions": 24,
+        "all_passed": true,
+        "fixtures_rolled_back": true,
+        "test_source_unchanged": true
+      },
+      {
+        "file": "supabase/tests/family_export_artifact_retention.sql",
+        "source_sha256": "c6b359682f450c48f54c2123a720f4e4e37ac3aff463e2ad06755e966cc78596",
+        "assertions": 34,
+        "all_passed": true,
+        "fixtures_rolled_back": true,
+        "test_source_unchanged": true
+      },
+      {
+        "file": "supabase/tests/family_security_session_boundary.sql",
+        "source_sha256": "5ba4a2c4f97fb41ca38643463559cd4e204d40ea975c978f58d0ed1cbd8f49c8",
+        "assertions": 74,
+        "all_passed": true,
+        "fixtures_rolled_back": true,
+        "test_source_unchanged": true
+      },
+      {
+        "file": "supabase/tests/family_private_api_assurance.sql",
+        "source_sha256": "b3337c4091470e1a3cbe7deb5f985f0e4692d388547c37e9ecef37df0d9fa13e",
+        "assertions": 36,
+        "all_passed": true,
+        "fixtures_rolled_back": true,
+        "test_source_unchanged": true
+      },
+      {
+        "file": "supabase/tests/family_flexible_trip_calendar.sql",
+        "source_sha256": "77639a532531e40d4b44ea2e19b60ac81a33af3605faf4ab4bf24dc896ea4c96",
+        "assertions": 30,
+        "all_passed": true,
+        "fixtures_rolled_back": true,
+        "test_source_unchanged": true
+      },
+      {
+        "file": "supabase/tests/family_new_trip_cover.sql",
+        "source_sha256": "fab4e542216f7bfb6bb9658bf282a3040b0e6b85f24f97a2f0d47b48d6dd8de7",
+        "assertions": 6,
+        "all_passed": true,
+        "fixtures_rolled_back": true,
+        "test_source_unchanged": true
+      }
+    ],
+    "total_sql_assertions": 204,
+    "unchanged_archived_storage_object_policies": 29,
+    "added_restrictive_authenticated_storage_policies": 4,
+    "auth_storage_http_services_attached": false,
+    "hosted_acceptance_claimed": false,
+    "production_mutations": 0
+  },
+  "fresh_preservation": {
+    "format": "family-migration-preservation-v1",
+    "archived_projections_preserved": 276,
+    "archived_rows_preserved": 300362,
+    "old_migration_ledger_rows_preserved": 186,
+    "new_migration_ledger_rows": 7,
+    "new_columns_excluded_from_original_projection": true,
+    "all_original_projection_multisets_match": true,
+    "original_role_records_preserved": 32,
+    "original_memberships_preserved": 22,
+    "archived_sequence_states_preserved": 6,
+    "production_mutations": 0
+  },
+  "fresh_cleanup": {
+    "only_task_created_target_removed": true,
+    "ram_copy_discarded": true,
+    "decoded_plaintext_archive_removed": true,
+    "new_persistent_volumes_created": 0,
+    "docker_disk_allocation_changed": false,
+    "all_preexisting_resources_preserved": true,
+    "target_removed_confirmed": true,
+    "source_backup_unchanged": true,
+    "production_mutations": 0
+  },
+  "exact_artifact_browser": {
+    "tests": 4,
+    "desktop_and_phone": true,
+    "source_test_bodies_modified": false,
+    "exact_uploaded_local_asset_bytes": true,
+    "cases": "Browser headers/no-store descriptor; real HEIC decode, Blob worker, image preview and print frame.",
+    "production_service_calls": 0,
+    "full_product_acceptance": false
+  },
+  "preview_Chrome_Access_challenge": {
+    "responses": [
+      {
+        "status": 302,
+        "locationHost": "long-wood-8bec.cloudflareaccess.com"
+      }
+    ],
+    "finalHost": "dash.cloudflare.com",
+    "existingCookiesUsed": false
+  },
+  "fixture_corrections": [
+    "The organization API exposes role_name, not role; the sole owner MFA value was true throughout.",
+    "Default Python preview requests received403; the existing descriptive verification client and fresh Chrome both confirm302 to Access. No Access setting was changed.",
+    "Resolve the existing sibling Python release modules through the qualified scripts/family import path.",
+    "Fresh-data preservation compares against the new snapshot projection manifest, not the previous fixed row count."
+  ],
+  "release_controls": {
+    "pending_migration_files": 7,
+    "complete_Edge_replacements": 4,
+    "Auth_patch_fields": 1,
+    "new_database_schema": 193,
+    "previous_website_version": "55b5e0a2-4d51-40cb-b6c7-e6d128344a3e",
+    "automatic_database_or_security_fence_downgrade": false,
+    "preimages_preserved": true,
+    "fresh_preimage_and_Auth_recheck_required_at_cutover": true,
+    "production_authorization_or_journal_execution_in_this_checkpoint": false,
+    "source_publication_required_before_website_activation": true,
+    "hosted_acceptance_before_completion": true
+  },
+  "scope_limits": [
+    "The new exact production-configured artifact is separate from the earlier real-service fixture artifact; old case counts are not presented as new hosted tests.",
+    "Prepared runtime evidence qualifies the existing admitted profile with its recorded local service proofs. Final live session and installed runtime/gateway/environment acceptance remain separate.",
+    "Cold database restore and complete backed-up media-byte verification do not establish a full hosted Storage/media/project restoration. No media bytes were uploaded to the RAM-only target.",
+    "The archived-data secure-reopen recipe uses a synthetic dispatcher attestation. No candidate Edge Function was installed by this checkpoint.",
+    "The new Cloudflare version is inactive. Production still runs55b5e0a2, Supabase still has186 migrations, and all12 Edge identities/versions remain unchanged."
+  ],
+  "full_Family_product_acceptance": false,
+  "full_hosted_acceptance": false,
+  "source_published": false,
+  "production_activated": false,
+  "production_database_Auth_Edge_mutations": 0,
+  "inactive_Cloudflare_versions_uploaded": 1,
+  "outside_chat_action_required": false,
+  "private_recipe_sha256": {
+    "capture-fresh.py": "08626f98746a2b29d0ad5cdecc05a7b1d71e474fc019257d5b97f66703fd6b12",
+    "build-candidate.py": "7c26a132a294a9d0854f5bc56546334ea28c542ff8e64a5bb5c49774a6dd3b70",
+    "test-artifact.py": "78f3d8871643d452ee9767533321534e0f727fb73176cf7b4afe3e53c1f9cd69",
+    "browser.config.mts": "46eb7b62c9ab9f3ce2e4138d2a9da82740af24a658f582a1399450a8b158ee05",
+    "read-hosted-preflight.py": "bada0295a4f9352ebf6f3b4c0484ffacd5394375000470307a6ebfcbd66b6178",
+    "read-cloudflare.py": "85bf17c6d9a3f340f90dcef35403be34e7cb6d1f986c92e109504cc45658ff63",
+    "inspect-preview-gate.py": "7f2baf37334f333b46a5842ed090e5cc9a82f3520a47759733abe0c0126efffc",
+    "bind-refreshed-inputs.py": "8a4fbe8895256152ce20c4ccfa383574d0b06f67f33e27087f8ebfb91794e1a8",
+    "stage-cloudflare.py": "a082d1007aa4a284029b597932ea65b20bfe52df9258c301a3fc8519ed8748a3",
+    "prepare-bound-packet.py": "11e97d75b1c85e2f439d3527b49a9b04987a9f84113f2faa31f4b8152e37da96"
+  },
+  "cold_recipe_sha256": {
+    "configure-managed-role.py": "1eba7f4e40067b3b11d792b4f738f617e53753e824cdc44908f269781ae06f2f",
+    "qualify-seven-offline.py": "f50f036dd7b20f806212f5bea0a4bfe5d32f7f992964464a18aa02b120f45e68",
+    "rehearse.py": "40a491ee91adf3586a96c81c4480d9184a3b96e300953cf43ec0169009ad4305",
+    "run-fresh-recovery.py": "264d037d1c5edc6c0e0bbf8ffecb12907bbb7109de819cc02051e9ceb2f8e8be",
+    "verify-catalog.py": "4b3496e821dee485825245d03a6a4cc5254bd4a7644cd7a52a41fcf6621ba8d8",
+    "verify-contracts.py": "bb6a12fe0619265e552266ebb412d744da0c57d57707373ab8e08a362f28c8e9",
+    "verify-preservation.py": "b20b6e826fe2adb3a84f3a7b67a66ccf048e58a240df1e61d8ecb9b72cf21675",
+    "verify-projections.py": "f534593223fb8395c15b5a9d070600299b4301f4ca60d2f8751f3323479fd966"
+  },
+  "private_evidence_sha256": {
+    "cloudflare-stage-proof.json": "2ef9e3aa4d8a55712c9872392eea49b39238c0f926ed89974ba3693b0ce39414",
+    "website-build-proof.json": "73e59dc81de131ff95c63bd97510498bb563fa47e9f82eed73870ae027c7ab60",
+    "prepared-release-proof.json": "b8c28f3abedd609392ce015d777efcd9972a6be3d580d5f04bf6a4670311cd07",
+    "source-companion-proof.json": "12c7953d89af9c58538366fe0998e9e2c502ddfc93ff7a5c701ef03ab3360917",
+    "independent-backup-verification.json": "ca5fc7bfa9cf0a3902957e576710965bd594eb529827466a93b931a0583b8697",
+    "hosted-preflight-proof.json": "969862779020a3952903afd1d91d1c394f0582f0e7581484be3853421a448473",
+    "final-Supabase-readback-proof.json": "966b65899ddfc1830bc3a59a545f70656b5d9cd34d9263229d68f234e957d1e9",
+    "release-inputs-proof.json": "92456adc8e01f921ccae06a32e7b2f1d63887607a4edb66ff50b9115ce3ea496",
+    "new-preview-Chrome-proof.json": "bdb0487246e4b010f740f1058070740255ac3e364903a9619d257d44281d5769",
+    "fresh-replay/cold-recovery-proof.json": "bfa17accc075b8c2da31ca0333f9f241873f4e15da6bf11f469ba2855cb0289b",
+    "fresh-replay/seven-file-archived-proof.json": "0af6d89967a9d2a2ee716cc9efeb7a20a5f5f072ebe469f52bd0de8f450cbd33",
+    "fresh-replay/contracts-proof.json": "090a0bb442b31eb896a3ee4df0e6c1ea936d820c271d2d062225298cf6aefe3a",
+    "fresh-replay/preservation-proof.json": "903462032e819e933643aac12a056968e4d94b6ddd34c3987c7de84c71fffe5a",
+    "fresh-replay/cleanup-proof.json": "5f3f072cd32c734f29183699165ba415e37b4cbb802ca9ddeea015547aea6380"
+  },
+  "prepared_migrations": {
+    "20261127043658_family_security_session_and_profile_boundary.sql": "f77790bf739ccd979ecc712d2eb7dce3623875d28b890c24baaa4fabcc5b6ab1",
+    "20261127053613_family_private_api_assurance.sql": "e32c47523811b565a270deb61ad50dbdb236b09b4b522e8f8879dc0763c56fa0",
+    "20261127062547_family_invitation_request_boundary.sql": "2a77834224be67474008a7b26fbc237aeb7c56d722d51e566792030391f74ba8",
+    "20261127064913_family_trip_file_read_boundary.sql": "0bbdd056ee4a79126e4109d1b841fc16f88005c2fb49e06ca34a43cc94c81d15",
+    "20261127071209_family_registered_image_boundary.sql": "7b7eaefd7b33bd6d0bd8f86c4d0914098db7a233189a9bd0671b07779be23058",
+    "20261128223911_family_export_attempt_fencing.sql": "f7fe8b9b50114130437809fa1498b7166294b4474c4b11540ad63c56ad6d2e6b",
+    "20261128230529_family_export_artifact_retention.sql": "e4191f71ef08d3015c363c3339eb317700effa2477d8ae30340ddb1236886708"
+  }
+}

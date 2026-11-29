@@ -1,8 +1,8 @@
-import { TileLayer } from 'react-leaflet';
 import { FerrataMapLayerLeaflet } from '../Ferratas/FerrataLayerLeaflet';
 import type { FerrataMapLayer } from '../Ferratas/useFerrataMapLayer';
 import { PaddleLayerLeaflet } from '../Tours/paddle/PaddleLayerLeaflet';
 import type { PaddleMapLayer } from '../Tours/paddle/paddleMapLayer';
+import { TileLayer } from './leafletBinding';
 import type { MapRasterOverlay } from './mapRasterOverlay';
 
 /** Over the basemap's tiles (z-index 1) and every basemap raster, under the route's own panes. */

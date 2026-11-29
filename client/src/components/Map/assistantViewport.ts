@@ -1,6 +1,6 @@
 import type { AssistantMapView } from '@trek/shared';
 import { useEffect } from 'react';
-import { useMap } from 'react-leaflet';
+import { useMap } from './leafletBinding';
 
 import { useAssistantStore } from '../../store/assistantStore';
 import { useTripStore } from '../../store/tripStore';

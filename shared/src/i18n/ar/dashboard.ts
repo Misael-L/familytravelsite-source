@@ -1,6 +1,11 @@
 import type { TranslationStrings } from '../types';
 
 const dashboard: TranslationStrings = {
+  'dashboard.confirm.copy.retry': 'إعادة محاولة النسخ',
+  'dashboard.confirm.copy.familyBudget': 'بنود الميزانية',
+  'dashboard.confirm.copy.familyOmissions': 'مسارات الرحلات البرية والجولات واليوميات',
+  'dashboard.confirm.copy.familyScope':
+    'تبدأ الحجوزات المنسوخة بحالة معلّقة. تتضمن قائمة الأمتعة الجديدة أغراض العائلة المشتركة.',
   'dashboard.title': 'رحلاتي',
   'dashboard.subtitle.loading': 'جارٍ تحميل الرحلات...',
   'dashboard.subtitle.trips': '{count} رحلة ({archived} مؤرشفة)',

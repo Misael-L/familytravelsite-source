@@ -1,9 +1,9 @@
 import L from 'leaflet';
 import { useCallback, useEffect } from 'react';
-import { useMap } from 'react-leaflet';
 import { frameLng } from '../../utils/lngFrame';
 import { MAX_ZOOM_RASTER, type ViewportPadding } from '../../utils/mapViewport';
 import { ASSISTANT_CAMERA_MS, centreOf, coverPadding, useCameraRequest, useUserMoveClock } from './assistantCamera';
+import { useMap } from './leafletBinding';
 import { useLngFrame } from './lngFrameContext';
 import type { AssistantCamera } from './mapViewContract';
 

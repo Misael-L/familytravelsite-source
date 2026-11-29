@@ -54,6 +54,9 @@ const login: TranslationStrings = {
   'login.resetPasswordVerify': '验证并重置',
   'login.resetPasswordSuccessTitle': '密码已更新',
   'login.resetPasswordSuccessBody': '您现在可以使用新密码登录了。',
+  'login.resetPasswordUnconfirmedTitle': '未确认密码更新',
+  'login.resetPasswordUnconfirmedBody':
+    '您的密码可能已更改，但我们未收到确认。请申请新的重置链接，以完成可确认的更新。',
   'login.resetPasswordInvalidLink': '无效的重置链接',
   'login.resetPasswordInvalidLinkBody': '此链接已丢失或损坏。请重新申请以继续。',
   'login.resetPasswordFailed': '重置失败。链接可能已过期。',

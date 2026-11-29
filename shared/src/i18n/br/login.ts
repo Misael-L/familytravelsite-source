@@ -69,6 +69,9 @@ const login: TranslationStrings = {
   'login.resetPasswordVerify': 'Verificar e redefinir',
   'login.resetPasswordSuccessTitle': 'Senha atualizada',
   'login.resetPasswordSuccessBody': 'Agora você pode entrar com sua nova senha.',
+  'login.resetPasswordUnconfirmedTitle': 'Atualização da senha não confirmada',
+  'login.resetPasswordUnconfirmedBody':
+    'Sua senha pode ter sido alterada, mas não recebemos confirmação. Solicite um novo link de redefinição para concluir uma atualização confirmada.',
   'login.resetPasswordInvalidLink': 'Link de redefinição inválido',
   'login.resetPasswordInvalidLinkBody': 'Este link está ausente ou corrompido. Solicite um novo para continuar.',
   'login.resetPasswordFailed': 'Falha na redefinição. O link pode ter expirado.',

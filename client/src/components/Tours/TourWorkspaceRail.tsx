@@ -1,3 +1,4 @@
+import type { PreviewTourSaved } from '../../integrations/family/previewTourTrack';
 import type { GpxConversion } from './conversion/useGpxConversion';
 import type { PaddleChecklist } from './paddle/usePaddleChecklist';
 import type { TrackPaddlePlan } from './paddle/useTrackPaddlePlan';
@@ -25,6 +26,7 @@ export interface TourWorkspaceRailParts {
    * so a workspace that forgets to hand them on does not offer every tour as a stop.
    */
   tourPlaceIds: ReadonlySet<number>;
+  onPreviewTourSaved?: PreviewTourSaved;
 }
 
 /** The tours workspace's left rail: the tour editor, or the wanderer trails while those are browsed. */
@@ -60,6 +62,7 @@ export default function TourWorkspaceRail({
       paddleChecklist={paddleChecklist}
       skiClassification={skiClassification}
       tourPlaceIds={tourPlaceIds}
+      onPreviewTourSaved={workspace.onPreviewTourSaved}
       onOpenWanderer={wanderer.enabled ? wanderer.openBrowser : undefined}
     />
   );

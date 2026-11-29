@@ -58,6 +58,9 @@ const login: TranslationStrings = {
   'login.resetPasswordVerify': 'Verificar y restablecer',
   'login.resetPasswordSuccessTitle': 'Contraseña actualizada',
   'login.resetPasswordSuccessBody': 'Ya puedes iniciar sesión con tu nueva contraseña.',
+  'login.resetPasswordUnconfirmedTitle': 'Actualización de contraseña sin confirmar',
+  'login.resetPasswordUnconfirmedBody':
+    'Es posible que tu contraseña haya cambiado, pero no recibimos confirmación. Solicita un nuevo enlace de restablecimiento para completar una actualización confirmada.',
   'login.resetPasswordInvalidLink': 'Enlace de restablecimiento no válido',
   'login.resetPasswordInvalidLinkBody': 'Este enlace falta o está roto. Solicita uno nuevo para continuar.',
   'login.resetPasswordFailed': 'Restablecimiento fallido. El enlace puede haber caducado.',

@@ -1,0 +1,66 @@
+{
+  "format": "family-full-client-regression-followup-v1",
+  "implementation_commit": "2e8a025f41e93bc03091a4b060b267d1bdbe80f2",
+  "additional_fix_commit": "e27ebb8a3ab2614c06c0e3d717148ba5e1f7e5f2",
+  "full_run": {
+    "test_files": 2174,
+    "passed_files": 2130,
+    "failed_files": 12,
+    "skipped_files": 32,
+    "passed_tests": 33975,
+    "failed_tests": 48,
+    "skipped_tests": 420,
+    "total_tests": 34443,
+    "exit_code": 1,
+    "all_green": false
+  },
+  "verified_fixes": {
+    "test_files": 4,
+    "passed_tests": 70,
+    "failed_tests": 0,
+    "fixed_files": [
+      "src/components/Journey/VideoPlayer.test.tsx",
+      "src/components/Settings/MapSettingsTab.test.tsx",
+      "tests/unit/mobile/settings/MSettingsMap.test.tsx",
+      "tests/unit/scripts/rtl-lint.test.ts"
+    ]
+  },
+  "remaining": {
+    "failed_assertions": 37,
+    "files": {
+      "src/components/Settings/useMobileNavEditor.test.tsx": 1,
+      "src/pages/tripPlanner/b4a-wiring.test.ts": 1,
+      "tests/unit/i18n/i18nKeysScript.test.ts": 1,
+      "tests/unit/i18n/parity.test.ts": 27,
+      "tests/unit/mobile/MBottomNav.test.tsx": 4,
+      "tests/unit/scripts/theme-lint.test.ts": 1,
+      "tests/unit/mobile/settings/MMobileNavCustomizer.test.tsx": 1,
+      "tests/unit/mobile/trip/MPlacesBrowser.test.tsx": 1
+    },
+    "requalification_required": true
+  },
+  "groups": [
+    {
+      "id": "navigation_contracts",
+      "failed_assertions": 6,
+      "cause": "Existing default-dock assertions still expect Vacay/Journey; accepted Family order currently produces Vacay/Atlas. Preserve owner-approved navigation while checking behavior and updating stale expectations."
+    },
+    {
+      "id": "tour_contracts",
+      "failed_assertions": 2,
+      "cause": "B4A source wiring assertion cannot find canPlaceEdit; mobile Places fixture expects count3 after Tours separation. Inspect actual permissions/filtering before deciding code versus fixture correction."
+    },
+    {
+      "id": "localization",
+      "failed_assertions": 28,
+      "cause": "Family date keys are referenced through Family translation context but missing from its English catalog; upstream English contains15 new keys absent from most27 locales. Also account for unused Settings license key in the catalog CLI."
+    },
+    {
+      "id": "theme_tokens",
+      "failed_assertions": 1,
+      "cause": "Theme command reports38 added bypasses across13 Family/preview files. Use existing theme/type tokens; do not raise baselines solely to silence the check."
+    }
+  ],
+  "release_ready": false,
+  "outside_chat_action_needed": false
+}

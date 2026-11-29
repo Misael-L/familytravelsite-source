@@ -1,0 +1,392 @@
+{
+  "format": "family-gl-provider-settings-qualification-v1",
+  "status": "s07d2c1_local_tested_gl_migration_not_selected",
+  "implementation_commit": "1dec4201de8ed390227d74906e10c249b2e8c155",
+  "original_commit": "d7b18ef050648a8f2fbc70793358da6ab4137183",
+  "production_mutations": 0,
+  "publications": 0,
+  "outside_chat_action_needed_for_next_local_chunk": false,
+  "defects": [
+    "Switching GL providers normalized the source field instead of restoring the destination saved style",
+    "Unsaved styles were lost on provider round trips",
+    "Saving Leaflet after MapLibre wrote the MapLibre style into the Mapbox slot",
+    "Settings preview added terrain to flat street styles while planner and Journey deliberately kept them flat"
+  ],
+  "corrected_contract": [
+    "Each GL provider retains its mounted draft and reads its own saved slot",
+    "A settings refresh resets drafts under the existing form-reset policy",
+    "A GL save includes only that provider style key; a Leaflet save includes neither GL style key",
+    "No production inspection/backfill of previously saved values",
+    "Settings preview shares the existing wantsTerrain predicate with planner and Journey; satellite/outdoors terrain remains available"
+  ],
+  "source_sha256": {
+    "client/src/components/Settings/MapboxPreview.test.tsx": "e6f04642b460e5349a2e61749cb8b1203d6b67a7734995360ff66d6045613ffc",
+    "client/src/components/Settings/MapboxPreview.tsx": "2ebeea3fdb5ebfc42ac5fe7764e41d04c89dbf3dc242aa36b0d019c6db152eec",
+    "client/src/components/Settings/useMapSettingsForm.test.ts": "596e1f0cb466c1550cbb5378a5ce17096dfec0166e3c9c3d79ebbcc4d2a1d188",
+    "client/src/components/Settings/useMapSettingsForm.ts": "2e7f65229bb883d3a2c895fc30116030c9acb5e00c372fa514e3b7d8c78a6b44",
+    "client/tests/integration/mapProviderSettings.test.tsx": "df7f9b82aab89260ac65d3bfe0224cc7487b75ab6d5c6718cf04bd7c37123042"
+  },
+  "regressions": {
+    "files": [
+      {
+        "path": "src/components/Settings/MapboxPreview.test.tsx",
+        "tests": 21
+      },
+      {
+        "path": "src/components/Journey/JourneyMap.test.tsx",
+        "tests": 65
+      },
+      {
+        "path": "tests/integration/mapProviderSettings.test.tsx",
+        "tests": 4
+      },
+      {
+        "path": "src/components/Settings/MapSettingsTab.test.tsx",
+        "tests": 33
+      },
+      {
+        "path": "src/components/Journey/JourneyMapGL.test.tsx",
+        "tests": 52
+      },
+      {
+        "path": "src/components/Map/MapViewGL.test.tsx",
+        "tests": 124
+      },
+      {
+        "path": "src/components/Map/MapViewAuto.webgl.test.tsx",
+        "tests": 3
+      },
+      {
+        "path": "src/components/Map/MapViewAuto.offline.test.tsx",
+        "tests": 7
+      },
+      {
+        "path": "src/components/Map/glSupport.test.ts",
+        "tests": 15
+      },
+      {
+        "path": "src/native/offlineTiles.test.ts",
+        "tests": 12
+      },
+      {
+        "path": "src/components/Map/mapboxSetup.test.ts",
+        "tests": 14
+      },
+      {
+        "path": "src/components/Settings/useMapSettingsForm.test.ts",
+        "tests": 12
+      },
+      {
+        "path": "src/utils/webgl.test.ts",
+        "tests": 6
+      },
+      {
+        "path": "src/native/tileCache.test.ts",
+        "tests": 5
+      },
+      {
+        "path": "src/components/Map/glProviders.test.ts",
+        "tests": 8
+      },
+      {
+        "path": "src/components/Settings/mapSettingsModel.test.ts",
+        "tests": 4
+      },
+      {
+        "path": "src/components/Map/offlineBasemap.test.ts",
+        "tests": 4
+      },
+      {
+        "path": "src/native/glSchemes.test.ts",
+        "tests": 2
+      }
+    ],
+    "test_files_passed": 18,
+    "tests_passed": 391,
+    "tests_skipped": 0,
+    "existing_selected_cases": 380,
+    "new_hook_cases": 4,
+    "new_desktop_phone_screen_cases": 4,
+    "original_hook_regressions": {
+      "failed": 4,
+      "passed": 8
+    },
+    "original_assertion_proof": {
+      "original_cases": 8,
+      "existing_case_asts_unchanged": true,
+      "new_hook_cases": 4
+    },
+    "screen_scope": "Actual desktop/phone screens and shared hook; map previews/settings transport mocked. No real-browser/GPU or production save acceptance claimed.",
+    "new_flat_preview_cases": 3,
+    "preview_before_fix": {
+      "failed": 3,
+      "passed": 18
+    },
+    "terrain_positive_case_updated": {
+      "id": "FE-COMP-GLPREVIEW-007",
+      "previous_input": "mapbox://styles/mapbox/streets-v12",
+      "correct_terrain_input": "mapbox://styles/mapbox/satellite-v9",
+      "terrain_building_and_clear_assertions_preserved": true,
+      "reason": "The prior positive case used a flat style that the shared wantsTerrain predicate deliberately excludes."
+    }
+  },
+  "validation": {
+    "client_types": "passed; existing include/exclude policy",
+    "targeted_lint_errors": 0,
+    "targeted_existing_lint_warnings": 4,
+    "paired_warning_signatures_identical": true,
+    "test_file_lint_warnings": 0,
+    "quality_gates": [
+      {
+        "gate": "layer",
+        "exit_code": 0,
+        "log": "/private/tmp/family-trek-521-delivery-20261126/s07d2c1-final-layer-gate.log",
+        "sha256": "6fbacc6851074d77a8d57fb0eedb0212869a115d2e12194647a8cddaae3dbfd2"
+      },
+      {
+        "gate": "offline",
+        "exit_code": 0,
+        "log": "/private/tmp/family-trek-521-delivery-20261126/s07d2c1-final-offline-gate.log",
+        "sha256": "be8cab0f68dfdc6a1a9b1eccdc89aa9c9b4991d423fe93d1e900effcc4e7c55c"
+      },
+      {
+        "gate": "size",
+        "exit_code": 0,
+        "log": "/private/tmp/family-trek-521-delivery-20261126/s07d2c1-final-size-gate.log",
+        "sha256": "5ca4da6fb8aa586eb4d0cdba0fcb8455165909d6927eb8a1ff93fb667b4370a1"
+      },
+      {
+        "gate": "format",
+        "exit_code": 0,
+        "log": "/private/tmp/family-trek-521-delivery-20261126/s07d2c1-final-format-gate.log",
+        "sha256": "50485a582cdf925cb6d93b1d71b7aef1eb424d889451aba3017d87a140b3d9cf"
+      },
+      {
+        "gate": "theme",
+        "exit_code": 0,
+        "log": "/private/tmp/family-trek-521-delivery-20261126/s07d2c1-final-theme-gate.log",
+        "sha256": "3d77f3b2bd3999ecd73acded1f46dfa7a1c05c9b9828f4bda115926d52a2f415"
+      },
+      {
+        "gate": "rtl",
+        "exit_code": 0,
+        "log": "/private/tmp/family-trek-521-delivery-20261126/s07d2c1-final-rtl-gate.log",
+        "sha256": "04ead33d4540ada7630d1f08043a8e9b23f66c92cc9ccf5768204add4e6d58cb"
+      },
+      {
+        "gate": "dup",
+        "exit_code": 0,
+        "log": "/private/tmp/family-trek-521-delivery-20261126/s07d2c1-final-dup-gate.log",
+        "sha256": "6bfd2e561ab643895f2140c89e93e3baf03fcfe775593360b3c121a6d1b60ef7"
+      },
+      {
+        "gate": "pairs",
+        "exit_code": 0,
+        "log": "/private/tmp/family-trek-521-delivery-20261126/s07d2c1-final-pairs-gate.log",
+        "sha256": "63097f91047522273e4d92892cd1e558aaab99a7929028de81bd5c9013107c1c"
+      },
+      {
+        "gate": "skip",
+        "exit_code": 0,
+        "log": "/private/tmp/family-trek-521-delivery-20261126/s07d2c1-final-skip-gate.log",
+        "sha256": "44b933383bdb0440d61646c10e4aa2be1d6cfc27817be66d3f346716bf45545c"
+      }
+    ],
+    "baselines_changed": false,
+    "full_suite_or_full_workspace_warning_strict_ratchets_claimed": false
+  },
+  "provider_compatibility": {
+    "current_sdk_pins": [
+      {
+        "name": "mapbox-gl",
+        "version": "3.31.0",
+        "integrity": "sha512-7i25NyCPW5jnqsqJq3irgBBEoVTJgfZqTJJS446Q3ZuxyAb5Om75UIcxYIo38oz9eDswnBXr0riz+M/C8V7g3Q=="
+      },
+      {
+        "name": "maplibre-gl",
+        "version": "6.16.0",
+        "integrity": "sha512-gApO66EMtoDZuio680RUBvskR7ahFd/NNhLN4tBAs+Y7FeT4gQV8zVFgYVMRmFxQznOEzecW19w6xOd9XjZjiA=="
+      }
+    ],
+    "pinned_declaration_inspection": [
+      {
+        "package": "mapbox-gl",
+        "version": "3.31.0",
+        "integrity": "sha512-7i25NyCPW5jnqsqJq3irgBBEoVTJgfZqTJJS446Q3ZuxyAb5Om75UIcxYIo38oz9eDswnBXr0riz+M/C8V7g3Q==",
+        "declaration_file": "dist/mapbox-gl.d.ts",
+        "declaration_sha256": "144e33d8ec224a2d363e8547dffe90ed811dd82971badfae487fbccfa8cebcb7",
+        "offline_sri_archive_verified": true,
+        "declarations_contain_methods": {
+          "setProjection": true,
+          "setTerrain": true,
+          "setConfigProperty": true,
+          "queryTerrainElevation": true,
+          "setSky": false
+        },
+        "scope": "Static declaration inspection; no real-engine visual or device acceptance claim"
+      },
+      {
+        "package": "maplibre-gl",
+        "version": "6.16.0",
+        "integrity": "sha512-gApO66EMtoDZuio680RUBvskR7ahFd/NNhLN4tBAs+Y7FeT4gQV8zVFgYVMRmFxQznOEzecW19w6xOd9XjZjiA==",
+        "declaration_file": "dist/maplibre-gl.d.ts",
+        "declaration_sha256": "d4d8adf54d486825013ece2496f1a308e22421ecd4da0ef56baaecb203fa57a5",
+        "offline_sri_archive_verified": true,
+        "declarations_contain_methods": {
+          "setProjection": true,
+          "setTerrain": true,
+          "setConfigProperty": false,
+          "queryTerrainElevation": true,
+          "setSky": true
+        },
+        "scope": "Static declaration inspection; no real-engine visual or device acceptance claim"
+      }
+    ],
+    "rows": [
+      {
+        "area": "Saved provider styles",
+        "current": "Separate saved slots and mounted drafts; both settings screens preserve them. Leaflet saves neither GL style.",
+        "remaining": "Production save/reload acceptance remains a later hosted check."
+      },
+      {
+        "area": "Buildings and terrain",
+        "current": "Current planner/Journey integration is Mapbox-only. The settings preview now shares their satellite/outdoors terrain predicate.",
+        "remaining": "Qualify equivalent MapLibre geometry, data and terrain with real renderers."
+      },
+      {
+        "area": "Globe and quality",
+        "current": "Current globe control selects Mapbox. The pinned MapLibre API also has projection primitives.",
+        "remaining": "Qualify a real MapLibre globe; API presence alone is insufficient."
+      },
+      {
+        "area": "Standard style and language",
+        "current": "Mapbox Standard configuration stays on its Mapbox path; MapLibre 6 has separate text shaping.",
+        "remaining": "Choose and qualify the equivalent style/label behavior; preserve saved Mapbox choices."
+      },
+      {
+        "area": "Native and offline maps",
+        "current": "MapLibre protocol and Mapbox request/store paths differ; prepared-basemap fallback is explicit.",
+        "remaining": "Qualify resource behavior locally, then on the official app at its later gate."
+      },
+      {
+        "area": "Common rendering and controls",
+        "current": "391 focused local tests pass, including renderer/settings/WebGL/offline cases at their existing mocked boundaries.",
+        "remaining": "Real-engine desktop/phone fixtures before a provider transition."
+      }
+    ],
+    "six_lazy_entry_points_retained": true,
+    "provider_migration_selected": false,
+    "mapbox_service_or_license_rights_inferred": false
+  },
+  "default_website": {
+    "source_commit": "1dec4201de8ed390227d74906e10c249b2e8c155",
+    "profile": "isolated-task-planner-packing-v1",
+    "representative_family_fixture": true,
+    "production_release_build": false,
+    "metadata_shipped_as_browser_asset": false,
+    "external_runtime_services_invoked": false,
+    "chunks": 394,
+    "verified_packages": 182,
+    "verified_files_including_metadata": 2980,
+    "package_versions_integrities_unchanged": true,
+    "foreign_project_modules": 0,
+    "stock_node_server_modules": 0,
+    "fixed_settings_hook_in_emitted_graph": true,
+    "css_files": 13,
+    "css_byte_identical_to_s07d2b": true,
+    "css_sha256": {
+      "assets/CollectionsPage-DjBpVf-k.css": "f04a1b9a8aac45ce7b8adc4aefc574b9e3a030699ced0ef16a0fd5fa697ac6ff",
+      "assets/JourneyStudioPage-B08Z4BTM.css": "d790bffb6f2b50ada495e8214dc15c63a6c599369182b26ed2b8a32c90c6b534",
+      "assets/MarkerCluster-d9yiDMe6.css": "b6beb88688a9ad468bf2ecdcc8aeac433fa027fa942b2cea47d85968a0423725",
+      "assets/TripPlannerPage-DRex2w_E.css": "791ec7019d2d594299b5557438988a4768fddec9911225b417f6ff3d619ec19e",
+      "assets/VideoPlayer-D7cUirPU.css": "b2e06cb9716bfba5a187159f98cc21f62053074423d0c02361646592ff435597",
+      "assets/assistant-F_V9leAs.css": "6ace229c8286a03b91bfc0b0d278b171e30cc17d26658b4ed1f6676c1ce774a3",
+      "assets/dashboard-DSerTjRj.css": "50f24679427b290710121cd6614e97582adad70a5dab9a97ce52244deb132380",
+      "assets/index-CwQzkF6r.css": "b90861bd74a2d3a41248db117e6c8f1aca1269bb1077450d4d9754d7697f0a7b",
+      "assets/mapbox-BZ0Nf5rg.css": "a660f493717d687d2bbe712f7544150a8f7e7cec6b8c7b773d0014f627f261b8",
+      "assets/maplibre-4BNucudu.css": "85640307398d5379465e406c49db636d303dc005543b2535d97a43fb1205fa53",
+      "assets/poiDropTarget-bW57Z6ns.css": "3af6637b10f775384784646c35bbcf4068c592d5b59f609104bb0f7a47bbf1cc",
+      "assets/usePresence-Dnc5TBva.css": "101a086efa5e1795f2baf19ace175da59c8b328b271b71686de554286b3772a9",
+      "assets/useTripPlannerPage-DU0WNo1j.css": "0a911c884ac5b0b712534a8e3b067d99716b6b701e4e025a90f5eec1a5922956"
+    },
+    "gl_engine_chunks_byte_identical_to_s07d2b": true,
+    "gl_engine_chunks_sha256": {
+      "assets/mapbox-DXUu10-4.js": "e3dc93ab8be51ec93720d6e38385f5620020ef42a0c75d6a52837261f818af57",
+      "assets/maplibre-gl-BTSz3H-H.js": "d24dc5184be18f504f3fb9af2ef2b8220dc31a088ae989fd3d51117646b7a3ff",
+      "assets/maplibre-h1HnY0nT.js": "847bd0f2b092fc6d97d9318c969244ce95de1d8dfc82ddcd659821866b68cbba"
+    },
+    "gl_split": "passed; no mixed engine chunk",
+    "artifact_scan": "passed",
+    "artifact_scan_files": 445,
+    "module_graph_sha256": "ff6ff67bc1dcaafb6a8d19b4329185e30635d1b59c2d888095d37f1230f41fc7"
+  },
+  "primary_sources": [
+    {
+      "label": "Mapbox v3 Standard/configuration guide",
+      "url": "https://docs.mapbox.com/mapbox-gl-js/guides/migrate-to-v3/"
+    },
+    {
+      "label": "MapLibre public Map API",
+      "url": "https://maplibre.org/maplibre-gl-js/docs/API/classes/Map/"
+    }
+  ],
+  "toolchain": {
+    "node": "24.22.2",
+    "vite": "8.3.6",
+    "vitest": "4.1.12"
+  },
+  "commands": [
+    "cd client && node ../node_modules/vitest/vitest.mjs run tests/integration/mapProviderSettings.test.tsx src/components/Settings/useMapSettingsForm.test.ts src/components/Settings/MapSettingsTab.test.tsx src/components/Settings/mapSettingsModel.test.ts src/components/Settings/MapboxPreview.test.tsx src/components/Map/glProviders.test.ts src/components/Map/glSupport.test.ts src/components/Map/offlineBasemap.test.ts src/components/Map/MapViewAuto.offline.test.tsx src/components/Map/MapViewAuto.webgl.test.tsx src/components/Map/mapboxSetup.test.ts src/components/Map/MapViewGL.test.tsx src/components/Journey/JourneyMapGL.test.tsx src/components/Journey/JourneyMap.test.tsx src/native/offlineTiles.test.ts src/native/glSchemes.test.ts src/native/tileCache.test.ts src/utils/webgl.test.ts --maxWorkers=4",
+    "cd client && node ../node_modules/typescript/bin/tsc --noEmit --incremental --tsBuildInfoFile <private-output>/s07d2c-client.tsbuildinfo",
+    "node scripts/family/collect-runtime.mjs <fresh-private-output>",
+    "python3 scripts/family/runtime_inventory.py --module-map <private-build>/modules.json --dist <private-build>/dist --cache <existing-npm-cache>/_cacache --out <private-output>/s07d2c1-browser-provenance.json"
+  ],
+  "private_logs": {
+    "root": "/private/tmp/family-trek-521-delivery-20261126",
+    "sha256": {
+      "s07d2c-settings-before.log": "068cbbda70b401bd038cbbb009698fe0d479fe5c6fc7c36a093ee3fbeb471c14",
+      "s07d2c-settings-after.log": "f64505df2c2b66f7e747b957e305fa33c2820838e4ca98c5b4407775869f783b",
+      "s07d2c-settings-shells.log": "e5d187dc20b05f49c3c20e834e572c0993c0a5f25179ca92fc6490d54a3448d9",
+      "s07d2c-provider-tests.log": "8e76319ed76abc8f487df0875ee1047091834f999c2ae45c7dbf9e0812a1da9c",
+      "s07d2c-client-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "s07d2c-original-lint.json": "d293f79b65c6cfd790b749f92122a64aae7e0b87cc1f9a77c1ca7d584936e26b",
+      "s07d2c-candidate-lint.json": "803979ca138cf63215f8b4a655188a85874eef53171ebe255d1517f3faa98747",
+      "s07d2c-quality-gates.json": "5afdf037885d2e1e4dab272b91dcea42aed0f5ac09f7ab595c9fae31df2fb164",
+      "s07d2c1-build.log": "aab6888a78187f1d6212fee436388e0f39a2da52c16871a67b8b64169419cc40",
+      "s07d2c1-provenance.log": "923052093d58e8bb3aa012a2cae54343d9e7a0dd9657ce703ccf06897f5a2d56",
+      "s07d2c1-dist-scan.log": "e6e440360ec647f16ed0bebb57f1e571f25ade652ec4a21dc993bd52799aaca6",
+      "s07d2c1-gl-split.log": "0492d4c7670c456e4c920c6dfde240b4eda7d6e17074af300e259a23a24977b3",
+      "s07d2c1-preview-before.log": "b4f62ef7877e8bd391f542483894afe3fa0eeaeb52db4c2f5b7a418ce24e82bb",
+      "s07d2c1-final-provider-tests.log": "6d286dc7a6dc1ab4e15a88ff1e9a1c0801b49eb1dbb4ecd549018447289319cd",
+      "s07d2c1-final-client-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "s07d2c1-final-original-lint.json": "54866d162385c4afb40427300c4401f946e04992131a255812a42090cd90a87e",
+      "s07d2c1-final-candidate-lint.json": "065f8dbaa7b87f36778f1adae269dc810c8a8558283ae0536f5fbc75ab3df05e",
+      "s07d2c1-final-quality-gates.json": "437f46f83fdb36785cc04b9cd69fba183591b81a2b5843ceb4ae0f4eabd2bfa9",
+      "s07d2c1-final-build.log": "69fe0317a4292b2dbf6dd10e3375416d145b738cde4a1f559407a135f80ab27c",
+      "s07d2c1-final-provenance.log": "923052093d58e8bb3aa012a2cae54343d9e7a0dd9657ce703ccf06897f5a2d56",
+      "s07d2c1-final-dist-scan.log": "e6e440360ec647f16ed0bebb57f1e571f25ade652ec4a21dc993bd52799aaca6",
+      "s07d2c1-final-gl-split.log": "21a6fc99fec22279c053761c861949e782f578e0cad49eef2ef04b8c8a82e495"
+    }
+  },
+  "next": [
+    "S07d2c2: real-renderer fixtures, MapLibre feature parity and native/offline qualification",
+    "S07d2c3: concrete distributable provider/GL decision and exact transition qualification",
+    "S07d3: component/source-publication closure; hosted/recovery gates follow"
+  ],
+  "scope_limits": [
+    "No real GPU/browser/native-device acceptance in this batch",
+    "No new provider/token/style choice, schema, Auth, Storage, Edge or production change",
+    "No advisory request, dependency install, external Family-data disclosure or new service activation",
+    "No complete map-stack or source-publication clearance"
+  ],
+  "initial_settings_checkpoint": {
+    "implementation_commit": "b09ded3b6b06c03e206be0564c346afb547af882",
+    "tests_passed": 388,
+    "build_source_commit": "b09ded3b6b06c03e206be0564c346afb547af882",
+    "provider_defects_reproduced_before_fix": 4
+  },
+  "implementation_commits": [
+    "b09ded3b6b06c03e206be0564c346afb547af882",
+    "1dec4201de8ed390227d74906e10c249b2e8c155"
+  ]
+}

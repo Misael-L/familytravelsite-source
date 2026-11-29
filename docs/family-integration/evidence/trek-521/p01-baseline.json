@@ -1,0 +1,451 @@
+{
+  "format": "family-p01-baseline-v1",
+  "observed_date": "2026-11-26",
+  "website": {
+    "versions": [
+      {
+        "version_id": "55b5e0a2-4d51-40cb-b6c7-e6d128344a3e",
+        "percentage": 100
+      }
+    ],
+    "source": "2380ecd614746041c1398a1d1789a8822b1e3686",
+    "release": "family-2026.11.26.3",
+    "entry": {
+      "path": "/assets/index-Btk94gYK.js",
+      "sha256": "0188efd766cfbea51c3a92761d9e206c66a7257306e70a5acf5d8d1246f26d65"
+    },
+    "writer_profile": "primary-core-production-v1"
+  },
+  "source_backend": {
+    "repository": "Misael-L/FamilyTravelApp",
+    "commit": "fda19805c0dfe1c90a1736237b255cb4e4946aa9",
+    "migration_count": 186,
+    "version_ids_match_hosted": true,
+    "last_version": "20261126191518",
+    "historical_name_differences": [
+      {
+        "version": "20260714000000",
+        "source_name": "invite_only_access_requests",
+        "hosted_name": "fix_table_ownership",
+        "owner": "P03",
+        "policy": "Preserve original files and applied version identities; validate semantics during reconstruction. Do not repair remote history automatically."
+      }
+    ],
+    "function_directories": [
+      "approve-access-request",
+      "calendar-feed",
+      "deny-access-request",
+      "dispatch-family-exports",
+      "dispatch-notifications",
+      "dispatch-storage-cleanup",
+      "finalize-private-upload",
+      "fx-rates",
+      "get-family-export-download",
+      "manage-calendar-feed",
+      "maps-pois",
+      "save-trip-cover",
+      "search-unsplash"
+    ],
+    "local_only_functions": [
+      "dispatch-notifications"
+    ],
+    "excluded_local_connection_paths": [
+      "supabase/.temp/gotrue-version",
+      "supabase/.temp/linked-project.json",
+      "supabase/.temp/pooler-url",
+      "supabase/.temp/postgres-version",
+      "supabase/.temp/project-ref",
+      "supabase/.temp/rest-version",
+      "supabase/.temp/storage-migration",
+      "supabase/.temp/storage-version"
+    ]
+  },
+  "hosted": {
+    "public_tables": 158,
+    "rls_enabled_public_tables": 158,
+    "jobs": [
+      {
+        "id": 1,
+        "name": "dispatch-storage-cleanup-15m",
+        "active": false,
+        "schedule": "*/15 * * * *"
+      },
+      {
+        "id": 2,
+        "name": "dispatch-family-exports-5m",
+        "active": true,
+        "schedule": "*/5 * * * *"
+      }
+    ],
+    "buckets": [
+      {
+        "id": "catalog",
+        "public": true,
+        "limit_bytes": 262144000
+      },
+      {
+        "id": "trip-files",
+        "public": false,
+        "limit_bytes": 52428800
+      },
+      {
+        "id": "family",
+        "public": false,
+        "limit_bytes": 8388608
+      },
+      {
+        "id": "family-exports",
+        "public": false,
+        "limit_bytes": 8388608
+      },
+      {
+        "id": "journey-media",
+        "public": false,
+        "limit_bytes": 8388608
+      }
+    ],
+    "functions": [
+      {
+        "name": "search-unsplash",
+        "status": "ACTIVE",
+        "version": 4,
+        "verify_jwt": true,
+        "artifact_sha256": "15c1d2ff862115446bf1ec88798d3319a78d401a318b5ec28a6bb375d9757bda"
+      },
+      {
+        "name": "calendar-feed",
+        "status": "ACTIVE",
+        "version": 3,
+        "verify_jwt": false,
+        "artifact_sha256": "ca5d1a8d3fce6ccd33adf11a83764acff5cb376a1316e4ad286e0cc92f87cd06"
+      },
+      {
+        "name": "deny-access-request",
+        "status": "ACTIVE",
+        "version": 5,
+        "verify_jwt": true,
+        "artifact_sha256": "9b92bd17c8c0f649a52d7b3b13da9fb44cd65001a7d56ce433195576105e3820"
+      },
+      {
+        "name": "dispatch-family-exports",
+        "status": "ACTIVE",
+        "version": 1,
+        "verify_jwt": false,
+        "artifact_sha256": "14b03094f0c4fabf174c9cf5b7764d898a14d5760cd0b9b016d6f73c94078d3b"
+      },
+      {
+        "name": "maps-pois",
+        "status": "ACTIVE",
+        "version": 4,
+        "verify_jwt": false,
+        "artifact_sha256": "793bf4aeb710ca3461d0589aebc397c217f15fa16c8ca7bc7b06f95a6ee4d79f"
+      },
+      {
+        "name": "approve-access-request",
+        "status": "ACTIVE",
+        "version": 5,
+        "verify_jwt": true,
+        "artifact_sha256": "ea6999a3918999ba8abae72a61ac5682d4af8118eb295f541f165c7966120f0a"
+      },
+      {
+        "name": "save-trip-cover",
+        "status": "ACTIVE",
+        "version": 1,
+        "verify_jwt": true,
+        "artifact_sha256": "221eb2ec57f36a40a2256f8b38c4c9b32abf6d3dd4e3f3bd7a3b4874de2e64d2"
+      },
+      {
+        "name": "manage-calendar-feed",
+        "status": "ACTIVE",
+        "version": 4,
+        "verify_jwt": true,
+        "artifact_sha256": "269e4fb6463e46e42a01be2b49e2d03b919ec0e546cc69e25fbaa92f1f423159"
+      },
+      {
+        "name": "fx-rates",
+        "status": "ACTIVE",
+        "version": 2,
+        "verify_jwt": true,
+        "artifact_sha256": "fa7dc65a910f98d078345c458558a06735cb456804ce69ee30d78bbecb18b702"
+      },
+      {
+        "name": "get-family-export-download",
+        "status": "ACTIVE",
+        "version": 1,
+        "verify_jwt": true,
+        "artifact_sha256": "802571ecdedc524a85c117cd9eaeae96993bf103b6bc00cc25d9834c610e76c2"
+      },
+      {
+        "name": "dispatch-storage-cleanup",
+        "status": "ACTIVE",
+        "version": 3,
+        "verify_jwt": false,
+        "artifact_sha256": "5a2d7a4333fca3fa4e784b8aea701076216bd6e8d1e39c386c45f7badcf1e7aa"
+      },
+      {
+        "name": "finalize-private-upload",
+        "status": "ACTIVE",
+        "version": 7,
+        "verify_jwt": true,
+        "artifact_sha256": "6da7d5775b502acb102db0d0f5419a67e90ec7e190158ba7ce00a04bd773a38b"
+      }
+    ],
+    "qa": {
+      "qa_disabled": true,
+      "active_sessions": 0
+    }
+  },
+  "runtime": {
+    "cloudflare": "Assets-only Worker configuration; stock TREK Node server is not deployed.",
+    "supabase": "Family Auth/Postgres/Storage and currently deployed Edge Functions.",
+    "word_native": "Native TREK UI/components and loopback native-stay rehearsals are distinct from official phone-app compatibility.",
+    "security_boundary": "Browser admission rules are workflow controls; RLS and backend authorization must protect direct API access."
+  },
+  "gates": [
+    {
+      "area": "auth",
+      "current_state": "Login/TOTP and logout admitted; profile/security configuration mutations are not globally admitted.",
+      "delivery_owners": [
+        "S03",
+        "A03",
+        "A04",
+        "F20"
+      ],
+      "source": "client/src/integrations/family/coreHttpsPlannerPackingBoundary.ts",
+      "acceptance": "Meet the referenced delivery chunk completion checks with an authorized success, durable reload where applicable, and meaningful denied/failure cases."
+    },
+    {
+      "area": "trip_creation",
+      "current_state": "New Trip, currency/flexible calendar and note commands admitted.",
+      "delivery_owners": [
+        "A08",
+        "R05"
+      ],
+      "source": "client/src/integrations/family/coreHttpsPlannerPackingBoundary.ts",
+      "acceptance": "Meet the referenced delivery chunk completion checks with an authorized success, durable reload where applicable, and meaningful denied/failure cases."
+    },
+    {
+      "area": "trip_lifecycle",
+      "current_state": "Copy and restore admitted; archive/trash/settings mutations require separate contract qualification.",
+      "delivery_owners": [
+        "F01",
+        "F13"
+      ],
+      "source": "client/src/integrations/family/coreHttpsPlannerPackingBoundary.ts",
+      "acceptance": "Meet the referenced delivery chunk completion checks with an authorized success, durable reload where applicable, and meaningful denied/failure cases."
+    },
+    {
+      "area": "cover_avatar",
+      "current_state": "Qualified cover upload/read and private avatar signing admitted; do not infer general profile/media authoring support.",
+      "delivery_owners": [
+        "F02",
+        "F20"
+      ],
+      "source": "client/src/integrations/family/coreHttpsPlannerPackingBoundary.ts",
+      "acceptance": "Meet the referenced delivery chunk completion checks with an authorized success, durable reload where applicable, and meaningful denied/failure cases."
+    },
+    {
+      "area": "planner_tasks",
+      "current_state": "Selected planner create/arrange/editor, location/visit and task commands admitted.",
+      "delivery_owners": [
+        "R05",
+        "F01"
+      ],
+      "source": "client/src/integrations/family/coreHttpsPlannerPackingBoundary.ts",
+      "acceptance": "Meet the referenced delivery chunk completion checks with an authorized success, durable reload where applicable, and meaningful denied/failure cases."
+    },
+    {
+      "area": "packing",
+      "current_state": "Base item/group commands admitted; advanced bag/category lifecycle remains separately qualified.",
+      "delivery_owners": [
+        "F07",
+        "F08"
+      ],
+      "source": "client/src/integrations/family/coreHttpsPlannerPackingBoundary.ts",
+      "acceptance": "Meet the referenced delivery chunk completion checks with an authorized success, durable reload where applicable, and meaningful denied/failure cases."
+    },
+    {
+      "area": "bookings_stays",
+      "current_state": "Read model exists; general booking/stay writers are held. Native stay controls are explicitly loopback-only rehearsal.",
+      "delivery_owners": [
+        "F01"
+      ],
+      "source": "client/src/integrations/family/coherentStayQualification.ts",
+      "acceptance": "Meet the referenced delivery chunk completion checks with an authorized success, durable reload where applicable, and meaningful denied/failure cases."
+    },
+    {
+      "area": "roadtrip_tours",
+      "current_state": "Route/tour reads are available for the current production UUID trip; mutation fixtures and enhanced sections are separate scoped paths.",
+      "delivery_owners": [
+        "F15",
+        "F16"
+      ],
+      "source": "client/src/integrations/family/routePlanningPreview.ts",
+      "acceptance": "Meet the referenced delivery chunk completion checks with an authorized success, durable reload where applicable, and meaningful denied/failure cases."
+    },
+    {
+      "area": "collections",
+      "current_state": "Library/page reads admitted; collection authoring commands require their own qualification.",
+      "delivery_owners": [
+        "F09"
+      ],
+      "source": "client/src/integrations/family/coreHttpsPlannerPackingBoundary.ts",
+      "acceptance": "Meet the referenced delivery chunk completion checks with an authorized success, durable reload where applicable, and meaningful denied/failure cases."
+    },
+    {
+      "area": "costs_files",
+      "current_state": "General expense and private Workspace file mutations are held by the core boundary.",
+      "delivery_owners": [
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F06"
+      ],
+      "source": "client/src/integrations/family/coreHttpsPlannerPackingBoundary.ts",
+      "acceptance": "Meet the referenced delivery chunk completion checks with an authorized success, durable reload where applicable, and meaningful denied/failure cases."
+    },
+    {
+      "area": "journey_collab",
+      "current_state": "Some extra journal/chat/poll RPC reads belong to the scoped Mexico preview; general mutations remain held.",
+      "delivery_owners": [
+        "F14",
+        "F21"
+      ],
+      "source": "client/src/integrations/family/coreHttpsPlannerPackingBoundary.ts",
+      "acceptance": "Meet the referenced delivery chunk completion checks with an authorized success, durable reload where applicable, and meaningful denied/failure cases."
+    },
+    {
+      "area": "admin_notifications",
+      "current_state": "Qualified Admin/default reads and unread count exist; broad settings/notification writes are not automatically admitted.",
+      "delivery_owners": [
+        "F20",
+        "F21"
+      ],
+      "source": "client/src/integrations/family/coreHttpsPlannerPackingBoundary.ts",
+      "acceptance": "Meet the referenced delivery chunk completion checks with an authorized success, durable reload where applicable, and meaningful denied/failure cases."
+    },
+    {
+      "area": "official_app",
+      "current_state": "Native HTTP health currently falls through to HTML; browser adapter support is not native-shell connection proof.",
+      "delivery_owners": [
+        "A01",
+        "A02",
+        "A03",
+        "A08"
+      ],
+      "source": "wrangler.jsonc",
+      "acceptance": "Meet the referenced delivery chunk completion checks with an authorized success, durable reload where applicable, and meaningful denied/failure cases."
+    },
+    {
+      "area": "mail_flights_ai_plugins",
+      "current_state": "New background/provider features are not enabled by the existing deployed core.",
+      "delivery_owners": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "L01",
+        "L02",
+        "L03",
+        "E01",
+        "E02",
+        "E03"
+      ],
+      "source": "client/src/integrations/family/coreHttpsPlannerPackingBoundary.ts",
+      "acceptance": "Meet the referenced delivery chunk completion checks with an authorized success, durable reload where applicable, and meaningful denied/failure cases."
+    },
+    {
+      "area": "public_sharing",
+      "current_state": "Keep intentional sharing refusal until Family authorization, revocation and public-media filtering are qualified.",
+      "delivery_owners": [
+        "S06",
+        "F14",
+        "E01"
+      ],
+      "source": "client/src/integrations/family/applicationHandler.ts",
+      "acceptance": "Meet the referenced delivery chunk completion checks with an authorized success, durable reload where applicable, and meaningful denied/failure cases."
+    }
+  ],
+  "source_publication": {
+    "mechanism": "Tracked immutable git archive, one exact reviewed private-plan omission, secret scan, optional clean build, atomic source-mirror tag/main publication.",
+    "guard": "Do not copy Supabase local connection state, untracked credentials or cached deployment artifacts. Review source/notice requirements and metadata classification when importing backend code.",
+    "owner": "P02"
+  },
+  "precedence_notes": [
+    {
+      "item": "Storage cleanup scheduler",
+      "state": "inactive",
+      "action": "Retain pause; importing code is not authorization to resume destructive cleanup.",
+      "owner": "S06"
+    },
+    {
+      "item": "Family exports scheduler",
+      "state": "active every five minutes",
+      "action": "Preserve current operation; do not recreate or pause it as part of source consolidation.",
+      "owner": "P02"
+    },
+    {
+      "item": "maps-pois auth configuration",
+      "state": "Local verify_jwt=true; deployed verify_jwt=false. Local code explicitly verifies the user token.",
+      "action": "Qualify deployed authorization and align only with evidence; do not infer exposure from the gateway flag alone.",
+      "owner": "S04"
+    },
+    {
+      "item": "Obsolete handovers",
+      "state": "Historical counts/next steps are not the current release state.",
+      "action": "Use this source/hosted baseline and the single delivery ledger; link a historical packet only for a specific unresolved requirement.",
+      "owner": "P01"
+    }
+  ],
+  "source_evidence": [
+    {
+      "path": ".github/family-release.json",
+      "sha256": "ed564040db795aed2b44e139e2715abf68b032c0a3eb4ccf30a64629ef67d1ff"
+    },
+    {
+      "path": "wrangler.jsonc",
+      "sha256": "fe65aa7e96ff71daac4840a3c4daba8f194eb12eae20efc17e8c02c318d101eb"
+    },
+    {
+      "path": "client/public/_headers",
+      "sha256": "226c8464cc4c714c690304362c8eda9cfde177e47d1d41b8ce1884ad4570174a"
+    },
+    {
+      "path": "client/corePrimaryProfiles.json",
+      "sha256": "f1d189e8b0b4b648faf1d6813cf899f8cb79f44cc66975769560ec293c2805d5"
+    },
+    {
+      "path": "client/src/integrations/family/coreHttpsPlannerPackingBoundary.ts",
+      "sha256": "276231a9a8c9998aeda1db28ce96d10785a6f29a8fc94f8c296f6b6c4d38e344"
+    },
+    {
+      "path": "client/src/integrations/family/corePrimaryProfile.ts",
+      "sha256": "949bff1f4a3e43d2aad62fb064ff2c7881dbdfad4f343b4056d4d48c4e93e7d6"
+    },
+    {
+      "path": "client/src/integrations/family/coherentStayQualification.ts",
+      "sha256": "41a851d247c84b7461e0eb4dd0d8cdd4b5e70c40f50ffe7e9463b3b9b5a566bb"
+    },
+    {
+      "path": "client/src/integrations/family/routePlanningPreview.ts",
+      "sha256": "9081c1c2391dcf1a7583176cf83480adbc2143dda21dc6b8af76d4ecae126ae1"
+    },
+    {
+      "path": "scripts/publish-corresponding-source.sh",
+      "sha256": "7b4b8dd109413b31fa71f616a865e340cc282f3937ab47f474d87242edd38dcb"
+    },
+    {
+      "path": "client/tests/unit/family/secretScan.ts",
+      "sha256": "f62803daf6e3f712cb22fc16cc56a2a339bdd779665d7001b2b52afc122f1065"
+    }
+  ],
+  "limitations": [
+    "P01 inventories implemented/admitted paths; it does not claim full production qualification of all feature flows.",
+    "No production mutation, account reactivation or scheduler change was performed."
+  ]
+}

@@ -94,7 +94,7 @@ const clusterMock = vi.hoisted(() => {
   }
 })
 
-vi.mock('react-leaflet', () => ({
+vi.mock('./leafletBinding', () => ({
   // center/zoom are surfaced so tests can assert the camera the map is built
   // with; maxZoom because a cluster refuses to attach to a map without one.
   MapContainer: ({ children, center, zoom, maxZoom, crs }: any) => (
@@ -167,7 +167,7 @@ vi.mock('react-leaflet', () => ({
   useMapEvents: () => ({}),
 }))
 
-vi.mock('react-leaflet-cluster', () => ({
+vi.mock('./leafletBinding/MarkerClusterGroup', () => ({
   // The real cluster group calls iconCreateFunction itself; the probe button
   // lets a test invoke it with a chosen child count.
   default: ({ children, iconCreateFunction, ref }: any) => (

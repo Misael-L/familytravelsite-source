@@ -5,6 +5,8 @@ import {
 } from 'lucide-react'
 import { useTranslation } from '../../../i18n'
 import MDancingTrek from '../../components/MDancingTrek'
+import { FamilyTripTrash } from '../../../integrations/family/FamilyAggregateTrash'
+import CopyTripDialog from '../../../components/shared/CopyTripDialog'
 import { useDashboard } from '../../../pages/dashboard/useDashboard'
 import {
   type DashboardTrip, MS_PER_DAY, daysUntil, fullDate, getTripStatus,
@@ -52,7 +54,7 @@ export default function MDashboard(): React.ReactElement {
     spotlight, upcoming, gridTrips, isLoading, loadError, retryLoad, refreshQuietly,
     tripFilter, setTripFilter, viewMode, toggleViewMode,
     showForm, setShowForm, editingTrip, setEditingTrip,
-    deleteTrip, setDeleteTrip, copyTrip, setCopyTrip, applyCoverUpdate,
+    deleteTrip, setDeleteTrip, copyTrip, setCopyTrip, familyCopy, copyBusy, copyRetry, applyCoverUpdate,
     handleCreate, handleUpdate, confirmDelete, handleArchive, handleUnarchive, confirmCopy,
   } = useDashboard()
 
@@ -155,6 +157,10 @@ export default function MDashboard(): React.ReactElement {
               ]}
             />
           </div>
+          <FamilyTripTrash
+            onRestored={refreshQuietly}
+            className="flex h-9 w-9 flex-none items-center justify-center rounded-full border border-[color:var(--m-gbr)] bg-[color:var(--m-glass)] text-m-muted"
+          />
           {calendar.available && (
             <MIconBtn ariaLabel={t('dashboard.subscribeAllTrips')} size={36} className="ms-auto" onClick={calendar.open}>
               <CalendarPlus size={15} strokeWidth={2} className="text-m-muted" />
@@ -344,14 +350,26 @@ export default function MDashboard(): React.ReactElement {
         onConfirm={confirmDelete}
         onClose={() => setDeleteTrip(null)}
       />
-      <MConfirmSheet
-        open={!!copyTrip}
-        title={t('dashboard.confirm.copy.title')}
-        message={copyTrip?.title || ''}
-        confirmLabel={t('dashboard.confirm.copy.confirm')}
-        onConfirm={confirmCopy}
-        onClose={() => setCopyTrip(null)}
-      />
+      {familyCopy ? (
+        copyTrip && <CopyTripDialog
+          isOpen
+          tripTitle={copyTrip.title}
+          familyCopy
+          busy={copyBusy}
+          retry={copyRetry}
+          onConfirm={confirmCopy}
+          onClose={() => setCopyTrip(null)}
+        />
+      ) : (
+        <MConfirmSheet
+          open={!!copyTrip}
+          title={t('dashboard.confirm.copy.title')}
+          message={copyTrip?.title || ''}
+          confirmLabel={t('dashboard.confirm.copy.confirm')}
+          onConfirm={confirmCopy}
+          onClose={() => setCopyTrip(null)}
+        />
+      )}
 
       {calendar.dialog}
     </>

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
 import { tripsApi, authApi, reservationsApi } from '../../api/client'
 import { tripRepo } from '../../repo/tripRepo'
@@ -8,6 +8,8 @@ import { useServerPing } from '../../sync/useServerPing'
 import { useAuthStore } from '../../store/authStore'
 import { useTranslation } from '../../i18n'
 import { useToast } from '../../components/shared/Toast'
+import { captureFamilyActor } from '../../integrations/family/actorContext'
+import { isFamilyFrontendActive } from '../../integrations/family/runtime'
 import { getApiErrorMessage } from '../../types'
 import { localIsoToday } from './dashboardModel'
 import { heroTrip } from '../../utils/heroTrip'
@@ -37,7 +39,22 @@ export function useDashboard() {
   const [editingTrip, setEditingTrip] = useState<DashboardTrip | null>(null)
   const [viewMode, setViewMode] = useState<'grid' | 'list'>(() => (localStorage.getItem('trek_dashboard_view') as 'grid' | 'list') || 'grid')
   const [deleteTrip, setDeleteTrip] = useState<DashboardTrip | null>(null)
-  const [copyTrip, setCopyTrip] = useState<DashboardTrip | null>(null)
+  const [copyTrip, chooseCopyTrip] = useState<DashboardTrip | null>(null)
+  const [copyBusy, setCopyBusy] = useState(false)
+  const [copyRetry, setCopyRetry] = useState(false)
+  const copyAttempt = useRef<{
+    operationId: string
+    actor: ReturnType<typeof captureFamilyActor>
+    title: string
+    inFlight: boolean
+  } | null>(null)
+  const familyCopy = isFamilyFrontendActive()
+  const setCopyTrip = (trip: DashboardTrip | null) => {
+    if (copyAttempt.current?.inFlight) return
+    copyAttempt.current = null
+    setCopyRetry(false)
+    chooseCopyTrip(trip)
+  }
   const [tripFilter, setTripFilter] = useState<'planned' | 'archive' | 'completed'>('planned')
   const [loadError, setLoadError] = useState<boolean>(false)
 
@@ -105,8 +122,10 @@ export function useDashboard() {
   // toast, since nobody here asked for it. trips:changed goes to the acting user
   // only; trip:deleted goes to the trip's room, which this page is never in.
   const refreshQuietly = async () => {
+    const session = captureReadSession()
     try {
       const { trips, archivedTrips } = await tripRepo.list()
+      if (!session.current()) return
       setTrips(sortTrips(trips))
       setArchivedTrips(sortTrips(archivedTrips))
       loadSideData()
@@ -115,6 +134,12 @@ export function useDashboard() {
     }
   }
   useServerPing('trips:changed', true, refreshQuietly)
+  const refreshFamilyTrips = useEffectEvent(() => { void refreshQuietly() })
+  useEffect(() => {
+    const onChange = () => refreshFamilyTrips()
+    window.addEventListener('family:trips-changed', onChange)
+    return () => window.removeEventListener('family:trips-changed', onChange)
+  }, [])
 
   // Re-run both the trip fetch and the auth check so a recovered backend clears
   // the error banner (loadUser resets authCheckFailed on success). #1283
@@ -220,17 +245,42 @@ export function useDashboard() {
   }
 
   const confirmCopy = async () => {
-    if (!copyTrip) return
-    if (isEffectivelyOffline()) { toast.error(t('common.needsConnection')); setCopyTrip(null); return }
+    if (!copyTrip || copyAttempt.current?.inFlight) return
+    if (isEffectivelyOffline()) {
+      toast.error(t('common.needsConnection'))
+      if (!familyCopy) setCopyTrip(null)
+      return
+    }
+    const title = `${copyTrip.title} (${t('dashboard.copySuffix')})`
+    const attempt = familyCopy
+      ? copyAttempt.current ?? { title, actor: captureFamilyActor(), operationId: crypto.randomUUID(), inFlight: false }
+      : null
+    if (attempt) {
+      copyAttempt.current = attempt
+      attempt.inFlight = true
+      setCopyBusy(true)
+    }
+    let close = !attempt
     try {
-      const data = await tripsApi.copy(copyTrip.id, { title: `${copyTrip.title} (${t('dashboard.copySuffix')})` })
-      setTrips(prev => sortTrips([data.trip, ...prev]))
+      const copy = () => tripsApi.copy(copyTrip.id, attempt
+        ? { title: attempt.title, operation_id: attempt.operationId }
+        : { title })
+      const { trip } = attempt ? await attempt.actor.perform(copy) : await copy()
+      close = true
+      setTrips(prev => sortTrips([trip, ...prev.filter(row => row.id !== trip.id)]))
       toast.success(t('dashboard.toast.copied'))
       loadSideData()
     } catch (err: unknown) {
       toast.error(getApiErrorMessage(err, t('dashboard.toast.copyError')))
+      if (attempt?.actor.current()) setCopyRetry(true)
+      else if (attempt) close = true
+    } finally {
+      if (attempt) {
+        attempt.inFlight = false
+        setCopyBusy(false)
+      }
+      if (close) setCopyTrip(null)
     }
-    setCopyTrip(null)
   }
 
   // The cover can be swapped from the archive filter too, so patch both lists.
@@ -258,7 +308,7 @@ export function useDashboard() {
     // ui state
     tripFilter, setTripFilter, viewMode, toggleViewMode,
     showForm, setShowForm, editingTrip, setEditingTrip,
-    deleteTrip, setDeleteTrip, copyTrip, setCopyTrip, applyCoverUpdate,
+    deleteTrip, setDeleteTrip, copyTrip, setCopyTrip, familyCopy, copyBusy, copyRetry, applyCoverUpdate,
     search,
     // actions
     handleCreate, handleUpdate, confirmDelete, handleArchive, handleUnarchive, confirmCopy,

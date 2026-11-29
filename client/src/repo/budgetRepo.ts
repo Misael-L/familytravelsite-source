@@ -12,10 +12,9 @@ import type {
   BudgetUpdateSettlementRequest,
 } from '@trek/shared'
 import { budgetApi } from '../api/client'
-import { offlineDb, replaceTripRows } from '../db/offlineDb'
+import { replaceTripRows } from '../db/offlineDb'
 import { mutationQueue, generateUUID, nextTempId } from '../sync/mutationQueue'
 import { isEffectivelyOffline } from '../sync/networkMode'
-import { onlineThenCache } from './withOfflineFallback'
 import type { BudgetItemPayer } from '@trek/shared'
 import type { BudgetItem, BudgetItemMember } from '../types'
 
@@ -281,14 +280,15 @@ export const budgetRepo = {
    */
   async settlement(tripId: number | string, base: string, baseRate?: number | null): Promise<SettlementResponse> {
     const tid = Number(tripId)
-    return onlineThenCache(
-      async () => {
+    return sessionRead(
+      async session => {
         const result = await budgetApi.settlement(tripId, base, baseRate)
-        await offlineDb.budgetSettlements.put({ tripId: tid, base, settlement: result })
+        session.assertCurrent()
+        await session.db.budgetSettlements.put({ tripId: tid, base, settlement: result })
         return result
       },
-      async () => {
-        const cached = await offlineDb.budgetSettlements.get(tid)
+      async session => {
+        const cached = await session.db.budgetSettlements.get(tid)
         if (!cached || cached.base !== base) throw new Error('Settlement not available offline')
         return cached.settlement as SettlementResponse
       },

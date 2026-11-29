@@ -40,6 +40,36 @@ import { retainPackingIntent } from './packingIntentQueue';
 import { currentPlannerBoundaryOwner } from './plannerBoundaryOwner';
 import { plannerCacheDb } from './plannerCache';
 import type { VisitFormContext } from './visitFormContract';
+import { bookingCreationIntent } from './bookingCreationContract';
+import { bookingArchiveSnapshot, retainBookingCreation, saveBookingDecision } from './bookingCreationQueue';
+
+it.each(['queued', 'archive-only'] as const)('cold normal planner routes %s booking work to the product recovery screen', async (kind) => {
+  const native = (await cohortState.repo.views()).ids.register('trip', trip);
+  const intent = bookingCreationIntent.parse({ format: 'family.booking-create-intent.v1', source_url: cohortState.source,
+    command: { format: 'family.booking-create.v1', operation_id: uuid(9911), reservation_id: uuid(9912),
+      scope: { version: 1, layer: 'published', trip_id: trip, family_id: family,
+        user_id: cohortState.session.userId, person_id: cohortState.session.personId, session_id: uuid(9913) },
+      observation: { trip_revision: 1 }, booking: { title: 'Original booking', type: 'other', status: 'pending',
+        dates: { start_date: null, end_date: null } } } });
+  const original = await retainBookingCreation(captureWriteSession(), intent, native);
+  if (kind === 'archive-only') {
+    const owner = captureWriteSession();
+    await saveBookingDecision(owner, await bookingArchiveSnapshot(owner), original, null);
+    await offlineDb.mutationQueue.delete(original.id);
+  }
+  const before = await bookingArchiveSnapshot(captureWriteSession());
+  useTripStore.getState().resetTrip();
+  await expect(useTripStore.getState().loadTrip(trip)).rejects.toMatchObject({ code: 'planner_local_work' });
+  const owner = required(currentPlannerBoundaryOwner()), problem = required(owner.getProblem());
+  expect((await problem.taskRecovery?.inspect())?.domain).toBe('booking');
+  db.rpc.mockClear();
+  render(<Routes><Route path="/trips/:id" element={<FamilyPlannerReadProblem owner={owner} />} /></Routes>,
+    { initialEntries: ['/trips/' + native] });
+  await screen.findByRole('button', { name: 'Check retained booking save' });
+  expect(screen.getByRole('button', { name: kind === 'archive-only' ? 'Retry original cancellation' : 'Retry original booking save' })).toBeDefined();
+  expect(useTripStore.getState().trip).toBeNull(); expect(db.rpc).not.toHaveBeenCalled();
+  expect(await bookingArchiveSnapshot(captureWriteSession())).toEqual(before);
+});
 
 describe('P04f native planner load, observed editor and queue cohort', () => {
   it('loads real Trip store from one new planner view without calling legacy core or populating generic caches', async () => {

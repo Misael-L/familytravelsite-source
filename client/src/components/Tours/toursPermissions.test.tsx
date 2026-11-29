@@ -1,6 +1,7 @@
 import { act, cleanup, fireEvent, render, renderHook, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { TourListItem } from '@trek/shared'
+import * as roadtripScope from '../../integrations/family/routePlanningPreview'
 
 vi.mock('../../../../server/src/config', () => { throw new Error('Config initialization is forbidden in client tests') })
 vi.mock('../../../../server/src/db/database', () => { throw new Error('Legacy database imports are forbidden in client tests') })
@@ -242,5 +243,18 @@ describe('Tours permissions without database setup', () => {
     state.user = null
     rerender()
     expect(result.current).toEqual({ canEdit: false, canAssign: false })
+  })
+
+  it('makes ordinary Family Tours read-only even for a planner editor', () => {
+    const savedTours = vi.spyOn(roadtripScope, 'isHostedRoadtripToursReadOnly').mockReturnValue(true)
+    try {
+      const { result, rerender } = renderHook(() => useTourPermissions({ tripId: 7, canEdit: true, canAssign: true }))
+      expect(result.current).toEqual({ canEdit: false, canAssign: false })
+      savedTours.mockReturnValue(false)
+      rerender()
+      expect(result.current).toEqual({ canEdit: true, canAssign: true })
+    } finally {
+      savedTours.mockRestore()
+    }
   })
 })

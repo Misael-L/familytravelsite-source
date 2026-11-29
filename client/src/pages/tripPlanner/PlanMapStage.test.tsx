@@ -119,6 +119,19 @@ describe('PlanMapStage', () => {
     expect(map.onRemoveVia).toBeUndefined()
   })
 
+  it.each([false, true])('uses the dedicated Family preview waypoint permission (%s)', editable => {
+    const { props } = renderStage({
+      roadtripActive: true,
+      can: vi.fn(() => false),
+      roadtripVias: { byDay: {}, preview: { tripId: 1, view: null, editable } },
+    })
+    const map = recorded('map')
+    expect(map.onRouteClick).toBe(editable ? props.addRoadtripVia : undefined)
+    expect(map.onMoveVia).toBe(editable ? props.moveRoadtripVia : undefined)
+    expect(map.onRemoveVia).toBe(editable ? props.removeRoadtripVia : undefined)
+    expect(map.onPoiDropOnRoute).toBe(props.dropPoiOnRoute)
+  })
+
   it('FE-PAGE-PLANNER-MAPSTAGE-004: the trip overview replaces the day route and opens its panel', () => {
     const { props } = renderStage({ overviewActive: true, overviewShown: true })
     const map = recorded('map')

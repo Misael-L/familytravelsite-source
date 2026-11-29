@@ -1,13 +1,14 @@
 import { isAxiosError } from 'axios';
-import { offlineDb } from '../../db/offlineDb';
 import type { PlannerBookingRequest, PlannerBookingSession } from '../../repo/plannerBookingPort';
 import { useTripStore } from '../../store/tripStore';
 import { mutationQueue } from '../../sync/mutationQueue';
 import { isEffectivelyOffline } from '../../sync/networkMode';
+import { captureQueueSession } from '../../sync/queueSession';
 import type { Reservation } from '../../types';
 import { getSupabaseUrl } from './legacy/data/supabase/env';
 import { bookingJson } from './nativeBookingDetails';
 import { openObservedBookingEditor } from './observedBookingEditor';
+import { openObservedBookingCreation } from './observedBookingCreation';
 import { FamilyApiError, type FamilyFrontendRepository } from './repository';
 
 export class PlannerCohortBookings {
@@ -17,7 +18,8 @@ export class PlannerCohortBookings {
     private repo: FamilyFrontendRepository,
     private hydrate: (trip: number | string) => Promise<void>,
     private disposed: () => boolean,
-    private source: () => string = getSupabaseUrl
+    private source: () => string = getSupabaseUrl,
+    private creationIntegration: boolean | 'native' = false
   ) {}
   reset() {
     this.epoch++;
@@ -26,6 +28,15 @@ export class PlannerCohortBookings {
   }
   async open(request: PlannerBookingRequest): Promise<PlannerBookingSession> {
     const original = request.original;
+    if (!original && this.creationIntegration) {
+      const epoch = this.epoch;
+      const created = await openObservedBookingCreation(this.repo, request, this.hydrate,
+        { disposed: () => this.disposed() || epoch !== this.epoch, source: this.source,
+          requireNativeControls: this.creationIntegration === 'native' });
+      const close = () => { created.close(); this.sessions.delete(close); };
+      this.sessions.add(close);
+      return { ...created, close };
+    }
     if (!original)
       throw new FamilyApiError(
         409,
@@ -33,6 +44,7 @@ export class PlannerCohortBookings {
         'Creating bookings is not available in this planner session yet.'
       );
     const captured = structuredClone({ ...request, original }),
+      owner = captureQueueSession(),
       epoch = this.epoch,
       source = this.source(),
       session = await this.repo.session(),
@@ -41,6 +53,7 @@ export class PlannerCohortBookings {
       layer = this.repo.getLayer(trip);
     let closed = false;
     const fence = async () => {
+      owner.assertCurrent();
       const now = await this.repo.session();
       if (
         closed ||
@@ -60,6 +73,7 @@ export class PlannerCohortBookings {
           'booking_editor_changed',
           'The original booking session changed. Open the form again.'
         );
+      owner.assertCurrent();
     };
     await fence();
     const observed = await openObservedBookingEditor(this.repo, trip, captured.original, captured);
@@ -90,16 +104,16 @@ export class PlannerCohortBookings {
         if (inFlight !== null) return inFlight;
         const execute = async () => {
           await fence();
-          await retainBookingIntent(command, ids.register('trip', trip));
+          await retainBookingIntent(command, ids.register('trip', trip), owner);
           await fence();
           try {
             await observed.save(data, effects);
           } catch (error) {
-            await parkKnownBookingRefusal(command, error);
+            await parkKnownBookingRefusal(command, error, owner);
             throw error;
           }
           await fence();
-          await acknowledgeBookingIntent(command);
+          await acknowledgeBookingIntent(command, owner);
           try {
             await this.hydrate(trip);
           } catch {
@@ -133,9 +147,12 @@ export class PlannerCohortBookings {
 }
 
 type RetainedIntent = Awaited<ReturnType<Awaited<ReturnType<typeof openObservedBookingEditor>>['prepare']>>;
-async function retainBookingIntent(command: RetainedIntent, tripId: number) {
-  await offlineDb.transaction('rw', offlineDb.mutationQueue, async () => {
-    const rows = await offlineDb.mutationQueue.toArray();
+type QueueOwner = ReturnType<typeof captureQueueSession>;
+async function retainBookingIntent(command: RetainedIntent, tripId: number, owner: QueueOwner) {
+  const db = owner.db;
+  await db.transaction('rw', db.mutationQueue, async () => {
+    const rows = await db.mutationQueue.toArray();
+    owner.assertCurrent();
     const roots = [command.packet.scope.trip_id, String(tripId)].map((key) => '/trips/' + key + '/');
     if (
       rows.some(
@@ -168,11 +185,16 @@ async function retainBookingIntent(command: RetainedIntent, tripId: number) {
       url: command.url,
       body: command.packet,
     });
+    // A retired connection must abort this retention transaction, not adopt the successor session.
+    owner.assertCurrent();
   });
+  owner.assertCurrent();
 }
-async function acknowledgeBookingIntent(command: RetainedIntent) {
-  await offlineDb.transaction('rw', offlineDb.mutationQueue, async () => {
-    const prior = await offlineDb.mutationQueue.get(command.packet.operation_id);
+async function acknowledgeBookingIntent(command: RetainedIntent, owner: QueueOwner) {
+  const db = owner.db;
+  await db.transaction('rw', db.mutationQueue, async () => {
+    const prior = await db.mutationQueue.get(command.packet.operation_id);
+    owner.assertCurrent();
     if (!prior) return; // The ordinary queue may already have acknowledged the same original intent.
     if (prior.url !== command.url || bookingJson(prior.body) !== bookingJson(command.packet))
       throw new FamilyApiError(
@@ -180,19 +202,25 @@ async function acknowledgeBookingIntent(command: RetainedIntent) {
         'booking_queue_changed',
         'The retained booking save changed after acknowledgement.'
       );
-    await offlineDb.mutationQueue.delete(command.packet.operation_id);
+    await db.mutationQueue.delete(command.packet.operation_id);
+    owner.assertCurrent();
   });
+  owner.assertCurrent();
 }
 
-async function parkKnownBookingRefusal(command: RetainedIntent, error: unknown) {
+async function parkKnownBookingRefusal(command: RetainedIntent, error: unknown, owner: QueueOwner) {
   const status = isAxiosError(error) ? error.response?.status : undefined;
   if (!status || status < 400 || status >= 500 || status === 408 || status === 429) return;
-  await offlineDb.transaction('rw', offlineDb.mutationQueue, async () => {
-    const prior = await offlineDb.mutationQueue.get(command.packet.operation_id);
+  const db = owner.db;
+  await db.transaction('rw', db.mutationQueue, async () => {
+    const prior = await db.mutationQueue.get(command.packet.operation_id);
+    owner.assertCurrent();
     if (prior?.url === command.url && bookingJson(prior.body) === bookingJson(command.packet))
-      await offlineDb.mutationQueue.update(prior.id, {
+      await db.mutationQueue.update(prior.id, {
         status: status === 409 ? 'conflict' : 'failed',
         lastError: error instanceof Error ? error.message : 'Booking save refused',
       });
+    owner.assertCurrent();
   });
+  owner.assertCurrent();
 }

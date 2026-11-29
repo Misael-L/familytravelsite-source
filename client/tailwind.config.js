@@ -69,6 +69,8 @@ export default {
         info: { DEFAULT: 'var(--info)', soft: 'var(--info-soft)' },
         // Inverse surface (the near-black/near-white "pill" header pattern).
         inverse: { DEFAULT: 'var(--bg-inverse)', text: 'var(--text-inverse)' },
+        // Photo controls keep a dark scrim and light text in either theme.
+        'photo-overlay': { DEFAULT: 'var(--photo-overlay)', text: 'var(--photo-overlay-text)' },
         // Mobile rewrite tokens — resolve to the --m-* variables scoped to
         // .m-root in src/mobile/mobile.css. Only meaningful inside MobileShell.
         'm-ink': 'var(--m-ink)',

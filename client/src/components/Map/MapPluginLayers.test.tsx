@@ -18,7 +18,7 @@ interface PathProps {
 // component controls: geometry, the path options and the pane it draws into.
 const mapHolder = vi.hoisted(() => ({ current: {} as Record<string, unknown> }))
 
-vi.mock('react-leaflet', () => ({
+vi.mock('./leafletBinding', () => ({
   Polyline: ({ positions, pathOptions, children }: PathProps) => (
     <div data-testid="polyline" data-points={JSON.stringify(positions)} data-path-options={JSON.stringify(pathOptions)}>{children}</div>
   ),

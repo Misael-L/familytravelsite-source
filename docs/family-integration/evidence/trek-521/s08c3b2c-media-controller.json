@@ -1,0 +1,533 @@
+{
+  "format": "family-media-controller-qualification-v1",
+  "date": "2026-11-28",
+  "baseline_commit": "4485bd6a3cfee869916b3a2b6039e6c73dea1e8b",
+  "synthetic_only": true,
+  "hosted_changes": 0,
+  "new_migrations": 0,
+  "source_sha256": {
+    "scripts/family/media_control.py": "18213dec4a343bbad5f25d512682514d23c2ea05f0b5c0b1e8c889a0dcb7ed89",
+    "scripts/family/media_control.test.py": "9945defca279fffdfbb950e3803fb46963566a077f1bd28391e9d71dd1e3710d",
+    "scripts/family/media_barrier.py": "4314f96f77ccf1be606d8443c574c1b1174dd2abbb5355bdafc1d78e818f941f",
+    "scripts/family/maintenance_replay.py": "01720e1382f313842b11e774523f9c3e4b9b203d48d56194c00c98d066156b13",
+    "scripts/family/recovery_migration.py": "d256a92d87d4dacd26a0b741071ec016e42e0b3ebad6b17086ff9464f640c644",
+    "scripts/family/recovery_migration.test.py": "222c538b201ba4506f2545a8b3b9898f21e1fe842476c29a6c766c6a935b55c6",
+    "scripts/family/recovery_target.py": "aa61b5bfe56833792355e78e6c7500fbd0d894d79330fb16f25fc0f3e041af0b",
+    "docs/backend-origin/forward-migrations.json": "ec86942487fbad70aa2f9ce1358425e36523010d02c3019a8d7d3c4ee9b4edd9"
+  },
+  "write_profile": {
+    "name": "historical-five-file-186-to-191",
+    "same_physical_session": true,
+    "no_reconnect_or_retry": true,
+    "production_adapter_qualified": false
+  },
+  "current_release": {
+    "forward_files": [
+      {
+        "file": "20261127043658_family_security_session_and_profile_boundary.sql",
+        "sha256": "f77790bf739ccd979ecc712d2eb7dce3623875d28b890c24baaa4fabcc5b6ab1"
+      },
+      {
+        "file": "20261127053613_family_private_api_assurance.sql",
+        "sha256": "e32c47523811b565a270deb61ad50dbdb236b09b4b522e8f8879dc0763c56fa0"
+      },
+      {
+        "file": "20261127062547_family_invitation_request_boundary.sql",
+        "sha256": "2a77834224be67474008a7b26fbc237aeb7c56d722d51e566792030391f74ba8"
+      },
+      {
+        "file": "20261127064913_family_trip_file_read_boundary.sql",
+        "sha256": "0bbdd056ee4a79126e4109d1b841fc16f88005c2fb49e06ca34a43cc94c81d15"
+      },
+      {
+        "file": "20261127071209_family_registered_image_boundary.sql",
+        "sha256": "7b7eaefd7b33bd6d0bd8f86c4d0914098db7a233189a9bd0671b07779be23058"
+      },
+      {
+        "file": "20261128223911_family_export_attempt_fencing.sql",
+        "sha256": "f7fe8b9b50114130437809fa1498b7166294b4474c4b11540ad63c56ad6d2e6b"
+      },
+      {
+        "file": "20261128230529_family_export_artifact_retention.sql",
+        "sha256": "e4191f71ef08d3015c363c3339eb317700effa2477d8ae30340ddb1236886708"
+      }
+    ],
+    "target_schema": 193,
+    "combined_cutover_qualified": false,
+    "archived_data_replay_for_seven_files_qualified": false,
+    "Edge_replacements": 4,
+    "earlier_inactive_website_binding_reusable": false
+  },
+  "earlier_iteration_native_assertions": 47,
+  "earlier_iteration_proofs": {
+    "faults": {
+      "artifact_sha256": "a2d6c42385335c2b42140503e68ae894a340c1dd674662793edee6bb511f77fb",
+      "assertions": 26,
+      "checks": {
+        "healthy_real_dump_has_qualified_digest": {
+          "passed": true
+        },
+        "closed_capture_generation_cannot_be_reused": {
+          "passed": true
+        },
+        "disconnect_invalidates_authorization": {
+          "passed": true
+        },
+        "disconnect_stops_and_quarantines_dump": {
+          "passed": true
+        },
+        "disconnect_cannot_advance_schema_or_reopen_API": {
+          "passed": true
+        },
+        "statement_timeout_invalidates_authorization": {
+          "passed": true
+        },
+        "statement_timeout_stops_and_quarantines_dump": {
+          "passed": true
+        },
+        "statement_timeout_cannot_advance_schema_or_reopen_API": {
+          "passed": true
+        },
+        "server_idle_timeout_invalidates_authorization": {
+          "passed": true
+        },
+        "server_idle_timeout_stops_and_quarantines_dump": {
+          "passed": true
+        },
+        "server_idle_timeout_cannot_advance_schema_or_reopen_API": {
+          "passed": true
+        },
+        "replayed_probe_invalidates_authorization": {
+          "passed": true
+        },
+        "replayed_probe_stops_and_quarantines_dump": {
+          "passed": true
+        },
+        "replayed_probe_cannot_advance_schema_or_reopen_API": {
+          "passed": true
+        },
+        "rollback_and_restart_invalidates_authorization": {
+          "passed": true
+        },
+        "rollback_and_restart_stops_and_quarantines_dump": {
+          "passed": true
+        },
+        "rollback_and_restart_cannot_advance_schema_or_reopen_API": {
+          "passed": true
+        },
+        "lost_locks_same_backend_invalidates_authorization": {
+          "passed": true
+        },
+        "lost_locks_same_backend_stops_and_quarantines_dump": {
+          "passed": true
+        },
+        "lost_locks_same_backend_cannot_advance_schema_or_reopen_API": {
+          "passed": true
+        },
+        "hard_deadline_invalidates_authorization": {
+          "passed": true
+        },
+        "hard_deadline_stops_and_quarantines_dump": {
+          "passed": true
+        },
+        "hard_deadline_cannot_advance_schema_or_reopen_API": {
+          "passed": true
+        },
+        "preexisting_Data_API_transaction_refuses_acquisition": {
+          "passed": true
+        },
+        "reconnect_between_probe_and_mutation_refused_inline": {
+          "passed": true
+        },
+        "unexpected_operator_role_refused": {
+          "passed": true
+        }
+      }
+    },
+    "continuity": {
+      "artifact_sha256": "9044723c90f213bb627c5f3bbb8000af0138dfcfff343fffe98163e13c2f5af4",
+      "assertions": 6,
+      "checks": {
+        "savepoint_loss_retains_same_backend_and_transaction_identity": {
+          "passed": true
+        },
+        "same_identity_missing_locks_still_invalidates_capture": {
+          "passed": true
+        },
+        "export_work_detected_during_capture": {
+          "passed": true
+        },
+        "native_Storage_writer_waits_behind_owned_metadata_lock": {
+          "passed": true
+        },
+        "lock_loss_stops_capture_before_queued_Storage_write_resumes": {
+          "passed": true
+        },
+        "fresh_owner_recaptures_new_committed_Storage_metadata": {
+          "passed": true
+        }
+      }
+    },
+    "acknowledged_commit": {
+      "artifact_sha256": "ff62a3683e0d3f172b79516c95f6ba832519cb95dc1e77878c0a9e122e6aab61",
+      "assertions": 6,
+      "checks": {
+        "failed_group_rolls_back_and_invalidates_capture": {
+          "passed": true
+        },
+        "reconnect_before_commit_aborts_old_group_and_refuses_new_commit": {
+          "passed": true
+        },
+        "migration_group_remains_in_owning_uncommitted_transaction": {
+          "passed": true
+        },
+        "API_remains_paused_before_group_commit": {
+          "passed": true
+        },
+        "qualified_group_commit_acknowledges_same_owner_and_capture": {
+          "passed": true
+        },
+        "commit_installs191_while_API_stays_paused": {
+          "passed": true
+        }
+      }
+    },
+    "lost_commit_acknowledgement": {
+      "artifact_sha256": "5cf910db409de8a890c0d66151360f61dabb016418ccad623664cfcf43018cfd",
+      "assertions": 5,
+      "checks": {
+        "migration_group_remains_in_owning_uncommitted_transaction": {
+          "passed": true
+        },
+        "API_remains_paused_before_group_commit": {
+          "passed": true
+        },
+        "lost_commit_ack_invalidates_authorization": {
+          "passed": true
+        },
+        "actual_committed_schema_is_preserved_for_forward_inspection": {
+          "passed": true
+        },
+        "uncertain_commit_cannot_be_blindly_retried": {
+          "passed": true
+        }
+      }
+    },
+    "read_only_schema193_drain": {
+      "artifact_sha256": "cd096ac55a34e6d0a6ab4bfc5f3fd53783d15fc960ee8c726ad4bf2bd15d53cd",
+      "assertions": 4,
+      "checks": {
+        "preexisting_unassigned_transaction_refused_before_acquire": {
+          "passed": true
+        },
+        "actual_schema193_active_cleanup_lease_blocks_drain": {
+          "passed": true
+        },
+        "expired_but_unsettled_cleanup_lease_still_requires_drain": {
+          "passed": true
+        },
+        "unclaimed_cleanup_retry_does_not_block_read_only_drain": {
+          "passed": true
+        }
+      }
+    }
+  },
+  "completed_controller_native_assertions_repeated": 38,
+  "completed_controller_proofs": {
+    "faults": {
+      "artifact_sha256": "a2d6c42385335c2b42140503e68ae894a340c1dd674662793edee6bb511f77fb",
+      "assertions": 26,
+      "checks": {
+        "healthy_real_dump_has_qualified_digest": {
+          "passed": true
+        },
+        "closed_capture_generation_cannot_be_reused": {
+          "passed": true
+        },
+        "disconnect_invalidates_authorization": {
+          "passed": true
+        },
+        "disconnect_stops_and_quarantines_dump": {
+          "passed": true
+        },
+        "disconnect_cannot_advance_schema_or_reopen_API": {
+          "passed": true
+        },
+        "statement_timeout_invalidates_authorization": {
+          "passed": true
+        },
+        "statement_timeout_stops_and_quarantines_dump": {
+          "passed": true
+        },
+        "statement_timeout_cannot_advance_schema_or_reopen_API": {
+          "passed": true
+        },
+        "server_idle_timeout_invalidates_authorization": {
+          "passed": true
+        },
+        "server_idle_timeout_stops_and_quarantines_dump": {
+          "passed": true
+        },
+        "server_idle_timeout_cannot_advance_schema_or_reopen_API": {
+          "passed": true
+        },
+        "replayed_probe_invalidates_authorization": {
+          "passed": true
+        },
+        "replayed_probe_stops_and_quarantines_dump": {
+          "passed": true
+        },
+        "replayed_probe_cannot_advance_schema_or_reopen_API": {
+          "passed": true
+        },
+        "rollback_and_restart_invalidates_authorization": {
+          "passed": true
+        },
+        "rollback_and_restart_stops_and_quarantines_dump": {
+          "passed": true
+        },
+        "rollback_and_restart_cannot_advance_schema_or_reopen_API": {
+          "passed": true
+        },
+        "lost_locks_same_backend_invalidates_authorization": {
+          "passed": true
+        },
+        "lost_locks_same_backend_stops_and_quarantines_dump": {
+          "passed": true
+        },
+        "lost_locks_same_backend_cannot_advance_schema_or_reopen_API": {
+          "passed": true
+        },
+        "hard_deadline_invalidates_authorization": {
+          "passed": true
+        },
+        "hard_deadline_stops_and_quarantines_dump": {
+          "passed": true
+        },
+        "hard_deadline_cannot_advance_schema_or_reopen_API": {
+          "passed": true
+        },
+        "preexisting_Data_API_transaction_refuses_acquisition": {
+          "passed": true
+        },
+        "reconnect_between_probe_and_mutation_refused_inline": {
+          "passed": true
+        },
+        "unexpected_operator_role_refused": {
+          "passed": true
+        }
+      }
+    },
+    "continuity": {
+      "artifact_sha256": "9044723c90f213bb627c5f3bbb8000af0138dfcfff343fffe98163e13c2f5af4",
+      "assertions": 6,
+      "checks": {
+        "savepoint_loss_retains_same_backend_and_transaction_identity": {
+          "passed": true
+        },
+        "same_identity_missing_locks_still_invalidates_capture": {
+          "passed": true
+        },
+        "export_work_detected_during_capture": {
+          "passed": true
+        },
+        "native_Storage_writer_waits_behind_owned_metadata_lock": {
+          "passed": true
+        },
+        "lock_loss_stops_capture_before_queued_Storage_write_resumes": {
+          "passed": true
+        },
+        "fresh_owner_recaptures_new_committed_Storage_metadata": {
+          "passed": true
+        }
+      }
+    },
+    "acknowledged_commit": {
+      "artifact_sha256": "ff62a3683e0d3f172b79516c95f6ba832519cb95dc1e77878c0a9e122e6aab61",
+      "assertions": 6,
+      "checks": {
+        "failed_group_rolls_back_and_invalidates_capture": {
+          "passed": true
+        },
+        "reconnect_before_commit_aborts_old_group_and_refuses_new_commit": {
+          "passed": true
+        },
+        "migration_group_remains_in_owning_uncommitted_transaction": {
+          "passed": true
+        },
+        "API_remains_paused_before_group_commit": {
+          "passed": true
+        },
+        "qualified_group_commit_acknowledges_same_owner_and_capture": {
+          "passed": true
+        },
+        "commit_installs191_while_API_stays_paused": {
+          "passed": true
+        }
+      }
+    }
+  },
+  "lost_ack_native_scope": "Earlier controller iteration; final commit path has unchanged acknowledgement invalidation plus added pause checks. Final unit suite repeats lost-ack refusal. Not claimed as a final-source native seven-file proof.",
+  "read_only_schema193_scope": "Actual cleanup table drain checks only; no schema193 owner/window/seven-file commit profile.",
+  "unit_checks": {
+    "new_controller": 20,
+    "existing_barrier_maintenance_recovery": 14,
+    "total_methods": 34,
+    "all_passed": true
+  },
+  "SQL_regressions": {
+    "schema": 193,
+    "reported_assertions": 198,
+    "artifact_sha256": "93350f9067a8fbfd274cb40a07a5cf485b2a9b15a50aab2c584ddb4e53598da6",
+    "suites": {
+      "family_export_artifact_retention.sql": {
+        "passed": true,
+        "reported_summary_checks": 34
+      },
+      "family_export_attempt_fencing.sql": {
+        "passed": true,
+        "reported_summary_checks": 24
+      },
+      "family_security_session_boundary.sql": {
+        "passed": true,
+        "reported_summary_checks": 74
+      },
+      "family_private_api_assurance.sql": {
+        "passed": true,
+        "reported_summary_checks": 36
+      },
+      "family_flexible_trip_calendar.sql": {
+        "passed": true,
+        "reported_summary_checks": 30
+      }
+    }
+  },
+  "controller_contract": {
+    "exclusive_physical_session": true,
+    "pg_catalog_search_path": true,
+    "fresh_transaction_via_DISCARD_ALL": true,
+    "identity": [
+      "nonce",
+      "PID",
+      "backend_start",
+      "transaction_start",
+      "assigned_xid"
+    ],
+    "probe": [
+      "one_use_challenge",
+      "scope",
+      "ledger",
+      "actual_granted_relation_locks",
+      "read_committed",
+      "fresh_drain"
+    ],
+    "fixed_monotonic_deadline": true,
+    "fresh_anon_member_service_503_PT503_canaries": true,
+    "after_hash_final_probe": true,
+    "inline_owner_assertion_before_mutation_and_commit": true,
+    "invalid_capture_cancelled_and_quarantined": true,
+    "saved_receipt_cannot_resume": true,
+    "uncertain_commit_keeps_API_paused_and_committed_schema": true,
+    "global_Auth_platform_freeze_claimed": false
+  },
+  "fixture_corrections": [
+    "Final raw HTTP canary response could precede transaction completion. Safe drain refusal preserved schema186. Fixture callback now offers bounded transaction settling; canonical drain remains unchanged. A deliberately older transaction is still refused.",
+    "Commit harness waits for preceding test API requests before opening a fresh controller. No old capture or receipt is reused.",
+    "A missing commit-mode argument failed at test startup, before the scenario opened; explicit success invocation passed.",
+    "Recovery test replaces stale literal ten-delta count with the exact independent import-plus-forward manifest set (twelve after cutoff); source/hash verifier unchanged."
+  ],
+  "private_recipe_sha256": {
+    "family-security-s08c3b2-lease-20261128": {
+      "native_control.py": "e7cf3e42381ab2ddf71da4cef6e2beb35aea05a884820b45831de65e698b8d6d",
+      "qualify-faults.py": "9c0ef18f8d0d11f9129c405c8898ee8685e336fa7f598242103e40f5b68d7f11",
+      "qualify-continuity.py": "05fdc9ee1b41e0b4193e6d6f63ddeb0c372a120efe8874b3f9930c76bfbd72d4",
+      "qualify-commit.py": "6757e98b17659f8d6ad3678f4357acbf843fd52350b4d37c312a9393ba0c634f"
+    },
+    "family-security-s08c3b2-lease-commit-20261128": {
+      "native_control.py": "e7cf3e42381ab2ddf71da4cef6e2beb35aea05a884820b45831de65e698b8d6d",
+      "qualify-commit.py": "f1dfe2be4621d5ab39f2d8cc5f1faf107deb4695a6f7f773912da5f47a4c861d"
+    },
+    "family-security-s08c3b2-lease-final-20261128": {
+      "native_control.py": "aba6e12ee963607f8a5058535db01c1b6eaa81780dbffb01ef276a1dfb6d8c86",
+      "qualify-faults.py": "7a4202cd0be127173f5927df30bd7248183dc3a146d79d10d3701356d1c51018",
+      "qualify-continuity.py": "05fdc9ee1b41e0b4193e6d6f63ddeb0c372a120efe8874b3f9930c76bfbd72d4",
+      "qualify-commit.py": "a70e7d343df2ffd0e4c812a5ab4bab6fa33a5df764d9aedb88e4900fe2339184"
+    }
+  },
+  "service_images": [
+    {
+      "reference": "public.ecr.aws/supabase/gotrue:v2.192.0",
+      "image_id": "sha256:55317705734c469aa56fde1b0915480102863e3cc2a50b8431d451b1d838d687"
+    },
+    {
+      "reference": "public.ecr.aws/supabase/kong:2.8.1",
+      "image_id": "sha256:a5957d67fc55af3d11bdbd87de76f7480e3c4d8bcb715d6cfd01922780f46ea9"
+    },
+    {
+      "reference": "public.ecr.aws/supabase/postgres:17.12.0.000",
+      "image_id": "sha256:7f9767b254b1c1fbb6621fa2224d1a7dc11b9d149c554ea749643bb1d921559f"
+    },
+    {
+      "reference": "public.ecr.aws/supabase/postgrest:v14.14",
+      "image_id": "sha256:b9d08b0ef5306d50304e6e05bfc88ca35a04bcddc7a1c3d38950b8df70a5ebda"
+    },
+    {
+      "reference": "public.ecr.aws/supabase/storage-api:v1.62.5",
+      "image_id": "sha256:e6d99645dcd8e8c2e3cb9a70c75c90bd291ba4d2a418cd6feca3b3ab87e639ac"
+    },
+    {
+      "reference": "sha256:7f9767b254b1c1fbb6621fa2224d1a7dc11b9d149c554ea749643bb1d921559f",
+      "image_id": "sha256:7f9767b254b1c1fbb6621fa2224d1a7dc11b9d149c554ea749643bb1d921559f"
+    }
+  ],
+  "fixture_cleanup": {
+    "fixtures": [
+      {
+        "owned_containers_removed": 6,
+        "owned_RAM_volumes_removed": 3,
+        "owned_networks_removed": 1,
+        "all_preexisting_container_IDs_preserved": true,
+        "all_preexisting_volume_names_preserved": true,
+        "all_preexisting_network_IDs_preserved": true,
+        "all_images_preserved": true,
+        "Docker_prune_or_resize": false,
+        "hosted_changes": 0
+      },
+      {
+        "owned_containers_removed": 6,
+        "owned_RAM_volumes_removed": 3,
+        "owned_networks_removed": 1,
+        "all_preexisting_container_IDs_preserved": true,
+        "all_preexisting_volume_names_preserved": true,
+        "all_preexisting_network_IDs_preserved": true,
+        "all_images_preserved": true,
+        "Docker_prune_or_resize": false,
+        "hosted_changes": 0
+      },
+      {
+        "owned_containers_removed": 6,
+        "owned_RAM_volumes_removed": 3,
+        "owned_networks_removed": 1,
+        "all_preexisting_container_IDs_preserved": true,
+        "all_preexisting_volume_names_preserved": true,
+        "all_preexisting_network_IDs_preserved": true,
+        "all_images_preserved": true,
+        "Docker_prune_or_resize": false,
+        "hosted_changes": 0
+      }
+    ],
+    "total_owned_containers_removed": 18,
+    "total_owned_RAM_volumes_removed": 9,
+    "total_owned_networks_removed": 3,
+    "Docker_allocation_unchanged": true,
+    "no_prune": true,
+    "original_data_and_backups_untouched": true
+  },
+  "remaining": [
+    "Guarded direct/session production channel and concrete deadline, including canary transaction settling.",
+    "Exact seven-file schema193 window, service-grant and active-cleanup treatment.",
+    "Fresh archived-data replay, failure recovery, four Edge preimages/replacements and Auth policy binding.",
+    "Prior-client compatibility, exact website/source offer, hosted acceptance and controlled activation."
+  ],
+  "source_publication_or_activation_performed": false
+}

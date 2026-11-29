@@ -2,6 +2,7 @@ import type { TripJournalCandidate, TripJournalLinkMember, TripJournalLinkRole }
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNetworkMode } from '../../hooks/useNetworkMode';
 import { useTranslation } from '../../i18n';
+import { isFamilyRoutePlanningPreview } from '../../integrations/family/routePlanningPreview';
 import { tripJournalLinkRepo, TripJournalOfflineError, type OwnJournal } from '../../repo/tripJournalLinkRepo';
 import { useAddonStore } from '../../store/addonStore';
 import { useAuthStore } from '../../store/authStore';
@@ -27,7 +28,9 @@ function statusOf(err: unknown): number | undefined {
  */
 export function useTripJournal(tripId: number | null | undefined) {
   const addonsLoaded = useAddonStore((s) => s.loaded);
-  const journeyOn = useAddonStore((s) => s.isEnabled('journey'));
+  const addonEnabled = useAddonStore((s) => s.isEnabled('journey'));
+  const preview = isFamilyRoutePlanningPreview();
+  const journeyOn = addonEnabled || preview;
   const answer = useTripJournalLinkStore((s) => (tripId != null ? s.byTrip[String(tripId)] : undefined));
   const refresh = useTripJournalLinkStore((s) => s.refresh);
   const { offline } = useNetworkMode();
@@ -41,7 +44,7 @@ export function useTripJournal(tripId: number | null | undefined) {
   }, [active, reload]);
   useServerPing('trip:journal:changed', active, reload);
 
-  const link = journeyOn ? (answer?.link ?? null) : null;
+  const link = journeyOn && !(preview && offline) ? (answer?.link ?? null) : null;
   return {
     journeyOn,
     answer: journeyOn ? answer : undefined,
@@ -49,7 +52,7 @@ export function useTripJournal(tripId: number | null | undefined) {
     /** The journal the trip's Journal tab opens: linked, and open to this person. */
     openJournalId: link?.my_role ? link.journey_id : null,
     /** Whether the answer is in, or none is coming (addon off, offline): the planner may drop the tab then. */
-    settled: addonsLoaded && (!journeyOn || offline || answer !== undefined),
+    settled: (addonsLoaded || preview) && (!journeyOn || offline || answer !== undefined),
   };
 }
 

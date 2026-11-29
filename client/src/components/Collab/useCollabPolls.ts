@@ -7,6 +7,7 @@ import type { useTranslation } from '../../i18n';
 import { offlineOr } from '../../utils/needsConnection';
 import type { useToast } from '../shared/Toast';
 import { isPollActive, type CollabPollData } from './collabModel';
+import { usePreviewCollabPolls } from './usePreviewCollabPolls';
 
 type PollResponse = { poll?: CollabPollData } | CollabPollData;
 
@@ -18,6 +19,7 @@ export interface CollabPollsOptions {
   tripId: number | string;
   t: ReturnType<typeof useTranslation>['t'];
   toast: ReturnType<typeof useToast>;
+  previewPolls?: boolean;
   /** The desktop panel outlives a trip change, so a failed load there empties the list. */
   resetOnLoadError?: boolean;
   /**
@@ -41,6 +43,7 @@ export function useCollabPolls({
   tripId,
   t,
   toast,
+  previewPolls = false,
   resetOnLoadError = false,
   replaceClosedPoll = false,
   matchVoteByPollId = false,
@@ -49,8 +52,10 @@ export function useCollabPolls({
   const [polls, setPolls] = useState<CollabPollData[]>([]);
   const [loading, setLoading] = useState(true);
   const [, setTick] = useState(0);
+  const preview = usePreviewCollabPolls(tripId, previewPolls, toast.error);
 
   useEffect(() => {
+    if (previewPolls) return;
     let cancelled = false;
     setLoading(true);
     collabApi
@@ -67,9 +72,10 @@ export function useCollabPolls({
     return () => {
       cancelled = true;
     };
-  }, [tripId, resetOnLoadError]);
+  }, [tripId, resetOnLoadError, previewPolls]);
 
   useEffect(() => {
+    if (previewPolls) return;
     const handler = (msg: Record<string, unknown>) => {
       if (!msg?.type) return;
       // An event still in flight from a trip just left must not land in this list.
@@ -96,7 +102,7 @@ export function useCollabPolls({
     };
     addListener(handler);
     return () => removeListener(handler);
-  }, [tripId, replaceClosedPoll]);
+  }, [tripId, replaceClosedPoll, previewPolls]);
 
   // Re-render every 30s while a deadline is still counting down.
   useEffect(() => {
@@ -161,5 +167,19 @@ export function useCollabPolls({
     [tripId, toast, t]
   );
 
-  return { polls, loading, createPoll, votePoll, closePoll, deletePoll };
+  if (previewPolls) return preview;
+  return {
+    polls,
+    loading,
+    createPoll,
+    votePoll,
+    closePoll,
+    deletePoll,
+    canEdit: undefined,
+    busy: false,
+    failed: false,
+    refresh: undefined,
+    openTrash: undefined,
+    recovery: undefined,
+  };
 }

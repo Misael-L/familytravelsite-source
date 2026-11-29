@@ -1,6 +1,7 @@
 import type { AddProtocolAction, GetResourceResponse, RequestParameters } from 'maplibre-gl';
 import { VECTOR_CACHE } from '../sync/glPrefetcher';
 import { openCacheStorage } from '../sync/openCacheStorage';
+import { mapFontFaceUrls } from '../utils/glFontFaces';
 import { glMapsThroughAppSchemes } from './glSchemes';
 import { isNativeIos } from './platform';
 
@@ -39,9 +40,10 @@ export function fromOfflineUrl(url: string): string {
   return url.startsWith(PREFIX) ? 'https://' + url.slice(PREFIX.length) : url;
 }
 
-/** The style URL to hand MapLibre: rewritten inside the iOS app, untouched anywhere else. */
+/** URL or inline style for MapLibre; only the active native offline path rewrites resources. */
 export function offlineStyle<T>(style: T): T {
-  return offlineTilesActive() && typeof style === 'string' ? (toOfflineUrl(style) as T) : style;
+  if (!offlineTilesActive()) return style;
+  return (typeof style === 'string' ? toOfflineUrl(style) : rewriteDocument(style)) as T;
 }
 
 type Doc = Record<string, unknown>;
@@ -60,6 +62,7 @@ const rewriteList = (value: unknown): unknown =>
 export function rewriteDocument(doc: unknown): unknown {
   if (!isDoc(doc)) return doc;
   const out: Doc = { ...doc };
+  if ('font-faces' in out) out['font-faces'] = mapFontFaceUrls(out['font-faces'], toOfflineUrl);
   if ('tiles' in out) out.tiles = rewriteList(out.tiles);
   if (typeof out.glyphs === 'string') out.glyphs = toOfflineUrl(out.glyphs);
   if (typeof out.sprite === 'string') out.sprite = toOfflineUrl(out.sprite);

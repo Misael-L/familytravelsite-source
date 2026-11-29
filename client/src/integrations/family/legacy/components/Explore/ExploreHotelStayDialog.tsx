@@ -14,7 +14,9 @@ type ExploreHotelStayDialogProps = {
 };
 
 function defaultDates(days: FamilyTripDay[]): { checkIn: string; checkOut: string } {
-  const sorted = [...days].sort((a, b) => a.dayIndex - b.dayIndex);
+  const sorted = days
+    .flatMap((day) => (day.civilDay ? [{ ...day, civilDay: day.civilDay }] : []))
+    .sort((a, b) => a.dayIndex - b.dayIndex);
   if (sorted.length >= 2) {
     return { checkIn: sorted[0].civilDay, checkOut: sorted[sorted.length - 1].civilDay };
   }

@@ -6,6 +6,7 @@ import {
   packingRecoveryQualificationEnabled,
 } from './offlineTripQualification';
 import { createFamilyPlannerCohort } from './plannerCohort';
+import { primaryCoreMode } from './corePrimaryProfile';
 import { FamilyApiError, type FamilyFrontendRepository } from './repository';
 import type { FamilyHandler } from './transport';
 
@@ -27,6 +28,7 @@ export function installFamilyPlanner(repo: FamilyFrontendRepository, application
     bagManagement: bags,
     bagRecovery: recovery,
     application,
+    bookingCreation: primaryCoreMode() === 'write' ? 'native' : false,
     categoryMetadata: packingCategoryQualificationEnabled(),
     categoryIdentity: packingIdentityQualificationEnabled() || packingAggregateQualificationEnabled() || bags,
     categoryAggregates: packingAggregateQualificationEnabled() || bags,
@@ -44,6 +46,16 @@ export function installFamilyPlanner(repo: FamilyFrontendRepository, application
   const handle: FamilyHandler = (request) => {
     if (disposed)
       return Promise.reject(new FamilyApiError(409, 'planner_cohort_disposed', 'This planner session ended.'));
+    if (request.method === 'GET' && request.pathname === '/trips/recovery') return application(request);
+    if (request.method === 'POST' && /^\/trips\/[^/]+\/restore$/.test(request.pathname)) return application(request);
+    if (
+      request.method === 'POST' &&
+      /^\/trips\/[^/]+\/copy$/.test(request.pathname) &&
+      request.body &&
+      typeof request.body === 'object' &&
+      'operation_id' in request.body
+    )
+      return application(request);
     return isPlannerRequest(request.pathname) ? cohort.handle(request) : application(request);
   };
   return {

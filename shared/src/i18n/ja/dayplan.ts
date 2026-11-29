@@ -1,6 +1,16 @@
 import type { TranslationStrings } from '../types';
 
 const dayplan: TranslationStrings = {
+  'planner.relativeDays': '{count}日間 · 日程未選択',
+  'planner.chooseTripDates': '旅行日程を選択',
+  'planner.chooseDates': '日程を選択',
+  'planner.relativeDatesHelp': '{count}日間の旅程の開始日を選択します。各日、訪問先、メモの配置は変わりません。',
+  'planner.assignedEnd': '終了日：{date}',
+  'planner.saveDates': '日程を保存',
+  'planner.retryDateSave': '保存を再試行',
+  'planner.reloadDates': '日程を選ぶ前に旅行を再読み込みしてください。',
+  'planner.saveDatesError': '旅行日程を保存できませんでした。もう一度お試しください。',
+  'planner.tripStartDate': '旅行開始日',
   'dayplan.icsTooltip': 'カレンダーを書き出し（ICS）',
   'dayplan.emptyDay': 'この日の予定はありません',
   'dayplan.addPlaceHere': 'この日に場所を追加',

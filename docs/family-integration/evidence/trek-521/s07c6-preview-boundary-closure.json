@@ -1,0 +1,689 @@
+{
+  "format": "family-preview-boundary-closure-v1",
+  "date": "2026-11-27",
+  "base_commit": "3c0724f2229c936e3cd313f08fce01cd52427301",
+  "implementation_commit": "e67013d8b03b36a13f2565a37b4b88a4d4fbc652",
+  "scope": "Resolve the one layering and nine direct API/offline violations in S07c6. Domain repositories own Family collaboration, tour editor and waypoint transport; shared DTOs live below views. The reorder hook receives toast feedback from its view. No existing global toast bridge is added or moved.",
+  "resolved": [
+    {
+      "path": "client/src/hooks/usePreviewRoadtripReorder.ts",
+      "gate": "layers",
+      "before_sha256": "d3a2482081d875fe82f49b3f76712da07ca7b05cd94b6dafada08c62b48c273d",
+      "after_sha256": "79bdd0aa6ed0ae5a0e5fc9022f62fc34d2885b2cc4e642f0fdd016ddb816b263",
+      "resolved": true
+    },
+    {
+      "path": "client/src/components/Collab/useCollabLinkActions.ts",
+      "gate": "offline",
+      "before_sha256": "e785275d426dce44d85209da963582257f4de1c6b1fac9b72d9452e2edfdd623",
+      "after_sha256": "1c245e336ee4e4ffc5306de447cbce6f3d277cebb557ee7261f3da61f7dd8126",
+      "resolved": true
+    },
+    {
+      "path": "client/src/components/Collab/usePreviewChatReaction.ts",
+      "gate": "offline",
+      "before_sha256": "bc467e9ff38ebf7eaed6408e0c0b0c298dbc33f2d61326299233bcce11bef546",
+      "after_sha256": "09570beba96a06ea7315d2f8daca55d6d80db12047b99a885c4f21c076fa99a9",
+      "resolved": true
+    },
+    {
+      "path": "client/src/components/Collab/usePreviewChatRecovery.ts",
+      "gate": "offline",
+      "before_sha256": "7fa85fbfe9587eb7e44f0e57d873f1368df727f607f81df5e8f06218bd874b5d",
+      "after_sha256": "9d9b5db21ada59d0953ac65d57b4afe1cf7c1c585a0591f7ae5b66147420a489",
+      "resolved": true
+    },
+    {
+      "path": "client/src/components/Collab/usePreviewChatSend.ts",
+      "gate": "offline",
+      "before_sha256": "e2a60698cb88993344fd2315df2f2227c71c2398edbad5f873fa5c8bce4489b8",
+      "after_sha256": "d727bba619251ac4bdaa6d88bb3961cb1c0e5afb82bb7c999c408970798fea6e",
+      "resolved": true
+    },
+    {
+      "path": "client/src/components/Collab/usePreviewChatUpdates.ts",
+      "gate": "offline",
+      "before_sha256": "f9371248abe03336139be625836c9ed2ad0a03ad15973c63cc5e8737c6d0350b",
+      "after_sha256": "7e07c2fec062ef60280ada4351f90ce997f3c583ffb874bf0d0ed3235b8606cb",
+      "resolved": true
+    },
+    {
+      "path": "client/src/components/Collab/usePreviewCollabPolls.ts",
+      "gate": "offline",
+      "before_sha256": "57892a2f4c8198bca53a5e90d4a7895b16a548f3dc1a33feebc97ef3fe205692",
+      "after_sha256": "8c1b8d3e513907ed3ec4613d0e4b817aad4b42bd4c11ab4e55fa2686fddfa3a6",
+      "resolved": true
+    },
+    {
+      "path": "client/src/components/Tours/planner/PreviewTourStationEditor.tsx",
+      "gate": "offline",
+      "before_sha256": "ff3e1b3b3c471e4f09910ca57d0508325a5032920ffc50698b153b0932617e2f",
+      "after_sha256": "216f252c4b0a11879d370257cb62b70ae77f47b177e2122e556889f04a4dd651",
+      "resolved": true
+    },
+    {
+      "path": "client/src/components/Tours/planner/PreviewTourTrackEditor.tsx",
+      "gate": "offline",
+      "before_sha256": "d9642fba0af4aa4d25adbfee20cb2a1176c01e7698a03933418c8fd3e28ac802",
+      "after_sha256": "45b0823396e8df875a2b86c4f58cfc7b22aeadfe0f92514d0443ad2e5ece874a",
+      "resolved": true
+    },
+    {
+      "path": "client/src/hooks/usePreviewRouteWaypoints.ts",
+      "gate": "offline",
+      "before_sha256": "26c7bf9d67916e2f8db14a6c6bad8a029e2d68e6b06c2484cfe194e6aacc185f",
+      "after_sha256": "27da51e794d12503973505e657bea6706c33ea44178a67d42f3ed53db35a073e",
+      "resolved": true
+    }
+  ],
+  "files": [
+    {
+      "path": "client/src/components/Collab/CollabRecovery.tsx",
+      "sha256": "35a824b13f0ca8867d1febeafdeb447f52150b0b9d352939341156abeeb77a52"
+    },
+    {
+      "path": "client/src/components/Collab/collabModel.ts",
+      "sha256": "e95db006d9e9f3dadbf0bfc5bea56a9470476747d9121b6deddcf84b50480e64"
+    },
+    {
+      "path": "client/src/components/Collab/useCollabLinkActions.ts",
+      "sha256": "1c245e336ee4e4ffc5306de447cbce6f3d277cebb557ee7261f3da61f7dd8126"
+    },
+    {
+      "path": "client/src/components/Collab/usePreviewChatReaction.ts",
+      "sha256": "09570beba96a06ea7315d2f8daca55d6d80db12047b99a885c4f21c076fa99a9"
+    },
+    {
+      "path": "client/src/components/Collab/usePreviewChatRecovery.ts",
+      "sha256": "9d9b5db21ada59d0953ac65d57b4afe1cf7c1c585a0591f7ae5b66147420a489"
+    },
+    {
+      "path": "client/src/components/Collab/usePreviewChatSend.ts",
+      "sha256": "d727bba619251ac4bdaa6d88bb3961cb1c0e5afb82bb7c999c408970798fea6e"
+    },
+    {
+      "path": "client/src/components/Collab/usePreviewChatUpdates.ts",
+      "sha256": "7e07c2fec062ef60280ada4351f90ce997f3c583ffb874bf0d0ed3235b8606cb"
+    },
+    {
+      "path": "client/src/components/Collab/usePreviewCollabPolls.ts",
+      "sha256": "8c1b8d3e513907ed3ec4613d0e4b817aad4b42bd4c11ab4e55fa2686fddfa3a6"
+    },
+    {
+      "path": "client/src/components/Roadtrip/RoadtripSidebar.tsx",
+      "sha256": "000fc4036ec70b43ea12ddb048cd219ec0aa6187b1b29e314f7bc091ad92ded6"
+    },
+    {
+      "path": "client/src/components/Tours/planner/PreviewTourStationEditor.tsx",
+      "sha256": "216f252c4b0a11879d370257cb62b70ae77f47b177e2122e556889f04a4dd651"
+    },
+    {
+      "path": "client/src/components/Tours/planner/PreviewTourTrackEditor.tsx",
+      "sha256": "45b0823396e8df875a2b86c4f58cfc7b22aeadfe0f92514d0443ad2e5ece874a"
+    },
+    {
+      "path": "client/src/hooks/usePreviewRoadtripReorder.ts",
+      "sha256": "79bdd0aa6ed0ae5a0e5fc9022f62fc34d2885b2cc4e642f0fdd016ddb816b263"
+    },
+    {
+      "path": "client/src/hooks/usePreviewRouteWaypoints.ts",
+      "sha256": "27da51e794d12503973505e657bea6706c33ea44178a67d42f3ed53db35a073e"
+    },
+    {
+      "path": "client/src/repo/familyCollabRepo.ts",
+      "sha256": "72ff78c11e573119d46adee8cf913b956ad0bb1928684ca8cb621c7ff07a8f72"
+    },
+    {
+      "path": "client/src/repo/familyPreviewRepositories.test.ts",
+      "sha256": "82405ce62c6cf09822195f52198f2d2c06444f8196a8b49fa0a1995347ae19a3"
+    },
+    {
+      "path": "client/src/repo/familyRouteWaypointsRepo.ts",
+      "sha256": "381d8a334dd2a926fb8b225322ec439d1b8938b1309c9742fa76d3111748be46"
+    },
+    {
+      "path": "client/src/repo/familyTourEditorRepo.ts",
+      "sha256": "54b0f8c978aa34191ddc43b4ef52ab0957def59fbeefbc6a0a59e6b33bf7b99a"
+    },
+    {
+      "path": "client/src/types/collab.ts",
+      "sha256": "c55028abc93c7befa0a6f76e20fd25e9096b9cc6de276a36111c2154c1f10a6f"
+    },
+    {
+      "path": "client/src/types/toast.ts",
+      "sha256": "c55fa5f4be6967e1686c554b4af97aef15f5a13c5cfdb312ab3ab8ee46269f68"
+    }
+  ],
+  "behavior": {
+    "online_only": "Repositories require the existing effective-online state, including forced offline, before transport. No private preview cache or stock mutation-queue replay is added.",
+    "command_ownership": "Callers retain pending operation IDs, observed revisions, abort controllers, eligibility and original-session checks. URLs, methods, payloads and multipart file identity are retained.",
+    "contracts": {
+      "format": "family-preview-contract-equivalence-v1",
+      "base_commit": "3c0724f2229c936e3cd313f08fce01cd52427301",
+      "moved_contracts": [
+        "ChatReactionUser",
+        "ChatReaction",
+        "ChatAttachment",
+        "ChatMessage",
+        "PollVoter",
+        "PollOptionData",
+        "CollabPollData",
+        "CollabLink",
+        "RecoveryItem",
+        "ChatUpdatePage",
+        "ChatReadHead"
+      ],
+      "all_contracts_unchanged": true,
+      "old_exports_retained": true,
+      "scope": "Exact type/interface declaration comparison; existing request/UI tests qualify runtime behavior. Repository guards intentionally reject both actual and forced offline access before transport."
+    },
+    "style": {
+      "before": [
+        {
+          "path": "/assets/usePresence-Dnc5TBva.css",
+          "sha256": "101a086efa5e1795f2baf19ace175da59c8b328b271b71686de554286b3772a9"
+        },
+        {
+          "path": "/assets/index-CwQzkF6r.css",
+          "sha256": "b90861bd74a2d3a41248db117e6c8f1aca1269bb1077450d4d9754d7697f0a7b"
+        }
+      ],
+      "after": [
+        {
+          "path": "/assets/usePresence-Dnc5TBva.css",
+          "sha256": "101a086efa5e1795f2baf19ace175da59c8b328b271b71686de554286b3772a9"
+        },
+        {
+          "path": "/assets/index-CwQzkF6r.css",
+          "sha256": "b90861bd74a2d3a41248db117e6c8f1aca1269bb1077450d4d9754d7697f0a7b"
+        }
+      ],
+      "byte_identical": true
+    }
+  },
+  "validation": {
+    "focused_tests": {
+      "files": 42,
+      "passed": 964,
+      "failed": 0,
+      "new_tests": 2,
+      "new_test_scope": "Both browser disconnection and forced offline refuse all 17 preview request variants before any transport call."
+    },
+    "client_typecheck": "passed_incremental_from_prior_qualified_program",
+    "layers": {
+      "status": "passed",
+      "count": 72,
+      "allowance": 72
+    },
+    "offline": {
+      "status": "passed",
+      "count": 145,
+      "allowance": 145
+    },
+    "size": {
+      "status": "passed",
+      "covered_files": 5687,
+      "historical_long_files": 22
+    },
+    "format": {
+      "status": "passed",
+      "historical_exceptions": 2134
+    },
+    "i18n_keys": {
+      "status": "passed",
+      "english_keys": 13862,
+      "unused": 722,
+      "allowance": 722
+    },
+    "theme": {
+      "status": "passed",
+      "count": 3388,
+      "allowance": 3388,
+      "markers": 147
+    },
+    "rtl": {
+      "status": "passed",
+      "count": 273,
+      "allowance": 273,
+      "markers": 12
+    },
+    "feature_pairs": {
+      "status": "passed",
+      "features": 143,
+      "phone_only": 83
+    },
+    "targeted_eslint": {
+      "errors": 0,
+      "warnings_in_existing_modules": 10,
+      "warnings_in_new_files": 0,
+      "full_workspace_warning_ratchet": "not_run"
+    },
+    "baselines_changed": false,
+    "fixture_build": {
+      "status": "passed",
+      "source_commit": "e67013d8b03b36a13f2565a37b4b88a4d4fbc652",
+      "production_release": false,
+      "browser_checks": {
+        "theme": {
+          "checks": [
+            {
+              "device": "desktop",
+              "dark": false,
+              "scale": 1,
+              "photoContrastPreserved": true,
+              "typePreferenceApplied": true,
+              "horizontalOverflow": false
+            },
+            {
+              "device": "desktop",
+              "dark": false,
+              "scale": 1.5,
+              "photoContrastPreserved": true,
+              "typePreferenceApplied": true,
+              "horizontalOverflow": false
+            },
+            {
+              "device": "desktop",
+              "dark": true,
+              "scale": 1,
+              "photoContrastPreserved": true,
+              "typePreferenceApplied": true,
+              "horizontalOverflow": false
+            },
+            {
+              "device": "desktop",
+              "dark": true,
+              "scale": 1.5,
+              "photoContrastPreserved": true,
+              "typePreferenceApplied": true,
+              "horizontalOverflow": false
+            },
+            {
+              "device": "phone",
+              "dark": false,
+              "scale": 1,
+              "photoContrastPreserved": true,
+              "typePreferenceApplied": true,
+              "horizontalOverflow": false
+            },
+            {
+              "device": "phone",
+              "dark": false,
+              "scale": 1.5,
+              "photoContrastPreserved": true,
+              "typePreferenceApplied": true,
+              "horizontalOverflow": false
+            },
+            {
+              "device": "phone",
+              "dark": true,
+              "scale": 1,
+              "photoContrastPreserved": true,
+              "typePreferenceApplied": true,
+              "horizontalOverflow": false
+            },
+            {
+              "device": "phone",
+              "dark": true,
+              "scale": 1.5,
+              "photoContrastPreserved": true,
+              "typePreferenceApplied": true,
+              "horizontalOverflow": false
+            }
+          ],
+          "external_requests": 0,
+          "production_mutations": 0
+        },
+        "decoder": {
+          "checks": [
+            {
+              "device": "desktop",
+              "offline": false,
+              "decoded_fixture": true,
+              "csp_violations": 0,
+              "native_libheif": "1.23.7",
+              "native_libde265": "1.1.3",
+              "worker_terminated": true
+            },
+            {
+              "device": "desktop",
+              "offline": true,
+              "decoded_fixture": true,
+              "csp_violations": 0,
+              "native_libheif": "1.23.7",
+              "native_libde265": "1.1.3",
+              "worker_terminated": true
+            },
+            {
+              "device": "phone",
+              "offline": false,
+              "decoded_fixture": true,
+              "csp_violations": 0,
+              "native_libheif": "1.23.7",
+              "native_libde265": "1.1.3",
+              "worker_terminated": true
+            },
+            {
+              "device": "phone",
+              "offline": true,
+              "decoded_fixture": true,
+              "csp_violations": 0,
+              "native_libheif": "1.23.7",
+              "native_libde265": "1.1.3",
+              "worker_terminated": true
+            }
+          ],
+          "decoder_modules": 1,
+          "external_requests": 0,
+          "production_mutations": 0
+        },
+        "legal": {
+          "checks": [
+            {
+              "device": "desktop",
+              "offline": false,
+              "path": "legal/index.html",
+              "passed": true
+            },
+            {
+              "device": "desktop",
+              "offline": false,
+              "path": "legal/AGPL-3.0.txt",
+              "passed": true
+            },
+            {
+              "device": "desktop",
+              "offline": false,
+              "path": "legal/GPL-3.0.txt",
+              "passed": true
+            },
+            {
+              "device": "desktop",
+              "offline": false,
+              "path": "legal/LGPL-3.0.txt",
+              "passed": true
+            },
+            {
+              "device": "desktop",
+              "offline": false,
+              "path": "legal/DATA-NOTICE.md",
+              "passed": true
+            },
+            {
+              "device": "desktop",
+              "offline": false,
+              "path": "legal/HEIC-NOTICE.md",
+              "passed": true
+            },
+            {
+              "device": "desktop",
+              "offline": false,
+              "path": "legal/HEIC-LICENSE.txt",
+              "passed": true
+            },
+            {
+              "device": "desktop",
+              "offline": false,
+              "path": "third-party-licenses.md",
+              "passed": true
+            },
+            {
+              "device": "desktop",
+              "offline": false,
+              "path": "legal/heic-codec-source.tar.gz",
+              "exact_source_download": true,
+              "passed": true
+            },
+            {
+              "device": "desktop",
+              "offline": true,
+              "path": "legal/index.html",
+              "passed": true
+            },
+            {
+              "device": "desktop",
+              "offline": true,
+              "path": "legal/AGPL-3.0.txt",
+              "passed": true
+            },
+            {
+              "device": "desktop",
+              "offline": true,
+              "path": "legal/GPL-3.0.txt",
+              "passed": true
+            },
+            {
+              "device": "desktop",
+              "offline": true,
+              "path": "legal/LGPL-3.0.txt",
+              "passed": true
+            },
+            {
+              "device": "desktop",
+              "offline": true,
+              "path": "legal/DATA-NOTICE.md",
+              "passed": true
+            },
+            {
+              "device": "desktop",
+              "offline": true,
+              "path": "legal/HEIC-NOTICE.md",
+              "passed": true
+            },
+            {
+              "device": "desktop",
+              "offline": true,
+              "path": "legal/HEIC-LICENSE.txt",
+              "passed": true
+            },
+            {
+              "device": "desktop",
+              "offline": true,
+              "path": "third-party-licenses.md",
+              "passed": true
+            },
+            {
+              "device": "phone",
+              "offline": false,
+              "path": "legal/index.html",
+              "passed": true
+            },
+            {
+              "device": "phone",
+              "offline": false,
+              "path": "legal/AGPL-3.0.txt",
+              "passed": true
+            },
+            {
+              "device": "phone",
+              "offline": false,
+              "path": "legal/GPL-3.0.txt",
+              "passed": true
+            },
+            {
+              "device": "phone",
+              "offline": false,
+              "path": "legal/LGPL-3.0.txt",
+              "passed": true
+            },
+            {
+              "device": "phone",
+              "offline": false,
+              "path": "legal/DATA-NOTICE.md",
+              "passed": true
+            },
+            {
+              "device": "phone",
+              "offline": false,
+              "path": "legal/HEIC-NOTICE.md",
+              "passed": true
+            },
+            {
+              "device": "phone",
+              "offline": false,
+              "path": "legal/HEIC-LICENSE.txt",
+              "passed": true
+            },
+            {
+              "device": "phone",
+              "offline": false,
+              "path": "third-party-licenses.md",
+              "passed": true
+            },
+            {
+              "device": "phone",
+              "offline": false,
+              "path": "legal/heic-codec-source.tar.gz",
+              "exact_source_download": true,
+              "passed": true
+            },
+            {
+              "device": "phone",
+              "offline": true,
+              "path": "legal/index.html",
+              "passed": true
+            },
+            {
+              "device": "phone",
+              "offline": true,
+              "path": "legal/AGPL-3.0.txt",
+              "passed": true
+            },
+            {
+              "device": "phone",
+              "offline": true,
+              "path": "legal/GPL-3.0.txt",
+              "passed": true
+            },
+            {
+              "device": "phone",
+              "offline": true,
+              "path": "legal/LGPL-3.0.txt",
+              "passed": true
+            },
+            {
+              "device": "phone",
+              "offline": true,
+              "path": "legal/DATA-NOTICE.md",
+              "passed": true
+            },
+            {
+              "device": "phone",
+              "offline": true,
+              "path": "legal/HEIC-NOTICE.md",
+              "passed": true
+            },
+            {
+              "device": "phone",
+              "offline": true,
+              "path": "legal/HEIC-LICENSE.txt",
+              "passed": true
+            },
+            {
+              "device": "phone",
+              "offline": true,
+              "path": "third-party-licenses.md",
+              "passed": true
+            }
+          ],
+          "external_requests": 0,
+          "production_mutations": 0
+        }
+      },
+      "external_services_invoked": false
+    },
+    "runtime": {
+      "packages": 185,
+      "verified_files": 3009,
+      "mapped_chunks": 396,
+      "versions_and_integrities_unchanged_since_s07c5": true,
+      "foreign_project_modules": 0,
+      "stock_node_server_modules": 0,
+      "advisories_queried": false
+    },
+    "asset_scan": {
+      "status": "passed",
+      "files": 447
+    },
+    "cloudflare_dry_run": {
+      "status": "passed",
+      "wrangler_version": "4.169.0",
+      "asset_files": 3875,
+      "credentials_available": false,
+      "uploaded": false
+    },
+    "full_suite_and_strict_warning_ratchets": "not_newly_qualified_by_this_batch",
+    "hosted_services": "not_qualified_by_this_batch"
+  },
+  "logs": [
+    {
+      "name": "s07c6-boundaries-layer-lint.log",
+      "sha256": "6fbacc6851074d77a8d57fb0eedb0212869a115d2e12194647a8cddaae3dbfd2"
+    },
+    {
+      "name": "s07c6-boundaries-offline-lint.log",
+      "sha256": "be8cab0f68dfdc6a1a9b1eccdc89aa9c9b4991d423fe93d1e900effcc4e7c55c"
+    },
+    {
+      "name": "s07c6-boundaries-size-lint.log",
+      "sha256": "b20536b3e8183d47e256c0213d9a18ce7939dbfdb22348c01baea9b3d31f476e"
+    },
+    {
+      "name": "s07c6-tests-vitest.log",
+      "sha256": "70c135dc11cf0ccee619ef20ed4b828af8a3b367a59504ff6cd5227d3f8bafc7"
+    },
+    {
+      "name": "s07c6-typecheck---max-old-space-size=8192.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "s07c6-gates-format-lint.log",
+      "sha256": "50485a582cdf925cb6d93b1d71b7aef1eb424d889451aba3017d87a140b3d9cf"
+    },
+    {
+      "name": "s07c6-gates-i18n-keys.log",
+      "sha256": "a289b15bc30c794e2ed33396426011bae8f9a0e91dfd17b198f3b5d0d97d6b6c"
+    },
+    {
+      "name": "s07c6-gates-theme-lint.log",
+      "sha256": "3d77f3b2bd3999ecd73acded1f46dfa7a1c05c9b9828f4bda115926d52a2f415"
+    },
+    {
+      "name": "s07c6-gates-rtl-lint.log",
+      "sha256": "04ead33d4540ada7630d1f08043a8e9b23f66c92cc9ccf5768204add4e6d58cb"
+    },
+    {
+      "name": "s07c6-gates-pairs-lint.log",
+      "sha256": "63097f91047522273e4d92892cd1e558aaab99a7929028de81bd5c9013107c1c"
+    },
+    {
+      "name": "s07c6-eslint-eslint.log",
+      "sha256": "81e0649f811dce7d103dd59163d06edb71c14cb6032ea83d0fae69623889f8f8"
+    },
+    {
+      "name": "s07c6-contract-proof.json",
+      "sha256": "a88c24831e2b2f946ec1fca7bea6a6d7474b81f51fb9a06830ea7d172472bbe8"
+    },
+    {
+      "name": "s07c6-compiled-css.json",
+      "sha256": "5412cf73576a00d104ee96a71bfd37829109bfedb736d3f47c2efbfa9994a6e1"
+    },
+    {
+      "name": "s07c6-build.log",
+      "sha256": "b8b7384fbba0bd8f47ab36e93d7845942d96b2a6f61813ae33882212c668ce99"
+    },
+    {
+      "name": "s07c6-artifact-scan.log",
+      "sha256": "d1a4563df52e7c5b8e7ccc7b344a58828a6ebd160f8d469d1b568e5cd41c04ab"
+    },
+    {
+      "name": "s07c6-wrangler-dry-run.log",
+      "sha256": "5692c2583e8737b315a34a19daf079d5e56e60977d4004681f2ae56f491d181a"
+    }
+  ],
+  "production_mutations": 0,
+  "database_mutations": 0,
+  "public_source_pushed": false,
+  "publisher_backend_guard_changed": false,
+  "next": "S07d: finish exact website-source publication policy and remaining third-party terms; retain hosted Edge/Auth and recovery/staging gates. No outside-chat action is needed for the completed work or next local review."
+}

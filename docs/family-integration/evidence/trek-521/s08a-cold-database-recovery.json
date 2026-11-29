@@ -1,0 +1,122 @@
+{
+  "format": "family-s08a-cold-database-recovery-v1",
+  "client_date": "2026-11-28",
+  "guard_commit": "4040645a94acacfac452463c430b28506993de09",
+  "scope": "Cold restore of the existing pre-cutover database backup in a new offline target; not a migration replay, fresh snapshot or full project recovery.",
+  "operator_prerequisite": "Completed by owner and confirmed through read-only management status; detailed account fields retained outside publishable source.",
+  "backup": {
+    "generation": "pre-new-trip-cutover-20261125",
+    "snapshot_created_at": "2026-11-25T21:06:06.894369+00:00",
+    "dump_bytes": 33237186,
+    "dump_sha256": "89fde4280dd8c5cbeb981d23c3113fbaf96fc1ae7647004c90454d1e6c00f18d",
+    "verified_objects_manifest_sha256": "6e07975fc315c002b6378d874cd86458d8da67030ee4c5f6d5268049aca3bf8e",
+    "both_hashes_match_complete_marker": true,
+    "role_inventory_sha256": "3a220011b0e9b2328e43571a0c227a33ac0c37cead97d4e685e92ef844f34c5b",
+    "source_backup_modified": false,
+    "media_objects_previously_verified": 77040,
+    "media_bytes_rehashed_in_this_batch": false
+  },
+  "guard": {
+    "source": "scripts/family/recovery_target.py",
+    "source_sha256": "aa61b5bfe56833792355e78e6c7500fbd0d894d79330fb16f25fc0f3e041af0b",
+    "tests": "scripts/family/recovery_target.test.py",
+    "test_methods": 4,
+    "refusal_scenarios": 45,
+    "accepted_profiles": [
+      "named-volume-v1",
+      "bounded-ram-v1"
+    ],
+    "checks": [
+      "Exact new immutable container ID and nonce; reject all preexisting container IDs and volume names.",
+      "Pinned PostgreSQL 17.12 image, PostgreSQL OS user, read-only root filesystem, all capabilities dropped and no-new-privileges.",
+      "No network, published ports, host bind mounts/devices or host PID/IPC namespaces.",
+      "Exact own named-volume identity, or no persistent mounts with bounded 1 GiB tmpfs data and a 2 GiB memory limit.",
+      "Every database command revalidates the physical target; no hosted URI or generic localhost fallback."
+    ],
+    "existing_synthetic_production_fingerprint_guards": "unchanged"
+  },
+  "restore": {
+    "postgresql_server": "17.12",
+    "pg_restore": "18.4",
+    "image": "sha256:7f9767b254b1c1fbb6621fa2224d1a7dc11b9d149c554ea749643bb1d921559f",
+    "archive_toc_entries": 5297,
+    "sql_decode_exit": 0,
+    "sql_restore_exit": 0,
+    "archive_owner_acl_rls_statements": "executed without suppression",
+    "platform_reconciliation": "Source roles/memberships recreated; only the copied postgres role is temporarily superuser inside the restore transaction, then returned to its original NOSUPERUSER state before commit. The extension-creating bootstrap role remains a local reconciliation detail; no platform parity is claimed.",
+    "database_encoding_and_locale": "UTF8, ICU en-US, en_US.UTF-8; archived JWT-expiry database setting reproduced.",
+    "cron_execution": "off",
+    "pg_net_worker_target": "nonexistent disabled database",
+    "auth_storage_edge_services_attached": false,
+    "baseline_migrations": 181,
+    "storage_metadata_rows": 77040,
+    "proof": {
+      "format": "family-offline-cold-recovery-proof-v1",
+      "source_backup_snapshot": "2026-11-25T21:06:06.894369+00:00",
+      "backup_dump_sha256": "89fde4280dd8c5cbeb981d23c3113fbaf96fc1ae7647004c90454d1e6c00f18d",
+      "verified_objects_manifest_sha256": "6e07975fc315c002b6378d874cd86458d8da67030ee4c5f6d5268049aca3bf8e",
+      "archive_copy_projections": 273,
+      "archived_rows": 298940,
+      "all_archive_projections_identical": true,
+      "multiset_sha256_with_duplicate_multiplicity": true,
+      "projection_manifest_sha256": "0dc9c4cb14e28be1ee379aa40e2ce28c1f71602a50d858e986a5364b1aaab667",
+      "source_role_attributes_identical": 32,
+      "source_memberships_identical": 22,
+      "restore_mode": "bounded-ram-v1; no persistent mount, network or published port",
+      "media_bytes_uploaded": false,
+      "full_project_recovery_acceptance": false,
+      "production_mutations": 0,
+      "independent_sql_projection_row_count": 298940,
+      "archived_sequence_values_identical": 6,
+      "catalog_checks_passed": true
+    }
+  },
+  "initial_attempts": {
+    "declared_image_port": "Guard initially refused the image-declared PostgreSQL port; corrected to permit that declaration while still refusing actual publication and any non-none network.",
+    "persistent_volume": "Docker data disk is full; initdb stopped before backup import. Only this task\u2019s failed empty container/volume were removed.",
+    "successful_route": "A new bounded-RAM target completed the cold restore and exact comparison. No existing container, volume, image or cache was deleted."
+  },
+  "comparison_method": "Parse pg_restore COPY blocks with LF as the record separator, preserving whitespace and Unicode characters. Compare sorted per-row SHA-256 multisets with duplicate multiplicity for every archived column projection. Independently verify the row total with SQL COUNT. Compare all source role attributes, memberships and archived sequence values without advancing sequences.",
+  "cleanup": {
+    "only_task_created_recovery_target_removed": true,
+    "persistent_volume_created_for_final_rehearsal": false,
+    "ram_copy_discarded": true,
+    "original_backup_modified": false,
+    "preexisting_containers_or_volumes_modified": false
+  },
+  "candidate_schema": {
+    "hosted_migrations": 186,
+    "local_pinned_migrations": 191,
+    "migration_replay_performed_in_this_batch": false,
+    "delta_after_backup": {
+      "20261123221046_trip_proposal_receipt.sql": "e820147064e429d2350e5a0b54adb8c5ec899c2ff4c0719964c064badb79f677",
+      "20261125235223_family_trip_copy_receipt.sql": "632aa6bacaeb9dfe2c0b8dd57084a22904a8e24d379bec0b5134deb9e05f678b",
+      "20261126010207_family_new_trip_cover.sql": "6318f131a484df8e2d96398eecb02840e179d3ea4cf8341caea115c65702c348",
+      "20261126045856_family_flexible_trip_calendar.sql": "bc497ccd3734904d9055a1f8c64ef429505c76f82c82066a88a2cc7950298b0b",
+      "20261126191518_family_flexible_trip_planner_bridge.sql": "bc74b82cb6eb075d004357c18f1af3546eaff59673f9ac6f86bd908326e9ad44",
+      "20261127043658_family_security_session_and_profile_boundary.sql": "f77790bf739ccd979ecc712d2eb7dce3623875d28b890c24baaa4fabcc5b6ab1",
+      "20261127053613_family_private_api_assurance.sql": "e32c47523811b565a270deb61ad50dbdb236b09b4b522e8f8879dc0763c56fa0",
+      "20261127062547_family_invitation_request_boundary.sql": "2a77834224be67474008a7b26fbc237aeb7c56d722d51e566792030391f74ba8",
+      "20261127064913_family_trip_file_read_boundary.sql": "0bbdd056ee4a79126e4109d1b841fc16f88005c2fb49e06ca34a43cc94c81d15",
+      "20261127071209_family_registered_image_boundary.sql": "7b7eaefd7b33bd6d0bd8f86c4d0914098db7a233189a9bd0671b07779be23058"
+    }
+  },
+  "private_executed_recipe_sha256": {
+    "rehearse.py": "2f98418560c7f837f29d1647cceb73b42418c0a8051e76a1ecc121c955105189"
+  },
+  "private_verifier_sha256": {
+    "verify-projections.py": "70af867fabe6fa06003579d687157fac54193b98c1857e3d0a86ed4bba1d2268",
+    "verify-catalog.py": "4b3496e821dee485825245d03a6a4cc5254bd4a7644cd7a52a41fcf6621ba8d8"
+  },
+  "private_final_log_sha256": "38bff44e6e18ac41f834fc1becafaf6744fecd2840e14779b88f1bbc6b1ce914",
+  "hosted_changes": 0,
+  "external_publication": false,
+  "limits": [
+    "This November 25 backup precedes later production changes; it cannot substitute for a fresh pre-cutover capture.",
+    "Storage metadata and its verified-object manifest are not a file-byte upload rehearsal. Individual media bytes were not rehashed in this batch.",
+    "No migrations were applied to the restored baseline; no current-schema or security-migration acceptance is claimed.",
+    "The RAM copy is intentionally discarded after verification. Docker persistent storage remains full; unrelated retained targets remain untouched.",
+    "No live sign-in, account reset, email, invitation, policy change, Edge deployment or website activation occurred."
+  ],
+  "next": "Rehearse the ten pinned migrations from this backup baseline to candidate schema191, including the five already deployed changes and five pending security migrations. Then complete fresh recovery/staging and target-specific hosted acceptance before release."
+}

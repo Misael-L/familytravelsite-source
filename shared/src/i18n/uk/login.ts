@@ -57,6 +57,9 @@ const login: TranslationStrings = {
   'login.resetPasswordVerify': 'Перевірити та скинути',
   'login.resetPasswordSuccessTitle': 'Пароль оновлено',
   'login.resetPasswordSuccessBody': 'Тепер ви можете увійти з новим паролем.',
+  'login.resetPasswordUnconfirmedTitle': 'Зміну пароля не підтверджено',
+  'login.resetPasswordUnconfirmedBody':
+    'Можливо, ваш пароль змінився, але ми не отримали підтвердження. Запросіть нове посилання для скидання, щоб завершити зміну з підтвердженням.',
   'login.resetPasswordInvalidLink': 'Неправильне посилання для скидання',
   'login.resetPasswordInvalidLinkBody': 'Посилання відсутнє або пошкоджене. Запитайте нове, щоб продовжити.',
   'login.resetPasswordFailed': 'Скидання не вдалося. Можливо, термін дії посилання минув.',

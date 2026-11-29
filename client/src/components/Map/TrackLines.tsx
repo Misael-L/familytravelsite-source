@@ -1,6 +1,6 @@
 import { memo, type RefObject } from 'react';
-import { Polyline } from 'react-leaflet';
 import type { Place } from '../../types';
+import { Polyline } from './leafletBinding';
 import { TRACK_CASING_COLOR } from './trackColors';
 
 /** A place's track as the Leaflet map draws it: its points, its colour, and whether it carries a rim. */

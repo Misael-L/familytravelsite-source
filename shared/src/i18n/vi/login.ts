@@ -70,6 +70,9 @@ const login: TranslationStrings = {
   'login.resetPasswordVerify': 'Xác minh và đặt lại',
   'login.resetPasswordSuccessTitle': 'Đã cập nhật mật khẩu',
   'login.resetPasswordSuccessBody': 'Bây giờ bạn có thể đăng nhập bằng mật khẩu mới của mình.',
+  'login.resetPasswordUnconfirmedTitle': 'Chưa xác nhận được việc đổi mật khẩu',
+  'login.resetPasswordUnconfirmedBody':
+    'Mật khẩu của bạn có thể đã thay đổi, nhưng chúng tôi chưa nhận được xác nhận. Hãy yêu cầu liên kết đặt lại mới để hoàn tất việc đổi mật khẩu có xác nhận.',
   'login.resetPasswordInvalidLink': 'Liên kết đặt lại không hợp lệ',
   'login.resetPasswordInvalidLinkBody': 'Liên kết này bị thiếu hoặc bị hỏng. Yêu cầu một cái mới để tiếp tục.',
   'login.resetPasswordFailed': 'Đặt lại không thành công. Liên kết có thể đã hết hạn.',

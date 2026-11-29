@@ -1,6 +1,7 @@
 import type { TranslationStrings } from '../types';
 
 const settings: TranslationStrings = {
+  'settings.about.licenses': 'Licencek és közreműködők',
   'settings.offline.deviceRecovery': 'Hozzá nem rendelt munka helyreállítása ezen az eszközön',
   'settings.title': 'Beállítások',
   'settings.subtitle': 'Személyes beállítások konfigurálása',
@@ -63,6 +64,11 @@ const settings: TranslationStrings = {
   'settings.mapOpenFreeMapStylePlaceholder': 'Válassz OpenFreeMap stílust',
   'settings.mapOpenFreeMapStyleHint':
     'Preset vagy OpenFreeMap stílus URL. Az OpenFreeMap stílusok token nélkül működnek.',
+  'settings.mapTilted3d': 'Döntött 3D nézet',
+  'settings.mapSmoothEdges': 'Simább térképszélek',
+  'settings.mapRetainedChoice': "A mentett Mapbox-választás megmarad. Ez a verzió a következőt jeleníti meg: {map}.",
+  'settings.mapGlobeView': 'Földgömbnézet',
+  'settings.mapTerrainRelief': 'Domborzat',
   'settings.map3dBuildings': '3D épületek és terep',
   'settings.map3dHint': 'Dőlés + valódi 3D épület-kiemelés — minden stílussal működik, beleértve a műholdast.',
   'settings.mapHighQuality': 'Magas minőség mód',

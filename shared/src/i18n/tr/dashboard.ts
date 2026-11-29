@@ -1,6 +1,11 @@
 import type { TranslationStrings } from '../types';
 
 const dashboard: TranslationStrings = {
+  'dashboard.confirm.copy.retry': 'Kopyalamayı yeniden dene',
+  'dashboard.confirm.copy.familyBudget': 'Bütçe kalemleri',
+  'dashboard.confirm.copy.familyOmissions': 'Karayolu rotaları, turlar ve günlük',
+  'dashboard.confirm.copy.familyScope':
+    'Kopyalanan rezervasyonlar beklemede başlar. Yeni bavul listesi ailenin ortak eşyalarını içerir.',
   'dashboard.title': 'Seyahatlerim',
   'dashboard.subtitle.loading': 'Seyahatler yükleniyor...',
   'dashboard.subtitle.trips': '{count} seyahat ({archived} arşivde)',

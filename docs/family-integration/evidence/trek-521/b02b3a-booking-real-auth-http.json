@@ -1,0 +1,81 @@
+{
+  "format": "family-b02b3a-booking-real-auth-http.v1",
+  "date": "2026-11-29",
+  "baseline_source_commit": "523aa6278b09a0866601e6283c65c7f7a64019a0",
+  "status": "local_real_Auth_API_qualified_browser_and_admission_pending",
+  "qualification": {
+    "format": "family-booking-real-auth-http-proof.v1",
+    "tests": 16,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "HTTP_calls": 100,
+    "real_password_login": true,
+    "real_TOTP_verification": true,
+    "real_PostgREST": true,
+    "claim_injection": false,
+    "schema": 194,
+    "images": {
+      "db": "sha256:7f9767b254b1c1fbb6621fa2224d1a7dc11b9d149c554ea749643bb1d921559f",
+      "auth": "sha256:55317705734c469aa56fde1b0915480102863e3cc2a50b8431d451b1d838d687",
+      "rest": "sha256:b9d08b0ef5306d50304e6e05bfc88ca35a04bcddc7a1c3d38950b8df70a5ebda"
+    },
+    "migration_sha256": {
+      "20261127053613_family_private_api_assurance.sql": "e32c47523811b565a270deb61ad50dbdb236b09b4b522e8f8879dc0763c56fa0",
+      "20261127062547_family_invitation_request_boundary.sql": "2a77834224be67474008a7b26fbc237aeb7c56d722d51e566792030391f74ba8",
+      "20261127064913_family_trip_file_read_boundary.sql": "0bbdd056ee4a79126e4109d1b841fc16f88005c2fb49e06ca34a43cc94c81d15",
+      "20261127071209_family_registered_image_boundary.sql": "7b7eaefd7b33bd6d0bd8f86c4d0914098db7a233189a9bd0671b07779be23058",
+      "20261128223911_family_export_attempt_fencing.sql": "f7fe8b9b50114130437809fa1498b7166294b4474c4b11540ad63c56ad6d2e6b",
+      "20261128230529_family_export_artifact_retention.sql": "e4191f71ef08d3015c363c3339eb317700effa2477d8ae30340ddb1236886708",
+      "20261129125731_family_observed_booking_creation.sql": "766cfeee729201f3998959a8f7bc2edd5ebd3961e211220f48760ddefdf84b14"
+    },
+    "fixtures_only": true,
+    "hosted_changes": 0,
+    "source_sha256": {
+      "supabase/tests/booking_creation_http.py": "8112901f90a433c9bc0811eb992f40af07b4f4e7b8f962e81955082736f0b745",
+      "supabase/tests/booking_creation_http_fixture.py": "1c18f16a6d3dd9e7c75808eac96ddcfc378c1d28a960ae02cab99f0337fbce72"
+    }
+  },
+  "cleanup": {
+    "only_owned_resources_removed": true,
+    "RAM_released": true,
+    "source_untouched": true,
+    "hosted_changes": 0
+  },
+  "network_profile": "owned-bridge-loopback-v1",
+  "source_rows_copied": [
+    "static public.family_capability_catalog",
+    "static auth.schema_migrations versions"
+  ],
+  "business_identity_session_media_rows_copied": false,
+  "source_credentials_copied": false,
+  "source_access": "Schema dump and catalog queries only; SQL transactions explicitly read-only.",
+  "service_credentials": "Generated only for disposable local services; environment files removed after cleanup.",
+  "scope": [
+    "Real GoTrue password login and TOTP enrollment/challenge/verification issue the actual AAL2 tokens used by PostgREST.",
+    "Supported header booking types, blank/civil dates and current coherent booking/calendar reread.",
+    "Discarded received acknowledgement, original retry/outcome, terminal cancellation and concurrent create/cancel.",
+    "Changed intent, stale observation, other Family/anonymous, insufficient assurance/authority, suspended membership and unsupported companions refuse without changing the original aggregate.",
+    "Successor login can inspect/cancel but cannot execute an older-session command; global Auth sign-out causes immediate RPC refusal with the still-unexpired token.",
+    "Decision history stays private; replay after live booking deletion returns historical outcome without recreation."
+  ],
+  "application_changes": false,
+  "migration_changes": false,
+  "production_controls_enabled": false,
+  "hosted_mutations": 0,
+  "deployments": 0,
+  "source_publications": 0,
+  "limitations": [
+    "HTTP is real local GoTrue/PostgREST; this batch does not execute the browser App or SDK/IndexedDB integration.",
+    "An acknowledgement was received then discarded by the test; network-level response loss and browser recovery still require the next browser stage.",
+    "App/native-control admission, browser/cold reload, hosted settings and refreshed exact release artifacts remain pending."
+  ],
+  "next": "B02b3b desktop/phone browser cold reload and original-operation recovery against the real local Auth/API, then B02b3c native-control and release admission.",
+  "post_cleanup_verification": {
+    "all_preexisting_container_ids_preserved": true,
+    "all_new_container_ids_absent": true,
+    "owned_network_absent": true,
+    "source_schema_still_187": true,
+    "service_environment_files_removed": true
+  }
+}

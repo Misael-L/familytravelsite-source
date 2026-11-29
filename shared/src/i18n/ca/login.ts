@@ -57,6 +57,9 @@ const login: TranslationStrings = {
   'login.resetPasswordVerify': 'Verifica i restableix',
   'login.resetPasswordSuccessTitle': 'Contrasenya actualitzada',
   'login.resetPasswordSuccessBody': 'Ja pots iniciar la sessió amb la teva contrasenya nova.',
+  'login.resetPasswordUnconfirmedTitle': 'Actualització de la contrasenya no confirmada',
+  'login.resetPasswordUnconfirmedBody':
+    'És possible que la contrasenya hagi canviat, però no n’hem rebut la confirmació. Sol·licita un nou enllaç de restabliment per completar una actualització confirmada.',
   'login.resetPasswordInvalidLink': 'Enllaç de restabliment no vàlid',
   'login.resetPasswordInvalidLinkBody': "Aquest enllaç falta o està trencat. Sol·licita'n un de nou per continuar.",
   'login.resetPasswordFailed': "Restabliment fallit. L'enllaç pot haver caducat.",

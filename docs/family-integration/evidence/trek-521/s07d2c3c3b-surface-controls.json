@@ -1,0 +1,357 @@
+{
+  "format": "family-maplibre-surface-controls-v1",
+  "client_date": "2026-11-28",
+  "checkpoint": "S07d2c3c3b",
+  "implementation_commit": "e72176990c4afb89f35043a167739d00aa762d5a",
+  "base_commit": "b24d3b0b7",
+  "production_mutations": 0,
+  "supabase_mutations": 0,
+  "publications": 0,
+  "outside_chat_action_needed_for_next_local_chunk": false,
+  "source_sha256": {
+    "client/scripts/check-maplibre-browser.mjs": "a2aa049c4ac704f60dd195f9c223729ee831a9457fa5629957fc33ad200d29e4",
+    "client/scripts/format-baseline.json": "6431d46b840004b9e00845e2323b40d099329c6c3daff545158c0a3ed2b09792",
+    "client/scripts/size-baseline.json": "97169edc4037c4489e6eb8a169eca4f49b634eff1cf6652bcdbbb1e260a5a487",
+    "client/src/components/Journey/JourneyMapGL.test.tsx": "11fd607d4c57405bd08ca4c76628088b5e7175e14f26c8a823144edde3498253",
+    "client/src/components/Journey/JourneyMapGL.tsx": "12bc3b9924c0b313c6922939b4bf61b692eb1a0b662e3d19425da430b8892501",
+    "client/src/components/Map/MapViewGL.test.tsx": "0b91fb1c8edcf73dc95e578957533a6e7b2c49911da8e316fd5b9467b4751ce0",
+    "client/src/components/Map/MapViewGL.tsx": "8f2712bd3fc2c23e6e851076f03c325876380ae245aff64bdaf83b713f4cddce",
+    "client/src/components/Map/elevationSource.ts": "98026f17ab110010e4c369368ad002d07b8e88f4ebb40beb7b258acd15096361",
+    "client/src/components/Map/mapboxMarkerAltitudes.ts": "e033be45683a0b537532acc42129bc36997e6b323ec928d50286c071292b32f3",
+    "client/src/components/Map/maplibreSurface.test.ts": "16635c6f84914bec8775fb19f8bbc6b7e5e99cc1b7d8cbd887af9662a9ddb48e",
+    "client/src/components/Map/maplibreSurface.ts": "3d6b23f6cbb0c6c1828146d002c178eeea65642a678cb20951dda2b7d2858970",
+    "client/src/components/Settings/MapboxPreview.test.tsx": "823c0ca9501c162fe16c60f947c4e54aacaff274853f6a9606de6759a4c7b0f5",
+    "client/src/components/Settings/MapboxPreview.tsx": "268bb7a57d692f6fb39c89fd74c4ab4477a5f2813a8ce3d1b6364b86276174c9",
+    "client/src/components/Tours/terrain/terrainLayers.ts": "f6a21dc9aa43446bb699d2bacfdb18f7e4c250f71842232b4ef5bf45e9e9456e",
+    "client/src/integrations/family/familyMapSettings.test.tsx": "13827d2f3e36740da169e2a188ab5e70c4427bc3a816f08f0f95c8b0235cc841",
+    "client/src/integrations/family/legacy/components/Settings/FamilyMapPicker.tsx": "aad831eb43ed81510701ed352b500c8dc741aa5e5aa79e070d36ec578271c9bd",
+    "client/src/integrations/family/legacy/components/Settings/FamilyMapPreview.tsx": "3637a6ff0c5e6539bd0332308cf6e1ac28cf5f0e7c255f3c440fdec67d61ae0c",
+    "client/src/integrations/family/legacy/store/settingsStore.ts": "00d89b02c2f7fb4be14e2f05c9291b911cefe144b9a240cce8abfd70f800b2aa",
+    "client/src/integrations/family/legacy/types.ts": "8bfdf686a531cdd7573f843471b2159e0a9dcd6a397f926fc7ef0fdf5b713fc9",
+    "client/src/store/settingsStore.ts": "62a034c4d62abfe44fd598aa728c0ec7af5c9f846c0b4decf75db2a6685fbaa0",
+    "client/src/types.ts": "55644054e34ec16700ccc0eb8fefdbb0b6a4e6f141be664554ee40782054f357",
+    "client/src/utils/mapDisplaySettings.ts": "7766b05df6c1be645ed5478debcb54530a24f6262b0728894a65e98213bfa6f8",
+    "client/tests/fixtures/maplibreBrowser.ts": "05d9a4a322eca0b4ddf9b81cea6943bd2e380cdbc1c23834a634289c9373a760",
+    "client/tests/helpers/plannerGlFixtures.ts": "e007671cdcc2a8e015b7bcbd15765c308d613953fd66d12ca3c33dc1ba4889bc",
+    "shared/src/i18n/ar/settings.ts": "912d471e05fd773082209f3becd0b9d985d98a07da860c2e039f4fa7262c7da0",
+    "shared/src/i18n/az/settings.ts": "1b7d96b127055aa7adeab65e4ad15b405e0f6f0bb4093a99ea3ab0a7036364a3",
+    "shared/src/i18n/br/settings.ts": "e1899bda68bf0de1bf1fa9f8efaabb3f160122a4dcb0c4712c11065402a8528e",
+    "shared/src/i18n/ca/settings.ts": "19e7b343f23ef221ae1f360f919f06ac0094ba3f1f92be98526ee82161a26d6b",
+    "shared/src/i18n/cs/settings.ts": "79908448d087066b4a310dc007315a6f069d2220177ae74fed41ed67b2c7a449",
+    "shared/src/i18n/de/settings.ts": "108933a4a41565cff7201a4329e74675a6c615c4abc572158475df70985e13cf",
+    "shared/src/i18n/en/settings.ts": "fddf88c379ba99f2e03ffb2cb92f8d6083e93a956f3ddc27278ba3af615b5339",
+    "shared/src/i18n/es/settings.ts": "1fde275cc4136b16511230168696f0bdd259b3f9e0613d8654d2130fc3322be6",
+    "shared/src/i18n/et/settings.ts": "93d29e2305afe661be4c3960cc2a86cd8dde68efcd6ee79e36a80030f06c6035",
+    "shared/src/i18n/fr/settings.ts": "954092c4f997dcb1823be835e05d5bf96ac89d6a374ee0c8e1f4636a54acebc7",
+    "shared/src/i18n/gr/settings.ts": "d15a5f04b4e7aaceaae1a804d78e55fb0f2936107f2218c356af7c7c7e782e14",
+    "shared/src/i18n/he/settings.ts": "604f0846235abf720ecdc846042e2ff1916c8746ebfbd2d33f0d7d326538f09d",
+    "shared/src/i18n/hu/settings.ts": "d6652c9a2589c8b63c0e09bd47c351102b90366acf6d7cbd4cff463a304cff4b",
+    "shared/src/i18n/id/settings.ts": "680115d401abdba2d8ebb0c41933ceb5be1a8625950095b2d8ec33a7685cbe55",
+    "shared/src/i18n/it/settings.ts": "2de6cfd8ea3ad9bc5a2e23344b46eb70d3cb924bd3c1629c83f060ff5b6af28e",
+    "shared/src/i18n/ja/settings.ts": "6278a1f16b0a0188f46de0cf0bd655ed1bfc4f1f91871a22b093d02f07974a07",
+    "shared/src/i18n/ko/settings.ts": "102865564fca69626a60c16192b7c85f2a4d693ac8475831cc653896e0e456dd",
+    "shared/src/i18n/nl/settings.ts": "f30eb3cca9df5617e0233c0f3310808e9b42051357f874d60cbba3bdb5c60da3",
+    "shared/src/i18n/pl/settings.ts": "f0aad2598a1b6ebb56937f868d241f3e0ff6885f2b13fe776d207cb67c081e1d",
+    "shared/src/i18n/ru/settings.ts": "edefd0c7e6de6521f04752b47f92f8251928abd2ee1bbfbecd20c2721bd3c743",
+    "shared/src/i18n/sk/settings.ts": "5692ab002adb6169dd5d128739ffe334bb18c0e6a24ea61c5f1db6cadfad26c0",
+    "shared/src/i18n/sv/settings.ts": "14b2670d1eadcbeec079e64adeff50ab8b22704066550427f3b278d503b4e219",
+    "shared/src/i18n/th/settings.ts": "2c769480470d1472386e3ef420be870368eeeabf35fd96e0b6158de7b15a6278",
+    "shared/src/i18n/tr/settings.ts": "3618a8eee852ad1d83c7fe5cd680b8edab74e1568c44f66bf7ea3c166b21ccfe",
+    "shared/src/i18n/uk/settings.ts": "cd57e57bf671bd8dc8173ab2bdcfb28ada0c0211fc341bfe4fec9ce1ef846270",
+    "shared/src/i18n/vi/settings.ts": "a42e0e6e1b189bf08cdcfebac0fecc7e7cf4813a4b32722fb27b5eec6d9ac9f6",
+    "shared/src/i18n/zh-TW/settings.ts": "e9f3d3f91c6304a3d943a8fbbb634f8f85f76900032a5a0711b1a3a439048428",
+    "shared/src/i18n/zh/settings.ts": "eaf3a120aa61d5d2c558a7503a15449c4e2638eb36e221afdf9f052ddd43f164"
+  },
+  "behavior": {
+    "views": [
+      "Family settings preview",
+      "planner",
+      "Journey"
+    ],
+    "globe_and_terrain_independent": true,
+    "defaults_off": true,
+    "persistent_scope": "device local; no Family RPC or migration",
+    "provider_switch_keeps_independent_preferences": true,
+    "terrain_provider": "existing Mapzen Terrarium AWS Open Data source; shared with tour map",
+    "new_services": 0,
+    "style_reload_restores_opt_ins": true,
+    "disable_rebuild_stops_elevation_requests": true,
+    "label_catalogs": 28,
+    "mapbox_choices_preserved": true
+  },
+  "red_before_green": {
+    "new_failed_cases": 4,
+    "filtered_cases": 203,
+    "new_skips_added": 0
+  },
+  "tests": {
+    "focused_total": 616,
+    "focused_files": 35,
+    "focused_skips": 0,
+    "locale_total": 25,
+    "locale_files": 4,
+    "legal_asset_tests": 17,
+    "ui_sdk_boundary_mocked": true
+  },
+  "types": {
+    "included_client": "passed with 8192 MB Node heap",
+    "scoped_strict": {
+      "new_scope_files": [
+        "client/src/components/Map/elevationSource.ts",
+        "client/src/components/Map/maplibreSurface.ts",
+        "client/src/components/Map/mapboxMarkerAltitudes.ts",
+        "client/src/utils/mapDisplaySettings.ts",
+        "client/tests/helpers/plannerGlFixtures.ts",
+        "client/tests/fixtures/maplibreBrowser.ts"
+      ],
+      "new_scope_errors": 0,
+      "other_dependency_diagnostics": 1,
+      "whole_workspace_strict_claim": false,
+      "messages": []
+    },
+    "whole_workspace_strict_claim": false
+  },
+  "lint": {
+    "paired_files": 17,
+    "before_warnings": 113,
+    "after_warnings": 113,
+    "errors": 0,
+    "final_three_files_errors": 0,
+    "final_three_files_warnings": 0,
+    "allowances_increased": false,
+    "size_allowances_lowered": 2,
+    "format_baseline_entries_removed": 1
+  },
+  "gates": {
+    "layer": {
+      "exit": 0,
+      "output": "layers: 72 import(s) against the layering in 58 file(s), baseline allows 72\n"
+    },
+    "offline": {
+      "exit": 0,
+      "output": "offline: 145 view file(s) import src/api/ directly, 145 listed in the baseline\n"
+    },
+    "size": {
+      "exit": 0,
+      "output": "size: 5724 file(s), 22 past their limit held at their baseline\n"
+    },
+    "format": {
+      "exit": 0,
+      "output": "format: 2133 unformatted file(s), 2133 listed in the baseline\n"
+    },
+    "theme": {
+      "exit": 0,
+      "output": "theme: 3388 styling bypass(es) in 310 file(s), baseline allows 3388; 147 line(s) marked theme-lint-disable, baseline allows 147\n"
+    },
+    "rtl": {
+      "exit": 0,
+      "output": "rtl: 273 physical side(s) in 102 file(s), baseline allows 273; 12 line(s) marked rtl-lint-disable, baseline allows 12\n"
+    },
+    "dup": {
+      "exit": 0,
+      "output": "dup: 0 line(s) in copied blocks in 0 file(s), baseline allows 0\n"
+    },
+    "pairs": {
+      "exit": 0,
+      "output": "pairs: 143 shared feature(s), 83 phone-only screen file(s), 0 problem(s)\n"
+    },
+    "skip": {
+      "exit": 0,
+      "output": "skips: 35 skipped or todo test(s), baseline allows 35; 0 file(s) with .only\n"
+    },
+    "i18n-keys": {
+      "exit": 0,
+      "output": "i18n keys: 7708 literal and 349 template reference(s) checked against 13866 en keys; 722 en key(s) reached by neither, baseline allows 722 (--unused lists them)\n"
+    }
+  },
+  "browser": {
+    "scope": "actual MapLibre renderer and actual existing terrain hook; generated data and viewport emulation, not hosted or native-device acceptance",
+    "renderer": [
+      {
+        "viewport": "desktop",
+        "passed": true,
+        "checks": [
+          "WebGL2 and actual worker",
+          "application antialias on/off measured from real WebGL context",
+          "application globe pin visibility and reversal without recreation",
+          "application dateline and polar pins",
+          "application render-frame pin cadence",
+          "non-flat terrain pins match SDK and actual GPU ground pixels",
+          "terrain off/on pin alignment",
+          "nearer terrain ridge hides the pin and clearing terrain restores it",
+          "clickable attribution",
+          "literal popup content",
+          "mouse/touch pin drag",
+          "zoom control",
+          "3D extrusion",
+          "application OpenMapTiles building helper on real vector tiles",
+          "translated names and empty/missing fallbacks on actual vector tiles",
+          "repeated language changes preserve camera, map and road refs",
+          "style reload reapplies the selected label language",
+          "interpreter preserves coordinate validation under the strict CSP",
+          "covered SDK markers leave click, focus and accessibility exposure",
+          "camera reversal preserves SDK marker identity and application layer hiding",
+          "passive SDK terrain anchors and actual booking manager align after idle",
+          "actual booking callback and layer/source teardown",
+          "SDK ridge hiding and terrain removal restoration",
+          "terrain elevation 1234m",
+          "globe round trip",
+          "container resize",
+          "map removal/recreation",
+          "cached font and terrain",
+          "uncached resource rejection",
+          "application globe opt-in without elevation requests",
+          "application terrain opt-in with exact source encoding and credit",
+          "terrain-off rebuild stops elevation requests",
+          "combined application globe and terrain rendering",
+          "application surface preferences restored after style reload"
+        ],
+        "page_errors": [],
+        "csp_violations": []
+      },
+      {
+        "viewport": "phone",
+        "passed": true,
+        "checks": [
+          "WebGL2 and actual worker",
+          "application antialias on/off measured from real WebGL context",
+          "application globe pin visibility and reversal without recreation",
+          "application dateline and polar pins",
+          "application render-frame pin cadence",
+          "non-flat terrain pins match SDK and actual GPU ground pixels",
+          "terrain off/on pin alignment",
+          "nearer terrain ridge hides the pin and clearing terrain restores it",
+          "clickable attribution",
+          "literal popup content",
+          "mouse/touch pin drag",
+          "zoom control",
+          "3D extrusion",
+          "application OpenMapTiles building helper on real vector tiles",
+          "translated names and empty/missing fallbacks on actual vector tiles",
+          "repeated language changes preserve camera, map and road refs",
+          "style reload reapplies the selected label language",
+          "interpreter preserves coordinate validation under the strict CSP",
+          "covered SDK markers leave click, focus and accessibility exposure",
+          "camera reversal preserves SDK marker identity and application layer hiding",
+          "passive SDK terrain anchors and actual booking manager align after idle",
+          "actual booking callback and layer/source teardown",
+          "SDK ridge hiding and terrain removal restoration",
+          "terrain elevation 1234m",
+          "globe round trip",
+          "container resize",
+          "map removal/recreation",
+          "cached font and terrain",
+          "uncached resource rejection",
+          "application globe opt-in without elevation requests",
+          "application terrain opt-in with exact source encoding and credit",
+          "terrain-off rebuild stops elevation requests",
+          "combined application globe and terrain rendering",
+          "application surface preferences restored after style reload"
+        ],
+        "page_errors": [],
+        "csp_violations": []
+      }
+    ],
+    "terrain": [
+      {
+        "viewport": "desktop",
+        "passed": true,
+        "checks": [
+          "actual-hook-startup",
+          "terrarium-source",
+          "elevation-credit",
+          "exact-notice",
+          "relief-change",
+          "raster-style-swap",
+          "restored-terrain-layers",
+          "single-credit",
+          "vector-style-swap",
+          "worker-teardown",
+          "remount"
+        ],
+        "page_errors": [],
+        "csp_violations": []
+      },
+      {
+        "viewport": "phone",
+        "passed": true,
+        "checks": [
+          "actual-hook-startup",
+          "terrarium-source",
+          "elevation-credit",
+          "exact-notice",
+          "relief-change",
+          "raster-style-swap",
+          "restored-terrain-layers",
+          "single-credit",
+          "vector-style-swap",
+          "worker-teardown",
+          "remount"
+        ],
+        "page_errors": [],
+        "csp_violations": []
+      }
+    ],
+    "total_checks": 90,
+    "final_sampler_type_corrections_verified": true
+  },
+  "cold_bootstrap": {
+    "scope": "cold sign-in rendering from the compiled fixture build; not authentication, hosted or native acceptance",
+    "source_commit": "e72176990c4afb89f35043a167739d00aa762d5a",
+    "service_workers_blocked": true,
+    "page_errors": [],
+    "csp_violations": [],
+    "blocked_external_origin_sha256": [
+      "0b2c84084990656dbdcc2bb2254f68421b75a4d3f6369b2e192ed56692c4b1e6"
+    ],
+    "sign_in_visible": true
+  },
+  "runtime": {
+    "context": {
+      "source_commit": "e72176990c4afb89f35043a167739d00aa762d5a",
+      "profile": "isolated-task-planner-packing-v1",
+      "representative_family_fixture": true,
+      "production_release_build": false,
+      "metadata_shipped_as_browser_asset": false,
+      "external_runtime_services_invoked": false
+    },
+    "packages": 182,
+    "verified_package_files": 2980,
+    "consumed_package_files": 2615,
+    "chunks": 397,
+    "packages_identical_to_terrain_checkpoint": true,
+    "css_count": 13,
+    "all_css_identical_to_terrain_checkpoint": true,
+    "headers_identical_to_terrain_checkpoint": true,
+    "gl_split": "passed",
+    "artifact_scan": "passed (448 files)",
+    "foreign_project_modules": 0,
+    "stock_node_server_modules": 0
+  },
+  "legal_assets": {
+    "verified_legal_documents": 6,
+    "verified_legal_index": true,
+    "decoder_versions_in_notices": 1,
+    "utf8_text_rules": 7,
+    "sha256": {
+      "legal/AGPL-3.0.txt": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
+      "legal/GPL-3.0.txt": "c61f12da7cdad526bdcbed47a4c0a603e60dbbfdaf8b66933cd088e9132c303f",
+      "legal/LGPL-3.0.txt": "cfbd94ea9bfe6d0809fd2bebe2e0979cc8de9aca77f1a49eae11c474400e309e",
+      "legal/DATA-NOTICE.md": "0f6f8bf5d55e7f1eb6acd7e57cdaab566163ba9ac7a2d69ae9d056c71d15ca3f",
+      "legal/HEIC-NOTICE.md": "92f80e993f5147197eb5c5bea8ea09071107f72c4ecd991d7c9d60f8d2f8f942",
+      "legal/HEIC-LICENSE.txt": "dbd7222d8026e5d6ca6991d1e6a205de927f300840433c2e90a60644a9980c75"
+    }
+  },
+  "limitations": [
+    "No full application, hosted Edge/Auth or production verification.",
+    "Phone checks emulate a viewport, not native-device acceptance.",
+    "A complete persistent tour cache package is not established.",
+    "Mapbox Standard/style distribution and S07d3 source-publication review remain open."
+  ],
+  "next": "Finish the provider/source disposition and S07d3; then security/recovery activation and the separate existing Family workflow inventory. The v5.2.1 merge stays deferred.",
+  "source_check_scope": {
+    "mode": "private check-only",
+    "when": "after documentation commit",
+    "source_publication": false
+  }
+}

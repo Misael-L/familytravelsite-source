@@ -1,6 +1,11 @@
 import type { TranslationStrings } from '../types';
 
 const dashboard: TranslationStrings = {
+  'dashboard.confirm.copy.retry': 'Thử sao chép lại',
+  'dashboard.confirm.copy.familyBudget': 'Các khoản ngân sách',
+  'dashboard.confirm.copy.familyOmissions': 'Lộ trình đường bộ, chuyến tham quan và nhật ký',
+  'dashboard.confirm.copy.familyScope':
+    'Các đặt chỗ được sao chép bắt đầu ở trạng thái chờ xử lý. Danh sách hành lý mới bao gồm các đồ dùng chung của gia đình.',
   'dashboard.title': 'Chuyến đi',
   'dashboard.subtitle.loading': 'Đang tải chuyến đi...',
   'dashboard.subtitle.trips': '{count} chuyến đi ({archived} đã lưu trữ)',

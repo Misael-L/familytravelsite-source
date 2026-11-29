@@ -1,16 +1,16 @@
 import { useState, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { TwemojiImg } from './CollabChatTwemojiImg'
-import type { ChatReaction } from './CollabChat.types'
 
 /* ── Reaction Badge with NOMAD tooltip ── */
 interface ReactionBadgeProps {
-  reaction: ChatReaction
+  reaction: { emoji: string; count: number; users: { username: string }[]; selected?: boolean }
   currentUserId: number
+  readOnly?: boolean
   onReact: () => void
 }
 
-export function ReactionBadge({ reaction, currentUserId, onReact }: ReactionBadgeProps) {
+export function ReactionBadge({ reaction, readOnly, onReact }: ReactionBadgeProps) {
   const [hover, setHover] = useState(false)
   const [pos, setPos] = useState({ top: 0, left: 0 })
   const ref = useRef(null)
@@ -18,7 +18,9 @@ export function ReactionBadge({ reaction, currentUserId, onReact }: ReactionBadg
 
   return (
     <>
-      <button type="button" ref={ref} onClick={onReact}
+      <button type="button" ref={ref} onClick={readOnly ? undefined : onReact}
+        aria-disabled={readOnly} aria-pressed={readOnly ? undefined : reaction.selected}
+        aria-label={reaction.selected === undefined ? undefined : `${reaction.emoji}, ${reaction.count}`}
         onMouseEnter={() => {
           if (ref.current) {
             const rect = ref.current.getBoundingClientRect()
@@ -30,7 +32,7 @@ export function ReactionBadge({ reaction, currentUserId, onReact }: ReactionBadg
         style={{
           display: 'inline-flex', alignItems: 'center', gap: 2, padding: '1px 3px',
           borderRadius: 99, border: 'none', cursor: 'pointer', fontFamily: 'inherit',
-          background: 'transparent', transition: 'transform 0.1s',
+          background: reaction.selected ? 'var(--bg-hover)' : 'transparent', transition: 'transform 0.1s',
         }}
       >
         <TwemojiImg emoji={reaction.emoji} size={16} />

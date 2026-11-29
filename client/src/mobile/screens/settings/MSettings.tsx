@@ -24,6 +24,8 @@ import MSettingsAppearance from './MSettingsAppearance'
 import MSettingsMap from './MSettingsMap'
 import FamilyMapPicker from '../../../integrations/family/legacy/components/Settings/FamilyMapPicker'
 import { isFamilyFrontendActive } from '../../../integrations/family/runtime'
+import { FAMILY_SOURCE_URL } from '../../../integrations/family/sourceOffer'
+import FamilyLegalLink from '../../../integrations/family/FamilyLegalLink'
 import MSettingsNotifications from './MSettingsNotifications'
 import MSettingsIntegrations from './MSettingsIntegrations'
 import MSettingsAccount from './MSettingsAccount'
@@ -156,7 +158,7 @@ export default function MSettings() {
       {managed && appVersion && (
         <p className="mt-8 text-center text-caption text-m-muted">
           <a
-            href="https://github.com/liketrek/TREK"
+            href={isFamilyFrontendActive() ? FAMILY_SOURCE_URL : 'https://github.com/liketrek/TREK'}
             target="_blank"
             rel="noopener noreferrer"
             className="no-underline"
@@ -165,6 +167,7 @@ export default function MSettings() {
           </a>
         </p>
       )}
+      <FamilyLegalLink className="mt-3 text-center text-caption text-m-muted" />
       </div>
     </div>
   )

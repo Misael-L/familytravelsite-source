@@ -86,6 +86,11 @@ const dashboard: TranslationStrings = {
   'dashboard.confirm.copy.wont3': 'Files & photos',
   'dashboard.confirm.copy.wont4': 'Share tokens',
   'dashboard.confirm.copy.confirm': 'Copy trip',
+  'dashboard.confirm.copy.retry': 'Retry copy',
+  'dashboard.confirm.copy.familyBudget': 'Budget items',
+  'dashboard.confirm.copy.familyOmissions': 'Road trip routes, tours & Journal',
+  'dashboard.confirm.copy.familyScope':
+    'Copied bookings start as pending. The new packing list includes Family-wide items.',
   'dashboard.editTrip': 'Edit Trip',
   'dashboard.createTrip': 'Create New Trip',
   'dashboard.tripTitle': 'Title',

@@ -1,0 +1,628 @@
+{
+  "format": "family-command-boundary-acceptance-v1",
+  "validated_at_utc": "2026-11-27T06:23:00.397159+00:00",
+  "status": "local_tested_not_deployed",
+  "base_source": "7bda61ecbd349b6974c21436e91ef4aca109e11d",
+  "production_mutations": 0,
+  "schema_migrations": 188,
+  "new_migrations_in_this_batch": 0,
+  "scope": "Real loopback GoTrue/PostgREST acceptance on a nonce-guarded disposable reconstruction; no hosted requests or production accounts.",
+  "actors": {
+    "owner": "Family A patriarch with real verified TOTP/AAL2",
+    "editor": "Family A child and trip traveler",
+    "viewer": "Family A guest without trip-traveler write authority",
+    "outsider": "Family B patriarch with real verified TOTP/AAL2"
+  },
+  "coverage": [
+    "Published planner, packing, calendar and task readers reject a foreign Family, suspended member, trashed trip and retired Auth session.",
+    "Read-only published planner creation, location/visit saves, arrangement, packing, task, calendar and Trip Trash commands deny without business-state changes.",
+    "Current direct authority is rechecked before native plan, packing and task receipt replay; propose-only authority cannot publish those changes.",
+    "Planner creation, location/visit editing, arrangement, calendar append, packing, tasks, trip creation and duplication succeed with authority; exact retries return the original result without new rows or revisions.",
+    "Changed arrangement observations, forged packing actor scopes, changed copy intent and old packing lifecycle scopes conflict without business-state changes.",
+    "Personal draft notes and packing items remain hidden from other actors; packing table RLS also returns no peer-private row. Peer command receipts return no result.",
+    "Trip duplication retains common packing and excludes personal packing and private planning notes; copying a trashed source fails even with an old receipt.",
+    "Schedule write permission alone cannot append itinerary days without Trip metadata permission."
+  ],
+  "assertion_counts": {
+    "total": 120,
+    "unchanged_business_graph": 55,
+    "denied_or_conflicting_calls": 46
+  },
+  "checks": {
+    "owner_account_created": {
+      "passed": true,
+      "status": 200
+    },
+    "owner_password_login": {
+      "passed": true,
+      "status": 200
+    },
+    "owner_totp_enroll": {
+      "passed": true,
+      "status": 200
+    },
+    "owner_totp_challenge": {
+      "passed": true,
+      "status": 200
+    },
+    "owner_totp_verify": {
+      "passed": true,
+      "status": 200
+    },
+    "editor_account_created": {
+      "passed": true,
+      "status": 200
+    },
+    "editor_password_login": {
+      "passed": true,
+      "status": 200
+    },
+    "viewer_account_created": {
+      "passed": true,
+      "status": 200
+    },
+    "viewer_password_login": {
+      "passed": true,
+      "status": 200
+    },
+    "outsider_account_created": {
+      "passed": true,
+      "status": 200
+    },
+    "outsider_password_login": {
+      "passed": true,
+      "status": 200
+    },
+    "outsider_totp_enroll": {
+      "passed": true,
+      "status": 200
+    },
+    "outsider_totp_challenge": {
+      "passed": true,
+      "status": 200
+    },
+    "outsider_totp_verify": {
+      "passed": true,
+      "status": 200
+    },
+    "new_trip_authorized": {
+      "passed": true,
+      "status": 200
+    },
+    "new_trip_exact_retry": {
+      "passed": true,
+      "status": 200,
+      "business_graph_unchanged": true
+    },
+    "published_planner_read": {
+      "passed": true,
+      "status": 200
+    },
+    "viewer_reads_planner": {
+      "passed": true,
+      "status": 200
+    },
+    "foreign_family_cannot_read_planner": {
+      "passed": true,
+      "status": 403,
+      "code": "42501",
+      "business_graph_unchanged": true
+    },
+    "viewer_reads_packing": {
+      "passed": true,
+      "status": 200
+    },
+    "foreign_family_cannot_read_packing": {
+      "passed": true,
+      "status": 403,
+      "code": "42501",
+      "business_graph_unchanged": true
+    },
+    "viewer_reads_calendar": {
+      "passed": true,
+      "status": 200
+    },
+    "foreign_family_cannot_read_calendar": {
+      "passed": true,
+      "status": 403,
+      "code": "42501",
+      "business_graph_unchanged": true
+    },
+    "viewer_reads_tasks": {
+      "passed": true,
+      "status": 200
+    },
+    "foreign_family_cannot_read_tasks": {
+      "passed": true,
+      "status": 403,
+      "code": "42501",
+      "business_graph_unchanged": true
+    },
+    "foreign_family_cannot_propose_into_owner_family": {
+      "passed": true,
+      "status": 403,
+      "code": "42501",
+      "business_graph_unchanged": true
+    },
+    "foreign_family_cannot_copy_source_trip": {
+      "passed": true,
+      "status": 403,
+      "code": "42501",
+      "business_graph_unchanged": true
+    },
+    "editor_creates_native_plan": {
+      "passed": true,
+      "status": 200
+    },
+    "native_plan_exact_retry": {
+      "passed": true,
+      "status": 200,
+      "business_graph_unchanged": true
+    },
+    "read_only_native_creation_denied": {
+      "passed": true,
+      "status": 403,
+      "code": "42501",
+      "business_graph_unchanged": true
+    },
+    "foreign_native_creation_denied": {
+      "passed": true,
+      "status": 403,
+      "code": "42501",
+      "business_graph_unchanged": true
+    },
+    "published_location_form": {
+      "passed": true,
+      "status": 200
+    },
+    "editor_updates_location": {
+      "passed": true,
+      "status": 200
+    },
+    "location_form_exact_retry": {
+      "passed": true,
+      "status": 200,
+      "business_graph_unchanged": true
+    },
+    "read_only_location_update_denied": {
+      "passed": true,
+      "status": 403,
+      "code": "42501",
+      "business_graph_unchanged": true
+    },
+    "personal_location_context": {
+      "passed": true,
+      "status": 200
+    },
+    "editor_saves_personal_draft": {
+      "passed": true,
+      "status": 200
+    },
+    "owner_published_view_unchanged": {
+      "passed": true,
+      "status": 200
+    },
+    "owner_cannot_see_personal_note": {
+      "passed": true
+    },
+    "viewer_published_view_unchanged": {
+      "passed": true,
+      "status": 200
+    },
+    "viewer_cannot_see_personal_note": {
+      "passed": true
+    },
+    "visit_form_context": {
+      "passed": true,
+      "status": 200
+    },
+    "editor_updates_visit": {
+      "passed": true,
+      "status": 200
+    },
+    "visit_form_exact_retry": {
+      "passed": true,
+      "status": 200,
+      "business_graph_unchanged": true
+    },
+    "read_only_visit_update_denied": {
+      "passed": true,
+      "status": 403,
+      "code": "42501",
+      "business_graph_unchanged": true
+    },
+    "visit_observation_for_move": {
+      "passed": true,
+      "status": 200
+    },
+    "editor_moves_visit": {
+      "passed": true,
+      "status": 200
+    },
+    "arrangement_exact_retry": {
+      "passed": true,
+      "status": 200,
+      "business_graph_unchanged": true
+    },
+    "read_only_arrangement_denied": {
+      "passed": true,
+      "status": 403,
+      "code": "42501",
+      "business_graph_unchanged": true
+    },
+    "stale_arrangement_denied": {
+      "passed": true,
+      "status": 409,
+      "code": "PT409",
+      "business_graph_unchanged": true
+    },
+    "calendar_context_for_append": {
+      "passed": true,
+      "status": 200
+    },
+    "read_only_calendar_change_denied": {
+      "passed": true,
+      "status": 403,
+      "code": "42501",
+      "business_graph_unchanged": true
+    },
+    "foreign_calendar_change_denied": {
+      "passed": true,
+      "status": 403,
+      "code": "42501",
+      "business_graph_unchanged": true
+    },
+    "editor_without_metadata_cannot_append_day": {
+      "passed": true,
+      "status": 403,
+      "code": "42501",
+      "business_graph_unchanged": true
+    },
+    "owner_appends_numbered_day": {
+      "passed": true,
+      "status": 200
+    },
+    "calendar_exact_retry": {
+      "passed": true,
+      "status": 200,
+      "business_graph_unchanged": true
+    },
+    "Synthetic common packing_packing_scope": {
+      "passed": true,
+      "status": 200
+    },
+    "owner_creates_common_packing": {
+      "passed": true,
+      "status": 200
+    },
+    "packing_exact_retry": {
+      "passed": true,
+      "status": 200,
+      "business_graph_unchanged": true
+    },
+    "Synthetic private packing_packing_scope": {
+      "passed": true,
+      "status": 200
+    },
+    "owner_creates_private_packing": {
+      "passed": true,
+      "status": 200
+    },
+    "Synthetic editor packing_packing_scope": {
+      "passed": true,
+      "status": 200
+    },
+    "editor_creates_personal_packing": {
+      "passed": true,
+      "status": 200
+    },
+    "editor_packing_visibility": {
+      "passed": true,
+      "status": 200
+    },
+    "editor_private_item_hidden": {
+      "passed": true
+    },
+    "editor_private_item_hidden_by_rls": {
+      "passed": true,
+      "status": 200
+    },
+    "viewer_packing_visibility": {
+      "passed": true,
+      "status": 200
+    },
+    "viewer_private_item_hidden": {
+      "passed": true
+    },
+    "viewer_private_item_hidden_by_rls": {
+      "passed": true,
+      "status": 200
+    },
+    "editor_cannot_edit_peer_private_item": {
+      "passed": true,
+      "status": 403,
+      "code": "42501",
+      "business_graph_unchanged": true
+    },
+    "Read-only packing_packing_scope": {
+      "passed": true,
+      "status": 200
+    },
+    "read_only_packing_creation_denied": {
+      "passed": true,
+      "status": 403,
+      "code": "42501",
+      "business_graph_unchanged": true
+    },
+    "forged_packing_actor_scope_denied": {
+      "passed": true,
+      "status": 409,
+      "code": "PT409",
+      "business_graph_unchanged": true
+    },
+    "owner_reads_own_packing_receipt": {
+      "passed": true,
+      "status": 200
+    },
+    "editor_cannot_resolve_peer_receipt": {
+      "passed": true,
+      "status": 200
+    },
+    "peer_receipt_is_unknown_without_result": {
+      "passed": true
+    },
+    "editor_task_scope": {
+      "passed": true,
+      "status": 200
+    },
+    "editor_creates_task": {
+      "passed": true,
+      "status": 200
+    },
+    "task_exact_retry": {
+      "passed": true,
+      "status": 200,
+      "business_graph_unchanged": true
+    },
+    "viewer_task_scope": {
+      "passed": true,
+      "status": 200
+    },
+    "read_only_task_creation_denied": {
+      "passed": true,
+      "status": 403,
+      "code": "42501",
+      "business_graph_unchanged": true
+    },
+    "owner_copies_published_trip": {
+      "passed": true,
+      "status": 200
+    },
+    "copy_exact_retry": {
+      "passed": true,
+      "status": 200,
+      "business_graph_unchanged": true
+    },
+    "copy_operation_cannot_change_title": {
+      "passed": true,
+      "status": 409,
+      "code": "PT409",
+      "business_graph_unchanged": true
+    },
+    "copied_trip_packing_read": {
+      "passed": true,
+      "status": 200
+    },
+    "copy_keeps_common_packing": {
+      "passed": true
+    },
+    "copy_excludes_personal_packing": {
+      "passed": true
+    },
+    "copied_trip_planner_read": {
+      "passed": true,
+      "status": 200
+    },
+    "copy_excludes_personal_planning_note": {
+      "passed": true
+    },
+    "lost_direct_permission_blocks_planner_replay": {
+      "passed": true,
+      "status": 403,
+      "code": "42501",
+      "business_graph_unchanged": true
+    },
+    "propose_only_blocks_planner_published_write": {
+      "passed": true,
+      "status": 403,
+      "code": "42501",
+      "business_graph_unchanged": true
+    },
+    "lost_direct_permission_blocks_packing_replay": {
+      "passed": true,
+      "status": 403,
+      "code": "42501",
+      "business_graph_unchanged": true
+    },
+    "propose_only_blocks_packing_published_write": {
+      "passed": true,
+      "status": 403,
+      "code": "42501",
+      "business_graph_unchanged": true
+    },
+    "lost_direct_permission_blocks_task_replay": {
+      "passed": true,
+      "status": 403,
+      "code": "42501",
+      "business_graph_unchanged": true
+    },
+    "propose_only_blocks_task_published_write": {
+      "passed": true,
+      "status": 403,
+      "code": "42501",
+      "business_graph_unchanged": true
+    },
+    "lost_permission_blocks_packing_receipt": {
+      "passed": true,
+      "status": 403,
+      "code": "42501",
+      "business_graph_unchanged": true
+    },
+    "suspended_member_cannot_read_planner": {
+      "passed": true,
+      "status": 403,
+      "code": "42501",
+      "business_graph_unchanged": true
+    },
+    "suspended_member_cannot_read_packing": {
+      "passed": true,
+      "status": 403,
+      "code": "42501",
+      "business_graph_unchanged": true
+    },
+    "suspended_member_cannot_read_calendar": {
+      "passed": true,
+      "status": 403,
+      "code": "42501",
+      "business_graph_unchanged": true
+    },
+    "suspended_member_cannot_read_tasks": {
+      "passed": true,
+      "status": 403,
+      "code": "42501",
+      "business_graph_unchanged": true
+    },
+    "read_only_trip_trash_denied": {
+      "passed": true,
+      "status": 403,
+      "code": "42501",
+      "business_graph_unchanged": true
+    },
+    "owner_trashes_trip": {
+      "passed": true,
+      "status": 200
+    },
+    "trashed_source_blocks_old_copy_receipt": {
+      "passed": true,
+      "status": 403,
+      "code": "42501",
+      "business_graph_unchanged": true
+    },
+    "trashed_trip_blocks_planner": {
+      "passed": true,
+      "status": 403,
+      "code": "42501",
+      "business_graph_unchanged": true
+    },
+    "trashed_trip_blocks_packing": {
+      "passed": true,
+      "status": 403,
+      "code": "42501",
+      "business_graph_unchanged": true
+    },
+    "trashed_trip_blocks_calendar": {
+      "passed": true,
+      "status": 403,
+      "code": "42501",
+      "business_graph_unchanged": true
+    },
+    "trashed_trip_blocks_tasks": {
+      "passed": true,
+      "status": 403,
+      "code": "42501",
+      "business_graph_unchanged": true
+    },
+    "owner_restores_trip": {
+      "passed": true,
+      "status": 200
+    },
+    "old_packing_lifecycle_scope_denied": {
+      "passed": true,
+      "status": 409,
+      "code": "PT409",
+      "business_graph_unchanged": true
+    },
+    "restored_trip_readable": {
+      "passed": true,
+      "status": 200
+    },
+    "editor_global_sign_out": {
+      "passed": true,
+      "status": 204
+    },
+    "retired_session_blocks_planner_read": {
+      "passed": true,
+      "status": 403,
+      "code": "42501",
+      "business_graph_unchanged": true
+    },
+    "retired_session_blocks_packing_read": {
+      "passed": true,
+      "status": 403,
+      "code": "42501",
+      "business_graph_unchanged": true
+    },
+    "retired_session_blocks_calendar_read": {
+      "passed": true,
+      "status": 403,
+      "code": "42501",
+      "business_graph_unchanged": true
+    },
+    "retired_session_blocks_tasks_read": {
+      "passed": true,
+      "status": 403,
+      "code": "42501",
+      "business_graph_unchanged": true
+    },
+    "retired_session_blocks_planner_replay": {
+      "passed": true,
+      "status": 403,
+      "code": "42501",
+      "business_graph_unchanged": true
+    },
+    "retired_session_blocks_packing_replay": {
+      "passed": true,
+      "status": 403,
+      "code": "42501",
+      "business_graph_unchanged": true
+    },
+    "retired_session_blocks_task_replay": {
+      "passed": true,
+      "status": 403,
+      "code": "42501",
+      "business_graph_unchanged": true
+    },
+    "retired_session_cannot_copy": {
+      "passed": true,
+      "status": 403,
+      "code": "42501",
+      "business_graph_unchanged": true
+    },
+    "synthetic_command_accounts_retired": {
+      "passed": true
+    }
+  },
+  "source_sha256": {
+    "scripts/backend/command_http.py": "6730a15f9f3d2924c0c93b857747f3d7bba3d3cef22b3311babcb98e682f58c3",
+    "scripts/backend/local.py": "488aac4241a11a6eab87aaf3c8be96597a67934f9ea06c73af5a439a35dd2ec8",
+    "scripts/backend/local.test.py": "1ff068b01a48f155f6edea01d0b8138495d7a61bc13408da11a0aac7a35e7281"
+  },
+  "workflow_safety_tests": {
+    "local_runner": 3,
+    "loopback_bindings": 4,
+    "migration_catalog": 4,
+    "immutable_backend_import": 5
+  },
+  "cleanup": {
+    "synthetic_accounts_signed_out_and_banned": true,
+    "synthetic_sessions_remaining": 0,
+    "owned_stack_stopped_without_backup": true,
+    "owned_network_removed": true,
+    "other_operator_stacks_untouched": true
+  },
+  "limits": [
+    "These are targeted core-runtime tests, not an assertion that every callable function or every feature domain has been exhaustively audited.",
+    "No browser build, hosted Auth management setting, production database, Edge deployment or Cloudflare version changed in this batch.",
+    "Anonymous request abuse controls, Storage/share checks, runtime/publication review and recovery/staging/hosted activation retain separate release gates."
+  ]
+}

@@ -39,12 +39,11 @@ import { usePlacesPool } from '../../../../components/Planner/usePlacesPool'
  * it. The header ellipsis opens the 'import' sheet (sheets/MImportSheet).
  */
 export default function MPlacesBrowser({ planner, shell }: MPlacesBrowserProps) {
-  const { t, places, categories, assignments, days, trip, tripId } = planner
+  const { t, places, categories, assignments, days, trip, toursEnabled } = planner
   // The planner hook carries `t` but not the locale; day labels need both.
   const { locale } = useTranslation()
   const canEditPlaces = planner.can('place_edit', trip)
   const collectionsEnabled = useAddonStore(s => s.isEnabled('collections'))
-  const toursEnabled = useAddonStore(s => s.isEnabled('tours'))
   // Top level of the places browser, mirroring the desktop right add-panel's
   // Places <-> Tours switch placement.
   const [toursMode, setToursMode] = useState(false)

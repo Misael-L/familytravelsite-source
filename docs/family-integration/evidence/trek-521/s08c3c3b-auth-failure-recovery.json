@@ -1,0 +1,1478 @@
+{
+  "format": "family-s08c3c3b-local-auth-failure-recovery-v1",
+  "date": "2026-11-29",
+  "status": "local_production_mode_failure_and_recovery_tested",
+  "implementation_commit": "849778488a3b9c3246b18d3fc5743056abf4cdfa",
+  "qualified_schema": 193,
+  "qualified_database_engine": "17.12.0.000",
+  "pre_fix": [
+    {
+      "name": "committed_password_with_lost_response_shows_failure_and_retry_gets_same_password_rejection",
+      "passed": true
+    },
+    {
+      "name": "actual_GoTrue_response_after_external_session_revocation",
+      "status": 403,
+      "old_password_status": 200,
+      "new_password_status": 400,
+      "success_screen": false
+    }
+  ],
+  "actual_revoked_session_SDK_error": {
+    "name": "AuthSessionMissingError",
+    "code": null,
+    "status": 400
+  },
+  "corrections": [
+    "Distinguish a lost or invalid update acknowledgement from a confirmed GoTrue policy rejection.",
+    "Remove password inputs after an unknown outcome; do not automatically replay credentials; offer a fresh reset link.",
+    "Retire the form after missing, replaced or server-revoked sessions.",
+    "Preserve confirmed policy rejection and normal retry with a different password.",
+    "Provide both new strings in all28 supported login catalogs without increasing untranslated debt."
+  ],
+  "failure_browser": {
+    "count": 14,
+    "checks": [
+      {
+        "profile": "desktop",
+        "scenario": "ack",
+        "name": "unknown outcome is honest for the actual persisted password, without blind replay",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "scenario": "ack",
+        "name": "fresh real email link completes a confirmed update after the injected failure",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "scenario": "outage",
+        "name": "unknown outcome is honest for the actual persisted password, without blind replay",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "scenario": "outage",
+        "name": "fresh real email link completes a confirmed update after the injected failure",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "scenario": "revoked",
+        "name": "real revoked-session rejection removes the form and preserves the original password",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "scenario": "known",
+        "name": "actual policy rejection remains retryable with a different password",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "scenario": "late",
+        "name": "late actual commit acknowledgement cannot restore a revoked Family session",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "scenario": "ack",
+        "name": "unknown outcome is honest for the actual persisted password, without blind replay",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "scenario": "ack",
+        "name": "fresh real email link completes a confirmed update after the injected failure",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "scenario": "outage",
+        "name": "unknown outcome is honest for the actual persisted password, without blind replay",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "scenario": "outage",
+        "name": "fresh real email link completes a confirmed update after the injected failure",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "scenario": "revoked",
+        "name": "real revoked-session rejection removes the form and preserves the original password",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "scenario": "known",
+        "name": "actual policy rejection remains retryable with a different password",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "scenario": "late",
+        "name": "late actual commit acknowledgement cannot restore a revoked Family session",
+        "passed": true
+      }
+    ],
+    "request_status_counts": [
+      {
+        "profile": "desktop",
+        "scenario": "ack",
+        "path": "/auth/v1/health",
+        "method": "GET",
+        "outcome": "200",
+        "count": 3
+      },
+      {
+        "profile": "desktop",
+        "scenario": "ack",
+        "path": "/auth/v1/recover",
+        "method": "POST",
+        "outcome": "200",
+        "count": 2
+      },
+      {
+        "profile": "desktop",
+        "scenario": "ack",
+        "path": "/auth/v1/user",
+        "method": "GET",
+        "outcome": "200",
+        "count": 2
+      },
+      {
+        "profile": "desktop",
+        "scenario": "ack",
+        "path": "/auth/v1/user",
+        "method": "PUT",
+        "outcome": "200",
+        "count": 2
+      },
+      {
+        "profile": "desktop",
+        "scenario": "ack",
+        "path": "/rest/v1/people_avatar_refs",
+        "method": "GET",
+        "outcome": "200",
+        "count": 4
+      },
+      {
+        "profile": "desktop",
+        "scenario": "ack",
+        "path": "/rest/v1/rpc/get_my_auth_bootstrap",
+        "method": "POST",
+        "outcome": "200",
+        "count": 4
+      },
+      {
+        "profile": "desktop",
+        "scenario": "ack",
+        "path": "/rest/v1/rpc/get_my_effective_features",
+        "method": "POST",
+        "outcome": "200",
+        "count": 4
+      },
+      {
+        "profile": "desktop",
+        "scenario": "ack",
+        "path": "/rest/v1/rpc/get_my_effective_map_settings",
+        "method": "POST",
+        "outcome": "200",
+        "count": 4
+      },
+      {
+        "profile": "desktop",
+        "scenario": "ack",
+        "path": "/rest/v1/rpc/get_my_effective_preferences",
+        "method": "POST",
+        "outcome": "200",
+        "count": 6
+      },
+      {
+        "profile": "desktop",
+        "scenario": "ack",
+        "path": "/rest/v1/rpc/get_my_profile_display_preferences",
+        "method": "POST",
+        "outcome": "200",
+        "count": 2
+      },
+      {
+        "profile": "desktop",
+        "scenario": "known",
+        "path": "/auth/v1/health",
+        "method": "GET",
+        "outcome": "200",
+        "count": 2
+      },
+      {
+        "profile": "desktop",
+        "scenario": "known",
+        "path": "/auth/v1/recover",
+        "method": "POST",
+        "outcome": "200",
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "scenario": "known",
+        "path": "/auth/v1/user",
+        "method": "GET",
+        "outcome": "200",
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "scenario": "known",
+        "path": "/auth/v1/user",
+        "method": "PUT",
+        "outcome": "200",
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "scenario": "known",
+        "path": "/auth/v1/user",
+        "method": "PUT",
+        "outcome": "422",
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "scenario": "known",
+        "path": "/rest/v1/people_avatar_refs",
+        "method": "GET",
+        "outcome": "200",
+        "count": 2
+      },
+      {
+        "profile": "desktop",
+        "scenario": "known",
+        "path": "/rest/v1/rpc/get_my_auth_bootstrap",
+        "method": "POST",
+        "outcome": "200",
+        "count": 2
+      },
+      {
+        "profile": "desktop",
+        "scenario": "known",
+        "path": "/rest/v1/rpc/get_my_effective_features",
+        "method": "POST",
+        "outcome": "200",
+        "count": 2
+      },
+      {
+        "profile": "desktop",
+        "scenario": "known",
+        "path": "/rest/v1/rpc/get_my_effective_map_settings",
+        "method": "POST",
+        "outcome": "200",
+        "count": 2
+      },
+      {
+        "profile": "desktop",
+        "scenario": "known",
+        "path": "/rest/v1/rpc/get_my_effective_preferences",
+        "method": "POST",
+        "outcome": "200",
+        "count": 3
+      },
+      {
+        "profile": "desktop",
+        "scenario": "known",
+        "path": "/rest/v1/rpc/get_my_profile_display_preferences",
+        "method": "POST",
+        "outcome": "200",
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "scenario": "late",
+        "path": "/auth/v1/health",
+        "method": "GET",
+        "outcome": "200",
+        "count": 2
+      },
+      {
+        "profile": "desktop",
+        "scenario": "late",
+        "path": "/auth/v1/recover",
+        "method": "POST",
+        "outcome": "200",
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "scenario": "late",
+        "path": "/auth/v1/user",
+        "method": "GET",
+        "outcome": "200",
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "scenario": "late",
+        "path": "/auth/v1/user",
+        "method": "PUT",
+        "outcome": "200",
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "scenario": "late",
+        "path": "/rest/v1/people_avatar_refs",
+        "method": "GET",
+        "outcome": "200",
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "scenario": "late",
+        "path": "/rest/v1/rpc/get_my_auth_bootstrap",
+        "method": "POST",
+        "outcome": "200",
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "scenario": "late",
+        "path": "/rest/v1/rpc/get_my_auth_bootstrap",
+        "method": "POST",
+        "outcome": "403",
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "scenario": "late",
+        "path": "/rest/v1/rpc/get_my_effective_features",
+        "method": "POST",
+        "outcome": "200",
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "scenario": "late",
+        "path": "/rest/v1/rpc/get_my_effective_map_settings",
+        "method": "POST",
+        "outcome": "200",
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "scenario": "late",
+        "path": "/rest/v1/rpc/get_my_effective_preferences",
+        "method": "POST",
+        "outcome": "200",
+        "count": 2
+      },
+      {
+        "profile": "desktop",
+        "scenario": "late",
+        "path": "/rest/v1/rpc/get_my_profile_display_preferences",
+        "method": "POST",
+        "outcome": "200",
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "scenario": "outage",
+        "path": "/auth/v1/health",
+        "method": "GET",
+        "outcome": "200",
+        "count": 3
+      },
+      {
+        "profile": "desktop",
+        "scenario": "outage",
+        "path": "/auth/v1/recover",
+        "method": "POST",
+        "outcome": "200",
+        "count": 2
+      },
+      {
+        "profile": "desktop",
+        "scenario": "outage",
+        "path": "/auth/v1/user",
+        "method": "GET",
+        "outcome": "200",
+        "count": 2
+      },
+      {
+        "profile": "desktop",
+        "scenario": "outage",
+        "path": "/auth/v1/user",
+        "method": "PUT",
+        "outcome": "200",
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "scenario": "outage",
+        "path": "/auth/v1/user",
+        "method": "PUT",
+        "outcome": "aborted_before_forward",
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "scenario": "outage",
+        "path": "/rest/v1/people_avatar_refs",
+        "method": "GET",
+        "outcome": "200",
+        "count": 4
+      },
+      {
+        "profile": "desktop",
+        "scenario": "outage",
+        "path": "/rest/v1/rpc/get_my_auth_bootstrap",
+        "method": "POST",
+        "outcome": "200",
+        "count": 4
+      },
+      {
+        "profile": "desktop",
+        "scenario": "outage",
+        "path": "/rest/v1/rpc/get_my_effective_features",
+        "method": "POST",
+        "outcome": "200",
+        "count": 4
+      },
+      {
+        "profile": "desktop",
+        "scenario": "outage",
+        "path": "/rest/v1/rpc/get_my_effective_map_settings",
+        "method": "POST",
+        "outcome": "200",
+        "count": 4
+      },
+      {
+        "profile": "desktop",
+        "scenario": "outage",
+        "path": "/rest/v1/rpc/get_my_effective_preferences",
+        "method": "POST",
+        "outcome": "200",
+        "count": 6
+      },
+      {
+        "profile": "desktop",
+        "scenario": "outage",
+        "path": "/rest/v1/rpc/get_my_profile_display_preferences",
+        "method": "POST",
+        "outcome": "200",
+        "count": 2
+      },
+      {
+        "profile": "desktop",
+        "scenario": "revoked",
+        "path": "/auth/v1/health",
+        "method": "GET",
+        "outcome": "200",
+        "count": 2
+      },
+      {
+        "profile": "desktop",
+        "scenario": "revoked",
+        "path": "/auth/v1/recover",
+        "method": "POST",
+        "outcome": "200",
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "scenario": "revoked",
+        "path": "/auth/v1/user",
+        "method": "GET",
+        "outcome": "200",
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "scenario": "revoked",
+        "path": "/auth/v1/user",
+        "method": "PUT",
+        "outcome": "403",
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "scenario": "revoked",
+        "path": "/rest/v1/people_avatar_refs",
+        "method": "GET",
+        "outcome": "200",
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "scenario": "revoked",
+        "path": "/rest/v1/rpc/get_my_auth_bootstrap",
+        "method": "POST",
+        "outcome": "200",
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "scenario": "revoked",
+        "path": "/rest/v1/rpc/get_my_effective_features",
+        "method": "POST",
+        "outcome": "200",
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "scenario": "revoked",
+        "path": "/rest/v1/rpc/get_my_effective_map_settings",
+        "method": "POST",
+        "outcome": "200",
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "scenario": "revoked",
+        "path": "/rest/v1/rpc/get_my_effective_preferences",
+        "method": "POST",
+        "outcome": "200",
+        "count": 2
+      },
+      {
+        "profile": "desktop",
+        "scenario": "revoked",
+        "path": "/rest/v1/rpc/get_my_profile_display_preferences",
+        "method": "POST",
+        "outcome": "200",
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "scenario": "ack",
+        "path": "/auth/v1/health",
+        "method": "GET",
+        "outcome": "200",
+        "count": 3
+      },
+      {
+        "profile": "phone",
+        "scenario": "ack",
+        "path": "/auth/v1/recover",
+        "method": "POST",
+        "outcome": "200",
+        "count": 2
+      },
+      {
+        "profile": "phone",
+        "scenario": "ack",
+        "path": "/auth/v1/user",
+        "method": "GET",
+        "outcome": "200",
+        "count": 2
+      },
+      {
+        "profile": "phone",
+        "scenario": "ack",
+        "path": "/auth/v1/user",
+        "method": "PUT",
+        "outcome": "200",
+        "count": 2
+      },
+      {
+        "profile": "phone",
+        "scenario": "ack",
+        "path": "/rest/v1/people_avatar_refs",
+        "method": "GET",
+        "outcome": "200",
+        "count": 4
+      },
+      {
+        "profile": "phone",
+        "scenario": "ack",
+        "path": "/rest/v1/rpc/get_my_auth_bootstrap",
+        "method": "POST",
+        "outcome": "200",
+        "count": 4
+      },
+      {
+        "profile": "phone",
+        "scenario": "ack",
+        "path": "/rest/v1/rpc/get_my_effective_features",
+        "method": "POST",
+        "outcome": "200",
+        "count": 4
+      },
+      {
+        "profile": "phone",
+        "scenario": "ack",
+        "path": "/rest/v1/rpc/get_my_effective_map_settings",
+        "method": "POST",
+        "outcome": "200",
+        "count": 4
+      },
+      {
+        "profile": "phone",
+        "scenario": "ack",
+        "path": "/rest/v1/rpc/get_my_effective_preferences",
+        "method": "POST",
+        "outcome": "200",
+        "count": 6
+      },
+      {
+        "profile": "phone",
+        "scenario": "ack",
+        "path": "/rest/v1/rpc/get_my_profile_display_preferences",
+        "method": "POST",
+        "outcome": "200",
+        "count": 2
+      },
+      {
+        "profile": "phone",
+        "scenario": "known",
+        "path": "/auth/v1/health",
+        "method": "GET",
+        "outcome": "200",
+        "count": 2
+      },
+      {
+        "profile": "phone",
+        "scenario": "known",
+        "path": "/auth/v1/recover",
+        "method": "POST",
+        "outcome": "200",
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "scenario": "known",
+        "path": "/auth/v1/user",
+        "method": "GET",
+        "outcome": "200",
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "scenario": "known",
+        "path": "/auth/v1/user",
+        "method": "PUT",
+        "outcome": "200",
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "scenario": "known",
+        "path": "/auth/v1/user",
+        "method": "PUT",
+        "outcome": "422",
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "scenario": "known",
+        "path": "/rest/v1/people_avatar_refs",
+        "method": "GET",
+        "outcome": "200",
+        "count": 2
+      },
+      {
+        "profile": "phone",
+        "scenario": "known",
+        "path": "/rest/v1/rpc/get_my_auth_bootstrap",
+        "method": "POST",
+        "outcome": "200",
+        "count": 2
+      },
+      {
+        "profile": "phone",
+        "scenario": "known",
+        "path": "/rest/v1/rpc/get_my_effective_features",
+        "method": "POST",
+        "outcome": "200",
+        "count": 2
+      },
+      {
+        "profile": "phone",
+        "scenario": "known",
+        "path": "/rest/v1/rpc/get_my_effective_map_settings",
+        "method": "POST",
+        "outcome": "200",
+        "count": 2
+      },
+      {
+        "profile": "phone",
+        "scenario": "known",
+        "path": "/rest/v1/rpc/get_my_effective_preferences",
+        "method": "POST",
+        "outcome": "200",
+        "count": 3
+      },
+      {
+        "profile": "phone",
+        "scenario": "known",
+        "path": "/rest/v1/rpc/get_my_profile_display_preferences",
+        "method": "POST",
+        "outcome": "200",
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "scenario": "late",
+        "path": "/auth/v1/health",
+        "method": "GET",
+        "outcome": "200",
+        "count": 2
+      },
+      {
+        "profile": "phone",
+        "scenario": "late",
+        "path": "/auth/v1/recover",
+        "method": "POST",
+        "outcome": "200",
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "scenario": "late",
+        "path": "/auth/v1/user",
+        "method": "GET",
+        "outcome": "200",
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "scenario": "late",
+        "path": "/auth/v1/user",
+        "method": "PUT",
+        "outcome": "200",
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "scenario": "late",
+        "path": "/rest/v1/people_avatar_refs",
+        "method": "GET",
+        "outcome": "200",
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "scenario": "late",
+        "path": "/rest/v1/rpc/get_my_auth_bootstrap",
+        "method": "POST",
+        "outcome": "200",
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "scenario": "late",
+        "path": "/rest/v1/rpc/get_my_auth_bootstrap",
+        "method": "POST",
+        "outcome": "403",
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "scenario": "late",
+        "path": "/rest/v1/rpc/get_my_effective_features",
+        "method": "POST",
+        "outcome": "200",
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "scenario": "late",
+        "path": "/rest/v1/rpc/get_my_effective_map_settings",
+        "method": "POST",
+        "outcome": "200",
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "scenario": "late",
+        "path": "/rest/v1/rpc/get_my_effective_preferences",
+        "method": "POST",
+        "outcome": "200",
+        "count": 2
+      },
+      {
+        "profile": "phone",
+        "scenario": "late",
+        "path": "/rest/v1/rpc/get_my_profile_display_preferences",
+        "method": "POST",
+        "outcome": "200",
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "scenario": "outage",
+        "path": "/auth/v1/health",
+        "method": "GET",
+        "outcome": "200",
+        "count": 3
+      },
+      {
+        "profile": "phone",
+        "scenario": "outage",
+        "path": "/auth/v1/recover",
+        "method": "POST",
+        "outcome": "200",
+        "count": 2
+      },
+      {
+        "profile": "phone",
+        "scenario": "outage",
+        "path": "/auth/v1/user",
+        "method": "GET",
+        "outcome": "200",
+        "count": 2
+      },
+      {
+        "profile": "phone",
+        "scenario": "outage",
+        "path": "/auth/v1/user",
+        "method": "PUT",
+        "outcome": "200",
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "scenario": "outage",
+        "path": "/auth/v1/user",
+        "method": "PUT",
+        "outcome": "aborted_before_forward",
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "scenario": "outage",
+        "path": "/rest/v1/people_avatar_refs",
+        "method": "GET",
+        "outcome": "200",
+        "count": 4
+      },
+      {
+        "profile": "phone",
+        "scenario": "outage",
+        "path": "/rest/v1/rpc/get_my_auth_bootstrap",
+        "method": "POST",
+        "outcome": "200",
+        "count": 4
+      },
+      {
+        "profile": "phone",
+        "scenario": "outage",
+        "path": "/rest/v1/rpc/get_my_effective_features",
+        "method": "POST",
+        "outcome": "200",
+        "count": 4
+      },
+      {
+        "profile": "phone",
+        "scenario": "outage",
+        "path": "/rest/v1/rpc/get_my_effective_map_settings",
+        "method": "POST",
+        "outcome": "200",
+        "count": 4
+      },
+      {
+        "profile": "phone",
+        "scenario": "outage",
+        "path": "/rest/v1/rpc/get_my_effective_preferences",
+        "method": "POST",
+        "outcome": "200",
+        "count": 6
+      },
+      {
+        "profile": "phone",
+        "scenario": "outage",
+        "path": "/rest/v1/rpc/get_my_profile_display_preferences",
+        "method": "POST",
+        "outcome": "200",
+        "count": 2
+      },
+      {
+        "profile": "phone",
+        "scenario": "revoked",
+        "path": "/auth/v1/health",
+        "method": "GET",
+        "outcome": "200",
+        "count": 2
+      },
+      {
+        "profile": "phone",
+        "scenario": "revoked",
+        "path": "/auth/v1/recover",
+        "method": "POST",
+        "outcome": "200",
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "scenario": "revoked",
+        "path": "/auth/v1/user",
+        "method": "GET",
+        "outcome": "200",
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "scenario": "revoked",
+        "path": "/auth/v1/user",
+        "method": "PUT",
+        "outcome": "403",
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "scenario": "revoked",
+        "path": "/rest/v1/people_avatar_refs",
+        "method": "GET",
+        "outcome": "200",
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "scenario": "revoked",
+        "path": "/rest/v1/rpc/get_my_auth_bootstrap",
+        "method": "POST",
+        "outcome": "200",
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "scenario": "revoked",
+        "path": "/rest/v1/rpc/get_my_effective_features",
+        "method": "POST",
+        "outcome": "200",
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "scenario": "revoked",
+        "path": "/rest/v1/rpc/get_my_effective_map_settings",
+        "method": "POST",
+        "outcome": "200",
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "scenario": "revoked",
+        "path": "/rest/v1/rpc/get_my_effective_preferences",
+        "method": "POST",
+        "outcome": "200",
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "scenario": "revoked",
+        "path": "/rest/v1/rpc/get_my_effective_preferences",
+        "method": "POST",
+        "outcome": "403",
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "scenario": "revoked",
+        "path": "/rest/v1/rpc/get_my_profile_display_preferences",
+        "method": "POST",
+        "outcome": "403",
+        "count": 1
+      }
+    ],
+    "binding": {
+      "source": "e5f18e604b21ddfe4e51779f8cbab727af592bf1e7bbe0be516f29fb5b94cebd",
+      "fixture": "6ee5514dbd30a5379905729530c926499360f118a985ebb317204495e369e5a8"
+    },
+    "injected_failures": [
+      "one committed PUT response aborted",
+      "one PUT aborted before forwarding",
+      "one committed PUT response delayed until real session revocation"
+    ]
+  },
+  "existing_recovery_regression": {
+    "count": 18,
+    "checks": [
+      {
+        "profile": "desktop",
+        "name": "legacy query token cannot replace a Family recovery session",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "actual browser recovery request reaches GoTrue and local SMTP capture",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "real one-use recovery callback establishes the browser session",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "mismatched confirmation sends no password update",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "actual SDK password-only update persists in GoTrue",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "previous password cannot sign in after recovery",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "replacement password signs in and reload retains exact Family person",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "used recovery link cannot issue another session",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "unknown account retains enumeration-safe UI without email",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "legacy query token cannot replace a Family recovery session",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "actual browser recovery request reaches GoTrue and local SMTP capture",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "real one-use recovery callback establishes the browser session",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "mismatched confirmation sends no password update",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "actual SDK password-only update persists in GoTrue",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "previous password cannot sign in after recovery",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "replacement password signs in and reload retains exact Family person",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "used recovery link cannot issue another session",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "unknown account retains enumeration-safe UI without email",
+        "passed": true
+      }
+    ],
+    "request_status_counts": [
+      {
+        "profile": "desktop",
+        "scenario": "recovery",
+        "path": "/auth/v1/health",
+        "method": "GET",
+        "outcome": "200",
+        "count": 6
+      },
+      {
+        "profile": "desktop",
+        "scenario": "recovery",
+        "path": "/auth/v1/recover",
+        "method": "POST",
+        "outcome": "200",
+        "count": 2
+      },
+      {
+        "profile": "desktop",
+        "scenario": "recovery",
+        "path": "/auth/v1/token",
+        "method": "POST",
+        "outcome": "200",
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "scenario": "recovery",
+        "path": "/auth/v1/token",
+        "method": "POST",
+        "outcome": "400",
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "scenario": "recovery",
+        "path": "/auth/v1/user",
+        "method": "GET",
+        "outcome": "200",
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "scenario": "recovery",
+        "path": "/auth/v1/user",
+        "method": "PUT",
+        "outcome": "200",
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "scenario": "recovery",
+        "path": "/rest/v1/family_country_visited",
+        "method": "GET",
+        "outcome": "200",
+        "count": 2
+      },
+      {
+        "profile": "desktop",
+        "scenario": "recovery",
+        "path": "/rest/v1/family_travel_stats",
+        "method": "GET",
+        "outcome": "200",
+        "count": 2
+      },
+      {
+        "profile": "desktop",
+        "scenario": "recovery",
+        "path": "/rest/v1/people_avatar_refs",
+        "method": "GET",
+        "outcome": "200",
+        "count": 7
+      },
+      {
+        "profile": "desktop",
+        "scenario": "recovery",
+        "path": "/rest/v1/rpc/count_my_unread_notifications",
+        "method": "POST",
+        "outcome": "200",
+        "count": 4
+      },
+      {
+        "profile": "desktop",
+        "scenario": "recovery",
+        "path": "/rest/v1/rpc/get_family_collection_library_v1",
+        "method": "POST",
+        "outcome": "200",
+        "count": 2
+      },
+      {
+        "profile": "desktop",
+        "scenario": "recovery",
+        "path": "/rest/v1/rpc/get_my_auth_bootstrap",
+        "method": "POST",
+        "outcome": "200",
+        "count": 7
+      },
+      {
+        "profile": "desktop",
+        "scenario": "recovery",
+        "path": "/rest/v1/rpc/get_my_effective_features",
+        "method": "POST",
+        "outcome": "200",
+        "count": 6
+      },
+      {
+        "profile": "desktop",
+        "scenario": "recovery",
+        "path": "/rest/v1/rpc/get_my_effective_map_settings",
+        "method": "POST",
+        "outcome": "200",
+        "count": 6
+      },
+      {
+        "profile": "desktop",
+        "scenario": "recovery",
+        "path": "/rest/v1/rpc/get_my_effective_preferences",
+        "method": "POST",
+        "outcome": "200",
+        "count": 9
+      },
+      {
+        "profile": "desktop",
+        "scenario": "recovery",
+        "path": "/rest/v1/rpc/get_my_profile_display_preferences",
+        "method": "POST",
+        "outcome": "200",
+        "count": 3
+      },
+      {
+        "profile": "desktop",
+        "scenario": "recovery",
+        "path": "/rest/v1/rpc/list_family_trip_trash",
+        "method": "POST",
+        "outcome": "200",
+        "count": 2
+      },
+      {
+        "profile": "desktop",
+        "scenario": "recovery",
+        "path": "/rest/v1/trips",
+        "method": "GET",
+        "outcome": "200",
+        "count": 12
+      },
+      {
+        "profile": "phone",
+        "scenario": "recovery",
+        "path": "/auth/v1/health",
+        "method": "GET",
+        "outcome": "200",
+        "count": 6
+      },
+      {
+        "profile": "phone",
+        "scenario": "recovery",
+        "path": "/auth/v1/recover",
+        "method": "POST",
+        "outcome": "200",
+        "count": 2
+      },
+      {
+        "profile": "phone",
+        "scenario": "recovery",
+        "path": "/auth/v1/token",
+        "method": "POST",
+        "outcome": "200",
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "scenario": "recovery",
+        "path": "/auth/v1/token",
+        "method": "POST",
+        "outcome": "400",
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "scenario": "recovery",
+        "path": "/auth/v1/user",
+        "method": "GET",
+        "outcome": "200",
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "scenario": "recovery",
+        "path": "/auth/v1/user",
+        "method": "PUT",
+        "outcome": "200",
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "scenario": "recovery",
+        "path": "/rest/v1/family_country_visited",
+        "method": "GET",
+        "outcome": "200",
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "scenario": "recovery",
+        "path": "/rest/v1/family_travel_stats",
+        "method": "GET",
+        "outcome": "200",
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "scenario": "recovery",
+        "path": "/rest/v1/people_avatar_refs",
+        "method": "GET",
+        "outcome": "200",
+        "count": 7
+      },
+      {
+        "profile": "phone",
+        "scenario": "recovery",
+        "path": "/rest/v1/rpc/count_my_unread_notifications",
+        "method": "POST",
+        "outcome": "200",
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "scenario": "recovery",
+        "path": "/rest/v1/rpc/get_family_collection_library_v1",
+        "method": "POST",
+        "outcome": "200",
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "scenario": "recovery",
+        "path": "/rest/v1/rpc/get_my_auth_bootstrap",
+        "method": "POST",
+        "outcome": "200",
+        "count": 7
+      },
+      {
+        "profile": "phone",
+        "scenario": "recovery",
+        "path": "/rest/v1/rpc/get_my_effective_features",
+        "method": "POST",
+        "outcome": "200",
+        "count": 6
+      },
+      {
+        "profile": "phone",
+        "scenario": "recovery",
+        "path": "/rest/v1/rpc/get_my_effective_map_settings",
+        "method": "POST",
+        "outcome": "200",
+        "count": 6
+      },
+      {
+        "profile": "phone",
+        "scenario": "recovery",
+        "path": "/rest/v1/rpc/get_my_effective_preferences",
+        "method": "POST",
+        "outcome": "200",
+        "count": 9
+      },
+      {
+        "profile": "phone",
+        "scenario": "recovery",
+        "path": "/rest/v1/rpc/get_my_profile_display_preferences",
+        "method": "POST",
+        "outcome": "200",
+        "count": 3
+      },
+      {
+        "profile": "phone",
+        "scenario": "recovery",
+        "path": "/rest/v1/rpc/list_family_trip_trash",
+        "method": "POST",
+        "outcome": "200",
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "scenario": "recovery",
+        "path": "/rest/v1/trips",
+        "method": "GET",
+        "outcome": "200",
+        "count": 6
+      }
+    ],
+    "binding": {
+      "source": "e5f18e604b21ddfe4e51779f8cbab727af592bf1e7bbe0be516f29fb5b94cebd",
+      "fixture": "6ee5514dbd30a5379905729530c926499360f118a985ebb317204495e369e5a8"
+    }
+  },
+  "artifact": {
+    "files": 3487,
+    "sha256": "721d39182ddace2cca14cc2a88ad2f08758e688d0a84a66303ac549b802e4274"
+  },
+  "validation": {
+    "focused_tests": 130,
+    "client_tests": 117,
+    "backend_tests": 13,
+    "client_TypeScript": true,
+    "backend_TypeScript": true,
+    "client_lint_errors": 0,
+    "client_lint_warnings": 17,
+    "shared_lint_errors": 0,
+    "all28_locale_parity_and_untranslated_ratchet": true,
+    "production_mode_build": true,
+    "App_build_input_bytes_match_committed_source": true,
+    "website_source_scan_files": 16708,
+    "website_source_scan_clean": true,
+    "canonical_Edge_SDK_and_migrations_changed": false,
+    "successful_API_responses_fabricated": false
+  },
+  "fixture_corrections": [
+    "The first run reached the actual one-second local resend limit; the final runner waits before the next explicit request rather than weakening limits.",
+    "Two consumed synthetic actors were replaced; all16 total accounts are tracked and retired.",
+    "Capture SDK error name/message before its structurally broad class guards so both TypeScript projects validate.",
+    "Explicit Node timer imports make the browser runner lintable; runner-only source changes do not alter App build inputs."
+  ],
+  "prior_evidence_commitments": [
+    {
+      "path": "docs/family-integration/evidence/trek-521/s08c3c3b-mfa-trip-flows.json",
+      "sha256": "ce0c91069c0ce21f8537e0179b3d85c901ec19a5cecc9afc3f60a3e08a214eb5",
+      "scope": "Existing separately qualified checkpoint; not rerun or broadened by this commitment."
+    },
+    {
+      "path": "docs/family-integration/evidence/trek-521/s08c3c3b-current-Edge-runtime.json",
+      "sha256": "e84c76f04b3b0d4ba4903c7fce89e108a6b0e7d73ce11c43a9e66017df496b6c",
+      "scope": "Existing separately qualified checkpoint; not rerun or broadened by this commitment."
+    },
+    {
+      "path": "docs/family-integration/evidence/trek-521/s08c3c3b-recovery-prior-client.json",
+      "sha256": "d66ddc6eaf1ac9177da2a8f9c60011e725f72b73d483d5225a6e2e31ec0c8905",
+      "scope": "Existing separately qualified checkpoint; not rerun or broadened by this commitment."
+    },
+    {
+      "path": "docs/family-integration/evidence/trek-521/s08c3c3b-invitation-worker-flows.json",
+      "sha256": "e283146bafb3a894c227c186320d91256bdfd3ec477563372ed56eb5f3f29fbf",
+      "scope": "Existing separately qualified checkpoint; not rerun or broadened by this commitment."
+    },
+    {
+      "path": "docs/family-integration/evidence/trek-521/s08c3c2c2b-release-driver.json",
+      "sha256": "b1c8e9c26f4d2c702dc2341ab73ae75f82ea547f1502a7a0d77a5590fcece51c",
+      "scope": "Existing separately qualified checkpoint; not rerun or broadened by this commitment."
+    }
+  ],
+  "cleanup": {
+    "format": "family-local-auth-failure-acceptance-cleanup-v1",
+    "base": {
+      "owned_containers_removed": 6,
+      "owned_RAM_volumes_removed": 3,
+      "owned_networks_removed": 1,
+      "all_original_containers_volumes_networks_preserved": true,
+      "synthetic_dump_parts_removed": 0,
+      "source_backup_touched": false
+    },
+    "SMTP_containers_removed": 1,
+    "all_task_containers_removed": 7,
+    "synthetic_users_retired": 16,
+    "all_synthetic_sessions_revoked": true,
+    "private_credential_identity_files_removed": 5,
+    "RAM_mailbox_destroyed": true,
+    "all_original_resources_preserved": true,
+    "hosted_changes": 0
+  },
+  "limitations": [
+    "Local browser acceptance uses blocked service workers and non-relaying synthetic SMTP; previous installed-worker checks retain their separate scope.",
+    "A late actual acknowledgement may truthfully confirm the committed password change; the revoked session remains independently refused by the Family gate.",
+    "Previous Edge, file/Storage, prior-client and release-driver cases retain their recorded scopes and sources.",
+    "Combined release-driver evidence binding and exact website/Worker/source/recovery refresh remain before approved hosted rollout.",
+    "This does not establish full Family product, hosted mail/Access/gateway or native WebView acceptance."
+  ],
+  "full_product_acceptance": false,
+  "release_driver_rebound": false,
+  "source_published": false,
+  "hosted_changes": 0,
+  "external_mail": 0,
+  "private_proof_sha256": {
+    "browser-auth-failure-proof.json": "3b4c46292e0a87b6cd0d57eeecc2283faa72dda09cc0a1f2fa62dbe291e4c21d",
+    "browser-auth-proof.json": "9a19f3a0f630e5a8f07de1c80942e94eb1ae85a5095571223f8dd25296307399",
+    "failure-cleanup-proof.json": "bb3b6e8cfe288bd84b7bb752931a0f107cd0e1f6b3b858a1ccb57564974ed948",
+    "schema-proof.json": "339b6ba8485185fed5893fc080277fc02e8ab8faa59ce3cc00d6dbc2aff57649",
+    "baseline-failure-proof.json": "2f94c2b99ec016979d544884d84eae0e2a0e18b16bfe06661cbfae27623d3b10",
+    "revoked-SDK-error-proof.json": "cb809c9d8c0f5d8c52551ab370b8c669f0b914b187ce4c1f375b3086fb4ec80f"
+  },
+  "private_operator_sha256": {
+    "prepare-actors.py": "f2d15e7908ee7dfd648b5885e0b2a8dface6b2e56826fbfe0740c0bdc57e6ba7",
+    "refresh-actors.py": "3e52986b3779aa77be23f219b92d2060c0c05f1ea4692ca23cb4f7fb89a24768",
+    "configure-mail.py": "2fd7016f1c1caaa8922f667f4c67e0eac0628191e1bf9a4dc23c7cf88656b8c6",
+    "mail-sink.cjs": "f84640ad6e54efa610b870f2ddf432579db078d12366431d713103584de4814b",
+    "finish-failure.py": "164e5fad7b3b8b961639a60637aea14230de1d59de8b8680544917010537ef2b"
+  }
+}

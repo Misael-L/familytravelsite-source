@@ -1,5 +1,5 @@
 import { useRoadtripSettings } from '../../hooks/useRoadtripSettings'
-import React, { useId, useState } from 'react'
+import React, { useId, useRef, useState } from 'react'
 import {
   Clock, Fuel, CalendarClock, SlidersHorizontal, ChevronRight, Coins, Signpost, Ship, Check,
   Car, Zap, BatteryCharging, BatteryFull, BatteryWarning, Gauge, Route, Sparkles, Link2, Palette,
@@ -94,9 +94,11 @@ function LimitRow({ icon: Icon, label, suffix, value, placeholder, step, derived
   // last won, so the limit that decides every over-budget warning could quietly
   // end up a tenth of what was typed, and only show it after the next reload.
   const [draft, setDraft] = useState<string | null>(null)
+  const submitted = useRef(false)
   const shown = draft ?? (value ? String(value) : '')
   const commit = () => {
-    if (draft === null) return
+    if (draft === null || submitted.current) return
+    submitted.current = true
     const next = parseLimit(draft)
     setDraft(null)
     if (next !== (value ?? 0)) onChange(next)
@@ -143,7 +145,7 @@ function LimitRow({ icon: Icon, label, suffix, value, placeholder, step, derived
             aria-label={`${label}, ${suffix}`}
             data-testid={testId}
             disabled={disabled}
-            onChange={e => { setDraft(e.target.value); onDraft?.(parseLimit(e.target.value)) }}
+            onChange={e => { submitted.current = false; setDraft(e.target.value); onDraft?.(parseLimit(e.target.value)) }}
             onBlur={commit}
             // Committed here rather than by blurring and letting onBlur do it: a
             // second commit is a no-op anyway, and going through blur made Enter

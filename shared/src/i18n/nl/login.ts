@@ -57,6 +57,9 @@ const login: TranslationStrings = {
   'login.resetPasswordVerify': 'Verifiëren en resetten',
   'login.resetPasswordSuccessTitle': 'Wachtwoord bijgewerkt',
   'login.resetPasswordSuccessBody': 'Je kunt nu inloggen met je nieuwe wachtwoord.',
+  'login.resetPasswordUnconfirmedTitle': 'Wachtwoordwijziging niet bevestigd',
+  'login.resetPasswordUnconfirmedBody':
+    'Je wachtwoord is mogelijk gewijzigd, maar we hebben geen bevestiging ontvangen. Vraag een nieuwe herstellink aan om een bevestigde wijziging te voltooien.',
   'login.resetPasswordInvalidLink': 'Ongeldige resetlink',
   'login.resetPasswordInvalidLinkBody': 'Deze link ontbreekt of is ongeldig. Vraag een nieuwe aan om door te gaan.',
   'login.resetPasswordFailed': 'Resetten mislukt. De link is mogelijk verlopen.',

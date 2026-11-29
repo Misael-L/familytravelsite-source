@@ -1,6 +1,11 @@
 import type { TranslationStrings } from '../types';
 
 const dashboard: TranslationStrings = {
+  'dashboard.confirm.copy.retry': 'コピーを再試行',
+  'dashboard.confirm.copy.familyBudget': '予算項目',
+  'dashboard.confirm.copy.familyOmissions': 'ドライブルート、ツアー、旅行記',
+  'dashboard.confirm.copy.familyScope':
+    'コピーした予約は保留状態になります。新しい持ち物リストには家族共通のアイテムが含まれます。',
   'dashboard.title': 'マイ旅行',
   'dashboard.subtitle.loading': '旅行を読み込み中...',
   'dashboard.subtitle.trips': '{count}件の旅行（{archived}件アーカイブ）',

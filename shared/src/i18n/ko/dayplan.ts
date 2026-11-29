@@ -1,6 +1,17 @@
 import type { TranslationStrings } from '../types';
 
 const dayplan: TranslationStrings = {
+  'planner.relativeDays': '{count}일 · 날짜 미선택',
+  'planner.chooseTripDates': '여행 날짜 선택',
+  'planner.chooseDates': '날짜 선택',
+  'planner.relativeDatesHelp':
+    '{count}일 일정의 시작일을 선택하세요. 각 날짜의 방문 장소와 메모는 제자리에 유지됩니다.',
+  'planner.assignedEnd': '종료일: {date}',
+  'planner.saveDates': '날짜 저장',
+  'planner.retryDateSave': '저장 다시 시도',
+  'planner.reloadDates': '날짜를 선택하기 전에 여행을 새로 불러오세요.',
+  'planner.saveDatesError': '여행 날짜를 저장할 수 없습니다. 다시 시도하세요.',
+  'planner.tripStartDate': '여행 시작일',
   'dayplan.icsTooltip': '캘린더 내보내기 (ICS)',
   'dayplan.emptyDay': '이 날에 계획된 장소가 없습니다',
   'dayplan.addPlaceHere': '이 날짜에 장소 추가',

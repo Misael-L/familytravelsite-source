@@ -32,6 +32,7 @@ import { AddTripDialog } from '../components/Journey/JourneyDetailPageAddTripDia
 import { JourneySettingsDialog } from '../components/Journey/JourneyDetailPageSettingsDialog'
 import HelpAnchor from '../components/Help/HelpAnchor'
 import JourneyDayJump from '../components/Journey/JourneyDayJump'
+import { PreviewJournalEditor } from '../integrations/family/PreviewJournalEditor'
 
 export default function JourneyDetailPage() {
   // ViewportRoute in App.tsx picks the branch now, so the phone screen is a
@@ -56,7 +57,7 @@ export function JourneyDetailPageDesktop({ journeyId, embedded = false }: Journe
     id, navigate, toast, t, locale,
     openStudio, prefetchStudio,
     current, loading,
-    canEditEntries, canEditJourney, myRole,
+    canEditEntries, canEditJourney, myRole, readOnlyPreview,
     view, setView, activeEntryId, setActiveEntryId, feedRef,
     viewingEntry, setViewingEntry, editingEntry, setEditingEntry,
     lightbox, setLightbox, deleteTarget, setDeleteTarget,
@@ -133,6 +134,7 @@ export function JourneyDetailPageDesktop({ journeyId, embedded = false }: Journe
   const toggleSkeletons = async () => {
     const next = !hideSkeletons
     setHideSkeletons(next)
+    if (readOnlyPreview) return
     try {
       await journeyApi.updatePreferences(current.id, { hide_skeletons: next })
     } catch {
@@ -141,6 +143,7 @@ export function JourneyDetailPageDesktop({ journeyId, embedded = false }: Journe
   }
   const skeletonLabel = hideSkeletons ? t('journey.skeletons.show') : t('journey.skeletons.hide')
   const barButton = 'w-10 h-10 flex-shrink-0 rounded-lg bg-surface-elevated backdrop-blur-lg border border-edge shadow-lg text-content-secondary flex items-center justify-center hover:bg-surface-hover active:scale-95 transition-transform'
+  const showTextEditor = readOnlyPreview && (myRole === 'owner' || myRole === 'editor')
 
   // Adding photos hangs off the controls row, which is hidden below 1024px, so
   // the gallery takes the actions over there instead. Exactly one host renders
@@ -151,7 +154,7 @@ export function JourneyDetailPageDesktop({ journeyId, embedded = false }: Journe
         <button type="button"
           key={p.id}
           onClick={() => galleryBrowseRef.current?.(p.id)}
-          className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full text-[13px] font-semibold transition-transform hover:-translate-y-0.5"
+          className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full text-body font-semibold transition-transform hover:-translate-y-0.5"
           style={{ background: 'var(--vg-ink)', color: 'var(--vg-bg)' }}
         >
           <Image size={16} strokeWidth={2.4} />
@@ -161,7 +164,7 @@ export function JourneyDetailPageDesktop({ journeyId, embedded = false }: Journe
       <button type="button"
         onClick={() => galleryUploadRef.current?.()}
         disabled={galleryUploadProgress !== null}
-        className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full text-[13px] font-semibold transition-transform hover:-translate-y-0.5 disabled:opacity-70 disabled:hover:translate-y-0"
+        className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full text-body font-semibold transition-transform hover:-translate-y-0.5 disabled:opacity-70 disabled:hover:translate-y-0"
         style={{ background: 'var(--vg-ink)', color: 'var(--vg-bg)' }}
       >
         {galleryUploadProgress ? (
@@ -263,14 +266,15 @@ export function JourneyDetailPageDesktop({ journeyId, embedded = false }: Journe
           </div>
 
           <div className="flex items-center gap-1.5">
-            <button type="button"
+            {showTextEditor && <PreviewJournalEditor key={current.id} journeyId={current.id} className={barButton} />}
+            {!readOnlyPreview && <button type="button"
               onClick={openStudio}
               onMouseEnter={prefetchStudio}
               aria-label={t('journey.studio.openAria')}
               className={barButton}
             >
               <BookOpen size={16} />
-            </button>
+            </button>}
             <button type="button"
               onClick={toggleSkeletons}
               aria-label={skeletonLabel}
@@ -355,14 +359,16 @@ export function JourneyDetailPageDesktop({ journeyId, embedded = false }: Journe
                     </div>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <button type="button"
+                    {showTextEditor && <PreviewJournalEditor key={current.id} journeyId={current.id}
+                      className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-white/15 hover:bg-white/25" />}
+                    {!readOnlyPreview && <button type="button"
                       onClick={openStudio}
                       onMouseEnter={prefetchStudio}
                       className="inline-flex h-[34px] items-center gap-1.5 px-3.5 rounded-full bg-white/15 backdrop-blur border border-white/15 text-[12px] font-semibold hover:bg-white/25"
                     >
                       <BookOpen size={14} />
                       {t('journey.studio.open')}
-                    </button>
+                    </button>}
                     <div className="relative group">
                       <button type="button"
                         onClick={toggleSkeletons}

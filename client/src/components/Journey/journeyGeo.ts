@@ -18,9 +18,11 @@ export interface GeoPoint {
   lng: number;
 }
 
-export function isValidGeoPoint(point: Partial<GeoPoint> | null | undefined): point is GeoPoint {
+export function isValidGeoPoint(point: { lat?: unknown; lng?: unknown } | null | undefined): point is GeoPoint {
   return (
     !!point &&
+    typeof point.lat === 'number' &&
+    typeof point.lng === 'number' &&
     Number.isFinite(point.lat) &&
     Number.isFinite(point.lng) &&
     point.lat >= -90 &&

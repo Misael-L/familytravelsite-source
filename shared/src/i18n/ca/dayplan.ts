@@ -1,6 +1,20 @@
 import type { TranslationStrings } from '../types';
 
 const dayplan: TranslationStrings = {
+  'planner.relativeDays.one': '{count} dia · Dates sense triar',
+  'planner.relativeDatesHelp.one':
+    'Tria l’inici del teu itinerari de {count} dia. Els dies, les visites i les notes conserven el seu lloc.',
+  'planner.relativeDays': '{count} dies · Dates sense triar',
+  'planner.chooseTripDates': 'Tria les dates del viatge',
+  'planner.chooseDates': 'Tria les dates',
+  'planner.relativeDatesHelp':
+    'Tria l’inici del teu itinerari de {count} dies. Els dies, les visites i les notes conserven el seu lloc.',
+  'planner.assignedEnd': 'Acaba el {date}',
+  'planner.saveDates': 'Desa les dates',
+  'planner.retryDateSave': 'Torna a provar de desar',
+  'planner.reloadDates': 'Torna a carregar el viatge abans de triar les dates.',
+  'planner.saveDatesError': 'No s’han pogut desar les dates del viatge. Torna-ho a provar.',
+  'planner.tripStartDate': 'Data d’inici del viatge',
   'dayplan.icsTooltip': 'Exporta el calendari (ICS)',
   'dayplan.emptyDay': 'No hi ha llocs planificats per a aquest dia',
   'dayplan.addPlaceHere': 'Afegeix un lloc a aquest dia',

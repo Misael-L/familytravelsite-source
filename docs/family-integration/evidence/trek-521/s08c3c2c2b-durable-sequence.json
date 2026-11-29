@@ -1,0 +1,306 @@
+{
+  "format": "family-s08c3c2c2b-durable-sequence-v1",
+  "date": "2026-11-28",
+  "status": "local_combined_tested",
+  "implementation_commit": "44dadb41af33c716a8faefbaf5f12832ffad4f70",
+  "helper_tests": {
+    "format": "family-durable-release-helper-tests-v1",
+    "tests": {
+      "family/maintenance_replay": 4,
+      "family/media_barrier": 2,
+      "family/media_control": 20,
+      "family/release_maintenance": 13,
+      "family/recovery_migration": 4,
+      "family/recovery_target": 4,
+      "family/release_recovery": 4,
+      "backend/psql_channel": 19,
+      "backend/edge_release_inputs": 9,
+      "backend/release_auth_policy": 5,
+      "backend/edge_offline_artifact": 9,
+      "backend/auth_transport": 23,
+      "backend/edge_transport": 21,
+      "backend/release_sequence": 23,
+      "family/website_component_source": 27
+    },
+    "helper_total": 160,
+    "exporter_regressions": 27,
+    "skipped": 0,
+    "all_passed": true
+  },
+  "durable_journal": {
+    "new_contract_cases": 23,
+    "ordered_actions": 9,
+    "fixed_total_budget_seconds_max": 600,
+    "records_max": 128,
+    "bytes_max": 262144,
+    "private_directory_mode": "0700",
+    "private_file_mode": "0600",
+    "exclusive_process_and_thread_ownership": true,
+    "canonical_hash_chain_and_separate_HEAD": true,
+    "intent_and_capture_commitment_synced_before_mutation": true,
+    "fsync_and_native_FULLFSYNC_when_available": true,
+    "reopen_needs_fresh_external_validation": true,
+    "unknown_or_absent_outcome_never_retried": true,
+    "expiry_does_not_reset_on_open": true,
+    "expired_run_can_record_readback_but_cannot_continue_mutations": true,
+    "unknown_receipt_fields_credentials_and_source_bodies_refused": true,
+    "scope": "Corruption detection and operational recovery; not protection against the local owner rewriting both log and head, or a physical power-cut test."
+  },
+  "combined_rehearsal": {
+    "checks": {
+      "durable_uncertain_database": {
+        "passed": true
+      },
+      "API_stays_paused_after_loss_0": {
+        "passed": true
+      },
+      "restart_0_cannot_replay": {
+        "passed": true
+      },
+      "recovery_1_uses_only_fresh_inspection": {
+        "passed": true
+      },
+      "durable_uncertain_edge_finalize-private-upload": {
+        "passed": true
+      },
+      "API_stays_paused_after_loss_1": {
+        "passed": true
+      },
+      "restart_1_cannot_replay": {
+        "passed": true
+      },
+      "recovery_2_uses_only_fresh_inspection": {
+        "passed": true
+      },
+      "durable_uncertain_auth": {
+        "passed": true
+      },
+      "API_stays_paused_after_loss_2": {
+        "passed": true
+      },
+      "restart_2_cannot_replay": {
+        "passed": true
+      },
+      "recovery_3_uses_only_fresh_inspection": {
+        "passed": true
+      },
+      "combined_sequence_completes_all_nine_steps": {
+        "passed": true
+      },
+      "no_database_or_network_mutation_is_repeated": {
+        "passed": true
+      },
+      "all_three_injected_losses_were_seen": {
+        "passed": true
+      },
+      "exactly_four_TLS_deployments_and_one_Auth_patch": {
+        "passed": true
+      },
+      "secure_reopen_matches_the_precomputed_complete_poststate": {
+        "passed": true
+      },
+      "permanent_hook_retired_ACLs_and_scheduler_survive_reopen": {
+        "passed": true
+      },
+      "all_owned_SQL_clients_are_reaped": {
+        "passed": true
+      }
+    },
+    "check_count": 19,
+    "qualified_engine": {
+      "postgres": "17.12.0.000",
+      "version": "17.12",
+      "require_qualified_visit_tzdata_passed": true,
+      "guard_unchanged": true,
+      "hosted_changes": 0
+    },
+    "ordered_actions": [
+      "pause",
+      "database",
+      "edge:approve-access-request",
+      "edge:finalize-private-upload",
+      "edge:get-family-export-download",
+      "edge:dispatch-family-exports",
+      "auth",
+      "acceptance",
+      "reopen"
+    ],
+    "forward_migration_files": 7,
+    "four_exact_Edge_artifacts_uploaded_over_real_local_TLS": true,
+    "complete_artifact_files": 16,
+    "local_Auth_PATCHes": 1,
+    "local_Edge_deployments": 4,
+    "fault_boundaries": [
+      "After native COMMIT acknowledgement but before durable journal acceptance.",
+      "After Edge installation with the HTTP reply lost.",
+      "After the one-field Auth update with the HTTP reply lost."
+    ],
+    "API_pause_preserved_during_all_three_interruptions": true,
+    "fresh_readback_recovers_without_repeating_any_mutation": true,
+    "capture_digest_retained_before_COMMIT": true,
+    "reopen_matches_precomputed_full_poststate": true,
+    "permanent_hook_retired_commands_current_ACLs_and_scheduler_preserved": true,
+    "HTTP_admission_cases": 15,
+    "post_reopen_member_bootstrap_resumes": true,
+    "SQL_contract_assertions": 204,
+    "SQL_suites": [
+      {
+        "file": "supabase/tests/family_export_attempt_fencing.sql",
+        "source_sha256": "10f723b14fed9bfe8f7bfb70102d4ec7ea7230c9a903e615155e581bf272f207",
+        "assertions": 24,
+        "all_passed": true,
+        "fixtures_rolled_back": true
+      },
+      {
+        "file": "supabase/tests/family_export_artifact_retention.sql",
+        "source_sha256": "c6b359682f450c48f54c2123a720f4e4e37ac3aff463e2ad06755e966cc78596",
+        "assertions": 34,
+        "all_passed": true,
+        "fixtures_rolled_back": true
+      },
+      {
+        "file": "supabase/tests/family_security_session_boundary.sql",
+        "source_sha256": "5ba4a2c4f97fb41ca38643463559cd4e204d40ea975c978f58d0ed1cbd8f49c8",
+        "assertions": 74,
+        "all_passed": true,
+        "fixtures_rolled_back": true
+      },
+      {
+        "file": "supabase/tests/family_private_api_assurance.sql",
+        "source_sha256": "b3337c4091470e1a3cbe7deb5f985f0e4692d388547c37e9ecef37df0d9fa13e",
+        "assertions": 36,
+        "all_passed": true,
+        "fixtures_rolled_back": true
+      },
+      {
+        "file": "supabase/tests/family_flexible_trip_calendar.sql",
+        "source_sha256": "77639a532531e40d4b44ea2e19b60ac81a33af3605faf4ab4bf24dc896ea4c96",
+        "assertions": 30,
+        "all_passed": true,
+        "fixtures_rolled_back": true
+      },
+      {
+        "file": "supabase/tests/family_new_trip_cover.sql",
+        "source_sha256": "fab4e542216f7bfb6bb9658bf282a3040b0e6b85f24f97a2f0d47b48d6dd8de7",
+        "assertions": 6,
+        "all_passed": true,
+        "fixtures_rolled_back": true
+      }
+    ]
+  },
+  "precedence_corrections": [
+    "The first disposable fixture used a network suffix different from the existing loopback helper. Only its recorded containers were narrowed; one premature bootstrap attempt refused the unfinished fixture.",
+    "The initial fixture omitted the local postgres-version marker, selecting17.6. The calendar regression correctly refused timed edits. Its resources were removed; the final fixture pins cached17.12.0.000 by marker and exact image, checks the unchanged timezone guard before release work, and repeats the whole combined/204-assertion qualification.",
+    "Journal receipt fields are explicitly whitelisted, out-of-order calls fail before writes, capture is durable before COMMIT, and failed shutdown/recovery requires fresh validation even for a replacement sequence instance."
+  ],
+  "publication_scope": {
+    "source_commit": "44dadb41af33c716a8faefbaf5f12832ffad4f70",
+    "added_paths": [
+      "scripts/backend/release_journal.py",
+      "scripts/backend/release_sequence.py",
+      "scripts/backend/release_sequence.test.py"
+    ],
+    "updated_paths": [],
+    "exclusions": 661,
+    "other_existing_rows_unchanged": 658,
+    "mandatory_website_material_unchanged": true,
+    "scanner_rules_unchanged": true,
+    "exclusions_sha256": "266739280169c36ef24883ed0cddf0cb563ec865998c794d824bfd903b98144f"
+  },
+  "private_proofs": [
+    {
+      "path": "/private/tmp/family-release-sequence-final-20261128/helper-proof.json",
+      "sha256": "922b72b34e9b8f0d674a282fffb69cf1e955ecc051324016073769106ebe8d54"
+    },
+    {
+      "path": "/private/tmp/family-release-sequence-final-20261128/combined-proof.json",
+      "sha256": "3d139ef573017ce2ccf46a9e87869908208b8d380189a2ac27bf792795f493a1"
+    },
+    {
+      "path": "/private/tmp/family-release-sequence-final-20261128/engine-proof.json",
+      "sha256": "8fffc07166c783fb50eb404911d8c3ced899ee7e5658465c63b574e1ff4051b3"
+    },
+    {
+      "path": "/private/tmp/family-release-sequence-final-20261128/initial-HTTP-proof.json",
+      "sha256": "e3bf329dd7f6641b736b49ce39ce3f97b7191449d3cee67770466a4108fc5738"
+    },
+    {
+      "path": "/private/tmp/family-release-sequence-final-20261128/post-reopen-proof.json",
+      "sha256": "85e5a1d85cfcd8373852a13ac5bfd7efa01d9d266cf7add8e6a49038cd1cd23a"
+    },
+    {
+      "path": "/private/tmp/family-release-sequence-final-20261128/pipeline-proof.json",
+      "sha256": "81875e33939c44644b1fd34a40e6597105bc568c2b22db83a26005d045eec289"
+    },
+    {
+      "path": "/private/tmp/family-release-sequence-final-20261128/cleanup-proof.json",
+      "sha256": "c57db115c1d4db3069532f727b8c1c98fa4d2e09665edbe7d228fc6b640c4fe5"
+    },
+    {
+      "path": "/private/tmp/family-release-sequence-final-20261128/source-scope-proof.json",
+      "sha256": "522cf603ec415d50ea9c9522453de4623dbb432167f310ebcfe32f672b295806"
+    },
+    {
+      "path": "/private/tmp/family-release-sequence-20261128/engine-mismatch-proof.json",
+      "sha256": "38ea4055ed47f1e38bb9a2336c54cdbf3977994eed2d940967370caf00bfb648"
+    },
+    {
+      "path": "/private/tmp/family-release-sequence-20261128/cleanup-proof.json",
+      "sha256": "c57db115c1d4db3069532f727b8c1c98fa4d2e09665edbe7d228fc6b640c4fe5"
+    }
+  ],
+  "private_recipe_hashes": {
+    "qualify-sequence.py": "28c336246c432317a34d33e9bc9b2aa47309cc80730fa2518fca39a9c578b6b7",
+    "post-checks.py": "fa5acdc48721595243aa841de7e9a93e3e893d470cb53525c1ada701b7f15def",
+    "run-final.py": "5f957343b00110640d2c58d94d3e7a0deaa379212bb72433f64d57c2d35814b3",
+    "start-services.py": "3f833491708283ee9b14af2cac272378c6fa42ea6ec7bf4fb8cf65b84ec589f4",
+    "service_support.py": "46e88e7c3d465a81373c381d3133c1799e1d073b680d9d775486b4e48b624640"
+  },
+  "scope_limitations": [
+    "Native COMMIT acknowledgement loss is already separately qualified; this fixture loses the result after native acknowledgement but before durable journal acceptance.",
+    "Journal ownership is reopened between driver instances; separate unit tests cover an actual process exit and cross-process ownership.",
+    "The acceptance receipt covers fixture schema/admission and transport state, not authenticated product flows or hosted installation.",
+    "Credential rebind integration, uncertain reopen readback, and exact website/source acceptance remain separate qualifications.",
+    "Production target/packet binding, journal-aware CLI credential rebind and actual uncertain-reopen inspection remain pending.",
+    "The total and per-call checks bound acceptance; each production driver must carry the remaining budget into its actual SQL/network/capture operations.",
+    "No hosted deployment, product-flow acceptance, source publication or website activation is established by the local fixture.",
+    "The synthetic capture is removed after the rehearsal; it is not a deployable recovery backup."
+  ],
+  "cleanup": {
+    "qualified_attempt": {
+      "owned_containers_removed": 6,
+      "owned_RAM_volumes_removed": 3,
+      "owned_networks_removed": 1,
+      "all_original_containers_volumes_networks_preserved": true,
+      "synthetic_dump_parts_removed": 2,
+      "source_backup_touched": false
+    },
+    "earlier_attempt": {
+      "owned_containers_removed": 6,
+      "owned_RAM_volumes_removed": 3,
+      "owned_networks_removed": 1,
+      "all_original_containers_volumes_networks_preserved": true,
+      "synthetic_dump_parts_removed": 2,
+      "source_backup_touched": false
+    },
+    "all_original_Docker_resources_preserved": true,
+    "source_backups_untouched": true,
+    "local_TLS_and_generated_SDK_fixtures_removed": true
+  },
+  "unchanged_inputs": {
+    "seven_migrations": true,
+    "canonical_Edge_sources_and_SDK_artifact": true,
+    "website_API_and_build_inputs": true,
+    "Auth_and_Edge_transports": true,
+    "scanner_rules": true
+  },
+  "hosted_changes": {
+    "credential_issuance": 0,
+    "database_migrations": 0,
+    "application_data": 0,
+    "Auth_policy": 0,
+    "Edge_deployments": 0,
+    "Cloudflare_activations": 0
+  },
+  "next": "Finish S08c3c2c2b production-target/packet binding, journal-aware CLI credential renewal and uncertain-reopen inspection. Then S08c3c3 closes authenticated/prior-client/forward-failure acceptance and exact website/source readiness."
+}

@@ -1,0 +1,268 @@
+{
+  "format": "family-s02-browser-security-v1",
+  "status": "implemented_and_local_tested",
+  "observed_at": "2026-11-27T04:23:24.175871+00:00",
+  "base_commit": "6820ccbfe03860d753d7483d212489bd6df14605",
+  "scope": "Actual Vite application build served by local Wrangler with enforced asset headers; synthetic Auth, Family RPC, map/weather/FX and media responses. This is website acceptance, not hosted SQL/RLS/Auth/Storage or official-app qualification.",
+  "fixes": [
+    "Generate CSP and HTTPS/framing/MIME/referrer/permission headers for the assets-only deployment using the exact selected backend and realtime origins.",
+    "Use the installed CSP-compatible HEIC decoder in all three image conversion paths; allow WebAssembly without JavaScript string evaluation.",
+    "Project PDF/ICS export from the current checked published planner with original UUIDs, scope fences and day-ID notes; reject stale, draft, failed and undated-calendar exports.",
+    "Keep the phone GPX action disabled until its Family backend exists, matching the desktop restriction.",
+    "Compare native day observations with canonical day metadata before arranging or binding Undo; valid numbered undated days remain usable.",
+    "Close old calendar-only writer paths on undated targets and handle nullable dates in snapshots, lodging defaults, timeline lookup, notes and legacy projections.",
+    "Correct existing reaction-menu/optional field types and lower the strict baseline by three; no allowed error count was increased."
+  ],
+  "browser": {
+    "passed": 26,
+    "failed": 0,
+    "skipped": 0,
+    "flaky": 0,
+    "profiles": [
+      "1440x1000 Chrome",
+      "390x844 Chromium with iPhone 13 emulation"
+    ],
+    "results": [
+      {
+        "project": "desktop",
+        "flow": "password sign-in reaches the Family dashboard through the approved backend",
+        "status": "passed"
+      },
+      {
+        "project": "phone",
+        "flow": "password sign-in reaches the Family dashboard through the approved backend",
+        "status": "passed"
+      },
+      {
+        "project": "desktop",
+        "flow": "a recovery session without a token waits, then accepts a new password",
+        "status": "passed"
+      },
+      {
+        "project": "phone",
+        "flow": "a recovery session without a token waits, then accepts a new password",
+        "status": "passed"
+      },
+      {
+        "project": "desktop",
+        "flow": "a missing recovery session shows the invalid link and does not submit",
+        "status": "passed"
+      },
+      {
+        "project": "phone",
+        "flow": "a missing recovery session shows the invalid link and does not submit",
+        "status": "passed"
+      },
+      {
+        "project": "desktop",
+        "flow": "a rejected password update stays on the form",
+        "status": "passed"
+      },
+      {
+        "project": "phone",
+        "flow": "a rejected password update stays on the form",
+        "status": "passed"
+      },
+      {
+        "project": "desktop",
+        "flow": "Family integrations stay closed and the published plan exports without Nest GPX",
+        "status": "passed"
+      },
+      {
+        "project": "phone",
+        "flow": "Family integrations stay closed and the published plan exports without Nest GPX",
+        "status": "passed"
+      },
+      {
+        "project": "desktop",
+        "flow": "the dashboard calendar button uses the Family feed",
+        "status": "passed"
+      },
+      {
+        "project": "phone",
+        "flow": "the dashboard calendar button uses the Family feed",
+        "status": "passed"
+      },
+      {
+        "project": "desktop",
+        "flow": "a failed schedule read does not export the published plan",
+        "status": "passed"
+      },
+      {
+        "project": "phone",
+        "flow": "a failed schedule read does not export the published plan",
+        "status": "passed"
+      },
+      {
+        "project": "desktop",
+        "flow": "the public login page links to the corresponding source",
+        "status": "passed"
+      },
+      {
+        "project": "phone",
+        "flow": "the public login page links to the corresponding source",
+        "status": "passed"
+      },
+      {
+        "project": "desktop",
+        "flow": "the native TREK planner loads with the Family backend and native map",
+        "status": "passed"
+      },
+      {
+        "project": "phone",
+        "flow": "the native TREK planner loads with the Family backend and native map",
+        "status": "passed"
+      },
+      {
+        "project": "desktop",
+        "flow": "copied hub, settings, notifications, Collections and Atlas load through Family connections",
+        "status": "passed"
+      },
+      {
+        "project": "phone",
+        "flow": "copied hub, settings, notifications, Collections and Atlas load through Family connections",
+        "status": "passed"
+      },
+      {
+        "project": "desktop",
+        "flow": "Cloudflare assets apply the policy to navigation and scripts without caching the descriptor",
+        "status": "passed"
+      },
+      {
+        "project": "phone",
+        "flow": "Cloudflare assets apply the policy to navigation and scripts without caching the descriptor",
+        "status": "passed"
+      },
+      {
+        "project": "desktop",
+        "flow": "the real decoder, blob workers, image preview and sandboxed print frame work without string evaluation",
+        "status": "passed"
+      },
+      {
+        "project": "phone",
+        "flow": "the real decoder, blob workers, image preview and sandboxed print frame work without string evaluation",
+        "status": "passed"
+      },
+      {
+        "project": "desktop",
+        "flow": "inline injection and an unrelated backend are blocked while approved backend fetches work",
+        "status": "passed"
+      },
+      {
+        "project": "phone",
+        "flow": "inline injection and an unrelated backend are blocked while approved backend fetches work",
+        "status": "passed"
+      }
+    ],
+    "raw_report_sha256": "6fad0138603bc587afb8fa4323a6560f8b74c9532351048ecd7a0e734dce624b"
+  },
+  "unit_suite": {
+    "files_passed": 250,
+    "files_skipped": 32,
+    "tests_passed": 6682,
+    "tests_skipped": 382,
+    "failed": 0,
+    "scope": "All Family integration tests plus HEIC, desktop export and affected chat tests; live-service tests remain explicitly skipped.",
+    "raw_log_sha256": "8bf9e338d7ac9d0100b62231854ce42d8bc0319534cc1681eace5182a945bf7c"
+  },
+  "other_checks": {
+    "header_origin_and_injection_tests": 4,
+    "family_calendar_export_tests": 7,
+    "client_typecheck": "passed",
+    "backend_typecheck": "passed",
+    "strict_ratchet": "passed at 460 existing errors; baseline lowered from 463",
+    "artifact_secret_scan": "passed, 438 files",
+    "backend_carryover": "120 files, 20 verified local patches, 42 additions",
+    "backend_import": "472 files and 186 immutable migrations; no new migration"
+  },
+  "candidate": {
+    "kind": "isolated_loopback_fixture_never_deploy",
+    "backend_origin": "http://127.0.0.1:5199",
+    "headers_sha256": "c71ab2cde94ffd6cf80d4ff905887f905a78804a44879ad7dc179dda81d07603",
+    "descriptor_sha256": "a59cea241d1a4037eafd14500416fae219a2bc2e15cbb9c872878f74f3eb4583",
+    "entry": {
+      "path": "/assets/index-CZKIco9a.js",
+      "bytes": 1234821,
+      "sha256": "e4ff5c696b3a08a54c199d2bc550790c17552f8e46a27a8ad1d4d82adfe207e1"
+    },
+    "heic_decoders": [
+      {
+        "name": "heic-to-Bc5H91xE.js",
+        "sha256": "e3811ff5f75f493e9c186ca0a6a8f31d6af75f2c9d5270056f0960aa9acc38c3"
+      },
+      {
+        "name": "heic-to-BzKytROt.js",
+        "sha256": "af5344ea617dfef0e20463b2914aaa8923487beb61c2678c85539fdffa40deb5"
+      }
+    ]
+  },
+  "source_input_sha256": {
+    "client/e2e/family/fixtures/security-cover.heic": "191cac40976946aebfc1c0204d1ca8fd50e017230c305a81f244929b4171b897",
+    "client/e2e/family/fixtures/security-cover.png": "71c4e1ad86b2e334f6fd86087f8357bd9825bb95f0ec6df7fe4c6a7a7aa32b59",
+    "client/e2e/family/fullFrontend.fixture.ts": "fa78ade8c54bbe7c6ca7ecb0d26e34e3a8f76f33acfac582304522b920020d96",
+    "client/e2e/family/fullFrontend.release.spec.ts": "5d1a0758a06d56c16c115c6e43e09cc296bed8b093321d92c7564a7958206f28",
+    "client/e2e/family/fullFrontend.spec.ts": "e48123cb3673b4eefb36dfa93f41bdf080c26fc97eb1f826c2a5d43b70210f99",
+    "client/e2e/family/securityHeaders.spec.ts": "ce3a172c8a5f0b5517e278878774a646fb3cca34bc62d6a646f6ec15e9033c7e",
+    "client/familySecurityHeaders.mjs": "88759cd91ff3d28492ea5d3c557e216c4984563aed996c6949114918f26a3a8e",
+    "client/familySecurityHeaders.test.mjs": "f604595b708a86263a406e8288ab24af73d5a1ccada918ef196be867c9ba9703",
+    "client/playwright.family.security.config.ts": "b5840d4fb5fd21da53506ba5b384d928af31d3c9c84c9629b4601007c0daf611",
+    "client/scripts/serve-family-security.mjs": "b0d7315f7e71e91d960eddb533cd02ffb33d04b736247ab30077feb0d9c88c1d",
+    "client/scripts/strict-baseline.json": "90c444a11243467c1a978ed20dc3c8138d1ae6a124bab50845b003460c81f1a7",
+    "client/scripts/verify-family-security.mjs": "6d85fe55b7c713e5cf7ee34b781e59b895fe95e33a76180c4d7b7ff2d1089cbd",
+    "client/src/components/Collab/useCollabChat.ts": "c3fbae1db68cd7856f2ad0c72812430f209c2bfaf57946e23cd2781728a55e5f",
+    "client/src/components/Roadtrip/FamilyRouteWaypointPanel.tsx": "3fb177c5aefeb42f339e0dfbf79293f41a64914ae9cdf896bd3da6dd4f4a11d1",
+    "client/src/integrations/family/FamilyPlannerBoundary.test.tsx": "435a570f8309adc20f5e4958e108261f6c7cdb6162906437526c7bc1e3bd82df",
+    "client/src/integrations/family/FamilyProposalDialog.dates.test.tsx": "e5ef1df373ad85b98889ef27c8a1be5927020e6c838ef6e644f1cffe9eaff623",
+    "client/src/integrations/family/applicationHandler.test.ts": "eef5de37cf98c7f3af68448e793b9f48461256d92cc82764814f4ff76385fa31",
+    "client/src/integrations/family/applicationHandler.ts": "49ba2e53b4feab659ca76df186fa700c395401778de060a5e090a81b38a11b41",
+    "client/src/integrations/family/completeTripRelations.ts": "7a9318680b539d49d982b372631a8dc00c0b477998f39609b14d7be651bb3453",
+    "client/src/integrations/family/completeTripSnapshot.test.ts": "7f2dee5a47d2d747365a046864045a66dcef6ffd0420ece0f74b13272152a839",
+    "client/src/integrations/family/legacy/components/Explore/ExploreHotelStayDialog.tsx": "ce0e5f671e6c93dcef75fd9ef02067a2bd72eb6b21231703dd3c3b8d1ad379a3",
+    "client/src/integrations/family/legacy/components/Planner/family/familyDayTimeline.ts": "381215df9a9a59edabdbc7d75444a3e1651348ab9889caa41323b7b892c9df58",
+    "client/src/integrations/family/legacy/data/supabase/scheduleItems.ts": "111b27b1eef7778bd816f280b8ec3e1bdfa21d46bfe16a7ddc50d08fce8681f0",
+    "client/src/integrations/family/legacy/lib/plan/familyPlanPdf.ts": "1da3d5c219b2e3bd752bbc7a7cc2cde7739b799f2f0438249d0eadb7456c311a",
+    "client/src/integrations/family/legacy/pages/FamilyFrontendController.tsx": "7af93c9e8b2f3ff188587d5136822f5bb7986dc5053ab6a82120b243c23ad5e3",
+    "client/src/integrations/family/legacy/pages/familyTripWorkspace/controllerItineraryActions.ts": "c75d2e0191696915b6106d65b904eb9d976ddb35b5c8fe99f5531a3759da9750",
+    "client/src/integrations/family/legacy/utils/convertHeic.ts": "7e51580b3daf313ec520043cbec1c0b9f6f2bc3ff466f411f578dfe737cf2bda",
+    "client/src/integrations/family/nativeStayActionGuard.test.ts": "7c69b36d8fae2a3714f405670ace2314343d21509a4c4f73a8f2e4735059d27a",
+    "client/src/integrations/family/nativeStayCreation.test.tsx": "e37233f045cf692931fe5462d4e886b4cce3872eaa9987f5912e0903b22a4e88",
+    "client/src/integrations/family/nativeStayCreation.ts": "4f410f7e7c5ac5553e31daaec797fb1ac7ac8b1a2e46102a69901a0de6bfa601",
+    "client/src/integrations/family/planExport.ts": "601df555271db2f819a16062721ae6c26f47ffddab6ef2ba32264b724d0a1d89",
+    "client/src/integrations/family/plannerCohortAssignments.ts": "54b46ff0cd90f68ce07a3f1f77e1cbc7f486c41d0ec8ec1411269beb66798c3e",
+    "client/src/integrations/family/plannerUndoBinding.test.tsx": "87766678acbf673644b594142581a8367949d4165a08c1706d2a77cbac9d673c",
+    "client/src/integrations/family/previewTourReads.test.ts": "cdf5c489083e8d485f97bef6998f6748c676c77ccd3678d3d1a2676664e3f025",
+    "client/src/integrations/family/publishedPlanExport.test.ts": "055faa30f8f92b7f7999b88d65328ea5c75c64d7450f2985f41dc32e654c249d",
+    "client/src/integrations/family/publishedPlanExport.ts": "cc767a992dc7129d6d276124ec0aa69594f602e8ab0a9e3a73343f888b11d317",
+    "client/src/mobile/screens/trip/sheets/MExportSheet.tsx": "87853be32b7b06750ad1b72f960203fe2800e67d893f7094a2cf018b267540da",
+    "client/src/utils/convertHeic.test.ts": "35cc643dbe2474779a46243ef869d64c4d4cf6c7648689894ef49abc1ed62e15",
+    "client/src/utils/convertHeic.ts": "eec6ab8ed4c6851d973653948ea5604ff7cf85b1e75a530e03fb202168455b23",
+    "client/tests/helpers/familyPlannerCohort/core.ts": "bbf7a3519b45168aea1c12bb8eb1dee6dff2bd1be3ea0b90a197c5b47eb65f9b",
+    "client/vite.config.js": "8edea13db08ec685a1f3874e4573ac2c45722987c136e7ac12f165d52a51f48b",
+    "docs/family-backend-carryover.json": "eba72efc2e1a48fea8b2139430f8504a9daf5af6ca6ce967f7f50c93d270c8ad",
+    "family-backend/src/data/supabase/scheduleItems.ts": "0c1ecd38cfa4399d9a0851a56e55a45b1d5b3f5a5809b4eeb3d1012b093dafc3",
+    "family-backend/src/lib/plan/familyPlanIcs.test.ts": "f2947121379c310b8d49e73d6f15d27394c6fe023442e77f07ebe4528f6201cb",
+    "family-backend/src/lib/plan/familyPlanIcs.ts": "a2941ebb21f7dc2bd638377ff9a0015e874ea6011e96073cf6e6abf986cd1c54",
+    "family-backend/src/utils/convertHeic.ts": "eec6ab8ed4c6851d973653948ea5604ff7cf85b1e75a530e03fb202168455b23",
+    "package.json": "9ac344d9ca4adba63a3a1f4af94c87a63497db0d5d644cba538f22a2ce2ae55c"
+  },
+  "reproduce": {
+    "command": "npm run verify:family-security",
+    "browser_override": "PLAYWRIGHT_CHROMIUM_CHANNEL=chrome for installed Chrome; default uses the installed Playwright Chromium",
+    "order": "Run before other checks that consume shared/dist so its shared-package build has exclusive access. The harness creates a fresh output, binds only loopback, blocks unknown/hosted backend traffic, and owns its server lifecycle."
+  },
+  "fixture_provenance": "Two 128x128 solid-color images generated locally using sharp and macOS sips. No user photo or external asset was used.",
+  "production_changes": {
+    "website": false,
+    "database": false,
+    "edge_functions": false,
+    "auth_settings": false,
+    "qa_reactivated": false,
+    "media_uploaded": false
+  },
+  "remaining_before_rollout": [
+    "Hosted Auth settings and redirect inventory",
+    "S03-S07 security, file and source-publication closure",
+    "Production-target candidate and staged acceptance",
+    "Official app and real device/WebView qualification remain A03/A08; these browser tests do not enable that capability."
+  ]
+}

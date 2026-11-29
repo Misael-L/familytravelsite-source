@@ -1,6 +1,12 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { addListener, removeListener } from '../../api/websocket'
 import { roadtripApi } from '../../api/client'
+import { hasReadOnlySession } from '../../db/readOnlySession'
+import { usePreviewRouteWaypoints } from '../../hooks/usePreviewRouteWaypoints'
+import { isFamilyRoadtripToursPreview, isHostedRoadtripToursReadOnly } from '../../integrations/family/routePlanningPreview'
+import type { WaypointView } from '../../integrations/family/routeWaypointContract'
+import { previewVias } from '../../integrations/family/routeWaypointPreviewData'
+import type { AssignmentsMap } from '../../types'
 import { useNetworkMode } from '../../hooks/useNetworkMode'
 import { isEmptyReanchoring, type Reanchoring } from './roadtripModel'
 import type { RoadtripDayTrack, RoadtripVia } from '@trek/shared'
@@ -52,6 +58,8 @@ export interface RoadtripVias {
    * and dropping it.
    */
   editable: boolean
+  /** The Family preview uses its single-waypoint command for map gestures. */
+  preview?: { tripId: number | string; view: WaypointView | null; editable: boolean }
   add: (dayId: number, afterOrderIndex: number, lat: number, lng: number) => Promise<void>
   /**
    * Lay a chain of vias on one day, optionally clearing the legs it fills first.
@@ -101,7 +109,12 @@ function omit<T>(map: Record<number, T>, dayId: number): Record<number, T> {
   return next
 }
 
-export function useRoadtripVias(tripId: number | string | null, active: boolean): RoadtripVias {
+const EMPTY_ASSIGNMENTS: AssignmentsMap = {}
+
+export function useRoadtripVias(tripId: number | string | null, active: boolean, assignments = EMPTY_ASSIGNMENTS): RoadtripVias {
+  const familyWaypoints = isFamilyRoadtripToursPreview()
+  const waypointSnapshot = usePreviewRouteWaypoints(tripId, active && familyWaypoints)
+  const projected = useMemo(() => previewVias(waypointSnapshot.view, assignments), [waypointSnapshot.view, assignments])
   const [byDay, setByDay] = useState<Record<number, RoadtripVia[]>>(EMPTY)
   const [trackByDay, setTrackByDay] = useState<Record<number, RoadtripDayTrack>>(EMPTY_TRACKS)
   /**
@@ -123,7 +136,7 @@ export function useRoadtripVias(tripId: number | string | null, active: boolean)
   }, [])
 
   const reload = useCallback(async () => {
-    if (!tripId || !active) { setByDay(EMPTY); setTrackByDay(EMPTY_TRACKS); return }
+    if (!tripId || !active || familyWaypoints) { setByDay(EMPTY); setTrackByDay(EMPTY_TRACKS); return }
     try {
       const { vias, tracks } = await roadtripApi.listVias(tripId)
       setByDay(group(vias))
@@ -151,7 +164,7 @@ export function useRoadtripVias(tripId: number | string | null, active: boolean)
       }
       setStale(true)
     }
-  }, [tripId, active, group])
+  }, [tripId, active, familyWaypoints, group])
 
   useEffect(() => { void reload() }, [reload])
 
@@ -224,7 +237,8 @@ export function useRoadtripVias(tripId: number | string | null, active: boolean)
   }, [tripId, reload])
 
   const reanchor = useCallback(async (dayId: number, plan: Reanchoring) => {
-    if (!tripId || isEmptyReanchoring(plan)) return
+    // The Family reader projects waypoints from pairs of visit IDs. It has no positional anchors.
+    if (!tripId || isHostedRoadtripToursReadOnly() || isEmptyReanchoring(plan)) return
     await roadtripApi.reanchorVias(tripId, dayId, plan)
     await reload()
   }, [tripId, reload])
@@ -235,5 +249,13 @@ export function useRoadtripVias(tripId: number | string | null, active: boolean)
     await reload()
   }, [tripId, reload])
 
-  return { byDay, trackByDay, stale, editable: !offline, add, addMany, move, remove, reanchor }
+  return {
+    byDay: familyWaypoints ? projected : byDay,
+    trackByDay,
+    stale: familyWaypoints ? waypointSnapshot.failed : stale,
+    preview: familyWaypoints && tripId ? {
+      tripId, view: waypointSnapshot.view,
+      editable: !!waypointSnapshot.view?.editable && !waypointSnapshot.offline && !waypointSnapshot.failed && !hasReadOnlySession(),
+    } : undefined,
+    editable: !familyWaypoints && !offline, add, addMany, move, remove, reanchor }
 }

@@ -2,7 +2,15 @@ import type { RoadtripVia } from '@trek/shared';
 import { describe, expect, it } from 'vitest';
 import { buildAssignment, buildPlace } from '../../tests/helpers/factories';
 import type { AssignmentsMap, RouteSegment } from '../types';
-import { dayViaLookup, foldViaLegs, roadtripStopList, threadVias, viaKeyOf, viasOnDayLeg } from './dayRouteVias';
+import {
+  dayViaLookup,
+  foldViaLegs,
+  roadtripStopList,
+  roadtripVisitOrder,
+  threadVias,
+  viaKeyOf,
+  viasOnDayLeg,
+} from './dayRouteVias';
 
 const leg = (distance: number): RouteSegment => ({
   mid: [0, 0],
@@ -57,6 +65,13 @@ describe('dayRouteVias (#2580)', () => {
   it('FE-MAP-DRV-001: the stop list is the stored order with coordinates, hidden rows included', () => {
     expect(roadtripStopList(STORED['1']).map((a) => a.id)).toEqual([10, 11, 13, 14]);
     expect(roadtripStopList(undefined)).toEqual([]);
+  });
+
+  it('reorders mapped stops without dropping any visit outside the Road trip rail', () => {
+    expect(roadtripVisitOrder(STORED['1'], 13, 1)).toEqual([10, 13, 11, 12, 14]);
+    expect(roadtripVisitOrder(STORED['1'], 13, 2)).toBeNull();
+    expect(roadtripVisitOrder(STORED['1'], 99, 1)).toBeNull();
+    expect(STORED['1'].map((visit) => visit.id)).toEqual([14, 11, 10, 12, 13]);
   });
 
   it('FE-MAP-DRV-002: a leg gets the vias filed behind its first stop, in sequence', () => {

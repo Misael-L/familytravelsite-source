@@ -160,22 +160,25 @@ export class TripApplicationRoutes {
   }
 }
 import type { ApplicationFileObservation, ApplicationStageProposal, TripDataContext } from './applicationHandler';
-export function nativeApplicationAddons(f: { isEnabled: (name: 'vacay' | 'journey' | 'collections') => boolean }) {
+export function nativeApplicationAddons(
+  f: { isEnabled: (name: 'vacay' | 'journey' | 'collections') => boolean },
+  routePlanning = false
+) {
   const globalNav: Record<string, string> = {
     vacay: 'CalendarDays',
-    journey: 'Compass',
     atlas: 'Globe',
     collections: 'Bookmark',
+    journey: 'Compass',
   };
   const enabled: Record<string, boolean> = {
     packing: true,
     budget: true,
     documents: true,
     vacay: f.isEnabled('vacay'),
-    journey: f.isEnabled('journey'),
     atlas: true,
     collections: f.isEnabled('collections'),
-    roadtrip: false,
+    journey: f.isEnabled('journey'),
+    roadtrip: routePlanning,
     tours: false,
     collab: false,
   };

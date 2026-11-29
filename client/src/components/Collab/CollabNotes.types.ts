@@ -22,6 +22,8 @@ export interface CollabNote {
   user_id: number
   created_at: string
   updated_at?: string
+  revision?: number
+  trashed_at?: string | null
   author?: { username: string; avatar: string | null }
   user?: { username: string; avatar: string | null }
   files?: NoteFile[]

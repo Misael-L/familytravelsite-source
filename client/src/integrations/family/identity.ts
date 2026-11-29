@@ -10,6 +10,10 @@ export type IdentityKind =
   | 'expense'
   | 'file'
   | 'note'
+  | 'collabNote'
+  | 'collabLink'
+  | 'collabMessage'
+  | 'collabPoll'
   | 'packing'
   | 'todo'
   | 'category'
@@ -32,7 +36,8 @@ export type IdentityKind =
   | 'collectionItem'
   | 'calendarPlan'
   | 'holidayCalendar'
-  | 'notification';
+  | 'notification'
+  | 'waypoint';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const KINDS = new Set<IdentityKind>([
   'person',
@@ -45,6 +50,10 @@ const KINDS = new Set<IdentityKind>([
   'expense',
   'file',
   'note',
+  'collabNote',
+  'collabLink',
+  'collabMessage',
+  'collabPoll',
   'packing',
   'todo',
   'category',
@@ -68,6 +77,7 @@ const KINDS = new Set<IdentityKind>([
   'calendarPlan',
   'holidayCalendar',
   'notification',
+  'waypoint',
 ]);
 type Identity = { kind: IdentityKind; uuid: string; key: number };
 export interface IdentityStorage {

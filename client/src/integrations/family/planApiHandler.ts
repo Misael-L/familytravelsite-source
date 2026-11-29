@@ -1,4 +1,5 @@
 import { handleFamilyBookingCalendar } from './bookingCalendarHandler';
+import { handleFamilyBookingCreation } from './bookingCreationHandler';
 import { handleFamilyBookingDetails } from './bookingDetailsHandler';
 import { handleFamilyBookingStayView } from './bookingStayRead';
 import { handleFamilyDestinationBridge } from './destinationBridge';
@@ -23,6 +24,7 @@ import { handleFamilyVisitForm } from './visitFormHandler';
 import { handleFamilyVisitTiming } from './visitTiming';
 
 const handlers = [
+  handleFamilyBookingCreation,
   handleFamilyBookingStayView,
   handleFamilyStays,
   handleFamilyGovernance,

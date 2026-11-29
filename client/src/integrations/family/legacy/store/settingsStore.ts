@@ -49,6 +49,10 @@ export const hasStoredLanguage = (): boolean => !!readLocal('app_language');
 
 const LOCAL_MAP_3D_KEY = 'fta_mapbox_3d_enabled';
 const LOCAL_MAP_QUALITY_KEY = 'fta_mapbox_quality_mode';
+const LOCAL_MAPLIBRE_3D_KEY = 'fta_maplibre_3d_enabled';
+const LOCAL_MAPLIBRE_QUALITY_KEY = 'fta_maplibre_quality_mode';
+const LOCAL_MAPLIBRE_GLOBE_KEY = 'fta_maplibre_globe_enabled';
+const LOCAL_MAPLIBRE_TERRAIN_KEY = 'fta_maplibre_terrain_enabled';
 
 // The effective client-side defaults for a fresh instance. The server sends no value for
 // a setting an admin hasn't defaulted (see settingsService.getAdminUserDefaults), so these
@@ -76,6 +80,10 @@ export const DEFAULT_SETTINGS: Settings = {
   maplibre_style: '',
   mapbox_3d_enabled: true,
   mapbox_quality_mode: false,
+  maplibre_3d_enabled: false,
+  maplibre_quality_mode: false,
+  maplibre_globe_enabled: false,
+  maplibre_terrain_enabled: false,
   dashboard_fx_from: 'EUR',
   dashboard_fx_to: 'USD',
   appearance: DEFAULT_APPEARANCE,
@@ -135,6 +143,16 @@ function patchFromPortableKey(key: PortableSettingKey, value: Settings[keyof Set
 }
 
 function saveLocalMapSettings(settings: Partial<Settings>) {
+  if (settings.maplibre_globe_enabled !== undefined)
+    writeLocal(LOCAL_MAPLIBRE_GLOBE_KEY, String(!!settings.maplibre_globe_enabled));
+  if (settings.maplibre_terrain_enabled !== undefined)
+    writeLocal(LOCAL_MAPLIBRE_TERRAIN_KEY, String(!!settings.maplibre_terrain_enabled));
+  if (settings.maplibre_3d_enabled !== undefined) {
+    writeLocal(LOCAL_MAPLIBRE_3D_KEY, String(!!settings.maplibre_3d_enabled));
+  }
+  if (settings.maplibre_quality_mode !== undefined) {
+    writeLocal(LOCAL_MAPLIBRE_QUALITY_KEY, String(!!settings.maplibre_quality_mode));
+  }
   if (settings.mapbox_3d_enabled !== undefined) {
     writeLocal(LOCAL_MAP_3D_KEY, String(!!settings.mapbox_3d_enabled));
   }
@@ -187,9 +205,15 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
     const envToken = getMapboxAccessToken() ?? '';
     const mapbox3d = readLocal(LOCAL_MAP_3D_KEY);
     const mapboxQuality = readLocal(LOCAL_MAP_QUALITY_KEY);
+    const maplibre3d = readLocal(LOCAL_MAPLIBRE_3D_KEY);
+    const maplibreQuality = readLocal(LOCAL_MAPLIBRE_QUALITY_KEY);
     set((state) => ({
       settings: {
         ...state.settings,
+        maplibre_3d_enabled: maplibre3d === 'true',
+        maplibre_quality_mode: maplibreQuality === 'true',
+        maplibre_globe_enabled: readLocal(LOCAL_MAPLIBRE_GLOBE_KEY) === 'true',
+        maplibre_terrain_enabled: readLocal(LOCAL_MAPLIBRE_TERRAIN_KEY) === 'true',
         mapbox_access_token: envToken || state.settings.mapbox_access_token,
         mapbox_3d_enabled: mapbox3d == null ? state.settings.mapbox_3d_enabled : mapbox3d === 'true',
         mapbox_quality_mode: mapboxQuality == null ? state.settings.mapbox_quality_mode : mapboxQuality === 'true',
@@ -232,6 +256,10 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
     }));
     if (key === 'language') writeLocal('app_language', value as string);
     if (getDataPlane() === 'supabase') {
+      if (key === 'maplibre_globe_enabled') writeLocal(LOCAL_MAPLIBRE_GLOBE_KEY, String(!!value));
+      if (key === 'maplibre_terrain_enabled') writeLocal(LOCAL_MAPLIBRE_TERRAIN_KEY, String(!!value));
+      if (key === 'maplibre_3d_enabled') writeLocal(LOCAL_MAPLIBRE_3D_KEY, String(!!value));
+      if (key === 'maplibre_quality_mode') writeLocal(LOCAL_MAPLIBRE_QUALITY_KEY, String(!!value));
       if (key === 'mapbox_3d_enabled') writeLocal(LOCAL_MAP_3D_KEY, String(!!value));
       if (key === 'mapbox_quality_mode') writeLocal(LOCAL_MAP_QUALITY_KEY, String(!!value));
       if (isPortableSettingKey(key)) {

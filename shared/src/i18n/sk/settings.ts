@@ -1,6 +1,7 @@
 import type { TranslationStrings } from '../types';
 
 const settings: TranslationStrings = {
+  'settings.about.licenses': 'Licencie a poďakovania',
   'settings.offline.deviceRecovery': 'Obnoviť nepriradenú prácu v tomto zariadení',
   'settings.title': 'Nastavenia',
   'settings.subtitle': 'Upravte svoje osobné nastavenia',
@@ -70,6 +71,11 @@ const settings: TranslationStrings = {
   'settings.mapStyleHint': 'Predvoľba alebo vaša vlastná URL mapbox://styles/USER/ID',
   'settings.mapOpenFreeMapStylePlaceholder': 'Vyberte štýl OpenFreeMap',
   'settings.mapOpenFreeMapStyleHint': 'Predvoľba alebo URL štýlu OpenFreeMap. Štýly OpenFreeMap fungujú bez tokenu.',
+  'settings.mapTilted3d': 'Naklonený 3D pohľad',
+  'settings.mapSmoothEdges': 'Hladšie hrany mapy',
+  'settings.mapRetainedChoice': "Uložená voľba Mapbox zostáva zachovaná. V tejto verzii sa zobrazuje {map}.",
+  'settings.mapGlobeView': 'Zobrazenie zemegule',
+  'settings.mapTerrainRelief': 'Reliéf terénu',
   'settings.map3dBuildings': '3D budovy a terén',
   'settings.map3dHint': 'Náklon + skutočné 3D vyvýšenie budov — funguje s každým štýlom, vrátane satelitu.',
   'settings.mapHighQuality': 'Režim vysokej kvality',

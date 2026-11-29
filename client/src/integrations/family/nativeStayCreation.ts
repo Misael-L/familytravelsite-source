@@ -36,7 +36,12 @@ export function nativeStayCreationDraft(
     location = core.planner.state.locations.find((l) => l.id === ids.uuid('place', nativeId(body.place_id))),
     arrival = core.days.find((d) => d.id === ids.uuid('day', nativeId(body.start_day_id))),
     departure = core.days.find((d) => d.id === ids.uuid('day', nativeId(body.end_day_id)));
-  if (!eligibleOriginalLodging(location) || !arrival || !departure || departure.civil_day < arrival.civil_day)
+  if (
+    !eligibleOriginalLodging(location) ||
+    !arrival?.civil_day ||
+    !departure?.civil_day ||
+    departure.civil_day < arrival.civil_day
+  )
     throw nativeStayRefusal('Choose an available saved hotel/manual lodging and the original Trip calendar.');
   const patch = stayPatch.parse({
     location_id: location.id,

@@ -1,3 +1,5 @@
+import './validationRuntime'
+import './integrations/family/invitationEntry'
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
@@ -25,6 +27,7 @@ import '@fontsource/geist-sans/600.css'
 // several .leaflet-* styles.
 import 'leaflet/dist/leaflet.css'
 import './index.css'
+import './styles/rangeSlider.css'
 import './native/nativeApp.css'
 import './styles/rtl.css'
 import './styles/ferratas.css'

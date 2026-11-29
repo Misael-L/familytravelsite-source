@@ -69,6 +69,24 @@ describe('useTripPlanner — bootstrap', () => {
     expect(toasts.some((t) => t.type === 'error')).toBe(true);
   });
 
+  it('withholds the previously loaded trip when another Family trip fails to open', async () => {
+    vi.spyOn(runtime, 'isFamilyFrontendActive').mockReturnValue(true);
+    const previousTrip = seedTrip();
+    const { result, rerender } = await renderPlanner();
+    expect(result.current.trip).toBe(previousTrip);
+
+    fixtureState.actions.loadTrip.mockRejectedValue(
+      new Error('Retained records require explicit classification or bridging.')
+    );
+    fixtureState.routeParams = { id: '43' };
+    await act(async () => rerender());
+
+    expect(fixtureState.actions.loadTrip).toHaveBeenLastCalledWith(43);
+    expect(result.current.trip).toBeNull();
+    expect(useTripStore.getState().trip).toBe(previousTrip);
+    expect(navigate).not.toHaveBeenCalled();
+  });
+
   it('FE-TP-HOOK-003: an id-less route yields NaN and skips every trip-scoped load', async () => {
     fixtureState.routeParams = {};
     seedTrip();

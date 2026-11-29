@@ -1,6 +1,17 @@
 import type { TranslationStrings } from '../types';
 
 const dayplan: TranslationStrings = {
+  'planner.relativeDays': '{count} hari · Tanggal belum dipilih',
+  'planner.chooseTripDates': 'Pilih tanggal perjalanan',
+  'planner.chooseDates': 'Pilih tanggal',
+  'planner.relativeDatesHelp':
+    'Pilih awal rencana perjalanan {count} hari Anda. Hari, kunjungan, dan catatan tetap pada tempatnya.',
+  'planner.assignedEnd': 'Berakhir {date}',
+  'planner.saveDates': 'Simpan tanggal',
+  'planner.retryDateSave': 'Coba simpan lagi',
+  'planner.reloadDates': 'Muat ulang perjalanan sebelum memilih tanggal.',
+  'planner.saveDatesError': 'Tanggal perjalanan tidak dapat disimpan. Coba lagi.',
+  'planner.tripStartDate': 'Tanggal mulai perjalanan',
   'dayplan.icsTooltip': 'Ekspor kalender (ICS)',
   'dayplan.emptyDay': 'Belum ada tempat yang direncanakan untuk hari ini',
   'dayplan.addPlaceHere': 'Tambah tempat ke hari ini',

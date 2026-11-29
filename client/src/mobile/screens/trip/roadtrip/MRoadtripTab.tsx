@@ -15,6 +15,8 @@ import MPlanOnDesktopBadge from '../../../components/MPlanOnDesktopBadge'
 import { formatDurationShort } from '../../../../components/Roadtrip/roadtripModel'
 import { navigationTargetLabel, getNavigationTargets } from '../../../../components/Planner/placeNavigation'
 import { useSettingsStore } from '../../../../store/settingsStore'
+import { isHostedRoadtripToursReadOnly } from '../../../../integrations/family/routePlanningPreview'
+import { hasReadOnlyBuild } from '../../../../db/readOnlySession'
 import { formatDistance } from '../../../../utils/units'
 import { formatClockTime } from '../../../../utils/formatters'
 import type { MTripTabPanelProps } from '../MTripShell'
@@ -54,6 +56,11 @@ export default function MRoadtripTab({ planner, shell }: MTripTabPanelProps) {
   const chrome: RowChrome = { t, unit, is12h }
 
   const stage = rt.stage
+  const previewMessage = isHostedRoadtripToursReadOnly()
+    ? 'family.routePlanning.savedStops'
+    : planner.routePlanningPreview
+      ? hasReadOnlyBuild() ? 'family.routePlanning.readOnly' : 'family.routePlanning.preview'
+      : null
 
   // The search bar sits in the same band on both halves, at the same offset, so the
   // list/map switch never moves it: it is one stage seen two ways, and a control that
@@ -65,7 +72,9 @@ export default function MRoadtripTab({ planner, shell }: MTripTabPanelProps) {
   // distance it answered with would be measured against a road nobody is looking at.
   const searchBar = stage && (
     <div className="pointer-events-auto absolute inset-x-4 top-[calc(var(--m-safe-top,12px)+96px)] z-[26]">
-      <MRtCorridorBar planner={planner} corridor={corridor} onOpen={() => shell.openSheet('rtsearch')} />
+      {previewMessage
+        ? <p className="rounded-2xl bg-surface-card px-4 py-3 text-caption text-content-muted">{t(previewMessage)}</p>
+        : <MRtCorridorBar planner={planner} corridor={corridor} onOpen={() => shell.openSheet('rtsearch')} />}
     </div>
   )
 

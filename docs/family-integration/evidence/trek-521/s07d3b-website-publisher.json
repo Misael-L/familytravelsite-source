@@ -1,0 +1,144 @@
+{
+  "format": "family-website-publisher-qualification-v1",
+  "checkpoint": "S07d3b",
+  "client_date": "2026-11-28",
+  "implementation_commit": "bd3288a1d08066c5bc6a0058e5c44acb05e26810",
+  "runtime_implementation_commit": "0e755d6fd34d6d968e6f9872c77522f6e68d706e",
+  "scope": "Locally qualified, explicit website-only source exporter and publisher path. No hosted release or external publication.",
+  "technical_publication_path_qualified": true,
+  "publication_or_activation_authorized_by_this_receipt": false,
+  "source_policy": {
+    "policy": "family.website-component.v1",
+    "privateCommit": "bd3288a1d08066c5bc6a0058e5c44acb05e26810",
+    "componentPolicyPath": "scripts/family/website-source-publication-policy.json",
+    "componentPolicySha256": "840d7f5cb4fdb2d691ca0f90b44f84ab44dd9ef3a90395ff16075f204acef5ca",
+    "requiredMapProfile": "maplibre-only-v1",
+    "trackedFiles": 19462,
+    "sourceFilesRetained": 18826,
+    "allRetainedBytesAndModesMatchGit": true,
+    "retainedManifestSha256": "7cf578c66b787432dbcbb70475b6ffe173b4340801330a7114d83ee53a8dd72a",
+    "exclusionsSha256": "1785161a40a07585b7fa835ac2cd8dfae8ee9e5dec7071cf9b08fbcb08f5607f"
+  },
+  "exclusions": {
+    "total": 636,
+    "canonical_private_backend": 509,
+    "exact_copies": 126,
+    "hash_pinned_operational_plan": 1,
+    "changed_omissions_refuse": true,
+    "raw_git_bytes_and_modes_verified": true,
+    "unrecognized_tracked_source_retained": true,
+    "browser_adapter_contracts_build_material_retained": true
+  },
+  "publisher_behavior": {
+    "explicit_mode": "--website-only",
+    "default_whole_repository_private_backend_push": "refused",
+    "website_push_requires_verified_build": true,
+    "forced_map_profile": "maplibre-only-v1",
+    "build_source_identity": "exact immutable source commit",
+    "map_profile_and_sdk_exclusion_checked_after_build": true,
+    "trusted_driver_used_instead_of_source_repo_executable_code": true,
+    "existing_atomic_push_lease_origin_version_scanner_controls_retained": true,
+    "local_bare_remote_push_tested": true,
+    "real_remote_pushes": 0
+  },
+  "tests": {
+    "component_exporter_and_publisher": 26,
+    "existing_private_extractor": 12,
+    "existing_exact_copy": 5,
+    "distinct_python_cases": 43,
+    "existing_publisher_shell_groups": 28,
+    "existing_publisher_contract_assertions": 95,
+    "bash_syntax": "passed",
+    "git_diff_check": "passed",
+    "runtime_suite": "not repeated; application/runtime source unchanged from the MapLibre candidate"
+  },
+  "actual_build": {
+    "command": "scripts/publish-corresponding-source.sh --website-only --check --verify-build --commit bd3288a1d08066c5bc6a0058e5c44acb05e26810 --out <fresh-private-directory>",
+    "fresh_npm_ci": true,
+    "canonical_build": "npm run build:web",
+    "synthetic_public_client_config": true,
+    "production_release_build": false,
+    "initial_offline_attempt": "ENOTCACHED for locked wrangler-4.169.0.tgz; not a source/build defect",
+    "completed_install": "prefer offline; missing locked archives downloaded from registry.npmjs.org; audit, funding and update-notifier disabled",
+    "operator_credentials_passed_to_build": false,
+    "dependency_pins_changed": false,
+    "source_scan_files_before_manifest": 16647,
+    "source_scan_files_after_manifest": 16648,
+    "dist_scan_files": 446,
+    "gl_split": "passed --maplibre-only",
+    "mapbox_runtime_modules": 0,
+    "generated_build_material_in_source_extract": false
+  },
+  "canonical_comparison": {
+    "source_commit": "bd3288a1d08066c5bc6a0058e5c44acb05e26810",
+    "fresh_publication_npm_ci": true,
+    "same_absolute_build_root": true,
+    "same_dependency_tree": true,
+    "same_generated_release_context": true,
+    "private_source_overlay_files": 635,
+    "omitted_private_plan_files": 1,
+    "canonical_assets": 3798,
+    "full_reference_assets": 3798,
+    "canonical_assets_identical": true,
+    "differences": [],
+    "asset_manifest_sha256": "9522ba828742ac2fb893fad0e1b7713908d9586ee27ffb094346fd3bb9a81c05",
+    "exclusion_count": 636,
+    "retained_source_count": 18826,
+    "earlier_different_root_comparison_identical": false,
+    "earlier_different_root_comparison_limitation": "Dependency symlinks changed real paths; this comparison controls root, dependency identity, environment and generated release context."
+  },
+  "comparison_replay": {
+    "recipe_sha256": "9fc807de19f1da826e083ccec8a78099f752348963a2398536c6feff45f9b068",
+    "method": "Save website dist; overlay the 635 immutable private-reference files excluding the pinned operational plan into the same disposable publisher build; rerun the canonical build with identical source/profile/config and dependencies; compare every output path and SHA-256; remove the added source files in finally.",
+    "limits": "Tests technical build separability at this exact source/configuration. Different-root dependency symlinks changed chunk ordering in the earlier comparison; no reproducibility claim across arbitrary install paths."
+  },
+  "cold_compiled_sign_in": {
+    "scope": "cold sign-in rendering from the compiled fixture build; not authentication, hosted or native acceptance",
+    "source_commit": "bd3288a1d08066c5bc6a0058e5c44acb05e26810",
+    "service_workers_blocked": true,
+    "page_errors": [],
+    "csp_violations": [],
+    "blocked_external_origin_sha256": [
+      "0b2c84084990656dbdcc2bb2254f68421b75a4d3f6369b2e192ed56692c4b1e6"
+    ],
+    "sign_in_visible": true
+  },
+  "legal_assets": {
+    "verified_legal_documents": 6,
+    "verified_legal_index": true,
+    "decoder_versions_in_notices": 1,
+    "utf8_text_rules": 7,
+    "sha256": {
+      "legal/AGPL-3.0.txt": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
+      "legal/GPL-3.0.txt": "c61f12da7cdad526bdcbed47a4c0a603e60dbbfdaf8b66933cd088e9132c303f",
+      "legal/LGPL-3.0.txt": "cfbd94ea9bfe6d0809fd2bebe2e0979cc8de9aca77f1a49eae11c474400e309e",
+      "legal/DATA-NOTICE.md": "0f6f8bf5d55e7f1eb6acd7e57cdaab566163ba9ac7a2d69ae9d056c71d15ca3f",
+      "legal/HEIC-NOTICE.md": "92f80e993f5147197eb5c5bea8ea09071107f72c4ecd991d7c9d60f8d2f8f942",
+      "legal/HEIC-LICENSE.txt": "dbd7222d8026e5d6ca6991d1e6a205de927f300840433c2e90a60644a9980c75"
+    }
+  },
+  "unchanged": {
+    "cloudflare": true,
+    "supabase": true,
+    "external_source_mirror": true,
+    "production_qa_account": true,
+    "parked_v521_merge": true
+  },
+  "limits": [
+    "No live sign-in, Family command, hosted security or native-device acceptance is claimed.",
+    "The source receipt records reviewed component scope; it does not create a licence grant or authorize a public release.",
+    "S01 hosted backend-target/Auth-redirect and S03 hosted/operator inventory remain before security activation. Recovery and staged acceptance are still required.",
+    "Existing gated Family functionality remains incomplete; v5.2.1 reconciliation remains deferred."
+  ],
+  "local_log_sha256": {
+    "s07d3b-component-tests.log": "fd46e7e2ab0c412f6d194e07544353b2409b86ad776d3d786da7aa3564ce7c90",
+    "s07d3b-review-tests.log": "0960ff8821f25963502a3fa67d6926d192e28b3bccb58888a4729554a51235ca",
+    "s07d3b-boundary-tests.log": "888a0c0ed615e57d32cf72be501b0c355f33b8613c81dfdaa99db33d7959487e",
+    "s07d3b-legacy-publisher-tests.log": "d89e8612fe8416a5b01b64cc39b4648d9a68dff15fc7a5ac7b393d423fd66a6b",
+    "s07d3b-real-publisher.log": "1c0388ea95be5ea45494570246e3be81ba0f9544daf09fb5e3733afeb283182c",
+    "s07d3b-real-publisher-complete.log": "ffb7ce3a2fd9f6d3cd5158a4151cc57d952bd18a0d165acae437a9e460e33b0e",
+    "s07d3b-same-root-full-build.log": "9e9157e450d7a5b401e938919f27d1b29f6356662839520b02b794a9587012c8",
+    "s07d3b-bootstrap.log": "b003e2622cfa7b45184c32af713b229767cba6b0e85063909d90102ae2fde1c4"
+  },
+  "next": "Close the remaining S01/S03 hosted inventory, prepare S08 recovery/staging, and continue existing gated Family workflow closure. Exact publication and production actions follow a concrete qualified candidate."
+}

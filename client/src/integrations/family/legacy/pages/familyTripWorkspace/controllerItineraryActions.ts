@@ -363,6 +363,10 @@ export function retainAssignPlaceToDay(
       toast.error('Could not assign this place');
       return;
     }
+    if (!day.civilDay) {
+      toast.error('Use the numbered-day planner to arrange an undated trip.');
+      return;
+    }
     const dayItems = itemsByDayId.get(dayId) ?? [];
     if (dayItems.some((i) => i.placeId === placeId)) {
       toast.info('That place is already on this day');

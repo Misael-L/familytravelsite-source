@@ -1,0 +1,53 @@
+{
+  "eligible_for_publication": false,
+  "format": "family-website-source-review-v1",
+  "limits": [
+    "No public source offer, licence grant, dependency compatibility or excerpt clearance.",
+    "No network, account, hosted backend or publication action.",
+    "Default retain; all browser/SDK/API/build material stays unless a mandatory-source conflict refuses the review.",
+    "Exact copies only; modified excerpts and component communication semantics require separate review.",
+    "The publisher backend guard is unchanged; builds qualify technical separability only."
+  ],
+  "omission_manifest_sha256": "2078dd4c17e4706a823222177fb5f61318f614d9171e37158f994b8bb4e52aba",
+  "omission_reasons": {
+    "canonical_private_backend_review_pending": 509,
+    "exact_nonempty_private_backend_copy_review_pending": 126,
+    "existing_hash_pinned_private_operational_plan": 1
+  },
+  "omitted_files": 636,
+  "policy_path": "scripts/family/website-source-review-policy.json",
+  "policy_sha256": "eaddf63d82a089b41454f849fedfbcf16cbb6f2e303b77a1b3214213540012bf",
+  "private_reference_included": true,
+  "purpose": "Private technical review of a proposed website component; not a corresponding-source offer or a licence grant.",
+  "retained_files": 18720,
+  "retained_manifest_sha256": "c1a5f51874e0f887ec210ad55854e23d356ca957aa43e1b77e2dc4565aed2754",
+  "source_commit": "a51369cc2259d91331b8bee3f5fb5feeaab11b44",
+  "tracked_files": 19356,
+  "canonical_build_command": "npm run build:web",
+  "canonical_build_includes_icon_generation_and_precompression": true,
+  "canonical_full_and_reduced_assets_identical": true,
+  "canonical_asset_files": 3803,
+  "canonical_asset_manifest_sha256": "44bef9c12be60987528353a99b2e126938739def811e898cd1cfe501c5019f1b",
+  "collector_asset_files": 3486,
+  "collector_is_canonical_subset_with_identical_bytes": true,
+  "verified_packages": 185,
+  "verified_dependency_files_including_metadata": 3009,
+  "all_workspace_links_resolve_within_own_extract": true,
+  "foreign_project_modules": 0,
+  "stock_node_server_modules": 0,
+  "raw_private_backend_files_in_website": 0,
+  "fresh_npm_install": false,
+  "production_mutations": 0,
+  "executed_recipe_sha256": "e526af592b8ddc541f38dacd7bad2b88dcb25618f6684a041f2fdbfdc02c778c",
+  "validation": {
+    "source_review_tests": 12,
+    "exact_copy_tests": 5,
+    "publisher_shell_cases": 28,
+    "publisher_contract_assertions": 95,
+    "source_archive_artifact_scan_files": 16541,
+    "canonical_dist_artifact_scan_files": 447,
+    "publisher_backend_guard_unchanged": true,
+    "website_application_source_changed": false,
+    "new_full_suite_or_browser_flow_claim": false
+  }
+}

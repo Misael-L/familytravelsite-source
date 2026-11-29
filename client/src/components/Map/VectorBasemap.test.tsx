@@ -31,7 +31,7 @@ const bareMap = asMap({})
 
 // TileLayer as well as useMap: the component renders one when the browser has no
 // WebGL, and jsdom is exactly such a browser.
-vi.mock('react-leaflet', () => ({
+vi.mock('./leafletBinding', () => ({
   useMap: () => leafletMap,
   TileLayer: ({ url }: { url: string }) => <div data-testid="raster-basemap" data-url={url} />,
 }))

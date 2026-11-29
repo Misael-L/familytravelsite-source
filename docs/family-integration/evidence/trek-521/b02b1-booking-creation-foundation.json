@@ -1,0 +1,165 @@
+{
+  "format": "family-b02b1-booking-creation-foundation-v1",
+  "date": "2026-11-29",
+  "migration": "supabase/migrations/20261129125731_family_observed_booking_creation.sql",
+  "migration_sha256": "766cfeee729201f3998959a8f7bc2edd5ebd3961e211220f48760ddefdf84b14",
+  "baseline_source_commit": "0a56fc87e71fab129212a1e798e30a0f5f1c7c28",
+  "architecture": [
+    "Reuse existing trip_reservations and normalized civil-date/day associations; no second live booking model.",
+    "One private immutable decision per original Trip/User/operation serializes commit and cancellation; original booking/session UUIDs deliberately outlive their live records.",
+    "Published Direct reservation authority is checked by the database; do not require unrelated schedule authority or silently fall back from private/proposed layers.",
+    "A successor login may inspect/cancel its actor-owned original with current read authority; it cannot execute the original session-scoped write.",
+    "Header/date creation is untimed: blank dates stay blank; matching civil days are linked without inventing times or dates. Clocks, transport endpoints, travelers, prices, attachments and lodging/catalog/visit companions are explicitly refused.",
+    "Historical acknowledgement requires a current canonical reread; it must not overwrite later booking state."
+  ],
+  "tradeoffs": [
+    "Trip-wide observation deliberately conflicts after another Trip edit; the future coordinator must resolve the original outcome before offering a new intent.",
+    "Decision history restricts hard deletion of referenced principals/Trips and needs the existing explicit retention process; no destructive history cleanup is added."
+  ],
+  "public_RPCs": [
+    "get_family_booking_creation_context_v1",
+    "create_family_booking_v1",
+    "get_family_booking_creation_outcome_v1"
+  ],
+  "private_relation": "family_auth.booking_creation_decisions",
+  "SQL_verification": {
+    "format": "family-booking-creation-sql-proof-v1",
+    "tests": 30,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "SQL_calls": 772,
+    "schema_source": "schema-only local187 + six pending local baseline migrations",
+    "network": "none",
+    "real_PostgreSQL": true,
+    "real_HTTP": false,
+    "real_Auth_login": false,
+    "hosted_changes": false,
+    "test_sha256": "7cbcba0e28166a1b9d5b862f82eef1e314bb0ee127594cfb85f7ba96c7aba651",
+    "migration_sha256": "766cfeee729201f3998959a8f7bc2edd5ebd3961e211220f48760ddefdf84b14"
+  },
+  "migration_rehearsal": {
+    "populated_original_rows_unchanged": true,
+    "migration_failure_rolls_back": true,
+    "protected_source_stack_changed": false,
+    "new_migration_sha256": "766cfeee729201f3998959a8f7bc2edd5ebd3961e211220f48760ddefdf84b14"
+  },
+  "local_catalog_advisories": {
+    "private_table_RLS": true,
+    "no_client_table_grants": true,
+    "no_public_RPC_grants": true,
+    "authenticated_public_RPC_grants": true,
+    "private_helpers_not_granted": true,
+    "empty_search_paths": true,
+    "one_index_for_each_required_identity": true,
+    "no_calendar_context_leak": true
+  },
+  "local_client_regressions": {
+    "group": "client",
+    "passed": 163,
+    "failed": 0,
+    "skipped": 0,
+    "suites": [
+      {
+        "file": "client/src/integrations/family/bookingCalendarHandler.test.ts",
+        "sha256": "f7b608234edec7486162c287c9b5f2dd9f526ab80277c245e5256287a26965de",
+        "passed": 32
+      },
+      {
+        "file": "client/src/integrations/family/bookingCreationContract.test.ts",
+        "sha256": "f9eef0d8c970dc46900b6b5381bb51e017d2e8b8639ce37b76a40749a4f5e5d2",
+        "passed": 14
+      },
+      {
+        "file": "client/src/integrations/family/bookingDetails.test.tsx",
+        "sha256": "241ecbdb6e472f56d7fc740466bbc1306bf8ac21a8ca7553eb852f04f8bf9e63",
+        "passed": 42
+      },
+      {
+        "file": "client/src/integrations/family/bookingStayRead.test.ts",
+        "sha256": "e65f5bb372d73696793a3096b8f776932b8cbac59ce94f78154a7684a6394277",
+        "passed": 19
+      },
+      {
+        "file": "client/src/integrations/family/nativeBookingCallbacks.test.tsx",
+        "sha256": "54b1361d27fbac06c24136eb1137ede676348e6ee852752dcbffdd200a63c97c",
+        "passed": 56
+      }
+    ],
+    "raw_report_sha256": "5969eb378dbaabccac852dc682d67e8e86d498fc7e04a960031513c1338e0707",
+    "scope": "Current booking-creation wire contracts plus existing local desktop/phone booking edits, recovery, coherent reads and calendar regressions; mocked SDK/HTTP/fake IndexedDB. Separate real SQL proof is recorded independently; no hosted or real Auth-login acceptance."
+  },
+  "client_typecheck": "passed",
+  "targeted_lint": "passed",
+  "source_schema_snapshot_sha256": "d55ee6a7fe86602a1a179ae3583a0965022852ad9b4aea73e4db548e656d83f3",
+  "baseline_pending_SQL": {
+    "files": {
+      "20261127053613_family_private_api_assurance.sql": "e32c47523811b565a270deb61ad50dbdb236b09b4b522e8f8879dc0763c56fa0",
+      "20261127062547_family_invitation_request_boundary.sql": "2a77834224be67474008a7b26fbc237aeb7c56d722d51e566792030391f74ba8",
+      "20261127064913_family_trip_file_read_boundary.sql": "0bbdd056ee4a79126e4109d1b841fc16f88005c2fb49e06ca34a43cc94c81d15",
+      "20261127071209_family_registered_image_boundary.sql": "7b7eaefd7b33bd6d0bd8f86c4d0914098db7a233189a9bd0671b07779be23058",
+      "20261128223911_family_export_attempt_fencing.sql": "f7fe8b9b50114130437809fa1498b7166294b4474c4b11540ad63c56ad6d2e6b",
+      "20261128230529_family_export_artifact_retention.sql": "e4191f71ef08d3015c363c3339eb317700effa2477d8ae30340ddb1236886708"
+    }
+  },
+  "qualification": "Real PostgreSQL functions, constraints, grants, transactions and concurrency in a fresh network-isolated RAM database restored from local schema-only187 plus six pending baseline migrations. Auth/session/MFA rows and claims are synthetic. Client contracts use mocked SDK/HTTP/fake IndexedDB. No signed HTTP, actual Auth login, native-control or hosted acceptance.",
+  "frontend_creation_installed": false,
+  "native_controls": false,
+  "hosted_mutations": 0,
+  "protected_local_stack_mutations": 0,
+  "current_App_inputs_sha256": "ad1e8515aac59cf96abbadf6410fd188c51f8c7ff68597792b94c3b5f9e1e1e7",
+  "release_candidate_refresh_required": true,
+  "next": "B02b2: bind original source/session form scope, strict payload mapping, durable IndexedDB intent, SDK/HTTP handler and outcome/cancellation recovery; then qualify desktop/phone and real Auth/API flows before native-control admission.",
+  "repeatable_rehearsal": {
+    "script": "supabase/tests/rehearse_booking_creation.py",
+    "sha256": "e79470a13ef40fd6d6ee71ea32a9a4f2dc392530229665f215cfa5dca2867ae3",
+    "result": {
+      "source_schema_only": true,
+      "schema_sha256": "71ed797439aa6e689018a536fbf7becd9666e4078edb331c88ec8e65d17b65e3",
+      "source_migrations": {
+        "count": 187,
+        "last": "20261127043658"
+      },
+      "pending_baseline_migrations": [
+        "20261127053613_family_private_api_assurance.sql",
+        "20261127062547_family_invitation_request_boundary.sql",
+        "20261127064913_family_trip_file_read_boundary.sql",
+        "20261127071209_family_registered_image_boundary.sql",
+        "20261128223911_family_export_attempt_fencing.sql",
+        "20261128230529_family_export_artifact_retention.sql"
+      ],
+      "migration_failure_rollback": true,
+      "populated_rows_preserved": true,
+      "protected_source_metadata_unchanged": true,
+      "real_HTTP": false,
+      "real_Auth_login": false,
+      "hosted_changes": false
+    },
+    "SQL": {
+      "format": "family-booking-creation-sql-proof-v1",
+      "tests": 30,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "SQL_calls": 772,
+      "schema_source": "schema-only local187 + six pending local baseline migrations",
+      "network": "none",
+      "real_PostgreSQL": true,
+      "real_HTTP": false,
+      "real_Auth_login": false,
+      "hosted_changes": false,
+      "test_sha256": "7cbcba0e28166a1b9d5b862f82eef1e314bb0ee127594cfb85f7ba96c7aba651",
+      "migration_sha256": "766cfeee729201f3998959a8f7bc2edd5ebd3961e211220f48760ddefdf84b14"
+    },
+    "cleanup": {
+      "only_new_test_container_removed": true,
+      "RAM_fixture_released": true,
+      "protected_source_untouched": true
+    }
+  },
+  "initial_RAM_fixture_cleanup": {
+    "only_new_test_container_removed": true,
+    "RAM_fixture_released": true,
+    "protected_source_untouched": true
+  }
+}

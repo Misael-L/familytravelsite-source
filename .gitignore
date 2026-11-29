@@ -77,3 +77,10 @@ minio-licence.key
 
 # Local Cloudflare development state
 .wrangler/
+
+# Consolidated backend: never track local platform links, credentials or generated output
+supabase/.temp/
+supabase/.branches/
+**/__pycache__/
+*.pyc
+scripts/_generated_tz_backfill.sql

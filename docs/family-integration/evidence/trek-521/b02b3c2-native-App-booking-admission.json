@@ -1,0 +1,947 @@
+{
+  "format": "family-b02b3c2-native-App-booking-admission.v1",
+  "date": "2026-11-29",
+  "baseline_source_commit": "d002c13035c988adcd12766c9e09c7d015d85f28",
+  "status": "normal_App_and_native_protocol_locally_qualified_exact_release_pending",
+  "migration": "supabase/migrations/20261129181547_family_native_booking_creation_admission.sql",
+  "changes": [
+    "Normal bootstrap selects native booking integration only in the origin-bound primary writer. Earlier isolated/read/blocked profiles do not acquire creation.",
+    "The normal native opening requires both native_controls and current action admission; the explicit protocol fixture remains independent. No client capability grants database authority.",
+    "Primary request/SDK guards admit only the explicit context/create/outcome/cancel protocol. Paused Check requires explicit p_cancel:false; creation/cancellation and raw reservation POST stay held.",
+    "A capability-only SQL function replacement reuses the existing private-session/Trip/direct-action checks and grants. Booking tables, creation/outcome functions, constraints and normalized relationships are unchanged."
+  ],
+  "SQL_upgrade": {
+    "schema": 195,
+    "populated_graph_preserved": true,
+    "forced_failure_restores_function_and_ACL": true,
+    "capability_separate_from_direct_authority": true,
+    "anonymous_and_AAL1_denied": true,
+    "minimum_function_grants": true,
+    "migration_sha256": "a742dbb831cda8da83066bb8b611a239f10ecf07723ae0b536f8691d56ed1e1f"
+  },
+  "local_regressions": {
+    "id": "booking-native-App-admission",
+    "group": "client",
+    "passed": 336,
+    "failed": 0,
+    "skipped": 0,
+    "suites": [
+      {
+        "file": "client/src/integrations/family/bookingCreationAdmission.test.ts",
+        "sha256": "fff0371f8f943423c9a569c3c0b3f9ffb69220470fb2d5e975fe03fadc4dd0d2",
+        "passed": 23
+      },
+      {
+        "file": "client/src/integrations/family/bookingCreationContract.test.ts",
+        "sha256": "4804f21558b19ade7f03a1b70592a9982f2665d9dd4362c80d096b6aa4f23a2f",
+        "passed": 14
+      },
+      {
+        "file": "client/src/integrations/family/bookingCreationIntegration.test.tsx",
+        "sha256": "965ae7c327ce07df2d1f6662172133e4700af5385a08c433e100bc319ac648ec",
+        "passed": 66
+      },
+      {
+        "file": "client/src/integrations/family/bootstrap.planner.test.ts",
+        "sha256": "1a71af79c83485716ea7aad7a9f90bf863411ab061f52dcd0b191ebb31111424",
+        "passed": 6
+      },
+      {
+        "file": "client/src/integrations/family/coreHttpsPlannerPackingBoundary.test.ts",
+        "sha256": "96475dad430358600a93883c99256db5f7f1f557e1ce4db153c00ee9189ff9ee",
+        "passed": 106
+      },
+      {
+        "file": "client/src/integrations/family/coreHttpsWriterProfile.test.ts",
+        "sha256": "d94d4f19d8f684a45872976371e5b9d614bd43d54f5de2f5aa45058c79c3f4bf",
+        "passed": 6
+      },
+      {
+        "file": "client/src/integrations/family/coreProfile.test.ts",
+        "sha256": "c37bde09b2fe8173bf240e20fda6c4ede1ea3270917e604418cf58a8e63e5aaf",
+        "passed": 9
+      },
+      {
+        "file": "client/src/integrations/family/plannerBootstrap.test.ts",
+        "sha256": "077b944a565d1a301aadfeef198f3341efa3b89d1702370effc91a902aadd207",
+        "passed": 10
+      },
+      {
+        "file": "client/src/integrations/family/plannerCohort.test.tsx",
+        "sha256": "910db76ceb9012dcb0ddc1b1e66ed28bdb5b06945ea752615b6d0cbb365928f1",
+        "passed": 96
+      }
+    ],
+    "raw_report_sha256": "7484515170ad387f2782941437e95676468948d595c890ee18a7bed1b45d2d19",
+    "scope": "Primary writer/read/blocked/isolated profile guards, strict outcome read body, backend declaration versus authority, native form/queue/recovery, ordinary planner composition and existing core regressions. SDK boundary is mocked in this selection; real App qualification is separate."
+  },
+  "normal_App_browser": {
+    "format": "family-booking-native-App-proof.v1",
+    "passed": 20,
+    "failed": 0,
+    "skipped": 0,
+    "checks": [
+      {
+        "profile": "desktop",
+        "label": "ordinary App password and real TOTP login",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "ordinary bootstrap owns the source-specific database and loads the actual planner",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "native creation uses admitted SDK/RPC and a current complete planner reread",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "cold App reload preserves the canonical booking identity",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "cold normal recovery settles the real lost commit without another create",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "normal recovery dismissal preserves the untouched original",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "normal UI journals a confirmed cancellation before its real reply is lost",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "cold App restart resumes only the original cancellation and then refreshes",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "actual sign-out and successor App login retain but cannot execute an earlier-session original",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "successor native recovery can explicitly cancel its actor-owned original",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "ordinary App password and real TOTP login",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "ordinary bootstrap owns the source-specific database and loads the actual planner",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "native creation uses admitted SDK/RPC and a current complete planner reread",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "cold App reload preserves the canonical booking identity",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "cold normal recovery settles the real lost commit without another create",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "normal recovery dismissal preserves the untouched original",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "normal UI journals a confirmed cancellation before its real reply is lost",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "cold App restart resumes only the original cancellation and then refreshes",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "actual sign-out and successor App login retain but cannot execute an earlier-session original",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "successor native recovery can explicitly cancel its actor-owned original",
+        "passed": true
+      }
+    ],
+    "faults": [
+      {
+        "profile": "desktop",
+        "kind": "real-commit-reply-lost"
+      },
+      {
+        "profile": "desktop",
+        "kind": "blocked-before-create"
+      },
+      {
+        "profile": "desktop",
+        "kind": "real-cancellation-reply-lost"
+      },
+      {
+        "profile": "desktop",
+        "kind": "blocked-before-create"
+      },
+      {
+        "profile": "phone",
+        "kind": "real-commit-reply-lost"
+      },
+      {
+        "profile": "phone",
+        "kind": "blocked-before-create"
+      },
+      {
+        "profile": "phone",
+        "kind": "real-cancellation-reply-lost"
+      },
+      {
+        "profile": "phone",
+        "kind": "blocked-before-create"
+      }
+    ],
+    "errors": [],
+    "outside": [],
+    "providerRefusals": [
+      {
+        "profile": "desktop",
+        "origin": "https://api.frankfurter.dev"
+      },
+      {
+        "profile": "desktop",
+        "origin": "https://api.frankfurter.dev"
+      },
+      {
+        "profile": "desktop",
+        "origin": "https://tile.openstreetmap.org"
+      },
+      {
+        "profile": "desktop",
+        "origin": "https://tile.openstreetmap.org"
+      },
+      {
+        "profile": "desktop",
+        "origin": "https://tile.openstreetmap.org"
+      },
+      {
+        "profile": "desktop",
+        "origin": "https://tile.openstreetmap.org"
+      },
+      {
+        "profile": "desktop",
+        "origin": "https://tile.openstreetmap.org"
+      },
+      {
+        "profile": "desktop",
+        "origin": "https://tile.openstreetmap.org"
+      },
+      {
+        "profile": "desktop",
+        "origin": "https://tile.openstreetmap.org"
+      },
+      {
+        "profile": "desktop",
+        "origin": "https://tile.openstreetmap.org"
+      },
+      {
+        "profile": "desktop",
+        "origin": "https://tile.openstreetmap.org"
+      },
+      {
+        "profile": "desktop",
+        "origin": "https://tile.openstreetmap.org"
+      },
+      {
+        "profile": "desktop",
+        "origin": "https://tile.openstreetmap.org"
+      },
+      {
+        "profile": "desktop",
+        "origin": "https://tile.openstreetmap.org"
+      },
+      {
+        "profile": "desktop",
+        "origin": "https://tile.openstreetmap.org"
+      },
+      {
+        "profile": "desktop",
+        "origin": "https://tile.openstreetmap.org"
+      },
+      {
+        "profile": "desktop",
+        "origin": "https://tile.openstreetmap.org"
+      },
+      {
+        "profile": "desktop",
+        "origin": "https://tile.openstreetmap.org"
+      },
+      {
+        "profile": "phone",
+        "origin": "https://tile.openstreetmap.org"
+      },
+      {
+        "profile": "phone",
+        "origin": "https://tile.openstreetmap.org"
+      },
+      {
+        "profile": "phone",
+        "origin": "https://tile.openstreetmap.org"
+      },
+      {
+        "profile": "phone",
+        "origin": "https://tile.openstreetmap.org"
+      },
+      {
+        "profile": "phone",
+        "origin": "https://tile.openstreetmap.org"
+      },
+      {
+        "profile": "phone",
+        "origin": "https://tile.openstreetmap.org"
+      },
+      {
+        "profile": "phone",
+        "origin": "https://tile.openstreetmap.org"
+      },
+      {
+        "profile": "phone",
+        "origin": "https://tile.openstreetmap.org"
+      }
+    ],
+    "transportErrors": [],
+    "cancelledReads": [],
+    "default_App_bootstrap_exercised": true,
+    "source_owned_database": true,
+    "production_origin_profile": true,
+    "actual_native_desktop_phone": true,
+    "real_Auth_PostgREST": true,
+    "SDK_or_successful_API_responses_synthesized": false,
+    "anonymous_gateway_key_translation": true,
+    "user_JWTs_forwarded_unchanged": true,
+    "service_worker_exercised": false,
+    "hosted_mutations": 0,
+    "production_activated": false,
+    "App_inputs_sha256": "597d2afffd2d074c736a0acd7ba4a54bb7b365c49de4f8d944dd8f1a5ba233fb",
+    "fixture_source_sha256": {
+      "client/tests/browser/booking-app/run.mjs": "9aa843156ba7d7c2370155440727e395aaa3da0f55e9fbadc1c3d8aa7cb082b6",
+      "supabase/tests/booking_creation_app.py": "618c0edc318a93e4c8aed247c6bd496a9589b1baf106eb7c408ac674896fb6fe",
+      "supabase/tests/booking_creation_http_fixture.py": "c55e33a274e9f2072d6177c55d09477d1a9bd5d01eed0cd9fdf63b71393521bc",
+      "supabase/migrations/20261129181547_family_native_booking_creation_admission.sql": "a742dbb831cda8da83066bb8b611a239f10ecf07723ae0b536f8691d56ed1e1f"
+    },
+    "compiled_artifact_binding": {
+      "files": 3487,
+      "manifest_sha256": "e85db18d5405a85e89bd414b35182e1dafa5e4e30ee80df17c369be8157ce532"
+    },
+    "HTTP_requests": 1092,
+    "HTTP_status_summary": [
+      {
+        "profile": "desktop",
+        "method": "GET",
+        "path": "/auth/v1/health",
+        "status": 200,
+        "count": 7
+      },
+      {
+        "profile": "desktop",
+        "method": "GET",
+        "path": "/auth/v1/user",
+        "status": 200,
+        "count": 2
+      },
+      {
+        "profile": "desktop",
+        "method": "GET",
+        "path": "/rest/v1/day_notes",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "method": "GET",
+        "path": "/rest/v1/family_country_visited",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "method": "GET",
+        "path": "/rest/v1/family_place_categories",
+        "status": 200,
+        "count": 13
+      },
+      {
+        "profile": "desktop",
+        "method": "GET",
+        "path": "/rest/v1/family_travel_stats",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "method": "GET",
+        "path": "/rest/v1/people_avatar_refs",
+        "status": 200,
+        "count": 18
+      },
+      {
+        "profile": "desktop",
+        "method": "GET",
+        "path": "/rest/v1/schedule_items",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "method": "GET",
+        "path": "/rest/v1/trip_days",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "method": "GET",
+        "path": "/rest/v1/trip_expenses",
+        "status": 200,
+        "count": 12
+      },
+      {
+        "profile": "desktop",
+        "method": "GET",
+        "path": "/rest/v1/trip_file_links",
+        "status": 200,
+        "count": 12
+      },
+      {
+        "profile": "desktop",
+        "method": "GET",
+        "path": "/rest/v1/trip_files",
+        "status": 200,
+        "count": 12
+      },
+      {
+        "profile": "desktop",
+        "method": "GET",
+        "path": "/rest/v1/trip_places",
+        "status": 200,
+        "count": 4
+      },
+      {
+        "profile": "desktop",
+        "method": "GET",
+        "path": "/rest/v1/trip_reservations",
+        "status": 200,
+        "count": 2
+      },
+      {
+        "profile": "desktop",
+        "method": "GET",
+        "path": "/rest/v1/trip_travelers",
+        "status": 200,
+        "count": 33
+      },
+      {
+        "profile": "desktop",
+        "method": "GET",
+        "path": "/rest/v1/trips",
+        "status": 200,
+        "count": 145
+      },
+      {
+        "profile": "desktop",
+        "method": "POST",
+        "path": "/auth/v1/factors/:id/challenge",
+        "status": 200,
+        "count": 2
+      },
+      {
+        "profile": "desktop",
+        "method": "POST",
+        "path": "/auth/v1/factors/:id/verify",
+        "status": 200,
+        "count": 2
+      },
+      {
+        "profile": "desktop",
+        "method": "POST",
+        "path": "/auth/v1/logout",
+        "status": 204,
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "method": "POST",
+        "path": "/auth/v1/token",
+        "status": 200,
+        "count": 2
+      },
+      {
+        "profile": "desktop",
+        "method": "POST",
+        "path": "/rest/v1/rpc/count_my_unread_notifications",
+        "status": 200,
+        "count": 7
+      },
+      {
+        "profile": "desktop",
+        "method": "POST",
+        "path": "/rest/v1/rpc/create_family_booking_v1",
+        "status": 200,
+        "count": 2
+      },
+      {
+        "profile": "desktop",
+        "method": "POST",
+        "path": "/rest/v1/rpc/get_family_booking_creation_context_v1",
+        "status": 200,
+        "count": 4
+      },
+      {
+        "profile": "desktop",
+        "method": "POST",
+        "path": "/rest/v1/rpc/get_family_booking_creation_outcome_v1",
+        "status": 200,
+        "count": 12
+      },
+      {
+        "profile": "desktop",
+        "method": "POST",
+        "path": "/rest/v1/rpc/get_family_collection_library_v1",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "method": "POST",
+        "path": "/rest/v1/rpc/get_family_plan_governance_v1",
+        "status": 200,
+        "count": 6
+      },
+      {
+        "profile": "desktop",
+        "method": "POST",
+        "path": "/rest/v1/rpc/get_family_route_preferences_v1",
+        "status": 200,
+        "count": 7
+      },
+      {
+        "profile": "desktop",
+        "method": "POST",
+        "path": "/rest/v1/rpc/get_family_route_waypoints_v1",
+        "status": 200,
+        "count": 7
+      },
+      {
+        "profile": "desktop",
+        "method": "POST",
+        "path": "/rest/v1/rpc/get_family_trip_booking_view_v1",
+        "status": 200,
+        "count": 7
+      },
+      {
+        "profile": "desktop",
+        "method": "POST",
+        "path": "/rest/v1/rpc/get_family_trip_packing_v1",
+        "status": 200,
+        "count": 6
+      },
+      {
+        "profile": "desktop",
+        "method": "POST",
+        "path": "/rest/v1/rpc/get_family_trip_planner_view_v1",
+        "status": 200,
+        "count": 7
+      },
+      {
+        "profile": "desktop",
+        "method": "POST",
+        "path": "/rest/v1/rpc/get_family_trip_tasks_v1",
+        "status": 200,
+        "count": 7
+      },
+      {
+        "profile": "desktop",
+        "method": "POST",
+        "path": "/rest/v1/rpc/get_family_trip_tours_v1",
+        "status": 200,
+        "count": 7
+      },
+      {
+        "profile": "desktop",
+        "method": "POST",
+        "path": "/rest/v1/rpc/get_my_auth_bootstrap",
+        "status": 200,
+        "count": 22
+      },
+      {
+        "profile": "desktop",
+        "method": "POST",
+        "path": "/rest/v1/rpc/get_my_effective_features",
+        "status": 200,
+        "count": 15
+      },
+      {
+        "profile": "desktop",
+        "method": "POST",
+        "path": "/rest/v1/rpc/get_my_effective_map_settings",
+        "status": 200,
+        "count": 15
+      },
+      {
+        "profile": "desktop",
+        "method": "POST",
+        "path": "/rest/v1/rpc/get_my_effective_preferences",
+        "status": 200,
+        "count": 25
+      },
+      {
+        "profile": "desktop",
+        "method": "POST",
+        "path": "/rest/v1/rpc/get_my_profile_display_preferences",
+        "status": 200,
+        "count": 10
+      },
+      {
+        "profile": "desktop",
+        "method": "POST",
+        "path": "/rest/v1/rpc/list_family_trip_cover_paths_v1",
+        "status": 200,
+        "count": 142
+      },
+      {
+        "profile": "desktop",
+        "method": "POST",
+        "path": "/rest/v1/rpc/list_family_trip_trash",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "method": "GET",
+        "path": "/auth/v1/health",
+        "status": 200,
+        "count": 7
+      },
+      {
+        "profile": "phone",
+        "method": "GET",
+        "path": "/auth/v1/user",
+        "status": 200,
+        "count": 2
+      },
+      {
+        "profile": "phone",
+        "method": "GET",
+        "path": "/rest/v1/family_place_categories",
+        "status": 200,
+        "count": 12
+      },
+      {
+        "profile": "phone",
+        "method": "GET",
+        "path": "/rest/v1/people_avatar_refs",
+        "status": 200,
+        "count": 18
+      },
+      {
+        "profile": "phone",
+        "method": "GET",
+        "path": "/rest/v1/trip_expenses",
+        "status": 200,
+        "count": 12
+      },
+      {
+        "profile": "phone",
+        "method": "GET",
+        "path": "/rest/v1/trip_file_links",
+        "status": 200,
+        "count": 12
+      },
+      {
+        "profile": "phone",
+        "method": "GET",
+        "path": "/rest/v1/trip_files",
+        "status": 200,
+        "count": 12
+      },
+      {
+        "profile": "phone",
+        "method": "GET",
+        "path": "/rest/v1/trip_travelers",
+        "status": 200,
+        "count": 30
+      },
+      {
+        "profile": "phone",
+        "method": "GET",
+        "path": "/rest/v1/trips",
+        "status": 200,
+        "count": 121
+      },
+      {
+        "profile": "phone",
+        "method": "POST",
+        "path": "/auth/v1/factors/:id/challenge",
+        "status": 200,
+        "count": 2
+      },
+      {
+        "profile": "phone",
+        "method": "POST",
+        "path": "/auth/v1/factors/:id/verify",
+        "status": 200,
+        "count": 2
+      },
+      {
+        "profile": "phone",
+        "method": "POST",
+        "path": "/auth/v1/logout",
+        "status": 204,
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "method": "POST",
+        "path": "/auth/v1/token",
+        "status": 200,
+        "count": 2
+      },
+      {
+        "profile": "phone",
+        "method": "POST",
+        "path": "/rest/v1/rpc/create_family_booking_v1",
+        "status": 200,
+        "count": 2
+      },
+      {
+        "profile": "phone",
+        "method": "POST",
+        "path": "/rest/v1/rpc/get_family_booking_creation_context_v1",
+        "status": 200,
+        "count": 4
+      },
+      {
+        "profile": "phone",
+        "method": "POST",
+        "path": "/rest/v1/rpc/get_family_booking_creation_outcome_v1",
+        "status": 200,
+        "count": 12
+      },
+      {
+        "profile": "phone",
+        "method": "POST",
+        "path": "/rest/v1/rpc/get_family_plan_governance_v1",
+        "status": 200,
+        "count": 6
+      },
+      {
+        "profile": "phone",
+        "method": "POST",
+        "path": "/rest/v1/rpc/get_family_route_preferences_v1",
+        "status": 200,
+        "count": 7
+      },
+      {
+        "profile": "phone",
+        "method": "POST",
+        "path": "/rest/v1/rpc/get_family_route_waypoints_v1",
+        "status": 200,
+        "count": 7
+      },
+      {
+        "profile": "phone",
+        "method": "POST",
+        "path": "/rest/v1/rpc/get_family_trip_booking_view_v1",
+        "status": 200,
+        "count": 6
+      },
+      {
+        "profile": "phone",
+        "method": "POST",
+        "path": "/rest/v1/rpc/get_family_trip_packing_v1",
+        "status": 200,
+        "count": 6
+      },
+      {
+        "profile": "phone",
+        "method": "POST",
+        "path": "/rest/v1/rpc/get_family_trip_planner_view_v1",
+        "status": 200,
+        "count": 6
+      },
+      {
+        "profile": "phone",
+        "method": "POST",
+        "path": "/rest/v1/rpc/get_family_trip_tasks_v1",
+        "status": 200,
+        "count": 6
+      },
+      {
+        "profile": "phone",
+        "method": "POST",
+        "path": "/rest/v1/rpc/get_family_trip_tours_v1",
+        "status": 200,
+        "count": 7
+      },
+      {
+        "profile": "phone",
+        "method": "POST",
+        "path": "/rest/v1/rpc/get_my_auth_bootstrap",
+        "status": 200,
+        "count": 22
+      },
+      {
+        "profile": "phone",
+        "method": "POST",
+        "path": "/rest/v1/rpc/get_my_effective_features",
+        "status": 200,
+        "count": 15
+      },
+      {
+        "profile": "phone",
+        "method": "POST",
+        "path": "/rest/v1/rpc/get_my_effective_map_settings",
+        "status": 200,
+        "count": 15
+      },
+      {
+        "profile": "phone",
+        "method": "POST",
+        "path": "/rest/v1/rpc/get_my_effective_preferences",
+        "status": 200,
+        "count": 25
+      },
+      {
+        "profile": "phone",
+        "method": "POST",
+        "path": "/rest/v1/rpc/get_my_profile_display_preferences",
+        "status": 200,
+        "count": 10
+      },
+      {
+        "profile": "phone",
+        "method": "POST",
+        "path": "/rest/v1/rpc/list_family_trip_cover_paths_v1",
+        "status": 200,
+        "count": 121
+      }
+    ]
+  },
+  "raw_browser_proof_sha256": "b7b6c8be8b8fa243fabcaec78bbea4719bbd2f1bdd068b2d348421691e477fcd",
+  "cleanup": {
+    "only_owned_resources_removed": true,
+    "RAM_released": true,
+    "source_untouched": true,
+    "hosted_changes": 0
+  },
+  "post_cleanup_verification": {
+    "a": {
+      "preexisting_container_ids_preserved": true,
+      "new_container_ids_absent": true,
+      "owned_network_absent": true,
+      "actor_and_service_credential_files_removed": true
+    },
+    "b": {
+      "preexisting_container_ids_preserved": true,
+      "new_container_ids_absent": true,
+      "owned_network_absent": true,
+      "actor_and_service_credential_files_removed": true
+    },
+    "c": {
+      "preexisting_container_ids_preserved": true,
+      "new_container_ids_absent": true,
+      "owned_network_absent": true,
+      "actor_and_service_credential_files_removed": true
+    },
+    "d": {
+      "preexisting_container_ids_preserved": true,
+      "new_container_ids_absent": true,
+      "owned_network_absent": true,
+      "actor_and_service_credential_files_removed": true
+    },
+    "e": {
+      "preexisting_container_ids_preserved": true,
+      "new_container_ids_absent": true,
+      "owned_network_absent": true,
+      "actor_and_service_credential_files_removed": true
+    },
+    "f": {
+      "preexisting_container_ids_preserved": true,
+      "new_container_ids_absent": true,
+      "owned_network_absent": true,
+      "actor_and_service_credential_files_removed": true
+    },
+    "source_still_schema187": true
+  },
+  "client_typecheck": "passed",
+  "analyzer_tests_passed": 28,
+  "targeted_lint": {
+    "errors": 0,
+    "warnings": 1,
+    "warning_scope": "Existing createFamilyPlannerCohort function length; no new warning."
+  },
+  "visual_capture_sha256": {
+    "desktop-native-app-booking.png": "22fbdef9c3f963425813f3f7e811a2bfc4acf023699378e3955ce0c830766322",
+    "phone-native-app-booking.png": "eca8383611a1f205a05525d6051c490fb2daf09c1bd729099ad2924c59e589d1",
+    "desktop-native-app-recovery.png": "ce20ffb1b677b8cdb10694b1d75081c112fd8a31635470550a6ecb95c49f61f9",
+    "phone-native-app-recovery.png": "7fb2ca8870b16f6761849c7c998dbdbe1a21070556fce9ed0ac2681efb1b3d71"
+  },
+  "visual_review": "Actual desktop booking modal and phone native recovery screen inspected; controls fit their viewport. Recovery error text follows the deliberately lost cancellation reply.",
+  "qualification_harness_corrections": [
+    "The rollback command uses the owned PostgreSQL socket.",
+    "The normal build retains public-config validation and uses a generated publishable key with explicit local anonymous gateway lookup. Actual user JWTs and API response bodies are unchanged.",
+    "Login waits for MFA completion and navigation before Trip loading; partial or failed runs are not promoted.",
+    "Shared workspace builds finish before dependent unit suites run, avoiding transient missing built modules.",
+    "Connection origins are supplied only in an owner-only private config, validated against committed origin hashes before fixture startup.",
+    "Canceled route fetches are handled and recorded separately from unexpected transport failures; the final run has no unexpected transport errors. Failed runs are not promoted."
+  ],
+  "release_artifact_scan": {
+    "status": "requires_frozen_source_receipt",
+    "configured_public_origin_hits": 20,
+    "other_hits": 0,
+    "reason": "This working-tree App qualification has an external tracked-input digest but no FAMILY_SOURCE_COMMIT receipt. The scanner correctly holds configured public URLs in an unbound dist. C3 must freeze, build with the real source commit, validate its public-config receipt and pass the complete artifact scan before publication.",
+    "raw_report_sha256": "852b3d969c978fb9d44630adcf30638fa948a7d1b6a96d0cd60a35f952932db9"
+  },
+  "candidate_native_controls_qualified": true,
+  "deployed_production_controls_changed": false,
+  "hosted_mutations": 0,
+  "deployments": 0,
+  "source_publications": 0,
+  "limits": [
+    "Local real Chrome desktop and phone emulation with actual normal App/SDK/Auth/PostgREST, not physical Safari or official native app.",
+    "WebSockets/service workers and recorded public map/weather/rate requests are not qualified.",
+    "Untimed booking headers and civil dates only. Clock, transport, traveler, cost, file and stay/place/visit companions remain explicit B02c/d work.",
+    "Exact source/Cloudflare artifact, hosted schema195 installation, prior-client original retention and rollback compatibility are not qualified by this local batch."
+  ],
+  "documentation_checked": [
+    "Supabase changelog: reviewed2026-11-29",
+    "Database functions: security definer/search_path/execute grants",
+    "Self-hosted Auth keys: publishable-key gateway and unchanged user JWTs"
+  ],
+  "next": "B02b3c3: freeze current source/SQL inputs, build and scan the bound artifact, verify previous-client/rollback original retention, then refresh exact release admission. Hosted rollout remains a separate exact reviewed operation.",
+  "runtime_source_sha256": {
+    "client/src/integrations/family/bookingCreationContract.ts": "fb96c4267c6f29960a9d55a930bc0ac5351a3dbc26c502faff52aa8e431770f3",
+    "client/src/integrations/family/coreHttpsPlannerPackingBoundary.ts": "288261131214eadfdba3166fb192101eb200d87c51a06a0c16698079fa9e881e",
+    "client/src/integrations/family/observedBookingCreation.ts": "c954d954390c7ff471488996817e3b1b68c28d3af34c3c35ebf084da2dc7e0d3",
+    "client/src/integrations/family/plannerBootstrap.ts": "2d6522eb009774a6c0c4c8e172a791023e5215c1bfa6997da90f14c90e743001",
+    "client/src/integrations/family/plannerCohort.ts": "05e0b5ce0dd4a3503938effdb5c894c6966f25be8198a9bec19d1d273e27dcfc",
+    "client/src/integrations/family/plannerCohortBookings.ts": "dcd03edfdf2f5ce7daf04088feb9596a277179dd53cd0d4481fb1069fec0b8b9"
+  },
+  "canvas_typecheck": "passed",
+  "source_input_binding_current": true
+}

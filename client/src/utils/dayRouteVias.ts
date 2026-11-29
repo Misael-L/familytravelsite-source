@@ -17,6 +17,22 @@ export function roadtripStopList(dayAssignments: readonly Assignment[] | undefin
     .filter((a) => typeof a.place?.lat === 'number' && typeof a.place?.lng === 'number');
 }
 
+/**
+ * The rail's destination counts mapped stops. Persist a permutation of the full
+ * day so a visit outside that rail still keeps its identity and relative order.
+ */
+export function roadtripVisitOrder(day: readonly Assignment[], assignmentId: number, toIndex: number): number[] | null {
+  const ordered = day.slice().sort((a, b) => (a.order_index ?? 0) - (b.order_index ?? 0));
+  const visible = roadtripStopList(ordered);
+  const target = visible[Math.min(Math.max(toIndex, 0), visible.length - 1)];
+  const from = ordered.findIndex((visit) => visit.id === assignmentId);
+  if (from === -1 || !target || target.id === assignmentId) return null;
+  const to = ordered.indexOf(target);
+  const [moved] = ordered.splice(from, 1);
+  ordered.splice(to, 0, moved);
+  return ordered.map((visit) => visit.id);
+}
+
 /** The trip's vias, keyed by the day they are filed against. */
 export type ViasByDay = Record<number, readonly RoadtripVia[]>;
 

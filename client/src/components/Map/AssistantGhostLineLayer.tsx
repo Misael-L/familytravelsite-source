@@ -1,6 +1,6 @@
 import type { FeatureGroup as LeafletFeatureGroup, LeafletMouseEvent } from 'leaflet';
 import { useEffect, useMemo, useRef } from 'react';
-import { CircleMarker, FeatureGroup, Polyline, Tooltip } from 'react-leaflet';
+import { CircleMarker, FeatureGroup, Polyline, Tooltip } from './leafletBinding';
 
 import type { AssistantRouteLine } from '../../types/assistantMap';
 import { frameLine, frameLng, type LngFrame } from '../../utils/lngFrame';

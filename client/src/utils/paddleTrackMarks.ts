@@ -1,4 +1,4 @@
-import type { PaddleLock, TrackMarks } from '@trek/shared';
+import { wrapLongitude, type PaddleLock, type TrackMarks } from '@trek/shared';
 import { haversineKm } from './geo';
 
 /**
@@ -17,6 +17,10 @@ interface Projection {
   atM: number;
   /** How far the click was from that point, in metres. */
   offM: number;
+  /** The vertex after the segment that contains this position. */
+  segmentEndIndex: number;
+  fraction: number;
+  coordinate: [number, number];
 }
 
 /**
@@ -37,16 +41,24 @@ export function projectOntoTrack(
     const [aLat, aLng] = track[i - 1];
     const [bLat, bLng] = track[i];
     const metresPerLng = metresPerLat * Math.cos(((aLat + bLat) / 2) * toRad);
-    const bx = (bLng - aLng) * metresPerLng;
+    const span = wrapLongitude(bLng - aLng);
+    const bx = span * metresPerLng;
     const by = (bLat - aLat) * metresPerLat;
-    const px = (point.lng - aLng) * metresPerLng;
+    const px = wrapLongitude(point.lng - aLng) * metresPerLng;
     const py = (point.lat - aLat) * metresPerLat;
     const lengthSq = bx * bx + by * by;
     const t = lengthSq === 0 ? 0 : Math.max(0, Math.min(1, (px * bx + py * by) / lengthSq));
     const offM = Math.hypot(px - t * bx, py - t * by);
     // Along the line by great circle, as every other measure of the track is taken.
     const length = haversineKm({ lat: aLat, lng: aLng }, { lat: bLat, lng: bLng }) * 1000;
-    if (!best || offM < best.offM) best = { atM: along + t * length, offM };
+    if (!best || offM < best.offM)
+      best = {
+        atM: along + t * length,
+        offM,
+        segmentEndIndex: i,
+        fraction: t,
+        coordinate: [aLat + (bLat - aLat) * t, wrapLongitude(aLng + span * t)],
+      };
     along += length;
   }
   return best;

@@ -218,6 +218,7 @@ export default function MobileMapTimeline({
                 dayColor={dayColorOf(scrubberDays, entry.entry_date)}
                 isActive={i === focusIndex}
                 onClick={() => handleCardTap(entry, i)}
+                showSuggestionAction={!readOnly}
                 showMood={showMood}
                 showWeather={showWeather}
                 photoUrlFor={publicPhotoUrl}

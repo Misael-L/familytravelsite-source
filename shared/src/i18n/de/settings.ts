@@ -1,6 +1,7 @@
 import type { TranslationStrings } from '../types';
 
 const settings: TranslationStrings = {
+  'settings.about.licenses': 'Lizenzen und Danksagungen',
   'settings.offline.deviceRecovery': 'Nicht zugeordnete Arbeit auf diesem Gerät wiederherstellen',
   'settings.title': 'Einstellungen',
   'settings.subtitle': 'Konfigurieren Sie Ihre persönlichen Einstellungen',
@@ -62,6 +63,11 @@ const settings: TranslationStrings = {
   'settings.mapStyleHint': 'Preset oder eigene mapbox://styles/USER/ID URL',
   'settings.mapOpenFreeMapStylePlaceholder': 'OpenFreeMap-Stil wählen',
   'settings.mapOpenFreeMapStyleHint': 'Preset oder OpenFreeMap-Stil-URL. OpenFreeMap-Stile funktionieren ohne Token.',
+  'settings.mapTilted3d': 'Geneigte 3D-Ansicht',
+  'settings.mapSmoothEdges': 'Glattere Kartenkanten',
+  'settings.mapRetainedChoice': "Deine gespeicherte Mapbox-Auswahl bleibt erhalten. Dieser Build zeigt {map}.",
+  'settings.mapGlobeView': 'Globusansicht',
+  'settings.mapTerrainRelief': 'Geländerelief',
   'settings.map3dBuildings': '3D-Gebäude & Terrain',
   'settings.map3dHint': 'Neigung + echte 3D-Gebäude-Extrusionen — funktioniert mit jedem Stil, auch Satellit.',
   'settings.mapHighQuality': 'Hochqualitäts-Modus',

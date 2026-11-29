@@ -21,7 +21,7 @@ vi.mock('../components/Map/MapView', () => ({
   },
 }));
 
-vi.mock('react-leaflet', () => ({
+vi.mock('../components/Map/leafletBinding', () => ({
   MapContainer: ({ children }: { children: React.ReactNode }) =>
     React.createElement('div', { 'data-testid': 'map-container' }, children),
   TileLayer: () => null,
@@ -33,7 +33,7 @@ vi.mock('react-leaflet', () => ({
   useMap: () => ({ fitBounds: vi.fn(), getCenter: vi.fn(() => ({ lat: 0, lng: 0 })) }),
 }));
 
-vi.mock('react-leaflet-cluster', () => ({
+vi.mock('../components/Map/leafletBinding/MarkerClusterGroup', () => ({
   default: ({ children }: { children: React.ReactNode }) => React.createElement('div', null, children),
 }));
 

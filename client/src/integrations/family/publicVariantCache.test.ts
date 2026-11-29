@@ -7,6 +7,16 @@ import { createPublicVariantCache, PUBLIC_VARIANT_LIMITS, type PublicVariantDesc
 const source = 'http://127.0.0.1:55331',
   base = source + '/storage/v1/object/public/catalog/variants/v1/';
 const bytes = Uint8Array.from(atob(fixture.base64), (ch) => ch.charCodeAt(0));
+function withChunk(kind: string) {
+  const payload = new TextEncoder().encode('GPSLatitude=12; private metadata');
+  const variant = new Uint8Array(bytes.length + 8 + payload.length + (payload.length % 2));
+  variant.set(bytes);
+  variant.set(new TextEncoder().encode(kind), bytes.length);
+  new DataView(variant.buffer).setUint32(bytes.length + 4, payload.length, true);
+  variant.set(payload, bytes.length + 8);
+  new DataView(variant.buffer).setUint32(4, variant.length - 8, true);
+  return variant;
+}
 const context = { current: () => true };
 const desc = (name = 'thumb-a.webp'): PublicVariantDescriptor => ({
   source,
@@ -212,6 +222,52 @@ describe('bounded public variant bytes, without private Trip readiness', () => {
     f.network.mockResolvedValueOnce(r);
     await expect(f.api.capture(desc(), context)).rejects.toMatchObject({ code: 'response' });
     expect(f.rows.size).toBe(0);
+  });
+  it.each(['EXIF', 'XMP ', 'PRIV'])(
+    'rejects a public derivative carrying %s metadata without changing its original',
+    async (kind) => {
+      const f = setup(),
+        original = new Uint8Array(bytes);
+      const variant = withChunk(kind);
+      f.network.mockResolvedValueOnce(response(variant));
+      await expect(f.api.capture(desc(), context)).rejects.toMatchObject({ code: 'response' });
+      expect(f.rows.size).toBe(0);
+      expect(bytes).toEqual(original);
+    }
+  );
+  it.each(['EXIF', 'XMP ', 'PRIV'])(
+    'refuses a previously cached %s payload even with a matching digest',
+    async (kind) => {
+      const f = setup();
+      await f.api.capture(desc(), context);
+      const variant = withChunk(kind),
+        headers = new Headers(required(f.rows.get(desc().url)).headers);
+      const receipt = JSON.parse(required(headers.get('x-family-public-variant')));
+      receipt.bytes = variant.length;
+      receipt.sha256 = Buffer.from(await webcrypto.subtle.digest('SHA-256', variant)).toString('hex');
+      headers.set('x-family-public-variant', JSON.stringify(receipt));
+      headers.set('content-length', String(variant.length));
+      f.rows.set(desc().url, new Response(variant, { headers }));
+      expect(await createPublicVariantCache(f.deps).read(desc(), context)).toEqual({ status: 'miss' });
+      await expect(f.api.capture(desc(), context)).rejects.toMatchObject({ code: 'entry' });
+      expect(f.network).toHaveBeenCalledTimes(1);
+      expect(new Uint8Array(await required(f.rows.get(desc().url)).clone().arrayBuffer())).toEqual(variant);
+    }
+  );
+  it.each([0, 2, 4, 8])('admits static extended WebP only without animation or metadata flags: %i', async (flags) => {
+    const f = setup(),
+      variant = new Uint8Array(bytes.length + 18);
+    variant.set(bytes.subarray(0, 12));
+    variant.set(new TextEncoder().encode('VP8X'), 12);
+    new DataView(variant.buffer).setUint32(16, 10, true);
+    variant[20] = flags;
+    variant[24] = 1; // 2px wide
+    variant[27] = 2; // 3px high
+    variant.set(bytes.subarray(12), 30);
+    new DataView(variant.buffer).setUint32(4, variant.length - 8, true);
+    f.network.mockResolvedValueOnce(response(variant));
+    if (flags) await expect(f.api.capture(desc(), context)).rejects.toMatchObject({ code: 'response' });
+    else expect((await f.api.capture(desc(), context)).status).toBe('ready');
   });
   it('uses the checked response stream without reading a nullable body twice', async () => {
     const f = setup();

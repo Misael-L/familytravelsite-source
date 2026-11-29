@@ -16,6 +16,7 @@ import * as tripPlaces from './legacy/data/supabase/tripPlaces';
 import type { FamilyTransportReservation, FamilyTripReservation } from './legacy/data/supabase/tripReservations';
 import * as reservations from './legacy/data/supabase/tripReservations';
 import { plannerActionAvailable } from './plannerActionAvailability';
+import * as tourPreview from './previewTourReads';
 import {
   FamilyApiError,
   FamilyFrontendRepository,
@@ -23,6 +24,8 @@ import {
   type FamilyReaders,
   type FamilySession,
 } from './repository';
+import * as previewScope from './routePlanningPreview';
+import * as routePreview from './routePreferences';
 import { createFamilyAxiosAdapter, createFamilyFetch } from './transport';
 import * as weather from './upstream/weatherService';
 
@@ -119,6 +122,35 @@ function readers(outcomes: Record<string, 'direct' | 'propose' | 'deny'>): Famil
   };
 }
 
+it('dispatches only scoped Road trip and Tour reads for an ordinary preview trip', async () => {
+  const repo = new FamilyFrontendRepository(async () => session, readers({}));
+  const handle = createFamilyApplicationHandler(repo);
+  const active = vi.spyOn(previewScope, 'hostedRoadtripToursTripId').mockReturnValue(trip.id);
+  const route = vi.spyOn(routePreview, 'handleRoutePreview').mockResolvedValue({ boundaries: [] });
+  const tour = vi.spyOn(tourPreview, 'handlePreviewTourRead').mockResolvedValue({ tours: [] });
+  const request = (suffix: string, method = 'GET', query = '') =>
+    handle({
+      method,
+      pathname: `/trips/${trip.id}/${suffix}`,
+      query: new URLSearchParams(query),
+      body: undefined,
+    });
+  try {
+    await expect(request('roadtrip/day-boundaries')).resolves.toEqual({ boundaries: [] });
+    await expect(request('tours')).resolves.toEqual({ tours: [] });
+    await expect(request('tours/12')).resolves.toEqual({ tours: [] });
+    await expect(request('family/route-waypoints', 'PUT')).rejects.toThrow();
+    await expect(request('tours', 'GET', 'unexpected=1')).resolves.toEqual({ tours: [] });
+    active.mockReturnValue(uuid(99));
+    await expect(request('family/route-preferences')).rejects.toThrow();
+    expect(route).toHaveBeenCalledTimes(1);
+    expect(route).toHaveBeenCalledWith(expect.anything(), trip.id, 'roadtrip/day-boundaries', expect.anything(), true);
+    expect(tour).toHaveBeenCalledTimes(2);
+  } finally {
+    vi.restoreAllMocks();
+  }
+});
+
 describe('application handler expense and transport contracts', () => {
   afterEach(() => vi.restoreAllMocks());
 
@@ -150,6 +182,30 @@ describe('application handler expense and transport contracts', () => {
       { personId: 'p2', amount: 8 },
     ]);
   });
+
+  it.each(['create', 'clear', 'delete', 'reorder', 'note'] as const)(
+    'refuses legacy %s on an undated target without sending a write',
+    async (action) => {
+      const data = readers({ 'trip.schedule.manage': 'direct' });
+      vi.mocked(data.days.listTripDays).mockResolvedValue([{ ...day, civilDay: null }]);
+      const repo = new FamilyFrontendRepository(async () => session, data);
+      const handler = createFamilyApplicationHandler(repo);
+      const write = vi.spyOn(repo, 'write');
+      const suffix =
+        action === 'note'
+          ? 'notes'
+          : 'assignments' + (action === 'delete' ? '/' + visit.id : action === 'reorder' ? '/reorder' : '');
+      await expect(
+        handler({
+          method: action === 'clear' || action === 'delete' ? 'DELETE' : action === 'reorder' ? 'PUT' : 'POST',
+          pathname: `/trips/${trip.id}/days/${day.id}/${suffix}`,
+          query: new URLSearchParams(),
+          body: { place_id: uuid(8) },
+        })
+      ).rejects.toMatchObject({ status: 422, code: 'family_action_unavailable' });
+      expect(write).not.toHaveBeenCalled();
+    }
+  );
 
   it('invokes schedule timing, payer contributions, transport header clocks, and draft rejection', async () => {
     const direct = readers({
@@ -388,8 +444,20 @@ describe('application handler visit removal day scope', () => {
 });
 
 describe('recovered password payload', () => {
+  beforeEach(() => {
+    vi.stubEnv('VITE_SUPABASE_URL', 'https://auth-fixture.invalid');
+    const id = uuid(1);
+    const token =
+      'header.' + btoa(JSON.stringify({ sub: id, session_id: uuid(2), exp: Date.now() / 1000 + 3600 })) + '.signature';
+    vi.spyOn(auth, 'getSupabaseSession').mockResolvedValue({ user: { id }, access_token: token } as Awaited<
+      ReturnType<typeof auth.getSupabaseSession>
+    >);
+    vi.spyOn(auth, 'onSupabaseAuthStateChange').mockReturnValue({ data: { subscription: { unsubscribe: vi.fn() } } });
+  });
+
   afterEach(() => {
     vi.restoreAllMocks();
+    vi.unstubAllEnvs();
   });
 
   const request = (body: Record<string, unknown>) => ({
@@ -405,6 +473,17 @@ describe('recovered password payload', () => {
       success: true,
     });
     expect(update).toHaveBeenCalledWith('Longenough1!');
+  });
+
+  it.each([
+    ['update_unconfirmed', 503],
+    ['session_invalid', 401],
+  ] as const)('preserves the %s recovery outcome', async (code, status) => {
+    vi.spyOn(auth, 'updateRecoveredPassword').mockRejectedValue(new auth.PasswordChangeError(code));
+    await expect(createFamilyApplicationHandler()(request({ new_password: 'Longenough1!' }))).rejects.toMatchObject({
+      code,
+      status,
+    });
   });
 
   it('still accepts the password field', async () => {

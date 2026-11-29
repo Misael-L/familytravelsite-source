@@ -1,8 +1,10 @@
+import FamilyRouteWaypointPanel from './FamilyRouteWaypointPanel'
 import GoogleRouteImport from './GoogleRouteImport'
 import React, { useMemo, useState } from 'react'
 import {
   Search, Plus, RotateCw, AlertTriangle, X, BedDouble, MapPin, ChevronDown,
 } from 'lucide-react'
+import { isFamilyRoadtripToursPreview } from '../../integrations/family/routePlanningPreview'
 import { useTranslation } from '../../i18n/TranslationContext'
 import { Tooltip } from '../shared/Tooltip'
 import EmptyState from '../shared/EmptyState'
@@ -339,6 +341,8 @@ export default function RoadtripCorridorPanel({
     // order anybody reads a list of plug names in.
     return [...seen].sort((a, b) => a.localeCompare(b))
   }, [search.results])
+  if (tripId && isFamilyRoadtripToursPreview()) return <FamilyRouteWaypointPanel key={tripId} tripId={tripId} />
+
   const hasCharging = socketsFound.length > 0
 
   const filteredToNothing = search.results.length > 0 && corridor.visible.length === 0

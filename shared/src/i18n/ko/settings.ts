@@ -1,6 +1,7 @@
 import type { TranslationStrings } from '../types';
 
 const settings: TranslationStrings = {
+  'settings.about.licenses': '라이선스 및 기여자',
   'settings.offline.deviceRecovery': '이 기기의 소유자 미확인 작업 복구',
   'settings.title': '설정',
   'settings.subtitle': '개인 설정을 구성하세요',
@@ -62,6 +63,11 @@ const settings: TranslationStrings = {
   'settings.mapStyleHint': '프리셋 또는 mapbox://styles/USER/ID URL 직접 입력',
   'settings.mapOpenFreeMapStylePlaceholder': 'OpenFreeMap 스타일 선택',
   'settings.mapOpenFreeMapStyleHint': '프리셋 또는 OpenFreeMap 스타일 URL. OpenFreeMap 스타일은 토큰 없이 작동합니다.',
+  'settings.mapTilted3d': '기울어진 3D 보기',
+  'settings.mapSmoothEdges': '더 부드러운 지도 가장자리',
+  'settings.mapRetainedChoice': "저장된 Mapbox 선택은 유지됩니다. 이 빌드에서는 {map} 지도를 표시합니다.",
+  'settings.mapGlobeView': '지구본 보기',
+  'settings.mapTerrainRelief': '지형 기복',
   'settings.map3dBuildings': '3D 건물 및 지형',
   'settings.map3dHint': '기울기 + 실제 3D 건물 돌출 — 위성 포함 모든 스타일에서 작동합니다.',
   'settings.mapHighQuality': '고품질 모드',

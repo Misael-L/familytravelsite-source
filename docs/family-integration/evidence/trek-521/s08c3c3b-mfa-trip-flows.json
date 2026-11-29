@@ -1,0 +1,154 @@
+{
+  "format": "family-s08c3c3b-mfa-trip-flows-v1",
+  "date": "2026-11-29",
+  "status": "local_mfa_and_trip_checkpoint_tested",
+  "implementation_commit": "063c6b44946f7429555f78d742642eaab20a2083",
+  "full_product_acceptance": false,
+  "fixes": [
+    {
+      "area": "required MFA enrollment",
+      "problem": "The native setup/enable routes and SDK factor enrollment were refused by the primary request fence.",
+      "change": "Admit only the existing setup/enable routes and exact Family Travel TOTP enrollment in supported write/read profiles; unrelated Auth mutations remain fenced."
+    },
+    {
+      "area": "phone New Trip accessibility",
+      "problem": "Only wideCreate opted into named dialog and focus ownership.",
+      "change": "Keep the existing dialog focus scope for New Trip at every viewport and step."
+    }
+  ],
+  "browser": {
+    "profiles": [
+      "desktop 1440x1000",
+      "phone 390x844"
+    ],
+    "check_count": 12,
+    "checks": [
+      {
+        "profile": "desktop",
+        "name": "password session cannot read trips before real MFA",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "incorrect real TOTP remains denied",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "real browser TOTP enrollment reaches linked owner aal2",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "lost committed New Trip acknowledgement retries the same operation and receipt",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "cold dashboard reload preserves one undated four-day MXN trip",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "global sign-out blocks the previously valid access token",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "password session cannot read trips before real MFA",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "incorrect real TOTP remains denied",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "real browser TOTP enrollment reaches linked owner aal2",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "lost committed New Trip acknowledgement retries the same operation and receipt",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "cold dashboard reload preserves one undated four-day MXN trip",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "global sign-out blocks the previously valid access token",
+        "passed": true
+      }
+    ],
+    "real_Auth_and_Data_API": true,
+    "API_responses_fabricated": false,
+    "transport": "Serve exact production-mode artifact bytes; map only the committed logical API origin to the fixed synthetic loopback API. External requests are aborted.",
+    "injected_failure": "Abort the first New Trip HTTP response after the real transaction commits, then require the same operation body and receipt on user retry.",
+    "diagnostics": [],
+    "build_input_binding": {
+      "source": "dbe99b310bad8bcfcebfb2c0f53fc8e98fad65e869859a81ee0b618fd41eeb10",
+      "fixture": "4fc2c2ed8fa524d50c2f453b025c35315c93e4b40a36cf68b0f69faa1ba1164a"
+    },
+    "actual_artifact_files": 3487,
+    "actual_artifact_manifest_sha256": "e077d07dee85a744ecc068fbfc994dd0f334da06b073d2f398b0be288296eb8d",
+    "synthetic_actor_secrets_in_artifact": false
+  },
+  "real_service_regressions": {
+    "schema": 193,
+    "engine": "17.12.0.000",
+    "session_HTTP_checks": 40,
+    "command_HTTP_checks": 120,
+    "guard_adaptation": "Only the disposable project-name prefix changes from family-delivery- to the recorded family-maintenance-journal-; API/SQL/test assertions remain identical.",
+    "sources": {
+      "session_http": "66a4bb9cf7715cfffbbbde557ba08bd5405b03a9aec7b6aa2c5ed0e008868c43",
+      "command_http": "6730a15f9f3d2924c0c93b857747f3d7bba3d3cef22b3311babcb98e682f58c3"
+    },
+    "all_passed": true
+  },
+  "focused_tests": {
+    "coreHttpsPlannerPackingBoundary": 100,
+    "authContinuations": 49,
+    "useAccountSettings": 16,
+    "Modal": 12,
+    "dialogFocus": 9,
+    "FamilyProposalDialog_lifecycle": 17,
+    "flexibleTripProposal": 9,
+    "FamilyProposalDialog_dates": 15,
+    "total": 227,
+    "skipped": 0,
+    "all_passed": true
+  },
+  "validation": {
+    "client_TypeScript": "passed on final implementation",
+    "production_mode_test_build": "passed",
+    "browser_runner_syntax": "passed",
+    "implementation_website_only_source_check": {
+      "commit": "063c6b44946f7429555f78d742642eaab20a2083",
+      "source_files": 16689,
+      "archive_files": 16690,
+      "secret_scan": "clean",
+      "published": false
+    },
+    "settled_desktop_and_phone_screenshots": "inspected phone; both retained privately"
+  },
+  "cleanup": {
+    "owned_containers_removed": 6,
+    "owned_RAM_volumes_removed": 3,
+    "owned_networks_removed": 1,
+    "all_original_containers_volumes_networks_preserved": true,
+    "synthetic_dump_parts_removed": 0,
+    "source_backup_touched": false
+  },
+  "scope_limits": [
+    "The local test bundle is not the final staged Cloudflare artifact.",
+    "Current offline Edge artifact authentication/private-file/export flows, prior-client behavior and remaining forward-failure qualification remain open.",
+    "S08c3c3b remains in progress; S08c3c3c still refreshes the exact source/Worker/recovery generation.",
+    "No hosted migration, function, Auth configuration, Cloudflare activation or source publication occurred."
+  ],
+  "remaining": "Authenticated runtime checks for the current Edge artifact, private files/exports, prior clients and remaining forward failures; then refresh the exact website/Worker/source and recovery generation.",
+  "hosted_changes": 0
+}

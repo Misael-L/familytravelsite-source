@@ -1,6 +1,11 @@
 import type { TranslationStrings } from '../types';
 
 const dashboard: TranslationStrings = {
+  'dashboard.confirm.copy.retry': 'ניסיון העתקה נוסף',
+  'dashboard.confirm.copy.familyBudget': 'סעיפי תקציב',
+  'dashboard.confirm.copy.familyOmissions': 'מסלולי נסיעה, סיורים ויומן',
+  'dashboard.confirm.copy.familyScope':
+    'הזמנות שהועתקו מתחילות במצב ממתין. רשימת האריזה החדשה כוללת את הפריטים המשותפים של המשפחה.',
   'dashboard.title': 'הטיולים שלי',
   'dashboard.subtitle.loading': 'טוען טיולים...',
   'dashboard.subtitle.trips': '{count} טיולים ({archived} בארכיון)',

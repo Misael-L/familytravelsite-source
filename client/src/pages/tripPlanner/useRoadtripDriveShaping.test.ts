@@ -45,6 +45,7 @@ function renderShaping(days: Card[], over: Partial<Options> = {}) {
       roadtripSettings: { roadtrip_vehicle: 'electric' } as RoadtripPreferences,
       setStopDraft,
       roadtripRoutes: { days } as unknown as RoadtripFeed['roadtripRoutes'],
+      collapsedRoadtripDays: new Set(),
       roadtripVias: vias as unknown as RoadtripFeed['roadtripVias'],
       roadtripCorridor: corridor as unknown as RoadtripFeed['roadtripCorridor'],
       refuel: refuel as unknown as RoadtripFeed['refuel'],

@@ -1,6 +1,20 @@
 import type { TranslationStrings } from '../types';
 
 const dayplan: TranslationStrings = {
+  'planner.relativeDays.one': '{count} יום · טרם נבחרו תאריכים',
+  'planner.relativeDatesHelp.one': 'בחרו את תחילת המסלול בן {count} הימים. הימים, הביקורים וההערות יישארו במקומם.',
+  'planner.relativeDays.two': '{count} ימים · טרם נבחרו תאריכים',
+  'planner.relativeDatesHelp.two': 'בחרו את תחילת המסלול בן {count} הימים. הימים, הביקורים וההערות יישארו במקומם.',
+  'planner.relativeDays': '{count} ימים · טרם נבחרו תאריכים',
+  'planner.chooseTripDates': 'בחירת תאריכי הטיול',
+  'planner.chooseDates': 'בחירת תאריכים',
+  'planner.relativeDatesHelp': 'בחרו את תחילת המסלול בן {count} הימים. הימים, הביקורים וההערות יישארו במקומם.',
+  'planner.assignedEnd': 'מסתיים ב־{date}',
+  'planner.saveDates': 'שמירת תאריכים',
+  'planner.retryDateSave': 'ניסיון שמירה נוסף',
+  'planner.reloadDates': 'טענו מחדש את הטיול לפני בחירת התאריכים.',
+  'planner.saveDatesError': 'לא ניתן לשמור את תאריכי הטיול. נסו שוב.',
+  'planner.tripStartDate': 'תאריך תחילת הטיול',
   'dayplan.icsTooltip': 'ייצוא יומן (ICS)',
   'dayplan.emptyDay': 'לא תוכננו מקומות ליום זה',
   'dayplan.addPlaceHere': 'הוספת מקום ליום זה',

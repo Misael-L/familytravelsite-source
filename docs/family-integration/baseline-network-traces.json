@@ -1,0 +1,358 @@
+{
+  "format": "family-baseline-network-traces-v1",
+  "groups": {
+    "family_transport": {
+      "owner": "B01",
+      "disposition": "Family bootstrap installs both Axios and same-origin /api fetch adapters before startNativeApp and React render. Non-/api or different-origin requests delegate to wrapped native fetch. Refused handlers return typed errors without falling through to a stock Node server. SDK fetch is separately wrapped by the planner/task boundary. Source ordering and local fixtures only."
+    },
+    "assistant_and_stock_services": {
+      "owner": "R05",
+      "disposition": "Assistant SSE, local-LLM pull and stock backup downloads are source declarations, not installed Family services. Managed assistant status routes are disabled. If manually reached, same-origin /api requests meet the same Family adapter; missing handlers/refused writes do not establish SSE, LLM or stock backup support. The Family export service is a different B03 path."
+    },
+    "realtime": {
+      "owner": "B01",
+      "disposition": "Current connect/reconnect/joinTrip/leaveTrip select the installed Family realtimeBridge, which owns the retained Supabase familyRealtime controller and context generations. Stock /auth/ws-token and /ws construction are bypassed. Studio book/cursor operations have no corresponding Family driver API and do not establish book presence support. Retained stock websocket source must not be mistaken for another running server."
+    },
+    "private_bytes": {
+      "owner": "B03",
+      "disposition": "Current file open URLs are /api/family/files/:id/open and are intercepted by applicationHandler, observeFile and readObservedFile; signed Storage fetch omits credentials and rejects redirects, with observation checks through asynchronous body consumption. useFilePreview installs the Family lease port, retires on actor/session/trip/route changes and supplies temporary blob URLs to markdown/image/PDF views. Generic resource-token fallback is not a grant of access: the original Family file URL still traverses the adapter. Current/retained sync and download helpers preserve their own caller/cache ownership; their imports do not qualify the full upload/download feature. External place pictures and prepared offline bytes remain separate from file authorization."
+    },
+    "public_routing": {
+      "owner": "B11",
+      "disposition": "OSRM/Valhalla direct requests send route coordinates to the selected routing provider and obey their source signal/profile/retry/fallback rules. The same-origin Valhalla relay goes through the Family adapter and is unavailable without a Family service; installing MapLibre is not a routing backend. Retained RouteCalculator exports are reviewed as potential imports, not evidence that old editor UI executes them. Provider qualification and source-distribution review remain the existing recorded map work, not a new routing implementation."
+    },
+    "public_map_resources": {
+      "owner": "B11",
+      "disposition": "Current and retained tile/gl/terrain prefetch and native offline protocol loaders read provider styles/tiles/glyphs/elevation resources; these are public map assets, not Family commands. Native offline loading is capability gated; browser renderer/SW paths are separate. Existing cache/terrain attribution tests qualify their local behavior, not provider uptime or hosted routing."
+    },
+    "public_reference_data": {
+      "owner": "B08",
+      "disposition": "Current/retained FX hooks call public Frankfurter using currency codes and cached rates; this does not save trip currency or expenses. Family weather calls use the capped Open-Meteo adapter, country geometry is a bundled static asset, and Nager country/holiday requests use the backend source deadline/byte cap with credentials omitted. Account-specific writes remain the Family settings/expense/proposal contracts, not these public fetches."
+    },
+    "calendar_subscription": {
+      "owner": "B11",
+      "disposition": "Dashboard Family mode mounts retained FamilyCalendarSubscribeModal with observed Family/person scope and manage-calendar-feed Edge service. Stock user-token dialog is the non-Family branch. Desktop and phone per-trip feed dialogs require !isFamilyFrontendActive(); token GET/POST/PUT/DELETE therefore do not establish a Family per-trip feed. The Family helper uses JWT and publishable key directly for Edge GET and SDK invoke for writes. Hosted Edge/SQL acceptance remains a separate requirement."
+    },
+    "calendar_export": {
+      "owner": "B11",
+      "disposition": "Family ICS export uses loadFamilyPlanExport/buildFamilyPlanIcs and source action ownership before delivery. Both stock raw export.ics and export.gpx fetches are after Family branches; Family GPX is explicitly disabled/refused. The presence of raw GET declarations is not support for the stock export endpoints."
+    },
+    "native_deferred": {
+      "owner": "A02",
+      "disposition": "startNativeApp runs after installFamilyFrontend and returns early outside native. Its in-page /api/health/features fetch is therefore intercepted in Family mode. Official shell pre-load server discovery is outside this JavaScript shim and still needs a real deployed capability endpoint and later A02 acceptance. Wallet actions gate native capabilities/OS but their stock pass endpoints are not Family services. Widget cover/weather persistence belongs to native widgets; source imports do not qualify private native storage or cross-account retirement."
+    },
+    "session_and_connectivity": {
+      "owner": "B08",
+      "disposition": "Current logout raw POST passes through Family applicationHandler to Family Auth; stock OIDC exchange is not Supabase OAuth acceptance and Family config does not advertise that stock SSO flow. Current /api/health is specially bridged to Supabase Auth health. Retained connectivity has its own Supabase health target and stop/start lifecycle; both source modules can be imported without both controllers running. Raw push DELETE is bounded best-effort teardown, not a working Family push subscription backend. Existing auth/private-session fixtures check local cancellation and retirement; no hosted sign-in claim."
+    },
+    "static_shell_and_fonts": {
+      "owner": "B01",
+      "disposition": "serviceWorkerShell fetch repairs declared same-origin static shell assets using deadline/cache/redirect rules; it does not cache Family JSON or private uploads. Studio snapshotFonts fetches chosen font assets for document rendering and does not implement the assistant service. SDK-internal font/map/image requests and browser-generated requests remain outside the direct-call inventory."
+    },
+    "retained_geocoder": {
+      "owner": "B09",
+      "disposition": "Retained journeys.ts exports a Mapbox geocoder conditional on a configured token; module import alone does not imply that export is called. Its retained JourneyDetailPageEntryEditor caller must be checked independently from current Journey UI. The selected MapLibre candidate does not promise Mapbox styles or this old geocoder; preserving saved Mapbox preferences is not authorization to activate a token/provider."
+    }
+  },
+  "files": {
+    "client/src/api/assistant.ts": {
+      "group": "assistant_and_stock_services",
+      "sha256": "69d9455d0fa6f5fa299efd4bb2b634368d0a48b8ce43909327a2ae6c5a7c09db"
+    },
+    "client/src/api/authUrl.ts": {
+      "group": "private_bytes",
+      "sha256": "433c4d07b4a3e59afa9fa06087b3fd88c145d06c96964db1a86f192f38310052"
+    },
+    "client/src/api/client.ts": {
+      "group": "assistant_and_stock_services",
+      "sha256": "88df818fef893040f1ba88854a595cf668906b393f48f33dfe1314b66047fec1"
+    },
+    "client/src/api/valhallaRelay.ts": {
+      "group": "public_routing",
+      "sha256": "ebe248e76a7dec24190798d225fa436b9853b5a2a7abfafebff48d02bf17cd91"
+    },
+    "client/src/api/websocket.ts": {
+      "group": "realtime",
+      "sha256": "935fad414e0d04a47d2bd4cffc89fde02f45700c7ca033ddc1d4fb5c9fa34371"
+    },
+    "client/src/components/Dashboard/useCurrencyConverter.ts": {
+      "group": "public_reference_data",
+      "sha256": "d9987e812f408d5d2bc6acee23a3864dddf65a90715e304a7f6e7586fb397bbe"
+    },
+    "client/src/components/Files/FileManagerMarkdownPreviewModal.tsx": {
+      "group": "private_bytes",
+      "sha256": "b14f727192e8878193cc06bd5f5568a12ebd9a787a357469f558c13f7525733d"
+    },
+    "client/src/components/Map/RouteCalculator.ts": {
+      "group": "public_routing",
+      "sha256": "769ed646df0a14fc90b449dc8d6af643579007ab8c6739a8a6425bc11193eb3e"
+    },
+    "client/src/components/Map/valhallaRoute.ts": {
+      "group": "public_routing",
+      "sha256": "f8e470cbc7f0c1d237029fb34ad96900f876d08372787394742b5b12cab38c5e"
+    },
+    "client/src/components/Planner/IcsSubscribeModal.tsx": {
+      "group": "calendar_subscription",
+      "sha256": "fc888b282775611a71e7db781f7f7373f4cb483dde33350d1b3fef84aee77c91"
+    },
+    "client/src/components/Planner/useTripExport.ts": {
+      "group": "calendar_export",
+      "sha256": "adbd46976f80648829587e48610c8a1f85ec130fb6a269f72433d091e85877bc"
+    },
+    "client/src/components/Studio/snapshotFonts.ts": {
+      "group": "static_shell_and_fonts",
+      "sha256": "133c1796c8f9607cb915c83ee8ee4d8d0ed50ef262c59f5c9961d0ef6b03b190"
+    },
+    "client/src/components/Tours/terrain/terrainPrefetch.ts": {
+      "group": "public_map_resources",
+      "sha256": "280bfdc0d7bf8d054a74f7128b73227874bcd714277ded61baf75e614f976197"
+    },
+    "client/src/hooks/useExchangeRates.ts": {
+      "group": "public_reference_data",
+      "sha256": "53da4ce891367a3335b6dff0e48ab28699a543a165bbd4a76022c833bd1317a9"
+    },
+    "client/src/integrations/family/applicationCountryGeo.ts": {
+      "group": "public_reference_data",
+      "sha256": "57e0e84062d353b04dfdd7ac97eed652079793914700739833ab97478fb0ea83"
+    },
+    "client/src/integrations/family/legacy/api/authUrl.ts": {
+      "group": "private_bytes",
+      "sha256": "f8c0722bab10ea47c4f23b9a455b1e0527eda9a7acc7c9aed2d3f5cee3ed90f8"
+    },
+    "client/src/integrations/family/legacy/api/client.ts": {
+      "group": "assistant_and_stock_services",
+      "sha256": "39e99ac8104f87499768ce7c525750f5a13c4cf18893c353cf5498d0e74a8505"
+    },
+    "client/src/integrations/family/legacy/api/websocket.ts": {
+      "group": "realtime",
+      "sha256": "60166c31dab4d6370bf6ecaad33488a6603183178faab78d1b51a8efe2ca6a62"
+    },
+    "client/src/integrations/family/legacy/components/Map/RouteCalculator.ts": {
+      "group": "public_routing",
+      "sha256": "23f695b964e248efa22a7b48e9007e80ea480b75df5c2534c62c8e7c46c0e58a"
+    },
+    "client/src/integrations/family/legacy/data/supabase/journeys.ts": {
+      "group": "retained_geocoder",
+      "sha256": "6988431db3312dd218706807b6a8f48c045c07d4759927ddad6f6a498455189e"
+    },
+    "client/src/integrations/family/legacy/hooks/useExchangeRates.ts": {
+      "group": "public_reference_data",
+      "sha256": "3c33deed43fc1b6402c4d083012093795a8e9675cb2dd5d65f9a80941051b295"
+    },
+    "client/src/integrations/family/legacy/pages/login/useLogin.ts": {
+      "group": "session_and_connectivity",
+      "sha256": "8916382509e00ab12c1b5eb9efeea6d68ecfc6a8481adb1f8c6488ce9a05dcad"
+    },
+    "client/src/integrations/family/legacy/store/authStore.ts": {
+      "group": "session_and_connectivity",
+      "sha256": "67c4b1ce302a0201660dcddb86c2544e2848d42dfc70dded96e5e0a98fa593d7"
+    },
+    "client/src/integrations/family/legacy/sync/connectivity.ts": {
+      "group": "session_and_connectivity",
+      "sha256": "cc1b6f5233da96485c833fc5e39a6c33e6f4d8daee55a9f20cef9513d1b9add9"
+    },
+    "client/src/integrations/family/legacy/sync/tilePrefetcher.ts": {
+      "group": "public_map_resources",
+      "sha256": "95c6a2a20461a1b4d3bd2343cc56bce1dee5497c00fd74bce2f850e37da071d7"
+    },
+    "client/src/integrations/family/legacy/sync/tripSyncManager.ts": {
+      "group": "private_bytes",
+      "sha256": "e2fa38cc0d1a871e5662b7f3deb36b549488e28d5d02a4d5383b00cbbd4ea70d"
+    },
+    "client/src/integrations/family/legacy/utils/fileDownload.ts": {
+      "group": "private_bytes",
+      "sha256": "df9cfc14719dcf2b6c844de50623262ea0e1ce30779b270e0212db2802757cdd"
+    },
+    "client/src/integrations/family/upstream/weatherService.ts": {
+      "group": "public_reference_data",
+      "sha256": "fbe52d95f4b450512b08fb0d9539fae7580d9644b29335cc006b64a4a08399c5"
+    },
+    "client/src/native/nativeApp.ts": {
+      "group": "native_deferred",
+      "sha256": "194e4a8483a9ec82effbe631d49f78112b5c683fad03a028394ceef516e24b3b"
+    },
+    "client/src/native/offlineTiles.ts": {
+      "group": "public_map_resources",
+      "sha256": "65d0cb93210fe10835aec588b32734bdb87b3700e141b7fb8d55dd50c63fd359"
+    },
+    "client/src/native/wallet.ts": {
+      "group": "native_deferred",
+      "sha256": "6a16205c62b29d6f1fe2b4b8c09bf2582e4ada0f9f5bfdeb3b4ea945883f5bcc"
+    },
+    "client/src/native/widgetMedia.ts": {
+      "group": "native_deferred",
+      "sha256": "ae011e12a2c9e05ac19ae3b42a35ecd079f123edbd131e1d22ae280770f66f92"
+    },
+    "client/src/pages/login/useLogin.ts": {
+      "group": "session_and_connectivity",
+      "sha256": "ce4c78fe26410f7416b3450849b7ae9135ba4e8d47a58bbcc51bb756e54a3023"
+    },
+    "client/src/push/webPush.ts": {
+      "group": "session_and_connectivity",
+      "sha256": "a213c9a6e02c2b637b234a02bcf05fb7633f591fd78761d32dab0ec9e4904364"
+    },
+    "client/src/store/authStore.ts": {
+      "group": "session_and_connectivity",
+      "sha256": "78dcce2809c4fdf2a3b4bbdf3b3b5d542bfb1e4fe3d7893c53e92f5895c7e2fa"
+    },
+    "client/src/sync/connectivity.ts": {
+      "group": "session_and_connectivity",
+      "sha256": "06bdb576e8f122037f46a98fce12ce2775b64a06310833b28351936c2e20cb16"
+    },
+    "client/src/sync/glPrefetcher.ts": {
+      "group": "public_map_resources",
+      "sha256": "2740dfba5830553e2b49b58486975085776cbce2405049fd4901077aae3d47c8"
+    },
+    "client/src/sync/tilePrefetcher.ts": {
+      "group": "public_map_resources",
+      "sha256": "ef35912061a4c41faca1c17e0b67a068b84b3f6170194ceff94cc6b663fff93a"
+    },
+    "client/src/sync/tripSyncManager.ts": {
+      "group": "private_bytes",
+      "sha256": "35869269f0397b418fc33531be89216f15a436f831b51afe38687354dfdbb6a1"
+    },
+    "client/src/utils/fileDownload.ts": {
+      "group": "private_bytes",
+      "sha256": "32e26d98a83f41b56f2e173cfa54f1f2c5a2c2c92d702756cb5e287fcabd4683"
+    },
+    "client/src/utils/serviceWorkerShell.ts": {
+      "group": "static_shell_and_fonts",
+      "sha256": "a864a02641954788b92b083cb8aeefed64f3904efd0fbd90d732344f88e5d834"
+    },
+    "family-backend/src/data/supabase/calendarFeed.ts": {
+      "group": "calendar_subscription",
+      "sha256": "2b42a664a9dd928ab926f54a353afe3a6ca25c60d5bf57e15bc78a8e669be529"
+    },
+    "family-backend/src/data/supabase/nagerHolidays.ts": {
+      "group": "public_reference_data",
+      "sha256": "3b1d803b214aa7d2e16b3baed90fcf1b3dbdf885205f4b482216084a29bd0c30"
+    }
+  },
+  "anchors": [
+    {
+      "file": "client/src/main.tsx",
+      "text": "installFamilyFrontend()",
+      "line": 58,
+      "sha256": "562b15802f1752a44305600b3ba88ed0c3cc5f7ff476e2c405f3d64d3918f40c"
+    },
+    {
+      "file": "client/src/main.tsx",
+      "text": "startNativeApp()",
+      "line": 61,
+      "sha256": "562b15802f1752a44305600b3ba88ed0c3cc5f7ff476e2c405f3d64d3918f40c"
+    },
+    {
+      "file": "client/src/integrations/family/bootstrap.ts",
+      "text": "const nativeFetch = coreHttpsPlannerPackingFetch",
+      "line": 154,
+      "sha256": "e3b3861626999b70505c88c7a89fbc4e3773d2fe1d9cf4572e684e0cdd04cade"
+    },
+    {
+      "file": "client/src/integrations/family/bootstrap.ts",
+      "text": "installRealtimeDriver(driver)",
+      "line": 204,
+      "sha256": "e3b3861626999b70505c88c7a89fbc4e3773d2fe1d9cf4572e684e0cdd04cade"
+    },
+    {
+      "file": "client/src/integrations/family/transport.ts",
+      "text": "export function createFamilyFetch",
+      "line": 128,
+      "sha256": "a1a46b2c0d4972ca27970c43457ae18690604f80f132715b727de46e2a15ab45"
+    },
+    {
+      "file": "client/src/integrations/family/realtimeBridge.ts",
+      "text": "export function createFamilyRealtimeDriver",
+      "line": 9,
+      "sha256": "a38999621ae6fa67829a0b60dc9101d59243aff1cc8f6fabdb580ca449fe2bcd"
+    },
+    {
+      "file": "client/src/integrations/family/legacy/data/supabase/familyRealtime.ts",
+      "text": "familyRealtime",
+      "line": 1,
+      "sha256": "e499727c9ec274a82e69e1b6e57f640a52a1bdec8261cd1bdf72a1295ce5fed0"
+    },
+    {
+      "file": "client/src/integrations/family/applicationHandler.ts",
+      "text": "const observation = await repo.observeFile(fileId)",
+      "line": 342,
+      "sha256": "c9f331dd0faa75046f69a6275d54ab9d2dd8409726836ddcf96157a4a2d0eff6"
+    },
+    {
+      "file": "client/src/integrations/family/filePreview.ts",
+      "text": "credentials: 'omit', redirect: 'error'",
+      "line": 49,
+      "sha256": "a5458ba2c711f50c6dabdde1a60d340a9e70b30ef327c7d6825e98afe7eae82a"
+    },
+    {
+      "file": "client/src/hooks/useFilePreview.ts",
+      "text": "lease?.release()",
+      "line": 85,
+      "sha256": "e557692c2aa6cb2055a6036ae329e11553e00cea8c517f8d6d042e937e9d5947"
+    },
+    {
+      "file": "client/src/components/Dashboard/useDashboardCalendarSubscription.tsx",
+      "text": "<FamilyCalendarSubscribeModal",
+      "line": 32,
+      "sha256": "4962814b28e9f16194784aca694f89280ab63acf85b5ed9dd637c0ece3523b16"
+    },
+    {
+      "file": "client/src/components/Planner/TripExportModal.tsx",
+      "text": "subscribeOpen && canManageShare && !familyActive",
+      "line": 176,
+      "sha256": "3d5ff0c633f52eafd1bad0d3ce50bd67b08ba4a1fcdca7c5784d33b6243ddee7"
+    },
+    {
+      "file": "client/src/mobile/screens/trip/sheets/MExportSheet.tsx",
+      "text": "const canSubscribe = !isFamilyFrontendActive()",
+      "line": 56,
+      "sha256": "87853be32b7b06750ad1b72f960203fe2800e67d893f7094a2cf018b267540da"
+    },
+    {
+      "file": "client/src/integrations/family/legacy/store/familyFeatureStore.ts",
+      "text": "onFamilyActorChange",
+      "line": 3,
+      "sha256": "5d62381df96bdebc3d492bd1b1845936adace74525b14d909cf83c4cadf1727d"
+    },
+    {
+      "file": "client/src/integrations/family/applicationHandler.ts",
+      "text": "if (routes.addons())",
+      "line": 525,
+      "sha256": "c9f331dd0faa75046f69a6275d54ab9d2dd8409726836ddcf96157a4a2d0eff6"
+    },
+    {
+      "file": "client/src/store/assistantStore.ts",
+      "text": "!useAuthStore.getState().managed",
+      "line": 895,
+      "sha256": "b88392b6e3cd548d49791fb12774218ae4575f8b29846d4121b0583f586c0977"
+    },
+    {
+      "file": "client/src/integrations/family/legacy/components/Journey/JourneyDetailPageEntryEditor.tsx",
+      "text": "searchMapboxPlaces",
+      "line": 5,
+      "sha256": "b8a36342293aa8d7dd621578de70b327d868c537339a48d05a9b490ddbfd436c"
+    },
+    {
+      "file": "family-backend/src/data/supabase/env.ts",
+      "text": "export function getMapboxAccessToken",
+      "line": 45,
+      "sha256": "76e8988003731c76c06329d8509d808837704af7b2f2a878df7c6b6108f88fc3"
+    }
+  ],
+  "runtime_review": {
+    "status": "source_boundary_review_complete_not_product_acceptance",
+    "entry": "client/src/main.tsx",
+    "order": [
+      "installFamilyFrontend",
+      "startNativeApp",
+      "React createRoot render"
+    ],
+    "feature_boundary": "Family application addons/config/profile plus current navbar/controller capability checks select the visible surface; compiled Family feature defaults and effective-family hydration remain distinct from the production write profile and server permission. A visible feature or passing frontend guard is never equivalent to a supported mutation.",
+    "retained": "Static paths show potentially linked modules, including re-export barrels and unused functions. Retained Family Auth, realtime, settings, calendar and backend facades remain intentional imports. Retained full pages and stock clients are not declared active merely because a data module is linked.",
+    "incomplete_features": "Existing declaration workflow traces retain the exact handler/model/permission/save/reload gaps under B02\u2013B11. B01 inventory closure does not enable them or require resolving deferred A02/R05 services.",
+    "limits": [
+      "No application module, SDK or HTTP request is executed by this inventory.",
+      "Aliases, callback delegates, arbitrary object fetch methods, SDK internals, native shell discovery and renderer-generated requests require their separate reviewed boundaries.",
+      "Literal import graph covers only the tracked source scopes and includes dormant branches; no global whole-program runtime reachability claim."
+    ]
+  }
+}

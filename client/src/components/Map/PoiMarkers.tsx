@@ -1,8 +1,8 @@
 import L from 'leaflet';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Marker, Tooltip, useMap } from 'react-leaflet';
 import { frameLng, viewLngFrame, type LngFrame } from '../../utils/lngFrame';
 import ClusteredPois from './ClusteredPois';
+import { Marker, Tooltip, useMap } from './leafletBinding';
 import { makePoiDraggable } from './markerDrag';
 import type { Poi } from './poiCategories';
 import { poiDetailRowKey, poiDetailRows, poiPinCacheKey, poiPinParts } from './poiMarker';

@@ -150,7 +150,7 @@ const entriesWithCoords = [
 ];
 
 const entriesWithoutCoords = [
-  { id: 'e3', lat: 0, lng: 0, title: 'Unknown Place', mood: null, entry_date: '2025-06-03' },
+  { id: 'e3', lat: null, lng: null, title: 'Unknown Place', mood: null, entry_date: '2025-06-03' },
 ];
 
 const mixedEntries = [
@@ -188,11 +188,27 @@ describe('JourneyMap', () => {
     expect(L.marker).toHaveBeenCalledTimes(2);
   });
 
+  it('keeps zero and boundary coordinates in the Leaflet fallback', () => {
+    const points = [[0, 30], [30, 0], [0, 0], [-90, 180], [90, -180]];
+    render(<JourneyMap checkins={[]} entries={points.map(([lat, lng], i) => ({
+      id: `axis-${i}`, lat, lng, entry_date: '2025-06-01',
+    }))} />);
+    expect(vi.mocked(L.marker).mock.calls.map(([point]) => point)).toEqual(points);
+  });
+
+  it('rejects missing, non-finite and out-of-range coordinates in the Leaflet fallback', () => {
+    const points = [[null, null], [NaN, 30], [30, Infinity], [91, 10], [10, -181]];
+    render(<JourneyMap checkins={[]} entries={points.map(([lat, lng], i) => ({
+      id: `invalid-${i}`, lat, lng, entry_date: '2025-06-01',
+    }))} />);
+    expect(L.marker).not.toHaveBeenCalled();
+  });
+
   it('FE-COMP-JOURNEYMAP-003: does not render markers for entries without coordinates', () => {
     render(
       <JourneyMap checkins={[]} entries={entriesWithoutCoords} />
     );
-    // Entry with lat=0 and lng=0 is filtered out by buildMarkerItems (if (e.lat && e.lng))
+    // Missing coordinates use null, matching the Journey entry contract.
     expect(L.marker).not.toHaveBeenCalled();
   });
 

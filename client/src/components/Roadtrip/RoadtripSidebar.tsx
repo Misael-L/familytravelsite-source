@@ -1,3 +1,5 @@
+import { useToast } from '../shared/Toast'
+import { usePreviewRoadtripReorder } from '../../hooks/usePreviewRoadtripReorder'
 import { useElementSize } from '../../hooks/useElementSize'
 import React, { useMemo, useState } from 'react'
 import type { RefuelSearch } from './useRefuelSearch'
@@ -624,6 +626,8 @@ export default function RoadtripSidebar({
   collapsedDayIds, onToggleDay, onFocusPoint,
 }: RoadtripSidebarProps): React.ReactElement {
   const { t } = useTranslation()
+  const toast = useToast()
+  const previewReorder = usePreviewRoadtripReorder(toast)
   const rail = useElementSize<HTMLDivElement>()
   const narrow = rail.width > 0 && rail.width < RAIL_NARROW_PX
   // One drag state for the whole rail rather than one per day: a stop that cannot leave
@@ -686,7 +690,7 @@ export default function RoadtripSidebar({
             onFocusPoint={onFocusPoint}
             selectedAssignmentId={selectedAssignmentId}
             onSelectStop={onSelectStop}
-            onReorderStop={onReorderStop}
+            onReorderStop={onReorderStop ?? previewReorder}
             onMoveStopToDay={onMoveStopToDay}
             drag={drag}
             onAskAlternatives={onAskAlternatives}

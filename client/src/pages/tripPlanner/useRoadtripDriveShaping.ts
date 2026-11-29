@@ -6,14 +6,16 @@ import { roadtripInsertion } from '../../components/Roadtrip/dayWindow'
 import type { ManualStopTarget } from '../../components/Roadtrip/manualStop'
 import type { RefuelCandidate } from '../../components/Roadtrip/refuelSuggestion'
 import { insertIndexForAlong, refuelStopTypeFor, type DryPoint } from '../../components/Roadtrip/roadtripModel'
+import { legReroutable } from '../../components/Roadtrip/roadtripRowModel'
 import type { PlannerBase } from './plannerTypes'
 import type { PlannerDialogs } from './usePlannerDialogs'
 import type { RoadtripFeed } from './useRoadtripFeed'
+import { usePreviewWaypointGestures } from './usePreviewWaypointGestures'
 
 interface RoadtripDriveShapingOptions
   extends Pick<PlannerBase, 'trip' | 'can' | 'toast' | 't'>,
   Pick<PlannerDialogs, 'setStopDraft'>,
-  Pick<RoadtripFeed, 'roadtripRoutes' | 'roadtripVias' | 'roadtripCorridor' | 'refuel'> {
+  Pick<RoadtripFeed, 'roadtripRoutes' | 'roadtripVias' | 'roadtripCorridor' | 'refuel' | 'collapsedRoadtripDays'> {
   /** Read for the vehicle, which decides whether a refuel stop is a pump or a charger. */
   roadtripSettings: RoadtripPreferences
 }
@@ -27,6 +29,8 @@ interface RoadtripDriveShapingOptions
  */
 export function useRoadtripDriveShaping(options: RoadtripDriveShapingOptions) {
   const { trip, can, toast, t, roadtripSettings, setStopDraft, roadtripRoutes, roadtripVias, roadtripCorridor, refuel } = options
+  const { collapsedRoadtripDays } = options
+  const previewWaypoints = usePreviewWaypointGestures(roadtripVias.preview, { t, toast })
   /**
    * Which stop of which day a point belongs behind, measured along the drive.
    *
@@ -36,7 +40,7 @@ export function useRoadtripDriveShaping(options: RoadtripDriveShapingOptions) {
    * earlier leg: the route then ran out to the point and back before carrying on, which
    * looks exactly like a drag that did nothing.
    */
-  const anchorFor = useCallback((lat: number, lng: number, onlyDayId?: number) => {
+  const anchorFor = useCallback((lat: number, lng: number, onlyDayId?: number, onVisibleRoad = false) => {
     // `terminal` names the anchor when it is one end of a ride rather than a stored stop
     // (#2428). Nothing can be filed against a terminal: it stands in for no assignment,
     // so a via anchored to it would be stored at a position that belongs to the stop
@@ -117,6 +121,7 @@ export function useRoadtripDriveShaping(options: RoadtripDriveShapingOptions) {
     }
     let best: Anchor | null = null
     for (const day of roadtripRoutes.days) {
+      if (onVisibleRoad && collapsedRoadtripDays.has(day.dayId)) continue
       // NOT `day.dayId !== onlyDayId`. A dragged via has to stay on the day it is stored
       // on, but that day's stops are no longer all on the card of the same name: after a
       // night drive they are drawn on the next one (`nightSpill.ts`). Filtering by card
@@ -152,7 +157,7 @@ export function useRoadtripDriveShaping(options: RoadtripDriveShapingOptions) {
       if (candidate && beats(candidate, best)) best = candidate
     }
     return best
-  }, [roadtripRoutes.days])
+  }, [roadtripRoutes.days, collapsedRoadtripDays])
 
   /**
    * Where a place chosen by hand belongs in the drive, as a card and a position in it.
@@ -201,8 +206,8 @@ export function useRoadtripDriveShaping(options: RoadtripDriveShapingOptions) {
    * found by trying each day's geometry and keeping the closest.
    */
   const addRoadtripVia = useCallback(async (lat: number, lng: number) => {
-    if (!can('day_edit', trip)) return
-    const best = anchorFor(lat, lng)
+    if (!previewWaypoints && !can('day_edit', trip)) return
+    const best = anchorFor(lat, lng, undefined, !!previewWaypoints)
     // A click that landed on some other line is not a via anywhere. Neither is one on a
     // ride, or on the road out of a terminal: a via is filed by the position of a stored
     // stop, and a terminal is not one.
@@ -210,16 +215,31 @@ export function useRoadtripDriveShaping(options: RoadtripDriveShapingOptions) {
     // Nor on the drive from or to a booked night's hotel, which says so rather than
     // ignoring the click (`legReroutable`).
     if (best.bookendLeg) { toast.info(t('roadtrip.bookend.noVia')); return }
+    if (previewWaypoints) {
+      const { index, dayId: cardId } = best.card
+      const card = roadtripRoutes.days.find(day => day.dayId === cardId)
+      const from = card?.stops[index]
+      const to = card?.stops[index + 1]
+      // A connected drive between days or a computed overnight stop has no matching saved leg.
+      if (!card || !from || !to || !isStoredStop(from) || !isStoredStop(to) ||
+          from.ownerDayId !== to.ownerDayId || !legReroutable(card, index)) {
+        toast.info(t('family.routeWaypoint.chooseMapLeg'))
+        return
+      }
+      await previewWaypoints.place(from.ownerDayId, from.assignmentId, to.assignmentId, { lat, lng })
+      return
+    }
     try {
       await roadtripVias.add(best.dayId, best.afterIndex, lat, lng)
     } catch (err: unknown) {
       toast.error(err instanceof Error ? err.message : t('common.unknownError'))
     }
-  }, [anchorFor, roadtripVias, can, trip, toast, t])
+  }, [anchorFor, roadtripRoutes.days, roadtripVias, previewWaypoints, can, trip, toast, t])
 
   /** Dragging a via redraws the route through its new position. */
   const moveRoadtripVia = useCallback(async (dayId: number, id: number, lat: number, lng: number) => {
-    if (!can('day_edit', trip)) return
+    if (previewWaypoints) return previewWaypoints.move(dayId, id, { lat, lng })
+    if (!can('day_edit', trip)) return false
     // Measured against this day only. A drag is a drag WITHIN a day: letting the nearest
     // day win, the way placing one does, would hand the via to a neighbouring day whose
     // road happens to pass closer, and it would vanish from the day it was dragged in.
@@ -233,7 +253,7 @@ export function useRoadtripDriveShaping(options: RoadtripDriveShapingOptions) {
     } catch (err: unknown) {
       toast.error(err instanceof Error ? err.message : t('common.unknownError'))
     }
-  }, [anchorFor, roadtripVias, can, trip, toast, t])
+  }, [anchorFor, roadtripVias, previewWaypoints, can, trip, toast, t])
 
   /**
    * Somewhere to fill up before this tank runs out.
@@ -303,13 +323,17 @@ export function useRoadtripDriveShaping(options: RoadtripDriveShapingOptions) {
 
   /** Removing a via lets the drive take the direct road again. */
   const removeRoadtripVia = useCallback(async (dayId: number, id: number) => {
+    if (previewWaypoints) {
+      await previewWaypoints.remove(dayId, id)
+      return
+    }
     if (!can('day_edit', trip)) return
     try {
       await roadtripVias.remove(dayId, id)
     } catch (err: unknown) {
       toast.error(err instanceof Error ? err.message : t('common.unknownError'))
     }
-  }, [roadtripVias, can, trip, toast, t])
+  }, [roadtripVias, previewWaypoints, can, trip, toast, t])
 
   /**
    * A corridor hit dropped on the map, placed where it was dropped rather than where the

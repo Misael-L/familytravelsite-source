@@ -1,6 +1,7 @@
 import type { TranslationStrings } from '../types';
 
 const settings: TranslationStrings = {
+  'settings.about.licenses': 'Licenser och erkännanden',
   'settings.offline.deviceRecovery': 'Återställ arbete utan känd tillhörighet på den här enheten',
   'settings.title': 'Inställningar',
   'settings.subtitle': 'Konfigurera dina personliga inställningar',
@@ -62,6 +63,11 @@ const settings: TranslationStrings = {
   'settings.mapStyle': 'Kartstil',
   'settings.mapStylePlaceholder': 'Välj en Mapbox-stil',
   'settings.mapStyleHint': 'Förinställda eller egna mapbox://styles/USER/ID länk',
+  'settings.mapTilted3d': 'Lutad 3D-vy',
+  'settings.mapSmoothEdges': 'Mjukare kartkanter',
+  'settings.mapRetainedChoice': "Ditt sparade Mapbox-val behålls. Den här versionen visar {map}.",
+  'settings.mapGlobeView': 'Globvy',
+  'settings.mapTerrainRelief': 'Terrängrelief',
   'settings.map3dBuildings': '3D-byggnader och terräng',
   'settings.map3dHint':
     'Vinkel + verklighetstrogna 3D-byggnadsextrusioner — fungerar för alla stilar, inklusive satellitstil.',

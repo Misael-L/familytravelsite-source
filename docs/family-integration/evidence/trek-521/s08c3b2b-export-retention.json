@@ -1,0 +1,257 @@
+{
+  "format": "family-export-retention-service-qualification-v1",
+  "schema": 193,
+  "checks": {
+    "previously_forgotten_expired_artifact_recovered": {
+      "passed": true
+    },
+    "live_processing_attempt_bytes_preserved": {
+      "passed": true
+    },
+    "unexpired_published_artifact_preserved": {
+      "passed": true
+    },
+    "locked_owner_skipped_without_retiring_artifact": {
+      "passed": true
+    },
+    "lost_upload_ack_retains_unpublished_bytes": {
+      "passed": true
+    },
+    "abandoned_attempt_removed_before_expiry_without_harming_retry": {
+      "passed": true
+    },
+    "lost_completion_ack_still_preserves_publication": {
+      "passed": true
+    },
+    "failed_expiry_delete_retains_durable_retry": {
+      "passed": true
+    },
+    "retry_backoff_prevents_immediate_redeletion": {
+      "passed": true
+    },
+    "expired_job_delete_retries_and_clears": {
+      "passed": true
+    },
+    "lost_delete_ack_keeps_retry_after_bytes_disappear": {
+      "passed": true
+    },
+    "already_gone_bytes_are_confirmed_on_retry": {
+      "passed": true
+    },
+    "false_delete_success_rejected_by_metadata_confirmation": {
+      "passed": true
+    },
+    "unconfirmed_delete_is_later_retried": {
+      "passed": true
+    },
+    "lost_cleanup_receipt_replays_exactly_once": {
+      "passed": true
+    },
+    "double_lost_receipt_reports_uncertainty_without_losing_cleared_state": {
+      "passed": true
+    },
+    "confirmed_absence_not_falsely_demoted_after_lost_receipt": {
+      "passed": true
+    },
+    "replacement_cleanup_worker_finishes_timed_out_lease": {
+      "passed": true
+    },
+    "late_cleanup_worker_cannot_change_replacement_receipt": {
+      "passed": true
+    },
+    "retired_path_cannot_be_republished_after_late_upload": {
+      "passed": true
+    },
+    "retired_path_lookup_remains_closed_after_expiry_extension": {
+      "passed": true
+    },
+    "late_reappearing_bytes_requeued_and_removed": {
+      "passed": true
+    },
+    "retirement_survives_owner_deletion_and_removes_reappearing_bytes": {
+      "passed": true
+    },
+    "canonical_ownerless_legacy_artifact_reclaimed": {
+      "passed": true
+    },
+    "unknown_names_and_other_buckets_preserved": {
+      "passed": true
+    },
+    "anonymous_claim_family_export_cleanup_v1_denied": {
+      "passed": true
+    },
+    "owner_claim_family_export_cleanup_v1_denied": {
+      "passed": true
+    },
+    "anonymous_complete_family_export_cleanup_v1_denied": {
+      "passed": true
+    },
+    "owner_complete_family_export_cleanup_v1_denied": {
+      "passed": true
+    },
+    "anonymous_fail_family_export_cleanup_v1_denied": {
+      "passed": true
+    },
+    "owner_fail_family_export_cleanup_v1_denied": {
+      "passed": true
+    },
+    "one_shot_expiry_endpoint_retired": {
+      "passed": true
+    },
+    "MFA_owner_can_request_export_after_cleanup": {
+      "passed": true
+    },
+    "actual_dispatcher_completes_owner_request_after_cleanup": {
+      "passed": true
+    },
+    "actual_signer_authorizes_current_export_after_cleanup": {
+      "passed": true
+    },
+    "signed_export_bytes_match_authorized_digest_after_cleanup": {
+      "passed": true
+    },
+    "retired_owner_still_cannot_sign_after_cleanup": {
+      "passed": true
+    }
+  },
+  "synthetic_only": true,
+  "frozen_SDK_modules": 17,
+  "actual_Edge_handlers": [
+    "dispatch-family-exports",
+    "get-family-export-download"
+  ],
+  "hosted_changes": 0,
+  "Storage_mutations": "Storage HTTP API only",
+  "late_reappearance": "Retired paths cannot be republished or signed. Reappearing bytes are removed by the next bounded discovery/claim pass.",
+  "unknown_paths": "Preserved for later review; cleanup never guesses another object namespace.",
+  "migration": {
+    "format": "family-export-retention-migration-v1",
+    "synthetic_only": true,
+    "source_sha256": "e4191f71ef08d3015c363c3339eb317700effa2477d8ae30340ddb1236886708",
+    "ordered_schema": 193,
+    "failure_after_DDL_and_original_receipt": "22012",
+    "rollback_restored_exact192_functions_ACLs_ledger_jobs_and_Storage_metadata": true,
+    "new_table_and_functions_absent_after_rollback": true,
+    "unchanged_source_CLI_reapplication_matches193_functions_and_ACLs": true,
+    "Storage_schema_or_metadata_modified_by_migration": false,
+    "hosted_changes": 0
+  },
+  "prior_retry_gap_reproduction": {
+    "format": "family-export-expiry-retry-reproduction-v1",
+    "synthetic_only": true,
+    "first_expiry_marks_job_expired": true,
+    "failed_Storage_delete_injected_before_forward": true,
+    "second_dispatch_forgot_delete": true,
+    "artifact_still_present": true
+  },
+  "SQL_regressions": {
+    "format": "family-retention-SQL-regressions-v1",
+    "schema": 193,
+    "synthetic_only": true,
+    "suites": {
+      "family_export_artifact_retention.sql": {
+        "passed": true,
+        "reported_summary_checks": 34
+      },
+      "family_export_attempt_fencing.sql": {
+        "passed": true,
+        "reported_summary_checks": 24
+      },
+      "family_security_session_boundary.sql": {
+        "passed": true,
+        "reported_summary_checks": 74
+      },
+      "family_private_api_assurance.sql": {
+        "passed": true,
+        "reported_summary_checks": 36
+      },
+      "family_flexible_trip_calendar.sql": {
+        "passed": true,
+        "reported_summary_checks": 30
+      }
+    },
+    "security_advisors": {
+      "exit_code": 0,
+      "result": "No issues found"
+    }
+  },
+  "unit_checks": {
+    "cleanup_transport_cases": 9,
+    "existing_dispatch_and_download_guards": 10
+  },
+  "handler_sources": {
+    "frozen_remote_modules": 17,
+    "handlers": {
+      "dispatch-family-exports": {
+        "entry_sha256": "9f5fe7a76280dc4e3ff57d919c98dd7b85be688572620d27d62efe741aa7d352",
+        "bundle_sha256": "d9647f8b3b386cbd645b8ed05cd12c8495da104567607796849085c4eb15f127"
+      },
+      "get-family-export-download": {
+        "entry_sha256": "05a36c7373a44e8e436c90e7353f9c09abf60666345b371554cb626314798b38",
+        "bundle_sha256": "3a68b2d0ae49ad111c5877865742589dd74a627504b260b85c7d96130699a7c0"
+      }
+    }
+  },
+  "additional_source_hashes": {
+    "supabase/functions/dispatch-family-exports/cleanup.ts": "62c72020dcebb2765e58db0531ec13253e8c06bc08aa21f7a2a41b2ec61c9bbd",
+    "supabase/functions/dispatch-family-exports/cleanup.test.ts": "82a7bedc1997ae26e856550991116cdd1c54c817ebe9aa6d425180efef0175e2",
+    "supabase/tests/family_export_artifact_retention.sql": "c6b359682f450c48f54c2123a720f4e4e37ac3aff463e2ad06755e966cc78596"
+  },
+  "release_status": {
+    "target_schema": 193,
+    "forward_migrations": 7,
+    "combined_maintenance_adapter": "pending",
+    "archived_data_replay_to193": "pending",
+    "fourth_Edge_preimage_capture": "pending",
+    "production_website": "unchanged",
+    "hosted_database": "unchanged",
+    "inactive_website_candidate": "unchanged"
+  },
+  "fixture_corrections": [
+    "Captured pg_get_functiondef results require SQL statement terminators when concatenated for fixture-only preimage restoration.",
+    "The established Mexico reference is seeded before the calendar regression suite."
+  ],
+  "service_images": {
+    "storage": {
+      "reference": "public.ecr.aws/supabase/storage-api:v1.62.5",
+      "immutable_image_id": "sha256:e6d99645dcd8e8c2e3cb9a70c75c90bd291ba4d2a418cd6feca3b3ab87e639ac"
+    },
+    "rest": {
+      "reference": "public.ecr.aws/supabase/postgrest:v14.14",
+      "immutable_image_id": "sha256:b9d08b0ef5306d50304e6e05bfc88ca35a04bcddc7a1c3d38950b8df70a5ebda"
+    },
+    "auth": {
+      "reference": "public.ecr.aws/supabase/gotrue:v2.192.0",
+      "immutable_image_id": "sha256:55317705734c469aa56fde1b0915480102863e3cc2a50b8431d451b1d838d687"
+    },
+    "kong": {
+      "reference": "public.ecr.aws/supabase/kong:2.8.1",
+      "immutable_image_id": "sha256:a5957d67fc55af3d11bdbd87de76f7480e3c4d8bcb715d6cfd01922780f46ea9"
+    },
+    "db": {
+      "reference": "public.ecr.aws/supabase/postgres:17.12.0.000",
+      "immutable_image_id": "sha256:7f9767b254b1c1fbb6621fa2224d1a7dc11b9d149c554ea749643bb1d921559f"
+    },
+    "proxy": {
+      "reference": "supabase/storage-api:v1.62.5",
+      "immutable_image_id": "sha256:e6d99645dcd8e8c2e3cb9a70c75c90bd291ba4d2a418cd6feca3b3ab87e639ac"
+    },
+    "dispatch-family-exports": {
+      "reference": "sha256:7fbc6f3c4b8a965748f170ff71cc9639cabc2c44b148cf21d0c10ded08d85122",
+      "immutable_image_id": "sha256:7fbc6f3c4b8a965748f170ff71cc9639cabc2c44b148cf21d0c10ded08d85122"
+    },
+    "get-family-export-download": {
+      "reference": "sha256:7fbc6f3c4b8a965748f170ff71cc9639cabc2c44b148cf21d0c10ded08d85122",
+      "immutable_image_id": "sha256:7fbc6f3c4b8a965748f170ff71cc9639cabc2c44b148cf21d0c10ded08d85122"
+    }
+  },
+  "fixture_cleanup": {
+    "owned_service_and_worker_containers_removed": 8,
+    "RAM_keeper_removed": true,
+    "RAM_volumes_removed": 3,
+    "owned_network_removed": true,
+    "every_preexisting_container_volume_and_network_still_present": true,
+    "Docker_allocation_changed": false,
+    "prune_performed": false
+  }
+}

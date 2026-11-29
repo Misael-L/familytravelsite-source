@@ -1,0 +1,400 @@
+{
+  "format": "family-private-file-boundary-acceptance-v1",
+  "validated_at_utc": "2026-11-27T07:01:12.689818+00:00",
+  "status": "S06a_local_tested_not_deployed",
+  "base_source": "3f7c9c8d9ccdbedb152bc30df833d8b98f0a95f7",
+  "production_mutations": 0,
+  "schema_migrations": 190,
+  "historical_imported_migrations_unchanged": 186,
+  "baseline_reproductions": [
+    {
+      "scope": "closed in-memory transport using the real SDK and imported handler",
+      "failure": "A rejected finalization must preserve the registered original; false !== true",
+      "cause": "Service-role Storage removal after a caller lost upload authority."
+    },
+    {
+      "scope": "owned local Storage with synthetic accounts/files",
+      "failure": "peer_cannot_read_unregistered_candidate; status 200",
+      "cause": "Family-wide Trip-file SELECT permitted pending bytes before registration."
+    }
+  ],
+  "hosted_read_only_finalizer_inventory": {
+    "version": 7,
+    "verify_jwt": true,
+    "bundle_sha256": "6da7d5775b502acb102db0d0f5419a67e90ec7e190158ba7ce00a04bd773a38b",
+    "source_relationship": "Same deletion/request paths; type annotations and hash argument expression differ from the imported source. No byte-identical claim."
+  },
+  "changes": [
+    "Caller private assurance must be exactly true before a privileged object stat or read; malformed body/path values are rejected before object inspection.",
+    "The finalizer performs no Storage removal on rejection, duplicate handling or registration error; cleanup is deferred without object/identity details in logs.",
+    "A restrictive Trip-file read predicate keeps pending bytes with their uploader and denies retained file Trash bytes unless an independent active gallery reference remains.",
+    "Existing Family/session, Trip-parent, chat, cover, deletion/overwrite and cleanup fences remain composed. Active registered galleries and service-owned covers are verified."
+  ],
+  "qualification": {
+    "file_and_cleanup_checks": {
+      "owner_account_created": {
+        "passed": true,
+        "status": 200
+      },
+      "owner_password_login": {
+        "passed": true,
+        "status": 200
+      },
+      "owner_totp_enroll": {
+        "passed": true,
+        "status": 200
+      },
+      "owner_totp_challenge": {
+        "passed": true,
+        "status": 200
+      },
+      "owner_totp_verified": {
+        "passed": true,
+        "status": 200
+      },
+      "writer_account_created": {
+        "passed": true,
+        "status": 200
+      },
+      "writer_password_login": {
+        "passed": true,
+        "status": 200
+      },
+      "viewer_account_created": {
+        "passed": true,
+        "status": 200
+      },
+      "viewer_password_login": {
+        "passed": true,
+        "status": 200
+      },
+      "outsider_account_created": {
+        "passed": true,
+        "status": 200
+      },
+      "outsider_password_login": {
+        "passed": true,
+        "status": 200
+      },
+      "owner_creates_file_trip": {
+        "passed": true,
+        "status": 200
+      },
+      "writer_uploads_own_candidate": {
+        "passed": true,
+        "status": 200
+      },
+      "writer_registers_trip_file": {
+        "passed": true,
+        "status": 200
+      },
+      "registered_original_cannot_be_directly_deleted": {
+        "passed": true,
+        "status": 200
+      },
+      "registered_original_bytes_retained": {
+        "passed": true,
+        "status": 200
+      },
+      "viewer_reads_registered_family_file": {
+        "passed": true,
+        "status": 200
+      },
+      "viewer_signs_registered_family_file": {
+        "passed": true,
+        "status": 200
+      },
+      "viewer_signed_download_matches": {
+        "passed": true,
+        "status": 200
+      },
+      "writer_reads_registered_family_file": {
+        "passed": true,
+        "status": 200
+      },
+      "writer_signs_registered_family_file": {
+        "passed": true,
+        "status": 200
+      },
+      "writer_signed_download_matches": {
+        "passed": true,
+        "status": 200
+      },
+      "owner_reads_registered_family_file": {
+        "passed": true,
+        "status": 200
+      },
+      "owner_signs_registered_family_file": {
+        "passed": true,
+        "status": 200
+      },
+      "owner_signed_download_matches": {
+        "passed": true,
+        "status": 200
+      },
+      "anonymous_registered_file_denied": {
+        "passed": true,
+        "status": 400
+      },
+      "anonymous_registered_file_denied_cannot_sign": {
+        "passed": true,
+        "status": 400
+      },
+      "foreign_family_registered_file_denied": {
+        "passed": true,
+        "status": 400
+      },
+      "foreign_family_registered_file_denied_cannot_sign": {
+        "passed": true,
+        "status": 400
+      },
+      "stale_aal1_registered_file_denied": {
+        "passed": true,
+        "status": 400
+      },
+      "stale_aal1_registered_file_denied_cannot_sign": {
+        "passed": true,
+        "status": 400
+      },
+      "private_bucket_has_no_public_download": {
+        "passed": true,
+        "status": 400
+      },
+      "writer_uploads_pending_candidate": {
+        "passed": true,
+        "status": 200
+      },
+      "uploader_can_read_pending_candidate": {
+        "passed": true,
+        "status": 200
+      },
+      "peer_cannot_read_unregistered_candidate": {
+        "passed": true,
+        "status": 400
+      },
+      "peer_cannot_read_unregistered_candidate_cannot_sign": {
+        "passed": true,
+        "status": 400
+      },
+      "gallery_candidate_uploads": {
+        "passed": true,
+        "status": 200
+      },
+      "registered_gallery_reference_stays_readable": {
+        "passed": true,
+        "status": 200
+      },
+      "service_uploads_cover_candidate": {
+        "passed": true,
+        "status": 200
+      },
+      "unregistered_service_cover_denied": {
+        "passed": true,
+        "status": 400
+      },
+      "unregistered_service_cover_denied_cannot_sign": {
+        "passed": true,
+        "status": 400
+      },
+      "owner_registers_new_trip_cover": {
+        "passed": true,
+        "status": 200
+      },
+      "registered_service_cover_readable": {
+        "passed": true,
+        "status": 200
+      },
+      "read_only_cannot_upload": {
+        "passed": true,
+        "status": 400
+      },
+      "read_only_cannot_register": {
+        "passed": true,
+        "status": 403
+      },
+      "foreign_family_cannot_upload": {
+        "passed": true,
+        "status": 400
+      },
+      "foreign_family_cannot_register": {
+        "passed": true,
+        "status": 403
+      },
+      "registered_original_cannot_be_overwritten": {
+        "passed": true,
+        "status": 400
+      },
+      "overwrite_failure_preserves_bytes": {
+        "passed": true,
+        "status": 200
+      },
+      "owner_trashes_file": {
+        "passed": true,
+        "status": 200
+      },
+      "trashed_file_download_denied": {
+        "passed": true,
+        "status": 400
+      },
+      "trashed_file_download_denied_cannot_sign": {
+        "passed": true,
+        "status": 400
+      },
+      "uploader_cannot_read_trashed_file": {
+        "passed": true,
+        "status": 400
+      },
+      "uploader_cannot_read_trashed_file_cannot_sign": {
+        "passed": true,
+        "status": 400
+      },
+      "owner_restores_file": {
+        "passed": true,
+        "status": 200
+      },
+      "restored_file_download_succeeds": {
+        "passed": true,
+        "status": 200
+      },
+      "lost_upload_permission_denies_new_bytes": {
+        "passed": true,
+        "status": 400
+      },
+      "lost_upload_permission_denies_registration": {
+        "passed": true,
+        "status": 403
+      },
+      "suspended_member_file_denied": {
+        "passed": true,
+        "status": 400
+      },
+      "suspended_member_file_denied_cannot_sign": {
+        "passed": true,
+        "status": 400
+      },
+      "owner_trashes_file_trip": {
+        "passed": true,
+        "status": 200
+      },
+      "trashed_trip_file_denied": {
+        "passed": true,
+        "status": 400
+      },
+      "trashed_trip_file_denied_cannot_sign": {
+        "passed": true,
+        "status": 400
+      },
+      "trashed_trip_gallery_denied": {
+        "passed": true,
+        "status": 400
+      },
+      "trashed_trip_gallery_denied_cannot_sign": {
+        "passed": true,
+        "status": 400
+      },
+      "trashed_trip_cover_denied": {
+        "passed": true,
+        "status": 400
+      },
+      "trashed_trip_cover_denied_cannot_sign": {
+        "passed": true,
+        "status": 400
+      },
+      "owner_restores_file_trip": {
+        "passed": true,
+        "status": 200
+      },
+      "trip_restore_preserves_original": {
+        "passed": true,
+        "status": 200
+      },
+      "short_lived_signed_download_created": {
+        "passed": true,
+        "status": 200
+      },
+      "viewer_globally_signed_out": {
+        "passed": true,
+        "status": 204
+      },
+      "retired_session_file_denied": {
+        "passed": true,
+        "status": 400
+      },
+      "retired_session_file_denied_cannot_sign": {
+        "passed": true,
+        "status": 400
+      },
+      "issued_signature_remains_valid_until_expiry": {
+        "passed": true,
+        "status": 200
+      },
+      "issued_signature_rejected_after_expiry": {
+        "passed": true,
+        "status": 400
+      },
+      "all_denials_preserve_original": {
+        "passed": true,
+        "status": 200
+      },
+      "synthetic_file_accounts_retired": {
+        "passed": true
+      },
+      "cleanup_queue_fixture": {
+        "passed": true,
+        "historical_assertions_preserved": true
+      },
+      "cleanup_reference_safety_fixture": {
+        "passed": true,
+        "historical_assertions_preserved": true
+      }
+    },
+    "edge_function_tests": 39,
+    "browser_tests": 206,
+    "sql_checks": 110,
+    "real_auth_api_checks": 40,
+    "core_command_checks": 120,
+    "workflow_import_safety_tests": 16,
+    "local_security_advisors_warn_or_higher": "none",
+    "sql_function_lint_error_level": "passed",
+    "generated_types_delta": "one private helper signature"
+  },
+  "cleanup_fixture_adaptation": {
+    "source": "supabase/tests/phase35c_cleanup_safety.sql",
+    "source_unchanged": true,
+    "initial_failure": "not authorized at restore_trip_file; historical fixture lacked current session and verified MFA",
+    "adaptation": "Only in-memory synthetic auth.sessions, verified factor and session_id claim setup; immutable hash checked first. Production guard, rollback and every business assertion retained."
+  },
+  "signed_link_limit": {
+    "authenticated_reads_and_new_signing_after_logout": "denied",
+    "already_issued_signature_until_expiry": "still valid",
+    "expired_signature": "denied",
+    "trip_file_preview_requested_seconds": 120,
+    "server_wide_maximum_signing_duration_enforced": false,
+    "instant_copied_url_revocation_claimed": false
+  },
+  "public_sharing": "Family public Trip sharing remains unavailable; the tested routes perform no private repository lookup. No public originals or new derivative/share service added.",
+  "source_sha256": {
+    "supabase/migrations/20261127064913_family_trip_file_read_boundary.sql": "0bbdd056ee4a79126e4109d1b841fc16f88005c2fb49e06ca34a43cc94c81d15",
+    "supabase/functions/finalize-private-upload/index.ts": "b9c94fb866c273bb301a823e26667c43978327dee72bdb703886589351f61717",
+    "supabase/functions/finalize-private-upload/index.test.ts": "19ecd77ddcfd1c3faa9bde3fa2bc87575367e862b6848e8dc68e8e79f07cf2f2",
+    "supabase/functions/finalize-private-upload/README.md": "01f568b78bf6998e3fdc0d7ab50155f2d1f46d706529055bc67a31c42e4aa44b",
+    "scripts/backend/file_http.py": "e216fe194bc7f6c3176a0a4afdb79712198e6f41becdee21c43c6d0f69c540e1",
+    "scripts/backend/cleanup_fixture.py": "19c3fdc2df6879c312a33d838c756a5ee6bfc4be32bf6225f1a175ae41c8e602",
+    "scripts/backend/local.py": "054864260ad62a8b0f9bdae3c061a05ed34cc89ce1d4037f476ff3eefe1cc7a4",
+    "scripts/backend/local.test.py": "6259b31003238a403d29b2c69624c263070d0e740b7e0ff1f4cf0692ff656125",
+    "scripts/family/check-backend-import.test.py": "6d4e44daf06a9e9727b60bd12bf5b7e178386ce97a62c55b0cc415b37cfe7536",
+    "supabase/types/database.ts": "4e5bf7fc9eacdc247b63c867e62f55f1fdd77a658ee516f3d24d1d6118a2fd1a"
+  },
+  "cleanup": {
+    "synthetic_accounts_globally_signed_out_and_banned": true,
+    "synthetic_sessions_remaining": 0,
+    "owned_baseline_and_candidate_stacks_stopped_without_backup": true,
+    "production_cleanup_scheduler_changed": false,
+    "other_operator_stacks_untouched": true
+  },
+  "remaining": [
+    "S06b: qualify image registries/public derivative boundaries and export downloads; review signed-link lifetimes explicitly.",
+    "Hosted Auth/operator inventory, runtime/private backend publication and recovery/staging remain release gates.",
+    "No production rollout or hosted file mutation occurred. Rejected candidates may occupy storage until the separately controlled cleanup process runs."
+  ]
+}

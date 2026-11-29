@@ -1,0 +1,514 @@
+{
+  "format": "family-maintained-heic-codec-review-v1",
+  "validated_at_utc": "2026-11-27T22:43:23.611702+00:00",
+  "status": "S07b2b_local_tested_broader_client_regressions_open",
+  "implementation_commit": "2e8a025f41e93bc03091a4b060b267d1bdbe80f2",
+  "additional_regression_fix_commit": "e27ebb8a3ab2614c06c0e3d717148ba5e1f7e5f2",
+  "database_changes": 0,
+  "production_mutations": 0,
+  "source_publication": false,
+  "backend_relicensing": false,
+  "public_publisher_guard_changed": false,
+  "compiler": {
+    "image": "emscripten/emsdk@sha256:3f7ab8404d9405caf1efd481674561dfee158a73199d4e4bbee99ee41ebaf942",
+    "emscripten": "7.0.1",
+    "libheif": {
+      "version": "1.23.7",
+      "commit": "12a259a5882dd99d45ec5fc77e296a3b620d1e2e",
+      "source_sha256": "f7483e818503ea6224c8863e4a56ac02c7089021a98472c811c12aa19faf2475"
+    },
+    "libde265": {
+      "version": "1.1.3",
+      "commit": "ba62bf4cfb3242f3bf0a45617ff09e35236e4d82",
+      "source_sha256": "554228bd17788c99a7e63b37ab5634722190e6e2bf60c1dcb01cef328e133905"
+    },
+    "upstream_build_script_sha256": "30bb603cea13ecb9fe05883f16b85a3d22e9b418fe6b961e89042ef80a536087",
+    "patched_build_script_sha256": "ecc2bc370f80917012badb48df042ad15b72009c6553a889414d6506af73ece5",
+    "flags": {
+      "CORES": 4,
+      "LIBDE265_VERSION": "1.1.3",
+      "USE_UNSAFE_EVAL": 0,
+      "USE_WASM": 1,
+      "USE_TYPESCRIPT": 0,
+      "USE_ES6": 1,
+      "MAXIMUM_MEMORY": 536870912,
+      "ENVIRONMENT": "worker",
+      "BUILD_TESTING": "OFF (native C++ tests; browser qualification separate)",
+      "WASM_ASYNC_COMPILATION": 1
+    },
+    "network_during_compilation": "none",
+    "orchestrator_sha256": "0ee4d43dd3ae84943c85ba665bedb5ec1381c29e88d80b7218ca50130c561715",
+    "libde265_build": "CMake-only1.1.3 static install; scalar build, applications and logging disabled",
+    "CXX_linker": "em++ (explicit C++ runtime link for static C++ libraries)",
+    "artifacts": {
+      "libheif.js": {
+        "sha256": "d2dfc9058be12c24b2748dd1bbfdfee7a8fe10c1529447047b568bd99cd14427",
+        "bytes": 131591
+      },
+      "libheif.wasm": {
+        "sha256": "66ef5633a8706543d693f355b975aa2b1b9c913f1bb5f8e5becd47710ec874d1",
+        "bytes": 1469924
+      }
+    },
+    "source_archives": {
+      "libheif-1.23.7.tar.gz": "f7483e818503ea6224c8863e4a56ac02c7089021a98472c811c12aa19faf2475",
+      "libde265-1.1.3.tar.gz": "554228bd17788c99a7e63b37ab5634722190e6e2bf60c1dcb01cef328e133905"
+    },
+    "upstream_wrapper": {
+      "name": "heic-to",
+      "version": "1.6.7",
+      "commit": "78345a3fcdb4a1d70d513fce2646aeff0127f7ba",
+      "modified": "Per-operation module workers, current WebAssembly codec, queue/cancellation/deadline/image bounds; existing isHeic/heicTo interface retained."
+    }
+  },
+  "clean_rebuild": {
+    "image": "emscripten/emsdk@sha256:3f7ab8404d9405caf1efd481674561dfee158a73199d4e4bbee99ee41ebaf942",
+    "artifacts": {
+      "libheif.js": {
+        "bytes": 131591,
+        "sha256": "d2dfc9058be12c24b2748dd1bbfdfee7a8fe10c1529447047b568bd99cd14427",
+        "matches_recorded": true
+      },
+      "libheif.wasm": {
+        "bytes": 1469924,
+        "sha256": "66ef5633a8706543d693f355b975aa2b1b9c913f1bb5f8e5becd47710ec874d1",
+        "matches_recorded": true
+      }
+    },
+    "network": "none"
+  },
+  "actual_wasm_memory_section": {
+    "wasm_memory_count": 1,
+    "shared_memory": false,
+    "initial_pages": 256,
+    "maximum_pages": 8192,
+    "maximum_bytes": 536870912
+  },
+  "source_recombination": {
+    "downloaded_codec_recombined": true,
+    "downloaded_codec_files": 19,
+    "format": "family-source-boundary-build-proof-v1",
+    "source_commit": "2e8a025f41e93bc03091a4b060b267d1bdbe80f2",
+    "scope": "Private review extracts; no source offer, licence grant or publication. Third-party dependencies reused from verified caches; all workspace links redirected to the respective extract. Not a clean npm install or live-backend qualification.",
+    "canonical_backend_files_removed": 509,
+    "additional_exact_copy_paths_removed": 126,
+    "private_plan_omitted_by_existing_pinned_policy": true,
+    "retained_source_files": 18682,
+    "omission_manifest_sha256": "23df86dc8769b390c220b22f1651833760272a2095e811eca2dad67ce7bd2f0e",
+    "full_and_reduced_builds_identical": true,
+    "identical_asset_files": 3481,
+    "asset_manifest_sha256": "9888782559302b4a847d6f8da69550316afa2ac4b05c77fa05cc2f05ec1de147",
+    "foreign_project_modules": 0,
+    "raw_private_backend_files_in_website": 0,
+    "source_files_sent_to_external_services": 0,
+    "production_mutations": 0,
+    "canonical_build_command": "npm run build:web",
+    "canonical_build_includes_icon_generation_and_precompression": true,
+    "canonical_full_and_reduced_assets_identical": true,
+    "canonical_asset_files": 3803,
+    "canonical_asset_manifest_sha256": "450ef1bf8d3ce13b7901afdaffa93dfe8852fde4f11999130e88d2745567ab75"
+  },
+  "source_proof_scope": "Exact implementation checkpoint. The subsequent two-file test asset/RTL correction has its own 70-test receipt; no final all-green production candidate is claimed.",
+  "browser_checks": {
+    "decoder": {
+      "checks": [
+        {
+          "device": "desktop",
+          "offline": false,
+          "decoded_fixture": true,
+          "csp_violations": 0,
+          "native_libheif": "1.23.7",
+          "native_libde265": "1.1.3",
+          "worker_terminated": true
+        },
+        {
+          "device": "desktop",
+          "offline": true,
+          "decoded_fixture": true,
+          "csp_violations": 0,
+          "native_libheif": "1.23.7",
+          "native_libde265": "1.1.3",
+          "worker_terminated": true
+        },
+        {
+          "device": "phone",
+          "offline": false,
+          "decoded_fixture": true,
+          "csp_violations": 0,
+          "native_libheif": "1.23.7",
+          "native_libde265": "1.1.3",
+          "worker_terminated": true
+        },
+        {
+          "device": "phone",
+          "offline": true,
+          "decoded_fixture": true,
+          "csp_violations": 0,
+          "native_libheif": "1.23.7",
+          "native_libde265": "1.1.3",
+          "worker_terminated": true
+        }
+      ],
+      "decoder_modules": 1,
+      "external_requests": 0,
+      "production_mutations": 0
+    },
+    "documents_and_source": {
+      "checks": [
+        {
+          "device": "desktop",
+          "offline": false,
+          "path": "legal/index.html",
+          "passed": true
+        },
+        {
+          "device": "desktop",
+          "offline": false,
+          "path": "legal/AGPL-3.0.txt",
+          "passed": true
+        },
+        {
+          "device": "desktop",
+          "offline": false,
+          "path": "legal/GPL-3.0.txt",
+          "passed": true
+        },
+        {
+          "device": "desktop",
+          "offline": false,
+          "path": "legal/LGPL-3.0.txt",
+          "passed": true
+        },
+        {
+          "device": "desktop",
+          "offline": false,
+          "path": "legal/DATA-NOTICE.md",
+          "passed": true
+        },
+        {
+          "device": "desktop",
+          "offline": false,
+          "path": "legal/HEIC-NOTICE.md",
+          "passed": true
+        },
+        {
+          "device": "desktop",
+          "offline": false,
+          "path": "legal/HEIC-LICENSE.txt",
+          "passed": true
+        },
+        {
+          "device": "desktop",
+          "offline": false,
+          "path": "third-party-licenses.md",
+          "passed": true
+        },
+        {
+          "device": "desktop",
+          "offline": false,
+          "path": "legal/heic-codec-source.tar.gz",
+          "exact_source_download": true,
+          "passed": true
+        },
+        {
+          "device": "desktop",
+          "offline": true,
+          "path": "legal/index.html",
+          "passed": true
+        },
+        {
+          "device": "desktop",
+          "offline": true,
+          "path": "legal/AGPL-3.0.txt",
+          "passed": true
+        },
+        {
+          "device": "desktop",
+          "offline": true,
+          "path": "legal/GPL-3.0.txt",
+          "passed": true
+        },
+        {
+          "device": "desktop",
+          "offline": true,
+          "path": "legal/LGPL-3.0.txt",
+          "passed": true
+        },
+        {
+          "device": "desktop",
+          "offline": true,
+          "path": "legal/DATA-NOTICE.md",
+          "passed": true
+        },
+        {
+          "device": "desktop",
+          "offline": true,
+          "path": "legal/HEIC-NOTICE.md",
+          "passed": true
+        },
+        {
+          "device": "desktop",
+          "offline": true,
+          "path": "legal/HEIC-LICENSE.txt",
+          "passed": true
+        },
+        {
+          "device": "desktop",
+          "offline": true,
+          "path": "third-party-licenses.md",
+          "passed": true
+        },
+        {
+          "device": "phone",
+          "offline": false,
+          "path": "legal/index.html",
+          "passed": true
+        },
+        {
+          "device": "phone",
+          "offline": false,
+          "path": "legal/AGPL-3.0.txt",
+          "passed": true
+        },
+        {
+          "device": "phone",
+          "offline": false,
+          "path": "legal/GPL-3.0.txt",
+          "passed": true
+        },
+        {
+          "device": "phone",
+          "offline": false,
+          "path": "legal/LGPL-3.0.txt",
+          "passed": true
+        },
+        {
+          "device": "phone",
+          "offline": false,
+          "path": "legal/DATA-NOTICE.md",
+          "passed": true
+        },
+        {
+          "device": "phone",
+          "offline": false,
+          "path": "legal/HEIC-NOTICE.md",
+          "passed": true
+        },
+        {
+          "device": "phone",
+          "offline": false,
+          "path": "legal/HEIC-LICENSE.txt",
+          "passed": true
+        },
+        {
+          "device": "phone",
+          "offline": false,
+          "path": "third-party-licenses.md",
+          "passed": true
+        },
+        {
+          "device": "phone",
+          "offline": false,
+          "path": "legal/heic-codec-source.tar.gz",
+          "exact_source_download": true,
+          "passed": true
+        },
+        {
+          "device": "phone",
+          "offline": true,
+          "path": "legal/index.html",
+          "passed": true
+        },
+        {
+          "device": "phone",
+          "offline": true,
+          "path": "legal/AGPL-3.0.txt",
+          "passed": true
+        },
+        {
+          "device": "phone",
+          "offline": true,
+          "path": "legal/GPL-3.0.txt",
+          "passed": true
+        },
+        {
+          "device": "phone",
+          "offline": true,
+          "path": "legal/LGPL-3.0.txt",
+          "passed": true
+        },
+        {
+          "device": "phone",
+          "offline": true,
+          "path": "legal/DATA-NOTICE.md",
+          "passed": true
+        },
+        {
+          "device": "phone",
+          "offline": true,
+          "path": "legal/HEIC-NOTICE.md",
+          "passed": true
+        },
+        {
+          "device": "phone",
+          "offline": true,
+          "path": "legal/HEIC-LICENSE.txt",
+          "passed": true
+        },
+        {
+          "device": "phone",
+          "offline": true,
+          "path": "third-party-licenses.md",
+          "passed": true
+        }
+      ],
+      "external_requests": 0,
+      "production_mutations": 0
+    },
+    "total": 38
+  },
+  "emitted_codec_and_delivery_assets": {
+    "assets/heic-worker-gFlJrJcT.js": {
+      "sha256": "ad8676eb69331dbb7c443874f78a75be90a15b57e1220ed993ac1531c3cb9aa9",
+      "bytes": 82182
+    },
+    "assets/libheif-DU8HvC2a.wasm": {
+      "sha256": "66ef5633a8706543d693f355b975aa2b1b9c913f1bb5f8e5becd47710ec874d1",
+      "bytes": 1469924
+    },
+    "legal/heic-codec-source.tar.gz": {
+      "sha256": "949f4da815c6a92caa93abd382566cecdb3610c39c0512141ef2d1884aff1529",
+      "bytes": 3306474
+    },
+    "legal/HEIC-LICENSE.txt": {
+      "sha256": "dbd7222d8026e5d6ca6991d1e6a205de927f300840433c2e90a60644a9980c75",
+      "bytes": 8177
+    },
+    "third-party-licenses.md": {
+      "sha256": "c05a35797f0c38b3c079a771a0c8a242afcd988dc1ffa7499ca8ad197b5d205a",
+      "bytes": 457630
+    },
+    "sw.js": {
+      "sha256": "bffced53a2df3b7d041782921328aef02666c5e3aecaf87f6a6e24b59acb057a",
+      "bytes": 34471
+    }
+  },
+  "npm_provenance": {
+    "verified_external_packages": 185,
+    "verified_files": 3009,
+    "mapped_js_chunks": 396,
+    "other_versions_and_integrities_unchanged": true,
+    "offline_archive_verification": true,
+    "no_new_advisory_lookup_claim": true,
+    "local_workspace_and_worker_scope": "The local fork and separately emitted worker/Wasm are covered by shipped-source hashes, compiler reproduction and browser checks; npm alone does not inventory their embedded libraries."
+  },
+  "tests": {
+    "wrapper_source_legal": 29,
+    "family_adapters": 549,
+    "client_typescript": "passed",
+    "family_typescript": "passed",
+    "full_client": {
+      "test_files": 2174,
+      "passed_files": 2130,
+      "failed_files": 12,
+      "skipped_files": 32,
+      "passed_tests": 33975,
+      "failed_tests": 48,
+      "skipped_tests": 420,
+      "total_tests": 34443,
+      "exit_code": 1,
+      "all_green": false
+    },
+    "focused_asset_rtl_after_fixes": {
+      "test_files": 4,
+      "passed_tests": 70,
+      "failed_tests": 0,
+      "fixed_files": [
+        "src/components/Journey/VideoPlayer.test.tsx",
+        "src/components/Settings/MapSettingsTab.test.tsx",
+        "tests/unit/mobile/settings/MSettingsMap.test.tsx",
+        "tests/unit/scripts/rtl-lint.test.ts"
+      ]
+    },
+    "remaining_from_full_run": {
+      "failed_assertions": 37,
+      "files": {
+        "src/components/Settings/useMobileNavEditor.test.tsx": 1,
+        "src/pages/tripPlanner/b4a-wiring.test.ts": 1,
+        "tests/unit/i18n/i18nKeysScript.test.ts": 1,
+        "tests/unit/i18n/parity.test.ts": 27,
+        "tests/unit/mobile/MBottomNav.test.tsx": 4,
+        "tests/unit/scripts/theme-lint.test.ts": 1,
+        "tests/unit/mobile/settings/MMobileNavCustomizer.test.tsx": 1,
+        "tests/unit/mobile/trip/MPlacesBrowser.test.tsx": 1
+      },
+      "requalification_required": true
+    }
+  },
+  "checks": {
+    "canonical_asset_scan": "artifact_scan_ok files=447",
+    "source_archive_scans": [
+      "artifact_scan_ok files=17138",
+      "artifact_scan_ok files=17139"
+    ],
+    "wrangler_version": "4.169.0",
+    "asset_only_dry_run": "passed",
+    "backend_carryover": "120 files;12 audited revisions;108 baselines;20 local patches;42 additions",
+    "backend_import": "472 files;186 immutable migrations+5 forward;7 local patches;13 function directories;no SQL executed"
+  },
+  "limits": {
+    "input_bytes": 67108864,
+    "decoded_pixels": 67108864,
+    "decode_deadline_ms": 30000,
+    "workers_per_operation": 1,
+    "serial_inputs_read_only_when_active": true,
+    "fresh_worker_offline": true,
+    "javascript_unsafe_eval": false,
+    "hostile_samples_used": false,
+    "sandbox_escape_claim": false,
+    "full_vulnerability_clearance": false
+  },
+  "source_inputs_scope": "Public upstream codec releases and compiler image only. No source files, credentials or Family records sent to an external service. Isolated npm metadata resolution used prior explicit inventory consent; lifecycle scripts disabled.",
+  "raw_log_sha256": {
+    "codec-clean-rebuild.log": "28a82779e7f286d8333e365c81cabb41c87a9fc6bb734568361e642018038757",
+    "codec-unit-final.log": "3e52149283c4fb1f869e75b0dcea9283bb462d10def225bc525c51719cc9dddd",
+    "codec-client-tests.log": "9300135615277b6f23a5794ed5f3c69ecf7d65ca3700084c0e22d3d1f2cf17f4",
+    "codec-family-tests.log": "89f3859f420c4102936788c8dd66b5addee39165f2e8229b5197f80ca1850265",
+    "codec-asset-rtl-final.log": "84072584fe34a745506618677e148910cef04813fd9f9c8c7b34bb421b636e8b",
+    "codec-canonical-dist-scan.log": "d1a4563df52e7c5b8e7ccc7b344a58828a6ebd160f8d469d1b568e5cd41c04ab",
+    "codec-source-check.log": "62275e32eb0500120c57442381432e0908ba24713de72ede5e17624174af066d",
+    "codec-canonical-wrangler-dry-run.log": "8a46fb3017fb6640ac724bd0926929c82b038cf155a36d87d1ff4aecb3e6639a",
+    "codec-source-proof.log": "544b8bd75dab4fa8aa27bcc278acb218efef1c3fdbeac7a0cf19336408863468"
+  },
+  "executed_recipe_sha256": {
+    "codec-source-extract.py": "6c0bd411a7983f5ef03e1ee7b2cbf89fe798b26906bf7b7d0aea19e008ab8b4b",
+    "codec-canonical-build.py": "b39dcc247afd7202314d6a3cb341f246a445e92260c6809337556a9e120c0cb0"
+  },
+  "worktree_source_sha256": {
+    "heic-codec/LICENSE": "dbd7222d8026e5d6ca6991d1e6a205de927f300840433c2e90a60644a9980c75",
+    "heic-codec/README.md": "2853a8330461db75b13ad3406044c4ed31235eadc2d2afb529219f47c669e2df",
+    "heic-codec/build-info.json": "dd7545f6eab4720aec595bbba7c690921b0517faae3acf08c2b7d67744e1ad88",
+    "heic-codec/index.d.ts": "370334b514ed3d069dcd65271fa271e238e3275d47413c5cde717d4b72a22c35",
+    "heic-codec/package.json": "f8e05883211e1e46263eb7c96786155ee59f6fd283b86dbecf74fba4c748ce31",
+    "heic-codec/scripts/rebuild.mjs": "7d238d72920a37c885619e5bf99cf3dc2219e6913a7b50be8048e51016ccac13",
+    "heic-codec/source/compile-codec.sh": "ecc2bc370f80917012badb48df042ad15b72009c6553a889414d6506af73ece5",
+    "heic-codec/source/libde265-1.1.3.tar.gz": "554228bd17788c99a7e63b37ab5634722190e6e2bf60c1dcb01cef328e133905",
+    "heic-codec/source/libheif-1.23.7.tar.gz": "f7483e818503ea6224c8863e4a56ac02c7089021a98472c811c12aa19faf2475",
+    "heic-codec/source/run-build.sh": "0ee4d43dd3ae84943c85ba665bedb5ec1381c29e88d80b7218ca50130c561715",
+    "heic-codec/source-archive.mjs": "8f797715e3b248199757e682d7f1a2beda54369d884f2b3186292896a0e9959b",
+    "heic-codec/src/heic-to.js": "b0f1496a16c09ee952d12e4b2df6ba98f3671e5717f23410271601e2d1b49d8f",
+    "heic-codec/src/heic-worker.js": "390c211e1cd9b7165c52fc548799a1f0c1556cd7ec99e697d01fe204e3c9b8e9",
+    "heic-codec/src/limits.js": "3f2457091eff092bd27240d8345409719d9796881b9b33ab602021a833dde6e6",
+    "heic-codec/test/source.test.mjs": "683c0f626d46a2a06b315ed1d9d5e0e650e0a27f70f68906eec5abe2d6cf0d10",
+    "heic-codec/test/wrapper.test.mjs": "bdb28e39b4b06cd18c13522454b5be5334466fc057c924aa12d19ad1579be169",
+    "heic-codec/vendor/libheif.js": "d2dfc9058be12c24b2748dd1bbfdfee7a8fe10c1529447047b568bd99cd14427",
+    "heic-codec/vendor/libheif.wasm": "66ef5633a8706543d693f355b975aa2b1b9c913f1bb5f8e5becd47710ec874d1",
+    "heic-codec/verify.mjs": "bf8ade88851c6f45e27a648e939f59b9df822e110587a3ea960e1a98f3d730cf"
+  },
+  "next_priorities": [
+    "Resolve navigation/Tours contract regressions, Family date/catalog parity and theme-token failures before an all-green release claim.",
+    "Finish the exact website-source publication policy and map-library terms; current private-backend publisher guard remains active.",
+    "Hosted Edge/Auth acceptance and S08 recovery/staging remain separate gates."
+  ],
+  "owner_action_pending": false
+}

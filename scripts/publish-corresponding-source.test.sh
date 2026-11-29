@@ -389,6 +389,19 @@ refused(other, 'export-ignore', reason='Archive omitted or added tracked source'
 other = fixture('manifest-collision'); (other/'RELEASE_MANIFEST.json').write_text('{}\n'); commit(other)
 refused(other, 'manifest-collision', reason='conflicts with generated release metadata')
 
+# A private backend import must never ride along in an unrelated website push.
+other = fixture('private-backend-import')
+(other/'docs/backend-origin').mkdir(parents=True)
+(other/'docs/backend-origin/import-manifest.json').write_text('{}\n')
+commit(other)
+private_remote = work/'private-backend-publication.git'
+git(work, 'init', '--bare', private_remote)
+r, blocked = publish(other, 'private-backend-blocked', ['--push', '--remote', str(private_remote)])
+check('private backend publication fails before a remote ref is created',
+      r.returncode != 0 and 'source/license boundary' in ((r.stdout or '')+(r.stderr or ''))
+      and not git(private_remote, 'for-each-ref').strip()
+      and not blocked.exists())
+
 # Deterministic sequencing only. Real Node scanner still inspects both artifacts.
 shim = work/'shim'; shim.mkdir()
 (shim/'npm').write_text("""#!/usr/bin/env python3

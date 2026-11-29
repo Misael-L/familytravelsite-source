@@ -1,7 +1,11 @@
+import { useBasemapLanguage } from '../Map/useBasemapLanguage'
+import { mapCanvasOptions } from '../../utils/mapDisplaySettings'
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from 'react'
-import { isStandardFamily, supportsCustom3d, addCustom3dBuildings, addTerrainAndSky } from '../Map/mapboxSetup'
+import { isStandardFamily, supportsCustom3d, wantsTerrain, addCustom3dBuildings, addTerrainAndSky } from '../Map/mapboxSetup'
 import { MAPBOX_DEFAULT_STYLE, normalizeStyleForProvider, type GlMapProvider } from '../Map/glProviders'
-import { buildGlMap } from '../Map/glSupport'
+import { buildGlMap, initialMapStyle } from '../Map/glSupport'
+import { addMaplibreBuildings } from '../Map/maplibreBuildings'
+import { bindMaplibreSurface } from '../Map/maplibreSurface'
 import { fs } from '../shared/DialogShell'
 
 interface Props {
@@ -13,6 +17,8 @@ interface Props {
   zoom: number
   enable3d: boolean
   quality?: boolean
+  globe?: boolean
+  terrain?: boolean
   onClick?: (latlng: { lat: number; lng: number }) => void
   /**
    * The GL engine, injected instead of imported. Both SDKs used to be pulled in
@@ -23,33 +29,33 @@ interface Props {
   gl: any
 }
 
-export default function GlMapPreview({ provider = 'mapbox-gl', token = '', style, lat, lng, zoom, enable3d, quality = false, onClick, gl }: Props) {
+export default function GlMapPreview({ provider = 'mapbox-gl', token = '', style, lat, lng, zoom, enable3d, quality = false, globe = false, terrain = false, onClick, gl }: Props) {
+  const bindBasemapLanguage = useBasemapLanguage()
   const containerRef = useRef<HTMLDivElement>(null)
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const mapRef = useRef<any | null>(null)
   const isMapLibre = provider === 'maplibre-gl'
   const glStyle = normalizeStyleForProvider(provider, style)
-  const enableMapbox3d = !isMapLibre && enable3d
   const attempt = useMemo(
-    () => ({ isMapLibre, token, glStyle, enableMapbox3d, quality, gl }),
-    [isMapLibre, token, glStyle, enableMapbox3d, quality, gl],
+    () => ({ provider, isMapLibre, token, glStyle, enable3d, quality, globe, terrain, gl }),
+    [provider, isMapLibre, token, glStyle, enable3d, quality, globe, terrain, gl],
   )
   const [failedAttempt, setFailedAttempt] = useState<typeof attempt | null>(null)
   const readCamera = useEffectEvent(() => ({ center: [lng, lat], zoom }))
   const reportClick = useEffectEvent((point: { lat: number; lng: number }) => onClick?.(point))
 
   useEffect(() => {
-    const { isMapLibre, token, glStyle, enableMapbox3d, quality, gl } = attempt
+    const { provider, isMapLibre, token, glStyle, enable3d, quality, globe, terrain, gl } = attempt
     if (!containerRef.current || (!isMapLibre && !token)) return
     if (!isMapLibre) gl.accessToken = token
 
     const mapOptions: Record<string, unknown> = {
       container: containerRef.current,
-      style: glStyle,
+      style: initialMapStyle(provider, glStyle),
       ...readCamera(),
-      pitch: enableMapbox3d ? 45 : 0,
+      pitch: enable3d ? 45 : 0,
       attributionControl: true,
-      antialias: quality,
+      ...mapCanvasOptions(provider, quality),
     }
     if (!isMapLibre) mapOptions.projection = quality ? 'globe' : 'mercator'
     // MapLibre's around-center mouse rotate ping-pongs near mid-screen (#1545)
@@ -60,6 +66,8 @@ export default function GlMapPreview({ provider = 'mapbox-gl', token = '', style
     const map = buildGlMap(() => new gl.Map(mapOptions))
     if (!map) return
     mapRef.current = map
+    const unbindBasemapLanguage = bindBasemapLanguage(map, provider, glStyle)
+    const unbindSurface = isMapLibre ? bindMaplibreSurface(map, globe, terrain) : () => {}
 
     let active = true
     let loaded = false
@@ -70,8 +78,9 @@ export default function GlMapPreview({ provider = 'mapbox-gl', token = '', style
       if (!active) return
       loaded = true
       setFailedAttempt(null)
-      if (enableMapbox3d) {
-        if (!isStandardFamily(glStyle)) addTerrainAndSky(map)
+      addMaplibreBuildings(map, isMapLibre && enable3d)
+      if (!isMapLibre && enable3d) {
+        if (!isStandardFamily(glStyle) && wantsTerrain(glStyle)) addTerrainAndSky(map)
         if (supportsCustom3d(glStyle)) {
           const dark = document.documentElement.classList.contains('dark')
           addCustom3dBuildings(map, dark)
@@ -88,10 +97,12 @@ export default function GlMapPreview({ provider = 'mapbox-gl', token = '', style
 
     return () => {
       active = false
+      unbindSurface()
+      unbindBasemapLanguage()
       try { map.remove() } catch { /* noop */ }
       mapRef.current = null
     }
-  }, [attempt])
+  }, [attempt, bindBasemapLanguage])
 
   // Recenter without rebuilding the map when lat/lng/zoom change externally
   useEffect(() => {

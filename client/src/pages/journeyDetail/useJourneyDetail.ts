@@ -9,6 +9,7 @@ import { isGalleryPlaceholder, isJourneyMapEntry, journeyMapStops } from '../../
 import type { JourneyMapAutoHandle as JourneyMapHandle } from '../../components/Journey/JourneyMapAuto'
 import { useToast } from '../../components/shared/Toast'
 import { useIsMobile } from '../../hooks/useIsMobile'
+import { isFamilyRoutePlanningPreview } from '../../integrations/family/routePlanningPreview'
 import { lockBodyScroll } from '../../utils/bodyScrollLock'
 import { localIsoDate } from '../../utils/localDate'
 import { journeyOpenAtEntryId } from '../../components/Journey/journeyOpenAt'
@@ -68,9 +69,10 @@ export function useJourneyDetail({ journeyId, embedded = false }: JourneyDetailO
   // Role-based permissions (server-provided via my_role). Fall back to
   // "owner" when the field isn't present yet (legacy responses) so behavior
   // matches the pre-permissions era.
-  const myRole = (current as any)?.my_role ?? 'owner'
-  const canEditEntries = myRole === 'owner' || myRole === 'editor'
-  const canEditJourney = myRole === 'owner'
+  const myRole = current?.my_role ?? 'owner'
+  const readOnlyPreview = embedded && isFamilyRoutePlanningPreview()
+  const canEditEntries = !readOnlyPreview && (myRole === 'owner' || myRole === 'editor')
+  const canEditJourney = !readOnlyPreview && myRole === 'owner'
   const [view, setView] = useState<'timeline' | 'gallery'>('timeline')
   const [activeEntryId, setActiveEntryId] = useState<string | null>(null)
   const feedRef = useRef<HTMLDivElement>(null)
@@ -453,7 +455,7 @@ export function useJourneyDetail({ journeyId, embedded = false }: JourneyDetailO
         dayLabel: stop,
         // A glimpse of the entry's own pictures on its marker card. Three is what
         // the card has room for; the rest are one tap away in the entry itself.
-        photoUrls: (e.photos ?? []).slice(0, 3).map(p => `/api/photos/${p.photo_id}/thumbnail`),
+        photoUrls: (e.photos ?? []).slice(0, 3).map(p => photoUrl(p)),
       }
     })
   }, [mapEntries, current?.entries])
@@ -575,7 +577,7 @@ export function useJourneyDetail({ journeyId, embedded = false }: JourneyDetailO
     id, navigate, toast, t, locale, embedded, notFound,
     openStudio, prefetchStudio,
     current, loading,
-    canEditEntries, canEditJourney, myRole,
+    canEditEntries, canEditJourney, myRole, readOnlyPreview,
     view, setView, activeEntryId, setActiveEntryId, feedRef,
     viewingEntry, setViewingEntry, editingEntry, setEditingEntry,
     lightbox, setLightbox, deleteTarget, setDeleteTarget,

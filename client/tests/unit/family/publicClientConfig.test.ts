@@ -2,6 +2,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSyn
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
+import { renderFamilySecurityHeaders } from '../../../familySecurityHeaders.mjs';
 import {
   PUBLIC_CONFIG_ASSET,
   createPublicClientConfigReceipt,
@@ -70,6 +71,39 @@ const scan = (root: string, sourceCommit = commit) =>
   scanArtifactRoot(root, { repo: 'FamilyTravelSite', kind: 'dist', sourceCommit });
 
 describe('exact public build configuration', () => {
+  const headers = () => renderFamilySecurityHeaders(origin(), readFileSync(path.resolve('public/_headers'), 'utf8'));
+  it('accepts only the complete generated headers for the independently verified public origin', () => {
+    const { root } = artifact();
+    writeFileSync(path.join(root, '_headers'), headers());
+    const before = readFileSync(path.join(root, '_headers'));
+    expect(artifactScanFailed(scan(root))).toBe(false);
+    expect(readFileSync(path.join(root, '_headers'))).toEqual(before);
+  });
+  it.each([
+    'extra-secret',
+    'wrong-origin',
+    'relaxed-script',
+    'removed-frame-guard',
+    'query-string',
+    'symlink',
+    'changed-cache-rule',
+    'extra-policy',
+  ])('refuses modified generated headers: %s', (kind) => {
+    const { root } = artifact();
+    let text = headers();
+    if (kind === 'extra-secret') text += '\n  Authorization: ' + jwt();
+    if (kind === 'wrong-origin') text = text.split(origin()).join(glue('https://other.', 'supabase', '.co'));
+    if (kind === 'relaxed-script') text = text.replace("'wasm-unsafe-eval'", "'unsafe-eval'");
+    if (kind === 'removed-frame-guard') text = text.replace('  X-Frame-Options: DENY\n', '');
+    if (kind === 'query-string') text = text.replace(origin(), origin() + '?key=private');
+    if (kind === 'changed-cache-rule') text = text.replace('Cache-Control: no-store', 'Cache-Control: public');
+    if (kind === 'extra-policy') text += '\n/*\n  Content-Security-Policy: default-src *\n';
+    if (kind === 'symlink') {
+      writeFileSync(path.join(root, 'other-headers'), text);
+      symlinkSync(path.join(root, 'other-headers'), path.join(root, '_headers'));
+    } else writeFileSync(path.join(root, '_headers'), text);
+    expect(artifactScanFailed(scan(root))).toBe(true);
+  });
   it('classifies complete production env only, without changing finalized bytes', () => {
     const { root, receipt } = artifact(),
       before = readFileSync(path.join(root, 'assets/env-test.js'));

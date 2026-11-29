@@ -1,0 +1,99 @@
+{
+  "format": "family-b02-booking-queue-session-v1",
+  "date": "2026-11-29",
+  "baseline_source_commit": "8d250a98ee96f9afb0ea731122849a91fe8c863a",
+  "defect": "Booking opening/retention/acknowledgement/refusal used the moving offlineDb binding and did not retain the original local authentication/database epoch. Same-identity session retirement during IndexedDB awaits could admit a stale editor, enqueue/send stale work, or erase/rewrite original recovery state.",
+  "fix": "Capture queue owner when opening each editor; guard every original-database table access and fence before/after asynchronous reads and local writes. Retention transaction rolls back on retirement, while a committed remote result stays retained for original-operation recovery when local acknowledgement cannot finish.",
+  "before_fix": {
+    "failed": 4,
+    "selected_cases": [
+      "P04r durable original booking intent a session retired during the opening queue read cannot open an editor in its successor",
+      "P04r durable original booking intent a session retired during retention cannot enqueue or send the original intent",
+      "P04r durable original booking intent a session retired during acknowledgement preserves the committed original for recovery",
+      "P04r durable original booking intent a session retired during refusal handling cannot rewrite the original recovery row"
+    ],
+    "raw_report_sha256": "9a517780c87c5d0e4fbe70f2e73d2dba82d86705626fbca6a85c2142e3db9e32",
+    "nonselected_tests": 51
+  },
+  "after_fix": {
+    "group": "client",
+    "passed": 326,
+    "failed": 0,
+    "skipped": 0,
+    "suites": [
+      {
+        "file": "client/src/integrations/family/bookingCalendarHandler.test.ts",
+        "sha256": "f7b608234edec7486162c287c9b5f2dd9f526ab80277c245e5256287a26965de",
+        "passed": 32
+      },
+      {
+        "file": "client/src/integrations/family/bookingDetails.test.tsx",
+        "sha256": "241ecbdb6e472f56d7fc740466bbc1306bf8ac21a8ca7553eb852f04f8bf9e63",
+        "passed": 42
+      },
+      {
+        "file": "client/src/integrations/family/bookingRefreshContract.test.tsx",
+        "sha256": "15b8e74a96bd1c7facce349d2e68b002e4159303b61284adfee09d8a1a04f8c2",
+        "passed": 10
+      },
+      {
+        "file": "client/src/integrations/family/bookingStayContract.test.ts",
+        "sha256": "c3fe825b2ff4fa44572c4980b1fbb4279580299093e04ad98ac8f01653cfc842",
+        "passed": 27
+      },
+      {
+        "file": "client/src/integrations/family/bookingStayRead.test.ts",
+        "sha256": "e65f5bb372d73696793a3096b8f776932b8cbac59ce94f78154a7684a6394277",
+        "passed": 19
+      },
+      {
+        "file": "client/src/integrations/family/bootstrap.planner.test.ts",
+        "sha256": "1a71af79c83485716ea7aad7a9f90bf863411ab061f52dcd0b191ebb31111424",
+        "passed": 6
+      },
+      {
+        "file": "client/src/integrations/family/coreHttpsPlannerPackingBoundary.test.ts",
+        "sha256": "96475dad430358600a93883c99256db5f7f1f557e1ce4db153c00ee9189ff9ee",
+        "passed": 106
+      },
+      {
+        "file": "client/src/integrations/family/nativeBookingCallbacks.test.tsx",
+        "sha256": "54b1361d27fbac06c24136eb1137ede676348e6ee852752dcbffdd200a63c97c",
+        "passed": 56
+      },
+      {
+        "file": "client/src/integrations/family/nativeSourceOwnership.test.ts",
+        "sha256": "162af815fea2e104bc7dda757d8082902a2474cc438fb721353c9e06e2d5beac",
+        "passed": 21
+      },
+      {
+        "file": "client/src/integrations/family/plannerReservationReadPort.test.ts",
+        "sha256": "d4bfeb11219c4784f4489b9682b4a19eef3c32dca2438312c7f2d816f66d3203",
+        "passed": 7
+      }
+    ],
+    "raw_report_sha256": "7ba89b5442f81506b1878541c54a5e5412990f1d0910a547e821a00b93f6df01",
+    "scope": "Existing local mocked/in-process booking desktop/phone callbacks, original queue/database session ownership, observed edits/recovery, coherent booking/stay/calendar reads, planner bootstrap and write-boundary contracts. No real PostgreSQL, Auth, Storage or hosted product acceptance."
+  },
+  "additional_regression": "Retirement after IndexedDB put resolves aborts the original retention transaction before any remote save.",
+  "scope": "Happy-dom desktop/phone form components, fake IndexedDB transactions, mocked SDK/HTTP and pure boundaries. No real PostgreSQL mutation, live-service or full-browser acceptance.",
+  "external_read_only_queries": "One version/background-job metadata query on the existing marked local disposable PostgreSQL container (schema187); no local or hosted database changes.",
+  "production_changed": false,
+  "supabase_changed": false,
+  "frontend_gate_changed": false,
+  "booking_creation_enabled": false,
+  "website_candidate_refresh_required": true,
+  "application_binding": {
+    "current_App_inputs_sha256": "56e0035c1f7fcb2825984bb9d6fc2c722e4d4999d60b33644ed3d3f7b2570bd4",
+    "staged_App_inputs_sha256": "39a69a5c02d5dd74ae6ae5e06215275c5fd52c8320b53cb980d79767c073a71d",
+    "website_candidate_refresh_required": true
+  },
+  "client_typecheck": "passed",
+  "targeted_lint": "passed",
+  "analyzer_tests": {
+    "passed": 28,
+    "failed": 0,
+    "skipped": 0
+  },
+  "frozen_earlier_artifact_binding": "verified unchanged; does not include this local fix"
+}

@@ -4,17 +4,20 @@ import { RouteHitBand } from './RouteHitBand';
 
 // jsdom cannot reproduce Leaflet's event propagation, so the mock surfaces the
 // option that governs it and hands the click on with a position.
-vi.mock('react-leaflet', () => ({
+vi.mock('./leafletBinding', () => ({
   Polyline: ({
     eventHandlers,
     bubblingMouseEvents,
+    className,
   }: {
     eventHandlers?: { click?: (e: unknown) => void };
     bubblingMouseEvents?: boolean;
+    className?: string;
   }) => (
     <div
       data-testid="band"
       data-bubbling={String(bubblingMouseEvents)}
+      className={className}
       onClick={() =>
         eventHandlers?.click?.({ latlng: { lat: 46.58, lng: 11.75 }, originalEvent: new MouseEvent('click') })
       }
@@ -34,6 +37,7 @@ describe('RouteHitBand', () => {
       />
     );
     expect(screen.getByTestId('band')).toHaveAttribute('data-bubbling', 'false');
+    expect(screen.getByTestId('band')).toHaveClass('cursor-copy');
   });
 
   it('hands the clicked position to the route', () => {

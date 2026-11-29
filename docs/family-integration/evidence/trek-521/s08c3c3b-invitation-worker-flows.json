@@ -1,0 +1,1094 @@
+{
+  "format": "family-s08c3c3b-local-invitation-and-installed-worker-v1",
+  "date": "2026-11-29",
+  "status": "local_production_mode_and_real_worker_tested",
+  "implementation_commit": "c0832b3befc07bbfbfeac4de062360baaf2ded79",
+  "qualified_schema": 193,
+  "qualified_database_engine": "17.12.0.000",
+  "corrections": [
+    "Route invitation fragments to initial-password UI before App imports and SDK callback consumption.",
+    "Fence password completion by current Auth user/session/source, independently of Family/Person projection loading.",
+    "Keep account/session/source switches and sign-out sticky; same-session token refresh remains allowed."
+  ],
+  "pre_fix": true,
+  "initial_profile_race_reproduced": {
+    "actual_GoTrue_password_update_committed": true,
+    "old_Family_context_fence_returned_false_stale_error": true
+  },
+  "approval_runtime": {
+    "schema": 193,
+    "checks": [
+      {
+        "name": "actual_owner_MFA",
+        "passed": true
+      },
+      {
+        "name": "anonymous_cannot_send_invitation",
+        "status": 401,
+        "passed": true
+      },
+      {
+        "name": "guest_cannot_send_invitation",
+        "status": 404,
+        "passed": true
+      },
+      {
+        "name": "other_Family_cannot_send_invitation",
+        "status": 404,
+        "passed": true
+      },
+      {
+        "name": "stale_assurance_cannot_send_invitation",
+        "status": 404,
+        "passed": true
+      },
+      {
+        "name": "baseline_new_invitation_delivered_and_exact_person_linked",
+        "passed": true
+      },
+      {
+        "name": "baseline_approval_replay_sends_no_second_mail",
+        "passed": true
+      },
+      {
+        "name": "desktop_new_invitation_delivered_and_exact_person_linked",
+        "passed": true
+      },
+      {
+        "name": "desktop_approval_replay_sends_no_second_mail",
+        "passed": true
+      },
+      {
+        "name": "phone_new_invitation_delivered_and_exact_person_linked",
+        "passed": true
+      },
+      {
+        "name": "phone_approval_replay_sends_no_second_mail",
+        "passed": true
+      },
+      {
+        "name": "cached_desktop_new_invitation_delivered_and_exact_person_linked",
+        "passed": true
+      },
+      {
+        "name": "cached_desktop_approval_replay_sends_no_second_mail",
+        "passed": true
+      },
+      {
+        "name": "cached_phone_new_invitation_delivered_and_exact_person_linked",
+        "passed": true
+      },
+      {
+        "name": "cached_phone_approval_replay_sends_no_second_mail",
+        "passed": true
+      }
+    ],
+    "count": 15,
+    "exact_approval_ESZip": {
+      "raw_file_set_sha256": "c020d76f2555dafe327fe4ce517765ca698ca5a9290d5a229697496e614f62b4",
+      "eszip_sha256": "fa2b861e5e4908a43959ea67adb21ed4ac14232acc53cc845bd34f9292e518b4",
+      "bytes": 602079,
+      "built_networkless": true
+    },
+    "actual_GoTrue_PostgREST_SMTP": true,
+    "canonical_handler_changed": false,
+    "external_mail": 0,
+    "hosted_changes": 0
+  },
+  "fresh_final_Family_setup": {
+    "schema": 193,
+    "checks": [
+      {
+        "name": "actual_owner_MFA",
+        "passed": true
+      },
+      {
+        "name": "desktop_new_invitation_delivered_and_exact_person_linked",
+        "passed": true
+      },
+      {
+        "name": "desktop_approval_replay_sends_no_second_mail",
+        "passed": true
+      },
+      {
+        "name": "phone_new_invitation_delivered_and_exact_person_linked",
+        "passed": true
+      },
+      {
+        "name": "phone_approval_replay_sends_no_second_mail",
+        "passed": true
+      },
+      {
+        "name": "cached_desktop_new_invitation_delivered_and_exact_person_linked",
+        "passed": true
+      },
+      {
+        "name": "cached_desktop_approval_replay_sends_no_second_mail",
+        "passed": true
+      },
+      {
+        "name": "cached_phone_new_invitation_delivered_and_exact_person_linked",
+        "passed": true
+      },
+      {
+        "name": "cached_phone_approval_replay_sends_no_second_mail",
+        "passed": true
+      }
+    ],
+    "count": 9,
+    "exact_approval_ESZip": {
+      "raw_file_set_sha256": "c020d76f2555dafe327fe4ce517765ca698ca5a9290d5a229697496e614f62b4",
+      "eszip_sha256": "fa2b861e5e4908a43959ea67adb21ed4ac14232acc53cc845bd34f9292e518b4",
+      "bytes": 602079,
+      "built_networkless": true
+    },
+    "actual_GoTrue_PostgREST_SMTP": true,
+    "canonical_handler_changed": false,
+    "external_mail": 0,
+    "hosted_changes": 0
+  },
+  "invitation_browser": {
+    "count": 14,
+    "checks": [
+      {
+        "profile": "desktop",
+        "name": "forged invitation fragment cannot establish a valid password session",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "real new-account invitation selects first-password page before SDK consumes callback",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "invited account persists its first password through actual GoTrue SDK update",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "first password signs into exact approved Family and roster person in a fresh browser",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "invited account survives reload after Auth removes invitation fragment",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "actual global sign-out revokes invited account session",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "used invitation link cannot issue another session",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "forged invitation fragment cannot establish a valid password session",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "real new-account invitation selects first-password page before SDK consumes callback",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "invited account persists its first password through actual GoTrue SDK update",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "first password signs into exact approved Family and roster person in a fresh browser",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "invited account survives reload after Auth removes invitation fragment",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "actual global sign-out revokes invited account session",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "used invitation link cannot issue another session",
+        "passed": true
+      }
+    ],
+    "request_status_counts": [
+      {
+        "profile": "desktop",
+        "path": "/auth/v1/health",
+        "method": "GET",
+        "status": 200,
+        "count": 4
+      },
+      {
+        "profile": "desktop",
+        "path": "/auth/v1/logout",
+        "method": "POST",
+        "status": 204,
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "path": "/auth/v1/token",
+        "method": "POST",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "path": "/auth/v1/user",
+        "method": "GET",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "path": "/auth/v1/user",
+        "method": "PUT",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/family_country_visited",
+        "method": "GET",
+        "status": 200,
+        "count": 2
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/family_travel_stats",
+        "method": "GET",
+        "status": 200,
+        "count": 2
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/people_avatar_refs",
+        "method": "GET",
+        "status": 200,
+        "count": 10
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/rpc/count_my_unread_notifications",
+        "method": "POST",
+        "status": 200,
+        "count": 4
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/rpc/get_family_collection_library_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 2
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/rpc/get_my_auth_bootstrap",
+        "method": "POST",
+        "status": 200,
+        "count": 10
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/rpc/get_my_effective_features",
+        "method": "POST",
+        "status": 200,
+        "count": 6
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/rpc/get_my_effective_features",
+        "method": "POST",
+        "status": 403,
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/rpc/get_my_effective_map_settings",
+        "method": "POST",
+        "status": 200,
+        "count": 6
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/rpc/get_my_effective_map_settings",
+        "method": "POST",
+        "status": 403,
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/rpc/get_my_effective_preferences",
+        "method": "POST",
+        "status": 200,
+        "count": 11
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/rpc/get_my_effective_preferences",
+        "method": "POST",
+        "status": 403,
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/rpc/get_my_profile_display_preferences",
+        "method": "POST",
+        "status": 200,
+        "count": 5
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/rpc/list_family_trip_trash",
+        "method": "POST",
+        "status": 200,
+        "count": 2
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/trips",
+        "method": "GET",
+        "status": 200,
+        "count": 12
+      },
+      {
+        "profile": "phone",
+        "path": "/auth/v1/health",
+        "method": "GET",
+        "status": 200,
+        "count": 4
+      },
+      {
+        "profile": "phone",
+        "path": "/auth/v1/logout",
+        "method": "POST",
+        "status": 204,
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "path": "/auth/v1/token",
+        "method": "POST",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "path": "/auth/v1/user",
+        "method": "GET",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "path": "/auth/v1/user",
+        "method": "PUT",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/family_country_visited",
+        "method": "GET",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/family_travel_stats",
+        "method": "GET",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/people_avatar_refs",
+        "method": "GET",
+        "status": 200,
+        "count": 10
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/rpc/count_my_unread_notifications",
+        "method": "POST",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/rpc/get_family_collection_library_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/rpc/get_my_auth_bootstrap",
+        "method": "POST",
+        "status": 200,
+        "count": 10
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/rpc/get_my_effective_features",
+        "method": "POST",
+        "status": 200,
+        "count": 7
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/rpc/get_my_effective_features",
+        "method": "POST",
+        "status": 403,
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/rpc/get_my_effective_map_settings",
+        "method": "POST",
+        "status": 200,
+        "count": 7
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/rpc/get_my_effective_map_settings",
+        "method": "POST",
+        "status": 403,
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/rpc/get_my_effective_preferences",
+        "method": "POST",
+        "status": 200,
+        "count": 11
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/rpc/get_my_effective_preferences",
+        "method": "POST",
+        "status": 403,
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/rpc/get_my_profile_display_preferences",
+        "method": "POST",
+        "status": 200,
+        "count": 4
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/rpc/list_family_trip_trash",
+        "method": "POST",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/trips",
+        "method": "GET",
+        "status": 200,
+        "count": 6
+      }
+    ],
+    "binding": {
+      "source": "11e7cae75bcefb8ee7f69ffb1d2e9335b63326d65d909b90fe345ff11dcfb3fb",
+      "fixture": "67921832c3b5adca4d335baa33893d46d6b8a59cb1b480b9887b85e9280c830d"
+    }
+  },
+  "generated_worker": {
+    "format": "family-release-local-generated-worker-invitation-v1",
+    "complete": true,
+    "schema": 193,
+    "checks": [
+      {
+        "profile": "transport",
+        "name": "foreign HTTP cannot leave local proxy",
+        "passed": true
+      },
+      {
+        "profile": "transport",
+        "name": "foreign TLS cannot leave local proxy",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "exact prior production service worker installs and controls real website",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "actual worker update loads new App and retires former-owner response caches while preserving public caches",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "installed current worker handles root invitation and selects initial-password page",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "first-password update reaches real Auth while generated worker controls page",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "worker-controlled authenticated reload stores no private API response in shared caches",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "actual sign-out retires legacy shared response caches under worker control",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "offline shell after sign-out cannot reuse retired invitation session",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "exact prior production service worker installs and controls real website",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "actual worker update loads new App and retires former-owner response caches while preserving public caches",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "installed current worker handles root invitation and selects initial-password page",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "first-password update reaches real Auth while generated worker controls page",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "worker-controlled authenticated reload stores no private API response in shared caches",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "actual sign-out retires legacy shared response caches under worker control",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "offline shell after sign-out cannot reuse retired invitation session",
+        "passed": true
+      }
+    ],
+    "binding": {
+      "source": "11e7cae75bcefb8ee7f69ffb1d2e9335b63326d65d909b90fe345ff11dcfb3fb",
+      "fixture": "67921832c3b5adca4d335baa33893d46d6b8a59cb1b480b9887b85e9280c830d"
+    },
+    "generated_worker_requests": 1614,
+    "actual_TLS_transport": true,
+    "only_generated_certificate_SPki_trusted": true,
+    "API_responses_fabricated": false,
+    "public_transport_key_substituted": true,
+    "transport_counts": {
+      "site": 1777,
+      "API": 198,
+      "denied_connect": 30
+    },
+    "actual_service_workers_allowed": true,
+    "tls_test_key_removed": true,
+    "hosted_changes": 0,
+    "external_mail": 0,
+    "full_product_acceptance": false
+  },
+  "existing_recovery_regression": {
+    "count": 18,
+    "checks": [
+      {
+        "profile": "desktop",
+        "name": "legacy query token cannot replace a Family recovery session",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "actual browser recovery request reaches GoTrue and local SMTP capture",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "real one-use recovery callback establishes the browser session",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "mismatched confirmation sends no password update",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "actual SDK password-only update persists in GoTrue",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "previous password cannot sign in after recovery",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "replacement password signs in and reload retains exact Family person",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "used recovery link cannot issue another session",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "unknown account retains enumeration-safe UI without email",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "legacy query token cannot replace a Family recovery session",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "actual browser recovery request reaches GoTrue and local SMTP capture",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "real one-use recovery callback establishes the browser session",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "mismatched confirmation sends no password update",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "actual SDK password-only update persists in GoTrue",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "previous password cannot sign in after recovery",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "replacement password signs in and reload retains exact Family person",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "used recovery link cannot issue another session",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "unknown account retains enumeration-safe UI without email",
+        "passed": true
+      }
+    ],
+    "request_status_counts": [
+      {
+        "profile": "desktop",
+        "path": "/auth/v1/health",
+        "method": "GET",
+        "status": 200,
+        "count": 6
+      },
+      {
+        "profile": "desktop",
+        "path": "/auth/v1/recover",
+        "method": "POST",
+        "status": 200,
+        "count": 2
+      },
+      {
+        "profile": "desktop",
+        "path": "/auth/v1/token",
+        "method": "POST",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "path": "/auth/v1/token",
+        "method": "POST",
+        "status": 400,
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "path": "/auth/v1/user",
+        "method": "GET",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "path": "/auth/v1/user",
+        "method": "PUT",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/family_country_visited",
+        "method": "GET",
+        "status": 200,
+        "count": 2
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/family_travel_stats",
+        "method": "GET",
+        "status": 200,
+        "count": 2
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/people_avatar_refs",
+        "method": "GET",
+        "status": 200,
+        "count": 7
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/rpc/count_my_unread_notifications",
+        "method": "POST",
+        "status": 200,
+        "count": 4
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/rpc/get_family_collection_library_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 2
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/rpc/get_my_auth_bootstrap",
+        "method": "POST",
+        "status": 200,
+        "count": 7
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/rpc/get_my_effective_features",
+        "method": "POST",
+        "status": 200,
+        "count": 6
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/rpc/get_my_effective_map_settings",
+        "method": "POST",
+        "status": 200,
+        "count": 6
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/rpc/get_my_effective_preferences",
+        "method": "POST",
+        "status": 200,
+        "count": 10
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/rpc/get_my_profile_display_preferences",
+        "method": "POST",
+        "status": 200,
+        "count": 4
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/rpc/list_family_trip_trash",
+        "method": "POST",
+        "status": 200,
+        "count": 2
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/trips",
+        "method": "GET",
+        "status": 200,
+        "count": 12
+      },
+      {
+        "profile": "phone",
+        "path": "/auth/v1/health",
+        "method": "GET",
+        "status": 200,
+        "count": 6
+      },
+      {
+        "profile": "phone",
+        "path": "/auth/v1/recover",
+        "method": "POST",
+        "status": 200,
+        "count": 2
+      },
+      {
+        "profile": "phone",
+        "path": "/auth/v1/token",
+        "method": "POST",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "path": "/auth/v1/token",
+        "method": "POST",
+        "status": 400,
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "path": "/auth/v1/user",
+        "method": "GET",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "path": "/auth/v1/user",
+        "method": "PUT",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/family_country_visited",
+        "method": "GET",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/family_travel_stats",
+        "method": "GET",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/people_avatar_refs",
+        "method": "GET",
+        "status": 200,
+        "count": 7
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/rpc/count_my_unread_notifications",
+        "method": "POST",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/rpc/get_family_collection_library_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/rpc/get_my_auth_bootstrap",
+        "method": "POST",
+        "status": 200,
+        "count": 7
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/rpc/get_my_effective_features",
+        "method": "POST",
+        "status": 200,
+        "count": 6
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/rpc/get_my_effective_map_settings",
+        "method": "POST",
+        "status": 200,
+        "count": 6
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/rpc/get_my_effective_preferences",
+        "method": "POST",
+        "status": 200,
+        "count": 9
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/rpc/get_my_profile_display_preferences",
+        "method": "POST",
+        "status": 200,
+        "count": 3
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/rpc/list_family_trip_trash",
+        "method": "POST",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/trips",
+        "method": "GET",
+        "status": 200,
+        "count": 6
+      }
+    ],
+    "actual_local_SMTP": true
+  },
+  "local_TLS_proxy": {
+    "checks": [
+      {
+        "name": "unsupported local transport inputs refused before TLS listener",
+        "passed": true
+      },
+      {
+        "name": "unsupported local transport inputs refused before TLS listener",
+        "passed": true
+      },
+      {
+        "name": "unsupported local transport inputs refused before TLS listener",
+        "passed": true
+      },
+      {
+        "name": "unsupported local transport inputs refused before TLS listener",
+        "passed": true
+      },
+      {
+        "name": "unsupported local transport inputs refused before TLS listener",
+        "passed": true
+      },
+      {
+        "name": "external HTTP denied",
+        "passed": true
+      },
+      {
+        "name": "external TLS CONNECT denied",
+        "passed": true
+      },
+      {
+        "name": "unlisted loopback authority denied",
+        "passed": true
+      },
+      {
+        "name": "only pinned primary authority connects to local TLS listener",
+        "passed": true
+      },
+      {
+        "name": "offline mode refuses even pinned authority",
+        "passed": true
+      }
+    ],
+    "count": 10,
+    "only_loopback_connections": true,
+    "generated_key_removed": true,
+    "hosted_changes": 0
+  },
+  "artifacts": {
+    "current": {
+      "files": 3487,
+      "sha256": "2a46af13095305d049c28dc4c0ec75d38b5d43e961604d18ed3bd91c31beaa44"
+    },
+    "prior": {
+      "files": 3469,
+      "sha256": "9f27f3cef8085552bb90575aa802669c6a919e9b2aa201493c57925122660fe3"
+    },
+    "prior_source": "2380ecd614746041c1398a1d1789a8822b1e3686",
+    "prior_bytes_modified": false,
+    "only_public_transport_credentials_substituted": true
+  },
+  "validation": {
+    "focused_tests": 310,
+    "Auth_session_continuity_cases": 14,
+    "client_TypeScript": true,
+    "lint_errors": 0,
+    "existing_lint_warnings": 7,
+    "production_mode_build": true,
+    "canonical_Edge_SDK_and_migrations_changed": false,
+    "browser_API_responses_fabricated": false
+  },
+  "fixture_corrections": [
+    "Follow callback pathname rather than treating the SDK empty hash as a different route.",
+    "Bind only root build configuration globs; unrelated browser-runner scripts are not App build inputs.",
+    "Wait for actual service-worker controller takeover and verify the current entry before opening invitation.",
+    "Replacement fixture creation reached normal submission limits; prepare a fresh synthetic Family without changing any policy.",
+    "Post-qualification fixture timer globals are made explicit for lint; App source inputs and artifacts are unchanged."
+  ],
+  "cleanup": {
+    "format": "family-local-invitation-worker-acceptance-cleanup-v1",
+    "base": {
+      "owned_containers_removed": 6,
+      "owned_RAM_volumes_removed": 3,
+      "owned_networks_removed": 1,
+      "all_original_containers_volumes_networks_preserved": true,
+      "synthetic_dump_parts_removed": 0,
+      "source_backup_touched": false
+    },
+    "approval_runtime_and_SMTP_removed": 2,
+    "all_task_containers_removed": 8,
+    "synthetic_users_retired": 22,
+    "all_synthetic_sessions_revoked": true,
+    "private_credential_identity_files_removed": 11,
+    "RAM_mailbox_destroyed": true,
+    "ephemeral_TLS_key_removed": true,
+    "all_original_resources_preserved": true,
+    "hosted_changes": 0
+  },
+  "limitations": [
+    "This is local App/worker acceptance, not final Cloudflare/Access/SMTP/gateway or native WebView acceptance.",
+    "Prior-client cases and lower-level release-driver failures retain their separately recorded scope.",
+    "End-to-end forward-failure acceptance and exact website/Worker/source/recovery refresh remain."
+  ],
+  "full_product_acceptance": false,
+  "source_published": false,
+  "hosted_changes": 0,
+  "external_mail": 0,
+  "private_proof_sha256": {
+    "browser-invitation-proof.json": "af3c9224c0b9e42416b221899ad5b8a2dc1140ef939bcba4d4c7c7c57397ca6f",
+    "browser-worker-invitation-proof.json": "00e2a7b419da0c0af70f120740b7df298e9df08518294d54aae0cef7f4aaa276",
+    "browser-auth-proof.json": "1cd122f9a0a79862fe8a4dff2d2ad9f44c0baf1ab50cb850dd3613cb4781f801",
+    "TLS-proxy-check-proof.json": "6d30b4e54682aeff319b6bdb281369f957f5a441cfada0342e8b2c7f7b757a3d",
+    "invitation-service-proof.json": "01a870fac1f8202c57cc79044ef5ccc7bbe2aa28922c7cd0a26f19126627a00b",
+    "invitation-service-generation2-proof.json": "1b71148d42dea1ed05fbb2f039d18470ba2bed2e859d10f814558981cfa2f2ba",
+    "invitation-cleanup-proof.json": "9b65d2021579fdd906b34be4a5ddd83edf7dab76b056e01830f02ca8c345d2a7",
+    "schema-proof.json": "339b6ba8485185fed5893fc080277fc02e8ab8faa59ce3cc00d6dbc2aff57649",
+    "baseline-invitation-proof.json": "e3403ec9843e17be8410b439ccf6df6ecac46771be641a2b1cbd4e03101f6b1e"
+  },
+  "private_operator_sha256": {
+    "prepare-invitations.py": "ae69797f99969cce741a2b2581ad4cbeabdf3651bcec2fa2f0dce37c95e7f4f9",
+    "start-approval.py": "58761b5333707b0704db9eb915ddb140bf895689d8be192ae1bd79b3c11938f2",
+    "configure-mail.py": "2fd7016f1c1caaa8922f667f4c67e0eac0628191e1bf9a4dc23c7cf88656b8c6",
+    "mail-sink.cjs": "f84640ad6e54efa610b870f2ddf432579db078d12366431d713103584de4814b",
+    "prepare-fresh-generation.py": "66e1c32ddb03c628446a908d8e7623a530091295ee096c63b48fbd97ad5309e0",
+    "finish-invitation.py": "fef287bcd4195016663c0f88c1459f5af71cb3805bf7cc9d8d1a7706b8f19616",
+    "regress-recovery.mjs": "5919c0a8646c5882102c7582f10238b99ce5305a9d79b6edf59bff150e582c84"
+  }
+}

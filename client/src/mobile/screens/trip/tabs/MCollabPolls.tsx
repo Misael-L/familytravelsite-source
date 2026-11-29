@@ -6,6 +6,8 @@ import remarkBreaks from 'remark-breaks'
 import { sanitizedMarkdownPlugins, sanitizedMarkdownComponents } from '../../../../components/shared/markdownSanitize'
 import MDancingTrek from '../../../components/MDancingTrek'
 import { useCollabPolls } from '../../../../components/Collab/useCollabPolls'
+import { CollabRecovery } from '../../../../components/Collab/CollabRecovery'
+import { PreviewChatRefresh } from '../../../../components/Collab/PreviewChatRefresh'
 import { useAuthStore } from '../../../../store/authStore'
 import ToggleSwitch from '../../../../components/Settings/ToggleSwitch'
 import { CustomDateTimePicker } from '../../../../components/shared/CustomDateTimePicker'
@@ -27,6 +29,7 @@ import {
 
 interface MCollabPollsProps {
   planner: TripPlanner
+  previewPolls?: boolean
 }
 
 interface PollFormSubmitData {
@@ -43,21 +46,23 @@ interface PollFormSubmitData {
  * so question/options/results/deadline/close/delete below is a new design in
  * the established mobile visual language, not a port of desktop markup.
  */
-export default function MCollabPolls({ planner }: MCollabPollsProps) {
+export default function MCollabPolls({ planner, previewPolls = false }: MCollabPollsProps) {
   const { t, tripId, toast } = planner
   const { user } = useAuthStore()
-  const canEdit = planner.can('collab_edit', planner.trip)
   const currentUserId = user?.id ?? null
 
-  const { polls, loading, createPoll, votePoll: handleVote, closePoll: handleClosePoll, deletePoll: handleDelete } =
+  const { polls, loading, canEdit: previewCanEdit, busy, failed, refresh, openTrash, recovery,
+    createPoll, votePoll: handleVote, closePoll: handleClosePoll, deletePoll: handleDelete } =
     useCollabPolls({
       tripId,
       t,
       toast,
+      previewPolls,
       replaceClosedPoll: true,
       matchVoteByPollId: true,
       tickOnlyWhileActive: true,
     })
+  const canEdit = previewCanEdit ?? planner.can('collab_edit', planner.trip)
   const [showForm, setShowForm] = useState(false)
   const [pendingDeleteId, setPendingDeleteId] = useState<number | null>(null)
   const [collapsedClosed, setCollapsedClosed] = useState(false)
@@ -87,10 +92,12 @@ export default function MCollabPolls({ planner }: MCollabPollsProps) {
 
   return (
     <TabScroller wide="full">
+      {refresh && <PreviewChatRefresh board="Polls" failed={failed} busy={busy} onRefresh={refresh} onOpenTrash={canEdit ? openTrash : undefined} />}
       <div className="flex items-center justify-end">
         {canEdit && (
           <button
             type="button"
+            disabled={busy}
             onClick={() => setShowForm(true)}
             className="flex flex-none items-center gap-[5px] whitespace-nowrap rounded-full bg-m-act px-[15px] py-[8px] font-geist text-[0.75rem] font-bold text-m-actfg"
           >
@@ -100,7 +107,7 @@ export default function MCollabPolls({ planner }: MCollabPollsProps) {
         )}
       </div>
 
-      {polls.length === 0 ? (
+      {failed && !polls.length ? null : polls.length === 0 ? (
         <div className="flex min-h-full flex-1 flex-col items-center justify-center px-8 py-10 text-center">
           <MDancingTrek scene="polls" className="mb-2" />
           <p className="font-geist text-[0.8125rem] font-medium text-m-muted">{t('collab.polls.empty')}</p>
@@ -112,12 +119,12 @@ export default function MCollabPolls({ planner }: MCollabPollsProps) {
             <PollCardRow
               key={poll.id}
               poll={poll}
-              canEdit={canEdit}
+              canEdit={canEdit && !busy}
               currentUserId={currentUserId}
               t={t}
               onVote={handleVote}
               onClosePoll={handleClosePoll}
-              onDelete={() => setPendingDeleteId(poll.id)}
+              onDelete={() => previewPolls ? void handleDelete(poll.id) : setPendingDeleteId(poll.id)}
             />
           ))}
           </CardGrid>
@@ -138,12 +145,12 @@ export default function MCollabPolls({ planner }: MCollabPollsProps) {
                 <PollCardRow
                   key={poll.id}
                   poll={poll}
-                  canEdit={canEdit}
+                  canEdit={canEdit && !busy}
                   currentUserId={currentUserId}
                   t={t}
                   onVote={handleVote}
                   onClosePoll={handleClosePoll}
-                  onDelete={() => setPendingDeleteId(poll.id)}
+                  onDelete={() => previewPolls ? void handleDelete(poll.id) : setPendingDeleteId(poll.id)}
                 />
                 ))}
                 </CardGrid>
@@ -153,7 +160,8 @@ export default function MCollabPolls({ planner }: MCollabPollsProps) {
         </>
       )}
 
-      <PollFormSheet open={showForm} onClose={() => setShowForm(false)} onSubmit={handleCreate} t={t} />
+      <PollFormSheet open={showForm && (!previewPolls || canEdit)} onClose={() => setShowForm(false)} onSubmit={handleCreate} t={t} />
+      {recovery && <CollabRecovery board="polls" {...recovery} />}
 
       <MConfirmSheet
         open={pendingDeleteId !== null}
@@ -249,7 +257,7 @@ function PollCardRow({ poll, canEdit, currentUserId, t, onVote, onClosePoll, onD
         {poll.options.map((opt, idx) => {
           const count = opt.voters?.length || 0
           const pct = total > 0 ? Math.round((count / total) * 100) : 0
-          const myVote = currentUserId != null && (opt.voters || []).some(v => String(v.user_id) === String(currentUserId))
+          const myVote = opt.selected ?? (currentUserId != null && (opt.voters || []).some(v => String(v.user_id) === String(currentUserId)))
           const isWinner = closed && count > 0 && count === maxCount
           // The share is a fill that differs from both the row's empty rest and the
           // card around it. At 6% ink it matched the card, so an option at 67% read

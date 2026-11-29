@@ -1,8 +1,8 @@
 import L from 'leaflet';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Marker, Tooltip, useMap } from 'react-leaflet';
 import { frameLng } from '../../utils/lngFrame';
 import { onRealWorld } from '../../utils/worldCopy';
+import { Marker, Tooltip, useMap } from './leafletBinding';
 import { useLngFrame } from './lngFrameContext';
 import { MAP_LABEL_BADGE_CLASS } from './mapHoverLabel';
 import { plannerPinBadge, plannerPinShape, type PlannerPinPoint } from './plannerPinShape';

@@ -19,7 +19,7 @@ import { tourRasterBaseOf } from '../../Map/tourRasterBases';
 import { SoftPill } from '../../Planner/planParts';
 import { fs } from '../../shared/DialogShell';
 import { Tooltip } from '../../shared/Tooltip';
-import type { TrackOverlay } from './terrainLayers';
+import { ELEVATION_CREDIT, type TrackOverlay } from './terrainLayers';
 import { GRADE_BANDS, terrainStats, type GradeBandKey, type TerrainStats } from './tourTerrainModel';
 import { useControlRowFit } from './useControlRowFit';
 import type { TerrainWaypoints } from './useTerrainPins';
@@ -166,17 +166,15 @@ export default function TourTerrainMap(props: TourTerrainMapProps) {
 }
 
 /**
- * The credit of a map on terms (OpenHikingMap with its donation link, CyclOSM), which its
- * operator wants readable without a click (MAP-01, BIK-06). The 3D map's own attribution is
- * folded away and sits under the panel, so it rides above the control row while that map is shown.
+ * Elevation credits stay reachable without a profile or grade legend. Base maps on
+ * terms retain their readable links too (MAP-01, BIK-06), above the control row.
  */
 function BaseMapCredit({ layer }: { layer: TourBaseLayer }) {
-  const credit = tourRasterBaseOf(layer)?.onTerms?.credit;
-  if (!credit) return null;
+  const credit = [...(tourRasterBaseOf(layer)?.onTerms?.credit ?? []), ELEVATION_CREDIT];
   const link = 'text-content-secondary underline-offset-2 hover:underline';
   return (
     <div
-      className="pointer-events-auto flex items-center gap-1.5 rounded-full px-3 py-1 text-content-faint"
+      className="pointer-events-auto flex max-w-full flex-wrap items-center justify-end gap-1.5 rounded-2xl px-3 py-1 text-content-faint"
       style={{ ...GLASS, ...fs(10) }}
       data-testid="base-map-credit"
     >

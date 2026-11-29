@@ -20,7 +20,7 @@ type Handlers = Record<string, ((event?: unknown) => void) | undefined>;
 
 const bringToFront = vi.hoisted(() => vi.fn());
 
-vi.mock('react-leaflet', async () => {
+vi.mock('./leafletBinding', async () => {
   const { useImperativeHandle } = await vi.importActual<typeof import('react')>('react');
   return {
     FeatureGroup: ({ children, ref }: { children?: ReactNode; ref?: Ref<{ bringToFront: () => void }> }) => {

@@ -304,6 +304,22 @@ describe('reconcileAppVersion: a new version without a handover to wait for', ()
 })
 
 describe('reconcileAppVersion: handing over to the new build', () => {
+  it.each([null, '4.3.1'])('updates a stale, worker-served page with shared version marker %s', async (stored) => {
+    if (stored) localStorage.setItem('trek_app_version', stored)
+    const { container, registration } = installWorker()
+    updateInstalls(registration)
+    const { reconcileAppVersion } = await loadModule()
+
+    await reconcileAppVersion('4.3.1', true)
+
+    expect(registration.update).toHaveBeenCalledTimes(1)
+    expect(marker()).toBe(stored)
+    expect(reload).not.toHaveBeenCalled()
+    container.takeOver()
+    expect(marker()).toBe('4.3.1')
+    expect(reload).toHaveBeenCalledTimes(1)
+  })
+
   it('FE-UTIL-VERSION-020: reloads once the new worker has taken over, and only then records the version', async () => {
     const { container, registration } = installWorker()
     const incoming = updateInstalls(registration)

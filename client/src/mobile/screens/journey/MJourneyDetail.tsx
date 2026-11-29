@@ -27,6 +27,7 @@ import { useJourneyCarouselSync } from '../../../components/Journey/useJourneyCa
 import { useGalleryUpload } from '../../../components/Journey/useGalleryUpload'
 import { dayPrepText, dayPrepUnsettled } from '../../../components/Journey/journeyRecordingPrepModel'
 import MJourneyEntrySheet from './MJourneyEntrySheet'
+import { PreviewJournalEditor } from '../../../integrations/family/PreviewJournalEditor'
 import { useIsSplit, useIsWide } from '../../../hooks/sizeClass'
 import MJourneyFeed from './MJourneyFeed'
 import MJourneySettingsSheet from './MJourneySettingsSheet'
@@ -77,7 +78,7 @@ export default function MJourneyDetail({ journeyId, embedded = false }: JourneyD
   const {
     id, navigate, toast, t, locale,
     current, loading,
-    canEditEntries, canEditJourney,
+    canEditEntries, canEditJourney, myRole, readOnlyPreview,
     view, setView,
     editingEntry, setEditingEntry,
     lightbox, setLightbox, deleteTarget, setDeleteTarget,
@@ -333,6 +334,7 @@ export default function MJourneyDetail({ journeyId, embedded = false }: JourneyD
   // out for print was the old export's answer to a question nobody was asking.
   const toggleSkeletons = async (next: boolean) => {
     setHideSkeletons(next)
+    if (readOnlyPreview) return
     try {
       await journeyApi.updatePreferences(current.id, { hide_skeletons: next })
     } catch {
@@ -491,6 +493,10 @@ export default function MJourneyDetail({ journeyId, embedded = false }: JourneyD
           </button>
         </div>
         <span className="ms-auto flex flex-none items-center gap-2">
+          {readOnlyPreview && (myRole === 'owner' || myRole === 'editor') && (
+            <PreviewJournalEditor key={current.id} journeyId={current.id}
+              className="flex h-[38px] w-[38px] items-center justify-center rounded-full bg-[color:var(--m-sheet)] text-m-ink shadow-[0_5px_14px_-6px_rgba(0,0,0,.3)]" />
+          )}
           {/* Uploading lives on the dock's FAB while the Gallery is open — the
               one big action on the screen. A second button up here would be the
               same thing twice, so it only appears while an upload is running,
@@ -504,7 +510,7 @@ export default function MJourneyDetail({ journeyId, embedded = false }: JourneyD
               <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
             </span>
           )}
-          {split && (
+          {split && !readOnlyPreview && (
             <button
               type="button"
               onClick={() => void navigate(`/journey/${current.id}/studio`)}
@@ -607,6 +613,7 @@ export default function MJourneyDetail({ journeyId, embedded = false }: JourneyD
                 dayColor={dayColorOf(scrubberDays, entry.entry_date)}
                 isActive={i === focusIndex}
                 onClick={() => handleCardTap(entry, i)}
+                showSuggestionAction={!readOnlyPreview}
                 showMood={current.show_mood !== 0}
                 showWeather={current.show_weather !== 0}
                 tone="mobile"

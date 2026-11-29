@@ -1,4 +1,5 @@
 import { CREATION_TERMINAL_ARCHIVE_KEY } from '../db/creationTerminalArchive';
+import { BOOKING_CREATION_ARCHIVE_KEY } from '../db/bookingCreationArchive';
 import { currentOfflineDatabase, offlineSessionEpoch, offlineSourceOwner } from '../db/offlineDb';
 import { PACKING_TERMINAL_ARCHIVE_KEY } from '../db/packingTerminalArchive';
 import { onPrivateSessionEnd } from '../db/privateSessionEvents';
@@ -60,12 +61,14 @@ export async function prepareOriginalWorkExport() {
       assertCurrent();
       const archived = await db.syncMeta.get(PACKING_TERMINAL_ARCHIVE_KEY);
       const creationArchived = await db.syncMeta.get(CREATION_TERMINAL_ARCHIVE_KEY);
+      const bookingArchived = await db.syncMeta.get(BOOKING_CREATION_ARCHIVE_KEY);
       assertCurrent();
-      if (!queue.some(isProtectedQueueWork) && !imports.length && !archived && !creationArchived)
+      if (!queue.some(isProtectedQueueWork) && !imports.length && !archived && !creationArchived && !bookingArchived)
         throw new OriginalWorkExportError('There is no retained original work to export.');
       return {
         ...(archived ? { settled_originals: archived } : {}),
         ...(creationArchived ? { creation_terminal_originals: creationArchived } : {}),
+        ...(bookingArchived ? { booking_creation_terminal_originals: bookingArchived } : {}),
         queue: queue.map((row, i) => ({ key: queueKeys[i], row })),
         imports: imports.map((row, i) => ({ key: importKeys[i], row })),
       };

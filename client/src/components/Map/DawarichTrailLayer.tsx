@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { Polyline } from 'react-leaflet'
+import { Polyline } from './leafletBinding'
 import { useLngFrame } from './lngFrameContext'
 import { frameLine } from '../../utils/lngFrame'
 import type { DawarichTrack } from '@trek/shared'

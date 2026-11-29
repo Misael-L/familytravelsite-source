@@ -1,3 +1,4 @@
+import { roadtripStopList, roadtripVisitOrder } from '../../utils/dayRouteVias'
 import { useCallback, useState } from 'react'
 import type { RoadtripStopType } from '@trek/shared'
 import type { StayDraft } from '../../components/Roadtrip/RoadtripStayModal'
@@ -230,22 +231,10 @@ export function useRoadtripStopEdits(options: RoadtripStopEditsOptions) {
    */
   const reorderRoadtripStop = useCallback(async (dayId: number, assignmentId: number, toIndex: number) => {
     if (!can('day_edit', trip)) return
-    const all = assignments[String(dayId)] ?? []
-    const ordered = [...all].sort((a, b) => (a.order_index ?? 0) - (b.order_index ?? 0))
-    const fromIdx = ordered.findIndex(a => a.id === assignmentId)
-    if (fromIdx === -1) return
-
-    // `toIndex` counts stops as the rail lists them; map it onto the full list, which may
-    // hold rows the rail never showed.
-    const visible = ordered.filter(a => typeof a.place?.lat === 'number' && typeof a.place?.lng === 'number')
-    const target = visible[Math.min(Math.max(toIndex, 0), visible.length - 1)]
-    if (!target || target.id === assignmentId) return
-    const toIdx = ordered.findIndex(a => a.id === target.id)
-    if (toIdx === -1 || toIdx === fromIdx) return
-
-    const next = [...ordered]
-    const [moved] = next.splice(fromIdx, 1)
-    next.splice(toIdx, 0, moved)
+    const day = assignments[String(dayId)] ?? []
+    const order = roadtripVisitOrder(day, assignmentId, toIndex)
+    if (!order) return
+    const visible = roadtripStopList(day)
 
     // In the rail's own index space, which is the one the anchors are counted in. A stop
     // without coordinates never entered that space, so moving it changes nothing there.
@@ -255,7 +244,7 @@ export function useRoadtripStopEdits(options: RoadtripStopEditsOptions) {
       : reanchorAfterReorder(roadtripVias.byDay[dayId] ?? [], fromVis, toIndex, visible.length)
 
     try {
-      await tripActions.reorderAssignments(tripId, dayId, next.map(a => a.id))
+      await tripActions.reorderAssignments(tripId, dayId, order)
       if (plan) await roadtripVias.reanchor(dayId, plan)
       updateRouteForDay(dayId)
     } catch (err: unknown) {

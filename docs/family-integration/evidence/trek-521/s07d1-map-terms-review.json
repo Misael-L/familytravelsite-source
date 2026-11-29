@@ -1,0 +1,219 @@
+{
+  "format": "family-map-terms-review-v1",
+  "source_commit": "a51369cc2259d91331b8bee3f5fb5feeaab11b44",
+  "decision": "No new compatibility grant inferred; qualify a compatible implementation path before publication.",
+  "packages": [
+    {
+      "name": "react-leaflet",
+      "version": "5.0.0",
+      "package_license_label": "Hippocratic-2.1",
+      "license_texts": [
+        {
+          "name": "LICENSE.md",
+          "sha256": "388d14009789fb9a4faeb142550a75ee6d4a33e25a4cd5acafb9c2b7106c2e91"
+        }
+      ],
+      "source_import_sites_including_tests_and_type_imports": [
+        "client/src/components/Ferratas/FerrataLayerLeaflet.tsx",
+        "client/src/components/Map/AssistantCameraController.tsx",
+        "client/src/components/Map/AssistantGhostLayer.tsx",
+        "client/src/components/Map/AssistantGhostLineLayer.tsx",
+        "client/src/components/Map/AssistantMapLeaflet.test.tsx",
+        "client/src/components/Map/ClusteredPois.tsx",
+        "client/src/components/Map/ContainerResizeWatcher.tsx",
+        "client/src/components/Map/DawarichTrailLayer.tsx",
+        "client/src/components/Map/HazardLayers.tsx",
+        "client/src/components/Map/MapPluginLayers.tsx",
+        "client/src/components/Map/MapPluginMarkers.tsx",
+        "client/src/components/Map/MapView.tsx",
+        "client/src/components/Map/NightPauseDrag.tsx",
+        "client/src/components/Map/PlannerWaypointMarker.tsx",
+        "client/src/components/Map/PoiMarkers.tsx",
+        "client/src/components/Map/RasterOverlayLeaflet.tsx",
+        "client/src/components/Map/ReservationOverlay.tsx",
+        "client/src/components/Map/RoadtripViaMarkers.tsx",
+        "client/src/components/Map/RouteHitBand.tsx",
+        "client/src/components/Map/SelectionController.tsx",
+        "client/src/components/Map/TrackLines.tsx",
+        "client/src/components/Map/VectorBasemap.tsx",
+        "client/src/components/Map/assistantViewport.ts",
+        "client/src/components/Map/leafletMapBridges.tsx",
+        "client/src/components/Tours/paddle/PaddleLayerLeaflet.tsx",
+        "client/src/integrations/family/legacy/components/Settings/FamilyMapPreview.tsx",
+        "client/src/pages/sharedTrip/SharedMap.tsx"
+      ],
+      "named_imports": [
+        "Circle",
+        "CircleMarker",
+        "FeatureGroup",
+        "GeoJSON",
+        "MapContainer",
+        "Marker",
+        "Polygon",
+        "Polyline",
+        "Popup",
+        "TileLayer",
+        "Tooltip",
+        "useMap",
+        "useMapEvents"
+      ]
+    },
+    {
+      "name": "@react-leaflet/core",
+      "version": "3.0.0",
+      "package_license_label": "Hippocratic-2.1",
+      "license_texts": [
+        {
+          "name": "LICENSE.md",
+          "sha256": "4a015e547e1c8c0faeadec6ce957a4f697e2f20b19c8987d6c5047518e0de5bf"
+        }
+      ],
+      "source_import_sites_including_tests_and_type_imports": [],
+      "named_imports": []
+    },
+    {
+      "name": "mapbox-gl",
+      "version": "3.31.0",
+      "package_license_label": "SEE LICENSE IN LICENSE.txt",
+      "license_texts": [
+        {
+          "name": "LICENSE.txt",
+          "sha256": "c24eff481bf098c82fda9949b2d982589df8b36db11fffa49653d4afe1903998"
+        }
+      ],
+      "source_import_sites_including_tests_and_type_imports": [
+        "client/src/components/Ferratas/FerrataLayerGL.tsx",
+        "client/src/components/Ferratas/useFerrataLayerGL.test.tsx",
+        "client/src/components/Ferratas/useFerrataLayerGL.ts",
+        "client/src/components/Journey/JourneyMapGL.test.tsx",
+        "client/src/components/Journey/JourneyMapGL.tsx",
+        "client/src/components/Map/MapViewGL.plannerWaypoints.test.tsx",
+        "client/src/components/Map/MapViewGL.test.tsx",
+        "client/src/components/Map/MapViewGL.tsx",
+        "client/src/components/Map/engines/mapbox.ts",
+        "client/src/components/Map/gpxTrackLayers.test.ts",
+        "client/src/components/Map/gpxTrackLayers.ts",
+        "client/src/components/Map/locationMarkerMapbox.ts",
+        "client/src/components/Map/mapRasterOverlay.ts",
+        "client/src/components/Map/mapboxSetup.test.ts",
+        "client/src/components/Map/mapboxSetup.ts",
+        "client/src/components/Map/reservationsMapbox.ts",
+        "client/src/components/Map/useDawarichTrailGL.test.ts",
+        "client/src/components/Map/useDawarichTrailGL.ts",
+        "client/src/components/Map/useHazardLayerGL.test.ts",
+        "client/src/components/Map/useHazardLayerGL.ts",
+        "client/src/components/Settings/MapboxPreview.test.tsx",
+        "client/src/components/Tours/paddle/usePaddleLayerGL.ts"
+      ],
+      "named_imports": []
+    },
+    {
+      "name": "maplibre-gl",
+      "version": "6.16.0",
+      "package_license_label": "BSD-3-Clause",
+      "license_texts": [
+        {
+          "name": "LICENSE.txt",
+          "sha256": "ee5fc05a0677eaf69601d2c7db0d9ecd6cc27c3abc1d0733bc9ed34707cf8ef2"
+        }
+      ],
+      "source_import_sites_including_tests_and_type_imports": [
+        "client/src/components/Journey/JourneyMapGL.test.tsx",
+        "client/src/components/Map/MapViewGL.plannerWaypoints.test.tsx",
+        "client/src/components/Map/MapViewGL.test.tsx",
+        "client/src/components/Map/engines/maplibre.ts",
+        "client/src/components/Settings/MapboxPreview.test.tsx",
+        "client/src/components/Tours/terrain/terrainLayers.test.ts",
+        "client/src/components/Tours/terrain/terrainLayers.ts",
+        "client/src/components/Tours/terrain/useTerrainMap.ts",
+        "client/src/components/Tours/terrain/useTerrainPins.ts",
+        "client/src/components/Tours/terrain/useTerrainPrefetch.ts",
+        "client/src/components/Tours/terrain/useTerrainReplay.ts",
+        "client/src/native/offlineTiles.ts"
+      ],
+      "named_imports": []
+    },
+    {
+      "name": "leaflet",
+      "version": "1.9.4",
+      "package_license_label": "BSD-2-Clause",
+      "license_texts": [
+        {
+          "name": "LICENSE",
+          "sha256": "53e8dc25862014e4324741ca18fbe3611e11d42ef69f59f86ea8c5389647d4cb"
+        }
+      ],
+      "source_import_sites_including_tests_and_type_imports": [
+        "client/src/components/Collections/CollectionMap.test.tsx",
+        "client/src/components/Ferratas/FerrataLayerLeaflet.tsx",
+        "client/src/components/Journey/JourneyMap.test.tsx",
+        "client/src/components/Journey/JourneyMap.tsx",
+        "client/src/components/Journey/journeyLeafletLayers.ts",
+        "client/src/components/Map/AssistantCameraController.tsx",
+        "client/src/components/Map/AssistantGhostLayer.tsx",
+        "client/src/components/Map/AssistantGhostLineLayer.tsx",
+        "client/src/components/Map/AssistantMapLeaflet.test.tsx",
+        "client/src/components/Map/ClusteredPois.tsx",
+        "client/src/components/Map/HazardLayers.tsx",
+        "client/src/components/Map/MapPluginMarkers.tsx",
+        "client/src/components/Map/MapView.leaflet.test.tsx",
+        "client/src/components/Map/MapView.test.tsx",
+        "client/src/components/Map/MapView.tsx",
+        "client/src/components/Map/NightPauseDrag.tsx",
+        "client/src/components/Map/PlannerWaypointMarker.tsx",
+        "client/src/components/Map/PoiMarkers.tsx",
+        "client/src/components/Map/ReservationOverlay.tsx",
+        "client/src/components/Map/RoadtripViaMarkers.tsx",
+        "client/src/components/Map/SelectionController.tsx",
+        "client/src/components/Map/VectorBasemap.test.tsx",
+        "client/src/components/Map/VectorBasemap.tsx",
+        "client/src/components/Map/gcj02Crs.test.ts",
+        "client/src/components/Map/gcj02Crs.ts",
+        "client/src/components/Map/leafletMapBridges.tsx",
+        "client/src/components/Map/mapZoomCeiling.test.ts",
+        "client/src/components/Map/markerCluster.test.ts",
+        "client/src/components/Map/markerCluster.ts",
+        "client/src/components/Tours/paddle/PaddleLayerLeaflet.test.tsx",
+        "client/src/components/Tours/paddle/PaddleLayerLeaflet.tsx",
+        "client/src/integrations/family/legacy/components/Journey/JourneyMap.tsx",
+        "client/src/integrations/family/legacy/components/Settings/FamilyMapPreview.tsx",
+        "client/src/pages/SharedTripPage.test.tsx",
+        "client/src/pages/atlas/useAtlas.test.tsx",
+        "client/src/pages/atlas/useAtlas.ts",
+        "client/src/pages/sharedTrip/SharedMap.tsx"
+      ],
+      "named_imports": [
+        "divIcon"
+      ]
+    },
+    {
+      "name": "react-leaflet-cluster",
+      "version": "4.1.3",
+      "package_license_label": "SEE LICENSE IN LICENSE",
+      "license_texts": [
+        {
+          "name": "LICENSE",
+          "sha256": "09bbfa38c9fed47738c38390020ee33797d76e3fd499d112ae119f458d387939"
+        }
+      ],
+      "source_import_sites_including_tests_and_type_imports": [
+        "client/src/components/Map/MapView.tsx",
+        "client/src/pages/sharedTrip/SharedMap.tsx"
+      ],
+      "named_imports": []
+    }
+  ],
+  "runtime_authority": "The separately verified emitted module inventory determines runtime inclusion; static import counts include tests and type-only references.",
+  "scope": "Installed exact text, package pins and local integration paths; no Mapbox account/billing/token inspection or contact with licensors.",
+  "primary_sources": [
+    "https://firstdonoharm.dev/version/2/1/license/",
+    "https://github.com/mapbox/mapbox-gl-js/blob/v3.31.0/LICENSE.txt",
+    "https://www.gnu.org/licenses/agpl-3.0.html"
+  ],
+  "mapbox_product_terms_fetch": "Official portal links a product-terms PDF; retrieval failed. No assertion about that PDF or operator-specific contractual permissions.",
+  "compatible_dependency_candidates": "Existing Leaflet 1.9.4 BSD-2-Clause and MapLibre GL 6.16.0 BSD-3-Clause are candidates; bindings, plugin dependencies, map services and feature parity still need qualification.",
+  "publications": 0,
+  "production_mutations": 0,
+  "all_six_packages_verified_in_emitted_graph": true,
+  "browser_provenance_evidence": "s07d1-browser-provenance.json"
+}

@@ -1,3 +1,4 @@
+import { maplibreOnlyBuild } from '../../../../../utils/mapDistribution';
 import type { EffectiveMapSettings } from '../../data/supabase/familyMaps';
 import type { Settings } from '../../types';
 import { resolveTileUrl } from '../../utils/tileUrl';
@@ -16,6 +17,7 @@ import {
 export type MapRenderVariant = 'default' | 'atlas';
 
 export type EffectiveMapRender = {
+  retainedOptionId?: FamilyMapOptionId;
   optionId: FamilyMapOptionId;
   source: MapOptionSource;
   engine: MapEngine;
@@ -40,6 +42,12 @@ export function renderFromOption(
   credentialRevision = 0,
   variant: MapRenderVariant = 'default'
 ): EffectiveMapRender {
+  if (option.engine === 'mapbox-gl' && maplibreOnlyBuild()) {
+    return {
+      ...renderFromOption(builtinMapOption(), { mapbox: null, carto: null }, 'builtin', credentialRevision, variant),
+      retainedOptionId: option.id,
+    };
+  }
   const rasterUrl = option.engine === 'leaflet' ? rasterFor(option, credentials.carto, 'default') : '';
   const atlasRasterUrl = option.engine === 'leaflet' ? rasterFor(option, credentials.carto, 'atlas') : '';
   return {
@@ -70,6 +78,15 @@ export function renderFromEffective(
     mapbox: settings.mapboxPublicToken,
     carto: settings.cartoApiKey,
   };
+  if (option.engine === 'mapbox-gl' && maplibreOnlyBuild()) {
+    const fallback =
+      settings.enabledOptionIds.map(getFamilyMapOption).find((candidate) => candidate?.engine === 'maplibre-gl') ??
+      builtinMapOption();
+    return {
+      ...renderFromOption(fallback, { mapbox: null, carto: null }, 'builtin', settings.credentialRevision, variant),
+      retainedOptionId: option.id,
+    };
+  }
   if (option.engine === 'mapbox-gl' && !credentials.mapbox) {
     return renderFromOption(builtinMapOption(), credentials, 'builtin', settings.credentialRevision, variant);
   }
@@ -84,6 +101,16 @@ export function renderFromNestSettings(
   _variant: MapRenderVariant = 'default'
 ): EffectiveMapRender {
   const provider = settings.map_provider;
+  if (provider === 'mapbox-gl' && maplibreOnlyBuild()) {
+    const fallback = getFamilyMapOption('openfreemap-liberty')!;
+    return {
+      ...renderFromOption(fallback, { mapbox: null, carto: null }, 'builtin'),
+      styleUrl: settings.maplibre_style?.startsWith('https://tiles.openfreemap.org/')
+        ? settings.maplibre_style
+        : OPENFREEMAP_DEFAULT_STYLE,
+      retainedOptionId: 'mapbox-standard',
+    };
+  }
   if (provider === 'mapbox-gl' && settings.mapbox_access_token) {
     const option = getFamilyMapOption('mapbox-standard')!;
     return {

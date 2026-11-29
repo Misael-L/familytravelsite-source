@@ -1,4 +1,5 @@
 import { FAMILY_SOURCE_URL } from '../integrations/family/sourceOffer'
+import FamilyLegalLink from '../integrations/family/FamilyLegalLink'
 import React from 'react'
 import { Settings, SlidersHorizontal, Paintbrush, Map, Bell, Plug, CloudOff, User, Info, Blocks } from 'lucide-react'
 import { useTranslation } from '../i18n'
@@ -85,7 +86,7 @@ function SettingsPageDesktop(): React.ReactElement {
             tabs={tabs}
             activeTab={activeTab}
             onTabChange={setActiveTab}
-            footer={settingsVersionFooter(appVersion, managed)}
+            footer={<div className="space-y-2">{settingsVersionFooter(appVersion, managed)}<FamilyLegalLink /></div>}
           >
             {activeTab === 'display' && <DisplaySettingsTab />}
             {activeTab === 'appearance' && <AppearanceSettingsTab />}

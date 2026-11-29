@@ -1,0 +1,387 @@
+{
+  "format": "family-tour-terrain-resource-qualification-v1",
+  "client_date": "2026-11-28",
+  "checkpoint": "S07d2c3c3a",
+  "implementation_commit": "7e59c18c7fa664b91c9cb5e2d778f54f0e153939",
+  "fixture_follow_up_commit": "cef1f558e06d87fb904526d7b65243020f4ab8e3",
+  "original_commit": "69b0f260b28067553f0543e529651d20c35c0a93",
+  "production_mutations": 0,
+  "supabase_mutations": 0,
+  "publications": 0,
+  "outside_chat_action_needed_for_next_local_chunk": false,
+  "source_sha256": {
+    "NOTICE.md": "0f6f8bf5d55e7f1eb6acd7e57cdaab566163ba9ac7a2d69ae9d056c71d15ca3f",
+    "client/scripts/check-maplibre-browser.mjs": "71739c4eeb76a42df3d2ce76977223d0fa54654f1246beb02165daa3dae17b3c",
+    "client/scripts/check-terrain-browser.mjs": "9a5ca07f119d71a8dfc9fc1fd4291bb8481c76e8fd6e5d2da6d1f5ce586e13e7",
+    "client/scripts/map-browser-fixture.mjs": "d005a356a3cc2a6f7587e4471f05e5a97bc4e4128d210f73578598792d5f8324",
+    "client/scripts/terrain-browser-data.mjs": "ff71df998219bd1d2d9d13f3c55758aba6d5bd21259f731c7b0b72d335370aef",
+    "client/src/components/Tours/terrain/TourTerrainMap.test.tsx": "7c51a5f9b8b26428ecbc5cd241ac9f75a10ea940f1b1427226b8b7f8d744c1f0",
+    "client/src/components/Tours/terrain/TourTerrainMap.tsx": "83f06ec4285d804657aa158c7a079b786b0fc30601af884cc1750b1b86846bcf",
+    "client/src/components/Tours/terrain/terrainLayers.test.ts": "71cd38fff428a3febe7abf14762df6e344a0a42f9bcc1c0d16ea4628e1ecdb06",
+    "client/src/components/Tours/terrain/terrainLayers.ts": "1e192a4f855d0887133295ab267a2a24921843d8d5faebd2e58706be4ab06b65",
+    "client/src/native/offlineTiles.test.ts": "b29b2d0c6338b57423923710745786a5a7d90d0a532f54a4a1f6f7577f0ebcb7",
+    "client/src/native/offlineTiles.ts": "65d0cb93210fe10835aec588b32734bdb87b3700e141b7fb8d55dd50c63fd359",
+    "client/tests/fixtures/terrainBrowser.css": "2a8bf68a2a3eda5ecf73b9bf15c82f75bb734e93df6f9293bb6f3dca0b83b034",
+    "client/tests/fixtures/terrainBrowser.tsx": "784145b9994c124efcaca0810819a35dd681869f249287417cc3e7e355c6a3e2",
+    "client/tests/fixtures/terrainBrowserEntry.ts": "a2d9191134e6b0ef79cce87d1fdba49ecf9684743a7a592bebf9b5fe37627a9b"
+  },
+  "red_before_green": {
+    "new_failed_cases": 4,
+    "filtered_cases": 38,
+    "new_skips_added": 0
+  },
+  "tests": {
+    "focused_total": 607,
+    "focused_files": 34,
+    "focused_skips": 0,
+    "legal_asset_tests": 17,
+    "actual_ui_sdk_boundary_mocked": true
+  },
+  "types": {
+    "included_client": "passed with 8192 MB Node heap",
+    "scoped_strict": {
+      "new_scope_files": [
+        "client/tests/fixtures/terrainBrowser.tsx",
+        "client/tests/fixtures/terrainBrowserEntry.ts",
+        "client/src/components/Tours/terrain/terrainLayers.ts",
+        "client/src/native/offlineTiles.ts"
+      ],
+      "new_scope_errors": 0,
+      "other_dependency_diagnostics": 13,
+      "whole_workspace_strict_claim": false,
+      "messages": []
+    },
+    "whole_workspace_strict_claim": false
+  },
+  "lint": {
+    "files": 8,
+    "errors": 0,
+    "before_warnings": 0,
+    "after_warnings": 0,
+    "fixture_follow_up_warnings_removed": 3,
+    "baseline_changes": 0
+  },
+  "gates": {
+    "layer": {
+      "exit": 0,
+      "output": "layers: 72 import(s) against the layering in 58 file(s), baseline allows 72\n"
+    },
+    "offline": {
+      "exit": 0,
+      "output": "offline: 145 view file(s) import src/api/ directly, 145 listed in the baseline\n"
+    },
+    "size": {
+      "exit": 0,
+      "output": "size: 5719 file(s), 22 past their limit held at their baseline\n"
+    },
+    "format": {
+      "exit": 0,
+      "output": "format: 2134 unformatted file(s), 2134 listed in the baseline\n"
+    },
+    "theme": {
+      "exit": 0,
+      "output": "theme: 3388 styling bypass(es) in 310 file(s), baseline allows 3388; 147 line(s) marked theme-lint-disable, baseline allows 147\n"
+    },
+    "rtl": {
+      "exit": 0,
+      "output": "rtl: 273 physical side(s) in 102 file(s), baseline allows 273; 12 line(s) marked rtl-lint-disable, baseline allows 12\n"
+    },
+    "dup": {
+      "exit": 0,
+      "output": "dup: 0 line(s) in copied blocks in 0 file(s), baseline allows 0\n"
+    },
+    "pairs": {
+      "exit": 0,
+      "output": "pairs: 143 shared feature(s), 83 phone-only screen file(s), 0 problem(s)\n"
+    },
+    "skip": {
+      "exit": 0,
+      "output": "skips: 35 skipped or todo test(s), baseline allows 35; 0 file(s) with .only\n"
+    },
+    "i18n-keys": {
+      "exit": 0,
+      "output": "i18n keys: 7708 literal and 349 template reference(s) checked against 13864 en keys; 722 en key(s) reached by neither, baseline allows 722 (--unused lists them)\n"
+    }
+  },
+  "final_fixture_format": "Prettier check passed after the fixture entry cleanup",
+  "terrain_browser": {
+    "scope": "actual production terrain hook; generated provider data and viewport emulation, not hosted or native-device acceptance",
+    "results": [
+      {
+        "viewport": "desktop",
+        "passed": true,
+        "checks": [
+          "actual-hook-startup",
+          "terrarium-source",
+          "elevation-credit",
+          "exact-notice",
+          "relief-change",
+          "raster-style-swap",
+          "restored-terrain-layers",
+          "single-credit",
+          "vector-style-swap",
+          "worker-teardown",
+          "remount"
+        ],
+        "initial": {
+          "ready": true,
+          "styleGeneration": 1,
+          "baseLayer": "default",
+          "terrain": {
+            "source": "tour-terrain-dem",
+            "exaggeration": 1.5
+          },
+          "elevation": 1851,
+          "source": {
+            "type": "raster-dem",
+            "tiles": [
+              "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/{z}/{x}/{y}.png"
+            ],
+            "tileSize": 256,
+            "encoding": "terrarium",
+            "maxzoom": 15,
+            "attribution": "<a href=\"/legal/DATA-NOTICE.md\">Mapzen Terrain Tiles</a>"
+          },
+          "templates": [
+            {
+              "url": "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/{z}/{x}/{y}.png",
+              "minzoom": 0,
+              "maxzoom": 15
+            }
+          ],
+          "layers": [
+            "background",
+            "tour-terrain-hillshade",
+            "tour-terrain-casing",
+            "tour-terrain-line"
+          ],
+          "canvasCount": 1
+        },
+        "topo": {
+          "ready": true,
+          "styleGeneration": 2,
+          "baseLayer": "topo",
+          "terrain": {
+            "source": "tour-terrain-dem",
+            "exaggeration": 2.5
+          },
+          "elevation": 3085,
+          "source": {
+            "type": "raster-dem",
+            "tiles": [
+              "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/{z}/{x}/{y}.png"
+            ],
+            "tileSize": 256,
+            "encoding": "terrarium",
+            "maxzoom": 15,
+            "attribution": "<a href=\"/legal/DATA-NOTICE.md\">Mapzen Terrain Tiles</a>"
+          },
+          "templates": [
+            {
+              "url": "https://a.tile.opentopomap.org/{z}/{x}/{y}.png",
+              "minzoom": 0,
+              "maxzoom": 17
+            },
+            {
+              "url": "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/{z}/{x}/{y}.png",
+              "minzoom": 0,
+              "maxzoom": 15
+            }
+          ],
+          "layers": [
+            "base",
+            "tour-terrain-hillshade",
+            "tour-terrain-casing",
+            "tour-terrain-line"
+          ],
+          "canvasCount": 1
+        },
+        "synthetic_responses": 234,
+        "external_requests": [],
+        "page_errors": [],
+        "csp_violations": []
+      },
+      {
+        "viewport": "phone",
+        "passed": true,
+        "checks": [
+          "actual-hook-startup",
+          "terrarium-source",
+          "elevation-credit",
+          "exact-notice",
+          "relief-change",
+          "raster-style-swap",
+          "restored-terrain-layers",
+          "single-credit",
+          "vector-style-swap",
+          "worker-teardown",
+          "remount"
+        ],
+        "initial": {
+          "ready": true,
+          "styleGeneration": 1,
+          "baseLayer": "default",
+          "terrain": {
+            "source": "tour-terrain-dem",
+            "exaggeration": 1.5
+          },
+          "elevation": 1851,
+          "source": {
+            "type": "raster-dem",
+            "tiles": [
+              "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/{z}/{x}/{y}.png"
+            ],
+            "tileSize": 256,
+            "encoding": "terrarium",
+            "maxzoom": 15,
+            "attribution": "<a href=\"/legal/DATA-NOTICE.md\">Mapzen Terrain Tiles</a>"
+          },
+          "templates": [
+            {
+              "url": "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/{z}/{x}/{y}.png",
+              "minzoom": 0,
+              "maxzoom": 15
+            }
+          ],
+          "layers": [
+            "background",
+            "tour-terrain-hillshade",
+            "tour-terrain-casing",
+            "tour-terrain-line"
+          ],
+          "canvasCount": 1
+        },
+        "topo": {
+          "ready": true,
+          "styleGeneration": 2,
+          "baseLayer": "topo",
+          "terrain": {
+            "source": "tour-terrain-dem",
+            "exaggeration": 2.5
+          },
+          "elevation": 3085,
+          "source": {
+            "type": "raster-dem",
+            "tiles": [
+              "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/{z}/{x}/{y}.png"
+            ],
+            "tileSize": 256,
+            "encoding": "terrarium",
+            "maxzoom": 15,
+            "attribution": "<a href=\"/legal/DATA-NOTICE.md\">Mapzen Terrain Tiles</a>"
+          },
+          "templates": [
+            {
+              "url": "https://a.tile.opentopomap.org/{z}/{x}/{y}.png",
+              "minzoom": 0,
+              "maxzoom": 17
+            },
+            {
+              "url": "https://elevation-tiles-prod.s3.amazonaws.com/terrarium/{z}/{x}/{y}.png",
+              "minzoom": 0,
+              "maxzoom": 15
+            }
+          ],
+          "layers": [
+            "base",
+            "tour-terrain-hillshade",
+            "tour-terrain-casing",
+            "tour-terrain-line"
+          ],
+          "canvasCount": 1
+        },
+        "synthetic_responses": 113,
+        "external_requests": [],
+        "page_errors": [],
+        "csp_violations": []
+      }
+    ]
+  },
+  "retained_renderer_checks": 58,
+  "cold_bootstrap": {
+    "scope": "cold sign-in rendering from the compiled fixture build; not authentication, hosted or native acceptance",
+    "source_commit": "7e59c18c7fa664b91c9cb5e2d778f54f0e153939",
+    "service_workers_blocked": true,
+    "page_errors": [],
+    "csp_violations": [],
+    "blocked_external_origin_sha256": [
+      "0b2c84084990656dbdcc2bb2254f68421b75a4d3f6369b2e192ed56692c4b1e6"
+    ],
+    "sign_in_visible": true
+  },
+  "runtime": {
+    "context": {
+      "source_commit": "7e59c18c7fa664b91c9cb5e2d778f54f0e153939",
+      "profile": "isolated-task-planner-packing-v1",
+      "representative_family_fixture": true,
+      "production_release_build": false,
+      "metadata_shipped_as_browser_asset": false,
+      "external_runtime_services_invoked": false
+    },
+    "packages": 182,
+    "verified_package_files": 2980,
+    "consumed_package_files": 2615,
+    "chunks": 396,
+    "packages_identical_to_c2": true,
+    "css_count": 13,
+    "all_css_identical_to_c2": true,
+    "headers_identical_to_c2": true,
+    "notice_matches_source": true,
+    "gl_split": "passed",
+    "artifact_scan": "passed (447 files)",
+    "foreign_project_modules": 0,
+    "stock_node_server_modules": 0
+  },
+  "legal_assets": {
+    "verified_legal_documents": 6,
+    "verified_legal_index": true,
+    "decoder_versions_in_notices": 1,
+    "utf8_text_rules": 7,
+    "sha256": {
+      "legal/AGPL-3.0.txt": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
+      "legal/GPL-3.0.txt": "c61f12da7cdad526bdcbed47a4c0a603e60dbbfdaf8b66933cd088e9132c303f",
+      "legal/LGPL-3.0.txt": "cfbd94ea9bfe6d0809fd2bebe2e0979cc8de9aca77f1a49eae11c474400e309e",
+      "legal/DATA-NOTICE.md": "0f6f8bf5d55e7f1eb6acd7e57cdaab566163ba9ac7a2d69ae9d056c71d15ca3f",
+      "legal/HEIC-NOTICE.md": "92f80e993f5147197eb5c5bea8ea09071107f72c4ecd991d7c9d60f8d2f8f942",
+      "legal/HEIC-LICENSE.txt": "dbd7222d8026e5d6ca6991d1e6a205de927f300840433c2e90a60644a9980c75"
+    }
+  },
+  "resource_scope": {
+    "new_services_added": 0,
+    "new_preferences_added": 0,
+    "native_online_scheme_workaround_preserved": true,
+    "native_offline_urls_checked_at_unit_boundary": true,
+    "persistent_tour_package_completeness_claim": false,
+    "prefetch_behavior": "Existing HTTP warming retained; protocol resource URLs are restored to HTTPS before fetch."
+  },
+  "commands": [
+    "focused prior map selection plus src/components/Tours/terrain and native glSchemes (607 tests)",
+    "node --test client/familyLegalAssets.test.mjs",
+    "node --max-old-space-size=8192 ../node_modules/typescript/bin/tsc --noEmit",
+    "scoped strictNullChecks/noImplicitAny on four files; dependency diagnostics reported separately",
+    "paired ESLint on touched TS files plus final two-fixture lint (no errors or warnings)",
+    "node client/scripts/check-terrain-browser.mjs <fresh-output> <qualified-dist>",
+    "node client/scripts/check-maplibre-browser.mjs <fresh-output> <qualified-dist>",
+    "node scripts/family/collect-runtime.mjs <fresh-output>",
+    "offline SRI runtime_inventory.py against the existing _cacache",
+    "node client/scripts/check-browser-bootstrap.mjs <fresh-output> <guarded-fixture-build-root>",
+    "node client/verifyLegalAssets.mjs <qualified-dist>",
+    "bash scripts/publish-corresponding-source.sh --check --out <fresh-private-output>"
+  ],
+  "references": [
+    "https://registry.opendata.aws/terrain-tiles/",
+    "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+    "https://maplibre.org/maplibre-style-spec/sources/"
+  ],
+  "remaining": [
+    "Application globe/terrain controls beyond the existing tour view",
+    "Distributable GL/provider/style decision",
+    "S07d3 source-publication review",
+    "Hosted Edge/Auth, recovery/staging and official-app/device acceptance"
+  ],
+  "source_check_scope": {
+    "mode": "private check-only",
+    "when": "after documentation commit",
+    "source_publication": false
+  }
+}

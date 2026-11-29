@@ -1,6 +1,20 @@
 import type { TranslationStrings } from '../types';
 
 const dayplan: TranslationStrings = {
+  'planner.relativeDays.one': '{count} ημέρα · Δεν έχουν επιλεγεί ημερομηνίες',
+  'planner.relativeDatesHelp.one':
+    'Επιλέξτε την αρχή του προγράμματος της {count} ημέρας. Οι ημέρες, οι επισκέψεις και οι σημειώσεις παραμένουν στη θέση τους.',
+  'planner.relativeDays': '{count} ημέρες · Δεν έχουν επιλεγεί ημερομηνίες',
+  'planner.chooseTripDates': 'Επιλογή ημερομηνιών ταξιδιού',
+  'planner.chooseDates': 'Επιλογή ημερομηνιών',
+  'planner.relativeDatesHelp':
+    'Επιλέξτε την αρχή του προγράμματος των {count} ημερών. Οι ημέρες, οι επισκέψεις και οι σημειώσεις παραμένουν στη θέση τους.',
+  'planner.assignedEnd': 'Λήγει στις {date}',
+  'planner.saveDates': 'Αποθήκευση ημερομηνιών',
+  'planner.retryDateSave': 'Επανάληψη αποθήκευσης',
+  'planner.reloadDates': 'Επαναφορτώστε το ταξίδι πριν επιλέξετε ημερομηνίες.',
+  'planner.saveDatesError': 'Δεν ήταν δυνατή η αποθήκευση των ημερομηνιών. Δοκιμάστε ξανά.',
+  'planner.tripStartDate': 'Ημερομηνία έναρξης ταξιδιού',
   'dayplan.icsTooltip': 'Εξαγωγή ημερολογίου (ICS)',
   'dayplan.emptyDay': 'Δεν υπάρχουν προγραμματισμένα μέρη για αυτή την ημέρα',
   'dayplan.addPlaceHere': 'Προσθήκη τόπου σε αυτήν την ημέρα',

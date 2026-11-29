@@ -5,7 +5,7 @@ function looksLikeHeic(file: File): boolean {
 
 export async function normalizeImageFile(file: File): Promise<File> {
   if (!looksLikeHeic(file)) return file
-  const { isHeic, heicTo } = await import('heic-to')
+  const { isHeic, heicTo } = await import('heic-to/csp')
   if (!(await isHeic(file))) return file
   const blob = await heicTo({ blob: file, type: 'image/jpeg', quality: 0.92 })
   const jpegName = file.name.replace(/\.(heic|heif)$/i, '.jpg')

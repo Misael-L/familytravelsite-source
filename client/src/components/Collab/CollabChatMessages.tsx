@@ -1,5 +1,5 @@
 import React from 'react'
-import { Trash2, Reply, ChevronUp } from 'lucide-react'
+import { Trash2, Reply, ChevronUp, Smile } from 'lucide-react'
 import { Tooltip } from '../shared/Tooltip'
 import { URL_REGEX } from './CollabChat.constants'
 import { formatChatClockTime, formatChatDateSeparator, isFromAssistant, shouldShowChatDateSeparator } from './collabModel'
@@ -22,7 +22,7 @@ export function ChatMessages(props: any) {
         // sit right under the mascot, with the rest of the panel left blank.
         <EmptyState scene="chat" title={t('collab.chat.empty')} className="min-h-0 flex-1" />
       ) : (
-        <div ref={scrollRef} onScroll={checkAtBottom} className="chat-scroll" style={{
+        <div ref={scrollRef} onScroll={checkAtBottom} data-chat-scroll className="chat-scroll" style={{
           flex: 1, overflowY: 'auto', overflowX: 'hidden', padding: '8px 14px 4px', WebkitOverflowScrolling: 'touch',
           display: 'flex', flexDirection: 'column', gap: 1,
         }}>
@@ -47,8 +47,10 @@ export function ChatMessages(props: any) {
             const isLastInGroup = !nextMsg || String(nextMsg?.user_id) !== String(msg.user_id)
             const showDate = shouldShowChatDateSeparator(msg, prevMsg)
             const showAvatar = !own && isLastInGroup
-            const bigEmoji = isEmojiOnly(msg.text)
-            const hasReply = msg.reply_text || msg.reply_to
+            const hasReply = msg.reply_text || (!props.previewChat && msg.reply_to)
+            const bigEmoji = isEmojiOnly(msg.text) && !(props.previewChat && (hasReply || msg.attachments?.length))
+            const canReply = !props.previewChat || (props.canSend && !sending)
+            const canReact = props.previewChat ? props.canSend : canEdit
             // Deleted message placeholder
             if (msg._deleted) {
               return (
@@ -98,11 +100,11 @@ export function ChatMessages(props: any) {
                       style={{ position: 'relative' }}
                       onMouseEnter={() => setHoveredId(msg.id)}
                       onMouseLeave={() => setHoveredId(null)}
-                      onContextMenu={e => { e.preventDefault(); if (canEdit) setReactMenu({ msgId: msg.id, x: e.clientX, y: e.clientY }) }}
+                      onContextMenu={e => { e.preventDefault(); if (canReact) setReactMenu({ msgId: msg.id, x: e.clientX, y: e.clientY }) }}
                       onTouchEnd={e => {
                         const now = Date.now()
                         const lastTap = Number(e.currentTarget.dataset.lastTap) || 0
-                        if (now - lastTap < 300 && canEdit) {
+                        if (now - lastTap < 300 && canReact) {
                           e.preventDefault()
                           const touch = e.changedTouches?.[0]
                           if (touch) setReactMenu({ msgId: msg.id, x: touch.clientX, y: touch.clientY })
@@ -120,14 +122,14 @@ export function ChatMessages(props: any) {
                           text={<MessageText text={msg.text} />}
                         >
                           {msg.attachments?.map((attachment: any) => <CollabChatAttachment key={attachment.id} attachment={attachment} />)}
-                          {(msg.text.match(URL_REGEX) || []).slice(0, 1).map(url => (
+                          {!props.previewChat && (msg.text.match(URL_REGEX) || []).slice(0, 1).map(url => (
                             <LinkPreview key={url} url={url} tripId={tripId} own={own} onLoad={() => { if (isAtBottom.current) setTimeout(() => scrollToBottom('smooth'), 50) }} />
                           ))}
                         </ChatBubble>
                       )}
 
                       {/* Hover actions: above the reactions of the message before, which reach into this row */}
-                      <div style={{
+                      {canReply && <div style={{
                         position: 'absolute', top: -14, zIndex: 3,
                         display: 'flex', gap: 2,
                         opacity: hoveredId === msg.id ? 1 : 0,
@@ -136,7 +138,10 @@ export function ChatMessages(props: any) {
                         ...(own ? { insetInlineStart: -6 } : { insetInlineEnd: -6 }),
                       }}>
                         <Tooltip label={t('collab.chat.reply')}>
-                        <button type="button" onClick={() => setReplyTo(msg)} aria-label={t('collab.chat.reply')} style={{
+                        <button type="button" onClick={() => {
+                          setReplyTo(msg)
+                          if (props.previewChat) textareaRef.current?.focus()
+                        }} aria-label={t('collab.chat.reply')} onFocus={() => setHoveredId(msg.id)} style={{
                           width: 24, height: 24, borderRadius: '50%', border: 'none',
                           background: 'var(--accent)', display: 'flex', alignItems: 'center', justifyContent: 'center',
                           cursor: 'pointer', color: 'var(--accent-text)', padding: 0,
@@ -148,6 +153,27 @@ export function ChatMessages(props: any) {
                           <Reply size={11} />
                         </button>
                         </Tooltip>
+                        {props.previewChat && canReact && (
+                          <Tooltip label={t('collab.chat.messageOptions')}>
+                            <button type="button" aria-label={t('collab.chat.messageOptions')} onFocus={() => setHoveredId(msg.id)}
+                              onClick={e => {
+                                const rect = e.currentTarget.getBoundingClientRect()
+                                setReactMenu({ msgId: msg.id, x: rect.left + rect.width / 2, y: rect.top })
+                              }}
+                              className="grid size-6 place-items-center rounded-full bg-surface-card text-content-muted shadow hover:text-content">
+                              <Smile size={11} aria-hidden="true" />
+                            </button>
+                          </Tooltip>
+                        )}
+                        {props.previewChat && own && props.recovery.enabled && (
+                          <Tooltip label="Move to Trash">
+                            <button type="button" aria-label="Move to Trash" onFocus={() => setHoveredId(msg.id)}
+                              onClick={() => props.recovery.requestTrash(msg)}
+                              className="grid size-6 place-items-center rounded-full bg-surface-card text-content-muted shadow hover:text-danger">
+                              <Trash2 size={11} aria-hidden="true" />
+                            </button>
+                          </Tooltip>
+                        )}
                         {own && canEdit && (
                           <Tooltip label={t('common.delete')}>
                           <button type="button" onClick={() => handleDelete(msg.id)} aria-label={t('common.delete')} style={{
@@ -163,14 +189,15 @@ export function ChatMessages(props: any) {
                           </button>
                           </Tooltip>
                         )}
-                      </div>
+                      </div>}
                     </div>
 
                     {/* Reactions — iMessage style floating badge */}
                     {msg.reactions?.length > 0 && (
                       <ChatReactions own={own}>
                         {msg.reactions.map(r => (
-                          <ReactionBadge key={r.emoji} reaction={r} currentUserId={currentUser.id} onReact={() => { if (canEdit) handleReact(msg.id, r.emoji) }} />
+                          <ReactionBadge key={r.emoji} reaction={r} currentUserId={currentUser.id}
+                            readOnly={props.previewChat && !canReact} onReact={() => { if (canReact) handleReact(msg.id, r.emoji) }} />
                         ))}
                       </ChatReactions>
                     )}

@@ -276,6 +276,28 @@ describe('DashboardPage (desktop)', () => {
     expect(container.querySelectorAll('.place-more')[0]).toHaveTextContent('+1');
   });
 
+  it('uses signed photos from the Family roster and puts the recorded creator first', async () => {
+    onlyTrips([{
+      ...TRIP,
+      created_by_person_id: 'creator',
+      traveler_count: 3,
+      hub_members: [
+        { id: 31, personId: 'member', displayName: 'Other traveler', avatarUrl: null },
+        { id: 32, personId: 'creator', displayName: 'Trip creator', avatarUrl: '/avatars/creator.png' },
+      ],
+    }]);
+    server.use(http.get('/api/trips/:id/bundle', () => HttpResponse.json({
+      members: [{ id: 31, username: 'Other traveler' }, { id: 32, username: 'Trip creator' }],
+      places: [],
+    })));
+    const { container } = render(<DashboardPage />);
+
+    const creator = await screen.findByAltText('Trip creator');
+    expect(container.querySelector('.buddies-avatars')?.firstElementChild).toBe(creator);
+    expect(creator).toHaveAttribute('src', '/avatars/creator.png');
+    expect(screen.getByText('3 travelers')).toBeInTheDocument();
+  });
+
   it('FE-PAGE-DESKDASH-013: an empty bundle falls back to the owner initials and a pin', async () => {
     const { container } = render(<DashboardPage />);
 

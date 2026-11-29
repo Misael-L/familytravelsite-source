@@ -242,6 +242,8 @@ function galleryRowsFor(
   return [...(answered || []), ...derived]
 }
 
+let journeyReadGeneration = 0
+
 export const useJourneyStore = create<JourneyState>((set, get) => ({
   journeys: [],
   current: null,
@@ -251,28 +253,30 @@ export const useJourneyStore = create<JourneyState>((set, get) => ({
   setMobileGalleryOpen: (open: boolean) => set({ mobileGalleryOpen: open }),
 
   loadJourneys: async () => {
+    const started = journeyReadGeneration
     set({ loading: true })
     try {
       const data = await journeyApi.list()
-      set({ journeys: data.journeys || [] })
+      if (started === journeyReadGeneration) set({ journeys: data.journeys || [] })
     } finally {
-      set({ loading: false })
+      if (started === journeyReadGeneration) set({ loading: false })
     }
   },
 
   loadJourney: async (id) => {
+    const started = journeyReadGeneration
     const cold = get().current?.id !== id
     if (cold) set({ loading: true, notFound: false })
     try {
       const data = await journeyApi.get(id)
-      set({ current: data })
+      if (started === journeyReadGeneration) set({ current: data })
     } catch (err: any) {
-      if (err?.response?.status === 404) {
+      if (started === journeyReadGeneration && [403, 404].includes(err?.response?.status)) {
         set({ current: null, notFound: true })
       }
       throw err
     } finally {
-      if (cold) set({ loading: false })
+      if (cold && started === journeyReadGeneration) set({ loading: false })
     }
   },
 
@@ -472,5 +476,8 @@ export const useJourneyStore = create<JourneyState>((set, get) => ({
     })
   },
 
-  clear: () => set({ journeys: [], current: null, loading: false, notFound: false }),
+  clear: () => {
+    journeyReadGeneration++
+    set({ journeys: [], current: null, loading: false, notFound: false, mobileGalleryOpen: false })
+  },
 }))

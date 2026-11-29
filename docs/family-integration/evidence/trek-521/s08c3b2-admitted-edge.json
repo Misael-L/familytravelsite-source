@@ -1,0 +1,334 @@
+{
+  "format": "family-admitted-edge-qualification-v1",
+  "checks": {
+    "completion_ack_lost_once_preserves_completed_artifact": {
+      "passed": true
+    },
+    "only_confirmed_completion_is_counted_False": {
+      "passed": true
+    },
+    "completion_ack_lost_twice_preserves_completed_artifact": {
+      "passed": true
+    },
+    "only_confirmed_completion_is_counted_True": {
+      "passed": true
+    },
+    "processing_export_refuses_pause_atomically": {
+      "passed": true
+    },
+    "admitted_export_drains_to_completed": {
+      "passed": true
+    },
+    "replacement_attempt_completes_at_distinct_path": {
+      "passed": true
+    },
+    "late_completion_and_failure_cannot_change_replacement": {
+      "passed": true
+    },
+    "replacement_artifact_survives_late_worker": {
+      "passed": true
+    },
+    "unfenced_legacy_claim_family_export_jobs_closed": {
+      "passed": true
+    },
+    "unfenced_legacy_complete_family_export_job_closed": {
+      "passed": true
+    },
+    "unfenced_legacy_fail_family_export_job_closed": {
+      "passed": true
+    },
+    "anonymous_claim_family_export_jobs_v2_denied": {
+      "passed": true
+    },
+    "member_claim_family_export_jobs_v2_denied": {
+      "passed": true
+    },
+    "anonymous_build_family_export_v2_denied": {
+      "passed": true
+    },
+    "member_build_family_export_v2_denied": {
+      "passed": true
+    },
+    "real_proposal_admits_owned_cover_target": {
+      "passed": true
+    },
+    "cover_request_admitted_before_body_finishes": {
+      "passed": true
+    },
+    "admitted_cover_Storage_upload_waits_for_metadata_barrier": {
+      "passed": true
+    },
+    "cover_unregistered_while_metadata_frozen": {
+      "passed": true
+    },
+    "admitted_cover_returns_retryable_registration_failure_during_pause": {
+      "passed": true
+    },
+    "pending_cover_bytes_retained_for_retry": {
+      "passed": true
+    },
+    "cover_retry_reuses_exact_bytes_and_registers_once": {
+      "passed": true
+    }
+  },
+  "handler_runtime": "Supabase Edge Runtime v1.74.2",
+  "frozen_SDK_modules": 17,
+  "synthetic_only": true,
+  "hosted_changes": 0,
+  "original_security_migrations_unchanged": 5,
+  "new_forward_migration_applied_only_as_synthetic_fixture": true,
+  "limitations": [
+    "Media controller lease-loss qualification remains pending.",
+    "Attempt-orphan retention and expiry cleanup retries must be qualified before rollout.",
+    "New export migration is not yet part of the qualified five-file cutover transaction."
+  ],
+  "local_SQL_suites": {
+    "family_export_attempt_fencing.sql": {
+      "passed": true,
+      "reported_summary_checks": 24
+    },
+    "family_security_session_boundary.sql": {
+      "passed": true,
+      "reported_summary_checks": 74
+    },
+    "family_private_api_assurance.sql": {
+      "passed": true,
+      "reported_summary_checks": 36
+    },
+    "family_flexible_trip_calendar.sql": {
+      "passed": true,
+      "reported_summary_checks": 30
+    }
+  },
+  "local_security_advisors": {
+    "exit_code": 0,
+    "result": "No issues found",
+    "scope": "synthetic schema192, security warnings and errors"
+  },
+  "original_loss_reproduction": {
+    "format": "family-export-loss-reproduction-v1",
+    "handler_http_status": 200,
+    "handler_reported_failed": 1,
+    "database_job_status": "completed",
+    "completed_artifact_HTTP_status": 400,
+    "completed_artifact_missing": true,
+    "synthetic_only": true
+  },
+  "handler_sources": {
+    "frozen_remote_modules": 17,
+    "handlers": {
+      "dispatch-family-exports": {
+        "entry_sha256": "6f1dcab566c70dc4c8b69d608330ab9022bd7c2ef0bdc26a421f3e2c1505b760",
+        "bundle_sha256": "c67ae17b3308fe40f90c51ec4b5742222c77a48950a006e9d308d330e5fde65e"
+      },
+      "save-trip-cover": {
+        "entry_sha256": "5894ac3d7156675668b20c62d77209c213e87093a27294aab1368a93671b2061",
+        "bundle_sha256": "0446a2df5d08bddaf771c0a4b1a2e693f209936852452e745d02e9bc6c1b1693"
+      }
+    }
+  },
+  "baseline_migrations": 186,
+  "ordered_candidate_migrations": 192,
+  "new_migration": {
+    "file": "20261128223911_family_export_attempt_fencing.sql",
+    "sha256": "f7fe8b9b50114130437809fa1498b7166294b4474c4b11540ad63c56ad6d2e6b"
+  },
+  "fixture_corrections": [
+    "Model the real owner household and branch_people relationship before proposal admission.",
+    "Use the reopen helper explicit completed_security keyword and avoid a Python HTTP helper naming collision.",
+    "The temporary out-of-order export fixture changes a captured legacy ACL; the canonical exact ACL restore refused it, as intended. Restore only the private fixture preimage, then use original baseline ACL for cover qualification.",
+    "Remove temporary new functions and restore original grants before applying all six exact source migrations through the CLI."
+  ],
+  "release_qualification": {
+    "five_file186_to191_proof": "retained, unchanged",
+    "six_file_owning_cutover": "pending",
+    "archive_data_replay_to192": "pending",
+    "fourth_Edge_preimage_capture": "pending",
+    "attempt_orphan_cleanup": "pending",
+    "media_lease_controller": "pending",
+    "production_website": "unchanged",
+    "inactive_website_candidate": "unchanged"
+  },
+  "service_images": {
+    "storage": {
+      "image_reference": "public.ecr.aws/supabase/storage-api:v1.62.5",
+      "immutable_image_id": "sha256:e6d99645dcd8e8c2e3cb9a70c75c90bd291ba4d2a418cd6feca3b3ab87e639ac"
+    },
+    "rest": {
+      "image_reference": "public.ecr.aws/supabase/postgrest:v14.14",
+      "immutable_image_id": "sha256:b9d08b0ef5306d50304e6e05bfc88ca35a04bcddc7a1c3d38950b8df70a5ebda"
+    },
+    "auth": {
+      "image_reference": "public.ecr.aws/supabase/gotrue:v2.192.0",
+      "immutable_image_id": "sha256:55317705734c469aa56fde1b0915480102863e3cc2a50b8431d451b1d838d687"
+    },
+    "kong": {
+      "image_reference": "public.ecr.aws/supabase/kong:2.8.1",
+      "immutable_image_id": "sha256:a5957d67fc55af3d11bdbd87de76f7480e3c4d8bcb715d6cfd01922780f46ea9"
+    },
+    "db": {
+      "image_reference": "public.ecr.aws/supabase/postgres:17.12.0.000",
+      "immutable_image_id": "sha256:7f9767b254b1c1fbb6621fa2224d1a7dc11b9d149c554ea749643bb1d921559f"
+    },
+    "proxy": {
+      "image_reference": "supabase/storage-api:v1.62.5",
+      "immutable_image_id": "sha256:e6d99645dcd8e8c2e3cb9a70c75c90bd291ba4d2a418cd6feca3b3ab87e639ac"
+    },
+    "dispatch-family-exports": {
+      "image_reference": "sha256:7fbc6f3c4b8a965748f170ff71cc9639cabc2c44b148cf21d0c10ded08d85122",
+      "immutable_image_id": "sha256:7fbc6f3c4b8a965748f170ff71cc9639cabc2c44b148cf21d0c10ded08d85122"
+    },
+    "save-trip-cover": {
+      "image_reference": "sha256:7fbc6f3c4b8a965748f170ff71cc9639cabc2c44b148cf21d0c10ded08d85122",
+      "immutable_image_id": "sha256:7fbc6f3c4b8a965748f170ff71cc9639cabc2c44b148cf21d0c10ded08d85122"
+    }
+  },
+  "new_forward_failure_rollback": {
+    "format": "family-export-forward-rollback-v1",
+    "synthetic_only": true,
+    "failure_after_DDL_and_receipt": "22012",
+    "failure_restored_exact191_functions_ACLs_and_ledger": true,
+    "exact_source_CLI_reapply_matches192_functions_and_ACLs": true,
+    "hosted_changes": 0
+  },
+  "post192_handler": {
+    "format": "family-post192-handler-acceptance-v1",
+    "schema": 192,
+    "real_dispatcher_recovers_lost_completion_ack": true,
+    "real_stored_bytes_match_completed_digest_and_size": true,
+    "synthetic_only": true
+  },
+  "cleanup": {
+    "owned_service_and_worker_containers_removed": 8,
+    "RAM_keeper_removed": true,
+    "RAM_volumes_removed": 3,
+    "owned_network_removed": true,
+    "every_preexisting_container_volume_and_network_still_present": true,
+    "Docker_allocation_changed": false,
+    "prune_performed": false
+  },
+  "signed_download_qualification": {
+    "format": "family-export-signed-download-qualification-v1",
+    "schema": 192,
+    "synthetic_only": true,
+    "actual_Edge_handlers": [
+      "dispatch-family-exports",
+      "get-family-export-download"
+    ],
+    "checks": {
+      "actual_owner_requests_export_with_MFA": {
+        "passed": true
+      },
+      "actual_dispatcher_completes_requested_export": {
+        "passed": true
+      },
+      "new_attempt_is_authorized_and_signed": {
+        "passed": true
+      },
+      "new_attempt_signed_bytes_match_authorized_digest": {
+        "passed": true
+      },
+      "unsigned_anonymous_export_read_denied": {
+        "passed": true
+      },
+      "retained_legacy_export_is_still_signed": {
+        "passed": true
+      },
+      "retained_legacy_signed_bytes_unchanged": {
+        "passed": true
+      },
+      "foreign_family_signing_denied": {
+        "passed": true
+      },
+      "anonymous_signing_denied": {
+        "passed": true
+      },
+      "expired_export_signing_denied": {
+        "passed": true
+      },
+      "synthetic_owner_globally_signed_out": {
+        "passed": true
+      },
+      "retired_owner_cannot_sign_new_URL": {
+        "passed": true
+      }
+    },
+    "loopback_origin_rewrite": "Only the exact internal synthetic proxy origin is rewritten for host-side reading.",
+    "frozen_SDK_modules": 17,
+    "hosted_changes": 0
+  },
+  "signed_download_handler_sources": {
+    "frozen_remote_modules": 17,
+    "handlers": {
+      "dispatch-family-exports": {
+        "entry_sha256": "6f1dcab566c70dc4c8b69d608330ab9022bd7c2ef0bdc26a421f3e2c1505b760",
+        "bundle_sha256": "c67ae17b3308fe40f90c51ec4b5742222c77a48950a006e9d308d330e5fde65e"
+      },
+      "get-family-export-download": {
+        "entry_sha256": "05a36c7373a44e8e436c90e7353f9c09abf60666345b371554cb626314798b38",
+        "bundle_sha256": "12e99835e25157276e8f47a7145b471b48cd6e8649bf4d4ab0682c038e6daf7e"
+      }
+    }
+  },
+  "total_real_Edge_checks": 38,
+  "upload_ack_qualification": {
+    "format": "family-export-upload-ack-qualification-v1",
+    "synthetic_only": true,
+    "checks": {
+      "lost_upload_ack_preserves_written_artifact": {
+        "passed": true
+      },
+      "retry_uses_new_attempt_without_replacing_retained_bytes": {
+        "passed": true
+      },
+      "retried_attempt_bytes_match_published_metadata": {
+        "passed": true
+      }
+    },
+    "retained_unpublished_attempt_requires_bounded_cleanup": true
+  },
+  "signing_helper_sha256": "5649bfd67189b30d5c0e6ab549d1df77bd5d2e95c61f43fe444c3ef823a1361d",
+  "signed_download_service_images": {
+    "storage": {
+      "image_reference": "public.ecr.aws/supabase/storage-api:v1.62.5",
+      "immutable_image_id": "sha256:e6d99645dcd8e8c2e3cb9a70c75c90bd291ba4d2a418cd6feca3b3ab87e639ac"
+    },
+    "rest": {
+      "image_reference": "public.ecr.aws/supabase/postgrest:v14.14",
+      "immutable_image_id": "sha256:b9d08b0ef5306d50304e6e05bfc88ca35a04bcddc7a1c3d38950b8df70a5ebda"
+    },
+    "auth": {
+      "image_reference": "public.ecr.aws/supabase/gotrue:v2.192.0",
+      "immutable_image_id": "sha256:55317705734c469aa56fde1b0915480102863e3cc2a50b8431d451b1d838d687"
+    },
+    "kong": {
+      "image_reference": "public.ecr.aws/supabase/kong:2.8.1",
+      "immutable_image_id": "sha256:a5957d67fc55af3d11bdbd87de76f7480e3c4d8bcb715d6cfd01922780f46ea9"
+    },
+    "db": {
+      "image_reference": "public.ecr.aws/supabase/postgres:17.12.0.000",
+      "immutable_image_id": "sha256:7f9767b254b1c1fbb6621fa2224d1a7dc11b9d149c554ea749643bb1d921559f"
+    },
+    "proxy": {
+      "image_reference": "supabase/storage-api:v1.62.5",
+      "immutable_image_id": "sha256:e6d99645dcd8e8c2e3cb9a70c75c90bd291ba4d2a418cd6feca3b3ab87e639ac"
+    },
+    "dispatch-family-exports": {
+      "image_reference": "sha256:7fbc6f3c4b8a965748f170ff71cc9639cabc2c44b148cf21d0c10ded08d85122",
+      "immutable_image_id": "sha256:7fbc6f3c4b8a965748f170ff71cc9639cabc2c44b148cf21d0c10ded08d85122"
+    },
+    "get-family-export-download": {
+      "image_reference": "sha256:7fbc6f3c4b8a965748f170ff71cc9639cabc2c44b148cf21d0c10ded08d85122",
+      "immutable_image_id": "sha256:7fbc6f3c4b8a965748f170ff71cc9639cabc2c44b148cf21d0c10ded08d85122"
+    }
+  },
+  "signed_download_fixture_cleanup": {
+    "owned_service_and_worker_containers_removed": 8,
+    "RAM_keeper_removed": true,
+    "RAM_volumes_removed": 3,
+    "owned_network_removed": true,
+    "every_preexisting_container_volume_and_network_still_present": true,
+    "Docker_allocation_changed": false,
+    "prune_performed": false
+  }
+}

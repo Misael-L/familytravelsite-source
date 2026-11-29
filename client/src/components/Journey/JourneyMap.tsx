@@ -1,3 +1,4 @@
+import { isValidGeoPoint } from './journeyGeo'
 import { useEffect, useLayoutEffect, useRef, useImperativeHandle, useCallback, type CSSProperties, type Ref, type RefObject } from 'react'
 import { clusterPhotos, photoMarkerHtml, type MapPhoto } from './journeyPhotoLayer'
 import L from 'leaflet'
@@ -39,8 +40,8 @@ export type { MapPhoto } from './journeyPhotoLayer'
 
 interface MapEntry {
   id: string
-  lat: number
-  lng: number
+  lat: number | null
+  lng: number | null
   title?: string | null
   location_name?: string | null
   mood?: string | null
@@ -115,7 +116,7 @@ const NO_PLANNED: ReadonlySet<string> = new Set()
 function buildMarkerItems(entries: MapEntry[]): MapMarkerItem[] {
   const items: MapMarkerItem[] = []
   for (const e of entries) {
-    if (e.lat && e.lng) {
+    if (isValidGeoPoint(e)) {
       items.push({
         id: e.id,
         lat: e.lat,

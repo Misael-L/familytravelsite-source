@@ -39,8 +39,12 @@ export function useCurrencyConverter() {
     const controller = new AbortController();
     inFlight.current = controller;
     const { signal } = controller;
-    fetch(`https://api.frankfurter.dev/v2/rates?base=${from}`, { signal })
-      .then((r) => r.json())
+    const requestSignal = AbortSignal.any([signal, AbortSignal.timeout(10000)]);
+    fetch(`https://api.frankfurter.dev/v2/rates?base=${encodeURIComponent(from)}`, { signal: requestSignal })
+      .then((r) => {
+        if (!r.ok) throw new Error('Exchange rates are unavailable.');
+        return r.json();
+      })
       .then((d: Array<{ quote: string; rate: number }>) => {
         if (signal.aborted) return;
         if (!Array.isArray(d)) {
@@ -50,7 +54,9 @@ export function useCurrencyConverter() {
         }
         // Frankfurter omits the base's own self-rate; seed it so `from` stays selectable.
         const map: Record<string, number> = { [from]: 1 };
-        for (const r of d) map[r.quote] = r.rate;
+        for (const r of d) {
+          if (r && /^[A-Z]{3}$/.test(r.quote) && Number.isFinite(r.rate) && r.rate > 0) map[r.quote] = r.rate;
+        }
         setFailedBase(null);
         setRates({ base: from, map });
       })

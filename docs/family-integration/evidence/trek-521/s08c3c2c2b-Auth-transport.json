@@ -1,0 +1,121 @@
+{
+  "format": "family-s08c3c2c2b-Auth-transport-v1",
+  "date": "2026-11-28",
+  "status": "local_and_hosted_read_tested",
+  "implementation_commit": "2f30f5b3832304017188159a868f07afe74902b0",
+  "helper_tests": {
+    "format": "family-Auth-transport-helper-tests-v1",
+    "tests": {
+      "family/maintenance_replay": 4,
+      "family/media_barrier": 2,
+      "family/media_control": 20,
+      "family/release_maintenance": 13,
+      "family/recovery_migration": 4,
+      "family/recovery_target": 4,
+      "family/release_recovery": 4,
+      "backend/psql_channel": 19,
+      "backend/edge_release_inputs": 9,
+      "backend/release_auth_policy": 5,
+      "backend/edge_offline_artifact": 8,
+      "backend/auth_transport": 23,
+      "family/website_component_source": 27
+    },
+    "helper_total": 115,
+    "exporter_regressions": 27,
+    "skipped": 0,
+    "all_passed": true
+  },
+  "local_TLS_contract": {
+    "test_methods": 23,
+    "real_curl": "8.7.1",
+    "SSL_backend": "SecureTransport",
+    "synthetic_credentials_only": true,
+    "listener": "loopback only",
+    "body_limit_bytes": 1048576,
+    "request_budget_seconds_max": 30,
+    "cutover_budget_seconds_max": 300,
+    "private_stdin_credentials": true,
+    "minimal_child_environment": true,
+    "no_redirects_or_automatic_retries": true,
+    "coverage": [
+      "Complete verified TLS read; the reader cannot issue PATCH or become a writer.",
+      "Exact one-field PATCH, complete readback, already-enabled no-op and refusal of another activation.",
+      "Lost acknowledgement, uncommitted outcome and timeout keep the release paused; inspection never retries PATCH.",
+      "Preimage and unrelated post-change drift, concurrent activation and total-budget expiry are refused.",
+      "Trusted wrong-host certificate, wrong CA, redirects, HTTP errors, truncated/non-object/duplicate/nonfinite JSON and body overflow are refused.",
+      "Slow headers/body, expired process launch and expired JSON acceptance fail without a late accepted response.",
+      "Invalid targets, credentials, bounds and initial clocks fail before dispatch; inherited proxy/SSL overrides are removed."
+    ]
+  },
+  "hosted_read_only": {
+    "GET_requests": 2,
+    "complete_field_count": 244,
+    "stable_complete_configuration": true,
+    "signup_closed": true,
+    "leaked_password_checking_currently_enabled": false,
+    "hosted_mutations": 0,
+    "raw_configuration_persisted": false,
+    "credential_persisted": false,
+    "point_in_time_observation_only": true,
+    "fresh_capture_required_at_release": true
+  },
+  "failures_corrected_before_final_acceptance": [
+    "The first expanded TLS run had two fixture errors: a listening-socket context swap and a delay affecting GET instead of PATCH. A separate wrong-host TLS listener and PATCH-only delay now exercise the intended branches.",
+    "Review found that a nonfinite initial injected clock could remove the overall deadline. Constructor validation and a regression now refuse it."
+  ],
+  "scope_limitations": [
+    "The writer and one-attempt state machine are qualified against a local TLS fixture. No hosted PATCH or installed-policy outcome is qualified.",
+    "The state machine serializes one in-memory operation. Durable release journaling and restart recovery belong to the still-pending release sequencer.",
+    "Exact Edge source-upload/download, authenticated/prior-client flows and the complete bounded release sequence remain pending.",
+    "The transport is qualified with the recorded local curl8.7.1 and native TLS toolchain; another operator toolchain requires qualification."
+  ],
+  "private_proofs": [
+    {
+      "path": "/private/tmp/family-auth-transport-20261128/helper-proof.json",
+      "sha256": "263835e6a73ab31950bde91ecc4f3233e663f731a99da8a7f7f4364495c76fb9"
+    },
+    {
+      "path": "/private/tmp/family-auth-transport-20261128/hosted-read-proof.json",
+      "sha256": "ca83bd18c2929d4f459d902edf6e19a2cf4a50ea00f22e4b0f9231f3e6e688e1"
+    },
+    {
+      "path": "/private/tmp/family-auth-transport-20261128/source-scope-proof.json",
+      "sha256": "40410c471925212703f03885dad1ba3f5df9571183b5bcec2c88b3a4be74d406"
+    }
+  ],
+  "publication_scope": {
+    "source_commit": "2f30f5b3832304017188159a868f07afe74902b0",
+    "added_paths": [
+      "scripts/backend/auth_transport.py",
+      "scripts/backend/auth_transport.test.py"
+    ],
+    "updated_paths": [],
+    "exclusions": 656,
+    "other_existing_rows_unchanged": 654,
+    "mandatory_website_material_unchanged": true,
+    "scanner_rules_unchanged": true,
+    "exclusions_sha256": "0b6b53380ded6796203d61707ea8ca4f28fcd42460a89f06576f7bfb811b1ede"
+  },
+  "unchanged_inputs": {
+    "seven_migrations": true,
+    "canonical_Edge_entrypoints_and_helpers": true,
+    "website_API_and_build_inputs": true,
+    "scanner_rules": true
+  },
+  "cleanup": {
+    "local_TLS_certificate_and_key_fixtures_removed_by_suite": true,
+    "owned_curl_children_reaped": true,
+    "Docker_resources_created": 0,
+    "original_Docker_resources_preserved": true,
+    "source_backups_untouched": true
+  },
+  "hosted_changes": {
+    "credential_issuance": 0,
+    "database_migrations": 0,
+    "application_data": 0,
+    "Auth_policy": 0,
+    "Edge_deployments": 0,
+    "Cloudflare_activations": 0
+  },
+  "next": "Finish S08c3c2c2b exact Edge source-upload/readback and bounded release orchestration. Then S08c3c3 verifies authenticated/prior-client/forward-failure behavior and exact website/source acceptance."
+}

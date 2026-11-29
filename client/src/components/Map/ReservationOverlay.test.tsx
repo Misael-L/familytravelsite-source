@@ -31,7 +31,7 @@ const leaflet = vi.hoisted(() => {
   return { panes, view, events, map }
 })
 
-vi.mock('react-leaflet', () => ({
+vi.mock('./leafletBinding', () => ({
   Marker: ({ children, position, icon, eventHandlers, pane, zIndexOffset }: any) => (
     <div
       data-testid="endpoint-marker"

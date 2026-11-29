@@ -1,6 +1,7 @@
 import type { TranslationStrings } from '../types';
 
 const settings: TranslationStrings = {
+  'settings.about.licenses': 'Ліцензії та подяки',
   'settings.offline.deviceRecovery': 'Відновити роботу без визначеного власника на цьому пристрої',
   'settings.title': 'Налаштування',
   'settings.subtitle': 'Налаштуйте свої персональні параметри',
@@ -63,6 +64,11 @@ const settings: TranslationStrings = {
   'settings.mapStyleHint': 'Preset або власний URL mapbox://styles/USER/ID',
   'settings.mapOpenFreeMapStylePlaceholder': 'Виберіть стиль OpenFreeMap',
   'settings.mapOpenFreeMapStyleHint': 'Preset або URL стилю OpenFreeMap. Стилі OpenFreeMap працюють без токена.',
+  'settings.mapTilted3d': 'Нахилений 3D-вигляд',
+  'settings.mapSmoothEdges': 'Згладжені краї карти',
+  'settings.mapRetainedChoice': "Збережений вибір Mapbox зберігається. У цій версії відображається {map}.",
+  'settings.mapGlobeView': 'Вигляд глобуса',
+  'settings.mapTerrainRelief': 'Рельєф місцевості',
   'settings.map3dBuildings': '3D-будинки та рельєф',
   'settings.map3dHint': 'Нахил + справжні 3D-будинки — працює з усіма стилями, включаючи супутник.',
   'settings.mapHighQuality': 'Режим високої якості',

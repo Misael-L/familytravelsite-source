@@ -29,6 +29,10 @@ import { collabBoardFor, collabSideBySide, isCollabBoard } from './collabPanes'
  */
 export default function MCollabTab({ planner, shell }: MTabScreenProps) {
   const split = useIsSplit()
+  if (planner.collabFeatures.previewNotes && !planner.collabFeatures.chat) {
+    const view = collabBoardFor(shell.collabTab, planner.collabFeatures)
+    return <CollabPanel planner={planner} tab={view} />
+  }
 
   // With room for two panes the conversation stays in view at the trailing edge
   // while the notes, links or polls it is about fill the page beside it, the way
@@ -42,7 +46,7 @@ export default function MCollabTab({ planner, shell }: MTabScreenProps) {
   // leaves the board on its own and only hides the chat, with its half typed
   // message, until the switch brings it back.
   const sideBySide = collabSideBySide(split, planner.collabFeatures)
-  const board = sideBySide
+  const board = sideBySide || (planner.collabFeatures.previewNotes && !planner.collabFeatures[shell.collabTab])
     ? collabBoardFor(shell.collabTab, planner.collabFeatures)
     : isCollabBoard(shell.collabTab) ? shell.collabTab : null
   const chat = sideBySide || shell.collabTab === 'chat'
@@ -60,14 +64,18 @@ export default function MCollabTab({ planner, shell }: MTabScreenProps) {
       )}
       {keepChat && (
         <div className={chatPane}>
-          <CollabPanel planner={planner} tab="chat" />
+          <CollabPanel planner={planner} tab="chat" chatVisible={chat} />
         </div>
       )}
     </div>
   )
 }
 
-function CollabPanel({ planner, tab }: { planner: MTabScreenProps['planner']; tab: MTabScreenProps['shell']['collabTab'] }) {
+function CollabPanel({ planner, tab, chatVisible }: {
+  planner: MTabScreenProps['planner']
+  tab: MTabScreenProps['shell']['collabTab']
+  chatVisible?: boolean
+}) {
   const { t } = planner
   const label = t('mobileTrip.collabFeatureDisabled')
 
@@ -79,7 +87,8 @@ function CollabPanel({ planner, tab }: { planner: MTabScreenProps['planner']; ta
         </div>
       )
     }
-    return <MCollabChat planner={planner} />
+    return <MCollabChat key={planner.collabFeatures.previewChat ? planner.tripId : undefined}
+      planner={planner} previewChat={planner.collabFeatures.previewChat} chatVisible={chatVisible} />
   }
 
   if (tab === 'notes') {
@@ -90,7 +99,7 @@ function CollabPanel({ planner, tab }: { planner: MTabScreenProps['planner']; ta
         </TabScroller>
       )
     }
-    return <MCollabNotes planner={planner} />
+    return <MCollabNotes planner={planner} previewNotes={planner.collabFeatures.previewNotes} />
   }
 
   if (tab === 'links') {
@@ -106,7 +115,8 @@ function CollabPanel({ planner, tab }: { planner: MTabScreenProps['planner']; ta
     return (
       <TabScroller>
         <div className="min-h-[70vh] overflow-hidden rounded-[18px] bg-[color:var(--m-card)] wide:min-h-0">
-          <CollabLinks tripId={planner.tripId} />
+          <CollabLinks key={planner.collabFeatures.previewLinks ? planner.tripId : undefined}
+            tripId={planner.tripId} previewLinks={planner.collabFeatures.previewLinks} />
         </div>
       </TabScroller>
     )
@@ -120,7 +130,7 @@ function CollabPanel({ planner, tab }: { planner: MTabScreenProps['planner']; ta
         </TabScroller>
       )
     }
-    return <MCollabPolls planner={planner} />
+    return <MCollabPolls key={planner.collabFeatures.previewPolls ? planner.tripId : undefined} planner={planner} previewPolls={planner.collabFeatures.previewPolls} />
   }
 
   return null

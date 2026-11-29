@@ -12,7 +12,7 @@ import SharedTripPage from './SharedTripPage';
 import L from 'leaflet';
 
 // Mock react-leaflet (SharedTripPage renders a map)
-vi.mock('react-leaflet', () => ({
+vi.mock('../components/Map/leafletBinding', () => ({
   MapContainer: ({ children }: { children: React.ReactNode }) => (
     <div data-testid="map-container">{children}</div>
   ),
@@ -29,7 +29,7 @@ vi.mock('react-leaflet', () => ({
 }));
 
 // The real cluster group needs the map context the stubbed MapContainer lacks (#2343).
-vi.mock('react-leaflet-cluster', () => ({
+vi.mock('../components/Map/leafletBinding/MarkerClusterGroup', () => ({
   default: ({ children }: { children?: React.ReactNode }) => (
     <div data-testid="marker-cluster-group">{children}</div>
   ),

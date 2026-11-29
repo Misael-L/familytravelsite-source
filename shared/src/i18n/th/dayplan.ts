@@ -1,6 +1,17 @@
 import type { TranslationStrings } from '../types';
 
 const dayplan: TranslationStrings = {
+  'planner.relativeDays': '{count} วัน · ยังไม่เลือกวันที่',
+  'planner.chooseTripDates': 'เลือกวันที่เดินทาง',
+  'planner.chooseDates': 'เลือกวันที่',
+  'planner.relativeDatesHelp':
+    'เลือกวันเริ่มต้นของแผนการเดินทาง {count} วัน วันต่าง ๆ สถานที่เยี่ยมชม และบันทึกจะยังอยู่ในตำแหน่งเดิม',
+  'planner.assignedEnd': 'สิ้นสุดวันที่ {date}',
+  'planner.saveDates': 'บันทึกวันที่',
+  'planner.retryDateSave': 'ลองบันทึกอีกครั้ง',
+  'planner.reloadDates': 'โหลดทริปใหม่ก่อนเลือกวันที่',
+  'planner.saveDatesError': 'ไม่สามารถบันทึกวันที่เดินทางได้ โปรดลองอีกครั้ง',
+  'planner.tripStartDate': 'วันเริ่มต้นการเดินทาง',
   'dayplan.icsTooltip': 'ส่งออกปฏิทิน (ICS)',
   'dayplan.emptyDay': 'ไม่มีการวางแผนสถานที่สำหรับวันนี้',
   'dayplan.cannotReorderTransport': 'การจองที่มีกำหนดเวลาไม่สามารถจัดลำดับใหม่ได้',

@@ -14,7 +14,7 @@
     "trekVersion": "5.1.4",
     "trekCommit": "2bcfc1bfcbbff0affd097c0f789c835396389572",
     "trekTag": "trek-v5.1.4",
-    "qualificationCommit": "fe21bee24096648139ef28f8ec60e234eb46b863"
+    "qualificationCommit": "506643aa3c3c0a624624721a8636f7a9cdc102be"
   },
   "releases": {
     "familyTagPattern": "family-YYYY.MM.DD.N",
@@ -28,7 +28,7 @@
     "integrationAutoDeploy": false,
     "preview": "Separate isolated environment; not provisioned by this repository setup"
   },
-  "backendSchemaRepository": "Misael-L/FamilyTravelApp",
+  "backendSchemaRepository": "Misael-L/FamilyTravelSite",
   "initialImport": {
     "trekVersion": "5.0.1",
     "trekCommit": "a0943f8226269bc192c1cda992fbac33333337a1",
@@ -37,5 +37,11 @@
     "familyTag": "family-before-trek-v5-20261029",
     "importCommit": "06e89f16d2ed9946403243d89d688d535b070265",
     "integrationBranch": "codex/trek-v5-family-integration"
+  },
+  "backendSchemaPath": "supabase",
+  "backendSourceOrigin": {
+    "repository": "Misael-L/FamilyTravelApp",
+    "commit": "fda19805c0dfe1c90a1736237b255cb4e4946aa9",
+    "manifest": "docs/backend-origin/import-manifest.json"
   }
 }

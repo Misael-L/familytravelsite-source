@@ -1,0 +1,402 @@
+{
+  "format": "family-b02b3c1-booking-product-recovery.v1",
+  "date": "2026-11-29",
+  "baseline_source_commit": "f334489aa0553f4521da25de5ebc2b8df096b88e",
+  "status": "product_recovery_locally_qualified_default_App_admission_pending",
+  "changes": [
+    "Normal Trip recovery discovers the exact original booking or pending archive without requiring a published Trip or issuing an operation.",
+    "Product Check and Retry retain the original source, Family, Person, Trip, database and operation; a successor sign-in can check/cancel but cannot execute an earlier session original.",
+    "Cancellation requires a second confirmation. Preparation/dismissal sends nothing. A durable pending cancellation retries only cancellation, including a pre-send failure.",
+    "Pending booking archives block canonical planner publication even without a live queue row. Foreign Trip decisions do not block an unrelated Trip; malformed metadata remains preserved and blocking.",
+    "Product recovery retirement aborts a waiting Web Lock; terminal settlement precedes the guarded current reread. No historical receipt row is published."
+  ],
+  "local_regressions": {
+    "id": "booking-product-recovery",
+    "group": "client",
+    "passed": 270,
+    "failed": 0,
+    "skipped": 0,
+    "suites": [
+      {
+        "file": "client/src/integrations/family/bookingCreationIntegration.test.tsx",
+        "sha256": "799b51b83c50583aff4a457659ba3e7361a3eeb75c6c97c017df2adb393278f1",
+        "passed": 63
+      },
+      {
+        "file": "client/src/integrations/family/creationTerminalRecovery.test.tsx",
+        "sha256": "99d56fcf6040f262e8c5aaa7239ea1f6d08e0381b97a1dd6e7932cfed23e8317",
+        "passed": 22
+      },
+      {
+        "file": "client/src/integrations/family/plannerCohort.test.tsx",
+        "sha256": "910db76ceb9012dcb0ddc1b1e66ed28bdb5b06945ea752615b6d0cbb365928f1",
+        "passed": 96
+      },
+      {
+        "file": "client/src/integrations/family/plannerPackingRecovery.test.tsx",
+        "sha256": "4dcafc7349dbb57de9329275a9f43177b0460217efe86c5c79e191bdda3863f5",
+        "passed": 44
+      },
+      {
+        "file": "client/src/integrations/family/plannerReadGuard.test.ts",
+        "sha256": "f49777de74ac72c2b85232f629e90be32ae3b6f5a10d18b5981906361ed2fc2e",
+        "passed": 12
+      },
+      {
+        "file": "client/src/integrations/family/plannerTaskRecovery.test.tsx",
+        "sha256": "e261a49a63aa61ed7f1c2597caf2c05933558199887e52c241c87ed811d648c4",
+        "passed": 33
+      }
+    ],
+    "raw_report_sha256": {
+      "booking-normal-recovery-regressions.json": "3f4e144144e63e02d05ffff3ee8f6ae4e363c0c82466c8e694b67e6aa08ee6ad",
+      "booking-normal-cohort-final.json": "9ff2dd6820e1f525f6da7d1f4c8709af300490df32c06593688496e59a25963e"
+    },
+    "scope": "Normal planner cold failure -> product recovery screen for queued and archive-only originals; explicit check/retry/two-step cancellation and original scope, session, archive and planner-read-guard regressions. SDK mocked; IndexedDB and Web Locks use local test implementations."
+  },
+  "real_browser_qualification": {
+    "format": "family-booking-real-browser-proof.v1",
+    "passed": 34,
+    "failed": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "profile": "desktop",
+        "label": "real browser password/TOTP sign-in and Family bootstrap",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "actual native form creates an untimed booking and canonical reread supplies its row",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "cold page reload restores real Auth session and identical canonical booking ID",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "lost committed HTTP response retains the exact intent and generic flush never replays it",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "cold reload recovers committed outcome without another create or duplicate",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "lost cancellation reply preserves its original queue row and durable pending decision",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "cold reload settles cancellation atomically with a preserved original",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "real cache cleanup and original-work export preserve booking decisions",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "two real tabs serialize retry/cancel with Web Locks to one terminal decision",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "global sign-out preserves originals; successor real login refuses execution of an older-session intent",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "successor login can explicitly cancel its actor-owned original",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "product Trip recovery Check settles a lost commit and performs a guarded current reread",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "product recovery discovery and unknown Check leave the complete original untouched without execution or cancellation",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "product cancellation requires a second confirmation; dismissal sends nothing",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "product UI preserves and rediscovers the pending cancellation after its real response is lost",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "cold product recovery repeats only the original cancellation and retains its full original before guarded refresh",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "native callbacks never invoke the ordinary stock booking fallback",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "real browser password/TOTP sign-in and Family bootstrap",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "actual native form creates an untimed booking and canonical reread supplies its row",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "cold page reload restores real Auth session and identical canonical booking ID",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "lost committed HTTP response retains the exact intent and generic flush never replays it",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "cold reload recovers committed outcome without another create or duplicate",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "lost cancellation reply preserves its original queue row and durable pending decision",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "cold reload settles cancellation atomically with a preserved original",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "real cache cleanup and original-work export preserve booking decisions",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "two real tabs serialize retry/cancel with Web Locks to one terminal decision",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "global sign-out preserves originals; successor real login refuses execution of an older-session intent",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "successor login can explicitly cancel its actor-owned original",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "product Trip recovery Check settles a lost commit and performs a guarded current reread",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "product recovery discovery and unknown Check leave the complete original untouched without execution or cancellation",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "product cancellation requires a second confirmation; dismissal sends nothing",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "product UI preserves and rediscovers the pending cancellation after its real response is lost",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "cold product recovery repeats only the original cancellation and retains its full original before guarded refresh",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "native callbacks never invoke the ordinary stock booking fallback",
+        "passed": true
+      }
+    ],
+    "faults": [
+      {
+        "profile": "desktop",
+        "kind": "committed-response-lost"
+      },
+      {
+        "profile": "desktop",
+        "kind": "request-blocked-before-send"
+      },
+      {
+        "profile": "desktop",
+        "kind": "cancelled-response-lost"
+      },
+      {
+        "profile": "desktop",
+        "kind": "request-blocked-before-send"
+      },
+      {
+        "profile": "desktop",
+        "kind": "request-blocked-before-send"
+      },
+      {
+        "profile": "desktop",
+        "kind": "committed-response-lost"
+      },
+      {
+        "profile": "desktop",
+        "kind": "request-blocked-before-send"
+      },
+      {
+        "profile": "desktop",
+        "kind": "cancelled-response-lost"
+      },
+      {
+        "profile": "phone",
+        "kind": "committed-response-lost"
+      },
+      {
+        "profile": "phone",
+        "kind": "request-blocked-before-send"
+      },
+      {
+        "profile": "phone",
+        "kind": "cancelled-response-lost"
+      },
+      {
+        "profile": "phone",
+        "kind": "request-blocked-before-send"
+      },
+      {
+        "profile": "phone",
+        "kind": "request-blocked-before-send"
+      },
+      {
+        "profile": "phone",
+        "kind": "committed-response-lost"
+      },
+      {
+        "profile": "phone",
+        "kind": "request-blocked-before-send"
+      },
+      {
+        "profile": "phone",
+        "kind": "cancelled-response-lost"
+      }
+    ],
+    "unexpected_origins": [],
+    "unhandled_errors": [],
+    "actual_native_desktop_phone": true,
+    "real_Auth_PostgREST": true,
+    "synthetic_SDK_responses": false,
+    "real_IndexedDB": true,
+    "real_Web_Locks": true,
+    "product_Trip_recovery_UI_exercised": true,
+    "service_worker_exercised": false,
+    "default_App_bootstrap_exercised": false,
+    "production_controls_enabled": false,
+    "hosted_mutations": 0,
+    "application_inputs_sha256": "78ea6fff922651b7b59ca5e51c68124e767f0c07b27fa2793b62cb108a104cdf",
+    "fixture_source_sha256": {
+      "client/tests/browser/booking-create/fixture.tsx": "967b7835554ec26e57b5c8a06de7875a9bbb5a3284ac70041bab28949ae87648",
+      "client/tests/browser/booking-create/index.html": "68e46d2fa744b943e74569795f0f2ae660bbf68eb60b6b8d04e3fb5ebd601ce0",
+      "client/tests/browser/booking-create/run.mjs": "1d0dcf33010ce2da02e565e567ba66f90e30d5a7b483ef1c7f00990e46d3cfb9",
+      "supabase/tests/booking_creation_browser.py": "c217a8d159547bee2f4cb5e08961ce6a060a891a1f0f281d82419de5e15ac84c",
+      "supabase/tests/booking_creation_http.py": "8112901f90a433c9bc0811eb992f40af07b4f4e7b8f962e81955082736f0b745",
+      "supabase/tests/booking_creation_http_fixture.py": "1c18f16a6d3dd9e7c75808eac96ddcfc378c1d28a960ae02cab99f0337fbce72"
+    },
+    "compiled_artifact_binding": {
+      "files": 1738,
+      "manifest_sha256": "2630456ee4eab1ade04b3d52340b3f0fac64811f7ff879a91871e56e5bbb27f0"
+    }
+  },
+  "raw_browser_proof_sha256": "d2d6f9b117949d251fd659ec752e05c3a20d7ec452ec36fedd69edc5470cf585",
+  "browser_test_timing_correction": {
+    "failure_observed": true,
+    "reason": "The earlier runner could close after local retention but before the armed HTTP fault. The corrected runner waits for the intended real fault and an enabled submit button before closing. The final source-bound run passes all34 checks.",
+    "failed_run_promoted": false
+  },
+  "cleanup": {
+    "only_owned_resources_removed": true,
+    "RAM_released": true,
+    "source_untouched": true,
+    "hosted_changes": 0
+  },
+  "post_cleanup_verification": {
+    "g": {
+      "preexisting_container_ids_preserved": true,
+      "new_container_ids_absent": true,
+      "owned_network_absent": true,
+      "actor_and_service_credential_files_removed": true
+    },
+    "h": {
+      "preexisting_container_ids_preserved": true,
+      "new_container_ids_absent": true,
+      "owned_network_absent": true,
+      "actor_and_service_credential_files_removed": true
+    },
+    "i": {
+      "preexisting_container_ids_preserved": true,
+      "new_container_ids_absent": true,
+      "owned_network_absent": true,
+      "actor_and_service_credential_files_removed": true
+    },
+    "source_still_schema187": true
+  },
+  "visual_review": "Desktop and phone product cancellation captures inspected: controls/text fit both widths. Captured error toast is the deliberately injected network failure; test scaffold is not the default App.",
+  "visual_capture_sha256": {
+    "desktop-native-form.png": "d1012c745145873b9c67b2f74d1c1d1da11b0891a17da052874009cd32fe6c3b",
+    "phone-native-form.png": "b7c80779c8bceab2e9f40dd402fa1eca29f16e9f1299376a3011635325b62f99",
+    "desktop-booking-recovery.png": "33ea955e38503e2a3449e759ed9f11830878ac06547a2b00a3eb147b976a32d9",
+    "phone-booking-recovery.png": "3eb2d9f05f419aa60e8e76cf8ecf6de39ec6047aed548ada542bacb72248198f"
+  },
+  "application_changes": true,
+  "migration_changes": false,
+  "production_controls_enabled": false,
+  "hosted_mutations": 0,
+  "deployments": 0,
+  "source_publications": 0,
+  "limits": [
+    "Product recovery code is composed in an explicit local browser cohort. Default App/bootstrap and production origin/request/RPC admission are not qualified.",
+    "Real headless Chrome desktop/phone emulation, not physical Safari, official native app or installed service worker.",
+    "Header/date creation still refuses clocks, transport endpoints, travelers, costs, file/stay/place/visit companions as a whole.",
+    "The earlier inactive Cloudflare/source candidate does not contain these changes. This is not exact release acceptance."
+  ],
+  "next": "B02b3c2: normal App/bootstrap and native_controls/request/RPC admission qualification. B02b3c3: refresh exact release qualification before rollout.",
+  "browser_input_binding_scope": "The browser runner binds all tracked inputs including tests. Its digest predates only the additional two mocked cold-planner regression cases in plannerCohort.test.tsx; no bundled runtime or browser fixture changed afterward. Reconstruction using that test file at the baseline commit matches the recorded browser input digest. This is separate from the release operator App binding.",
+  "post_browser_test_only_difference": {
+    "file": "client/src/integrations/family/plannerCohort.test.tsx",
+    "baseline_commit": "f334489aa0553f4521da25de5ebc2b8df096b88e",
+    "reconstruction_verified": true
+  },
+  "runtime_source_sha256": {
+    "client/src/integrations/family/FamilyCreationRecoveryActions.tsx": "b73f7839bdb880969cc1248fd2be2f724ea248e08442500d258f36c0277800b0",
+    "client/src/integrations/family/FamilyPlannerTaskRecovery.tsx": "14c778bfeee9493e6d57d77482e2e70454d53ab49bf4da119f5e9a9c744d03b5",
+    "client/src/integrations/family/plannerBookingCreationRecovery.ts": "38f8712dab4b6791b8eb47946398d34babea13cda0eb74b4c3d7c4048de0441e",
+    "client/src/integrations/family/plannerCommandRecovery.ts": "bdb9bd87ef52edf0915057eafe36d375830ec4d7d6ec765457dcf553eda43554",
+    "client/src/integrations/family/plannerReadGuard.ts": "fae64f7d1c58970080bbf8ae28cacf4c64e2b1ca31a80edd122c3fe3822fa15e",
+    "client/src/integrations/family/plannerTaskRecovery.ts": "79e90315feae38e69e2d336ba5dc7fe1a58b98ea84b37af4beb0ce0fba03bad3"
+  },
+  "targeted_lint": {
+    "errors": 0,
+    "warnings": 0,
+    "report_sha256": "03d3c5b7aa3d6eaeb67d31180982789be87729cccf9eb9a379bad7b3800b788d"
+  },
+  "client_typecheck": "passed",
+  "canvas_typecheck": "passed",
+  "analyzer_tests_passed": 28,
+  "current_release_App_inputs_sha256": "8f917a281f0d7d058d56d192f3826e53f8bc470c2799c76d148f99a875402941"
+}

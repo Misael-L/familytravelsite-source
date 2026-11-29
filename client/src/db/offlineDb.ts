@@ -4,6 +4,7 @@ import { createOfflineDatabaseProxy } from './offlineDatabaseProxy';
 import { registerBaseOfflineSchema } from './registerBaseOfflineSchema';
 import { BLOB_CACHE_MAX_BYTES, BLOB_CACHE_MAX_ENTRIES, blobCacheEvictionKeys } from './blobCachePolicy';
 import { CREATION_TERMINAL_ARCHIVE_KEY, hasPendingCreationTerminal } from './creationTerminalArchive';
+import { BOOKING_CREATION_ARCHIVE_KEY, hasPendingBookingCreation } from './bookingCreationArchive';
 import { PACKING_TERMINAL_ARCHIVE_KEY, hasPendingPackingTerminal } from './packingTerminalArchive';
 import { packingDependencyProtectedIds } from './packingDependencyProtection';
 import { assertSourceDatabase, bindSourceDatabase, currentSourcePolicy, initializeSourceDatabase, nativeDatabaseUser, sourceBinding, sourceOwnerMarker, sourceDatabaseMiddleware, sourceDatabaseName, SOURCE_OWNER_KEY, SOURCE_PAUSE_KEY, SourceOwnershipError, type SourceDatabaseOwner } from './sourceDatabase';
@@ -183,6 +184,8 @@ export interface QueuedMutation {
 }
 
 export interface SyncMeta {
+  /** Original booking requests and terminal decisions; not a replaceable read cache. */
+  familyBookingCreationArchive?: unknown;
   /** Lossless settled originals, never executable commands or a read cache. Unknown versions remain protected. */
   familyPackingTerminalArchive?: unknown;
   /** Creation-specific preservation journal; unknown versions stay opaque and protected. */
@@ -345,7 +348,7 @@ type OfflineRows = {
 };
 
 export class TrekOfflineDb extends BaseOfflineDb<OfflineRows> {
-  roadtripPreferences!: Table<{ tripId: number; preferences: RoadtripPreferences }, number>;
+  roadtripPreferences!: Table<{ tripId: number; preferences: RoadtripPreferences; revision?: number; editable?: boolean }, number>;
   areaPlaces!: Table<CachedAreaPlace, [string, number]>;
   tours!: Table<CachedTour, number>;
   budgetSettlements!: Table<CachedBudgetSettlement, number>;
@@ -537,15 +540,16 @@ async function pauseRetainedWork(db: TrekOfflineDb): Promise<number> {
     const sources = protectsImportSources() ? await db.importFiles.count() : 0;
     const archived = await db.syncMeta.get(PACKING_TERMINAL_ARCHIVE_KEY);
     const creationArchived = await db.syncMeta.get(CREATION_TERMINAL_ARCHIVE_KEY);
-    if (!rows.some(isProtectedQueueWork) && !sources && !archived && !creationArchived) return 0;
+    const bookingArchived = await db.syncMeta.get(BOOKING_CREATION_ARCHIVE_KEY);
+    if (!rows.some(isProtectedQueueWork) && !sources && !archived && !creationArchived && !bookingArchived) return 0;
     const dependencyIds = packingDependencyProtectedIds(rows);
-    for (const row of rows.filter(row => isSupportedMutationFormat(row) && !dependencyIds.has(row.id) && !((hasPendingPackingTerminal(archived) || hasPendingCreationTerminal(creationArchived)) && isRetainedCommand(row)))) await db.mutationQueue.update(row.id, {
+    for (const row of rows.filter(row => isSupportedMutationFormat(row) && !dependencyIds.has(row.id) && !((hasPendingPackingTerminal(archived) || hasPendingCreationTerminal(creationArchived) || hasPendingBookingCreation(bookingArchived)) && isRetainedCommand(row)))) await db.mutationQueue.update(row.id, {
       status: 'conflict', retentionPolicy: 'family-original-v1',
       schemaVersion: Math.max(row.schemaVersion ?? 1, MUTATION_SCHEMA_VERSION),
       recoveryHold: { reason: row.recoveryHold?.reason ?? 'signed-out', originalStatus: row.recoveryHold?.originalStatus ?? row.status,
         originalSchemaVersion: row.recoveryHold ? row.recoveryHold.originalSchemaVersion : row.schemaVersion, released: false },
     });
-    return rows.length + sources + (archived ? 1 : 0) + (creationArchived ? 1 : 0);
+    return rows.length + sources + (archived ? 1 : 0) + (creationArchived ? 1 : 0) + (bookingArchived ? 1 : 0);
   });
 }
 
@@ -562,7 +566,7 @@ export async function deleteCurrentUserDb(): Promise<void> {
     const keep = await pauseRetainedWork(previous);
     await previous.transaction('rw', previous.tables, async () => {
       for (const table of previous.tables)
-        if (keep && table.name === 'syncMeta') await previous.syncMeta.filter(row => row.tripId !== PACKING_TERMINAL_ARCHIVE_KEY && row.tripId !== CREATION_TERMINAL_ARCHIVE_KEY).delete();
+        if (keep && table.name === 'syncMeta') await previous.syncMeta.filter(row => row.tripId !== PACKING_TERMINAL_ARCHIVE_KEY && row.tripId !== CREATION_TERMINAL_ARCHIVE_KEY && row.tripId !== BOOKING_CREATION_ARCHIVE_KEY).delete();
         else if (!keep || !['mutationQueue', 'importFiles'].includes(table.name)) await table.clear();
     });
   } finally { previous.close(); }
@@ -835,7 +839,7 @@ export async function clearAll(): Promise<void> {
     if ((await db.mutationQueue.toArray()).some(row => sourceDatabaseName(db.name) || isProtectedQueueWork(row)) || ((sourceDatabaseName(db.name) || protectsImportSources()) && await db.importFiles.count() > 0))
       throw new RetainedCommandError('Original Family work or imported sources are retained. Clear cache is unavailable until they are resolved.');
     for (const table of db.tables) {
-      if (table.name === 'syncMeta') await db.syncMeta.filter(row => row.tripId !== PACKING_TERMINAL_ARCHIVE_KEY && row.tripId !== CREATION_TERMINAL_ARCHIVE_KEY && (!sourceDatabaseName(db.name) || row.tripId > 0)).delete();
+      if (table.name === 'syncMeta') await db.syncMeta.filter(row => row.tripId !== PACKING_TERMINAL_ARCHIVE_KEY && row.tripId !== CREATION_TERMINAL_ARCHIVE_KEY && row.tripId !== BOOKING_CREATION_ARCHIVE_KEY && (!sourceDatabaseName(db.name) || row.tripId > 0)).delete();
       else await table.clear();
     }
   });

@@ -1,6 +1,11 @@
 import type { TranslationStrings } from '../types';
 
 const dashboard: TranslationStrings = {
+  'dashboard.confirm.copy.retry': 'Coba salin lagi',
+  'dashboard.confirm.copy.familyBudget': 'Pos anggaran',
+  'dashboard.confirm.copy.familyOmissions': 'Rute perjalanan darat, tur, dan jurnal',
+  'dashboard.confirm.copy.familyScope':
+    'Pemesanan yang disalin berstatus tertunda. Daftar bawaan baru mencakup barang bersama keluarga.',
   'dashboard.title': 'Perjalananku',
   'dashboard.subtitle.loading': 'Memuat perjalanan...',
   'dashboard.subtitle.trips': '{count} perjalanan ({archived} diarsipkan)',

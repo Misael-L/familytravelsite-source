@@ -1,4 +1,4 @@
-import { GeoJSON } from 'react-leaflet'
+import { GeoJSON } from './leafletBinding'
 import type { RoadtripHazard } from '@trek/shared'
 import L from 'leaflet'
 import { useTranslation } from '../../i18n/TranslationContext'

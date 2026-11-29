@@ -67,6 +67,9 @@ const login: TranslationStrings = {
   'login.resetPasswordVerify': 'אימות ואיפוס',
   'login.resetPasswordSuccessTitle': 'הסיסמה עודכנה',
   'login.resetPasswordSuccessBody': 'כעת אפשר להתחבר עם הסיסמה החדשה.',
+  'login.resetPasswordUnconfirmedTitle': 'עדכון הסיסמה לא אושר',
+  'login.resetPasswordUnconfirmedBody':
+    'ייתכן שהסיסמה שלך השתנתה, אך לא קיבלנו אישור. יש לבקש קישור איפוס חדש כדי להשלים עדכון מאושר.',
   'login.resetPasswordInvalidLink': 'קישור איפוס לא תקין',
   'login.resetPasswordInvalidLinkBody': 'הקישור חסר או שבור. בקשו קישור חדש כדי להמשיך.',
   'login.resetPasswordFailed': 'האיפוס נכשל. ייתכן שתוקף הקישור פג.',

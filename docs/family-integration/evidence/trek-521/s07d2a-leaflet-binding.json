@@ -1,0 +1,164 @@
+{
+  "format": "family-leaflet-binding-qualification-v1",
+  "implementation_commit": "7ad6b33b1bc8b84328a91cec5763d268e7a2e06c",
+  "browser_driver_commit": "79031de52964b4ec4427f54e0f5aba2d52c9acc6",
+  "status": "prototype_local_tested_not_integrated",
+  "application_imports_switched": 0,
+  "production_mutations": 0,
+  "publications": 0,
+  "independent_implementation_basis": [
+    "Existing Family/TREK application call sites",
+    "Leaflet 1.9.4 public API",
+    "React 19 public hooks/portals; no modern React Leaflet implementation copied"
+  ],
+  "components_and_hooks": [
+    "MapContainer",
+    "Marker",
+    "TileLayer",
+    "FeatureGroup",
+    "Polyline",
+    "Polygon",
+    "Circle",
+    "CircleMarker",
+    "GeoJSON",
+    "Popup",
+    "Tooltip",
+    "useMap",
+    "useMapEvents"
+  ],
+  "source_sha256": {
+    "client/scripts/check-leaflet-binding-browser.mjs": "3e2723bff4c04c8e55425820a3f0f3b84641095b072014268236a7e466ca0dae",
+    "client/src/components/Map/leafletBinding/LayerChildren.tsx": "84a2f7667072eea9e55b918a852eef79f245f2a48956efe21f1914a6c80cc2e4",
+    "client/src/components/Map/leafletBinding/MapContainer.tsx": "279456719c855cea1fbba1b87bc628d97f6befbb6756591cfa6948286cd6fbec",
+    "client/src/components/Map/leafletBinding/binding.test.tsx": "d1c89144554641ff4251a9ec4b79ae2bd5f097b60756ac50637270d09665b69c",
+    "client/src/components/Map/leafletBinding/index.ts": "0fd26d2e350069de1d654837f35baafb64f669ceeebb8a8dbe2a6258b66b87fe",
+    "client/src/components/Map/leafletBinding/layers.tsx": "7e04cd9350e45094911b2d2cfd631c014a891c58a76ab8f2b0461e94c6dfde80",
+    "client/src/components/Map/leafletBinding/overlays.tsx": "53c7f88b5a6dbb5d2ec3d236b56a1b464836e1eeff15b140ffce25f489f9f283",
+    "client/src/components/Map/leafletBinding/scope.ts": "1122f680eb80f12d31dd12c42536a23673fd83d8757727efae792ff6ea7aea34",
+    "client/tests/fixtures/leafletBindingBrowser.css": "85e29ce3f8631450717454b0575687760f440837f9b37f3531fdf7d210f83eb4",
+    "client/tests/fixtures/leafletBindingBrowser.tsx": "bc908148faa8481a8a9ef7e633d551e88d9d69c2ccc0af4e6860859ab9bd22d8"
+  },
+  "test_commands": [
+    "cd client && node ../node_modules/vitest/vitest.mjs run src/components/Map/leafletBinding/binding.test.tsx src/components/Map/MapView.leaflet.test.tsx src/components/Map/MapViewAuto.offline.test.tsx src/components/Map/glProviders.test.ts",
+    "cd client && npm run check:leaflet-binding -- <fresh-private-output> <qualified-website-dist>",
+    "node scripts/family/collect-runtime.mjs <fresh-private-output>"
+  ],
+  "toolchain": {
+    "node": "24.22.2",
+    "vite": "8.3.6",
+    "vitest": "4.1.12",
+    "browser": "local Chrome through Playwright; desktop and phone touch"
+  },
+  "tests": {
+    "new_real_leaflet": 17,
+    "existing_selected_regressions": 34,
+    "total": 51,
+    "files": 4,
+    "leaflet_mocked": false
+  },
+  "browser": {
+    "qualification_only": true,
+    "application_integration": false,
+    "results": [
+      {
+        "viewport": "desktop",
+        "real_drag": "mouse",
+        "passed": true,
+        "page_errors": 0,
+        "external_requests": 0,
+        "csp_violations": 0
+      },
+      {
+        "viewport": "phone",
+        "real_drag": "touch",
+        "passed": true,
+        "page_errors": 0,
+        "external_requests": 0,
+        "csp_violations": 0
+      }
+    ]
+  },
+  "prototype_assets_sha256": {
+    "assets/binding-fixture.js": "b5c67976d4589a73d4cbb5c8b6810bdfa8d402d919e129ab00a4c45d20615ded",
+    "assets/client.css": "8b68aaf0ca49fd37e86ebbaabcb91fceac6781b5bd86dfb7394d933e80ba780c"
+  },
+  "prototype_csp_headers_sha256": "56cbcf5e451cea305c533232461c5d44de7fdcbf51415a2ed2941ccecee30322",
+  "prototype_graph": {
+    "packages": [
+      {
+        "name": "leaflet",
+        "version": "1.9.4",
+        "license": "BSD-2-Clause"
+      },
+      {
+        "name": "react",
+        "version": "19.3.1",
+        "license": "MIT"
+      },
+      {
+        "name": "react-dom",
+        "version": "19.3.1",
+        "license": "MIT"
+      },
+      {
+        "name": "scheduler",
+        "version": "0.28.0",
+        "license": "MIT"
+      }
+    ],
+    "verified_dependency_files_including_metadata": 20,
+    "project_modules": 8,
+    "restricted_binding_or_gl_packages": 0,
+    "only_fixture_js_css_emitted": true
+  },
+  "default_website": {
+    "source_commit": "7ad6b33b1bc8b84328a91cec5763d268e7a2e06c",
+    "prototype_in_graph": false,
+    "verified_packages": 185,
+    "verified_dependency_files_including_metadata": 3009,
+    "chunks": 396,
+    "dependency_pins_unchanged": true,
+    "emitted_project_source_fingerprint_unchanged_from_s07d1": true,
+    "css_files_byte_identical_from_s07d1": 13,
+    "artifact_scan_files": 447,
+    "existing_map_dependencies_still_present": true
+  },
+  "checks": {
+    "client_typecheck": "passed; incremental client configuration",
+    "new_binding_fixture_and_test_strict_types": "passed; standalone strict tsc with vite/client and jest-dom/vitest types",
+    "targeted_ts_tsx_eslint": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "browser_driver": "syntax and Prettier pass; scripts use the existing ESLint exclusion",
+    "layers": "72 allowances unchanged",
+    "offline": "145 allowances unchanged",
+    "size": "5695 files; 22 existing over-limit entries held",
+    "format": "2134 existing unformatted entries held; new files formatted",
+    "theme": "3388 allowances and 147 markers unchanged",
+    "rtl": "273 allowances and 12 markers unchanged",
+    "duplication": "zero copied lines, baseline zero",
+    "scoped_unused_inventory": {
+      "new_scope_issues": 0,
+      "other_issue_files_in_raw_inventory": 157,
+      "full_ratchet_claim": false
+    }
+  },
+  "limits": [
+    "No clustering binding or application import migration yet.",
+    "Construction-only option compatibility must be checked at integration.",
+    "Mapbox/provider settings and service terms are unchanged; no complete map-stack compatibility claim.",
+    "No hosted Family/auth/service acceptance or new full-suite/full-warning/full-strict/full-unused-ratchet claim.",
+    "Dependency caches verified offline; no fresh npm install or advisory query."
+  ],
+  "next": [
+    "S07d2b: clustering and import-site qualification",
+    "S07d2c: GL/provider compatibility without discarding saved settings/features",
+    "S07d3: final source composition/excerpt and publication closure"
+  ],
+  "primary_sources": [
+    "https://leafletjs.com/reference-1.9.4.html",
+    "https://raw.githubusercontent.com/PaulLeCam/react-leaflet/v2.8.0/LICENSE",
+    "https://raw.githubusercontent.com/PaulLeCam/react-leaflet/v2.8.0/package.json"
+  ]
+}

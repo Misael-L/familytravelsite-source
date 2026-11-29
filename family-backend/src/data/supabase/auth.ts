@@ -1,4 +1,4 @@
-import type { Session, User as SbUser } from '@supabase/supabase-js'
+import { isAuthRetryableFetchError, isAuthSessionMissingError, type Session, type User as SbUser } from '@supabase/supabase-js'
 import { getSupabaseBrowserClient } from './client'
 import { getDataPlane } from './env'
 
@@ -120,7 +120,15 @@ export async function requestPasswordRecovery(email: string): Promise<void> {
 export async function updateRecoveredPassword(newPassword: string): Promise<void> {
   if (newPassword.length < 8) throw new PasswordChangeError('too_short')
   const { error } = await getSupabaseBrowserClient().auth.updateUser({ password: newPassword })
-  if (error) throw new PasswordChangeError('update_failed', error.message)
+  if (error) {
+    const { name, message } = error
+    if (isAuthSessionMissingError(error)) throw new PasswordChangeError('session_invalid')
+    // An interrupted/invalid response cannot tell us whether GoTrue committed.
+    // Keep this separate from a confirmed policy or validation rejection.
+    if (isAuthRetryableFetchError(error) || name === 'AuthUnknownError' || name === 'AuthInvalidTokenResponseError')
+      throw new PasswordChangeError('update_unconfirmed', 'The password update could not be confirmed.')
+    throw new PasswordChangeError('update_failed', message)
+  }
 }
 
 export async function signOutOtherSessions(): Promise<void> {
@@ -184,6 +192,8 @@ export type PasswordChangeErrorCode =
   | 'mismatch'
   | 'current_incorrect'
   | 'update_failed'
+  | 'update_unconfirmed'
+  | 'session_invalid'
 
 export class PasswordChangeError extends Error {
   readonly code: PasswordChangeErrorCode

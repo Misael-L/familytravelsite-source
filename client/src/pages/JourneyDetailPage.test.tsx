@@ -22,7 +22,7 @@ vi.mock('../api/websocket', () => ({
   removeListener: vi.fn(),
 }));
 
-vi.mock('react-leaflet', () => ({
+vi.mock('../components/Map/leafletBinding', () => ({
   MapContainer: ({ children }: any) => <div data-testid="map-container">{children}</div>,
   TileLayer: () => null,
   Marker: ({ children }: any) => <div>{children}</div>,

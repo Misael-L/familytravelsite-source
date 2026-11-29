@@ -1,8 +1,13 @@
+import { isValidGeoPoint } from './journeyGeo'
+import { useBasemapLanguage } from '../Map/useBasemapLanguage'
 import { useEffect, useLayoutEffect, useRef, useImperativeHandle, useCallback, type Ref } from 'react'
 import type mapboxgl from 'mapbox-gl'
 import { useSettingsStore } from '../../store/settingsStore'
+import { map3dEnabled, mapAntialiasEnabled, mapCanvasOptions, mapGlobeEnabled, mapTerrainEnabled } from '../../utils/mapDisplaySettings'
+import { addMaplibreBuildings } from '../Map/maplibreBuildings'
+import { bindMaplibreSurface } from '../Map/maplibreSurface'
 import { isStandardFamily, supportsCustom3d, wantsTerrain, addCustom3dBuildings, addTerrainAndSky } from '../Map/mapboxSetup'
-import { MAPBOX_DEFAULT_STYLE, styleForActiveProvider, basemapLanguage, type GlMapProvider } from '../Map/glProviders'
+import { MAPBOX_DEFAULT_STYLE, styleForActiveProvider, type GlMapProvider } from '../Map/glProviders'
 import { buildGlMap, initialMapStyle } from '../Map/glSupport'
 import { mapboxTileCacheRequest, tileCacheActive } from '../../native/tileCache'
 import type { JourneyTrack } from '@trek/shared'
@@ -20,8 +25,8 @@ export interface JourneyMapGLHandle {
 
 interface MapEntry {
   id: string
-  lat: number
-  lng: number
+  lat: number | null
+  lng: number | null
   title?: string | null
   location_name?: string | null
   mood?: string | null
@@ -96,7 +101,7 @@ const MARKER_H = 36
 function buildItems(entries: MapEntry[]): Item[] {
   const items: Item[] = []
   for (const e of entries) {
-    if (e.lat && e.lng) {
+    if (isValidGeoPoint(e)) {
       items.push({
         id: e.id,
         lat: e.lat,
@@ -220,12 +225,13 @@ function JourneyMapGL(
   const rawMapboxStyle = useSettingsStore(s => s.settings.mapbox_style || MAPBOX_DEFAULT_STYLE)
   const rawMaplibreStyle = useSettingsStore(s => s.settings.maplibre_style || '')
   const mapboxToken = useSettingsStore(s => s.settings.mapbox_access_token || '')
-  const mapbox3d = useSettingsStore(s => s.settings.mapbox_3d_enabled !== false)
-  const mapboxQuality = useSettingsStore(s => s.settings.mapbox_quality_mode === true)
-  const mapLang = useSettingsStore(s => s.settings.language)
+  const enable3d = useSettingsStore(s => map3dEnabled(s.settings, glProvider))
+  const quality = useSettingsStore(s => mapAntialiasEnabled(s.settings, glProvider))
+  const globe = useSettingsStore(s => mapGlobeEnabled(s.settings, glProvider))
+  const terrain = useSettingsStore(s => mapTerrainEnabled(s.settings, glProvider))
+  const bindBasemapLanguage = useBasemapLanguage()
   const isMapLibre = glProvider === 'maplibre-gl'
   const glStyle = styleForActiveProvider(glProvider, rawMapboxStyle, rawMaplibreStyle)
-  const enableMapbox3d = !isMapLibre && mapbox3d
   const containerRef = useRef<HTMLDivElement>(null)
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const mapRef = useRef<any | null>(null)
@@ -261,8 +267,6 @@ function JourneyMapGL(
   })
   const darkRef = useRef(dark)
   darkRef.current = dark
-  const mapLangRef = useRef(mapLang)
-  mapLangRef.current = mapLang
 
   const showPopup = useCallback((id: string) => {
     const item = itemsRef.current.find(i => i.id === id)
@@ -369,11 +373,11 @@ function JourneyMapGL(
     try {
       mapRef.current.easeTo({
         center: marker.getLngLat(),
-        pitch: enableMapbox3d ? 45 : 0,
+        pitch: enable3d ? 45 : 0,
         duration: 600,
       })
     } catch { /* map not yet ready */ }
-  }, [highlightMarker, enableMapbox3d])
+  }, [highlightMarker, enable3d])
 
   const invalidateSize = useCallback(() => {
     try { mapRef.current?.resize() } catch { /* map not yet ready */ }
@@ -400,14 +404,14 @@ function JourneyMapGL(
       style: initialMapStyle(glProvider, glStyle),
       center: hasPoints ? bounds.getCenter() : [0, 30],
       zoom: hasPoints ? 2 : 1,
-      pitch: enableMapbox3d && fullScreen ? 45 : 0,
+      pitch: enable3d && fullScreen ? 45 : 0,
       // Collapsed to its ⓘ button rather than a strip of text: the phone lays a card
       // carousel across the bottom of this map and the strip read through it. The
       // credit stays one tap away, which is what the OSM licence asks for.
       attributionControl: { compact: true },
-      antialias: mapboxQuality,
+      ...mapCanvasOptions(glProvider, quality),
     }
-    if (!isMapLibre) mapOptions.projection = mapboxQuality ? 'globe' : 'mercator'
+    if (!isMapLibre) mapOptions.projection = quality ? 'globe' : 'mercator'
     // In the iOS app, Mapbox's own resources go through the app's tile store, so
     // what was viewed stays on the device for up to 30 days (native/tileCache.ts).
     if (!isMapLibre && tileCacheActive()) mapOptions.transformRequest = mapboxTileCacheRequest
@@ -419,6 +423,8 @@ function JourneyMapGL(
     const map = buildGlMap(() => new gl.Map(mapOptions as any))
     if (!map) return
     mapRef.current = map
+    const unbindBasemapLanguage = bindBasemapLanguage(map, glProvider, glStyle)
+    const unbindSurface = isMapLibre ? bindMaplibreSurface(map, globe, terrain) : () => {}
     marksFramedRef.current = false
     entryPointsRef.current = [...items.map(i => [i.lng, i.lat] as [number, number]), ...stableTrail.map(p => [p.lng, p.lat] as [number, number])]
     readerMovedRef.current = false
@@ -432,7 +438,8 @@ function JourneyMapGL(
       visibilityRef.current[kind] ? base : { ...base, visibility: 'none' }
 
     map.on('load', () => {
-      if (enableMapbox3d) {
+      addMaplibreBuildings(map, isMapLibre && enable3d)
+      if (!isMapLibre && enable3d) {
         if (!isStandardFamily(glStyle) && wantsTerrain(glStyle)) addTerrainAndSky(map)
         if (supportsCustom3d(glStyle)) addCustom3dBuildings(map, !!darkRef.current)
       }
@@ -441,12 +448,6 @@ function JourneyMapGL(
       if (glStyle === MAPBOX_DEFAULT_STYLE) {
         try { map.setTerrain(null) } catch { /* noop */ }
       }
-      // Pin the basemap label language to the UI language so labels don't fall back to the
-      // browser/OS locale and stack multiple scripts per place (#1299).
-      if (!isMapLibre && isStandardFamily(glStyle)) {
-        try { map.setConfigProperty('basemap', 'language', basemapLanguage(mapLangRef.current)) } catch { /* style/SDK may not support it */ }
-      }
-
       // The faint line between the entries in their order, left off the stretches
       // a recorded day already draws as travelled (#2888). Those go on a layer of
       // their own that stands in while the reader hides the recording.
@@ -538,7 +539,7 @@ function JourneyMapGL(
       known.forEach(mark => bounds.extend([mark.lng, mark.lat]))
       if (hasPoints || known.length > 0) {
         try {
-          map.fitBounds(bounds, fitOptions(paddingBottom, enableMapbox3d && fullScreen, paddingStartRef.current))
+          map.fitBounds(bounds, fitOptions(paddingBottom, enable3d && fullScreen, paddingStartRef.current))
         } catch { /* empty bounds */ }
       }
     })
@@ -551,10 +552,12 @@ function JourneyMapGL(
         popupRef.current = null
       }
       highlightedRef.current = null
+      unbindSurface()
+      unbindBasemapLanguage()
       try { map.remove() } catch { /* noop */ }
       mapRef.current = null
     }
-  }, [entries, stableTrail, stableTracks, glProvider, glStyle, mapboxToken, enableMapbox3d, mapboxQuality, fullScreen, paddingBottom])
+  }, [entries, stableTrail, stableTracks, glProvider, glStyle, mapboxToken, enable3d, quality, globe, terrain, fullScreen, paddingBottom, bindBasemapLanguage])
 
   // Photo layer (#2453), the GL twin of the Leaflet one: its own effect so photos
   // arriving do not rebuild the map. Redrawn after every move, but the clusters
@@ -594,7 +597,7 @@ function JourneyMapGL(
       clear()
     }
     // gl is the injected engine and does not change for the life of a map.
-  }, [photos, gl, entries, stableTrail, stableTracks, glProvider, glStyle, mapboxToken, enableMapbox3d, mapboxQuality, fullScreen, paddingBottom])
+  }, [photos, gl, entries, stableTrail, stableTracks, glProvider, glStyle, mapboxToken, enable3d, quality, globe, terrain, fullScreen, paddingBottom])
 
   // A switch shows or hides its layers where they are (JRN-04): the GL layers by
   // their visibility, the entry pins by their element.
@@ -643,7 +646,7 @@ function JourneyMapGL(
         marksFramedRef.current = true
         if (!readerMovedRef.current) {
           try {
-            map.fitBounds(markBounds(gl, marks, entryPointsRef.current), fitOptions(paddingBottom, enableMapbox3d && fullScreen, paddingStartRef.current))
+            map.fitBounds(markBounds(gl, marks, entryPointsRef.current), fitOptions(paddingBottom, enable3d && fullScreen, paddingStartRef.current))
           } catch { /* empty bounds */ }
         }
       }
@@ -668,15 +671,7 @@ function JourneyMapGL(
       clear()
     }
     // gl is the injected engine and does not change for the life of a map.
-  }, [marks, gl, entries, stableTrail, stableTracks, glProvider, glStyle, mapboxToken, enableMapbox3d, mapboxQuality, fullScreen, paddingBottom])
-
-  // Switching the UI language has to repin the basemap labels without tearing
-  // the map down. The load handler covers the initial run.
-  useEffect(() => {
-    const map = mapRef.current
-    if (!map || isMapLibre || !isStandardFamily(glStyle)) return
-    try { map.setConfigProperty('basemap', 'language', basemapLanguage(mapLang)) } catch { /* style/SDK may not support it */ }
-  }, [mapLang, isMapLibre, glStyle])
+  }, [marks, gl, entries, stableTrail, stableTracks, glProvider, glStyle, mapboxToken, enable3d, quality, globe, terrain, fullScreen, paddingBottom])
 
   // external activeMarkerId → highlight + flyTo
   useEffect(() => {
@@ -688,13 +683,13 @@ function JourneyMapGL(
       try {
         mapRef.current.easeTo({
           center: marker.getLngLat(),
-          pitch: enableMapbox3d && fullScreen ? 45 : 0,
+          pitch: enable3d && fullScreen ? 45 : 0,
           duration: 500,
         })
       } catch { /* map not ready */ }
     }, 50)
     return () => clearTimeout(t)
-  }, [activeMarkerId, highlightMarker, enableMapbox3d, fullScreen])
+  }, [activeMarkerId, highlightMarker, enable3d, fullScreen])
 
   if (!isMapLibre && !mapboxToken) {
     return (

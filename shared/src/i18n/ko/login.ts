@@ -67,6 +67,9 @@ const login: TranslationStrings = {
   'login.resetPasswordVerify': '인증 및 재설정',
   'login.resetPasswordSuccessTitle': '비밀번호가 업데이트되었습니다',
   'login.resetPasswordSuccessBody': '새 비밀번호로 로그인할 수 있습니다.',
+  'login.resetPasswordUnconfirmedTitle': '비밀번호 변경을 확인하지 못했습니다',
+  'login.resetPasswordUnconfirmedBody':
+    '비밀번호가 변경되었을 수 있지만 확인 응답을 받지 못했습니다. 새 재설정 링크를 요청하여 변경을 확인하고 완료하세요.',
   'login.resetPasswordInvalidLink': '유효하지 않은 재설정 링크',
   'login.resetPasswordInvalidLinkBody': '이 링크가 없거나 손상되었습니다. 새 링크를 요청하세요.',
   'login.resetPasswordFailed': '재설정 실패. 링크가 만료되었을 수 있습니다.',

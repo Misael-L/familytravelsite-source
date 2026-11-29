@@ -2,7 +2,9 @@
 // sort-imports-ignore
 // Preserve the existing Family Auth/settings import-cycle evaluation order.
 import { fetchFamilyAtlasStats as fetchFamilyAtlasStatsBackend } from './atlasStats';
-import countryGeoUrl from '../../../../server/assets/atlas/admin0.geojson.gz?url';
+import { familyCountryGeo } from './applicationCountryGeo';
+import { FAMILY_APP_CONFIG as APP_CONFIG } from './applicationCapabilities';
+import { object, text, optionalText, number, array } from './applicationValues';
 import { captureFamilyActor } from './actorContext';
 import { handleFamilyCatalogMap } from './catalogMapHandler';
 import { onFamilyActorChange } from './actorEvents';
@@ -32,6 +34,7 @@ import * as changesBackend from './legacy/data/supabase/tripChangeRequests';
 import * as expensesBackend from './legacy/data/supabase/tripExpenses';
 import * as placesBackend from './legacy/data/supabase/tripPlaces';
 import { duplicateTrip as duplicateTripBackend } from './legacy/data/supabase/tripProposals';
+import { copyFamilyTripWithReceipt as copyFamilyTripBackend } from './tripCopyReceipt';
 import * as reservationsBackend from './legacy/data/supabase/tripReservations';
 import * as familyTripsBackend from './legacy/data/supabase/trips';
 import { searchUnsplash as searchUnsplashBackend } from './legacy/data/supabase/unsplash';
@@ -54,6 +57,18 @@ import {
 import { scopedFamilyRequest, scopeFamilyOperations } from './requestContext';
 import { familyReadHandler, type FamilyHandler, type FamilyRequest } from './transport';
 import { transportLegDrafts } from './transportDraft';
+import {
+  hostedRoadtripToursTripId,
+  isFamilyRoutePlanningPreview,
+  isRoutePlanningFixture,
+} from './routePlanningPreview';
+import { handlePreviewTour, handlePreviewTourRead, previewTourPath, previewTourReadPath } from './previewTourReads';
+import { handlePreviewJournalLink } from './previewJournalReads';
+import { handlePreviewCollabNotes } from './previewCollabNotes';
+import { handlePreviewCollabLinks } from './previewCollabLinks';
+import { handlePreviewCollabChat } from './previewCollabChat';
+import { handlePreviewCollabPolls } from './previewCollabPolls';
+import { handleRoutePreview } from './routePreferences';
 import { handleFamilyTripRecovery } from './tripRecovery';
 import {
   getDetailedWeather as getDetailedWeatherBackend,
@@ -61,6 +76,7 @@ import {
 } from './upstream/weatherService';
 import { handleFamilyVacay } from './vacayHandler';
 import { handleFamilyTripResourceMutation } from './tripResourceMutations';
+import { updateFamilyRecoveredPassword } from './passwordRecovery';
 import {
   ApplicationRoutes,
   TripApplicationRoutes,
@@ -76,85 +92,9 @@ import {
   noteSaveProposal,
 } from './applicationRouteConditions';
 
-type CountryFeatureCollection = { type: 'FeatureCollection'; features: unknown[] };
-
-let countryGeoTask: Promise<CountryFeatureCollection> | null = null;
-
-/** TREK's bundled admin-0 borders, decompressed in the browser. Nest serves the same gzip. */
-function familyCountryGeo(): Promise<CountryFeatureCollection> {
-  if (countryGeoTask == null) {
-    countryGeoTask = (async () => {
-      const response = await fetch(countryGeoUrl);
-      if (!response.ok) throw new Error(`Country borders did not load (${response.status}).`);
-      const bytes = new Uint8Array(await response.arrayBuffer());
-      const gzip = bytes.length > 2 && bytes[0] === 0x1f && bytes[1] === 0x8b;
-      const text = gzip
-        ? await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text()
-        : new TextDecoder().decode(bytes);
-      const geo = JSON.parse(text) as CountryFeatureCollection;
-      if (geo?.type !== 'FeatureCollection' || !Array.isArray(geo.features) || geo.features.length === 0) {
-        throw new Error('Country borders were empty.');
-      }
-      return geo;
-    })();
-    void countryGeoTask.catch(() => {
-      countryGeoTask = null;
-    });
-  }
-  return countryGeoTask;
-}
-
-type Body = Record<string, unknown>;
-function object(value: unknown): Body {
-  if (value && typeof value === 'object' && !Array.isArray(value)) return value as Body;
-  return {};
-}
-function text(value: unknown, fallback = '') {
-  return typeof value === 'string' ? value : fallback;
-}
-function optionalText(value: unknown) {
-  return typeof value === 'string' && value !== '' ? value : null;
-}
-function number(value: unknown, fallback = 0) {
-  return typeof value === 'number' && Number.isFinite(value) ? value : fallback;
-}
-function array(value: unknown): unknown[] {
-  return Array.isArray(value) ? value : [];
-}
 function unsupported(message: string): never {
   throw new FamilyApiError(422, 'family_action_unavailable', message);
 }
-const APP_CONFIG = {
-  managed: true,
-  has_users: true,
-  setup_complete: true,
-  allow_registration: false,
-  password_login: true,
-  passkey_login: false,
-  passkey_configured: false,
-  password_registration: false,
-  oidc_login: false,
-  oidc_registration: false,
-  oidc_configured: false,
-  oidc_only_mode: false,
-  demo_mode: false,
-  dev_mode: false,
-  is_prerelease: false,
-  version: __TREK_UI_VERSION__,
-  has_maps_key: false,
-  has_amap_key: false,
-  places_provider: 'openstreetmap',
-  require_mfa: false,
-  trip_reminders_enabled: true,
-  // Canonical Family covers are supplied on each DTO; no coordinate-based Nest photo enrichment.
-  places_photos_enabled: false,
-  places_autocomplete_enabled: true,
-  places_details_enabled: true,
-  places_enrich_enabled: true,
-  place_shadow_enabled: false,
-  max_upload_mb: 50,
-};
-
 async function resolveAuthView(repo: FamilyFrontendRepository) {
   const loading = captureFamilyActor(),
     before = familyAuthStore.getState();
@@ -330,7 +270,7 @@ type TripViewContext = TripRequestContext & {
 export type TripDataContext = TripViewContext & { c: Awaited<ReturnType<FamilyFrontendRepository['core']>> };
 type AssignmentContext = TripDataContext & {
   dayId: string;
-  day: TripDataContext['c']['days'][number];
+  day: TripDataContext['c']['days'][number] & { civilDay: string };
   assignmentRoute: RegExpMatchArray;
 };
 function captureApplicationOperations(repo: FamilyFrontendRepository, request: FamilyRequest) {
@@ -339,6 +279,7 @@ function captureApplicationOperations(repo: FamilyFrontendRepository, request: F
   const {
     searchUnsplash,
     duplicateTrip,
+    copyFamilyTrip,
     getWeather,
     getDetailedWeather,
     updateFamilyDisplayName,
@@ -352,6 +293,7 @@ function captureApplicationOperations(repo: FamilyFrontendRepository, request: F
     {
       searchUnsplash: searchUnsplashBackend,
       duplicateTrip: duplicateTripBackend,
+      copyFamilyTrip: copyFamilyTripBackend,
       getWeather: getWeatherBackend,
       getDetailedWeather: getDetailedWeatherBackend,
       updateFamilyDisplayName: updateFamilyDisplayNameBackend,
@@ -375,6 +317,7 @@ function captureApplicationOperations(repo: FamilyFrontendRepository, request: F
     auth,
     searchUnsplash,
     duplicateTrip,
+    copyFamilyTrip,
     getWeather,
     getDetailedWeather,
     updateFamilyDisplayName,
@@ -430,10 +373,11 @@ async function handleApplicationEntry(context: ApplicationContext) {
   if (routes.resetPassword()) {
     const next = text(b.new_password) || text(b.password);
     try {
-      await auth.updateRecoveredPassword(next);
+      await updateFamilyRecoveredPassword(next);
     } catch (err) {
       if (err instanceof authBackend.PasswordChangeError) {
-        throw new FamilyApiError(422, err.code, err.message || 'Could not update the password.');
+        const status = err.code === 'update_unconfirmed' ? 503 : err.code === 'session_invalid' ? 401 : 422;
+        throw new FamilyApiError(status, err.code, err.message || 'Could not update the password.');
       }
       throw err;
     }
@@ -583,7 +527,7 @@ async function handleApplicationMap(context: ApplicationContext) {
     const f = useFamilyFeatureStore.getState();
     // Desktop Navbar, phone BottomNav, and the mobile dock only mount
     // type "global". Trip tools stay "core". Tours stays off until its backend exists.
-    return nativeApplicationAddons(f);
+    return nativeApplicationAddons(f, isFamilyRoutePlanningPreview());
   }
   return handleApplicationDiscovery(context);
 }
@@ -678,7 +622,43 @@ async function handleApplicationTrip(context: ApplicationContext) {
   return handleTripPreflight({ ...context, tripId, suffix, tripRoutes });
 }
 async function handleTripPreflight(context: TripRequestContext) {
-  const { repo, request, b, duplicateTrip, familyTrips, tripId, suffix, tripRoutes } = context;
+  const { repo, request, b, duplicateTrip, copyFamilyTrip, familyTrips, tripId, suffix, tripRoutes } = context;
+  const fixture = isRoutePlanningFixture(tripId);
+  const hostedRead = request.method === 'GET' && !request.query.size && hostedRoadtripToursTripId() === tripId;
+  if (
+    (fixture || hostedRead) &&
+    (['family/route-preferences', 'family/route-waypoints'].includes(suffix) || suffix.startsWith('roadtrip/'))
+  )
+    return handleRoutePreview(repo, tripId, suffix, request, hostedRead && !fixture);
+  if (fixture && previewTourPath(suffix)) return handlePreviewTour(repo, tripId, suffix, request);
+  if (hostedRead && previewTourReadPath(suffix)) return handlePreviewTourRead(repo, tripId, suffix, request);
+  if (isRoutePlanningFixture(tripId) && /^family\/collab\/polls(?:\/\d+\/(?:vote|close|trash|restore))?$/.test(suffix))
+    return handlePreviewCollabPolls(repo, tripId, suffix, request);
+  if (
+    isRoutePlanningFixture(tripId) &&
+    (suffix === 'collab/messages' ||
+      /^family\/collab\/messages(?:\/(?:updates|trash|\d+\/(?:trash|restore|react)))?$/.test(suffix))
+  )
+    return handlePreviewCollabChat(repo, tripId, suffix.replace(/^family\//, ''), request);
+  if (isRoutePlanningFixture(tripId) && suffix === 'collab/links')
+    return handlePreviewCollabLinks(repo, tripId, suffix, request);
+  if (
+    isRoutePlanningFixture(tripId) &&
+    /^family\/collab\/links(?:\/\d+(?:\/(?:pin|unpin|trash|restore))?)?$/.test(suffix)
+  )
+    return handlePreviewCollabLinks(repo, tripId, suffix.slice('family/'.length), request);
+  if (isRoutePlanningFixture(tripId) && /^collab(?:\/|$)/.test(suffix))
+    return handlePreviewCollabNotes(repo, tripId, suffix, request);
+  if (isRoutePlanningFixture(tripId) && /^family\/collab\/notes(?:\/\d+(?:\/(?:trash|restore))?)?$/.test(suffix))
+    return handlePreviewCollabNotes(repo, tripId, suffix.slice('family/'.length), request);
+  if (isRoutePlanningFixture(tripId) && /^journal(?:\/|$)/.test(suffix)) {
+    if (suffix === 'journal') return handlePreviewJournalLink(repo, tripId, request);
+    throw new FamilyApiError(
+      404,
+      'journal_preview_unavailable',
+      'This Journal operation is unavailable in the preview.'
+    );
+  }
   if (tripRoutes.unsupported()) {
     await repo.tripHeader(tripId);
     throw new FamilyApiError(
@@ -700,6 +680,11 @@ async function handleTripPreflight(context: TripRequestContext) {
   if (tripRoutes.importStatus())
     return familyImportStatus(repo, tripId, suffix.split('/')[suffix.split('/').length - 1]);
   if (tripRoutes.duplicate()) {
+    if ('operation_id' in b) {
+      const receipt = await copyFamilyTrip(tripId, b);
+      const copy = await repo.tripHeader(receipt.trip_id);
+      return { trip: (await repo.views()).trip(copy) };
+    }
     const result = await duplicateTrip(tripId);
     return repo.trip(result.tripId);
   }
@@ -782,6 +767,8 @@ async function handleVisitTiming(context: TripDataContext, visitAction: RegExpMa
     sortOrder = before.sortOrder;
   if (visitAction[2] === 'time') {
     if (!day) unsupported('Assign this visit to a trip day before editing its time.');
+    const civil = day.civilDay;
+    if (!civil) unsupported('Choose dates before editing visit clocks in this view.');
     const clock = (value: unknown) =>
       value == null || value === ''
         ? null
@@ -790,20 +777,22 @@ async function handleVisitTiming(context: TripDataContext, visitAction: RegExpMa
           : unsupported('Enter a valid clock in HH:mm format.');
     const start = clock(b.place_time),
       end = clock(b.end_time);
-    startsAt = start ? `${day.civilDay}T${start}:00.000Z` : schedule.civilDayToUtcMidnightIso(day.civilDay);
-    endsAt = end ? `${day.civilDay}T${end}:00.000Z` : null;
+    startsAt = start ? `${civil}T${start}:00.000Z` : schedule.civilDayToUtcMidnightIso(civil);
+    endsAt = end ? `${civil}T${end}:00.000Z` : null;
   } else {
     day = c.days.find((day) => day.id === id('day', b.new_day_id));
     if (!day) throw new FamilyApiError(404, 'day_unavailable', 'This trip day is unavailable.');
-    const target = c.schedule.filter((row) => row.id !== rowId && schedule.utcCivilDay(row.startsAt) === day!.civilDay);
+    const civil = day.civilDay;
+    if (!civil) unsupported('Use the numbered-day planner to arrange an undated trip.');
+    const target = c.schedule.filter((row) => row.id !== rowId && schedule.utcCivilDay(row.startsAt) === civil);
     if (b.order_index != null && b.order_index !== target.length)
       unsupported('Move the visit to the end of the day, then use an available move control.');
     const oldCivil = schedule.utcCivilDay(before.startsAt);
-    const delta = oldCivil ? Date.parse(day.civilDay) - Date.parse(oldCivil) : 0;
+    const delta = oldCivil ? Date.parse(civil) - Date.parse(oldCivil) : 0;
     startsAt =
       before.startsAt && oldCivil
         ? new Date(Date.parse(before.startsAt) + delta).toISOString()
-        : schedule.civilDayToUtcMidnightIso(day.civilDay);
+        : schedule.civilDayToUtcMidnightIso(civil);
     endsAt = before.endsAt && oldCivil ? new Date(Date.parse(before.endsAt) + delta).toISOString() : null;
     sortOrder = Math.max(-1, ...target.map((row) => row.sortOrder)) + 1;
   }
@@ -834,6 +823,8 @@ async function handleAssignmentDeleteAll(context: AssignmentContext) {
 }
 async function handleAssignmentCreate(context: AssignmentContext) {
   const { repo, b, schedule, tripId, views, id, c, dayId, day } = context;
+  const civil = day.civilDay;
+  if (!civil) unsupported('Use the numbered-day planner to arrange an undated trip.');
   const placeId = id('place', b.place_id);
   const place = c.places.find((x) => x.id === placeId);
   if (!place) throw new FamilyApiError(404, 'place_unavailable', 'Trip place unavailable.');
@@ -845,7 +836,7 @@ async function handleAssignmentCreate(context: AssignmentContext) {
   const draft = {
     activity: place.name,
     placeId,
-    startsAt: schedule.civilDayToUtcMidnightIso(day.civilDay),
+    startsAt: schedule.civilDayToUtcMidnightIso(civil),
     sortOrder,
   };
   const result = await repo.write(
@@ -931,8 +922,10 @@ async function handleDayAssignments(context: TripDataContext, assignmentRoute: R
   const dayId = id('day', assignmentRoute[1]);
   const day = c.days.find((x) => x.id === dayId);
   if (!day) throw new FamilyApiError(404, 'day_unavailable', 'Trip day unavailable.');
+  const civil = day.civilDay;
+  if (!civil) unsupported('Use the numbered-day planner to arrange an undated trip.');
   const rowId = assignmentRoute[2] && assignmentRoute[2] !== 'reorder' ? id('assignment', assignmentRoute[2]) : null;
-  const frame = { ...context, dayId, day, assignmentRoute };
+  const frame = { ...context, dayId, day: { ...day, civilDay: civil }, assignmentRoute };
   if (m === 'DELETE' && !assignmentRoute[2]) return handleAssignmentDeleteAll(frame);
   if (m === 'POST' && !assignmentRoute[2]) return handleAssignmentCreate(frame);
   if (rowId && m === 'DELETE') return handleAssignmentDelete(frame, rowId);
@@ -946,6 +939,7 @@ async function handleDayNotes(context: TripDataContext) {
     const dayId = id('day', noteRoute[1]);
     const day = c.days.find((x) => x.id === dayId);
     if (!day) throw new FamilyApiError(404, 'day_unavailable', 'Trip day unavailable.');
+    if (m !== 'GET' && !day.civilDay) unsupported('Use the numbered-day planner to edit notes on an undated trip.');
     const noteId = noteRoute[2] ? id('note', noteRoute[2]) : null;
     if (noteId && !c.notes.some((n) => n.id === noteId && n.civilDay === day.civilDay))
       throw new FamilyApiError(404, 'note_unavailable', 'Day note unavailable.');

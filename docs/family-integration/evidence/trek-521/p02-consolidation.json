@@ -1,0 +1,47 @@
+{
+  "format": "family-p02-consolidation-v1",
+  "status": "complete",
+  "origin": {
+    "repository": "Misael-L/FamilyTravelApp",
+    "commit": "fda19805c0dfe1c90a1736237b255cb4e4946aa9",
+    "license": "docs/backend-origin/LICENSE",
+    "notice": "docs/backend-origin/NOTICE.md"
+  },
+  "imported_files": 472,
+  "migration_count": 186,
+  "migration_bytes_unchanged": true,
+  "local_function_directories": 13,
+  "hosted_function_count": 12,
+  "linked_project_files_imported": 0,
+  "legacy_operational_handover_paths_not_duplicated": 515,
+  "verification": {
+    "origin_blobs_and_destination_hashes": "472 files verified against origin commit",
+    "initial_artifact_scan": "17030 text files scanned; zero findings before adding ignored dependency links",
+    "publication_regressions": {
+      "shell_checks_passed": 28,
+      "shell_checks_failed": 0,
+      "contract_cases_passed": 95
+    },
+    "cleanup_implicit_target": "Missing explicit endpoint refuses before curl; zero network calls",
+    "frontend_carryover": "120 files, 12 recorded revisions, 16 local patches and 42 additions verified",
+    "backend_types": "passed",
+    "backend_focused_tests": 52,
+    "client_focused_tests": 20,
+    "web_build": "passed; no deployment"
+  },
+  "intentional_changes": [
+    "Remove local Supabase connection state and production locator comments from imported operational references.",
+    "Use reserved fixture hostnames in two SQL suites.",
+    "Require an explicit cleanup probe target instead of silently defaulting to production.",
+    "Align local DB major to 17 because current immutable migrations require MAINTAIN.",
+    "Fail closed before any public push while the imported backend source/license boundary awaits review."
+  ],
+  "public_source_boundary": {
+    "status": "review required before a public release",
+    "reason": "Original backend LICENSE restricts use to private, non-commercial family use; existing website publisher otherwise archives all tracked files.",
+    "guard": "Publication stops before archive/public remote mutation when the backend origin manifest is present.",
+    "local_work": "Source consolidation, reconstruction and security preparation can continue without public publication."
+  },
+  "production_mutations": 0,
+  "old_backend_repository_changed": false
+}

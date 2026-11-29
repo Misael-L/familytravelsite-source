@@ -1,0 +1,260 @@
+{
+  "format": "family-s08c3c2b-CLI-write-profile-v1",
+  "date": "2026-11-28",
+  "implementation_base_commit": "08fdc507decb8a86db011678b64882836484cb74",
+  "operator_source_sha256": "31f25d7b3e9c07e2a11adffe37d15e0c2091bcd4d7c7124dcfd17d7abe73db6f",
+  "status": "local_service_tested",
+  "closed_profiles": [
+    "direct-postgres-193",
+    "cli-postgres-193"
+  ],
+  "historical_five_file_and_replay_guards_remain_direct_only": true,
+  "authenticated_login": "cli_login_postgres",
+  "effective_role": "postgres",
+  "session_authorization_is_not_reassigned": true,
+  "temporary_window_binds": [
+    "profile",
+    "requested_login",
+    "session_user",
+    "current_user",
+    "role OIDs and complete pg_roles metadata",
+    "outgoing membership catalog",
+    "credential expiry"
+  ],
+  "credential_admission": {
+    "finite_expiry_required": true,
+    "minimum_remaining_minutes": 20,
+    "refresh_during_window": "refused by pinned role metadata; explicit recovery remains a release-wide gate"
+  },
+  "whole_batch_deadlines": {
+    "one_absolute_transport_deadline": true,
+    "owner_maximum_seconds": 600,
+    "request_maximum_seconds": 30,
+    "response_and_remaining_lease_checked": true,
+    "no_reconnect_or_retry": true
+  },
+  "helper_tests": {
+    "maintenance_replay": 4,
+    "media_barrier": 2,
+    "media_controller": 20,
+    "release_maintenance_and_CLI_profile": 13,
+    "recovery_migration": 4,
+    "recovery_target": 4,
+    "framed_transport_and_target": 17,
+    "complete_Edge_input_binding": 9,
+    "total": 73
+  },
+  "source_exporter_regression_cases": 27,
+  "real_database_checks": {
+    "failure_identity_and_forward_readback": {
+      "direct_profile_still_securely_aborts186": {
+        "passed": true
+      },
+      "historical_direct_operator_refuses_CLI": {
+        "passed": true
+      },
+      "historical_replay_wrapper_refuses_CLI": {
+        "passed": true
+      },
+      "CLI_guard_refuses_missing_effective_role": {
+        "passed": true
+      },
+      "CLI_guard_refuses_other_authenticated_login": {
+        "passed": true
+      },
+      "CLI_guard_refuses_superuser_session": {
+        "passed": true
+      },
+      "DISCARD_preserves_authenticated_CLI_and_explicit_effective_postgres": {
+        "passed": true
+      },
+      "expired_CLI_profile_refused_on_already_open_connection": {
+        "passed": true
+      },
+      "insufficient_credential_runway_refuses_pause": {
+        "passed": true
+      },
+      "CLI_pause_binds_profile_roles_OIDs_and_memberships": {
+        "passed": true
+      },
+      "direct_profile_cannot_reuse_CLI_window": {
+        "passed": true
+      },
+      "direct_profile_cannot_reopen_CLI_window": {
+        "passed": true
+      },
+      "role_catalog_drift_refuses_bound_window": {
+        "passed": true
+      },
+      "membership_catalog_drift_refuses_bound_window": {
+        "passed": true
+      },
+      "effective_role_drift_cancels_capture_without_mutation": {
+        "passed": true
+      },
+      "transaction_owner_loss_cancels_capture_without_mutation": {
+        "passed": true
+      },
+      "CLI_failure_after_file_1_rolls_back_all_sources_and_receipts": {
+        "passed": true
+      },
+      "CLI_failure_after_file_2_rolls_back_all_sources_and_receipts": {
+        "passed": true
+      },
+      "CLI_failure_after_file_3_rolls_back_all_sources_and_receipts": {
+        "passed": true
+      },
+      "CLI_failure_after_file_4_rolls_back_all_sources_and_receipts": {
+        "passed": true
+      },
+      "CLI_failure_after_file_5_rolls_back_all_sources_and_receipts": {
+        "passed": true
+      },
+      "CLI_failure_after_file_6_rolls_back_all_sources_and_receipts": {
+        "passed": true
+      },
+      "CLI_failure_after_file_7_rolls_back_all_sources_and_receipts": {
+        "passed": true
+      },
+      "whole_batch_deadline_reaps_owner_and_rolls_back_prior_DDL": {
+        "passed": true
+      },
+      "CLI_all_seven_files_stay_uncommitted_until_explicit_commit": {
+        "passed": true
+      },
+      "unknown_commit_preserves193_and_pause_without_retry": {
+        "passed": true
+      },
+      "unknown_commit_is_terminal": {
+        "passed": true
+      },
+      "fresh_readback_validates_all_seven_exact_receipts_and_closed_commands": {
+        "passed": true
+      },
+      "secure_CLI_reopen_keeps193_and_removes_only_temporary_window": {
+        "passed": true
+      },
+      "reopen_enables_nine_current_commands_and_keeps_four_legacy_commands_retired": {
+        "passed": true
+      },
+      "all_owned_SQL_clients_reaped": {
+        "passed": true
+      }
+    },
+    "normal_commit_and_abort": {
+      "CLI_abort_keeps_exact186_and_reopens_original_scheduler": {
+        "passed": true
+      },
+      "CLI_abort_restores_all_six_original_worker_ACLs": {
+        "passed": true
+      },
+      "healthy_CLI_batch_is_uncommitted_until_explicit_commit": {
+        "passed": true
+      },
+      "healthy_CLI_commit_accepts_complete_framed_acknowledgement": {
+        "passed": true
+      },
+      "committed_CLI_result_cannot_be_reused_and_keeps_capture": {
+        "passed": true
+      },
+      "normal_commit_securely_reopens193_with_permanent_session_hook": {
+        "passed": true
+      },
+      "normal_reopen_enables_nine_and_retires_four_worker_commands": {
+        "passed": true
+      },
+      "normal_path_leaves_no_owned_SQL_client": {
+        "passed": true
+      }
+    },
+    "finite_expiry": {
+      "CLI_infinite_expiry_refused": {
+        "passed": true
+      },
+      "finite_CLI_expiry_and_runway_accepted_after_DISCARD": {
+        "passed": true
+      }
+    },
+    "total": 41
+  },
+  "real_HTTP_admission_cases": 15,
+  "HTTP_admission_executions": 30,
+  "exact_immutable_migrations": 7,
+  "initial_schema": 186,
+  "final_synthetic_schema": 193,
+  "export_command_resume": {
+    "enabled_current_commands": 9,
+    "retired_legacy_commands": 4,
+    "all_closed_during_window": 13
+  },
+  "production_qualification": {
+    "CLI_write_profile_locally_qualified": true,
+    "hosted_write_attempted": false,
+    "complete_release_sequence_qualified": false,
+    "installed_Edge_runtime_Auth_acceptance_pending": true,
+    "new_website_source_binding_pending": true
+  },
+  "private_proofs": [
+    {
+      "path": "/private/tmp/family-security-s08c3c2b-20261128/CLI-write-proof.json",
+      "sha256": "a3e2e0d21e5611b71c9888c34c7f0e79ad10ec34bb46306b07f67f649370deb3"
+    },
+    {
+      "path": "/private/tmp/family-security-s08c3c2b-ack-20261128/CLI-ack-proof.json",
+      "sha256": "5d91b79b993eee5cfcecf5f06df97b2129e7b0ad09ec9babc4e4f62c0e528d4d"
+    },
+    {
+      "path": "/private/tmp/family-security-s08c3c2b-ack-20261128/CLI-finite-expiry-proof.json",
+      "sha256": "67ed8f7f0e38a1b6c7d61a519f7498bb84a61a70b4f0b8359abcc6389b75075d"
+    },
+    {
+      "path": "/private/tmp/family-security-s08c3c2b-20261128/initial-HTTP-proof.json",
+      "sha256": "e3bf329dd7f6641b736b49ce39ce3f97b7191449d3cee67770466a4108fc5738"
+    },
+    {
+      "path": "/private/tmp/family-security-s08c3c2b-ack-20261128/initial-HTTP-proof.json",
+      "sha256": "e3bf329dd7f6641b736b49ce39ce3f97b7191449d3cee67770466a4108fc5738"
+    },
+    {
+      "path": "/private/tmp/family-security-s08c3c2b-20261128/cleanup-proof.json",
+      "sha256": "e86a2539f17e850d43b810278ea84df30f302c08f33fd78717c0c20888e8401d"
+    },
+    {
+      "path": "/private/tmp/family-security-s08c3c2b-ack-20261128/cleanup-proof.json",
+      "sha256": "c57db115c1d4db3069532f727b8c1c98fa4d2e09665edbe7d228fc6b640c4fe5"
+    },
+    {
+      "path": "/private/tmp/family-security-s08c3c2b-20261128/private-scope-proof.json",
+      "sha256": "8c9113a20405a1e007be70e7c92809efd86fc502beb8520d47ffb98d3196bfe1"
+    }
+  ],
+  "cleanup": {
+    "owned_containers_removed": 12,
+    "owned_RAM_volumes_removed": 6,
+    "owned_networks_removed": 2,
+    "original_Docker_resources_preserved": true,
+    "synthetic_dump_parts_removed": 35,
+    "source_backup_unchanged": true
+  },
+  "publication_scope": {
+    "source_commit": "08fdc507decb8a86db011678b64882836484cb74",
+    "reviewed_paths": [
+      "scripts/backend/psql_channel.py",
+      "scripts/backend/psql_channel.test.py"
+    ],
+    "exclusions": 649,
+    "exclusions_sha256": "6d2cf5e384097c831a223a1d924e2a0a1f16b8542add3551d7815342978aa861",
+    "unchanged_other_exclusion_rows": 647,
+    "mandatory_roots_unchanged": true,
+    "scanner_rules_unchanged": true
+  },
+  "hosted_changes": {
+    "database_migrations": 0,
+    "application_data": 0,
+    "Auth_policy": 0,
+    "Edge_deployments": 0,
+    "Cloudflare_activations": 0,
+    "credential_issuances": 0
+  },
+  "next": "S08c3c2c: qualify complete Edge/runtime/Auth installation checks and release-wide deadline/expiry recovery; then S08c3c3 prior-client, forward-failure and exact website/source acceptance."
+}

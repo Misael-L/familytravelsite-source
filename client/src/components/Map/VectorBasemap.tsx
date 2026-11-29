@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { TileLayer, useMap } from 'react-leaflet'
+import { TileLayer, useMap } from './leafletBinding'
 import L from 'leaflet'
 import type { MaplibreGL } from '@maplibre/maplibre-gl-leaflet'
 import {

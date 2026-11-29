@@ -1,0 +1,435 @@
+{
+  "format": "family-s08c-recovery-staging-checkpoint-v1",
+  "client_date": "2026-11-28",
+  "status": "S08c1_S08c2_tested; S08c3_rollout_controls_pending",
+  "candidate": {
+    "source_commit": "fe36f1a5ec5c33c97b203da101fa6b1b1152eb8a",
+    "release_id": "family-2026.11.28.1-rc.1",
+    "cloudflare_version": "0b939906-1e8c-48c5-91dc-9aee6875127e",
+    "dry_run_passed": true,
+    "inactive_version_uploaded": true,
+    "candidate_preview_access_challenged": true,
+    "active_deployment_unchanged": true,
+    "active_version": "55b5e0a2-4d51-40cb-b6c7-e6d128344a3e",
+    "source_published": false,
+    "production_activated": false,
+    "hosted_database_and_edge_changed": false
+  },
+  "website_build": {
+    "source_commit": "fe36f1a5ec5c33c97b203da101fa6b1b1152eb8a",
+    "release_id": "family-2026.11.28.1-rc.1",
+    "writer_profile": "primary-core-production-v1",
+    "map_profile": "maplibre-only-v1",
+    "fresh_source_export_and_npm_ci": true,
+    "source_and_dist_scans_passed": true,
+    "descriptor_entry": {
+      "path": "/assets/index-DLJRmk4x.js",
+      "bytes": 1234828,
+      "sha256": "8402a00985d1763389f5852bd0a54a5a0ac5b449dce126f73622574ec6c44510"
+    },
+    "files": 3798,
+    "asset_manifest_sha256": "28b4d59a31aac8f15f3543daed740215034190ae09aa5b9e713327dc9410a05b",
+    "record_scope": "Build-time proof before staging; subsequent inactive upload is recorded in candidate and hosted_effects."
+  },
+  "source_companion": {
+    "public_tag": "source-20261128-fe36f1a",
+    "private_source_commit": "fe36f1a5ec5c33c97b203da101fa6b1b1152eb8a",
+    "bound_workers_version": "0b939906-1e8c-48c5-91dc-9aee6875127e",
+    "retained_files": 18836,
+    "private_exclusions": 636,
+    "retained_manifest_sha256": "64bd1f6a003ff3c910ec7ab69351fbd003c20e72d7b73ae43f42e5b9a7d64e0a",
+    "exclusion_manifest_sha256": "1785161a40a07585b7fa835ac2cd8dfae8ee9e5dec7071cf9b08fbcb08f5607f",
+    "bound_export_matches_fresh_built_source": true,
+    "version_bound_scan_passed": true,
+    "published": false
+  },
+  "backup": {
+    "generation": "pre-security-cutover-20261128",
+    "complete_sha256": "1137c5069b00a1592132fa25ff1d9d38d3963919e9b584009ea67aa1930426cf",
+    "snapshot_created_at": "2026-11-28T20:58:50.453805+00:00",
+    "database_dump_sha256": "9712d0a626bde1a2b712f16b013a94b5619b142b5cbd202b196fc70e5dfd4886",
+    "verified_object_manifest_sha256": "6e07975fc315c002b6378d874cd86458d8da67030ee4c5f6d5268049aca3bf8e",
+    "verified_objects": 77040,
+    "recorded_media_bytes": 30091759257,
+    "independent_read_only_verify_exit": 0,
+    "snapshot_and_storage_worklist_share_read_only_transaction": true,
+    "completed_at_utc": "2026-11-28T21:02:25.747142+00:00",
+    "dump_bytes": 33397498,
+    "incremental": {
+      "prior_files_unavailable_or_invalid": 0,
+      "resumed_here": 0,
+      "reused_from_previous": 77040,
+      "to_transfer": 0
+    },
+    "source_archive_preserved": true,
+    "previous_generation_modified": false,
+    "independent_verify_scope": "Separate invocation reopens the completed generation and rehashes all stored media plus database/source archive commitments.",
+    "tooling_source_sha256": {
+      "family_backup.py": "a57bf24b1e586ac2a1b908ae52a536d824d3c151acec0ca44ce99c322f0d9278",
+      "incremental_backup.py": "9f47f4a1784b4a0b74115bb7d26444e6ad2a38f717faa2c87b10881063a113de"
+    },
+    "credential_disposition": "CLI-managed temporary database credential parsed in memory; source session and pg_dump enforce read-only/verified TLS and postgres role. No saved credential or existing user password reset. Only named existing Storage credentials read for the export."
+  },
+  "fresh_restore": {
+    "format": "family-offline-cold-recovery-proof-v1",
+    "source_backup_snapshot": "2026-11-28T20:58:50.453805+00:00",
+    "backup_dump_sha256": "9712d0a626bde1a2b712f16b013a94b5619b142b5cbd202b196fc70e5dfd4886",
+    "verified_objects_manifest_sha256": "6e07975fc315c002b6378d874cd86458d8da67030ee4c5f6d5268049aca3bf8e",
+    "archive_copy_projections": 276,
+    "archived_rows": 300227,
+    "all_archive_projections_identical": true,
+    "multiset_sha256_with_duplicate_multiplicity": true,
+    "projection_manifest_sha256": "2178a608c912bae376d244676f4d7c02f435e3c1a35a70d06d3638d4c6648e7f",
+    "source_role_attributes_identical": 32,
+    "source_memberships_identical": 22,
+    "restore_mode": "bounded-ram-v1; no persistent mount, network or published port",
+    "media_bytes_uploaded": false,
+    "full_project_recovery_acceptance": false,
+    "production_mutations": 0,
+    "independent_sql_projection_row_count": 300227,
+    "archived_sequence_values_identical": 6,
+    "catalog_checks_passed": true
+  },
+  "fresh_replay": {
+    "format": "family-offline-exact-replay-v1",
+    "catalog_count": 191,
+    "baseline_count": 186,
+    "replayed_migrations": [
+      {
+        "file": "20261127043658_family_security_session_and_profile_boundary.sql",
+        "sha256": "f77790bf739ccd979ecc712d2eb7dce3623875d28b890c24baaa4fabcc5b6ab1",
+        "direct_managed_login": true,
+        "injected_failure_sqlstate": "22012",
+        "failed_schema_unchanged": true,
+        "failed_ledger_unchanged": true,
+        "applied": true,
+        "migration_count": 187
+      },
+      {
+        "file": "20261127053613_family_private_api_assurance.sql",
+        "sha256": "e32c47523811b565a270deb61ad50dbdb236b09b4b522e8f8879dc0763c56fa0",
+        "direct_managed_login": true,
+        "injected_failure_sqlstate": "22012",
+        "failed_schema_unchanged": true,
+        "failed_ledger_unchanged": true,
+        "applied": true,
+        "migration_count": 188
+      },
+      {
+        "file": "20261127062547_family_invitation_request_boundary.sql",
+        "sha256": "2a77834224be67474008a7b26fbc237aeb7c56d722d51e566792030391f74ba8",
+        "direct_managed_login": true,
+        "injected_failure_sqlstate": "22012",
+        "failed_schema_unchanged": true,
+        "failed_ledger_unchanged": true,
+        "applied": true,
+        "migration_count": 189
+      },
+      {
+        "file": "20261127064913_family_trip_file_read_boundary.sql",
+        "sha256": "0bbdd056ee4a79126e4109d1b841fc16f88005c2fb49e06ca34a43cc94c81d15",
+        "direct_managed_login": true,
+        "injected_failure_sqlstate": "22012",
+        "failed_schema_unchanged": true,
+        "failed_ledger_unchanged": true,
+        "applied": true,
+        "migration_count": 190
+      },
+      {
+        "file": "20261127071209_family_registered_image_boundary.sql",
+        "sha256": "7b7eaefd7b33bd6d0bd8f86c4d0914098db7a233189a9bd0671b07779be23058",
+        "direct_managed_login": true,
+        "injected_failure_sqlstate": "22012",
+        "failed_schema_unchanged": true,
+        "failed_ledger_unchanged": true,
+        "applied": true,
+        "migration_count": 191
+      }
+    ],
+    "schema191_digest": "ca272cfde63cf4da7e4bced8d57ff4ea7ab0f93edb78e1c0992e7ec4dc70fc28",
+    "source_sql_modified": false,
+    "migration_role_elevated": false,
+    "ledger_original_source_one_array_element": true,
+    "exact_cli_statement_array_reproduction": false,
+    "production_mutations": 0
+  },
+  "fresh_contracts": {
+    "format": "family-restored-candidate-contracts-v1",
+    "sql_suites": [
+      {
+        "file": "supabase/tests/family_security_session_boundary.sql",
+        "source_sha256": "5ba4a2c4f97fb41ca38643463559cd4e204d40ea975c978f58d0ed1cbd8f49c8",
+        "assertions": 74,
+        "all_passed": true,
+        "fixtures_rolled_back": true,
+        "test_source_unchanged": true
+      },
+      {
+        "file": "supabase/tests/family_private_api_assurance.sql",
+        "source_sha256": "b3337c4091470e1a3cbe7deb5f985f0e4692d388547c37e9ecef37df0d9fa13e",
+        "assertions": 36,
+        "all_passed": true,
+        "fixtures_rolled_back": true,
+        "test_source_unchanged": true
+      },
+      {
+        "file": "supabase/tests/family_flexible_trip_calendar.sql",
+        "source_sha256": "77639a532531e40d4b44ea2e19b60ac81a33af3605faf4ab4bf24dc896ea4c96",
+        "assertions": 30,
+        "all_passed": true,
+        "fixtures_rolled_back": true,
+        "test_source_unchanged": true
+      },
+      {
+        "file": "supabase/tests/family_new_trip_cover.sql",
+        "source_sha256": "fab4e542216f7bfb6bb9658bf282a3040b0e6b85f24f97a2f0d47b48d6dd8de7",
+        "assertions": 6,
+        "all_passed": true,
+        "fixtures_rolled_back": true,
+        "test_source_unchanged": true
+      }
+    ],
+    "total_sql_assertions": 146,
+    "unchanged_archived_storage_object_policies": 29,
+    "added_restrictive_authenticated_storage_policies": 4,
+    "auth_storage_http_services_attached": false,
+    "hosted_acceptance_claimed": false,
+    "production_mutations": 0
+  },
+  "fresh_preservation": {
+    "format": "family-migration-preservation-v1",
+    "archived_projections_preserved": 276,
+    "archived_rows_preserved": 300227,
+    "old_migration_ledger_rows_preserved": 186,
+    "new_migration_ledger_rows": 5,
+    "new_columns_excluded_from_original_projection": true,
+    "all_original_projection_multisets_match": true,
+    "original_role_records_preserved": 32,
+    "original_memberships_preserved": 22,
+    "archived_sequence_states_preserved": 6,
+    "production_mutations": 0
+  },
+  "fresh_final": {
+    "final_schema_identical_after_rollback_only_suites": true,
+    "final_migration_count": 191,
+    "bootstrap_replay_refused": true,
+    "set_role_from_bootstrap_replay_refused": true,
+    "original_data_after_contract_suites_verified": true,
+    "target_guard_revalidated": true
+  },
+  "fresh_cleanup": {
+    "only_task_created_target_removed": true,
+    "ram_copy_discarded": true,
+    "new_persistent_volumes_created": 0,
+    "docker_disk_allocation_changed": false,
+    "preexisting_resources_pruned": false,
+    "target_removed_confirmed": true,
+    "hosted_changes": 0
+  },
+  "artifact_browser": {
+    "tests": 4,
+    "desktop_and_phone": true,
+    "same_uploaded_asset_bytes": true,
+    "server": "Qualified Wrangler 4.169.0, loopback only",
+    "cases": "Headers and no-store descriptor; real HEIC decode, Blob worker, image preview and sandboxed print frame.",
+    "source_test_bodies_modified": false,
+    "actual_auth_or_family_commands": false,
+    "initial_environment_issue": "Separate Playwright Chromium cache absent; rerun uses already installed Chrome and passes."
+  },
+  "preview_and_production_verification": {
+    "production_release": "family-2026.11.26.3",
+    "production_entry_sha256": "0188efd766cfbea51c3a92761d9e206c66a7257306e70a5acf5d8d1246f26d65",
+    "production_entry_unchanged": true,
+    "candidate_gate_checks": [
+      {
+        "path": "/",
+        "status": 302,
+        "Access_challenge": true
+      },
+      {
+        "path": "/dashboard",
+        "status": 302,
+        "Access_challenge": true
+      },
+      {
+        "path": "/assets/index-DLJRmk4x.js",
+        "status": 302,
+        "Access_challenge": true
+      }
+    ],
+    "unattended_sign_in_attempted": false
+  },
+  "verification_client_issue": {
+    "initial_probe": "Default Python urllib client received 403 / Cloudflare 1010 before reaching Access. No version uploaded on that attempt.",
+    "resolution": "Fresh Chrome confirms 302 to owner Access. A descriptive FamilyReleaseVerification/1.0 client then passes the same strict checks. No Cloudflare security setting changed.",
+    "official_documentation": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1010/"
+  },
+  "prepared_migrations": [
+    {
+      "file": "20261127043658_family_security_session_and_profile_boundary.sql",
+      "sha256": "f77790bf739ccd979ecc712d2eb7dce3623875d28b890c24baaa4fabcc5b6ab1"
+    },
+    {
+      "file": "20261127053613_family_private_api_assurance.sql",
+      "sha256": "e32c47523811b565a270deb61ad50dbdb236b09b4b522e8f8879dc0763c56fa0"
+    },
+    {
+      "file": "20261127062547_family_invitation_request_boundary.sql",
+      "sha256": "2a77834224be67474008a7b26fbc237aeb7c56d722d51e566792030391f74ba8"
+    },
+    {
+      "file": "20261127064913_family_trip_file_read_boundary.sql",
+      "sha256": "0bbdd056ee4a79126e4109d1b841fc16f88005c2fb49e06ca34a43cc94c81d15"
+    },
+    {
+      "file": "20261127071209_family_registered_image_boundary.sql",
+      "sha256": "7b7eaefd7b33bd6d0bd8f86c4d0914098db7a233189a9bd0671b07779be23058"
+    }
+  ],
+  "prepared_edge_inputs": [
+    {
+      "name": "approve-access-request",
+      "previous_version": 5,
+      "previous_artifact_sha256": "ea6999a3918999ba8abae72a61ac5682d4af8118eb295f541f165c7966120f0a",
+      "verify_jwt": true,
+      "previous_files": [
+        {
+          "file": "index.ts",
+          "sha256": "77c5563b13838d135a031ab545ae0d8abd4f24c6f79f0686770c93fe8c3193eb"
+        }
+      ],
+      "candidate_files": [
+        {
+          "file": "index.ts",
+          "sha256": "1a17915e311672e85365dcea4da771ee2128f8fce1144a05a6159d74769082af"
+        }
+      ],
+      "automatic_security_downgrade_prepared": false
+    },
+    {
+      "name": "finalize-private-upload",
+      "previous_version": 7,
+      "previous_artifact_sha256": "6da7d5775b502acb102db0d0f5419a67e90ec7e190158ba7ce00a04bd773a38b",
+      "verify_jwt": true,
+      "previous_files": [
+        {
+          "file": "index.ts",
+          "sha256": "d907565181e52b756360ca187f30b0c28b00741bdda0f87866cd3989fd9d3ea4"
+        },
+        {
+          "file": "inspect.ts",
+          "sha256": "dd6c4e237117071de513deabb05f2e3d7c6d1e9d005cd0d2b77cd51751b23a51"
+        }
+      ],
+      "candidate_files": [
+        {
+          "file": "index.ts",
+          "sha256": "b9c94fb866c273bb301a823e26667c43978327dee72bdb703886589351f61717"
+        },
+        {
+          "file": "inspect.ts",
+          "sha256": "db8b3b86ca52ee00ee5ec507d49dd473eb56b079134fb305a827a656ac36b9c1"
+        }
+      ],
+      "automatic_security_downgrade_prepared": false
+    },
+    {
+      "name": "get-family-export-download",
+      "previous_version": 1,
+      "previous_artifact_sha256": "802571ecdedc524a85c117cd9eaeae96993bf103b6bc00cc25d9834c610e76c2",
+      "verify_jwt": true,
+      "previous_files": [
+        {
+          "file": "index.ts",
+          "sha256": "8eb39cadb587fc0bac0c46e1d513af723f3b179eb285acc72ef80fb2f1d82ec7"
+        },
+        {
+          "file": "guards.ts",
+          "sha256": "a76930218b9725d0faffc97839774855a47c0c19f900167a6fe9163875e95696"
+        }
+      ],
+      "candidate_files": [
+        {
+          "file": "guards.ts",
+          "sha256": "f7d18ef679d057f17ccb451d573a7a25c514a137dc6a4c5fb4f4dfa3c524dab3"
+        },
+        {
+          "file": "index.ts",
+          "sha256": "05a36c7373a44e8e436c90e7353f9c09abf60666345b371554cb626314798b38"
+        }
+      ],
+      "automatic_security_downgrade_prepared": false
+    }
+  ],
+  "prepared_auth_policy": {
+    "patch": {
+      "password_hibp_enabled": true
+    },
+    "expected_previous": {
+      "password_hibp_enabled": false,
+      "disable_signup": true
+    },
+    "rollback_value": {
+      "password_hibp_enabled": false
+    },
+    "applied": false
+  },
+  "rollback_preparation": {
+    "website_previous_version": "55b5e0a2-4d51-40cb-b6c7-e6d128344a3e",
+    "edge_preimages_preserved": true,
+    "auth_previous_value_preserved": true,
+    "fresh_database_media_generation_verified": true,
+    "post_activation_database_downgrade_qualified": false,
+    "controlled_maintenance_drain_and_restore_qualified_for_this_candidate": false,
+    "remaining": "S08c3: qualify controlled write pause/drain, deployment order, old-client compatibility and failure recovery before activation. Keep new security fences rather than silently returning to vulnerable preimages.",
+    "previous_role_setting_receipt_sha256": "35a5935d1a97e8fb5f693c7038886e48ab4ff3f365dfb76d0c3f715fd3d5d4df",
+    "edge_preimage_receipt_sha256": "656d28b9eb29f16a86b2f805e64aae31dd3190bb3b1f3bd38e494d1776c6a5ef"
+  },
+  "private_recipe_sha256": {
+    "capture-fresh.py": "f830ebd9a4e8ee17cb8419a6796a39504c8b5df5381633e8d8454b568ae8dca4",
+    "build-candidate.py": "0fb51b5d7b3e14ccde130d36ed2f95b3ab81a501c872fbd4026e60d3737dc981",
+    "browser.config.mts": "c9537fdbcb82519a00853ae143b2f85042d76ddfc264660cabb17c4da082b227",
+    "test-artifact.py": "78f3d8871643d452ee9767533321534e0f727fb73176cf7b4afe3e53c1f9cd69",
+    "probe-access.mjs": "ca819051e2518084d3e8443265da7131f6fc719c90a87c9678f8b94229e6cec7",
+    "stage-cloudflare.py": "ccaaf8aa9ee59bff263ae50460ae56cd1d114d885b11c4d25210d1fc9a66c55b",
+    "prepare-release-inputs.py": "897dde9e94476329bfd9b27dcc9b26cd6ecf2cbe77fb92a1de31a3c15c1be70d"
+  },
+  "private_fresh_recovery_recipe_sha256": {
+    "configure-managed-role.py": "1eba7f4e40067b3b11d792b4f738f617e53753e824cdc44908f269781ae06f2f",
+    "finalize-proof.py": "68ac23175e4485296cc479719ce1f6adf58e92ccd08f14156ebc60c234160f27",
+    "rehearse.py": "0dd822003874be5253492867e9960bb0dad08f0058126a9c31d5d41cec798851",
+    "replay-exact.py": "5a172287520ad33c4b6f1a52f3f5f2d526084f1de33446b58f3aa7f371526e51",
+    "run-verification.py": "55275a1195ca7f28e465a818c716a1478fcdaf2e9a5c09a7b6969e7e5a1e5915",
+    "verify-catalog.py": "4b3496e821dee485825245d03a6a4cc5254bd4a7644cd7a52a41fcf6621ba8d8",
+    "verify-contracts.py": "757b52a2cc811ae1e30eb3622608ad8cfe960a51cddf6925858214e05d6c92bf",
+    "verify-preservation.py": "0d64e6cc0130bead18996bfa07fdaed479e46555e6092c6c4da0ccfac3728dd9",
+    "verify-projections.py": "f534593223fb8395c15b5a9d070600299b4301f4ca60d2f8751f3323479fd966"
+  },
+  "private_proof_sha256": {
+    "capture-proof-private.json": "5c4967b932bf1f6eb999a96d461a48379f4f370e1824356122da09aec3b528f8",
+    "website-build-proof.json": "304daf209f26000091466e3780bfcfbb5a7acc5e79ec6c631f60bdd3a229cdb2",
+    "cloudflare-stage-proof.json": "c11066adb2bf98ff7e2b9f47fa04a9c25ff29a3b6b0ccccd719fa72c8c14855f",
+    "route-verification-proof.json": "cf33b659dd6a8527c378e6ea9758d2865a07d2994d7225a13dd27a3845980fe0",
+    "release-inputs-proof.json": "d76f326066f4fb9028886a0be633ae1a5def3156f12fe3c0fcfa128ca62dd877"
+  },
+  "hosted_effects": {
+    "inactive_cloudflare_version_created": "0b939906-1e8c-48c5-91dc-9aee6875127e",
+    "production_traffic_changed": false,
+    "application_schema_or_data_migration_applied": false,
+    "edge_function_changed": false,
+    "Auth_policy_changed": false,
+    "source_mirror_published": false,
+    "cron_or_cleanup_state_changed": false,
+    "operator_or_QA_Auth_account_changed": false,
+    "CLI_managed_temporary_database_login_used": true
+  },
+  "limits": [
+    "The new generation is a verified point-in-time backup, not a write-frozen cutover barrier; recheck/capture at the controlled rollout if live state changes.",
+    "Media were locally rehashed and preserved; bytes were not uploaded to an isolated Storage server and a full managed-project restore is not claimed.",
+    "SQL uses simulated claims on isolated restored data; four artifact browser checks do not replace real Auth/Storage/SDK or full application hosted acceptance.",
+    "Rollback preimages are preserved; controlled write pause/drain, deployment order, old-client compatibility and failure recovery still require S08c3 qualification. No post-activation database downgrade is claimed.",
+    "Candidate is Access protected and inactive. Its five migrations, three Edge patches, one-field Auth policy and source publication remain unapplied.",
+    "The v5.2.2 upgrade remains deferred; this batch does not complete the existing gated Family workflows."
+  ],
+  "next": "S08c3: qualify controlled write pause/drain, exact deployment ordering and failure recovery, including old-client compatibility, then S08d hosted acceptance and the prepared release decision."
+}

@@ -1,5 +1,6 @@
 import { renderHook, waitFor, act } from '@testing-library/react'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
+import * as roadtripScope from '../../integrations/family/routePlanningPreview'
 
 const { roadtripApi } = vi.hoisted(() => ({
   roadtripApi: {
@@ -7,6 +8,7 @@ const { roadtripApi } = vi.hoisted(() => ({
     addVia: vi.fn(),
     moveVia: vi.fn(),
     removeVia: vi.fn(),
+    reanchorVias: vi.fn(),
   },
 }))
 vi.mock('../../api/client', () => ({ roadtripApi }))
@@ -55,6 +57,17 @@ beforeEach(() => {
 })
 
 describe('useRoadtripVias', () => {
+  it('does not send a positional reanchor while editing the day plan on a hosted Family trip', async () => {
+    const savedRoute = vi.spyOn(roadtripScope, 'isHostedRoadtripToursReadOnly').mockReturnValue(true)
+    try {
+      const { result } = renderHook(() => useRoadtripVias(7, false))
+      await result.current.reanchor(1, { vias: [], remove: [1] })
+      expect(roadtripApi.reanchorVias).not.toHaveBeenCalled()
+    } finally {
+      savedRoute.mockRestore()
+    }
+  })
+
   it('FE-ROADTRIP-VIAS-001: asks once for the whole trip, not once per day', async () => {
     roadtripApi.listVias.mockResolvedValue({ vias: [via({ id: 1, day_id: 1 }), via({ id: 2, day_id: 2 })] })
 

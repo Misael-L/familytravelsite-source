@@ -1,6 +1,7 @@
 import type { TranslationStrings } from '../types';
 
 const settings: TranslationStrings = {
+  'settings.about.licenses': 'Licenses and credits',
   'settings.offline.retained.export': 'Export retained work',
   'settings.offline.notice.plannerScope': 'Full offline preparation is not connected for this planner. Scoped planner views remain separate from the shared trip cache.',
   'settings.offline.notice.localChanges': 'Some trips were not refreshed to preserve local edits. Resolve pending work, then sync again.',

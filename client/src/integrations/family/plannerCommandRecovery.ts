@@ -5,6 +5,7 @@ import {
 import type { NativeStaySessionEnvironment } from './nativeStayCommandSession';
 import { packingRecoveryQualificationEnabled } from './offlineTripQualification';
 import { createPlannerArrangementRecovery } from './plannerArrangementRecovery';
+import { createPlannerBookingCreationRecovery } from './plannerBookingCreationRecovery';
 import { createPlannerCreationRecovery } from './plannerCreationRecovery';
 import { createPlannerEditorRecovery } from './plannerEditorRecovery';
 import { createPlannerNativeStayRecovery } from './plannerNativeStayRecovery';
@@ -29,14 +30,16 @@ export function createPlannerCommandRecovery(
     ? createPlannerNativeStayRecovery(repo, trip, environment)
     : null;
   const creation = createPlannerCreationRecovery(repo, trip, environment);
+  const bookings = createPlannerBookingCreationRecovery(repo, trip, environment);
   const edits = createPlannerEditorRecovery(repo, trip, environment);
   const arrangements = createPlannerArrangementRecovery(repo, trip, environment);
   const packing = createPlannerPackingRecovery(repo, trip, { ...environment, bagCommands: qualified }),
     tasks = createPlannerTaskRecovery(repo, trip, environment);
   return {
     ...(qualified ? { replacement: packing.replacement, replacements: packing.replacements } : {}),
-    async inspect(visible) {
+    async inspect(visible, signal) {
       return (
+        (await bookings.inspect(visible, signal)) ??
         (await creation.inspect(visible)) ??
         (await edits.inspect(visible)) ??
         (await arrangements.inspect(visible)) ??

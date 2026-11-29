@@ -18,7 +18,7 @@ function ResetPasswordPage() {
     navigate, token,
     familyRecoveryPending, familyRecoveryReady,
     pw, setPw, pw2, setPw2, showPw, setShowPw,
-    mfaCode, setMfaCode, mfaRequired, error, success, isLoading,
+    mfaCode, setMfaCode, mfaRequired, error, success, unconfirmed, isLoading,
     handleSubmit,
   } = useResetPassword()
 
@@ -54,6 +54,25 @@ function ResetPasswordPage() {
           border: 'none', borderRadius: 12, fontSize: 'calc(14px * var(--fs-scale-body, 1))', fontWeight: 700,
           cursor: 'pointer', fontFamily: 'inherit',
         }}>{t('login.signIn')}</button>
+      </div>
+    )
+  }
+
+  if (unconfirmed) {
+    return shell(
+      <div style={{ textAlign: 'center', padding: '12px 0' }}>
+        <AlertTriangle size={28} style={{ margin: '0 auto 16px', color: '#92400e' }} />
+        <h1 style={{ fontSize: 'calc(22px * var(--fs-scale-title, 1))', fontWeight: 700, color: '#111827', margin: '0 0 10px 0' }}>
+          {t('login.resetPasswordUnconfirmedTitle')}
+        </h1>
+        <p style={{ fontSize: 'calc(14px * var(--fs-scale-body, 1))', color: '#4b5563', lineHeight: 1.55, margin: 0 }}>
+          {t('login.resetPasswordUnconfirmedBody')}
+        </p>
+        <button type="button" onClick={() => navigate('/forgot-password')} style={{
+          marginTop: 24, padding: '11px 22px', background: '#111827', color: 'white',
+          border: 'none', borderRadius: 12, fontSize: 'calc(14px * var(--fs-scale-body, 1))', fontWeight: 700,
+          cursor: 'pointer', fontFamily: 'inherit',
+        }}>{t('login.forgotPasswordSubmit')}</button>
       </div>
     )
   }

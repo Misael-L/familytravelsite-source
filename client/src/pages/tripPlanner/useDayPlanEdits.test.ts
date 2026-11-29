@@ -6,12 +6,21 @@
 // stand-ins, so each case can read which vias were carried along.
 import { act, renderHook } from '@testing-library/react'
 import { useTripStore, type TripStoreState } from '../../store/tripStore'
+import { installPlannerAssignmentPort } from '../../repo/plannerAssignmentPort'
+import { installPlannerCreationPort } from '../../repo/plannerCreationPort'
 import { resetAllStores } from '../../../tests/helpers/store'
-import { buildAssignment, buildDay, buildPlace } from '../../../tests/helpers/factories'
+import { buildAssignment, buildDay, buildPlace, buildTrip } from '../../../tests/helpers/factories'
 import type { Assignment } from '../../types'
 import type { Translate } from './plannerTypes'
 import type { RoadtripFeed } from './useRoadtripFeed'
 import { useDayPlanEdits } from './useDayPlanEdits'
+
+const preview = vi.hoisted(() => ({ active: vi.fn(() => false), allowed: vi.fn(() => false) }))
+vi.mock('../../integrations/family/routePlanningPreview', async importOriginal => ({
+  ...await importOriginal<typeof import('../../integrations/family/routePlanningPreview')>(),
+  isFamilyRoutePlanningPreview: preview.active,
+}))
+vi.mock('../../integrations/family/previewTourAssignment', () => ({ canAssignPreviewTour: preview.allowed }))
 
 type Options = Parameters<typeof useDayPlanEdits>[0]
 type Undo = () => Promise<void>
@@ -63,6 +72,8 @@ const settle = () => act(async () => { await new Promise(resolve => setTimeout(r
 
 beforeEach(() => {
   vi.clearAllMocks()
+  preview.active.mockReturnValue(false)
+  preview.allowed.mockReturnValue(false)
   resetAllStores()
   actions = makeActions()
   vias = { byDay: { 10: [{ id: 7, after_order_index: 0, lat: 50, lng: 10.2 }] }, reanchor: vi.fn(async () => undefined) }
@@ -85,6 +96,35 @@ beforeEach(() => {
 })
 
 describe('useDayPlanEdits', () => {
+  it('assigns only a permitted preview tour, and Undo removes only the returned visit', async () => {
+    preview.active.mockReturnValue(true)
+    useTripStore.setState({ trip: buildTrip({ id: 42 }) })
+    const execute = vi.fn(async () => ({ state: 'published' as const }))
+    const releaseAssignment = installPlannerAssignmentPort({ execute })
+    const releaseCreation = installPlannerCreationPort({
+      beginForm: vi.fn(), cancelForm: vi.fn(), createForm: vi.fn(), assign: vi.fn(), reportError: vi.fn(),
+    })
+    try {
+      const { result } = renderEdits()
+      await expect(result.current.handleAssignToDay(3, 12)).resolves.toBe(false)
+      preview.allowed.mockReturnValue(true)
+      await expect(result.current.handleAssignToDay(4, 12)).resolves.toBe(false)
+      useTripStore.setState({ assignments: { ...useTripStore.getState().assignments,
+        11: [buildAssignment({ id: 111, day_id: 11, place_id: 3, place: summit })],
+      } })
+      await expect(result.current.handleAssignToDay(3, 11)).resolves.toBe(false)
+      await expect(result.current.handleAssignToDay(3, 12)).resolves.toBe(true)
+      expect(actions.assignPlaceToDay).toHaveBeenCalledExactlyOnceWith(42, 12, 3, undefined)
+      expect(fixed.reloadTourPlaceIds).toHaveBeenCalledTimes(1)
+      await lastUndo()()
+      expect(execute).toHaveBeenCalledWith({ action: 'remove', trip: 42, day: 12, visit: 555 })
+      expect(fixed.reloadTourPlaceIds).toHaveBeenCalledTimes(2)
+      expect(vias.reanchor).not.toHaveBeenCalled()
+    } finally {
+      releaseCreation()
+      releaseAssignment()
+    }
+  })
   it('FE-TP-DAYPLAN-001: with no day chosen nothing is assigned, and a tour already on the day is not added twice', async () => {
     const { result } = renderEdits({ selectedDayId: null })
 

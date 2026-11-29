@@ -1,9 +1,9 @@
 import type L from 'leaflet';
 import { useEffect, useRef } from 'react';
-import { useMap } from 'react-leaflet';
 import type { Place } from '../../types';
 import { frameLng } from '../../utils/lngFrame';
 import type { ViewportPadding } from '../../utils/mapViewport';
+import { useMap } from './leafletBinding';
 import { useLngFrame } from './lngFrameContext';
 import { isUnderChrome } from './mapChromePadding';
 import { selectedPlaceTarget } from './selectedPlaceTarget';

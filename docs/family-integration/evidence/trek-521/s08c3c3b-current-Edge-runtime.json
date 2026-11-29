@@ -1,0 +1,302 @@
+{
+  "format": "family-s08c3c3b-current-Edge-runtime-v1",
+  "date": "2026-11-29",
+  "status": "local_exact_artifact_and_Storage_tested",
+  "implementation_commit": "7801cbfef0355d8be2846dcb0ef57defdc4c91e4",
+  "qualified_schema": 193,
+  "qualified_database_engine": "17.12.0.000",
+  "build": {
+    "format": "family-current-Edge-runtime-build-v1",
+    "image": "sha256:7fbc6f3c4b8a965748f170ff71cc9639cabc2c44b148cf21d0c10ded08d85122",
+    "candidate_manifest_sha256": "4feac63e18984a0371783101eb2fb8d9bffc6227218883d7f028e6e34d90471a",
+    "SDK_sha256": "d9f371683cbc5a3396d5766fa2608e6a8333281f7b97da241d3a68b06a076be7",
+    "network_during_build": "none",
+    "functions": {
+      "approve-access-request": {
+        "raw_file_set_sha256": "c020d76f2555dafe327fe4ce517765ca698ca5a9290d5a229697496e614f62b4",
+        "eszip_sha256": "fa2b861e5e4908a43959ea67adb21ed4ac14232acc53cc845bd34f9292e518b4",
+        "bytes": 602079,
+        "built_networkless": true
+      },
+      "finalize-private-upload": {
+        "raw_file_set_sha256": "287e6ddc0360317ac990347343d83265f4e731e9e2e97970a1dcbd3e065c6761",
+        "eszip_sha256": "6ef40d1e33e1a8fe636250bc53873db0658a09e5c675cd5d4da0712b52ccb0d2",
+        "bytes": 637661,
+        "built_networkless": true
+      },
+      "get-family-export-download": {
+        "raw_file_set_sha256": "e7ff8dd7151d0890ea54a008cee52999e536ab912b55af553aaff6f4af3fa5a2",
+        "eszip_sha256": "c1b02b947109ba85c4770a23e335efb7937bb39480be2ec2c05cb029fd734e6c",
+        "bytes": 604176,
+        "built_networkless": true
+      },
+      "dispatch-family-exports": {
+        "raw_file_set_sha256": "e9d444725fb99748a14ba6f773372c25df5cac3674fe3f8349ce19fe55725894",
+        "eszip_sha256": "a915264f3a1dbeed35a2bd9e3ca7e0b5c4ce6b38e6c155d1ef9533a9317ad402",
+        "bytes": 614872,
+        "built_networkless": true
+      }
+    },
+    "hosted_changes": 0
+  },
+  "authenticated_runtime": {
+    "check_count": 49,
+    "checks": {
+      "approve-access-request_anonymous_denied": {
+        "passed": true
+      },
+      "approve-access-request_CORS": {
+        "passed": true
+      },
+      "finalize-private-upload_anonymous_denied": {
+        "passed": true
+      },
+      "finalize-private-upload_CORS": {
+        "passed": true
+      },
+      "get-family-export-download_anonymous_denied": {
+        "passed": true
+      },
+      "get-family-export-download_CORS": {
+        "passed": true
+      },
+      "dispatch-family-exports_anonymous_denied": {
+        "passed": true
+      },
+      "dispatch-family-exports_CORS": {
+        "passed": true
+      },
+      "actual_owner_MFA": {
+        "passed": true
+      },
+      "guest_cannot_approve_or_invite": {
+        "passed": true,
+        "status": 404
+      },
+      "foreign_family_cannot_approve_or_invite": {
+        "passed": true,
+        "status": 404
+      },
+      "stale_aal1_cannot_approve_or_invite": {
+        "passed": true,
+        "status": 404
+      },
+      "owner_approves_existing_Auth_account_through_actual_SDK": {
+        "passed": true,
+        "status": 200
+      },
+      "approval_links_exact_Family_person_and_role": {
+        "passed": true
+      },
+      "completed_approval_replay_does_not_reinvite": {
+        "passed": true
+      },
+      "stale_assurance_finalizer_stops_before_privileged_stat": {
+        "passed": true
+      },
+      "guest_cannot_register_another_upload": {
+        "passed": true
+      },
+      "foreign_family_cannot_register_another_upload": {
+        "passed": true
+      },
+      "pending_private_file_hidden_from_peer": {
+        "passed": true
+      },
+      "actual_finalizer_registers_private_attachment": {
+        "passed": true,
+        "status": 200
+      },
+      "finalizer_registration_retry_keeps_same_file": {
+        "passed": true
+      },
+      "peer_reads_registered_original_bytes": {
+        "passed": true
+      },
+      "MIME_mismatch_is_rejected_and_candidate_bytes_retained": {
+        "passed": true
+      },
+      "rejected_candidate_is_not_registered": {
+        "passed": true
+      },
+      "actual_finalizer_hashes_and_registers_owner_avatar": {
+        "passed": true
+      },
+      "owner_avatar_is_linked_to_current_person": {
+        "passed": true
+      },
+      "Family_peer_can_read_registered_avatar_bytes": {
+        "passed": true
+      },
+      "pending_collection_cover_is_hidden_from_peer": {
+        "passed": true
+      },
+      "actual_finalizer_registers_collection_cover": {
+        "passed": true
+      },
+      "registered_collection_cover_is_Family_readable": {
+        "passed": true
+      },
+      "pending_journey_photo_is_hidden_from_viewer": {
+        "passed": true
+      },
+      "actual_finalizer_registers_journey_photo": {
+        "passed": true
+      },
+      "registered_journey_photo_is_viewer_readable": {
+        "passed": true
+      },
+      "foreign_Family_cannot_read_registered_journey_photo": {
+        "passed": true
+      },
+      "actual_dispatcher_builds_uploads_and_completes_export": {
+        "passed": true,
+        "status": 200
+      },
+      "completed_export_binds_actual_bytes_digest_and_attempt_path": {
+        "passed": true
+      },
+      "real_download_signer_delivers_completed_snapshot": {
+        "passed": true
+      },
+      "guest_cannot_sign_export_or_invoke_privileged_lookup": {
+        "passed": true
+      },
+      "foreign_family_cannot_sign_export_or_invoke_privileged_lookup": {
+        "passed": true
+      },
+      "stale_aal1_cannot_sign_export_or_invoke_privileged_lookup": {
+        "passed": true
+      },
+      "current_offline_SDK_recovers_committed_completion_ack_loss": {
+        "passed": true
+      },
+      "completion_response_loss_does_not_delete_or_replace_artifact": {
+        "passed": true
+      },
+      "actual_owner_global_sign_out": {
+        "passed": true
+      },
+      "revoked_session_finalizer_stops_before_privileged_stat": {
+        "passed": true
+      },
+      "revoked_session_cannot_mint_export_URL": {
+        "passed": true
+      },
+      "revoked_session_cannot_invoke_Auth_invitation": {
+        "passed": true
+      },
+      "current_dispatcher_retires_expired_artifacts_through_Storage": {
+        "passed": true
+      },
+      "expired_export_bytes_are_gone": {
+        "passed": true
+      },
+      "export_cleanup_preserves_trip_files_and_images": {
+        "passed": true
+      }
+    },
+    "actual_GoTrue_PostgREST_Storage": true,
+    "canonical_handlers_and_SDK_unchanged": true,
+    "gateway_JWT_middleware_qualified": false,
+    "injected_fault": "One successful complete_family_export_job_v2 HTTP response is replaced with503 after the real transaction commits; actual SDK retry confirms the same completed attempt.",
+    "approval_scope": "Existing confirmed Auth account and uniquely matching existing roster person. Membership approval does not invent a traveler identity; new invitation email delivery is not qualified here."
+  },
+  "supporting_file_boundaries": {
+    "count": 166,
+    "all_passed": true,
+    "source_sha256": "77d67adfade2f5dafdbe566642535a06a996056abe2ec1e23b59249e3ca62b55",
+    "media_export_source_sha256": "e57e93c44390ddc5cab331d7374e70edea1976c7a3667f71b7c8a07aa36238e5",
+    "guard_adaptation": "Only the disposable project-name prefix changes to the recorded fixture prefix; all HTTP/SQL assertions remain identical.",
+    "coverage": [
+      "registered and pending trip files",
+      "gallery and New Trip cover registries",
+      "avatars and private/Family collection covers",
+      "Journey membership, archive and restore",
+      "export authorization",
+      "signed capabilities before and after expiry"
+    ],
+    "raw_proof_sha256": "83f6a474865bdf064dea926c86e103f3cae66cb61c86953239db79a3930ea550"
+  },
+  "prior_export_RPC_fence": {
+    "format": "family-release193-prior-export-RPC-fence-v1",
+    "checks": {
+      "claim_family_export_jobs": {
+        "status": 403,
+        "code": "42501",
+        "job_object_and_retirement_graph_unchanged": true
+      },
+      "complete_family_export_job": {
+        "status": 403,
+        "code": "42501",
+        "job_object_and_retirement_graph_unchanged": true
+      },
+      "fail_family_export_job": {
+        "status": 403,
+        "code": "42501",
+        "job_object_and_retirement_graph_unchanged": true
+      }
+    },
+    "count": 3,
+    "actual_PostgREST": true,
+    "prior_functions_execute_revoked_before_body": true,
+    "scope": "This proves the three prior dispatcher RPC contracts fail closed; it does not qualify an entire prior website or Edge bundle.",
+    "hosted_changes": 0
+  },
+  "helper_and_exporter_tests": {
+    "tests": {
+      "backend/edge_runtime_http": 8,
+      "backend/edge_offline_artifact": 9,
+      "backend/edge_release_inputs": 9,
+      "backend/release_packet": 8,
+      "family/website_component_source": 27
+    },
+    "total": 61,
+    "skipped": 0,
+    "all_passed": true
+  },
+  "source_scope_review": {
+    "source_commit": "7801cbfef0355d8be2846dcb0ef57defdc4c91e4",
+    "added_paths": [
+      "scripts/backend/edge_runtime_http.py",
+      "scripts/backend/edge_runtime_http.test.py"
+    ],
+    "changed_existing_rows": 0,
+    "preserved_existing_rows": 669,
+    "mandatory_roots_unchanged": true,
+    "public_scanners_unchanged": true
+  },
+  "cleanup": {
+    "format": "family-current-Edge-runtime-cleanup-v1",
+    "base": {
+      "owned_containers_removed": 6,
+      "owned_RAM_volumes_removed": 3,
+      "owned_networks_removed": 1,
+      "all_original_containers_volumes_networks_preserved": true,
+      "synthetic_dump_parts_removed": 0,
+      "source_backup_touched": false
+    },
+    "Edge_build_containers_removed": 4,
+    "Edge_runtime_and_proxy_containers_removed": 5,
+    "all_task_containers_removed": 15,
+    "synthetic_users_retired": 16,
+    "all_synthetic_sessions_revoked": true,
+    "all_original_resources_preserved": true,
+    "exact_candidate_and_ESZip_hashes_unchanged": true,
+    "hosted_changes": 0,
+    "synthetic_key_files_removed": 3
+  },
+  "remaining": [
+    "Complete prior website/client and recovery/cold-cache compatibility acceptance.",
+    "Qualify the new-invitation delivery branch in a local mail sink; no external email is sent by this checkpoint.",
+    "Complete remaining forward-failure and exact release website/Worker/source/recovery refresh before hosted rollout."
+  ],
+  "limits": [
+    "The exact artifacts ran in the cached Edge Runtime1.74.2 against a synthetic local backend; hosted gateway JWT middleware, hosted installation and production activation remain separate.",
+    "Signed Storage URLs are bearer capabilities until their expiry; revoked users cannot mint new URLs, as verified.",
+    "No new migration or canonical Edge handler, SDK bundle or website runtime change was needed.",
+    "Full product acceptance is not established by these selected local flows."
+  ],
+  "full_product_acceptance": false,
+  "hosted_changes": 0
+}

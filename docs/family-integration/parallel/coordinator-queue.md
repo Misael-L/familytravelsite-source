@@ -1904,6 +1904,22 @@ Two local API processes passed the schema 88 switch and reversal without changin
 
 Next, bind the acceptance page to a verified Cloudflare preview build and qualify the hosted API switch and reversal in a short approved preflight without migrations. The current evidence comes from the isolated backend and a loopback browser gateway. [Runbook](../preview-cutover-and-fallback.md#local-exposed-schema-switch-and-acceptance-browser)
 
+## Preview acceptance package bound to source
+
+The fallback assets and preview Worker are qualified from `4b9ea419a`. Local Wrangler and Chrome proved exact-origin delivery, the source binding, the separate page's network policy and the absence of the page in the normal configuration. All 15 Worker contract checks and the source and artifact scans passed. [Package evidence](../supported-core-readiness/recheck-20261121-schema154/cloudflare-preview-acceptance-binding.json)
+
+Next, obtain approval for the hosted preflight, including temporary preview activation, corresponding-source publication, and the reversible Data API schema switch. Use schema 88 and run zero migrations. [Runbook](../preview-cutover-and-fallback.md#verified-preview-acceptance-package)
+
+## Hosted preview verified and restored
+
+The source-bound acceptance page loaded at its hosted preview URL in a fresh browser. The disposable QA account passed baseline authenticated REST, then was removed. Automatic review stopped the SQL before it could prepare the probe and pause exports. The original preview and the original Supabase API, export access and 88-entry ledger were verified. [Result and next approval](../preview-cutover-and-fallback.md#hosted-preview-rehearsal-and-database-approval-checkpoint)
+
+## Hosted API switch and restoration complete
+
+The schema 88 hosted preflight passed the scoped MFA, ordinary-session refusal and direct REST route checks. The original API exposure, export schedule and grants were restored. The temporary schema and account were removed. The ledger still holds 88 versions, and the existing Cloudflare preview and production still serve their prior releases. [Evidence](../supported-core-readiness/recheck-20261121-schema154/hosted-preflight-pass.json)
+
+Next, prepare the separately authorized migration window and a fresh X8 recovery point, then coordinate the 67 pinned migrations with the supported website preview rollout. [Cutover runbook](../preview-cutover-and-fallback.md#hosted-data-api-preflight-passed)
+
 ## Integration and continuation
 
 Only this lane writes shared qualification/release metadata, master handoffs, canonical preservation state and the main private integration checkpoint. At each meaningful endpoint, inspect B's own status/report and fetch its private branch read-only if needed. Review each scoped worker commit, cherry-pick approved packets, update source rows, validate the combined tree and push the integration branch. Do not modify or advance B's checkout/branch after initial setup; do not treat B's moving head as a frozen “other checkout” preservation invariant. Its authorized progress is tracked through branch/status/commit ownership instead.

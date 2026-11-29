@@ -4,7 +4,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 const isHeic = vi.fn(async (_f: File) => true)
 const heicTo = vi.fn(async (_opts: unknown) => new Blob(['jpeg'], { type: 'image/jpeg' }))
 
-vi.mock('heic-to', () => ({
+vi.mock('heic-to/csp', () => ({
   isHeic: (f: File) => isHeic(f),
   heicTo: (opts: unknown) => heicTo(opts),
 }))

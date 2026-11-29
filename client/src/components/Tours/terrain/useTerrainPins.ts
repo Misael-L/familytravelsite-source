@@ -16,7 +16,7 @@ export interface TerrainWaypoints {
     shaping?: boolean;
   }>;
   selectedId: string | null;
-  onSelect: (id: string) => void;
+  onSelect?: (id: string) => void;
   /** Absent while the tour cannot be edited; the pins then stay put. */
   onMove?: (id: string, lat: number, lng: number) => boolean;
   /** Absent while the tour cannot be edited; a click on the map then adds nothing. */
@@ -52,7 +52,7 @@ export function useTerrainPins(
       unbind.push(bindPinHoverLabel(el, hoverLabel, gl.map.getContainer(), { name, detail: point.detail ?? null }));
       el.addEventListener('click', (event) => {
         event.stopPropagation();
-        handlers.current.onSelect(point.id);
+        handlers.current.onSelect?.(point.id);
       });
       const pin = new gl.engine.Marker({ element: el, draggable: editable })
         .setLngLat([point.lng, point.lat])

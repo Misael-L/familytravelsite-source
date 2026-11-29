@@ -10,11 +10,13 @@ import { tourGpxExportApi } from '../api/tourGpxExport'
 import { tourObstacleReviewsApi } from '../api/tourObstacleReviews'
 import { cacheTourAnswer } from '../db/cacheTour'
 import { offlineDb, replaceTripTours, type CachedTour } from '../db/offlineDb'
+import { isHostedRoadtripToursReadOnly } from '../integrations/family/routePlanningPreview'
 import { mutationQueue, generateUUID, nextTempId } from '../sync/mutationQueue'
 import { isEffectivelyOffline } from '../sync/networkMode'
 import { applyObstacleOps } from './obstacleCheckLocal'
 import { onlineThenCache } from './withOfflineFallback'
 import { OnlineOnlyError } from './onlineOnly'
+import { hostedPlannerRead } from './sessionRead'
 import type { Place } from '../types'
 
 /**
@@ -166,6 +168,7 @@ function routePlaceFields(body: TourCreateRequest) {
  */
 export const tourRepo = {
   async list(tripId: number | string): Promise<{ tours: TourListItem[] }> {
+    if (isHostedRoadtripToursReadOnly()) return hostedPlannerRead(() => toursApi.list(tripId))
     return onlineThenCache(
       async () => {
         const result = await toursApi.list(tripId)
@@ -180,6 +183,7 @@ export const tourRepo = {
   },
 
   async detail(tripId: number | string, placeId: number, signal?: AbortSignal, db = offlineDb): Promise<TourDetailResponse> {
+    if (isHostedRoadtripToursReadOnly()) return hostedPlannerRead(() => toursApi.detail(tripId, placeId, signal))
     return onlineThenCache(
       async () => {
         const result = await toursApi.detail(tripId, placeId, signal)

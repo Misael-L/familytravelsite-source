@@ -43,6 +43,18 @@ afterEach(() => {
   state.bindings.length = 0;
 });
 describe('normal bootstrap planner transport ownership', () => {
+  it('selects the invitation password page before subscribing to Auth', () => {
+    const previous = window.location.href;
+    window.history.replaceState(null, '', '/#type=invite&access_token=synthetic&refresh_token=synthetic');
+    try {
+      release = installFamilyFrontend();
+      expect(state.event).not.toBeNull();
+      expect(window.location.pathname).toBe('/reset-password');
+      expect(window.location.hash).toContain('type=invite');
+    } finally {
+      window.history.replaceState(null, '', previous);
+    }
+  });
   it('ordinary Family bootstrap retires legacy shared private caches on raw session retirement', async () => {
     const remove = vi.fn(async () => true);
     vi.stubGlobal('caches', { delete: remove });

@@ -1,3 +1,4 @@
+import { isFamilyRoutePlanningPreview } from '../integrations/family/routePlanningPreview'
 import { isFamilyFrontendActive } from '../integrations/family/runtime'
 import { useFamilyUiPermissions, familyCanDo } from '../integrations/family/uiPermissions'
 import { create } from 'zustand'
@@ -33,7 +34,9 @@ export function useCanDo() {
     actionKey: string,
     trip?: TripOwnerContext | null,
   ): boolean {
-    if (isFamilyFrontendActive()) return familyCanDo(actionKey, useFamilyUiPermissions.getState().controller)
+    if (isFamilyFrontendActive()) {
+      return !isFamilyRoutePlanningPreview() && familyCanDo(actionKey, useFamilyUiPermissions.getState().controller)
+    }
     if (!user) return false
     if (user.role === 'admin') return true
 

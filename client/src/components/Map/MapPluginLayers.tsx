@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Circle, Polygon, Polyline, Tooltip, useMap } from 'react-leaflet'
+import { Circle, Polygon, Polyline, Tooltip, useMap } from './leafletBinding'
 import { pluginsApi, type PluginMapLayer, type PluginMapLayerFeature } from '../../api/client'
 import { useLngFrame } from './lngFrameContext'
 import { frameLine, frameLng } from '../../utils/lngFrame'

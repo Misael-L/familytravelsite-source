@@ -1,3 +1,7 @@
+import { labelsStyle } from '../../../tests/fixtures/basemapLabelsScene'
+import { basemapNameExpression } from '../Map/basemapLabels'
+import { addMaplibreBuildings } from '../Map/maplibreBuildings'
+vi.mock('../Map/maplibreBuildings', () => ({ addMaplibreBuildings: vi.fn() }))
 // FE-COMP-JMAPGL-001 to FE-COMP-JMAPGL-048, FE-COMP-JMAPGL-2453, FE-COMP-JMAPGL-2910
 
 type Spy = ReturnType<typeof vi.fn>
@@ -35,6 +39,8 @@ const gl = vi.hoisted(() => {
     off: vi.fn(),
     once: vi.fn(),
     loaded: vi.fn(() => true),
+    isStyleLoaded: vi.fn(() => true),
+    getStyle: vi.fn<() => ReturnType<typeof labelsStyle>>(() => labelsStyle('')),
     // Container pixels, ten per degree. The layers must not group by them: they
     // shift with every pan (#2889).
     project: vi.fn(),
@@ -48,6 +54,7 @@ const gl = vi.hoisted(() => {
     addLayer: vi.fn(),
     getSource: vi.fn((): unknown => null),
     setTerrain: vi.fn(),
+    setProjection: vi.fn(),
     setConfigProperty: vi.fn(),
     setLayoutProperty: vi.fn(),
   }
@@ -192,6 +199,36 @@ beforeEach(() => {
 })
 
 describe('JourneyMapGL', () => {
+  it('applies opted-in MapLibre globe and terrain to Journey', () => {
+    useSettingsStore.setState(({ settings }) => ({ settings: {
+      ...settings, maplibre_globe_enabled: true, maplibre_terrain_enabled: true,
+    } }))
+    render(<JourneyMapGL checkins={[]} entries={entries} glProvider="maplibre-gl" fullScreen />)
+    expect(gl.map.setProjection).toHaveBeenCalledWith({ type: 'globe' })
+    expect(gl.map.setTerrain).toHaveBeenCalledWith({ source: 'family-mapzen-terrain', exaggeration: 1 })
+  })
+  it('uses only MapLibre display flags for camera and antialiasing', async () => {
+    useSettingsStore.setState(({ settings }) => ({ settings: {
+      ...settings, mapbox_3d_enabled: true, mapbox_quality_mode: true,
+      maplibre_3d_enabled: false, maplibre_quality_mode: false,
+    } }))
+    render(<JourneyMapGL checkins={[]} entries={entries} glProvider="maplibre-gl" fullScreen />)
+    let options = vi.mocked(maplibregl.Map).mock.calls.slice(-1)[0]?.[0]
+    expect(options).toMatchObject({ pitch: 0, canvasContextAttributes: { antialias: false }, aroundCenter: false })
+    expect(options).not.toHaveProperty('projection')
+    await act(async () => useSettingsStore.setState(({ settings }) => ({ settings: {
+      ...settings, mapbox_3d_enabled: false, mapbox_quality_mode: false,
+      maplibre_3d_enabled: true, maplibre_quality_mode: true,
+    } })))
+    options = vi.mocked(maplibregl.Map).mock.calls.slice(-1)[0]?.[0]
+    expect(options).toMatchObject({ pitch: 45, canvasContextAttributes: { antialias: true }, aroundCenter: false })
+    expect(options).not.toHaveProperty('projection')
+    await act(async () => { (gl.map.on.mock.calls.filter(([event]) => event === 'load').slice(-1)[0]?.[1] as (() => void) | undefined)?.() })
+    expect(addMaplibreBuildings).toHaveBeenCalledWith(gl.map, true)
+    expect(gl.map.setTerrain).not.toHaveBeenCalled()
+    expect(addTerrainAndSky).not.toHaveBeenCalled()
+  })
+
   it('FE-COMP-JMAPGL-001: mapbox without a token shows the settings hint instead of a map', () => {
     render(<JourneyMapGL checkins={[]} entries={entries} />)
     expect(screen.getByText(/No Mapbox access token configured/)).toBeInTheDocument()
@@ -247,12 +284,30 @@ describe('JourneyMapGL', () => {
     expect(gl.markers[0].element.innerHTML).toMatch(/font-weight="700"><\/text>/)
   })
 
+  it.each(['mapbox-gl', 'maplibre-gl'] as const)('keeps zero and boundary coordinates with %s', (provider) => {
+    withToken()
+    const points = [[0, 30], [30, 0], [0, 0], [-90, 180], [90, -180]]
+    render(<JourneyMapGL checkins={[]} glProvider={provider} entries={points.map(([lat, lng], i) => ({
+      id: `axis-${i}`, lat, lng, entry_date: '2025-06-01',
+    }))} />)
+    expect(gl.markers.map(marker => marker.lngLat)).toEqual(points.map(([lat, lng]) => [lng, lat]))
+  })
+
+  it('rejects missing, non-finite and out-of-range coordinates before creating GL markers', () => {
+    withToken()
+    const points = [[null, null], [NaN, 30], [30, Infinity], [91, 10], [10, -181]]
+    render(<JourneyMapGL checkins={[]} entries={points.map(([lat, lng], i) => ({
+      id: `invalid-${i}`, lat, lng, entry_date: '2025-06-01',
+    }))} />)
+    expect(gl.markers).toHaveLength(0)
+  })
+
   it('FE-COMP-JMAPGL-006: entries without coordinates never reach the map', () => {
     withToken()
     render(
       <JourneyMapGL
         checkins={[]}
-        entries={[{ id: 'nope', lat: 0, lng: 0, title: 'Null Island', entry_date: '2025-06-01' }]}
+        entries={[{ id: 'nope', lat: null, lng: null, title: 'Unknown Place', entry_date: '2025-06-01' }]}
       />,
     )
     expect(gl.markers).toHaveLength(0)
@@ -783,6 +838,16 @@ describe('JourneyMapGL', () => {
 
     expect(gl.map.setConfigProperty).toHaveBeenCalledWith('basemap', 'language', 'fr')
     expect(vi.mocked(mapboxgl.Map).mock.calls).toHaveLength(builds)
+  })
+
+  it('keeps MapLibre Journey names in the latest UI language without replacing the map', () => {
+    withToken({ language: 'fr' })
+    render(<JourneyMapGL checkins={[]} entries={entries} glProvider="maplibre-gl" />)
+    expect(gl.map.setLayoutProperty).toHaveBeenCalledWith('city', 'text-field', basemapNameExpression('fr'))
+    const builds = vi.mocked(maplibregl.Map).mock.calls.length
+    act(() => withToken({ language: 'gr' }))
+    expect(gl.map.setLayoutProperty).toHaveBeenLastCalledWith('city', 'text-field', basemapNameExpression('gr'))
+    expect(vi.mocked(maplibregl.Map).mock.calls).toHaveLength(builds)
   })
 
   it('FE-COMP-JMAPGL-032: sdk failures while configuring the basemap do not break the load', () => {

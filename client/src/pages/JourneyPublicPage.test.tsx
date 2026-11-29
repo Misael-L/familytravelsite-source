@@ -16,7 +16,7 @@ vi.mock('react-router', async () => {
   return { ...actual, useParams: () => ({ token: 'test-share-token' }) };
 });
 
-vi.mock('react-leaflet', () => ({
+vi.mock('../components/Map/leafletBinding', () => ({
   MapContainer: ({ children }: any) => <div data-testid="map-container">{children}</div>,
   TileLayer: () => null,
   Marker: ({ children }: any) => <div>{children}</div>,

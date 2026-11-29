@@ -46,9 +46,13 @@ describe('URL rewriting', () => {
     const style = 'https://tiles.openfreemap.org/styles/liberty?key=abc';
     expect(offlineStyle(style)).toBe('trek-offline://tiles.openfreemap.org/styles/liberty?key=abc');
     expect(offlineStyle({ version: 8 })).toEqual({ version: 8 });
+    const inline = { version: 8, sources: { base: { type: 'raster', tiles: ['https://tiles.test/{z}/{x}/{y}.png'] } } };
+    expect(offlineStyle(inline).sources.base.tiles).toEqual(['trek-offline://tiles.test/{z}/{x}/{y}.png']);
+    expect(inline.sources.base.tiles).toEqual(['https://tiles.test/{z}/{x}/{y}.png']);
 
     vi.mocked(isNativeIos).mockReturnValue(false);
     expect(offlineStyle(style)).toBe(style);
+    expect(offlineStyle(inline)).toBe(inline);
 
     vi.mocked(isNativeIos).mockReturnValue(true);
     vi.stubGlobal('caches', undefined);
@@ -88,6 +92,28 @@ describe('URL rewriting', () => {
     expect(rewriteDocument({ sprite: 'https://s.test/sprite' })).toEqual({ sprite: 'trek-offline://s.test/sprite' });
     expect(rewriteDocument('x')).toBe('x');
     expect(rewriteDocument([1])).toEqual([1]);
+  });
+
+  it('keeps declared font files on the offline protocol without changing ranges or the input', () => {
+    const faces = {
+      Latin: 'https://fonts.test/latin.ttf',
+      Local: 'data:font/ttf;base64,fixture',
+      Regional: [{ url: 'https://fonts.test/rtl.woff2', 'unicode-range': ['U+0590-08FF'] }, null, { weight: 400 }],
+      Invalid: 3,
+    };
+    expect(rewriteDocument({ 'font-faces': faces })).toEqual({
+      'font-faces': {
+        ...faces,
+        Latin: 'trek-offline://fonts.test/latin.ttf',
+        Regional: [
+          { url: 'trek-offline://fonts.test/rtl.woff2', 'unicode-range': ['U+0590-08FF'] },
+          null,
+          { weight: 400 },
+        ],
+      },
+    });
+    expect(faces.Latin).toBe('https://fonts.test/latin.ttf');
+    expect(rewriteDocument({ 'font-faces': null })).toEqual({ 'font-faces': null });
   });
 });
 

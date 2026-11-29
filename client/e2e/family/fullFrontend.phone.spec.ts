@@ -12,20 +12,24 @@ test('phone native trip route keeps retry and Costs without legacy Family contro
   const log = emptyTransportLog();
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  await installTransportDetailFixture({ page, member: 'direct', log, failBookingReads: 2 });
+  const recovery = await installTransportDetailFixture({ page, member: 'direct', log, holdBookingReads: true });
   await installWeatherFixture(page);
   await page.goto(`/trips/${DAYS_TRIP_ID}`);
 
   const back = page.getByRole('button', { name: /back/i }).first();
   const more = page.getByRole('button', { name: 'More' });
+  const retry = page.getByRole('button', { name: 'Try again' });
+  await expect(page.getByRole('alert')).toContainText('Planner unavailable');
+  await expect(retry).toBeVisible();
+  expect(log.reads.some((row) => row === 'failed POST /rest/v1/rpc/get_family_trip_booking_view_v1')).toBe(true);
+  const bookingReadsBefore = log.rpcCalls.filter((call) => call.name === 'get_family_trip_booking_view_v1').length;
+  recovery.releaseBookingReads();
+  await retry.click();
+  await expect.poll(() => log.rpcCalls.filter((call) => call.name === 'get_family_trip_booking_view_v1').length).toBeGreaterThan(bookingReadsBefore);
+  await expect(page.getByRole('alert')).toHaveCount(0);
   await expect(back).toBeVisible({ timeout: 20000 });
   await expect(more).toBeVisible();
   await expect(page.getByRole('tab', { name: 'Days', exact: true })).toHaveCount(0);
-
-  const retry = page.getByRole('button', { name: 'Try again' });
-  await expect(retry).toBeVisible();
-  await retry.click();
-  await expect(page.getByRole('alert')).toHaveCount(0);
 
   await page.getByRole('button', { name: 'Map view' }).click();
   await expect(page.locator('.leaflet-container')).toBeVisible();

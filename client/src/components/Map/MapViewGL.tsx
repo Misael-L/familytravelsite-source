@@ -1,3 +1,5 @@
+import { useBasemapLanguage } from './useBasemapLanguage'
+import { buildPlaceClusterData, hasValidCoords, type PlaceWithCoords } from './placeClusterData'
 import { useEffect, useRef, useMemo, useState, useCallback } from 'react'
 import { makeMarkerDraggable, makePoiDraggable } from './markerDrag'
 import { useStableVias } from './viaMarkerState'
@@ -8,6 +10,11 @@ import { serviceMarkerHtml, serviceMarkerOuter } from '../Roadtrip/serviceMarker
 import { categoryIconSvg } from './categoryIconSvg'
 import type mapboxgl from 'mapbox-gl'
 import { useSettingsStore } from '../../store/settingsStore'
+import { map3dEnabled, mapAntialiasEnabled, mapCanvasOptions, mapGlobeEnabled, mapTerrainEnabled } from '../../utils/mapDisplaySettings'
+import { addMaplibreBuildings } from './maplibreBuildings'
+import { bindMaplibreSurface } from './maplibreSurface'
+import { createMapboxAltitudeSync } from './mapboxMarkerAltitudes'
+import { makePlacePin, type PlacePin } from './renderPlacePin'
 import { useTranslation } from '../../i18n/TranslationContext'
 import { applyBaseLayer } from './glRasterLayers'
 import { reportGlViewport } from './glViewport'
@@ -26,7 +33,7 @@ import { ReservationMapboxOverlay } from './reservationsMapbox'
 import { useTransportRoutes } from '../../hooks/useTransportRoutes'
 import { visibleRouteReservations } from '../../utils/reservationRoutes'
 import { safeHexColor } from '../../utils/safeColor'
-import { MAPBOX_DEFAULT_STYLE, styleForActiveProvider, basemapLanguage, type GlMapProvider } from './glProviders'
+import { MAPBOX_DEFAULT_STYLE, styleForActiveProvider, type GlMapProvider } from './glProviders'
 import { buildGlMap, initialMapStyle } from './glSupport'
 import { mapboxTileCacheRequest, tileCacheActive } from '../../native/tileCache'
 import LocationButton from './LocationButton'
@@ -61,27 +68,9 @@ import {
   addPlaceClusterLayers, drawClusterBubbles, expandCluster,
 } from './placeClusterLayers'
 
-type PlaceWithCoords = Place & { lat: number; lng: number }
-
-function hasValidCoords(place: Place): place is PlaceWithCoords {
-  return place.lat != null && place.lng != null && Number.isFinite(place.lat) && Number.isFinite(place.lng)
-}
-
 function isValidCoordinate(coord: [number, number] | null | undefined): coord is [number, number] {
   return !!coord && Number.isFinite(coord[0]) && Number.isFinite(coord[1])
 }
-
-function buildPlaceClusterData(places: Place[]) {
-  return {
-    type: 'FeatureCollection' as const,
-    features: places.filter(hasValidCoords).map(place => ({
-      type: 'Feature' as const,
-      properties: { placeId: place.id },
-      geometry: { type: 'Point' as const, coordinates: [place.lng, place.lat] },
-    })),
-  }
-}
-
 
 // Stable identities for the omitted collection props. An inline `= []` / `= {}`
 // default allocates a fresh object on every render, and these props sit in the
@@ -225,18 +214,6 @@ const PLUGIN_FILL_LAYER_ID = 'trek-plugin-layers-fill'
  * visibly swim during a drag, which the clustered pins never do: those are drawn inside
  * the canvas. Positioning from the map's own `render` event puts both on one clock.
  */
-/** What either path accepts for a position — the 3-tuple carries a terrain altitude. */
-type PinPosition = [number, number] | [number, number, number] | { lng: number; lat: number }
-
-interface PlacePin {
-  el: HTMLElement
-  remove: () => void
-  getLngLat: () => { lng: number; lat: number }
-  setLngLat: (value: PinPosition) => void
-  /** Re-reads the map and writes this pin's screen position. No-op for a library marker. */
-  reposition: () => void
-}
-
 /** Wraps the library's own marker so both paths present the same handle. */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function libraryPin(marker: any): PlacePin {
@@ -246,38 +223,6 @@ function libraryPin(marker: any): PlacePin {
     getLngLat: () => marker.getLngLat(),
     setLngLat: (value) => marker.setLngLat(value),
     reposition: () => {},
-  }
-}
-
-/** A pin we place ourselves, in the map's render cadence. */
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-function makePlacePin(map: any, layer: HTMLElement, el: HTMLElement, lng: number, lat: number): PlacePin {
-  let position = { lng, lat }
-  el.style.position = 'absolute'
-  el.style.top = '0'
-  el.style.left = '0'
-  el.style.pointerEvents = 'auto'
-  el.style.willChange = 'transform'
-  layer.appendChild(el)
-  const reposition = (): void => {
-    // The map is gone the moment the style rebuilds or the component unmounts, and a
-    // queued render can still land after that.
-    if (typeof map.project !== 'function') return
-    const p = map.project([position.lng, position.lat])
-    el.style.transform = `translate(-50%, -50%) translate(${p.x}px, ${p.y}px)`
-  }
-  reposition()
-  return {
-    el,
-    remove: () => el.remove(),
-    getLngLat: () => ({ ...position }),
-    setLngLat: (value) => {
-      position = Array.isArray(value)
-        ? { lng: value[0], lat: value[1] }
-        : { lng: value.lng, lat: value.lat }
-      reposition()
-    },
-    reposition,
   }
 }
 
@@ -447,13 +392,14 @@ export function MapViewGL({
     // is logged there rather than blocking the switch.
     updateSetting('map_base_layer', isSatellite ? 'default' : 'satellite').catch(() => {})
   }, [isSatellite, updateSetting])
-  const mapbox3d = useSettingsStore(s => s.settings.mapbox_3d_enabled !== false)
-  const mapboxQuality = useSettingsStore(s => s.settings.mapbox_quality_mode === true)
+  const enable3d = useSettingsStore(s => map3dEnabled(s.settings, glProvider))
+  const quality = useSettingsStore(s => mapAntialiasEnabled(s.settings, glProvider))
+  const globe = useSettingsStore(s => mapGlobeEnabled(s.settings, glProvider))
+  const terrain = useSettingsStore(s => mapTerrainEnabled(s.settings, glProvider))
   const showEndpointLabels = useSettingsStore(s => s.settings.map_booking_labels) === true
-  const mapLang = useSettingsStore(s => s.settings.language)
+  const bindBasemapLanguage = useBasemapLanguage()
   const isMapLibre = glProvider === 'maplibre-gl'
   const glStyle = styleOverride ?? styleForActiveProvider(glProvider, rawMapboxStyle, rawMaplibreStyle)
-  const enableMapbox3d = !isMapLibre && mapbox3d
   const [mapReady, setMapReady] = useState(false)
   const [readyMap, setReadyMap] = useState<FerrataGlMap | null>(null) // the ready map, read without touching mapRef
   // Hover tooltip — a cursor-following name/category/address card, matching the
@@ -673,7 +619,10 @@ export function MapViewGL({
         }
         const rect = map.getContainer().getBoundingClientRect()
         const at = onRealWorld(map.unproject([e.clientX - rect.left, e.clientY - rect.top]))
-        viaHandlersRef.current.onMoveVia?.(via.day_id, via.id, at.lat, at.lng)
+        const saved = viaHandlersRef.current.onMoveVia?.(via.day_id, via.id, at.lat, at.lng)
+        if (saved) void saved.then(accepted => {
+          if (accepted === false && !dragging && el.isConnected) pin.setLngLat([via.lng, via.lat])
+        })
       }
       // The browser fires this when the captured element is torn out of the DOM,
       // which is exactly what a delete does. Committing a position there wrote a
@@ -956,11 +905,11 @@ export function MapViewGL({
       style: initialMapStyle(glProvider, glStyle),
       center: [initial.center[1], initial.center[0]],
       zoom: initial.zoom,
-      pitch: enableMapbox3d ? 45 : 0,
+      pitch: enable3d ? 45 : 0,
       attributionControl: true,
-      antialias: mapboxQuality,
+      ...mapCanvasOptions(glProvider, quality),
     }
-    if (!isMapLibre) mapOptions.projection = mapboxQuality ? 'globe' : 'mercator'
+    if (!isMapLibre) mapOptions.projection = quality ? 'globe' : 'mercator'
     // In the iOS app, Mapbox's own resources go through the app's tile store, so
     // what was viewed stays on the device for up to 30 days (native/tileCache.ts).
     if (!isMapLibre && tileCacheActive()) mapOptions.transformRequest = mapboxTileCacheRequest
@@ -971,6 +920,8 @@ export function MapViewGL({
     const map = buildGlMap(() => new gl.Map(mapOptions as any))
     if (!map) return
     mapRef.current = map
+    const unbindBasemapLanguage = bindBasemapLanguage(map, glProvider, glStyle)
+    const unbindSurface = isMapLibre ? bindMaplibreSurface(map, globe, terrain) : () => {}
     popupRef.current = new gl.Popup({
       closeButton: false,
       closeOnClick: false,
@@ -1004,7 +955,8 @@ export function MapViewGL({
     ;(window as any).__trek_map = map
 
     map.on('load', () => {
-      if (enableMapbox3d) {
+      addMaplibreBuildings(map, isMapLibre && enable3d)
+      if (!isMapLibre && enable3d) {
         // Terrain is only valuable on satellite styles — on clean vector
         // styles it makes route lines drift off the HTML markers because
         // the lines snap to DEM height while markers stay at sea level.
@@ -1391,32 +1343,10 @@ export function MapViewGL({
     // Pushing `[lng, lat, elevation]` through setLngLat tells mapbox to
     // project the marker onto the same ground the route line sits on.
     // We re-apply this every render because DEM tiles stream in async.
-    let lastAltUpdate = 0
-    const syncMarkerAltitudes = () => {
-      const now = performance.now()
-      if (now - lastAltUpdate < 80) return // ~12Hz is plenty
-      lastAltUpdate = now
-      markersRef.current.forEach(marker => {
-        const ll = marker.getLngLat()
-        let alt = 0
-        try {
-          const e = typeof map.queryTerrainElevation === 'function'
-            ? map.queryTerrainElevation([ll.lng, ll.lat])
-            : null
-          if (typeof e === 'number' && Number.isFinite(e)) alt = e
-        } catch { /* terrain not ready */ }
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const curAlt = (ll as any).alt ?? 0
-        if (Math.abs(curAlt - alt) > 0.25) {
-          // mapbox-gl accepts a third altitude element at runtime, but its typings
-          // only model the 2-tuple form — PinPosition spells the runtime shape out.
-          marker.setLngLat([ll.lng, ll.lat, alt])
-        }
-      })
-    }
+    const syncMarkerAltitudes = createMapboxAltitudeSync(map, () => markersRef.current)
     // Terrain altitude sync only matters with mapbox 3D/terrain on; skip the per-frame
     // listener entirely for MapLibre and flat mapbox styles.
-    if (enableMapbox3d) map.on('render', syncMarkerAltitudes)
+    if (!isMapLibre && enable3d) map.on('render', syncMarkerAltitudes)
 
     return () => {
       canvas.removeEventListener('mousedown', onAuxDown)
@@ -1441,6 +1371,8 @@ export function MapViewGL({
         locationMarkerRef.current.destroy()
         locationMarkerRef.current = null
       }
+      unbindSurface()
+      unbindBasemapLanguage()
       try { map.remove() } catch { /* noop */ }
       mapRef.current = null
       // Drop the debug handle too, or a style switch keeps every torn-down map
@@ -1450,17 +1382,7 @@ export function MapViewGL({
       if ((window as any).__trek_map === map) delete (window as any).__trek_map
       setMapReady(false)
     }
-  }, [glProvider, glStyle, mapboxToken, enableMapbox3d, mapboxQuality]) // rebuild on provider/style changes only
-
-  // Pin the basemap label language to the UI language so labels don't fall back to the
-  // browser/OS locale and stack multiple scripts per place (e.g. "India/भारत/India", #1299).
-  // Mapbox Standard exposes this via a basemap config property; classic and MapLibre styles
-  // are left as-is. Runs on load (mapReady) and whenever the UI language changes.
-  useEffect(() => {
-    const map = mapRef.current
-    if (!map || !mapReady || isMapLibre || !isStandardFamily(glStyle)) return
-    try { map.setConfigProperty('basemap', 'language', basemapLanguage(mapLang)) } catch { /* style/SDK may not support the basemap language property */ }
-  }, [mapLang, mapReady, isMapLibre, glStyle])
+  }, [glProvider, glStyle, mapboxToken, enable3d, quality, globe, terrain, bindBasemapLanguage]) // rebuild on provider/style changes only
 
   // Photo loading, shared with the Leaflet MapView.
   const photoUrls = useMarkerThumbs(places)
@@ -1917,7 +1839,7 @@ export function MapViewGL({
         map.fitBounds(bounds, {
           padding: paddingOpts,
           maxZoom: 15,
-          pitch: enableMapbox3d ? 45 : 0,
+          pitch: enable3d ? 45 : 0,
           duration: 400,
         })
         fitted = true
@@ -1953,7 +1875,7 @@ export function MapViewGL({
       map.fitBounds(bounds, {
         padding: fitPadding ?? paddingOpts,
         maxZoom: 15,
-        pitch: enableMapbox3d ? 45 : 0,
+        pitch: enable3d ? 45 : 0,
         duration: mapReady ? 400 : 0, // handed over while the map is built: it opens there, no flight in
       })
     } catch { /* noop */ }
@@ -1961,7 +1883,7 @@ export function MapViewGL({
 
   useSelectionCameraGL({
     mapRef, selectedPlaceId, places, dayPlaces, selectedPlace,
-    follow: followSelection, padding: paddingOpts, enableMapbox3d,
+    follow: followSelection, padding: paddingOpts, enableMapbox3d: enable3d,
   })
 
   // External center/zoom prop changes — jump without animation

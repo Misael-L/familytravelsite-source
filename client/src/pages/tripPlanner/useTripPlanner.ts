@@ -2,6 +2,8 @@ import { usePlannerMembers } from './usePlannerMembers'
 import { bindPlannerUndo } from '../../repo/plannerAssignmentPort'
 import { currentPlannerCalendarPort } from '../../repo/plannerCalendarPort'
 import { isFamilyFrontendActive } from '../../integrations/family/runtime'
+import { isFamilyRoadtripToursPreview, isFamilyRoutePlanningPreview, isHostedRoadtripToursReadOnly } from '../../integrations/family/routePlanningPreview'
+import { withPreviewTourTracks } from '../../integrations/family/previewTourTrack'
 import { transportPlannerActionsAvailable } from '../../integrations/family/uiPermissions'
 import { useTourVisitsSync } from '../../components/Tours/walk/useTourVisitsSync'
 import { useRoadtripSettings } from '../../hooks/useRoadtripSettings'
@@ -35,7 +37,7 @@ import { usePlannerHistory } from '../../hooks/usePlannerHistory'
 import { useIsTouch } from '../../hooks/useIsTouch'
 import { usePluginStore } from '../../store/pluginStore'
 import type { Assignment, Day, Reservation } from '../../types'
-import { OFM_POSITRON, DEFAULT_MAP_LAT, DEFAULT_MAP_LNG, DEFAULT_MAP_ZOOM } from '../../constants/mapDefaults'
+import { OFM_POSITRON, RASTER_FALLBACK_TILE_URL, DEFAULT_MAP_LAT, DEFAULT_MAP_LNG, DEFAULT_MAP_ZOOM } from '../../constants/mapDefaults'
 import { useTileUrl } from '../../hooks/useTileUrl'
 import { placesForDays, tourPlannerTabOf } from './tripPlannerModel'
 import { isDeepLinkableTripTab, TRIP_TAB_LABEL_KEYS } from '../../constants/tripTabs'
@@ -99,7 +101,8 @@ export function useTripPlanner() {
   const allPlugins = usePluginStore(s => s.plugins)
   const pluginsLoaded = usePluginStore(s => s.loaded)
   const placesPhotosEnabled = useAuthStore(s => s.placesPhotosEnabled)
-  const trip = useTripStore(s => s.trip)
+  // A guarded Family load can retain the previous Trip while the new read is pending or refused.
+  const trip = useTripStore(s => s.trip?.id === tripId ? s.trip : null)
   const days = useTripStore(s => s.days)
   const allPlaces = useTripStore(s => s.places)
   const storedAssignments = useTripStore(s => s.assignments)
@@ -113,8 +116,10 @@ export function useTripPlanner() {
   const isLoading = useTripStore(s => s.isLoading)
   // Actions — stable references, don't cause re-renders
   const tripActions = useRef(useTripStore.getState()).current
-  const can = useCanDo()
-  const canUploadFiles = can('file_upload', trip)
+  const canInPlanner = useCanDo()
+  const routePlanningPreview = isFamilyFrontendActive() && isFamilyRoutePlanningPreview()
+  const roadtripToursPreview = isFamilyFrontendActive() && isFamilyRoadtripToursPreview()
+  const canUploadFiles = canInPlanner('file_upload', trip)
   const { pushUndo: pushNativeUndo, undo, forgetDay, forgetPlace, canUndo, lastActionLabel } = usePlannerHistory()
   const pushUndo: typeof pushNativeUndo = (label, callback, dayIds, placeIds) =>
     pushNativeUndo(label, bindPlannerUndo(callback, dayIds), dayIds, placeIds)
@@ -127,7 +132,10 @@ export function useTripPlanner() {
     else if (undone) toast.info(t('undo.done', { action: label ?? '' }))
   }, [undo, lastActionLabel, toast])
 
-  const [enabledAddons, setEnabledAddons] = useState<Record<string, boolean>>({ packing: true, budget: true, documents: true, collab: false, roadtrip: false, tours: false, dawarich: false })
+  const [reportedAddons, setEnabledAddons] = useState<Record<string, boolean>>({ packing: true, budget: true, documents: true, collab: false, roadtrip: false, tours: false, dawarich: false })
+  const enabledAddons = useMemo(() => roadtripToursPreview
+    ? { ...reportedAddons, roadtrip: true, tours: true, collab: routePlanningPreview || reportedAddons.collab }
+    : reportedAddons, [reportedAddons, roadtripToursPreview, routePlanningPreview])
   // The values above are an optimistic guess until the addon feed answers. The
   // tab guard below waits for this before evicting anything, so a tab we were
   // asked to open ('collab' in particular, guessed off) survives the gap.
@@ -170,17 +178,14 @@ export function useTripPlanner() {
       Object.entries(storedAssignments).map(([dayId, visits]) => [dayId, visits.filter(v => !hidden(v))]),
     )
   }, [roadtripMode, roadtripSettings.roadtrip_service_stops_in_days, storedAssignments])
-  const [collabFeatures, setCollabFeatures] = useState<{ chat: boolean; notes: boolean; links: boolean; polls: boolean; whatsnext: boolean }>({ chat: true, notes: true, links: true, polls: true, whatsnext: true })
+  const [reportedCollab, setCollabFeatures] = useState<{ chat: boolean; notes: boolean; links: boolean; polls: boolean; whatsnext: boolean; previewNotes?: boolean; previewLinks?: boolean; previewChat?: boolean; previewPolls?: boolean }>({ chat: true, notes: true, links: true, polls: true, whatsnext: true })
+  const collabFeatures = routePlanningPreview
+    ? { chat: true, notes: true, links: true, polls: true, whatsnext: true, previewNotes: true, previewLinks: true, previewChat: true, previewPolls: true }
+    : reportedCollab
   // Stays live in page-local state rather than the store, so store-level
   // refreshes (a stay booked or changed elsewhere, a remote trip date change,
   // reconnect hydration) nudge them, one read per burst (#1288).
   const { tripAccommodations, setTripAccommodations, loadAccommodations } = useTripStays(tripId)
-  const places = useMemo(
-    () => (roadtripMode
-      ? allPlaces
-      : placesForDays(allPlaces, roadtripSettings.roadtrip_service_stops_in_days === false, { accommodations: tripAccommodations, reservations })),
-    [roadtripMode, roadtripSettings.roadtrip_service_stops_in_days, allPlaces, tripAccommodations, reservations],
-  )
   const [allowedFileTypes, setAllowedFileTypes] = useState<string | null>(null)
   const { tripMembers, setTripMembers, refreshMembers } = usePlannerMembers(tripId)
   // A member added, removed or renamed elsewhere, and the trip going away under us.
@@ -243,6 +248,12 @@ export function useTripPlanner() {
   // Both layouts mount content from activeTab before the add-on feed settles.
   const familyCollabBlocked = isFamilyFrontendActive() && !enabledAddons.collab
   const activeTab = familyCollabBlocked && selectedTab === 'collab' ? 'plan' : selectedTab
+  const readOnlyDrive = isHostedRoadtripToursReadOnly() &&
+    (activeTab === 'roadtrip' || (activeTab === 'plan' && roadtripMode))
+  const can: typeof canInPlanner = (action, context) => {
+    if (readOnlyDrive && ['day_edit', 'place_edit', 'reservation_edit'].includes(action)) return false
+    return canInPlanner(action, context)
+  }
 
   useEffect(() => {
     // Don't evict a saved plugin tab before the plugin feed has loaded.
@@ -289,10 +300,17 @@ export function useTripPlanner() {
     startResizeLeft, startResizeRight, nudgeLeft, nudgeRight, resizeMin, resizeMax,
   } = useResizablePanels()
   const { selectedPlaceId, selectedAssignmentId, setSelectedPlaceId, selectAssignment } = usePlaceSelection()
-  const toursEnabled = useAddonStore(state => state.isEnabled('tours'))
+  const toursAddonEnabled = useAddonStore(state => state.isEnabled('tours'))
+  const toursEnabled = toursAddonEnabled || roadtripToursPreview
   const [toursMode, setToursMode] = useState(false)
   const previousToursModeRef = useRef(false)
   const { tours, toursLoading, tourDataReady, tourPlaceIds, reloadTourPlaceIds, invalidateTourPlaceIds, upsertTour } = useTourPlaceIds(tripId, toursEnabled)
+  const places = useMemo(() => {
+    const list = roadtripMode
+      ? allPlaces
+      : placesForDays(allPlaces, roadtripSettings.roadtrip_service_stops_in_days === false, { accommodations: tripAccommodations, reservations })
+    return roadtripToursPreview ? withPreviewTourTracks(list, tours) : list
+  }, [roadtripMode, roadtripSettings.roadtrip_service_stops_in_days, allPlaces, tripAccommodations, reservations, roadtripToursPreview, tours])
   // CW-03: how far the trip's city walks got on their days, for the day plan and the walks' stations.
   useTourVisitsSync(tripId, toursEnabled)
 
@@ -410,8 +428,9 @@ export function useTripPlanner() {
   const isTouch = useIsTouch()
 
   // Start photo fetches during splash screen so images are ready when map mounts
+  const loadedTripId = trip?.id
   useEffect(() => {
-    if (isLoading || !places || places.length === 0 || !placesPhotosEnabled) return
+    if (loadedTripId === undefined || isLoading || !places || places.length === 0 || !placesPhotosEnabled) return
     for (const p of places) {
       if (p.image_url) continue
       const cacheKey = p.google_place_id || p.osm_id || `${p.lat},${p.lng}`
@@ -421,7 +440,7 @@ export function useTripPlanner() {
         fetchPhoto(cacheKey, photoId || `coords:${p.lat}:${p.lng}`, p.lat, p.lng, p.name)
       }
     }
-  }, [isLoading, places])
+  }, [isLoading, places, loadedTripId])
 
   // Load the trip. loadTrip hydrates every trip-scoped slice (days, places,
   // packing, todo, budget, reservations, files) so offline hydration is uniform
@@ -454,7 +473,7 @@ export function useTripPlanner() {
   // a collaborator who never turned the mode on at all. The day route and the
   // overview draw them too, so a road picked in the road trip is the road the
   // day drives (#2580).
-  const roadtripVias = useRoadtripVias(tripId, !!enabledAddons.roadtrip)
+  const roadtripVias = useRoadtripVias(tripId, !!enabledAddons.roadtrip, storedAssignments)
   // MDT-02: where the stages of the multi-day tours run, so a day holding one routes to and draws that stage.
   const tourStageStops = useMemo(() => tourStageStopsByPlace(tours), [tours])
   const { route, routeWalking, routeSegments, routeVias, routeInfo, setRoute, setRouteInfo, updateRouteForDay } = useRouteCalculation({ assignments: assistantView.assignments, roadtripVias: roadtripVias.byDay, tourStageStops }, selectedDayId, routeShown, routeProfile, tripAccommodations)
@@ -467,7 +486,7 @@ export function useTripPlanner() {
   // Called here so the road trip's effects keep their place, right after the overview's.
   const {
     roadtripActive, roadtripFeedActive, roadtripRoutes, roadtripCorridor, refuel, followTrack,
-    roadtripPreferencesState, dailyTimesActive, dayBoundaries, resetDayBoundaries, dayBoundaryControls, saveRoadtripLimit,
+    roadtripPreferencesState, roadtripSettingsEditable, dailyTimesActive, dayBoundaries, resetDayBoundaries, dayBoundaryControls, saveRoadtripLimit,
     roadtripStopsOf, viaLiesBefore, viasAfterInsert, roadtripConnections, roadtripViaCounts,
     collapsedRoadtripDays, toggleRoadtripDay, roadtripMapLines, roadtripMapPlaces, roadtripLineColors, dawarichHiddenDates,
   } = useRoadtripFeed({
@@ -559,6 +578,7 @@ export function useTripPlanner() {
     manualStopTargetFor, addRoadtripVia, moveRoadtripVia, removeRoadtripVia, askRefuel, acceptRefuel, dropPoiOnRoute,
   } = useRoadtripDriveShaping({
     trip, can, toast, t, roadtripSettings, setStopDraft, roadtripRoutes, roadtripVias, roadtripCorridor, refuel,
+    collapsedRoadtripDays,
   })
 
   const {
@@ -679,7 +699,8 @@ export function useTripPlanner() {
     ? inspectorStay(roadtripRoutes.days, endDayStop, selectedPlace, can('place_edit', trip) ? editRoadtripStay : undefined)
     : undefined
 
-  const mapTileUrl = useTileUrl(OFM_POSITRON)
+  const preferredTileUrl = useTileUrl(OFM_POSITRON)
+  const mapTileUrl = routePlanningPreview ? RASTER_FALLBACK_TILE_URL : preferredTileUrl
 
   const fontStyle = { fontFamily: "var(--font-system)" }
 
@@ -698,7 +719,7 @@ export function useTripPlanner() {
     selectedDayId, isLoading, tripActions, can, canUploadFiles,
     pushUndo, undo, canUndo, lastActionLabel, handleUndo,
     enabledAddons, collabFeatures, journalId: journal.openJournalId, tripAccommodations, setTripAccommodations,
-    roadtripMode, toggleRoadtripMode, roadtripActive, roadtripFeedActive, roadtripRoutes, roadtripLineColors, roadtripMapLines, roadtripMapPlaces, collapsedRoadtripDays, toggleRoadtripDay, roadtripCorridor,
+    routePlanningPreview, roadtripMode, toggleRoadtripMode, roadtripActive, roadtripFeedActive, roadtripRoutes, roadtripLineColors, roadtripMapLines, roadtripMapPlaces, collapsedRoadtripDays, toggleRoadtripDay, roadtripCorridor,
     overviewShown, toggleOverview, overviewActive, tripOverview,
     dawarichTrailShown, toggleDawarichTrail, dawarichTrail, dawarichHiddenDates, dawarichEnabled: !!enabledAddons.dawarich,
     followTrack, roadtripViaCounts,
@@ -721,7 +742,7 @@ export function useTripPlanner() {
     setRoadtripStopFill,
     roadtripEndsDayAt,
     roadtripSettingsLoading: !roadtripPreferencesState.ready && !roadtripPreferencesState.failed,
-    saveRoadtripLimit: roadtripPreferencesState.ready && can('day_edit', trip) ? saveRoadtripLimit : undefined,
+    saveRoadtripLimit: roadtripSettingsEditable ? saveRoadtripLimit : undefined,
     roadtripVias, addRoadtripVia, moveRoadtripVia, removeRoadtripVia, dayBoundaryControls, resetDayBoundaries,
     manualStopTargetFor, openManualRoadtripStop, serviceStopMode, setServiceStopForm,
     refuel, askRefuel, acceptRefuel,

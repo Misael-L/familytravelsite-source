@@ -68,6 +68,9 @@ const login: TranslationStrings = {
   'login.resetPasswordVerify': 'ตรวจสอบและรีเซ็ต',
   'login.resetPasswordSuccessTitle': 'อัปเดตรหัสผ่านแล้ว',
   'login.resetPasswordSuccessBody': 'ตอนนี้คุณสามารถลงชื่อเข้าใช้ด้วยรหัสผ่านใหม่ของคุณได้แล้ว',
+  'login.resetPasswordUnconfirmedTitle': 'ยังยืนยันการเปลี่ยนรหัสผ่านไม่ได้',
+  'login.resetPasswordUnconfirmedBody':
+    'รหัสผ่านของคุณอาจเปลี่ยนแล้ว แต่เราไม่ได้รับการยืนยัน ขอรับลิงก์รีเซ็ตใหม่เพื่อดำเนินการเปลี่ยนรหัสผ่านให้เสร็จพร้อมการยืนยัน',
   'login.resetPasswordInvalidLink': 'ลิงก์รีเซ็ตไม่ถูกต้อง',
   'login.resetPasswordInvalidLinkBody': 'ลิงก์นี้หายไปหรือใช้งานไม่ได้ โปรดขอลิงก์ใหม่เพื่อดำเนินการต่อ',
   'login.resetPasswordFailed': 'การรีเซ็ตล้มเหลว ลิงก์อาจหมดอายุแล้ว',

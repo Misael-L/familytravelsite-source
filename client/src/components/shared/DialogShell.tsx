@@ -183,6 +183,7 @@ export interface HeaderTitleInput {
   placeholder?: string
   autoFocus?: boolean
   required?: boolean
+  readOnly?: boolean
   maxLength?: number
   onKeyDown?: (e: ReactKeyboardEvent<HTMLInputElement>) => void
   onBlur?: () => void
@@ -236,6 +237,7 @@ export function DialogHeader(p: DialogHeaderProps) {
         placeholder={f.placeholder}
         autoFocus={f.autoFocus}
         required={f.required}
+        readOnly={f.readOnly}
         maxLength={f.maxLength}
         className="-mx-2 block w-[calc(100%+16px)] rounded-[10px] border-0 bg-transparent px-2 py-0.5 font-bold tracking-[-0.01em] text-content outline-none placeholder:font-semibold placeholder:text-content-faint hover:bg-surface-card focus:bg-surface-card focus:shadow-sm dark:bg-transparent dark:hover:bg-surface-card dark:focus:bg-surface-card"
         style={titleStyle}

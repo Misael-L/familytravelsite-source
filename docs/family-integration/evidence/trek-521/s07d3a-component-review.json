@@ -1,0 +1,204 @@
+{
+  "format": "family-source-component-review-v1",
+  "checkpoint": "S07d3a",
+  "client_date": "2026-11-28",
+  "source_commit": "0e755d6fd34d6d968e6f9872c77522f6e68d706e",
+  "diagnostic_implementation_commit": "a04bc9e8232472291a0cb66cc434015948a38a9f",
+  "eligible_for_publication": false,
+  "publisher_guard": "unchanged; consolidated private backend still refuses public push",
+  "canonical_source_proof": {
+    "eligible_for_publication": false,
+    "format": "family-website-source-review-v1",
+    "limits": [
+      "No public source offer, licence grant, dependency compatibility or excerpt clearance.",
+      "No network, account, hosted backend or publication action.",
+      "Default retain; all browser/SDK/API/build material stays unless a mandatory-source conflict refuses the review.",
+      "Exact copies only; modified excerpts and component communication semantics require separate review.",
+      "The publisher backend guard is unchanged; builds qualify technical separability only."
+    ],
+    "omission_manifest_sha256": "2078dd4c17e4706a823222177fb5f61318f614d9171e37158f994b8bb4e52aba",
+    "omission_reasons": {
+      "canonical_private_backend_review_pending": 509,
+      "exact_nonempty_private_backend_copy_review_pending": 126,
+      "existing_hash_pinned_private_operational_plan": 1
+    },
+    "omitted_files": 636,
+    "policy_path": "scripts/family/website-source-review-policy.json",
+    "policy_sha256": "eaddf63d82a089b41454f849fedfbcf16cbb6f2e303b77a1b3214213540012bf",
+    "private_reference_included": true,
+    "purpose": "Private technical review of a proposed website component; not a corresponding-source offer or a licence grant.",
+    "retained_files": 18819,
+    "retained_manifest_sha256": "d6e5bfe6b262b83c258602db5efcee3559f64cf47cdf1e9223f18c5d05aa5964",
+    "source_commit": "0e755d6fd34d6d968e6f9872c77522f6e68d706e",
+    "tracked_files": 19455,
+    "canonical_build_command": "npm run build:web",
+    "canonical_build_includes_icon_generation_and_precompression": true,
+    "canonical_full_and_reduced_assets_identical": true,
+    "canonical_asset_files": 3798,
+    "canonical_asset_manifest_sha256": "64fbeead8f9aa0648b8026b62aed5d906c39c9ee4e282437709fbd8314f91e6d",
+    "collector_asset_files": 3485,
+    "collector_is_canonical_subset_with_identical_bytes": true,
+    "verified_packages": 180,
+    "verified_dependency_files_including_metadata": 2973,
+    "all_workspace_links_resolve_within_own_extract": true,
+    "foreign_project_modules": 0,
+    "stock_node_server_modules": 0,
+    "raw_private_backend_files_in_website": 0,
+    "fresh_npm_install": false,
+    "production_mutations": 0,
+    "executed_recipe_sha256": "c35cbd38f93b12fa26e5b220463477450270f9a2488f48c6f53df069f630a1ec"
+  },
+  "source_archive_scan": "artifact_scan_ok files=16640",
+  "excerpt_diagnostic": {
+    "format": "family-source-excerpt-review-v1",
+    "source_commit": "0e755d6fd34d6d968e6f9872c77522f6e68d706e",
+    "comparison_baseline": "2380ecd614746041c1398a1d1789a8822b1e3686",
+    "eligible_for_publication": false,
+    "publication_guard_changed": false,
+    "candidate_pairs": 3,
+    "candidate_paths": 3,
+    "checked_retained_text_files": 16641,
+    "skipped_binary_invalid_utf8_or_large_files": 2178,
+    "thresholds": {
+      "maximum_text_bytes": 2000000,
+      "minimum_line_characters": 55,
+      "minimum_distinct_matched_lines": 5,
+      "minimum_matched_characters": 500,
+      "maximum_protected_origins_per_line": 3
+    },
+    "matches": [
+      {
+        "retained_path": "docs/family-integration/collection-content-authoring/source/collection_authoring_schema_contract.sql",
+        "retained_blob": "a78d297911cdac44a46f312244c6359ab6944a19",
+        "protected_path": "supabase/tests/collection_authoring_schema_contract.sql",
+        "protected_blob": "973e7ef4eff01e5a7a258330ca782552611e8d5f",
+        "distinct_significant_lines": 19,
+        "matched_characters": 2863,
+        "retained_sample_lines": [
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "matched_line_set_sha256": "063b52594f5e00ba5fc87f061a002fabe76fedec832b612c3cc4833dc2339328",
+        "identical_to_comparison_baseline": true
+      },
+      {
+        "retained_path": "docs/family-integration/supported-core-readiness/backend129/20261112235203_reconcile_family_api_privileges.sql",
+        "retained_blob": "8fd41a1683d5701aca45c00e6b03dd69ef6f2d9b",
+        "protected_path": "supabase/migrations/20261112235203_reconcile_family_api_privileges.sql",
+        "protected_blob": "050836452bfb2b2ebd8bf41057bfd649b3663eac",
+        "distinct_significant_lines": 39,
+        "matched_characters": 3406,
+        "retained_sample_lines": [
+          1,
+          2,
+          8,
+          9,
+          10
+        ],
+        "matched_line_set_sha256": "690f662f2e772de1dd57fcb365dba1ffab1aedd30fd3beccb18c8885bed05e2e",
+        "identical_to_comparison_baseline": true
+      },
+      {
+        "retained_path": "docs/family-integration/supported-core-readiness/backend129/source_acl_correction_contract.sql",
+        "retained_blob": "ff4a6932df0a7739cb7e1515361fa0bbe57e0cbc",
+        "protected_path": "supabase/tests/source_acl_correction_contract.sql",
+        "protected_blob": "2205e6967ed82bf74e8a2f3655e94387cc32ce3c",
+        "distinct_significant_lines": 23,
+        "matched_characters": 1941,
+        "retained_sample_lines": [
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "matched_line_set_sha256": "cc9f889e1d02e3e2092cb9de857277a463576eb2463f29a4e1cd0078b85a5a24",
+        "identical_to_comparison_baseline": true
+      }
+    ],
+    "limits": [
+      "Heuristic candidates require manual review; no authorship or license conclusion follows.",
+      "Baseline equality compares immutable bytes and mode; it does not establish publication authority.",
+      "Short excerpts, rewritten/wrapped lines, escaped JSON and ignored common lines may not match.",
+      "Exact whole-file copies remain the separate source_boundary.py inventory.",
+      "No file is omitted, relicensed, published or declared cleared by this diagnostic."
+    ]
+  },
+  "manual_dispositions": [
+    {
+      "path": "docs/family-integration/collection-content-authoring/source/collection_authoring_schema_contract.sql",
+      "disposition": "Existing historical website document; bytes and mode unchanged from approved website source 2380ecd. Retain existing body; no imported canonical replacement is substituted."
+    },
+    {
+      "path": "docs/family-integration/supported-core-readiness/backend129/20261112235203_reconcile_family_api_privileges.sql",
+      "disposition": "Existing historical website document; bytes and mode unchanged from approved website source 2380ecd. Retain existing body; no imported canonical replacement is substituted."
+    },
+    {
+      "path": "docs/family-integration/supported-core-readiness/backend129/source_acl_correction_contract.sql",
+      "disposition": "Existing historical website document; bytes and mode unchanged from approved website source 2380ecd. Retain existing body; no imported canonical replacement is substituted."
+    }
+  ],
+  "diagnostic_limits": "Heuristic overlap is a manual-review aid, not complete excerpt detection or a rights decision.",
+  "component_observations": [
+    "Complete client, browser adapter, shared/API interfaces, build material and notices remain in the proposed website source.",
+    "Imported server SQL/Edge implementation is not in the website module graph.",
+    "Browser communication uses authenticated HTTP/RPC business commands and DTOs; the independently developed Family backend also serves its separate native client.",
+    "There is no shared JavaScript address space or browser import of the server SQL/Edge implementation.",
+    "Canonical full/reduced builds match; this proves a build boundary rather than deciding every legal component question."
+  ],
+  "proposed_source_scope": "Website-only source with the already pinned 636 exclusions; private backend implementation and operational plan remain private. No new backend source grant or public publication is inferred.",
+  "primary_documents": [
+    {
+      "file": "mapbox-product-terms.pdf",
+      "url": "https://cdn.prod.website-files.com/609ed46055e27a02ffc0749b/6ad79764a359d21b46049ea4_Mapbox%20Product%20Terms%20%28October%2020%2C%202026%29.pdf",
+      "resolved_url": "https://cdn.prod.website-files.com/609ed46055e27a02ffc0749b/6ad79764a359d21b46049ea4_Mapbox%20Product%20Terms%20%28October%2020%2C%202026%29.pdf",
+      "content_type": "application/pdf",
+      "bytes": 344156,
+      "sha256": "e92f762d954e30fb637b24863898779ad9bbe167fd927d735266bfacb0c55ec2",
+      "ok": true
+    },
+    {
+      "file": "agpl-3.0.txt",
+      "url": "https://www.gnu.org/licenses/agpl-3.0.txt",
+      "resolved_url": "https://www.gnu.org/licenses/agpl-3.0.txt",
+      "content_type": "text/plain",
+      "bytes": 34523,
+      "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
+      "ok": true
+    },
+    {
+      "file": "gpl-faq.html",
+      "url": "https://www.gnu.org/licenses/gpl-faq.html",
+      "resolved_url": "https://www.gnu.org/licenses/gpl-faq.html",
+      "content_type": "text/html",
+      "bytes": 198085,
+      "sha256": "ad46956039a5840d676f1161bf67f6a821183f7f9fa8925be003f8d36bd9a42b",
+      "ok": true
+    }
+  ],
+  "mapbox_terms_review": {
+    "document_date": "2026-10-20",
+    "pages": 14,
+    "sections_reviewed": [
+      "1.13 Open Source Software and Open Data",
+      "2.8 Mapping APIs",
+      "2.14 Mapbox Web SDK"
+    ],
+    "disposition": "Owner selected MapLibre-only candidate; no Mapbox SDK/RTL module is emitted. No operator account or special contract is assumed."
+  },
+  "tests": {
+    "excerpt_diagnostic": 8,
+    "existing_extract": 12,
+    "existing_exact_copy_inventory": 5,
+    "publisher_shell_groups": 28,
+    "publisher_contract_assertions": 95
+  },
+  "production_mutations": 0,
+  "supabase_mutations": 0,
+  "publications": 0,
+  "outside_chat_action_needed_for_next_local_chunk": false,
+  "remaining": "Implement and qualify the scoped website-only publisher against this concrete component policy; retain fail-closed ordinary private-backend publication behavior."
+}

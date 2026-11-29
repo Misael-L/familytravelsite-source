@@ -10,6 +10,7 @@ import PlaceAvatar from '../components/shared/PlaceAvatar'
 import EmptyState from '../components/shared/EmptyState'
 import { Skeleton, SpotlightSkeleton, TripCardSkeleton } from '../components/shared/Skeleton'
 import MobileTopBar from '../components/Layout/MobileTopBar'
+import { FamilyTripTrash } from '../integrations/family/FamilyAggregateTrash'
 import HelpAnchor from '../components/Help/HelpAnchor'
 import { useDashboard } from './dashboard/useDashboard'
 import {
@@ -98,12 +99,12 @@ export default function DashboardPage(): React.ReactElement {
 }
 
 type DashboardTripControlsProps = Pick<ReturnType<typeof useDashboard>,
-  't' | 'search' | 'tripFilter' | 'setTripFilter' | 'viewMode' | 'toggleViewMode'
+  't' | 'search' | 'tripFilter' | 'setTripFilter' | 'viewMode' | 'toggleViewMode' | 'refreshQuietly'
 > & { calendar: ReturnType<typeof useDashboardCalendarSubscription> }
 
 /** Hook-free render helpers retain evaluation at the original JSX positions. */
 function dashboardTripControls({
-  t, search, tripFilter, setTripFilter, viewMode, toggleViewMode, calendar,
+  t, search, tripFilter, setTripFilter, viewMode, toggleViewMode, refreshQuietly, calendar,
 }: DashboardTripControlsProps): React.ReactElement {
   return (
     <>
@@ -132,6 +133,7 @@ function dashboardTripControls({
                     <button type="button" className={tripFilter === 'archive' ? 'on' : ''} onClick={() => setTripFilter('archive')}>{t('dashboard.archived')}</button>
                     <button type="button" className={tripFilter === 'completed' ? 'on' : ''} onClick={() => setTripFilter('completed')}>{t('dashboard.mobile.completed')}</button>
                   </div>
+                  <FamilyTripTrash onRestored={refreshQuietly} className="tool-action dash-trip-trash" showLabel />
                   {calendar.available && (
                     <button type="button"
                       className="tool-action"
@@ -249,10 +251,10 @@ function DashboardPageDesktop(): React.ReactElement {
   const {
     demoMode, locale, t, navigate,
     spotlight, heroBundle, stats, upcoming, gridTrips, isLoading,
-    loadError, retryLoad,
+    loadError, retryLoad, refreshQuietly,
     tripFilter, setTripFilter, viewMode, toggleViewMode,
     showForm, setShowForm, editingTrip, setEditingTrip,
-    deleteTrip, setDeleteTrip, copyTrip, setCopyTrip, applyCoverUpdate,
+    deleteTrip, setDeleteTrip, copyTrip, setCopyTrip, familyCopy, copyBusy, copyRetry, applyCoverUpdate,
     handleCreate, handleUpdate, confirmDelete, handleArchive, handleUnarchive, confirmCopy,
     search,
   } = useDashboard()
@@ -321,7 +323,7 @@ function DashboardPageDesktop(): React.ReactElement {
 
             <section>
               {dashboardTripControls({
-                t, search, tripFilter, setTripFilter, viewMode, toggleViewMode, calendar
+                t, search, tripFilter, setTripFilter, viewMode, toggleViewMode, refreshQuietly, calendar
               })}
 
               {dashboardTripList({
@@ -372,6 +374,9 @@ function DashboardPageDesktop(): React.ReactElement {
         <CopyTripDialog
           isOpen={!!copyTrip}
           tripTitle={copyTrip.title}
+          familyCopy={familyCopy}
+          busy={copyBusy}
+          retry={copyRetry}
           onConfirm={confirmCopy}
           onClose={() => setCopyTrip(null)}
         />
@@ -381,11 +386,21 @@ function DashboardPageDesktop(): React.ReactElement {
   )
 }
 
-/** Hero roster values retain their original references, fallbacks and read order. */
 function heroMetadata(trip: DashboardTrip, bundle: HeroBundle | null) {
-  const members = bundle?.members || []
-  const places = bundle?.places || []
-  const buddyCount = trip.shared_count != null ? trip.shared_count + 1 : members.length
+  const hub = trip.hub_members
+  const bundleMembers = bundle?.members ?? []
+  const bundleById = new Map(bundleMembers.map(member => [member.id, member]))
+  const members = hub?.length
+    ? [...hub]
+      .sort((a, b) => Number(b.personId === trip.created_by_person_id) - Number(a.personId === trip.created_by_person_id))
+      .map(({ id, displayName, avatarUrl }) => ({
+        id,
+        username: displayName,
+        avatar_url: avatarUrl ?? bundleById.get(id)?.avatar_url,
+      }))
+    : bundleMembers
+  const places = bundle?.places ?? []
+  const buddyCount = trip.traveler_count ?? (trip.shared_count != null ? trip.shared_count + 1 : members.length)
   const placeCount = trip.place_count || places.length
   return { members, places, buddyCount, placeCount }
 }

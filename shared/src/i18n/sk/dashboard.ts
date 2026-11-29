@@ -1,6 +1,11 @@
 import type { TranslationStrings } from '../types';
 
 const dashboard: TranslationStrings = {
+  'dashboard.confirm.copy.retry': 'Skúsiť kopírovanie znova',
+  'dashboard.confirm.copy.familyBudget': 'Položky rozpočtu',
+  'dashboard.confirm.copy.familyOmissions': 'Automobilové trasy, výlety a denník',
+  'dashboard.confirm.copy.familyScope':
+    'Skopírované rezervácie začínajú ako čakajúce. Nový zoznam batožiny zahŕňa spoločné položky rodiny.',
   'dashboard.title': 'Moje cesty',
   'dashboard.subtitle.loading': 'Načítavajú sa cesty...',
   'dashboard.subtitle.trips': '{count} ciest (archivované: {archived})',

@@ -141,7 +141,10 @@ describe('native planner adapter guard placement', () => {
       replay.execute(
         1,
         { action: 'insert', position: 1 },
-        { packet: { operation_id: ids[0], change: { action: 'insert', position: 1 } }, fence }
+        {
+          packet: { operation_id: ids[0], scope: { trip_id: ids[0] }, change: { action: 'insert', position: 1 } },
+          fence,
+        }
       )
     ).rejects.toMatchObject({ code: 'native_stay_arrival_action' });
     expect(fence).toHaveBeenCalledOnce();

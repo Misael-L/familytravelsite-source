@@ -1,5 +1,4 @@
 import { act, render, screen, waitFor } from '@testing-library/react';
-import React from 'react';
 import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { buildUser } from '../tests/helpers/factories';
@@ -20,9 +19,6 @@ vi.mock('./integrations/family/legacy/pages/RequestAccessPage', () => ({
 }));
 vi.mock('./pages/LoginPage', () => ({ default: () => <div>Sign-in route</div> }));
 vi.mock('./pages/DashboardPage', () => ({ default: () => <div>Validated dashboard</div> }));
-vi.mock('./integrations/family/FamilyTripRecoveryBoundary', () => ({
-  FamilyTripRecoveryBoundary: ({ children }: React.PropsWithChildren) => <>{children}</>,
-}));
 vi.mock('./hooks/useInAppNotificationListener.ts', () => ({ useInAppNotificationListener: vi.fn() }));
 
 afterEach(() => {

@@ -5,6 +5,6 @@ export const EMOJI_CATEGORIES = {
 }
 
 // Reaction Quick Menu (right-click)
-export const QUICK_REACTIONS = ['❤️', '😂', '👍', '😮', '😢', '🔥', '👏', '🎉']
+export const QUICK_REACTIONS = ['❤️', '😂', '👍', '😮', '😢', '🔥', '👏', '🎉'] as const
 
 export const URL_REGEX = /https?:\/\/[^\s<>"']+/g

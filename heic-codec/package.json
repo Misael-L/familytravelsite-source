@@ -1,0 +1,21 @@
+{
+  "name": "heic-to",
+  "version": "1.6.7-family.1",
+  "private": true,
+  "type": "module",
+  "license": "LGPL-3.0-or-later",
+  "description": "Family fork of heic-to with a maintained, reproducible browser codec and bounded workers.",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./src/heic-to.js"
+    },
+    "./csp": {
+      "types": "./index.d.ts",
+      "import": "./src/heic-to.js"
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}

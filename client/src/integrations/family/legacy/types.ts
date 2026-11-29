@@ -128,6 +128,10 @@ export interface Settings {
   maplibre_style?: string;
   mapbox_3d_enabled?: boolean;
   mapbox_quality_mode?: boolean;
+  maplibre_3d_enabled?: boolean;
+  maplibre_quality_mode?: boolean;
+  maplibre_globe_enabled?: boolean;
+  maplibre_terrain_enabled?: boolean;
   // Dashboard widget prefs — persisted server-side so a (docker) upgrade keeps them (#1311).
   dashboard_fx_from?: string;
   dashboard_fx_to?: string;

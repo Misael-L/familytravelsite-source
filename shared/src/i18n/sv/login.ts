@@ -71,6 +71,9 @@ const login: TranslationStrings = {
   'login.resetPasswordVerify': 'Verifiera och återställ',
   'login.resetPasswordSuccessTitle': 'Lösenordet har uppdaterats',
   'login.resetPasswordSuccessBody': 'Nu kan du logga in med ditt nya lösenord.',
+  'login.resetPasswordUnconfirmedTitle': 'Lösenordsändringen är inte bekräftad',
+  'login.resetPasswordUnconfirmedBody':
+    'Ditt lösenord kan ha ändrats, men vi fick ingen bekräftelse. Begär en ny återställningslänk för att slutföra en bekräftad ändring.',
   'login.resetPasswordInvalidLink': 'Ogiltig återställningslänk',
   'login.resetPasswordInvalidLinkBody':
     'Den här länken saknas eller fungerar inte. Begär en ny för att kunna fortsätta.',

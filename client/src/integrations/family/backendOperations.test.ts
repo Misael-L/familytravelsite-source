@@ -404,6 +404,34 @@ describe('real carried backend orchestration with fake SDK/table/Storage boundar
     await rejected;
     expect(io.updateUser).not.toHaveBeenCalled();
   });
+  it('reuses the immutable linked Journal upload and finalizes it with the observed entry revision', async () => {
+    const file = avatarInput().file;
+    const bytes = await file.arrayBuffer();
+    const uploadId = '00000000-0000-4000-8000-000000000006';
+    const filename = uploadId + '.jpg';
+    const path = `${family}/journeys/${person}/${filename}`;
+    io.upload.mockResolvedValueOnce({ error: { statusCode: '409' } });
+    await uploadJourneyImage({
+      familyId: family,
+      journeyId: person,
+      entryId: uid,
+      file,
+      linkedEntry: { tripId: uid, expectedRevision: 3, uploadId },
+    });
+    expect(io.upload).toHaveBeenCalledExactlyOnceWith(path, bytes, { contentType: 'image/jpeg', upsert: false });
+    expect(io.invoke).toHaveBeenCalledExactlyOnceWith('finalize-private-upload', {
+      body: expect.objectContaining({
+        kind: 'journey_image',
+        path,
+        filename,
+        journey_id: person,
+        entry_id: uid,
+        trip_id: uid,
+        expected_revision: 3,
+      }),
+    });
+    expect(io.remove).not.toHaveBeenCalled();
+  });
   describe.each(['collection', 'journey'] as const)('%s shared-finalizer caller', (kind) => {
     const invoke = (file: File) => {
       const ops = scopeFamilyOperations(repo, { uploadFamilyListCover, uploadJourneyImage });

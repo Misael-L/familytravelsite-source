@@ -69,6 +69,9 @@ const login: TranslationStrings = {
   'login.resetPasswordVerify': 'Ověřit a obnovit',
   'login.resetPasswordSuccessTitle': 'Heslo aktualizováno',
   'login.resetPasswordSuccessBody': 'Nyní se můžeš přihlásit novým heslem.',
+  'login.resetPasswordUnconfirmedTitle': 'Změna hesla nebyla potvrzena',
+  'login.resetPasswordUnconfirmedBody':
+    'Vaše heslo se mohlo změnit, ale neobdrželi jsme potvrzení. Vyžádejte si nový odkaz pro obnovení a dokončete potvrzenou změnu.',
   'login.resetPasswordInvalidLink': 'Neplatný odkaz',
   'login.resetPasswordInvalidLinkBody': 'Odkaz chybí nebo je poškozený. Pro pokračování si vyžádej nový.',
   'login.resetPasswordFailed': 'Obnovení se nezdařilo. Odkaz mohl vypršet.',

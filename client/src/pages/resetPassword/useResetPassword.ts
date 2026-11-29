@@ -3,7 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router'
 import { authApi } from '../../api/client'
 import { getSupabaseSession } from '../../integrations/family/legacy/data/supabase/auth'
 import { isFamilyFrontendActive } from '../../integrations/family/runtime'
-import { getApiErrorMessage } from '../../types'
+import { getApiErrorMessage, type ApiError } from '../../types'
 import { useTranslation } from '../../i18n'
 import { passwordErrorKey } from '../../utils/passwordError'
 
@@ -27,6 +27,7 @@ export function useResetPassword() {
   const [mfaRequired, setMfaRequired] = useState(false)
   const [error, setError] = useState('')
   const [success, setSuccess] = useState(false)
+  const [unconfirmed, setUnconfirmed] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
   const [familyReady, setFamilyReady] = useState<boolean | null>(family ? null : false)
 
@@ -64,7 +65,7 @@ export function useResetPassword() {
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
-    if (isLoading) return
+    if (isLoading || unconfirmed) return
     setError('')
     if (family) {
       if (familyReady !== true) return
@@ -88,17 +89,30 @@ export function useResetPassword() {
         setSuccess(true)
       }
     } catch (err) {
-      setError(getApiErrorMessage(err, t('login.resetPasswordFailed')))
+      const code = (err as ApiError | null)?.response?.data?.code
+      if (family && code === 'update_unconfirmed') {
+        setUnconfirmed(true)
+        setPw('')
+        setPw2('')
+      } else if (family && ['stale_auth_session', 'session_required', 'session_invalid'].includes(code ?? '')) {
+        setFamilyReady(false)
+        setPw('')
+        setPw2('')
+      } else {
+        setError(getApiErrorMessage(err, t('login.resetPasswordFailed')))
+      }
     }
     setIsLoading(false)
   }
 
   return {
-    navigate, token,
+    // Family recovery is authorized by the Supabase session, never a TREK
+    // query-string token. Keep the broken-link screen when that session is absent.
+    navigate, token: family ? '' : token,
     familyRecoveryPending: family && familyReady === null,
     familyRecoveryReady: family && familyReady === true,
     pw, setPw, pw2, setPw2, showPw, setShowPw,
-    mfaCode, setMfaCode, mfaRequired, error, success, isLoading,
+    mfaCode, setMfaCode, mfaRequired, error, success, unconfirmed, isLoading,
     handleSubmit,
   }
 }

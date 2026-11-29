@@ -40,13 +40,9 @@ export const MOBILE_NAV_MAX_BAR = 2
  * order: the first MOBILE_NAV_MAX_BAR of these that are actually enabled take the
  * slots, everything else starts under More.
  *
- * Journey outranks Atlas because a phone in the field wants the journal it writes
- * to every day, not the map of countries it already visited. Journey ships
- * disabled though, so an instance that never turned it on keeps the Vacay/Atlas
- * dock it has today. Listing all four known global addons rather than just the
- * top two also keeps the dock filled when one of them is switched off.
+ * The remaining destinations fill the dock when an earlier add-on is disabled.
  */
-export const DEFAULT_DOCK_IDS = ['vacay', 'journey', 'atlas', 'collections']
+export const DEFAULT_DOCK_IDS = ['vacay', 'atlas', 'collections', 'journey']
 
 export function buildNavItems(
   globalAddons: { id: string; name: string; icon: string }[],

@@ -68,6 +68,9 @@ const login: TranslationStrings = {
   'login.resetPasswordVerify': 'Verifikasi & setel ulang',
   'login.resetPasswordSuccessTitle': 'Kata sandi diperbarui',
   'login.resetPasswordSuccessBody': 'Sekarang kamu bisa login dengan kata sandi baru.',
+  'login.resetPasswordUnconfirmedTitle': 'Pembaruan kata sandi belum dikonfirmasi',
+  'login.resetPasswordUnconfirmedBody':
+    'Kata sandi Anda mungkin sudah berubah, tetapi kami belum menerima konfirmasi. Minta tautan pengaturan ulang baru untuk menyelesaikan pembaruan yang terkonfirmasi.',
   'login.resetPasswordInvalidLink': 'Tautan tidak valid',
   'login.resetPasswordInvalidLinkBody': 'Tautan hilang atau rusak. Minta tautan baru untuk melanjutkan.',
   'login.resetPasswordFailed': 'Reset gagal. Tautan mungkin sudah kedaluwarsa.',

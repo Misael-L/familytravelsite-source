@@ -106,6 +106,7 @@ export default function MExportSheet({ planner, shell }: MTripSheetsProps) {
             icon={Share2}
             title={isRunning('gpx:all') ? t('common.loading') : t('dayplan.gpxAll')}
             sub={t('dayplan.gpxTooltip')}
+            disabled={isFamilyFrontendActive()}
             onClick={() => void downloadGpx('all', '')}
           />
           {canSubscribe && (
@@ -131,17 +132,19 @@ export default function MExportSheet({ planner, shell }: MTripSheetsProps) {
   )
 }
 
-function ExportRow({ icon: Icon, title, sub, onClick }: {
+function ExportRow({ icon: Icon, title, sub, onClick, disabled = false }: {
   icon: LucideIcon
   title: ReactNode
   sub: ReactNode
   onClick: () => void
+  disabled?: boolean
 }) {
   return (
     <button
       type="button"
+      disabled={disabled}
       onClick={onClick}
-      className={`flex w-full items-center gap-[13px] rounded-[16px] px-3 py-[11px] text-start ${INNER_CLS}`}
+      className={`flex w-full items-center gap-[13px] rounded-[16px] px-3 py-[11px] text-start disabled:cursor-not-allowed disabled:opacity-50 ${INNER_CLS}`}
     >
       <span className="flex h-[34px] w-[34px] flex-none items-center justify-center rounded-[10px] bg-[color:var(--m-ic)]">
         <Icon size={16} strokeWidth={1.9} />

@@ -8,6 +8,7 @@ import plannerPolicy from './corePlannerPackingProfile.json' with { type: 'json'
 import primaryPolicy from './corePrimaryProfiles.json' with { type: 'json' };
 import combinedPolicy from './coreTaskPlannerPackingProfile.json' with { type: 'json' };
 import writerPolicy from './coreWriterProfile.json' with { type: 'json' };
+import { renderFamilySecurityHeaders } from './familySecurityHeaders.mjs';
 
 export const PUBLIC_CONFIG_ASSET = 'family-public-config.json';
 const FORMAT = 'family.public-config.v1';
@@ -35,6 +36,9 @@ const CHUNK_PATH = /^assets\/[A-Za-z0-9_-]+\.js$/;
 const HASH = /^[a-f0-9]{64}$/;
 const COMMIT = /^[a-f0-9]{40}$/;
 const MAX_CHUNK = 8 * 1024 * 1024;
+// Exact static tail from public/_headers, normalized as the renderer writes it.
+// New static header rules require review; artifact bytes cannot approve them.
+const STATIC_HEADERS_SHA256 = '6a91ebca51170849d8d448c20c1b6242fafc0b2b5a53dee4eba3a8e5c9cdefde';
 const refuse = () => {
   throw Error('public_client_configuration_refused');
 };
@@ -62,7 +66,11 @@ function approvedPair(origin, key) {
 
 function approvedWriterProfile(value, pair) {
   if (value === undefined || value === '') return '';
-  if ([primaryPolicy.production, primaryPolicy.preview, primaryPolicy.fallback].includes(value)) {
+  if (
+    [primaryPolicy.production, primaryPolicy.preview, primaryPolicy.fallback, primaryPolicy.mexicoPreview].includes(
+      value
+    )
+  ) {
     if (pair.policy !== 'family-primary' || pair.originSha256 !== primaryPolicy.originSha256) refuse();
     return value;
   }
@@ -305,7 +313,8 @@ export function familyPublicClientConfig(version, sourceCommit) {
 }
 
 function file(root, name, limit) {
-  if (name !== PUBLIC_CONFIG_ASSET && name !== 'family-build.json' && !CHUNK_PATH.test(name)) refuse();
+  if (name !== PUBLIC_CONFIG_ASSET && name !== 'family-build.json' && name !== '_headers' && !CHUNK_PATH.test(name))
+    refuse();
   if (name.startsWith('assets/')) {
     const parent = lstatSync(path.join(root, 'assets'));
     if (!parent.isDirectory() || parent.isSymbolicLink()) refuse();
@@ -362,6 +371,7 @@ export function scanApprovedPublicConfig(root, expectedSourceCommit) {
   if (entry.length !== receipt.entry.bytes || publicConfigHash(entry) !== receipt.entry.sha256) refuse();
   if (!Array.isArray(receipt.chunks) || !receipt.chunks.length || receipt.chunks.length > 32) refuse();
   const views = new Map();
+  const headerOrigins = new Set();
   let hasEnvironment = false;
   for (const chunk of receipt.chunks) {
     if (!exactKeys(chunk, ['path', 'bytes', 'sha256', 'slots']) || views.has(chunk.path)) refuse();
@@ -382,6 +392,13 @@ export function scanApprovedPublicConfig(root, expectedSourceCommit) {
     )
       refuse();
     hasEnvironment ||= slots.some((slot) => slot.context === 'vite-environment');
+    for (const slot of slots.filter((slot) => slot.context === 'vite-environment')) {
+      // Slots have already been independently parsed and hash-bound above.
+      // Recover only the exact approved origin, never an arbitrary URL supplied
+      // by the receipt or an unverified header file.
+      for (const match of code.slice(slot.start, slot.end).matchAll(/https:\/\/[a-z0-9-]+\.supabase\.co/g))
+        if (publicConfigHash(match[0]) === receipt.pair.originSha256) headerOrigins.add(match[0]);
+    }
     let classified = code;
     for (const slot of [...slots].reverse()) {
       classified = classified.slice(0, slot.start) + ' '.repeat(slot.end - slot.start) + classified.slice(slot.end);
@@ -389,5 +406,19 @@ export function scanApprovedPublicConfig(root, expectedSourceCommit) {
     views.set(chunk.path, classified);
   }
   if (!hasEnvironment) refuse();
-  return { views, sourceCommit: receipt.sourceCommit, pair: receipt.pair, chunks: views.size };
+  if (existsSync(path.join(root, '_headers'))) {
+    if (headerOrigins.size !== 1) refuse();
+    const origin = [...headerOrigins][0],
+      headers = file(root, '_headers', 32 * 1024).toString('utf8'),
+      prefix = renderFamilySecurityHeaders(origin).slice(0, -1);
+    if (!headers.startsWith(prefix) || publicConfigHash(headers.slice(prefix.length)) !== STATIC_HEADERS_SHA256)
+      refuse();
+    const socket = new URL(origin);
+    socket.protocol = 'wss:';
+    views.set(
+      '_headers',
+      headers.replaceAll(origin, 'APPROVED_PUBLIC_BACKEND').replaceAll(socket.origin, 'APPROVED_PUBLIC_SOCKET')
+    );
+  }
+  return { views, sourceCommit: receipt.sourceCommit, pair: receipt.pair, chunks: receipt.chunks.length };
 }

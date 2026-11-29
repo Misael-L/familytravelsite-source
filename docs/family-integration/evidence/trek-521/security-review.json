@@ -1,0 +1,154 @@
+{
+  "format": "family-security-review-v1",
+  "observed_on": "2026-11-26",
+  "status": "initial_read_only_inventory_not_security_closure",
+  "source": "Connected Supabase advisory and pg_proc/role privilege reads; no changes applied.",
+  "schema_migrations": 186,
+  "last_migration": "20261126191518",
+  "advisories": [
+    {
+      "name": "rls_enabled_no_policy",
+      "level": "INFO",
+      "count": 74
+    },
+    {
+      "name": "function_search_path_mutable",
+      "level": "WARN",
+      "count": 7
+    },
+    {
+      "name": "anon_security_definer_function_executable",
+      "level": "WARN",
+      "count": 2
+    },
+    {
+      "name": "authenticated_security_definer_function_executable",
+      "level": "WARN",
+      "count": 246
+    },
+    {
+      "name": "auth_leaked_password_protection",
+      "level": "WARN",
+      "count": 1
+    }
+  ],
+  "inspected_functions": [
+    {
+      "schema": "public",
+      "name": "rls_auto_enable",
+      "arguments": "",
+      "settings": [
+        "search_path=pg_catalog"
+      ],
+      "anon_execute": true,
+      "authenticated_execute": true,
+      "returns": "event_trigger",
+      "security_definer": true
+    },
+    {
+      "schema": "public",
+      "name": "submit_access_request",
+      "arguments": "p_email text, p_display_name text, p_relation_note text, p_family_id uuid",
+      "settings": [
+        "search_path=public"
+      ],
+      "anon_execute": true,
+      "authenticated_execute": true,
+      "returns": "uuid",
+      "security_definer": true
+    },
+    {
+      "schema": "public",
+      "name": "tg_copy_packing_bag_trip_id",
+      "arguments": "",
+      "settings": null,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "returns": "trigger",
+      "security_definer": false
+    },
+    {
+      "schema": "public",
+      "name": "tg_copy_packing_item_trip_id",
+      "arguments": "",
+      "settings": null,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "returns": "trigger",
+      "security_definer": false
+    },
+    {
+      "schema": "public",
+      "name": "tg_copy_trip_file_trip_id",
+      "arguments": "",
+      "settings": null,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "returns": "trigger",
+      "security_definer": false
+    },
+    {
+      "schema": "public",
+      "name": "tg_set_updated_at",
+      "arguments": "",
+      "settings": null,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "returns": "trigger",
+      "security_definer": false
+    },
+    {
+      "schema": "public",
+      "name": "tg_trip_file_link_target_on_trip",
+      "arguments": "",
+      "settings": null,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "returns": "trigger",
+      "security_definer": false
+    },
+    {
+      "schema": "public",
+      "name": "trip_change_payload_schema_version",
+      "arguments": "p_payload jsonb",
+      "settings": null,
+      "anon_execute": true,
+      "authenticated_execute": true,
+      "returns": "integer",
+      "security_definer": false
+    },
+    {
+      "schema": "public",
+      "name": "trip_reservations_enforce_day_integrity",
+      "arguments": "",
+      "settings": null,
+      "anon_execute": false,
+      "authenticated_execute": false,
+      "returns": "trigger",
+      "security_definer": false
+    }
+  ],
+  "dispositions": [
+    "Callable authenticated SECURITY DEFINER commands are the Family API; an advisory count is not a vulnerability count. Their authorization and foreign-Family tests still need review.",
+    "RLS enabled with no policy denies ordinary access. Private receipt/context tables may intentionally use this, but the full set still needs table-by-table classification.",
+    "The seven mutable-search-path functions are invoker functions, six are trigger-only with no anon/authenticated EXECUTE grant. Prepare narrowly scoped forward hardening rather than changing existing migrations or loosening RLS.",
+    "rls_auto_enable returns event_trigger, so its anon grant does not make it an ordinary callable RPC; remove unnecessary grants in reviewed hardening.",
+    "submit_access_request is the intended anonymous path; size/rate/duplicate behavior and notification fan-out need S05 qualification.",
+    "Hosted leaked-password protection is reported disabled. Determine availability, current Auth policy, redirects, and session/recovery requirements in S03 before a concrete configuration change."
+  ],
+  "management_config": {
+    "hosted_auth_redirect_allowlist": "not_verified",
+    "reason": "Connected Supabase tools expose database operations but not hosted Auth configuration; no usable scoped CLI Management session was available. No config push, token-store scanning, or redirect mutation was attempted."
+  },
+  "production_mutations": 0,
+  "remaining": [
+    "S01 retained-preview targets and hosted Auth redirects",
+    "S03 hosted Auth/operator settings and revocation qualification",
+    "S04 command-by-command/RLS boundary tests and narrow hardening",
+    "S05 anonymous access request abuse limits",
+    "S06 file/share boundaries",
+    "S07 runtime dependency/secret/publication review"
+  ],
+  "secrets_or_personal_identifiers_recorded": false,
+  "project_scope": "Family backend identified by the approved deployment configuration"
+}

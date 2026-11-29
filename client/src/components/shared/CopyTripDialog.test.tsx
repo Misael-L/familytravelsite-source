@@ -94,4 +94,27 @@ describe('CopyTripDialog', () => {
     expect(container).toBeEmptyDOMElement()
     expect(baseElement.querySelector('.trek-backdrop-enter')).not.toBeNull()
   })
+
+  it('keeps the Family retry in the same dialog and blocks confirmation while saving', () => {
+    const { onClose, onConfirm, rerender } = setup({ familyCopy: true })
+
+    expect(screen.getByText('Budget items')).toBeInTheDocument()
+    expect(screen.getByText('Road trip routes, tours & Journal')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Copy trip' }))
+    expect(onConfirm).toHaveBeenCalledOnce()
+    expect(onClose).not.toHaveBeenCalled()
+
+    rerender(<CopyTripDialog isOpen familyCopy busy tripTitle="Iceland 2026" onClose={onClose} onConfirm={onConfirm} />)
+    const pending = screen.getByRole('button', { name: 'Copy trip' })
+    expect(pending).toBeDisabled()
+    fireEvent.click(pending)
+    fireEvent.keyDown(document, { key: 'Escape' })
+    expect(onConfirm).toHaveBeenCalledOnce()
+    expect(onClose).not.toHaveBeenCalled()
+
+    rerender(<CopyTripDialog isOpen familyCopy retry tripTitle="Iceland 2026" onClose={onClose} onConfirm={onConfirm} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Retry copy' }))
+    expect(onConfirm).toHaveBeenCalledTimes(2)
+    expect(onClose).not.toHaveBeenCalled()
+  })
 })

@@ -1,0 +1,137 @@
+{
+  "format": "family-b02b2-booking-creation-integration-v1",
+  "date": "2026-11-29",
+  "baseline_source_commit": "cb3a9c752b2ba9b80755573619517f996d0d6656",
+  "status": "local_cohort_integration_qualified_production_controls_off",
+  "behavior": [
+    "Existing desktop and phone booking forms share the explicit observed creator only when the local cohort enables it. Default bootstrap, ordinary stock POST, private/proposed layers and production RPC admission remain unchanged.",
+    "Capture original source, Family/Person/User, Trip, layer generation, observed Trip revision, local database connection/epoch and original Auth session. Refuse changed scope and changed retry data.",
+    "Map complete shared form data to the untimed header/date contract. Unsupported clocks, prices, traveler/file side effects, transport endpoints and stay/place/visit companions refuse the entire intent.",
+    "Retain the exact original before sending. Generic flush never executes this session-bound protocol. Explicit recovery locks across tabs and checks outcome before any same-session resend.",
+    "A newer sign-in may inspect or cancel its own original, but cannot execute the older-session intent. Terminal decision proof and full original row are archived atomically with dequeue.",
+    "Cancellation is durably pending before sending; lost replies preserve the queue and journal. Unknown/corrupt metadata, altered originals, storage failure and closed contexts never authorize removal.",
+    "The decision journal survives sign-out, cache cleanup and original-work exports, including supported undefined/negative-zero metadata. Acknowledgements never become native rows; a current coherent read supplies display state."
+  ],
+  "qualification": {
+    "group": "client",
+    "passed": 411,
+    "failed": 0,
+    "skipped": 0,
+    "suites": [
+      {
+        "file": "client/src/integrations/family/bookingCalendarHandler.test.ts",
+        "sha256": "f7b608234edec7486162c287c9b5f2dd9f526ab80277c245e5256287a26965de",
+        "passed": 32
+      },
+      {
+        "file": "client/src/integrations/family/bookingCreationContract.test.ts",
+        "sha256": "f9eef0d8c970dc46900b6b5381bb51e017d2e8b8639ce37b76a40749a4f5e5d2",
+        "passed": 14
+      },
+      {
+        "file": "client/src/integrations/family/bookingCreationIntegration.test.tsx",
+        "sha256": "4c0153487394ab32f24fd58cf03893cf9a71304ac676cdb7af1e88772d36d130",
+        "passed": 45
+      },
+      {
+        "file": "client/src/integrations/family/bookingDetails.test.tsx",
+        "sha256": "241ecbdb6e472f56d7fc740466bbc1306bf8ac21a8ca7553eb852f04f8bf9e63",
+        "passed": 42
+      },
+      {
+        "file": "client/src/integrations/family/bookingStayRead.test.ts",
+        "sha256": "e65f5bb372d73696793a3096b8f776932b8cbac59ce94f78154a7684a6394277",
+        "passed": 19
+      },
+      {
+        "file": "client/src/integrations/family/bootstrap.planner.test.ts",
+        "sha256": "1a71af79c83485716ea7aad7a9f90bf863411ab061f52dcd0b191ebb31111424",
+        "passed": 6
+      },
+      {
+        "file": "client/src/integrations/family/creationTerminalSettlement.test.ts",
+        "sha256": "5a9edb6a1c5b82945a6363ed71117fc1e8589018b7cc4a49c1c33ffbe59dc810",
+        "passed": 30
+      },
+      {
+        "file": "client/src/integrations/family/nativeBookingCallbacks.test.tsx",
+        "sha256": "54b1361d27fbac06c24136eb1137ede676348e6ee852752dcbffdd200a63c97c",
+        "passed": 56
+      },
+      {
+        "file": "client/src/integrations/family/originalWorkExport.test.ts",
+        "sha256": "1bcd50155b282293e7af2de9a21780e469c87db921cca60c1f3ed29856f503aa",
+        "passed": 22
+      },
+      {
+        "file": "client/src/integrations/family/packingBagTerminalSettlement.test.ts",
+        "sha256": "ccca0ab70f0cc193b8a4b150964cd4da601b58e51d364ce944f238d474f39e60",
+        "passed": 36
+      },
+      {
+        "file": "client/src/integrations/family/retainedRecovery.test.tsx",
+        "sha256": "3084079fd728746fa0a96982c46ad3bf2ef73cfce95981f57f1aa3fd54649f54",
+        "passed": 35
+      },
+      {
+        "file": "client/tests/unit/db/offlineDb.test.ts",
+        "sha256": "56cb53e70c60419575859de42bfedaa51bba15c53feb7f956176962e513645d3",
+        "passed": 24
+      },
+      {
+        "file": "client/tests/unit/sync/mutationQueue.test.ts",
+        "sha256": "2093b3c89f98972aa210e60bec4b2ad25cccd1d9bfe3690f766ddef68d44d1d0",
+        "passed": 50
+      }
+    ],
+    "raw_report_sha256": "99fc76082e532bea601a3da383e4380d6b6575bb6c1c6eed9dfd47d95c6e2c9d",
+    "scope": "Explicit local-cohort booking creation and original recovery, actual desktop/phone callbacks, existing booking edits/read/calendar, generic queue, original-work export and cleanup regressions. SDK/HTTP boundary is mocked and IndexedDB/Web Locks synthetic. No real Auth/API, full-browser or hosted qualification."
+  },
+  "new_integration_cases": 45,
+  "analyzer_tests_passed": 28,
+  "client_typecheck": "passed",
+  "lint": {
+    "errors": 0,
+    "warnings": 12,
+    "new_module_warnings": 0,
+    "scope": "Existing large planner/queue functions retain12 warnings; new modules have none."
+  },
+  "source_files": {
+    "client/src/db/bookingCreationArchive.ts": "6e7900468324e264ce29119aa2700d0effdc6a62dd9c5efbd5d50c56ba66f7c0",
+    "client/src/db/offlineDb.ts": "dbac52f2123f9f0e76b94402e7796d84fbe9f36a49f791a888d18b7552fe9ec1",
+    "client/src/integrations/family/bookingCreationContract.ts": "49812716f309dca623bb1963efd1146f86bba33fb992bd12a9687127ae41fee2",
+    "client/src/integrations/family/bookingCreationHandler.ts": "b897f629603f471fc0f6dee092c12c5c6562db6f855c9b17fd560abf1799fe26",
+    "client/src/integrations/family/bookingCreationIntegration.test.tsx": "4c0153487394ab32f24fd58cf03893cf9a71304ac676cdb7af1e88772d36d130",
+    "client/src/integrations/family/bookingCreationQueue.ts": "6a6835d4a4c436cc3022ea3e1609939466e55f0192944fb5dbd973f246b5dd83",
+    "client/src/integrations/family/bookingCreationRecovery.ts": "6df10d101798eefa32630f808820aec7311b3805014dddc96eb6a3e2e5caf46b",
+    "client/src/integrations/family/bookingCreationTransport.ts": "e7a80225c5108d1dd9ef394788a06a0d524dadc694123da835173fbe8468bae7",
+    "client/src/integrations/family/nativeBookingCreation.ts": "e5b6cd3c6d6effb582629f7e757de743c16a578adc06ba57f9680512bbdcf103",
+    "client/src/integrations/family/observedBookingCreation.ts": "5b1f75ca0912a4ca66a4e440560b00d4552b11c78d5e9d59410cf145cadeb3d6",
+    "client/src/integrations/family/planApiHandler.ts": "16a236de8913f72d6ea4050dfc5b4259559ef4a9d4ad0b9c22f8c7809205781e",
+    "client/src/integrations/family/plannerCohort.ts": "ae5ee75306a24aaa242b0f4149ed2a116419ec355bcc51251e03e887e7b43979",
+    "client/src/integrations/family/plannerCohortBookings.ts": "55b9d62afaceb4b2a6c24b8fc5aba1cc2372c17fa9879ea1a8f488c64aad811e",
+    "client/src/sync/mutationQueue.ts": "c840d6ee72398446251d47a1723c112fdbfded39274e9091e44bebf02d2082de",
+    "client/src/sync/originalWorkExport.ts": "f306bb50cc3aef84a2f39854d0c2dea267243a71bd24325fd49b17cea8599fbc",
+    "client/src/sync/queueLock.ts": "6eec6517b90b829199fe35b6f54b8eb22e3c244c69750e18cfccdc03a1469a65",
+    "client/src/sync/queueStatus.ts": "8d3bb5e6ed24172243cb7fd55922865c771da01ef7fce73a63e00e0dc441fff9",
+    "client/src/sync/retainedQueueGuards.ts": "f29d3fab864dd83598f6a5939990085184a6691ed0691213be2ca6b0694494a4",
+    "client/src/sync/retainedRecovery.ts": "d4cc93051beebd488426ee23d282227ff763f5cfe3bd6136e19de7341e2fd69c"
+  },
+  "App_inputs_sha256": "71a4f82f41d29fde8f413ffec7e3fc07cea0eef99f91419fd05f5f56500f6eb6",
+  "schema_changes_this_batch": 0,
+  "SQL_foundation": "docs/family-integration/evidence/trek-521/b02b1-booking-creation-foundation.json",
+  "HTTP": "Actual Axios/Family handler and SDK adapters exercised against fixture RPC responses; no signed network HTTP or real Auth login.",
+  "IndexedDB_and_locks": "Real transaction logic on fake IndexedDB and synthetic Web Locks. Full-browser storage/coordination remains B02b3.",
+  "production_controls_enabled": false,
+  "hosted_mutations": 0,
+  "deployments": 0,
+  "source_publications": 0,
+  "remaining": [
+    "B02b3 real Auth/MFA and signed HTTP integration, browser/cold-reload qualification and native-control admission.",
+    "Companion lodging/catalog/visit, timed/transport, traveler, cost and file writers remain separate B02 work. Recovery controls still need their qualified UI admission.",
+    "Refresh exact App/SQL/artifact qualification before a future release; the older staged candidate does not contain this batch."
+  ],
+  "source_scan": "passed_changed_sources",
+  "inventory_checks": "passed_current_workflow_and_network_check",
+  "canvas_typecheck": "passed"
+}

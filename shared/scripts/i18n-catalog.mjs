@@ -46,7 +46,7 @@ export function listDomainFiles(locale, root = I18N_ROOT) {
     .sort();
 }
 
-const KEY_LINE_RE = /^\s*'([a-z][a-zA-Z0-9.\-_:]*)'\s*:(.*)$/;
+const KEY_LINE_RE = /^\s*(['"])([a-z][a-zA-Z0-9.\-_:]*)\1\s*:(.*)$/;
 
 const ESCAPES = { n: '\n', r: '\r', t: '\t', b: '\b', f: '\f', v: '\v', 0: '\0' };
 
@@ -87,7 +87,7 @@ export function parseCatalog(source, label = 'catalogue') {
   for (let i = 0; i < lines.length; i++) {
     const match = lines[i].match(KEY_LINE_RE);
     if (!match) continue;
-    const [, key, after] = match;
+    const [, , key, after] = match;
     let text = after.trim();
     let end = i;
     if (text === '') {

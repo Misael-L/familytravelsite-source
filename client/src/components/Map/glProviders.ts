@@ -82,6 +82,6 @@ const BASEMAP_LANG_OVERRIDES: Record<string, string> = {
  * browser/OS locale and stack multiple scripts per place (#1299).
  */
 export function basemapLanguage(uiLang: string | undefined): string {
-  const code = (uiLang || 'en').trim()
+  const code = (uiLang || 'en').trim() || 'en'
   return BASEMAP_LANG_OVERRIDES[code] ?? code
 }

@@ -8,7 +8,7 @@ import { SharedMap, type MapPlace } from './SharedMap'
 const mounted: { center: [number, number]; zoom: number }[] = []
 const fitBounds = vi.fn()
 
-vi.mock('react-leaflet', () => ({
+vi.mock('../../components/Map/leafletBinding', () => ({
   MapContainer: ({ center, zoom, children }: { center: [number, number]; zoom: number; children: ReactNode }) => {
     mounted.push({ center, zoom })
     return <div data-testid="map-container">{children}</div>
@@ -19,7 +19,7 @@ vi.mock('react-leaflet', () => ({
   Tooltip: ({ children }: { children?: ReactNode }) => <div>{children}</div>,
   useMap: () => ({ fitBounds }),
 }))
-vi.mock('react-leaflet-cluster', () => ({
+vi.mock('../../components/Map/leafletBinding/MarkerClusterGroup', () => ({
   default: ({ children }: { children?: ReactNode }) => <div>{children}</div>,
 }))
 vi.mock('../../components/Map/VectorBasemap', () => ({ default: () => null }))

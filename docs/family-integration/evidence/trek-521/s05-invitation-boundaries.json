@@ -1,0 +1,441 @@
+{
+  "format": "family-invitation-boundary-acceptance-v1",
+  "validated_at_utc": "2026-11-27T06:38:17.478430+00:00",
+  "status": "local_tested_not_deployed",
+  "base_source": "c2debf3e9d9d385948dc2a542ec125372403b05b",
+  "production_mutations": 0,
+  "migration": {
+    "file": "supabase/migrations/20261127062547_family_invitation_request_boundary.sql",
+    "sha256": "2a77834224be67474008a7b26fbc237aeb7c56d722d51e566792030391f74ba8",
+    "schema_migrations": 189,
+    "historical_imported_migrations_unchanged": 186
+  },
+  "decision": {
+    "public_website_submitters": [
+      "client/src/integrations/family/legacy/data/supabase/familyAdmin.ts:inviteFamilyMember"
+    ],
+    "blocked_access_page_has_submission_form": false,
+    "behavior": "Keep the invite-only Admin workflow. Remove anonymous execution and require exact current member-management authority; do not add an unused public-registration service.",
+    "explicit_family_required": true,
+    "guest_role_only_on_request": true
+  },
+  "bounds": {
+    "email_raw_bytes": 254,
+    "display_name_characters": 100,
+    "display_name_raw_bytes": 400,
+    "relation_note_characters": 2000,
+    "relation_note_raw_bytes": 8000,
+    "new_requests_per_family_rolling_hour": 10,
+    "pending_requests_per_family": 50
+  },
+  "concurrency": {
+    "twelve_duplicate_submissions": "one request and one notification per reviewer",
+    "eight_competing_submissions_for_one_slot": "one admitted and seven HTTP429",
+    "serialization": "short Family row lock; indexed capped counts from retained request history"
+  },
+  "qualification": {
+    "invitation_checks": {
+      "owner_account_created": {
+        "passed": true,
+        "status": 200
+      },
+      "owner_password_login": {
+        "passed": true,
+        "status": 200
+      },
+      "owner_aal1_cannot_submit": {
+        "passed": true,
+        "status": 403,
+        "code": "42501",
+        "business_state_unchanged": true
+      },
+      "owner_totp_enroll": {
+        "passed": true,
+        "status": 200
+      },
+      "owner_totp_challenge": {
+        "passed": true,
+        "status": 200
+      },
+      "owner_totp_verify": {
+        "passed": true,
+        "status": 200
+      },
+      "child_account_created": {
+        "passed": true,
+        "status": 200
+      },
+      "child_password_login": {
+        "passed": true,
+        "status": 200
+      },
+      "parent_account_created": {
+        "passed": true,
+        "status": 200
+      },
+      "parent_password_login": {
+        "passed": true,
+        "status": 200
+      },
+      "parent_aal1_cannot_submit": {
+        "passed": true,
+        "status": 403,
+        "code": "42501",
+        "business_state_unchanged": true
+      },
+      "parent_totp_enroll": {
+        "passed": true,
+        "status": 200
+      },
+      "parent_totp_challenge": {
+        "passed": true,
+        "status": 200
+      },
+      "parent_totp_verify": {
+        "passed": true,
+        "status": 200
+      },
+      "outsider_account_created": {
+        "passed": true,
+        "status": 200
+      },
+      "outsider_password_login": {
+        "passed": true,
+        "status": 200
+      },
+      "outsider_aal1_cannot_submit": {
+        "passed": true,
+        "status": 403,
+        "code": "42501",
+        "business_state_unchanged": true
+      },
+      "outsider_totp_enroll": {
+        "passed": true,
+        "status": 200
+      },
+      "outsider_totp_challenge": {
+        "passed": true,
+        "status": 200
+      },
+      "outsider_totp_verify": {
+        "passed": true,
+        "status": 200
+      },
+      "anonymous_submission_closed": {
+        "passed": true,
+        "status": 401,
+        "code": "42501",
+        "business_state_unchanged": true
+      },
+      "anonymous_cannot_spoof_authority_headers": {
+        "passed": true,
+        "status": 401,
+        "code": "42501",
+        "business_state_unchanged": true
+      },
+      "child_submission_denied": {
+        "passed": true,
+        "status": 403,
+        "code": "42501",
+        "business_state_unchanged": true
+      },
+      "foreign_family_submission_denied": {
+        "passed": true,
+        "status": 403,
+        "code": "42501",
+        "business_state_unchanged": true
+      },
+      "reviewer_without_manage_permission_denied": {
+        "passed": true,
+        "status": 403,
+        "code": "42501",
+        "business_state_unchanged": true
+      },
+      "explicit_family_required": {
+        "passed": true,
+        "status": 400,
+        "code": "22023",
+        "business_state_unchanged": true
+      },
+      "email_over_byte_limit": {
+        "passed": true,
+        "status": 400,
+        "code": "22023",
+        "business_state_unchanged": true
+      },
+      "name_over_character_limit": {
+        "passed": true,
+        "status": 400,
+        "code": "22023",
+        "business_state_unchanged": true
+      },
+      "note_over_character_limit": {
+        "passed": true,
+        "status": 400,
+        "code": "22023",
+        "business_state_unchanged": true
+      },
+      "unicode_name_over_limit": {
+        "passed": true,
+        "status": 400,
+        "code": "22023",
+        "business_state_unchanged": true
+      },
+      "email_whitespace_invalid": {
+        "passed": true,
+        "status": 400,
+        "code": "22023",
+        "business_state_unchanged": true
+      },
+      "email_newline_invalid": {
+        "passed": true,
+        "status": 400,
+        "code": "22023",
+        "business_state_unchanged": true
+      },
+      "name_control_character_invalid": {
+        "passed": true,
+        "status": 400,
+        "code": "22023",
+        "business_state_unchanged": true
+      },
+      "empty_name_invalid": {
+        "passed": true,
+        "status": 400,
+        "code": "22023",
+        "business_state_unchanged": true
+      },
+      "missing_email_invalid": {
+        "passed": true,
+        "status": 400,
+        "code": "22023",
+        "business_state_unchanged": true
+      },
+      "email_boundary_fixture_is_254_bytes": {
+        "passed": true
+      },
+      "bounded_unicode_and_email_accepted": {
+        "passed": true,
+        "status": 200
+      },
+      "pending_retry_reuses_uuid": {
+        "passed": true,
+        "status": 200
+      },
+      "duplicate_preserves_original_and_notifications": {
+        "passed": true
+      },
+      "normalized_request_has_no_grant_or_role_escalation": {
+        "passed": true
+      },
+      "one_notification_per_reviewer": {
+        "passed": true
+      },
+      "active_member_email_rejected": {
+        "passed": true,
+        "status": 400,
+        "code": "22023",
+        "business_state_unchanged": true
+      },
+      "first_family_pending_address": {
+        "passed": true,
+        "status": 200
+      },
+      "case_and_space_normalized_retry": {
+        "passed": true,
+        "status": 200
+      },
+      "normalized_retry_has_no_side_effect": {
+        "passed": true
+      },
+      "admin_null_relation_note_accepted": {
+        "passed": true,
+        "status": 200
+      },
+      "other_family_can_invite_same_address": {
+        "passed": true,
+        "status": 200
+      },
+      "pending_uniqueness_is_family_scoped": {
+        "passed": true
+      },
+      "delegated_parent_can_invite": {
+        "passed": true,
+        "status": 200
+      },
+      "lost_manage_permission_blocks_duplicate": {
+        "passed": true,
+        "status": 403,
+        "code": "42501",
+        "business_state_unchanged": true
+      },
+      "twelve_concurrent_retries_commit_once": {
+        "passed": true
+      },
+      "concurrent_retries_emit_once_per_reviewer": {
+        "passed": true
+      },
+      "direct_request_insert_denied": {
+        "passed": true,
+        "status": 403
+      },
+      "direct_request_update_denied": {
+        "passed": true,
+        "status": 403
+      },
+      "direct_request_delete_denied": {
+        "passed": true,
+        "status": 403
+      },
+      "authorized_request_list_preserved": {
+        "passed": true
+      },
+      "checked_denial_preserved": {
+        "passed": true,
+        "status": 200
+      },
+      "sequential_budget_slot_0": {
+        "passed": true,
+        "status": 200
+      },
+      "sequential_budget_slot_1": {
+        "passed": true,
+        "status": 200
+      },
+      "sequential_budget_slot_2": {
+        "passed": true,
+        "status": 200
+      },
+      "sequential_budget_slot_3": {
+        "passed": true,
+        "status": 200
+      },
+      "concurrent_hourly_budget_allows_only_last_slot": {
+        "passed": true
+      },
+      "hourly_cap_has_exact_request_count": {
+        "passed": true
+      },
+      "hourly_capacity_denies_new_request": {
+        "passed": true,
+        "status": 429,
+        "code": "PT429",
+        "business_state_unchanged": true
+      },
+      "duplicate_at_hourly_cap": {
+        "passed": true,
+        "status": 200
+      },
+      "duplicate_allowed_at_capacity": {
+        "passed": true
+      },
+      "other_family_budget_independent": {
+        "passed": true,
+        "status": 200
+      },
+      "hourly_budget_recovers_after_window": {
+        "passed": true,
+        "status": 200
+      },
+      "pending_backlog_capacity_denies_new_request": {
+        "passed": true,
+        "status": 429,
+        "code": "PT429",
+        "business_state_unchanged": true
+      },
+      "duplicate_at_backlog_cap": {
+        "passed": true,
+        "status": 200
+      },
+      "duplicate_allowed_at_backlog_cap": {
+        "passed": true
+      },
+      "backlog_review_frees_capacity": {
+        "passed": true,
+        "status": 200
+      },
+      "request_after_backlog_review_succeeds": {
+        "passed": true,
+        "status": 200
+      },
+      "owner_globally_signed_out": {
+        "passed": true,
+        "status": 204
+      },
+      "retired_owner_cannot_submit": {
+        "passed": true,
+        "status": 403,
+        "code": "42501",
+        "business_state_unchanged": true
+      },
+      "synthetic_invitation_accounts_retired": {
+        "passed": true
+      }
+    },
+    "sql_checks": 110,
+    "auth_api_checks": 40,
+    "core_command_checks": 120,
+    "trip_checks": 30,
+    "retained_concurrency_observations": {
+      "concurrent_exact_retry": true,
+      "concurrent_stale_refused": true,
+      "direct_writes_serialize": true,
+      "concurrent_gap_refused": true,
+      "direct_notes_serialize": true,
+      "note_projection_after_concurrent_assignment": true,
+      "max_3660_days_commit": true,
+      "max_days_seconds": 2.974
+    },
+    "edge_function_tests": 38,
+    "admin_client_tests": 10,
+    "unrelated_client_tests_deselected": 56,
+    "workflow_import_safety_tests": 16,
+    "local_security_advisors_warn_or_higher": "none",
+    "sql_function_lint_error_level": "passed",
+    "generated_types_unchanged": true
+  },
+  "catalog": {
+    "anonymous_submit_execute": false,
+    "authenticated_submit_execute": true,
+    "authenticated_direct_insert": false,
+    "authenticated_direct_update": false,
+    "authenticated_direct_delete": false,
+    "authenticated_column_backdate": false,
+    "service_role_review_update": false,
+    "request_function_settings": [
+      "search_path=\"\"",
+      "lock_timeout=3s"
+    ],
+    "request_indexes": [
+      "CREATE INDEX access_requests_email_idx ON public.access_requests USING btree (lower(email))",
+      "CREATE INDEX access_requests_family_created_at_idx ON public.access_requests USING btree (family_id, created_at DESC)",
+      "CREATE UNIQUE INDEX access_requests_family_pending_email_idx ON public.access_requests USING btree (family_id, lower(email)) WHERE (status = 'pending'::access_request_status)",
+      "CREATE INDEX access_requests_family_status_created_idx ON public.access_requests USING btree (family_id, status, created_at DESC)",
+      "CREATE UNIQUE INDEX access_requests_pkey ON public.access_requests USING btree (id)",
+      "CREATE INDEX access_requests_status_idx ON public.access_requests USING btree (status)",
+      "CREATE INDEX access_requests_user_id_idx ON public.access_requests USING btree (user_id)"
+    ],
+    "request_rls": true
+  },
+  "source_sha256": {
+    "supabase/migrations/20261127062547_family_invitation_request_boundary.sql": "2a77834224be67474008a7b26fbc237aeb7c56d722d51e566792030391f74ba8",
+    "scripts/backend/invitation_http.py": "a93b437d7bf62fd38ba38c0c3a0aebad06b2ed0811668228ad977dc28c8b7f9c",
+    "scripts/backend/session_http.py": "66a4bb9cf7715cfffbbbde557ba08bd5405b03a9aec7b6aa2c5ed0e008868c43",
+    "scripts/backend/local.py": "f189e6808bbf1236e9089157acf5071ceab6213fe1296cad81daff9d6c71aa84",
+    "scripts/backend/local.test.py": "7d6e55f76cb6e7791adf4072c5156fb27c135a70de8366c010e16f61d6ec1e0f",
+    "supabase/tests/family_private_api_assurance.sql": "b3337c4091470e1a3cbe7deb5f985f0e4692d388547c37e9ecef37df0d9fa13e"
+  },
+  "cleanup": {
+    "synthetic_accounts_globally_signed_out_and_banned": true,
+    "synthetic_sessions_remaining": 0,
+    "draft_and_final_owned_stacks_stopped_without_backup": true,
+    "other_operator_stacks_untouched": true
+  },
+  "limits": [
+    "No production database, Auth account, Edge Function or Cloudflare deployment changed.",
+    "No invitation Edge Function, email provider or push dispatcher was called by the invitation acceptance harness.",
+    "Notification event bounds scale with legitimate reviewers/devices; existing recipient preferences and inbox delivery semantics are retained.",
+    "A future public request form requires a separately designed verified submission flow, not a new anonymous grant on this RPC.",
+    "Hosted Auth/operator inventory, file/share review, private backend publication and recovery/staging remain release gates."
+  ]
+}

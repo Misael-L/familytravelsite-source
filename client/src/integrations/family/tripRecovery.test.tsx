@@ -6,12 +6,17 @@ import api from '../../api/client';
 import { offlineDb, upsertTrip } from '../../db/offlineDb';
 import type { Trip } from '../../types';
 import { createFamilyApplicationHandler } from './applicationHandler';
-import { FamilyAggregateTrash } from './FamilyAggregateTrash';
+import { FamilyAggregateTrash, FamilyTripTrash } from './FamilyAggregateTrash';
 import { FamilyIdentityRegistry } from './identity';
 import type { FamilyFrontendRepository } from './repository';
 import { createFamilyAxiosAdapter } from './transport';
 
-const boundary = vi.hoisted(() => ({ rpc: vi.fn() }));
+const boundary = vi.hoisted(() => ({ rpc: vi.fn(), limited: false }));
+vi.mock('./runtime', () => ({ isFamilyFrontendActive: () => true }));
+vi.mock('./coreHttpsPlannerPackingProfile', () => ({
+  coreHttpsPlannerPackingProfileEnabled: () => boundary.limited,
+  coreHttpsCombinedProfileEnabled: () => boundary.limited,
+}));
 vi.mock('./legacy/data/supabase/client', () => ({ getSupabaseBrowserClient: () => boundary }));
 vi.mock('../../i18n', () => ({ useTranslation: () => ({ t: (key: string) => key, locale: 'en' }) }));
 const family = '30000000-0000-4000-8000-000000000001',
@@ -21,6 +26,7 @@ let failure: { code: string; message: string } | null;
 const invalidated = vi.fn(),
   originalAdapter = api.defaults.adapter;
 beforeEach(async () => {
+  boundary.limited = false;
   deleted = false;
   revision = 3;
   failure = null;
@@ -89,8 +95,11 @@ describe('Trip lifecycle through full Family application dispatcher, native cach
     expect(await offlineDb.trips.get(key)).toBeUndefined();
     expect(await offlineDb.mutationQueue.get('kept-offline-edit')).toBeDefined();
     const reloaded = vi.fn(async () => {});
-    render(<FamilyAggregateTrash domain="trips" onRestored={reloaded} />);
-    fireEvent.click(await screen.findByRole('button', { name: 'dashboard.title · files.trash' }));
+    render(<FamilyTripTrash onRestored={reloaded} className="trip-list-tool" />);
+    const trash = await screen.findByRole('button', { name: 'dashboard.title · files.trash' });
+    expect(trash).toHaveClass('trip-list-tool');
+    expect(trash).not.toHaveClass('fixed');
+    fireEvent.click(trash);
     await screen.findByText('Preserved trip');
     fireEvent.click(screen.getByRole('button', { name: 'files.restore' }));
     await screen.findByText('files.trashEmpty');
@@ -130,6 +139,12 @@ describe('Trip lifecycle through full Family application dispatcher, native cach
     expect(result.data.available).toBe(false);
     failure = { code: '42501', message: 'Membership changed' };
     await expect(client.get('/trips/recovery')).rejects.toMatchObject({ response: { status: 403 } });
+  });
+  it('omits the shortcut in the limited profile where trip recovery is unavailable', () => {
+    boundary.limited = true;
+    render(<FamilyTripTrash onRestored={async () => {}} className="trip-list-tool" />);
+    expect(screen.queryByRole('button', { name: 'dashboard.title · files.trash' })).not.toBeInTheDocument();
+    expect(boundary.rpc).not.toHaveBeenCalled();
   });
   it('retains Trash and shows the actual restore conflict', async () => {
     deleted = true;

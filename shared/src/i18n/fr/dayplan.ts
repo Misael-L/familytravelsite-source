@@ -1,6 +1,20 @@
 import type { TranslationStrings } from '../types';
 
 const dayplan: TranslationStrings = {
+  'planner.relativeDays.one': '{count} jour · Dates non choisies',
+  'planner.relativeDatesHelp.one':
+    'Choisissez le début de votre itinéraire de {count} jour. Les jours, visites et notes gardent leur place.',
+  'planner.relativeDays': '{count} jours · Dates non choisies',
+  'planner.chooseTripDates': 'Choisir les dates du voyage',
+  'planner.chooseDates': 'Choisir les dates',
+  'planner.relativeDatesHelp':
+    'Choisissez le début de votre itinéraire de {count} jours. Les jours, visites et notes gardent leur place.',
+  'planner.assignedEnd': 'Se termine le {date}',
+  'planner.saveDates': 'Enregistrer les dates',
+  'planner.retryDateSave': 'Réessayer l’enregistrement',
+  'planner.reloadDates': 'Rechargez le voyage avant de choisir les dates.',
+  'planner.saveDatesError': 'Impossible d’enregistrer les dates du voyage. Réessayez.',
+  'planner.tripStartDate': 'Date de début du voyage',
   'dayplan.icsTooltip': 'Exporter le calendrier (ICS)',
   'dayplan.emptyDay': 'Aucun lieu prévu pour ce jour',
   'dayplan.addPlaceHere': 'Ajouter un lieu à ce jour',

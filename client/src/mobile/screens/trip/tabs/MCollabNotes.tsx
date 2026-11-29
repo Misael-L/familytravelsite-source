@@ -8,6 +8,7 @@ import MDancingTrek from '../../../components/MDancingTrek'
 import MChipStrip from '../../../components/MChipStrip'
 import { collabApi } from '../../../../api/client'
 import { announceNoteFilesChanged, useCollabNotesData } from '../../../../components/Collab/useCollabNotesData'
+import { CollabRecovery, type CollabRecoveryView } from '../../../../components/Collab/CollabRecovery'
 import { openFile } from '../../../../utils/fileDownload'
 import { safeExternalHref } from '../../../../utils/safeUrl'
 import MSheet from '../../../components/MSheet'
@@ -55,16 +56,17 @@ function linkHost(url: string): string {
  * sub-tab, so the card/filter/form design below is new (spec 03 §6.4 audit
  * item), built in the same visual language as MTransportsTab.
  */
-export default function MCollabNotes({ planner }: MCollabNotesProps) {
+export default function MCollabNotes({ planner, previewNotes = false }: MCollabNotesProps & { previewNotes?: boolean }) {
   const { t, tripId, toast } = planner
-  const canEdit = planner.can('collab_edit', planner.trip)
-  const canUploadFiles = planner.can('file_upload', planner.trip)
+  const canUploadFiles = !previewNotes && planner.can('file_upload', planner.trip)
 
-  const { notes, setNotes, loading, uploadNoteFiles } = useCollabNotesData({ tripId, t, toast })
+  const { notes, setNotes, loading, loadFailed, reload, uploadNoteFiles, previewCanEdit, savePreviewText, trashedNotes, movePreviewNote } = useCollabNotesData({ tripId, t, toast, previewRead: previewNotes })
+  const canEdit = previewNotes ? previewCanEdit : planner.can('collab_edit', planner.trip)
   const [activeCategory, setActiveCategory] = useState<string | null>(null)
   const [formTarget, setFormTarget] = useState<NoteFormTarget | null>(null)
   const [viewingNote, setViewingNote] = useState<CollabNoteData | null>(null)
   const [pendingDeleteId, setPendingDeleteId] = useState<number | null>(null)
+  const [recoveryView, setRecoveryView] = useState<CollabRecoveryView>(null)
 
   const categories = noteCategoriesList(notes)
   const colorMap = buildCategoryColorMap(notes)
@@ -152,6 +154,15 @@ export default function MCollabNotes({ planner }: MCollabNotesProps) {
     )
   }
 
+  if (previewNotes && loadFailed) return (
+    <TabScroller>
+      <div className="space-y-2 px-4 pt-8 text-center">
+        <p role="alert">Shared notes could not be loaded.</p>
+        <button type="button" className="rounded-full bg-m-act px-4 py-2 text-m-actfg" onClick={reload}>{t('trip.load.retry')}</button>
+      </div>
+    </TabScroller>
+  )
+
   return (
     <TabScroller wide="full">
       {/* The categories scroll within their own room and fade at its edges; New
@@ -187,6 +198,12 @@ export default function MCollabNotes({ planner }: MCollabNotesProps) {
         ) : (
           <span />
         )}
+        {canEdit && previewNotes && (
+          <button type="button" onClick={() => setRecoveryView('trash')} aria-label={t('files.trash')}
+            className="grid size-8 flex-none place-items-center rounded-full bg-[color:var(--m-ic)] text-m-muted">
+            <Trash2 size={14} />
+          </button>
+        )}
         {canEdit && (
           <button
             type="button"
@@ -214,9 +231,10 @@ export default function MCollabNotes({ planner }: MCollabNotesProps) {
             note={note}
             color={getCategoryColor(note.category, colorMap)}
             canEdit={canEdit}
+            recoverable={previewNotes}
             onTap={() => openNote(note)}
             onTogglePin={() => handleUpdate(note.id, { pinned: !note.pinned })}
-            onDelete={() => setPendingDeleteId(note.id)}
+            onDelete={() => previewNotes ? setRecoveryView(note) : setPendingDeleteId(note.id)}
             t={t}
           />
         ))}
@@ -229,8 +247,10 @@ export default function MCollabNotes({ planner }: MCollabNotesProps) {
         categories={categories}
         colorMap={colorMap}
         canUploadFiles={canUploadFiles}
+        textOnly={previewNotes}
         onClose={() => setFormTarget(null)}
-        onSubmit={async data => {
+        onSubmit={async (data, operationId) => {
+          if (previewNotes) return savePreviewText(data, operationId, formTarget && formTarget !== 'new' ? formTarget : undefined)
           if (formTarget && formTarget !== 'new') {
             await handleUpdate(formTarget.id, {
               title: data.title, content: data.content, category: data.category, color: data.color,
@@ -259,16 +279,21 @@ export default function MCollabNotes({ planner }: MCollabNotesProps) {
           setPendingDeleteId(null)
         }}
       />
+      {previewNotes && canEdit && (
+        <CollabRecovery board="notes" view={recoveryView} items={trashedNotes} onMove={movePreviewNote}
+          onClose={() => setRecoveryView(null)} onRefresh={reload} />
+      )}
     </TabScroller>
   )
 }
 
 /* ------------------------------------------------------------------ */
 
-function NoteCardRow({ note, color, canEdit, onTap, onTogglePin, onDelete, t }: {
+function NoteCardRow({ note, color, canEdit, recoverable, onTap, onTogglePin, onDelete, t }: {
   note: CollabNoteData
   color: string
   canEdit: boolean
+  recoverable: boolean
   onTap: () => void
   onTogglePin: () => void
   onDelete: () => void
@@ -306,7 +331,7 @@ function NoteCardRow({ note, color, canEdit, onTap, onTogglePin, onDelete, t }: 
             <ExternalLink size={12} strokeWidth={2.2} />
           </a>
         )}
-        {canEdit && (
+        {canEdit && !recoverable && (
           <button
             type="button"
             onClick={onTogglePin}
@@ -320,7 +345,7 @@ function NoteCardRow({ note, color, canEdit, onTap, onTogglePin, onDelete, t }: 
           <button
             type="button"
             onClick={onDelete}
-            aria-label={t('collab.notes.delete')}
+            aria-label={recoverable ? 'Move to Trash' : t('collab.notes.delete')}
             className="flex h-[26px] w-[26px] flex-none items-center justify-center rounded-full bg-[color:var(--m-ic)] text-m-muted"
           >
             <Trash2 size={12} strokeWidth={2} />
@@ -351,14 +376,15 @@ function NoteCardRow({ note, color, canEdit, onTap, onTogglePin, onDelete, t }: 
   )
 }
 
-function NoteFormSheet({ open, target, categories, colorMap, canUploadFiles, onClose, onSubmit, onDeleteExistingFile, t }: {
+function NoteFormSheet({ open, target, categories, colorMap, canUploadFiles, textOnly = false, onClose, onSubmit, onDeleteExistingFile, t }: {
   open: boolean
   target: NoteFormTarget | null
   categories: string[]
   colorMap: Record<string, string>
   canUploadFiles: boolean
+  textOnly?: boolean
   onClose: () => void
-  onSubmit: (data: NoteFormSubmitData) => Promise<void>
+  onSubmit: (data: NoteFormSubmitData, operationId?: string) => Promise<void>
   onDeleteExistingFile: (noteId: number, fileId: number) => Promise<boolean>
   t: TripPlanner['t']
 }) {
@@ -377,9 +403,11 @@ function NoteFormSheet({ open, target, categories, colorMap, canUploadFiles, onC
   const [removedFileIds, setRemovedFileIds] = useState<number[]>([])
   const [submitting, setSubmitting] = useState(false)
   const fileInputRef = useRef<HTMLInputElement>(null)
+  const operation = useRef<string | null>(null)
 
   useEffect(() => {
     if (!open) return
+    operation.current = null
     setTitle(note?.title || '')
     setContent(note?.content || '')
     setCategory(note?.category || null)
@@ -392,12 +420,15 @@ function NoteFormSheet({ open, target, categories, colorMap, canUploadFiles, onC
   }, [open, note])
 
   const canSubmit = title.trim().length > 0 && !submitting
+  const savingText = textOnly && submitting
+  const dismiss = () => { if (!savingText) onClose() }
 
   const handleSubmit = async () => {
     if (!canSubmit) return
+    if (textOnly) operation.current ??= crypto.randomUUID()
     setSubmitting(true)
     try {
-      await onSubmit({
+      const data = {
         title: title.trim(),
         content: content.trim() || undefined,
         category: category || undefined,
@@ -406,7 +437,9 @@ function NoteFormSheet({ open, target, categories, colorMap, canUploadFiles, onC
         // the key is present, so an emptied field has to arrive as null to clear.
         website: website.trim() || null,
         pendingFiles,
-      })
+      }
+      if (textOnly) await onSubmit(data, operation.current ?? undefined)
+      else await onSubmit(data)
       if (note) {
         for (const fileId of removedFileIds) await onDeleteExistingFile(note.id, fileId)
       }
@@ -426,11 +459,11 @@ function NoteFormSheet({ open, target, categories, colorMap, canUploadFiles, onC
   }
 
   return (
-    <MSheet open={open} onClose={onClose} form ariaLabel={isEdit ? t('collab.notes.edit') : t('collab.notes.new')}>
+    <MSheet open={open} onClose={dismiss} form ariaLabel={isEdit ? t('collab.notes.edit') : t('collab.notes.new')}>
       <FormSheetHeader
         icon={StickyNote}
         title={isEdit ? t('collab.notes.edit') : t('collab.notes.new')}
-        onClose={onClose}
+        onClose={dismiss}
         closeLabel={t('common.close')}
       />
 
@@ -441,7 +474,8 @@ function NoteFormSheet({ open, target, categories, colorMap, canUploadFiles, onC
           dir="auto"
           value={title}
           onChange={e => setTitle(e.target.value)}
-          maxLength={200}
+          maxLength={textOnly ? 160 : 200}
+          readOnly={savingText}
           placeholder={t('collab.notes.titlePlaceholder')}
           className={FIELD_CLS}
         />
@@ -453,6 +487,8 @@ function NoteFormSheet({ open, target, categories, colorMap, canUploadFiles, onC
           onChange={e => setContent(e.target.value)}
           rows={5}
           placeholder={t('collab.notes.contentPlaceholder')}
+          maxLength={textOnly ? 20000 : undefined}
+          readOnly={savingText}
           className={FIELD_AREA_CLS}
         />
 
@@ -465,6 +501,7 @@ function NoteFormSheet({ open, target, categories, colorMap, canUploadFiles, onC
               <button
                 key={cat}
                 type="button"
+                disabled={savingText}
                 onClick={() => setCategory(prev => (prev === cat ? null : cat))}
                 className="rounded-full px-3 py-[5px] font-geist text-[0.6875rem] font-bold"
                 style={{
@@ -482,6 +519,8 @@ function NoteFormSheet({ open, target, categories, colorMap, canUploadFiles, onC
               <input
                 autoFocus
                 value={newCategoryDraft}
+                maxLength={textOnly ? 60 : undefined}
+                readOnly={savingText}
                 onChange={e => setNewCategoryDraft(e.target.value)}
                 onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); confirmNewCategory() } }}
                 placeholder={t('collab.notes.newCategory')}
@@ -489,6 +528,7 @@ function NoteFormSheet({ open, target, categories, colorMap, canUploadFiles, onC
               />
               <button
                 type="button"
+                disabled={savingText}
                 onClick={confirmNewCategory}
                 aria-label={t('common.add')}
                 className="flex h-[26px] w-[26px] flex-none items-center justify-center rounded-full bg-m-act text-m-actfg"
@@ -499,6 +539,7 @@ function NoteFormSheet({ open, target, categories, colorMap, canUploadFiles, onC
           ) : (
             <button
               type="button"
+              disabled={savingText}
               onClick={() => setAddingCategory(true)}
               className="flex items-center gap-1 rounded-full border border-dashed border-[color:var(--m-rowbr)] px-3 py-[5px] font-geist text-[0.6875rem] font-bold text-m-faint"
             >
@@ -507,6 +548,7 @@ function NoteFormSheet({ open, target, categories, colorMap, canUploadFiles, onC
           )}
         </div>
 
+        {!textOnly && <>
         <Eyebrow className="mb-[5px] mt-3 uppercase">{t('collab.notes.website')}</Eyebrow>
         <input
           type="url"
@@ -517,6 +559,7 @@ function NoteFormSheet({ open, target, categories, colorMap, canUploadFiles, onC
           placeholder={t('collab.notes.websitePlaceholder')}
           className={FIELD_CLS}
         />
+        </>}
 
         {canUploadFiles && (
           <>
@@ -582,7 +625,7 @@ function NoteFormSheet({ open, target, categories, colorMap, canUploadFiles, onC
       </FormSheetBody>
 
       <FormSheetFooter
-        onCancel={onClose}
+        onCancel={dismiss}
         cancelLabel={t('collab.notes.cancel')}
         onSubmit={handleSubmit}
         submitLabel={isEdit ? t('collab.notes.save') : t('collab.notes.create')}

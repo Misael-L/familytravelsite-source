@@ -38,9 +38,10 @@ export function buildFamilyPlanPdfHtml(input: FamilyPlanExportInput, copy: Famil
   const daysHtml = sortedDays
     .map((day, index) => {
       const heading = day.title?.trim() || copy.dayN(index + 1);
-      const when = formatDate(day.civilDay, locale) || day.civilDay;
+      const when = day.civilDay ? formatDate(day.civilDay, locale) || day.civilDay : '';
       const items = input.itemsByDayId.get(day.id) ?? [];
-      const note = notes.get(day.civilDay)?.body?.trim() || '';
+      const dayNotes =
+        input.notesByDayId?.get(day.id) ?? (day.civilDay && notes.has(day.civilDay) ? [notes.get(day.civilDay)!] : []);
       const itemsHtml =
         items.length === 0
           ? `<p class="empty">${escHtml(copy.emptyDay)}</p>`
@@ -52,7 +53,10 @@ export function buildFamilyPlanPdfHtml(input: FamilyPlanExportInput, copy: Famil
                 }</li>`;
               })
               .join('')}</ul>`;
-      const noteHtml = note ? `<p class="note">${escHtml(note)}</p>` : '';
+      const noteHtml = dayNotes
+        .filter((note) => note.body.trim())
+        .map((note) => `<p class="note">${escHtml(note.body)}</p>`)
+        .join('');
       return `<section>
       <h2>${escHtml(heading)} <span class="when">${escHtml(when)}</span></h2>
       ${noteHtml}
@@ -74,7 +78,7 @@ export function buildFamilyPlanPdfHtml(input: FamilyPlanExportInput, copy: Famil
   li { font-size: 12px; margin: 6px 0; }
   .item { font-weight: 500; }
   .addr { color: var(--text-muted, #6b7280); font-size: 10px; margin-top: 2px; }
-  .note { color: var(--text-muted, #6b7280); font-size: 11px; margin: 0 0 8px; }
+  .note { color: var(--text-muted, #6b7280); font-size: 11px; margin: 0 0 8px; white-space: pre-line; }
   .empty { color: var(--text-faint, #9ca3af); font-size: 12px; margin: 0; }
   @media print { body { padding: 24px; } }
 </style>

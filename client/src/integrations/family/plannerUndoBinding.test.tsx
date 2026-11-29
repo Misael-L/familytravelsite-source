@@ -13,6 +13,7 @@ import { bindPlannerUndo } from '../../repo/plannerAssignmentPort';
 import { useTripStore } from '../../store/tripStore';
 import { setAuthed } from '../../sync/authGate';
 import { createPlannerCommandRecovery } from './plannerCommandRecovery';
+import { plannerStateSchema } from './plannerStateContract';
 const writes = () => db.rpc.mock.calls.filter((c) => c[0] === 'arrange_family_native_visits_v1');
 async function recorded(kind: 'move' | 'reorder') {
   const v = await assignmentSetup();
@@ -91,19 +92,46 @@ describe('backend binding for native planner history', () => {
     expect(cohortState.publishedVisit.trip_day_id).not.toBe(cohortState.arrangementExtraDays[0].id);
     expect(writes()).toHaveLength(2);
   });
-  it.each([null, undefined, '2027-4-01'])('cannot bind Undo on a day observed with date %s', async (date) => {
+  it.each([null, undefined, '2027-4-01'])(
+    'cannot bind Undo when only the displayed date changes to %s',
+    async (date) => {
+      const v = await assignmentSetup();
+      useTripStore.setState(({ days }) => ({
+        days: days.map((day) => (day.id === v.day ? { ...day, date } : day)),
+      }));
+      const count = db.rpc.mock.calls.length;
+      let invoked = false;
+      const undo = bindPlannerUndo(() => {
+        invoked = true;
+      }, [v.day]);
+
+      await expect(async () => undo()).rejects.toMatchObject({ status: 409, code: 'arrangement_undo_changed' });
+      expect(invoked).toBe(false);
+      expect(db.rpc.mock.calls).toHaveLength(count);
+      expect(await offlineDb.mutationQueue.count()).toBe(0);
+    }
+  );
+  it('can bind an empty undated day without inventing a calendar date', async () => {
     const v = await assignmentSetup();
     useTripStore.setState(({ days }) => ({
-      days: days.map((day) => (day.id === v.day ? { ...day, date } : day)),
+      days: days.map((day) => ({
+        ...day,
+        date: null,
+        family_day: {
+          ...plannerStateSchema.shape.days.element.parse(Reflect.get(day, 'family_day')),
+          civil_day: null,
+        },
+        assignments: [],
+        notes_items: [],
+      })),
+      assignments: Object.fromEntries(days.map((day) => [String(day.id), []])),
     }));
     const count = db.rpc.mock.calls.length;
     let invoked = false;
-    const undo = bindPlannerUndo(() => {
+    await bindPlannerUndo(() => {
       invoked = true;
-    }, [v.day]);
-
-    await expect(async () => undo()).rejects.toMatchObject({ status: 409, code: 'arrangement_undo_changed' });
-    expect(invoked).toBe(false);
+    }, [v.day])();
+    expect(invoked).toBe(true);
     expect(db.rpc.mock.calls).toHaveLength(count);
     expect(await offlineDb.mutationQueue.count()).toBe(0);
   });

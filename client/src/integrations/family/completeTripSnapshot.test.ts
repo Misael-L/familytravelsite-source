@@ -6,6 +6,7 @@ import {
   completeTripCaptureFixture,
   completeTripData,
 } from '../../../tests/helpers/familyCompleteTrip';
+import { checkCompleteTripRelations } from './completeTripRelations';
 import {
   canonicalTripJson,
   parseCompleteTrip,
@@ -19,6 +20,11 @@ const expected = (capture = completeTripCaptureFixture()) => ({
   now: capture.capturedAt,
 });
 describe('complete canonical Trip envelope', () => {
+  it('rejects an undated itinerary spine under a dated Trip header', () => {
+    const data = completeTripData();
+    for (const day of data.planner.view.state.days) day.civil_day = null;
+    expect(() => checkCompleteTripRelations(data)).toThrow('Inconsistent complete Trip relationships');
+  });
   it('round trips repeated visits, an undecided time, genuine midnight, microseconds, personal notes and private packing', async () => {
     const capture = completeTripCaptureFixture(),
       envelope = await serializeCompleteTrip(capture);

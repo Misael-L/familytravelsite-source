@@ -3,7 +3,7 @@ import Markdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import remarkBreaks from 'remark-breaks'
 import { sanitizedMarkdownComponents, sanitizedMarkdownPlugins } from '../shared/markdownSanitize'
-import { Plus, Pencil, StickyNote, Settings, ExternalLink } from 'lucide-react'
+import { Plus, Pencil, StickyNote, Settings, ExternalLink, Trash2 } from 'lucide-react'
 import CollabPanelHead, { HEAD_ACTION } from './CollabPanelHead'
 import { Tooltip } from '../shared/Tooltip'
 import { DialogButton, DialogFooter, DialogHeader, DialogSection, DialogShell, DialogTile, FooterSpacer, NEUTRAL_TINT, PILL, fs } from '../shared/DialogShell'
@@ -23,6 +23,7 @@ import { planCategoryColorSave } from './CollabNotes.helpers'
 import { NoteFormModal } from './CollabNotesFormModal'
 import { CategorySettingsModal } from './CollabNotesCategorySettingsModal'
 import { NoteCard } from './CollabNotesCard'
+import { CollabRecovery, type CollabRecoveryView } from './CollabRecovery'
 import { FilePreviewPortal } from './CollabNotesFilePreviewPortal'
 import { AuthedImg } from './CollabNotesAuthedImg'
 import { safeExternalHref } from '../../utils/safeUrl'
@@ -33,6 +34,7 @@ import { offlineOr } from '../../utils/needsConnection'
 interface CollabNotesProps {
   tripId: number
   currentUser: User
+  previewNotes?: boolean
 }
 
 /**
@@ -40,19 +42,20 @@ interface CollabNotesProps {
  * category colors/renames and the view/edit/settings modal toggles. The shell
  * below renders the header, category pills, the note grid and the modals.
  */
-function useCollabNotes({ tripId, currentUser }: CollabNotesProps) {
+function useCollabNotes({ tripId, currentUser, previewNotes = false }: CollabNotesProps) {
   const { t } = useTranslation()
   const toast = useToast()
   const can = useCanDo()
   const trip = useTripStore((s) => s.trip)
-  const canEdit = can('collab_edit', trip)
-  const { notes, setNotes, loading, uploadNoteFiles } = useCollabNotesData<CollabNote>({
+  const { notes, setNotes, loading, loadFailed, reload, uploadNoteFiles, previewCanEdit, savePreviewText, trashedNotes, movePreviewNote } = useCollabNotesData<CollabNote>({
     tripId,
     t,
     toast,
     resetOnLoadError: true,
     waitForTripId: true,
+    previewRead: previewNotes,
   })
+  const canEdit = previewNotes ? previewCanEdit : can('collab_edit', trip)
   const [showNewModal, setShowNewModal] = useState(false)
   const [editingNote, setEditingNote] = useState(null)
   const [viewingNote, setViewingNote] = useState<CollabNote | null>(null)
@@ -60,6 +63,7 @@ function useCollabNotes({ tripId, currentUser }: CollabNotesProps) {
   const [showSettings, setShowSettings] = useState(false)
   const [activeCategory, setActiveCategory] = useState(null)
   const [pendingDeleteNoteId, setPendingDeleteNoteId] = useState<number | null>(null)
+  const [recoveryView, setRecoveryView] = useState<CollabRecoveryView>(null)
 
   // Empty categories (no notes yet) stored in localStorage
   const [emptyCategories, setEmptyCategories] = useState(() => {
@@ -83,7 +87,8 @@ function useCollabNotes({ tripId, currentUser }: CollabNotesProps) {
   }
 
   // ── Actions ──
-  const handleCreateNote = useCallback(async (data) => {
+  const handleCreateNote = useCallback(async (data, operationId?: string) => {
+    if (previewNotes) return savePreviewText(data, operationId)
     const pendingFiles = data._pendingFiles || []
     delete data._pendingFiles
     let created
@@ -108,7 +113,7 @@ function useCollabNotes({ tripId, currentUser }: CollabNotesProps) {
         return [note, ...prev]
       })
     }
-  }, [tripId, toast, t, setNotes, uploadNoteFiles])
+  }, [tripId, toast, t, setNotes, uploadNoteFiles, previewNotes, savePreviewText])
 
   const handleUpdateNote = useCallback(async (noteId, data, opts: { silent?: boolean } = {}) => {
     let result
@@ -165,8 +170,9 @@ function useCollabNotes({ tripId, currentUser }: CollabNotesProps) {
     }
   }, [notes, handleUpdateNote, resyncNotes, toast, t])
 
-  const handleEditSubmit = useCallback(async (data) => {
+  const handleEditSubmit = useCallback(async (data, operationId?: string) => {
     if (!editingNote) return
+    if (previewNotes) return savePreviewText(data, operationId, editingNote)
     const pendingFiles = data._pendingFiles || []
     delete data._pendingFiles
     await handleUpdateNote(editingNote.id, data)
@@ -175,7 +181,7 @@ function useCollabNotes({ tripId, currentUser }: CollabNotesProps) {
       const fresh = await collabApi.getNotes(tripId)
       if (fresh?.notes) setNotes(fresh.notes)
     }
-  }, [editingNote, tripId, handleUpdateNote, setNotes, uploadNoteFiles])
+  }, [editingNote, tripId, handleUpdateNote, setNotes, uploadNoteFiles, previewNotes, savePreviewText])
 
   const handleDeleteNoteFile = useCallback(async (noteId, fileId) => {
     try {
@@ -210,13 +216,14 @@ function useCollabNotes({ tripId, currentUser }: CollabNotesProps) {
     })
 
   return {
-    tripId, currentUser, t, canEdit,
-    notes, loading, showNewModal, setShowNewModal, editingNote, setEditingNote,
+    tripId, currentUser, t, canEdit, previewNotes,
+    notes, loading, loadFailed, reload, showNewModal, setShowNewModal, editingNote, setEditingNote,
     viewingNote, setViewingNote, previewFile, setPreviewFile, showSettings, setShowSettings,
     activeCategory, setActiveCategory, categoryColors, getCategoryColor,
     handleCreateNote, handleUpdateNote, saveCategoryColors, renameCategory, handleEditSubmit,
     handleDeleteNoteFile, handleDeleteNote, categories, sortedNotes,
     pendingDeleteNoteId, setPendingDeleteNoteId,
+    recoveryView, setRecoveryView, trashedNotes, movePreviewNote,
   }
 }
 
@@ -242,7 +249,7 @@ function CollabNotesLoading({ t }: NotesState) {
   )
 }
 
-function CollabNotesHeader({ t, canEdit, setShowSettings, setShowNewModal, notes }: NotesState) {
+function CollabNotesHeader({ t, canEdit, previewNotes, setShowSettings, setShowNewModal, setRecoveryView, notes }: NotesState) {
   return (
     <CollabPanelHead
       icon={StickyNote}
@@ -250,12 +257,18 @@ function CollabNotesHeader({ t, canEdit, setShowSettings, setShowNewModal, notes
       count={notes.length}
       actions={canEdit && (
         <>
-          <Tooltip label={t('collab.notes.categorySettings')}>
+          {!previewNotes && <Tooltip label={t('collab.notes.categorySettings')}>
             <button type="button" onClick={() => setShowSettings(true)} aria-label={t('collab.notes.categorySettings')}
               className="grid h-7 w-7 place-items-center rounded-full bg-surface-card text-content-muted shadow-sm hover:text-content">
               <Settings size={13} />
             </button>
-          </Tooltip>
+          </Tooltip>}
+          {previewNotes && <Tooltip label={t('files.trash')}>
+            <button type="button" onClick={() => setRecoveryView('trash')} aria-label={t('files.trash')}
+              className="grid h-7 w-7 place-items-center rounded-full bg-surface-card text-content-muted shadow-sm hover:text-content">
+              <Trash2 size={13} />
+            </button>
+          </Tooltip>}
           <button type="button" onClick={() => setShowNewModal(true)} className={HEAD_ACTION}>
             <Plus size={12} /> {t('collab.notes.new')}
           </button>
@@ -308,8 +321,9 @@ function CollabNotesGrid(S: NotesState) {
               note={note}
               currentUser={currentUser}
               canEdit={canEdit}
+              textOnly={S.previewNotes}
               onUpdate={handleUpdateNote}
-              onDelete={setPendingDeleteNoteId}
+              onDelete={S.previewNotes ? () => S.setRecoveryView(note) : setPendingDeleteNoteId}
               onEdit={setEditingNote}
               onView={setViewingNote}
               onPreviewFile={setPreviewFile}
@@ -434,7 +448,12 @@ export default function CollabNotes(props: CollabNotesProps) {
     <div style={{ height: '100%', display: 'flex', flexDirection: 'column', fontFamily: FONT }}>
       <CollabNotesHeader {...S} />
       {categories.length > 0 && <CollabCategoryPills {...S} />}
-      <CollabNotesGrid {...S} />
+      {props.previewNotes && S.loadFailed ? (
+        <div className="space-y-2 p-4">
+          <p role="alert">Shared notes could not be loaded.</p>
+          <DialogButton onClick={S.reload}>{t('trip.load.retry')}</DialogButton>
+        </div>
+      ) : <CollabNotesGrid {...S} />}
 
       {viewingNote && <ViewNoteModal {...S} />}
 
@@ -444,6 +463,7 @@ export default function CollabNotes(props: CollabNotesProps) {
           tripId={tripId}
           onClose={() => setShowNewModal(false)}
           onSubmit={handleCreateNote}
+          textOnly={props.previewNotes}
           existingCategories={categories}
           categoryColors={categoryColors}
           getCategoryColor={getCategoryColor}
@@ -457,7 +477,8 @@ export default function CollabNotes(props: CollabNotesProps) {
           tripId={tripId}
           onClose={() => setEditingNote(null)}
           onSubmit={handleEditSubmit}
-          onDeleteFile={handleDeleteNoteFile}
+          textOnly={props.previewNotes}
+          onDeleteFile={props.previewNotes ? undefined : handleDeleteNoteFile}
           existingCategories={categories}
           categoryColors={categoryColors}
           getCategoryColor={getCategoryColor}
@@ -487,6 +508,10 @@ export default function CollabNotes(props: CollabNotesProps) {
         title={t('collab.notes.confirmDeleteTitle')}
         message={t('collab.notes.confirmDeleteBody')}
       />
+      {props.previewNotes && S.canEdit && (
+        <CollabRecovery board="notes" view={S.recoveryView} items={S.trashedNotes} onMove={S.movePreviewNote}
+          onClose={() => S.setRecoveryView(null)} onRefresh={S.reload} />
+      )}
     </div>
   )
 }

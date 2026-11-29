@@ -72,6 +72,9 @@ const login: TranslationStrings = {
   'login.resetPasswordVerify': 'Doğrula və sıfırla',
   'login.resetPasswordSuccessTitle': 'Parol yeniləndi',
   'login.resetPasswordSuccessBody': 'İndi yeni parolunuzla daxil ola bilərsiniz.',
+  'login.resetPasswordUnconfirmedTitle': 'Parol yenilənməsi təsdiqlənmədi',
+  'login.resetPasswordUnconfirmedBody':
+    'Parolunuz dəyişmiş ola bilər, lakin təsdiq almadıq. Təsdiqlənmiş yenilənməni tamamlamaq üçün yeni sıfırlama keçidi istəyin.',
   'login.resetPasswordInvalidLink': 'Sıfırlama keçidi etibarsızdır',
   'login.resetPasswordInvalidLinkBody': 'Bu keçid mövcud deyil və ya işləmir. Davam etmək üçün yeni keçid tələb edin.',
   'login.resetPasswordFailed': 'Sıfırlama uğursuz oldu. Keçidin vaxtı bitmiş ola bilər.',

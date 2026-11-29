@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 
-import { collabApi } from '../../api/client';
+import api, { collabApi } from '../../api/client';
 import { addListener, removeListener } from '../../api/websocket';
 import type { useTranslation } from '../../i18n';
+import { captureReadSession } from '../../sync/readSession';
 import { offlineOr } from '../../utils/needsConnection';
 import type { useToast } from '../shared/Toast';
 import type { CollabNoteData } from './collabModel';
@@ -15,7 +16,13 @@ export interface CollabNotesDataOptions {
   resetOnLoadError?: boolean;
   /** The desktop panel loads and listens only once it has a trip id; the phone tab always does. */
   waitForTripId?: boolean;
+  previewRead?: boolean;
 }
+
+type NoteText = { title: string; content?: string | null; category?: string | null; color?: string | null };
+type NoteVersion = Pick<CollabNoteData, 'id' | 'revision' | 'trashed_at'>;
+type NotesBoard<N> = { notes?: N[]; trashed_notes?: N[]; can_edit?: boolean };
+export type MoveNote = (note: NoteVersion, action: 'trash' | 'restore', operationId: string) => Promise<void>;
 
 /**
  * Tells the trip's Files tab that note attachments changed. The server leaves the writer's
@@ -33,38 +40,61 @@ export function announceNoteFilesChanged(): void {
  * a note, its colours and its categories stays with each shell, which differ there. Collab
  * has no store slice, so the notes live here.
  */
-export function useCollabNotesData<N extends { id: number } = CollabNoteData>({
+export function useCollabNotesData<N extends NoteVersion = CollabNoteData>({
   tripId,
   t,
   toast,
   resetOnLoadError = false,
   waitForTripId = false,
+  previewRead = false,
 }: CollabNotesDataOptions) {
-  const [notes, setNotes] = useState<N[]>([]);
+  const [storedNotes, setNotes] = useState<N[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [previewCanEdit, setPreviewCanEdit] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const reload = useCallback(() => setAttempt((count) => count + 1), []);
+  const notes = useMemo(
+    () => (previewRead ? storedNotes.filter((note) => !note.trashed_at) : storedNotes),
+    [previewRead, storedNotes]
+  );
+  const trashedNotes = useMemo(
+    () => (previewCanEdit ? storedNotes.filter((note) => note.trashed_at) : []),
+    [previewCanEdit, storedNotes]
+  );
 
   useEffect(() => {
     if (waitForTripId && !tripId) return;
     let cancelled = false;
+    const scope = previewRead ? captureReadSession() : null;
+    const current = () => !cancelled && (scope?.contextCurrent() ?? true);
     setLoading(true);
+    setLoadFailed(false);
     collabApi
       .getNotes(tripId)
-      .then((data: N[] | { notes?: N[] } | null) => {
-        if (!cancelled) setNotes(Array.isArray(data) ? data : data?.notes || []);
+      .then((data: N[] | NotesBoard<N> | null) => {
+        if (!current()) return;
+        const active = Array.isArray(data) ? data : (data?.notes ?? []);
+        const canEdit = previewRead && !Array.isArray(data) && data?.can_edit === true;
+        setNotes(canEdit ? [...active, ...(data.trashed_notes ?? [])] : active);
+        if (previewRead) setPreviewCanEdit(canEdit);
       })
       .catch(() => {
-        if (!cancelled && resetOnLoadError) setNotes([]);
+        if (!current()) return;
+        if (resetOnLoadError || previewRead) setNotes([]);
+        if (previewRead) setPreviewCanEdit(false);
+        setLoadFailed(true);
       })
       .finally(() => {
-        if (!cancelled) setLoading(false);
+        if (current()) setLoading(false);
       });
     return () => {
       cancelled = true;
     };
-  }, [tripId, resetOnLoadError, waitForTripId]);
+  }, [tripId, resetOnLoadError, waitForTripId, previewRead, attempt]);
 
   useEffect(() => {
-    if (waitForTripId && !tripId) return;
+    if (previewRead || (waitForTripId && !tripId)) return;
     const handler = (msg: Record<string, unknown>) => {
       // An event still in flight from a trip just left must not land in this list.
       if (String(msg?.tripId) !== String(tripId)) return;
@@ -82,7 +112,60 @@ export function useCollabNotesData<N extends { id: number } = CollabNoteData>({
     };
     addListener(handler);
     return () => removeListener(handler);
-  }, [tripId, waitForTripId]);
+  }, [tripId, waitForTripId, previewRead]);
+
+  const receiveNote = useCallback((saved: N) => {
+    setNotes((previous) => {
+      const observed = previous.find((note) => note.id === saved.id);
+      if (!observed) return [saved, ...previous];
+      if ((observed.revision ?? 0) > (saved.revision ?? 0)) return previous;
+      return previous.map((note) => (note.id === saved.id ? saved : note));
+    });
+  }, []);
+
+  const savePreviewText = useCallback(
+    async (text: NoteText, operationId: string | undefined, existing?: Pick<CollabNoteData, 'id' | 'revision'>) => {
+      const scope = captureReadSession();
+      try {
+        if (!previewCanEdit || !operationId || (existing && !existing.revision)) throw new Error('Missing save scope');
+        const payload = {
+          operationId,
+          title: text.title,
+          content: text.content ?? '',
+          category: text.category ?? '',
+          color: text.color ?? null,
+          ...(existing ? { expectedRevision: existing.revision } : {}),
+        };
+        const path = `/trips/${tripId}/family/collab/notes`;
+        const { data: res } = existing
+          ? await api.put<{ note: N }>(`${path}/${existing.id}`, payload)
+          : await api.post<{ note: N }>(path, payload);
+        if (!scope.contextCurrent()) throw new Error('Original session ended');
+        receiveNote(res.note);
+      } catch (error) {
+        if (scope.contextCurrent()) {
+          const detail = (error as { response?: { data?: { error?: string } } })?.response?.data?.error;
+          toast.error(detail ?? 'The note was not confirmed. Try saving again.');
+        }
+        throw error;
+      }
+    },
+    [previewCanEdit, receiveNote, toast, tripId]
+  );
+
+  const movePreviewNote = useCallback<MoveNote>(
+    async (note, action, operationId) => {
+      const scope = captureReadSession();
+      if (!previewCanEdit || !note.revision) throw new Error('Open the note again before moving it.');
+      const { data } = await api.post<{ note: N }>(`/trips/${tripId}/family/collab/notes/${note.id}/${action}`, {
+        operationId,
+        expectedRevision: note.revision,
+      });
+      if (!scope.contextCurrent()) throw new Error('Original session ended');
+      receiveNote(data.note);
+    },
+    [previewCanEdit, receiveNote, tripId]
+  );
 
   /**
    * Uploads a saved note's attachments one by one; a file the server refuses is toasted
@@ -106,5 +189,16 @@ export function useCollabNotesData<N extends { id: number } = CollabNoteData>({
     [tripId, toast, t]
   );
 
-  return { notes, setNotes, loading, uploadNoteFiles };
+  return {
+    notes,
+    setNotes,
+    loading,
+    loadFailed,
+    reload,
+    uploadNoteFiles,
+    previewCanEdit,
+    savePreviewText,
+    trashedNotes,
+    movePreviewNote,
+  };
 }

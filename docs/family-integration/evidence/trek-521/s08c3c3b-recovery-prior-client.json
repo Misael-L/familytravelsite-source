@@ -1,0 +1,943 @@
+{
+  "format": "family-s08c3c3b-local-recovery-and-prior-client-v1",
+  "date": "2026-11-29",
+  "status": "local_production_mode_browser_tested",
+  "implementation_commit": "6b14b3be28dece3fb2d7cd7b62bd19514d157c55",
+  "qualified_schema": 193,
+  "qualified_database_engine": "17.12.0.000",
+  "fixes": [
+    "Restore primary native forgot-password and reset-password continuations.",
+    "Admit only same-site recovery callbacks and password-only SDK updates in primary read/write profiles.",
+    "A legacy query token cannot display a ready Family reset form without a Supabase session."
+  ],
+  "pre_fix_reproduction": [
+    "pre_fix_forgot_success_without_dispatch_or_email",
+    "pre_fix_valid_recovery_session_cannot_dispatch_password_update"
+  ],
+  "recovery": {
+    "count": 18,
+    "checks": [
+      {
+        "profile": "desktop",
+        "name": "legacy query token cannot replace a Family recovery session",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "actual browser recovery request reaches GoTrue and local SMTP capture",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "real one-use recovery callback establishes the browser session",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "mismatched confirmation sends no password update",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "actual SDK password-only update persists in GoTrue",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "previous password cannot sign in after recovery",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "replacement password signs in and reload retains exact Family person",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "used recovery link cannot issue another session",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "unknown account retains enumeration-safe UI without email",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "legacy query token cannot replace a Family recovery session",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "actual browser recovery request reaches GoTrue and local SMTP capture",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "real one-use recovery callback establishes the browser session",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "mismatched confirmation sends no password update",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "actual SDK password-only update persists in GoTrue",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "previous password cannot sign in after recovery",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "replacement password signs in and reload retains exact Family person",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "used recovery link cannot issue another session",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "unknown account retains enumeration-safe UI without email",
+        "passed": true
+      }
+    ],
+    "request_status_counts": [
+      {
+        "profile": "desktop",
+        "path": "/auth/v1/health",
+        "method": "GET",
+        "status": 200,
+        "count": 6
+      },
+      {
+        "profile": "desktop",
+        "path": "/auth/v1/recover",
+        "method": "POST",
+        "status": 200,
+        "count": 2
+      },
+      {
+        "profile": "desktop",
+        "path": "/auth/v1/token",
+        "method": "POST",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "path": "/auth/v1/token",
+        "method": "POST",
+        "status": 400,
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "path": "/auth/v1/user",
+        "method": "GET",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "path": "/auth/v1/user",
+        "method": "PUT",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/family_country_visited",
+        "method": "GET",
+        "status": 200,
+        "count": 2
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/family_travel_stats",
+        "method": "GET",
+        "status": 200,
+        "count": 2
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/people_avatar_refs",
+        "method": "GET",
+        "status": 200,
+        "count": 7
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/rpc/count_my_unread_notifications",
+        "method": "POST",
+        "status": 200,
+        "count": 4
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/rpc/get_family_collection_library_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 2
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/rpc/get_my_auth_bootstrap",
+        "method": "POST",
+        "status": 200,
+        "count": 7
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/rpc/get_my_effective_features",
+        "method": "POST",
+        "status": 200,
+        "count": 6
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/rpc/get_my_effective_map_settings",
+        "method": "POST",
+        "status": 200,
+        "count": 6
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/rpc/get_my_effective_preferences",
+        "method": "POST",
+        "status": 200,
+        "count": 9
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/rpc/get_my_profile_display_preferences",
+        "method": "POST",
+        "status": 200,
+        "count": 3
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/rpc/list_family_trip_trash",
+        "method": "POST",
+        "status": 200,
+        "count": 2
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/trips",
+        "method": "GET",
+        "status": 200,
+        "count": 12
+      },
+      {
+        "profile": "phone",
+        "path": "/auth/v1/health",
+        "method": "GET",
+        "status": 200,
+        "count": 6
+      },
+      {
+        "profile": "phone",
+        "path": "/auth/v1/recover",
+        "method": "POST",
+        "status": 200,
+        "count": 2
+      },
+      {
+        "profile": "phone",
+        "path": "/auth/v1/token",
+        "method": "POST",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "path": "/auth/v1/token",
+        "method": "POST",
+        "status": 400,
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "path": "/auth/v1/user",
+        "method": "GET",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "path": "/auth/v1/user",
+        "method": "PUT",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/family_country_visited",
+        "method": "GET",
+        "status": 200,
+        "count": 2
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/family_travel_stats",
+        "method": "GET",
+        "status": 200,
+        "count": 2
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/people_avatar_refs",
+        "method": "GET",
+        "status": 200,
+        "count": 7
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/rpc/count_my_unread_notifications",
+        "method": "POST",
+        "status": 200,
+        "count": 2
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/rpc/get_family_collection_library_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 2
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/rpc/get_my_auth_bootstrap",
+        "method": "POST",
+        "status": 200,
+        "count": 7
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/rpc/get_my_effective_features",
+        "method": "POST",
+        "status": 200,
+        "count": 6
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/rpc/get_my_effective_map_settings",
+        "method": "POST",
+        "status": 200,
+        "count": 6
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/rpc/get_my_effective_preferences",
+        "method": "POST",
+        "status": 200,
+        "count": 9
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/rpc/get_my_profile_display_preferences",
+        "method": "POST",
+        "status": 200,
+        "count": 3
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/rpc/list_family_trip_trash",
+        "method": "POST",
+        "status": 200,
+        "count": 2
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/trips",
+        "method": "GET",
+        "status": 200,
+        "count": 12
+      }
+    ],
+    "binding": {
+      "source": "5562436abf111d05237e47b518a171764d5ed7b0589b8bc5aff37b9b5511c352",
+      "fixture": "ad98194a8c75c692479bfaab215515179a54c9ccabd804943b21565162794d03"
+    },
+    "artifact": {
+      "files": 3487,
+      "sha256": "5b30dee9607b3d8e46daa93e72a349c8fabc3949765fe803ae22f0d0694791ed"
+    },
+    "actual_GoTrue_PostgREST_SMTP": true,
+    "verification_redirects_followed_manually": true,
+    "external_mail": 0
+  },
+  "prior_client": {
+    "count": 8,
+    "checks": [
+      {
+        "profile": "desktop",
+        "name": "retained production client signs into migrated schema193",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "retained production reload preserves exact linked person",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "retained production proposal contract commits on migrated schema",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "retained production proposal survives reload",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "retained production client signs into migrated schema193",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "retained production reload preserves exact linked person",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "retained production proposal contract commits on migrated schema",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "retained production proposal survives reload",
+        "passed": true
+      }
+    ],
+    "artifact": {
+      "version": "55b5e0a2-4d51-40cb-b6c7-e6d128344a3e",
+      "source": "2380ecd614746041c1398a1d1789a8822b1e3686",
+      "asset_tree_sha256": "9f27f3cef8085552bb90575aa802669c6a919e9b2aa201493c57925122660fe3",
+      "asset_files": 3469,
+      "entry_sha256": "0188efd766cfbea51c3a92761d9e206c66a7257306e70a5acf5d8d1246f26d65",
+      "service_worker_sha256": "5bd8389b0859999a394ebabcbbfa8d2f4a7968d92003a3d66b39112197e42995",
+      "old_artifact_modified": false
+    },
+    "request_status_counts": [
+      {
+        "profile": "desktop",
+        "path": "/auth/v1/health",
+        "method": "GET",
+        "status": 200,
+        "count": 3
+      },
+      {
+        "profile": "desktop",
+        "path": "/auth/v1/token",
+        "method": "POST",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/countries",
+        "method": "GET",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/currencies",
+        "method": "GET",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/day_notes",
+        "method": "GET",
+        "status": 200,
+        "count": 7
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/family_branches",
+        "method": "GET",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/family_country_visited",
+        "method": "GET",
+        "status": 200,
+        "count": 4
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/family_place_categories",
+        "method": "GET",
+        "status": 200,
+        "count": 6
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/family_travel_stats",
+        "method": "GET",
+        "status": 200,
+        "count": 4
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/people",
+        "method": "GET",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/people_avatar_refs",
+        "method": "GET",
+        "status": 200,
+        "count": 18
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/rpc/count_my_unread_notifications",
+        "method": "POST",
+        "status": 200,
+        "count": 6
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/rpc/create_family_trip_proposal_v2",
+        "method": "POST",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/rpc/get_family_collection_library_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 3
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/rpc/get_family_trip_booking_view_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 3
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/rpc/get_family_trip_packing_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 3
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/rpc/get_family_trip_planner_view_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 3
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/rpc/get_family_trip_tasks_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 3
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/rpc/get_my_auth_bootstrap",
+        "method": "POST",
+        "status": 200,
+        "count": 7
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/rpc/get_my_effective_features",
+        "method": "POST",
+        "status": 200,
+        "count": 6
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/rpc/get_my_effective_map_settings",
+        "method": "POST",
+        "status": 200,
+        "count": 6
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/rpc/get_my_effective_preferences",
+        "method": "POST",
+        "status": 200,
+        "count": 9
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/rpc/get_my_profile_display_preferences",
+        "method": "POST",
+        "status": 200,
+        "count": 3
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/rpc/list_family_trip_cover_paths_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 33
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/rpc/list_family_trip_trash",
+        "method": "POST",
+        "status": 200,
+        "count": 3
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/schedule_items",
+        "method": "GET",
+        "status": 200,
+        "count": 7
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/trip_days",
+        "method": "GET",
+        "status": 200,
+        "count": 7
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/trip_expenses",
+        "method": "GET",
+        "status": 200,
+        "count": 6
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/trip_file_links",
+        "method": "GET",
+        "status": 200,
+        "count": 6
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/trip_files",
+        "method": "GET",
+        "status": 200,
+        "count": 6
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/trip_places",
+        "method": "GET",
+        "status": 200,
+        "count": 18
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/trip_reservations",
+        "method": "GET",
+        "status": 200,
+        "count": 14
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/trip_travelers",
+        "method": "GET",
+        "status": 200,
+        "count": 20
+      },
+      {
+        "profile": "desktop",
+        "path": "/rest/v1/trips",
+        "method": "GET",
+        "status": 200,
+        "count": 46
+      },
+      {
+        "profile": "phone",
+        "path": "/auth/v1/health",
+        "method": "GET",
+        "status": 200,
+        "count": 3
+      },
+      {
+        "profile": "phone",
+        "path": "/auth/v1/token",
+        "method": "POST",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/countries",
+        "method": "GET",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/currencies",
+        "method": "GET",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/day_notes",
+        "method": "GET",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/family_branches",
+        "method": "GET",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/family_country_visited",
+        "method": "GET",
+        "status": 200,
+        "count": 3
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/family_place_categories",
+        "method": "GET",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/family_travel_stats",
+        "method": "GET",
+        "status": 200,
+        "count": 3
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/people",
+        "method": "GET",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/people_avatar_refs",
+        "method": "GET",
+        "status": 200,
+        "count": 12
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/rpc/count_my_unread_notifications",
+        "method": "POST",
+        "status": 200,
+        "count": 2
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/rpc/create_family_trip_proposal_v2",
+        "method": "POST",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/rpc/get_family_collection_library_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 2
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/rpc/get_family_trip_booking_view_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/rpc/get_family_trip_planner_view_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/rpc/get_family_trip_tasks_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/rpc/get_my_auth_bootstrap",
+        "method": "POST",
+        "status": 200,
+        "count": 7
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/rpc/get_my_effective_features",
+        "method": "POST",
+        "status": 200,
+        "count": 6
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/rpc/get_my_effective_map_settings",
+        "method": "POST",
+        "status": 200,
+        "count": 6
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/rpc/get_my_effective_preferences",
+        "method": "POST",
+        "status": 200,
+        "count": 9
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/rpc/get_my_profile_display_preferences",
+        "method": "POST",
+        "status": 200,
+        "count": 3
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/rpc/list_family_trip_cover_paths_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 12
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/rpc/list_family_trip_trash",
+        "method": "POST",
+        "status": 200,
+        "count": 2
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/schedule_items",
+        "method": "GET",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/trip_days",
+        "method": "GET",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/trip_places",
+        "method": "GET",
+        "status": 200,
+        "count": 6
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/trip_reservations",
+        "method": "GET",
+        "status": 200,
+        "count": 2
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/trip_travelers",
+        "method": "GET",
+        "status": 200,
+        "count": 5
+      },
+      {
+        "profile": "phone",
+        "path": "/rest/v1/trips",
+        "method": "GET",
+        "status": 200,
+        "count": 24
+      }
+    ],
+    "exact_asset_tree_verified": true,
+    "old_bytes_modified": false,
+    "only_public_transport_key_substituted": true,
+    "retained_dialog_roles": {
+      "desktop": 1,
+      "phone": 0
+    },
+    "known_phone_dialog_role_defect_already_fixed_in_candidate": true
+  },
+  "validation": {
+    "focused_tests": 195,
+    "client_TypeScript": true,
+    "lint_errors": 0,
+    "existing_lint_warnings": 5,
+    "production_mode_build": true,
+    "API_responses_fabricated": false,
+    "no_schema_or_Edge_function_change": true
+  },
+  "cleanup": {
+    "format": "family-local-recovery-acceptance-cleanup-v1",
+    "base": {
+      "owned_containers_removed": 6,
+      "owned_RAM_volumes_removed": 3,
+      "owned_networks_removed": 1,
+      "all_original_containers_volumes_networks_preserved": true,
+      "synthetic_dump_parts_removed": 0,
+      "source_backup_touched": false
+    },
+    "mail_capture_removed": true,
+    "all_task_containers_removed": 7,
+    "synthetic_users_retired": 8,
+    "all_synthetic_sessions_revoked": true,
+    "private_credential_and_identity_files_removed": 7,
+    "RAM_mailbox_destroyed": true,
+    "all_original_resources_preserved": true,
+    "hosted_changes": 0
+  },
+  "limitations": [
+    "Service workers are blocked; stale browser-cache and installed-worker acceptance remain.",
+    "Actual external SMTP/provider delivery and hosted callback configuration are not qualified by the local mailbox.",
+    "New-invitation initial-password acceptance is separate and remains pending.",
+    "Prior-client acceptance covers sign-in/linkage and New Trip/reload, not all legacy mutations or the entire previous Edge bundle.",
+    "Remaining forward-failure and exact final website/Worker/source/recovery refresh gates remain."
+  ],
+  "full_product_acceptance": false,
+  "source_published": false,
+  "hosted_changes": 0,
+  "private_proof_sha256": {
+    "browser-auth-proof.json": "a5f485bffc546c0c96bbf94bc01fcee9f4129145a8df8bb5e70866eee71f4766",
+    "prior-client-proof.json": "4e176f3dacd082814b3e91606a1157b6d3d8f97f8d9930ce6e37ea3c4aae4d75",
+    "baseline-recovery-proof.json": "de1b09642b668075c5325f91b47485d237b755449c81394e9b3d89bb69b302bf",
+    "prior-artifact-proof.json": "f5d359fc8eb2789c50e674cec1c36b8e99cad7bee1cc821ea7ffed9ea3099d51",
+    "recovery-cleanup-proof.json": "e9f1149c6e1ceacb6ee3ee682ebfbe061e2f0e8d40be50a1f099526fb351278d",
+    "schema-proof.json": "339b6ba8485185fed5893fc080277fc02e8ab8faa59ce3cc00d6dbc2aff57649"
+  },
+  "private_operator_sha256": {
+    "mail-sink.cjs": "f84640ad6e54efa610b870f2ddf432579db078d12366431d713103584de4814b",
+    "configure-mail.py": "48120c81ae6d21621ede289c81c7301ad34a417121b6a5a71978feaaebc02b82",
+    "local-mail-without-auth.py": "a4ea62294b50b03237315610d0fdfd81d4a8654720523004fc573056132bbf0d",
+    "prepare-actors.py": "ab31a9a786a27f3539caf6703b16e6c83f6d38c6cd6cf948b8830c63b5b9340f",
+    "prior-client.mjs": "7ce85ceea4fddc41aae4a7d015da586a7047f05d271c1d90532decda79ffc0f6",
+    "finish-recovery.py": "e769a624634afb38973f1bbf4c22a3a23e43df34abca745c56e585dd3da4a902"
+  }
+}

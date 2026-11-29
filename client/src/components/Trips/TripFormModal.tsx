@@ -618,6 +618,6 @@ function UpstreamTripFormModal({ isOpen, onClose, onSave, trip, onCoverUpdate }:
 
 export default function TripFormModal(props: TripFormModalProps) {
   return isFamilyFrontendActive()
-    ? <FamilyProposalDialog open={props.isOpen} trip={props.trip} onClose={props.onClose} />
+    ? <FamilyProposalDialog wideCreate open={props.isOpen} trip={props.trip} onClose={props.onClose} />
     : <UpstreamTripFormModal {...props} />
 }

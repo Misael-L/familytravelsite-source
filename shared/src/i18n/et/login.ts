@@ -70,6 +70,9 @@ const login: TranslationStrings = {
   'login.resetPasswordVerify': 'Kinnita ja lähtesta',
   'login.resetPasswordSuccessTitle': 'Parool uuendatud',
   'login.resetPasswordSuccessBody': 'Nüüd saad uue parooliga sisse logida.',
+  'login.resetPasswordUnconfirmedTitle': 'Parooli muutmine pole kinnitatud',
+  'login.resetPasswordUnconfirmedBody':
+    'Sinu parool võis muutuda, kuid me ei saanud kinnitust. Kinnitatud muudatuse lõpuleviimiseks taotle uut parooli lähtestamise linki.',
   'login.resetPasswordInvalidLink': 'Vigane lähtestamislink',
   'login.resetPasswordInvalidLinkBody': 'See link on puudulik või vigane. Jätkamiseks taotle uus link.',
   'login.resetPasswordFailed': 'Lähtestamine ebaõnnestus. Link võib olla aegunud.',

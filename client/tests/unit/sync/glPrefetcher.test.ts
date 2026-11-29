@@ -81,6 +81,30 @@ afterEach(() => {
 });
 
 describe('prefetchStyleAssets', () => {
+  it('caches referenced font-face files once, including range declarations, while leaving unused families alone', async () => {
+    const latin = 'https://tiles.openfreemap.org/font-files/latin.ttf';
+    const rtl = 'https://tiles.openfreemap.org/font-files/rtl.woff2';
+    vi.stubGlobal('fetch', vi.fn((url: string, init?: { mode?: string }) => {
+      requested.push({ url, mode: init?.mode });
+      if (url === STYLE_URL) return Promise.resolve({
+        ok: true, clone: () => ({}), json: () => Promise.resolve({ ...STYLE_DOC, 'font-faces': {
+          'Noto Sans Regular': latin,
+          'Noto Sans Italic': [{ url: rtl, 'unicode-range': ['U+0590-08FF'] }, { url: latin }],
+          Unused: 'https://tiles.openfreemap.org/font-files/unused.ttf',
+        } }),
+      });
+      return Promise.resolve(respond(url));
+    }));
+
+    await prefetchStyleAssets(STYLE_URL);
+    await prefetchStyleAssets(STYLE_URL);
+    expect(cache.store.has(latin)).toBe(true);
+    expect(cache.store.has(rtl)).toBe(true);
+    expect(requested.filter(r => r.url.includes('/font-files/'))).toEqual([
+      { url: latin, mode: 'cors' }, { url: rtl, mode: 'cors' },
+    ]);
+  });
+
   it('FE-SYNC-GLPF-001: takes the tile template from the TileJSON rather than guessing it', async () => {
     // OpenFreeMap's tile path carries a planet version. Guessing /planet/{z}/{x}/{y}.pbf
     // answers 200 with an empty body, which caches as a map with no data on it.

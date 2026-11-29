@@ -15,9 +15,10 @@ export class QueueLockUnavailable extends RetainedCommandError {
 export async function acquireQueueLock(
   session: Session,
   mode: LockMode = 'exclusive',
-  required = false
+  required = false,
+  signal?: AbortSignal
 ): Promise<(() => void) | null> {
-  const current = () => session.current() && !isEffectivelyOffline();
+  const current = () => session.current() && !isEffectivelyOffline() && !signal?.aborted;
   const fallback = async () => {
     if (!current()) return null;
     const rows = await session.db.mutationQueue.toArray();
@@ -37,6 +38,7 @@ export async function acquireQueueLock(
     const cleanup = () => {
       unwatchSession();
       unwatchMode();
+      signal?.removeEventListener('abort', cancel);
     };
     const cancel = () => {
       if (!waiting || current()) return;
@@ -53,6 +55,7 @@ export async function acquireQueueLock(
     };
     unwatchSession = onPrivateSessionEnd(cancel);
     unwatchMode = onNetworkModeChange(cancel);
+    signal?.addEventListener('abort', cancel, { once: true });
     cancel();
     if (!waiting) return;
     try {

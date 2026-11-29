@@ -2,12 +2,29 @@ import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import { rtlTextAlias, plyrSpriteAlias } from './rtlTextAlias.js';
 import { readFileSync } from 'node:fs';
+import { searchForWorkspaceRoot } from 'vite';
+import { fileURLToPath } from 'node:url';
+import { dirname, resolve } from 'node:path';
 
 const UI_VERSION = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')).version;
+const maplibreWorker = resolve(dirname(fileURLToPath(import.meta.resolve('maplibre-gl'))), 'maplibre-gl-worker.mjs');
+const packagedAssets = [
+  [rtlTextAlias.replacement, '?url'],
+  [plyrSpriteAlias.replacement, '?no-inline'],
+  [maplibreWorker, '?worker&url'],
+];
 
 export default defineConfig({
   define: { __TREK_UI_VERSION__: JSON.stringify(UI_VERSION) },
   plugins: [react()],
+  // Isolated worktrees may reuse a verified package cache outside their root.
+  // Vite checks both the exact request (including its query) and the clean path.
+  // Keep access to the three packaged URL assets explicit; never allow the cache root.
+  server: {
+    fs: {
+      allow: [searchForWorkspaceRoot(process.cwd()), ...packagedAssets.flatMap(([file, query]) => [file, file + query])],
+    },
+  },
   test: {
     alias: [rtlTextAlias, plyrSpriteAlias],
     root: '.',

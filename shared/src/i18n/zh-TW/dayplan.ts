@@ -1,6 +1,16 @@
 import type { TranslationStrings } from '../types';
 
 const dayplan: TranslationStrings = {
+  'planner.relativeDays': '{count} 天 · 尚未選擇日期',
+  'planner.chooseTripDates': '選擇旅行日期',
+  'planner.chooseDates': '選擇日期',
+  'planner.relativeDatesHelp': '選擇 {count} 天行程的開始日期。每天的安排、造訪和備註將保留原位。',
+  'planner.assignedEnd': '結束於 {date}',
+  'planner.saveDates': '儲存日期',
+  'planner.retryDateSave': '重試儲存',
+  'planner.reloadDates': '選擇日期前請重新載入旅行。',
+  'planner.saveDatesError': '無法儲存旅行日期，請重試。',
+  'planner.tripStartDate': '旅行開始日期',
   'dayplan.icsTooltip': '匯出日曆 (ICS)',
   'dayplan.emptyDay': '當天暫無計劃',
   'dayplan.addPlaceHere': '新增地點到這一天',

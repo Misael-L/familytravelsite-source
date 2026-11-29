@@ -1,0 +1,114 @@
+{
+  "format": "family-website-cache-refresh-v1",
+  "date": "2026-11-29",
+  "status": "local_build_and_artifact_checks_verified_product_refresh_pending",
+  "build": {
+    "source_commit": "a6cc9ede8e3977cbd2c40ea44db0d91cc068a5a2",
+    "release_id": "family-2026.11.29.3-rc.1",
+    "writer_profile": "primary-core-production-v1",
+    "map_profile": "maplibre-only-v1",
+    "fresh_source_export_and_npm_ci": true,
+    "source_and_dist_scans_passed": true,
+    "descriptor_entry": {
+      "path": "/assets/index-Vp44N32s.js",
+      "bytes": 1237275,
+      "sha256": "cbfc9856c25b722459fa3dc48516529d3a0033be127dbd354a8437a1550918cb"
+    },
+    "files": 3798,
+    "asset_manifest_sha256": "3349fdf184805d8f90c791283a4a05e306f9303b2a5ab1065a3a0ba71fb4851f",
+    "settlement_cache_fix_source_sha256": "f25b35df23e9a08b24bc42afe964520658037602e6851e18d1b42ac0c974bbf3",
+    "original_staged_directory_untouched": true,
+    "cloudflare_version_uploaded": false,
+    "source_published": false,
+    "production_changed": false
+  },
+  "exact_artifact_qualification": {
+    "source_commit": "a6cc9ede8e3977cbd2c40ea44db0d91cc068a5a2",
+    "release_id": "family-2026.11.29.3-rc.1",
+    "asset_manifest_sha256": "3349fdf184805d8f90c791283a4a05e306f9303b2a5ab1065a3a0ba71fb4851f",
+    "cloudflare_dry_run_passed": true,
+    "wrangler_version": "4.169.0",
+    "wrangler_entry_sha256": "d35986bcb0dc16bf6b9515fd2ba0d431b5705c80730702b764f0286a3b825414",
+    "browser_runs": [
+      {
+        "group": "artifact-browser",
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0,
+        "report_sha256": "a912f6ff579f88c7cc38259e544d697ece8f585b03be498ef9e4546110f79fe3"
+      },
+      {
+        "group": "smoke-browser",
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0,
+        "report_sha256": "cbc39670e6fba5114e81448682aa2b3f0f47afdd53f914e516d15a3ab7e22707"
+      }
+    ],
+    "browser_checks": 8,
+    "desktop_and_phone": true,
+    "production_service_requests": 0,
+    "production_mutations": 0,
+    "source_published": false,
+    "cloudflare_version_uploaded": false,
+    "scope": "Exact local production-profile artifacts: headers/descriptor, HEIC decoder/worker/print and closed-network sign-in/routing smoke. No authenticated hosted trip or financial acceptance."
+  },
+  "release_input_delta": {
+    "source_commit": "a6cc9ede8e3977cbd2c40ea44db0d91cc068a5a2",
+    "previous_source_commit": "847f21fa0cc95b3c9d33df2495f193908413aa87",
+    "previous_App_inputs_sha256": "e5f18e604b21ddfe4e51779f8cbab727af592bf1e7bbe0be516f29fb5b94cebd",
+    "current_App_inputs_sha256": "39a69a5c02d5dd74ae6ae5e06215275c5fd52c8320b53cb980d79767c073a71d",
+    "changed_App_inputs": [
+      "client/src/repo/budgetRepo.settlementSession.test.ts",
+      "client/src/repo/budgetRepo.ts"
+    ],
+    "database_and_Edge_release_source_unchanged": true,
+    "old_frozen_tree_clean": true,
+    "artifact_manifest_unchanged_after_browser_checks": true,
+    "historical_product_evidence_refused": true,
+    "refusal": "App inputs differ from the qualified failure/recovery build",
+    "next": "Repeat admitted-profile local real-service failure/recovery acceptance with the current App inputs, then bind new qualification evidence and the exact inactive Worker/source companion before combined release review.",
+    "source_companion": {
+      "tag": "source-20261129-a6cc9ed",
+      "source_commit": "a6cc9ede8e3977cbd2c40ea44db0d91cc068a5a2",
+      "retained_files": 18897,
+      "retained_manifest_sha256": "5c30ba425c7ef0a707b30b4bbd551af7488bb5c53c1cf468a250500f87761809",
+      "exclusions_sha256": "f7ffaa5b1502fa59a66e55c19a8c053202896f88d6e142a990b5354decb14b2b",
+      "bound_to_Worker": false,
+      "published": false
+    },
+    "release_ready": false,
+    "production_changed": false,
+    "production_cutover_attempted": false
+  },
+  "local_recipe_hashes": {
+    "build-candidate.py": "899ae88211c177faf1eceb47e832d5a0b0bcbb4c22d1b00891de286f1e2042b2",
+    "qualify-artifact.py": "d29e2776cbdf43d34ebfa147955730091cc5f6cfd303ed6e5d30f25f832590fc",
+    "check-release-delta.py": "12b0f36aa21da4c13d6c418bc679806626e28079e76e6a71b7e9354c12da440a",
+    "candidate.spec.ts": "e4df4d7ab4d378945ea7f70e61f4f59049e20499d2bb62c22248d3afc9faaf33"
+  },
+  "source_test_bodies_unchanged": true,
+  "qualification_scope": [
+    "Fresh locked dependency installation, reviewed website source export and production-profile build with MapLibre-only distribution.",
+    "Actual local Cloudflare assets pass descriptor/header, HEIC decoder, worker/print and closed-network sign-in/routing checks in desktop and phone Chrome.",
+    "Original staged website and database/Edge sources remain unchanged. No credentials or Family records were read into this evidence.",
+    "Previous 92 expense tests and their before/after cache regressions remain their recorded local source qualification; they were not counted as fresh browser or real-service checks."
+  ],
+  "limits": [
+    "No inactive Worker upload or Worker-bound source companion exists for this new candidate.",
+    "The release packet correctly refuses the prior product proof because current App inputs differ. The guard and historical proofs were not modified.",
+    "Authenticated local real-service failure/recovery acceptance must be refreshed and audited against the current App input hash before preparing the combined production packet.",
+    "Hosted acceptance and explicit exact-batch production approval remain required; this checkpoint is not authorization to deploy."
+  ],
+  "production_cutover_attempted": false,
+  "hosted_database_Auth_Edge_changed": false,
+  "source_published": false,
+  "cloudflare_version_uploaded": false,
+  "production_activated": false,
+  "upstream_upgrade_touched": false,
+  "evidence_inputs": {
+    "build-proof.json": "84ace2c2ef091084164c10c5cddf3a2f4646c264b9f17a92974018e5b53bfccc",
+    "artifact-qualification-proof.json": "81ebc0d093e71403e4bd7b0cb1203caa7dc65fedd78de6e1549050282c4289e3",
+    "release-delta-proof.json": "8c27a37b24da63df82d1ac58b7004c9f580e20f0be0efe0fc44abc31412fc0fe"
+  }
+}

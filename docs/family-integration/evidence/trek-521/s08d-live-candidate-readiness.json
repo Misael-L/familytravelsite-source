@@ -1,0 +1,122 @@
+{
+  "format": "family-s08d-live-candidate-readiness-v1",
+  "date": "2026-11-29",
+  "status": "selected_live_flows_passed_rollout_credential_qualification_pending",
+  "source_commit": "8950f6401cf0591ab9b8552628d112dfcace7236",
+  "cloudflare_candidate": "0dcbdae4-3536-4a40-ae03-eaa57be6e41a",
+  "source_tag_prepared_not_published": "source-20261129-8950f64",
+  "artifact": {
+    "files": 3798,
+    "manifest_sha256": "ae534cde5674c0d66b3969b97bdf4bc6bb22bb69ee45f12923bd818df162584f",
+    "entry_sha256_reverified_after_browser": "f3b77dcd6551b8bf746d0ee2b52a67399f1f0fd6e941e18646500c8d519506db"
+  },
+  "browser": {
+    "exact_staged_bytes": true,
+    "transport": "Local file interception at the logical production website origin; real hosted Supabase API and Realtime",
+    "real_hosted_Access_preview_browser": false,
+    "API_responses_fabricated": false,
+    "schema_under_test": 186,
+    "checks": [
+      "lost committed submission reply retries identical input and receipt",
+      "seven numbered undated days and MXN persist in real hosted Supabase",
+      "Markdown/color note and native activity persist in planner",
+      "copy preserves content and currency with distinct trip/day/note/visit identities",
+      "assigning leap-year calendar dates preserves source day and linked content IDs",
+      "desktop cold reload preserves planner content",
+      "phone opens undated copy without horizontal overflow",
+      "phone calendar assignment and cold reload preserve copied day/content IDs"
+    ],
+    "runtime_errors": 0,
+    "forced_clicks": 0,
+    "initial_attempts_completed": false,
+    "initial_attempts": "Two planner menu clicks stopped after a sidebar scroll dismissed the menu. Instrumented ordinary-click diagnosis reached the note dialog. The full successful rerun waits for native entrance animations and pending scroll events before opening the fixed menu. No application code or artifact was changed.",
+    "full_rerun_completed": true,
+    "screenshots_private": true,
+    "synthetic_private_Family_only": true
+  },
+  "reader": {
+    "format": "family-hosted193-exact-reader-observation-v1",
+    "exact_source_commit": "8950f6401cf0591ab9b8552628d112dfcace7236",
+    "target_sha256": "7f9c44d43862c3d7b3bd57cbb24e053b67437372ec8393cd3e28502c91f22e90",
+    "inputs_sha256": "063c46f758a521dec12f577c3a0a0721474d7f8b069e39150fc59bd50d2f8cef",
+    "runtime_sha256": "2a583305318d935864608245875179aae143a8308da3584589b383fe37f0ff6f",
+    "session": {
+      "format": "family-live-session-observation-v1",
+      "authenticated": true,
+      "full_product_acceptance": false,
+      "project_sha256": "893dd87f67b5fd7eaf55359b4bd368cb4930951a6c62f9b41d68997e8a57421f",
+      "actor_sha256": "f30c039945814b940b3a8ac0cf9fbc6fb98a46c9764769766fe0b5a176e7af7a",
+      "session_sha256": "5744b7e555018c297c899bbd64948dc64debb8996fd87b84fbd9375364d69f4c",
+      "bootstrap_sha256": "2c34ad3d96b43e85d9977974907f5a1666bba550c341aed503494645d5c53f1a",
+      "auth_user_sha256": "041dcc6511717ecec3b79f3db5b16168b3e3b2e103fe2ebc31c4214082b52865"
+    },
+    "real_project_Auth_and_bootstrap_GETs": true,
+    "SQL_or_release_actions_executed": 0,
+    "full_product_acceptance": false
+  },
+  "readiness": {
+    "format": "family-hosted193-readonly-release-readiness-v1",
+    "source_commit": "8950f6401cf0591ab9b8552628d112dfcace7236",
+    "target_sha256": "7f9c44d43862c3d7b3bd57cbb24e053b67437372ec8393cd3e28502c91f22e90",
+    "inputs_sha256": "063c46f758a521dec12f577c3a0a0721474d7f8b069e39150fc59bd50d2f8cef",
+    "baseline_schema_verified_separately": 186,
+    "exact_four_Edge_preimages_current": true,
+    "complete_Auth_policy_current": true,
+    "immutable_source_and_inputs_rebound": true,
+    "full_driver_checkpoint_passed": false,
+    "refusal_SQLSTATE": "42501",
+    "refusal_reason": "CLI credential expires before unchanged required twenty-minute admission runway",
+    "fresh_cli_runway_seconds": 299,
+    "physical_role_identity_and_flags_match": true,
+    "admission_guard_unchanged": true,
+    "release_journal_created": false,
+    "release_actions_executed": 0,
+    "credentials_persisted": false,
+    "full_hosted_acceptance": false
+  },
+  "QA_closeout": {
+    "qa_disabled": true,
+    "global_logout": true,
+    "retired_login_rejected": true,
+    "live_database_session_count": 0,
+    "live_ban_verified": true,
+    "temporary_browser_credentials_removed": true,
+    "QA_fixture_records_retained_in_private_test_Family": true
+  },
+  "production": {
+    "cloudflare_active": "55b5e0a2-4d51-40cb-b6c7-e6d128344a3e",
+    "schema": 186,
+    "latest_migration": "20261126191518",
+    "release_migrations_applied": 0,
+    "Edge_replacements": 0,
+    "Auth_configuration_changes": 0,
+    "source_published": false,
+    "candidate_activated": false,
+    "temporary_QA_account_and_fixture_activity_only": true
+  },
+  "remaining": {
+    "first": "Qualify a credential and bounded release-window strategy compatible with observed300-second provider credentials, preserving live identity/expiry checks, original single carried deadline, durable capture and atomic migration/forward recovery invariants.",
+    "current_twenty_minute_guard_removed_or_relaxed": false,
+    "supported_API_TTL_override_established": false,
+    "hosted_gateway_and_installed_schema193_acceptance": false,
+    "full_Family_product_acceptance": false,
+    "v5_2_2_deferred": true,
+    "outside_chat_action_currently_required": false
+  },
+  "private_evidence_sha256": {
+    "fixed-browser-result-private.json": "2f54c6a62918f2dcf65d25f26ce8978481aac3b530f82989535141f1a6f0dbbd",
+    "reader-proof.json": "8be3ba272c02161edf9ad33d915aadbfc39266c2eba334d38a0e7f7d19796556",
+    "release-readiness-proof.json": "04e92d99465cd03fb04f0b126267cbc336c9abaf205447fe54b3d52848fa887b",
+    "qa-closeout.json": "813ed273e58c8d21b60d17d6bbfa9ec71291bbf6b0b33eab1717f20b8223347a",
+    "menu-diagnostic-private.json": "b6f0ae1663c68b4222fff2886d430cf8143b7b5389cf4ab4a86276970bf59700",
+    "cloudflare-preflight-proof.json": "804e146e399f4aa648a199ad3673e08751f7c04f40e324e4cbe04a121d677003"
+  },
+  "Cloudflare_readback": {
+    "read_only": true,
+    "active_version": "55b5e0a2-4d51-40cb-b6c7-e6d128344a3e",
+    "preview_Access_challenged": true,
+    "staged_candidate_inactive": true,
+    "worker_route_preserved": true,
+    "hosted_mutations": 0
+  }
+}

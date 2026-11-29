@@ -51,6 +51,10 @@ describe('formatIcsUtc', () => {
 })
 
 describe('buildFamilyPlanIcs', () => {
+  it('refuses an undated itinerary rather than inventing dates for a calendar', () => {
+    expect(() => buildFamilyPlanIcs({tripTitle:'Proposal',days:[day({id:'d1',civilDay:null,dayIndex:1})],itemsByDayId:new Map(),placesById:new Map()}))
+      .toThrow('Choose dates before exporting a calendar.')
+  })
   it('emits a valid empty calendar when there are no items', () => {
     const ics = buildFamilyPlanIcs({
       tripTitle: 'Mexico',

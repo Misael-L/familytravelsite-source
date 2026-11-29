@@ -12,6 +12,7 @@ import { TourCautionBadge } from '../../../../components/Tours/tourParts'
 import MPlanOnDesktopBadge from '../../../components/MPlanOnDesktopBadge'
 import type { TripPlanner, MTripShellApi } from '../MTripShell'
 import { useTourPermissions, type TourPermissionProps } from '../../../../components/Tours/useTourPermissions'
+import { useTourDayAssignment } from '../../../../components/Tours/useTourDayAssignment'
 
 interface MToursSelectionListProps extends TourPermissionProps {
   planner: TripPlanner
@@ -134,7 +135,8 @@ function TourRow({ tour, planner, shell, canAssign }: {
  * one an unplanned place's plus opens: a tour is a Place under the hood.
  */
 export default function MToursSelectionList({ planner, shell, filters, canAssign: assignPermission }: MToursSelectionListProps) {
-  const { canAssign } = useTourPermissions({ tripId: planner.tripId, canAssign: assignPermission })
+  const { canAssign: permitted } = useTourPermissions({ tripId: planner.tripId, canAssign: assignPermission })
+  const { canAssign } = useTourDayAssignment({ canAssign: permitted, onAssignToDay: planner.handleAssignToDay })
   const { t } = planner
   const { facets, selection, filtered } = filters
   const facetRow = filters.hasFacets && (

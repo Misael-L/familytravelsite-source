@@ -243,6 +243,7 @@ export function useRoadtripRoutes(
    * between the two is the ride, never a road.
    */
   reservations: Reservation[] = EMPTY_RESERVATIONS,
+  routingEnabled = true,
 ): RoadtripRoutesView {
   const { t } = useTranslation()
   const routeProfile = fallbackProfile || 'driving'
@@ -437,7 +438,7 @@ export function useRoadtripRoutes(
 
   useEffect(() => {
     abortRef.current?.abort()
-    if (!plan.length) {
+    if (!routingEnabled || !plan.length) {
       setLegsByDay({})
       setSnapByDay({})
       setMissedByDay({})
@@ -616,7 +617,7 @@ export function useRoadtripRoutes(
     // planKey stands in for `plan`: same geometry, same legs. avoidKey, not `avoid`:
     // a fresh array every render would re-route on every render.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [planKey, routeProfile, distanceUnit, tripId, avoidKey, rerouteRound])
+  }, [planKey, routeProfile, distanceUnit, tripId, avoidKey, rerouteRound, routingEnabled])
 
   /**
    * Every leg known so far, by the two stops it connects.
@@ -627,6 +628,7 @@ export function useRoadtripRoutes(
    * driven on.
    */
   const allLegs = useMemo(() => {
+    if (!routingEnabled) return rideLegs
     const out: Record<string, RoutedLeg> = {}
     for (const day of plan) Object.assign(out, legsByDay[day.dayId] ?? {})
     // Seams first, this day's own runs over the top. `legsByDay` is replaced whole on
@@ -636,7 +638,7 @@ export function useRoadtripRoutes(
     // exist the day run is the newer of the two, so it is the one to believe. The rides
     // last: a ride is never a road, whatever was fetched for its pair.
     return { ...seamLegs, ...out, ...rideLegs }
-  }, [plan, legsByDay, seamLegs, rideLegs])
+  }, [plan, legsByDay, seamLegs, rideLegs, routingEnabled])
 
   // Which date each stop is actually reached on. Nothing is written to make it so; see
   // `nightSpill.ts`.
@@ -734,7 +736,7 @@ export function useRoadtripRoutes(
   }, [])
 
   useEffect(() => {
-    if (!seams.length) return
+    if (!routingEnabled || !seams.length) return
     const controller = new AbortController()
     void (async () => {
       for (const seam of seams) {
@@ -812,7 +814,7 @@ export function useRoadtripRoutes(
     // seamKey stands in for `seams`: same pairs, same requests. avoidKey, not `avoid`:
     // a fresh array every render would re-ask for every seam on every render.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [seamKey, routeProfile, tripId, avoidKey, rerouteRound])
+  }, [seamKey, routeProfile, tripId, avoidKey, rerouteRound, routingEnabled])
 
   const legRouter = useCallback((from: RoadtripStop, to: RoadtripStop, cardDayId: number): RailLegRouter => {
     // The day the routing round asked this pair under: its own stored day for a pair
@@ -848,7 +850,8 @@ export function useRoadtripRoutes(
   const reroute = useCallback(() => setRerouteRound(round => round + 1), [])
 
   const assembled = useMemo(() => assembleRoadtrip({ plan, quietDays, window, distanceUnit, allLegs, snapByDay, missedByDay: missedOnCards, loading, limits, vehicleKind, connectDays, boundaries,
+    includeSingleStopDays: !routingEnabled,
     labels: { start: t('roadtrip.window.resume'), end: t('roadtrip.window.stop') },
-  }), [plan, quietDays, window, distanceUnit, t, allLegs, snapByDay, missedOnCards, loading, limits, vehicleKind, connectDays, boundaries])
-  return useMemo(() => ({ ...assembled, legRouter, reroute }), [assembled, legRouter, reroute])
+  }), [plan, quietDays, window, distanceUnit, t, allLegs, snapByDay, missedOnCards, loading, limits, vehicleKind, connectDays, boundaries, routingEnabled])
+  return useMemo(() => routingEnabled ? { ...assembled, legRouter, reroute } : assembled, [assembled, legRouter, reroute, routingEnabled])
 }

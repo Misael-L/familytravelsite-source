@@ -1,0 +1,28 @@
+--- a/family-backend/src/lib/plan/familyPlanIcs.ts
++++ b/family-backend/src/lib/plan/familyPlanIcs.ts
+@@ -12,6 +12,7 @@
+   itemsByDayId: Map<string, FamilyScheduleItem[]>
+   placesById: Map<string, FamilyTripPlace>
+   notesByCivilDay?: Map<string, FamilyDayNote>
++  notesByDayId?: Map<string, FamilyDayNote[]>
+ }
+
+ /** ICS text-value escape (RFC 5545). */
+@@ -44,6 +45,7 @@
+ }
+
+ function startForItem(item: FamilyScheduleItem, day: FamilyTripDay): Date {
++  if (!day.civilDay) throw new Error('Choose dates before exporting a calendar.')
+   if (item.startsAt) {
+     const d = new Date(item.startsAt)
+     if (!Number.isNaN(d.getTime())) return d
+@@ -70,6 +72,9 @@
+
+ /** Build a VCALENDAR body from Family plan rows (iOS TripPlanICSExporter parity). */
+ export function buildFamilyPlanIcs(input: FamilyPlanExportInput): string {
++  if (input.days.some(day => day.civilDay === null)) {
++    throw new Error('Choose dates before exporting a calendar.')
++  }
+   const sortedDays = [...input.days].sort((a, b) => a.dayIndex - b.dayIndex)
+   const lines: string[] = [
+     'BEGIN:VCALENDAR',

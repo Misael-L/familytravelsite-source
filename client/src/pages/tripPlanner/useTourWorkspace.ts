@@ -11,6 +11,8 @@ import { useRecordedTrack } from '../../components/Tours/useRecordedTrack';
 import { useTourGpxImport } from '../../components/Tours/useTourGpxImport';
 import { useWandererBrowser } from '../../components/Tours/wanderer/useWandererBrowser';
 import { useIsWide } from '../../hooks/sizeClass';
+import type { PreviewTourSaved } from '../../integrations/family/previewTourTrack';
+import { previewTourTrack } from '../../integrations/family/previewTourTrack';
 import { useAddonStore } from '../../store/addonStore';
 import { useTripStore } from '../../store/tripStore';
 import { useTourDetailActions } from './useTourDetailActions';
@@ -34,7 +36,7 @@ function useTourOpeners(
       // The store first: right after an import the page's list may not have the new place yet.
       const byId = (item: { id: number }) => item.id === tour.place_id;
       const place = useTripStore.getState().places.find(byId) ?? places.find(byId);
-      viewGpxTour(tour, place?.route_geometry ?? null);
+      viewGpxTour(tour, previewTourTrack(tour) ?? place?.route_geometry ?? null);
     },
     [places, viewGpxTour]
   );
@@ -42,7 +44,7 @@ function useTourOpeners(
     (placeId: number, known?: TourListItem) => {
       const tour = known ?? tours.find((item) => item.place_id === placeId);
       if (!tour || hasUnsavedChanges) return;
-      if (tour.has_waypoints === false) viewImportedTour(tour);
+      if (tour.has_waypoints === false || previewTourTrack(tour)) viewImportedTour(tour);
       else void openTour(tour);
     },
     [hasUnsavedChanges, openTour, tours, viewImportedTour]
@@ -94,6 +96,11 @@ export function useTourWorkspace(planner: TripPlanner, canPlaceEdit: boolean, ca
   useTourRevisionWatch(tourPlanner, tours); // P2C-03: a save made elsewhere reaches the open editor
   usePublishOpenTour(tourPlanner, workspaceUp); // P6: the chat's "+ Tour" takes a found place into the tour open here
   const { viewImportedTour, openTourInPlanner } = useTourOpeners(tourPlanner, places, tours);
+  const onPreviewTourSaved: PreviewTourSaved = (tour, edit) => {
+    upsertTour(tour);
+    viewImportedTour(tour);
+    toast.success(t(edit === 'station' ? 'family.previewTour.stationSaved' : 'family.previewTour.trackSaved'));
+  };
 
   // The tours workspace's GPX import, shared by its button and its file drop. One new
   // tour opens on the map at once.
@@ -177,6 +184,7 @@ export function useTourWorkspace(planner: TripPlanner, canPlaceEdit: boolean, ca
     viewImportedTour,
     // A saved tour opened in the editor, or shown as it came in; the chat's `?tour=` link opens it this way.
     openTourInPlanner,
+    onPreviewTourSaved,
     tourGpxImport,
     wandererBrowser,
     tourConversion,

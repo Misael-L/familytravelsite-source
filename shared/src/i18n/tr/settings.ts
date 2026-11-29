@@ -1,6 +1,7 @@
 import type { TranslationStrings } from '../types';
 
 const settings: TranslationStrings = {
+  'settings.about.licenses': 'Lisanslar ve katkıda bulunanlar',
   'settings.offline.deviceRecovery': 'Bu cihazdaki kaynağı belirlenmemiş çalışmayı kurtar',
   'settings.title': 'Ayarlar',
   'settings.subtitle': 'Kişisel ayarlarınızı yapılandırın',
@@ -63,6 +64,11 @@ const settings: TranslationStrings = {
   'settings.mapOpenFreeMapStylePlaceholder': 'Bir OpenFreeMap stili seçin',
   'settings.mapOpenFreeMapStyleHint':
     "Ön ayar veya OpenFreeMap stil URL'si. OpenFreeMap stilleri anahtar gerektirmeden çalışır.",
+  'settings.mapTilted3d': 'Eğimli 3B görünüm',
+  'settings.mapSmoothEdges': 'Daha pürüzsüz harita kenarları',
+  'settings.mapRetainedChoice': "Kayıtlı Mapbox seçiminiz korunur. Bu sürümde {map} gösterilir.",
+  'settings.mapGlobeView': 'Küre görünümü',
+  'settings.mapTerrainRelief': 'Arazi kabartması',
   'settings.map3dBuildings': '3D Binalar ve Arazi',
   'settings.map3dHint': 'Eğim + gerçek 3D bina çıkıntıları — uydu dahil her stilde çalışır.',
   'settings.mapHighQuality': 'Yüksek Kalite Modu',

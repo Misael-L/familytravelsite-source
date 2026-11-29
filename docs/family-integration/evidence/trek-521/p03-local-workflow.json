@@ -1,0 +1,89 @@
+{
+  "format": "family-p03-local-workflow-v1",
+  "status": "complete",
+  "source": "Consolidated website repository and imported source manifest",
+  "cli_version": "2.109.1",
+  "postgres_image_version": "17.12.0.000",
+  "postgres_server_version": "17.12",
+  "reconstructed_migrations": 186,
+  "last_migration": "20261126191518",
+  "scheduler": "off",
+  "network_worker_database": "family_delivery_disabled",
+  "schema_comparison": {
+    "local_version": "17.12",
+    "hosted_only_tables": [
+      "_lists_files_probe"
+    ],
+    "local_only_tables": []
+  },
+  "schema_comparison_reason": "The only hosted-only table is the documented empty operational _lists_files_probe, not application migration source. It remains untouched.",
+  "sql_checks": {
+    "leap_days": true,
+    "end_anchor": true,
+    "note_retry": true,
+    "order_retry": true,
+    "undated_copy": true,
+    "numbered_days": true,
+    "stale_refused": true,
+    "calendar_retry": true,
+    "proposal_retry": true,
+    "default_currency": true,
+    "currency_persisted": true,
+    "dated_day_recovery": true,
+    "dated_reorder_undo": true,
+    "note_stale_refused": true,
+    "checked_note_delete": true,
+    "dated_append_remove": true,
+    "native_undated_move": true,
+    "stable_day_identity": true,
+    "foreign_note_refused": true,
+    "constraints_validated": true,
+    "planner_note_identity": true,
+    "undated_clock_refused": true,
+    "foreign_family_refused": true,
+    "retired_session_refused": true,
+    "native_note_presentation": true,
+    "currency_preference_retry": true,
+    "invalid_calendars_refused": true,
+    "native_undated_entry_retry": true,
+    "restricted_function_grants": true,
+    "note_visit_identity_preserved": true
+  },
+  "concurrency": {
+    "concurrent_exact_retry": true,
+    "concurrent_stale_refused": true,
+    "direct_writes_serialize": true,
+    "concurrent_gap_refused": true,
+    "direct_notes_serialize": true,
+    "note_projection_after_concurrent_assignment": true,
+    "max_3660_days_commit": true,
+    "max_days_seconds": 3.01
+  },
+  "generated_types": {
+    "path": "supabase/types/database.ts",
+    "sha256": "2f8b4c647edadb4701424a9b7e76e6291e8f54975841fd571146fe29c2bf581f",
+    "typescript_check": "passed"
+  },
+  "edge_functions": {
+    "checked_entrypoints": 13,
+    "checker": "Deno 2.9.8 checksum-verified local tool",
+    "tests_passed": 37,
+    "tests_failed": 0,
+    "new_compile_corrections": "Owned ArrayBuffer views for WebCrypto; correct SupabaseClient annotation. No deployment."
+  },
+  "other_checks": {
+    "unsafe_local_state_cases": "passed before any Docker call",
+    "unpinned_cli_refusal": "passed before creating state",
+    "client_tests_passed": 20,
+    "backend_tests_passed": 52,
+    "backend_typecheck": "passed",
+    "carryover": "passed",
+    "web_build": "passed"
+  },
+  "observed_and_corrected_configuration_drift": [
+    "Source configuration used PostgreSQL 15 despite current MAINTAIN statements requiring 17.",
+    "Unpinned CLI default PostgreSQL 17.6 carried outdated time-zone rules; the existing appointment guard rejected it. The helper now pins 17.12.0.000 rather than bypassing that guard."
+  ],
+  "production_mutations": 0,
+  "existing_operator_stacks_modified": false
+}

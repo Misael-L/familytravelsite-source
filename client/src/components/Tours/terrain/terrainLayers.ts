@@ -1,12 +1,15 @@
 import type { Map as MapLibreMap, StyleSpecification } from 'maplibre-gl';
 import { SATELLITE_TILE_URL } from '../../../constants/mapDefaults';
+import { fromOfflineUrl, offlineStyle } from '../../../native/offlineTiles';
 import type { DistanceIndexedProfileSample } from '../../../utils/routeGeometry';
+import { elevationSource } from '../../Map/elevationSource';
 import { OPENFREEMAP_DEFAULT_STYLE } from '../../Map/glProviders';
 import type { TourBaseLayer } from '../../Map/MapLayerSwitcher';
 import { plannerPinShape, type PlannerPinPoint } from '../../Map/plannerPinShape';
 import { TOUR_RASTER_BASES } from '../../Map/tourRasterBases';
 import type { TileTemplate } from './terrainPrefetch';
 import { gradeBand, gradeSegments } from './tourTerrainModel';
+export { ELEVATION_CREDIT } from '../../Map/elevationSource';
 
 /**
  * What the 3D tour map draws and how its camera frames it, kept out of the hooks so
@@ -16,8 +19,6 @@ import { gradeBand, gradeSegments } from './tourTerrainModel';
 
 export type TrackColorMode = 'grade' | 'tour';
 
-// Mapzen's Terrarium tiles, published as AWS Open Data: free, keyless, worldwide.
-const DEM_TILES = 'https://elevation-tiles-prod.s3.amazonaws.com/terrarium/{z}/{x}/{y}.png';
 export const DEM_SOURCE = 'tour-terrain-dem';
 // Hillshade reads its own copy: sharing the terrain's source lowers both renderings.
 const HILLSHADE_SOURCE = 'tour-terrain-hillshade-dem';
@@ -65,7 +66,7 @@ function rasterStyle(tiles: string[], maxzoom: number, sourceId = 'base', attrib
 }
 
 /** The same looks as the flat planner map, draped over the terrain. */
-export function styleFor(layer: TourBaseLayer): string | StyleSpecification {
+function baseStyleFor(layer: TourBaseLayer): string | StyleSpecification {
   if (layer === 'satellite') return rasterStyle([SATELLITE_TILE_URL], 19);
   if (layer === 'topo') return rasterStyle(TOUR_RASTER_BASES.topo.tiles, TOUR_RASTER_BASES.topo.maxZoom);
   if (layer === 'hiking' || layer === 'cycle') {
@@ -73,6 +74,10 @@ export function styleFor(layer: TourBaseLayer): string | StyleSpecification {
     return rasterStyle(tiles, maxZoom, VIEW_ONLY_SOURCE, attribution);
   }
   return OPENFREEMAP_DEFAULT_STYLE;
+}
+
+export function styleFor(layer: TourBaseLayer): string | StyleSpecification {
+  return offlineStyle(baseStyleFor(layer));
 }
 
 function line(color: string, coordinates: [number, number][]): TrackData['features'][number] {
@@ -155,7 +160,7 @@ export function frameBounds(
 export function addTerrainLayers(map: MapLibreMap, data: TrackData, exaggeration: number): void {
   for (const id of [DEM_SOURCE, HILLSHADE_SOURCE]) {
     if (!map.getSource(id)) {
-      map.addSource(id, { type: 'raster-dem', tiles: [DEM_TILES], tileSize: 256, encoding: 'terrarium', maxzoom: 15 });
+      map.addSource(id, elevationSource());
     }
   }
   map.setTerrain({ source: DEM_SOURCE, exaggeration });
@@ -191,7 +196,8 @@ export function loadedTemplates(map: MapLibreMap): TileTemplate[] {
     if (id === HILLSHADE_SOURCE || id === TRACK_SOURCE || id === VIEW_ONLY_SOURCE) continue;
     const source = map.getSource(id) as { tiles?: string[]; minzoom?: number; maxzoom?: number } | undefined;
     const url = source?.tiles?.[0];
-    if (url) templates.push({ url, minzoom: source.minzoom ?? 0, maxzoom: source.maxzoom ?? 22 });
+    // The prefetcher uses fetch(), which needs the original HTTPS resource URL.
+    if (url) templates.push({ url: fromOfflineUrl(url), minzoom: source.minzoom ?? 0, maxzoom: source.maxzoom ?? 22 });
   }
   return templates;
 }

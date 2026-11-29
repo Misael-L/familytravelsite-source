@@ -1,6 +1,7 @@
 import type { TranslationStrings } from '../types';
 
 const settings: TranslationStrings = {
+  'settings.about.licenses': 'Litsentsid ja tänuavaldused',
   'settings.offline.deviceRecovery': 'Taasta selles seadmes omistamata töö',
   'settings.title': 'Seaded',
   'settings.subtitle': 'Muuda oma isiklikke seadeid',
@@ -71,6 +72,11 @@ const settings: TranslationStrings = {
   'settings.mapStyleHint': 'Valmisstiil või sinu enda mapbox://styles/USER/ID URL',
   'settings.mapOpenFreeMapStylePlaceholder': 'Vali OpenFreeMapi stiil',
   'settings.mapOpenFreeMapStyleHint': 'Valmisstiil või OpenFreeMapi stiili URL. OpenFreeMapi stiilid töötavad pääseta.',
+  'settings.mapTilted3d': 'Kallutatud 3D-vaade',
+  'settings.mapSmoothEdges': 'Sujuvamad kaardiservad',
+  'settings.mapRetainedChoice': "Salvestatud Mapboxi valik säilib. Selles versioonis kuvatakse {map}.",
+  'settings.mapGlobeView': 'Gloobuse vaade',
+  'settings.mapTerrainRelief': 'Maastiku reljeef',
   'settings.map3dBuildings': '3D-hooned ja maastik',
   'settings.map3dHint': 'Kallutamine ja ruumilised 3D-hooned — töötab kõigi stiilidega, sealhulgas satelliidivaatega.',
   'settings.mapHighQuality': 'Kõrge kvaliteediga režiim',

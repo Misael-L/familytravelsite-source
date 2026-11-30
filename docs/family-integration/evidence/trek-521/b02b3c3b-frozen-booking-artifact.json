@@ -1,0 +1,1555 @@
+{
+  "format": "family-booking-frozen-artifact-evidence.v1",
+  "date": "2026-11-29",
+  "status": "exact_local_artifact_qualified_hosted_admission_pending",
+  "source_commit": "bbd8f0a592feeb71fbadb1b09f6be1fd0631e7d1",
+  "source_tree": "fd50a0b96d849eafdc99fbb917e12fe21a821ba3",
+  "release_id": "family-2026.11.29.5-rc.1",
+  "build": {
+    "format": "family-booking-frozen-build.v1",
+    "source_commit": "bbd8f0a592feeb71fbadb1b09f6be1fd0631e7d1",
+    "source_tree": "fd50a0b96d849eafdc99fbb917e12fe21a821ba3",
+    "release_id": "family-2026.11.29.5-rc.1",
+    "App_inputs_sha256": "2012708228953643cf6b1f80ab8e6e8a612ec0a7f69546f59832eced3ddd3810",
+    "writer_profile": "primary-core-production-v1",
+    "map_profile": "maplibre-only-v1",
+    "SQL_catalog_count": 195,
+    "pending_migration_files": 9,
+    "SQL_input_manifest_sha256": "13bf7b57ae86cf4ec9cea4ebb2fc141a30b3352324868ebaa738be4200cbabea",
+    "complete_catalog_sha256": "d9101859e3bdd507df122e60b77ee8757645beeb4dcec88e5172b180034e5963",
+    "fresh_source_export_and_offline_npm_ci": true,
+    "source_and_dist_scans_passed": true,
+    "frozen_source_clean": true,
+    "descriptor_entry": {
+      "path": "/assets/index-B2zE1KYz.js",
+      "bytes": 1255390,
+      "sha256": "7fb59251f3f47e6ad0eccf6fddd155d3d30b8b13e1f38ffd5ce82c391d1ddad8"
+    },
+    "public_config_source_receipt_verified": true,
+    "public_config_receipt_sha256": "d466f3d50d521b9c9ae1446963f83465084ae330aeeab02424a792b8af990e19",
+    "files": 3798,
+    "asset_manifest_sha256": "108918ccac1ed9aba68074ade5a6e08014d7b4ce71354b8dc60f041f59fc28fb",
+    "runtime_source_sha256": {
+      "client/src/db/bookingCreationArchive.ts": "cc42b5ccf8f20501710dd0490c7dd837f42d9ec3886f9a9f9c1549ce7af39b2d",
+      "client/src/integrations/family/bookingCreationQueue.ts": "3fbef3c64396fe57a8d334a8f83264b60173a502ea6b99764c37ad3ca980950b",
+      "client/src/integrations/family/plannerBootstrap.ts": "2d6522eb009774a6c0c4c8e172a791023e5215c1bfa6997da90f14c90e743001",
+      "client/src/integrations/family/bookingCreationContract.ts": "fb96c4267c6f29960a9d55a930bc0ac5351a3dbc26c502faff52aa8e431770f3"
+    },
+    "cloudflare_version_uploaded": false,
+    "source_published": false,
+    "production_changed": false,
+    "old193_driver_still_blocks195": true,
+    "full_release_admission": false
+  },
+  "source_component": {
+    "policy": "family.website-component.v1",
+    "tracked_files": 19618,
+    "retained_files": 18938,
+    "all_retained_bytes_and_modes_match_Git": true,
+    "exclusions": 680,
+    "new_backend_exclusions_reviewed": 9,
+    "exclusions_sha256": "a31d9aa730b889144e10e8be03c622329cd20102d73935a523fb8dfb0a6d16d9",
+    "retained_manifest_sha256": "82c2020b9fbbf4d9246a6e908a48cc8e4ad9858313bceb7ba1348f09c596c96b",
+    "source_tag": "source-20261129-bbd8f0a",
+    "Worker_version_bound": false,
+    "published": false,
+    "publication_policy_sha256": "992603704f3402c46985445678eb1905e190ad5843e4ef6fe445339e5ceba505"
+  },
+  "SQL": {
+    "catalog_count": 195,
+    "last_recorded_hosted_count": 186,
+    "fresh_hosted_query": false,
+    "pending_migrations": [
+      {
+        "path": "supabase/migrations/20261127043658_family_security_session_and_profile_boundary.sql",
+        "bytes": 11548,
+        "sha256": "f77790bf739ccd979ecc712d2eb7dce3623875d28b890c24baaa4fabcc5b6ab1"
+      },
+      {
+        "path": "supabase/migrations/20261127053613_family_private_api_assurance.sql",
+        "bytes": 5822,
+        "sha256": "e32c47523811b565a270deb61ad50dbdb236b09b4b522e8f8879dc0763c56fa0"
+      },
+      {
+        "path": "supabase/migrations/20261127062547_family_invitation_request_boundary.sql",
+        "bytes": 5695,
+        "sha256": "2a77834224be67474008a7b26fbc237aeb7c56d722d51e566792030391f74ba8"
+      },
+      {
+        "path": "supabase/migrations/20261127064913_family_trip_file_read_boundary.sql",
+        "bytes": 2364,
+        "sha256": "0bbdd056ee4a79126e4109d1b841fc16f88005c2fb49e06ca34a43cc94c81d15"
+      },
+      {
+        "path": "supabase/migrations/20261127071209_family_registered_image_boundary.sql",
+        "bytes": 2318,
+        "sha256": "7b7eaefd7b33bd6d0bd8f86c4d0914098db7a233189a9bd0671b07779be23058"
+      },
+      {
+        "path": "supabase/migrations/20261128223911_family_export_attempt_fencing.sql",
+        "bytes": 7633,
+        "sha256": "f7fe8b9b50114130437809fa1498b7166294b4474c4b11540ad63c56ad6d2e6b"
+      },
+      {
+        "path": "supabase/migrations/20261128230529_family_export_artifact_retention.sql",
+        "bytes": 13022,
+        "sha256": "e4191f71ef08d3015c363c3339eb317700effa2477d8ae30340ddb1236886708"
+      },
+      {
+        "path": "supabase/migrations/20261129125731_family_observed_booking_creation.sql",
+        "bytes": 17616,
+        "sha256": "766cfeee729201f3998959a8f7bc2edd5ebd3961e211220f48760ddefdf84b14"
+      },
+      {
+        "path": "supabase/migrations/20261129181547_family_native_booking_creation_admission.sql",
+        "bytes": 1584,
+        "sha256": "a742dbb831cda8da83066bb8b611a239f10ecf07723ae0b536f8691d56ed1e1f"
+      }
+    ],
+    "all_pending_bytes_copied_and_verified": true,
+    "raw_SQL_in_website_export": false,
+    "frozen_manifest_sha256": "13bf7b57ae86cf4ec9cea4ebb2fc141a30b3352324868ebaa738be4200cbabea",
+    "migration_files_applied_to_hosted": 0
+  },
+  "exact_artifact_browser": {
+    "format": "family-booking-frozen-artifact-checks.v1",
+    "source_commit": "bbd8f0a592feeb71fbadb1b09f6be1fd0631e7d1",
+    "release_id": "family-2026.11.29.5-rc.1",
+    "asset_manifest_sha256": "108918ccac1ed9aba68074ade5a6e08014d7b4ce71354b8dc60f041f59fc28fb",
+    "browser_checks": 8,
+    "failed": 0,
+    "skipped": 0,
+    "browser_report_stats": {
+      "smoke": {
+        "startTime": "2026-11-29T19:29:18.778Z",
+        "duration": 6886.171,
+        "expected": 4,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "artifact": {
+        "startTime": "2026-11-29T19:29:26.036Z",
+        "duration": 3644.864,
+        "expected": 4,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    "cloudflare_dry_run_passed": true,
+    "actual_local_static_Worker": true,
+    "production_service_requests": 0,
+    "old193_admission_holds": [
+      {
+        "guard": "window_count",
+        "refused": true,
+        "reason": "Unsupported seven-file release count"
+      },
+      {
+        "guard": "command_registration",
+        "refused": true,
+        "reason": "Unsupported release count"
+      },
+      {
+        "guard": "old_product_receipt",
+        "refused": true,
+        "reason": "App inputs differ from the qualified failure/recovery build"
+      }
+    ],
+    "full_release_admission": false,
+    "hosted_changes": 0,
+    "uploaded": false,
+    "published": false
+  },
+  "normal_App": {
+    "passed": 40,
+    "failed": 0,
+    "skipped": 0,
+    "checks": [
+      {
+        "profile": "desktop",
+        "label": "ordinary App password and real TOTP login",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "ordinary bootstrap owns the source-specific database and loads the actual planner",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "native creation uses admitted SDK/RPC and a current complete planner reread",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "cold App reload preserves the canonical booking identity",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "cold normal recovery settles the real lost commit without another create",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "normal recovery dismissal preserves the untouched original",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "normal UI journals a confirmed cancellation before its real reply is lost",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "cold App restart resumes only the original cancellation and then refreshes",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "actual sign-out and successor App login retain but cannot execute an earlier-session original",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "successor native recovery can explicitly cancel its actor-owned original",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "already-open prior tab leaves the newer original unchanged on real generic-sync triggers",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "actual prior artifact startup reconnect and visibility preserve the opaque original and journal",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "prior client cache clear refuses to delete a newer pending original",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "candidate returns from rollback and executes the same original once",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "prior client preserves an armed cancellation and its exact journal before any old replay",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "actual prior-client sign-out preserves both pending original and opaque cancellation journal",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "returning candidate settles the original cancellation after prior-client sign-out without execution",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "prior desktop cache clear preserves archive-only terminal originals",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "prior-client sign-out preserves archive-only terminal originals",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "candidate cold reload validates retained archive-only decisions after old cache clear",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "ordinary App password and real TOTP login",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "ordinary bootstrap owns the source-specific database and loads the actual planner",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "native creation uses admitted SDK/RPC and a current complete planner reread",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "cold App reload preserves the canonical booking identity",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "cold normal recovery settles the real lost commit without another create",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "normal recovery dismissal preserves the untouched original",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "normal UI journals a confirmed cancellation before its real reply is lost",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "cold App restart resumes only the original cancellation and then refreshes",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "actual sign-out and successor App login retain but cannot execute an earlier-session original",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "successor native recovery can explicitly cancel its actor-owned original",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "already-open prior tab leaves the newer original unchanged on real generic-sync triggers",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "actual prior artifact startup reconnect and visibility preserve the opaque original and journal",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "prior client cache clear refuses to delete a newer pending original",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "candidate returns from rollback and executes the same original once",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "prior client preserves an armed cancellation and its exact journal before any old replay",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "actual prior-client sign-out preserves both pending original and opaque cancellation journal",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "returning candidate settles the original cancellation after prior-client sign-out without execution",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "prior phone empty-cache clear remains disabled with an opaque archive-only journal",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "prior-client sign-out preserves archive-only terminal originals",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "candidate cold reload validates retained archive-only decisions after old cache clear",
+        "passed": true
+      }
+    ],
+    "faults": [
+      {
+        "profile": "desktop",
+        "kind": "real-commit-reply-lost"
+      },
+      {
+        "profile": "desktop",
+        "kind": "blocked-before-create"
+      },
+      {
+        "profile": "desktop",
+        "kind": "real-cancellation-reply-lost"
+      },
+      {
+        "profile": "desktop",
+        "kind": "blocked-before-create"
+      },
+      {
+        "profile": "desktop",
+        "kind": "blocked-before-create"
+      },
+      {
+        "profile": "desktop",
+        "kind": "blocked-before-create"
+      },
+      {
+        "profile": "desktop",
+        "kind": "real-cancellation-reply-lost"
+      },
+      {
+        "profile": "phone",
+        "kind": "real-commit-reply-lost"
+      },
+      {
+        "profile": "phone",
+        "kind": "blocked-before-create"
+      },
+      {
+        "profile": "phone",
+        "kind": "real-cancellation-reply-lost"
+      },
+      {
+        "profile": "phone",
+        "kind": "blocked-before-create"
+      },
+      {
+        "profile": "phone",
+        "kind": "blocked-before-create"
+      },
+      {
+        "profile": "phone",
+        "kind": "blocked-before-create"
+      },
+      {
+        "profile": "phone",
+        "kind": "real-cancellation-reply-lost"
+      }
+    ],
+    "exact_release_artifact": {
+      "source_commit": "bbd8f0a592feeb71fbadb1b09f6be1fd0631e7d1",
+      "release_id": "family-2026.11.29.5-rc.1",
+      "files": 3798,
+      "asset_manifest_sha256": "108918ccac1ed9aba68074ade5a6e08014d7b4ce71354b8dc60f041f59fc28fb",
+      "App_inputs_sha256": "2012708228953643cf6b1f80ab8e6e8a612ec0a7f69546f59832eced3ddd3810"
+    },
+    "Worker_response_bodies_and_headers_forwarded_unchanged": true,
+    "each_returned_asset_body_matches_frozen_bytes": true,
+    "SDK_or_successful_API_responses_fabricated": false,
+    "real_local_Auth_PostgREST": true,
+    "production_writer_profile": true,
+    "source_owned_database": true,
+    "only_reviewed_public_gateway_keys_translated": true,
+    "user_JWTs_forwarded_unchanged": true,
+    "artifact_rebuilt_by_browser_runner": false,
+    "artifact_manifest_rechecked_after_flow": true,
+    "prior_artifact": {
+      "source": "2380ecd614746041c1398a1d1789a8822b1e3686",
+      "version": "55b5e0a2-4d51-40cb-b6c7-e6d128344a3e",
+      "asset_tree_sha256": "9f27f3cef8085552bb90575aa802669c6a919e9b2aa201493c57925122660fe3",
+      "asset_files": 3469,
+      "entry_sha256": "0188efd766cfbea51c3a92761d9e206c66a7257306e70a5acf5d8d1246f26d65"
+    },
+    "unexpected_transport_errors": 0,
+    "request_status_counts": [
+      {
+        "profile": "desktop",
+        "client": "candidate",
+        "path": "/auth/v1/factors/03f54894-45f3-46e1-b9cf-8439f6db4960/challenge",
+        "method": "POST",
+        "status": 200,
+        "count": 4
+      },
+      {
+        "profile": "desktop",
+        "client": "candidate",
+        "path": "/auth/v1/factors/03f54894-45f3-46e1-b9cf-8439f6db4960/verify",
+        "method": "POST",
+        "status": 200,
+        "count": 4
+      },
+      {
+        "profile": "desktop",
+        "client": "candidate",
+        "path": "/auth/v1/health",
+        "method": "GET",
+        "status": 200,
+        "count": 13
+      },
+      {
+        "profile": "desktop",
+        "client": "candidate",
+        "path": "/auth/v1/logout",
+        "method": "POST",
+        "status": 204,
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "client": "candidate",
+        "path": "/auth/v1/token",
+        "method": "POST",
+        "status": 200,
+        "count": 4
+      },
+      {
+        "profile": "desktop",
+        "client": "candidate",
+        "path": "/auth/v1/user",
+        "method": "GET",
+        "status": 200,
+        "count": 4
+      },
+      {
+        "profile": "desktop",
+        "client": "candidate",
+        "path": "/rest/v1/day_notes",
+        "method": "GET",
+        "status": 200,
+        "count": 3
+      },
+      {
+        "profile": "desktop",
+        "client": "candidate",
+        "path": "/rest/v1/family_country_visited",
+        "method": "GET",
+        "status": 200,
+        "count": 3
+      },
+      {
+        "profile": "desktop",
+        "client": "candidate",
+        "path": "/rest/v1/family_place_categories",
+        "method": "GET",
+        "status": 200,
+        "count": 21
+      },
+      {
+        "profile": "desktop",
+        "client": "candidate",
+        "path": "/rest/v1/family_travel_stats",
+        "method": "GET",
+        "status": 200,
+        "count": 3
+      },
+      {
+        "profile": "desktop",
+        "client": "candidate",
+        "path": "/rest/v1/people_avatar_refs",
+        "method": "GET",
+        "status": 200,
+        "count": 30
+      },
+      {
+        "profile": "desktop",
+        "client": "candidate",
+        "path": "/rest/v1/rpc/count_my_unread_notifications",
+        "method": "POST",
+        "status": 200,
+        "count": 14
+      },
+      {
+        "profile": "desktop",
+        "client": "candidate",
+        "path": "/rest/v1/rpc/create_family_booking_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 3
+      },
+      {
+        "profile": "desktop",
+        "client": "candidate",
+        "path": "/rest/v1/rpc/get_family_booking_creation_context_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 6
+      },
+      {
+        "profile": "desktop",
+        "client": "candidate",
+        "path": "/rest/v1/rpc/get_family_booking_creation_outcome_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 19
+      },
+      {
+        "profile": "desktop",
+        "client": "candidate",
+        "path": "/rest/v1/rpc/get_family_collection_library_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 3
+      },
+      {
+        "profile": "desktop",
+        "client": "candidate",
+        "path": "/rest/v1/rpc/get_family_plan_governance_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 9
+      },
+      {
+        "profile": "desktop",
+        "client": "candidate",
+        "path": "/rest/v1/rpc/get_family_route_preferences_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 11
+      },
+      {
+        "profile": "desktop",
+        "client": "candidate",
+        "path": "/rest/v1/rpc/get_family_route_waypoints_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 11
+      },
+      {
+        "profile": "desktop",
+        "client": "candidate",
+        "path": "/rest/v1/rpc/get_family_trip_booking_view_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 11
+      },
+      {
+        "profile": "desktop",
+        "client": "candidate",
+        "path": "/rest/v1/rpc/get_family_trip_packing_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 10
+      },
+      {
+        "profile": "desktop",
+        "client": "candidate",
+        "path": "/rest/v1/rpc/get_family_trip_planner_view_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 10
+      },
+      {
+        "profile": "desktop",
+        "client": "candidate",
+        "path": "/rest/v1/rpc/get_family_trip_tasks_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 11
+      },
+      {
+        "profile": "desktop",
+        "client": "candidate",
+        "path": "/rest/v1/rpc/get_family_trip_tours_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 11
+      },
+      {
+        "profile": "desktop",
+        "client": "candidate",
+        "path": "/rest/v1/rpc/get_my_auth_bootstrap",
+        "method": "POST",
+        "status": 200,
+        "count": 38
+      },
+      {
+        "profile": "desktop",
+        "client": "candidate",
+        "path": "/rest/v1/rpc/get_my_effective_features",
+        "method": "POST",
+        "status": 200,
+        "count": 24
+      },
+      {
+        "profile": "desktop",
+        "client": "candidate",
+        "path": "/rest/v1/rpc/get_my_effective_map_settings",
+        "method": "POST",
+        "status": 200,
+        "count": 24
+      },
+      {
+        "profile": "desktop",
+        "client": "candidate",
+        "path": "/rest/v1/rpc/get_my_effective_preferences",
+        "method": "POST",
+        "status": 200,
+        "count": 42
+      },
+      {
+        "profile": "desktop",
+        "client": "candidate",
+        "path": "/rest/v1/rpc/get_my_profile_display_preferences",
+        "method": "POST",
+        "status": 200,
+        "count": 18
+      },
+      {
+        "profile": "desktop",
+        "client": "candidate",
+        "path": "/rest/v1/rpc/list_family_trip_cover_paths_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 217
+      },
+      {
+        "profile": "desktop",
+        "client": "candidate",
+        "path": "/rest/v1/rpc/list_family_trip_trash",
+        "method": "POST",
+        "status": 200,
+        "count": 3
+      },
+      {
+        "profile": "desktop",
+        "client": "candidate",
+        "path": "/rest/v1/schedule_items",
+        "method": "GET",
+        "status": 200,
+        "count": 3
+      },
+      {
+        "profile": "desktop",
+        "client": "candidate",
+        "path": "/rest/v1/trip_days",
+        "method": "GET",
+        "status": 200,
+        "count": 3
+      },
+      {
+        "profile": "desktop",
+        "client": "candidate",
+        "path": "/rest/v1/trip_expenses",
+        "method": "GET",
+        "status": 200,
+        "count": 20
+      },
+      {
+        "profile": "desktop",
+        "client": "candidate",
+        "path": "/rest/v1/trip_file_links",
+        "method": "GET",
+        "status": 200,
+        "count": 20
+      },
+      {
+        "profile": "desktop",
+        "client": "candidate",
+        "path": "/rest/v1/trip_files",
+        "method": "GET",
+        "status": 200,
+        "count": 20
+      },
+      {
+        "profile": "desktop",
+        "client": "candidate",
+        "path": "/rest/v1/trip_places",
+        "method": "GET",
+        "status": 200,
+        "count": 10
+      },
+      {
+        "profile": "desktop",
+        "client": "candidate",
+        "path": "/rest/v1/trip_reservations",
+        "method": "GET",
+        "status": 200,
+        "count": 6
+      },
+      {
+        "profile": "desktop",
+        "client": "candidate",
+        "path": "/rest/v1/trip_travelers",
+        "method": "GET",
+        "status": 200,
+        "count": 56
+      },
+      {
+        "profile": "desktop",
+        "client": "candidate",
+        "path": "/rest/v1/trips",
+        "method": "GET",
+        "status": 200,
+        "count": 229
+      },
+      {
+        "profile": "desktop",
+        "client": "prior",
+        "path": "/auth/v1/health",
+        "method": "GET",
+        "status": 200,
+        "count": 6
+      },
+      {
+        "profile": "desktop",
+        "client": "prior",
+        "path": "/auth/v1/logout",
+        "method": "POST",
+        "status": 204,
+        "count": 2
+      },
+      {
+        "profile": "desktop",
+        "client": "prior",
+        "path": "/rest/v1/family_place_categories",
+        "method": "GET",
+        "status": 200,
+        "count": 2
+      },
+      {
+        "profile": "desktop",
+        "client": "prior",
+        "path": "/rest/v1/people_avatar_refs",
+        "method": "GET",
+        "status": 200,
+        "count": 14
+      },
+      {
+        "profile": "desktop",
+        "client": "prior",
+        "path": "/rest/v1/rpc/count_my_unread_notifications",
+        "method": "POST",
+        "status": 200,
+        "count": 3
+      },
+      {
+        "profile": "desktop",
+        "client": "prior",
+        "path": "/rest/v1/rpc/get_family_plan_governance_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "client": "prior",
+        "path": "/rest/v1/rpc/get_family_route_preferences_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 6
+      },
+      {
+        "profile": "desktop",
+        "client": "prior",
+        "path": "/rest/v1/rpc/get_family_route_waypoints_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 4
+      },
+      {
+        "profile": "desktop",
+        "client": "prior",
+        "path": "/rest/v1/rpc/get_family_trip_booking_view_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "client": "prior",
+        "path": "/rest/v1/rpc/get_family_trip_packing_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "client": "prior",
+        "path": "/rest/v1/rpc/get_family_trip_planner_view_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "client": "prior",
+        "path": "/rest/v1/rpc/get_family_trip_tasks_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "client": "prior",
+        "path": "/rest/v1/rpc/get_family_trip_tours_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 3
+      },
+      {
+        "profile": "desktop",
+        "client": "prior",
+        "path": "/rest/v1/rpc/get_my_auth_bootstrap",
+        "method": "POST",
+        "status": 200,
+        "count": 14
+      },
+      {
+        "profile": "desktop",
+        "client": "prior",
+        "path": "/rest/v1/rpc/get_my_effective_features",
+        "method": "POST",
+        "status": 200,
+        "count": 10
+      },
+      {
+        "profile": "desktop",
+        "client": "prior",
+        "path": "/rest/v1/rpc/get_my_effective_features",
+        "method": "POST",
+        "status": 403,
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "client": "prior",
+        "path": "/rest/v1/rpc/get_my_effective_map_settings",
+        "method": "POST",
+        "status": 200,
+        "count": 10
+      },
+      {
+        "profile": "desktop",
+        "client": "prior",
+        "path": "/rest/v1/rpc/get_my_effective_map_settings",
+        "method": "POST",
+        "status": 403,
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "client": "prior",
+        "path": "/rest/v1/rpc/get_my_effective_preferences",
+        "method": "POST",
+        "status": 200,
+        "count": 18
+      },
+      {
+        "profile": "desktop",
+        "client": "prior",
+        "path": "/rest/v1/rpc/get_my_effective_preferences",
+        "method": "POST",
+        "status": 403,
+        "count": 1
+      },
+      {
+        "profile": "desktop",
+        "client": "prior",
+        "path": "/rest/v1/rpc/get_my_profile_display_preferences",
+        "method": "POST",
+        "status": 200,
+        "count": 8
+      },
+      {
+        "profile": "desktop",
+        "client": "prior",
+        "path": "/rest/v1/rpc/list_family_trip_cover_paths_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 62
+      },
+      {
+        "profile": "desktop",
+        "client": "prior",
+        "path": "/rest/v1/trip_expenses",
+        "method": "GET",
+        "status": 200,
+        "count": 2
+      },
+      {
+        "profile": "desktop",
+        "client": "prior",
+        "path": "/rest/v1/trip_file_links",
+        "method": "GET",
+        "status": 200,
+        "count": 2
+      },
+      {
+        "profile": "desktop",
+        "client": "prior",
+        "path": "/rest/v1/trip_files",
+        "method": "GET",
+        "status": 200,
+        "count": 2
+      },
+      {
+        "profile": "desktop",
+        "client": "prior",
+        "path": "/rest/v1/trip_places",
+        "method": "GET",
+        "status": 200,
+        "count": 4
+      },
+      {
+        "profile": "desktop",
+        "client": "prior",
+        "path": "/rest/v1/trip_travelers",
+        "method": "GET",
+        "status": 200,
+        "count": 12
+      },
+      {
+        "profile": "desktop",
+        "client": "prior",
+        "path": "/rest/v1/trips",
+        "method": "GET",
+        "status": 200,
+        "count": 66
+      },
+      {
+        "profile": "phone",
+        "client": "candidate",
+        "path": "/auth/v1/factors/a17ebf38-1171-4a80-9577-65d848d982c3/challenge",
+        "method": "POST",
+        "status": 200,
+        "count": 4
+      },
+      {
+        "profile": "phone",
+        "client": "candidate",
+        "path": "/auth/v1/factors/a17ebf38-1171-4a80-9577-65d848d982c3/verify",
+        "method": "POST",
+        "status": 200,
+        "count": 4
+      },
+      {
+        "profile": "phone",
+        "client": "candidate",
+        "path": "/auth/v1/health",
+        "method": "GET",
+        "status": 200,
+        "count": 13
+      },
+      {
+        "profile": "phone",
+        "client": "candidate",
+        "path": "/auth/v1/logout",
+        "method": "POST",
+        "status": 204,
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "client": "candidate",
+        "path": "/auth/v1/token",
+        "method": "POST",
+        "status": 200,
+        "count": 4
+      },
+      {
+        "profile": "phone",
+        "client": "candidate",
+        "path": "/auth/v1/user",
+        "method": "GET",
+        "status": 200,
+        "count": 4
+      },
+      {
+        "profile": "phone",
+        "client": "candidate",
+        "path": "/rest/v1/family_place_categories",
+        "method": "GET",
+        "status": 200,
+        "count": 18
+      },
+      {
+        "profile": "phone",
+        "client": "candidate",
+        "path": "/rest/v1/people_avatar_refs",
+        "method": "GET",
+        "status": 200,
+        "count": 30
+      },
+      {
+        "profile": "phone",
+        "client": "candidate",
+        "path": "/rest/v1/rpc/create_family_booking_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 3
+      },
+      {
+        "profile": "phone",
+        "client": "candidate",
+        "path": "/rest/v1/rpc/get_family_booking_creation_context_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 6
+      },
+      {
+        "profile": "phone",
+        "client": "candidate",
+        "path": "/rest/v1/rpc/get_family_booking_creation_outcome_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 19
+      },
+      {
+        "profile": "phone",
+        "client": "candidate",
+        "path": "/rest/v1/rpc/get_family_plan_governance_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 9
+      },
+      {
+        "profile": "phone",
+        "client": "candidate",
+        "path": "/rest/v1/rpc/get_family_route_preferences_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 11
+      },
+      {
+        "profile": "phone",
+        "client": "candidate",
+        "path": "/rest/v1/rpc/get_family_route_waypoints_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 11
+      },
+      {
+        "profile": "phone",
+        "client": "candidate",
+        "path": "/rest/v1/rpc/get_family_trip_booking_view_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 9
+      },
+      {
+        "profile": "phone",
+        "client": "candidate",
+        "path": "/rest/v1/rpc/get_family_trip_packing_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 9
+      },
+      {
+        "profile": "phone",
+        "client": "candidate",
+        "path": "/rest/v1/rpc/get_family_trip_planner_view_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 9
+      },
+      {
+        "profile": "phone",
+        "client": "candidate",
+        "path": "/rest/v1/rpc/get_family_trip_tasks_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 9
+      },
+      {
+        "profile": "phone",
+        "client": "candidate",
+        "path": "/rest/v1/rpc/get_family_trip_tours_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 11
+      },
+      {
+        "profile": "phone",
+        "client": "candidate",
+        "path": "/rest/v1/rpc/get_my_auth_bootstrap",
+        "method": "POST",
+        "status": 200,
+        "count": 38
+      },
+      {
+        "profile": "phone",
+        "client": "candidate",
+        "path": "/rest/v1/rpc/get_my_effective_features",
+        "method": "POST",
+        "status": 200,
+        "count": 24
+      },
+      {
+        "profile": "phone",
+        "client": "candidate",
+        "path": "/rest/v1/rpc/get_my_effective_features",
+        "method": "POST",
+        "status": 403,
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "client": "candidate",
+        "path": "/rest/v1/rpc/get_my_effective_map_settings",
+        "method": "POST",
+        "status": 200,
+        "count": 24
+      },
+      {
+        "profile": "phone",
+        "client": "candidate",
+        "path": "/rest/v1/rpc/get_my_effective_map_settings",
+        "method": "POST",
+        "status": 403,
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "client": "candidate",
+        "path": "/rest/v1/rpc/get_my_effective_preferences",
+        "method": "POST",
+        "status": 200,
+        "count": 42
+      },
+      {
+        "profile": "phone",
+        "client": "candidate",
+        "path": "/rest/v1/rpc/get_my_effective_preferences",
+        "method": "POST",
+        "status": 403,
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "client": "candidate",
+        "path": "/rest/v1/rpc/get_my_profile_display_preferences",
+        "method": "POST",
+        "status": 200,
+        "count": 18
+      },
+      {
+        "profile": "phone",
+        "client": "candidate",
+        "path": "/rest/v1/rpc/list_family_trip_cover_paths_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 184
+      },
+      {
+        "profile": "phone",
+        "client": "candidate",
+        "path": "/rest/v1/trip_expenses",
+        "method": "GET",
+        "status": 200,
+        "count": 18
+      },
+      {
+        "profile": "phone",
+        "client": "candidate",
+        "path": "/rest/v1/trip_file_links",
+        "method": "GET",
+        "status": 200,
+        "count": 18
+      },
+      {
+        "profile": "phone",
+        "client": "candidate",
+        "path": "/rest/v1/trip_files",
+        "method": "GET",
+        "status": 200,
+        "count": 18
+      },
+      {
+        "profile": "phone",
+        "client": "candidate",
+        "path": "/rest/v1/trip_travelers",
+        "method": "GET",
+        "status": 200,
+        "count": 46
+      },
+      {
+        "profile": "phone",
+        "client": "candidate",
+        "path": "/rest/v1/trips",
+        "method": "GET",
+        "status": 200,
+        "count": 184
+      },
+      {
+        "profile": "phone",
+        "client": "prior",
+        "path": "/auth/v1/health",
+        "method": "GET",
+        "status": 200,
+        "count": 6
+      },
+      {
+        "profile": "phone",
+        "client": "prior",
+        "path": "/auth/v1/logout",
+        "method": "POST",
+        "status": 204,
+        "count": 2
+      },
+      {
+        "profile": "phone",
+        "client": "prior",
+        "path": "/rest/v1/family_place_categories",
+        "method": "GET",
+        "status": 200,
+        "count": 2
+      },
+      {
+        "profile": "phone",
+        "client": "prior",
+        "path": "/rest/v1/people_avatar_refs",
+        "method": "GET",
+        "status": 200,
+        "count": 14
+      },
+      {
+        "profile": "phone",
+        "client": "prior",
+        "path": "/rest/v1/rpc/get_family_plan_governance_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "client": "prior",
+        "path": "/rest/v1/rpc/get_family_route_preferences_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 6
+      },
+      {
+        "profile": "phone",
+        "client": "prior",
+        "path": "/rest/v1/rpc/get_family_route_waypoints_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 4
+      },
+      {
+        "profile": "phone",
+        "client": "prior",
+        "path": "/rest/v1/rpc/get_family_trip_booking_view_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "client": "prior",
+        "path": "/rest/v1/rpc/get_family_trip_packing_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "client": "prior",
+        "path": "/rest/v1/rpc/get_family_trip_planner_view_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "client": "prior",
+        "path": "/rest/v1/rpc/get_family_trip_tasks_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 1
+      },
+      {
+        "profile": "phone",
+        "client": "prior",
+        "path": "/rest/v1/rpc/get_family_trip_tours_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 3
+      },
+      {
+        "profile": "phone",
+        "client": "prior",
+        "path": "/rest/v1/rpc/get_my_auth_bootstrap",
+        "method": "POST",
+        "status": 200,
+        "count": 14
+      },
+      {
+        "profile": "phone",
+        "client": "prior",
+        "path": "/rest/v1/rpc/get_my_effective_features",
+        "method": "POST",
+        "status": 200,
+        "count": 10
+      },
+      {
+        "profile": "phone",
+        "client": "prior",
+        "path": "/rest/v1/rpc/get_my_effective_features",
+        "method": "POST",
+        "status": 403,
+        "count": 2
+      },
+      {
+        "profile": "phone",
+        "client": "prior",
+        "path": "/rest/v1/rpc/get_my_effective_map_settings",
+        "method": "POST",
+        "status": 200,
+        "count": 10
+      },
+      {
+        "profile": "phone",
+        "client": "prior",
+        "path": "/rest/v1/rpc/get_my_effective_map_settings",
+        "method": "POST",
+        "status": 403,
+        "count": 2
+      },
+      {
+        "profile": "phone",
+        "client": "prior",
+        "path": "/rest/v1/rpc/get_my_effective_preferences",
+        "method": "POST",
+        "status": 200,
+        "count": 18
+      },
+      {
+        "profile": "phone",
+        "client": "prior",
+        "path": "/rest/v1/rpc/get_my_effective_preferences",
+        "method": "POST",
+        "status": 403,
+        "count": 2
+      },
+      {
+        "profile": "phone",
+        "client": "prior",
+        "path": "/rest/v1/rpc/get_my_profile_display_preferences",
+        "method": "POST",
+        "status": 200,
+        "count": 8
+      },
+      {
+        "profile": "phone",
+        "client": "prior",
+        "path": "/rest/v1/rpc/list_family_trip_cover_paths_v1",
+        "method": "POST",
+        "status": 200,
+        "count": 57
+      },
+      {
+        "profile": "phone",
+        "client": "prior",
+        "path": "/rest/v1/trip_expenses",
+        "method": "GET",
+        "status": 200,
+        "count": 2
+      },
+      {
+        "profile": "phone",
+        "client": "prior",
+        "path": "/rest/v1/trip_file_links",
+        "method": "GET",
+        "status": 200,
+        "count": 2
+      },
+      {
+        "profile": "phone",
+        "client": "prior",
+        "path": "/rest/v1/trip_files",
+        "method": "GET",
+        "status": 200,
+        "count": 2
+      },
+      {
+        "profile": "phone",
+        "client": "prior",
+        "path": "/rest/v1/trip_places",
+        "method": "GET",
+        "status": 200,
+        "count": 3
+      },
+      {
+        "profile": "phone",
+        "client": "prior",
+        "path": "/rest/v1/trip_travelers",
+        "method": "GET",
+        "status": 200,
+        "count": 11
+      },
+      {
+        "profile": "phone",
+        "client": "prior",
+        "path": "/rest/v1/trips",
+        "method": "GET",
+        "status": 200,
+        "count": 60
+      }
+    ],
+    "raw_browser_proof_sha256": "83805f7d6e4f615a6286f8edf4ea9ee2b620cc3e795ea2252ff0975107ba18e7",
+    "fixture_source_sha256": {
+      "client/tests/browser/booking-app/run.mjs": "411bce0918d0ffacdcb339654e69fb82aa7e268c08e91e197d6e5af612effba5",
+      "client/tests/browser/booking-app/priorArtifact.mjs": "9de3b8d191362377757a9a0de631986d2df7f8ad268382b081bfa1f61332b376",
+      "client/tests/browser/booking-app/releaseArtifact.mjs": "53b345e6789c1e54d626774a053f846f1a65a106fbee1894d2a7264262e5cf4c",
+      "supabase/tests/booking_creation_app.py": "8c1c9081b749f269588d7d8f20ba71db0ae8af4ecd26888d7720d2b5d7be88e1",
+      "supabase/tests/booking_creation_http_fixture.py": "0997bb817987f9acc4e64a8c9f4db3d3f349a8ec24dbb6fc2abf150b477b768f",
+      "supabase/migrations/20261129181547_family_native_booking_creation_admission.sql": "a742dbb831cda8da83066bb8b611a239f10ecf07723ae0b536f8691d56ed1e1f"
+    }
+  },
+  "SQL_upgrade_and_rollback": {
+    "schema": 195,
+    "populated_graph_preserved": true,
+    "forced_failure_restores_function_and_ACL": true,
+    "capability_separate_from_direct_authority": true,
+    "anonymous_and_AAL1_denied": true,
+    "minimum_function_grants": true,
+    "migration_sha256": "a742dbb831cda8da83066bb8b611a239f10ecf07723ae0b536f8691d56ed1e1f"
+  },
+  "validation": {
+    "source_publication_tests": 52,
+    "source_test_groups": {
+      "component": 27,
+      "review": 12,
+      "boundary": 5,
+      "excerpt": 8
+    },
+    "actual_browser_checks": 48,
+    "failed": 0,
+    "skipped": 0,
+    "targeted_lint_errors": 0,
+    "Python_compile_passed": true,
+    "runtime_regressions_inherited_not_rerun": 348,
+    "runtime_regression_suite_hashes_still_match": true,
+    "prior_regression_evidence": "docs/family-integration/evidence/trek-521/b02b3c3a-booking-prior-client-retention.json",
+    "client_typecheck_previously_qualified_App_inputs_unchanged": true
+  },
+  "cleanup": {
+    "database_fixture": {
+      "only_owned_resources_removed": true,
+      "RAM_released": true,
+      "source_untouched": true,
+      "hosted_changes": 0
+    },
+    "asset_server": {
+      "owned_process_group_stopped": true,
+      "hosted_changes": 0
+    },
+    "fixture_credentials_removed": true
+  },
+  "initial_precedence_fix": "The first frozen export correctly refused nine new backend files absent from its exact publication exclusion manifest. Review and pin only those paths, modes, sizes and hashes; keep all mandatory website roots and prior exclusions exact.",
+  "limits": [
+    "The artifact is tested on owned local schema195/Auth/static Worker services, not installed on hosted Supabase or Cloudflare.",
+    "The old schema193 window, command registration and product-receipt guards correctly refuse this candidate. Refresh the schema195 packet, admission, maintenance and recovery controls before hosted rollout.",
+    "The website source is commit-bound; no Cloudflare version exists for this candidate and no version-bound source publication is prepared.",
+    "The nine pending migrations are relative to last-recorded hosted schema186. Current hosted catalog, configuration, preimages and recovery capture must be rechecked before approved execution.",
+    "Service workers, physical Safari, official native app, realtime and external providers remain outside this local qualification.",
+    "Booking clocks, transport and linked traveler/cost/file/stay/place/visit companions remain later work. These counts do not establish full Family product acceptance."
+  ],
+  "hosted_changes": 0,
+  "cloudflare_versions_uploaded": 0,
+  "source_publications": 0,
+  "full_release_admission": false,
+  "next": "B02b3c3c: update and qualify the schema195 maintenance, packet, admission and recovery controls against these frozen inputs; retain exact fail-closed guards. Refresh exact release bindings and hosted preflight before any reviewed rollout. Existing Family baseline first; v5.2.2 stays deferred.",
+  "canvas_typecheck": {
+    "passed": true,
+    "canonical_plan_match": true
+  },
+  "frozen_source_rechecked_clean": true,
+  "local_Worker_port_closed": true,
+  "source_archive_scan": {
+    "passed": true,
+    "files": 7,
+    "scope": "All source preparation and evidence files changed since the prior rollback checkpoint."
+  }
+}

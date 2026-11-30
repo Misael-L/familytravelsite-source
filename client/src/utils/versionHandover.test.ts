@@ -672,3 +672,31 @@ describe('switchToServerVersion: the reload the user asked for', () => {
     expect(reload).toHaveBeenCalledTimes(1)
   })
 })
+
+
+describe('explicit reload remains bounded before and after worker discovery', () => {
+  afterEach(() => vi.useRealTimers())
+  it('reloads within five seconds when registration lookup never answers', async () => {
+    const { container } = installWorker()
+    container.getRegistration.mockReturnValue(new Promise(() => {}))
+    const { switchToServerVersion } = await loadModule()
+    vi.useFakeTimers()
+    void switchToServerVersion('4.3.8')
+    await vi.advanceTimersByTimeAsync(5_000)
+    expect(reload).toHaveBeenCalledTimes(1)
+    expect(sessionStorage.getItem('trek_app_version_reload')).not.toBe('4.3.8')
+  })
+  it('retires takeover listeners after timeout instead of marking a late worker as applied', async () => {
+    const { container, registration } = installWorker()
+    updateInstalls(registration)
+    const { switchToServerVersion } = await loadModule()
+    localStorage.setItem('trek_app_version', '4.3.3')
+    vi.useFakeTimers()
+    void switchToServerVersion('4.3.9')
+    await vi.advanceTimersByTimeAsync(5_000)
+    expect(reload).toHaveBeenCalledTimes(1)
+    container.takeOver()
+    expect(marker()).toBe('4.3.3')
+    expect(reload).toHaveBeenCalledTimes(1)
+  })
+})

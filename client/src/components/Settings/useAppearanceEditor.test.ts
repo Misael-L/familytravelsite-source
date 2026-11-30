@@ -162,3 +162,16 @@ describe('useAppearanceEditor', () => {
     expect(toast.error).toHaveBeenCalledWith('common.error');
   });
 });
+
+
+it('restores the saved appearance after a rejected preview save', async () => {
+  seed();
+  const saved = normalizeAppearance(useSettingsStore.getState().settings.appearance);
+  updateSetting.mockRejectedValueOnce(new Error('Settings save unavailable'));
+  const { result } = renderHook(() => useAppearanceEditor());
+  act(() => result.current.update({ schemeId: 'amber' }));
+  await act(async () => vi.advanceTimersByTimeAsync(350));
+  expect(result.current.cfg).toEqual(saved);
+  expect(applyAppearance).toHaveBeenLastCalledWith(expect.objectContaining({ appearance: saved }));
+  expect(toast.error).toHaveBeenCalledWith('Settings save unavailable');
+});

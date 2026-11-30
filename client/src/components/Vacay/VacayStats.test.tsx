@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { screen } from '@testing-library/react'
+import { screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { render } from '../../../tests/helpers/render'
 import { resetAllStores, seedStore } from '../../../tests/helpers/store'
@@ -18,6 +18,9 @@ const buildStat = (overrides: Record<string, unknown> = {}) => ({
   total_available: 25,
   ...overrides,
 })
+
+const { reportStatsError } = vi.hoisted(() => ({ reportStatsError: vi.fn() }))
+vi.mock('../shared/Toast', () => ({ useToast: () => ({ error: reportStatsError }) }))
 
 const mockLoadStats = vi.fn().mockResolvedValue(undefined)
 const mockUpdateVacationDays = vi.fn().mockResolvedValue(undefined)
@@ -144,9 +147,9 @@ describe('VacayStats', () => {
     expect(screen.getByText('No data')).toBeInTheDocument()
   })
 
-  it('FE-COMP-VACAYSTATS-002: Calls loadStats on mount', () => {
+  it('FE-COMP-VACAYSTATS-002: Calls loadStats on mount', async () => {
     render(<VacayStats />)
-    expect(mockLoadStats).toHaveBeenCalledWith(2025)
+    await waitFor(() => expect(mockLoadStats).toHaveBeenCalledWith(2025))
   })
 
   it('FE-COMP-VACAYSTATS-003: Renders stat card with username and values', () => {
@@ -252,4 +255,11 @@ describe('VacayStats', () => {
     await user.click(screen.getByText('25'))
     expect(screen.getByRole('textbox')).toBeInTheDocument()
   })
+})
+
+
+it('reports a rejected statistics request instead of leaving an unhandled promise', async () => {
+  mockLoadStats.mockRejectedValueOnce(new Error('Calendar unavailable'))
+  render(<VacayStats />)
+  await waitFor(() => expect(reportStatsError).toHaveBeenCalledWith('Calendar unavailable'))
 })

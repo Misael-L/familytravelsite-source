@@ -1,0 +1,341 @@
+{
+  "format": "family-schema195-driver-protocol-evidence.v1",
+  "date": "2026-11-29",
+  "status": "protocols_and_actual_SQL_queries_locally_qualified_full_driver_run_pending",
+  "source_commit": "66782d8f5086757f7b16d401590fbe1e978843b4",
+  "implementation_commit": "a92ead8de8df4b716e1eb2cb9e4d619d2efcc668",
+  "contract_suites": [
+    {
+      "suite": "release195_sequence_and_journal",
+      "passed": 33,
+      "failed": 0,
+      "skipped": 0,
+      "log_sha256": "abedbfd0e1b7964882c1a2e19e93d8f8eb313bbf552ea86d1f75c3e681ff5fd8"
+    },
+    {
+      "suite": "release195_driver_contracts",
+      "passed": 20,
+      "failed": 0,
+      "skipped": 0,
+      "log_sha256": "cb1f3181949b0cc2ff5180b74051690d91cb7acdf4f5e95473ca84a2ce27b49f"
+    },
+    {
+      "suite": "release195_input_packet",
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "log_sha256": "4e765c384d0493ae46be8ecda55a208c79b86100125dc3d4b321b86fee266ad4"
+    },
+    {
+      "suite": "release195_qualification_reader_owned_TLS",
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "log_sha256": "a2f28a7780582eac4ec7b409b7cc00cc20154ffbdace27b99ac7c9f9989e4ebd"
+    },
+    {
+      "suite": "historical193_sequence_regression",
+      "passed": 33,
+      "failed": 0,
+      "skipped": 0,
+      "log_sha256": "38dd7c9ff94ac6e01bcb282b5a78b319a55237dd11b21dc8b0d83bca7487ac63"
+    },
+    {
+      "suite": "source_publication",
+      "passed": 27,
+      "failed": 0,
+      "skipped": 0,
+      "log_sha256": "7bf2f8ac1eb6ff5f58d6025e28c6b90ba26d8806cc3e6ec8659cb80921c3e693"
+    }
+  ],
+  "new_protocol_and_TLS_tests": 72,
+  "historical193_regression_tests": 33,
+  "publication_tests": 27,
+  "actual_driver_SQL_queries": {
+    "format": "family-release195-driver-SQL-queries.v1",
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "checks": [
+      {
+        "name": "real_driver_expected_poststate_has_exact16_definitions_and_execution_roles",
+        "passed": true
+      },
+      {
+        "name": "real_reopen_matches_predicted_complete_poststate",
+        "passed": true
+      },
+      {
+        "name": "real_driver_facts_observe195_and_closed_historical_window",
+        "passed": true
+      },
+      {
+        "name": "real_driver_poststate_detects_booking_grant_drift_without_persisting_it",
+        "passed": true
+      },
+      {
+        "name": "real_driver_poststate_detects_booking_definition_drift_without_persisting_it",
+        "passed": true
+      }
+    ],
+    "underlying_SQL_cases": 30,
+    "predicted_poststate_sha256": "61c0fecae11834e0d904a119a49fcd2971b225d0e8b2322dc8409a5a990a21fe",
+    "source_sha256": {
+      "scripts/backend/release195_journal.py": "b29e98f796e2ad89a1fceea0ef19f07b605414a4b40d97bc32d2c1c381c9bb94",
+      "scripts/backend/release195_sequence.py": "104b136de3221fd69b8f3f3de08ab71674f6cca94d61f618cf774100afc86662",
+      "scripts/backend/release195_packet.py": "da52a3db07e98a824b59520910c5ed35cd63cefac0358ec0ce280cce19f45f11",
+      "scripts/backend/release195_driver.py": "86826719430ce6c2944a53b6cc96bdac5649804a7485cd9240e504c96dd86c2d",
+      "scripts/backend/release195_admission.py": "34f1992a4fd6c87e71c91e1d76dc26fd90a39c61f020e0be5d78e7fb57cd5302",
+      "supabase/tests/rehearse_release195_driver.py": "fbe8bb73283ddd20133cf1fa3f5810b495c639e60481f1e921e0fb07b18233eb"
+    },
+    "real_PostgreSQL": true,
+    "synthetic_data_only": true,
+    "SQL_leaf_injected_into_owned_Unix_channel": true,
+    "whole_driver_acceptance": false,
+    "hosted_transport_or_installation_qualified": false,
+    "hosted_changes": 0,
+    "cleanup": {
+      "only_owned_resources_removed": true,
+      "RAM_released": true,
+      "source_untouched": true,
+      "hosted_changes": 0
+    }
+  },
+  "underlying_SQL_rehearsal": {
+    "format": "family-release195-SQL-controls.v1",
+    "passed": 30,
+    "failed": 0,
+    "skipped": 0,
+    "checks": [
+      {
+        "name": "fresh186_canonical_source_real_platform_no_source_Family_rows",
+        "passed": true
+      },
+      {
+        "name": "real_non_superuser_CLI_identity_and_runway_guard",
+        "passed": true
+      },
+      {
+        "name": "missing_scheduler_permission_refused_before_controls_exist",
+        "passed": true
+      },
+      {
+        "name": "missing_request_hook_permission_refused_before_controls_exist",
+        "passed": true
+      },
+      {
+        "name": "untouched186_window_can_abort_and_restore_all_original_service_grants",
+        "passed": true
+      },
+      {
+        "name": "three_API_roles_and_baseline_service_commands_paused",
+        "passed": true
+      },
+      {
+        "name": "migration_187_failure_restores_original_window_and_data",
+        "passed": true
+      },
+      {
+        "name": "migration_188_failure_restores_original_window_and_data",
+        "passed": true
+      },
+      {
+        "name": "migration_189_failure_restores_original_window_and_data",
+        "passed": true
+      },
+      {
+        "name": "migration_190_failure_restores_original_window_and_data",
+        "passed": true
+      },
+      {
+        "name": "migration_191_failure_restores_original_window_and_data",
+        "passed": true
+      },
+      {
+        "name": "migration_192_failure_restores_original_window_and_data",
+        "passed": true
+      },
+      {
+        "name": "migration_193_failure_restores_original_window_and_data",
+        "passed": true
+      },
+      {
+        "name": "migration_194_failure_restores_original_window_and_data",
+        "passed": true
+      },
+      {
+        "name": "migration_195_failure_restores_original_window_and_data",
+        "passed": true
+      },
+      {
+        "name": "real_capture_and_nine_file_commit",
+        "passed": true
+      },
+      {
+        "name": "authenticated_booking_commands_stay_paused_after_native_declaration",
+        "passed": true
+      },
+      {
+        "name": "native_context_definition_has_planned195_revision",
+        "passed": true
+      },
+      {
+        "name": "unplanned_booking_regrant_refused",
+        "passed": true
+      },
+      {
+        "name": "altered_booking_definition_refused",
+        "passed": true
+      },
+      {
+        "name": "wrong_window_recovery_refused",
+        "passed": true
+      },
+      {
+        "name": "ordinary_profile_refuses_renewed_CLI_context",
+        "passed": true
+      },
+      {
+        "name": "explicit195_handoff_keeps_admission_closed",
+        "passed": true
+      },
+      {
+        "name": "recovery_replay_refused",
+        "passed": true
+      },
+      {
+        "name": "reopen_restores_only_authenticated_booking_execution",
+        "passed": true
+      },
+      {
+        "name": "retired_export_commands_stay_retired",
+        "passed": true
+      },
+      {
+        "name": "original_trip_days_booking_dates_and_legacy_export_preserved",
+        "passed": true
+      },
+      {
+        "name": "temporary_controls_removed_scheduler_inventory_restored",
+        "passed": true
+      },
+      {
+        "name": "real_API_native_capability_and_direct_authority",
+        "passed": true
+      },
+      {
+        "name": "real_API_post_reopen_creation_is_idempotent",
+        "passed": true
+      }
+    ],
+    "schema": 195,
+    "pending_files": 9,
+    "synthetic_data_only": true,
+    "source_read_only": true,
+    "owned_RAM_only": true,
+    "global_cron_execution": "off",
+    "unix_fixture_operator_transport": true,
+    "hosted_operator_transport_qualified": false,
+    "hosted_changes": 0,
+    "full_release_admission": false,
+    "source_sha256": {
+      "scripts/family/release195_operator.py": "8e4bbc0310089c1dfd06e9eb7d8ff902fb01ddb8432f3329aaebda86b9f44d48",
+      "scripts/family/release195_maintenance.py": "dbddfa526e6a39f422ccf4f0f96f08db4ff9b43c8436a059c62723362e936e79",
+      "scripts/family/release195_media.py": "507b8b599870ee54ded53cf4b74083d23e1a59351d6e4751fae6695564ca58e2",
+      "scripts/family/release195_recovery.py": "28ad145ab145ffbbf06713a15cdba81febbc22a3432e8eb416a07866aa676f59",
+      "docs/backend-origin/release195-migrations.json": "23772c527896282cbd6258c3c09bcb5156c5d98643d373ef583202c9a3de585e",
+      "supabase/tests/rehearse_release195.py": "171d3acdc80ffc276eb2c954824e84a69e3259fbb6a51ed256c58a8c5e85639c",
+      "supabase/tests/booking_creation_http_fixture.py": "231def204be7828c0c408ea12fd7172ce4e4302985d42b7260490f567e4e56e6"
+    },
+    "dispatcher_binding_is_fixture_attestation_not_hosted_inspection": true,
+    "operator_is_real_non_superuser_database_owner": true
+  },
+  "local_actual_byte_bindings": {
+    "format": "family-release195-local-binding-check.v1",
+    "source_commit": "66782d8f5086757f7b16d401590fbe1e978843b4",
+    "current_App_inputs_sha256": "2012708228953643cf6b1f80ab8e6e8a612ec0a7f69546f59832eced3ddd3810",
+    "audited_product_proofs": 8,
+    "website": {
+      "files": 3798,
+      "sha256": "b93a40c15dfb08bdd698e781f0f41c826e01f58f8f8ca52470c9d6e0eb2f44c0",
+      "asset_manifest_sha256": "108918ccac1ed9aba68074ade5a6e08014d7b4ce71354b8dc60f041f59fc28fb"
+    },
+    "website_source_commit": "bbd8f0a592feeb71fbadb1b09f6be1fd0631e7d1",
+    "SQL_files": 9,
+    "Edge_functions": 4,
+    "inputs_sha256": "78ac5a3d45ad923d9c79091cd0b4dcdbf12c4a589de0721f5cbbb49c661469fb",
+    "runtime_acceptance_sha256": "5a1834a9ae739c40b3baebf64e6bb90859eaa19428be30ca7483d3ddcb414a6b",
+    "clean_source_rechecked": true,
+    "repeated_binding_identical": true,
+    "actual_bytes_hashed": true,
+    "Auth_and_Edge_preimages_are_historical_not_fresh_hosted_observation": true,
+    "target_bound": false,
+    "full_release_admission": false,
+    "hosted_changes": 0
+  },
+  "source_publication": {
+    "source_commit": "66782d8f5086757f7b16d401590fbe1e978843b4",
+    "tracked_files": 19637,
+    "retained_files": 18945,
+    "exclusions": 692,
+    "exact_policy_matches": true,
+    "exclusions_sha256": "2c6ff4884cefd3dc2e99102a1567b65c47bf8a5c112eb0b17d07644eec92efca",
+    "policy_sha256": "d2801c310bf5147a56f4319cf0478433bf575a9fe6e1f917a9778b7e42b9b6a8",
+    "retained_manifest_sha256": "6331fe9b7096372960d52de2c335b563f673e39cd5f54d35283cc9248542d64e",
+    "published": false
+  },
+  "new_protocols": {
+    "closed_195_target_input_and_sequence_formats": true,
+    "durable_195_journal_header_refuses193_in_both_directions": true,
+    "immutable_source_and_eight_audited_product_proofs": true,
+    "same_target_CA_and_current_live_session_required": true,
+    "nine_migrations_and_three_authenticated_booking_RPCs": true,
+    "poststate_includes_all16_command_roles_owners_definitions_and_ACLs": true,
+    "retired_export_grants_stay_revoked": true,
+    "explicit_context_recovery_and_original_deadline_preserved": true,
+    "pending_or_unknown_reply_never_replayed": true,
+    "managed300_second_credential_requires_explicit195_handoff": true,
+    "no_credentials_or_deployment_actions_on_construction": true,
+    "automatic_credential_renewal_rollback_or_reopen": false
+  },
+  "historical_modules_byte_identical": [
+    "scripts/backend/release_packet.py",
+    "scripts/backend/release_admission.py",
+    "scripts/backend/release_driver.py",
+    "scripts/backend/release_sequence.py",
+    "scripts/backend/release_journal.py",
+    "scripts/backend/psql_channel.py",
+    "scripts/backend/release_io.py",
+    "scripts/family/release_maintenance.py",
+    "scripts/family/release_recovery.py",
+    "scripts/family/release_operator.py",
+    "scripts/family/release_media.py"
+  ],
+  "checks_corrected_before_final_acceptance": [
+    "The isolated product-proof test initially lacked canonical Edge source/config/lock files. Its complete fixture now supplies them and verifies the real offline packet.",
+    "The complete changed-source scan flagged literal service URLs in synthetic tests. Tests now reuse the validated origin helper; scanner policy is unchanged and the complete11-file scan passes.",
+    "An older cached Edge record set lacked explicit import_map preimage metadata and was refused. The local binding uses the later complete historical inventory; nothing was inferred or added to incomplete records."
+  ],
+  "scope_limits": [
+    "Sequence/driver contracts use modeled external effects. The qualification reader uses an owned loopback TLS HTTP fixture with synthetic Auth responses.",
+    "The five driver SQL queries are the actual method SQL executed on a genuine non-superuser owned PostgreSQL fixture. The wrapper injects only that SQL leaf into its Unix-socket channel.",
+    "All30 underlying canonical migration, rollback, closure/reopen and real Auth/PostgREST booking checks passed again in that same new fixture.",
+    "This does not qualify the whole schema195 physical driver, production TLS credentials, Management installs or hosted product acceptance.",
+    "Local input binding checks actual current files and the frozen website. The Auth/Edge preimages are complete historical observations, not a fresh hosted preflight or current production approval.",
+    "App inputs and prior frozen artifact bytes remain unchanged. No new website build or browser run is claimed.",
+    "The durable schema193 history and its active release hold remain separate. No old approval is promoted to schema195."
+  ],
+  "source_scan": {
+    "files": 11,
+    "passed": true,
+    "policy_weakened": false
+  },
+  "Python_compile_passed": true,
+  "full_driver_acceptance": false,
+  "target_preflight_fresh": false,
+  "full_release_admission": false,
+  "hosted_changes": 0,
+  "website_uploaded": false,
+  "source_published": false,
+  "next": "B02b3c3c2b: run the complete schema195 physical driver through owned local services and uncertain-reply/recovery cases. Then refresh exact source/artifact/target bindings and hosted read-only preflight before reviewed rollout. No outside-chat action is required now."
+}

@@ -1,6 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import { tripsApi } from '../../api/client';
+import { captureReadSession } from '../../sync/readSession';
+import { useTranslation } from '../../i18n';
+import { getApiErrorMessage } from '../../types';
+import { useToast } from '../shared/Toast';
 import { useAuthStore } from '../../store/authStore';
 import { useVacayStore } from '../../store/vacayStore';
 import type { VacayEntry, VacayPlan, VacayYearSettings } from '../../types';
@@ -37,6 +41,8 @@ function localDay(d: Date): string {
  * the cells render from, the trip dots, and what a click on a day logs.
  */
 export function useVacayCalendarLogic({ selectedYear, plan }: VacayCalendarLogicOptions) {
+  const toast = useToast();
+  const { t } = useTranslation();
   const selectedUserId = useVacayStore((s) => s.selectedUserId);
   const entries = useVacayStore((s) => s.entries);
   const companyHolidays = useVacayStore((s) => s.companyHolidays);
@@ -129,7 +135,7 @@ export function useVacayCalendarLogic({ selectedYear, plan }: VacayCalendarLogic
   );
   const companyHolidaysEnabled = plan?.company_holidays_enabled !== false;
 
-  const logDay = useCallback(
+  const writeDay = useCallback(
     async (dateStr: string) => {
       if (mode === 'company') {
         if (!companyHolidaysEnabled) return;
@@ -175,6 +181,15 @@ export function useVacayCalendarLogic({ selectedYear, plan }: VacayCalendarLogic
       entryMap,
     ]
   );
+
+  const logDay = useCallback(async (date: string) => {
+    const session = captureReadSession();
+    try {
+      await writeDay(date);
+    } catch (error) {
+      if (session.current()) toast.error(getApiErrorMessage(error, t('common.error')));
+    }
+  }, [writeDay, toast, t]);
 
   const selectedUser = users.find((u) => u.id === selectedUserId);
 

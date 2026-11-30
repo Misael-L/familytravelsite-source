@@ -8,6 +8,9 @@ import type { VacayEntry, VacayPlan, VacayYearSettings } from '../../types';
 import { useDefaultVacayPerson, useVacayCalendarLogic, vacayWindowShape } from './useVacayCalendarLogic';
 import { fmtDays } from './vacayFormat';
 
+const { reportDayError } = vi.hoisted(() => ({ reportDayError: vi.fn() }));
+vi.mock('../shared/Toast', () => ({ useToast: () => ({ error: reportDayError }) }));
+
 const CALENDAR: VacayYearSettings = { year_type: 'calendar', year_start_month: 1, year_start_day: 1, hire_date: null };
 
 const toggleEntry = vi.fn(async () => {});
@@ -201,4 +204,12 @@ describe('vacay helpers', () => {
     expect(fmtDays(3)).toBe('3');
     expect(fmtDays(2.5)).toBe('2.5');
   });
+});
+
+
+it('reports a refused day toggle without an unhandled rejection', async () => {
+  toggleEntry.mockRejectedValueOnce(new Error('Calendar changes unavailable'));
+  const { result } = logic();
+  await act(async () => { await result.current.logDay('2026-03-04'); });
+  expect(reportDayError).toHaveBeenCalledWith('Calendar changes unavailable');
 });

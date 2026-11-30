@@ -1,3 +1,4 @@
+import * as familyRuntime from '../integrations/family/runtime'
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { DEFAULT_SETTINGS, forgetServerLanguage, useSettingsStore } from './settingsStore'
 import { settingsApi } from '../api/client'
@@ -206,5 +207,17 @@ describe('language detection with a session', () => {
     vi.mocked(settingsApi.get).mockResolvedValue({ settings: {} } as never)
     await useSettingsStore.getState().loadSettings()
     expect(useSettingsStore.getState().settings.language).toBe('de')
+  })
+})
+
+
+describe('Family appearance requires a confirmed save', () => {
+  afterEach(() => vi.restoreAllMocks())
+  it('does not publish an unsaved appearance as the current preference', async () => {
+    vi.spyOn(familyRuntime, 'isFamilyFrontendActive').mockReturnValue(true)
+    const saved = useSettingsStore.getState().settings.appearance
+    vi.mocked(settingsApi.set).mockRejectedValueOnce(new Error('Settings save unavailable'))
+    await expect(useSettingsStore.getState().updateSetting('appearance', { ...saved, schemeId: 'amber' })).rejects.toThrow()
+    expect(useSettingsStore.getState().settings.appearance).toEqual(saved)
   })
 })

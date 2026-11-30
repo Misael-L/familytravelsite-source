@@ -7,7 +7,7 @@ import NewVersionNotice from './NewVersionNotice'
 import { useServerVersionStore } from '../../store/serverVersionStore'
 import { _resetNetworkMode, setForcedOffline } from '../../sync/networkMode'
 
-const switchToServerVersion = vi.fn(async (_version: string) => {})
+const switchToServerVersion = vi.fn<(_version: string) => Promise<void>>(() => new Promise(() => {}))
 vi.mock('../../utils/versionHandover', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../../utils/versionHandover')>()),
   switchToServerVersion: (version: string) => switchToServerVersion(version),
@@ -87,4 +87,13 @@ describe('NewVersionNotice', () => {
     act(() => useServerVersionStore.getState().note(NEXT))
     expect(screen.queryByRole('status')).toBeNull()
   })
+})
+
+
+it('restores the reload control if the update routine rejects', async () => {
+  switchToServerVersion.mockRejectedValueOnce(new Error('Update interrupted'))
+  render(<NewVersionNotice />)
+  deploy(NEXT)
+  await userEvent.click(screen.getByRole('button', { name: 'Reload page' }))
+  expect(screen.getByRole('button', { name: 'Reload page' })).toBeEnabled()
 })

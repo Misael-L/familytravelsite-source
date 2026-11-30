@@ -19,9 +19,11 @@ import { useServerVersionStore } from '../../store/serverVersionStore'
 import { useNetworkMode } from '../../hooks/useNetworkMode'
 import { offersNewBuild, switchToServerVersion } from '../../utils/versionHandover'
 import { useTranslation } from '../../i18n'
+import { useToast } from '../shared/Toast'
 
 export default function NewVersionNotice(): React.ReactElement | null {
   const { t } = useTranslation()
+  const toast = useToast()
   const reported = useServerVersionStore(s => s.reported)
   const first = useServerVersionStore(s => s.first)
   const { offline } = useNetworkMode()
@@ -35,7 +37,7 @@ export default function NewVersionNotice(): React.ReactElement | null {
 
   const reload = (): void => {
     setSwitching(true)
-    void switchToServerVersion(reported)
+    void switchToServerVersion(reported).catch(() => toast.error(t('common.error'))).finally(() => setSwitching(false))
   }
 
   return (

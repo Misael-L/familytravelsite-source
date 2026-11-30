@@ -1,0 +1,61 @@
+{
+  "format": "family-booking195-recovery-staging-preparation-v1",
+  "date": "2026-11-29",
+  "recorded_at": "2026-11-29T21:33:24.285289+00:00",
+  "status": "local_preparation_complete_explicit_backup_payload_destination_approval_pending",
+  "operator_source_commit": "20b53d7d7a2b24fc5bc8acca3862f77d8e4f8daf",
+  "documentation_base_commit": "2cf786e3cfba8ef17f090f12315db34fe21632eb",
+  "Cloudflare_preparation": {
+    "format": "family-booking195-inactive-stage-preparation-v1",
+    "source_commit": "bbd8f0a592feeb71fbadb1b09f6be1fd0631e7d1",
+    "operator_commit": "20b53d7d7a2b24fc5bc8acca3862f77d8e4f8daf",
+    "release_id": "family-2026.11.29.5-rc.1",
+    "asset_manifest_sha256": "108918ccac1ed9aba68074ade5a6e08014d7b4ce71354b8dc60f041f59fc28fb",
+    "dry_run_passed": true,
+    "preview_Access_challenged": true,
+    "static_only_bindings_unchanged": true,
+    "active_version": "55b5e0a2-4d51-40cb-b6c7-e6d128344a3e",
+    "inactive_candidate_uploaded": false,
+    "production_activated": false,
+    "fresh_backup_and_restore_required_before_upload": true,
+    "hosted_mutations": 0
+  },
+  "backup_authorization": {
+    "action": "Read-only production Supabase database and Storage media capture into a new self-contained external backup generation",
+    "destination": "/Volumes/FamilyTravel Backup/pre-booking195-cutover-20261129",
+    "previous_generation": "pre-security-cutover-20261129-2",
+    "automatic_review_rejected_before_execution": true,
+    "reason": "Sensitive production database/media copy to external drive requires trusted authorization specifying the payload and destination.",
+    "explicit_in_chat_approval_requested": true,
+    "outside_chat_action_required": false,
+    "backup_capture_started": false,
+    "new_generation_exists": false
+  },
+  "prepared_recipes": {
+    "sha256": {
+      "capture-fresh.py": "2064b7501507761bf4600c3102eb6e50a611ec1ea3dcdcb8e79da5e86d8d948f",
+      "cloudflare-readonly.py": "94bbeeb3d91e353c55816b682d0547965d6c4bf7fce822b1602b23e9bfef88ea",
+      "fresh-replay/configure-managed-role.py": "1eba7f4e40067b3b11d792b4f738f617e53753e824cdc44908f269781ae06f2f",
+      "fresh-replay/qualify-nine-offline.py": "8cd6515bb1345c7ba18f08895e367d4d5e89312f7cc3c9ad5c19f4b007669b70",
+      "fresh-replay/rehearse.py": "571d74ee7ffb5689af50a3e9d2a8a3ba25919553bb4aee8ca753b0a671d69655",
+      "fresh-replay/run-fresh-recovery.py": "b7ad59c3f5bf1e79a892c6032409fcfc83563658ce9740532b81ccf2b74e590c",
+      "fresh-replay/verify-catalog.py": "4b3496e821dee485825245d03a6a4cc5254bd4a7644cd7a52a41fcf6621ba8d8",
+      "fresh-replay/verify-contracts.py": "45ad5ce251256bd3f503d3352a6d84475df86b08dd3b9e106b3b02a01f93cd18",
+      "fresh-replay/verify-preservation.py": "1ceddfcb0545fbc2c8e00a6d4213130fefc752cdf0bb2e35a8f73646a82261b1",
+      "fresh-replay/verify-projections.py": "f534593223fb8395c15b5a9d070600299b4301f4ca60d2f8751f3323479fd966",
+      "stage-candidate.py": "15cfb0165a3bdb6c70dd6dba47262eab82e865e2b8109b23abb14df1c19955ea",
+      "verify-backup.py": "5fd1d8d38dc666dc279c06f0816381170d71a678ada9c880b6443e088bb1ed1d"
+    },
+    "Python_compile_passed": true,
+    "fresh_backup_verification_and_restore_executed": false,
+    "restore_scope": "Owned offline RAM-only PostgreSQL17.12; no network, published ports or host bind mounts. Nine canonical forward migrations with nine injected-failure rollbacks, original row-projection/role/sequence preservation, and existing204 SQL contracts. These are prepared checks, not claimed passes.",
+    "source_backup_modified": false,
+    "website_upload_guard": "Actual --upload remains behind a complete fresh backup, independent verification,195 cold restore,204 contract assertions, preservation and owned-target cleanup receipts."
+  },
+  "preserved_qualifications": "The native32-SQL and44-physical-driver qualifications recorded at2cf786e3c remain intact. No application source or database migration was edited in this preparation.",
+  "release_journal_created": false,
+  "production_activated": false,
+  "hosted_database_Auth_or_Edge_changed": false,
+  "inactive_website_uploaded": false,
+  "source_published": false
+}

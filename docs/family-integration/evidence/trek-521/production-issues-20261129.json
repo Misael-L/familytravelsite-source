@@ -1,0 +1,154 @@
+{
+  "format": "family-production-issue-triage.v1",
+  "date": "2026-11-29",
+  "timezone": "America/New_York",
+  "status": "UI_failures_locally_repaired_full_feature_support_remains_in_existing_baseline_plan",
+  "reviewed_base_commit": "3e100eaa59b0cb05ef01d8af63b879ef75154c7c",
+  "production_version_unchanged": "ce9ff1ee-6586-40dd-817b-97bcb8aa0254",
+  "annotation": {
+    "index": 1,
+    "id": "568593d6-557f-43d2-8fa9-dd062c89b51f"
+  },
+  "priority_decision": "Address reliability and truthful save feedback ahead of B02c. Keep unfinished feature contracts in B06/B08/B09/B10/B11, rather than creating a backlog after baseline closure. Resume B02c after the small website repair batch is qualified.",
+  "issues": [
+    {
+      "id": "prod-01",
+      "reported": "Vacay stacks three backend-unavailable banners; loadStats and toggleEntry reject without handlers.",
+      "cause": "The active source restricts RPCs that the legacy calendar reader uses, including list_viewable_person_ids and list_overlayable_branch_ids. Existing table SELECT/function EXECUTE grants do not qualify the end-to-end reader. VacayStats also calls loadStats without handling rejection and both calendar shells discard rejected day-click promises.",
+      "priority": "Handle rejections and duplicate banners before the next feature batch; qualify actual Vacay reads/writes within B10.",
+      "owner": "B10",
+      "local_repair": "Stats reads use the mounted/session-owned reporter; day clicks catch and report errors in their original session. Identical active error toasts share one banner; a later retry or a different failure still displays.",
+      "full_feature_complete": false
+    },
+    {
+      "id": "prod-02",
+      "reported": "Collections displays an internal read-only qualification banner.",
+      "cause": "FamilyCollectionTools renders the message whenever collectionRuntime writeReady is false. Production collection authoring has not completed retained-command qualification.",
+      "priority": "Keep collection authoring in B06, inside the current baseline plan; do not defer it until after the plan.",
+      "owner": "B06",
+      "local_repair": "Replace the internal qualification wording with a clear statement that editing is unavailable in this release. No write gate is relaxed.",
+      "full_feature_complete": false
+    },
+    {
+      "id": "prod-03",
+      "reported": "Amber appears to apply while the settings save reports the release-scope error.",
+      "cause": "useAppearanceEditor previews directly in the DOM, and settingsStore publishes the optimistic value before the primary HTTP guard rejects /settings. Appearance is also absent from the existing portable Family preference fields; removing that guard alone would not add durable storage.",
+      "priority": "Fix the misleading preview immediately; implement and qualify real appearance persistence under B08 before enabling its save path.",
+      "owner": "B08",
+      "local_repair": "Family appearance remains a preview until the save confirms in the original session. A current rejected preview restores the saved store/DOM value, and an older rejection cannot replace a newer draft. Replace the stale scope message with an accurate unavailable-action message.",
+      "full_feature_complete": false
+    },
+    {
+      "id": "prod-04",
+      "reported": "Selecting an Atlas country says Not available yet.",
+      "cause": "applicationHandler deliberately returns501 for the country-detail route. useAtlasCountryRead maps that response to the unavailable state; the database release did not implement that missing detail contract.",
+      "priority": "Complete the actual country detail/mark/bucket contracts in B11 with current Family authority and real data.",
+      "owner": "B11",
+      "local_repair": null,
+      "full_feature_complete": false
+    },
+    {
+      "id": "prod-05",
+      "reported": "Reload page leaves the update icon spinning or appears to wait indefinitely.",
+      "cause": "switchToServerVersion awaits service-worker discovery before starting a20-second takeover timeout. Discovery can remain unresolved. A no-op/refused reload or thrown update leaves NewVersionNotice switching=true; late takeover listeners also remain armed after a stalled attempt.",
+      "priority": "Repair before the next feature batch.",
+      "owner": "S08",
+      "local_repair": "Bound discovery plus takeover to one five-second budget, retire listeners and ignore late update responses, retain the next-launch guard after a stalled attempt, preserve offline data/caches and restore the button if the attempt returns or rejects.",
+      "full_feature_complete": false,
+      "remaining": "Qualify the newly built release and installed service-worker transition before publishing a website hotfix."
+    },
+    {
+      "id": "prod-06",
+      "reported": "Journey initial loadJourneys rejects without a handler.",
+      "cause": "The primary RPC allowlist does not admit list_family_journeys although its hosted function exists. The Journey mount effect discards the rejecting promise.",
+      "priority": "Catch the current failure now; complete and qualify Journey reads/authoring/media in B09.",
+      "owner": "B09",
+      "local_repair": "Initial load rejection is reported only to its original mounted session; no replacement data or fake success is introduced.",
+      "full_feature_complete": false
+    }
+  ],
+  "warnings": [
+    {
+      "reported": "apple-mobile-web-app-capable deprecation",
+      "priority": "minor",
+      "local_repair": "Add mobile-web-app-capable alongside the retained Apple tag; no Apple support is removed."
+    },
+    {
+      "reported": "MapLibre canvas larger than maxCanvasSize",
+      "priority": "quality_fallback_not_a_failed_backend_request",
+      "pinned_source": "maplibre-gl6.16.0 src/ui/map.ts _getClampedPixelRatio",
+      "finding": "The default4096x4096 limit reduces the render pixel ratio for larger canvases. Preserve the protective limit; tune quality separately only if an actual visual defect is reproduced."
+    }
+  ],
+  "hosted_read_only_findings": {
+    "health_advisories": [],
+    "migration_count": 195,
+    "authenticated_execute": [
+      "list_family_journeys",
+      "list_viewable_person_ids",
+      "get_my_effective_preferences",
+      "update_my_family_preferences"
+    ],
+    "RLS_and_authenticated_SELECT": [
+      "family_calendar_settings",
+      "family_calendar_entries",
+      "person_calendar_access"
+    ],
+    "user_or_Family_rows_read": false,
+    "schema_or_settings_changed": false,
+    "QA_reactivated": false,
+    "scope": "Catalog grants and advisor health only; these are not hosted acceptance of the incomplete features."
+  },
+  "validation": {
+    "node": "24.22.2",
+    "focused_regression_selection": 225,
+    "boundary_notice_selection": 113,
+    "overlapping_notice_cases": 7,
+    "distinct_tests_passed": 331,
+    "unhandled_rejections_in_final_runs": 0,
+    "client_TypeScript": "passed with a12GB compiler heap; the initial default4GB compiler heap was insufficient",
+    "targeted_ESLint_errors": 0,
+    "targeted_ESLint_warnings": 63,
+    "regressions_reproduced_before_fix": 7,
+    "new_regression_cases_added": 9,
+    "tests_scope": "Local component/store/SDK-boundary and fake-service-worker tests; no newly built artifact, actual-browser service-worker transition or post-hotfix production acceptance claimed."
+  },
+  "App_inputs_sha256": "2fbb1890bc893166033ceb11f1410c7fad44d99e43e2b624aea5b0226a56eb2b",
+  "changed_website_sources_sha256": {
+    "client/index.html": "5300073c09171fad9db539997a82fec85f9a20041fbe9c0548da95226a62cbd8",
+    "client/src/components/Layout/NewVersionNotice.test.tsx": "fca845bfa556f4dd58f8d27b06ecb4893b77e40f1017cc33674b5acc5176352f",
+    "client/src/components/Layout/NewVersionNotice.tsx": "98b56d9c371b0fd2979aac7cb317504372664a798566c18ab56b8dca2e6fc9fa",
+    "client/src/components/Settings/useAppearanceEditor.test.ts": "07edbafc6c9bbf08339c76ea013f97f16d67e9ff8af87c2d137320577fd70aad",
+    "client/src/components/Settings/useAppearanceEditor.ts": "52b026d1ea75af4acd9e6d101a193dd6259ce185490563ebed640bf6a5676b4a",
+    "client/src/components/Vacay/VacayStats.test.tsx": "664020580d8971784e74434df697d7dbb1faf23834c33e84dc12b80baec6861e",
+    "client/src/components/Vacay/VacayStats.tsx": "9ad47e2573813d7e8bb956032a63d1d0a2044ca219988c3f36116725576b86e0",
+    "client/src/components/Vacay/useVacayCalendarLogic.test.ts": "8b4e49cc9b666d0b2ab924295e58dbb0229fa28d06b59034cc09b0a82dd87263",
+    "client/src/components/Vacay/useVacayCalendarLogic.ts": "98c4e39008eab8a2c70a6b74f36a8dd5e575c4c681c9c4971b5260818504cbd8",
+    "client/src/components/shared/useToastQueue.test.ts": "c54581bf8d0028dc0cdd7b02cc58c0b9a8d24c64e2358795c1bb8d6ffc00c96f",
+    "client/src/components/shared/useToastQueue.ts": "2a9f1d87233f89d3b7d4d7dd4b00819c3ba779f16c4917be46670411f73cb57a",
+    "client/src/integrations/family/FamilyCollectionTools.tsx": "f121f71288d9b98cc3d055c172f9752741fc56a106d6bbce4475a56fa6b3d071",
+    "client/src/integrations/family/coreHttpsPlannerPackingBoundary.test.ts": "53fa9a17851f72b577dd8f0ea86e101d505a2b0a3f33fe174f2b3d1216bd82f3",
+    "client/src/integrations/family/coreHttpsPlannerPackingBoundary.ts": "2768eb8a5c69f99124ee745903e260c0eba6d6429de92597c7c5296ca48234b0",
+    "client/src/pages/JourneyPage.test.tsx": "88b87966b2c00d79fc8beea16943f38688f7f3621be8b186a04323cecc0d83fc",
+    "client/src/pages/journey/useJourney.ts": "be9780e927f1da33c0a2f67d6d1ff85c9ed6fd30d90cf722de3fdac65e9e2f8c",
+    "client/src/store/settingsStore.test.ts": "5f49bf703fc1a2105c7b1fde1436d2e59e85db324c884291254307a564cad103",
+    "client/src/store/settingsStore.ts": "4e7bab45b483f2a89371934fa58403bd928a6e1bd01d47404c6fd0d9f8715d30",
+    "client/src/utils/versionHandover.test.ts": "fe8ad383278a4b604a0a14e576c1c72a39858e956c700ef564da15fc3d715079",
+    "client/src/utils/versionHandover.ts": "215f90f5341df11991773b320b538e3576d4a6ca558dbb7c6f4cfe0d90aca3d1"
+  },
+  "private_log_digests": {
+    "family-prod-issues-regression-20261129.log": "76ad7c8851633434fbf498a54ca895faf8ab99ee07c1302a09f05f75e8057aee",
+    "family-prod-issues-boundary-final-20261129.log": "97fa345d58e170e1def9e1eaf4a14cd6d5e71a0c4da659f9b24e1a65fe4cf015",
+    "family-prod-issues-typecheck-20261129.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "family-prod-issues-lint-20261129.json": "a3bf3f0fe20c8223f10effa24143a2775df0e4de5b6f00e0aa7a92a96fc53680"
+  },
+  "deployment_performed": false,
+  "database_mutations": 0,
+  "website_hotfix_candidate_refresh_required": true,
+  "release_acceptance_additions": [
+    "Desktop and phone navigation across My Trips, Vacay, Atlas, Collections and Journey with unhandled-rejection capture.",
+    "Appearance selection, failed save, reload and actual persistence; report unsupported saves rather than retaining fake optimistic success.",
+    "Actual service-worker update, worker lookup/install failure, timeout and retry with retained original work and offline data preserved."
+  ],
+  "next": "Build and qualify the website repair candidate against current schema195, then publish/activate it through the exact-source release process. Full appearance/calendar/Journey/Atlas/collection feature support retains its own implementation and acceptance gates."
+}

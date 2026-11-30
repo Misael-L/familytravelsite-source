@@ -1,0 +1,336 @@
+{
+  "format": "family-schema195-full-driver-evidence.v1",
+  "date": "2026-11-29",
+  "status": "full_physical_driver_locally_qualified_fresh_release_and_hosted_preflight_pending",
+  "source_commit": "1dbf5b3146428ddf9122e68e9b07962c7ed2d7e1",
+  "rehearsal": {
+    "format": "family-release195-full-physical-driver.v1",
+    "source_commit": "1dbf5b3146428ddf9122e68e9b07962c7ed2d7e1",
+    "source_sha256": {
+      "scripts/backend/release195_journal.py": "b29e98f796e2ad89a1fceea0ef19f07b605414a4b40d97bc32d2c1c381c9bb94",
+      "scripts/backend/release195_sequence.py": "104b136de3221fd69b8f3f3de08ab71674f6cca94d61f618cf774100afc86662",
+      "scripts/backend/release195_packet.py": "da52a3db07e98a824b59520910c5ed35cd63cefac0358ec0ce280cce19f45f11",
+      "scripts/backend/release195_driver.py": "86826719430ce6c2944a53b6cc96bdac5649804a7485cd9240e504c96dd86c2d",
+      "scripts/backend/release195_admission.py": "34f1992a4fd6c87e71c91e1d76dc26fd90a39c61f020e0be5d78e7fb57cd5302",
+      "supabase/tests/rehearse_release195_sequence.py": "70a95b9a6164cdb1c039513a3a5c040d81876808e055628b30ae33ffa22fc1ed",
+      "supabase/tests/release195_sequence_fixture.py": "83c0a99d8fee870a8d73302b399e700fec643dbcca9d802b485e2ca604c3c19a"
+    },
+    "passed": 44,
+    "failed": 0,
+    "skipped": 0,
+    "checks": [
+      {
+        "name": "canonical186_and_populated_numbered_proposal_in_owned_RAM",
+        "passed": true
+      },
+      {
+        "name": "real_psql_SCRAM_TLS_verify_full_and_non_superuser_role",
+        "passed": true
+      },
+      {
+        "name": "wrong_SCRAM_password_refused",
+        "passed": true
+      },
+      {
+        "name": "expired_SCRAM_credential_refused_186",
+        "passed": true
+      },
+      {
+        "name": "explicit186_rebind_preserves_pause",
+        "passed": true
+      },
+      {
+        "name": "handoff_retains_prior_receipts_and_original_deadline_0",
+        "passed": true
+      },
+      {
+        "name": "restart_refuses_replay_0",
+        "passed": true
+      },
+      {
+        "name": "inspection_only_reconciliation_1",
+        "passed": true
+      },
+      {
+        "name": "uncertain_database_is_durable",
+        "passed": true
+      },
+      {
+        "name": "admission_stays_closed_after_loss_1",
+        "passed": true
+      },
+      {
+        "name": "restart_refuses_replay_1",
+        "passed": true
+      },
+      {
+        "name": "expired_SCRAM_credential_refused_195",
+        "passed": true
+      },
+      {
+        "name": "lost195_context_reply_remains_durable",
+        "passed": true
+      },
+      {
+        "name": "handoff_retains_prior_receipts_and_original_deadline_2",
+        "passed": true
+      },
+      {
+        "name": "restart_refuses_replay_2",
+        "passed": true
+      },
+      {
+        "name": "inspection_only_reconciliation_3",
+        "passed": true
+      },
+      {
+        "name": "uncertain_edge_finalize-private-upload_is_durable",
+        "passed": true
+      },
+      {
+        "name": "admission_stays_closed_after_loss_3",
+        "passed": true
+      },
+      {
+        "name": "restart_refuses_replay_3",
+        "passed": true
+      },
+      {
+        "name": "inspection_only_reconciliation_4",
+        "passed": true
+      },
+      {
+        "name": "uncertain_auth_is_durable",
+        "passed": true
+      },
+      {
+        "name": "admission_stays_closed_after_loss_4",
+        "passed": true
+      },
+      {
+        "name": "restart_refuses_replay_4",
+        "passed": true
+      },
+      {
+        "name": "inspection_only_reconciliation_5",
+        "passed": true
+      },
+      {
+        "name": "expired_SCRAM_credential_refused_post_reopen",
+        "passed": true
+      },
+      {
+        "name": "uncertain_reopen_is_durable",
+        "passed": true
+      },
+      {
+        "name": "restart_refuses_replay_5",
+        "passed": true
+      },
+      {
+        "name": "inspection_only_reconciliation_6",
+        "passed": true
+      },
+      {
+        "name": "complete_sequence_accepts_all_nine_steps",
+        "passed": true
+      },
+      {
+        "name": "no_mutating_release_step_repeated",
+        "passed": true
+      },
+      {
+        "name": "all_five_uncertain_outcomes_exercised",
+        "passed": true
+      },
+      {
+        "name": "two_explicit_context_rebinds_three_SCRAM_rotations",
+        "passed": true
+      },
+      {
+        "name": "exact_four_complete_TLS_uploads_and_one_Auth_patch",
+        "passed": true
+      },
+      {
+        "name": "reopened_complete_state_matches_precomputed_commitment",
+        "passed": true
+      },
+      {
+        "name": "all16_roles_definitions_owners_and_grants_retained",
+        "passed": true
+      },
+      {
+        "name": "populated_trip_days_booking_dates_and_legacy_export_preserved",
+        "passed": true
+      },
+      {
+        "name": "maintenance_removed_and_inert_scheduler_restored",
+        "passed": true
+      },
+      {
+        "name": "real_CLI_pg_dump_custom_archive_and_durable_receipt",
+        "passed": true
+      },
+      {
+        "name": "physical_SQL_requests_use_carried_boundaries",
+        "passed": true
+      },
+      {
+        "name": "acceptance_uses_real_signed_MFA_session_and_frozen_bytes",
+        "passed": true
+      },
+      {
+        "name": "all_physical_operator_and_capture_clients_closed",
+        "passed": true
+      },
+      {
+        "name": "native_booking_context_admitted_after_reopen",
+        "passed": true
+      },
+      {
+        "name": "real_post_reopen_creation_and_original_retry_are_idempotent",
+        "passed": true
+      },
+      {
+        "name": "original_journal_deadline_unchanged",
+        "passed": true
+      }
+    ],
+    "schema": 195,
+    "source_migrations": 9,
+    "ordered_actions": [
+      "pause",
+      "context_rebind:186",
+      "database",
+      "context_rebind:195",
+      "edge:approve-access-request",
+      "edge:finalize-private-upload",
+      "edge:get-family-export-download",
+      "edge:dispatch-family-exports",
+      "auth",
+      "acceptance",
+      "reopen"
+    ],
+    "actual_SQL_requests": 55,
+    "runtime_reader_calls": 3,
+    "TLS_Management_uploads": 4,
+    "TLS_Auth_patches": 1,
+    "journal_sha256": "01c3c0a9770d6ef84fd9084886d56a22e3c16ccfecf1ff3c72830d484adc798b",
+    "manifest_sha256": "1d7f9a7604101856672f89a4f5d47756d061d624d42ce79a31c9480ecd138190",
+    "capture_sha256": "0dd20cebea990e806b875bc6c683424ad13a786922ea616729c298f749b42122",
+    "physical_psql_and_pg_dump": true,
+    "operator_database_TLS": "verify-full",
+    "operator_password_authentication": "SCRAM",
+    "synthetic_credential_rotations": 3,
+    "explicit_context_rebinds": 2,
+    "modeled_Management_server": true,
+    "real_GoTrue_PostgREST_and_signed_MFA_session": true,
+    "exact_frozen_website": {
+      "files": 3798,
+      "sha256": "b93a40c15dfb08bdd698e781f0f41c826e01f58f8f8ca52470c9d6e0eb2f44c0",
+      "asset_manifest_sha256": "108918ccac1ed9aba68074ade5a6e08014d7b4ce71354b8dc60f041f59fc28fb"
+    },
+    "App_inputs_sha256": "2012708228953643cf6b1f80ab8e6e8a612ec0a7f69546f59832eced3ddd3810",
+    "hosted_changes": 0,
+    "source_read_only": true,
+    "owned_RAM_only": true,
+    "full_hosted_acceptance": false,
+    "limits": [
+      "Only test routing adds PGHOSTADDR=loopback and the nonce-owned published port; database TLS verify-full, server name, pinned CA and SCRAM remain active. Management uploads/readbacks use an owned loopback TLS model, not hosted installation.",
+      "Database and reopen losses occur after native adapter acknowledgement but before durable journal acceptance; they do not claim a network loss inside the PostgreSQL COMMIT acknowledgement itself.",
+      "Credential expiry/rotation is an explicit fixture action. Production code never issues or automatically renews a credential.",
+      "Real current signed GoTrue/MFA and Family bootstrap reads accompany exact local product qualification. This does not qualify every Family workflow, a hosted installation or a new public source/Worker binding."
+    ]
+  },
+  "cleanup": {
+    "only_owned_resources_removed": true,
+    "RAM_released": true,
+    "source_untouched": true,
+    "hosted_changes": 0
+  },
+  "source_publication": {
+    "source_commit": "1dbf5b3146428ddf9122e68e9b07962c7ed2d7e1",
+    "tracked_files": 19640,
+    "retained_files": 18946,
+    "private_exclusions": 694,
+    "exact_policy_matches": true,
+    "exclusions_sha256": "335593da0eecdaca2004ee7880483f3f1055dead90c55849cdf1b9b1b2fc7cf1",
+    "policy_sha256": "7cf66cb468fe314f64809ec7f01ffed2e7d4c40bbcb5318e8add9ac896207735",
+    "published": false
+  },
+  "publication_tests_passed": 27,
+  "source_scan": {
+    "passed": true,
+    "files": 3,
+    "policy_weakened": false
+  },
+  "Python_compile_passed": true,
+  "production_control_modules_unchanged": [
+    "scripts/backend/release195_driver.py",
+    "scripts/backend/release195_sequence.py",
+    "scripts/backend/release195_journal.py",
+    "scripts/backend/release195_packet.py",
+    "scripts/backend/release195_admission.py",
+    "scripts/backend/release_driver.py",
+    "scripts/backend/release_sequence.py",
+    "scripts/backend/release_journal.py",
+    "scripts/backend/release_packet.py",
+    "scripts/backend/release_admission.py",
+    "scripts/backend/psql_channel.py",
+    "scripts/backend/release_io.py",
+    "scripts/family/release195_operator.py",
+    "scripts/family/release195_maintenance.py",
+    "scripts/family/release195_media.py",
+    "scripts/family/release195_recovery.py",
+    "scripts/family/release_operator.py",
+    "scripts/family/release_maintenance.py",
+    "scripts/family/release_media.py",
+    "scripts/family/release_recovery.py"
+  ],
+  "historical_coverage_correction": {
+    "historical_evidence": "docs/family-integration/evidence/trek-521/b02b3c3c1-schema195-SQL-controls.json",
+    "field": "new_controls.original_trip_seven_numbered_days_booking_calendar_row_and_legacy_export_preserved",
+    "scope_correction": "The historical rehearsal preserved an undated metadata-only draft and its booking/calendar/export graph. It did not materialize or assert seven itinerary days; that field overstates its day coverage. Its30 control checks remain valid for that actual fixture. The hash-pinned historical receipt is retained as recorded; this correction supersedes that single coverage claim.",
+    "current_replacement": "The full physical-driver fixture explicitly inserts seven numbered days before capture, asserts the count and verifies the unchanged trip/day UUID graph after all nine migrations and five uncertain-result recoveries."
+  },
+  "failed_fixture_generations_not_counted_as_acceptance": [
+    {
+      "generation": "a",
+      "cause": "The legacy dated-day helper left the undated draft without itinerary days. The new fixture now explicitly seeds and checks seven numbered days.",
+      "owned_resources_removed": true,
+      "source_untouched": true
+    },
+    {
+      "generation": "b",
+      "cause": "An extra fixture-only SQL observation in the canary callback timed out while the atomic migration transaction was open. The callback now matches the concrete HTTP-only admission transport, uses carried deadlines and retains a brief bounded pool settle; independent physical-owner drain, locks and freshness checks stay active.",
+      "owned_resources_removed": true,
+      "source_untouched": true
+    }
+  ],
+  "what_is_now_qualified": [
+    "The actual schema195 ReleaseDriver, ReleaseSequence, ReleaseJournal, input binder and CaptureStore execute all nine release steps exactly once.",
+    "Physical psql and pg_dump connect over loopback with SCRAM and TLS verify-full using the expected server name and pinned fixture CA; wrong and expired passwords are refused.",
+    "The database result, one complete Edge upload, one Auth policy patch, one context recovery and reopening each lose their reply. Fresh readback reconciles them without replay.",
+    "Explicit186 and195 credential-context handoffs preserve prior receipts and the original600-second journal deadline; production code does not issue or renew credentials.",
+    "All16 command definitions/owners/grants, the original seven numbered day UUIDs, booking/calendar rows and legacy export are preserved. Retired exports remain retired.",
+    "Real local GoTrue/PostgREST signed MFA reads and exact frozen website/source checks accompany the acceptance reader. A real post-reopen booking create/retry is idempotent."
+  ],
+  "limits": [
+    "Only test routing adds PGHOSTADDR=loopback and the nonce-owned published port; database TLS verify-full, server name, pinned CA and SCRAM remain active. Management uploads/readbacks use an owned loopback TLS model, not hosted installation.",
+    "Database and reopen losses occur after native adapter acknowledgement but before durable journal acceptance; they do not claim a network loss inside the PostgreSQL COMMIT acknowledgement itself.",
+    "Credential expiry/rotation is an explicit fixture action. Production code never issues or automatically renews a credential.",
+    "Real current signed GoTrue/MFA and Family bootstrap reads accompany exact local product qualification. This does not qualify every Family workflow, a hosted installation or a new public source/Worker binding.",
+    "The synthetic Management service validates complete uploads and readbacks; actual hosted Edge installation and hosted Auth configuration are unqualified by this local run.",
+    "The source database is used read-only for schema/catalog reference; no source Family rows, role passwords or media bytes are cloned.",
+    "Fresh source/artifact/Worker/target bindings and current hosted read-only preflight remain necessary before any reviewed rollout. No old approval is promoted to this release.",
+    "No application implementation changed, and no new browser-run or whole-Family feature-completion claim is made."
+  ],
+  "full_local_physical_driver_qualified": true,
+  "full_hosted_acceptance": false,
+  "full_release_admission": false,
+  "all_Family_features_complete": false,
+  "hosted_changes": 0,
+  "source_published": false,
+  "Cloudflare_versions_uploaded": 0,
+  "next": "B02b3c3c3: prepare current exact website/source/Worker and backend-driver/target bindings, refresh hosted read-only state and recovery prerequisites, then present only the concrete reviewed rollout when ready. No outside-chat action is required now."
+}

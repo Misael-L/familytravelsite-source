@@ -1,4 +1,4 @@
-import { useEffect, useState, useMemo, useRef } from 'react'
+import { useEffect, useEffectEvent, useState, useMemo, useRef } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
 import { useJourneyStore } from '../../store/journeyStore'
 import { useAuthStore } from '../../store/authStore'
@@ -7,6 +7,8 @@ import { useToast } from '../../components/shared/Toast'
 import { useTranslation } from '../../i18n'
 import { computeJourneyLifecycle } from '../../utils/journeyLifecycle'
 import { useServerPing } from '../../sync/useServerPing'
+import { captureReadSession } from '../../sync/readSession'
+import { getApiErrorMessage } from '../../utils/apiError'
 
 function dismissedSuggestionsKey(userId: number | undefined): string {
   return `trek:journey:dismissed-suggestions:v1:${userId ?? 'anonymous'}`
@@ -79,9 +81,15 @@ export function useJourney() {
 
   const [searchParams, setSearchParams] = useSearchParams()
 
+  const reportLoadError = useEffectEvent((error: unknown) => toast.error(getApiErrorMessage(error, t('common.error'))))
   useEffect(() => {
-    loadJourneys()
-  }, [])
+    let mounted = true
+    const session = captureReadSession()
+    void loadJourneys().catch(error => {
+      if (mounted && session.current()) reportLoadError(error)
+    })
+    return () => { mounted = false }
+  }, [loadJourneys])
   useJourneyListReread(loadJourneys)
 
   useEffect(() => {

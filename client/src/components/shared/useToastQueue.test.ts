@@ -96,3 +96,19 @@ describe('useToastQueue', () => {
     clear.mockRestore();
   });
 });
+
+
+it('coalesces simultaneous identical errors, but allows a later retry and distinct failures', () => {
+  const { result } = renderHook(() => useToastQueue({ exitMs: 400, restorePrevious: false }));
+  let id = 0;
+  act(() => {
+    id = window.__addToast!('Calendar unavailable', 'error');
+    expect(window.__addToast!('Calendar unavailable', 'error')).toBe(id);
+    expect(window.__addToast!('Calendar unavailable', 'error')).toBe(id);
+    window.__addToast!('Different failure', 'error');
+  });
+  expect(result.current.toasts.filter(t => !t.removing)).toHaveLength(2);
+  act(() => result.current.dismissToast(id));
+  act(() => { expect(window.__addToast!('Calendar unavailable', 'error')).not.toBe(id); });
+  expect(result.current.toasts.filter(t => !t.removing)).toHaveLength(2);
+});

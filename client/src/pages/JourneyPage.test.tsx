@@ -543,3 +543,10 @@ describe('JourneyPage', () => {
     expect(screen.getByText('Newer Completed')).toBeInTheDocument();
   });
 });
+
+
+it('reports a failed initial Journey read instead of leaking an unhandled rejection', async () => {
+  server.use(http.get('/api/journeys', () => HttpResponse.json({ error: 'Journey unavailable' }, { status: 503 })));
+  render(<JourneyPage />);
+  await waitFor(() => expect(mockToastError).toHaveBeenCalledWith('Journey unavailable'));
+});

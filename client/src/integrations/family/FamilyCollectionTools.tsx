@@ -13,7 +13,7 @@ export function FamilyCollectionTools() {
     return (
       <div className="fixed bottom-20 end-4 z-[35] max-w-sm rounded-xl bg-surface-card p-3 shadow-lg">
         <p role="status">
-          Collections are read only here until this source is qualified for retained writes. {ui.error}
+          Collections can be viewed here. Editing is not available in this release. {ui.error}
         </p>
         {ui.snapshot?.roots
           .filter((root) => root.unavailable)

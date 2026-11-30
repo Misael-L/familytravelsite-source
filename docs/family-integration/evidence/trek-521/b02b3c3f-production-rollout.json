@@ -1,0 +1,381 @@
+{
+  "format": "family-schema195-production-rollout-evidence.v1",
+  "date": "2026-11-29",
+  "status": "released_scoped_hosted_acceptance_and_actual_site_smoke_passed",
+  "verified_at": "2026-11-29T23:37:21.696Z",
+  "authorization": "The owner instructed continuation immediately after the concrete nine-migration/four-Edge/HIBP/source/activation approval request. Existing production-QA authority covers the same synthetic private Family.",
+  "operator_commit": "74a19d6df583f5abf7ae4f25e20623e4e14139e3",
+  "website_source_commit": "bbd8f0a592feeb71fbadb1b09f6be1fd0631e7d1",
+  "release_id": "family-2026.11.29.5-rc.1",
+  "bindings": {
+    "manifest_sha256": "c5d0748ddc4f6e4de14e85bdd11c23b66eb2d6421b0145c6d9b426332424b166",
+    "inputs_sha256": "0a3c2d1d4e016f4c605b22d1a5391c226913db6dc6382e0e7f36835e6872bd59",
+    "journal_sha256": "df3014bd1eacfcf5ddadb2eda31db62c136b9fb4c57c8374db2dc4f8a60ba7c5",
+    "capture_sha256": "b826d54f6c924373f4466ef9d382092b8d284cfb5cd3b8857aa0bc8b0638b158"
+  },
+  "runtime_acceptance_sha256": "c81c834828be54455068dc3802f9f8a823d3918d5cfdcad1472cfe11935caa1a",
+  "backend": {
+    "schema_before": 186,
+    "schema_after": 195,
+    "migration_files": 9,
+    "last_migration": "20261129181547",
+    "migration_inventory": "docs/backend-origin/release195-migrations.json",
+    "nine_immutable_migrations_committed_together": true,
+    "Edge_installations": [
+      {
+        "SDK_bundle_sha256": "d9f371683cbc5a3396d5766fa2608e6a8333281f7b97da241d3a68b06a076be7",
+        "artifact_profile": "offline-sdk-v1",
+        "complete_file_set_sha256": "c020d76f2555dafe327fe4ce517765ca698ca5a9290d5a229697496e614f62b4",
+        "confirmed": true,
+        "hosted_bundle_sha256": "77165f3982881207169f6fcabd06e3ce1332f2dc000cc98106e962ab66ea52ab",
+        "slug": "approve-access-request",
+        "verify_jwt": true,
+        "version": 6
+      },
+      {
+        "SDK_bundle_sha256": "d9f371683cbc5a3396d5766fa2608e6a8333281f7b97da241d3a68b06a076be7",
+        "artifact_profile": "offline-sdk-v1",
+        "complete_file_set_sha256": "287e6ddc0360317ac990347343d83265f4e731e9e2e97970a1dcbd3e065c6761",
+        "confirmed": true,
+        "hosted_bundle_sha256": "669d3b09206d45540d67707ec7ae4da24bcc3fe380fc7917814da5458ce8b257",
+        "slug": "finalize-private-upload",
+        "verify_jwt": true,
+        "version": 8
+      },
+      {
+        "SDK_bundle_sha256": "d9f371683cbc5a3396d5766fa2608e6a8333281f7b97da241d3a68b06a076be7",
+        "artifact_profile": "offline-sdk-v1",
+        "complete_file_set_sha256": "e7ff8dd7151d0890ea54a008cee52999e536ab912b55af553aaff6f4af3fa5a2",
+        "confirmed": true,
+        "hosted_bundle_sha256": "7d8883ba4b8e10b6b5929557ae31f43fd6c6ff9578cb57b42cac22a97f9921ff",
+        "slug": "get-family-export-download",
+        "verify_jwt": true,
+        "version": 2
+      },
+      {
+        "SDK_bundle_sha256": "d9f371683cbc5a3396d5766fa2608e6a8333281f7b97da241d3a68b06a076be7",
+        "artifact_profile": "offline-sdk-v1",
+        "complete_file_set_sha256": "e9d444725fb99748a14ba6f773372c25df5cac3674fe3f8349ce19fe55725894",
+        "confirmed": true,
+        "dispatcher_index_sha256": "9f5fe7a76280dc4e3ff57d919c98dd7b85be688572620d27d62efe741aa7d352",
+        "hosted_bundle_sha256": "5c1229e932a5c5cf863834f2c47e1cc2d2974dc0f015420aa0377350dc73b772",
+        "slug": "dispatch-family-exports",
+        "verify_jwt": false,
+        "version": 2
+      }
+    ],
+    "Auth_policy": {
+      "complete_policy_sha256": "7545e96656ac6160b35ab8df62de2ff5a8441b875e0aa2b715cc349aad9398dc",
+      "confirmed": true,
+      "disable_signup": true,
+      "password_hibp_enabled": true,
+      "unrelated_fields_unchanged": true
+    },
+    "complete_Auth_policy_fields": 244,
+    "reopened_within_original_600_second_window": true,
+    "planned_credential_handoffs": 1,
+    "handoff_after_successful_database_phase": true,
+    "original_database_and_capture_owners_closed_before_handoff": true,
+    "no_release_window": true,
+    "export_scheduler_active": true
+  },
+  "recovery": {
+    "generation": "pre-booking195-cutover-20261129",
+    "quiesced_cutover_capture": {
+      "generation": "pre-booking195-cutover-20261129",
+      "directory": "release195-472a53bd0f6c5abf3c2979092166e86e",
+      "capture_sha256": "b826d54f6c924373f4466ef9d382092b8d284cfb5cd3b8857aa0bc8b0638b158",
+      "journal_and_receipts_copied": true,
+      "copied_archive_hash_verified": true
+    },
+    "original_generation_preserved": true,
+    "original_media_objects_verified": 77040,
+    "original_media_bytes_recorded": 30091759257,
+    "prior_cold_restore": {
+      "rows": 300647,
+      "projections": 276,
+      "roles": 32,
+      "memberships": 22,
+      "sequences": 6,
+      "forced_migration_rollbacks": 9,
+      "SQL_assertions": 204
+    },
+    "full_hosted_project_and_secret_restoration_claimed": false
+  },
+  "operator_corrections": {
+    "earlier_aborted_attempts": [
+      {
+        "attempt": "family-release195-execution-20261129-9db29e3",
+        "cause": "Capture directory had not been admitted before the write pause.",
+        "correction": "The canonical driver now validates ownership, mode, symlinks and inode stability before its first external checkpoint.",
+        "recovery_proof_sha256": "59da5282ef74e48e976c22365404f25d1a218d625b56e7bf5387a94fd3685796",
+        "original_journal_preserved": true,
+        "original_deadline_preserved": true,
+        "schema186_reopened": true,
+        "migrations_applied": 0,
+        "Edge_deployments": 0,
+        "Auth_policy_changes": 0,
+        "website_activation": false
+      },
+      {
+        "attempt": "family-release195-execution-20261129-9db29e3-attempt2",
+        "cause": "Per-statement psql network round trips exceeded the existing 20-second migration-group response deadline.",
+        "correction": "The identical guarded SQL runs as one invoker DO/EXECUTE protocol request in the same owning transaction. Deadlines and permissions were not increased.",
+        "recovery_proof_sha256": "21bb0126d6f518affd6e6805241d4c6a10350aed0a0342616f644047f64994f9",
+        "original_journal_preserved": true,
+        "original_deadline_preserved": true,
+        "schema186_reopened": true,
+        "migrations_applied": 0,
+        "Edge_deployments": 0,
+        "Auth_policy_changes": 0,
+        "website_activation": false
+      }
+    ],
+    "canonical_fixes_commit": "9e745ab77",
+    "qualified_binding_commit": "74a19d6df583f5abf7ae4f25e20623e4e14139e3",
+    "tests": {
+      "controls": 13,
+      "driver": 21,
+      "executor": 13,
+      "packet": 11,
+      "sequence": 33,
+      "publication_component": 27,
+      "native_SQL": 32,
+      "SQL_poststate": 5,
+      "latency_checks": 16
+    },
+    "latency_rehearsal": "With 250 ms response delay the old group timed out at 20.013 s; one invoker request passed in 1.083 s under the same 20-second deadline. Nine forced failures rolled back.",
+    "whole_operator_qualification": {
+      "sequence": {
+        "passed": 44,
+        "failed": 0,
+        "skipped": 0,
+        "proof_sha256": "1e89bf5036805ed03062172af16f929e28b3a5836e6c60f5111b7424fd9349a1",
+        "cleanup": {
+          "only_owned_resources_removed": true,
+          "RAM_released": true,
+          "source_untouched": true,
+          "hosted_changes": 0
+        }
+      },
+      "complete": {
+        "passed": 18,
+        "failed": 0,
+        "skipped": 0,
+        "proof_sha256": "e634c98df2861346d276a2ab0ab47b14654297756e2cc121f138f953e37b902f",
+        "cleanup": {
+          "only_owned_resources_removed": true,
+          "RAM_released": true,
+          "source_untouched": true,
+          "hosted_changes": 0
+        }
+      },
+      "edge": {
+        "passed": 11,
+        "failed": 0,
+        "skipped": 0,
+        "proof_sha256": "e1e23aab37faae93d23964260229e0202b35255a87acbff1fabc3d1718f231f4",
+        "cleanup": {
+          "only_owned_resources_removed": true,
+          "RAM_released": true,
+          "source_untouched": true,
+          "hosted_changes": 0
+        }
+      },
+      "context": {
+        "passed": 11,
+        "failed": 0,
+        "skipped": 0,
+        "proof_sha256": "8c9a8b26d591cae8e0dbdd35577377e74eaa4779e876bb429629e41e21da158c",
+        "cleanup": {
+          "only_owned_resources_removed": true,
+          "RAM_released": true,
+          "source_untouched": true,
+          "hosted_changes": 0
+        }
+      }
+    },
+    "immutable_SQL_controls_proof": "docs/family-integration/evidence/trek-521/b02b3c3e-batched-platform-permissions.json",
+    "original_approval_payload_migrations_Edge_Auth_and_website_unchanged": true
+  },
+  "installed_product_acceptance": {
+    "exact_frozen_website": true,
+    "live_Supabase_schema195": true,
+    "logical_production_origin_with_frozen_artifact_route": true,
+    "hosted_preview_acceptance_claimed": false,
+    "desktop_phone": true,
+    "flows": [
+      "New Trip committed-reply loss and original retry",
+      "saved MXN currency",
+      "seven undated itinerary days",
+      "Markdown note/color and native place",
+      "trip copy with linked content",
+      "date assignment preserving existing day and content UUIDs",
+      "native desktop and phone booking committed-reply recovery and cold reload"
+    ],
+    "checks": [
+      {
+        "profile": "desktop",
+        "check": "existing original booking recovered and cold reloaded without another creation",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "check": "New Trip retry/currency, note/place, copy and dated/undated identity assertions retained from the completed partial flow",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "check": "native booking lost-reply recovery, single canonical identity and cold reload",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "check": "date assignment preserves copied day/note/place identities and no horizontal overflow",
+        "passed": true
+      }
+    ],
+    "errors": [],
+    "failures": [],
+    "original_QA_trips_reused": true,
+    "original_desktop_creation_replayed": false,
+    "backend_release_repeated": false,
+    "harness_corrections": [
+      "Only the verified read-only count_my_unread_notifications RPC was added to the read allowlist with an exact QA Family guard.",
+      "Wait for the planner before selecting desktop Bookings or phone More; preserve and resume the original persisted trips and booking instead of replaying creation."
+    ]
+  },
+  "source_publication": {
+    "source_commit": "bbd8f0a592feeb71fbadb1b09f6be1fd0631e7d1",
+    "version_id": "ce9ff1ee-6586-40dd-817b-97bcb8aa0254",
+    "source_tag": "source-20261129-bbd8f0a",
+    "mirror_commit": "0d75a8643e80e85b8ee540b81f41dc044f7cb3a1",
+    "previous_main": "e3eefc3c7f149b7f7e49917863163b0103056dc2",
+    "atomic_main_and_tag_verified": true,
+    "website_component_only": true,
+    "build_and_artifact_scans_passed": true,
+    "manifest_sha256": "aa86c10df81cbed2b6cf484a192b4a5e1c53e84543cf358c9ff142925aa04bc5",
+    "public_tag_url": "https://github.com/Misael-L/familytravelsite-source/tree/source-20261129-bbd8f0a",
+    "website_activated": false,
+    "receipt_recorded_before_website_activation": true
+  },
+  "Cloudflare": {
+    "activated_at": "2026-11-29T23:26:21.255072Z",
+    "verified_at": "2026-11-29T23:28:07.124905+00:00",
+    "deployment_id": "2aec5288-79ff-42f0-af27-7468e4a5c8ac",
+    "version_id": "ce9ff1ee-6586-40dd-817b-97bcb8aa0254",
+    "percentage": 100,
+    "predecessor": "55b5e0a2-4d51-40cb-b6c7-e6d128344a3e",
+    "source_tag": "source-20261129-bbd8f0a",
+    "installed_product_gate_passed": true,
+    "matching_source_published": true,
+    "GET_readback_confirmed": true,
+    "preview_Access_still_enabled": true,
+    "actual_site_smoke_pending": false,
+    "activation_request_repeated": false,
+    "receipt_shape_correction": "Successful POST result omitted versions; authoritative GET deployment readback confirms the exact single requested version.",
+    "actual_site_smoke": {
+      "source_commit": "bbd8f0a592feeb71fbadb1b09f6be1fd0631e7d1",
+      "actual_Cloudflare_transport": true,
+      "live_Supabase": true,
+      "checks": [
+        {
+          "profile": "desktop",
+          "actual_Cloudflare_bytes": true,
+          "exact_entry_config_and_headers": true,
+          "current_signed_QA_session": true,
+          "canonical_booking_visible": true,
+          "no_product_write": true
+        },
+        {
+          "profile": "phone",
+          "actual_Cloudflare_bytes": true,
+          "exact_entry_config_and_headers": true,
+          "current_signed_QA_session": true,
+          "canonical_booking_visible": true,
+          "no_product_write": true
+        }
+      ],
+      "errors": [],
+      "blocked": [],
+      "product_writes": 0
+    },
+    "screenshots_visually_inspected": [
+      "desktop",
+      "phone"
+    ],
+    "canonical_document": {
+      "index_html": 307,
+      "Location": "/",
+      "root": 200,
+      "root_and_public_config_equal_frozen_bytes": true
+    },
+    "smoke_harness_correction": "Use Cloudflare canonical / for the entry document instead of expecting 200 from /index.html; no website change or repeated activation."
+  },
+  "final_hosted_closeout": {
+    "verified_at": "2026-11-29T23:37:21.696Z",
+    "source": "Supabase connected read-only SQL and health/security advisors after actual-site smoke",
+    "database": {
+      "schema": 195,
+      "last_migration": "20261129181547",
+      "no_release_window": true,
+      "export_scheduler_active": true,
+      "qa_banned": true,
+      "qa_sessions": 0
+    },
+    "health_lints": [],
+    "security_lints": [
+      {
+        "name": "rls_enabled_no_policy",
+        "level": "INFO",
+        "count": 76,
+        "official_remediation_documentation_path": "/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy"
+      },
+      {
+        "name": "authenticated_security_definer_function_executable",
+        "level": "WARN",
+        "count": 248,
+        "official_remediation_documentation_path": "/docs/guides/database/database-linter?lint=0029_authenticated_security_definer_function_executable"
+      }
+    ],
+    "maintenance_error_attribution": {
+      "window_start": "2026-11-29T23:07:00Z",
+      "window_end": "2026-11-29T23:13:00Z",
+      "requests503": 116,
+      "rpc": "get_my_auth_bootstrap",
+      "after_reopen_verified_window": {
+        "start": "2026-11-29T23:12:20Z",
+        "end": "2026-11-29T23:20:17Z",
+        "requests": 1264,
+        "status": 200,
+        "server_errors": 0
+      }
+    }
+  },
+  "remaining_security_advisories": "The 76 RLS-without-policy INFO findings concern command/private table design; 248 authenticated SECURITY DEFINER WARN findings require the existing per-command session, Family and governance checks. They are not a blanket reason to grant table access. Earlier mutable-search-path, anonymous-definer and leaked-password-policy warnings are absent.",
+  "private_artifact_digests": {
+    "hosted-release-proof.json": "5f215ee2174e0c58b3db90e65bd5b837de1f3acf531de37d6c7f94d6f9c84c60",
+    "external-cutover-capture-proof.json": "ac473dbafcf6b70c345f18dfd20da35396bb7d67b12844b3890c1458dd5bf054",
+    "hosted-product-gate-proof.json": "e5975752d3dd4274c4e5a2f643e7227a069c1a13244979cc4c019ca79c8cddb4",
+    "fixed-browser-result-private.json": "a9cca60112c250ec701ebcefdcb1381bb3fc3258a45649d9af2efc542a1dea04",
+    "active-site-smoke-proof.json": "24879c0fdc379ae7a2c130098b2f7adf725c55007d4212c757e7b997dd4de706",
+    "website-activation-proof.json": "cc53dd484e4d1a5ccb057e2dc2b2b5ac471132b667b59323281839d9a2ae28e3",
+    "source-publication-proof.json": "a622aaf60ad17f9f74e53a3b504176f45db0eeded36af916e9829503377d1a09",
+    "final-hosted-closeout-proof.json": "6001ed014f0f627a63feac668eaa610cdd4ad2376f0017bbf91295bbe82bf811",
+    "canonical-document-readback-proof.json": "a80db2ae4ab2776849a90f1a308303d054d0b3fb261322f452a7736a295d4344",
+    "initial-canonical-redirect-active-site-smoke.mjs": "dae881b46e90f20d90081c14378b00ab6872ebb85eb0642e2ddc0bbdedcc4d91",
+    "active-site-smoke.mjs": "daec903d76f5cbb978a832ee07af936d6368a1d1f6f8d89831ba0c87f1cdd388",
+    "resume-installed-product-browser.mjs": "7fb56bc61a49a6b57744c23bbd236f319755e614150686161db83ee10eefc0bb",
+    "execution-profile.json": "c64a55a63dcbfeab4be637345b93b43293219d49dfbbf2696a7378e0c999d167"
+  },
+  "scope_limits": [
+    "This closes the exact security/website and untimed booking-creation release; full B02 transport/stay companions and governance remain open.",
+    "Actual Cloudflare smoke uses real HTML/config/headers and real hosted reads, with zero product writes; write/recovery acceptance used the frozen release artifact against real hosted Supabase beforehand.",
+    "MapLibre-only bytes are deployed and prior local renderer evidence remains valid; this booking smoke does not qualify every live provider, globe/terrain view or native device.",
+    "Retained preview owner-login and official native-app acceptance remain separate; current preview challenge still redirects to Access.",
+    "Historical proof records retain their original checkpoint values. This rollout outcome supersedes pending activation statements for this exact candidate.",
+    "TREK v5.2.2 including v5.2.1 remains deferred until baseline closure and an owner resume."
+  ],
+  "next": "B02c transport/stay companion identities and Family governance, then B02d full real-backend acceptance. Continue independent local work without inventing external setup requirements.",
+  "outside_chat_action_required_for_this_batch": false
+}

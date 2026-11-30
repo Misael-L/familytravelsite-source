@@ -1,28 +1,28 @@
 {
-  "privateSourceCommit": "bbd8f0a592feeb71fbadb1b09f6be1fd0631e7d1",
-  "privateProductionCommit": "bbd8f0a592feeb71fbadb1b09f6be1fd0631e7d1",
-  "privateCommitSubject": "Bind booking qualification to frozen release artifacts",
-  "publicSourceTag": "source-20261129-bbd8f0a",
+  "privateSourceCommit": "b40122dc79384a07d10b3f5198b3319969f0d9ff",
+  "privateProductionCommit": "b40122dc79384a07d10b3f5198b3319969f0d9ff",
+  "privateCommitSubject": "Prioritize production feedback and repair update and error handling",
+  "publicSourceTag": "source-20261130-b40122d",
   "publicSourceRemote": "https://github.com/Misael-L/familytravelsite-source.git",
   "workersBuildUuid": null,
-  "workersVersionId": "ce9ff1ee-6586-40dd-817b-97bcb8aa0254",
+  "workersVersionId": "622b35b1-e2a6-4b65-921a-1f0601212037",
   "node": "24",
   "buildCommand": "npm run build:web",
   "origin": "https://familytravelsite.lmisael0721.workers.dev",
   "license": "AGPL-3.0-only",
-  "createdAtUtc": "2026-11-29T23:22:38.532083+00:00",
+  "createdAtUtc": "2026-11-30T00:38:27.302503+00:00",
   "deploymentBinding": "caller-supplied-version",
   "sanitization": {
     "policy": "family.website-component.v1",
-    "privateCommit": "bbd8f0a592feeb71fbadb1b09f6be1fd0631e7d1",
+    "privateCommit": "b40122dc79384a07d10b3f5198b3319969f0d9ff",
     "componentPolicyPath": "scripts/family/website-source-publication-policy.json",
-    "componentPolicySha256": "992603704f3402c46985445678eb1905e190ad5843e4ef6fe445339e5ceba505",
+    "componentPolicySha256": "d6364358ead6f9e13eb0b7b342ecb2daa69f22abd98aca7ace870b50fbf8590a",
     "requiredMapProfile": "maplibre-only-v1",
-    "trackedFiles": 19618,
-    "sourceFilesRetained": 18938,
+    "trackedFiles": 19655,
+    "sourceFilesRetained": 18955,
     "allRetainedBytesAndModesMatchGit": true,
-    "retainedManifestSha256": "82c2020b9fbbf4d9246a6e908a48cc8e4ad9858313bceb7ba1348f09c596c96b",
-    "exclusionsSha256": "a31d9aa730b889144e10e8be03c622329cd20102d73935a523fb8dfb0a6d16d9",
+    "retainedManifestSha256": "c5bbe997abb5b571de03491f220e7929efeab98d9e4d5aac84b7d997a53e81e0",
+    "exclusionsSha256": "a581e50b7ad6b800d547b431981b75002de4040d4f6094b0987592b6b649c513",
     "omissions": [
       {
         "path": ".cursor/plans/existing-family-backend-integration.plan.md",
@@ -190,6 +190,20 @@
         "mode": "100644",
         "bytes": 8493,
         "sha256": "0979a13a26f7910c3dd1c4df5b2aec2890b99d3a9a4443b542d593d2da97318c",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "docs/backend-origin/release195-execution-procedure.md",
+        "mode": "100644",
+        "bytes": 13297,
+        "sha256": "a6f29cb1f42d9f871e4245fbd3a1bdaa95c59f50c3522b358ae9fd7680d20768",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "docs/backend-origin/release195-migrations.json",
+        "mode": "100644",
+        "bytes": 3563,
+        "sha256": "23772c527896282cbd6258c3c09bcb5156c5d98643d373ef583202c9a3de585e",
         "reason": "separate_private_backend_component"
       },
       {
@@ -1331,6 +1345,83 @@
         "mode": "100644",
         "bytes": 9867,
         "sha256": "c13bcc6505d523e0cd1c862bb5dfe91a67ef62160590dd131acabc2f144c0974",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release195_admission.py",
+        "mode": "100644",
+        "bytes": 3492,
+        "sha256": "34f1992a4fd6c87e71c91e1d76dc26fd90a39c61f020e0be5d78e7fb57cd5302",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release195_admission.test.py",
+        "mode": "100644",
+        "bytes": 9775,
+        "sha256": "d5a57c66610debee3549a1a9a9fa087977691aa0255205b97b2b1d2ee057e7ab",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release195_driver.py",
+        "mode": "100644",
+        "bytes": 21639,
+        "sha256": "060688aed7abd0ec6b582c1af4b00542c07428c929786176cfedd931bd13c583",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release195_driver.test.py",
+        "mode": "100644",
+        "bytes": 15941,
+        "sha256": "470a35736dc47361d39e963056c2a906780d2e8d7d6f0b6ce9ad7ac49c87f3b3",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release195_execution.py",
+        "mode": "100644",
+        "bytes": 9147,
+        "sha256": "906ebe25e0f2aab56b739577a4db46c37aee0f7c9a53bd5f59de2c2e039ed2b7",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release195_execution.test.py",
+        "mode": "100644",
+        "bytes": 8067,
+        "sha256": "961f8d61a15c0e7db8e3a1e35a8e9e0cfdaf75fe35ddb7e14dc65ce7fb0b1b2d",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release195_journal.py",
+        "mode": "100644",
+        "bytes": 19928,
+        "sha256": "b29e98f796e2ad89a1fceea0ef19f07b605414a4b40d97bc32d2c1c381c9bb94",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release195_packet.py",
+        "mode": "100644",
+        "bytes": 11317,
+        "sha256": "e8f244bf00ee70426cd16da28574bb8f4b9d5035beb0d765b101438dc7636c4c",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release195_packet.test.py",
+        "mode": "100644",
+        "bytes": 8539,
+        "sha256": "7a0f5ca47ddcae2b7f43f0a878eceed5f8ebc5deb361ca5a9e6685e9c21e3b6f",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release195_sequence.py",
+        "mode": "100644",
+        "bytes": 14690,
+        "sha256": "104b136de3221fd69b8f3f3de08ab71674f6cca94d61f618cf774100afc86662",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release195_sequence.test.py",
+        "mode": "100644",
+        "bytes": 25645,
+        "sha256": "843b9a7fc246eede7715cddeb26a185b42e8872dbbccb5252b4ce3bc53961250",
         "reason": "separate_private_backend_component"
       },
       {
@@ -3154,6 +3245,13 @@
         "reason": "separate_private_backend_component"
       },
       {
+        "path": "supabase/tests/booking_creation_fixture_guard.test.py",
+        "mode": "100644",
+        "bytes": 2857,
+        "sha256": "89c63b753444154f585ce4a7c9b2fcf5c415df236df25c49b31345d233d9b39c",
+        "reason": "separate_private_backend_component"
+      },
+      {
         "path": "supabase/tests/booking_creation_http.README.md",
         "mode": "100644",
         "bytes": 2796,
@@ -3170,8 +3268,8 @@
       {
         "path": "supabase/tests/booking_creation_http_fixture.py",
         "mode": "100644",
-        "bytes": 19588,
-        "sha256": "0997bb817987f9acc4e64a8c9f4db3d3f349a8ec24dbb6fc2abf150b477b768f",
+        "bytes": 21930,
+        "sha256": "ebcd5b72a921f1d6732fcc4efe59d72a8b55e581b3010836a6d2a7590efb1f8a",
         "reason": "separate_private_backend_component"
       },
       {
@@ -4393,6 +4491,41 @@
         "reason": "separate_private_backend_component"
       },
       {
+        "path": "supabase/tests/rehearse_release195.py",
+        "mode": "100644",
+        "bytes": 20302,
+        "sha256": "3dd2fbdeffba17dc54efa5abf71990f2c78face2a17c93c4581c8cebcd97f326",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/rehearse_release195_batch.py",
+        "mode": "100644",
+        "bytes": 7453,
+        "sha256": "0166f2976caaf81196e38925abd408b878116a78668ca8d01b90c5d1fc2e629d",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/rehearse_release195_driver.py",
+        "mode": "100644",
+        "bytes": 5192,
+        "sha256": "3a809fce1c99d4552d61336be849e101ad0ce9513c274bab77810a85dd1f64fd",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/rehearse_release195_execution.py",
+        "mode": "100644",
+        "bytes": 24675,
+        "sha256": "97035bbaeb9df02484175fcdce8cbe6bb8e037037c53043763b4850a2ba27e13",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/rehearse_release195_sequence.py",
+        "mode": "100644",
+        "bytes": 20536,
+        "sha256": "c594be535af3478ad9114632e7846a906235d435260f3e722b7466fa26f78622",
+        "reason": "separate_private_backend_component"
+      },
+      {
         "path": "supabase/tests/rehearse_saved_locations.py",
         "mode": "100644",
         "bytes": 8389,
@@ -4502,6 +4635,13 @@
         "mode": "100644",
         "bytes": 12032,
         "sha256": "8c7423e578a54639bc1b09791a655d1be6b8b750d700a3b145af376e7c3e4f2b",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/release195_sequence_fixture.py",
+        "mode": "100644",
+        "bytes": 8854,
+        "sha256": "1f68d9703a93e933c2f2da74e53ddf7a484e76454a76e36bde215b74ec8d579a",
         "reason": "separate_private_backend_component"
       },
       {
@@ -4791,6 +4931,6 @@
   "sourceComponent": "website",
   "buildEnvironment": {
     "FAMILY_MAP_DISTRIBUTION": "maplibre-only-v1",
-    "FAMILY_SOURCE_COMMIT": "bbd8f0a592feeb71fbadb1b09f6be1fd0631e7d1"
+    "FAMILY_SOURCE_COMMIT": "b40122dc79384a07d10b3f5198b3319969f0d9ff"
   }
 }

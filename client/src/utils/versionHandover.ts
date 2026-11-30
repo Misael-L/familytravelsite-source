@@ -123,7 +123,7 @@ export function offersNewBuild(version: string | null): boolean {
 }
 
 /** How long a reload the user asked for waits for the new worker to take over. */
-const SWITCH_WAIT_MS = 20_000
+const SWITCH_WAIT_MS = 5_000
 
 /**
  * The user asked for the build the server runs now, from the notice a release
@@ -139,11 +139,12 @@ const SWITCH_WAIT_MS = 20_000
  * a takeover.
  */
 export async function switchToServerVersion(version: string): Promise<void> {
-  let reg: ServiceWorkerRegistration | undefined
-  try {
-    reg = 'serviceWorker' in navigator ? await navigator.serviceWorker.getRegistration() : undefined
-  } catch {
-    reg = undefined
+  const deadline = Date.now() + SWITCH_WAIT_MS
+  const reg = await registrationForSwitch()
+  if (reg === null) {
+    // Discovery stalled: preserve the next launch's handover guard.
+    reloadFresh()
+    return
   }
   // Without a worker the reload goes to the network. A worker that replaced the
   // one that served this page answers it with the new build already; one that
@@ -153,7 +154,7 @@ export async function switchToServerVersion(version: string): Promise<void> {
     reloadOnce(version)
     return
   }
-  const outcome = await waitForTakeover(reg, version)
+  const outcome = await waitForTakeover(reg, version, Math.max(0, deadline - Date.now()))
   if (outcome === 'stalled') reloadFresh()
   else reloadOnce(version)
 }
@@ -161,29 +162,54 @@ export async function switchToServerVersion(version: string): Promise<void> {
 /** How a requested handover ended: the new worker took over, there was none, or it did not get there. */
 type Takeover = 'took-over' | 'unchanged' | 'stalled'
 
-function waitForTakeover(reg: ServiceWorkerRegistration, version: string): Promise<Takeover> {
+/** null denotes a timed-out lookup; no later answer can start a second handover. */
+function registrationForSwitch(): Promise<ServiceWorkerRegistration | undefined | null> {
   return new Promise(resolve => {
     let settled = false
+    const done = (registration: ServiceWorkerRegistration | undefined | null) => {
+      if (settled) return
+      settled = true
+      clearTimeout(timer)
+      resolve(registration)
+    }
+    const timer = setTimeout(() => done(null), SWITCH_WAIT_MS)
+    void Promise.resolve().then(() =>
+      'serviceWorker' in navigator ? navigator.serviceWorker.getRegistration() : undefined
+    ).then(done, () => done(undefined))
+  })
+}
+
+function waitForTakeover(reg: ServiceWorkerRegistration, version: string, remainingMs: number): Promise<Takeover> {
+  return new Promise(resolve => {
+    let settled = false
+    let incoming: ServiceWorker | null = null
+    const container = navigator.serviceWorker
+    const changed = () => {
+      if (settled) return
+      markApplied(version)
+      done('took-over')
+    }
+    const stateChanged = () => {
+      if (incoming?.state === 'redundant') done('stalled')
+    }
     const done = (outcome: Takeover): void => {
       if (settled) return
       settled = true
       clearTimeout(timer)
+      container.removeEventListener('controllerchange', changed)
+      incoming?.removeEventListener('statechange', stateChanged)
       resolve(outcome)
     }
-    const timer = setTimeout(() => done('stalled'), SWITCH_WAIT_MS)
-    navigator.serviceWorker.addEventListener('controllerchange', () => {
-      markApplied(version)
-      done('took-over')
-    }, { once: true })
-    reg.update().then(() => {
-      const incoming = reg.installing ?? reg.waiting
+    const timer = setTimeout(() => done('stalled'), remainingMs)
+    container.addEventListener('controllerchange', changed)
+    void Promise.resolve().then(() => reg.update()).then(() => {
+      if (settled) return
+      incoming = reg.installing ?? reg.waiting
       if (!incoming) {
         done('unchanged')
         return
       }
-      incoming.addEventListener('statechange', () => {
-        if (incoming.state === 'redundant') done('stalled')
-      })
+      incoming.addEventListener('statechange', stateChanged)
     }, () => done('stalled'))
   })
 }

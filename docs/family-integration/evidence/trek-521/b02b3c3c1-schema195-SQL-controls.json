@@ -1,0 +1,295 @@
+{
+  "format": "family-schema195-SQL-controls-evidence.v1",
+  "date": "2026-11-29",
+  "status": "SQL_controls_locally_qualified_packet_driver_pending",
+  "code_commit": "c32444640a3be90b3ffc563b0caef97d9e1702bf",
+  "source_policy_commit": "b35278da06aab46050a5d7fa1a303e54f9fc9050",
+  "SQL_rehearsal": {
+    "format": "family-release195-SQL-controls.v1",
+    "passed": 30,
+    "failed": 0,
+    "skipped": 0,
+    "checks": [
+      {
+        "name": "fresh186_canonical_source_real_platform_no_source_Family_rows",
+        "passed": true
+      },
+      {
+        "name": "real_non_superuser_CLI_identity_and_runway_guard",
+        "passed": true
+      },
+      {
+        "name": "missing_scheduler_permission_refused_before_controls_exist",
+        "passed": true
+      },
+      {
+        "name": "missing_request_hook_permission_refused_before_controls_exist",
+        "passed": true
+      },
+      {
+        "name": "untouched186_window_can_abort_and_restore_all_original_service_grants",
+        "passed": true
+      },
+      {
+        "name": "three_API_roles_and_baseline_service_commands_paused",
+        "passed": true
+      },
+      {
+        "name": "migration_187_failure_restores_original_window_and_data",
+        "passed": true
+      },
+      {
+        "name": "migration_188_failure_restores_original_window_and_data",
+        "passed": true
+      },
+      {
+        "name": "migration_189_failure_restores_original_window_and_data",
+        "passed": true
+      },
+      {
+        "name": "migration_190_failure_restores_original_window_and_data",
+        "passed": true
+      },
+      {
+        "name": "migration_191_failure_restores_original_window_and_data",
+        "passed": true
+      },
+      {
+        "name": "migration_192_failure_restores_original_window_and_data",
+        "passed": true
+      },
+      {
+        "name": "migration_193_failure_restores_original_window_and_data",
+        "passed": true
+      },
+      {
+        "name": "migration_194_failure_restores_original_window_and_data",
+        "passed": true
+      },
+      {
+        "name": "migration_195_failure_restores_original_window_and_data",
+        "passed": true
+      },
+      {
+        "name": "real_capture_and_nine_file_commit",
+        "passed": true
+      },
+      {
+        "name": "authenticated_booking_commands_stay_paused_after_native_declaration",
+        "passed": true
+      },
+      {
+        "name": "native_context_definition_has_planned195_revision",
+        "passed": true
+      },
+      {
+        "name": "unplanned_booking_regrant_refused",
+        "passed": true
+      },
+      {
+        "name": "altered_booking_definition_refused",
+        "passed": true
+      },
+      {
+        "name": "wrong_window_recovery_refused",
+        "passed": true
+      },
+      {
+        "name": "ordinary_profile_refuses_renewed_CLI_context",
+        "passed": true
+      },
+      {
+        "name": "explicit195_handoff_keeps_admission_closed",
+        "passed": true
+      },
+      {
+        "name": "recovery_replay_refused",
+        "passed": true
+      },
+      {
+        "name": "reopen_restores_only_authenticated_booking_execution",
+        "passed": true
+      },
+      {
+        "name": "retired_export_commands_stay_retired",
+        "passed": true
+      },
+      {
+        "name": "original_trip_days_booking_dates_and_legacy_export_preserved",
+        "passed": true
+      },
+      {
+        "name": "temporary_controls_removed_scheduler_inventory_restored",
+        "passed": true
+      },
+      {
+        "name": "real_API_native_capability_and_direct_authority",
+        "passed": true
+      },
+      {
+        "name": "real_API_post_reopen_creation_is_idempotent",
+        "passed": true
+      }
+    ],
+    "schema": 195,
+    "pending_files": 9,
+    "synthetic_data_only": true,
+    "source_read_only": true,
+    "owned_RAM_only": true,
+    "global_cron_execution": "off",
+    "unix_fixture_operator_transport": true,
+    "hosted_operator_transport_qualified": false,
+    "hosted_changes": 0,
+    "full_release_admission": false,
+    "source_sha256": {
+      "scripts/family/release195_operator.py": "8e4bbc0310089c1dfd06e9eb7d8ff902fb01ddb8432f3329aaebda86b9f44d48",
+      "scripts/family/release195_maintenance.py": "dbddfa526e6a39f422ccf4f0f96f08db4ff9b43c8436a059c62723362e936e79",
+      "scripts/family/release195_media.py": "507b8b599870ee54ded53cf4b74083d23e1a59351d6e4751fae6695564ca58e2",
+      "scripts/family/release195_recovery.py": "28ad145ab145ffbbf06713a15cdba81febbc22a3432e8eb416a07866aa676f59",
+      "docs/backend-origin/release195-migrations.json": "23772c527896282cbd6258c3c09bcb5156c5d98643d373ef583202c9a3de585e",
+      "supabase/tests/rehearse_release195.py": "171d3acdc80ffc276eb2c954824e84a69e3259fbb6a51ed256c58a8c5e85639c",
+      "supabase/tests/booking_creation_http_fixture.py": "231def204be7828c0c408ea12fd7172ce4e4302985d42b7260490f567e4e56e6"
+    },
+    "dispatcher_binding_is_fixture_attestation_not_hosted_inspection": true,
+    "operator_is_real_non_superuser_database_owner": true
+  },
+  "contract_tests": [
+    {
+      "suite": "schema195_controls",
+      "passed": 11,
+      "failed": 0
+    },
+    {
+      "suite": "historical193_maintenance",
+      "passed": 13,
+      "failed": 0
+    },
+    {
+      "suite": "historical193_recovery",
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "suite": "shared_media_controller",
+      "passed": 20,
+      "failed": 0
+    }
+  ],
+  "default_fixture_regression": {
+    "format": "family-booking-real-auth-http-proof.v1",
+    "tests": 16,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "HTTP_calls": 100,
+    "real_password_login": true,
+    "real_TOTP_verification": true,
+    "real_PostgREST": true,
+    "claim_injection": false,
+    "schema": 194,
+    "images": {
+      "db": "sha256:7f9767b254b1c1fbb6621fa2224d1a7dc11b9d149c554ea749643bb1d921559f",
+      "auth": "sha256:55317705734c469aa56fde1b0915480102863e3cc2a50b8431d451b1d838d687",
+      "rest": "sha256:b9d08b0ef5306d50304e6e05bfc88ca35a04bcddc7a1c3d38950b8df70a5ebda"
+    },
+    "migration_sha256": {
+      "20261127053613_family_private_api_assurance.sql": "e32c47523811b565a270deb61ad50dbdb236b09b4b522e8f8879dc0763c56fa0",
+      "20261127062547_family_invitation_request_boundary.sql": "2a77834224be67474008a7b26fbc237aeb7c56d722d51e566792030391f74ba8",
+      "20261127064913_family_trip_file_read_boundary.sql": "0bbdd056ee4a79126e4109d1b841fc16f88005c2fb49e06ca34a43cc94c81d15",
+      "20261127071209_family_registered_image_boundary.sql": "7b7eaefd7b33bd6d0bd8f86c4d0914098db7a233189a9bd0671b07779be23058",
+      "20261128223911_family_export_attempt_fencing.sql": "f7fe8b9b50114130437809fa1498b7166294b4474c4b11540ad63c56ad6d2e6b",
+      "20261128230529_family_export_artifact_retention.sql": "e4191f71ef08d3015c363c3339eb317700effa2477d8ae30340ddb1236886708",
+      "20261129125731_family_observed_booking_creation.sql": "766cfeee729201f3998959a8f7bc2edd5ebd3961e211220f48760ddefdf84b14"
+    },
+    "fixtures_only": true,
+    "hosted_changes": 0,
+    "source_sha256": {
+      "supabase/tests/booking_creation_http.py": "8112901f90a433c9bc0811eb992f40af07b4f4e7b8f962e81955082736f0b745",
+      "supabase/tests/booking_creation_http_fixture.py": "231def204be7828c0c408ea12fd7172ce4e4302985d42b7260490f567e4e56e6"
+    }
+  },
+  "source_publication": {
+    "source_commit": "b35278da06aab46050a5d7fa1a303e54f9fc9050",
+    "tracked_files": 19626,
+    "retained_files": 18944,
+    "exclusions": 682,
+    "exact_policy_matches": true,
+    "exclusions_sha256": "85a711c2462083eecf26a9bb6468fa9a393d4b2b0bd00a23b8a28aaf5f5fe529",
+    "policy_sha256": "844b354f9229fda21af7497cc52baa1a0cafa0db92873d0b8c404396ef8f151e",
+    "retained_manifest_sha256": "2bc47d90913852195f34b1bfbbbb6a46c873776a51b5bf37a9a8decbab42b7ff",
+    "published": false,
+    "publication_tests_passed": 27,
+    "source_scan_changed_files": 9,
+    "exact_private_manifest_exclusion_added_after_export_refusal": true
+  },
+  "historical_193_modules_unchanged": [
+    "scripts/family/release_maintenance.py",
+    "scripts/family/release_recovery.py",
+    "scripts/family/release_operator.py",
+    "scripts/family/release_media.py",
+    "scripts/backend/release_packet.py",
+    "scripts/backend/release_admission.py",
+    "scripts/backend/release_driver.py",
+    "scripts/backend/release_journal.py",
+    "scripts/backend/release_sequence.py"
+  ],
+  "new_controls": {
+    "versioned_195_operator_maintenance_media_recovery": true,
+    "pending_files": 9,
+    "baseline": 186,
+    "target": 195,
+    "commands": 16,
+    "export_service_role_commands": 13,
+    "booking_authenticated_only_commands": 3,
+    "retired_export_commands_remain_retired": 4,
+    "exact_command_definition_and_grant_checks": true,
+    "planned_195_context_regrant_reclosed_before_commit": true,
+    "managed_permission_checks_before_pause": true,
+    "recovery_may_change_only_finite_CLI_credential_expiry": true,
+    "recovery_requires_original_context_digest_and_generation": true,
+    "maximum_recoveries": 3,
+    "automatic_replay_renewal_reopen_or_session_termination": false,
+    "all_nine_failure_injections_reached_SQLSTATE_22012": true,
+    "original_trip_seven_numbered_days_booking_calendar_row_and_legacy_export_preserved": true,
+    "post_reopen_real_API_creation_retry_creates_exactly_one_booking": true
+  },
+  "qualification_limits": [
+    "Synthetic isolated local platform only; source database not reset or copied with Family rows.",
+    "A genuine non-superuser database-owner role uses explicitly modeled scheduler, request-hook, activity and backup privileges. Missing required permissions are refused before pause.",
+    "The operator uses private-container Unix trust. Hosted TLS, password authentication, credential issuance and platform permissions remain unqualified by this rehearsal.",
+    "The dispatcher digest is an explicit fixture attestation, not evidence that a hosted Edge Function was inspected or installed.",
+    "Real default Auth/PostgREST regression is schema194; the new maintenance rehearsal and post-reopen API are schema195.",
+    "Schema195 packet, admission reader, driver, sequence and journal have not been implemented by this checkpoint. Historical193 modules remain byte-identical and reject195.",
+    "The earlier exact website artifact remains pinned to bbd8f0a. App inputs are unchanged; no new website build or browser claim is made by this checkpoint."
+  ],
+  "fixture_corrections_before_final_pass": [
+    "Separate initdb bootstrap and non-superuser managed owner; correct database ownership.",
+    "Model required scheduler/request-hook permissions and use the existing bounded canary-settling step.",
+    "Read the privileged global cron setting through the isolated bootstrap connection without broadening operator grants.",
+    "Preserve the calendar row already created by the canonical reservation trigger."
+  ],
+  "cleanup": {
+    "all_fixture_generations_removed": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g",
+      "h",
+      "i"
+    ],
+    "default_regression_owned_resources_removed": true,
+    "source_database_untouched": true,
+    "RAM_released": true,
+    "private_captures_not_committed": true
+  },
+  "app_inputs_sha256": "2012708228953643cf6b1f80ab8e6e8a612ec0a7f69546f59832eced3ddd3810",
+  "next": "B02b3c3c2: version195 packet/admission/driver/sequence and exact recovery bindings; then fresh exact source/artifact binding and hosted read-only preflight. No action is currently required from the user.",
+  "full_release_admission": false,
+  "hosted_changes": 0,
+  "source_published": false,
+  "website_uploaded": false,
+  "production_changed": false
+}

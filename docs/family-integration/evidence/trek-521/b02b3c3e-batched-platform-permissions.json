@@ -1,0 +1,343 @@
+{
+  "format": "family-schema195-batched-native-permissions-evidence.v1",
+  "date": "2026-11-29",
+  "base_commit": "9e745ab77",
+  "status": "native_SQL_and_latency_fix_qualified_whole_driver_requalification_pending",
+  "supersedes_SQL_controls_proof": "b02b3c3c3a-native-platform-permissions.json",
+  "historical_proof_preserved_sha256": "e9f1c4df0b2c03e9a5913eea9896ec64c56dc3e7e5fc80ef8a723541ccdee999",
+  "SQL_rehearsal": {
+    "format": "family-release195-SQL-controls.v1",
+    "passed": 32,
+    "failed": 0,
+    "skipped": 0,
+    "checks": [
+      {
+        "name": "managed_platform_needs_no_direct_cron_update_or_parameter_ACL",
+        "passed": true
+      },
+      {
+        "name": "fresh186_canonical_source_real_platform_no_source_Family_rows",
+        "passed": true
+      },
+      {
+        "name": "real_non_superuser_CLI_identity_and_runway_guard",
+        "passed": true
+      },
+      {
+        "name": "missing_scheduler_permission_refused_before_controls_exist",
+        "passed": true
+      },
+      {
+        "name": "missing_request_hook_permission_refused_before_controls_exist",
+        "passed": true
+      },
+      {
+        "name": "missing_native_setting_allowlist_refused_before_controls_exist",
+        "passed": true
+      },
+      {
+        "name": "untouched186_window_can_abort_and_restore_all_original_service_grants",
+        "passed": true
+      },
+      {
+        "name": "three_API_roles_and_baseline_service_commands_paused",
+        "passed": true
+      },
+      {
+        "name": "migration_187_failure_restores_original_window_and_data",
+        "passed": true
+      },
+      {
+        "name": "migration_188_failure_restores_original_window_and_data",
+        "passed": true
+      },
+      {
+        "name": "migration_189_failure_restores_original_window_and_data",
+        "passed": true
+      },
+      {
+        "name": "migration_190_failure_restores_original_window_and_data",
+        "passed": true
+      },
+      {
+        "name": "migration_191_failure_restores_original_window_and_data",
+        "passed": true
+      },
+      {
+        "name": "migration_192_failure_restores_original_window_and_data",
+        "passed": true
+      },
+      {
+        "name": "migration_193_failure_restores_original_window_and_data",
+        "passed": true
+      },
+      {
+        "name": "migration_194_failure_restores_original_window_and_data",
+        "passed": true
+      },
+      {
+        "name": "migration_195_failure_restores_original_window_and_data",
+        "passed": true
+      },
+      {
+        "name": "real_capture_and_nine_file_commit",
+        "passed": true
+      },
+      {
+        "name": "authenticated_booking_commands_stay_paused_after_native_declaration",
+        "passed": true
+      },
+      {
+        "name": "native_context_definition_has_planned195_revision",
+        "passed": true
+      },
+      {
+        "name": "unplanned_booking_regrant_refused",
+        "passed": true
+      },
+      {
+        "name": "altered_booking_definition_refused",
+        "passed": true
+      },
+      {
+        "name": "wrong_window_recovery_refused",
+        "passed": true
+      },
+      {
+        "name": "ordinary_profile_refuses_renewed_CLI_context",
+        "passed": true
+      },
+      {
+        "name": "explicit195_handoff_keeps_admission_closed",
+        "passed": true
+      },
+      {
+        "name": "recovery_replay_refused",
+        "passed": true
+      },
+      {
+        "name": "reopen_restores_only_authenticated_booking_execution",
+        "passed": true
+      },
+      {
+        "name": "retired_export_commands_stay_retired",
+        "passed": true
+      },
+      {
+        "name": "original_trip_days_booking_dates_and_legacy_export_preserved",
+        "passed": true
+      },
+      {
+        "name": "temporary_controls_removed_scheduler_inventory_restored",
+        "passed": true
+      },
+      {
+        "name": "real_API_native_capability_and_direct_authority",
+        "passed": true
+      },
+      {
+        "name": "real_API_post_reopen_creation_is_idempotent",
+        "passed": true
+      }
+    ],
+    "schema": 195,
+    "pending_files": 9,
+    "synthetic_data_only": true,
+    "source_read_only": true,
+    "owned_RAM_only": true,
+    "global_cron_execution": "off",
+    "unix_fixture_operator_transport": true,
+    "hosted_operator_transport_qualified": false,
+    "hosted_changes": 0,
+    "full_release_admission": false,
+    "source_sha256": {
+      "scripts/family/release195_operator.py": "8e4bbc0310089c1dfd06e9eb7d8ff902fb01ddb8432f3329aaebda86b9f44d48",
+      "scripts/family/release195_maintenance.py": "76be39c7b16c91ab229e360442cc019ea4191e0616616dd8004b594ab13f6589",
+      "scripts/family/release195_media.py": "507b8b599870ee54ded53cf4b74083d23e1a59351d6e4751fae6695564ca58e2",
+      "scripts/family/release195_recovery.py": "28ad145ab145ffbbf06713a15cdba81febbc22a3432e8eb416a07866aa676f59",
+      "docs/backend-origin/release195-migrations.json": "23772c527896282cbd6258c3c09bcb5156c5d98643d373ef583202c9a3de585e",
+      "supabase/tests/rehearse_release195.py": "3dd2fbdeffba17dc54efa5abf71990f2c78face2a17c93c4581c8cebcd97f326",
+      "supabase/tests/booking_creation_http_fixture.py": "ebcd5b72a921f1d6732fcc4efe59d72a8b55e581b3010836a6d2a7590efb1f8a"
+    },
+    "dispatcher_binding_is_fixture_attestation_not_hosted_inspection": true,
+    "operator_is_real_non_superuser_database_owner": true
+  },
+  "SQL_driver_poststate": {
+    "format": "family-release195-driver-SQL-queries.v1",
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "checks": [
+      {
+        "name": "real_driver_expected_poststate_has_exact16_definitions_and_execution_roles",
+        "passed": true
+      },
+      {
+        "name": "real_reopen_matches_predicted_complete_poststate",
+        "passed": true
+      },
+      {
+        "name": "real_driver_facts_observe195_and_closed_historical_window",
+        "passed": true
+      },
+      {
+        "name": "real_driver_poststate_detects_booking_grant_drift_without_persisting_it",
+        "passed": true
+      },
+      {
+        "name": "real_driver_poststate_detects_booking_definition_drift_without_persisting_it",
+        "passed": true
+      }
+    ],
+    "underlying_SQL_cases": 32,
+    "predicted_poststate_sha256": "0b7423cba81b81bff4b0c3d01d6f0f9a9c24243971e6e4acd2a0f9feec4a578b",
+    "source_sha256": {
+      "scripts/backend/release195_journal.py": "b29e98f796e2ad89a1fceea0ef19f07b605414a4b40d97bc32d2c1c381c9bb94",
+      "scripts/backend/release195_sequence.py": "104b136de3221fd69b8f3f3de08ab71674f6cca94d61f618cf774100afc86662",
+      "scripts/backend/release195_packet.py": "5ad216f1e4c755a8b6c4d5fe5e2a2791b0a0900a81ccab3d294ec7971bb215ab",
+      "scripts/backend/release195_driver.py": "060688aed7abd0ec6b582c1af4b00542c07428c929786176cfedd931bd13c583",
+      "scripts/backend/release195_admission.py": "34f1992a4fd6c87e71c91e1d76dc26fd90a39c61f020e0be5d78e7fb57cd5302",
+      "supabase/tests/rehearse_release195_driver.py": "3a809fce1c99d4552d61336be849e101ad0ce9513c274bab77810a85dd1f64fd"
+    },
+    "real_PostgreSQL": true,
+    "synthetic_data_only": true,
+    "SQL_leaf_injected_into_owned_Unix_channel": true,
+    "whole_driver_acceptance": false,
+    "hosted_transport_or_installation_qualified": false,
+    "hosted_changes": 0,
+    "cleanup": {
+      "only_owned_resources_removed": true,
+      "RAM_released": true,
+      "source_untouched": true,
+      "hosted_changes": 0
+    }
+  },
+  "SQL_cleanup": {
+    "only_owned_resources_removed": true,
+    "RAM_released": true,
+    "source_untouched": true,
+    "hosted_changes": 0
+  },
+  "latency_qualification": {
+    "format": "family-release195-single-command-latency-proof.v1",
+    "checks": [
+      {
+        "name": "canonical186_and_populated_day_booking_export_graph",
+        "passed": true
+      },
+      {
+        "name": "one_invoker_command_executes_all_exact195_receipts_and_explicit_rollback",
+        "passed": true
+      },
+      {
+        "name": "forced_failure_after_file_1_rolls_back_group",
+        "passed": true
+      },
+      {
+        "name": "forced_failure_after_file_2_rolls_back_group",
+        "passed": true
+      },
+      {
+        "name": "forced_failure_after_file_3_rolls_back_group",
+        "passed": true
+      },
+      {
+        "name": "forced_failure_after_file_4_rolls_back_group",
+        "passed": true
+      },
+      {
+        "name": "forced_failure_after_file_5_rolls_back_group",
+        "passed": true
+      },
+      {
+        "name": "forced_failure_after_file_6_rolls_back_group",
+        "passed": true
+      },
+      {
+        "name": "forced_failure_after_file_7_rolls_back_group",
+        "passed": true
+      },
+      {
+        "name": "forced_failure_after_file_8_rolls_back_group",
+        "passed": true
+      },
+      {
+        "name": "forced_failure_after_file_9_rolls_back_group",
+        "passed": true
+      },
+      {
+        "name": "legacy_interactive_transport_exceeds_unchanged20_second_limit",
+        "passed": true
+      },
+      {
+        "name": "single_command_group_commits_under_same20_second_limit_and250ms_delay",
+        "passed": true
+      },
+      {
+        "name": "all_exact_source_receipts_committed",
+        "passed": true
+      },
+      {
+        "name": "original_seven_day_booking_export_graph_preserved",
+        "passed": true
+      },
+      {
+        "name": "normal_private_role_and_credential_profile_preserved",
+        "passed": true
+      }
+    ],
+    "passed": 16,
+    "failed": 0,
+    "skipped": 0,
+    "server_response_delay_seconds": 0.25,
+    "request_deadline_seconds": 20,
+    "legacy_group_seconds_before_abort": 20.013392208027653,
+    "single_command_group_seconds": 1.083003000007011,
+    "physical_psql_SCRAM_TLS_verify_full": true,
+    "native_Supautils_permissions": true,
+    "injected_failure_rollbacks": 9,
+    "migration_files_unchanged": {
+      "20261127043658_family_security_session_and_profile_boundary.sql": "f77790bf739ccd979ecc712d2eb7dce3623875d28b890c24baaa4fabcc5b6ab1",
+      "20261127053613_family_private_api_assurance.sql": "e32c47523811b565a270deb61ad50dbdb236b09b4b522e8f8879dc0763c56fa0",
+      "20261127062547_family_invitation_request_boundary.sql": "2a77834224be67474008a7b26fbc237aeb7c56d722d51e566792030391f74ba8",
+      "20261127064913_family_trip_file_read_boundary.sql": "0bbdd056ee4a79126e4109d1b841fc16f88005c2fb49e06ca34a43cc94c81d15",
+      "20261127071209_family_registered_image_boundary.sql": "7b7eaefd7b33bd6d0bd8f86c4d0914098db7a233189a9bd0671b07779be23058",
+      "20261128223911_family_export_attempt_fencing.sql": "f7fe8b9b50114130437809fa1498b7166294b4474c4b11540ad63c56ad6d2e6b",
+      "20261128230529_family_export_artifact_retention.sql": "e4191f71ef08d3015c363c3339eb317700effa2477d8ae30340ddb1236886708",
+      "20261129125731_family_observed_booking_creation.sql": "766cfeee729201f3998959a8f7bc2edd5ebd3961e211220f48760ddefdf84b14",
+      "20261129181547_family_native_booking_creation_admission.sql": "a742dbb831cda8da83066bb8b611a239f10ecf07723ae0b536f8691d56ed1e1f"
+    },
+    "source_sha256": {
+      "scripts/family/release195_maintenance.py": "76be39c7b16c91ab229e360442cc019ea4191e0616616dd8004b594ab13f6589",
+      "supabase/tests/rehearse_release195_batch.py": "0166f2976caaf81196e38925abd408b878116a78668ca8d01b90c5d1fc2e629d"
+    },
+    "same_owner_transaction_and_guarded_contents": true,
+    "production_mutations": 0,
+    "full_hosted_acceptance": false
+  },
+  "latency_cleanup": {
+    "only_owned_resources_removed": true,
+    "RAM_released": true,
+    "source_untouched": true,
+    "hosted_changes": 0
+  },
+  "capture_admission": {
+    "driver_unit_tests_passed": 21,
+    "private_package_tests_passed": 6,
+    "before_external_checkpoint_or_pause": true,
+    "missing_symlink_permissions_and_inode_replacement_refused": true
+  },
+  "all_nine_migration_files_unchanged": true,
+  "SQL_request_deadlines_and_guard_authority_unchanged": true,
+  "hosted_schema_after_explicit_abort": 186,
+  "hosted_write_admission_restored": true,
+  "export_scheduler_restored": true,
+  "QA_disabled_and_sessions_zero": true,
+  "hosted_changes_in_qualification": 0,
+  "full_release_admission": false,
+  "limits": [
+    "The latency relay is owned loopback modeling, not a measured production latency estimate.",
+    "Native SQL control and poststate tests do not substitute for complete executor/Management/browser qualification.",
+    "The earlier production attempts were aborted; their journals and captures remain preserved. No Edge/Auth policy/source/website rollout occurred."
+  ]
+}

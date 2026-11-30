@@ -118,7 +118,7 @@ function refused(taskEnabled: boolean, primary?: PrimaryCoreMode): never {
     throw new FamilyApiError(
       501,
       'family_core_scope',
-      'This release supports New Trip, task, planner and base packing changes.'
+      'This action is not yet enabled in this release.'
     );
   }
   throw new FamilyApiError(

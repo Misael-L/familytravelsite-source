@@ -593,7 +593,7 @@ describe('primary Cloudflare cutover', () => {
     vi.spyOn(primaryProfile, 'primaryCoreMode').mockReturnValue('write');
     expect(() => assertCoreHttpsPlannerPackingRequest({ method: 'POST', pathname: taskPath })).not.toThrow();
     expect(() => assertCoreHttpsPlannerPackingRequest({ method: 'POST', pathname: '/trips/7/packing' })).toThrow(
-      'This release supports'
+      'This action is not yet enabled'
     );
   });
 
@@ -607,7 +607,7 @@ describe('primary Cloudflare cutover', () => {
       '/rest/v1/rpc/update_trip_proposal',
       tripProposalRpc + '?extra=1',
     ]) {
-      expect(() => fetch(source + path, { method: 'POST' })).toThrow('This release supports');
+      expect(() => fetch(source + path, { method: 'POST' })).toThrow('This action is not yet enabled');
     }
     expect(() => fetch('https://other.invalid' + tripProposalRpc, { method: 'POST' })).toThrow();
     expect(next).toHaveBeenCalledOnce();

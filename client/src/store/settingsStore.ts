@@ -125,6 +125,7 @@ export const DEFAULT_SETTINGS: Settings = {
 // periodic) can all fire a retry at once — collapse them into one in-flight GET.
 let _loadInFlight: { current: () => boolean; promise: Promise<void> } | null = null
 let settingsGeneration = 0
+let appearanceWriteGeneration = 0
 
 // Every tile consumer (planner map, journey map, tile prefetcher, the settings
 // preview) reads the template from this store, so the retired
@@ -221,13 +222,19 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
       key === 'map_tile_url' && typeof value === 'string' ? cleanTileTemplate(value) : value
     const saved = noteAssistantPreferenceWrite({ [key]: next })
     if (key === 'carto_api_key' && next !== get().settings.carto_api_key) void clearTileCache()
-    set((state) => ({
+    const confirmedAppearance = isFamilyFrontendActive() && key === 'appearance'
+    const appearanceTicket = confirmedAppearance ? ++appearanceWriteGeneration : 0
+    const session = captureReadSession(), generation = settingsGeneration
+    if (!confirmedAppearance) set((state) => ({
       settings: { ...state.settings, [key]: next },
     }))
     if (key === 'language') localStorage.setItem('app_language', next as string)
     rememberStartDestination({ [key]: next } as Partial<Settings>)
     try {
       await settingsApi.set(key, next)
+      if (confirmedAppearance && appearanceTicket === appearanceWriteGeneration && session.current() && generation === settingsGeneration) {
+        set((state) => ({ settings: { ...state.settings, appearance: next as Settings['appearance'] } }))
+      }
     } catch (err: unknown) {
       console.error('Failed to save setting:', err)
       throw new Error(getApiErrorMessage(err, 'Error saving setting'))

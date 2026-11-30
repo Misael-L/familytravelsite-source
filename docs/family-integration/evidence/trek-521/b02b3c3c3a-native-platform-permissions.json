@@ -1,0 +1,266 @@
+{
+  "format": "family-schema195-native-platform-permissions-evidence.v1",
+  "date": "2026-11-29",
+  "base_commit": "ce86e5911",
+  "status": "native_SQL_controls_qualified_full_physical_driver_requalification_pending",
+  "SQL_rehearsal": {
+    "format": "family-release195-SQL-controls.v1",
+    "passed": 32,
+    "failed": 0,
+    "skipped": 0,
+    "checks": [
+      {
+        "name": "managed_platform_needs_no_direct_cron_update_or_parameter_ACL",
+        "passed": true
+      },
+      {
+        "name": "fresh186_canonical_source_real_platform_no_source_Family_rows",
+        "passed": true
+      },
+      {
+        "name": "real_non_superuser_CLI_identity_and_runway_guard",
+        "passed": true
+      },
+      {
+        "name": "missing_scheduler_permission_refused_before_controls_exist",
+        "passed": true
+      },
+      {
+        "name": "missing_request_hook_permission_refused_before_controls_exist",
+        "passed": true
+      },
+      {
+        "name": "missing_native_setting_allowlist_refused_before_controls_exist",
+        "passed": true
+      },
+      {
+        "name": "untouched186_window_can_abort_and_restore_all_original_service_grants",
+        "passed": true
+      },
+      {
+        "name": "three_API_roles_and_baseline_service_commands_paused",
+        "passed": true
+      },
+      {
+        "name": "migration_187_failure_restores_original_window_and_data",
+        "passed": true
+      },
+      {
+        "name": "migration_188_failure_restores_original_window_and_data",
+        "passed": true
+      },
+      {
+        "name": "migration_189_failure_restores_original_window_and_data",
+        "passed": true
+      },
+      {
+        "name": "migration_190_failure_restores_original_window_and_data",
+        "passed": true
+      },
+      {
+        "name": "migration_191_failure_restores_original_window_and_data",
+        "passed": true
+      },
+      {
+        "name": "migration_192_failure_restores_original_window_and_data",
+        "passed": true
+      },
+      {
+        "name": "migration_193_failure_restores_original_window_and_data",
+        "passed": true
+      },
+      {
+        "name": "migration_194_failure_restores_original_window_and_data",
+        "passed": true
+      },
+      {
+        "name": "migration_195_failure_restores_original_window_and_data",
+        "passed": true
+      },
+      {
+        "name": "real_capture_and_nine_file_commit",
+        "passed": true
+      },
+      {
+        "name": "authenticated_booking_commands_stay_paused_after_native_declaration",
+        "passed": true
+      },
+      {
+        "name": "native_context_definition_has_planned195_revision",
+        "passed": true
+      },
+      {
+        "name": "unplanned_booking_regrant_refused",
+        "passed": true
+      },
+      {
+        "name": "altered_booking_definition_refused",
+        "passed": true
+      },
+      {
+        "name": "wrong_window_recovery_refused",
+        "passed": true
+      },
+      {
+        "name": "ordinary_profile_refuses_renewed_CLI_context",
+        "passed": true
+      },
+      {
+        "name": "explicit195_handoff_keeps_admission_closed",
+        "passed": true
+      },
+      {
+        "name": "recovery_replay_refused",
+        "passed": true
+      },
+      {
+        "name": "reopen_restores_only_authenticated_booking_execution",
+        "passed": true
+      },
+      {
+        "name": "retired_export_commands_stay_retired",
+        "passed": true
+      },
+      {
+        "name": "original_trip_days_booking_dates_and_legacy_export_preserved",
+        "passed": true
+      },
+      {
+        "name": "temporary_controls_removed_scheduler_inventory_restored",
+        "passed": true
+      },
+      {
+        "name": "real_API_native_capability_and_direct_authority",
+        "passed": true
+      },
+      {
+        "name": "real_API_post_reopen_creation_is_idempotent",
+        "passed": true
+      }
+    ],
+    "schema": 195,
+    "pending_files": 9,
+    "synthetic_data_only": true,
+    "source_read_only": true,
+    "owned_RAM_only": true,
+    "global_cron_execution": "off",
+    "unix_fixture_operator_transport": true,
+    "hosted_operator_transport_qualified": false,
+    "hosted_changes": 0,
+    "full_release_admission": false,
+    "source_sha256": {
+      "scripts/family/release195_operator.py": "8e4bbc0310089c1dfd06e9eb7d8ff902fb01ddb8432f3329aaebda86b9f44d48",
+      "scripts/family/release195_maintenance.py": "3b2ababbba50a8ab1d8f0d17fa29a4388eb6e51065e2904bce5a9ba59d2517a1",
+      "scripts/family/release195_media.py": "507b8b599870ee54ded53cf4b74083d23e1a59351d6e4751fae6695564ca58e2",
+      "scripts/family/release195_recovery.py": "28ad145ab145ffbbf06713a15cdba81febbc22a3432e8eb416a07866aa676f59",
+      "docs/backend-origin/release195-migrations.json": "23772c527896282cbd6258c3c09bcb5156c5d98643d373ef583202c9a3de585e",
+      "supabase/tests/rehearse_release195.py": "3dd2fbdeffba17dc54efa5abf71990f2c78face2a17c93c4581c8cebcd97f326",
+      "supabase/tests/booking_creation_http_fixture.py": "ebcd5b72a921f1d6732fcc4efe59d72a8b55e581b3010836a6d2a7590efb1f8a"
+    },
+    "dispatcher_binding_is_fixture_attestation_not_hosted_inspection": true,
+    "operator_is_real_non_superuser_database_owner": true
+  },
+  "default_real_Auth_API_regression": {
+    "format": "family-booking-real-auth-http-proof.v1",
+    "tests": 16,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "HTTP_calls": 100,
+    "real_password_login": true,
+    "real_TOTP_verification": true,
+    "real_PostgREST": true,
+    "claim_injection": false,
+    "schema": 194,
+    "images": {
+      "db": "sha256:7f9767b254b1c1fbb6621fa2224d1a7dc11b9d149c554ea749643bb1d921559f",
+      "auth": "sha256:55317705734c469aa56fde1b0915480102863e3cc2a50b8431d451b1d838d687",
+      "rest": "sha256:b9d08b0ef5306d50304e6e05bfc88ca35a04bcddc7a1c3d38950b8df70a5ebda"
+    },
+    "migration_sha256": {
+      "20261127053613_family_private_api_assurance.sql": "e32c47523811b565a270deb61ad50dbdb236b09b4b522e8f8879dc0763c56fa0",
+      "20261127062547_family_invitation_request_boundary.sql": "2a77834224be67474008a7b26fbc237aeb7c56d722d51e566792030391f74ba8",
+      "20261127064913_family_trip_file_read_boundary.sql": "0bbdd056ee4a79126e4109d1b841fc16f88005c2fb49e06ca34a43cc94c81d15",
+      "20261127071209_family_registered_image_boundary.sql": "7b7eaefd7b33bd6d0bd8f86c4d0914098db7a233189a9bd0671b07779be23058",
+      "20261128223911_family_export_attempt_fencing.sql": "f7fe8b9b50114130437809fa1498b7166294b4474c4b11540ad63c56ad6d2e6b",
+      "20261128230529_family_export_artifact_retention.sql": "e4191f71ef08d3015c363c3339eb317700effa2477d8ae30340ddb1236886708",
+      "20261129125731_family_observed_booking_creation.sql": "766cfeee729201f3998959a8f7bc2edd5ebd3961e211220f48760ddefdf84b14"
+    },
+    "fixtures_only": true,
+    "hosted_changes": 0,
+    "source_sha256": {
+      "supabase/tests/booking_creation_http.py": "8112901f90a433c9bc0811eb992f40af07b4f4e7b8f962e81955082736f0b745",
+      "supabase/tests/booking_creation_http_fixture.py": "ebcd5b72a921f1d6732fcc4efe59d72a8b55e581b3010836a6d2a7590efb1f8a"
+    }
+  },
+  "fixture_guards": {
+    "passed": 4,
+    "failed": 0,
+    "file": "supabase/tests/booking_creation_fixture_guard.test.py",
+    "sha256": "89c63b753444154f585ce4a7c9b2fcf5c415df236df25c49b31345d233d9b39c",
+    "scope": "Exact container identity, nonce/image/network/rootfs and loopback binding checks; created-only cleanup; concurrent held port leases. No Docker calls in these four tests."
+  },
+  "controller_contracts": {
+    "passed": 11,
+    "failed": 0
+  },
+  "hosted_readonly_observation": {
+    "schema": 186,
+    "latest_migration": "20261126191518",
+    "ledger_versions_sha256": "b46f4da96408a38b8ee3f7b2b7b4fbf565d586997003f2ff7b821b1a684d1c35",
+    "PostgreSQL": "17.12",
+    "supautils_version": "4.0.0",
+    "pg_cron_version": "1.6.4",
+    "postgres_superuser": false,
+    "cron_owner": "supabase_admin",
+    "cron_job_SELECT": true,
+    "cron_job_UPDATE": false,
+    "cron_alter_job_EXECUTE": true,
+    "direct_parameter_SET_ACL": false,
+    "authenticator_ADMIN_OPTION": true,
+    "pg_read_all_stats_USAGE": true,
+    "supautils_privileged_role_USAGE": true,
+    "native_policy_registered_SIGHUP_and_internal_settings": true,
+    "pgrst_namespace_allowlisted": true,
+    "authenticator_reserved_role_configuration_allowed": true,
+    "active_export_cron_jobs": 1,
+    "inflight_exports": 0,
+    "multipart_uploads": 0,
+    "prepared_transactions": 0,
+    "persistent_changes": 0
+  },
+  "corrections": {
+    "cron": "Use the owning-job cron.alter_job C API rather than requiring direct UPDATE of the extension-owned table.",
+    "request_hook": "Persistent ALTER ROLE defaults require an explicit parameter ACL or the registered Supautils privileged-role/allowlist policy. Session SET alone does not prove this authority.",
+    "fixture": "Use actual Supautils native behavior and extension-owner cron APIs without artificial UPDATE or SET grants. Missing function authority, authenticator ADMIN OPTION and native allowlist all refuse pause before controls exist.",
+    "port_race": "Hold each loopback reservation until its actual service binds; exact-owned created-only containers can be safely recovered after a failed startup.",
+    "seven_days": "This replacement explicitly materializes and asserts seven actual numbered days before capture. Historical C1 coverage correction remains unchanged."
+  },
+  "primary_sources": [
+    "https://github.com/citusdata/pg_cron/blob/v1.6.4/src/job_metadata.c",
+    "https://github.com/supabase/supautils/blob/v4.0.0/src/roles.c",
+    "https://github.com/supabase/supautils/blob/v4.0.0/README.md",
+    "https://github.com/postgres/postgres/blob/REL_17_7/src/backend/utils/misc/guc.c"
+  ],
+  "cleanup": {
+    "SQL": {
+      "only_owned_resources_removed": true,
+      "RAM_released": true,
+      "source_untouched": true,
+      "hosted_changes": 0
+    },
+    "Auth_API": {
+      "only_owned_resources_removed": true,
+      "RAM_released": true,
+      "source_untouched": true,
+      "hosted_changes": 0
+    }
+  },
+  "limits": [
+    "Local owned RAM-only services; no hosted pause, migration, Edge install, Auth update or website activation.",
+    "Hosted policy metadata is read-only evidence, not a successful hosted maintenance transaction.",
+    "Full physical driver must be rerun with these corrected sources before preparing exact current deployment bindings."
+  ],
+  "hosted_changes": 0,
+  "full_release_admission": false
+}

@@ -23,6 +23,7 @@ export function useAppearanceEditor() {
 
   const [cfg, setCfg] = useState<AppearanceConfig>(() => normalizeAppearance(settings.appearance));
   // Keep the debounced edit with the session that made it, including when the editor closes.
+  const editVersion = useRef(0);
   const pendingWrite = useRef<{
     appearance: AppearanceConfig;
     contextCurrent: () => boolean;
@@ -54,6 +55,7 @@ export function useAppearanceEditor() {
   // Live preview now (DOM), persist after a short debounce (API).
   const update = (patch: Partial<AppearanceConfig>) => {
     const { contextCurrent } = captureReadSession();
+    const version = ++editVersion.current;
     const next = { ...cfg, ...patch };
     setCfg(next);
     applyAppearance({ darkMode: settings.dark_mode, appearance: next, isSharedPage: false });
@@ -62,7 +64,12 @@ export function useAppearanceEditor() {
       pendingWrite.current = null;
       if (!contextCurrent()) return;
       updateSetting('appearance', next).catch((e: unknown) => {
-        if (contextCurrent()) toast.error(e instanceof Error ? e.message : t('common.error'));
+        if (!contextCurrent() || version !== editVersion.current) return;
+        const saved = useSettingsStore.getState().settings;
+        const appearance = normalizeAppearance(saved.appearance);
+        setCfg(appearance);
+        applyAppearance({ darkMode: saved.dark_mode, appearance, isSharedPage: false });
+        toast.error(e instanceof Error ? e.message : t('common.error'));
       });
     }, 350);
     pendingWrite.current = { appearance: next, contextCurrent, timer };

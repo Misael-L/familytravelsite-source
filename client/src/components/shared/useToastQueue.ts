@@ -29,6 +29,7 @@ let toastIdCounter = 0;
 export function useToastQueue({ exitMs, restorePrevious }: ToastQueueOptions) {
   const [toasts, setToasts] = useState<QueuedToast[]>([]);
   const timersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const activeErrors = useRef(new Map<string, number>());
 
   useEffect(() => {
     const timers = timersRef.current;
@@ -37,6 +38,9 @@ export function useToastQueue({ exitMs, restorePrevious }: ToastQueueOptions) {
 
   const dismissToast = useCallback(
     (id: number) => {
+      for (const [message, activeId] of activeErrors.current) {
+        if (activeId === id) activeErrors.current.delete(message);
+      }
       setToasts((prev) => prev.map((t) => (t.id === id ? { ...t, removing: true } : t)));
       const t = setTimeout(() => {
         setToasts((prev) => prev.filter((t) => t.id !== id));
@@ -48,7 +52,10 @@ export function useToastQueue({ exitMs, restorePrevious }: ToastQueueOptions) {
 
   const addToast = useCallback(
     (message: string, type: ToastType = 'info', duration: number = 3000) => {
+      const existing = type === 'error' ? activeErrors.current.get(message) : undefined;
+      if (existing !== undefined) return existing;
       const id = ++toastIdCounter;
+      if (type === 'error') activeErrors.current.set(message, id);
       setToasts((prev) => [...prev, { id, message, type, duration, removing: false }]);
       toastHaptic(type);
 

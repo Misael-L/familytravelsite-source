@@ -1,0 +1,313 @@
+{
+  "format": "family-booking195-fresh-recovery-inactive-stage-evidence.v1",
+  "date": "2026-11-29",
+  "recorded_at": "2026-11-29T21:49:50.080320+00:00",
+  "status": "fresh_recovery_and_inactive_website_qualified_exact_inputs_rebound_final_rollout_preflight_pending",
+  "operator_source_commit": "20b53d7d7a2b24fc5bc8acca3862f77d8e4f8daf",
+  "website_source_commit": "bbd8f0a592feeb71fbadb1b09f6be1fd0631e7d1",
+  "backup": {
+    "generation": "pre-booking195-cutover-20261129",
+    "destination": "/Volumes/FamilyTravel Backup/pre-booking195-cutover-20261129",
+    "snapshot_created_at": "2026-11-29T21:37:44.136745+00:00",
+    "completed_at": "2026-11-29T21:41:14.720751+00:00",
+    "database_dump_sha256": "c1174869a9116a327f770d771c641549463c0f9535c98c6939858451e50ab6e0",
+    "object_manifest_sha256": "6e07975fc315c002b6378d874cd86458d8da67030ee4c5f6d5268049aca3bf8e",
+    "verified_objects": 77040,
+    "recorded_media_bytes": 30091759257,
+    "previous_generation_preserved": true,
+    "incremental_media": {
+      "prior_files_unavailable_or_invalid": 0,
+      "resumed_here": 0,
+      "reused_from_previous": 77040,
+      "to_transfer": 0
+    },
+    "operator_credentials_persisted": false,
+    "contains_private_production_database_and_Storage_media": true
+  },
+  "backup_copy_authorization": {
+    "reviewed_payload_and_destination_question_preceded_user_continuation": true,
+    "same_capture_allowed_by_current_automatic_review": true,
+    "earlier_rejection_remains_recorded_in_preparation_evidence": true,
+    "outside_chat_action_needed": false
+  },
+  "independent_verification": {
+    "format": "family-independent-backup-verification-v1",
+    "separate_verifier_exit": 0,
+    "generation": "pre-booking195-cutover-20261129",
+    "database_dump_sha256": "c1174869a9116a327f770d771c641549463c0f9535c98c6939858451e50ab6e0",
+    "object_manifest_sha256": "6e07975fc315c002b6378d874cd86458d8da67030ee4c5f6d5268049aca3bf8e",
+    "verified_objects": 77040,
+    "recorded_media_bytes": 30091759257,
+    "all_source_and_database_and_media_bytes_rehashed": true,
+    "generation_receipt_unchanged": true,
+    "hosted_mutations": 0
+  },
+  "cold_recovery": {
+    "format": "family-offline-cold-recovery-proof-v1",
+    "source_backup_snapshot": "2026-11-29T21:37:44.136745+00:00",
+    "backup_dump_sha256": "c1174869a9116a327f770d771c641549463c0f9535c98c6939858451e50ab6e0",
+    "verified_objects_manifest_sha256": "6e07975fc315c002b6378d874cd86458d8da67030ee4c5f6d5268049aca3bf8e",
+    "archive_copy_projections": 276,
+    "archived_rows": 300647,
+    "all_archive_projections_identical": true,
+    "multiset_sha256_with_duplicate_multiplicity": true,
+    "projection_manifest_sha256": "c7cc6fb7f435b983c4147d74f8b8af6cd9d47d688808625ebf630c6efc55c973",
+    "source_role_attributes_identical": 32,
+    "source_memberships_identical": 22,
+    "restore_mode": "bounded-ram-v1; no persistent mount, network or published port",
+    "media_bytes_uploaded": false,
+    "full_project_recovery_acceptance": false,
+    "production_mutations": 0,
+    "independent_sql_projection_row_count": 300647,
+    "archived_sequence_values_identical": 6,
+    "catalog_checks_passed": true
+  },
+  "nine_migration_replay": {
+    "format": "family-nine-file-archived-replay195-v1",
+    "checks": {
+      "archived_failure_after_file_1_rolls_back_entire_group": {
+        "passed": true
+      },
+      "archived_failure_after_file_2_rolls_back_entire_group": {
+        "passed": true
+      },
+      "archived_failure_after_file_3_rolls_back_entire_group": {
+        "passed": true
+      },
+      "archived_failure_after_file_4_rolls_back_entire_group": {
+        "passed": true
+      },
+      "archived_failure_after_file_5_rolls_back_entire_group": {
+        "passed": true
+      },
+      "archived_failure_after_file_6_rolls_back_entire_group": {
+        "passed": true
+      },
+      "archived_failure_after_file_7_rolls_back_entire_group": {
+        "passed": true
+      },
+      "archived_failure_after_file_8_rolls_back_entire_group": {
+        "passed": true
+      },
+      "archived_failure_after_file_9_rolls_back_entire_group": {
+        "passed": true
+      },
+      "archived_exact_group_commits_all_nine_receipts": {
+        "passed": true
+      },
+      "managed_operator_remains_nonsuperuser": {
+        "passed": true
+      },
+      "booking_decisions_private_RLS_and_native_context_present": {
+        "passed": true
+      }
+    },
+    "schema": 195,
+    "exact_forward_files": {
+      "20261127043658_family_security_session_and_profile_boundary.sql": "f77790bf739ccd979ecc712d2eb7dce3623875d28b890c24baaa4fabcc5b6ab1",
+      "20261127053613_family_private_api_assurance.sql": "e32c47523811b565a270deb61ad50dbdb236b09b4b522e8f8879dc0763c56fa0",
+      "20261127062547_family_invitation_request_boundary.sql": "2a77834224be67474008a7b26fbc237aeb7c56d722d51e566792030391f74ba8",
+      "20261127064913_family_trip_file_read_boundary.sql": "0bbdd056ee4a79126e4109d1b841fc16f88005c2fb49e06ca34a43cc94c81d15",
+      "20261127071209_family_registered_image_boundary.sql": "7b7eaefd7b33bd6d0bd8f86c4d0914098db7a233189a9bd0671b07779be23058",
+      "20261128223911_family_export_attempt_fencing.sql": "f7fe8b9b50114130437809fa1498b7166294b4474c4b11540ad63c56ad6d2e6b",
+      "20261128230529_family_export_artifact_retention.sql": "e4191f71ef08d3015c363c3339eb317700effa2477d8ae30340ddb1236886708",
+      "20261129125731_family_observed_booking_creation.sql": "766cfeee729201f3998959a8f7bc2edd5ebd3961e211220f48760ddefdf84b14",
+      "20261129181547_family_native_booking_creation_admission.sql": "a742dbb831cda8da83066bb8b611a239f10ecf07723ae0b536f8691d56ed1e1f"
+    },
+    "failure_rollbacks": 9,
+    "source_backup_dump_sha256": "c1174869a9116a327f770d771c641549463c0f9535c98c6939858451e50ab6e0",
+    "same_transaction_group": true,
+    "direct_native_managed_operator": true,
+    "no_HTTP_or_Storage_services_attached": true,
+    "no_network_or_ports": true,
+    "production_mutations": 0,
+    "maintenance_driver_rehearsal_claimed": false,
+    "scope": "Cold source recovery and canonical nine-file migration/data preservation. The separate full44-check driver rehearsal qualifies maintenance and uncertain-reply handling."
+  },
+  "existing_SQL_contracts": {
+    "format": "family-restored-candidate-contracts-v1",
+    "sql_suites": [
+      {
+        "file": "supabase/tests/family_export_attempt_fencing.sql",
+        "source_sha256": "10f723b14fed9bfe8f7bfb70102d4ec7ea7230c9a903e615155e581bf272f207",
+        "assertions": 24,
+        "all_passed": true,
+        "fixtures_rolled_back": true,
+        "test_source_unchanged": true
+      },
+      {
+        "file": "supabase/tests/family_export_artifact_retention.sql",
+        "source_sha256": "c6b359682f450c48f54c2123a720f4e4e37ac3aff463e2ad06755e966cc78596",
+        "assertions": 34,
+        "all_passed": true,
+        "fixtures_rolled_back": true,
+        "test_source_unchanged": true
+      },
+      {
+        "file": "supabase/tests/family_security_session_boundary.sql",
+        "source_sha256": "5ba4a2c4f97fb41ca38643463559cd4e204d40ea975c978f58d0ed1cbd8f49c8",
+        "assertions": 74,
+        "all_passed": true,
+        "fixtures_rolled_back": true,
+        "test_source_unchanged": true
+      },
+      {
+        "file": "supabase/tests/family_private_api_assurance.sql",
+        "source_sha256": "b3337c4091470e1a3cbe7deb5f985f0e4692d388547c37e9ecef37df0d9fa13e",
+        "assertions": 36,
+        "all_passed": true,
+        "fixtures_rolled_back": true,
+        "test_source_unchanged": true
+      },
+      {
+        "file": "supabase/tests/family_flexible_trip_calendar.sql",
+        "source_sha256": "77639a532531e40d4b44ea2e19b60ac81a33af3605faf4ab4bf24dc896ea4c96",
+        "assertions": 30,
+        "all_passed": true,
+        "fixtures_rolled_back": true,
+        "test_source_unchanged": true
+      },
+      {
+        "file": "supabase/tests/family_new_trip_cover.sql",
+        "source_sha256": "fab4e542216f7bfb6bb9658bf282a3040b0e6b85f24f97a2f0d47b48d6dd8de7",
+        "assertions": 6,
+        "all_passed": true,
+        "fixtures_rolled_back": true,
+        "test_source_unchanged": true
+      }
+    ],
+    "total_sql_assertions": 204,
+    "unchanged_archived_storage_object_policies": 29,
+    "added_restrictive_authenticated_storage_policies": 4,
+    "auth_storage_http_services_attached": false,
+    "hosted_acceptance_claimed": false,
+    "production_mutations": 0
+  },
+  "preservation": {
+    "format": "family-migration-preservation-v1",
+    "archived_projections_preserved": 276,
+    "archived_rows_preserved": 300647,
+    "old_migration_ledger_rows_preserved": 186,
+    "new_migration_ledger_rows": 9,
+    "new_columns_excluded_from_original_projection": true,
+    "all_original_projection_multisets_match": true,
+    "original_role_records_preserved": 32,
+    "original_memberships_preserved": 22,
+    "archived_sequence_states_preserved": 6,
+    "production_mutations": 0
+  },
+  "cleanup": {
+    "only_task_created_target_removed": true,
+    "ram_copy_discarded": true,
+    "decoded_plaintext_archive_removed": true,
+    "new_persistent_volumes_created": 0,
+    "docker_disk_allocation_changed": false,
+    "all_preexisting_resources_preserved": true,
+    "target_removed_confirmed": true,
+    "source_backup_unchanged": true,
+    "production_mutations": 0
+  },
+  "Cloudflare_stage": {
+    "source_commit": "bbd8f0a592feeb71fbadb1b09f6be1fd0631e7d1",
+    "release_id": "family-2026.11.29.5-rc.1",
+    "cloudflare_version": "ce9ff1ee-6586-40dd-817b-97bcb8aa0254",
+    "asset_manifest_sha256": "108918ccac1ed9aba68074ade5a6e08014d7b4ce71354b8dc60f041f59fc28fb",
+    "inactive_version_uploaded": true,
+    "dry_run_passed": true,
+    "preview_Access_challenged": true,
+    "complete_headers_config_read_back": true,
+    "static_only_bindings_read_back": true,
+    "active_deployment_unchanged": true,
+    "active_version": "55b5e0a2-4d51-40cb-b6c7-e6d128344a3e",
+    "source_published": false,
+    "production_activated": false,
+    "hosted_database_Auth_and_Edge_changed": false,
+    "artifact_browser_checks": 8,
+    "full_hosted_acceptance": false
+  },
+  "current_input_binding": {
+    "format": "family-schema195-fresh-input-binding-v1",
+    "operator_source_commit": "20b53d7d7a2b24fc5bc8acca3862f77d8e4f8daf",
+    "website_source_commit": "bbd8f0a592feeb71fbadb1b09f6be1fd0631e7d1",
+    "website_release_id": "family-2026.11.29.5-rc.1",
+    "App_inputs_sha256": "2012708228953643cf6b1f80ab8e6e8a612ec0a7f69546f59832eced3ddd3810",
+    "website": {
+      "files": 3798,
+      "sha256": "b93a40c15dfb08bdd698e781f0f41c826e01f58f8f8ca52470c9d6e0eb2f44c0",
+      "asset_manifest_sha256": "108918ccac1ed9aba68074ade5a6e08014d7b4ce71354b8dc60f041f59fc28fb"
+    },
+    "target_sha256": "a82589af837646edad4dca1fbe4430ebc98b1dda8e1c1c90cd36c28be0102497",
+    "inputs_sha256": "f3ff514bc87cf80e9a8dacbf88f8b2dbbef45f1fa51ab91c266e41f553a28c31",
+    "manifest_sha256": "20e5ffb7200ef42a0fc5a2d4a8de0fab8630acc121e504182b1cf9dad6bab6cb",
+    "runtime_acceptance_sha256": "a82b5ad5c4b97b0a925359c52f64a92bead5a076afbfdbd998ca36d01af95755",
+    "four_Edge_preimages_current": true,
+    "legacy_import_map_absence_normalized_by_existing_closed_file_parser": [
+      "get-family-export-download",
+      "dispatch-family-exports"
+    ],
+    "Edge_versions": {
+      "approve-access-request": 5,
+      "finalize-private-upload": 7,
+      "get-family-export-download": 1,
+      "dispatch-family-exports": 1
+    },
+    "complete_Auth_policy_stable_across_two_GETs": true,
+    "Auth_complete_field_count": 244,
+    "signup_closed": true,
+    "HIBP_currently_enabled": false,
+    "full_physical_driver_checks": 44,
+    "recovery_evidence_sha256": "20e38e8d233a42ff54c411241e185a86b31ba4b860bcd32ea3381a81ec092af9",
+    "credentials_persisted": false,
+    "raw_Auth_saved": false,
+    "release_journal_created": false,
+    "release_actions_executed": 0,
+    "hosted_changes": 0,
+    "full_hosted_acceptance": false,
+    "fresh_operator_connection_and_final_rollout_acceptance_pending": true,
+    "fresh_recovery_capture_and_cold_restore_qualified": true,
+    "inactive_Cloudflare_version": "ce9ff1ee-6586-40dd-817b-97bcb8aa0254",
+    "expected_active_predecessor": "55b5e0a2-4d51-40cb-b6c7-e6d128344a3e"
+  },
+  "qualification_scope": {
+    "cold_restore": "Actual latest source archive restored into owned network-isolated bounded RAM PostgreSQL17.12, under native managed-role policy. All9 canonical files pass9 forced failure rollbacks and commit together. All276 original COPY-column projections,300647 rows,32 role records,22 memberships and6 sequence states match after migration.",
+    "SQL_contracts": "Six existing rolled-back SQL suites pass204 assertions, preserving existing Storage policies and adding the intended restrictive predicates. Twelve archived replay checks include the9 failures plus195 receipt count, nonsuperuser identity and booking-history RLS/native-context ACL checks.",
+    "full_driver": "The separate native44-check physical-driver and32-SQL qualifications remain pinned at20b53d7d7. This cold recovery does not claim Auth/Storage HTTP services or a full hosted project restoration.",
+    "website": "Exact3798-file frozen artifact frombbd8f0a uploaded as an inactive version. Access302 challenge, security-header configuration, compatibility date and empty application bindings are read back; active deployment remains55b5e0a2 at100%.",
+    "inputs": "Four fresh Edge metadata/body/metadata readbacks and two complete244-field Auth GETs match the prior expected state. New recovery and inactive website records are hash-bound. No release journal or release action is started."
+  },
+  "stage_receipt_scope_correction": {
+    "raw_receipt_sha256": "024e7797e2c126e8dcbbcada1c511b66a0d7eeb6fb88bad3333520ed22e2b126",
+    "field": "current_App_local_auth_checks",
+    "correction": "This copied historical counter label is not a new32-Auth-check result. Current separately recorded qualifications are32 native SQL checks,16 real booking Auth/API tests,44 full physical-driver checks, and8 frozen-artifact browser checks. The label had no effect on upload or installation guards."
+  },
+  "recipe_sha256": {
+    "capture-fresh.py": "2064b7501507761bf4600c3102eb6e50a611ec1ea3dcdcb8e79da5e86d8d948f",
+    "cloudflare-readonly.py": "94bbeeb3d91e353c55816b682d0547965d6c4bf7fce822b1602b23e9bfef88ea",
+    "fresh-replay/configure-managed-role.py": "1eba7f4e40067b3b11d792b4f738f617e53753e824cdc44908f269781ae06f2f",
+    "fresh-replay/qualify-nine-offline.py": "8cd6515bb1345c7ba18f08895e367d4d5e89312f7cc3c9ad5c19f4b007669b70",
+    "fresh-replay/rehearse.py": "571d74ee7ffb5689af50a3e9d2a8a3ba25919553bb4aee8ca753b0a671d69655",
+    "fresh-replay/run-fresh-recovery.py": "b7ad59c3f5bf1e79a892c6032409fcfc83563658ce9740532b81ccf2b74e590c",
+    "fresh-replay/verify-catalog.py": "4b3496e821dee485825245d03a6a4cc5254bd4a7644cd7a52a41fcf6621ba8d8",
+    "fresh-replay/verify-contracts.py": "45ad5ce251256bd3f503d3352a6d84475df86b08dd3b9e106b3b02a01f93cd18",
+    "fresh-replay/verify-preservation.py": "1ceddfcb0545fbc2c8e00a6d4213130fefc752cdf0bb2e35a8f73646a82261b1",
+    "fresh-replay/verify-projections.py": "f534593223fb8395c15b5a9d070600299b4301f4ca60d2f8751f3323479fd966",
+    "stage-candidate.py": "15cfb0165a3bdb6c70dd6dba47262eab82e865e2b8109b23abb14df1c19955ea",
+    "verify-backup.py": "5fd1d8d38dc666dc279c06f0816381170d71a678ada9c880b6443e088bb1ed1d"
+  },
+  "binding_recipe_sha256": "3ae57a102f21c1eac528bc3d40992bd078bf77f02f174d75871638126fa82553",
+  "remaining": [
+    "Prepare and qualify the concrete195 hosted execution orchestration, recovery/reconciliation instructions and exact production preflight using the frozen20b53d7d7 operator.",
+    "Revalidate ephemeral operator/session, organization MFA, live database/Edge/Auth and active Cloudflare predecessor immediately before an approved cutover.",
+    "Review the exact9-migration/4-Edge/one-field-Auth/website-source/Cloudflare activation proposal, then validate full installed flows and cleanup."
+  ],
+  "supersession": {
+    "older_inactive193_version": "8f5f3438-696d-4e1b-a230-c69c30a8bccd",
+    "replacement_inactive195_version": "ce9ff1ee-6586-40dd-817b-97bcb8aa0254",
+    "historical193_driver_and_runner_must_not_be_used_for195": true
+  },
+  "hosted_database_Auth_or_Edge_changed": false,
+  "production_activated": false,
+  "source_published": false,
+  "full_Family_completion": false,
+  "full_hosted_acceptance": false
+}

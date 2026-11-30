@@ -7,6 +7,7 @@ import { windowMonths } from '../../vacay/yearWindow'
 import type { VacayStat, TranslationFn } from '../../types'
 import { NumericInput } from '../shared/NumericInput'
 import VacayBadge from './VacayBadge'
+import { useVacayReadReporter } from './useVacayReadReporter'
 import { fmtDays } from './vacayFormat'
 
 // The sidebar card can be folded away; the choice is a personal view preference,
@@ -31,7 +32,8 @@ export default function VacayStats() {
     })
   }
 
-  useEffect(() => { loadStats(selectedYear) }, [selectedYear])
+  const reportRead = useVacayReadReporter()
+  useEffect(() => { reportRead(() => loadStats(selectedYear)) }, [selectedYear, loadStats, reportRead])
 
   // A shifted leave year (#737) doesn't line up with the year number, so spell the
   // period out — "2026" alone would read as Jan–Dec.

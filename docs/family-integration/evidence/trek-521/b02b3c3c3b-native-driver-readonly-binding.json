@@ -1,0 +1,387 @@
+{
+  "format": "family-schema195-native-driver-fresh-readonly-binding-evidence.v1",
+  "date": "2026-11-29",
+  "recorded_at": "2026-11-29T21:24:24.900354+00:00",
+  "status": "native_full_driver_and_hosted_readonly_admission_qualified_recovery_and_Worker_staging_pending",
+  "operator_source_commit": "20b53d7d7a2b24fc5bc8acca3862f77d8e4f8daf",
+  "rehearsal": {
+    "format": "family-release195-full-physical-driver.v1",
+    "source_commit": "20b53d7d7a2b24fc5bc8acca3862f77d8e4f8daf",
+    "source_sha256": {
+      "scripts/backend/release195_journal.py": "b29e98f796e2ad89a1fceea0ef19f07b605414a4b40d97bc32d2c1c381c9bb94",
+      "scripts/backend/release195_sequence.py": "104b136de3221fd69b8f3f3de08ab71674f6cca94d61f618cf774100afc86662",
+      "scripts/backend/release195_packet.py": "5ad216f1e4c755a8b6c4d5fe5e2a2791b0a0900a81ccab3d294ec7971bb215ab",
+      "scripts/backend/release195_driver.py": "86826719430ce6c2944a53b6cc96bdac5649804a7485cd9240e504c96dd86c2d",
+      "scripts/backend/release195_admission.py": "34f1992a4fd6c87e71c91e1d76dc26fd90a39c61f020e0be5d78e7fb57cd5302",
+      "supabase/tests/rehearse_release195_sequence.py": "70a95b9a6164cdb1c039513a3a5c040d81876808e055628b30ae33ffa22fc1ed",
+      "supabase/tests/release195_sequence_fixture.py": "1f68d9703a93e933c2f2da74e53ddf7a484e76454a76e36bde215b74ec8d579a"
+    },
+    "passed": 44,
+    "failed": 0,
+    "skipped": 0,
+    "checks": [
+      {
+        "name": "canonical186_and_populated_numbered_proposal_in_owned_RAM",
+        "passed": true
+      },
+      {
+        "name": "real_psql_SCRAM_TLS_verify_full_and_non_superuser_role",
+        "passed": true
+      },
+      {
+        "name": "wrong_SCRAM_password_refused",
+        "passed": true
+      },
+      {
+        "name": "expired_SCRAM_credential_refused_186",
+        "passed": true
+      },
+      {
+        "name": "explicit186_rebind_preserves_pause",
+        "passed": true
+      },
+      {
+        "name": "handoff_retains_prior_receipts_and_original_deadline_0",
+        "passed": true
+      },
+      {
+        "name": "restart_refuses_replay_0",
+        "passed": true
+      },
+      {
+        "name": "inspection_only_reconciliation_1",
+        "passed": true
+      },
+      {
+        "name": "uncertain_database_is_durable",
+        "passed": true
+      },
+      {
+        "name": "admission_stays_closed_after_loss_1",
+        "passed": true
+      },
+      {
+        "name": "restart_refuses_replay_1",
+        "passed": true
+      },
+      {
+        "name": "expired_SCRAM_credential_refused_195",
+        "passed": true
+      },
+      {
+        "name": "lost195_context_reply_remains_durable",
+        "passed": true
+      },
+      {
+        "name": "handoff_retains_prior_receipts_and_original_deadline_2",
+        "passed": true
+      },
+      {
+        "name": "restart_refuses_replay_2",
+        "passed": true
+      },
+      {
+        "name": "inspection_only_reconciliation_3",
+        "passed": true
+      },
+      {
+        "name": "uncertain_edge_finalize-private-upload_is_durable",
+        "passed": true
+      },
+      {
+        "name": "admission_stays_closed_after_loss_3",
+        "passed": true
+      },
+      {
+        "name": "restart_refuses_replay_3",
+        "passed": true
+      },
+      {
+        "name": "inspection_only_reconciliation_4",
+        "passed": true
+      },
+      {
+        "name": "uncertain_auth_is_durable",
+        "passed": true
+      },
+      {
+        "name": "admission_stays_closed_after_loss_4",
+        "passed": true
+      },
+      {
+        "name": "restart_refuses_replay_4",
+        "passed": true
+      },
+      {
+        "name": "inspection_only_reconciliation_5",
+        "passed": true
+      },
+      {
+        "name": "expired_SCRAM_credential_refused_post_reopen",
+        "passed": true
+      },
+      {
+        "name": "uncertain_reopen_is_durable",
+        "passed": true
+      },
+      {
+        "name": "restart_refuses_replay_5",
+        "passed": true
+      },
+      {
+        "name": "inspection_only_reconciliation_6",
+        "passed": true
+      },
+      {
+        "name": "complete_sequence_accepts_all_nine_steps",
+        "passed": true
+      },
+      {
+        "name": "no_mutating_release_step_repeated",
+        "passed": true
+      },
+      {
+        "name": "all_five_uncertain_outcomes_exercised",
+        "passed": true
+      },
+      {
+        "name": "two_explicit_context_rebinds_three_SCRAM_rotations",
+        "passed": true
+      },
+      {
+        "name": "exact_four_complete_TLS_uploads_and_one_Auth_patch",
+        "passed": true
+      },
+      {
+        "name": "reopened_complete_state_matches_precomputed_commitment",
+        "passed": true
+      },
+      {
+        "name": "all16_roles_definitions_owners_and_grants_retained",
+        "passed": true
+      },
+      {
+        "name": "populated_trip_days_booking_dates_and_legacy_export_preserved",
+        "passed": true
+      },
+      {
+        "name": "maintenance_removed_and_inert_scheduler_restored",
+        "passed": true
+      },
+      {
+        "name": "real_CLI_pg_dump_custom_archive_and_durable_receipt",
+        "passed": true
+      },
+      {
+        "name": "physical_SQL_requests_use_carried_boundaries",
+        "passed": true
+      },
+      {
+        "name": "acceptance_uses_real_signed_MFA_session_and_frozen_bytes",
+        "passed": true
+      },
+      {
+        "name": "all_physical_operator_and_capture_clients_closed",
+        "passed": true
+      },
+      {
+        "name": "native_booking_context_admitted_after_reopen",
+        "passed": true
+      },
+      {
+        "name": "real_post_reopen_creation_and_original_retry_are_idempotent",
+        "passed": true
+      },
+      {
+        "name": "original_journal_deadline_unchanged",
+        "passed": true
+      }
+    ],
+    "schema": 195,
+    "source_migrations": 9,
+    "ordered_actions": [
+      "pause",
+      "context_rebind:186",
+      "database",
+      "context_rebind:195",
+      "edge:approve-access-request",
+      "edge:finalize-private-upload",
+      "edge:get-family-export-download",
+      "edge:dispatch-family-exports",
+      "auth",
+      "acceptance",
+      "reopen"
+    ],
+    "actual_SQL_requests": 55,
+    "runtime_reader_calls": 3,
+    "TLS_Management_uploads": 4,
+    "TLS_Auth_patches": 1,
+    "journal_sha256": "ff3270779cdac838a510ad515a8dead2314029b29ef79ba0eabdc217643627cb",
+    "manifest_sha256": "92aebef92584bb1736b5fb7993ddcb16a4d2edb07da0434aacbd62b86e4402e3",
+    "capture_sha256": "c00796aa71a5829e9a8f2ac5750e938dc64e12040348b6908f2da1940a08d4b6",
+    "physical_psql_and_pg_dump": true,
+    "operator_database_TLS": "verify-full",
+    "operator_password_authentication": "SCRAM",
+    "synthetic_credential_rotations": 3,
+    "explicit_context_rebinds": 2,
+    "modeled_Management_server": true,
+    "real_GoTrue_PostgREST_and_signed_MFA_session": true,
+    "exact_frozen_website": {
+      "files": 3798,
+      "sha256": "b93a40c15dfb08bdd698e781f0f41c826e01f58f8f8ca52470c9d6e0eb2f44c0",
+      "asset_manifest_sha256": "108918ccac1ed9aba68074ade5a6e08014d7b4ce71354b8dc60f041f59fc28fb"
+    },
+    "App_inputs_sha256": "2012708228953643cf6b1f80ab8e6e8a612ec0a7f69546f59832eced3ddd3810",
+    "hosted_changes": 0,
+    "source_read_only": true,
+    "owned_RAM_only": true,
+    "full_hosted_acceptance": false,
+    "limits": [
+      "Only test routing adds PGHOSTADDR=loopback and the nonce-owned published port; database TLS verify-full, server name, pinned CA and SCRAM remain active. Management uploads/readbacks use an owned loopback TLS model, not hosted installation.",
+      "Database and reopen losses occur after native adapter acknowledgement but before durable journal acceptance; they do not claim a network loss inside the PostgreSQL COMMIT acknowledgement itself.",
+      "Credential expiry/rotation is an explicit fixture action. Production code never issues or automatically renews a credential.",
+      "Real current signed GoTrue/MFA and Family bootstrap reads accompany exact local product qualification. This does not qualify every Family workflow, a hosted installation or a new public source/Worker binding."
+    ]
+  },
+  "cleanup": {
+    "only_owned_resources_removed": true,
+    "RAM_released": true,
+    "source_untouched": true,
+    "hosted_changes": 0
+  },
+  "current_input_binding": {
+    "format": "family-schema195-fresh-input-binding-v1",
+    "operator_source_commit": "20b53d7d7a2b24fc5bc8acca3862f77d8e4f8daf",
+    "website_source_commit": "bbd8f0a592feeb71fbadb1b09f6be1fd0631e7d1",
+    "website_release_id": "family-2026.11.29.5-rc.1",
+    "App_inputs_sha256": "2012708228953643cf6b1f80ab8e6e8a612ec0a7f69546f59832eced3ddd3810",
+    "website": {
+      "files": 3798,
+      "sha256": "b93a40c15dfb08bdd698e781f0f41c826e01f58f8f8ca52470c9d6e0eb2f44c0",
+      "asset_manifest_sha256": "108918ccac1ed9aba68074ade5a6e08014d7b4ce71354b8dc60f041f59fc28fb"
+    },
+    "target_sha256": "a82589af837646edad4dca1fbe4430ebc98b1dda8e1c1c90cd36c28be0102497",
+    "inputs_sha256": "ae9e863e3d5e08bc7ddb2f5118ffa9c7e54d11725aeeee69a82d514492de7541",
+    "manifest_sha256": "e8969deb41b9eafadc0331d09819b2fbd6bdbed935a229201cc54a727d442b92",
+    "runtime_acceptance_sha256": "a82b5ad5c4b97b0a925359c52f64a92bead5a076afbfdbd998ca36d01af95755",
+    "four_Edge_preimages_current": true,
+    "legacy_import_map_absence_normalized_by_existing_closed_file_parser": [
+      "get-family-export-download",
+      "dispatch-family-exports"
+    ],
+    "Edge_versions": {
+      "approve-access-request": 5,
+      "finalize-private-upload": 7,
+      "get-family-export-download": 1,
+      "dispatch-family-exports": 1
+    },
+    "complete_Auth_policy_stable_across_two_GETs": true,
+    "Auth_complete_field_count": 244,
+    "signup_closed": true,
+    "HIBP_currently_enabled": false,
+    "full_physical_driver_checks": 44,
+    "recovery_evidence_sha256": "f0df06a4a468918e02eb28fc66ff070136963ca0b0073d7319213b78753a5e94",
+    "credentials_persisted": false,
+    "raw_Auth_saved": false,
+    "release_journal_created": false,
+    "release_actions_executed": 0,
+    "hosted_changes": 0,
+    "full_hosted_acceptance": false,
+    "fresh_operator_connection_and_recovery_capture_pending": true
+  },
+  "hosted_readonly_operator_preflight": {
+    "format": "family-schema195-native-readonly-operator-preflight-v1",
+    "observed_at": "2026-11-29T21:23:17.017674+00:00",
+    "target_sha256": "a82589af837646edad4dca1fbe4430ebc98b1dda8e1c1c90cd36c28be0102497",
+    "operator_profile": "cli-postgres-195",
+    "database_TLS": "verify-full",
+    "fresh_operator_credential_obtained_explicitly": true,
+    "credentials_persisted": false,
+    "entire_real_pause_admission_prefix_passed": true,
+    "pause_prefix_sha256": "3ae69d7be48422b5f9591a7a0417ecacaf9ff4d63c568a3c1502ee177b2f3d26",
+    "read_only_SQL": {
+      "schema": 186,
+      "read_only": true,
+      "stats_usage": true,
+      "cron_job_SELECT": true,
+      "inflight_exports": 0,
+      "cron_schema_usage": true,
+      "no_release_window": true,
+      "prepared_transactions": 0,
+      "active_dispatcher_jobs": 1,
+      "cron_alter_job_EXECUTE": true,
+      "ledger_versions_sha256": "b46f4da96408a38b8ee3f7b2b7b4fbf565d586997003f2ff7b821b1a684d1c35",
+      "fresh_CLI_runway_seconds": 297,
+      "authenticator_ADMIN_OPTION": true,
+      "authenticator_not_superuser": true,
+      "native_request_hook_permission": true
+    },
+    "release_journal_created": false,
+    "release_actions_executed": 0,
+    "persistent_configuration_changes": 0,
+    "full_hosted_acceptance": false
+  },
+  "Cloudflare_readonly": {
+    "format": "family-schema195-Cloudflare-readonly.v1",
+    "active_version": "55b5e0a2-4d51-40cb-b6c7-e6d128344a3e",
+    "single_version_at100_percent": true,
+    "workers_dev_enabled": true,
+    "preview_versions_enabled": true,
+    "preview_access_challenged": true,
+    "new_website_tag_available": true,
+    "observed_version_count": 10,
+    "uploaded": false,
+    "activated": false,
+    "hosted_changes": 0
+  },
+  "local_regressions": {
+    "controller_packet_admission_driver_sequence_historical_and_fixture_guard_tests": 100,
+    "publication_tests": 27,
+    "real_password_MFA_API_tests": 16,
+    "real_Auth_HTTP_calls": 100,
+    "real_SQL_checks": 32,
+    "exact_source_exclusions": 695,
+    "immutable_source_review_commit": "20b53d7d7a2b24fc5bc8acca3862f77d8e4f8daf",
+    "source_scan_passed": true
+  },
+  "private_preparation_script_sha256": {
+    "bind-current-inputs.py": "eb03029729c427235248ee5081da1b9ec3c8b78fe72c94b0271d7746dec37810",
+    "operator-preflight.py": "aae725706ebdd9675a13f7464520a139d79a9776af7f4784d482e9e998d20fb7",
+    "cloudflare-readonly.py": "94bbeeb3d91e353c55816b682d0547965d6c4bf7fce822b1602b23e9bfef88ea"
+  },
+  "qualification_scope": [
+    "Actual psql and pg_dump, SCRAM credentials and pinned-CA verify-full database TLS. Supautils native allowlist plus cron extension-owner API operate without direct cron UPDATE or parameter SET ACL grants.",
+    "Actual signed GoTrue/TOTP/PostgREST requests and idempotent booking creation after reopen. Management writes are confined to the owned TLS model.",
+    "Five uncertain-result recoveries and two explicit context handoffs preserve the original durable journal deadline and prevent release-action replay.",
+    "The actual hosted pause recipe prefix passes in a forced read-only transaction before its first DDL statement. No live maintenance window or release journal is created.",
+    "Source snapshots and complete Edge/244-field Auth bindings are point-in-time evidence and require revalidation before cutover. Legacy absent false import-map fields are normalized by the existing closed source parser and explicitly recorded."
+  ],
+  "historical_corrections": {
+    "prior_full_driver_evidence": "docs/family-integration/evidence/trek-521/b02b3c3c2b-schema195-full-driver.json",
+    "replacement": "This real native-permission44-check rerun replaces the prior fixture with artificial grants for hosted-permission compatibility. Original receipts remain immutable.",
+    "seven_numbered_days": "Seven actual numbered trip-day UUIDs and the existing booking/calendar/export graph are preserved. The older C1 seven-day coverage correction remains in force."
+  },
+  "remaining": [
+    "Fresh recovery capture with restore/preservation verification and external copy.",
+    "Prepare the new inactive Cloudflare version from the exact3798-file website artifact and verify its Access gate; current website release tag/source has not been published.",
+    "Assemble the complete exact nine-migration/four-Edge/one-field-Auth/source/Worker rollout for review, then perform controlled hosted validation and post-rollout flows."
+  ],
+  "release_actions_executed": 0,
+  "application_schema_or_hosted_settings_changed": false,
+  "published": false,
+  "activated": false,
+  "full_Family_completion": false,
+  "full_hosted_acceptance": false,
+  "frozen_operator_checkout": {
+    "format": "family-qualified-operator-checkout195-v1",
+    "source": {
+      "commit": "20b53d7d7a2b24fc5bc8acca3862f77d8e4f8daf",
+      "tree": "eb193ca6a6b996a7fa5cb4bee6b578dc8dc5229c"
+    },
+    "prepared_inputs_sha256": "ae9e863e3d5e08bc7ddb2f5118ffa9c7e54d11725aeeee69a82d514492de7541",
+    "exact_detached_checkout_reproduces_prepared_binding": true,
+    "product_qualification_identical": true,
+    "published": false,
+    "activated": false
+  }
+}

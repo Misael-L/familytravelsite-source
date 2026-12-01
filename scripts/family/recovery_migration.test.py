@@ -43,6 +43,8 @@ class ReplaySourceTests(unittest.TestCase):
                     if entry['destination_path'].startswith('supabase/migrations/')
                     and Path(entry['destination_path']).name[:14] > '20261122222205'}
         expected.update(entry['file'] for entry in forward['migrations'])
+        for manifest in (root / 'docs/backend-origin').glob('release*-migrations.json'):
+            expected.update(entry['file'] for entry in json.loads(manifest.read_text())['migrations'])
         self.assertTrue(expected)
         self.assertEqual({name for name, _ in delta}, expected)
         for name, digest in delta:

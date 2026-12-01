@@ -1,0 +1,121 @@
+{
+  "format": "family-baseline-transport-route-foundation.v1",
+  "date": "2026-11-29",
+  "timezone": "America/New_York",
+  "status": "locally_qualified_no_hosted_changes",
+  "implementation_commit": "84a0f01f99b8c01d784d1c424781e9546cea6ecc",
+  "scope": "B02c first normalized existing manual/untimed transport-route command; original booking creation and primary admission unchanged.",
+  "contract": "docs/family-integration/transport-route-contract.md",
+  "source_sha256": {
+    "supabase/migrations/20261130012105_family_observed_transport_routes.sql": "1ee5a8db9cea23ea3e05cd8125452f2272937822637d9d6fd903101b0b3397d5",
+    "supabase/tests/transport_routes.py": "a650026178895e73969ceb4e0d2443ce11656aab9e4984254eee1bbe2243b73b",
+    "supabase/tests/rehearse_transport_routes.py": "63413b86ba21f53127dec8d9a6dde5e6ed299c45545aa57c3c73f1fdf24571e6",
+    "client/src/integrations/family/transportRouteContract.ts": "60cf4431ba18058af193909ae8a32412cd984dbeceb062dfe4458f544e1f961f",
+    "client/src/integrations/family/transportRouteContract.test.ts": "9540ebf2eb545d6b48f2c426801d1c6e8147491713c7de4281a4aa524a4be7ae",
+    "client/src/integrations/family/transportRouteAdmission.test.ts": "34df6bbf013b946674f5c64eb260829f6bd847c25e988253d48f86bed0a31e71",
+    "docs/family-integration/transport-route-contract.md": "09a9fe4c680bfb0f4f7b2d8769fd32e111169c14b69d85fbfea09cd7d4e560bd"
+  },
+  "migration": "supabase/migrations/20261130012105_family_observed_transport_routes.sql",
+  "SQL": {
+    "tests": 22,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "SQL_calls": 681,
+    "real_PostgreSQL": true,
+    "real_HTTP": false,
+    "real_Auth_login": false,
+    "hosted_changes": false,
+    "migration_sha256": "1ee5a8db9cea23ea3e05cd8125452f2272937822637d9d6fd903101b0b3397d5",
+    "test_sha256": "a650026178895e73969ceb4e0d2443ce11656aab9e4984254eee1bbe2243b73b"
+  },
+  "rehearsal": {
+    "source_schema_only": true,
+    "schema_sha256": "1a51233599fcc539d40db6964b0f157c2dd01fc6893c8cfc8312fd802250e22f",
+    "source_migrations": {
+      "count": 187,
+      "last": "20261127043658"
+    },
+    "pending_baseline_migrations": [
+      "20261127053613_family_private_api_assurance.sql",
+      "20261127062547_family_invitation_request_boundary.sql",
+      "20261127064913_family_trip_file_read_boundary.sql",
+      "20261127071209_family_registered_image_boundary.sql",
+      "20261128223911_family_export_attempt_fencing.sql",
+      "20261128230529_family_export_artifact_retention.sql",
+      "20261129125731_family_observed_booking_creation.sql",
+      "20261129181547_family_native_booking_creation_admission.sql"
+    ],
+    "migration_failure_rollback": true,
+    "populated_rows_preserved": true,
+    "legacy_cross_owner_preflight_refuses_without_repair": true,
+    "existing_child_ownership_backfilled": true,
+    "protected_source_metadata_unchanged": true,
+    "real_HTTP": false,
+    "real_Auth_login": false,
+    "hosted_changes": false
+  },
+  "cleanup": {
+    "only_new_test_container_removed": true,
+    "RAM_fixture_released": true,
+    "protected_source_untouched": true
+  },
+  "client": {
+    "focused_tests_passed": 175,
+    "focused_tests_failed": 0,
+    "focused_tests_skipped": 0,
+    "test_files": [
+      "transportRouteContract.test.ts",
+      "transportRouteAdmission.test.ts",
+      "bookingCreationContract.test.ts",
+      "bookingCreationAdmission.test.ts",
+      "bookingSegmentDetails.test.ts",
+      "bookingStayContract.test.ts"
+    ],
+    "TypeScript": true,
+    "targeted_ESLint_errors": 0,
+    "source_scan_files": 7
+  },
+  "review": {
+    "first_pass_coordinate_storage_precision_issue_fixed": true,
+    "precision_noop_real_SQL_regression": true,
+    "second_pass_remaining_actionable_findings": 0
+  },
+  "qualification_corrections": [
+    "An ambiguous SQL trigger variable found in the first real database run was renamed before the passing qualification.",
+    "Synthetic corruption/repair legitimately advances Trip revision. The harness verifies route restoration separately and freezes a fresh valid whole-graph baseline before migration.",
+    "The copy fixture now supplies the required household membership and uses the actual copy RPC; it does not require direct country-table authoring."
+  ],
+  "publication_boundary": {
+    "old_exact_private_exclusions_preserved": 700,
+    "new_private_backend_paths": [
+      "supabase/migrations/20261130012105_family_observed_transport_routes.sql",
+      "supabase/tests/transport_routes.py",
+      "supabase/tests/rehearse_transport_routes.py"
+    ],
+    "total_exact_exclusions": 703,
+    "client_API_contract_tests_and_build_source_retained": true,
+    "source_published": false,
+    "disposable_export_and_publication_boundary_tests_passed": 27
+  },
+  "hosted_changes": false,
+  "production_changed": false,
+  "real_HTTP_or_Auth_login": false,
+  "native_transport_UI_enabled": false,
+  "full_B02c_complete": false,
+  "remaining": [
+    "Retain the source-owned original transport packet before sending; compose SDK/HTTP/outcome recovery and capture explicit child IDs in forms instead of inferring by position.",
+    "Complete clock/catalog, creation, linked stay and governance contracts without flattening unsupported companions.",
+    "Qualify actual Auth/API and desktop/phone flows with fresh source/schema/recovery bindings before admission. B02d remains open."
+  ],
+  "private_proof_sha256": {
+    "sql-proof.json": "3df5f42346aaac21c988e4ad0b02560f1eea4db61b8941840ea9b3785d811d76",
+    "rehearsal-proof.json": "0c51df6d7bbca2a527796c6b2a7a59521fd850b0a8598829f8eebfb28aac1e24",
+    "cleanup-proof.json": "e820c7e22577171d23c3d4d26733fc7ed7989eb60db1bb8eb5143e0945494737"
+  },
+  "documentation": {
+    "canvas_matches_canonical_ledger": true,
+    "Canvas_TypeScript": true,
+    "metadata_source_scan_files": 4
+  }
+}

@@ -1,5 +1,6 @@
 import { reservationSchema } from '@trek/shared';
 import { isEffectivelyOffline } from '../../sync/networkMode';
+import { captureReadSession } from '../../sync/readSession';
 import { civilDate } from './bookingCalendarContract';
 import {
   asReservationMetadata,
@@ -16,25 +17,34 @@ import type { ProjectedPlannerState } from './plannerProjection';
 import type { createPlannerViewReader } from './plannerView';
 import { FamilyApiError, type FamilyFrontendRepository } from './repository';
 import type { FamilyRequest } from './transport';
+import { checkedTransportBookingView, type TransportDocumentReadState } from './transportBookingRead';
+import { checkedTransportTransferBookingView } from './transportTransferRead';
 import type { FamilyViews } from './views';
 
 /** One scoped SQL snapshot: no cached header/endpoints mixed with a newer calendar. */
 export function createPlannerBookingReader(
   repo: FamilyFrontendRepository,
   disposed: () => boolean,
-  source: () => string
+  source: () => string,
+  completeProvenance = false
 ) {
   const read = async (value: number | string, signal?: AbortSignal) => {
     if (isEffectivelyOffline())
       throw new FamilyApiError(503, 'booking_view_offline', 'A coherent booking read needs a connection.');
+    const readOwner = captureReadSession();
     const session = await repo.session(),
       trip = await repo.tripUuid(value),
       views = await repo.views(),
       ids = views.ids,
       origin = source(),
       layer = repo.getLayer(trip);
+    const contextOwner = repo.captureContext(trip);
     const fence = async () => {
+      readOwner.assertCurrent();
+      contextOwner.assertCurrent();
       const current = await repo.session();
+      readOwner.assertCurrent();
+      contextOwner.assertCurrent();
       if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
       if (
         disposed() ||
@@ -48,11 +58,26 @@ export function createPlannerBookingReader(
         throw new FamilyApiError(409, 'booking_view_changed', 'Original booking session changed. Reload.');
     };
     await fence();
-    const raw = await locationRpc('get_family_trip_booking_view_v1', { p_trip_id: trip });
+    const raw = await locationRpc(
+      completeProvenance ? 'get_family_trip_transport_booking_view_v3' : 'get_family_trip_booking_view_v1',
+      { p_trip_id: trip }
+    );
     await fence();
     if (new TextEncoder().encode(JSON.stringify(raw)).byteLength > 8388608)
       throw new FamilyApiError(502, 'booking_view_bound', 'Booking snapshot exceeds its bound.');
-    const packet = savedLocationResponse(plannerBookingView, raw);
+    const complete = completeProvenance ? await checkedTransportTransferBookingView(raw) : null;
+    await fence();
+    let packet = complete?.packet ?? savedLocationResponse(plannerBookingView, raw);
+    let documents = complete?.documents ?? new Map<string, TransportDocumentReadState>();
+    if (!completeProvenance && packet.bookings.some((row) => row.record.timing_kind === 'leg_schedule')) {
+      const legacyComplete = await locationRpc('get_family_trip_transport_booking_view_v1', { p_trip_id: trip });
+      await fence();
+      if (new TextEncoder().encode(JSON.stringify(legacyComplete)).byteLength > 8388608)
+        throw new FamilyApiError(502, 'booking_view_bound', 'Complete transport snapshot exceeds its bound.');
+      const checked = checkedTransportBookingView(legacyComplete);
+      packet = checked.packet;
+      documents = checked.documents;
+    }
     if (
       packet.trip_id !== trip ||
       packet.family_id !== session.familyId ||
@@ -61,9 +86,17 @@ export function createPlannerBookingReader(
     )
       throw new FamilyApiError(502, 'booking_view_scope', 'Booking view returned another scope.');
     validatePlannerBookingRows(packet);
-    const reservations = packet.bookings.map((row) => projectBooking(row, packet, views));
+    const reservations = packet.bookings.map((row) => ({
+      ...projectBooking(row, packet, views, documents.get(row.record.id)),
+      ...(complete?.conversions.has(row.record.id)
+        ? { family_transport_conversion: structuredClone(complete.conversions.get(row.record.id)) }
+        : {}),
+      ...(complete?.origins.has(row.record.id)
+        ? { family_transport_copy_origin: structuredClone(complete.origins.get(row.record.id)) }
+        : {}),
+    }));
     await fence();
-    return { packet, reservations, fence };
+    return { packet, reservations, fence, conversions: complete?.conversions, copyOrigins: complete?.origins };
   };
   return { read };
 }
@@ -164,7 +197,14 @@ function departureSortDate(row: PlannerBookingRow): string | undefined {
   return parsed.success ? parsed.data : undefined;
 }
 
-export function projectBooking(row: PlannerBookingRow, packet: PlannerBookingView, views: FamilyViews) {
+export function projectBooking(
+  row: PlannerBookingRow,
+  packet: PlannerBookingView,
+  views: FamilyViews,
+  document?: TransportDocumentReadState
+) {
+  if ((row.record.timing_kind === 'leg_schedule') !== (document !== undefined))
+    throw new FamilyApiError(502, 'transport_booking_incomplete', 'The complete transport snapshot is required.');
   const days = packet.days.map((d) => ({
       id: d.id,
       tripId: packet.trip_id,
@@ -196,6 +236,19 @@ export function projectBooking(row: PlannerBookingRow, packet: PlannerBookingVie
         ...(to?.local_date && !packet.days.some((d) => d.civil_day === to.local_date) ? { arr_day_id: null } : {}),
       };
     });
+  if (document) {
+    const dayId = (event: TransportDocumentReadState['document']['schedule']['legs'][number]['departure']) =>
+      event.date.kind === 'day' ? views.ids.register('day', event.date.day_id) : null;
+    const prior = Array.isArray(meta.legs) ? (meta.legs as Record<string, unknown>[]) : [];
+    meta.legs = document.document.schedule.legs.map((pair, i) => ({
+      ...prior[i],
+      dep_day_id: dayId(pair.departure),
+      arr_day_id: dayId(pair.arrival),
+      dep_time: pair.departure.local_time,
+      arr_time: pair.arrival.local_time,
+      confirmation_number: document.document.route.legs[i].confirmation_code,
+    }));
+  }
   projected.metadata = JSON.stringify(meta);
   const departureDate = departureSortDate(row);
   return {
@@ -203,6 +256,7 @@ export function projectBooking(row: PlannerBookingRow, packet: PlannerBookingVie
     family_record: projected.family_record,
     family_booking_calendar: row.dates,
     family_booking_snapshot: row,
+    ...(document ? { family_transport_document: structuredClone(document) } : {}),
     ...(departureDate ? { family_departure_sort_date: departureDate } : {}),
   };
 }

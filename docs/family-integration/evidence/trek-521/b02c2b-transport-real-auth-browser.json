@@ -1,0 +1,267 @@
+{
+  "format": "family-transport-real-auth-browser-acceptance.v1",
+  "date": "2026-11-29",
+  "source_commit": "3088a08071024f69b010052fdc63e4befe14341e",
+  "scope": "Local manual untimed transport route protocol, canonical read and product recovery; complete transport forms and primary admission remain held.",
+  "validation": {
+    "real_Auth_API_tests": 17,
+    "real_Auth_API_calls": 100,
+    "existing_booking_HTTP_regression_tests": 16,
+    "existing_booking_API_calls": 100,
+    "fixture_guard_tests": 5,
+    "installed_Chrome_checks": 28,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "real_password_TOTP_sessions": true,
+    "real_PostgREST": true,
+    "claim_injection": false,
+    "browser": {
+      "desktop_phone_viewports": true,
+      "actual_full_transport_forms": false,
+      "real_Auth_PostgREST": true,
+      "synthetic_SDK_responses": false,
+      "real_IndexedDB": true,
+      "real_Web_Locks": true,
+      "product_Trip_recovery_UI_exercised": true,
+      "service_worker_exercised": false,
+      "default_App_bootstrap_exercised": false
+    },
+    "browser_cases": [
+      {
+        "profile": "desktop",
+        "label": "real browser password/TOTP and Family bootstrap",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "qualified coordinator saves through actual Axios/SDK and rereads the same canonical child IDs",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "cold page reload restores real Auth and browser IndexedDB with stable route identities",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "concurrent same-form submits join one original execution",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "lost real commit acknowledgement retains exact original and generic flush never executes it",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "cold product recovery Check settles real lost commit without another route save",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "product discovery and unknown Check leave original untouched",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "product cancellation requires second confirmation and dismissal sends nothing",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "lost real cancellation response preserves queue row and durable original decision",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "cold product recovery repeats only original cancellation with preserved original",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "real cache cleanup and export preserve shared booking/transport journal",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "two real tabs serialize original retry/cancel through Web Locks",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "real global sign-out preserves original and successor session cannot execute it",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "successor real sign-in may cancel actor-owned original",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "real browser password/TOTP and Family bootstrap",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "qualified coordinator saves through actual Axios/SDK and rereads the same canonical child IDs",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "cold page reload restores real Auth and browser IndexedDB with stable route identities",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "concurrent same-form submits join one original execution",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "lost real commit acknowledgement retains exact original and generic flush never executes it",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "cold product recovery Check settles real lost commit without another route save",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "product discovery and unknown Check leave original untouched",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "product cancellation requires second confirmation and dismissal sends nothing",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "lost real cancellation response preserves queue row and durable original decision",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "cold product recovery repeats only original cancellation with preserved original",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "real cache cleanup and export preserve shared booking/transport journal",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "two real tabs serialize original retry/cancel through Web Locks",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "real global sign-out preserves original and successor session cannot execute it",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "successor real sign-in may cancel actor-owned original",
+        "passed": true
+      }
+    ],
+    "client_TypeScript": true,
+    "targeted_ESLint_errors": 0,
+    "targeted_ESLint_warnings": 0,
+    "source_scan_files": 8
+  },
+  "fixture": {
+    "transport_schema": 196,
+    "existing_booking_schema": 194,
+    "explicit_targets": [
+      194,
+      195,
+      196
+    ],
+    "images": {
+      "db": "sha256:7f9767b254b1c1fbb6621fa2224d1a7dc11b9d149c554ea749643bb1d921559f",
+      "auth": "sha256:55317705734c469aa56fde1b0915480102863e3cc2a50b8431d451b1d838d687",
+      "rest": "sha256:b9d08b0ef5306d50304e6e05bfc88ca35a04bcddc7a1c3d38950b8df70a5ebda"
+    },
+    "migration_sha256": {
+      "20261127053613_family_private_api_assurance.sql": "e32c47523811b565a270deb61ad50dbdb236b09b4b522e8f8879dc0763c56fa0",
+      "20261127062547_family_invitation_request_boundary.sql": "2a77834224be67474008a7b26fbc237aeb7c56d722d51e566792030391f74ba8",
+      "20261127064913_family_trip_file_read_boundary.sql": "0bbdd056ee4a79126e4109d1b841fc16f88005c2fb49e06ca34a43cc94c81d15",
+      "20261127071209_family_registered_image_boundary.sql": "7b7eaefd7b33bd6d0bd8f86c4d0914098db7a233189a9bd0671b07779be23058",
+      "20261128223911_family_export_attempt_fencing.sql": "f7fe8b9b50114130437809fa1498b7166294b4474c4b11540ad63c56ad6d2e6b",
+      "20261128230529_family_export_artifact_retention.sql": "e4191f71ef08d3015c363c3339eb317700effa2477d8ae30340ddb1236886708",
+      "20261129125731_family_observed_booking_creation.sql": "766cfeee729201f3998959a8f7bc2edd5ebd3961e211220f48760ddefdf84b14",
+      "20261129181547_family_native_booking_creation_admission.sql": "a742dbb831cda8da83066bb8b611a239f10ecf07723ae0b536f8691d56ed1e1f",
+      "20261130012105_family_observed_transport_routes.sql": "1ee5a8db9cea23ea3e05cd8125452f2272937822637d9d6fd903101b0b3397d5"
+    },
+    "schema_static_catalog_only": true,
+    "business_or_original_credentials_imported": false,
+    "only_loopback_Auth_REST_ports": true,
+    "new_RAM_only_DB": true,
+    "all_owned_resources_removed": true,
+    "source_preserved": true
+  },
+  "verified": [
+    "Original-session execution and real successor-login Check/Cancel separation, membership/current direct permission/MFA and global sign-out checks.",
+    "Stable stop/leg identities and coherent reread, preserved numbered itinerary days and booking headers, no-op and stale/changed originals.",
+    "Real backend commit/cancellation acknowledgement loss, cold browser reload, exact original preservation and generic replay refusal.",
+    "Actual product recovery second confirmation/dismissal, durable pending cancellation, guarded canonical reread and two-tab Web Lock serialization.",
+    "Actual browser cleanup/export/sign-out protection of the established shared original-command journal.",
+    "Unsupported clock/catalog/companion requests refuse without partial writes; private journals are not Data API relations."
+  ],
+  "corrections": [
+    "Bound the shared fixture to the explicitly requested migration target, so future unpublished migrations cannot enter older schema194/195 qualification.",
+    "Corrected a test-only trip-day ordering column before the successful full 17-case rerun; the failed fixture was also removed."
+  ],
+  "publication_boundary": {
+    "exact_private_exclusions": 705,
+    "new_private_backend_test_paths": [
+      "supabase/tests/transport_routes_http.py",
+      "supabase/tests/transport_routes_browser.py"
+    ],
+    "changed_private_test_paths": [
+      "supabase/tests/booking_creation_fixture_guard.test.py",
+      "supabase/tests/booking_creation_http_fixture.py"
+    ],
+    "removed_exclusions": 0,
+    "client_test_sources_retained": true,
+    "published": false
+  },
+  "browser_application_inputs_sha256": "54c742c414b50ec12539d7953308c1404f3d35df74ff4e25f4966607f93a6213",
+  "browser_fixture_source_sha256": {
+    "client/tests/browser/transport-route/fixture.tsx": "9bb2570746eea978a8fd7aae393f9696e8290a909aa9ff1a12f287b7f299fa2f",
+    "client/tests/browser/transport-route/index.html": "4a24451d19d4a497d74f99c196855b50e6265af9a1f56bcac442609614d13d5b",
+    "client/tests/browser/transport-route/run.mjs": "f8c86be774011282a86271b9aa2282c8429c018fab36d8386fa4dcfd5c4e3bfa",
+    "supabase/tests/transport_routes_browser.py": "186215c32ab44c5b9d84b127fa15b95daab7a8f7c8b8212945976fbed52fa60b",
+    "supabase/tests/booking_creation_http.py": "8112901f90a433c9bc0811eb992f40af07b4f4e7b8f962e81955082736f0b745",
+    "supabase/tests/booking_creation_http_fixture.py": "de130584bcd73748eaff0ea6187a40487d3f47ddc3e4fae9bbf5e93aa78eff33"
+  },
+  "compiled_artifact_manifest_sha256": "98d5ad56ffbd33975f09d0c61d567bfee407e0387b1599a7dd0fb277b1a01815",
+  "private_proofs": {
+    "/private/tmp/family-transport-http-20261129-b/http-proof.json": "ca377efc569c738d3369cb72e63d7e4dbaf6982a23649f012527bc0263145667",
+    "/private/tmp/family-transport-http-20261129-b/cleanup-proof.json": "5243b201679818bfb4717a7728db5202117584d2bb2c8ad63e3e2af8d62ff4f2",
+    "/private/tmp/family-transport-browser-20261129-a/browser-proof.json": "6f97a730b068ad7b17265377949c646530bd9845eebc16efe8e29a8c7f9f9e1c",
+    "/private/tmp/family-transport-browser-20261129-a/cleanup-proof.json": "5243b201679818bfb4717a7728db5202117584d2bb2c8ad63e3e2af8d62ff4f2",
+    "/private/tmp/family-booking-http-transport-regression-20261129-a/http-proof.json": "f711cbe139bbf3ac36dddf717e5971d3a193aa72b4e4f6cfad9051ccda268c73",
+    "/private/tmp/family-booking-http-transport-regression-20261129-a/cleanup-proof.json": "5243b201679818bfb4717a7728db5202117584d2bb2c8ad63e3e2af8d62ff4f2",
+    "/private/tmp/family-transport-http-browser-types-20261129.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/family-transport-http-browser-lint-20261129.log": "db7dc53506e570bcce461532b6acf441de435147acc4355798d826256747f9f7"
+  },
+  "admission": {
+    "native_controls": false,
+    "primary_website_request_or_RPC_authority_changed": false,
+    "complete_TransportModal_phone_sheet_enabled": false
+  },
+  "remaining": [
+    "Complete transport clocks/catalog/header/creation, linked stay companions and Family governance under B02c3.",
+    "Full desktop/phone transport forms, default App admission, installed-worker, prior-client warm/cold and B02d flow acceptance before rollout."
+  ],
+  "hosted_changes": false,
+  "production_changed": false,
+  "full_B02c_complete": false,
+  "full_B02_complete": false
+}

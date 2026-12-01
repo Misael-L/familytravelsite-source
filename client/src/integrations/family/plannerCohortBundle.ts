@@ -12,6 +12,7 @@ import { captureReadSession } from '../../sync/readSession';
 import type { Category, Tag } from '../../types';
 import { createCoherentPlannerBundle } from './coherentPlannerBundle';
 import { coherentStayQualificationEnabled } from './coherentStayQualification';
+import { createCompletePlannerReader } from './completePlannerRead';
 import { createPackingCategoryTransport } from './packingCategoryTransport';
 import { createPackingCategoryV2Transport } from './packingCategoryV2Transport';
 import { assertBookingCalendar, createPlannerBookingReader } from './plannerBookings';
@@ -24,12 +25,17 @@ import type { createPlannerViewReader } from './plannerView';
 import { FamilyApiError, type FamilyFrontendRepository } from './repository';
 import type { FamilyHandler } from './transport';
 
-type StayProjection = Pick<import('../../repo/plannerReadPort').PlannerStayRead, 'accommodations' | 'generation'>;
+type StayProjection = Pick<
+  import('../../repo/plannerReadPort').PlannerStayRead,
+  'accommodations' | 'generation' | 'familyLodgings' | 'unplacedStayIds'
+>;
 type BundleOptions = {
   source: () => string;
   categoryMetadata?: boolean;
   categoryIdentity?: boolean;
   bagManagement?: boolean;
+  completeTransport?: boolean;
+  completePlanner?: boolean;
 };
 /** Planner pool/days/visits come from one checked view. Ancillary tabs remain separate authenticated reads. */
 export function createPlannerBundle(
@@ -41,8 +47,10 @@ export function createPlannerBundle(
 ) {
   const options = typeof sourceOrOptions === 'function' ? { source: sourceOrOptions } : sourceOrOptions;
   const source = options.source;
-  const coherent = coherentStayQualificationEnabled() ? createCoherentPlannerBundle(repo, disposed, source) : null;
-  const bookings = createPlannerBookingReader(repo, disposed, source);
+  const complete = options.completePlanner ? createCompletePlannerReader(repo, disposed, source) : null;
+  const coherent =
+    !complete && coherentStayQualificationEnabled() ? createCoherentPlannerBundle(repo, disposed, source) : null;
+  const bookings = createPlannerBookingReader(repo, disposed, source, options.completeTransport === true);
   const tasks = createPlannerTaskReader(repo, disposed, source);
   const packingReader = bundlePackingReader(repo, disposed, options);
   return async (value: number | string, signal?: AbortSignal, inherited?: PlannerReadGuard) => {
@@ -63,7 +71,8 @@ export function createPlannerBundle(
         const unsubscribe = repo.subscribe((id) => {
           if (id === trip) invalidated = true;
         });
-        const viewTask = reader.read(trip, layer, signal, guard);
+        const combined = complete?.read(trip, signal, guard);
+        const viewTask = combined?.then((value) => value.planner) ?? reader.read(trip, layer, signal, guard);
         try {
           const get = bundleGet(app, trip, signal);
           const [view, header, packing, todo, budget, reservations, files, members, categories, tags] =
@@ -73,7 +82,7 @@ export function createPlannerBundle(
               packingReader.read(trip, signal, guard),
               tasks.read(trip, signal, guard),
               get('budget'),
-              bookings.read(trip, signal),
+              combined?.then((value) => value.booking) ?? bookings.read(trip, signal),
               get('files'),
               get('members'),
               repo.categories(),
@@ -98,8 +107,6 @@ export function createPlannerBundle(
           await fence();
           if (!header || header.id !== trip || header.family_id !== session.familyId)
             throw new FamilyApiError(403, 'planner_bundle_scope', 'Trip header scope is unavailable.');
-          await todo.fence();
-          await packing.fence();
           assertBookingCalendar(reservations.packet, view.state);
           const related = reconcilePlannerResources(
             {
@@ -115,8 +122,8 @@ export function createPlannerBundle(
             view.state,
             ids
           );
-          const result = {
-            familyStayProjection: undefined as StayProjection | undefined,
+          const result = checkedBundleResult({
+            familyStayProjection: (await combined)?.stays as StayProjection | undefined,
             familyTaskSnapshot: todo.packet,
             familyPackingSnapshot: packing.packet,
             ...(packing.categoryPacket ? { familyPackingCategorySnapshot: packing.categoryPacket } : {}),
@@ -125,20 +132,19 @@ export function createPlannerBundle(
             days: view.state.native.days,
             places: view.state.native.places,
             ...related,
-          };
-          if (new TextEncoder().encode(JSON.stringify(result)).byteLength > 16777216)
-            throw new FamilyApiError(502, 'planner_bundle_too_large', 'The full Trip bundle exceeds its bound.');
-          await captureCompleteTrip({
-            capture: view[completeTripCapture],
-            source: origin,
-            header,
-            tasks: todo.packet,
-            packing: packing.packet,
-            ...(packing.categoryPacket ? { packingCategories: packing.categoryPacket } : {}),
-            booking: reservations.packet,
-            tags: related.tags ?? [],
-            fence,
           });
+          if (!complete)
+            await captureCompleteTrip({
+              capture: view[completeTripCapture],
+              source: origin,
+              header,
+              tasks: todo.packet,
+              packing: packing.packet,
+              ...(packing.categoryPacket ? { packingCategories: packing.categoryPacket } : {}),
+              booking: reservations.packet,
+              tags: related.tags ?? [],
+              fence,
+            });
           await fence();
           return result;
         } catch (error) {
@@ -151,6 +157,11 @@ export function createPlannerBundle(
       inherited
     );
   };
+}
+function checkedBundleResult<T>(result: T): T {
+  if (new TextEncoder().encode(JSON.stringify(result)).byteLength > 16777216)
+    throw new FamilyApiError(502, 'planner_bundle_too_large', 'The full Trip bundle exceeds its bound.');
+  return result;
 }
 function idsTrip(
   header: NonNullable<Awaited<ReturnType<FamilyFrontendRepository['readers']['trips']['fetchTripById']>>>,

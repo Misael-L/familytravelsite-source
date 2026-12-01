@@ -63,7 +63,8 @@ function StartupOwner({
   const [owner] = useState(() => captureFamilyActor());
   const [admission] = useState(() => new StartupAdmission(owner));
   const admitted = useSyncExternalStore(admission.subscribe, admission.get, admission.get);
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState(false),
+    [signOutFailed, setSignOutFailed] = useState(false);
   const flight = useRef(false),
     live = useRef(false),
     wasOffline = useRef(offline),
@@ -94,6 +95,20 @@ function StartupOwner({
       if (live.current) setBusy(false);
     }
   }, [owner]);
+  const signOut = useCallback(async () => {
+    if (!live.current || flight.current || !owner.current() || isEffectivelyOffline()) return;
+    flight.current = true;
+    setBusy(true);
+    setSignOutFailed(false);
+    try {
+      await useAuthStore.getState().logout();
+    } catch {
+      if (live.current && owner.current()) setSignOutFailed(true);
+    } finally {
+      flight.current = false;
+      if (live.current) setBusy(false);
+    }
+  }, [owner]);
   useEffect(() => {
     if (wasOffline.current && !offline) reconnect.current = true;
     wasOffline.current = offline;
@@ -107,16 +122,34 @@ function StartupOwner({
   if (!recovering) return <>{children}</>;
   return (
     <TranslationProvider>
-      <FamilyOfflineTripEntry fallback={<Recovery offline={offline} busy={busy} retry={retry} />} />
+      <FamilyOfflineTripEntry
+        fallback={
+          <Recovery offline={offline} busy={busy} retry={retry} signOut={signOut} signOutFailed={signOutFailed} />
+        }
+      />
     </TranslationProvider>
   );
 }
-function Recovery({ offline, busy, retry }: { offline: boolean; busy: boolean; retry: () => Promise<void> }) {
+function Recovery({
+  offline,
+  busy,
+  retry,
+  signOut,
+  signOutFailed,
+}: {
+  offline: boolean;
+  busy: boolean;
+  retry: () => Promise<void>;
+  signOut: () => Promise<void>;
+  signOutFailed: boolean;
+}) {
   const { t } = useTranslation();
   return (
     <PageLoadFailed
       title={offline ? t('common.startupOfflineTitle') : t('common.startupFailedTitle')}
-      body={offline ? t('common.startupOfflineBody') : t('common.startupFailedBody')}
+      body={
+        signOutFailed ? t('common.error') : offline ? t('common.startupOfflineBody') : t('common.startupFailedBody')
+      }
       onRetry={
         offline
           ? undefined
@@ -125,6 +158,20 @@ function Recovery({ offline, busy, retry }: { offline: boolean; busy: boolean; r
             }
       }
       retryLabel={busy ? t('common.loading') : t('common.errorRetry')}
+      secondaryAction={
+        !offline && (
+          <button
+            type="button"
+            disabled={busy}
+            onClick={() => {
+              void signOut();
+            }}
+            className="ms-3 mt-5 inline-flex items-center justify-center rounded-xl border border-edge px-4 py-2 text-caption font-medium text-content disabled:opacity-50"
+          >
+            {t('nav.logout')}
+          </button>
+        )
+      }
     />
   );
 }

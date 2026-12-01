@@ -15,7 +15,7 @@ import { filesFor } from '../../../../utils/reservationFiles'
 import { bookingDayLabel, segmentCodeLabel } from '../../../../components/Planner/transportDetailModel'
 import type { Reservation } from '../../../../types'
 import { useSearchParams } from 'react-router'
-import { transportPlannerActionsAvailable } from '../../../../integrations/family/uiPermissions'
+import { automatedTransportActionsAvailable, transportPlannerActionsAvailable } from '../../../../integrations/family/uiPermissions'
 import { isTransportReservationType } from '@trek/shared'
 import { useBookingLink } from '../../../../hooks/useBookingLink'
 import { bookingFacts, stayStats } from '../../../../components/Planner/bookings/bookingFacts'
@@ -125,7 +125,7 @@ export default function MTransportSheet({ planner, shell }: MTripSheetsProps) {
   // A transport is part of the day plan, a stay, a table or a ticket a booking:
   // each is edited under its own permission, as in the tab it belongs to. Read off
   // the live booking, so a sheet on its way out offers nothing to edit.
-  const canEdit = liveRes != null && (isTransportReservationType(liveRes.type) ? canEditDays : canEditBookings)
+  const canEdit = liveRes != null && (liveRes.type !== 'transit' || automatedTransportActionsAvailable()) && (isTransportReservationType(liveRes.type) ? canEditDays : canEditBookings)
   const ResIcon = RES_ICONS[res.type as keyof typeof RES_ICONS] || RES_ICONS.other
 
   const from = (res.endpoints || []).find(e => e.role === 'from')

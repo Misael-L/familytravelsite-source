@@ -20,7 +20,10 @@ export function FamilyCreationRecoveryActions({
   if (!controls) return null;
   const booking = task.domain === 'booking';
   return (
-    <div className="flex flex-col gap-3" aria-label={booking ? 'Original booking save decision' : 'Original place save decision'}>
+    <div
+      className="flex flex-col gap-3"
+      aria-label={controls.ariaLabel ?? (booking ? 'Original booking save decision' : 'Original place save decision')}
+    >
       {!decision ? (
         <button
           type="button"
@@ -33,13 +36,13 @@ export function FamilyCreationRecoveryActions({
             })
           }
         >
-          {booking ? 'Cancel original booking save…' : 'Cancel original planner save…'}
+          {controls.label ?? (booking ? 'Cancel original booking save…' : 'Cancel original planner save…')}
         </button>
       ) : (
         <div className="flex flex-col gap-2" role="group" aria-label="Confirm cancellation of original save">
           <p>
-            Cancel this original {booking ? 'booking' : 'place or visit'} save? If it already saved, it will stay saved. Its original will be kept
-            for export. A corrected save must be started separately after the Trip refreshes.
+            {controls.description ??
+              `Cancel this original ${booking ? 'booking' : 'place or visit'} save? If it already saved, it will stay saved. Its original will be kept for export. A corrected save must be started separately after the Trip refreshes.`}
           </p>
           <div className="flex flex-wrap gap-2">
             <button type="button" className={button} disabled={busy} onClick={() => setDecision(null)}>

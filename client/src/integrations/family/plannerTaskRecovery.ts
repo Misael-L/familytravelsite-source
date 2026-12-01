@@ -20,10 +20,17 @@ import { acknowledgeTaskIntent, parkTaskRefusal, taskIntentUrl, taskJson } from 
 import { checkTaskAcknowledgement, createTaskTransport, type TaskRpc } from './taskTransport';
 
 export type RetainedTask = {
+  settlementMessage?: (result: 'committed' | 'cancelled') => string;
   domain?: 'task' | 'packing' | 'stay' | 'planner' | 'booking';
   intent?: 'cancel-restore' | 'cancel-command';
   terminal?: PackingTerminalControls;
-  creation?: { operation_id: string; prepare: () => Promise<CreationTerminalDecision> };
+  creation?: {
+    operation_id: string;
+    prepare: () => Promise<CreationTerminalDecision>;
+    label?: string;
+    description?: string;
+    ariaLabel?: string;
+  };
   parents?: {
     list: () => ReturnType<PackingBagDependency['candidates']>;
     prepare: (id: string) => ReturnType<PackingBagDependency['prepare']>;

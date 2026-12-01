@@ -1,7 +1,9 @@
 import { useLayoutEffect, useMemo, useSyncExternalStore, type PropsWithChildren } from 'react';
 import { useParams } from 'react-router';
+import { useTripStore } from '../../store/tripStore';
 import { FamilyPlannerReadProblem } from './FamilyPlannerReadProblem';
 import { FamilyStayManagement } from './FamilyStayManagement';
+import { FamilyStayWorkspace } from './FamilyStayWorkspace';
 import { FamilyTripParamsBoundary } from './navigation';
 import { plannerActionAvailable } from './plannerActionAvailability';
 import { currentPlannerBoundaryOwner, type PlannerBoundaryOwner } from './plannerBoundaryOwner';
@@ -37,6 +39,7 @@ function PlannerController({ owner, children }: PropsWithChildren<{ owner: Plann
     () => ({
       gov,
       supportsAction: plannerActionAvailable,
+      manualTransport: () => owner.transportForms !== undefined,
       isCurrent: () =>
         currentPlannerBoundaryOwner() === owner &&
         publication !== null &&
@@ -58,7 +61,15 @@ function PlannerController({ owner, children }: PropsWithChildren<{ owner: Plann
     <FamilyPlannerControllerContext.Provider value={{ owner, publication, gov }}>
       {children}
       <FamilyPlannerReadProblem owner={owner} />
-      <FamilyStayManagement />
+      <StayControls owner={owner} />
     </FamilyPlannerControllerContext.Provider>
+  );
+}
+function StayControls({ owner }: { owner: PlannerBoundaryOwner }) {
+  const trip = useTripStore((s) => s.trip);
+  return owner.stayWorkspace && trip ? (
+    <FamilyStayWorkspace key={trip.id} port={owner.stayWorkspace} tripId={trip.id} />
+  ) : (
+    <FamilyStayManagement />
   );
 }

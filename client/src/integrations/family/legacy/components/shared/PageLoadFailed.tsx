@@ -6,10 +6,11 @@ interface PageLoadFailedProps {
   body: string;
   onRetry?: () => void;
   retryLabel?: string;
+  secondaryAction?: React.ReactNode;
 }
 
 /** Distinguishable failed-read surface — never a spinner, never an empty list. */
-export function PageLoadFailed({ title, body, onRetry, retryLabel }: PageLoadFailedProps): React.ReactElement {
+export function PageLoadFailed({ title, body, onRetry, retryLabel, secondaryAction }: PageLoadFailedProps): React.ReactElement {
   const { t } = useTranslation();
   return (
     <div role="alert" className="flex min-h-screen items-center justify-center bg-surface px-6">
@@ -25,6 +26,7 @@ export function PageLoadFailed({ title, body, onRetry, retryLabel }: PageLoadFai
             {retryLabel ?? t('common.errorRetry')}
           </button>
         )}
+        {secondaryAction}
       </div>
     </div>
   );

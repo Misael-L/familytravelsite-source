@@ -1,5 +1,7 @@
 import { currentPlannerStayWritePort } from '../../../../repo/plannerStayPort'
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react'
+import { openFamilyLodging } from '../../../../integrations/family/nativeLodgingActions'
+import { currentPlannerBoundaryOwner } from '../../../../integrations/family/plannerBoundaryOwner'
 import { ArrowRight, Check, Hotel, MapPin, X } from 'lucide-react'
 import MSheet from '../../../components/MSheet'
 import MIconBtn from '../../../components/MIconBtn'
@@ -43,6 +45,29 @@ const EMPTY_FORM: HotelForm = { check_in: '', check_in_end: '', check_out: '', c
  * through accommodationRepo and refreshes the planner's tripAccommodations.
  */
 export default function MAccommodationSheet({ planner, shell }: MTripSheetsProps) {
+  const [familyOwned] = useState(() => !!currentPlannerBoundaryOwner()?.stayWorkspace)
+  return familyOwned ? <FamilyAccommodationEntry planner={planner} shell={shell} /> : <LegacyAccommodationSheet planner={planner} shell={shell} />
+}
+function FamilyAccommodationEntry({ planner, shell }: MTripSheetsProps) {
+  const open = shell.sheet?.id === 'accommodation'
+  const payload = (shell.sheet?.payload ?? {}) as AccommodationPayload
+  const [error, setError] = useState('')
+  const launch = useEffectEvent(() => {
+    try {
+      if (!openFamilyLodging(planner.tripId, payload.accId == null ? 'create' : 'save', payload.accId, payload.dayId))
+        throw new Error('The lodging session ended. Reopen the current Trip.')
+      shell.closeSheet()
+    } catch (failure) { setError(failure instanceof Error ? failure.message : 'Lodgings could not be opened.') }
+  })
+  useEffect(() => {
+    if (!open) return
+    let current = true
+    queueMicrotask(() => { if (current) launch() })
+    return () => { current = false }
+  }, [open, payload.accId, payload.dayId])
+  return <MSheet open={open && !!error} onClose={shell.closeSheet} ariaLabel="Lodgings"><p role="alert" className="p-4">{error}</p></MSheet>
+}
+function LegacyAccommodationSheet({ planner, shell }: MTripSheetsProps) {
   const { t, locale } = useTranslation()
   const open = shell.sheet?.id === 'accommodation'
   const payload = (shell.sheet?.payload ?? {}) as AccommodationPayload

@@ -18,12 +18,20 @@ import { handleFamilyPlannerView } from './plannerView';
 import { handleFamilyPlanVisits } from './planVisits';
 import type { FamilyFrontendRepository } from './repository';
 import { handleFamilyStays } from './stayHandler';
+import { handleFamilyStayManagement } from './stayManagementHandler';
 import type { FamilyRequest } from './transport';
+import { handleFamilyTransportConversion } from './transportConversionHandler';
+import { handleFamilyTransportDocument } from './transportDocumentHandler';
+import { handleFamilyTransportRoute } from './transportRouteHandler';
 import { handleFamilyVisitCommands } from './visitCommands';
 import { handleFamilyVisitForm } from './visitFormHandler';
 import { handleFamilyVisitTiming } from './visitTiming';
 
 const handlers = [
+  handleFamilyStayManagement,
+  handleFamilyTransportConversion,
+  handleFamilyTransportDocument,
+  handleFamilyTransportRoute,
   handleFamilyBookingCreation,
   handleFamilyBookingStayView,
   handleFamilyStays,

@@ -1,3 +1,4 @@
+import { originalCommandPending } from '../../db/originalCommandArchive';
 import type { QueuedMutation } from '../../db/offlineDb';
 import { isEffectivelyOffline } from '../../sync/networkMode';
 import { acquireQueueLock } from '../../sync/queueLock';
@@ -77,7 +78,7 @@ export async function createBookingCreationRecovery(repo: FamilyFrontendReposito
         await fence();
         if (result.status === 'unknown') refused('Cancellation has no terminal result yet. Keep the original work.');
       } else if (result.status === 'unknown' && action === 'retry') {
-        if (before.entries.some((e) => e.state === 'pending'))
+        if (originalCommandPending(before.meta))
           refused('A cancellation is pending. Check or finish that decision before retrying.');
         if (result.current_scope.session_id !== p.command.scope.session_id)
           refused('This booking belongs to an earlier sign-in. It can be checked or cancelled, not sent by this sign-in.');

@@ -1,0 +1,105 @@
+{
+  "format": "family-transport-form-fields-evidence.v1",
+  "date": "2026-11-30",
+  "stage": "B02c3e1",
+  "source_commit": "3cd43085dfffcdbf4e04fab5741904a23dc259f7",
+  "scope": "Lossless controlled transport draft/fields shared by the forthcoming desktop/phone native integration, with explicit review before replacing logical leg facts.",
+  "validation": {
+    "client_tests": 881,
+    "client_suites": 32,
+    "new_client_cases": 74,
+    "previous_cases_in_selection": 807,
+    "Chrome_desktop_phone_field_checks": 24,
+    "synthetic_display_grammar_inputs": true,
+    "backend_requests": 0,
+    "client_TypeScript": true,
+    "scoped_lint_errors": 0,
+    "scoped_lint_warnings": 0,
+    "MapLibre_website_fixture_build": true,
+    "build_configuration": "existing approved isolated-core fixture; not a production release binding",
+    "implementation_source_scan_files": 18,
+    "existing_native_forms_and_backend_contracts_unchanged": true,
+    "known_clock_vectors_preserved": true,
+    "route_replacement_confirmation": true,
+    "default_App_admission": false,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "source_publication_tests": 27
+  },
+  "source_sha256": {
+    "client/src/integrations/family/TransportClockFields.tsx": "befb85a2a319dc7a0bb6fb60530c205b722d0da985864ae5d7b9b63ea8d7b564",
+    "client/src/integrations/family/TransportDocumentFields.test.tsx": "62258eddc3745364fbd6df23b2f9a27c6a64fc58de225018c0a9450eee694f41",
+    "client/src/integrations/family/TransportDocumentFields.tsx": "d18be2e06885484886278198b3107ea2cceaa035498b12642cbddd5603836dc0",
+    "client/src/integrations/family/TransportFormField.tsx": "46c82c081ef84ec92a056f4f3eb96dad4bd04c0193f51bcc601addef639246c7",
+    "client/src/integrations/family/TransportRouteFields.tsx": "8c7b01a330a5616fe249769d7a5106779a1d3fffbfc72088349992c9cd74f010",
+    "client/src/integrations/family/TransportSourceFields.tsx": "067eb744bc2e8a73197e5140808cc1b7872f6db9a88ecbe325d41f33b4e105f1",
+    "client/src/integrations/family/transportFormCatalog.ts": "8e8462e16cf2cd08aaae70184ee8d0d095442ca3d101818d1e9839048d04b1b2",
+    "client/src/integrations/family/transportFormDraft.test.ts": "af94aaee4b78c4c157beef380f0043f3021331ec010d666af4dde681e0d65571",
+    "client/src/integrations/family/transportFormDraft.ts": "ff727b90b9b5a28e84966479b6405ecfb7ad24af97fad5fde02b65803925a60d",
+    "client/src/integrations/family/transportFormRouteDraft.test.ts": "501bb423ab19b4de292738a3cb381a4f1d760ba08d9f15f2869a5c39b49ee4e8",
+    "client/src/integrations/family/transportFormRouteDraft.ts": "d02e9d3aa7c5a5c76bb9e09b55029f94ba721d39565cbf59f13459694951f766",
+    "client/src/integrations/family/transportFormStyles.ts": "984b21dea60659485cfcc45ef978a57e64e0fbd8ac8f37d3425525539092de87",
+    "client/tests/browser/transport-form/README.md": "722edb97148c10041a7be38e680d8beaecba88fd05d399b4d7409d1f46de7c26",
+    "client/tests/browser/transport-form/fixture.tsx": "7cca732f79e7ba3dbcfd749ca90bec87d203872715145ba50276e4bec45a807d",
+    "client/tests/browser/transport-form/index.html": "4823db3c691192a7731cd852ef410aa5b1d4c2ebae40c8480f649a26d194c546",
+    "client/tests/browser/transport-form/run.mjs": "a60e79a71c69932ceb9a9c603fd3ae6119ab68d17b224e7b7dac91603a8ceeb0",
+    "client/tests/helpers/transportForm.ts": "0ba56e6de4476c45f70fc2527dd47ec98a5bfd635a8af9293872b99ae82fdfef",
+    "docs/family-integration/transport-native-form-fields.md": "cf17379533eb9d255ac591379461a04d5270c501cd2c160e14c7cdd85332279d"
+  },
+  "private_source_boundary": {
+    "source_commit": "3cd43085dfffcdbf4e04fab5741904a23dc259f7",
+    "exclusions": 731,
+    "all_previous_731_rows_unchanged": true,
+    "new_private_paths": [],
+    "all_client_test_API_build_material_retained": true,
+    "published": false
+  },
+  "unchanged_baseline": {
+    "previous_commit": "cfe5cc97d",
+    "implementation_commit": "3cd43085dfffcdbf4e04fab5741904a23dc259f7",
+    "all_previous_tracked_files_unchanged": true,
+    "new_files": 18,
+    "existing_native_forms_and_all_backend_contracts_unchanged": true,
+    "hosted_changes": 0
+  },
+  "browser_proof_sha256": "c471cddd3e0849d53d7a1b0b704d88b72fce6c40593680f633858ecbaff477e6",
+  "compiled_artifacts_sha256": {
+    "family-build-contract.js": "8913039d8cbcb57479b8c97462b378b48938d08acc6c2edb9b792deb09cc8104",
+    "native-handoff.js": "4e8fbc1b7e19f8191a3898712af11f2a32784a91fd78ec2c830d8ab264ea75c9",
+    "registerSW.js": "41fb9bc608feaee60db950d0ce8c4f140e21824aa51b7e0e29525611d7ad4f85",
+    "shell-guard.js": "56a25a594b5d26b0d172ae856b74eb6ad780733833b7e387566a0cb6d2d89432",
+    "sw-push.js": "0d0d360f8faa9b7b256a13d6a8efa2785b418933456957aa43cbb6bea8ec6d34",
+    "theme-boot.js": "308d8b97612012d6a2ee690aa0949f0c37a92eb3d6042579c7cae401625e13bf",
+    "assets/index-BnPmxUCg.js": "89d34e59b47a1addad5b9bf4857c23bbfe8b4b14211204177f00f09f53aef3a9"
+  },
+  "browser_input_files": 7057,
+  "qualification_limits": {
+    "shared_controlled_fields": true,
+    "lossless_local_representation": true,
+    "live_catalog_lookup": false,
+    "native_shell_integration": false,
+    "observed_native_saves": false,
+    "Auth_or_database_workflow": false,
+    "retained_native_recovery": false,
+    "default_App_admission": false,
+    "service_worker": false,
+    "hosted_acceptance": false,
+    "source_published": false,
+    "hosted_changes": false
+  },
+  "verification_corrections": [
+    "TypeScript caught test-only getByRole options copied from Playwright and an incomplete negative-test catalog choice. The final test sources use the correct interfaces.",
+    "The standalone browser runner now imports Node URL explicitly and names browser globals through globalThis; final compiled/source hashes bind that lint correction."
+  ],
+  "remaining_acceptance": [
+    "Connect actual desktop and phone shells to observed context/catalog/save/conversion and original retention; fields alone grant no write admission.",
+    "Qualify real Auth/HTTP, denial, companion preservation, stale/session/source changes, retry/reload and complete planner refresh for the actual native workflow.",
+    "Full B02d planner/native lodging/older-client recovery acceptance includes resolving the known sole-reviewer earlier-session unknown review."
+  ],
+  "next": "B02c3e2 connect desktop/phone transport shells to complete catalog/read/save and explicit legacy-conversion ports, preserving retained originals and complete refresh; then B02c3e3 real Auth/native workflow checks and full B02d planner/recovery acceptance.",
+  "reproduction": {
+    "fixture": "client/tests/browser/transport-form/README.md",
+    "design": "docs/family-integration/transport-native-form-fields.md"
+  }
+}

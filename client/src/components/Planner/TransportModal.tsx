@@ -1,5 +1,8 @@
 import { useState, useEffect, useRef, useMemo, type ReactNode } from 'react'
 import { useEditorInitialization } from '../../integrations/family/useEditorInitialization'
+import { FamilyTransportEditor } from '../../integrations/family/FamilyTransportEditor'
+import { usePlannerBoundaryBinding } from '../../integrations/family/plannerBoundaryOwner'
+import { isFamilyFrontendActive } from '../../integrations/family/runtime'
 import { useParams } from 'react-router'
 import { X, Trash2, ChevronUp, ChevronDown, CalendarDays } from 'lucide-react'
 import ConfirmDialog from '../shared/ConfirmDialog'
@@ -78,7 +81,17 @@ interface TransportModalProps {
   tripMembers?: TripMember[]
 }
 
-export function TransportModal({ isOpen, onClose, onSave, reservation, days, selectedDayId, files = [], onFileUpload, onFileDelete, onDelete, onOpenExpense, prefill = null, places = [], assignments = {}, accommodations = [], initialAutomated = false, transitPrefill = null, tripHasDates = true, tripMembers = [] }: TransportModalProps) {
+export function TransportModal(props: TransportModalProps) {
+  const binding = usePlannerBoundaryBinding()
+  const { id } = useParams<{ id: string }>()
+  if (binding.owned || isFamilyFrontendActive()) return props.isOpen ? <FamilyTransportEditor
+    key={`${id}/${props.reservation?.id ?? 'new'}`} port={binding.owner?.transportForms}
+    request={{ tripId: id ?? '', reservationId: props.reservation?.id, importing: !!props.prefill,
+      automated: !!props.initialAutomated || !!props.transitPrefill }} onClose={props.onClose} /> : null
+  return <LegacyTransportModal {...props} />
+}
+
+function LegacyTransportModal({ isOpen, onClose, onSave, reservation, days, selectedDayId, files = [], onFileUpload, onFileDelete, onDelete, onOpenExpense, prefill = null, places = [], assignments = {}, accommodations = [], initialAutomated = false, transitPrefill = null, tripHasDates = true, tripMembers = [] }: TransportModalProps) {
   const { t, locale } = useTranslation()
   const toast = useToast()
   // The trip's places, offered by every location field of the manual tab (#2468).

@@ -7,6 +7,7 @@ import type { PlannerReadProblem } from './plannerBoundaryOwner';
 import type { PackingReplacementPage, PlannerTaskRecovery, RetainedTask } from './plannerTaskRecovery';
 
 function settlementMessage(task: RetainedTask, result: 'committed' | 'cancelled') {
+  if (task.settlementMessage) return task.settlementMessage(result);
   if (result === 'committed') return `The original ${task.domain} save is confirmed. Loading the current Trip…`;
   if (task.domain === 'booking')
     return 'The original booking save was cancelled and archived. Loading the current Trip…';
@@ -64,7 +65,10 @@ export function FamilyPlannerTaskRecovery({
     inspectionAbort.current?.abort();
     const abort = new AbortController();
     inspectionAbort.current = abort;
-    const result = await recovery.inspect(() => live.current && generation.current === token && problem.current(), abort.signal);
+    const result = await recovery.inspect(
+      () => live.current && generation.current === token && problem.current(),
+      abort.signal
+    );
     const page = recovery.replacements
       ? await recovery.replacements(() => live.current && generation.current === token && problem.current())
       : null;

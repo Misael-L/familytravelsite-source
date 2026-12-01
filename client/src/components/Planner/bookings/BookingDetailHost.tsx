@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { isFamilyFrontendActive } from '../../../integrations/family/runtime'
-import { familyReservationEditable, transportPlannerActionsAvailable, useFamilyUiPermissions } from '../../../integrations/family/uiPermissions'
+import { automatedTransportActionsAvailable, familyReservationEditable, useFamilyUiPermissions } from '../../../integrations/family/uiPermissions'
 import type { AssignmentsMap, BudgetItem, Day, Reservation, TripFile } from '../../../types'
 import type { ViewContribution } from '../../../api/client'
 import { useTranslation } from '../../../i18n'
@@ -84,7 +84,7 @@ export default function BookingDetailHost(p: BookingDetailHostProps) {
         onShowOnMap={onShowOnMap && canShowOnMap(r) ? () => { onClose(); onShowOnMap(r) } : undefined}
         onMap={p.isOnMap?.(r)}
         onEditExpense={onEditExpense ? item => { onClose(); onEditExpense(item) } : undefined}
-        onChangeRoute={onChangeRoute && r.type === 'transit' && transportPlannerActionsAvailable() ? () => { onClose(); onChangeRoute(r) } : undefined}
+        onChangeRoute={onChangeRoute && r.type === 'transit' && automatedTransportActionsAvailable() ? () => { onClose(); onChangeRoute(r) } : undefined}
         onNavigateToFiles={() => { onClose(); onNavigateToFiles() }}
         contributions={p.contributions}
         detailPlugins={detailPlugins}

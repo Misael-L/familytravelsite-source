@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react'
-import { transportPlannerActionsAvailable } from '../../../../integrations/family/uiPermissions'
+import { automatedTransportActionsAvailable } from '../../../../integrations/family/uiPermissions'
 import { CalendarDays, Compass, Eraser, Hotel, MapPin, Pencil, Plus, RotateCcw, Route as RouteIcon, TramFront } from 'lucide-react'
 import MSheet from '../../../components/MSheet'
 import type { MTripSheetsProps } from '../MTripShell'
@@ -24,6 +24,8 @@ import { dayWeatherAnchor } from '../../../../utils/dayWeather'
 import type { Assignment, DayNote, Reservation } from '../../../../types'
 import { Eyebrow, INNER_CLS, StatBox, TileHeader, displayTime } from './MTripSheetUi'
 import { captureReadSession } from '../../../../sync/readSession'
+import { FamilyLodgingGuidance } from '../../../../integrations/family/FamilyLodgingGuidance'
+import { legacyLodgingTimes } from '../../../../integrations/family/nativeLodgingDetails'
 
 interface DaySheetPayload {
   dayId?: number
@@ -406,7 +408,7 @@ export default function MDaySheet({ planner, shell }: MTripSheetsProps) {
                     {t('dayplan.clearDay')}
                   </button>
                 )}
-                {transportPlannerActionsAvailable() && canEditDays && tripHasDates && (
+                {automatedTransportActionsAvailable() && canEditDays && tripHasDates && (
                   <button
                     type="button"
                     onClick={planTransit}
@@ -506,7 +508,7 @@ export default function MDaySheet({ planner, shell }: MTripSheetsProps) {
               <div className="flex flex-col gap-2">
                 {dayAccommodations.map(acc => {
                   const badge = stayBadge(acc)
-                  const times = stayDayTimes(acc, day.id)
+                  const times = legacyLodgingTimes(acc, stayDayTimes(acc, day.id))
                   // The desk time carries the arrival or departure colour itself (#2393),
                   // so the head keeps its room for the name and drops the badge.
                   const badgeAtTime = times.checkIn || times.checkOut
@@ -572,6 +574,7 @@ export default function MDaySheet({ planner, shell }: MTripSheetsProps) {
                           )}
                         </div>
                       )}
+                      <FamilyLodgingGuidance stay={acc} dayId={day.id} />
                       {linked && (
                         // The day's booking list filters hotels out, so this strip is
                         // the only place the stay's booking shows up — it may as well open it.

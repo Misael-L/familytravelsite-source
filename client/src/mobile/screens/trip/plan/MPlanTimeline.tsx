@@ -145,7 +145,7 @@ function PlanDayPage({ planner, shell, dayId: pageDayId, active, editing, legMen
   // The icon alone tells check-out from check-in; the accessible name says it.
   const stayLabel = (chip: HotelChip) => {
     const kind = chip.variant === 'checkin' ? t('day.checkIn') : chip.variant === 'checkout' ? t('day.checkOut') : t('mobileTrip.stay')
-    return `${kind} · ${chip.name}${chip.time ? ` · ${chip.time.slice(0, 5)}` : ''}`
+    return `${kind} · ${chip.name}${chip.time ? ` · ${(chip.fullClock ? chip.time : chip.time.slice(0, 5))}` : ''}`
   }
   // Mirrors MDaySheet's own label so the pill and the sheet it opens agree.
   const dayLabel = day
@@ -550,7 +550,7 @@ function TimelineHeader({ tl, dayLabel, openLabel, weatherLabel, onOpenDay, onOp
             <HotelChipIcon variant={chip.variant} />
             {/* Its own direction, so a Latin name in an Arabic header is cut at its end, not its start. */}
             <span dir="auto" className="min-w-0 truncate">{chip.name}</span>
-            {chip.time && <span className="flex-none tabular-nums text-m-muted">{chip.time.slice(0, 5)}</span>}
+            {chip.time && <span className="flex-none tabular-nums text-m-muted">{(chip.fullClock ? chip.time : chip.time.slice(0, 5))}</span>}
           </button>
         ))}
       </span>

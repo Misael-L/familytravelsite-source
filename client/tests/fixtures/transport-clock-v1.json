@@ -1,0 +1,686 @@
+{
+  "format": "family-transport-clock-vectors.v1",
+  "cases": [
+    {
+      "name": "untimed",
+      "clock": {
+        "date": {
+          "kind": "unspecified"
+        },
+        "local_time": null,
+        "time_zone": null,
+        "utc_offset_seconds": null
+      },
+      "client": true,
+      "server": true,
+      "expected_utc": null
+    },
+    {
+      "name": "civil date only",
+      "clock": {
+        "date": {
+          "kind": "civil",
+          "value": "2027-04-01"
+        },
+        "local_time": null,
+        "time_zone": null,
+        "utc_offset_seconds": null
+      },
+      "client": true,
+      "server": true,
+      "expected_utc": null
+    },
+    {
+      "name": "undated clock",
+      "clock": {
+        "date": {
+          "kind": "unspecified"
+        },
+        "local_time": "10:35",
+        "time_zone": null,
+        "utc_offset_seconds": null
+      },
+      "client": true,
+      "server": true,
+      "expected_utc": null
+    },
+    {
+      "name": "known zone only",
+      "clock": {
+        "date": {
+          "kind": "unspecified"
+        },
+        "local_time": null,
+        "time_zone": "America/New_York",
+        "utc_offset_seconds": null
+      },
+      "client": true,
+      "server": true,
+      "expected_utc": null
+    },
+    {
+      "name": "complete unresolved clock",
+      "clock": {
+        "date": {
+          "kind": "civil",
+          "value": "2027-04-01"
+        },
+        "local_time": "10:35",
+        "time_zone": "America/New_York",
+        "utc_offset_seconds": null
+      },
+      "client": true,
+      "server": true,
+      "expected_utc": null
+    },
+    {
+      "name": "UTC microseconds",
+      "clock": {
+        "date": {
+          "kind": "civil",
+          "value": "2027-04-01"
+        },
+        "local_time": "10:35:12.123456",
+        "time_zone": "UTC",
+        "utc_offset_seconds": 0
+      },
+      "client": true,
+      "server": true,
+      "expected_utc": "2027-04-01T10:35:12.123456Z"
+    },
+    {
+      "name": "leap day",
+      "clock": {
+        "date": {
+          "kind": "civil",
+          "value": "2028-02-29"
+        },
+        "local_time": "10:35",
+        "time_zone": "UTC",
+        "utc_offset_seconds": 0
+      },
+      "client": true,
+      "server": true,
+      "expected_utc": "2028-02-29T10:35:00.000000Z"
+    },
+    {
+      "name": "earliest year",
+      "clock": {
+        "date": {
+          "kind": "civil",
+          "value": "0001-01-01"
+        },
+        "local_time": "00:00",
+        "time_zone": "UTC",
+        "utc_offset_seconds": 0
+      },
+      "client": true,
+      "server": true,
+      "expected_utc": "0001-01-01T00:00:00.000000Z"
+    },
+    {
+      "name": "latest year",
+      "clock": {
+        "date": {
+          "kind": "civil",
+          "value": "9999-12-31"
+        },
+        "local_time": "23:59:59.999999",
+        "time_zone": "UTC",
+        "utc_offset_seconds": 0
+      },
+      "client": true,
+      "server": true,
+      "expected_utc": "9999-12-31T23:59:59.999999Z"
+    },
+    {
+      "name": "New York fold first",
+      "clock": {
+        "date": {
+          "kind": "civil",
+          "value": "2027-11-07"
+        },
+        "local_time": "01:30",
+        "time_zone": "America/New_York",
+        "utc_offset_seconds": -14400
+      },
+      "client": true,
+      "server": true,
+      "expected_utc": "2027-11-07T05:30:00.000000Z"
+    },
+    {
+      "name": "New York fold second",
+      "clock": {
+        "date": {
+          "kind": "civil",
+          "value": "2027-11-07"
+        },
+        "local_time": "01:30",
+        "time_zone": "America/New_York",
+        "utc_offset_seconds": -18000
+      },
+      "client": true,
+      "server": true,
+      "expected_utc": "2027-11-07T06:30:00.000000Z"
+    },
+    {
+      "name": "New York gap old offset",
+      "clock": {
+        "date": {
+          "kind": "civil",
+          "value": "2027-03-14"
+        },
+        "local_time": "02:30",
+        "time_zone": "America/New_York",
+        "utc_offset_seconds": -18000
+      },
+      "client": true,
+      "server": false,
+      "expected_utc": null
+    },
+    {
+      "name": "New York gap new offset",
+      "clock": {
+        "date": {
+          "kind": "civil",
+          "value": "2027-03-14"
+        },
+        "local_time": "02:30",
+        "time_zone": "America/New_York",
+        "utc_offset_seconds": -14400
+      },
+      "client": true,
+      "server": false,
+      "expected_utc": null
+    },
+    {
+      "name": "wrong seasonal offset",
+      "clock": {
+        "date": {
+          "kind": "civil",
+          "value": "2027-07-01"
+        },
+        "local_time": "12:00",
+        "time_zone": "America/New_York",
+        "utc_offset_seconds": -18000
+      },
+      "client": true,
+      "server": false,
+      "expected_utc": null
+    },
+    {
+      "name": "Kathmandu fractional hour",
+      "clock": {
+        "date": {
+          "kind": "civil",
+          "value": "2027-04-01"
+        },
+        "local_time": "12:00",
+        "time_zone": "Asia/Kathmandu",
+        "utc_offset_seconds": 20700
+      },
+      "client": true,
+      "server": true,
+      "expected_utc": "2027-04-01T06:15:00.000000Z"
+    },
+    {
+      "name": "Chatham quarter hour",
+      "clock": {
+        "date": {
+          "kind": "civil",
+          "value": "2027-07-01"
+        },
+        "local_time": "12:00",
+        "time_zone": "Pacific/Chatham",
+        "utc_offset_seconds": 45900
+      },
+      "client": true,
+      "server": true,
+      "expected_utc": "2027-06-30T23:15:00.000000Z"
+    },
+    {
+      "name": "Lord Howe fold first",
+      "clock": {
+        "date": {
+          "kind": "civil",
+          "value": "2027-04-04"
+        },
+        "local_time": "01:45",
+        "time_zone": "Australia/Lord_Howe",
+        "utc_offset_seconds": 39600
+      },
+      "client": true,
+      "server": true,
+      "expected_utc": "2027-04-03T14:45:00.000000Z"
+    },
+    {
+      "name": "Lord Howe fold second",
+      "clock": {
+        "date": {
+          "kind": "civil",
+          "value": "2027-04-04"
+        },
+        "local_time": "01:45",
+        "time_zone": "Australia/Lord_Howe",
+        "utc_offset_seconds": 37800
+      },
+      "client": true,
+      "server": true,
+      "expected_utc": "2027-04-03T15:15:00.000000Z"
+    },
+    {
+      "name": "Lord Howe gap",
+      "clock": {
+        "date": {
+          "kind": "civil",
+          "value": "2027-10-03"
+        },
+        "local_time": "02:15",
+        "time_zone": "Australia/Lord_Howe",
+        "utc_offset_seconds": 37800
+      },
+      "client": true,
+      "server": false,
+      "expected_utc": null
+    },
+    {
+      "name": "unknown zone",
+      "clock": {
+        "date": {
+          "kind": "civil",
+          "value": "2027-04-01"
+        },
+        "local_time": "12:00",
+        "time_zone": "Nowhere/Invented",
+        "utc_offset_seconds": 0
+      },
+      "client": true,
+      "server": false,
+      "expected_utc": null
+    },
+    {
+      "name": "zone abbreviation",
+      "clock": {
+        "date": {
+          "kind": "civil",
+          "value": "2027-04-01"
+        },
+        "local_time": "12:00",
+        "time_zone": "EST",
+        "utc_offset_seconds": 0
+      },
+      "client": false,
+      "server": false,
+      "expected_utc": null
+    },
+    {
+      "name": "invalid leap date",
+      "clock": {
+        "date": {
+          "kind": "civil",
+          "value": "2027-02-29"
+        },
+        "local_time": "12:00",
+        "time_zone": "UTC",
+        "utc_offset_seconds": 0
+      },
+      "client": false,
+      "server": false,
+      "expected_utc": null
+    },
+    {
+      "name": "date normalization forbidden",
+      "clock": {
+        "date": {
+          "kind": "civil",
+          "value": "2027-04-31"
+        },
+        "local_time": "12:00",
+        "time_zone": "UTC",
+        "utc_offset_seconds": 0
+      },
+      "client": false,
+      "server": false,
+      "expected_utc": null
+    },
+    {
+      "name": "invalid local clock 24:00",
+      "clock": {
+        "date": {
+          "kind": "civil",
+          "value": "2027-04-01"
+        },
+        "local_time": "24:00",
+        "time_zone": "UTC",
+        "utc_offset_seconds": 0
+      },
+      "client": false,
+      "server": false,
+      "expected_utc": null
+    },
+    {
+      "name": "invalid local clock 12:60",
+      "clock": {
+        "date": {
+          "kind": "civil",
+          "value": "2027-04-01"
+        },
+        "local_time": "12:60",
+        "time_zone": "UTC",
+        "utc_offset_seconds": 0
+      },
+      "client": false,
+      "server": false,
+      "expected_utc": null
+    },
+    {
+      "name": "invalid local clock 12:00:60",
+      "clock": {
+        "date": {
+          "kind": "civil",
+          "value": "2027-04-01"
+        },
+        "local_time": "12:00:60",
+        "time_zone": "UTC",
+        "utc_offset_seconds": 0
+      },
+      "client": false,
+      "server": false,
+      "expected_utc": null
+    },
+    {
+      "name": "invalid local clock 1:00",
+      "clock": {
+        "date": {
+          "kind": "civil",
+          "value": "2027-04-01"
+        },
+        "local_time": "1:00",
+        "time_zone": "UTC",
+        "utc_offset_seconds": 0
+      },
+      "client": false,
+      "server": false,
+      "expected_utc": null
+    },
+    {
+      "name": "invalid local clock 12:00Z",
+      "clock": {
+        "date": {
+          "kind": "civil",
+          "value": "2027-04-01"
+        },
+        "local_time": "12:00Z",
+        "time_zone": "UTC",
+        "utc_offset_seconds": 0
+      },
+      "client": false,
+      "server": false,
+      "expected_utc": null
+    },
+    {
+      "name": "invalid local clock 12:00:00.1234567",
+      "clock": {
+        "date": {
+          "kind": "civil",
+          "value": "2027-04-01"
+        },
+        "local_time": "12:00:00.1234567",
+        "time_zone": "UTC",
+        "utc_offset_seconds": 0
+      },
+      "client": false,
+      "server": false,
+      "expected_utc": null
+    },
+    {
+      "name": "invalid local clock 12:00:00junk",
+      "clock": {
+        "date": {
+          "kind": "civil",
+          "value": "2027-04-01"
+        },
+        "local_time": "12:00:00junk",
+        "time_zone": "UTC",
+        "utc_offset_seconds": 0
+      },
+      "client": false,
+      "server": false,
+      "expected_utc": null
+    },
+    {
+      "name": "incomplete offset 30",
+      "clock": {
+        "date": {
+          "kind": "unspecified"
+        },
+        "local_time": null,
+        "time_zone": null,
+        "utc_offset_seconds": 0
+      },
+      "client": false,
+      "server": false,
+      "expected_utc": null
+    },
+    {
+      "name": "incomplete offset 31",
+      "clock": {
+        "date": {
+          "kind": "civil",
+          "value": "2027-04-01"
+        },
+        "local_time": null,
+        "time_zone": null,
+        "utc_offset_seconds": 0
+      },
+      "client": false,
+      "server": false,
+      "expected_utc": null
+    },
+    {
+      "name": "incomplete offset 32",
+      "clock": {
+        "date": {
+          "kind": "unspecified"
+        },
+        "local_time": "12:00",
+        "time_zone": "UTC",
+        "utc_offset_seconds": 0
+      },
+      "client": false,
+      "server": false,
+      "expected_utc": null
+    },
+    {
+      "name": "incomplete offset 33",
+      "clock": {
+        "date": {
+          "kind": "civil",
+          "value": "2027-04-01"
+        },
+        "local_time": "12:00",
+        "time_zone": null,
+        "utc_offset_seconds": 0
+      },
+      "client": false,
+      "server": false,
+      "expected_utc": null
+    },
+    {
+      "name": "invalid offset 86400",
+      "clock": {
+        "date": {
+          "kind": "civil",
+          "value": "2027-04-01"
+        },
+        "local_time": "12:00",
+        "time_zone": "UTC",
+        "utc_offset_seconds": 86400
+      },
+      "client": false,
+      "server": false,
+      "expected_utc": null
+    },
+    {
+      "name": "invalid offset -86400",
+      "clock": {
+        "date": {
+          "kind": "civil",
+          "value": "2027-04-01"
+        },
+        "local_time": "12:00",
+        "time_zone": "UTC",
+        "utc_offset_seconds": -86400
+      },
+      "client": false,
+      "server": false,
+      "expected_utc": null
+    },
+    {
+      "name": "invalid offset 0.5",
+      "clock": {
+        "date": {
+          "kind": "civil",
+          "value": "2027-04-01"
+        },
+        "local_time": "12:00",
+        "time_zone": "UTC",
+        "utc_offset_seconds": 0.5
+      },
+      "client": false,
+      "server": false,
+      "expected_utc": null
+    },
+    {
+      "name": "invalid offset 0",
+      "clock": {
+        "date": {
+          "kind": "civil",
+          "value": "2027-04-01"
+        },
+        "local_time": "12:00",
+        "time_zone": "UTC",
+        "utc_offset_seconds": "0"
+      },
+      "client": false,
+      "server": false,
+      "expected_utc": null
+    },
+    {
+      "name": "invalid offset True",
+      "clock": {
+        "date": {
+          "kind": "civil",
+          "value": "2027-04-01"
+        },
+        "local_time": "12:00",
+        "time_zone": "UTC",
+        "utc_offset_seconds": true
+      },
+      "client": false,
+      "server": false,
+      "expected_utc": null
+    },
+    {
+      "name": "UTC mismatch",
+      "clock": {
+        "date": {
+          "kind": "civil",
+          "value": "2027-04-01"
+        },
+        "local_time": "12:00",
+        "time_zone": "UTC",
+        "utc_offset_seconds": 3600
+      },
+      "client": true,
+      "server": false,
+      "expected_utc": null
+    },
+    {
+      "name": "instant underflows calendar",
+      "clock": {
+        "date": {
+          "kind": "civil",
+          "value": "0001-01-01"
+        },
+        "local_time": "00:00",
+        "time_zone": "Etc/GMT-1",
+        "utc_offset_seconds": 3600
+      },
+      "client": false,
+      "server": false,
+      "expected_utc": null
+    },
+    {
+      "name": "instant overflows calendar",
+      "clock": {
+        "date": {
+          "kind": "civil",
+          "value": "9999-12-31"
+        },
+        "local_time": "23:59:59.999999",
+        "time_zone": "Etc/GMT+1",
+        "utc_offset_seconds": -3600
+      },
+      "client": false,
+      "server": false,
+      "expected_utc": null
+    },
+    {
+      "name": "unsupported date basis today",
+      "clock": {
+        "date": {
+          "kind": "today"
+        },
+        "local_time": null,
+        "time_zone": null,
+        "utc_offset_seconds": null
+      },
+      "client": false,
+      "server": false,
+      "expected_utc": null
+    },
+    {
+      "name": "unsupported date basis floating",
+      "clock": {
+        "date": {
+          "kind": "floating"
+        },
+        "local_time": null,
+        "time_zone": null,
+        "utc_offset_seconds": null
+      },
+      "client": false,
+      "server": false,
+      "expected_utc": null
+    },
+    {
+      "name": "unknown companion field",
+      "clock": {
+        "date": {
+          "kind": "unspecified"
+        },
+        "local_time": null,
+        "time_zone": null,
+        "utc_offset_seconds": null,
+        "starts_at": "2027-04-01T12:00Z"
+      },
+      "client": false,
+      "server": false,
+      "expected_utc": null
+    },
+    {
+      "name": "missing explicit field",
+      "clock": {
+        "date": {
+          "kind": "unspecified"
+        },
+        "local_time": null,
+        "utc_offset_seconds": null
+      },
+      "client": false,
+      "server": false,
+      "expected_utc": null
+    }
+  ]
+}

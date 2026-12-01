@@ -1,0 +1,125 @@
+{
+  "format": "family-b02c3c1-observed-transport-document-operations-evidence.v1",
+  "date": "2026-11-29",
+  "timezone": "America/New_York",
+  "source_commit": "4e541c9dfe6ede0ffad946a107b0c00dc72414b1",
+  "scope": "Local backend complete manual document creation/edit, coherent reads, immutable terminal original decisions and explicit cancellation. Primary website adapter, retained client recovery, legacy conversion and native forms remain pending.",
+  "source_sha256": {
+    "client/src/integrations/family/transportDocumentOperations.test.ts": "b49878d1fa1b3fdb6bff10c9d10887ec42be639373c09ab17650e77afdcbb6e8",
+    "client/src/integrations/family/transportDocumentOperations.ts": "b2b62f097110e879c5cb096e50c4f16f27184a5d95871d9b747f89e0b21df581",
+    "client/tests/fixtures/checkTransportDocumentOperationsProducer.mjs": "c1909a84f34eed1466a20041b6758c892c120793006c35d21cd8c0dbe251585d",
+    "supabase/migrations/20261130033804_family_observed_transport_documents.sql": "7bd85fdc8cea55a477d1845e587b579c9d13f77869ca41dce230ad747b8c2aa9",
+    "supabase/tests/transport_document_operations.py": "dcc9b6c83db8cc847175b5c3b2de5a2f7be26bf309e23a1fd6f4e5155748ff3d"
+  },
+  "migration": "supabase/migrations/20261130033804_family_observed_transport_documents.sql",
+  "model": {
+    "decisions": "Private immutable Trip/user/operation key; original reservation/mode/session/request digest and committed receipt or cancellation. Existing booking and route originals unchanged.",
+    "observation": "Current Trip revision plus full raw header/route/schedule digest for edits. Complete typed canonical read is distinct from original receipt.",
+    "authority": "Existing private-session/MFA, active Family/user/Person and current Direct permission checks before and after mutation. Execution uses original session; outcome/cancel allow the same linked actor in a current session.",
+    "edit_capability": "Private transaction-ID/reservation permit, no caller GUC or client privilege. Deferred constraint forbids survival at commit; classified legacy guards remain active without it.",
+    "catalog": "Source row locks and current observations; archived identity can remain only on its existing logical child, derived from owned rows. New archived selections still refuse.",
+    "no_op": "Conditional UPDATE for existing children avoids BEFORE INSERT aggregate trigger revision churn from upsert. Unchanged business rows and revisions are preserved."
+  },
+  "validation": {
+    "database_HTTP_cases": 140,
+    "previous_regressions": 111,
+    "new_operation_cases": 29,
+    "SQL_calls": 1183,
+    "real_Auth_HTTP_calls": 179,
+    "captured_protocol_messages": 166,
+    "actual_server_response_messages": 90,
+    "constructed_original_command_messages": 76,
+    "message_counts": {
+      "context": 49,
+      "command": 76,
+      "receipt": 29,
+      "outcome": 12
+    },
+    "actual_HTTP_client_contract_binding": true,
+    "facts_preserved_without_stripping": true,
+    "focused_client_tests": 269,
+    "client_suites": 6,
+    "new_operation_contract_cases": 27,
+    "new_contract_rechecked_after_test_type_fix": true,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "client_TypeScript": true,
+    "targeted_ESLint_errors": 0,
+    "targeted_ESLint_warnings": 0,
+    "implementation_source_scan_files": 5,
+    "forced_migration_failure_rollback": true,
+    "prior_business_values_preserved": true,
+    "earlier_guard_definitions_restored_after_failed_migration": true,
+    "frozen_rehearsal_inputs_hash_verified_before_and_after": true,
+    "managed_hosted_advisor_result_claimed": false,
+    "primary_website_or_native_browser_acceptance": false
+  },
+  "verified": [
+    "Complete manual create/read and header/route/reference/clock edits use real GoTrue/TOTP/PostgREST sessions.",
+    "Reorder/add/remove retain logical children and complete event ownership; retired child IDs cannot migrate to another booking.",
+    "A no-op creates only its terminal decision while preserving all business rows and revisions.",
+    "Lost responses recover the original receipt; exact replay makes no second write. Changed originals and stale Trip/state/catalog observations refuse atomically.",
+    "Unknown lookup is read-only; cancellation is terminal/idempotent. Commit/cancel and simultaneous observed write races have one valid terminal result.",
+    "Committed originals resolve after catalog change. Unsent originals remain cancellable after real calendar assignment/removal and catalog change.",
+    "A successor sign-in can resolve an original but cannot execute it. Lost Direct authority can retain read/cancel access; suspended membership, revoked sessions, missing MFA and foreign actors are refused.",
+    "Private helper/table ACLs prevent client capability access; a caller-set GUC cannot bypass classified guards. A permit cannot survive commit.",
+    "Late event failure rolls back header, children, timing, permit and receipt; the unchanged original can then be retried.",
+    "Existing archived source identities remain only on their owned logical child; source extras, airline/type mismatches, incomplete companions and DST gaps refuse.",
+    "Legacy contexts refuse implicit conversion; old original namespaces remain unchanged."
+  ],
+  "fixture": {
+    "base_schema": 196,
+    "pending_migrations_locally_applied": [
+      197,
+      198,
+      199,
+      200
+    ],
+    "owned_RAM_only": true,
+    "schema_static_catalog_only": true,
+    "cleanup": {
+      "only_owned_resources_removed": true,
+      "RAM_released": true,
+      "source_untouched": true,
+      "hosted_changes": 0
+    },
+    "corrections_before_success": [
+      "Replaced edit upserts because existing BEFORE INSERT aggregate guards changed no-op Trip revisions.",
+      "Fixed an inferred UUID test type; runtime contract was unchanged.",
+      "Seeded explicit numbered days for the undated fixture.",
+      "Used a second authorized transport creation for the stale revision case instead of bypassing the Trip field guard.",
+      "Used actual calendar assignment and observed removal instead of a deletion that broke the contiguous itinerary invariant."
+    ],
+    "proof_sha256": "9e371d6a09c8e445e7a6b4f0e794cd2591e00b259553a34614a041e76ad98005",
+    "producer_consumer_proof_sha256": "d7fa0c2d3b55cd64c3ca73249e30b103c79a5f6b3dff80b80600f2fc7e2809da",
+    "producer_payload_sha256": "29b629e403294466035fc77df1118079d9570537877fe7db233ed5de3456d4f2",
+    "compiled_contract_sha256": "fc94dff2bbad770c39a25dc16c765cde221c7079275d2a2adf65d9c458835257",
+    "esbuild_version": "0.28.1"
+  },
+  "source_review": {
+    "private_review_only": true,
+    "exact_exclusions": 713,
+    "previous_711_rows_unchanged": true,
+    "new_private_paths": [
+      "supabase/migrations/20261130033804_family_observed_transport_documents.sql",
+      "supabase/tests/transport_document_operations.py"
+    ],
+    "client_API_test_and_build_material_retained": true,
+    "source_published": false
+  },
+  "remaining": [
+    "B02c3c2 primary website transport/SDK/current-reader integration and retained client original-operation recovery with explicit source/session ownership.",
+    "B02c3c3 deliberate observed legacy conversion with lossless preservation of preexisting facts; no inferred timing/catalog interpretation.",
+    "B02c3d linked stays/companions and governance; B02c3e complete native forms including separately qualified automated transit.",
+    "B02d full desktop/phone create/edit/retry/reload/denial and rollback acceptance, controlled publication/build/database release before admission."
+  ],
+  "production": {
+    "last_recorded_Cloudflare_version": "622b35b1-e2a6-4b65-921a-1f0601212037",
+    "hosted_schema": 195,
+    "hosted_changes": false,
+    "native_admission_changed": false,
+    "v5_2_2_deferred": true
+  },
+  "documentation": "docs/family-integration/transport-document-operations.md"
+}

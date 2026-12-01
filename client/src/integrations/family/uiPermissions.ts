@@ -24,6 +24,7 @@ export type FamilyPermissionController = Pick<FamilyControllerValue, 'gov'> &
   Partial<Pick<FamilyControllerValue, 'core' | 'partialLoad'>> & {
     isCurrent?: () => boolean;
     supportsAction?: (action: string) => boolean;
+    manualTransport?: () => boolean;
   };
 export const useFamilyUiPermissions = create<{ controller: FamilyPermissionController | null }>(() => ({
   controller: null,
@@ -50,14 +51,19 @@ export function familyCanDo(action: string, controller: FamilyPermissionControll
   return mode === 'direct' || mode === 'draft';
 }
 
-// The Family planner can read saved transport, but lacks its editor and transit search APIs.
+// The explicit candidate admits manual forms; automated transit remains a separate integration.
 export function transportPlannerActionsAvailable(): boolean {
-  return !isFamilyFrontendActive();
+  if (!isFamilyFrontendActive()) return true;
+  const c = useFamilyUiPermissions.getState().controller;
+  return !hasReadOnlySession() && c?.isCurrent?.() === true && c.manualTransport?.() === true &&
+    c.gov.layer === 'published' && c.gov.actionOutcomes['trip.schedule.manage'] === 'direct' &&
+    c.gov.actionOutcomes['trip.reservations.manage'] === 'direct';
 }
+export const automatedTransportActionsAvailable = () => !isFamilyFrontendActive();
 
 export function familyReservationEditable(reservation: { type: string }): boolean {
   return (
-    !isTransportReservationType(reservation.type) &&
+    (!isTransportReservationType(reservation.type) || (reservation.type !== 'transit' && transportPlannerActionsAvailable())) &&
     familyCanDo('reservation_edit', useFamilyUiPermissions.getState().controller)
   );
 }

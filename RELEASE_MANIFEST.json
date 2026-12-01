@@ -1,28 +1,28 @@
 {
-  "privateSourceCommit": "b40122dc79384a07d10b3f5198b3319969f0d9ff",
-  "privateProductionCommit": "b40122dc79384a07d10b3f5198b3319969f0d9ff",
-  "privateCommitSubject": "Prioritize production feedback and repair update and error handling",
-  "publicSourceTag": "source-20261130-b40122d",
+  "privateSourceCommit": "80ec204ef58fe7829b7655cca069249fef095775",
+  "privateProductionCommit": "80ec204ef58fe7829b7655cca069249fef095775",
+  "privateCommitSubject": "Align production browser fixture format and namespace",
+  "publicSourceTag": "source-20261201-80ec204",
   "publicSourceRemote": "https://github.com/Misael-L/familytravelsite-source.git",
   "workersBuildUuid": null,
-  "workersVersionId": "622b35b1-e2a6-4b65-921a-1f0601212037",
+  "workersVersionId": "6203bbd3-005c-41ea-9653-82b1a063187e",
   "node": "24",
   "buildCommand": "npm run build:web",
   "origin": "https://familytravelsite.lmisael0721.workers.dev",
   "license": "AGPL-3.0-only",
-  "createdAtUtc": "2026-11-30T00:38:27.302503+00:00",
+  "createdAtUtc": "2026-12-01T06:52:52.361671+00:00",
   "deploymentBinding": "caller-supplied-version",
   "sanitization": {
     "policy": "family.website-component.v1",
-    "privateCommit": "b40122dc79384a07d10b3f5198b3319969f0d9ff",
+    "privateCommit": "80ec204ef58fe7829b7655cca069249fef095775",
     "componentPolicyPath": "scripts/family/website-source-publication-policy.json",
-    "componentPolicySha256": "d6364358ead6f9e13eb0b7b342ecb2daa69f22abd98aca7ace870b50fbf8590a",
+    "componentPolicySha256": "20c8ef64d9a301f71ff2ee2a9af0f7607c880832daa64b90ff972e56fa59135b",
     "requiredMapProfile": "maplibre-only-v1",
-    "trackedFiles": 19655,
-    "sourceFilesRetained": 18955,
+    "trackedFiles": 19966,
+    "sourceFilesRetained": 19210,
     "allRetainedBytesAndModesMatchGit": true,
-    "retainedManifestSha256": "c5bbe997abb5b571de03491f220e7929efeab98d9e4d5aac84b7d997a53e81e0",
-    "exclusionsSha256": "a581e50b7ad6b800d547b431981b75002de4040d4f6094b0987592b6b649c513",
+    "retainedManifestSha256": "3a5678f38c74fddc88d9462e9ce108780e050fd96c45571c2a8f04b9a841a85c",
+    "exclusionsSha256": "c901762a35372e6a8d214df79f62ad3f0957a80736a1afa6d6fba1291b4811ed",
     "omissions": [
       {
         "path": ".cursor/plans/existing-family-backend-integration.plan.md",
@@ -204,6 +204,20 @@
         "mode": "100644",
         "bytes": 3563,
         "sha256": "23772c527896282cbd6258c3c09bcb5156c5d98643d373ef583202c9a3de585e",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "docs/backend-origin/release210-command-catalog.json",
+        "mode": "100644",
+        "bytes": 47257,
+        "sha256": "689442f562ac7d4014e89585f455617e2695161ff0801eb0e5588ba4803a31b9",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "docs/backend-origin/release210-migrations.json",
+        "mode": "100644",
+        "bytes": 5029,
+        "sha256": "6cde0bff40377b19848991f4e6b4d6071f447acf153c1b41edbda16120331472",
         "reason": "separate_private_backend_component"
       },
       {
@@ -1322,15 +1336,15 @@
       {
         "path": "scripts/backend/migration_catalog.py",
         "mode": "100644",
-        "bytes": 1625,
-        "sha256": "075db32792b8e7d2633c554bdbe758b6f310838628573557e9d4024f80bf73c4",
+        "bytes": 3310,
+        "sha256": "c5bc20f1fb103ae3741ec6b66fef05e5618dbf4473a3eaecda7ff6f2ca560b5c",
         "reason": "separate_private_backend_component"
       },
       {
         "path": "scripts/backend/migration_catalog.test.py",
         "mode": "100644",
-        "bytes": 2617,
-        "sha256": "d46be27792da52a2167bb1303dd0c96e82dea794eaf48d6ac65024c7899e193c",
+        "bytes": 5253,
+        "sha256": "513894837147711453c474180679ded4d83e5fdc9040bc5894be7e952f23381f",
         "reason": "separate_private_backend_component"
       },
       {
@@ -1422,6 +1436,62 @@
         "mode": "100644",
         "bytes": 25645,
         "sha256": "843b9a7fc246eede7715cddeb26a185b42e8872dbbccb5252b4ce3bc53961250",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release210_driver.py",
+        "mode": "100644",
+        "bytes": 21661,
+        "sha256": "bcdb8f13924ebf8db8656158a027db800257b416811064b5460f870aa6e50f7f",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release210_driver.test.py",
+        "mode": "100644",
+        "bytes": 8267,
+        "sha256": "b1bc20dbda1d3eaa2f13afe99250ad6228827767099006ad0fe6d0a43b90f0a2",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release210_execution.py",
+        "mode": "100644",
+        "bytes": 9183,
+        "sha256": "aee5720b0da1390a962e59592cc6a921a001d728909277e89747ec5b61717069",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release210_execution.test.py",
+        "mode": "100644",
+        "bytes": 8039,
+        "sha256": "ec890524d11fa78610e9813a96b20740772dbd74df67db9384664052eb68c897",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release210_journal.py",
+        "mode": "100644",
+        "bytes": 19577,
+        "sha256": "7e9414a0d178b91b8d5aebedef7cac41f84845ede69ee80d41fac0d88b3426ad",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release210_packet.py",
+        "mode": "100644",
+        "bytes": 6651,
+        "sha256": "57aaf11da146aa5c8a9ca3a9e51f3f13c28619c95cfca2f0765e2bf4cef782a1",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release210_sequence.py",
+        "mode": "100644",
+        "bytes": 12189,
+        "sha256": "8b08b49a9f45d35698efa9c75dc6b41f077e5f0810aeae96fb0c1b8979e0b874",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release210_sequence.test.py",
+        "mode": "100644",
+        "bytes": 25541,
+        "sha256": "95e097154eb4820d64752e2583cf97815ffde56d09fb31fc1f06445c90e762b4",
         "reason": "separate_private_backend_component"
       },
       {
@@ -3203,6 +3273,111 @@
         "reason": "separate_private_backend_component"
       },
       {
+        "path": "supabase/migrations/20261130012105_family_observed_transport_routes.sql",
+        "mode": "100644",
+        "bytes": 23027,
+        "sha256": "1ee5a8db9cea23ea3e05cd8125452f2272937822637d9d6fd903101b0b3397d5",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/migrations/20261130022837_family_transport_leg_clock_contract.sql",
+        "mode": "100644",
+        "bytes": 7690,
+        "sha256": "ef271920533ca12a1bcba15f842013471ee33b4d15bd744f13cc088bda4c881f",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/migrations/20261130024652_family_transport_leg_timing_persistence.sql",
+        "mode": "100644",
+        "bytes": 34596,
+        "sha256": "bc42e0ff4b07a385c8cbe428c8045eb3b902ba6acaa9fbcbb9aecb383fda4108",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/migrations/20261130030657_family_transport_document_domain.sql",
+        "mode": "100644",
+        "bytes": 24504,
+        "sha256": "ba3e4519dd4f3b819030f51891b605d319a208ae91edc6f5df7d526ec6c006f7",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/migrations/20261130033804_family_observed_transport_documents.sql",
+        "mode": "100644",
+        "bytes": 28946,
+        "sha256": "7bd85fdc8cea55a477d1845e587b579c9d13f77869ca41dce230ad747b8c2aa9",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/migrations/20261130041043_family_transport_booking_snapshot.sql",
+        "mode": "100644",
+        "bytes": 2848,
+        "sha256": "ffbf6e0f31db9b9ef2152657ef24b8db3de8cf422385d77480c4b91a1c976301",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/migrations/20261130045238_family_transport_conversion_foundation.sql",
+        "mode": "100644",
+        "bytes": 16068,
+        "sha256": "b7fe85d37c7cbd981de1b5e287440e40f6c7cebf1bf081e047434373fad57db8",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/migrations/20261130051801_family_observed_transport_conversion.sql",
+        "mode": "100644",
+        "bytes": 17827,
+        "sha256": "49a6af543fcc5fcae8839e20573452cafec083e5fc0ea97cf628b9bf8a69567d",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/migrations/20261130054251_family_transport_provenance_transfer.sql",
+        "mode": "100644",
+        "bytes": 20908,
+        "sha256": "83192775de7be3d040c2e2f6e63d7aa474e20d291da97b41e8379a2bdc412d4f",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/migrations/20261130065030_family_numbered_stay_spans.sql",
+        "mode": "100644",
+        "bytes": 16810,
+        "sha256": "8ab63b0a0ec5d11e5b7226051e91e2523880fac26a8b66bb2b8b258b7a9c2440",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/migrations/20261130071825_family_governed_stay_creation.sql",
+        "mode": "100644",
+        "bytes": 41703,
+        "sha256": "339d9d6b42b30231ac084a423b712b5e11f6b83c803ca765ee1a09bc1043c56e",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/migrations/20261130180522_family_governed_stay_changes.sql",
+        "mode": "100644",
+        "bytes": 51833,
+        "sha256": "1d354d2444bde461d93d32972e401c6c0a596278b7d32e253cf13364a08c6085",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/migrations/20261130205443_family_transport_catalog_choices.sql",
+        "mode": "100644",
+        "bytes": 4221,
+        "sha256": "0fd2cfc178575fd72798838bef1e3ee41f3c2e62da6004527f7df4048f0c3d71",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/migrations/20261130210902_family_stay_review_recovery.sql",
+        "mode": "100644",
+        "bytes": 9523,
+        "sha256": "ee9bd4aa53e8babee4160ae02b8b152b3240f1cbbc47dab53bc6effa68f0d1b2",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/migrations/20261130213256_family_complete_planner_read.sql",
+        "mode": "100644",
+        "bytes": 2526,
+        "sha256": "183a1de7e1a63859eb480e19d2c528b2f737c85e66961e51079aaafe2e296abc",
+        "reason": "separate_private_backend_component"
+      },
+      {
         "path": "supabase/tests/atomic_plan_entries.py",
         "mode": "100644",
         "bytes": 17741,
@@ -3247,8 +3422,8 @@
       {
         "path": "supabase/tests/booking_creation_fixture_guard.test.py",
         "mode": "100644",
-        "bytes": 2857,
-        "sha256": "89c63b753444154f585ce4a7c9b2fcf5c415df236df25c49b31345d233d9b39c",
+        "bytes": 3358,
+        "sha256": "2f43b6c41c26fc2d2e865ac4c33ae16f1f95b965df0823f5011a1b6907f7eadb",
         "reason": "separate_private_backend_component"
       },
       {
@@ -3268,8 +3443,8 @@
       {
         "path": "supabase/tests/booking_creation_http_fixture.py",
         "mode": "100644",
-        "bytes": 21930,
-        "sha256": "ebcd5b72a921f1d6732fcc4efe59d72a8b55e581b3010836a6d2a7590efb1f8a",
+        "bytes": 22508,
+        "sha256": "de130584bcd73748eaff0ea6187a40487d3f47ddc3e4fae9bbf5e93aa78eff33",
         "reason": "separate_private_backend_component"
       },
       {
@@ -3487,6 +3662,13 @@
         "mode": "100644",
         "bytes": 13405,
         "sha256": "c416e0b88cb30daf38c4ef2b6b13cc61f9e28a8ec8a18447493cdaf45bc8b312",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/complete_planner_browser.py",
+        "mode": "100644",
+        "bytes": 13926,
+        "sha256": "93d6b406b7b2b750f3265379716dce5688a25cd4f96dfa6ea412d218d4330808",
         "reason": "separate_private_backend_component"
       },
       {
@@ -4197,6 +4379,13 @@
         "reason": "separate_private_backend_component"
       },
       {
+        "path": "supabase/tests/planner_app_browser.py",
+        "mode": "100644",
+        "bytes": 14014,
+        "sha256": "ed1063ef033e4d1088716623c62c648aa2a52de2cf1286ff9e87931a88f1680a",
+        "reason": "separate_private_backend_component"
+      },
+      {
         "path": "supabase/tests/planner_arrangement_receipts.py",
         "mode": "100644",
         "bytes": 24838,
@@ -4204,10 +4393,38 @@
         "reason": "separate_private_backend_component"
       },
       {
+        "path": "supabase/tests/planner_authority_browser.py",
+        "mode": "100644",
+        "bytes": 14573,
+        "sha256": "8bfb2ce4f97ebc067c4681ff05131d4f7a9b64cc7426085b71a0f60394561d41",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/planner_compatibility_browser.py",
+        "mode": "100644",
+        "bytes": 15575,
+        "sha256": "278bb391ec040ec2204b6b8c2ced140f0031b345c867e42bdb89c37f01abe3a1",
+        "reason": "separate_private_backend_component"
+      },
+      {
         "path": "supabase/tests/planner_editor_receipts.py",
         "mode": "100644",
         "bytes": 21309,
         "sha256": "36c09f348aa6567cf20750cdd6bf7ecc25f6be288adae4fb1d4c45c2f593f668",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/planner_interactions_browser.py",
+        "mode": "100644",
+        "bytes": 14032,
+        "sha256": "8fcf15b64fab393826a49f2440d8c60e7d03d6c082acd7c9874ed70963ce4a63",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/planner_production_browser.py",
+        "mode": "100644",
+        "bytes": 16773,
+        "sha256": "fa2f65e18c4c4a265a75da163b78dd9b13b68b7fc06e1f435ebfa5f7a3deb7c3",
         "reason": "separate_private_backend_component"
       },
       {
@@ -4222,6 +4439,13 @@
         "mode": "100644",
         "bytes": 12486,
         "sha256": "c8435217c08f1a7714048b04e6e497a9272d791f8e824ed731a652127284ed04",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/planner_worker_browser.py",
+        "mode": "100644",
+        "bytes": 16065,
+        "sha256": "a9fc36c0a89131427e6ba7b5b6b446306ef1088e445df1e3ec17475c9f350bbb",
         "reason": "separate_private_backend_component"
       },
       {
@@ -4526,6 +4750,20 @@
         "reason": "separate_private_backend_component"
       },
       {
+        "path": "supabase/tests/rehearse_release210_driver.py",
+        "mode": "100644",
+        "bytes": 18187,
+        "sha256": "51c749cf11788a387008323b922875f5591412768211941a2ecadf820d25246a",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/rehearse_release210_owner.py",
+        "mode": "100644",
+        "bytes": 15728,
+        "sha256": "8380a6888f8ac96282baa9a0a8e241ecf2aa40647899246e0827cb96023c9324",
+        "reason": "separate_private_backend_component"
+      },
+      {
         "path": "supabase/tests/rehearse_saved_locations.py",
         "mode": "100644",
         "bytes": 8389,
@@ -4551,6 +4789,13 @@
         "mode": "100644",
         "bytes": 13149,
         "sha256": "e9e98d7e3dc20b20366559eda49fd40fb03be7038e20e0d18181574bc31c9dc4",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/rehearse_transport_routes.py",
+        "mode": "100644",
+        "bytes": 11403,
+        "sha256": "63413b86ba21f53127dec8d9a6dde5e6ed299c45545aa57c3c73f1fdf24571e6",
         "reason": "separate_private_backend_component"
       },
       {
@@ -4645,6 +4890,13 @@
         "reason": "separate_private_backend_component"
       },
       {
+        "path": "supabase/tests/release210_owner_fixture.py",
+        "mode": "100644",
+        "bytes": 9167,
+        "sha256": "d4e24caa96c2103b32868a495bc9913980d029b579e003dede90289726d6857d",
+        "reason": "separate_private_backend_component"
+      },
+      {
         "path": "supabase/tests/saved_locations.py",
         "mode": "100644",
         "bytes": 20736,
@@ -4656,6 +4908,48 @@
         "mode": "100644",
         "bytes": 2999,
         "sha256": "3849592e21da41d4326a93afc4cd4a254e62b7c5fc19dfff45f9ca7157ddeb10",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/stay_calendar.py",
+        "mode": "100644",
+        "bytes": 22406,
+        "sha256": "fcd9d8a83364f6f3c5aeac6ee9178567cceb7630f9c41f3c8ce470bde14e3305",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/stay_changes.py",
+        "mode": "100644",
+        "bytes": 27898,
+        "sha256": "e79d87d9cf985720ebfa89d736971b5efe992312e3d78302f6c4c6b1a1b717a7",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/stay_creation.py",
+        "mode": "100644",
+        "bytes": 24413,
+        "sha256": "e6346fe87a33b983875c9433e18384395f981bd42d01150fa73daea0407f528a",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/stay_management_browser.py",
+        "mode": "100644",
+        "bytes": 4746,
+        "sha256": "76ab57398e17cc23c5f166b574e568cafb5d948246b7fb9331836fd753518ce7",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/stay_review_recovery.py",
+        "mode": "100644",
+        "bytes": 7711,
+        "sha256": "a390c06fe3435f9beaa4a961512699384a78bde538bed79dd81d72d29d53b2bf",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/stay_workspace_browser.py",
+        "mode": "100644",
+        "bytes": 7012,
+        "sha256": "1280ba6af81acb82e1eb557f998ef23ea3e8c63e208cc10e9cf972a9f474b4c2",
         "reason": "separate_private_backend_component"
       },
       {
@@ -4691,6 +4985,104 @@
         "mode": "100644",
         "bytes": 14530,
         "sha256": "be66f56f44207c7a2ddc8c29c5bc5e386b74aa94b8f1011d6d9af61a1ddc4551",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/transport_booking_read.py",
+        "mode": "100644",
+        "bytes": 10895,
+        "sha256": "a6b602e333338ede01a83b1e9e548f431f92c92399693ae466a5e645a4ba3817",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/transport_conversion.py",
+        "mode": "100644",
+        "bytes": 22904,
+        "sha256": "b8966515a810330b48fc236b79a43e6fe193f08bad73b94c3f378a3bef0fe283",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/transport_conversion_operations.py",
+        "mode": "100644",
+        "bytes": 23202,
+        "sha256": "57719e49334cf055be99edd56c6140b492e492628a68198e33936bc54b61f43f",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/transport_conversions_browser.py",
+        "mode": "100644",
+        "bytes": 5064,
+        "sha256": "750098b99a753c2078c12af83b1d6b53470476d7d745f3eaf7b95fae7dc95320",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/transport_document.py",
+        "mode": "100644",
+        "bytes": 18196,
+        "sha256": "3e975b7047a453597edc27fd501ab32439c4e773552314db0b171145acb7c90f",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/transport_document_operations.py",
+        "mode": "100644",
+        "bytes": 24482,
+        "sha256": "dcc9b6c83db8cc847175b5c3b2de5a2f7be26bf309e23a1fd6f4e5155748ff3d",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/transport_documents_browser.py",
+        "mode": "100644",
+        "bytes": 4865,
+        "sha256": "d3737fea74478f33ddc0c5a34e8cb96371cde8bdd9aadd66679ccf4972451f37",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/transport_native_browser.py",
+        "mode": "100644",
+        "bytes": 12731,
+        "sha256": "8e0b1ae2061277448002757112f4b846a545fd3c7544d61d2bba204006e4a540",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/transport_routes.py",
+        "mode": "100644",
+        "bytes": 17115,
+        "sha256": "a650026178895e73969ceb4e0d2443ce11656aab9e4984254eee1bbe2243b73b",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/transport_routes_browser.py",
+        "mode": "100644",
+        "bytes": 3370,
+        "sha256": "186215c32ab44c5b9d84b127fa15b95daab7a8f7c8b8212945976fbed52fa60b",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/transport_routes_http.py",
+        "mode": "100644",
+        "bytes": 15280,
+        "sha256": "1d57a1977835a189923bbcc8d010ceaca3cad7f4d25b96ff1a36e190c7f90c07",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/transport_schedule.py",
+        "mode": "100644",
+        "bytes": 11658,
+        "sha256": "688fadecdc7201798e4ac73ceaf9f577ddbce7e59b1d27168f67951a0d86b725",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/transport_schedule_persistence.py",
+        "mode": "100644",
+        "bytes": 20136,
+        "sha256": "afaa308b28eeb7f91733e9aba7ec4d7c688ff9706f7611e855970173e343f783",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/transport_transfer.py",
+        "mode": "100644",
+        "bytes": 23456,
+        "sha256": "79ad0195eed3b8696914bed26e88c86aeba50ed158cde7095d29458c1b588069",
         "reason": "separate_private_backend_component"
       },
       {
@@ -4926,11 +5318,19 @@
       }
     ],
     "scope": "Complete website/client interfaces and build inputs; separate private backend implementation excluded.",
-    "authorization": "Scope receipt only; publication and production activation remain separate actions."
+    "authorization": "Scope receipt only; publication and production activation remain separate actions.",
+    "componentPolicySourceCommit": "8e45d66a2855c415370125b4834c7ca5db513b39",
+    "reviewedExclusionsSha256": "90b12ffa0875c019bcc9ff346e3fff88990a9beae3e963f54bed6b0fa3783c72",
+    "reviewedPathsAbsentFromFrozenSource": [
+      "scripts/backend/release210_admission.py",
+      "scripts/backend/release210_admission.test.py",
+      "scripts/backend/release210_qualification.py",
+      "supabase/tests/rehearse_release210_admission.py"
+    ]
   },
   "sourceComponent": "website",
   "buildEnvironment": {
     "FAMILY_MAP_DISTRIBUTION": "maplibre-only-v1",
-    "FAMILY_SOURCE_COMMIT": "b40122dc79384a07d10b3f5198b3319969f0d9ff"
+    "FAMILY_SOURCE_COMMIT": "80ec204ef58fe7829b7655cca069249fef095775"
   }
 }

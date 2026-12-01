@@ -1,0 +1,556 @@
+{
+  "format": "family-planner-worker-evidence.v1",
+  "date": "2026-11-30",
+  "stage": "B02d3c",
+  "source_commit": "a6bfaf3aeeac915d6140847a0f1120b071a724bf",
+  "scope": "Ordinary main/App, unmodified generated Workbox workers, actual primary HTTPS origin and real owned schema210 Auth/MFA/PostgREST. Controlled server artifact switching and install failure; no fabricated worker/queue/private response.",
+  "validation": {
+    "real_main_App_desktop_phone_worker_checks": 22,
+    "real_generated_worker": true,
+    "shared_exact_HTTPS_origin_and_source": true,
+    "real_Auth_MFA_PostgREST": true,
+    "real_IndexedDB": true,
+    "real_Web_Locks": true,
+    "proxy_boundary_and_worker_smoke_checks": 11,
+    "distinct_complete_read_HTTP_SQL_checks": 11,
+    "local_schema_migrations": 210,
+    "failed_precache_and_next_launch_recovery": true,
+    "actual_notice_reload": true,
+    "transport_lodging_originals_preserved_through_rollback": true,
+    "once_only_original_recovery": true,
+    "offline_shell_and_retained_work_only": true,
+    "shared_cache_no_authenticated_API_responses": true,
+    "signed_out_cold_start_no_private_publication": true,
+    "full_artifact_manifests_verified": true,
+    "worker_owned_requests": 3596,
+    "exact_legacy_original_PostgreSQL_text": true,
+    "independent_file_and_cost_links_preserved": true,
+    "scoped_lint_errors": 0,
+    "scoped_lint_warnings": 0,
+    "application_runtime_unchanged": false,
+    "current_focused_client_tests": 142,
+    "current_client_TypeScript": true,
+    "planner_read_barrier_below_notice_and_dialogs": true,
+    "fresh_candidate_build": true,
+    "inherited_primary_authority_and_cleanup_browser_checks": 72,
+    "bounded_changed_source_scan_files": 6,
+    "all_owned_resources_cleaned": true,
+    "failures": 0,
+    "skipped": 0
+  },
+  "source_sha256": {
+    "client/src/integrations/family/FamilyPlannerReadProblem.tsx": "50a028c89e2eb4881d09d9e26be7ad340e17c20465b0b95b094ada118a439355",
+    "client/tests/browser/planner-worker/primaryProxy.mjs": "db27e0bf89f98dc589775b2717a6356e0f4065681071dee2e603f7ce712860e6",
+    "client/tests/browser/planner-worker/run.mjs": "8389a08bc723f93cb93f42d5d22a35a781f7b36ea7da334856bc63df894685dd",
+    "client/tests/browser/planner-worker/checkProxy.mjs": "215f9e5d51c7100e9168db95e0b55780073acb5a5aaa49bb302eeac4be9690bf",
+    "client/tests/browser/planner-worker/README.md": "5db3bac120f3acba6260705264e78d5b0777dd55ceeaf60cef5570693bf7bedb",
+    "supabase/tests/planner_worker_browser.py": "a9fc36c0a89131427e6ba7b5b6b446306ef1088e445df1e3ec17475c9f350bbb"
+  },
+  "private_source_boundary": {
+    "source_commit": "a6bfaf3aeeac915d6140847a0f1120b071a724bf",
+    "exclusions": 742,
+    "all_previous_741_rows_byte_exact": true,
+    "new_private_paths": [
+      "supabase/tests/planner_worker_browser.py"
+    ],
+    "all_client_test_API_build_material_retained": true,
+    "published": false
+  },
+  "browser_proof_sha256": "9c859bc3d964a39b41ca51241ad965274e5223aac875557ec770974bdeb4bb73",
+  "browser_application_inputs_sha256": "8d0db5f75f764c24d3f447278f7e12c56eb6249f24d965323b95c9ddf93d454e",
+  "browser_cases": [
+    {
+      "profile": "desktop",
+      "label": "real production worker controls password/MFA and the ordinary Trip at the exact reviewed HTTPS origin",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "actual release notice and generated-worker takeover load the complete candidate App",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "actual worker-controlled native form retains the unchanged original after an unreceived transport save",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "a genuine failed precache leaves the candidate shell usable and the exact transport original protected",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "a subsequent launch completes real rollback to frozen production without interpreting or replaying newer work",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "offline deep-link boot uses the installed shell and preserves complete pending work without claiming complete offline planning",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "restored network and candidate worker resume the same original exactly once and publish canonical transport",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "real production-worker rollback preserves the complete lodging original and newer terminal journals",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "candidate-worker upgrade settles lodging once and keeps the same canonical stay",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "actual shared Cache Storage holds public same-origin shell assets and no authenticated API/storage responses",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "actual sign-out and worker-controlled cold reload cannot resurrect private Trip publication",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "real production worker controls password/MFA and the ordinary Trip at the exact reviewed HTTPS origin",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "actual release notice and generated-worker takeover load the complete candidate App",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "actual worker-controlled native form retains the unchanged original after an unreceived transport save",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "a genuine failed precache leaves the candidate shell usable and the exact transport original protected",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "a subsequent launch completes real rollback to frozen production without interpreting or replaying newer work",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "offline deep-link boot uses the installed shell and preserves complete pending work without claiming complete offline planning",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "restored network and candidate worker resume the same original exactly once and publish canonical transport",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "real production-worker rollback preserves the complete lodging original and newer terminal journals",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "candidate-worker upgrade settles lodging once and keeps the same canonical stay",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "actual shared Cache Storage holds public same-origin shell assets and no authenticated API/storage responses",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "actual sign-out and worker-controlled cold reload cannot resurrect private Trip publication",
+      "passed": true
+    }
+  ],
+  "complete_read_HTTP_SQL_checks": [
+    "anonymous is refused without changing business rows",
+    "AAL1 is refused without changing business rows",
+    "foreign Family is refused without changing business rows",
+    "missing Trip is refused without changing business rows",
+    "owner reads the complete current published graph without a write",
+    "travelling child reads the complete current published graph without a write",
+    "anon cannot execute the new private read",
+    "service_role cannot execute the new private read",
+    "definer ownership, fixed path and explicit authenticated grant pass local catalog audit",
+    "concurrent calendar writer serializes the aggregate; every component sees the same new revision",
+    "a still-signed JWT with a revoked live session cannot read the private graph"
+  ],
+  "qualified_candidate_source_commit": "a6bfaf3aeeac915d6140847a0f1120b071a724bf",
+  "baseline_candidate_source_commit": "2a381c10b703f3a54adabcdd8105759f18cd954e",
+  "changed_runtime_inputs": [
+    "client/src/integrations/family/FamilyPlannerReadProblem.tsx"
+  ],
+  "candidate_public_config_receipt": {
+    "format": "family.public-config.v1",
+    "sourceCommit": "a6bfaf3aeeac915d6140847a0f1120b071a724bf",
+    "version": "family-worker-acceptance-v1",
+    "entry": {
+      "path": "/assets/index-DupIfDQ7.js",
+      "bytes": 1402225,
+      "sha256": "47436a5e5e91b450444cf9b5db7fcf3a736700daa694838efa68e0c134898159"
+    },
+    "pair": {
+      "policy": "family-primary",
+      "originSha256": "49541fb74cbba4a2bfa2313e79c3163d8f68682a46f458b554633c3ac7d3f40d",
+      "keySha256": "90ae29feabe0ad5704e3fbc53c0d24d7d75a87be156eddfa3050164916a83873"
+    },
+    "chunks": [
+      {
+        "path": "assets/auth-CFdj1Yb7.js",
+        "bytes": 213417,
+        "sha256": "5ca6ea0a321a042e5bdc029761ea462c2c0a3ec1e43cb875aba31b7d552df2a7",
+        "slots": [
+          {
+            "policy": "family-primary",
+            "originSha256": "49541fb74cbba4a2bfa2313e79c3163d8f68682a46f458b554633c3ac7d3f40d",
+            "keySha256": "90ae29feabe0ad5704e3fbc53c0d24d7d75a87be156eddfa3050164916a83873",
+            "writerProfile": "primary-complete-planner-candidate-v1",
+            "context": "vite-environment",
+            "start": 315,
+            "end": 355
+          }
+        ]
+      },
+      {
+        "path": "assets/authStore-BqxFghL0.js",
+        "bytes": 161450,
+        "sha256": "0de876079c9a71eafa367d3ba19c15766d0b72b88596d7fe4e8aa94d81336fb0",
+        "slots": [
+          {
+            "policy": "family-primary",
+            "originSha256": "49541fb74cbba4a2bfa2313e79c3163d8f68682a46f458b554633c3ac7d3f40d",
+            "keySha256": "90ae29feabe0ad5704e3fbc53c0d24d7d75a87be156eddfa3050164916a83873",
+            "writerProfile": "primary-complete-planner-candidate-v1",
+            "context": "vite-environment",
+            "start": 10281,
+            "end": 10321
+          },
+          {
+            "policy": "family-primary",
+            "originSha256": "49541fb74cbba4a2bfa2313e79c3163d8f68682a46f458b554633c3ac7d3f40d",
+            "keySha256": "90ae29feabe0ad5704e3fbc53c0d24d7d75a87be156eddfa3050164916a83873",
+            "writerProfile": "primary-complete-planner-candidate-v1",
+            "context": "vite-environment",
+            "start": 10619,
+            "end": 10659
+          }
+        ]
+      },
+      {
+        "path": "assets/coreHttpsPlannerPackingProfile-CHd0NNbd.js",
+        "bytes": 1076,
+        "sha256": "57ec0df1bbb1c37eadd02e12144046ab56c0296fd823d5d6fbe997b3efc7ac78",
+        "slots": [
+          {
+            "policy": "family-primary",
+            "originSha256": "49541fb74cbba4a2bfa2313e79c3163d8f68682a46f458b554633c3ac7d3f40d",
+            "keySha256": "90ae29feabe0ad5704e3fbc53c0d24d7d75a87be156eddfa3050164916a83873",
+            "writerProfile": "primary-complete-planner-candidate-v1",
+            "context": "vite-environment",
+            "start": 639,
+            "end": 679
+          },
+          {
+            "policy": "family-primary",
+            "originSha256": "49541fb74cbba4a2bfa2313e79c3163d8f68682a46f458b554633c3ac7d3f40d",
+            "keySha256": "90ae29feabe0ad5704e3fbc53c0d24d7d75a87be156eddfa3050164916a83873",
+            "writerProfile": "primary-complete-planner-candidate-v1",
+            "context": "vite-environment",
+            "start": 960,
+            "end": 1000
+          }
+        ]
+      },
+      {
+        "path": "assets/index-DupIfDQ7.js",
+        "bytes": 1402225,
+        "sha256": "47436a5e5e91b450444cf9b5db7fcf3a736700daa694838efa68e0c134898159",
+        "slots": [
+          {
+            "policy": "family-primary",
+            "originSha256": "49541fb74cbba4a2bfa2313e79c3163d8f68682a46f458b554633c3ac7d3f40d",
+            "keySha256": "90ae29feabe0ad5704e3fbc53c0d24d7d75a87be156eddfa3050164916a83873",
+            "writerProfile": "primary-complete-planner-candidate-v1",
+            "context": "vite-environment",
+            "start": 478691,
+            "end": 478731
+          },
+          {
+            "policy": "family-primary",
+            "originSha256": "49541fb74cbba4a2bfa2313e79c3163d8f68682a46f458b554633c3ac7d3f40d",
+            "keySha256": "90ae29feabe0ad5704e3fbc53c0d24d7d75a87be156eddfa3050164916a83873",
+            "writerProfile": "primary-complete-planner-candidate-v1",
+            "context": "vite-environment",
+            "start": 1090202,
+            "end": 1090242
+          },
+          {
+            "policy": "family-primary",
+            "originSha256": "49541fb74cbba4a2bfa2313e79c3163d8f68682a46f458b554633c3ac7d3f40d",
+            "keySha256": "90ae29feabe0ad5704e3fbc53c0d24d7d75a87be156eddfa3050164916a83873",
+            "writerProfile": "primary-complete-planner-candidate-v1",
+            "context": "vite-environment",
+            "start": 1102165,
+            "end": 1102205
+          }
+        ]
+      },
+      {
+        "path": "assets/settingsStore-CM5hDaXW.js",
+        "bytes": 154924,
+        "sha256": "6a76ecc4b5a280d7763cd67c84c5b4f2e613a2a0f971ae7967eb39067f6a25a9",
+        "slots": [
+          {
+            "policy": "family-primary",
+            "originSha256": "49541fb74cbba4a2bfa2313e79c3163d8f68682a46f458b554633c3ac7d3f40d",
+            "keySha256": "90ae29feabe0ad5704e3fbc53c0d24d7d75a87be156eddfa3050164916a83873",
+            "writerProfile": "primary-complete-planner-candidate-v1",
+            "context": "vite-environment",
+            "start": 108467,
+            "end": 108507
+          }
+        ]
+      }
+    ],
+    "writerProfile": "primary-complete-planner-candidate-v1"
+  },
+  "frozen_production": {
+    "source_commit": "b40122dc79384a07d10b3f5198b3319969f0d9ff",
+    "release_id": "family-2026.11.29.6-rc.1",
+    "files": 3798,
+    "asset_manifest_sha256": "5528b5ffbc535f7c523d62c38b1b274b54d2daa7df81ce2948efcb127c8cc584",
+    "App_inputs_sha256": "2fbb1890bc893166033ceb11f1410c7fad44d99e43e2b624aea5b0226a56eb2b",
+    "entry_sha256": "16ca8e8cfc145cf4cddd4a48500f3e1533e06c447333986d1fd4db90952be22a"
+  },
+  "artifact_manifest_sha256": {
+    "prior": "59143ba6f42c28d7c064c47fa04af6da9c10bf6950900845260459f1b1476cf5",
+    "candidate": "dcbb3ae39da5cb03a010366caea56f146dc3b2235aa11f946d1001f452a8ea69"
+  },
+  "artifact_files": {
+    "prior": 3798,
+    "candidate": 3485
+  },
+  "proxy_proof_sha256": "77917137f5d3f27ef94084d10de3c1465e2c4e2f50e3e12f0578ae8aee6703bc",
+  "actual_API_write_requests": [
+    {
+      "kind": "https",
+      "origin": "https://gdqywxjlkcrsuylqdhmc.supabase.co",
+      "path": "/rest/v1/rpc/save_family_transport_document_v1",
+      "method": "POST",
+      "profile": "desktop",
+      "phase": "initial-upgrade",
+      "startSequence": 1674,
+      "status": null,
+      "sessionHash": "16c5688a1a92b4ebd8c3d48b941f6287c6c278169ba51a621d67204b64b1b968",
+      "fault": "blocked-before-dispatch"
+    },
+    {
+      "kind": "https",
+      "origin": "https://gdqywxjlkcrsuylqdhmc.supabase.co",
+      "path": "/rest/v1/rpc/save_family_transport_document_v1",
+      "method": "POST",
+      "profile": "desktop",
+      "phase": "returning-candidate",
+      "startSequence": 3123,
+      "status": 200,
+      "sessionHash": "16c5688a1a92b4ebd8c3d48b941f6287c6c278169ba51a621d67204b64b1b968",
+      "endSequence": 3124
+    },
+    {
+      "kind": "https",
+      "origin": "https://gdqywxjlkcrsuylqdhmc.supabase.co",
+      "path": "/rest/v1/rpc/change_family_stay_v1",
+      "method": "POST",
+      "profile": "desktop",
+      "phase": "returning-candidate",
+      "startSequence": 3288,
+      "status": null,
+      "sessionHash": "16c5688a1a92b4ebd8c3d48b941f6287c6c278169ba51a621d67204b64b1b968",
+      "fault": "blocked-before-dispatch"
+    },
+    {
+      "kind": "https",
+      "origin": "https://gdqywxjlkcrsuylqdhmc.supabase.co",
+      "path": "/rest/v1/rpc/change_family_stay_v1",
+      "method": "POST",
+      "profile": "desktop",
+      "phase": "lodging-upgrade",
+      "startSequence": 4274,
+      "status": 200,
+      "sessionHash": "16c5688a1a92b4ebd8c3d48b941f6287c6c278169ba51a621d67204b64b1b968",
+      "endSequence": 4275
+    },
+    {
+      "kind": "https",
+      "origin": "https://gdqywxjlkcrsuylqdhmc.supabase.co",
+      "path": "/rest/v1/rpc/save_family_transport_document_v1",
+      "method": "POST",
+      "profile": "phone",
+      "phase": "initial-upgrade",
+      "startSequence": 6039,
+      "status": null,
+      "sessionHash": "194816393071e83984d49472da508795a94f67eee52cc637640fef595d78b0a0",
+      "fault": "blocked-before-dispatch"
+    },
+    {
+      "kind": "https",
+      "origin": "https://gdqywxjlkcrsuylqdhmc.supabase.co",
+      "path": "/rest/v1/rpc/save_family_transport_document_v1",
+      "method": "POST",
+      "profile": "phone",
+      "phase": "returning-candidate",
+      "startSequence": 7467,
+      "status": 200,
+      "sessionHash": "194816393071e83984d49472da508795a94f67eee52cc637640fef595d78b0a0",
+      "endSequence": 7468
+    },
+    {
+      "kind": "https",
+      "origin": "https://gdqywxjlkcrsuylqdhmc.supabase.co",
+      "path": "/rest/v1/rpc/change_family_stay_v1",
+      "method": "POST",
+      "profile": "phone",
+      "phase": "returning-candidate",
+      "startSequence": 7607,
+      "status": null,
+      "sessionHash": "194816393071e83984d49472da508795a94f67eee52cc637640fef595d78b0a0",
+      "fault": "blocked-before-dispatch"
+    },
+    {
+      "kind": "https",
+      "origin": "https://gdqywxjlkcrsuylqdhmc.supabase.co",
+      "path": "/rest/v1/rpc/change_family_stay_v1",
+      "method": "POST",
+      "profile": "phone",
+      "phase": "lodging-upgrade",
+      "startSequence": 8585,
+      "status": 200,
+      "sessionHash": "194816393071e83984d49472da508795a94f67eee52cc637640fef595d78b0a0",
+      "endSequence": 8586
+    }
+  ],
+  "faults": [
+    {
+      "kind": "blocked-before-dispatch",
+      "path": "/rest/v1/rpc/save_family_transport_document_v1"
+    },
+    {
+      "kind": "precache-install-refusal",
+      "path": "/assets/index-qLQc71i1.js"
+    },
+    {
+      "kind": "precache-install-refusal",
+      "path": "/assets/index-qLQc71i1.js"
+    },
+    {
+      "kind": "blocked-before-dispatch",
+      "path": "/rest/v1/rpc/change_family_stay_v1"
+    },
+    {
+      "kind": "blocked-before-dispatch",
+      "path": "/rest/v1/rpc/save_family_transport_document_v1"
+    },
+    {
+      "kind": "precache-install-refusal",
+      "path": "/assets/index-qLQc71i1.js"
+    },
+    {
+      "kind": "precache-install-refusal",
+      "path": "/assets/index-qLQc71i1.js"
+    },
+    {
+      "kind": "precache-install-refusal",
+      "path": "/assets/index-qLQc71i1.js"
+    },
+    {
+      "kind": "blocked-before-dispatch",
+      "path": "/rest/v1/rpc/change_family_stay_v1"
+    }
+  ],
+  "expected_API_refusals": [
+    {
+      "kind": "https",
+      "origin": "https://gdqywxjlkcrsuylqdhmc.supabase.co",
+      "path": "/rest/v1/rpc/get_my_effective_preferences",
+      "method": "POST",
+      "profile": "phone",
+      "phase": "signout",
+      "startSequence": 8728,
+      "status": 403,
+      "sessionHash": "194816393071e83984d49472da508795a94f67eee52cc637640fef595d78b0a0",
+      "endSequence": 8732
+    },
+    {
+      "kind": "https",
+      "origin": "https://gdqywxjlkcrsuylqdhmc.supabase.co",
+      "path": "/rest/v1/rpc/get_my_effective_features",
+      "method": "POST",
+      "profile": "phone",
+      "phase": "signout",
+      "startSequence": 8729,
+      "status": 403,
+      "sessionHash": "194816393071e83984d49472da508795a94f67eee52cc637640fef595d78b0a0",
+      "endSequence": 8733
+    },
+    {
+      "kind": "https",
+      "origin": "https://gdqywxjlkcrsuylqdhmc.supabase.co",
+      "path": "/rest/v1/rpc/get_my_effective_map_settings",
+      "method": "POST",
+      "profile": "phone",
+      "phase": "signout",
+      "startSequence": 8730,
+      "status": 403,
+      "sessionHash": "194816393071e83984d49472da508795a94f67eee52cc637640fef595d78b0a0",
+      "endSequence": 8731
+    }
+  ],
+  "inherited_qualification": {
+    "evidence": "docs/family-integration/evidence/trek-521/b02d3b2b-planner-lifecycle.json",
+    "reason": "All reference application/backend/client-test/build hashes except the explicit planner barrier class change are reverified. The current candidate is rebuilt and separately qualifies the change with 142 focused tests, current TypeScript and actual notice interaction from cold pending recovery.",
+    "baseline_client_tests": 284,
+    "baseline_client_TypeScript": true,
+    "authority_and_cleanup_browser_checks": 72,
+    "runtime_unchanged": false
+  },
+  "qualification_limits": {
+    "default_hosted_admission": false,
+    "hosted_acceptance": false,
+    "full_offline_planner": false,
+    "all_App_routes_or_roles": false,
+    "physical_native_clients": false,
+    "live_provider_availability": false,
+    "full_migration_rollback": false,
+    "frozen_prior_notice_layer_limit": true,
+    "frozen_prior_blocked_screen_requires_cold_reload": true,
+    "source_published": false,
+    "hosted_changes": 0
+  },
+  "transport": {
+    "only_two_reviewed_logical_origins": true,
+    "no_destination_DNS": true,
+    "only_nonce_owned_loopback_API": true,
+    "no_private_API_body_changes": true,
+    "public_key_mapping_only": true,
+    "generated_security_headers_preserved": true,
+    "test_certificate_isolated_no_system_or_hosted_change": true
+  },
+  "verification_corrections": [
+    "The rebuilt candidate uses the normal client working directory as well as Vite root/config, and asserts compiled responsive utilities are present. A harness build from the repository directory omitted those utilities; that run failed and cleaned its owned resources before qualification.",
+    "The restricted driver uses LibreSSL; an explicit private certificate configuration works under the same environment and is cleaned with the fixture.",
+    "Service-worker takeover really navigates the page. Observation retries only a destroyed navigation context and requires document entry, activated controller and precached HTML to agree.",
+    "The modal correctly blocks the global notice. The probe closes the retained editor through its actual Cancel/Close control, verifies complete original preservation, then interacts with the notice; no forced click. Actual cold pending recovery also exercises the corrected candidate barrier, which is derived from the modal layer and sits below the notice. The frozen older client stays byte exact and requires a cold reload from its covered-notice stay-recovery screen.",
+    "Canonical verification observes the token used by a successful actual AAL2 private RPC. It uses separate Node HTTP to the marked loopback API, since browser-associated request contexts correctly remain behind the browser proxy and plain HTTP is denied. The earlier token-only diagnosis was incomplete; no new login/session, weakened browser guard or modified API body is used.",
+    "The loopback preflight adds only installed SDK schema-selection headers; API status/body and real authentication remain unchanged."
+  ],
+  "reproduction": "client/tests/browser/planner-worker/README.md",
+  "next": "B02d4 prepare fresh recovery capture, the complete pending-migration failure/rollback rehearsal, exact source/runtime staging and hosted acceptance before rollout. All 15 pending migrations remain immutable; keep v5.2.2 deferred."
+}

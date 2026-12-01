@@ -1,5 +1,5 @@
 import type { PlannedTransitLeg } from '../../components/Planner/transitLeg';
-import { transportPlannerActionsAvailable } from '../../integrations/family/uiPermissions';
+import { automatedTransportActionsAvailable, transportPlannerActionsAvailable } from '../../integrations/family/uiPermissions';
 import type { Reservation } from '../../types';
 
 type TransitPoint = { name: string; lat: number; lng: number } | null;
@@ -20,7 +20,7 @@ export function dayPlanTransportActions(
   { canEdit, tripHasDates }: { canEdit: boolean; tripHasDates: boolean },
   onOpen?: () => void
 ) {
-  if (!canEdit) return {};
+  if (!canEdit || !transportPlannerActionsAvailable()) return {};
   const openNew = (dayId: number, automated: boolean, prefill: Parameters<typeof setters.setTransitPrefill>[0]) => {
     setters.setTransportModalDayId(dayId);
     setters.setEditingTransport(null);
@@ -31,8 +31,8 @@ export function dayPlanTransportActions(
   };
   return {
     onAddTransport: (dayId: number) => openNew(dayId, false, null),
-    onPlanTransit: tripHasDates ? (dayId: number) => openNew(dayId, true, null) : undefined,
-    onPlanTransitLeg: tripHasDates ? ({ dayId, ...leg }: PlannedTransitLeg) => openNew(dayId, true, leg) : undefined,
+    onPlanTransit: tripHasDates && automatedTransportActionsAvailable() ? (dayId: number) => openNew(dayId, true, null) : undefined,
+    onPlanTransitLeg: tripHasDates && automatedTransportActionsAvailable() ? ({ dayId, ...leg }: PlannedTransitLeg) => openNew(dayId, true, leg) : undefined,
     onEditTransport: (reservation: Reservation) => {
       setters.setEditingTransport(reservation);
       setters.setTransportModalDayId(reservation.day_id ?? null);
@@ -57,7 +57,7 @@ export function latestReservation(reservations: Reservation[], r: Reservation): 
  * the stored itinerary (#2148).
  */
 export function openTransportEditorWith(setters: TransportEditorSetters, r: Reservation): void {
-  if (!transportPlannerActionsAvailable()) return;
+  if (!transportPlannerActionsAvailable() || (r.type === 'transit' && !automatedTransportActionsAvailable())) return;
   setters.setEditingTransport(r);
   setters.setTransportModalDayId(r.day_id ?? null);
   setters.setTransportModalAutomated(false);
@@ -71,7 +71,7 @@ export function openTransportEditorWith(setters: TransportEditorSetters, r: Rese
  * REPLACED on save (editingTransport drives handleSaveTransport's update path).
  */
 export function changeTransitRouteWith(setters: TransportEditorSetters, r: Reservation): void {
-  if (!transportPlannerActionsAvailable()) return;
+  if (!transportPlannerActionsAvailable() || !automatedTransportActionsAvailable()) return;
   const eps = r.endpoints || [];
   const from = eps.find((e) => e.role === 'from');
   const to = eps.find((e) => e.role === 'to');

@@ -143,7 +143,8 @@ export default function MTripSheets({ planner, shell }: MTripSheetsProps) {
 
       <MReservationSheet planner={planner} onOpenExpense={openBookingExpense} />
 
-      {transportActionsAvailable && <MTransportFormSheet planner={planner} onOpenExpense={openBookingExpense} />}
+      {/* A publication pause must not discard and reopen an in-flight transport form. */}
+      {planner.showTransportModal && <MTransportFormSheet planner={planner} onOpenExpense={openBookingExpense} />}
 
       {/* Journey view for a saved public-transit entry (#1065) */}
       {planner.transitJourney && (

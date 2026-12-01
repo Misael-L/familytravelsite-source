@@ -16,6 +16,14 @@ describe('Modal', () => {
     render(<Modal isOpen={false} onClose={onClose}><p>content</p></Modal>);
     expect(screen.queryByText('content')).toBeNull();
   });
+  it('keeps the header Close control inside an explicitly named accessible dialog', () => {
+    render(<Modal isOpen onClose={onClose} title="Lodgings" dialogLabel="Lodgings"><p>Stay editor</p></Modal>);
+    const dialog = screen.getByRole('dialog', { name: 'Lodgings' });
+    const close = screen.getByRole('button', { name: 'Close' });
+    expect(dialog.contains(close)).toBe(true);
+    fireEvent.click(close);
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
 
   it('FE-COMP-MODAL-002: renders overlay when isOpen is true', () => {
     render(<Modal isOpen={true} onClose={onClose}><p>content</p></Modal>);

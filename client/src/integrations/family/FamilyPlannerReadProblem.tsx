@@ -45,13 +45,14 @@ function ReadProblem({ owner, problem }: { owner: PlannerBoundaryOwner; problem:
       if (mounted.current && owner.getProblem() === problem) setBusy(false);
     }
   };
+  // Keep the page barrier below the release notice (modal - 1) and actual dialogs.
   return (
     <div
       role="alert"
       className={
         hasTrip
-          ? 'fixed inset-x-3 top-24 z-[var(--z-toast)] mx-auto max-w-xl rounded-xl border border-edge bg-surface-card p-4 text-content shadow-lg'
-          : 'fixed inset-0 z-[var(--z-toast)] flex items-center justify-center bg-surface p-6 text-content'
+          ? 'fixed inset-x-3 top-24 z-[calc(var(--z-modal)_-_2)] mx-auto max-w-xl rounded-xl border border-edge bg-surface-card p-4 text-content shadow-lg'
+          : 'fixed inset-0 z-[calc(var(--z-modal)_-_2)] flex items-center justify-center bg-surface p-6 text-content'
       }
     >
       <div className="flex max-w-xl flex-col gap-3">

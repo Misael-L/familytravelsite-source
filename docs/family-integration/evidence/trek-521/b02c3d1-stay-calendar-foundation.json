@@ -1,0 +1,94 @@
+{
+  "format": "family-stay-calendar-foundation-evidence.v1",
+  "date": "2026-11-30",
+  "stage": "B02c3d1",
+  "source_commit": "4ee43c73f3283ec88c8a93489905d4eab82f18fb",
+  "scope": "Private exclusive civil/day stay calendar foundation with copy/export compatibility; complete linked stay flow remains held.",
+  "validation": {
+    "SQL_HTTP_cases": 262,
+    "previous_transport_regressions": 233,
+    "new_stay_cases": 29,
+    "real_HTTP_calls": 478,
+    "actual_SQL_to_client_bindings": true,
+    "stay_packets": 31,
+    "transport_and_export_packets": 223,
+    "client_tests": 96,
+    "new_client_tests": 29,
+    "client_suites": 2,
+    "client_TypeScript": true,
+    "scoped_lint_errors": 0,
+    "scoped_lint_warnings": 0,
+    "forced_migration_rollback": true,
+    "prior_civil_rows_preserved": true,
+    "owned_resources_cleaned": true
+  },
+  "source_sha256": {
+    "client/src/integrations/family/stayCalendarSpanContract.ts": "3dfa5ea4e7b78c5600654b3006fee4a8ab94c44f5084548b42ced40192b86d53",
+    "client/src/integrations/family/stayCalendarSpanContract.test.ts": "929f4615b6172f8d6c3f3a200d57c450f1cf90155c51d50ac02551da955462f5",
+    "client/tests/fixtures/checkStayCalendarProducer.mjs": "0a8930ab4449b2cf86d701736c5cea1c0ac31db9a60a2555046a7a6d29435299",
+    "supabase/migrations/20261130065030_family_numbered_stay_spans.sql": "8ab63b0a0ec5d11e5b7226051e91e2523880fac26a8b66bb2b8b258b7a9c2440",
+    "supabase/tests/stay_calendar.py": "fcd9d8a83364f6f3c5aeac6ee9178567cceb7630f9c41f3c8ce470bde14e3305",
+    "docs/family-integration/stay-calendar-foundation.md": "7d51983ac82874b7f968718f098427324042fd45ba1c07e091cd8ce82a73a66a"
+  },
+  "producer_source_sha256": {
+    "supabase/migrations/20261130022837_family_transport_leg_clock_contract.sql": "ef271920533ca12a1bcba15f842013471ee33b4d15bd744f13cc088bda4c881f",
+    "supabase/migrations/20261130024652_family_transport_leg_timing_persistence.sql": "bc42e0ff4b07a385c8cbe428c8045eb3b902ba6acaa9fbcbb9aecb383fda4108",
+    "supabase/migrations/20261130030657_family_transport_document_domain.sql": "ba3e4519dd4f3b819030f51891b605d319a208ae91edc6f5df7d526ec6c006f7",
+    "supabase/migrations/20261130033804_family_observed_transport_documents.sql": "7bd85fdc8cea55a477d1845e587b579c9d13f77869ca41dce230ad747b8c2aa9",
+    "supabase/migrations/20261130041043_family_transport_booking_snapshot.sql": "ffbf6e0f31db9b9ef2152657ef24b8db3de8cf422385d77480c4b91a1c976301",
+    "supabase/migrations/20261130045238_family_transport_conversion_foundation.sql": "b7fe85d37c7cbd981de1b5e287440e40f6c7cebf1bf081e047434373fad57db8",
+    "supabase/migrations/20261130051801_family_observed_transport_conversion.sql": "49a6af543fcc5fcae8839e20573452cafec083e5fc0ea97cf628b9bf8a69567d",
+    "supabase/migrations/20261130054251_family_transport_provenance_transfer.sql": "83192775de7be3d040c2e2f6e63d7aa474e20d291da97b41e8379a2bdc412d4f",
+    "supabase/migrations/20261130065030_family_numbered_stay_spans.sql": "8ab63b0a0ec5d11e5b7226051e91e2523880fac26a8b66bb2b8b258b7a9c2440",
+    "supabase/tests/booking_creation_http.py": "8112901f90a433c9bc0811eb992f40af07b4f4e7b8f962e81955082736f0b745",
+    "supabase/tests/transport_schedule_persistence.py": "afaa308b28eeb7f91733e9aba7ec4d7c688ff9706f7611e855970173e343f783",
+    "supabase/tests/transport_schedule.py": "688fadecdc7201798e4ac73ceaf9f577ddbce7e59b1d27168f67951a0d86b725",
+    "supabase/tests/transport_document.py": "3e975b7047a453597edc27fd501ab32439c4e773552314db0b171145acb7c90f",
+    "supabase/tests/transport_document_operations.py": "dcc9b6c83db8cc847175b5c3b2de5a2f7be26bf309e23a1fd6f4e5155748ff3d",
+    "supabase/tests/transport_booking_read.py": "a6b602e333338ede01a83b1e9e548f431f92c92399693ae466a5e645a4ba3817",
+    "supabase/tests/transport_conversion.py": "b8966515a810330b48fc236b79a43e6fe193f08bad73b94c3f378a3bef0fe283",
+    "supabase/tests/transport_conversion_operations.py": "57719e49334cf055be99edd56c6140b492e492628a68198e33936bc54b61f43f",
+    "supabase/tests/transport_transfer.py": "79ad0195eed3b8696914bed26e88c86aeba50ed158cde7095d29458c1b588069",
+    "supabase/tests/stay_calendar.py": "fcd9d8a83364f6f3c5aeac6ee9178567cceb7630f9c41f3c8ce470bde14e3305",
+    "supabase/tests/booking_creation_http_fixture.py": "de130584bcd73748eaff0ea6187a40487d3f47ddc3e4fae9bbf5e93aa78eff33",
+    "client/tests/fixtures/checkTransportTransferProducer.mjs": "e3d65d7ac5ea89351f19cef76d191b29ce3d00bd7aecb3828afe592e88afd64b",
+    "client/tests/fixtures/checkStayCalendarProducer.mjs": "0a8930ab4449b2cf86d701736c5cea1c0ac31db9a60a2555046a7a6d29435299",
+    "client/src/integrations/family/stayCalendarSpanContract.ts": "3dfa5ea4e7b78c5600654b3006fee4a8ab94c44f5084548b42ced40192b86d53"
+  },
+  "SQL_consumer_proof_sha256": "51ed7b40f8b5670c7e8c55489d7ff9d1eafc8f0f0bae66b7acd3332146a17780",
+  "transport_consumer_proof_sha256": "19c79274193ec9add4d40992cbff807ad046b7d2b7b4f2d88b878377f428bfbf",
+  "migration": "20261130065030_family_numbered_stay_spans.sql",
+  "private_source_boundary": {
+    "source_commit": "4ee43c73f3283ec88c8a93489905d4eab82f18fb",
+    "exclusions": 725,
+    "all_previous_723_rows_unchanged": true,
+    "new_private_paths": [
+      "supabase/migrations/20261130065030_family_numbered_stay_spans.sql",
+      "supabase/tests/stay_calendar.py"
+    ],
+    "all_client_test_API_build_material_retained": true,
+    "published": false
+  },
+  "qualification_limits": {
+    "public_stay_writer": false,
+    "Direct_Propose_governance": false,
+    "linked_arrival_editor": false,
+    "website_forms": false,
+    "native_controls": false,
+    "default_App_admission": false,
+    "official_mobile_app": false,
+    "hosted_acceptance": false,
+    "hosted_advisors": false,
+    "production_controls_enabled": false,
+    "source_published": false,
+    "hosted_changes": false
+  },
+  "verification_corrections": [
+    "The first identity test used a foreign-Trip stay and hit the foreign key first; the final test uses a same-Trip stay to isolate immutable identity. No schema change was needed."
+  ],
+  "next": "B02c3d2 complete observed atomic stay/hotel/arrival operations, Direct/Propose authority and recovery, then B02c3d3 website integration and desktop/phone acceptance.",
+  "reproduction": {
+    "driver": "supabase/tests/stay_calendar.py",
+    "design": "docs/family-integration/stay-calendar-foundation.md"
+  }
+}

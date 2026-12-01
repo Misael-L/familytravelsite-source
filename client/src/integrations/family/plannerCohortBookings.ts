@@ -7,33 +7,100 @@ import { captureQueueSession } from '../../sync/queueSession';
 import type { Reservation } from '../../types';
 import { getSupabaseUrl } from './legacy/data/supabase/env';
 import { bookingJson } from './nativeBookingDetails';
-import { openObservedBookingEditor } from './observedBookingEditor';
 import { openObservedBookingCreation } from './observedBookingCreation';
+import { openObservedBookingEditor } from './observedBookingEditor';
+import { openObservedTransportConversion } from './observedTransportConversion';
+import { openObservedTransportDocument } from './observedTransportDocument';
+import { openObservedTransportRoute } from './observedTransportRoute';
 import { FamilyApiError, type FamilyFrontendRepository } from './repository';
 
 export class PlannerCohortBookings {
   private epoch = 0;
   private sessions = new Set<() => void>();
+  private creationIntegration: boolean | 'native';
+  private transportIntegration: boolean;
+  private documentIntegration: boolean;
+  private conversionIntegration: boolean;
   constructor(
     private repo: FamilyFrontendRepository,
     private hydrate: (trip: number | string) => Promise<void>,
     private disposed: () => boolean,
     private source: () => string = getSupabaseUrl,
-    private creationIntegration: boolean | 'native' = false
-  ) {}
+    integration:
+      | boolean
+      | 'native'
+      | {
+          creation?: boolean | 'native';
+          transport?: boolean;
+          transportDocument?: boolean;
+          transportConversion?: boolean;
+        } = false
+  ) {
+    this.creationIntegration = typeof integration === 'object' ? (integration.creation ?? false) : integration;
+    this.transportIntegration = typeof integration === 'object' && integration.transport === true;
+    this.documentIntegration = typeof integration === 'object' && integration.transportDocument === true;
+    this.conversionIntegration = typeof integration === 'object' && integration.transportConversion === true;
+  }
   reset() {
     this.epoch++;
     for (const close of this.sessions) close();
     this.sessions.clear();
   }
+  async openTransportConversion(request: { tripId: number | string; reservationId: number | string }) {
+    const epoch = this.epoch;
+    const form = await openObservedTransportConversion(this.repo, request, this.hydrate, {
+      qualified: this.conversionIntegration,
+      source: this.source,
+      disposed: () => this.disposed() || epoch !== this.epoch,
+    });
+    const close = () => {
+      form.close();
+      this.sessions.delete(close);
+    };
+    this.sessions.add(close);
+    return { ...form, close };
+  }
+  async openTransportDocument(request: { tripId: number | string; reservationId?: number | string }) {
+    const epoch = this.epoch;
+    const form = await openObservedTransportDocument(this.repo, request, this.hydrate, {
+      qualified: this.documentIntegration,
+      source: this.source,
+      disposed: () => this.disposed() || epoch !== this.epoch,
+    });
+    const close = () => {
+      form.close();
+      this.sessions.delete(close);
+    };
+    this.sessions.add(close);
+    return { ...form, close };
+  }
+  async openTransportRoute(request: { tripId: number | string; reservationId: number | string }) {
+    const epoch = this.epoch;
+    const form = await openObservedTransportRoute(this.repo, request, this.hydrate, {
+      qualified: this.transportIntegration,
+      source: this.source,
+      disposed: () => this.disposed() || epoch !== this.epoch,
+    });
+    const close = () => {
+      form.close();
+      this.sessions.delete(close);
+    };
+    this.sessions.add(close);
+    return { ...form, close };
+  }
   async open(request: PlannerBookingRequest): Promise<PlannerBookingSession> {
     const original = request.original;
     if (!original && this.creationIntegration) {
       const epoch = this.epoch;
-      const created = await openObservedBookingCreation(this.repo, request, this.hydrate,
-        { disposed: () => this.disposed() || epoch !== this.epoch, source: this.source,
-          requireNativeControls: this.creationIntegration === 'native' });
-      const close = () => { created.close(); this.sessions.delete(close); };
+      const created = await openObservedBookingCreation(this.repo, request, this.hydrate, {
+        disposed: () => this.disposed() || epoch !== this.epoch,
+        source: this.source,
+        requireNativeControls: this.creationIntegration === 'native',
+      });
+      const close = () => {
+        created.close();
+        this.sessions.delete(close);
+      };
       this.sessions.add(close);
       return { ...created, close };
     }

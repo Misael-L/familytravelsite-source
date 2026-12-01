@@ -1,0 +1,96 @@
+{
+  "format": "family-transport-leg-clock-contract-qualification.v1",
+  "date": "2026-11-29",
+  "source_commit": "23d45ad2d86837daa19c962aa73b8cb3a90ea12b",
+  "scope": "Private temporal primitives and client wire grammar for complete transport leg timing. No persistence/write/public admission is added.",
+  "source_sha256": {
+    "client/src/integrations/family/transportScheduleContract.ts": "4819a75c9c27aae77641968f0d68fdb7cb82b504c3d428e4dbe6e4a52ff08ad4",
+    "client/src/integrations/family/transportScheduleContract.test.ts": "84fc15f25439ab842abc10d3fafb854d942b95a32841e96c7cf6c0213bcdc01c",
+    "client/tests/fixtures/transport-clock-v1.json": "bb27667b3deb819b295a22042888c0c49c8e3646fdcdc9c2e7359ffc2e6a4c06",
+    "supabase/migrations/20261130022837_family_transport_leg_clock_contract.sql": "ef271920533ca12a1bcba15f842013471ee33b4d15bd744f13cc088bda4c881f",
+    "supabase/tests/transport_schedule.py": "688fadecdc7201798e4ac73ceaf9f577ddbce7e59b1d27168f67951a0d86b725"
+  },
+  "migration": "supabase/migrations/20261130022837_family_transport_leg_clock_contract.sql",
+  "migration_created_by_CLI": "2.109.1 migration new family_transport_leg_clock_contract",
+  "implemented": [
+    "Explicit date basis: unspecified, civil date, or owned itinerary day UUID with observed nullable civil date.",
+    "Independent per-leg departure/arrival intent; retain partial dates/clocks/zones without assigning today, UTC or duration.",
+    "Exact microsecond arithmetic with explicit offset and PostgreSQL named-zone round-trip validation; no default DST fold selection.",
+    "Reject DST gaps, incorrect offsets, stale/foreign day observations, duplicate leg identities and reversed known UTC chronology.",
+    "Private SECURITY INVOKER temporal functions with fixed empty search_path and no client-role execution grants; no table or existing row rewrite."
+  ],
+  "validation": {
+    "SQL_tests": 57,
+    "SQL_calls": 199,
+    "shared_clock_vectors": 46,
+    "distinct_client_tests": 164,
+    "new_clock_tests": 61,
+    "existing_route_contract_admission_tests": 103,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "client_TypeScript": true,
+    "targeted_ESLint_errors": 0,
+    "targeted_ESLint_warnings": 0,
+    "prettier": true,
+    "source_scan_files": 5,
+    "forced_migration_rollback": true,
+    "seeded_trip_day_route_graph_preserved": true,
+    "calendar_assignment": "Actual revise_family_trip_calendar_v2 inside rolled-back SQL transaction using real GoTrue/TOTP-issued session claims; no trips guard bypass.",
+    "real_Auth_HTTP_transport_or_browser_tests_rerun_this_batch": false,
+    "prior_real_Auth_browser_evidence_reused": "docs/family-integration/evidence/trek-521/b02c2b-transport-real-auth-browser.json",
+    "managed_hosted_advisor_result_claimed": false,
+    "private_ACL_invoker_checks_on_physical_PostgreSQL": true
+  },
+  "fixture": {
+    "base_schema": 196,
+    "pending_migration_applied_only_in_new_owned_fixture": true,
+    "source_schema_and_static_catalog_only": true,
+    "new_RAM_only_DB": true,
+    "existing_containers_or_volumes_modified": false,
+    "all_owned_fixtures_cleaned": true,
+    "seed_corrections": "The fixture uses normalized trip_days rather than a nonexistent duration column. Date-assignment qualification uses the existing guarded calendar command with a genuine GoTrue/TOTP session inside rollback; no trip guard bypass."
+  },
+  "publication_boundary": {
+    "exact_private_exclusions": 707,
+    "prior705_entries_unchanged": true,
+    "new_private_paths": [
+      "supabase/migrations/20261130022837_family_transport_leg_clock_contract.sql",
+      "supabase/tests/transport_schedule.py"
+    ],
+    "client_contract_tests_vectors_retained": true,
+    "published": false
+  },
+  "unchanged": {
+    "route_v1_command_and_original_receipts": true,
+    "schema195_hosted_production": true,
+    "primary_website_request_RPC_authority": true,
+    "native_transport_controls_disabled": true
+  },
+  "not_implemented": [
+    "Normalized per-leg temporal persistence and full writer/outcome integration.",
+    "Catalog/header/creation and linked stay/governance atomic companions.",
+    "Complete desktop/phone transport form integration or admission."
+  ],
+  "private_proofs": {
+    "/private/tmp/family-transport-clocks-20261129-d/sql-proof.json": "c782a854e5fd6866fc6a54108aa7f4253687cfd3ca87b1f96cf089b169889cdf",
+    "/private/tmp/family-transport-clocks-20261129-d/cleanup-proof.json": "5243b201679818bfb4717a7728db5202117584d2bb2c8ad63e3e2af8d62ff4f2",
+    "/private/tmp/family-transport-clock-contract-tests-20261129.log": "112f480d925e489ef618c9786037a92c97c54081e5e111f0d5458431e92d5dc0",
+    "/private/tmp/family-transport-clocks-final-contract-tests-20261129.log": "69dee433edf8479edcc15d4b5af97f392429f0add3636e51d2a1cc1a16bd96ca",
+    "/private/tmp/family-transport-clocks-final-lint-20261129.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/family-transport-clocks-final-types-20261129.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "references": [
+    {
+      "provider": "Supabase official documentation",
+      "title": "Database configuration: Managing timezones",
+      "path": "/docs/guides/database/postgres/configuration#managing-timezones"
+    },
+    "https://www.postgresql.org/docs/17/datetime-invalid-input.html"
+  ],
+  "contract_documentation": "docs/family-integration/transport-leg-timing-contract.md",
+  "hosted_changes": false,
+  "production_changed": false,
+  "full_B02c3_complete": false,
+  "source_scan_correction": "Official documentation URL matched the broad Supabase-host scanner rule; replaced by its source title and documentation path. Scanner unchanged."
+}

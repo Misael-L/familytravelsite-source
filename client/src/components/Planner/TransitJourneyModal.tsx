@@ -1,4 +1,4 @@
-import { transportPlannerActionsAvailable } from '../../integrations/family/uiPermissions'
+import { automatedTransportActionsAvailable } from '../../integrations/family/uiPermissions'
 import { useEffect, useRef, useState } from 'react'
 import Markdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
@@ -55,7 +55,7 @@ interface TransitJourneyModalProps {
 }
 
 export default function TransitJourneyModal({ reservation, onClose, onSave, onDelete, onChangeRoute, onEditDetails, canEdit: canEditDay }: TransitJourneyModalProps) {
-  const canEdit = canEditDay && transportPlannerActionsAvailable()
+  const canEdit = canEditDay && automatedTransportActionsAvailable()
   const { t, locale } = useTranslation()
   const isMobile = useIsPhone()
   const timeFormat = useSettingsStore(st => st.settings.time_format) || '24h'

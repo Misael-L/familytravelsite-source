@@ -25,6 +25,9 @@ import type { Place, Reservation } from '../../../../types'
 import type { BookingReviewDraft } from '../../../../components/Planner/parsedItemToDraft'
 import type { BookingExpenseRequest } from '../../../../components/Planner/BookingCostsSection.types'
 import type { TripPlanner } from '../MTripShell'
+import { FamilyTransportEditor } from '../../../../integrations/family/FamilyTransportEditor'
+import { usePlannerBoundaryBinding } from '../../../../integrations/family/plannerBoundaryOwner'
+import { isFamilyFrontendActive } from '../../../../integrations/family/runtime'
 
 export interface MTransportFormSheetProps {
   planner: TripPlanner
@@ -41,7 +44,20 @@ export interface MTransportFormSheetProps {
  * route rows and the saved shape come from useTransportForm, as on the desktop;
  * saving reuses planner.handleSaveTransport.
  */
-export default function MTransportFormSheet({ planner, onOpenExpense }: MTransportFormSheetProps) {
+export default function MTransportFormSheet(props: MTransportFormSheetProps) {
+  const binding = usePlannerBoundaryBinding()
+  const p = props.planner
+  if (binding.owned || isFamilyFrontendActive()) return p.showTransportModal ? <FamilyTransportEditor
+    key={`${p.tripId}/${p.editingTransport?.id ?? 'new'}`} phone port={binding.owner?.transportForms}
+    request={{ tripId: p.tripId, reservationId: p.editingTransport?.id, importing: !!p.transportPrefill,
+      automated: !!p.transportModalAutomated || !!p.transitPrefill }} onClose={() => {
+      p.setShowTransportModal(false); p.setEditingTransport(null); p.setTransportModalDayId(null);
+      p.setTransportModalAutomated(false); p.setTransitPrefill(null)
+    }} /> : null
+  return <LegacyMTransportFormSheet {...props} />
+}
+
+function LegacyMTransportFormSheet({ planner, onOpenExpense }: MTransportFormSheetProps) {
   const {
     t, toast, tripId, trip, days, places, assignments, tripAccommodations, tripMembers,
     showTransportModal, setShowTransportModal,

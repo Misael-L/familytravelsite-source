@@ -532,11 +532,11 @@ describe('P04f native planner load, observed editor and queue cohort', () => {
     const task = useTripStore.getState().loadTrip(trip);
     await waitFor(() => expect(finish).toBeTypeOf('function'));
     cohortState.source = 'https://another.supabase.invalid';
-    // The source can retire the in-flight planner before the outer header join.
-    // Both explicit fences must refuse; neither may publish or replace this Trip.
+    // Any concurrent component can notice the source change before the header
+    // join. Every such scope fence must refuse without replacing this Trip.
     const failure = expect(task).rejects.toMatchObject({
       status: 409,
-      code: expect.stringMatching(/^(planner_bundle_changed|stale_planner_view)$/),
+      code: expect.stringMatching(/^(planner_bundle_changed|stale_planner_view|packing_view_changed|task_view_changed|booking_view_changed)$/),
     });
     finish(await original(trip));
     await failure;

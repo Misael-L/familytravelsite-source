@@ -1,4 +1,7 @@
-import React, { useEffect, useRef, useId, type ReactNode } from 'react'
+import React, { useCallback, useEffect, useRef, useId, type ReactNode } from 'react'
+import { openFamilyLodging } from '../../integrations/family/nativeLodgingActions'
+import { FamilyLodgingGuidance } from '../../integrations/family/FamilyLodgingGuidance'
+import { completeLodgingRow } from '../../integrations/family/nativeLodgingDetails'
 import { X, CloudRain, Wind, Droplets, Sunrise, Sunset, Hotel, Calendar, MapPin, LogIn, LogOut, Pencil, ChevronsDown, ChevronsUp, ArrowRight, Check, Moon, type LucideIcon } from 'lucide-react'
 import type { WeatherResult } from '@trek/shared'
 import { usePluginViewContributions, PluginCardFooter } from '../Plugins/PluginContributions'
@@ -77,6 +80,7 @@ export default function DayDetailPanel({ day, days, places, categories = [], tri
   const { t, language } = useTranslation()
   const can = useCanDo()
   const toast = useToast()
+  const showError = useCallback((err: unknown) => toast.error(apiErrorMessage(err) || t('common.unknownError')), [toast, t])
   const tripObj = useTripStore((s) => s.trip)
   const canEditDays = can('day_edit', tripObj)
   const isFahrenheit = useSettingsStore(s => s.settings.temperature_unit) === 'fahrenheit'
@@ -101,12 +105,16 @@ export default function DayDetailPanel({ day, days, places, categories = [], tri
     hotelForm, setHotelForm, handleSelectPlace, handleSaveAccommodation, handleUpdateAccommodation,
     handleRemoveAccommodation,
   } = useDayDetail(day, days, tripId, lat, lng, language, onAccommodationChange)
+  const addAccommodation = useCallback(() => {
+    try { if (!openFamilyLodging(tripId, 'create', undefined, day?.id)) setShowHotelPicker(true) }
+    catch (error) { showError(error) }
+  }, [tripId, day, setShowHotelPicker, showError])
   // The day's "+" asked for a new stay: open the editor once and hand the request back.
   useEffect(() => {
     if (!openStayPicker) return
-    if (canEditDays) setShowHotelPicker(true)
+    if (canEditDays) addAccommodation()
     onStayPickerOpened?.()
-  }, [openStayPicker, canEditDays, setShowHotelPicker, onStayPickerOpened])
+  }, [openStayPicker, canEditDays, addAccommodation, onStayPickerOpened])
   // Plugin-contributed columns/actions for the day view, keyed by day id (#plugins).
   // day can be null (panel closed) and hooks must run before the early return, so guard it.
   const dayContributions = usePluginViewContributions('day', tripId)(day?.id ?? -1)
@@ -164,7 +172,6 @@ export default function DayDetailPanel({ day, days, places, categories = [], tri
       </button>
     </Tooltip>
   )
-  const showError = (err: unknown) => toast.error(apiErrorMessage(err) || t('common.unknownError'))
 
   // Saving the picker: a new stay or the one being edited. Both say what went
   // wrong when the write fails, otherwise the picker just sits there with the
@@ -178,6 +185,7 @@ export default function DayDetailPanel({ day, days, places, categories = [], tri
     }
   }
   const editAccommodation = (acc: Accommodation) => {
+    try { if (openFamilyLodging(tripId, 'save', acc)) return } catch (error) { showError(error); return }
     beginStayEdit(acc)
     setHotelForm(stayFormFrom(acc, null))
     setHotelDayRange({ start: acc.start_day_id, end: acc.end_day_id })
@@ -260,7 +268,7 @@ export default function DayDetailPanel({ day, days, places, categories = [], tri
                   onOpenBooking={onOpenBooking} />
               ))}
               {canEditDays && (
-                <AddRowButton onClick={() => setShowHotelPicker(true)}>{t('day.addAccommodation')}</AddRowButton>
+                <AddRowButton onClick={addAccommodation}>{t('day.addAccommodation')}</AddRowButton>
               )}
             </div>
           </DialogSection>
@@ -461,8 +469,8 @@ function AccommodationCard({ acc, day, linked, canEdit, onEdit, onRemove, onOpen
   const tint = isCheckInDay ? tintOf('var(--success)') : isCheckOutDay ? tintOf('var(--danger)') : NEUTRAL_TINT
   const cells: { label: string; value: ReactNode }[] = []
   const times = stayDayTimes(acc, day.id)
-  if (times.checkIn && acc.check_in) cells.push({ label: t('day.checkIn'), value: `${fmtTime(acc.check_in)}${acc.check_in_end ? ` – ${fmtTime(acc.check_in_end)}` : ''}` })
-  if (times.checkOut && acc.check_out) cells.push({ label: t('day.checkOut'), value: fmtTime(acc.check_out) })
+  if (!completeLodgingRow(acc) && times.checkIn && acc.check_in) cells.push({ label: t('day.checkIn'), value: `${fmtTime(acc.check_in)}${acc.check_in_end ? ` – ${fmtTime(acc.check_in_end)}` : ''}` })
+  if (!completeLodgingRow(acc) && times.checkOut && acc.check_out) cells.push({ label: t('day.checkOut'), value: fmtTime(acc.check_out) })
   if (acc.confirmation) cells.push({ label: t('day.confirmation'), value: <BlurredCode className="font-geist">{acc.confirmation}</BlurredCode> })
   const confirmed = linked?.status === 'confirmed'
 
@@ -487,6 +495,7 @@ function AccommodationCard({ acc, day, linked, canEdit, onEdit, onRemove, onOpen
         {canEdit && <RoundAction label={t('day.editAccommodation')} onClick={onEdit}><Pencil size={12} strokeWidth={2} /></RoundAction>}
         {canEdit && <RoundAction label={t('inspector.remove')} onClick={onRemove} danger><X size={13} strokeWidth={2.2} /></RoundAction>}
       </div>
+      <FamilyLodgingGuidance stay={acc} dayId={day.id} />
       {(cells.length > 0 || linked) && (
         <div className="flex flex-col gap-2 border-t border-edge-faint px-3 pb-3 pt-2.5">
           {cells.length > 0 && (

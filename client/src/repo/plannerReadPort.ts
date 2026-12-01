@@ -1,5 +1,11 @@
 import type { Accommodation, BudgetItem, Day, PackingItem, Place, Reservation, TodoItem, TripMember } from '../types';
-export type PlannerStayRead = { accommodations: Accommodation[]; reservations: Reservation[]; generation: string };
+export type PlannerStayRead = {
+  accommodations: Accommodation[];
+  reservations: Reservation[];
+  generation: string;
+  familyLodgings?: import('../integrations/family/stayWorkspacePort').StayWorkspaceView;
+  unplacedStayIds?: string[];
+};
 export type PlannerReadPort = {
   stays?: (trip: number | string) => Promise<PlannerStayRead>;
   currentStays?: (trip: number | string) => PlannerStayRead | undefined;

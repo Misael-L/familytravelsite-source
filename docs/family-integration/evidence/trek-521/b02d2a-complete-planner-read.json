@@ -1,0 +1,446 @@
+{
+  "format": "family-complete-planner-read-evidence.v1",
+  "date": "2026-11-30",
+  "stage": "B02d2a",
+  "source_commit": "eba2e51e89ce715029a2fe11ce986d3a6f5137e8",
+  "scope": "One locked complete published planner/lodging/transport read, lossless numbered/off-calendar lodging projection, ordinary planner composition and shared workspace compatibility; phone floating button layering correction.",
+  "validation": {
+    "client_tests": 1709,
+    "client_suites": 56,
+    "new_contract_and_qualification_tests": 34,
+    "real_Auth_desktop_phone_browser_checks": 40,
+    "real_read_HTTP_SQL_checks": 11,
+    "local_schema_migrations": 210,
+    "new_migration_transaction_rollback": true,
+    "ordinary_installFamilyPlanner_bootstrap": true,
+    "exact_original_PostgreSQL_text_preserved": true,
+    "independent_file_and_cost_links_preserved": true,
+    "client_TypeScript": true,
+    "scoped_lint_errors": 0,
+    "scoped_lint_warnings": 1,
+    "unchanged_baseline_warnings": 1,
+    "new_lint_warning_groups": 0,
+    "MapLibre_website_fixture_build": true,
+    "source_review_tests": 12,
+    "component_source_tests": 27,
+    "bounded_changed_source_scan_files": 22,
+    "all_owned_resources_cleaned": true,
+    "failures": 0,
+    "skipped": 0,
+    "canvas_TypeScript": true,
+    "metadata_JSON_and_bounded_credential_scan_files": 3
+  },
+  "source_sha256": {
+    "client/src/integrations/family/FamilyStayWorkspace.tsx": "b6d7830ea84099d47f8be26b18c9ec954aa4128a25914740bbbaeb020369e042",
+    "client/src/integrations/family/completePlannerContract.test.ts": "3c9ee44ca6db702d594c3ef136179e9cea2c0b00a1f8cc32e2826e185e4d8750",
+    "client/src/integrations/family/completePlannerContract.ts": "665783dbf5c2c91949777593d2ad5470913d582b7512a7555d07518f8cf1c824",
+    "client/src/integrations/family/completePlannerProjection.ts": "3c610655e791bd0f921e846632a5701ccce07dd02136863f0a2385628e91c8d0",
+    "client/src/integrations/family/completePlannerQualification.test.ts": "508621992dc463806c4e01d8395399aedf8348321c58b606931839b7e6d49c79",
+    "client/src/integrations/family/completePlannerQualification.ts": "e0151a44b21d68ab8260d082b4783f09b5b9bd39683f39b554cd05100baa5934",
+    "client/src/integrations/family/completePlannerRead.ts": "749337b5437a65b09ee402863b711bcdbbc095d4001d8d813e8498202496909b",
+    "client/src/integrations/family/coreHttpsPlannerPackingBoundary.ts": "a13f584b2f8332cb8b53b048bbef300d292844a538fb010204d3554a68b22463",
+    "client/src/integrations/family/plannerBootstrap.ts": "1cdcfd4a1ba931312cc8d3d1eeec97b53844f4a3ab31156d9a3c0372461a6554",
+    "client/src/integrations/family/plannerCohort.test.tsx": "a1073df082890f0fd19e5334127f50f31aea9f1e24ddeab9223d2e0c0f59ec5a",
+    "client/src/integrations/family/plannerCohort.ts": "3e61f7e5c4b31be9eb3bdbe4cc15a6e7444a3ef35e9adcc4eea6bbae5d5181da",
+    "client/src/integrations/family/plannerCohortBundle.ts": "2b1c27ea55860e20bd9d6de57a57cd36c0ba6cd95698b3dab7571c2e0c2ed2cd",
+    "client/src/integrations/family/stayWorkspacePort.ts": "be4d7a1fce85b19524fe47235aa9ad83a0b3b48b76578985846d210e5831d950",
+    "client/src/repo/plannerReadPort.ts": "eaaa4525c171a286bfe2bc1b98bd902453cb60e3ffcdeef4d8b54b0aa9afad54",
+    "client/tests/browser/complete-planner/README.md": "401065ae146e6c39970721ec450cfe61d16a71a884cad3b86945321b2e64ecfe",
+    "client/tests/browser/complete-planner/fixture.tsx": "426aacb65218e0d472098557645b4f934de9d5625da7d3495ce27d7a9d117262",
+    "client/tests/browser/complete-planner/index.html": "6cfdf255a439768946f43eda068e844f9402de47a42f04d4556525decd0af2d3",
+    "client/tests/browser/complete-planner/run.mjs": "89b52da31a31a2aafddceb7158e72c28bd6b89ed1eb97e626dbf732132d0afbb",
+    "client/tests/helpers/fixtures/completePlanner.json": "bed2d774a76fd179292bb89523aaaf0f0a5b2865add2e4315f21b0e355e20681",
+    "docs/family-integration/complete-planner-read.md": "ea805f31fc01cd5660889cce170ba9d2a85f08519e3aa429e48ddbb42151a91f",
+    "supabase/migrations/20261130213256_family_complete_planner_read.sql": "183a1de7e1a63859eb480e19d2c528b2f737c85e66961e51079aaafe2e296abc",
+    "supabase/tests/complete_planner_browser.py": "93d6b406b7b2b750f3265379716dce5688a25cd4f96dfa6ea412d218d4330808"
+  },
+  "private_source_boundary": {
+    "source_commit": "eba2e51e89ce715029a2fe11ce986d3a6f5137e8",
+    "exclusions": 737,
+    "all_previous_735_rows_byte_exact": true,
+    "new_private_paths": [
+      "supabase/migrations/20261130213256_family_complete_planner_read.sql",
+      "supabase/tests/complete_planner_browser.py"
+    ],
+    "all_client_test_API_build_material_retained": true,
+    "published": false
+  },
+  "pending_new_migration": "20261130213256_family_complete_planner_read.sql",
+  "browser_proof_sha256": "1ea44b74556df9ef091552f97e738a65c0664270022279f63bf0a461c875c015",
+  "browser_application_inputs_sha256": "cd4df220035600605d0619abe19ea02d33ed261d9a97532e3cffe6c75e644f6d",
+  "browser_verified_application_files": 11463,
+  "compiled_artifacts_sha256": {
+    "family-build-contract.js": "8913039d8cbcb57479b8c97462b378b48938d08acc6c2edb9b792deb09cc8104",
+    "native-handoff.js": "4e8fbc1b7e19f8191a3898712af11f2a32784a91fd78ec2c830d8ab264ea75c9",
+    "registerSW.js": "41fb9bc608feaee60db950d0ce8c4f140e21824aa51b7e0e29525611d7ad4f85",
+    "shell-guard.js": "56a25a594b5d26b0d172ae856b74eb6ad780733833b7e387566a0cb6d2d89432",
+    "sw-push.js": "0d0d360f8faa9b7b256a13d6a8efa2785b418933456957aa43cbb6bea8ec6d34",
+    "theme-boot.js": "308d8b97612012d6a2ee690aa0949f0c37a92eb3d6042579c7cae401625e13bf",
+    "assets/ar-BQj9g4Zd.js": "9a2e5d3b0016adfce456416ec3c1c721c4ee46d5d037672adfd7d991456be426",
+    "assets/ar-BTGpXTu7.js": "de37b4a8c4b76c44b9faf4b32072159d7c4bbbbb2bbc1d05036530217d9441f9",
+    "assets/az-C2O9LyYF.js": "558872b901ab90bb51fdd6eceabc929a3592a5db327b870c54ad656d176eae7d",
+    "assets/br-BxG_oTcK.js": "a313edb9e8d328facf32dd68fc52c03ca302613e1634ef59300164e4f4ead1d7",
+    "assets/br-Ds-0kHUD.js": "0f34ca8bc06a8f61fa47eba9bf009cc25d930d38482e0b835308e449ad4db336",
+    "assets/ca-DR97qSr6.js": "ecb9b15f75f53f96cbe5c0e73443755c4025c08c72f559808567cfe50186458c",
+    "assets/ca-PMOfx38Q.js": "8e26bf88a22d04a419ec98e4203411a2dcdeec341cfc29dd975b8affda40ddc2",
+    "assets/cs-C89231r1.js": "b521691f85a036aa5aaaf8d0b6d31ccf8c5e31b9030e835f8d4d5d96a2987a7a",
+    "assets/cs-Fr97V5JB.js": "28c7e21c6b07e794e20c1928cc79a1bb474494f60c6be658f2880eae8a87f257",
+    "assets/de-1R5YkN-2.js": "e9afae6c533aa1621f07597e5cceb98f639ae479e2f9153d87833a57429d8710",
+    "assets/de-o3z7wa6r.js": "3ed036cbf16bc03af19c3f383b23f9fd752a898ebc7bba19f26250d84362b9be",
+    "assets/es-CcNTQZTg.js": "6d15279e6bacdba6391f74baccd332e9b0730454d171b077ff80471d7cc1c42b",
+    "assets/es-D2mcloYY.js": "182fc0d794c1fe540033d111f2bb1f2a860b986d03f7322a3eb3296ed1fe9495",
+    "assets/et-BqBbKZ7N.js": "bb3588874b1dd375148f7256974386fa053c395ed63f060be5fbf8b33fb90795",
+    "assets/fr-BSQPjkrL.js": "da4336552ed28a8bdd45b014be81715def9907fbb46cebbdc37a12a9e47fa8ec",
+    "assets/fr-B_Mr4Hcw.js": "f335543001e75b5d7abc2fccf48f7398b6dbe0e7b44f90a6f480ac90694a87cb",
+    "assets/gr-BKMnzCHV.js": "b98db6ad37188c49da99d45160ace2f8a3d79ccbb806984cb5bb682abcf01dd1",
+    "assets/gr-DDdoKKVO.js": "c66127aad243629c14e363895fe4575272e424ae75605f300957313c5085e8d7",
+    "assets/he-DyrjFOKc.js": "872881f065a07485b87bfa5154163cf359ed136c25993fe86ba409b0e821f553",
+    "assets/heic-to-BAQcW9u3.js": "29c3660662d9d1dcc68a582168dbb96ff9015cbcf086c6760fb21e6c98cf6ab1",
+    "assets/heic-worker-gFlJrJcT.js": "ad8676eb69331dbb7c443874f78a75be90a15b57e1220ed993ac1531c3cb9aa9",
+    "assets/hu-9EeSMroV.js": "c044c56e4aeea2ba37c69f3da53766f126871dfd0bdb8335734e4fddf7633712",
+    "assets/hu-DNLk6djz.js": "e9ed0773103f28cf244428b71cf05df034ace9dea80b180dad803f79f236f9ab",
+    "assets/id-BfIW2exj.js": "84eefd75aa4a0f78bdf125e567d010ff245d169a376ef338f2862c5881d4d605",
+    "assets/id-DqWE3xkq.js": "99e58468504216ba81165cd93c82ea532b5b2716eaae90fdc05a86684c7958dd",
+    "assets/index-CL42kr6D.js": "71894d2bcbf75939f819028987152c5fb1c0961d820c6e2cca9b83afab0a1b95",
+    "assets/it-BYY0vRya.js": "3c9ea1f15154c59eb5fd2816fc84d2a06d26f01440e8911fa239c49fe7dee2c3",
+    "assets/it-Bk4DZMyT.js": "72c5cfd5854866c76b1ca20df533da67de150389c7efe284360c02f569292b1a",
+    "assets/ja-D-wNApsJ.js": "b3e39a18874732c0d9e423946d1d5ee9146cf06c90ef39f323a57522e23df86c",
+    "assets/ja-rGvQ4NL6.js": "ad471e571195009c206805c5bbe2319f857bb0ea09998fb8ce1cf74e12938ac7",
+    "assets/jszip.min-gGiq_4LM.js": "5be35b219fa8a399aab06beb4c65678d7c4d20a996fce6329c29e3e9aa31a1fd",
+    "assets/ko-BLs4yuTr.js": "f9e7971d88818ee59a04940c423a535c65f4b0b436f9e5bae939b8a526a0a69d",
+    "assets/ko-CODC5jL7.js": "984f6029901067109e7f7149916fcf21f8489359fefd5046d93d08abb216b7cd",
+    "assets/nl-B5tW6Px8.js": "6e9cd5dba002a488e89f8f6d0fb3b663224d0d7c984fa0a017a8b2b467aee1fe",
+    "assets/nl-CDCJYWZ9.js": "df534bedeb3e555c187339cf7e7ca66fc7ac075f27efb0442bc0e914f0023d62",
+    "assets/pdf-DM16lVGj.js": "78c4433fea6d89c19b9ce6f7720ced37c59981328059d511ff3c316ab2b3b41e",
+    "assets/pdf.worker.min-C8Ts8bNu.js": "4ec90201b2c847d81e8ec736624e5d168a888b09f89e159d70f10e06c2a743c6",
+    "assets/pdfText-BkWGmH8N.js": "4e122a1e55c3c67e6e9c177e133658fc5d8217948a737bbac8ab2480ab1007c5",
+    "assets/pkpass-C93-jl5K.js": "5c47e4eba6cd751b85bf411ce3a79d4b616441a323fa92bafc293bbe5f44d174",
+    "assets/pl-D2z-jErK.js": "9d80d011321c1b2661903c2f422b019dda332437d336057b9547a59550b83c81",
+    "assets/pl-DACjqP65.js": "acc2e8480e93c28dd1bc61b0085703a6eb5e88259f4b9c3065b67079bf069316",
+    "assets/rolldown-runtime-COiEfhsA.js": "174e7e98105b02138bee9b4c62dfc8a01980db395f9e6c916db999c091115562",
+    "assets/ru-B8w4PZ69.js": "d80fd1ce76ae0ceb9e013f9c52e7120d5a45824f0a5ec0b2c39d634c424676cf",
+    "assets/ru-BCPv4YcV.js": "120b8124f8109f58a36137cfaa3133bd0fea9dfaa74404e1619d01988c5ba508",
+    "assets/sk-Ds9aWTji.js": "ff2b9209a114fc001bcd31aab2fb6ad8e2152066dd3cc850c2c2f974648c6b81",
+    "assets/sv-C-UWfept.js": "b41c55b4f7ac2d39f2c1a046bec3b21f47ebd651ce0d0ab715a6763dbacf301a",
+    "assets/sv-DfrDbh0e.js": "586f9dfc6657cc1e990f837f5397f738e95b269f2549b8d8e2391c02445e8bfc",
+    "assets/th-CwNL3g6N.js": "029dc6415ae7ed939072f691c48f81b0cd170bf950d588cb5d38c1f47eddcfb8",
+    "assets/tr-Iq0gOeSm.js": "9e188b2ace8ec7a14c57ab07283832d215558aed5c80c60dfcc78dd847b346a6",
+    "assets/tr-eBKtNCYz.js": "f0ae2b942d9368569993fdc1706fa34be25fa252b6fab447dd02f15fc1008ab5",
+    "assets/uk-Bsfk0qKU.js": "99d9e4be502132cfbc504714c0164b86faa7577e83f378b61aa5a2a9da45771f",
+    "assets/uk-OQPddIjV.js": "be707199632bcd39bce18eb78d1111ddec39f7f45e762ef1e802ca0b73a989cf",
+    "assets/vi-D3c08kX1.js": "ff5fd97fa95e8f19c71fe340cc653f7474c7dcd8f09f535c3d86ce23e4ce734b",
+    "assets/vi-z3ABuHn-.js": "1d6c35ed223d26fb69d740325c3d777d046f08de1e496a4e604b7fc53455afed",
+    "assets/web-B1ascjfg.js": "e34fbdce3a11ba6d5df04feb74734cfc13808bd1db1fea75729bc4404ee50122",
+    "assets/web-BNYK3FD_.js": "2ad0b5d65e8f8e2d3d3d622cca9a6b666f655750eecbd7cbc3fcd205778abc78",
+    "assets/web-Cebjj8Go.js": "cafa376b20b7f8a0380ebf677a5486e407d75910d7080ed14a056040810da928",
+    "assets/web-D5v0vfGQ.js": "d24e05ce0c2707cfedd69430b94f908efd0ad19991e4bf069bda70e653e7f2fe",
+    "assets/web-Dah2CqfD.js": "6c767e2064c4f644703632e3b0a5e85ae780e92081a5a22c65cf6baf205383b6",
+    "assets/zh-CQ1Dfc_a.js": "bbf245c25393cd91ec4ce2f5396b30b4dccb1ae54724c34d8586dee99f19f5e1",
+    "assets/zh-D1eKGAWy.js": "b90f24f605ed5d124b795c1875dd8b063c501b24421d8273d8c66f09f83185cc",
+    "assets/zh-TW-BZFhcKwL.js": "c0147d571bbb736f4fb39cc5c3f27d93d385dfc3994f91e4bb247d3ce77c701c",
+    "assets/zh-TW-D7rJBiIh.js": "6e6647e95791a863ec9b66e85f23d4a92c42386b80c64662073e08551d534c0e"
+  },
+  "browser_source_sha256": {
+    "client/tests/browser/complete-planner/fixture.tsx": "426aacb65218e0d472098557645b4f934de9d5625da7d3495ce27d7a9d117262",
+    "client/tests/browser/complete-planner/index.html": "6cfdf255a439768946f43eda068e844f9402de47a42f04d4556525decd0af2d3",
+    "client/tests/browser/complete-planner/run.mjs": "89b52da31a31a2aafddceb7158e72c28bd6b89ed1eb97e626dbf732132d0afbb",
+    "supabase/tests/complete_planner_browser.py": "93d6b406b7b2b750f3265379716dce5688a25cd4f96dfa6ea412d218d4330808",
+    "supabase/tests/booking_creation_http.py": "8112901f90a433c9bc0811eb992f40af07b4f4e7b8f962e81955082736f0b745",
+    "supabase/tests/booking_creation_http_fixture.py": "de130584bcd73748eaff0ea6187a40487d3f47ddc3e4fae9bbf5e93aa78eff33"
+  },
+  "backend_source_sha256": {
+    "client/tests/fixtures/transport-document-v1.json": "38eab9ddf2e2f1c9049261062173a381ba38711d7d0196d65831a6433b13f51e",
+    "supabase/migrations/20261130022837_family_transport_leg_clock_contract.sql": "ef271920533ca12a1bcba15f842013471ee33b4d15bd744f13cc088bda4c881f",
+    "supabase/migrations/20261130024652_family_transport_leg_timing_persistence.sql": "bc42e0ff4b07a385c8cbe428c8045eb3b902ba6acaa9fbcbb9aecb383fda4108",
+    "supabase/migrations/20261130030657_family_transport_document_domain.sql": "ba3e4519dd4f3b819030f51891b605d319a208ae91edc6f5df7d526ec6c006f7",
+    "supabase/migrations/20261130033804_family_observed_transport_documents.sql": "7bd85fdc8cea55a477d1845e587b579c9d13f77869ca41dce230ad747b8c2aa9",
+    "supabase/migrations/20261130041043_family_transport_booking_snapshot.sql": "ffbf6e0f31db9b9ef2152657ef24b8db3de8cf422385d77480c4b91a1c976301",
+    "supabase/migrations/20261130045238_family_transport_conversion_foundation.sql": "b7fe85d37c7cbd981de1b5e287440e40f6c7cebf1bf081e047434373fad57db8",
+    "supabase/migrations/20261130051801_family_observed_transport_conversion.sql": "49a6af543fcc5fcae8839e20573452cafec083e5fc0ea97cf628b9bf8a69567d",
+    "supabase/migrations/20261130054251_family_transport_provenance_transfer.sql": "83192775de7be3d040c2e2f6e63d7aa474e20d291da97b41e8379a2bdc412d4f",
+    "supabase/migrations/20261130065030_family_numbered_stay_spans.sql": "8ab63b0a0ec5d11e5b7226051e91e2523880fac26a8b66bb2b8b258b7a9c2440",
+    "supabase/migrations/20261130071825_family_governed_stay_creation.sql": "339d9d6b42b30231ac084a423b712b5e11f6b83c803ca765ee1a09bc1043c56e",
+    "supabase/migrations/20261130180522_family_governed_stay_changes.sql": "1d354d2444bde461d93d32972e401c6c0a596278b7d32e253cf13364a08c6085",
+    "supabase/migrations/20261130205443_family_transport_catalog_choices.sql": "0fd2cfc178575fd72798838bef1e3ee41f3c2e62da6004527f7df4048f0c3d71",
+    "supabase/migrations/20261130210902_family_stay_review_recovery.sql": "ee9bd4aa53e8babee4160ae02b8b152b3240f1cbbc47dab53bc6effa68f0d1b2",
+    "supabase/migrations/20261130213256_family_complete_planner_read.sql": "183a1de7e1a63859eb480e19d2c528b2f737c85e66961e51079aaafe2e296abc",
+    "supabase/tests/complete_planner_browser.py": "93d6b406b7b2b750f3265379716dce5688a25cd4f96dfa6ea412d218d4330808",
+    "supabase/tests/booking_creation_http.py": "8112901f90a433c9bc0811eb992f40af07b4f4e7b8f962e81955082736f0b745",
+    "supabase/tests/transport_schedule_persistence.py": "afaa308b28eeb7f91733e9aba7ec4d7c688ff9706f7611e855970173e343f783",
+    "supabase/tests/transport_schedule.py": "688fadecdc7201798e4ac73ceaf9f577ddbce7e59b1d27168f67951a0d86b725",
+    "supabase/tests/transport_document.py": "3e975b7047a453597edc27fd501ab32439c4e773552314db0b171145acb7c90f",
+    "supabase/tests/transport_document_operations.py": "dcc9b6c83db8cc847175b5c3b2de5a2f7be26bf309e23a1fd6f4e5155748ff3d",
+    "supabase/tests/transport_booking_read.py": "a6b602e333338ede01a83b1e9e548f431f92c92399693ae466a5e645a4ba3817",
+    "supabase/tests/transport_conversion.py": "b8966515a810330b48fc236b79a43e6fe193f08bad73b94c3f378a3bef0fe283",
+    "supabase/tests/transport_conversion_operations.py": "57719e49334cf055be99edd56c6140b492e492628a68198e33936bc54b61f43f",
+    "supabase/tests/transport_transfer.py": "79ad0195eed3b8696914bed26e88c86aeba50ed158cde7095d29458c1b588069",
+    "supabase/tests/stay_calendar.py": "fcd9d8a83364f6f3c5aeac6ee9178567cceb7630f9c41f3c8ce470bde14e3305",
+    "supabase/tests/stay_creation.py": "e6346fe87a33b983875c9433e18384395f981bd42d01150fa73daea0407f528a",
+    "supabase/tests/stay_changes.py": "e79d87d9cf985720ebfa89d736971b5efe992312e3d78302f6c4c6b1a1b717a7",
+    "supabase/tests/booking_creation_http_fixture.py": "de130584bcd73748eaff0ea6187a40487d3f47ddc3e4fae9bbf5e93aa78eff33"
+  },
+  "complete_read_HTTP_SQL_checks": [
+    "anonymous is refused without changing business rows",
+    "AAL1 is refused without changing business rows",
+    "foreign Family is refused without changing business rows",
+    "missing Trip is refused without changing business rows",
+    "owner reads the complete current published graph without a write",
+    "travelling child reads the complete current published graph without a write",
+    "anon cannot execute the new private read",
+    "service_role cannot execute the new private read",
+    "definer ownership, fixed path and explicit authenticated grant pass local catalog audit",
+    "concurrent calendar writer serializes the aggregate; every component sees the same new revision",
+    "a still-signed JWT with a revoked live session cannot read the private graph"
+  ],
+  "browser_cases": [
+    {
+      "profile": "desktop",
+      "label": "real Auth/TOTP and complete cohort enable only the explicit manual candidate",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "ordinary planner bootstrap publishes numbered lodgings, full clocks, independent bookings and explicit off-calendar stays together with V3 transports",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "shared lodging workspace obtains compatible complete choices on a Trip containing normalized transports",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "the actual native shell saves a note while preserving microseconds, offsets, identities and route facts",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "actual airport, place and airline observations save through the complete writer",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "new native transport preserves an undated Trip day and exact independent clock without inventing an offset",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "legacy conversion shows exact original numeric text and requires review before executing",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "cold product recovery checks a lost conversion and fully refreshes without converting twice",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "a real lost save response freezes its original fields and leaves its original row retained",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "native Retry checks the committed original and refreshes without a second save",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "an unsent native original remains unchanged and exportable",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "native cancellation requires explicit second confirmation and dismissal sends nothing",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "lost cancellation finishes after a new real sign-in without executing the cancelled desired edit",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "two real tabs serialize native Retry versus confirmed cancellation through original-operation Web Locks",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "a concurrent calendar change refuses the old observed edit and retains its fields",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "settling a stale original refreshes the complete current planner",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "real global sign-out removes private fields from the open native shell",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "a real proposer lacks direct manual actions and automated transit stays gated",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "backend context authority refuses a forced denied opening before any save is retained or sent",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "desktop/phone entrypoints avoid raw legacy saves, fit the viewport and use real browser locks",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "real Auth/TOTP and complete cohort enable only the explicit manual candidate",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "ordinary planner bootstrap publishes numbered lodgings, full clocks, independent bookings and explicit off-calendar stays together with V3 transports",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "shared lodging workspace obtains compatible complete choices on a Trip containing normalized transports",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "the actual native shell saves a note while preserving microseconds, offsets, identities and route facts",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "actual airport, place and airline observations save through the complete writer",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "new native transport preserves an undated Trip day and exact independent clock without inventing an offset",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "legacy conversion shows exact original numeric text and requires review before executing",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "cold product recovery checks a lost conversion and fully refreshes without converting twice",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "a real lost save response freezes its original fields and leaves its original row retained",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "native Retry checks the committed original and refreshes without a second save",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "an unsent native original remains unchanged and exportable",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "native cancellation requires explicit second confirmation and dismissal sends nothing",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "lost cancellation finishes after a new real sign-in without executing the cancelled desired edit",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "two real tabs serialize native Retry versus confirmed cancellation through original-operation Web Locks",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "a concurrent calendar change refuses the old observed edit and retains its fields",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "settling a stale original refreshes the complete current planner",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "real global sign-out removes private fields from the open native shell",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "a real proposer lacks direct manual actions and automated transit stays gated",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "backend context authority refuses a forced denied opening before any save is retained or sent",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "desktop/phone entrypoints avoid raw legacy saves, fit the viewport and use real browser locks",
+      "passed": true
+    }
+  ],
+  "build_context": {
+    "source_commit": "eba2e51e89ce715029a2fe11ce986d3a6f5137e8",
+    "profile": "isolated-task-planner-packing-v1",
+    "representative_family_fixture": true,
+    "production_release_build": false,
+    "map_distribution": "maplibre-only-v1",
+    "metadata_shipped_as_browser_asset": false,
+    "external_runtime_services_invoked": false
+  },
+  "unchanged_baseline": {
+    "production_version": "622b35b1-e2a6-4b65-921a-1f0601212037",
+    "production_source_tag": "source-20261130-b40122d",
+    "hosted_schema_migrations": 195,
+    "prior_fourteen_pending_migrations_unchanged": true,
+    "hosted_changes": 0
+  },
+  "design": {
+    "snapshot": "Existing Trip command lock; existing three read contracts and all stay/hotel links; explicit bounds and equal revisions.",
+    "off_calendar": "Retained in complete lodging view and explicit unplacedStayIds; no invented native day ID.",
+    "native_guidance": "Full typed family_lodging retains calendar basis, seconds, overnight offset, time zone and independent booking/arrival facts.",
+    "compatibility": "New aggregate grammar. Existing read/write APIs and old V4 complete-cache grammar are unchanged; aggregate never enters old cache.",
+    "admission": "Strict marked owned loopback only; default/hosted/release profiles refuse activation."
+  },
+  "qualification_limits": {
+    "ordinary_planner_bootstrap": true,
+    "actual_transport_editors": true,
+    "shared_lodging_workspace": true,
+    "full_src_main_App": false,
+    "native_lodging_card_and_editor_routing": false,
+    "service_worker": false,
+    "older_App": false,
+    "complete_offline_cache": false,
+    "official_mobile": false,
+    "hosted_acceptance": false,
+    "source_published": false,
+    "hosted_changes": 0
+  },
+  "verification_corrections": [
+    "Real SQL/API packet exposed V3 transport markers on linked hotel rows; compare all underlying booking facts while requiring null/false provenance markers and retaining the full V3 packet.",
+    "Actual phone pointer test exposed the floating lodging launcher above a transport sheet. It now uses the ordinary bar layer beneath modal/sheet surfaces.",
+    "TypeScript caught a test layer spelling and an overly broad reader parameter requiring irrelevant cache metadata; the call now accepts only the state/packet it consumes.",
+    "Concurrent source change may be refused first by task/packing/booking or outer planner guards. The regression accepts only those explicit scope errors and still asserts no Trip replacement.",
+    "The first local run needed Docker socket access. The initial default-heap TypeScript run exhausted memory; the successful bounded 8GiB Node run is the qualification result."
+  ],
+  "next": "B02d2b qualify full src/main/App startup and native lodging cards/create/edit/Trash routing with complete transport/lodging data; then B02d3 full planner, frozen older-client and service-worker lifecycle, and B02d4 recovery, rollback, staging and hosted acceptance.",
+  "reproduction": {
+    "fixture": "client/tests/browser/complete-planner/README.md",
+    "design": "docs/family-integration/complete-planner-read.md"
+  }
+}

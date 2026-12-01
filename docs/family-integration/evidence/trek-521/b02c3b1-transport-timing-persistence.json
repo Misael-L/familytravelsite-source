@@ -1,0 +1,104 @@
+{
+  "format": "family-transport-timing-persistence-qualification.v1",
+  "date": "2026-11-29",
+  "source_commit": "1602d0206cc8eaaf1a82c6ae7742b3377361ee34",
+  "scope": "Private normalized leg-event storage, canonical state shape, calendar/copy preservation and legacy-write guards. Full observed authoring and native UI remain held.",
+  "source_sha256": {
+    "client/src/integrations/family/transportScheduleContract.ts": "31db8a7d2bdf6c583a27a25b2860c792e1e2581a394a352357c797cb0be2c955",
+    "client/src/integrations/family/transportScheduleContract.test.ts": "c61f3751a9f7a4774cd8b2b6eaa32603fae7c1d953e8781014984ed7979b99c8",
+    "supabase/migrations/20261130024652_family_transport_leg_timing_persistence.sql": "bc42e0ff4b07a385c8cbe428c8045eb3b902ba6acaa9fbcbb9aecb383fda4108",
+    "supabase/tests/transport_schedule_persistence.py": "afaa308b28eeb7f91733e9aba7ec4d7c688ff9706f7611e855970173e343f783"
+  },
+  "migration": "supabase/migrations/20261130024652_family_transport_leg_timing_persistence.sql",
+  "model": {
+    "classification": "public.trip_reservation_schedules: one owned schedule per transport booking with safe-integer revision.",
+    "events": "public.trip_reservation_leg_events: departure/arrival rows keyed by logical leg and event kind; exact leg/reservation composite ownership.",
+    "dates": "Day-based intent references the owning itinerary day UUID. Only independent civil dates are stored; day dates/positions and UTC projections are not duplicated.",
+    "completeness": "Deferred constraints require both events for every leg of a complete route and nondecreasing known UTC instants.",
+    "access": "RLS enabled, no client SELECT/DML grants, revoked private invoker primitives. No new public authoring RPC."
+  },
+  "validation": {
+    "physical_SQL_cases": 81,
+    "existing_temporal_regressions": 57,
+    "new_persistence_cases": 24,
+    "SQL_calls": 581,
+    "real_HTTP_calls": 17,
+    "client_tests": 170,
+    "client_suites": 3,
+    "timing_state_and_clock_tests": 67,
+    "route_contract_and_admission_tests": 103,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "client_TypeScript": true,
+    "targeted_ESLint_errors": 0,
+    "targeted_ESLint_warnings": 0,
+    "source_scan_files": 4,
+    "forced_migration_failure_rollback": true,
+    "seeded_Trip_day_route_graph_preserved": true,
+    "old_copy_function_definition_restored_on_rollback": true,
+    "real_GoTrue_TOTP_calendar_and_copy_commands": true,
+    "real_prior_v1_save_and_outcome_receipt_recovery": true,
+    "new_browser_form_acceptance_rerun": false,
+    "managed_hosted_advisor_result_claimed": false
+  },
+  "verified": [
+    "Stable logical event ownership, complete read roundtrip and typed clock no-op without version churn.",
+    "Unknown events stay explicit; numbered-day assignment retains leg/day IDs and unknown offsets without storing copied day dates.",
+    "Foreign/stale days, partial event loss, independent classification removal, owner changes, invalid DST, reversed instants and legacy overwrites refuse atomically.",
+    "Referenced-day deletion is restrictive; resolved day clocks prevent silent retargeting; owning booking deletion cascades events.",
+    "Concurrent equivalent persistence returns one canonical state. Late event/copy failures roll back all new rows, versions and receipts.",
+    "Real copy remaps booking/leg/day identities, preserves clocks and seats, remains idempotent, and leaves unclassified sources unclassified.",
+    "An earlier committed route save remains recoverable through its exact original save/outcome after timing classification."
+  ],
+  "copy_change_review": {
+    "base_migration": "20261126191518_family_flexible_trip_planner_bridge.sql",
+    "diff_lines": 41,
+    "changes": [
+      "Explicit source/destination leg UUID map.",
+      "Preserve existing seat field alongside service/carrier/platform.",
+      "Clone schedule/event rows with destination day/booking/leg mappings."
+    ],
+    "existing_permission_serialization_proposal_audit_receipt_paths_unchanged": true,
+    "private_diff_sha256": "973ec51954354127c720e8f72050f578dbf533668d7f608dd47a4a08d3612ae9"
+  },
+  "fixture": {
+    "base_schema": 196,
+    "pending_migrations_locally_applied": [
+      "20261130022837_family_transport_leg_clock_contract.sql",
+      "20261130024652_family_transport_leg_timing_persistence.sql"
+    ],
+    "schema_static_catalog_only": true,
+    "owned_RAM_only_DB": true,
+    "all_new_fixture_resources_cleaned": true,
+    "existing_containers_volumes_and_hosted_services_unchanged": true,
+    "test_correction": "A misplaced test-only assertion in the additional receipt-recovery case was corrected before the final 81-case run; database runtime/migration code was unchanged from the initial passing 80-case run."
+  },
+  "publication_boundary": {
+    "exact_private_exclusions": 709,
+    "prior707_entries_unchanged": true,
+    "new_private_paths": [
+      "supabase/migrations/20261130024652_family_transport_leg_timing_persistence.sql",
+      "supabase/tests/transport_schedule_persistence.py"
+    ],
+    "client_contract_and_tests_retained": true,
+    "published": false
+  },
+  "private_proofs": {
+    "/private/tmp/family-transport-timing-store-20261129-c/sql-proof.json": "3fdeae13d5f05d577317df00f232da1a589f4f53838629013f8a53b08a0fd393",
+    "/private/tmp/family-transport-timing-store-20261129-c/cleanup-proof.json": "5243b201679818bfb4717a7728db5202117584d2bb2c8ad63e3e2af8d62ff4f2",
+    "/private/tmp/family-transport-timing-store-client-tests-20261129.log": "ef155a821ffe35ad62b6288027bf0383873706cc78d351eafd2aa6957ccc1552",
+    "/private/tmp/family-transport-timing-store-types-20261129.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/family-transport-timing-store-lint-20261129.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "remaining": [
+    "B02c3b2 complete catalog/header/creation domain.",
+    "B02c3c complete observed writer, immutable original outcomes, retained recovery and coherent read integration.",
+    "B02c3d linked stay companions/governance; B02c3e full desktop/phone forms, then B02d acceptance."
+  ],
+  "contract_documentation": "docs/family-integration/transport-timing-persistence.md",
+  "hosted_changes": false,
+  "production_changed": false,
+  "full_B02c3b_complete": false,
+  "full_B02c_complete": false
+}

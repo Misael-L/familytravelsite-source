@@ -1,0 +1,603 @@
+{
+  "format": "family-stay-review-recovery-evidence.v1",
+  "date": "2026-11-30",
+  "stage": "B02d1",
+  "source_commit": "ad4a40215bd4d33f23e84010f6229d33a1213cea",
+  "scope": "Durable cancellation of an unknown original review attempt, distinct from author proposal withdrawal, with sole-reviewer fresh-session recovery through real local Auth/API and shared product/cold recovery controls.",
+  "validation": {
+    "client_tests": 1665,
+    "client_suites": 53,
+    "new_review_session_tests": 4,
+    "new_review_contract_and_confirmation_tests": 7,
+    "real_Auth_desktop_phone_browser_checks": 66,
+    "previous_lodging_browser_cases": 38,
+    "new_review_browser_cases": 28,
+    "real_review_recovery_HTTP_SQL_checks": 37,
+    "local_schema_migrations": 209,
+    "new_migration_transaction_rollback": true,
+    "prior_four_function_definitions_restored_after_rollback": true,
+    "v1_outcome_bodies_and_grammar_preserved": true,
+    "exact_originals_preserved": true,
+    "independent_hotel_facts_SQL_verified": true,
+    "created_identity_SQL_verified": true,
+    "client_TypeScript": true,
+    "scoped_lint_errors": 0,
+    "scoped_lint_warnings": 0,
+    "MapLibre_website_fixture_build": true,
+    "source_review_tests": 12,
+    "component_source_tests": 27,
+    "implementation_source_scan_files": 24,
+    "all_owned_resources_cleaned": true,
+    "failures": 0,
+    "skipped": 0
+  },
+  "source_sha256": {
+    "client/src/integrations/family/FamilyCreationRecoveryActions.tsx": "57c53c3073c435666671c70750df9355c0337614a6071684b3a9870320465054",
+    "client/src/integrations/family/FamilyStayCancellation.tsx": "f6e026b01d74efe38b9102257327f910a57c6d17a3f5d97dbe662b641a34df43",
+    "client/src/integrations/family/FamilyStayWorkspace.tsx": "1c0cc68431e77881f486489707973a85b453cb4e0a322207c07b878b15115454",
+    "client/src/integrations/family/StayWorkspaceLists.tsx": "b45977733df6cd2f9a980f9891ea48303005f8d73b85eb2b9214c65e62643d04",
+    "client/src/integrations/family/coreHttpsPlannerPackingBoundary.ts": "b481aae48c5ac96902282ba82e006d02b557f9f5776c9030e84e6bb1cf5be720",
+    "client/src/integrations/family/plannerStayWebsiteRecovery.ts": "d75458d6eda1a7c9c358d6d43f9e203ac917e55991488d36a303f4e5f9356d4e",
+    "client/src/integrations/family/plannerTaskRecovery.ts": "f6d4fba8312abb363ab672eb718e3d2979988a87e3c9662cb597534c3cc8805a",
+    "client/src/integrations/family/stayChangeContract.ts": "69aac03e3f5f7527b02d6c42b060908db1b9e7816391d199f54cedd785f1fc8a",
+    "client/src/integrations/family/stayManagementAdmission.test.ts": "3e845b35ae01e8aa137056cd30413b7fa0984bd3dae489bbd875833cb5d58bb8",
+    "client/src/integrations/family/stayManagementHandler.ts": "eafb6d1e370c9a19ba8217d60796900e43ad322418dc0a4ae415609db87926e9",
+    "client/src/integrations/family/stayManagementProtocol.ts": "3722f1dd6f927fc4fde94b6a14eb5ba764303fad2256c33ffc92d85966fa28d1",
+    "client/src/integrations/family/stayManagementRecovery.ts": "865b67b11e35939ca8d5afe31eac69d7602e8afdebc656b1b5e97f487b5dce06",
+    "client/src/integrations/family/stayReviewDispatch.test.tsx": "bbb89d0ad70eca1dccfe68f935d7cb86479c266db0b6628f895ba4b858a5f73a",
+    "client/src/integrations/family/stayWebsiteSession.test.ts": "9788f23bcb727ed56942a651585ccad4b76bbf32e850fac7aba5546e94d9dd26",
+    "client/src/integrations/family/stayWorkspacePort.ts": "a276b2307c7cbd2f37b5096f4a44d76c6fcfe409a2a3179d03cb21ef07c4f931",
+    "client/src/integrations/family/stayWorkspaceUi.ts": "fabf09e66fea0193c40fd119fe93de2749ae815dcac08125034bb7924ad73530",
+    "client/tests/browser/stay-workspace/README.md": "0521485ec42c563c5beb82d3397784889c29f83a36000276a5bdd27bd7ab5052",
+    "client/tests/browser/stay-workspace/run.mjs": "68b777808fc65baf01c1f10941ddb9099c1500b8861b1a89cc2708adff68b0ef",
+    "docs/family-integration/stay-review-recovery.md": "63e6933704d6dad8e0cad7e7d41aea68e5fd64629d8155a4ed6d8a5cdb46a846",
+    "docs/family-integration/stay-website-forms.md": "b0bc0cc5135ee2643b31ce1d8fca728e51338152848caaceb5f2cd41c2535480",
+    "docs/family-integration/stay-website-protocol.md": "e39266573035a533c577b8a830ede4f755b7f3a72c9be9e979c2ed51320ff331",
+    "supabase/migrations/20261130210902_family_stay_review_recovery.sql": "ee9bd4aa53e8babee4160ae02b8b152b3240f1cbbc47dab53bc6effa68f0d1b2",
+    "supabase/tests/stay_review_recovery.py": "a390c06fe3435f9beaa4a961512699384a78bde538bed79dd81d72d29d53b2bf",
+    "supabase/tests/stay_workspace_browser.py": "1280ba6af81acb82e1eb557f998ef23ea3e8c63e208cc10e9cf972a9f474b4c2"
+  },
+  "private_source_boundary": {
+    "source_commit": "ad4a40215bd4d33f23e84010f6229d33a1213cea",
+    "exclusions": 735,
+    "all_previous_733_paths_preserved": true,
+    "previous_exactly_unchanged_rows": 732,
+    "updated_private_rows": [
+      "supabase/tests/stay_workspace_browser.py"
+    ],
+    "new_private_paths": [
+      "supabase/migrations/20261130210902_family_stay_review_recovery.sql",
+      "supabase/tests/stay_review_recovery.py"
+    ],
+    "all_client_test_API_build_material_retained": true,
+    "published": false
+  },
+  "pending_new_migration": "20261130210902_family_stay_review_recovery.sql",
+  "browser_proof_sha256": "f39674bc173e9eba25c6a99da4bdbdca021c43e0f1b2b466d052294c3ad5969b",
+  "browser_application_inputs_sha256": "871a41459f7d8e291d58bc6177449240ec3b4542758beae50502509bc32592ba",
+  "browser_verified_application_files": 11456,
+  "compiled_artifacts_sha256": {
+    "family-build-contract.js": "8913039d8cbcb57479b8c97462b378b48938d08acc6c2edb9b792deb09cc8104",
+    "native-handoff.js": "4e8fbc1b7e19f8191a3898712af11f2a32784a91fd78ec2c830d8ab264ea75c9",
+    "registerSW.js": "41fb9bc608feaee60db950d0ce8c4f140e21824aa51b7e0e29525611d7ad4f85",
+    "shell-guard.js": "56a25a594b5d26b0d172ae856b74eb6ad780733833b7e387566a0cb6d2d89432",
+    "sw-push.js": "0d0d360f8faa9b7b256a13d6a8efa2785b418933456957aa43cbb6bea8ec6d34",
+    "theme-boot.js": "308d8b97612012d6a2ee690aa0949f0c37a92eb3d6042579c7cae401625e13bf",
+    "assets/ar-BQj9g4Zd.js": "9a2e5d3b0016adfce456416ec3c1c721c4ee46d5d037672adfd7d991456be426",
+    "assets/ar-BTGpXTu7.js": "de37b4a8c4b76c44b9faf4b32072159d7c4bbbbb2bbc1d05036530217d9441f9",
+    "assets/az-C2O9LyYF.js": "558872b901ab90bb51fdd6eceabc929a3592a5db327b870c54ad656d176eae7d",
+    "assets/br-BxG_oTcK.js": "a313edb9e8d328facf32dd68fc52c03ca302613e1634ef59300164e4f4ead1d7",
+    "assets/br-Ds-0kHUD.js": "0f34ca8bc06a8f61fa47eba9bf009cc25d930d38482e0b835308e449ad4db336",
+    "assets/ca-DR97qSr6.js": "ecb9b15f75f53f96cbe5c0e73443755c4025c08c72f559808567cfe50186458c",
+    "assets/ca-PMOfx38Q.js": "8e26bf88a22d04a419ec98e4203411a2dcdeec341cfc29dd975b8affda40ddc2",
+    "assets/cs-C89231r1.js": "b521691f85a036aa5aaaf8d0b6d31ccf8c5e31b9030e835f8d4d5d96a2987a7a",
+    "assets/cs-Fr97V5JB.js": "28c7e21c6b07e794e20c1928cc79a1bb474494f60c6be658f2880eae8a87f257",
+    "assets/de-1R5YkN-2.js": "e9afae6c533aa1621f07597e5cceb98f639ae479e2f9153d87833a57429d8710",
+    "assets/de-o3z7wa6r.js": "3ed036cbf16bc03af19c3f383b23f9fd752a898ebc7bba19f26250d84362b9be",
+    "assets/es-CcNTQZTg.js": "6d15279e6bacdba6391f74baccd332e9b0730454d171b077ff80471d7cc1c42b",
+    "assets/es-D2mcloYY.js": "182fc0d794c1fe540033d111f2bb1f2a860b986d03f7322a3eb3296ed1fe9495",
+    "assets/et-BqBbKZ7N.js": "bb3588874b1dd375148f7256974386fa053c395ed63f060be5fbf8b33fb90795",
+    "assets/fr-BSQPjkrL.js": "da4336552ed28a8bdd45b014be81715def9907fbb46cebbdc37a12a9e47fa8ec",
+    "assets/fr-B_Mr4Hcw.js": "f335543001e75b5d7abc2fccf48f7398b6dbe0e7b44f90a6f480ac90694a87cb",
+    "assets/gr-BKMnzCHV.js": "b98db6ad37188c49da99d45160ace2f8a3d79ccbb806984cb5bb682abcf01dd1",
+    "assets/gr-DDdoKKVO.js": "c66127aad243629c14e363895fe4575272e424ae75605f300957313c5085e8d7",
+    "assets/he-DyrjFOKc.js": "872881f065a07485b87bfa5154163cf359ed136c25993fe86ba409b0e821f553",
+    "assets/heic-to-BAQcW9u3.js": "29c3660662d9d1dcc68a582168dbb96ff9015cbcf086c6760fb21e6c98cf6ab1",
+    "assets/heic-worker-gFlJrJcT.js": "ad8676eb69331dbb7c443874f78a75be90a15b57e1220ed993ac1531c3cb9aa9",
+    "assets/hu-9EeSMroV.js": "c044c56e4aeea2ba37c69f3da53766f126871dfd0bdb8335734e4fddf7633712",
+    "assets/hu-DNLk6djz.js": "e9ed0773103f28cf244428b71cf05df034ace9dea80b180dad803f79f236f9ab",
+    "assets/id-BfIW2exj.js": "84eefd75aa4a0f78bdf125e567d010ff245d169a376ef338f2862c5881d4d605",
+    "assets/id-DqWE3xkq.js": "99e58468504216ba81165cd93c82ea532b5b2716eaae90fdc05a86684c7958dd",
+    "assets/index-CqMnZPgR.js": "2242e3ce02481a9d09dbdce7f0df17594c7deebc3332feec343db37291d7aab8",
+    "assets/it-BYY0vRya.js": "3c9ea1f15154c59eb5fd2816fc84d2a06d26f01440e8911fa239c49fe7dee2c3",
+    "assets/it-Bk4DZMyT.js": "72c5cfd5854866c76b1ca20df533da67de150389c7efe284360c02f569292b1a",
+    "assets/ja-D-wNApsJ.js": "b3e39a18874732c0d9e423946d1d5ee9146cf06c90ef39f323a57522e23df86c",
+    "assets/ja-rGvQ4NL6.js": "ad471e571195009c206805c5bbe2319f857bb0ea09998fb8ce1cf74e12938ac7",
+    "assets/jszip.min-gGiq_4LM.js": "5be35b219fa8a399aab06beb4c65678d7c4d20a996fce6329c29e3e9aa31a1fd",
+    "assets/ko-BLs4yuTr.js": "f9e7971d88818ee59a04940c423a535c65f4b0b436f9e5bae939b8a526a0a69d",
+    "assets/ko-CODC5jL7.js": "984f6029901067109e7f7149916fcf21f8489359fefd5046d93d08abb216b7cd",
+    "assets/nl-B5tW6Px8.js": "6e9cd5dba002a488e89f8f6d0fb3b663224d0d7c984fa0a017a8b2b467aee1fe",
+    "assets/nl-CDCJYWZ9.js": "df534bedeb3e555c187339cf7e7ca66fc7ac075f27efb0442bc0e914f0023d62",
+    "assets/pdf-DM16lVGj.js": "78c4433fea6d89c19b9ce6f7720ced37c59981328059d511ff3c316ab2b3b41e",
+    "assets/pdf.worker.min-C8Ts8bNu.js": "4ec90201b2c847d81e8ec736624e5d168a888b09f89e159d70f10e06c2a743c6",
+    "assets/pdfText-rCivfX_A.js": "1f044a455e1765d4f525ba591ab611bcc75b4543cf99bb75f6e3c5c272ca6547",
+    "assets/pkpass-BF2VVysd.js": "972af4a08b8570222a6afa874c26a3576bd57497395f6508c733cd80da584be9",
+    "assets/pl-D2z-jErK.js": "9d80d011321c1b2661903c2f422b019dda332437d336057b9547a59550b83c81",
+    "assets/pl-DACjqP65.js": "acc2e8480e93c28dd1bc61b0085703a6eb5e88259f4b9c3065b67079bf069316",
+    "assets/rolldown-runtime-COiEfhsA.js": "174e7e98105b02138bee9b4c62dfc8a01980db395f9e6c916db999c091115562",
+    "assets/ru-B8w4PZ69.js": "d80fd1ce76ae0ceb9e013f9c52e7120d5a45824f0a5ec0b2c39d634c424676cf",
+    "assets/ru-BCPv4YcV.js": "120b8124f8109f58a36137cfaa3133bd0fea9dfaa74404e1619d01988c5ba508",
+    "assets/sk-Ds9aWTji.js": "ff2b9209a114fc001bcd31aab2fb6ad8e2152066dd3cc850c2c2f974648c6b81",
+    "assets/sv-C-UWfept.js": "b41c55b4f7ac2d39f2c1a046bec3b21f47ebd651ce0d0ab715a6763dbacf301a",
+    "assets/sv-DfrDbh0e.js": "586f9dfc6657cc1e990f837f5397f738e95b269f2549b8d8e2391c02445e8bfc",
+    "assets/th-CwNL3g6N.js": "029dc6415ae7ed939072f691c48f81b0cd170bf950d588cb5d38c1f47eddcfb8",
+    "assets/tr-Iq0gOeSm.js": "9e188b2ace8ec7a14c57ab07283832d215558aed5c80c60dfcc78dd847b346a6",
+    "assets/tr-eBKtNCYz.js": "f0ae2b942d9368569993fdc1706fa34be25fa252b6fab447dd02f15fc1008ab5",
+    "assets/uk-Bsfk0qKU.js": "99d9e4be502132cfbc504714c0164b86faa7577e83f378b61aa5a2a9da45771f",
+    "assets/uk-OQPddIjV.js": "be707199632bcd39bce18eb78d1111ddec39f7f45e762ef1e802ca0b73a989cf",
+    "assets/vi-D3c08kX1.js": "ff5fd97fa95e8f19c71fe340cc653f7474c7dcd8f09f535c3d86ce23e4ce734b",
+    "assets/vi-z3ABuHn-.js": "1d6c35ed223d26fb69d740325c3d777d046f08de1e496a4e604b7fc53455afed",
+    "assets/web-Bta3G3v_.js": "d958dcbdb9f1f7814c433e906265bee8afe2f9beb7fb137547ccd73bbc407afa",
+    "assets/web-DoezF5dE.js": "b87c139096d182696e4009ff718efe11aba78e3b0c23329b3332ba79ee8742d0",
+    "assets/zh-CQ1Dfc_a.js": "bbf245c25393cd91ec4ce2f5396b30b4dccb1ae54724c34d8586dee99f19f5e1",
+    "assets/zh-D1eKGAWy.js": "b90f24f605ed5d124b795c1875dd8b063c501b24421d8273d8c66f09f83185cc",
+    "assets/zh-TW-BZFhcKwL.js": "c0147d571bbb736f4fb39cc5c3f27d93d385dfc3994f91e4bb247d3ce77c701c",
+    "assets/zh-TW-D7rJBiIh.js": "6e6647e95791a863ec9b66e85f23d4a92c42386b80c64662073e08551d534c0e"
+  },
+  "browser_source_sha256": {
+    "client/tests/browser/stay-workspace/fixture.tsx": "9a0f03c3a8661430ee3f6a5f22fb8d27fcd762e06b13213660f53b7df997da52",
+    "client/tests/browser/stay-workspace/index.html": "6e06500c450bf04d0e1bafe6f1c5c47cd064a69d37d2f1e20f913955059fcccf",
+    "client/tests/browser/stay-workspace/run.mjs": "68b777808fc65baf01c1f10941ddb9099c1500b8861b1a89cc2708adff68b0ef",
+    "supabase/tests/stay_workspace_browser.py": "1280ba6af81acb82e1eb557f998ef23ea3e8c63e208cc10e9cf972a9f474b4c2",
+    "supabase/tests/booking_creation_http.py": "8112901f90a433c9bc0811eb992f40af07b4f4e7b8f962e81955082736f0b745",
+    "supabase/tests/booking_creation_http_fixture.py": "de130584bcd73748eaff0ea6187a40487d3f47ddc3e4fae9bbf5e93aa78eff33"
+  },
+  "backend_source_sha256": {
+    "client/tests/fixtures/transport-document-v1.json": "38eab9ddf2e2f1c9049261062173a381ba38711d7d0196d65831a6433b13f51e",
+    "supabase/tests/stay_review_recovery.py": "a390c06fe3435f9beaa4a961512699384a78bde538bed79dd81d72d29d53b2bf",
+    "supabase/migrations/20261130022837_family_transport_leg_clock_contract.sql": "ef271920533ca12a1bcba15f842013471ee33b4d15bd744f13cc088bda4c881f",
+    "supabase/migrations/20261130024652_family_transport_leg_timing_persistence.sql": "bc42e0ff4b07a385c8cbe428c8045eb3b902ba6acaa9fbcbb9aecb383fda4108",
+    "supabase/migrations/20261130030657_family_transport_document_domain.sql": "ba3e4519dd4f3b819030f51891b605d319a208ae91edc6f5df7d526ec6c006f7",
+    "supabase/migrations/20261130033804_family_observed_transport_documents.sql": "7bd85fdc8cea55a477d1845e587b579c9d13f77869ca41dce230ad747b8c2aa9",
+    "supabase/migrations/20261130041043_family_transport_booking_snapshot.sql": "ffbf6e0f31db9b9ef2152657ef24b8db3de8cf422385d77480c4b91a1c976301",
+    "supabase/migrations/20261130045238_family_transport_conversion_foundation.sql": "b7fe85d37c7cbd981de1b5e287440e40f6c7cebf1bf081e047434373fad57db8",
+    "supabase/migrations/20261130051801_family_observed_transport_conversion.sql": "49a6af543fcc5fcae8839e20573452cafec083e5fc0ea97cf628b9bf8a69567d",
+    "supabase/migrations/20261130054251_family_transport_provenance_transfer.sql": "83192775de7be3d040c2e2f6e63d7aa474e20d291da97b41e8379a2bdc412d4f",
+    "supabase/migrations/20261130065030_family_numbered_stay_spans.sql": "8ab63b0a0ec5d11e5b7226051e91e2523880fac26a8b66bb2b8b258b7a9c2440",
+    "supabase/migrations/20261130071825_family_governed_stay_creation.sql": "339d9d6b42b30231ac084a423b712b5e11f6b83c803ca765ee1a09bc1043c56e",
+    "supabase/migrations/20261130180522_family_governed_stay_changes.sql": "1d354d2444bde461d93d32972e401c6c0a596278b7d32e253cf13364a08c6085",
+    "supabase/migrations/20261130205443_family_transport_catalog_choices.sql": "0fd2cfc178575fd72798838bef1e3ee41f3c2e62da6004527f7df4048f0c3d71",
+    "supabase/migrations/20261130210902_family_stay_review_recovery.sql": "ee9bd4aa53e8babee4160ae02b8b152b3240f1cbbc47dab53bc6effa68f0d1b2",
+    "supabase/tests/stay_workspace_browser.py": "1280ba6af81acb82e1eb557f998ef23ea3e8c63e208cc10e9cf972a9f474b4c2",
+    "supabase/tests/booking_creation_http.py": "8112901f90a433c9bc0811eb992f40af07b4f4e7b8f962e81955082736f0b745",
+    "supabase/tests/transport_schedule_persistence.py": "afaa308b28eeb7f91733e9aba7ec4d7c688ff9706f7611e855970173e343f783",
+    "supabase/tests/transport_schedule.py": "688fadecdc7201798e4ac73ceaf9f577ddbce7e59b1d27168f67951a0d86b725",
+    "supabase/tests/transport_document.py": "3e975b7047a453597edc27fd501ab32439c4e773552314db0b171145acb7c90f",
+    "supabase/tests/transport_document_operations.py": "dcc9b6c83db8cc847175b5c3b2de5a2f7be26bf309e23a1fd6f4e5155748ff3d",
+    "supabase/tests/transport_booking_read.py": "a6b602e333338ede01a83b1e9e548f431f92c92399693ae466a5e645a4ba3817",
+    "supabase/tests/transport_conversion.py": "b8966515a810330b48fc236b79a43e6fe193f08bad73b94c3f378a3bef0fe283",
+    "supabase/tests/transport_conversion_operations.py": "57719e49334cf055be99edd56c6140b492e492628a68198e33936bc54b61f43f",
+    "supabase/tests/transport_transfer.py": "79ad0195eed3b8696914bed26e88c86aeba50ed158cde7095d29458c1b588069",
+    "supabase/tests/stay_calendar.py": "fcd9d8a83364f6f3c5aeac6ee9178567cceb7630f9c41f3c8ce470bde14e3305",
+    "supabase/tests/stay_creation.py": "e6346fe87a33b983875c9433e18384395f981bd42d01150fa73daea0407f528a",
+    "supabase/tests/stay_changes.py": "e79d87d9cf985720ebfa89d736971b5efe992312e3d78302f6c4c6b1a1b717a7",
+    "supabase/tests/booking_creation_http_fixture.py": "de130584bcd73748eaff0ea6187a40487d3f47ddc3e4fae9bbf5e93aa78eff33"
+  },
+  "review_recovery_HTTP_SQL_checks": [
+    "creation: unknown lookup has no business effect",
+    "creation: successor session cannot execute its predecessor review",
+    "creation: successor cancels only the original attempt",
+    "creation: exact original, both sessions and pending proposal are preserved",
+    "creation: old live session cannot replay the cancelled attempt",
+    "creation: same operation with different original is refused",
+    "creation: cancellation is idempotent",
+    "creation: the sole reviewer can make a fresh independent decision",
+    "creation: cancelled identity remains terminal and v1 grammar stays unchanged",
+    "creation: cancellation cannot undo an already completed decision",
+    "creation: an intervening final decision supersedes rather than cancels",
+    "creation: concurrent approve/cancel has exactly one terminal decision",
+    "creation: foreign Family cannot settle another reviewer",
+    "creation: another Family person cannot claim the original",
+    "creation: AAL1 cannot cancel private work",
+    "creation: anonymous execution is refused",
+    "creation: cancelled attempt must bind the exact proposal observation",
+    "change: unknown lookup has no business effect",
+    "change: successor session cannot execute its predecessor review",
+    "change: successor cancels only the original attempt",
+    "change: exact original, both sessions and pending proposal are preserved",
+    "change: old live session cannot replay the cancelled attempt",
+    "change: same operation with different original is refused",
+    "change: cancellation is idempotent",
+    "change: the sole reviewer can make a fresh independent decision",
+    "change: cancelled identity remains terminal and v1 grammar stays unchanged",
+    "change: cancellation cannot undo an already completed decision",
+    "change: an intervening final decision supersedes rather than cancels",
+    "change: concurrent approve/cancel has exactly one terminal decision",
+    "change: foreign Family cannot settle another reviewer",
+    "change: another Family person cannot claim the original",
+    "change: AAL1 cannot cancel private work",
+    "change: anonymous execution is refused",
+    "change: cancelled attempt must bind the exact proposal observation",
+    "private cancellation relation has RLS and no application table grants",
+    "local public function role, owner and fixed-path audit",
+    "cancellation history cannot be rewritten or deleted"
+  ],
+  "browser_cases": [
+    {
+      "profile": "desktop",
+      "label": "real password/TOTP and full cohort load expose the product dialog",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "Trash and Family review are discoverable in the same shared dialog",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "form saves undated days, whole-second overnight guidance and independent hotel facts",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "complete guarded planner refresh includes the new arrival and booking",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "existing-hotel linking keeps independent booking facts and the owned arrival",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "confirmed Trash removes only the stay and its owned arrival from the current planner",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "explicit restore preserves the same stay/day/arrival identities",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "a proposed stay is not installed as a published stay",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "Family approval publishes the complete requested stay and arrival",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "a changed Trip refuses the old form before retaining or sending a new command",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "Reload refreshes the complete planner and current day choices",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "an uncertain response freezes the original form fields",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "cold product recovery confirms a lost commit before loading the complete planner",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "unresolved originals remain exportable and generic replay does not send them",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "withdrawal requires a separate explicit confirmation",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "lost withdrawal completes after a new real sign-in without sending the cancelled original",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "a real proposer submits a complete proposal without direct publication",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "a different real Family reviewer rejects the proposal without changing published stays",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "creation review keeps its complete original after an unsent request",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "creation review remains checkable after a real new sign-in but cannot be executed",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "creation review cancellation explains proposal preservation and dismissal sends nothing",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "creation review cancellation survives its lost real reply and another real sign-in without replay",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "creation cancellation preserves published stays and the pending Family proposal",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "creation sole reviewer can submit a fresh review after settlement",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "creation cancellation preserves a completed Family decision after its real reply was lost",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "change review keeps its complete original after an unsent request",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "change review remains checkable after a real new sign-in but cannot be executed",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "change review cancellation explains proposal preservation and dismissal sends nothing",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "change review cancellation survives its lost real reply and another real sign-in without replay",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "change cancellation preserves published stays and the pending Family proposal",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "change sole reviewer can submit a fresh review after settlement",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "change cancellation preserves a completed Family decision after its real reply was lost",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "shared controls fit the viewport and expose no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "real password/TOTP and full cohort load expose the product dialog",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "Trash and Family review are discoverable in the same shared dialog",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "form saves undated days, whole-second overnight guidance and independent hotel facts",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "complete guarded planner refresh includes the new arrival and booking",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "existing-hotel linking keeps independent booking facts and the owned arrival",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "confirmed Trash removes only the stay and its owned arrival from the current planner",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "explicit restore preserves the same stay/day/arrival identities",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "a proposed stay is not installed as a published stay",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "Family approval publishes the complete requested stay and arrival",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "a changed Trip refuses the old form before retaining or sending a new command",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "Reload refreshes the complete planner and current day choices",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "an uncertain response freezes the original form fields",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "cold product recovery confirms a lost commit before loading the complete planner",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "unresolved originals remain exportable and generic replay does not send them",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "withdrawal requires a separate explicit confirmation",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "lost withdrawal completes after a new real sign-in without sending the cancelled original",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "a real proposer submits a complete proposal without direct publication",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "a different real Family reviewer rejects the proposal without changing published stays",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "creation review keeps its complete original after an unsent request",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "creation review remains checkable after a real new sign-in but cannot be executed",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "creation review cancellation explains proposal preservation and dismissal sends nothing",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "creation review cancellation survives its lost real reply and another real sign-in without replay",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "creation cancellation preserves published stays and the pending Family proposal",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "creation sole reviewer can submit a fresh review after settlement",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "creation cancellation preserves a completed Family decision after its real reply was lost",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "change review keeps its complete original after an unsent request",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "change review remains checkable after a real new sign-in but cannot be executed",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "change review cancellation explains proposal preservation and dismissal sends nothing",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "change review cancellation survives its lost real reply and another real sign-in without replay",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "change cancellation preserves published stays and the pending Family proposal",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "change sole reviewer can submit a fresh review after settlement",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "change cancellation preserves a completed Family decision after its real reply was lost",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "shared controls fit the viewport and expose no horizontal page overflow",
+      "passed": true
+    }
+  ],
+  "build_context": {
+    "source_commit": "ad4a40215bd4d33f23e84010f6229d33a1213cea",
+    "profile": "isolated-task-planner-packing-v1",
+    "representative_family_fixture": true,
+    "production_release_build": false,
+    "map_distribution": "maplibre-only-v1",
+    "metadata_shipped_as_browser_asset": false,
+    "external_runtime_services_invoked": false
+  },
+  "unchanged_baseline": {
+    "production_version": "622b35b1-e2a6-4b65-921a-1f0601212037",
+    "production_source_tag": "source-20261130-b40122d",
+    "hosted_schema_migrations": 195,
+    "prior_thirteen_pending_migrations_unchanged": true,
+    "hosted_changes": 0
+  },
+  "design": {
+    "cancellation_scope": "Original delivery attempt only; the proposal remains pending unless independently resolved.",
+    "schema": "One immutable private relation with typed proposal FKs, exact source command/digest, actor and both session identities; no application table grants.",
+    "serialization": "Existing per-Trip lock shared by the patched review writers and v2 cancellation.",
+    "compatibility": "V1 outcome functions and strict grammar remain unchanged. V2 carries cancelled; historical v1 journal proofs remain readable.",
+    "new_review": "A separate current-session operation after settling the predecessor. No rebasing or auto execution."
+  },
+  "qualification_limits": {
+    "shared_lodging_controls": true,
+    "cold_product_recovery": true,
+    "real_Auth_IndexedDB_Web_Locks": true,
+    "default_App_bootstrap": false,
+    "combined_native_stay_transport_projection": false,
+    "full_frozen_older_App": false,
+    "service_worker": false,
+    "official_mobile": false,
+    "hosted_acceptance": false,
+    "source_published": false,
+    "hosted_changes": 0
+  },
+  "verification_corrections": [
+    "TypeScript caught a test-only discriminated-union construction and missing queue lastError field. The final fixture uses the actual schema parser and complete row shape.",
+    "Consolidated the new read-only outcome name group to stay within the existing complexity limit; ambiguous or cancelling v2 bodies remain blocked by primary admission tests.",
+    "Removed unused browser diagnostics and qualified browser globals explicitly. Corrected runner whitespace and verified that successful migration preserves both v1 outcome bodies. The final browser rerun binds these corrected source bytes."
+  ],
+  "next": "B02d2 combine complete native lodging/transport projection and actual App bootstrap, then B02d3 full planner/frozen older-client/service-worker acceptance and B02d4 fresh recovery, migration rollback, exact staging and hosted acceptance.",
+  "reproduction": {
+    "fixture": "client/tests/browser/stay-workspace/README.md",
+    "design": "docs/family-integration/stay-review-recovery.md"
+  }
+}

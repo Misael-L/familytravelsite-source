@@ -1,0 +1,126 @@
+{
+  "format": "family-b02c3b2-transport-document-domain-evidence.v1",
+  "date": "2026-11-29",
+  "timezone": "America/New_York",
+  "source_commit": "76a8203334c3504252e9f7e5b15bee73e0908300",
+  "scope": "Private manual transport header/catalog/create domain and canonical read. Full observed public writer, edit/conversion, outcomes, native forms and admission remain pending.",
+  "source_sha256": {
+    "client/src/integrations/family/legacy/data/supabase/tripReservations.ts": "b263d97cbc96527e2525e22f20e5350cbe20e9b648430a6f56f667b5b4d9e4f0",
+    "client/src/integrations/family/transportDocumentContract.test.ts": "61f88e6c87ac8bd47c2546cc748e1b4ed7ba4437591878caf95946444469f3b4",
+    "client/src/integrations/family/transportDocumentContract.ts": "b28bc376f987393c71309edefa5c5d8a04e778d246cbcece4df17baab2c370d2",
+    "client/src/integrations/family/transportRouteDraft.ts": "1ea9105f6675075a6550faaf6c7deeeb5aaf2c211885108b8a98bc0290ab7ed7",
+    "client/src/integrations/family/transportRouteIntegration.test.ts": "8724ad04e8d7f3e4d37f8f0e258afba92c62816b44159fb74f8c4745fda445b4",
+    "client/tests/fixtures/checkTransportDocumentProducer.mjs": "54dc3c0492846a63d376677bc1758a709da325443e2a4ab8bcd4bfa83906702f",
+    "client/tests/fixtures/transport-document-v1.json": "38eab9ddf2e2f1c9049261062173a381ba38711d7d0196d65831a6433b13f51e",
+    "supabase/migrations/20261130030657_family_transport_document_domain.sql": "ba3e4519dd4f3b819030f51891b605d319a208ae91edc6f5df7d526ec6c006f7",
+    "supabase/tests/transport_document.py": "3e975b7047a453597edc27fd501ab32439c4e773552314db0b171145acb7c90f"
+  },
+  "migration": "supabase/migrations/20261130030657_family_transport_document_domain.sql",
+  "model": {
+    "manual_types": [
+      "flight",
+      "train",
+      "bus",
+      "car",
+      "taxi",
+      "bicycle",
+      "cruise",
+      "ferry",
+      "cable_car",
+      "transport_other"
+    ],
+    "header_timing": "leg_schedule: only normalized events own clocks; header absolute/date/day/location projections stay NULL.",
+    "catalog_sources": "Explicit airport/place/airline UUID plus opaque observation; snapshots retained, no identity inference from labels or IATA. Catalog FOR SHARE locks hold through creation.",
+    "leg_confirmation": "Nullable bounded text on its logical leg; independent from header reference, carrier, service, platform and seat.",
+    "legacy": "No backfill or reinterpretation; existing values and older original receipts preserved. Route-only v1 refuses a non-NULL leg confirmation.",
+    "copy": "Existing qualified copy unchanged by this migration. Proposals clear header and leg confirmation codes; retain source identities/snapshots/seats and remap clocks/children.",
+    "authority": "Private invoker helpers; no client execution or new public RPC. Existing RLS and classified-record mutation guards remain."
+  },
+  "validation": {
+    "physical_SQL_cases": 111,
+    "temporal_persistence_regressions": 81,
+    "new_document_cases": 30,
+    "SQL_calls": 1036,
+    "real_HTTP_calls": 20,
+    "actual_SQL_producer_client_contract_states": 21,
+    "actual_producer_consumer_binding": true,
+    "client_tests": 242,
+    "client_suites": 5,
+    "new_document_client_cases": 41,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "client_TypeScript": true,
+    "targeted_ESLint_errors": 0,
+    "targeted_ESLint_warnings": 0,
+    "implementation_source_scan_files": 9,
+    "component_publication_tests": 27,
+    "forced_migration_failure_rollback": true,
+    "prior_business_values_preserved": true,
+    "comparison_excludes_only_new_nullable_leg_column": true,
+    "real_GoTrue_TOTP_calendar_copy_and_older_original_receipt": true,
+    "concurrent_creation_and_catalog_lock_checks": true,
+    "new_native_browser_or_public_writer_acceptance": false,
+    "managed_hosted_advisor_result_claimed": false
+  },
+  "verified": [
+    "All ten manual transport types create, retain a complete canonical state and parse in the client; Cable Car also copies through the actual existing RPC.",
+    "Manual snapshots do not infer catalogs. Selected UUIDs and observations survive; missing, archived and changed sources refuse before commit.",
+    "Catalog deletion cannot erase classified source identity; row locks prevent concurrent selection changes through the create transaction.",
+    "Reservation identities cannot be reused live or from retained calendar history; child identity/ownership conflicts refuse.",
+    "Unrepresented companions, competing header clocks, partial normalized classification and late event failures leave no partial rows.",
+    "Concurrent independent creates append in distinct order under the Trip lock; real copying preserves catalog identities and resets booking references.",
+    "The previous 81 clock/storage/calendar/copy/retry/original-outcome checks pass on the new candidate."
+  ],
+  "fixture": {
+    "base_schema": 196,
+    "local_pending_migrations": [
+      197,
+      198,
+      199
+    ],
+    "schema_static_catalog_only": true,
+    "owned_RAM_only": true,
+    "resources_cleaned": {
+      "only_owned_resources_removed": true,
+      "RAM_released": true,
+      "source_untouched": true,
+      "hosted_changes": 0
+    },
+    "failed_rehearsals_corrected": [
+      "SQL CASE expressions needed explicit parentheses.",
+      "Schedule persistence also needed Cable Car admission; only that type addition changes its prior body.",
+      "The catalog-lock test needed whitespace after its advisory marker value."
+    ],
+    "successful_proof_sha256": "9c6bbc443376b43aa31804cd9d02e439e8ebf89cda9a693a07c80a582c8e409f",
+    "producer_consumer_proof_sha256": "08b2d5fa62adf3c1cec06d9f1a3f6e62ea15e1dd4172183aa154ea7025a80c4c",
+    "SQL_producer_payload_sha256": "6bb8d615f6314711d1e6666ed1cd10b7ea19fed125b39cd41dbc3b4de8b055a2",
+    "compiled_client_contract_sha256": "47f856af106368b16c0a0106d8ce0d2f87eb6ae462b80202cd6ece44931f90ec",
+    "esbuild_version": "0.28.1"
+  },
+  "remaining": [
+    "B02c3c complete observed creation/edit and deliberate legacy conversion, coherent reads, immutable original outcomes and retained recovery.",
+    "B02c3d linked stays, other promised companions and Family governance.",
+    "B02c3e lossless catalog selector IDs/observations and every promised field in native desktop/phone forms, including separately qualified automated transit.",
+    "B02d full browser create/edit/retry/reload/denial and rollback acceptance before admission; subsequent controlled source/build/database rollout."
+  ],
+  "source_review": {
+    "private_review_only": true,
+    "exact_exclusions": 711,
+    "previous_709_rows_unchanged": true,
+    "new_private_paths": [
+      "supabase/migrations/20261130030657_family_transport_document_domain.sql",
+      "supabase/tests/transport_document.py"
+    ],
+    "required_client_API_test_and_build_material_retained": true,
+    "published": false
+  },
+  "production": {
+    "Cloudflare_version": "622b35b1-e2a6-4b65-921a-1f0601212037",
+    "schema": 195,
+    "hosted_changes": false,
+    "new_native_admission": false,
+    "v5_2_2_deferred": true
+  },
+  "documentation": "docs/family-integration/transport-document-domain.md"
+}

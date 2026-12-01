@@ -1,0 +1,102 @@
+{
+  "format": "family-transport-original-protocol.v1",
+  "date": "2026-11-29",
+  "timezone": "America/New_York",
+  "status": "locally_integrated_native_controls_and_hosted_admission_held",
+  "implementation_commit": "aa15f1d840a10b7352f369678379c571f65584e9",
+  "source_sha256": {
+    "client/src/db/bookingCreationArchive.ts": "120bee5879abb14d0c17692783544ebc3780be0240888f122a385cf089cbefcc",
+    "client/src/db/originalCommandArchive.test.ts": "1a208f66d7232bcfb50065081030a1877498d17a2a0701b822b28382c71d273d",
+    "client/src/db/originalCommandArchive.ts": "2c5ff52134e08af482f8b0095c49ce44ac4c1c5b048e85924a8db0932f17850c",
+    "client/src/db/transportRouteArchive.ts": "8b8ecc9709d6bfb755b21ddb65b7620e610363f0c06bced2c774721e91847a9b",
+    "client/src/integrations/family/bookingCreationQueue.ts": "4468df58914302501e17521e55bf12e9e233744647031930f2cbf758ad662d5c",
+    "client/src/integrations/family/bookingCreationRecovery.ts": "f162c20b5a3584b1a39d5f82eee96d254e7164ddd9c0141e151a578d28b8dad2",
+    "client/src/integrations/family/observedTransportRoute.ts": "1c37da2df3ddac327a1524ee1845ae4b92ec741ba37336b41433a7a47669b4ad",
+    "client/src/integrations/family/planApiHandler.ts": "895393ed770c45d5b71fea6651dc1bb7018d532e2aaa4c494d86cfc7a46b6ccf",
+    "client/src/integrations/family/plannerCohortBookings.ts": "ebd0e992a08e6de520592773fffd4cf246f29b6e699bfb277b70f7b105ed55f1",
+    "client/src/integrations/family/plannerCommandRecovery.ts": "280367eee581c4037561bea83cc28ff59c1997634774e65f8236182e5e1013a7",
+    "client/src/integrations/family/plannerTransportRouteRecovery.ts": "a59b22db98eca46a9fb8dad04f27373adfd6ed363abf52e5b09c6ff9eaf0508e",
+    "client/src/integrations/family/transportRouteAdmission.test.ts": "aae0a51f32ddde801ce11d2875a2f2c4a572a4ebaa8e59b0f4393e5d4b8e228b",
+    "client/src/integrations/family/transportRouteContract.ts": "b1b3e1d204a3ab73d6f92ce54c600ac1768fa4d6e1d416c8a5e0f3497ae005b8",
+    "client/src/integrations/family/transportRouteDraft.ts": "5b1c5c679d721516866f201e7888d37c535a58482e4927412b0b556b51f19665",
+    "client/src/integrations/family/transportRouteHandler.ts": "365b57d632443ee48ab7c457aa6146c3fa86e9c510cbaf1229e783296eeeaec7",
+    "client/src/integrations/family/transportRouteIntegration.test.ts": "6c6ef58f7943952496a025be7d3cb4e80698d54bd5c04ef663a30de49e61b300",
+    "client/src/integrations/family/transportRouteQueue.ts": "f94b344b209925dd26b651b30e10e0ed55a2231da32d5f3536d386b1f0e8a291",
+    "client/src/integrations/family/transportRouteRecovery.ts": "4e38d0db42e5dccd7f137688d06529cfd375113970adf4c12a58755508782d1a",
+    "client/src/integrations/family/transportRouteTransport.ts": "47e639427106f1655b8d248fc836286d8e40d20c6d55101b79c89833bd641b9d",
+    "client/tests/fixtures/bookingCreationArchive-b40122d.ts": "f1b3955d4e8ec0ded703199ed8f8248613cbd38aab33ccea5ad26ccffec19d10"
+  },
+  "implemented": [
+    "Source-bound transport context, exact original intent and explicit idempotency header through the actual Axios handler and SDK dispatch.",
+    "Qualified PlannerCohortBookings.openTransportRoute form session retains before sending, joins double submit, checks original outcome before retry and performs a fresh canonical reread.",
+    "Cold planner recovery discovers the original route operation; successor sign-ins may Check/Cancel, not execute predecessor commands.",
+    "Stable manual route draft uses complete canonical snapshots including geometry-free stops; explicit UUIDs follow logical stops and outgoing legs through reordering, insertion and removal.",
+    "Separate booking/transport namespaces share the established preservation key. Legacy booking rows/hashes are not rewritten; pending decisions hold generic replay, archived IDs are reserved across domains, and existing export/cleanup/sign-out protection covers the journal."
+  ],
+  "validation": {
+    "focused_tests_passed": 373,
+    "focused_tests_failed": 0,
+    "focused_tests_skipped": 0,
+    "suites": 11,
+    "new_route_composition_tests": 30,
+    "journal_and_frozen_parser_tests": 11,
+    "existing_booking_composition_tests": 72,
+    "current_primary_admission_cases_rechecked": 3,
+    "SDK_boundary": "mocked",
+    "actual_Axios_handler_and_recovery": true,
+    "client_TypeScript": true,
+    "targeted_ESLint_errors": 0,
+    "targeted_ESLint_warnings": 3,
+    "lint_warning_scope": "Function length warnings on observed transport open/recovery and the existing booking open method.",
+    "source_scan_files": 21,
+    "IndexedDB": "Actual Dexie transactions over fake-indexeddb in local tests; no browser storage-engine acceptance claimed.",
+    "actual_browser_IndexedDB": false,
+    "actual_cold_browser_reload": false,
+    "fresh_recovery_coordinator_discovery": true
+  },
+  "prior_client": {
+    "source_commit": "b40122dc79384a07d10b3f5198b3319969f0d9ff",
+    "frozen_parser_runtime_body_unchanged": true,
+    "only_type_import_relocated": true,
+    "v1_kept_for_booking_only": true,
+    "v2_transport_journal_is_opaque_retained_and_replay_blocking_for_prior_parser": true,
+    "complete_prior_browser_or_native_app_acceptance": false
+  },
+  "backend": {
+    "migration": "supabase/migrations/20261130012105_family_observed_transport_routes.sql",
+    "SQL_sha256_unchanged_since_B02c1": true,
+    "physical_SQL_evidence_reused_not_rerun": "docs/family-integration/evidence/trek-521/b02c1-transport-route-foundation.json",
+    "pending_migrations_added_this_batch": 0
+  },
+  "publication_boundary": {
+    "exact_private_exclusions_unchanged": 703,
+    "all_client_contracts_tests_and_build_sources_retained": true,
+    "source_published": false
+  },
+  "admission": {
+    "default_cohort_transport_integration": false,
+    "primary_request_and_SDK_authority_unchanged": true,
+    "backend_native_controls": false,
+    "full_TransportModal_or_phone_sheet_enabled": false
+  },
+  "hosted_changes": false,
+  "production_changed": false,
+  "real_Auth_or_HTTP_acceptance": false,
+  "full_B02c_complete": false,
+  "corrections": [
+    "The cleanup/sign-out fixture now uses its actual user database instead of writing synthetic user work into the anonymous fixture.",
+    "Type checks found two test-only ES2022 helpers; tests now use the existing target-compatible APIs without widening the application target.",
+    "Cross-domain archived operation UUIDs are reserved before dispatch, and sparse/overbound journal arrays remain opaque rather than being flattened."
+  ],
+  "remaining": [
+    "Qualify the actual Auth/API and installed-browser composition against the local transport migration before admitting native controls.",
+    "Integrate explicit canonical child identity into the complete desktop/phone transport forms while completing their clock/catalog/header and linked-stay companions; do not activate a route-only writer for a larger payload.",
+    "Retain real prior-client warm/cold acceptance and B02d full save/retry/reload/denial qualification before production release."
+  ],
+  "private_proof_sha256": {
+    "family-transport-route-protocol-final-regression-20261129.log": "1e2cead75ae830348bd5612b9334e5d349af1f779c451057e23651629b26b432",
+    "family-transport-route-protocol-current-types-20261129.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "family-transport-route-protocol-final-lint-20261129.log": "9bfeed491bd545f5527276744d118e7d15160bdd62924704a7733a815548716d"
+  },
+  "contract_documentation": "docs/family-integration/transport-route-contract.md"
+}

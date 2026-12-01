@@ -1,4 +1,5 @@
 import { currentPlannerStayWritePort } from '../../repo/plannerStayPort'
+import { openFamilyLodging } from '../../integrations/family/nativeLodgingActions'
 import { captureStayAction, useStayActionScope, useStayState } from './stayActionScope'
 import { useState, useEffect, useEffectEvent, useLayoutEffect, useRef } from 'react'
 import type { AccommodationCreateRequest, AccommodationUpdateRequest, WeatherResult } from '@trek/shared'
@@ -253,6 +254,7 @@ export function useDayDetail(day: Day | null, days: Day[], tripId: number, lat: 
 
   /** The selected target remains explicit even when several hotels share the day. */
   const handleRemoveAccommodation = async (target: Accommodation | null = accommodation) => {
+    if (target && openFamilyLodging(tripId, 'trash', target)) return
     const action = captureEditor()
     action.assertCurrent()
     if (!target) return

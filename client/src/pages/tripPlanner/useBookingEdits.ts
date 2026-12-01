@@ -169,6 +169,7 @@ export function useBookingEdits(options: BookingEditsOptions) {
     const action = capture()
     try {
       action.assertCurrent()
+      assertRawBookingSaveAllowed(guardedBookingWrites.current);
       let r: Reservation
       if (editingTransport) {
         r = await action.perform(() => tripActions.updateReservation(tripId, editingTransport.id, data))

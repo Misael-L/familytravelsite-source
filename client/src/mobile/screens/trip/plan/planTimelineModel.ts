@@ -1,3 +1,4 @@
+import { completeLodgingRow } from '../../../../integrations/family/nativeLodgingDetails'
 import {
   TRANSPORT_TYPES, chronoKeyOf, getAssignmentReservations, getDisplayTimeForDay, getSpanPhase, getTransportRouteEndpoints,
   hidesOnMiddleDay, parseTimeToMinutes,
@@ -190,6 +191,7 @@ export interface HotelChip {
   time: string | null
   /** The stay behind the chip, so a tap can open it rather than the day (#2210). */
   accId: number
+  fullClock?: boolean
   placeId: number | null
 }
 
@@ -205,7 +207,7 @@ export function hotelChipsForDay(day: Day, days: Day[], accommodations: Accommod
   for (const a of inRange) {
     if (seen.has(a.id)) continue
     seen.add(a.id)
-    const stay = { name: accommodationName(a), accId: a.id, placeId: a.place_id ?? null }
+    const stay = { name: accommodationName(a), accId: a.id, placeId: a.place_id ?? null, ...(completeLodgingRow(a) ? { fullClock: true } : {}) }
     if (a.end_day_id === day.id) {
       chips.push({ ...stay, key: `out-${a.id}`, variant: 'checkout', time: a.check_out || null })
     } else if (a.start_day_id === day.id) {

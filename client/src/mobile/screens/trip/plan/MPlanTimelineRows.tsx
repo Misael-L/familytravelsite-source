@@ -1,5 +1,5 @@
 import { BedDouble, ChevronDown, ChevronUp, Clock, Eye, Footprints, Pencil, Route, StickyNote, Ticket, X, Zap } from 'lucide-react'
-import { transportPlannerActionsAvailable } from '../../../../integrations/family/uiPermissions'
+import { automatedTransportActionsAvailable } from '../../../../integrations/family/uiPermissions'
 import { routeModeIcon } from '../../../../components/Planner/routeModes'
 import type { ReactNode, MouseEvent, CSSProperties } from 'react'
 import PlaceAvatar from '../../../../components/shared/PlaceAvatar'
@@ -412,7 +412,7 @@ export function TransitRow({ res, transit, dayId, open, chrome, reorder, drag, o
   late?: WalkLate | null
 }) {
   const { t } = chrome
-  const readOnlyJourney = !transportPlannerActionsAvailable()
+  const readOnlyJourney = !automatedTransportActionsAvailable()
   const Icon = RES_ICONS.transit
   const [from, to] = res.title.split(' → ')
   const start = splitReservationDateTime(getDisplayTimeForDay(res, dayId)).time

@@ -51,6 +51,8 @@ import { createPlannerPackingHandler, createPlannerPackingReader } from './plann
 import { createPlannerTaskHandler, createPlannerTaskReader } from './plannerTasks';
 import { createPlannerViewReader } from './plannerView';
 import { FamilyApiError, type FamilyFrontendRepository } from './repository';
+import { createStayWorkspacePort } from './stayWorkspacePort';
+import { createTransportNativePort } from './transportNativePort';
 import { createTaskCommandHandler } from './taskCommandHandler';
 import type { FamilyHandler } from './transport';
 import { familyCanDo, useFamilyUiPermissions } from './uiPermissions';
@@ -66,13 +68,25 @@ type Options = Parameters<typeof createPlannerViewReader>[1] & {
   bagRecovery?: boolean;
   /** true is the explicit protocol fixture; native also requires the backend declaration. */
   bookingCreation?: boolean | 'native';
+  /** Complete conversion protocol qualification; full native form admission stays separate. */
+  transportConversion?: boolean;
+  /** Shared website stay dialog qualification; normal App/native admission stays held. */
+  stayManagement?: boolean;
+  /** Complete native form candidate only; normal App admission remains held. */
+  transportForms?: boolean;
+  /** Complete published read candidate; no change to default startup admission. */
+  completePlanner?: boolean;
 };
+function bookingIntegration(options: Options) {
+  return { creation: options.bookingCreation ?? false, transportConversion: options.transportConversion || options.transportForms,
+    transportDocument: options.transportForms === true };
+}
 /** Native planner composition: the same ports and handler serve explicit fixtures and normal bootstrap. */
 export function createFamilyPlannerCohort(repo: FamilyFrontendRepository, options: Options) {
   let installed = false,
     disposed = false;
   const source = options.source ?? getSupabaseUrl;
-  const coherentStays = coherentStayQualificationEnabled();
+  const coherentStays = options.completePlanner === true || coherentStayQualificationEnabled();
   const reader = createPlannerViewReader(repo, options),
     app = cohortApplication(repo, options.application, () => disposed, source);
   const editor = new PlannerCohortEditor(repo, reader, refreshPlanner, () => disposed, source);
@@ -80,9 +94,18 @@ export function createFamilyPlannerCohort(repo: FamilyFrontendRepository, option
   const assignments = new PlannerCohortAssignments(repo, refreshPlanner, source, () => disposed);
   const dayNotes = new PlannerDayNotes(repo, hydrateTrip);
   const calendar = new PlannerCohortCalendar(repo, hydrateTrip, source, () => disposed);
-  const bookings = new PlannerCohortBookings(repo, hydrateTrip, () => disposed, source, options.bookingCreation ?? false);
+  const bookings = new PlannerCohortBookings(repo, hydrateTrip, () => disposed, source, bookingIntegration(options));
   const governance = cohortGovernance(repo, source, () => disposed, hydrateTrip, loadTrip);
-  const boundary = new PlannerBoundaryOwner(repo, governance);
+  const stayWorkspace = createStayWorkspacePort(repo, reader, hydrateTrip, {
+    qualified: options.stayManagement === true,
+    completePlanner: options.completePlanner === true,
+    source,
+    disposed: () => disposed,
+  });
+  const transportForms = createTransportNativePort(repo, reader, bookings, { qualified: options.transportForms === true,
+    source, disposed: () => disposed, refresh: hydrateTrip });
+  const boundary = new PlannerBoundaryOwner(repo, governance, options.stayManagement ? stayWorkspace : undefined,
+    options.transportForms ? transportForms : undefined);
   const taskWrites = new PlannerCohortTasks(repo, {
     source: source,
     disposed: () => disposed,
@@ -105,6 +128,8 @@ export function createFamilyPlannerCohort(repo: FamilyFrontendRepository, option
     categoryMetadata: options.categoryMetadata,
     categoryIdentity: options.categoryIdentity,
     bagManagement: options.bagManagement,
+    completeTransport: options.transportForms === true || options.transportConversion === true,
+    completePlanner: options.completePlanner,
   });
   const reads = new PlannerCohortReads(repo, reader, bundle, {
     boundary,
@@ -121,6 +146,8 @@ export function createFamilyPlannerCohort(repo: FamilyFrontendRepository, option
       if (!keepPackingDrafts) packingWrites.reset();
       governance.reset();
       bookings.reset();
+      stayWorkspace.reset();
+      transportForms.reset();
       editor.cancelEditor();
       creation.dispose();
       assignments.reset();
@@ -138,7 +165,7 @@ export function createFamilyPlannerCohort(repo: FamilyFrontendRepository, option
     return reads.refresh(value);
   }
   const { packing, handlers } = createResourceHandlers(repo, reader, source, () => disposed, options);
-  const handle = cohortHandler(() => disposed, bundle, reader, app, handlers);
+  const handle = cohortHandler(() => disposed, bundle, reader, app, { ...handlers, completePlanner: options.completePlanner });
   function install() {
     if (installed || disposed) throw new Error('Planner cohort cannot be installed twice');
     const release = installCohortPorts({
@@ -175,6 +202,8 @@ export function createFamilyPlannerCohort(repo: FamilyFrontendRepository, option
       if (!installed) return;
       installed = false;
       disposed = true;
+      stayWorkspace.reset();
+      transportForms.reset();
       finish();
     };
   }
@@ -182,6 +211,8 @@ export function createFamilyPlannerCohort(repo: FamilyFrontendRepository, option
     dispose: () => {
       if (installed) throw new Error('Release the installed planner before disposing it');
       disposed = true;
+      stayWorkspace.reset();
+      transportForms.reset();
       reads.cancel();
       reader.dispose();
     },
@@ -193,6 +224,8 @@ export function createFamilyPlannerCohort(repo: FamilyFrontendRepository, option
     packingBags,
     governance,
     bookings,
+    stayWorkspace,
+    transportForms,
     creation,
     assignments,
     calendar,
@@ -200,6 +233,7 @@ export function createFamilyPlannerCohort(repo: FamilyFrontendRepository, option
     install,
     loadTrip,
     refreshPlanner,
+    openTransportConversion: bookings.openTransportConversion.bind(bookings),
     hydrateNativeStay: reads.hydrateNativeStay.bind(reads),
     openEditor: (r: PlannerEditorRequest) => editor.openEditor(r),
     saveForm: (r: PlannerEditorRequest, d: Parameters<PlannerCohortEditor['saveForm']>[1]) => editor.saveForm(r, d),
@@ -212,9 +246,15 @@ function createResourceHandlers(
   reader: ReturnType<typeof createPlannerViewReader>,
   source: () => string,
   disposed: () => boolean,
-  options: { categoryMetadata?: boolean; categoryIdentity?: boolean; bagManagement?: boolean } = {}
+  options: {
+    categoryMetadata?: boolean;
+    categoryIdentity?: boolean;
+    bagManagement?: boolean;
+    transportConversion?: boolean;
+    transportForms?: boolean;
+  } = {}
 ) {
-  const bookingReader = createPlannerBookingReader(repo, disposed, source),
+  const bookingReader = createPlannerBookingReader(repo, disposed, source, options.transportConversion === true || options.transportForms === true),
     bookingHandler = createPlannerBookingHandler(repo, reader, bookingReader);
   const tasks = createPlannerTaskReader(repo, disposed, source);
   const taskReads = createPlannerTaskHandler(tasks),
@@ -381,7 +421,7 @@ function cohortHandler(
   bundle: ReturnType<typeof createPlannerBundle>,
   reader: ReturnType<typeof createPlannerViewReader>,
   app: FamilyHandler,
-  resources: { bookings: FamilyHandler; tasks: FamilyHandler; packing: FamilyHandler }
+  resources: { bookings: FamilyHandler; tasks: FamilyHandler; packing: FamilyHandler; completePlanner?: boolean }
 ): FamilyHandler {
   return async (request) => {
     if (isDisposed()) throw new FamilyApiError(409, 'planner_cohort_disposed', 'This planner session ended.');
@@ -392,7 +432,7 @@ function cohortHandler(
       return bundle(m[1], request.signal);
     }
     const paired = request.pathname.match(/^\/trips\/([^/]+)\/(reservations|accommodations)$/);
-    if (paired && coherentStayQualificationEnabled() && request.method === 'GET') {
+    if (paired && (resources.completePlanner || coherentStayQualificationEnabled()) && request.method === 'GET') {
       if (request.query.size)
         throw new FamilyApiError(400, 'coherent_full_read', 'Only complete paired reads are supported.');
       const result = await bundle(paired[1], request.signal);

@@ -1,3 +1,5 @@
+import { completePlannerQualificationEnabled } from './completePlannerQualification';
+import { primaryCoreMode } from './corePrimaryProfile';
 import {
   packingAggregateQualificationEnabled,
   packingBagQualificationEnabled,
@@ -6,7 +8,6 @@ import {
   packingRecoveryQualificationEnabled,
 } from './offlineTripQualification';
 import { createFamilyPlannerCohort } from './plannerCohort';
-import { primaryCoreMode } from './corePrimaryProfile';
 import { FamilyApiError, type FamilyFrontendRepository } from './repository';
 import type { FamilyHandler } from './transport';
 
@@ -22,9 +23,13 @@ export function isPlannerRequest(path: string): boolean {
 
 /** One composition owns transport dispatch, native ports and the route controller together. */
 export function installFamilyPlanner(repo: FamilyFrontendRepository, application: FamilyHandler) {
+  const complete = completePlannerQualificationEnabled();
   const recovery = packingRecoveryQualificationEnabled();
   const bags = packingBagQualificationEnabled() || recovery;
   const cohort = createFamilyPlannerCohort(repo, {
+    completePlanner: complete,
+    stayManagement: complete,
+    transportForms: complete,
     bagManagement: bags,
     bagRecovery: recovery,
     application,

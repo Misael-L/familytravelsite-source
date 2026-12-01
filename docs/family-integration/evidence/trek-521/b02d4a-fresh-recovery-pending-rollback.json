@@ -1,0 +1,128 @@
+{
+  "format": "family-planner210-fresh-recovery-evidence.v1",
+  "stage": "B02d4a",
+  "date": "2026-11-30",
+  "user_timezone": "America/New_York",
+  "recorded_at": "2026-12-01T01:48:25.003264+00:00",
+  "source_commit": "a4f5c93db457f9d5831bcb1027589f21c0d539f7",
+  "status": "locally_qualified_release_controls_and_staging_pending",
+  "validation": {
+    "fresh_backup_verified_objects": 77040,
+    "fresh_backup_media_bytes": 30091759257,
+    "independent_database_source_and_all_media_rehash": true,
+    "cold_restore_original_projections": 278,
+    "cold_restore_original_rows": 301114,
+    "source_roles_preserved": 32,
+    "source_memberships_preserved": 22,
+    "sequence_states_preserved": 6,
+    "whole_group_failure_boundaries": 15,
+    "exact_fifteen_file_group_commit": true,
+    "baseline_schema": 195,
+    "local_candidate_schema": 210,
+    "old_ledger_and_every_original_projection_preserved": true,
+    "SQL_assertions": 204,
+    "preserved_Storage_policies": 33,
+    "existing_restrictive_Storage_policies_preserved": 4,
+    "selected_RPC_ACL_checks": 6,
+    "new_private_RLS_tables_verified": 16,
+    "focused_helper_tests": 47,
+    "source_sql_changed": false,
+    "application_runtime_changed": false,
+    "source_boundary_exclusions": 743,
+    "all_owned_RAM_targets_cleaned": true,
+    "hosted_migrations": 0,
+    "hosted_settings_changes": 0,
+    "source_published": false,
+    "website_deployed": false
+  },
+  "backup": {
+    "generation": "pre-planner210-cutover-20261130",
+    "destination": "/Volumes/FamilyTravel Backup/pre-planner210-cutover-20261130",
+    "snapshot_created_at": "2026-12-01T01:36:23.860276+00:00",
+    "database_dump_sha256": "7e06f934fef1882218b002b37a2a6dd7a3a9f411e24924f8e23cc9376d275f3f",
+    "object_manifest_sha256": "6e07975fc315c002b6378d874cd86458d8da67030ee4c5f6d5268049aca3bf8e",
+    "verified_objects": 77040,
+    "recorded_media_bytes": 30091759257,
+    "incremental_media": {
+      "prior_files_unavailable_or_invalid": 0,
+      "resumed_here": 0,
+      "reused_from_previous": 77040,
+      "to_transfer": 0
+    },
+    "operator_credentials_persisted": false,
+    "previous_generations_preserved": true,
+    "explicit_payload_and_drive_approval": true,
+    "initial_automatic_review_refusal_resolved_by_user_approval": true
+  },
+  "catalog_repair": {
+    "inventory_count": 210,
+    "previous_inventory_count": 193,
+    "registered_existing_files": 17,
+    "historical_forward_and_release195_manifests_unchanged": true,
+    "successor_manifest": "docs/backend-origin/release210-migrations.json",
+    "frozen_overlap_and_contiguous_interval_guards": true,
+    "source_sha256": {
+      "scripts/backend/migration_catalog.py": "c5bc20f1fb103ae3741ec6b66fef05e5618dbf4473a3eaecda7ff6f2ca560b5c",
+      "scripts/backend/migration_catalog.test.py": "513894837147711453c474180679ded4d83e5fdc9040bc5894be7e952f23381f",
+      "scripts/family/recovery_migration.test.py": "54bae69cb9e68cc01d5a8fa0fb73af2ec18a699a9e39699e43fbc2e0cf5c92ca",
+      "docs/backend-origin/release210-migrations.json": "6cde0bff40377b19848991f4e6b4d6071f447acf153c1b41edbda16120331472"
+    }
+  },
+  "exact_pending_migrations": {
+    "20261130012105_family_observed_transport_routes.sql": "1ee5a8db9cea23ea3e05cd8125452f2272937822637d9d6fd903101b0b3397d5",
+    "20261130022837_family_transport_leg_clock_contract.sql": "ef271920533ca12a1bcba15f842013471ee33b4d15bd744f13cc088bda4c881f",
+    "20261130024652_family_transport_leg_timing_persistence.sql": "bc42e0ff4b07a385c8cbe428c8045eb3b902ba6acaa9fbcbb9aecb383fda4108",
+    "20261130030657_family_transport_document_domain.sql": "ba3e4519dd4f3b819030f51891b605d319a208ae91edc6f5df7d526ec6c006f7",
+    "20261130033804_family_observed_transport_documents.sql": "7bd85fdc8cea55a477d1845e587b579c9d13f77869ca41dce230ad747b8c2aa9",
+    "20261130041043_family_transport_booking_snapshot.sql": "ffbf6e0f31db9b9ef2152657ef24b8db3de8cf422385d77480c4b91a1c976301",
+    "20261130045238_family_transport_conversion_foundation.sql": "b7fe85d37c7cbd981de1b5e287440e40f6c7cebf1bf081e047434373fad57db8",
+    "20261130051801_family_observed_transport_conversion.sql": "49a6af543fcc5fcae8839e20573452cafec083e5fc0ea97cf628b9bf8a69567d",
+    "20261130054251_family_transport_provenance_transfer.sql": "83192775de7be3d040c2e2f6e63d7aa474e20d291da97b41e8379a2bdc412d4f",
+    "20261130065030_family_numbered_stay_spans.sql": "8ab63b0a0ec5d11e5b7226051e91e2523880fac26a8b66bb2b8b258b7a9c2440",
+    "20261130071825_family_governed_stay_creation.sql": "339d9d6b42b30231ac084a423b712b5e11f6b83c803ca765ee1a09bc1043c56e",
+    "20261130180522_family_governed_stay_changes.sql": "1d354d2444bde461d93d32972e401c6c0a596278b7d32e253cf13364a08c6085",
+    "20261130205443_family_transport_catalog_choices.sql": "0fd2cfc178575fd72798838bef1e3ee41f3c2e62da6004527f7df4048f0c3d71",
+    "20261130210902_family_stay_review_recovery.sql": "ee9bd4aa53e8babee4160ae02b8b152b3240f1cbbc47dab53bc6effa68f0d1b2",
+    "20261130213256_family_complete_planner_read.sql": "183a1de7e1a63859eb480e19d2c528b2f737c85e66961e51079aaafe2e296abc"
+  },
+  "private_proof_sha256": {
+    "capture-proof-private.json": "7a0f31bdb3449f43a9eb65c03e1704f20e6ddeed3f24179325262964dae56bb3",
+    "independent-backup-verification.json": "099a5890952e073eff8248c78baaf505d9da686130bd619f904a621ef656eeba",
+    "catalog-repair-proof.json": "6177bbd9e18395148d97189ddf75ecb731a3a44d82f43234c19d302c8b5c6669",
+    "fresh-replay-b/fresh-recovery-proof.json": "e35cb4dffe79d6185793bc5bf54325cbf5e6fd853f9ed3fb782c2419732e3940",
+    "fresh-replay-b/pending-replay-proof.json": "3df6b88ffb9990a86f4f284573d05e1b70efb21d5e9871675c5e17ecf3d12d36",
+    "fresh-replay-b/preservation-proof.json": "ff6d8eeac24756bd739b083384526b68d59fdedc73f982bae33294d5e35d9a51",
+    "fresh-replay-b/contracts-proof.json": "8aaa5aaaf4a93cdbcae0f89b0727a30fc19e608cc58e549cd70348bb8dcd282a",
+    "fresh-replay-b/cleanup-proof.json": "ff10b13158b5039f2a7d21845b6f5baea9cd9770cfb61229c8429368ada703e3",
+    "fresh-replay/cleanup-proof.json": "c365821edb0546b96236bcfe8d6d01b463dd99b2ff03f09880d1193f5b58c195"
+  },
+  "private_source_boundary": {
+    "source_commit": "a4f5c93db457f9d5831bcb1027589f21c0d539f7",
+    "exclusions": 743,
+    "all_previous_742_paths_preserved": true,
+    "previous_rows_byte_exact": 740,
+    "updated_private_paths": [
+      "scripts/backend/migration_catalog.py",
+      "scripts/backend/migration_catalog.test.py"
+    ],
+    "new_private_paths": [
+      "docs/backend-origin/release210-migrations.json"
+    ],
+    "all_client_API_build_and_retained_test_material_kept": true,
+    "published": false
+  },
+  "qualification_limits": {
+    "transaction_failure_before_commit_only": true,
+    "committed_new_user_data_downgrade": false,
+    "managed_project_restore": false,
+    "media_uploaded_to_recovery_service": false,
+    "HTTP_Auth_Storage_services_attached": false,
+    "live_schema210_release_driver": false,
+    "production_admission": false,
+    "hosted_acceptance": false,
+    "cutover_write_barrier": false,
+    "production_mutations": 0
+  },
+  "harness_correction": "The initial fresh restore passed fifteen rollback boundaries and all204 assertions, then a historical helper expected four newly added Storage policies. The schema195 baseline already contains them. A new isolated target instead requires the entire captured policy set to remain identical and independently verifies all four restrictive authenticated policies. Both targets and decoded plaintext copies were removed; no SQL or security predicate was changed.",
+  "next": "B02d4b qualify schema195\u2192210 release-window/command controls and finite operator recovery, then B02d4c bind the production-admitted planner/source/runtime candidate and stage it, followed by hosted acceptance. The schema195 driver is not a schema210 driver. Keep all 15 migration files immutable and v5.2.2 deferred."
+}

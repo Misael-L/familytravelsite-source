@@ -32,7 +32,9 @@ export class PlannerBoundaryOwner {
   private listeners = new Set<() => void>();
   constructor(
     readonly repository: FamilyFrontendRepository,
-    readonly governance: PlannerGovernancePort
+    readonly governance: PlannerGovernancePort,
+    readonly stayWorkspace?: import('./stayWorkspacePort').StayWorkspacePort,
+    readonly transportForms?: import('./transportNativePort').TransportNativePort
   ) {}
   private notify = () => {
     for (const fn of this.listeners) fn();

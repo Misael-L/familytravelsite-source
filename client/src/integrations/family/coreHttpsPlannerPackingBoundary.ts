@@ -1,5 +1,6 @@
 import { FAMILY_AVATAR_BUCKET, SIGNED_URL_EXPIRES_SEC } from '@family/backend/supabase/personAvatars';
 import { TRIP_COVER_PATH, TRIP_COVER_SIGN_SECONDS } from '@family/backend/supabase/tripCovers';
+import { completePlannerProfileEnabled } from './completePlannerProfile';
 import {
   coreHttpsCombinedProfileEnabled,
   coreHttpsPlannerPackingProfileEnabled,
@@ -10,6 +11,7 @@ import { hostedRoadtripToursTripId, isHostedMexicoPreview, routePlanningPreviewT
 import type { FamilyRequest } from './transport';
 
 const reads = new Set([
+  'get_family_complete_planner_view_v1',
   'get_family_trip_calendar_v1',
   'get_my_auth_bootstrap',
   'get_my_effective_features',
@@ -20,6 +22,8 @@ const reads = new Set([
   'get_family_trip_planner_view_v1',
   'get_family_trip_planner_state_v1',
   'get_family_trip_booking_view_v1',
+  'get_family_trip_transport_booking_view_v1',
+  'get_family_trip_transport_booking_view_v3',
   'get_family_plan_governance_v1',
   'get_family_native_plan_receipt_v1',
   'get_family_native_plan_receipt_v2',
@@ -55,7 +59,11 @@ const adminReads = new Set([
   'list_family_export_jobs',
   'list_family_audit_events',
 ]);
-const primaryMetadataReads = new Set(['get_my_profile_display_preferences', 'list_family_trip_trash', 'list_family_trip_cover_paths_v1']);
+const primaryMetadataReads = new Set([
+  'get_my_profile_display_preferences',
+  'list_family_trip_trash',
+  'list_family_trip_cover_paths_v1',
+]);
 const commands = new Set([
   'create_family_native_plan_v1',
   'cancel_family_native_plan_v1',
@@ -85,11 +93,28 @@ const nativeCommands = [
 ];
 const nativeTaskCommand = /^\/trips\/[^/]+\/family\/tasks\/commands$/;
 const nativeBookingCommand = /^\/trips\/[^/]+\/family\/booking-create(?:\/(?:outcome|cancel))?$/;
-const nativeBookingCheck = /^\/trips\/[^/]+\/family\/booking-create\/outcome$/;
-const bookingRpcs = new Set(['get_family_booking_creation_context_v1', 'create_family_booking_v1', 'get_family_booking_creation_outcome_v1']);
+// These application routes always construct p_cancel:false; SDK validation repeats the read-only fence.
+const nativeBookingCheck =
+  /^\/trips\/[^/]+\/family\/(?:booking-create|transport-document\/[^/]+|transport-conversion\/[^/]+)\/outcome$/;
+const stayManagementRead = /^\/trips\/[^/]+\/family\/stay-management\/(?:context|page|outcome)$/;
+const bookingRpcs = new Set([
+  'get_family_booking_creation_context_v1',
+  'create_family_booking_v1',
+  'get_family_booking_creation_outcome_v1',
+]);
 function allowsNativeBooking(request: Pick<FamilyRequest, 'method' | 'pathname'>, primary: PrimaryCoreMode) {
   if (request.method !== 'POST') return false;
-  if (primary === 'write') return nativeBookingCommand.test(request.pathname);
+  if (
+    primary === 'write' &&
+    completePlannerProfileEnabled() &&
+    /^\/trips\/[^/]+\/family\/(?:stay-management\/(?:commands|cancel)|transport-(?:document|conversion)\/[^/]+(?:\/cancel)?)$/.test(
+      request.pathname
+    )
+  )
+    return true;
+  if ((primary === 'write' || primary === 'read') && stayManagementRead.test(request.pathname)) return true;
+  if (primary === 'write')
+    return nativeBookingCommand.test(request.pathname) || nativeBookingCheck.test(request.pathname);
   return primary === 'read' && nativeBookingCheck.test(request.pathname);
 }
 const taskReads = new Set(['get_family_trip_task_receipt_v1', 'list_family_trip_task_trash_v1']);
@@ -115,11 +140,7 @@ function refused(taskEnabled: boolean, primary?: PrimaryCoreMode): never {
     throw new FamilyApiError(503, 'family_release_origin_mismatch', 'This build cannot connect from this website.');
   }
   if (primary === 'write') {
-    throw new FamilyApiError(
-      501,
-      'family_core_scope',
-      'This action is not yet enabled in this release.'
-    );
+    throw new FamilyApiError(501, 'family_core_scope', 'This action is not yet enabled in this release.');
   }
   throw new FamilyApiError(
     501,
@@ -233,6 +254,85 @@ function allowsRpc(
   body: BodyInit | null | undefined
 ) {
   const name = pathname.match(/^\/rest\/v1\/rpc\/([a-z0-9_]+)$/)?.[1];
+  return (
+    allowsCompletePlannerCandidateRpc(name, body) ??
+    allowsDocumentRead(name, primary, body) ??
+    allowsCoreRpc(pathname, taskEnabled, primary, body)
+  );
+}
+function allowsCompletePlannerCandidateRpc(name: string | undefined, body: BodyInit | null | undefined) {
+  if (!completePlannerProfileEnabled()) return undefined;
+  if (
+    [
+      'save_family_transport_document_v1',
+      'convert_family_transport_document_v1',
+      'create_family_stay_companions_v1',
+      'change_family_stay_v1',
+      'review_family_stay_creation_v1',
+      'review_family_stay_change_v1',
+    ].includes(name ?? '')
+  )
+    return true;
+  if (
+    ![
+      'get_family_transport_document_outcome_v1',
+      'get_family_transport_conversion_outcome_v1',
+      'get_family_stay_creation_outcome_v1',
+      'get_family_stay_change_outcome_v1',
+      'get_family_stay_creation_review_outcome_v2',
+      'get_family_stay_change_review_outcome_v2',
+    ].includes(name ?? '')
+  )
+    return undefined;
+  if (typeof body !== 'string') return false;
+  try {
+    const value = JSON.parse(body);
+    return (
+      value !== null &&
+      typeof value === 'object' &&
+      typeof value.p_cancel === 'boolean' &&
+      Object.keys(value).sort().join(',') === 'p_cancel,p_command'
+    );
+  } catch {
+    return false;
+  }
+}
+function allowsDocumentRead(name: string | undefined, primary: PrimaryCoreMode, body: BodyInit | null | undefined) {
+  if (
+    name === 'get_family_stay_management_view_v1' ||
+    name === 'get_family_stay_creation_context_v1' ||
+    name === 'get_family_stay_change_context_v1' ||
+    name === 'get_family_stay_creation_review_outcome_v1' ||
+    name === 'get_family_stay_change_review_outcome_v1'
+  )
+    return primary === 'write' || primary === 'read';
+  if (
+    [
+      'get_family_stay_creation_outcome_v1',
+      'get_family_stay_change_outcome_v1',
+      'get_family_stay_creation_review_outcome_v2',
+      'get_family_stay_change_review_outcome_v2',
+    ].includes(name ?? '')
+  )
+    return (primary === 'write' || primary === 'read') && readOnlyBookingOutcome(body);
+  if (
+    name === 'get_family_transport_document_context_v1' ||
+    name === 'get_family_transport_catalog_source_v1' ||
+    name === 'get_family_transport_conversion_context_v1' ||
+    name === 'get_family_transport_conversion_v1'
+  )
+    return primary === 'write' || primary === 'read';
+  if (name === 'get_family_transport_document_outcome_v1' || name === 'get_family_transport_conversion_outcome_v1')
+    return (primary === 'write' || primary === 'read') && readOnlyBookingOutcome(body);
+  return undefined;
+}
+function allowsCoreRpc(
+  pathname: string,
+  taskEnabled: boolean,
+  primary: PrimaryCoreMode,
+  body: BodyInit | null | undefined
+) {
+  const name = pathname.match(/^\/rest\/v1\/rpc\/([a-z0-9_]+)$/)?.[1];
   if (!name) return false;
   if (bookingRpcs.has(name)) return allowsBookingRpc(name, primary, body);
   const primaryRead = primary === 'write' || primary === 'read';
@@ -260,8 +360,10 @@ function allowsRpc(
 function allowsBookingRpc(name: string, primary: PrimaryCoreMode, body: BodyInit | null | undefined) {
   if (primary === 'write') return true;
   if (primary !== 'read') return false;
-  return name === 'get_family_booking_creation_context_v1' ||
-    (name === 'get_family_booking_creation_outcome_v1' && readOnlyBookingOutcome(body));
+  return (
+    name === 'get_family_booking_creation_context_v1' ||
+    (name === 'get_family_booking_creation_outcome_v1' && readOnlyBookingOutcome(body))
+  );
 }
 
 /** The outcome RPC can also cancel. A paused build may only send its explicit read form. */
@@ -269,9 +371,15 @@ function readOnlyBookingOutcome(body: BodyInit | null | undefined): boolean {
   if (typeof body !== 'string') return false;
   try {
     const p = JSON.parse(body);
-    return p !== null && typeof p === 'object' && p.p_cancel === false &&
-      Object.keys(p).sort().join(',') === 'p_cancel,p_command';
-  } catch { return false; }
+    return (
+      p !== null &&
+      typeof p === 'object' &&
+      p.p_cancel === false &&
+      Object.keys(p).sort().join(',') === 'p_cancel,p_command'
+    );
+  } catch {
+    return false;
+  }
 }
 
 // The Storage API authorizes each private object even when several are requested.

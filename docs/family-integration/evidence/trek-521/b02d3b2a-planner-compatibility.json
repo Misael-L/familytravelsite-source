@@ -1,0 +1,414 @@
+{
+  "format": "family-planner-compatibility-evidence.v1",
+  "date": "2026-11-30",
+  "stage": "B02d3b2a",
+  "source_commit": "9260f3f8ec51592526e5f7e0f6e07111a845c072",
+  "scope": "Normal index/main/App using an explicit reviewed source/site-bound primary candidate, and the unmodified current-production artifact, in a shared same-origin browser context against nonce-owned local Auth/PostgREST schema210. Actual forms retain and recover transport/lodging work; no test writes IndexedDB.",
+  "validation": {
+    "client_tests": 284,
+    "client_suites": 10,
+    "new_candidate_admission_tests": 18,
+    "real_main_App_desktop_phone_checks": 16,
+    "distinct_complete_read_HTTP_SQL_checks": 11,
+    "local_schema_migrations": 210,
+    "actual_login_and_MFA_UI": true,
+    "existing_read_migration_rollback_rechecked": true,
+    "frozen_current_production_files": 3798,
+    "shared_logical_origin_and_source": true,
+    "pending_transport_and_lodging_originals_preserved": true,
+    "whole_retained_journals_byte_exact": true,
+    "old_client_mutations": 0,
+    "candidate_successful_recoveries": 4,
+    "recovered_lodging_SQL_verified": true,
+    "recovered_transport_SQL_verified": true,
+    "exact_original_PostgreSQL_text_preserved": true,
+    "independent_file_and_cost_links_preserved": true,
+    "client_TypeScript": true,
+    "scoped_lint_errors": 0,
+    "scoped_lint_warnings": 0,
+    "MapLibre_website_fixture_build": true,
+    "QA_bridge_absent_from_normal_build": true,
+    "public_candidate_configuration_receipt": true,
+    "source_review_tests": 12,
+    "component_source_tests": 27,
+    "bounded_changed_source_scan_files": 11,
+    "all_owned_resources_cleaned": true,
+    "failures": 0,
+    "skipped": 0
+  },
+  "source_sha256": {
+    "client/corePrimaryProfiles.json": "0b618cb06fa159cdf664d170b5edf0d5f55dbc43a70ec029fb219240fc5662f8",
+    "client/publicClientConfig.mjs": "eeedf5bd5179639ee42bfef660ec1cf9a97bd2b321aa8008b9825b1efbca5ccd",
+    "client/src/integrations/family/completePlannerProfile.test.ts": "a2245de175f072f15195a933ef1d98e950b0f29cb75aa384f76767405bb2b1bc",
+    "client/src/integrations/family/completePlannerProfile.ts": "3c154bf4c8741a6de0977aa6267e0221ce592909067f4ae3aac12472bd5ddee6",
+    "client/src/integrations/family/completePlannerQualification.ts": "546d351b8a5d39c8977a74205a5e12c95dcfdbda77645381f04eaddd45b7b93c",
+    "client/src/integrations/family/coreHttpsPlannerPackingBoundary.ts": "2114aa47e38c4a032442241df0daf4313a76928b403bb1c0859890a8ed3312b3",
+    "client/src/integrations/family/corePrimaryProfile.ts": "387d26c35d4f9412dfd7099d3aa9cd0986ee977326d231e57bd90787d0b9b196",
+    "client/tests/browser/planner-compatibility/README.md": "bd566136214f58891eebf24659c886839aad427b61b715da98833a3515d4513d",
+    "client/tests/browser/planner-compatibility/frozenProduction.mjs": "8c2097e3ca995fb250f41ec908b570aa8d8ea450f9b2d29c6ae53e3546e80826",
+    "client/tests/browser/planner-compatibility/run.mjs": "ee572351f9384784facd58a6bdaa704727c473986e78b5a8a32567a2b4cc9f96",
+    "supabase/tests/planner_compatibility_browser.py": "02a1f5eae3255e19db12f0d7964d4b72b0b98684d65c3fa224590007002b5e27"
+  },
+  "private_source_boundary": {
+    "source_commit": "9260f3f8ec51592526e5f7e0f6e07111a845c072",
+    "exclusions": 741,
+    "all_previous_740_rows_byte_exact": true,
+    "new_private_paths": [
+      "supabase/tests/planner_compatibility_browser.py"
+    ],
+    "all_client_test_API_build_material_retained": true,
+    "published": false
+  },
+  "pending_new_migration": null,
+  "unchanged_pending_migrations": 15,
+  "browser_proof_sha256": "ce22b4d6871fcd9ca1a71f1ab51816b61710f11d31dc88942b12650589593456",
+  "browser_application_inputs_sha256": "99ab6c14975dcd92f771cbdb149c65c2776aa5d2ff32cbc3936982baddf32bb0",
+  "browser_verified_application_files": 11461,
+  "browser_cases": [
+    {
+      "profile": "desktop",
+      "label": "ordinary candidate profile signs in through actual MFA and admits the complete transport form",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "unmodified current-production artifact opens against schema210 at the exact same source and logical origin",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "already-open frozen production tab preserves the complete transport original and journal on visibility sync",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "cold frozen production startup/reconnect leaves the opaque transport original and journal byte-exact",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "returning candidate executes the same original once and republishes the complete current planner",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "frozen production retains the complete lodging original and its newer journal without interpreting or rewriting them",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "candidate recovers the lodging original once with the same canonical stay and complete planner",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "archive-only transport and lodging decisions remain opaque in the frozen production client",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "ordinary candidate profile signs in through actual MFA and admits the complete transport form",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "unmodified current-production artifact opens against schema210 at the exact same source and logical origin",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "already-open frozen production tab preserves the complete transport original and journal on visibility sync",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "cold frozen production startup/reconnect leaves the opaque transport original and journal byte-exact",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "returning candidate executes the same original once and republishes the complete current planner",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "frozen production retains the complete lodging original and its newer journal without interpreting or rewriting them",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "candidate recovers the lodging original once with the same canonical stay and complete planner",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "archive-only transport and lodging decisions remain opaque in the frozen production client",
+      "passed": true
+    }
+  ],
+  "complete_read_HTTP_SQL_checks": [
+    "anonymous is refused without changing business rows",
+    "AAL1 is refused without changing business rows",
+    "foreign Family is refused without changing business rows",
+    "missing Trip is refused without changing business rows",
+    "owner reads the complete current published graph without a write",
+    "travelling child reads the complete current published graph without a write",
+    "anon cannot execute the new private read",
+    "service_role cannot execute the new private read",
+    "definer ownership, fixed path and explicit authenticated grant pass local catalog audit",
+    "concurrent calendar writer serializes the aggregate; every component sees the same new revision",
+    "a still-signed JWT with a revoked live session cannot read the private graph"
+  ],
+  "actual_write_requests": [
+    {
+      "profile": "desktop",
+      "client": "candidate",
+      "name": "save_family_transport_document_v1"
+    },
+    {
+      "profile": "desktop",
+      "client": "candidate",
+      "name": "save_family_transport_document_v1"
+    },
+    {
+      "profile": "desktop",
+      "client": "candidate",
+      "name": "change_family_stay_v1"
+    },
+    {
+      "profile": "desktop",
+      "client": "candidate",
+      "name": "change_family_stay_v1"
+    },
+    {
+      "profile": "phone",
+      "client": "candidate",
+      "name": "save_family_transport_document_v1"
+    },
+    {
+      "profile": "phone",
+      "client": "candidate",
+      "name": "save_family_transport_document_v1"
+    },
+    {
+      "profile": "phone",
+      "client": "candidate",
+      "name": "change_family_stay_v1"
+    },
+    {
+      "profile": "phone",
+      "client": "candidate",
+      "name": "change_family_stay_v1"
+    }
+  ],
+  "faults": [
+    {
+      "profile": "desktop",
+      "name": "save_family_transport_document_v1",
+      "kind": "blocked-before-dispatch"
+    },
+    {
+      "profile": "desktop",
+      "name": "change_family_stay_v1",
+      "kind": "blocked-before-dispatch"
+    },
+    {
+      "profile": "phone",
+      "name": "save_family_transport_document_v1",
+      "kind": "blocked-before-dispatch"
+    },
+    {
+      "profile": "phone",
+      "name": "change_family_stay_v1",
+      "kind": "blocked-before-dispatch"
+    }
+  ],
+  "frozen_production": {
+    "source_commit": "b40122dc79384a07d10b3f5198b3319969f0d9ff",
+    "release_id": "family-2026.11.29.6-rc.1",
+    "files": 3798,
+    "asset_manifest_sha256": "5528b5ffbc535f7c523d62c38b1b274b54d2daa7df81ce2948efcb127c8cc584",
+    "App_inputs_sha256": "2fbb1890bc893166033ceb11f1410c7fad44d99e43e2b624aea5b0226a56eb2b",
+    "entry_sha256": "16ca8e8cfc145cf4cddd4a48500f3e1533e06c447333986d1fd4db90952be22a"
+  },
+  "candidate_public_config_receipt": {
+    "format": "family.public-config.v1",
+    "sourceCommit": "9260f3f8ec51592526e5f7e0f6e07111a845c072",
+    "version": "5.1.4",
+    "entry": {
+      "path": "/assets/index-BUwg3-SN.js",
+      "bytes": 1402073,
+      "sha256": "0b46036c3a3c8d227d711d3d3982bdc0378fa9087ecf604bf9e07f5e8dc2f53d"
+    },
+    "pair": {
+      "policy": "family-primary",
+      "originSha256": "49541fb74cbba4a2bfa2313e79c3163d8f68682a46f458b554633c3ac7d3f40d",
+      "keySha256": "90ae29feabe0ad5704e3fbc53c0d24d7d75a87be156eddfa3050164916a83873"
+    },
+    "chunks": [
+      {
+        "path": "assets/auth-CFdj1Yb7.js",
+        "bytes": 213417,
+        "sha256": "5ca6ea0a321a042e5bdc029761ea462c2c0a3ec1e43cb875aba31b7d552df2a7",
+        "slots": [
+          {
+            "policy": "family-primary",
+            "originSha256": "49541fb74cbba4a2bfa2313e79c3163d8f68682a46f458b554633c3ac7d3f40d",
+            "keySha256": "90ae29feabe0ad5704e3fbc53c0d24d7d75a87be156eddfa3050164916a83873",
+            "writerProfile": "primary-complete-planner-candidate-v1",
+            "context": "vite-environment",
+            "start": 315,
+            "end": 355
+          }
+        ]
+      },
+      {
+        "path": "assets/authStore-dqzYNwSS.js",
+        "bytes": 161406,
+        "sha256": "3fc2c661c334f6fbb23301e9ac1ec4484204a578b4c6dc73524adca94a604a13",
+        "slots": [
+          {
+            "policy": "family-primary",
+            "originSha256": "49541fb74cbba4a2bfa2313e79c3163d8f68682a46f458b554633c3ac7d3f40d",
+            "keySha256": "90ae29feabe0ad5704e3fbc53c0d24d7d75a87be156eddfa3050164916a83873",
+            "writerProfile": "primary-complete-planner-candidate-v1",
+            "context": "vite-environment",
+            "start": 10281,
+            "end": 10321
+          },
+          {
+            "policy": "family-primary",
+            "originSha256": "49541fb74cbba4a2bfa2313e79c3163d8f68682a46f458b554633c3ac7d3f40d",
+            "keySha256": "90ae29feabe0ad5704e3fbc53c0d24d7d75a87be156eddfa3050164916a83873",
+            "writerProfile": "primary-complete-planner-candidate-v1",
+            "context": "vite-environment",
+            "start": 10619,
+            "end": 10659
+          }
+        ]
+      },
+      {
+        "path": "assets/coreHttpsPlannerPackingProfile-t7eoiMn-.js",
+        "bytes": 1076,
+        "sha256": "37afbed997f767f617625d2c9947769c48cb36dfb239f7014f0a36a67f24e0ea",
+        "slots": [
+          {
+            "policy": "family-primary",
+            "originSha256": "49541fb74cbba4a2bfa2313e79c3163d8f68682a46f458b554633c3ac7d3f40d",
+            "keySha256": "90ae29feabe0ad5704e3fbc53c0d24d7d75a87be156eddfa3050164916a83873",
+            "writerProfile": "primary-complete-planner-candidate-v1",
+            "context": "vite-environment",
+            "start": 639,
+            "end": 679
+          },
+          {
+            "policy": "family-primary",
+            "originSha256": "49541fb74cbba4a2bfa2313e79c3163d8f68682a46f458b554633c3ac7d3f40d",
+            "keySha256": "90ae29feabe0ad5704e3fbc53c0d24d7d75a87be156eddfa3050164916a83873",
+            "writerProfile": "primary-complete-planner-candidate-v1",
+            "context": "vite-environment",
+            "start": 960,
+            "end": 1000
+          }
+        ]
+      },
+      {
+        "path": "assets/index-BUwg3-SN.js",
+        "bytes": 1402073,
+        "sha256": "0b46036c3a3c8d227d711d3d3982bdc0378fa9087ecf604bf9e07f5e8dc2f53d",
+        "slots": [
+          {
+            "policy": "family-primary",
+            "originSha256": "49541fb74cbba4a2bfa2313e79c3163d8f68682a46f458b554633c3ac7d3f40d",
+            "keySha256": "90ae29feabe0ad5704e3fbc53c0d24d7d75a87be156eddfa3050164916a83873",
+            "writerProfile": "primary-complete-planner-candidate-v1",
+            "context": "vite-environment",
+            "start": 478627,
+            "end": 478667
+          },
+          {
+            "policy": "family-primary",
+            "originSha256": "49541fb74cbba4a2bfa2313e79c3163d8f68682a46f458b554633c3ac7d3f40d",
+            "keySha256": "90ae29feabe0ad5704e3fbc53c0d24d7d75a87be156eddfa3050164916a83873",
+            "writerProfile": "primary-complete-planner-candidate-v1",
+            "context": "vite-environment",
+            "start": 1090094,
+            "end": 1090134
+          },
+          {
+            "policy": "family-primary",
+            "originSha256": "49541fb74cbba4a2bfa2313e79c3163d8f68682a46f458b554633c3ac7d3f40d",
+            "keySha256": "90ae29feabe0ad5704e3fbc53c0d24d7d75a87be156eddfa3050164916a83873",
+            "writerProfile": "primary-complete-planner-candidate-v1",
+            "context": "vite-environment",
+            "start": 1102057,
+            "end": 1102097
+          }
+        ]
+      },
+      {
+        "path": "assets/settingsStore-Dffh2yqG.js",
+        "bytes": 154924,
+        "sha256": "9015219b32aeaf35421f5980aa078248396c91c8a0486ddb467fb218c60c3009",
+        "slots": [
+          {
+            "policy": "family-primary",
+            "originSha256": "49541fb74cbba4a2bfa2313e79c3163d8f68682a46f458b554633c3ac7d3f40d",
+            "keySha256": "90ae29feabe0ad5704e3fbc53c0d24d7d75a87be156eddfa3050164916a83873",
+            "writerProfile": "primary-complete-planner-candidate-v1",
+            "context": "vite-environment",
+            "start": 108467,
+            "end": 108507
+          }
+        ]
+      }
+    ],
+    "writerProfile": "primary-complete-planner-candidate-v1"
+  },
+  "build_context": {
+    "source_commit": "9260f3f8ec51592526e5f7e0f6e07111a845c072",
+    "profile": "isolated-task-planner-packing-v1",
+    "representative_family_fixture": true,
+    "production_release_build": false,
+    "map_distribution": "maplibre-only-v1",
+    "metadata_shipped_as_browser_asset": false,
+    "external_runtime_services_invoked": false
+  },
+  "build_configuration": "Candidate: normal production Vite build with explicit primary-complete-planner-candidate-v1, intercepted to owned local API. Separate normal MapLibre isolated fixture build checks unchanged admission. Neither artifact is authorized for rollout by these local checks.",
+  "admission": {
+    "profile": "primary-complete-planner-candidate-v1",
+    "source_site_bound": true,
+    "opt_in": true,
+    "existing_default_profiles_unchanged": true,
+    "existing_loopback_qualification_preserved": true,
+    "exact_native_routes_and_RPC_allowlist": true,
+    "new_backend_authority": false,
+    "raw_table_writes": false,
+    "qualification_marker_mixing": false
+  },
+  "qualification_limits": {
+    "full_src_main_App_entry": true,
+    "frozen_current_production_pending_save_compatibility": true,
+    "all_older_client_cleanup_and_cancellation": false,
+    "all_primary_candidate_App_roles": false,
+    "service_worker": false,
+    "complete_offline_cache": false,
+    "realtime_delivery": false,
+    "official_mobile": false,
+    "live_provider_availability": false,
+    "default_hosted_admission": false,
+    "hosted_acceptance": false,
+    "source_published": false,
+    "hosted_changes": 0
+  },
+  "providers": {
+    "requests_aborted": true,
+    "origins": [
+      "https://api.frankfurter.dev",
+      "https://tile.openstreetmap.org"
+    ],
+    "live_availability_claim": false
+  },
+  "reproduction": "client/tests/browser/planner-compatibility/README.md",
+  "next": "B02d3b2b finish frozen-client cancellation/cache-clear/sign-out combinations and primary-candidate authority/session qualification. Then B02d3c actual App service-worker lifecycle and B02d4 fresh recovery, complete migration rollback, exact source/runtime staging and hosted acceptance before rollout."
+}

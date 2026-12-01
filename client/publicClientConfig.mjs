@@ -67,9 +67,14 @@ function approvedPair(origin, key) {
 function approvedWriterProfile(value, pair) {
   if (value === undefined || value === '') return '';
   if (
-    [primaryPolicy.production, primaryPolicy.preview, primaryPolicy.fallback, primaryPolicy.mexicoPreview].includes(
-      value
-    )
+    [
+      primaryPolicy.production,
+      primaryPolicy.preview,
+      primaryPolicy.fallback,
+      primaryPolicy.mexicoPreview,
+      primaryPolicy.plannerCandidate,
+      primaryPolicy.plannerProduction,
+    ].includes(value)
   ) {
     if (pair.policy !== 'family-primary' || pair.originSha256 !== primaryPolicy.originSha256) refuse();
     return value;

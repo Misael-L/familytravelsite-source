@@ -1,0 +1,12 @@
+import policy from '../../../corePrimaryProfiles.json';
+import { primaryCoreMode } from './corePrimaryProfile';
+/** Complete planner profiles retain the exact source/site and command boundaries. */
+export function completePlannerProfileEnabled(
+  env: Record<string, unknown> = import.meta.env,
+  site = globalThis.location?.origin
+): boolean {
+  return (
+    [policy.plannerCandidate, policy.plannerProduction].includes(env[policy.field] as string) &&
+    primaryCoreMode(env, site) === 'write'
+  );
+}

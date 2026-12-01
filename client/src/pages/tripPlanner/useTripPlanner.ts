@@ -4,7 +4,7 @@ import { currentPlannerCalendarPort } from '../../repo/plannerCalendarPort'
 import { isFamilyFrontendActive } from '../../integrations/family/runtime'
 import { isFamilyRoadtripToursPreview, isFamilyRoutePlanningPreview, isHostedRoadtripToursReadOnly } from '../../integrations/family/routePlanningPreview'
 import { withPreviewTourTracks } from '../../integrations/family/previewTourTrack'
-import { transportPlannerActionsAvailable } from '../../integrations/family/uiPermissions'
+import { automatedTransportActionsAvailable, transportPlannerActionsAvailable } from '../../integrations/family/uiPermissions'
 import { useTourVisitsSync } from '../../components/Tours/walk/useTourVisitsSync'
 import { useRoadtripSettings } from '../../hooks/useRoadtripSettings'
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react'
@@ -673,7 +673,7 @@ export function useTripPlanner() {
   const bookingDetailEditor = editorFor(bookingDetail, !!bookingDetailOpen?.fromDayList)
   // A transit journey is searched again under the right its journey view asked for,
   // on the plan and on the Transports tab alike.
-  const bookingDetailChangeRoute = transportPlannerActionsAvailable() && can('day_edit', trip) ? changeTransitRoute : undefined
+  const bookingDetailChangeRoute = automatedTransportActionsAvailable() && can('day_edit', trip) ? changeTransitRoute : undefined
   // "On map", from the plan and from both booking tabs: the route switches on and its
   // day opens, or the place is selected.
   const showBookingOnMap = (r: Reservation) => showReservationOnMap(r, {

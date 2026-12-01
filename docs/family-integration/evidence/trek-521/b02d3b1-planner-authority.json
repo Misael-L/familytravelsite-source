@@ -1,0 +1,367 @@
+{
+  "format": "family-planner-authority-evidence.v1",
+  "date": "2026-11-30",
+  "stage": "B02d3b1",
+  "source_commit": "41c9c8badceb8a9a1d950f2a0f1c7867a7193122",
+  "scope": "Normal src/main/App and actual login/MFA UI at desktop/phone widths: travelling child read/direct refusal/proposal, owner review, two owner sessions with stale save cancellation, foreign Family refusal, revoked-session startup and explicit logout/fresh MFA recovery.",
+  "validation": {
+    "client_tests": 179,
+    "client_suites": 11,
+    "new_startup_recovery_tests": 3,
+    "real_main_App_desktop_phone_checks": 24,
+    "distinct_complete_read_HTTP_SQL_checks": 11,
+    "local_schema_migrations": 210,
+    "actual_login_and_MFA_UI": true,
+    "existing_read_migration_rollback_rechecked": true,
+    "approved_lodging_SQL_verified": true,
+    "concurrent_transport_SQL_verified": true,
+    "exact_original_PostgreSQL_text_preserved": true,
+    "independent_file_and_cost_links_preserved": true,
+    "client_TypeScript": true,
+    "scoped_lint_errors": 0,
+    "scoped_lint_warnings": 1,
+    "baseline_warnings": 1,
+    "new_or_increased_warning_groups": 0,
+    "MapLibre_website_fixture_build": true,
+    "QA_bridge_absent_from_normal_build": true,
+    "source_review_tests": 12,
+    "component_source_tests": 27,
+    "bounded_changed_source_scan_files": 8,
+    "all_owned_resources_cleaned": true,
+    "failures": 0,
+    "skipped": 0,
+    "canvas_TypeScript": true,
+    "metadata_JSON_and_bounded_credential_scan_files": 3
+  },
+  "source_sha256": {
+    "client/src/integrations/family/FamilyStartupBoundary.test.tsx": "8bf93e709390b550f390e05b1ded177a7336d650789f71f0cc6f426abdf0eeec",
+    "client/src/integrations/family/FamilyStartupBoundary.tsx": "01e0a658239fc5471b0e20132e24091d44240648fecd6053b39aa000c4366ba3",
+    "client/src/integrations/family/legacy/components/shared/PageLoadFailed.tsx": "c0cc4c5e31b7203c43fc18c73ac80fddc58c3c475efef3e480fa86d97cfb87c3",
+    "client/tests/browser/planner-authority/README.md": "792d93e9fcf991d0832e1181874c61d37f54451b3817d2dcb6b42e51ec5ad093",
+    "client/tests/browser/planner-authority/app.tsx": "8f8f58b2f75f274fe530b4464ba65e65754c18a1d925d23e140e8446f72947d3",
+    "client/tests/browser/planner-authority/index.html": "95859f57d94629de74ca85d69a6d09216398ed07d2b0f8b10315cf9eedd2b7b9",
+    "client/tests/browser/planner-authority/run.mjs": "63835374840b6a9065904ac0090193605c0c9055fea6aab0b7fa5888757ae983",
+    "supabase/tests/planner_authority_browser.py": "8bfb2ce4f97ebc067c4681ff05131d4f7a9b64cc7426085b71a0f60394561d41"
+  },
+  "private_source_boundary": {
+    "source_commit": "41c9c8badceb8a9a1d950f2a0f1c7867a7193122",
+    "exclusions": 740,
+    "all_previous_739_rows_byte_exact": true,
+    "new_private_paths": [
+      "supabase/tests/planner_authority_browser.py"
+    ],
+    "all_client_test_API_build_material_retained": true,
+    "published": false
+  },
+  "pending_new_migration": null,
+  "unchanged_pending_migrations": 15,
+  "browser_proof_sha256": "c91a6cf257127c96bf80cf0150c280a266816a683c5ce68e5e5e647271a102b7",
+  "browser_application_inputs_sha256": "f1e4ec01e1caa2ec9f5748ecbe4e06eb60d6a06397be27e027aaa247fbc7f6b7",
+  "browser_verified_application_files": 11470,
+  "browser_cases": [
+    {
+      "profile": "desktop",
+      "label": "ordinary owner sign-in publishes the complete protected Trip",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "global logout closes an actual native editor without writing its unsaved private draft",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "travelling child reads transport details while direct transport and date controls remain unavailable",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "backend-observed admission refuses child direct lodging publication before retaining or sending a command",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "child proposal saves through the real App while published lodging and independent hotel facts stay unchanged",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "proposal author sees the complete proposal but cannot approve it",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "owner approval publishes the full child proposal while retaining lodging/day identities and independent hotel facts",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "a second real owner session commits; the original stale native form is refused and retained without overwriting it",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "explicit cancellation settles the stale original and refreshes the actual App with the current owner edit",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "a real foreign-Family sign-in cannot publish or expose the other Family Trip",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "cold actual App startup blocks a revoked session with retry guidance and no private Trip publication",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "the blocked-startup logout control enables a fresh real MFA sign-in and complete private Trip recovery",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "ordinary owner sign-in publishes the complete protected Trip",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "global logout closes an actual native editor without writing its unsaved private draft",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "travelling child reads transport details while direct transport and date controls remain unavailable",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "backend-observed admission refuses child direct lodging publication before retaining or sending a command",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "child proposal saves through the real App while published lodging and independent hotel facts stay unchanged",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "proposal author sees the complete proposal but cannot approve it",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "owner approval publishes the full child proposal while retaining lodging/day identities and independent hotel facts",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "a second real owner session commits; the original stale native form is refused and retained without overwriting it",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "explicit cancellation settles the stale original and refreshes the actual App with the current owner edit",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "a real foreign-Family sign-in cannot publish or expose the other Family Trip",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "cold actual App startup blocks a revoked session with retry guidance and no private Trip publication",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "the blocked-startup logout control enables a fresh real MFA sign-in and complete private Trip recovery",
+      "passed": true
+    }
+  ],
+  "complete_read_HTTP_SQL_checks": [
+    "anonymous is refused without changing business rows",
+    "AAL1 is refused without changing business rows",
+    "foreign Family is refused without changing business rows",
+    "missing Trip is refused without changing business rows",
+    "owner reads the complete current published graph without a write",
+    "travelling child reads the complete current published graph without a write",
+    "anon cannot execute the new private read",
+    "service_role cannot execute the new private read",
+    "definer ownership, fixed path and explicit authenticated grant pass local catalog audit",
+    "concurrent calendar writer serializes the aggregate; every component sees the same new revision",
+    "a still-signed JWT with a revoked live session cannot read the private graph"
+  ],
+  "expected_API_refusals": [
+    {
+      "profile": "desktop",
+      "label": "main",
+      "phase": "desktop:stale",
+      "path": "/rest/v1/rpc/save_family_transport_document_v1",
+      "status": 409
+    },
+    {
+      "profile": "desktop",
+      "label": "main",
+      "phase": "desktop:foreign",
+      "path": "/rest/v1/rpc/get_family_complete_planner_view_v1",
+      "status": 403
+    },
+    {
+      "profile": "desktop",
+      "label": "main",
+      "phase": "desktop:foreign",
+      "path": "/rest/v1/rpc/get_family_trip_tasks_v1",
+      "status": 403
+    },
+    {
+      "profile": "desktop",
+      "label": "main",
+      "phase": "desktop:revoked",
+      "path": "/rest/v1/rpc/get_my_auth_bootstrap",
+      "status": 403
+    },
+    {
+      "profile": "desktop",
+      "label": "main",
+      "phase": "desktop:revoked",
+      "path": "/auth/v1/logout",
+      "status": 403
+    },
+    {
+      "profile": "phone",
+      "label": "main",
+      "phase": "phone:stale",
+      "path": "/rest/v1/rpc/save_family_transport_document_v1",
+      "status": 409
+    },
+    {
+      "profile": "phone",
+      "label": "main",
+      "phase": "phone:foreign",
+      "path": "/rest/v1/rpc/get_family_complete_planner_view_v1",
+      "status": 403
+    },
+    {
+      "profile": "phone",
+      "label": "main",
+      "phase": "phone:foreign",
+      "path": "/rest/v1/rpc/get_family_trip_tasks_v1",
+      "status": 403
+    },
+    {
+      "profile": "phone",
+      "label": "main",
+      "phase": "phone:revoked",
+      "path": "/rest/v1/rpc/get_my_auth_bootstrap",
+      "status": 403
+    },
+    {
+      "profile": "phone",
+      "label": "main",
+      "phase": "phone:revoked",
+      "path": "/auth/v1/logout",
+      "status": 403
+    }
+  ],
+  "actual_write_requests": [
+    {
+      "profile": "desktop",
+      "label": "main",
+      "phase": "desktop:owner-review",
+      "name": "review_family_stay_change_v1"
+    },
+    {
+      "profile": "desktop",
+      "label": "peer",
+      "phase": "desktop:concurrent",
+      "name": "save_family_transport_document_v1"
+    },
+    {
+      "profile": "desktop",
+      "label": "main",
+      "phase": "desktop:stale",
+      "name": "save_family_transport_document_v1"
+    },
+    {
+      "profile": "desktop",
+      "label": "main",
+      "phase": "desktop:stale",
+      "name": "get_family_transport_document_outcome_v1"
+    },
+    {
+      "profile": "phone",
+      "label": "main",
+      "phase": "phone:owner-review",
+      "name": "review_family_stay_change_v1"
+    },
+    {
+      "profile": "phone",
+      "label": "peer",
+      "phase": "phone:concurrent",
+      "name": "save_family_transport_document_v1"
+    },
+    {
+      "profile": "phone",
+      "label": "main",
+      "phase": "phone:stale",
+      "name": "save_family_transport_document_v1"
+    },
+    {
+      "profile": "phone",
+      "label": "main",
+      "phase": "phone:stale",
+      "name": "get_family_transport_document_outcome_v1"
+    }
+  ],
+  "build_context": {
+    "source_commit": "41c9c8badceb8a9a1d950f2a0f1c7867a7193122",
+    "profile": "isolated-task-planner-packing-v1",
+    "representative_family_fixture": true,
+    "production_release_build": false,
+    "map_distribution": "maplibre-only-v1",
+    "metadata_shipped_as_browser_asset": false,
+    "external_runtime_services_invoked": false
+  },
+  "build_configuration": "Existing isolated MapLibre website fixture; not a production release binding.",
+  "fix": {
+    "trigger": "Another real session globally signs out the account. A cold tab has a still-signed JWT but current-session bootstrap refuses it.",
+    "before": "Private startup correctly remained blocked, but its recovery card offered only Retry and no visible logout path.",
+    "after": "The online recovery card exposes ordinary Log out, serialized with retry under the captured source/actor. It uses the existing private-session teardown, retained-work cleanup and actual backend logout, then normal login/MFA can restore the Trip.",
+    "failure": "Failed logout stays blocked and retryable; offline does not offer the online logout action; neither action fabricates access.",
+    "existing_consumers": "The shared failed-read component accepts an optional secondary action. Existing consumers omit it and keep their existing presentation.",
+    "authority": "No new RPC, capability, grant, schema or hosted/default writer admission."
+  },
+  "qualification_limits": {
+    "full_src_main_App_entry": true,
+    "listed_owner_child_authority_flows": true,
+    "all_App_routes_or_roles": false,
+    "frozen_older_App": false,
+    "primary_profile": false,
+    "service_worker": false,
+    "complete_offline_cache": false,
+    "realtime_delivery": false,
+    "official_mobile": false,
+    "live_provider_availability": false,
+    "default_hosted_admission": false,
+    "hosted_acceptance": false,
+    "source_published": false,
+    "hosted_changes": 0
+  },
+  "providers": {
+    "requests_aborted": true,
+    "origins": [
+      "https://api.frankfurter.dev",
+      "https://tile.openstreetmap.org"
+    ],
+    "live_availability_claim": false
+  },
+  "verification_corrections": [
+    "Account switches use actual login/MFA screens. The former SDK helper correctly could not bypass deliberate-logout startup rules.",
+    "Revoked bootstrap intentionally blocks with Retry rather than automatically redirecting. The visible logout recovery gap was fixed and real fresh-MFA recovery added.",
+    "Detailed failed probes remain private diagnostics; only the final exact-source fixture qualifies this change."
+  ],
+  "reproduction": "client/tests/browser/planner-authority/README.md",
+  "next": "B02d3b2 qualify the frozen current-production client and primary-profile compatibility at the same logical origin and source-owned database; then B02d3c actual App service-worker lifecycle and B02d4 fresh recovery, complete migration rollback, exact source/runtime staging and hosted acceptance before rollout."
+}

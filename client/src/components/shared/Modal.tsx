@@ -21,6 +21,8 @@ const sizeClasses: Record<string, string> = {
 }
 
 interface ModalProps {
+  /** Names the whole dialog, including its header controls. */
+  dialogLabel?: string
   isOpen: boolean
   onClose: () => void
   title?: React.ReactNode
@@ -53,6 +55,7 @@ function ModalFrame({
   hideCloseButton = false,
   align = 'center',
   closing = false,
+  dialogLabel,
 }: Omit<ModalProps, 'isOpen'> & { closing?: boolean }) {
   const { t } = useTranslation()
   const panelRef = useRef<HTMLDivElement>(null)
@@ -101,7 +104,9 @@ function ModalFrame({
     >
       <div
         ref={panelRef}
-        role="presentation"
+        role={dialogLabel ? 'dialog' : 'presentation'}
+        aria-modal={dialogLabel ? true : undefined}
+        aria-label={dialogLabel}
         tabIndex={-1}
         onKeyDown={e => { if (panelRef.current) trapTab(e, panelRef.current) }}
         className={`

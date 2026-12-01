@@ -16,6 +16,7 @@ export const TRANSPORT_TYPES = [
   'bicycle',
   'cruise',
   'ferry',
+  'cable_car',
   'transit',
   'transport_other',
 ] as const;
@@ -35,6 +36,7 @@ export const TRANSPORT_MANUAL_TYPES = [
   'bicycle',
   'cruise',
   'ferry',
+  'cable_car',
   'transport_other',
 ] as const;
 export type TransportManualType = (typeof TRANSPORT_MANUAL_TYPES)[number];

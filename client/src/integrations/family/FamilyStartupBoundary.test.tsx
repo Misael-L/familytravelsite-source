@@ -80,7 +80,7 @@ describe('owned Family startup recovery', () => {
     });
     useAuthStore.setState({ loadUser: load });
     mount();
-    const button = screen.getByRole('button');
+    const button = screen.getByRole('button', { name: 'Try again' });
     fireEvent.click(button);
     fireEvent.click(button);
     expect(load).toHaveBeenCalledOnce();
@@ -90,6 +90,32 @@ describe('owned Family startup recovery', () => {
       await wait;
     });
     expect(await screen.findByText('Protected child')).toBeVisible();
+  });
+  it('offers ordinary logout from failed private startup without admitting protected children', async () => {
+    let finish!: () => void;
+    const logout = vi.fn(() => new Promise<void>(resolve => { finish = resolve; }));
+    useAuthStore.setState({ logout });
+    mount();
+    const button = screen.getByRole('button', { name: 'Log out' });
+    fireEvent.click(button);
+    fireEvent.click(button);
+    expect(logout).toHaveBeenCalledOnce();
+    expect(button).toBeDisabled();
+    expect(screen.queryByText('Protected child')).not.toBeInTheDocument();
+    await act(async () => finish());
+    expect(button).toBeEnabled();
+  });
+  it('keeps failed logout recoverable without claiming private admission', async () => {
+    useAuthStore.setState({ logout: vi.fn(async () => { throw new Error('Local cleanup refused'); }) });
+    mount();
+    fireEvent.click(screen.getByRole('button', { name: 'Log out' }));
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Log out' })).toBeEnabled());
+    expect(screen.queryByText('Protected child')).not.toBeInTheDocument();
+  });
+  it('does not offer logout while forced offline', () => {
+    setForcedOffline(true);
+    mount();
+    expect(screen.queryByRole('button', { name: 'Log out' })).not.toBeInTheDocument();
   });
   it('recovers once when the real browser goes online, using current validation rather than cached access', async () => {
     Object.defineProperty(navigator, 'onLine', { value: false });

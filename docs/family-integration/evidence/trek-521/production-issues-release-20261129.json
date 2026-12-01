@@ -1,0 +1,411 @@
+{
+  "format": "family-website-production-repair-release.v1",
+  "date": "2026-11-29",
+  "timezone": "America/New_York",
+  "status": "live_exact_source_and_actual_Cloudflare_smoke_verified",
+  "authorization": "Owner instructed Great! Then proceed after the local production-feedback repair summary. The website repair, matching-source publication, activation and already approved private production QA lifecycle were completed within that scope.",
+  "addresses": "docs/family-integration/evidence/trek-521/production-issues-20261129.json",
+  "source_commit": "b40122dc79384a07d10b3f5198b3319969f0d9ff",
+  "release_id": "family-2026.11.29.6-rc.1",
+  "App_inputs_sha256": "2fbb1890bc893166033ceb11f1410c7fad44d99e43e2b624aea5b0226a56eb2b",
+  "files": 3798,
+  "asset_manifest_sha256": "5528b5ffbc535f7c523d62c38b1b274b54d2daa7df81ce2948efcb127c8cc584",
+  "build": {
+    "frozen_source_clean": true,
+    "offline_locked_dependency_install": true,
+    "source_and_dist_scans_passed": true,
+    "MapLibre_only_split_check_passed": true,
+    "backend_preservation": {
+      "schema": 195,
+      "migration_catalog_unchanged": true,
+      "pending_migrations": 0,
+      "database_writes": 0,
+      "Edge_or_Auth_changes": false
+    }
+  },
+  "compatibility": {
+    "guard_authority_unchanged_message_only": true,
+    "original_booking_archive_and_protocol_sources_unchanged": [
+      "client/src/db/bookingCreationArchive.ts",
+      "client/src/integrations/family/bookingCreationQueue.ts",
+      "client/src/integrations/family/plannerBootstrap.ts",
+      "client/src/integrations/family/bookingCreationContract.ts"
+    ],
+    "backend_migrations_unchanged": 195,
+    "backend_deployment_needed": false
+  },
+  "browser_acceptance": {
+    "checks": [
+      {
+        "profile": "desktop",
+        "name": "current App dashboard reads the approved private QA Family",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "standard mobile capability metadata is present",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "actual generated candidate service worker installed and controlling the page",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "Vacay opens without uncaught statistics rejections or duplicate active errors",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "Journey navigation respects current Family feature access without an uncaught promise",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "Collections accurately states its existing editing limit",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "Atlas opens without an uncaught promise; country detail remains a declared feature gap",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "rejected Amber save restores the saved selection and live theme",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "an unsaved appearance does not become saved after reload",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "local retained-state probes written without a backend mutation",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "real descriptor change surfaces the update notice",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "update button performs a real worker handover/navigation",
+        "passed": true,
+        "first_navigation_ms": 1732
+      },
+      {
+        "profile": "desktop",
+        "name": "the browser reaches the other exact entry without an endless spinner",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "update retains local originals/public cache and does not cache private API responses",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "name": "actual predecessor-to-candidate worker upgrade reaches the exact current App",
+        "passed": true,
+        "upgrade_ms": 9721
+      },
+      {
+        "profile": "desktop",
+        "name": "normal upgrade preserves durable originals/public cache and private-cache separation",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "current App dashboard reads the approved private QA Family",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "standard mobile capability metadata is present",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "actual generated candidate service worker installed and controlling the page",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "Vacay opens without uncaught statistics rejections or duplicate active errors",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "Journey navigation respects current Family feature access without an uncaught promise",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "Collections accurately states its existing editing limit",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "Atlas opens without an uncaught promise; country detail remains a declared feature gap",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "rejected Amber save restores the saved selection and live theme",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "an unsaved appearance does not become saved after reload",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "local retained-state probes written without a backend mutation",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "real descriptor change surfaces the update notice",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "stalled worker discovery still triggers a bounded real navigation",
+        "passed": true,
+        "first_navigation_ms": 5073
+      },
+      {
+        "profile": "phone",
+        "name": "the browser reaches the other exact entry without an endless spinner",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "update retains local originals/public cache and does not cache private API responses",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "name": "actual predecessor-to-candidate worker upgrade reaches the exact current App",
+        "passed": true,
+        "upgrade_ms": 8245
+      },
+      {
+        "profile": "phone",
+        "name": "normal upgrade preserves durable originals/public cache and private-cache separation",
+        "passed": true
+      }
+    ],
+    "counts": {
+      "desktop": 16,
+      "phone": 16
+    },
+    "errors": [],
+    "real_Chromium_workers": true,
+    "live_hosted_QA_and_real_MFA": true,
+    "successful_Auth_or_API_responses_fabricated": false,
+    "product_mutations_forwarded": 0,
+    "normal_upgrade": "Independent real predecessor-to-candidate worker upgrade on desktop and phone.",
+    "fixed_update_handler": "Candidate update handler exercises another existing immutable artifact. Phone worker lookup is deliberately stalled; navigation occurs after 5073 ms without spending the next-launch guard.",
+    "retention": "Public cache, localStorage and an independent IndexedDB original survive; private API responses are absent from Cache Storage.",
+    "Journey_scope": "Current private Family navigation/access only; the failing Journey read hook is covered by local component regression because Journey is disabled for this QA Family.",
+    "desktop_provenance": "Completed fifth-attempt desktop source-bound artifact checks were retained before the phone-only final run; desktop contributes 16 checks. The final phone run contributes 16.",
+    "harness_corrections": "Early failed attempts were preserved. Corrections cover mobile selection/toast presentation, navigation-aware document assertions and independent one-way upgrades instead of artificially bouncing the same two tags through startup/reload guards. No application source or frozen artifact changed during these corrections.",
+    "map_provider_or_official_native_app_acceptance_claimed": false
+  },
+  "inactive_stage": {
+    "source_commit": "b40122dc79384a07d10b3f5198b3319969f0d9ff",
+    "release_id": "family-2026.11.29.6-rc.1",
+    "cloudflare_version": "622b35b1-e2a6-4b65-921a-1f0601212037",
+    "asset_manifest_sha256": "5528b5ffbc535f7c523d62c38b1b274b54d2daa7df81ce2948efcb127c8cc584",
+    "inactive_version_uploaded": true,
+    "dry_run_passed": true,
+    "preview_Access_challenged": true,
+    "complete_headers_config_read_back": true,
+    "static_only_bindings_read_back": true,
+    "active_deployment_unchanged": true,
+    "active_version": "ce9ff1ee-6586-40dd-817b-97bcb8aa0254",
+    "source_published": false,
+    "production_activated": false,
+    "hosted_database_Auth_and_Edge_changed": false,
+    "exact_artifact_browser_checks": 32,
+    "real_service_worker_checks": true,
+    "website_only": true
+  },
+  "source_publication": {
+    "source_commit": "b40122dc79384a07d10b3f5198b3319969f0d9ff",
+    "version_id": "622b35b1-e2a6-4b65-921a-1f0601212037",
+    "source_tag": "source-20261130-b40122d",
+    "mirror_commit": "db510575feb3d5720fc9544a180dcc84ac7ac2e2",
+    "previous_main": "0d75a8643e80e85b8ee540b81f41dc044f7cb3a1",
+    "atomic_main_and_tag_verified": true,
+    "website_component_only": true,
+    "clean_build_and_scans_passed": true,
+    "public_tag_url": "https://github.com/Misael-L/familytravelsite-source/tree/source-20261130-b40122d",
+    "production_activated": false
+  },
+  "activation": {
+    "activated_at": "2026-11-30T00:42:01.614663Z",
+    "verified_at": "2026-11-30T00:42:02.409998+00:00",
+    "version_id": "622b35b1-e2a6-4b65-921a-1f0601212037",
+    "percentage": 100,
+    "deployment_id": "80947240-6ab7-4614-ba86-affd7b893384",
+    "predecessor": "ce9ff1ee-6586-40dd-817b-97bcb8aa0254",
+    "source_tag": "source-20261130-b40122d",
+    "GET_readback_confirmed": true,
+    "activation_request_repeated": false,
+    "POST_error_type": null,
+    "preview_Access_still_enabled": true,
+    "database_Auth_Edge_changed": false,
+    "actual_site_smoke_pending": false
+  },
+  "actual_site_smoke": {
+    "source_commit": "b40122dc79384a07d10b3f5198b3319969f0d9ff",
+    "version_id": "622b35b1-e2a6-4b65-921a-1f0601212037",
+    "actual_Cloudflare_transport": true,
+    "live_Supabase": true,
+    "checks": [
+      {
+        "profile": "desktop",
+        "path": "/dashboard",
+        "actual_Cloudflare_bytes": true,
+        "no_unhandled_rejection": true,
+        "no_duplicate_errors": true
+      },
+      {
+        "profile": "desktop",
+        "path": "/vacay",
+        "actual_Cloudflare_bytes": true,
+        "no_unhandled_rejection": true,
+        "no_duplicate_errors": true
+      },
+      {
+        "profile": "desktop",
+        "path": "/journey",
+        "actual_Cloudflare_bytes": true,
+        "no_unhandled_rejection": true,
+        "no_duplicate_errors": true
+      },
+      {
+        "profile": "desktop",
+        "path": "/collections",
+        "actual_Cloudflare_bytes": true,
+        "no_unhandled_rejection": true,
+        "no_duplicate_errors": true
+      },
+      {
+        "profile": "desktop",
+        "path": "/atlas",
+        "actual_Cloudflare_bytes": true,
+        "no_unhandled_rejection": true,
+        "no_duplicate_errors": true
+      },
+      {
+        "profile": "desktop",
+        "path": "/settings?tab=appearance",
+        "rejected_preview_restored": true
+      },
+      {
+        "profile": "phone",
+        "path": "/dashboard",
+        "actual_Cloudflare_bytes": true,
+        "no_unhandled_rejection": true,
+        "no_duplicate_errors": true
+      },
+      {
+        "profile": "phone",
+        "path": "/vacay",
+        "actual_Cloudflare_bytes": true,
+        "no_unhandled_rejection": true,
+        "no_duplicate_errors": true
+      },
+      {
+        "profile": "phone",
+        "path": "/journey",
+        "actual_Cloudflare_bytes": true,
+        "no_unhandled_rejection": true,
+        "no_duplicate_errors": true
+      },
+      {
+        "profile": "phone",
+        "path": "/collections",
+        "actual_Cloudflare_bytes": true,
+        "no_unhandled_rejection": true,
+        "no_duplicate_errors": true
+      },
+      {
+        "profile": "phone",
+        "path": "/atlas",
+        "actual_Cloudflare_bytes": true,
+        "no_unhandled_rejection": true,
+        "no_duplicate_errors": true
+      },
+      {
+        "profile": "phone",
+        "path": "/settings?tab=appearance",
+        "rejected_preview_restored": true
+      }
+    ],
+    "errors": [],
+    "blocked": [],
+    "product_writes": 0,
+    "service_worker_transition_scope": "separate exact-artifact real-worker gate"
+  },
+  "screenshots_visually_inspected": [
+    "desktop",
+    "phone"
+  ],
+  "hosted_closeout": {
+    "schema": 195,
+    "no_release_window": true,
+    "scheduler_active": true,
+    "QA_disabled": true,
+    "QA_sessions": 0
+  },
+  "final_health_advisories": [],
+  "QA_lifecycle": {
+    "only_existing_synthetic_private_Family_account_used": true,
+    "globally_signed_out": true,
+    "disabled": true,
+    "sessions": 0,
+    "temporary_browser_credentials_and_certificate_key_removed": true
+  },
+  "private_artifact_sha256": {
+    "website-browser-proof.json": "ad247111352fc45bb2b49f0f97ba7c7fb795785fb2081025a534a2bcba1aad2b",
+    "completed-desktop-proof.json": "ab08e7057239ec7a89ce537a12f62081a86bcb0a1b080c65213b221694617b2e",
+    "cloudflare-stage-proof.json": "7d326f6cd2020ac54b828bd8294d150ef16efb1a9312b46c438c9cef44006b4a",
+    "source-publication-proof.json": "103546120dc22c599d09cd160ea00c12db1f494cef72983a341c187faa507e59",
+    "website-activation-proof.json": "89a71557f125d1c8cb2a29f3ab34fa821603fb8c96ea69e5bb8098f64dee5d70",
+    "actual-site-proof.json": "9d071da9915e2499208c14bf2a896eacaa940ab4be20fcc0cd7854d77a8a3b1c",
+    "QA-closeout.json": "813ed273e58c8d21b60d17d6bbfa9ec71291bbf6b0b33eab1717f20b8223347a",
+    "actual-site-QA-closeout.json": "813ed273e58c8d21b60d17d6bbfa9ec71291bbf6b0b33eab1717f20b8223347a",
+    "compatibility-proof.json": "81ea42bf9678132c4c6e141420049e6d4fa46af3cbb2f82186ee38f1ba1e7c27",
+    "final-hosted-closeout-proof.json": "c56ab85c65262ea64030564524aa43122a020c9617142acba046bb596b52f9c1",
+    "final-health-proof.json": "39a932607575562063bbf2add97a5d59226003fddf2da84d7d68d08a0f912e72",
+    "website-browser.mjs": "413ccf7c647c5d66e88e289ffdc2ffde3587d1d1cc63435a09ad8daa7acbed88",
+    "website-proxy.mjs": "f84ca51cd0fc5478198f26d789dfdad924666bdf271bddce3fec92c7e390b577",
+    "actual-site.mjs": "9954e64f1ad7143f84a501fd4b23a8256c187aa33f7abd3227d81ec22d320b51"
+  },
+  "recovery": {
+    "predecessor": "ce9ff1ee-6586-40dd-817b-97bcb8aa0254",
+    "predecessor_artifact_preserved": true,
+    "predecessor_staged_metadata_preserved": true,
+    "backend_restore_needed": false,
+    "reason": "This is a website-only repair; original booking archive/queue/protocol and all 195 migration files remain unchanged. Existing recovery generation is preserved."
+  },
+  "scope_limits": [
+    "Collections authoring remains B06; only its internal banner wording changed.",
+    "Appearance failure feedback now restores the saved selection. Durable appearance storage remains B08.",
+    "Vacay and Journey rejection handling is fixed; complete read/write integrations remain B10/B09.",
+    "Atlas country-detail/mark/bucket contracts remain B11; no fake country-detail success is introduced.",
+    "Source/API write gates are unchanged except for their user-facing message. No migration, Edge deployment or Auth-policy change was performed.",
+    "QA Auth account enable/reset/enrollment and retirement were authorized temporary account changes; this is not a claim of zero hosted Auth mutations.",
+    "TREK v5.2.2 including v5.2.1 remains deferred."
+  ],
+  "next": "Resume B02c transport/stay companion identities and Family governance, then B02d acceptance. The reported unfinished feature contracts stay within the baseline plan."
+}

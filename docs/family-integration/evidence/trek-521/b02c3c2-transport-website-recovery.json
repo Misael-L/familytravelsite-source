@@ -1,0 +1,374 @@
+{
+  "format": "family-b02c3c2-transport-website-recovery-evidence.v1",
+  "date": "2026-11-29",
+  "timezone": "America/New_York",
+  "source_commit": "e5af5bcacd9aded4c6fb7c2e6b00d71dffe78e53",
+  "scope": "Complete manual document adapter/SDK/form port, coherent normalized booking read and retained original recovery with actual local Auth/browser qualification. Native forms, legacy conversion, companions and production admission remain held.",
+  "source_sha256": {
+    "client/src/db/originalCommandArchive.test.ts": "0f09bef00e459c52f3193b3eff9ed7265af8c9c89f7710adcb8314b83fe305df",
+    "client/src/db/originalCommandArchive.ts": "5e2ae517e059ea3092aaceedd08ac24c6864a1f85fabc5709bb25118ee2de4a1",
+    "client/src/db/transportDocumentArchive.ts": "893d8e1dde88428b330323479c58f9e52e512cfc98c82b70ee67e015b3b77fff",
+    "client/src/integrations/family/coreHttpsPlannerPackingBoundary.ts": "d1abe9869bbff27aad64476a149b5b3b4955cc4e2a7fe3e6efb4230494de952b",
+    "client/src/integrations/family/observedTransportDocument.ts": "4204f0953f54c21d26be62f48c9e792de5fec157e198ed7a4a235cb1579034e9",
+    "client/src/integrations/family/planApiHandler.ts": "fd115a311a1cdf07ba9248500f8657e982818d79f78fc4792eedab67ab44ded4",
+    "client/src/integrations/family/plannerBookings.ts": "065b8b516f393a87137e983ef84aa067ba63090c5805e201064f812eb72aa7ec",
+    "client/src/integrations/family/plannerCohortBookings.ts": "3759df2407187033626cd85a0cd3dd1b40c3baac994f34da511b70417b54dc00",
+    "client/src/integrations/family/plannerCommandRecovery.ts": "8666431c0efec1a42effa156a5578ee35e62aed789a35fbed388356de77b112c",
+    "client/src/integrations/family/plannerTransportDocumentRecovery.ts": "1a6e39b834e162bd00dd07e1b992e0d9dceb4c03704be2ca7bc40d15693e148c",
+    "client/src/integrations/family/transportBookingRead.test.ts": "ca61c477e4fea936b37ac87072247d3e99a3b72f4a4c37d7d66eaf0a8889f9b8",
+    "client/src/integrations/family/transportBookingRead.ts": "9ed503477d72dab68c5f8eaa11f4ffd0126cfc8c80f006bc9a108096b9fcb06c",
+    "client/src/integrations/family/transportDocumentAdmission.test.ts": "4650af1a8ce38ef914d9eccb80234a4ac8762262a6ae93c55d29973cbd839290",
+    "client/src/integrations/family/transportDocumentHandler.ts": "4f87ee817470b1cd1f3998ad7e4a035238efdae876c5034a083dbdb538016fd9",
+    "client/src/integrations/family/transportDocumentIntegration.test.ts": "e594bb3f53c02e423e493b6ba6f08d25019ea9ce6eeb4aae950b734817fc618a",
+    "client/src/integrations/family/transportDocumentQueue.ts": "e1b9f41837f1989e3a5836bb320668a22fe01fff3c950badb22591120a91f46d",
+    "client/src/integrations/family/transportDocumentRecovery.ts": "9683e702186f47ba451d8baeae12f65abf641ea83005ff4a847d5490ac2bde89",
+    "client/src/integrations/family/transportDocumentTransport.ts": "e46390b1191b839439de8e649f010512ccda6eecc12283e08eb26e23183c1535",
+    "client/tests/browser/transport-document/fixture.tsx": "594c0a0dd2f896d13500714b3b62f663a407f0e842b94e2ff38aa6210c347eab",
+    "client/tests/browser/transport-document/index.html": "4a24451d19d4a497d74f99c196855b50e6265af9a1f56bcac442609614d13d5b",
+    "client/tests/browser/transport-document/run.mjs": "49c90bc31e34d301f2bb3be1fb2ffa13a047ab3eb3d10a14f580ab609b0f77bb",
+    "client/tests/fixtures/checkTransportBookingProducer.mjs": "2c2a3a048ef8f14affe649f5f880d2a8e2f851491e2b1102b39cacdde984b0eb",
+    "client/tests/fixtures/originalCommandArchive-7c3c5fb.ts": "7c31e35260ba5f91ad437f0e93250047d53e4c04284a2e0174aa716abc917a1f",
+    "client/tests/helpers/familyTransportDocuments.ts": "4afdf9d39a5f0447c4d19be16d0bd9fa709bad0334989b8d451bd8d48b8900aa",
+    "supabase/migrations/20261130041043_family_transport_booking_snapshot.sql": "ffbf6e0f31db9b9ef2152657ef24b8db3de8cf422385d77480c4b91a1c976301",
+    "supabase/tests/transport_booking_read.py": "a6b602e333338ede01a83b1e9e548f431f92c92399693ae466a5e645a4ba3817",
+    "supabase/tests/transport_documents_browser.py": "d3737fea74478f33ddc0c5a34e8cb96371cde8bdd9aadd66679ccf4972451f37"
+  },
+  "migration": "supabase/migrations/20261130041043_family_transport_booking_snapshot.sql",
+  "model": {
+    "adapter": "Explicit context/catalog/save/outcome/cancel routes with source, actor, Person, Trip/layer, operation-header and response identity fences. No legacy payload conversion or metadata fallback.",
+    "coherent_read": "One STABLE booking/normalized-document snapshot, current authority before/after. Normal reader requests it when leg_schedule rows appear and refuses missing/inconsistent complete facts.",
+    "projection": "Complete canonical family_transport_document plus raw booking snapshot; explicit compatible leg fields without invented header dates or geometry. All native rendering remains a later qualification.",
+    "originals": "Key -4, v3 journal with separate transport_document domain. New schema-4 queue rows remain opaque to generic formats 1\u20132 and route-only v3 interpreters.",
+    "recovery": "Lossless row hashes, transactional queue/journal compare-and-swap, explicit terminal proofs/cancellation, real Web Locks and source/session ownership. Earlier entries and unsupported formats are preserved.",
+    "primary_policy": "Current reads, catalog/context and exact read-only outcome lookup admitted. Both website and SDK permit lookup while complete saves/cancellation remain gated."
+  },
+  "validation": {
+    "focused_client_cases": 542,
+    "client_suites": 16,
+    "new_client_cases": 58,
+    "affected_final_admission_cases_rechecked": 65,
+    "database_HTTP_cases": 147,
+    "previous_regressions": 140,
+    "new_complete_read_cases": 7,
+    "SQL_calls": 1212,
+    "real_HTTP_calls": 209,
+    "actual_SQL_HTTP_snapshots_bound_to_client": 8,
+    "normalized_documents_in_those_snapshots": 7,
+    "facts_preserved_without_stripping": true,
+    "Chrome_desktop_phone_width_checks": 30,
+    "client_TypeScript": true,
+    "targeted_ESLint_errors": 0,
+    "targeted_ESLint_new_warnings": 0,
+    "preexisting_ESLint_warnings": 1,
+    "preexisting_warning": "PlannerCohortBookings.open exceeds the line-count guideline; its entire method body is unchanged.",
+    "unchanged_booking_method_body_sha256": "aa697c89775b21b17b93a6640f6ade7970dee156f4bb7600f8e2cd224cd3d0e1",
+    "source_scan_files": 27,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "forced_read_migration_rollback": true,
+    "prior_business_values_preserved": true,
+    "deterministic_concurrent_content_snapshot": true,
+    "full_native_form_acceptance": false,
+    "managed_hosted_advisor_result_claimed": false
+  },
+  "browser": {
+    "real_Auth_PostgREST": true,
+    "synthetic_SDK_responses": false,
+    "real_IndexedDB": true,
+    "real_Web_Locks": true,
+    "product_Trip_recovery_UI_exercised": true,
+    "desktop_phone_viewports": true,
+    "actual_full_transport_forms": false,
+    "service_worker_exercised": false,
+    "default_App_bootstrap_exercised": false,
+    "production_controls_enabled": false,
+    "hosted_mutations": 0,
+    "unexpected_origins": [],
+    "unhandled_errors": [],
+    "cases": [
+      {
+        "profile": "desktop",
+        "label": "real browser password/TOTP and Family bootstrap",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "complete reader retains catalog UUIDs, per-leg code and microsecond clock",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "qualified coordinator saves through actual Axios/SDK and rereads the same canonical child IDs",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "cold page reload restores real Auth and browser IndexedDB with stable route identities",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "concurrent same-form submits join one original execution",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "lost real commit acknowledgement retains exact original and generic flush never executes it",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "cold product recovery Check settles real lost commit without another route save",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "product discovery and unknown Check leave original untouched",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "product cancellation requires second confirmation and dismissal sends nothing",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "lost real cancellation response preserves queue row and durable original decision",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "cold product recovery repeats only original cancellation with preserved original",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "real cache cleanup and export preserve shared booking/transport journal",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "two real tabs serialize original retry/cancel through Web Locks",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "real global sign-out preserves original and successor session cannot execute it",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "successor real sign-in may cancel actor-owned original",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "real browser password/TOTP and Family bootstrap",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "complete reader retains catalog UUIDs, per-leg code and microsecond clock",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "qualified coordinator saves through actual Axios/SDK and rereads the same canonical child IDs",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "cold page reload restores real Auth and browser IndexedDB with stable route identities",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "concurrent same-form submits join one original execution",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "lost real commit acknowledgement retains exact original and generic flush never executes it",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "cold product recovery Check settles real lost commit without another route save",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "product discovery and unknown Check leave original untouched",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "product cancellation requires second confirmation and dismissal sends nothing",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "lost real cancellation response preserves queue row and durable original decision",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "cold product recovery repeats only original cancellation with preserved original",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "real cache cleanup and export preserve shared booking/transport journal",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "two real tabs serialize original retry/cancel through Web Locks",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "real global sign-out preserves original and successor session cannot execute it",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "successor real sign-in may cancel actor-owned original",
+        "passed": true
+      }
+    ],
+    "faults": [
+      {
+        "profile": "desktop",
+        "kind": "committed-response-lost"
+      },
+      {
+        "profile": "desktop",
+        "kind": "save-blocked-before-send"
+      },
+      {
+        "profile": "desktop",
+        "kind": "cancelled-response-lost"
+      },
+      {
+        "profile": "desktop",
+        "kind": "save-blocked-before-send"
+      },
+      {
+        "profile": "desktop",
+        "kind": "save-blocked-before-send"
+      },
+      {
+        "profile": "phone",
+        "kind": "committed-response-lost"
+      },
+      {
+        "profile": "phone",
+        "kind": "save-blocked-before-send"
+      },
+      {
+        "profile": "phone",
+        "kind": "cancelled-response-lost"
+      },
+      {
+        "profile": "phone",
+        "kind": "save-blocked-before-send"
+      },
+      {
+        "profile": "phone",
+        "kind": "save-blocked-before-send"
+      }
+    ]
+  },
+  "binding": {
+    "SQL_proof_sha256": "8f67610374578d2da9b181fefe3a1f5cd6561f1e1c8d9ec1e3da2f4781e40bba",
+    "client_read_proof_sha256": "88deec91877d66c7dab25bf1194c84fc05a4b1c8a3a57acdc315b1d04ab1cde5",
+    "compiled_read_contract_sha256": "1e5fdcc70d9ae75ffc1ff49d5968bb8d0901a0783d53532deb9ffb6645ea4cdb",
+    "browser_proof_sha256": "0ef4fc38e49d06d93fdf85265e35b759eadd55e5ff224b7d1c7016e72af23d52",
+    "application_inputs_sha256": "32444c892e99b26e139f0798e2e3d8f81edb7172ff848c0e4a5484687a1b4c84",
+    "compiled_browser_artifact_manifest_sha256": "82566547d66fd426efdbaf63582e2281138b2d4c7cc90463a1899a980b7ee220",
+    "fixture_source_sha256": {
+      "client/tests/browser/transport-document/fixture.tsx": "594c0a0dd2f896d13500714b3b62f663a407f0e842b94e2ff38aa6210c347eab",
+      "client/tests/browser/transport-document/index.html": "4a24451d19d4a497d74f99c196855b50e6265af9a1f56bcac442609614d13d5b",
+      "client/tests/browser/transport-document/run.mjs": "49c90bc31e34d301f2bb3be1fb2ffa13a047ab3eb3d10a14f580ab609b0f77bb",
+      "supabase/tests/transport_documents_browser.py": "d3737fea74478f33ddc0c5a34e8cb96371cde8bdd9aadd66679ccf4972451f37",
+      "supabase/tests/booking_creation_http.py": "8112901f90a433c9bc0811eb992f40af07b4f4e7b8f962e81955082736f0b745",
+      "supabase/tests/booking_creation_http_fixture.py": "de130584bcd73748eaff0ea6187a40487d3f47ddc3e4fae9bbf5e93aa78eff33"
+    },
+    "backend_source_sha256": {
+      "supabase/tests/transport_documents_browser.py": "d3737fea74478f33ddc0c5a34e8cb96371cde8bdd9aadd66679ccf4972451f37",
+      "supabase/migrations/20261130022837_family_transport_leg_clock_contract.sql": "ef271920533ca12a1bcba15f842013471ee33b4d15bd744f13cc088bda4c881f",
+      "supabase/migrations/20261130024652_family_transport_leg_timing_persistence.sql": "bc42e0ff4b07a385c8cbe428c8045eb3b902ba6acaa9fbcbb9aecb383fda4108",
+      "supabase/migrations/20261130030657_family_transport_document_domain.sql": "ba3e4519dd4f3b819030f51891b605d319a208ae91edc6f5df7d526ec6c006f7",
+      "supabase/migrations/20261130033804_family_observed_transport_documents.sql": "7bd85fdc8cea55a477d1845e587b579c9d13f77869ca41dce230ad747b8c2aa9",
+      "supabase/migrations/20261130041043_family_transport_booking_snapshot.sql": "ffbf6e0f31db9b9ef2152657ef24b8db3de8cf422385d77480c4b91a1c976301",
+      "client/tests/fixtures/transport-document-v1.json": "38eab9ddf2e2f1c9049261062173a381ba38711d7d0196d65831a6433b13f51e",
+      "supabase/tests/booking_creation_http.py": "8112901f90a433c9bc0811eb992f40af07b4f4e7b8f962e81955082736f0b745",
+      "supabase/tests/booking_creation_http_fixture.py": "de130584bcd73748eaff0ea6187a40487d3f47ddc3e4fae9bbf5e93aa78eff33"
+    },
+    "tested_source_reconstruction": {
+      "parent_index": "7c3c5fb187b834372a1a9f3c57ed004c763a4d80",
+      "files": 11385,
+      "application_inputs_sha256": "32444c892e99b26e139f0798e2e3d8f81edb7172ff848c0e4a5484687a1b4c84",
+      "manifest_sha256": "b7312b494ea703a9e32ea97df23360c86ea288ce981191f4466fc70b2df2b7f4",
+      "current_source_matches_tested": true
+    },
+    "frozen_v2_reference_commit": "7c3c5fb187b834372a1a9f3c57ed004c763a4d80",
+    "frozen_v2_fixture_sha256": "7c31e35260ba5f91ad437f0e93250047d53e4c04284a2e0174aa716abc917a1f",
+    "frozen_fixture_only_type_import_and_provenance_comment_changed": true
+  },
+  "verified": [
+    "Complete original is retained before SDK send; repeated same-form submits join one execution. Changed forms/originals and source/path/header/query/base mismatches cannot dispatch a different command.",
+    "Committed reply loss recovers by exact outcome without another save. A failed current read retains the committed original for refresh.",
+    "Unknown Check is read-only. Confirmed cancellation, lost cancellation replies, cold completion and two-tab retry/cancel preserve a single terminal meaning.",
+    "Real global sign-out preserves queue/journal data; successor real sign-in can resolve/cancel actor-owned work but cannot execute an earlier session original.",
+    "Real cleanup/export preserve the v3 journal; exact prior v2 and published booking parsers hold it opaque rather than rewriting it. Generic replay never dispatches schema-4 originals.",
+    "Complete reader validates raw/canonical headers, route/source identities, references, day observations and matching revisions before publication; a late local-session response is refused.",
+    "Actual SQL/HTTP snapshots retain numbered-day and independent clock facts. A deterministic concurrent edit cannot mix old headers with newer document events.",
+    "Primary outcome route is aligned with SDK p_cancel:false enforcement while complete saves and cancellation remain closed."
+  ],
+  "cleanup": {
+    "database_fixture": {
+      "only_owned_resources_removed": true,
+      "RAM_released": true,
+      "source_untouched": true,
+      "hosted_changes": 0
+    },
+    "browser_fixture": {
+      "only_owned_resources_removed": true,
+      "RAM_released": true,
+      "source_untouched": true,
+      "hosted_changes": 0
+    },
+    "browser_private_credential_payload_removed": true
+  },
+  "source_review": {
+    "private_review_only": true,
+    "exact_exclusions": 716,
+    "all_previous_713_rows_unchanged": true,
+    "new_private_paths": [
+      "supabase/migrations/20261130041043_family_transport_booking_snapshot.sql",
+      "supabase/tests/transport_booking_read.py",
+      "supabase/tests/transport_documents_browser.py"
+    ],
+    "all_website_API_client_test_and_build_material_retained": true,
+    "published": false
+  },
+  "remaining": [
+    "B02c3c3 explicit observed legacy conversion and lossless preservation of preexisting facts.",
+    "B02c3d linked stays/companions and Family governance; B02c3e every native transport form field including separately qualified automated transit.",
+    "B02d complete native create/edit/retry/reload/denial and saved-trip/service-worker/older-App rollback acceptance, then controlled source/build/database rollout."
+  ],
+  "production": {
+    "last_recorded_Cloudflare_version": "622b35b1-e2a6-4b65-921a-1f0601212037",
+    "hosted_schema": 195,
+    "hosted_changes": false,
+    "new_native_admission": false,
+    "v5_2_2_deferred": true
+  },
+  "documentation": [
+    "docs/family-integration/transport-document-client.md",
+    "client/tests/browser/transport-document/README.md"
+  ]
+}

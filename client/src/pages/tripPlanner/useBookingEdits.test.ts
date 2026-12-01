@@ -522,6 +522,18 @@ describe('useBookingEdits', () => {
 })
 
 describe('P04r raw booking callback refuses before companion writes', () => {
+  it.each([false, true])('a raw transport callback cannot bypass the observed form (released: %s)', async released => {
+    const release = installPlannerBookingPort({ open: async () => { throw new Error('Use observed form'); } });
+    try {
+      const { result, rerender } = renderEdits();
+      if (released) { release(); rerender({ ...fixed }); }
+      const afterSave = vi.fn();
+      await act(async () => { await result.current.handleSaveTransport({ type: 'flight', title: 'Raw transport', create_budget_entry: true }, { afterSave }); });
+      expect(actions.addReservation).not.toHaveBeenCalled(); expect(actions.updateReservation).not.toHaveBeenCalled();
+      expect(actions.loadBudgetItems).not.toHaveBeenCalled(); expect(afterSave).not.toHaveBeenCalled();
+      expect(fixed.setShowTransportModal).not.toHaveBeenCalled(); expect(toast.error).toHaveBeenCalled();
+    } finally { release(); }
+  });
   it('an imported hotel cannot create or update a place before the guarded booking fails', async () => {
     const release = installPlannerBookingPort({ open: async () => { throw new Error('Use observed form'); } });
     try {

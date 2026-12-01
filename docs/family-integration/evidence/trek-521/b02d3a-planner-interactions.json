@@ -1,0 +1,190 @@
+{
+  "format": "family-planner-interactions-evidence.v1",
+  "date": "2026-11-30",
+  "stage": "B02d3a",
+  "source_commit": "667286425e7444fbbf254b1c25f76900dccead71",
+  "scope": "Normal src/main/App native transport card/detail/edit/create, undated numbered-day departure, Trip date assignment and cold retained committed-save recovery at desktop and phone widths.",
+  "validation": {
+    "client_tests": 2017,
+    "client_suites": 67,
+    "real_main_App_desktop_phone_checks": 10,
+    "distinct_complete_read_HTTP_SQL_checks": 11,
+    "local_schema_migrations": 210,
+    "existing_read_migration_rollback_rechecked": true,
+    "real_committed_reply_losses": 2,
+    "original_transport_save_requests": 6,
+    "duplicate_save_during_cold_outcome_recovery": false,
+    "exact_original_PostgreSQL_text_preserved": true,
+    "independent_file_and_cost_links_preserved": true,
+    "created_bookings_SQL_verified": 2,
+    "client_TypeScript": true,
+    "scoped_lint_errors": 0,
+    "scoped_lint_warnings": 47,
+    "baseline_warnings": 47,
+    "new_or_increased_warning_groups": 0,
+    "MapLibre_website_fixture_build": true,
+    "QA_bridge_absent_from_normal_build": true,
+    "source_review_tests": 12,
+    "component_source_tests": 27,
+    "bounded_changed_source_scan_files": 7,
+    "all_owned_resources_cleaned": true,
+    "failures": 0,
+    "skipped": 0,
+    "canvas_TypeScript": true,
+    "metadata_JSON_and_bounded_credential_scan_files": 3
+  },
+  "source_sha256": {
+    "client/src/mobile/screens/trip/sheets/MTripSheets.tsx": "0f3f24be6220040647d21899f1b34d9d15a22f29a70a1edf3c3f0f7f18cd0e5f",
+    "client/src/pages/TripPlannerPage.tsx": "bb6f0c481c9cf26d08eeff40b5ec8957bb980cdb66305341c8926d8f100b798e",
+    "client/tests/browser/planner-interactions/README.md": "0d67ae6b6defaa3f03053051fe809936a9f17dd036a370f21172cf0816a613b9",
+    "client/tests/browser/planner-interactions/app.tsx": "9a5310c4dbce5b6b6f740bf44538e65b8059525fb88a9613d74c963163b71a72",
+    "client/tests/browser/planner-interactions/index.html": "95859f57d94629de74ca85d69a6d09216398ed07d2b0f8b10315cf9eedd2b7b9",
+    "client/tests/browser/planner-interactions/run.mjs": "950cf14b49e1da20659d479d0bab22f747ad749d509d081cb465f9a587e1d2a6",
+    "supabase/tests/planner_interactions_browser.py": "8fcf15b64fab393826a49f2440d8c60e7d03d6c082acd7c9874ed70963ce4a63"
+  },
+  "private_source_boundary": {
+    "source_commit": "667286425e7444fbbf254b1c25f76900dccead71",
+    "exclusions": 739,
+    "all_previous_738_rows_byte_exact": true,
+    "new_private_paths": [
+      "supabase/tests/planner_interactions_browser.py"
+    ],
+    "all_client_test_API_build_material_retained": true,
+    "published": false
+  },
+  "pending_new_migration": null,
+  "unchanged_pending_migrations": 15,
+  "browser_proof_sha256": "6a802a81b6d4b1f84f8f39afbfe1dcb7e92faf2bf4596f320cd3eee5f43e01b4",
+  "browser_application_inputs_sha256": "c5116dfba70627d9ea690d60629ea4797b7099411342728f24170891c92a4746",
+  "browser_verified_application_files": 11470,
+  "browser_cases": [
+    {
+      "profile": "desktop",
+      "label": "actual protected App loads complete undated planner and independent lodging/transport facts",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "actual transport card/detail/editor saves a note while preserving exact clocks, routes and source observations",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "native transport creation preserves a selected numbered day and microseconds without inventing dates or offsets",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "date assignment preserves day/stay identities, independent hotel dates and relative transport clocks while resolving the selected day",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "cold actual App recovery checks a lost committed reply and refreshes the complete planner without a duplicate save",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "actual protected App loads complete undated planner and independent lodging/transport facts",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "actual transport card/detail/editor saves a note while preserving exact clocks, routes and source observations",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "native transport creation preserves a selected numbered day and microseconds without inventing dates or offsets",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "date assignment preserves day/stay identities, independent hotel dates and relative transport clocks while resolving the selected day",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "cold actual App recovery checks a lost committed reply and refreshes the complete planner without a duplicate save",
+      "passed": true
+    }
+  ],
+  "complete_read_HTTP_SQL_checks": [
+    "anonymous is refused without changing business rows",
+    "AAL1 is refused without changing business rows",
+    "foreign Family is refused without changing business rows",
+    "missing Trip is refused without changing business rows",
+    "owner reads the complete current published graph without a write",
+    "travelling child reads the complete current published graph without a write",
+    "anon cannot execute the new private read",
+    "service_role cannot execute the new private read",
+    "definer ownership, fixed path and explicit authenticated grant pass local catalog audit",
+    "concurrent calendar writer serializes the aggregate; every component sees the same new revision",
+    "a still-signed JWT with a revoked live session cannot read the private graph"
+  ],
+  "faults": [
+    {
+      "profile": "desktop",
+      "kind": "real-committed-reply-lost"
+    },
+    {
+      "profile": "phone",
+      "kind": "real-committed-reply-lost"
+    }
+  ],
+  "build_context": {
+    "source_commit": "667286425e7444fbbf254b1c25f76900dccead71",
+    "profile": "isolated-task-planner-packing-v1",
+    "representative_family_fixture": true,
+    "production_release_build": false,
+    "map_distribution": "maplibre-only-v1",
+    "metadata_shipped_as_browser_asset": false,
+    "external_runtime_services_invoked": false
+  },
+  "build_configuration": "Existing isolated MapLibre website fixture; not a production release binding.",
+  "fix": {
+    "trigger": "A committed transport save hydrates the complete planner, briefly pausing its publication and derived permissions.",
+    "before": "Desktop and phone hosts unmounted the active editor while transport actions were unavailable; publication then reopened a new form and lost the original completion callback.",
+    "after": "Hosts retain the already-open editor until its original operation settles or the user closes it. Launch admission, form source/session fences and backend authorization remain unchanged.",
+    "authority": "No new UI writer admission, RPC, capability or permission grant."
+  },
+  "qualified_invariants": [
+    "Canonical numbered day and lodging identities survive ordinary Trip date assignment.",
+    "Independent hotel booking dates remain unchanged.",
+    "A selected relative transport day gains its civil date while full microseconds and unknown UTC offset remain intact.",
+    "Existing complete transport header/route/clocks/source observations survive a note-only edit.",
+    "A lost actual committed response is checked after cold normal App reload without another save.",
+    "Legacy original SQL text and independent file/cost links remain intact."
+  ],
+  "qualification_limits": {
+    "full_src_main_App_entry": true,
+    "listed_native_calendar_transport_flows": true,
+    "all_App_routes_or_roles": false,
+    "remaining_full_planner_authority_matrix": false,
+    "frozen_older_App": false,
+    "service_worker": false,
+    "complete_offline_cache": false,
+    "realtime_delivery": false,
+    "official_mobile": false,
+    "live_provider_availability": false,
+    "default_hosted_admission": false,
+    "hosted_acceptance": false,
+    "source_published": false,
+    "hosted_changes": 0
+  },
+  "providers": {
+    "requests_aborted": true,
+    "origins": [
+      "https://api.frankfurter.dev",
+      "https://tile.openstreetmap.org"
+    ],
+    "live_availability_claim": false
+  },
+  "verification_corrections": [
+    "Scoped Edit to the opened named booking dialog instead of same-named background card actions.",
+    "Waited for the full editor to close, rather than its Save label temporarily changing to Saving.",
+    "The stronger wait reproduced the native host lifetime defect; both hosts now preserve the original editor through the permission pause."
+  ],
+  "reproduction": "client/tests/browser/planner-interactions/README.md",
+  "next": "B02d3b remaining full-planner authority/session acceptance and frozen older-client compatibility; B02d3c service-worker lifecycle; then B02d4 fresh recovery, complete migration rollback, exact source/runtime staging and hosted acceptance before rollout."
+}

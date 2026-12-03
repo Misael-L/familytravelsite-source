@@ -1,0 +1,147 @@
+{
+  "format": "family-ordinary-booking-timing-storage-evidence.v1",
+  "stage": "B02e3c3b1",
+  "date": "2026-12-01",
+  "user_timezone": "America/New_York",
+  "recorded_at": "2026-12-01T12:45:21.670705+00:00",
+  "status": "locally_qualified_private_storage_complete_observed_writer_pending",
+  "implementation_commit": "34d77dcb404d4349b701558d9279c0b6d5dae19d",
+  "preceding_evidence": "docs/family-integration/evidence/trek-521/b02e3c3a-ordinary-timing-contract.json",
+  "architecture": {
+    "tables": [
+      "public.trip_reservation_timings",
+      "public.trip_reservation_timing_events"
+    ],
+    "one_common_zone": true,
+    "complete_typed_event_pair": true,
+    "civil_dates_reuse_existing_calendar_authority": true,
+    "same_Trip_day_composite_FK": true,
+    "no_legacy_backfill": true,
+    "exact_header_projection_checked": true,
+    "explicit_legacy_replacement_pending": true
+  },
+  "qualification": {
+    "SQL_Auth_API_cases": 194,
+    "new_storage_cases": 33,
+    "prior_temporal_cases": 109,
+    "prior_ordinary_cases": 52,
+    "failed": 0,
+    "skipped": 0,
+    "real_Auth_TOTP_PostgREST": true,
+    "claim_injection": false,
+    "forced_migration_rollback_at_22012": true,
+    "patched_function_bodies": [
+      "build_family_export_v1(uuid)",
+      "copy_family_trip_v1(uuid,uuid,text)"
+    ],
+    "all_other_prior_function_bodies_unchanged": true,
+    "all_prior_ACLs_unchanged": true,
+    "prior_booking_graph_unchanged_on_migration": true,
+    "source_frozen_before_execution": true,
+    "SQL_proof_sha256": "cb6e61696b7f272a013193841f9591ad5cef1e4ed5243823de157fc31333dc80",
+    "frontend_cases": 211,
+    "new_state_codec_cases": 10,
+    "frontend_files": 5,
+    "frontend_failed": 0,
+    "frontend_skipped": 0,
+    "frontend_report_sha256": "7ad04fb1edc45255983edecd8d239a56cfb340789846bf084e3d69a30494cd00",
+    "actual_SQL_state_client_roundtrip_cases": 4,
+    "actual_SQL_state_client_roundtrip_proof_sha256": "02249313bbaee148b7e978ec6896a5231f1f31597480d43e78e9f70a54cd5fa2",
+    "client_TypeScript": true,
+    "targeted_lint_errors": 0,
+    "targeted_lint_warnings": 0,
+    "owned_fixture_cleanup": {
+      "only_owned_resources_removed": true,
+      "RAM_released": true,
+      "source_untouched": true,
+      "hosted_changes": 0
+    },
+    "diagnostic_fixture_cleanups": [
+      {
+        "only_owned_resources_removed": true,
+        "RAM_released": true,
+        "source_untouched": true,
+        "hosted_changes": 0
+      },
+      {
+        "only_owned_resources_removed": true,
+        "RAM_released": true,
+        "source_untouched": true,
+        "hosted_changes": 0
+      },
+      {
+        "only_owned_resources_removed": true,
+        "RAM_released": true,
+        "source_untouched": true,
+        "hosted_changes": 0
+      },
+      {
+        "only_owned_resources_removed": true,
+        "RAM_released": true,
+        "source_untouched": true,
+        "hosted_changes": 0
+      },
+      {
+        "only_owned_resources_removed": true,
+        "RAM_released": true,
+        "source_untouched": true,
+        "hosted_changes": 0
+      }
+    ],
+    "component_export_contract_cases": 27,
+    "canvas_TypeScript": true,
+    "canvas_ledger_equal": true
+  },
+  "acceptance": [
+    "Unknown clocks persist without fabricated dates, offsets or instants; explicit empty pair remains classified and a no-op preserves all timing/Trip/calendar/history bytes.",
+    "Real calendar assignment preserves unconfirmed numbered-day identity and advances timing revision. Confirmed day movement and reversed observed day ordering refuse atomically.",
+    "Existing v2 text/ordinary type edits preserve timing. Partial calendar/header edits cannot mutate a classified aggregate through older commands. Historical v1/v2 originals and preexisting proposals retain their behavior.",
+    "Real copy remaps undated day IDs and preserves confirmed civil instants/calendar facts; exact original retry does not duplicate. Existing Family export includes both normalized tables without Auth tokens/session IDs.",
+    "Only exact copy/export function bodies are patched. Both new tables deny browser/service access, private helpers have fixed empty search paths and no execute grants, and no new public timing RPC is created."
+  ],
+  "source_sha256": {
+    "supabase/migrations/20261201122231_family_ordinary_booking_timing_storage.sql": "0261afbf6a96c5a85203282ad02d5650c857807aabf85474f60268cd119b0809",
+    "supabase/tests/ordinary_booking_timing_storage.py": "1cd491860db61fa6c12d8bbf84f83fdc4c98a07441dac4a2b9e9d1ed0700bd7d",
+    "client/src/integrations/family/ordinaryBookingTimingStateContract.ts": "2e33418569635a603ec8f6b00afdc29858b273c3f4c1ba4813749dfff4322a87",
+    "client/src/integrations/family/ordinaryBookingTimingStateContract.test.ts": "08f4d8730acd09d84236d2e3d47760ee7559c914e081729b396c6910af7d777d",
+    "docs/family-integration/ordinary-booking-timing-contract.md": "20d6fca63a6820f72c215fd1e418abf8bf01a854e23b09171e66a1735988ca2e"
+  },
+  "migration": {
+    "file": "supabase/migrations/20261201122231_family_ordinary_booking_timing_storage.sql",
+    "candidate_schema": 219,
+    "new_tables": 2,
+    "public_timing_RPC_added": false,
+    "hosted_applied": false
+  },
+  "production": {
+    "schema_last_qualified": 210,
+    "Cloudflare_version_last_qualified": "6203bbd3-005c-41ea-9653-82b1a063187e",
+    "hosted_observation_this_batch": false,
+    "hosted_mutations": 0
+  },
+  "QA_reactivations": 0,
+  "source_published": false,
+  "Cloudflare_activated": false,
+  "normal_writer_or_reviewer_admission_changed": false,
+  "limits": [
+    "The private replacement helper requires its complete parent to apply exact calendar/header facts atomically. It is not authorization, an original-operation protocol or a public timing writer.",
+    "Observed save/propose/review/cancel/outcome support, exact write permits and explicit legacy replacement remain next. Legacy instants are refused rather than inferred.",
+    "Coherent website timing read/forms, actual timed browser acceptance, imports, complete prior-App/service-worker compatibility and production rollout remain separate. Trip Trash/restore is covered; this is not new per-booking Trash admission."
+  ],
+  "next": "B02e3c3b2: complete versioned observed timing save/propose/review/cancel/outcome originals, precise compatibility write permits, explicit legacy replacement and coordinated calendar acceptance. Then B02e3c3c coherent read/shared timing forms and recovery, B02e3c3d actual desktop/phone timing browser/API acceptance, B02e3c4 hotel/stay companions, B02e3c5 complete form acceptance and B02e4 controlled rollout. Normal startup admission stays unchanged; TREK v5.2.2 remains deferred.",
+  "private_component": {
+    "previous_exclusions": 783,
+    "previous_rows_preserved": 783,
+    "private_exclusions": 785,
+    "new_private_paths": [
+      "supabase/migrations/20261201122231_family_ordinary_booking_timing_storage.sql",
+      "supabase/tests/ordinary_booking_timing_storage.py"
+    ],
+    "frontend_sources_omitted": false
+  },
+  "copy_correction": {
+    "problem": "The existing copy reconstructed booking dates from optional itinerary-day links, dropping independent civil dates without those links.",
+    "behavior": "Copy the independent calendar facts of every mapped booking before inserting timing aggregates; preserve dates outside the itinerary and bookings without a timing aggregate. Retry continues to return its existing immutable receipt.",
+    "qualified_by": "Real API copy cases for confirmed civil clocks and an unclassified booking with independent dates and no day links."
+  }
+}

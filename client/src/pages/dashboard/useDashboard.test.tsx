@@ -13,9 +13,10 @@ import { buildUser, buildTrip } from '../../../tests/helpers/factories';
 import { addListener } from '../../api/websocket';
 import { TranslationProvider } from '../../i18n/TranslationContext';
 import { useAuthStore } from '../../store/authStore';
+import { tripsApi } from '../../api/client';
 import * as familyRuntime from '../../integrations/family/runtime';
 import { useDashboard } from './useDashboard';
-import type { DashboardTrip } from './dashboardModel';
+import type { DashboardTrip, HeroBundle } from './dashboardModel';
 
 // Retrying reloads the user, and loadUser registers the background sync
 // triggers: a 30 s heartbeat and window listeners that nothing here
@@ -58,8 +59,8 @@ function createWrapper(entry: string) {
   };
 }
 
-async function mountLoaded(entry = '/dashboard') {
-  const view = renderHook(() => useDashboard(), { wrapper: entry === '/dashboard' ? wrapper : createWrapper(entry) });
+async function mountLoaded(entry = '/dashboard', options?: Parameters<typeof useDashboard>[0]) {
+  const view = renderHook(() => useDashboard(options), { wrapper: entry === '/dashboard' ? wrapper : createWrapper(entry) });
   await waitFor(() => expect(view.result.current.isLoading).toBe(false));
   return view;
 }
@@ -386,6 +387,82 @@ describe('useDashboard', () => {
     const { result } = await mountLoaded();
 
     await waitFor(() => expect(result.current.heroBundle).toBeNull());
+  });
+
+  it('loads and refreshes the mobile dashboard without requesting a hero bundle', async () => {
+    const bundle = vi.spyOn(tripsApi, 'bundle');
+    try {
+      const { result } = await mountLoaded('/dashboard', { loadHeroBundle: false });
+      await waitFor(() => expect(result.current.stats?.totalTrips).toBe(2));
+      await waitFor(() => expect(result.current.upcoming).toHaveLength(1));
+      expect(result.current.spotlight?.id).toBe(TOKYO.id);
+      expect(result.current.heroBundle).toBeNull();
+      tripsHandler([PARIS], [ROME]);
+      await act(async () => { await result.current.refreshQuietly(); });
+      expect(result.current.spotlight?.id).toBe(PARIS.id);
+      expect(bundle).not.toHaveBeenCalled();
+    } finally { bundle.mockRestore(); }
+  });
+
+  it('clears disabled hero data and ignores a reply from before the option was disabled', async () => {
+    let release!: (value: HeroBundle) => void;
+    const held = new Promise<HeroBundle>(resolve => { release = resolve; });
+    const stale = { members: [{ id: 1, username: 'Earlier reader' }], places: [] };
+    const fresh = { members: [{ id: 2, username: 'Current reader' }], places: [] };
+    const bundle = vi.spyOn(tripsApi, 'bundle').mockReturnValueOnce(held).mockResolvedValue(fresh);
+    try {
+      const view = renderHook(({ loadHeroBundle }) => useDashboard({ loadHeroBundle }), {
+        wrapper, initialProps: { loadHeroBundle: true },
+      });
+      await waitFor(() => expect(bundle).toHaveBeenCalledTimes(1));
+      view.rerender({ loadHeroBundle: false });
+      await act(async () => { release(stale); await held; });
+      expect(view.result.current.heroBundle).toBeNull();
+      view.rerender({ loadHeroBundle: true });
+      await waitFor(() => expect(view.result.current.heroBundle).toEqual(fresh));
+      view.rerender({ loadHeroBundle: false });
+      expect(view.result.current.heroBundle).toBeNull();
+      expect(bundle).toHaveBeenCalledTimes(2);
+    } finally { bundle.mockRestore(); }
+  });
+
+  it('keeps the new spotlight bundle when the previous trip replies later', async () => {
+    let release!: (value: HeroBundle) => void;
+    const held = new Promise<HeroBundle>(resolve => { release = resolve; });
+    const fresh = { members: [{ id: 2, username: 'Paris reader' }], places: [] };
+    const bundle = vi.spyOn(tripsApi, 'bundle').mockReturnValueOnce(held).mockResolvedValue(fresh);
+    try {
+      const { result } = await mountLoaded();
+      await waitFor(() => expect(bundle).toHaveBeenCalledWith(TOKYO.id));
+      tripsHandler([PARIS], [ROME]);
+      await act(async () => { await result.current.refreshQuietly(); });
+      await waitFor(() => expect(result.current.heroBundle).toEqual(fresh));
+      expect(bundle).toHaveBeenLastCalledWith(PARIS.id);
+      await act(async () => {
+        release({ members: [{ id: 1, username: 'Tokyo reader' }], places: [] });
+        await held;
+      });
+      expect(result.current.heroBundle).toEqual(fresh);
+    } finally { bundle.mockRestore(); }
+  });
+
+  it.each(['account', 'session'] as const)('does not publish a hero reply after %s retirement', async retirement => {
+    let release!: (value: HeroBundle) => void;
+    const held = new Promise<HeroBundle>(resolve => { release = resolve; });
+    const bundle = vi.spyOn(tripsApi, 'bundle').mockReturnValue(held);
+    try {
+      const { result } = await mountLoaded();
+      await waitFor(() => expect(bundle).toHaveBeenCalledTimes(1));
+      act(() => {
+        if (retirement === 'account') useAuthStore.setState({ user: buildUser({ id: 2 }) });
+        else invalidateOfflineSession();
+      });
+      await act(async () => {
+        release({ members: [{ id: 1, username: 'Retired reader' }], places: [] });
+        await held;
+      });
+      expect(result.current.heroBundle).toBeNull();
+    } finally { bundle.mockRestore(); }
   });
 
   it('FE-HOOK-DASH-025: an account without trips has no spotlight at all', async () => {

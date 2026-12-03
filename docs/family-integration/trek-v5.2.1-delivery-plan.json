@@ -1,7 +1,7 @@
 {
   "format": "family-trek-delivery-plan-v1",
-  "date": "2026-11-30",
-  "status": "B02d4b3 locally qualifies the schema210 durable release journal, complete source/website/service bindings, concrete driver, explicit credential handoff and read-only outcome inspection. All33 native driver checks and131 helper tests pass, including normal execution and four lost-receipt cases resolved without repeating actions. The driver verifies four retained offline Edge installations and complete protected Auth policy using GET only; their code/settings need no repeated installation. Three nonce-owned RAM targets were removed. The production product-admission adapter, current hosted preimages and exact website/Worker staging remain B02d4c before hosted acceptance/cutover. Production, all15 migrations and historical profiles are unchanged; v5.2.2 remains deferred.",
+  "date": "2026-12-03",
+  "status": "Backend232 remains live and website6203bbd3 active. The233 successor recipe now passes21 unit,5 operator and20 native full-data recovery/refusal/reconciliation checks on a fresh actual232 capture, preserving303,869 original rows. Prepare/archive/apply the exact one-time operation, then independently verify233 and complete the immutable website native/baseline desktop/phone matrix before publication/activation. QA is retired. Consumed231/232 never replay; v5.2.2 deferred.",
   "objective": "Complete and verify the current Family website: existing unfinished functionality, security fixes and map/provider compatibility. Defer the pinned TREK v5.2.2 upgrade (including v5.2.1) and its new features until baseline closure and an owner resume.",
   "baseline": {
     "website_source": "2380ecd614746041c1398a1d1789a8822b1e3686",
@@ -1908,7 +1908,26 @@
         "docs/family-integration/evidence/trek-521/b02c3a-transport-leg-clock-contract.json",
         "docs/family-integration/transport-leg-timing-contract.md",
         "docs/family-integration/evidence/trek-521/b02c3b1-transport-timing-persistence.json",
-        "docs/family-integration/transport-timing-persistence.md"
+        "docs/family-integration/transport-timing-persistence.md",
+        "docs/family-integration/evidence/trek-521/b02d4d3-production-rollout.json",
+        "docs/family-integration/evidence/trek-521/b02e1-reservation-travelers-foundation.json",
+        "docs/family-integration/evidence/trek-521/b02e2-booking-unit-commands.json",
+        "docs/family-integration/evidence/trek-521/b02e3a-booking-allocation-read.json",
+        "docs/family-integration/evidence/trek-521/b02e3b1-booking-unit-native-save.json",
+        "docs/family-integration/evidence/trek-521/b02e3b2-booking-review-recovery.json",
+        "docs/family-integration/evidence/trek-521/b02e3c1-booking-proposal-workspace.json",
+        "docs/family-integration/evidence/trek-521/b02e3c2a-ordinary-booking-backend.json",
+        "docs/family-integration/evidence/trek-521/b02e3c2b-ordinary-booking-website.json",
+        "docs/family-integration/evidence/trek-521/b02e3c2c-ordinary-booking-browser.json",
+        "docs/family-integration/evidence/trek-521/b02e4c3b1-booking231-frozen-browser.json",
+        "docs/family-integration/evidence/trek-521/b02e4c3b2-booking231-command-package.json",
+        "docs/family-integration/evidence/trek-521/b02e4c3b3-booking231-inactive-staging.json",
+        "docs/family-integration/evidence/trek-521/b02e4c4a-booking231-hosted-preflight.json",
+        "docs/family-integration/evidence/trek-521/b02e4c4b-booking231-stopped-restored.json",
+        "docs/family-integration/evidence/trek-521/b02e4c4b1-booking231-local-timing.json",
+        "docs/family-integration/evidence/trek-521/b02e4c4b2-booking231-timed-command.json",
+        "docs/family-integration/evidence/trek-521/b02e4c4a2-booking231-replacement-preflight.json",
+        "docs/family-integration/evidence/trek-521/b02e4c4b3-booking231-sql-timeout-restored.json"
       ],
       "auxiliary_source_review": {
         "date": "2026-11-29",
@@ -1916,7 +1935,7 @@
         "source_request_branches": 4,
         "scope": "Source/caller/gate preparation only; implementation, admission and phase acceptance status unchanged."
       },
-      "next_local_work": "B02d4c qualify the concrete production planner/product admission adapter and fresh complete website/Worker candidate, bind current hosted Edge/Auth preimages and approved recovery evidence, then rehearse and stage the exact candidate. B02d4d hosted acceptance/cutover still follows. The schema210 mechanisms do not accept synthetic fixture attestations as production product acceptance. Preserve all15 migrations and historical profiles; TREK v5.2.2 remains deferred.",
+      "next_local_work": "Qualify the SQL migration workload locally before another production attempt. Evaluate individually bounded per-migration requests within one physical-owner transaction, retaining whole-group rollback, exact ledger/nonce/identity validation, immutable receipts and the original release/credential/capture bounds. Exercise production-like DDL duration and the private full-data/catalog shape, reply loss and rollback. Only then prepare a fresh nonce/capture/packet for new review. Never replay either consumed attempt. TREK v5.2.2 remains deferred; no outside-chat owner action is needed for local qualification.",
       "substeps": [
         {
           "id": "B02a",
@@ -1926,143 +1945,701 @@
         {
           "id": "B02b",
           "title": "Versioned booking creation and original-operation recovery with explicit companion outcomes",
-          "status": "scoped_creation_production_released_companions_pending_B02c"
+          "status": "production_released_creation_and_linked_companions",
+          "production_evidence": "docs/family-integration/evidence/trek-521/b02d4d3-production-rollout.json"
         },
         {
           "id": "B02c",
           "title": "Transport/stay identities, linked companions and governance",
-          "status": "local_companion_candidates_qualified_combined_recovery_and_App_acceptance_pending_B02d"
+          "status": "production_released_phase_closeout_review_pending",
+          "production_evidence": "docs/family-integration/evidence/trek-521/b02d4d3-production-rollout.json"
         },
         {
           "id": "B02d",
           "title": "Real-backend desktop/phone create/edit/retry/reload and denied/stale-session acceptance",
-          "status": "in_progress_local_App_and_worker_qualified_release_pending",
+          "status": "production_released_hosted_product_and_actual_delivery_verified",
           "steps": [
             {
               "id": "B02d1",
               "title": "Earlier-session unknown sole-reviewer lodging review recovery",
-              "status": "locally_qualified_not_deployed",
-              "evidence": "docs/family-integration/evidence/trek-521/b02d1-stay-review-recovery.json"
+              "status": "qualified_candidate_released_inherited_scope_not_retested_live",
+              "evidence": "docs/family-integration/evidence/trek-521/b02d1-stay-review-recovery.json",
+              "production_evidence": "docs/family-integration/evidence/trek-521/b02d4d3-production-rollout.json"
             },
             {
               "id": "B02d2",
               "title": "Combined native lodging/transport projection and actual App bootstrap",
-              "status": "locally_qualified_not_deployed",
+              "status": "qualified_candidate_released_inherited_scope_not_retested_live",
               "steps": [
                 {
                   "id": "B02d2a",
                   "title": "Complete locked planner/lodging/transport read and ordinary planner composition",
-                  "status": "locally_qualified_not_deployed",
-                  "evidence": "docs/family-integration/evidence/trek-521/b02d2a-complete-planner-read.json"
+                  "status": "qualified_candidate_released_inherited_scope_not_retested_live",
+                  "evidence": "docs/family-integration/evidence/trek-521/b02d2a-complete-planner-read.json",
+                  "production_evidence": "docs/family-integration/evidence/trek-521/b02d4d3-production-rollout.json"
                 },
                 {
                   "id": "B02d2b",
                   "title": "Full main/App and native lodging surface acceptance",
-                  "status": "locally_qualified_not_deployed",
-                  "evidence": "docs/family-integration/evidence/trek-521/b02d2b-native-lodging-app.json"
+                  "status": "qualified_candidate_released_inherited_scope_not_retested_live",
+                  "evidence": "docs/family-integration/evidence/trek-521/b02d2b-native-lodging-app.json",
+                  "production_evidence": "docs/family-integration/evidence/trek-521/b02d4d3-production-rollout.json"
                 }
-              ]
+              ],
+              "production_evidence": "docs/family-integration/evidence/trek-521/b02d4d3-production-rollout.json"
             },
             {
               "id": "B02d3",
               "title": "Full planner, frozen older-client and service-worker lifecycle acceptance",
-              "status": "locally_qualified_not_deployed",
+              "status": "qualified_candidate_released_inherited_scope_not_retested_live",
               "steps": [
                 {
                   "id": "B02d3a",
                   "title": "Actual App calendar/transport interactions and cold committed-save recovery",
-                  "status": "locally_qualified_not_deployed",
-                  "evidence": "docs/family-integration/evidence/trek-521/b02d3a-planner-interactions.json"
+                  "status": "qualified_candidate_released_inherited_scope_not_retested_live",
+                  "evidence": "docs/family-integration/evidence/trek-521/b02d3a-planner-interactions.json",
+                  "production_evidence": "docs/family-integration/evidence/trek-521/b02d4d3-production-rollout.json"
                 },
                 {
                   "id": "B02d3b",
                   "title": "Remaining full-planner authority/session matrix and frozen older-client compatibility",
-                  "status": "locally_qualified_not_deployed",
+                  "status": "qualified_candidate_released_inherited_scope_not_retested_live",
                   "steps": [
                     {
                       "id": "B02d3b1",
                       "title": "Actual App Family authority, concurrent/session refusal and explicit startup recovery",
-                      "status": "locally_qualified_not_deployed",
-                      "evidence": "docs/family-integration/evidence/trek-521/b02d3b1-planner-authority.json"
+                      "status": "qualified_candidate_released_inherited_scope_not_retested_live",
+                      "evidence": "docs/family-integration/evidence/trek-521/b02d3b1-planner-authority.json",
+                      "production_evidence": "docs/family-integration/evidence/trek-521/b02d4d3-production-rollout.json"
                     },
                     {
                       "id": "B02d3b2",
                       "title": "Frozen current-production client and qualified primary-profile compatibility",
-                      "status": "locally_qualified_not_deployed",
+                      "status": "qualified_candidate_released_inherited_scope_not_retested_live",
                       "steps": [
                         {
                           "id": "B02d3b2a",
                           "title": "Bound primary candidate and frozen production pending-save compatibility",
-                          "status": "locally_qualified_not_deployed",
-                          "evidence": "docs/family-integration/evidence/trek-521/b02d3b2a-planner-compatibility.json"
+                          "status": "qualified_candidate_released_inherited_scope_not_retested_live",
+                          "evidence": "docs/family-integration/evidence/trek-521/b02d3b2a-planner-compatibility.json",
+                          "production_evidence": "docs/family-integration/evidence/trek-521/b02d4d3-production-rollout.json"
                         },
                         {
                           "id": "B02d3b2b",
                           "title": "Frozen cleanup/cancellation and primary-candidate authority/session matrix",
-                          "status": "locally_qualified_not_deployed",
-                          "evidence": "docs/family-integration/evidence/trek-521/b02d3b2b-planner-lifecycle.json"
+                          "status": "qualified_candidate_released_inherited_scope_not_retested_live",
+                          "evidence": "docs/family-integration/evidence/trek-521/b02d3b2b-planner-lifecycle.json",
+                          "production_evidence": "docs/family-integration/evidence/trek-521/b02d4d3-production-rollout.json"
                         }
-                      ]
+                      ],
+                      "production_evidence": "docs/family-integration/evidence/trek-521/b02d4d3-production-rollout.json"
                     }
-                  ]
+                  ],
+                  "production_evidence": "docs/family-integration/evidence/trek-521/b02d4d3-production-rollout.json"
                 },
                 {
                   "id": "B02d3c",
                   "title": "Actual App service-worker update and recovery lifecycle",
-                  "status": "locally_qualified_not_deployed",
-                  "evidence": "docs/family-integration/evidence/trek-521/b02d3c-planner-worker.json"
+                  "status": "qualified_candidate_released_inherited_scope_not_retested_live",
+                  "evidence": "docs/family-integration/evidence/trek-521/b02d3c-planner-worker.json",
+                  "production_evidence": "docs/family-integration/evidence/trek-521/b02d4d3-production-rollout.json"
                 }
-              ]
+              ],
+              "production_evidence": "docs/family-integration/evidence/trek-521/b02d4d3-production-rollout.json"
             },
             {
               "id": "B02d4",
               "title": "Fresh recovery, complete migration rollback, exact staging and hosted acceptance",
-              "status": "in_progress_production_admission_and_candidate_staging_pending",
+              "status": "production_released_hosted_product_and_actual_delivery_verified",
               "steps": [
                 {
                   "id": "B02d4a",
                   "title": "Approved fresh backup, cold restore and exact pending-group failure rollback",
-                  "status": "locally_qualified_not_deployed",
-                  "evidence": "docs/family-integration/evidence/trek-521/b02d4a-fresh-recovery-pending-rollback.json"
+                  "status": "qualified_candidate_released_inherited_scope_not_retested_live",
+                  "evidence": "docs/family-integration/evidence/trek-521/b02d4a-fresh-recovery-pending-rollback.json",
+                  "production_evidence": "docs/family-integration/evidence/trek-521/b02d4d3-production-rollout.json"
                 },
                 {
                   "id": "B02d4b",
                   "title": "Schema210 release-window command inventory and finite operator/recovery controls",
-                  "status": "locally_qualified_not_deployed",
+                  "status": "qualified_candidate_released_inherited_scope_not_retested_live",
                   "steps": [
                     {
                       "id": "B02d4b1",
                       "title": "Pinned schema210 command catalog and native pause/rollback/reopen SQL",
-                      "status": "locally_qualified_not_deployed",
-                      "evidence": "docs/family-integration/evidence/trek-521/b02d4b1-schema210-SQL-controls.json"
+                      "status": "qualified_candidate_released_inherited_scope_not_retested_live",
+                      "evidence": "docs/family-integration/evidence/trek-521/b02d4b1-schema210-SQL-controls.json",
+                      "production_evidence": "docs/family-integration/evidence/trek-521/b02d4d3-production-rollout.json"
                     },
                     {
                       "id": "B02d4b2",
                       "title": "Finite CLI context recovery and physical media-owner/HTTP channel",
-                      "status": "locally_qualified_not_deployed",
-                      "evidence": "docs/family-integration/evidence/trek-521/b02d4b2-schema210-CLI-owner.json"
+                      "status": "qualified_candidate_released_inherited_scope_not_retested_live",
+                      "evidence": "docs/family-integration/evidence/trek-521/b02d4b2-schema210-CLI-owner.json",
+                      "production_evidence": "docs/family-integration/evidence/trek-521/b02d4d3-production-rollout.json"
                     },
                     {
                       "id": "B02d4b3",
                       "title": "Exact schema210 release journal, driver and deployment sequence",
-                      "status": "locally_qualified_not_deployed",
-                      "evidence": "docs/family-integration/evidence/trek-521/b02d4b3-schema210-release-driver.json"
+                      "status": "qualified_candidate_released_inherited_scope_not_retested_live",
+                      "evidence": "docs/family-integration/evidence/trek-521/b02d4b3-schema210-release-driver.json",
+                      "production_evidence": "docs/family-integration/evidence/trek-521/b02d4d3-production-rollout.json"
                     }
-                  ]
+                  ],
+                  "production_evidence": "docs/family-integration/evidence/trek-521/b02d4d3-production-rollout.json"
                 },
                 {
                   "id": "B02d4c",
                   "title": "Production planner admission and exact source/runtime candidate staging",
-                  "status": "next"
+                  "status": "qualified_candidate_released_inherited_scope_not_retested_live",
+                  "steps": [
+                    {
+                      "id": "B02d4c1",
+                      "title": "Explicit production planner profile and exact normal App/worker artifact",
+                      "status": "qualified_candidate_released_inherited_scope_not_retested_live",
+                      "evidence": "docs/family-integration/evidence/trek-521/b02d4c1-production-planner-profile.json",
+                      "production_evidence": "docs/family-integration/evidence/trek-521/b02d4d3-production-rollout.json"
+                    },
+                    {
+                      "id": "B02d4c2",
+                      "title": "Concrete product reader, fresh hosted preimages and recovery binding",
+                      "status": "qualified_candidate_released_inherited_scope_not_retested_live",
+                      "evidence": "docs/family-integration/evidence/trek-521/b02d4c2-qualified-admission-recovery.json",
+                      "production_evidence": "docs/family-integration/evidence/trek-521/b02d4d3-production-rollout.json"
+                    },
+                    {
+                      "id": "B02d4c3",
+                      "title": "Exact corresponding source and Worker staging verification",
+                      "status": "qualified_candidate_released_inherited_scope_not_retested_live",
+                      "evidence": "docs/family-integration/evidence/trek-521/b02d4c3-exact-source-Worker-staging.json",
+                      "production_evidence": "docs/family-integration/evidence/trek-521/b02d4d3-production-rollout.json"
+                    }
+                  ],
+                  "production_evidence": "docs/family-integration/evidence/trek-521/b02d4d3-production-rollout.json"
                 },
                 {
                   "id": "B02d4d",
                   "title": "Hosted preflight, controlled cutover and production acceptance",
-                  "status": "planned"
+                  "status": "production_released_hosted_product_and_actual_delivery_verified",
+                  "evidence": "docs/family-integration/evidence/trek-521/b02d4d3-production-rollout.json",
+                  "steps": [
+                    {
+                      "id": "B02d4d1",
+                      "title": "Fresh hosted permission/service/recovery preflight and exact execution package",
+                      "status": "qualified_no_cutover",
+                      "evidence": "docs/family-integration/evidence/trek-521/b02d4d1-hosted-preflight.json"
+                    },
+                    {
+                      "id": "B02d4d2",
+                      "title": "Prepare scoped hosted acceptance, apply exact backend batch and verify flows",
+                      "status": "production_released_hosted_product_and_actual_delivery_verified",
+                      "evidence": "docs/family-integration/evidence/trek-521/b02d4d3-production-rollout.json",
+                      "production_evidence": "docs/family-integration/evidence/trek-521/b02d4d3-production-rollout.json"
+                    },
+                    {
+                      "id": "B02d4d3",
+                      "title": "Publish matching source, activate exact Worker and retire production QA",
+                      "status": "production_released_hosted_product_and_actual_delivery_verified",
+                      "production_evidence": "docs/family-integration/evidence/trek-521/b02d4d3-production-rollout.json",
+                      "evidence": "docs/family-integration/evidence/trek-521/b02d4d3-production-rollout.json"
+                    }
+                  ],
+                  "production_evidence": "docs/family-integration/evidence/trek-521/b02d4d3-production-rollout.json"
+                }
+              ],
+              "production_evidence": "docs/family-integration/evidence/trek-521/b02d4d3-production-rollout.json"
+            }
+          ],
+          "production_evidence": "docs/family-integration/evidence/trek-521/b02d4d3-production-rollout.json"
+        },
+        {
+          "id": "B02e",
+          "title": "Complete ordinary booking fields and explicit traveler allocation",
+          "status": "in_progress_B02e4_startup_candidate_qualified",
+          "steps": [
+            {
+              "id": "B02e1",
+              "title": "Normalized same-Trip/same-Family Person allocation and database invariants",
+              "status": "locally_qualified_not_deployed",
+              "evidence": "docs/family-integration/evidence/trek-521/b02e1-reservation-travelers-foundation.json"
+            },
+            {
+              "id": "B02e2",
+              "title": "Observed allocation commands, atomic creation/edit companions, current authority and original receipts",
+              "status": "locally_qualified_not_deployed",
+              "acceptance": "Keep Direct/Propose authority explicit, compare original roster/booking observations, refuse changed actors and preserve historical v1 receipts; bind copy/conversion before writer admission.",
+              "evidence": "docs/family-integration/evidence/trek-521/b02e2-booking-unit-commands.json"
+            },
+            {
+              "id": "B02e3",
+              "title": "Native ordinary booking read/write admission, full fields, traveler selection and retained recovery",
+              "status": "locally_qualified_pending_B02e4_admission",
+              "acceptance": "Exercise existing details routes and coordinated effects instead of lifting a flag or saving a partial form.",
+              "evidence": "docs/family-integration/evidence/trek-521/b02e3c2c-ordinary-booking-browser.json",
+              "steps": [
+                {
+                  "id": "B02e3a",
+                  "title": "Allocation-coherent complete read, Person projection and native payload contracts",
+                  "status": "locally_qualified_not_deployed",
+                  "evidence": "docs/family-integration/evidence/trek-521/b02e3a-booking-allocation-read.json"
+                },
+                {
+                  "id": "B02e3b",
+                  "title": "Exact original journal/transport recovery and shared native create/edit callbacks",
+                  "status": "locally_qualified_not_deployed",
+                  "acceptance": "Pass explicit selections and preserve Direct/Propose intent; qualify proposal/review cancellation and response loss without rebase or partial saves.",
+                  "evidence": "docs/family-integration/evidence/trek-521/b02e3b2-booking-review-recovery.json",
+                  "steps": [
+                    {
+                      "id": "B02e3b1",
+                      "title": "Shared native booking save, exact original journal and recovery",
+                      "status": "locally_qualified_not_deployed",
+                      "evidence": "docs/family-integration/evidence/trek-521/b02e3b1-booking-unit-native-save.json"
+                    },
+                    {
+                      "id": "B02e3b2",
+                      "title": "Exact reviewer dispatch, outcome and explicit cancellation/recovery",
+                      "status": "locally_qualified_not_deployed",
+                      "acceptance": "Retain original reviewer intent and qualify response loss, successor-session inspection/cancellation and terminal review outcomes before native reviewer admission.",
+                      "evidence": "docs/family-integration/evidence/trek-521/b02e3b2-booking-review-recovery.json"
+                    }
+                  ]
+                },
+                {
+                  "id": "B02e3c",
+                  "title": "Complete ordinary-field and native proposal/review acceptance before admission",
+                  "status": "locally_qualified_pending_B02e4_admission",
+                  "evidence": "docs/family-integration/evidence/trek-521/b02e3c2c-ordinary-booking-browser.json",
+                  "steps": [
+                    {
+                      "id": "B02e3c1",
+                      "title": "Coherent proposal read and shared desktop/phone review/withdrawal UI",
+                      "status": "locally_qualified_not_deployed",
+                      "evidence": "docs/family-integration/evidence/trek-521/b02e3c1-booking-proposal-workspace.json"
+                    },
+                    {
+                      "id": "B02e3c2",
+                      "title": "Ordinary non-hotel type, venue, saved-place and existing-stop fields",
+                      "status": "locally_qualified_not_deployed",
+                      "evidence": "docs/family-integration/evidence/trek-521/b02e3c2c-ordinary-booking-browser.json",
+                      "steps": [
+                        {
+                          "id": "B02e3c2a",
+                          "title": "Normalized ordinary booking v2 backend, integrity and recovery",
+                          "status": "locally_qualified_not_deployed",
+                          "evidence": "docs/family-integration/evidence/trek-521/b02e3c2a-ordinary-booking-backend.json"
+                        },
+                        {
+                          "id": "B02e3c2b",
+                          "title": "Complete website read projection, original protocols and desktop/phone form integration",
+                          "status": "locally_qualified_not_deployed",
+                          "evidence": "docs/family-integration/evidence/trek-521/b02e3c2b-ordinary-booking-website.json"
+                        },
+                        {
+                          "id": "B02e3c2c",
+                          "title": "Actual browser and API acceptance of all ordinary fields",
+                          "status": "locally_qualified_not_deployed",
+                          "evidence": "docs/family-integration/evidence/trek-521/b02e3c2c-ordinary-booking-browser.json"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "B02e3c3",
+                      "title": "Explicit named-zone clocks, overnight/DST choices and legacy preservation",
+                      "status": "locally_qualified_not_deployed",
+                      "evidence": "docs/family-integration/evidence/trek-521/b02e3c3d-timed-booking-browser.json",
+                      "steps": [
+                        {
+                          "id": "B02e3c3a",
+                          "title": "Private temporal contract, client grammar and exact SQL/Auth qualification",
+                          "status": "locally_qualified_not_deployed",
+                          "evidence": "docs/family-integration/evidence/trek-521/b02e3c3a-ordinary-timing-contract.json"
+                        },
+                        {
+                          "id": "B02e3c3b",
+                          "title": "Normalized timing persistence, complete observed commands and legacy/calendar/copy safeguards",
+                          "status": "locally_qualified_not_deployed",
+                          "acceptance": "Keep immutable historical originals; compare complete timing/day observations, govern legacy replacements, preserve independent calendar facts and qualify copy/export before writer admission.",
+                          "evidence": "docs/family-integration/evidence/trek-521/b02e3c3b2-observed-timed-booking-units.json",
+                          "steps": [
+                            {
+                              "id": "B02e3c3b1",
+                              "title": "Normalized storage, calendar/header invariants and copy/export qualification",
+                              "status": "locally_qualified_not_deployed",
+                              "evidence": "docs/family-integration/evidence/trek-521/b02e3c3b1-ordinary-timing-storage.json"
+                            },
+                            {
+                              "id": "B02e3c3b2",
+                              "title": "Complete observed timing commands, exact projection permits, legacy replacement and recovery",
+                              "status": "locally_qualified_not_deployed",
+                              "acceptance": "Keep existing originals exact; compare timing/calendar/day observations, govern explicit legacy replacement, and qualify Direct/Propose/review/cancel/lost-response/session recovery before writer admission.",
+                              "evidence": "docs/family-integration/evidence/trek-521/b02e3c3b2-observed-timed-booking-units.json"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "B02e3c3c",
+                          "title": "Coherent timed read, shared website controls and retained recovery",
+                          "status": "locally_qualified_not_deployed",
+                          "evidence": "docs/family-integration/evidence/trek-521/b02e3c3c2-shared-timing-controls-recovery.json",
+                          "steps": [
+                            {
+                              "id": "B02e3c3c1",
+                              "title": "Coherent timing read and exact native booking projection",
+                              "status": "locally_qualified_not_deployed",
+                              "evidence": "docs/family-integration/evidence/trek-521/b02e3c3c1-coherent-timed-booking-read.json"
+                            },
+                            {
+                              "id": "B02e3c3c2",
+                              "title": "Shared timing create/edit/review controls and immutable request recovery",
+                              "status": "locally_qualified_not_deployed",
+                              "acceptance": "Bind each opening to the checked v4 read and v3 context, retain exact commands and reviewer decisions, preserve v1/v2 originals, and share explicit timing/legacy choices across desktop and phone forms before actual browser acceptance.",
+                              "evidence": "docs/family-integration/evidence/trek-521/b02e3c3c2-shared-timing-controls-recovery.json"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "B02e3c3d",
+                          "title": "Actual desktop/phone timed booking API/browser acceptance",
+                          "status": "locally_qualified_not_deployed",
+                          "evidence": "docs/family-integration/evidence/trek-521/b02e3c3d-timed-booking-browser.json"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "B02e3c4",
+                      "title": "Atomic hotel/stay companions and omitted-field preservation",
+                      "status": "locally_qualified_not_deployed",
+                      "evidence": "docs/family-integration/evidence/trek-521/b02e3c4d-hotel-booking-browser.json",
+                      "steps": [
+                        {
+                          "id": "B02e3c4a",
+                          "title": "Private normalized companion grammar and omitted-field preservation",
+                          "status": "locally_qualified_not_deployed",
+                          "evidence": "docs/family-integration/evidence/trek-521/b02e3c4a-hotel-companion-contract.json"
+                        },
+                        {
+                          "id": "B02e3c4b",
+                          "title": "Observed atomic hotel booking/stay/link/arrival writer, governance and exact recovery",
+                          "status": "locally_qualified_not_deployed",
+                          "evidence": "docs/family-integration/evidence/trek-521/b02e3c4b2-observed-hotel-location-units.json",
+                          "steps": [
+                            {
+                              "id": "B02e3c4b1",
+                              "title": "Observed atomic existing-lodging hotel units, combined authority and exact recovery",
+                              "status": "locally_qualified_not_deployed",
+                              "evidence": "docs/family-integration/evidence/trek-521/b02e3c4b1-observed-hotel-booking-units.json"
+                            },
+                            {
+                              "id": "B02e3c4b2",
+                              "title": "Explicit observed saved-location creation and address companions for hotel bookings",
+                              "status": "locally_qualified_not_deployed",
+                              "evidence": "docs/family-integration/evidence/trek-521/b02e3c4b2-observed-hotel-location-units.json"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "B02e3c4c",
+                          "title": "Coherent hotel read, shared desktop/phone fields and retained recovery",
+                          "status": "locally_qualified_not_deployed",
+                          "acceptance": "Read the v5 independent venue state without legacy fallback after classified clears; share complete desktop/phone hotel fields and explicit retain/create/shared-place choices with affected acknowledgements. Retain exact original v5 commands and reviewer final outcomes through the existing browser recovery lifecycle. Preserve historical protocols, current authority and whole-unit failures; keep normal startup admission off until browser/full-form qualification.",
+                          "evidence": "docs/family-integration/evidence/trek-521/b02e3c4c2-shared-hotel-forms-recovery.json",
+                          "steps": [
+                            {
+                              "id": "B02e3c4c1",
+                              "title": "Locked hotel-aware complete read, canonical projection and shared address initialization",
+                              "status": "locally_qualified_not_deployed",
+                              "evidence": "docs/family-integration/evidence/trek-521/b02e3c4c1-complete-hotel-booking-read.json"
+                            },
+                            {
+                              "id": "B02e3c4c2",
+                              "title": "Shared hotel fields, whole-unit save/review and retained browser recovery",
+                              "status": "locally_qualified_not_deployed",
+                              "evidence": "docs/family-integration/evidence/trek-521/b02e3c4c2-shared-hotel-forms-recovery.json"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "B02e3c4d",
+                          "title": "Actual desktop/phone hotel companion browser/API acceptance",
+                          "status": "locally_qualified_not_deployed",
+                          "acceptance": "Exercise the shared hotel UI against actual owned local schema225 Auth/TOTP/PostgREST, not only DOM transport simulations or independently captured API packets.",
+                          "evidence": "docs/family-integration/evidence/trek-521/b02e3c4d-hotel-booking-browser.json"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "B02e3c5",
+                      "title": "Complete shared form/proposal/review acceptance before admission",
+                      "status": "locally_qualified_not_deployed",
+                      "acceptance": "Complete every supported field/companion and explicit hotel/ordinary type-conversion link/timing policy before normal writer admission; reject unsupported effects as whole units.",
+                      "steps": [
+                        {
+                          "id": "B02e3c5a",
+                          "title": "Explicit conversion grammar and non-writing same-Trip reference resolution",
+                          "status": "locally_qualified_not_deployed",
+                          "evidence": "docs/family-integration/evidence/trek-521/b02e3c5a-booking-type-conversion-contract.json"
+                        },
+                        {
+                          "id": "B02e3c5b1",
+                          "title": "Generic reservation timing invariants and immutable conversion provenance",
+                          "status": "locally_qualified_not_deployed",
+                          "evidence": "docs/family-integration/evidence/trek-521/b02e3c5b1-booking-conversion-storage.json"
+                        },
+                        {
+                          "id": "B02e3c5b2",
+                          "title": "Observed atomic conversion, combined authority, governance and exact recovery",
+                          "status": "locally_qualified_not_deployed",
+                          "evidence": "docs/family-integration/evidence/trek-521/b02e3c5b2-observed-booking-conversions.json"
+                        },
+                        {
+                          "id": "B02e3c5c",
+                          "title": "Coherent conversion reads, legacy compatibility and copy/export lineage",
+                          "status": "locally_qualified_not_deployed",
+                          "evidence": "docs/family-integration/evidence/trek-521/b02e3c5c-booking-conversion-transfer.json"
+                        },
+                        {
+                          "id": "B02e3c5d",
+                          "title": "Shared explicit conversion controls and retained proposal/review recovery",
+                          "status": "locally_qualified_not_deployed",
+                          "steps": [
+                            {
+                              "id": "B02e3c5d1",
+                              "title": "Explicit v6 context, mixed-review validation and retained recovery journals",
+                              "status": "locally_qualified_not_deployed",
+                              "evidence": "docs/family-integration/evidence/trek-521/b02e3c5d1-booking-conversion-journals.json"
+                            },
+                            {
+                              "id": "B02e3c5d2",
+                              "title": "Explicit shared conversion form and active session controls",
+                              "status": "locally_qualified_not_deployed",
+                              "evidence": "docs/family-integration/evidence/trek-521/b02e3c5d2-booking-conversion-forms.json"
+                            },
+                            {
+                              "id": "B02e3c5d3",
+                              "title": "Shared mixed-review presentation and retained recovery controls",
+                              "status": "locally_qualified_not_deployed",
+                              "evidence": "docs/family-integration/evidence/trek-521/b02e3c5d3-booking-conversion-review.json"
+                            }
+                          ],
+                          "evidence": "docs/family-integration/evidence/trek-521/b02e3c5d3-booking-conversion-review.json"
+                        },
+                        {
+                          "id": "B02e3c5e",
+                          "title": "Remaining coordinated fields/effects and complete actual desktop/phone form acceptance",
+                          "status": "locally_qualified_not_deployed",
+                          "evidence": "docs/family-integration/evidence/trek-521/b02e3c5e-complete-booking-browser.json"
+                        }
+                      ],
+                      "evidence": "docs/family-integration/evidence/trek-521/b02e3c5e-complete-booking-browser.json"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "B02e4",
+              "title": "Real backend/native desktop-phone acceptance, compatibility and controlled rollout",
+              "status": "in_progress_frozen_artifact_qualified_operational_package_next",
+              "acceptance": "Qualify the complete schema231 cohort under default desktop/phone website startup and exact retained-client compatibility before normal writer/reviewer admission. Prepare fresh recovery/cutover, source review and controlled rollout; do not infer admission or deployment from fixture-only acceptance.",
+              "evidence": "docs/family-integration/evidence/trek-521/b02e4c3a-booking231-release-preparation.json",
+              "steps": [
+                {
+                  "id": "B02e4a",
+                  "title": "Separate bound complete-booking candidate and normal App startup acceptance",
+                  "status": "locally_qualified_not_deployed",
+                  "evidence": "docs/family-integration/evidence/trek-521/b02e4a-complete-booking-normal-startup.json"
+                },
+                {
+                  "id": "B02e4b",
+                  "title": "Backend native admission and exact retained production-client compatibility",
+                  "status": "locally_qualified_not_deployed",
+                  "evidence": "docs/family-integration/evidence/trek-521/b02e4b2-booking-production-compatibility.json",
+                  "steps": [
+                    {
+                      "id": "B02e4b1",
+                      "title": "Backend declaration and normal native author/reviewer admission",
+                      "status": "locally_qualified_not_deployed",
+                      "evidence": "docs/family-integration/evidence/trek-521/b02e4b1-booking-native-admission.json"
+                    },
+                    {
+                      "id": "B02e4b2",
+                      "title": "Exact retained schema210 production-client compatibility",
+                      "status": "locally_qualified_not_deployed",
+                      "evidence": "docs/family-integration/evidence/trek-521/b02e4b2-booking-production-compatibility.json"
+                    }
+                  ]
+                },
+                {
+                  "id": "B02e4c",
+                  "title": "Separate production profile, fresh recovery/cutover, rollback and frozen source/artifact preparation",
+                  "status": "in_progress_second_attempt_restored210_SQL_workload_qualification_next",
+                  "evidence": "docs/family-integration/evidence/trek-521/b02e4c4b-booking231-stopped-restored.json",
+                  "steps": [
+                    {
+                      "id": "B02e4c1",
+                      "title": "Separate production profile and actual release-build qualification",
+                      "status": "locally_qualified_not_deployed",
+                      "evidence": "docs/family-integration/evidence/trek-521/b02e4c1-booking-production-profile.json"
+                    },
+                    {
+                      "id": "B02e4c2",
+                      "title": "Fresh recovery/cutover capture and complete rollback preparation",
+                      "status": "locally_qualified_hosted_rollout_pending",
+                      "evidence": "docs/family-integration/evidence/trek-521/b02e4c2b3-booking231-release-driver.json",
+                      "steps": [
+                        {
+                          "id": "B02e4c2a",
+                          "title": "Fresh backup, cold restore and exact migration/admission rollback",
+                          "status": "locally_qualified_cutover_controls_pending",
+                          "evidence": "docs/family-integration/evidence/trek-521/b02e4c2a-booking231-fresh-recovery.json"
+                        },
+                        {
+                          "id": "B02e4c2b",
+                          "title": "Exact schema210 to231 cutover controls, physical operator and finite recovery",
+                          "status": "locally_qualified_hosted_rollout_pending",
+                          "evidence": "docs/family-integration/evidence/trek-521/b02e4c2b3-booking231-release-driver.json",
+                          "steps": [
+                            {
+                              "id": "B02e4c2b1",
+                              "title": "Pinned booking231 cutover SQL and finite CLI context recovery",
+                              "status": "locally_qualified_hosted_rollout_pending",
+                              "evidence": "docs/family-integration/evidence/trek-521/b02e4c2b1-booking231-SQL-context-controls.json"
+                            },
+                            {
+                              "id": "B02e4c2b2",
+                              "title": "Retained physical owner, TLS/SCRAM credential channel and HTTP admission",
+                              "status": "locally_qualified_hosted_rollout_pending",
+                              "evidence": "docs/family-integration/evidence/trek-521/b02e4c2b2-booking231-physical-owner.json"
+                            },
+                            {
+                              "id": "B02e4c2b3",
+                              "title": "Durable uncertain-result journal and complete schema231 release driver",
+                              "status": "locally_qualified_hosted_rollout_pending",
+                              "evidence": "docs/family-integration/evidence/trek-521/b02e4c2b3-booking231-release-driver.json"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "B02e4c3",
+                      "title": "Final frozen website source, operational packet and artifact",
+                      "status": "frozen_artifact_packet_and_protected_inactive_staging_qualified",
+                      "evidence": "docs/family-integration/evidence/trek-521/b02e4c3b3-booking231-inactive-staging.json",
+                      "steps": [
+                        {
+                          "id": "B02e4c3a",
+                          "title": "Frozen artifact and exact local qualification/recovery/input packet",
+                          "status": "locally_qualified_not_deployed",
+                          "evidence": "docs/family-integration/evidence/trek-521/b02e4c3a-booking231-release-preparation.json"
+                        },
+                        {
+                          "id": "B02e4c3b",
+                          "title": "Execution/inspection and QA-closeout package; protected inactive staging",
+                          "status": "execution_package_and_protected_inactive_staging_qualified",
+                          "evidence": "docs/family-integration/evidence/trek-521/b02e4c3b3-booking231-inactive-staging.json",
+                          "steps": [
+                            {
+                              "id": "B02e4c3b1",
+                              "title": "Exact frozen-artifact real App browser acceptance and resource cleanup",
+                              "status": "locally_qualified_not_deployed",
+                              "evidence": "docs/family-integration/evidence/trek-521/b02e4c3b1-booking231-frozen-browser.json"
+                            },
+                            {
+                              "id": "B02e4c3b2",
+                              "title": "Exact execution/inspection and approved QA-closeout package",
+                              "status": "locally_qualified_not_deployed",
+                              "evidence": "docs/family-integration/evidence/trek-521/b02e4c3b2-booking231-command-package.json"
+                            },
+                            {
+                              "id": "B02e4c3b3",
+                              "title": "Protected inactive Worker staging and deployment readbacks",
+                              "status": "protected_inactive_staging_qualified_not_activated",
+                              "evidence": "docs/family-integration/evidence/trek-521/b02e4c3b3-booking231-inactive-staging.json"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "B02e4c4",
+                      "title": "Controlled database-first hosted rollout and acceptance",
+                      "status": "in_progress_protected_QA_found_SQL_timeout_website_rollout_held",
+                      "steps": [
+                        {
+                          "id": "B02e4c4a",
+                          "title": "Fresh hosted preimages, MFA/session checks and exact execution approval packet",
+                          "status": "qualified_for_consumed_replacement_fresh_admission_required_for_future_attempt",
+                          "evidence": "docs/family-integration/evidence/trek-521/b02e4c4a-booking231-hosted-preflight.json",
+                          "replacement_evidence": "docs/family-integration/evidence/trek-521/b02e4c4a2-booking231-replacement-preflight.json"
+                        },
+                        {
+                          "id": "B02e4c4b",
+                          "title": "Schema231 cutover, locked capture and durable journal/retirement verification",
+                          "status": "complete_production_backend231_reopened_QA_retired",
+                          "evidence": "docs/family-integration/evidence/trek-521/b02e4c4b-booking231-stopped-restored.json",
+                          "remaining": [],
+                          "local_timing_evidence": "docs/family-integration/evidence/trek-521/b02e4c4b1-booking231-local-timing.json",
+                          "timed_command_evidence": "docs/family-integration/evidence/trek-521/b02e4c4b2-booking231-timed-command.json",
+                          "replacement_preflight_evidence": "docs/family-integration/evidence/trek-521/b02e4c4a2-booking231-replacement-preflight.json",
+                          "latest_stopped_attempt_evidence": "docs/family-integration/evidence/trek-521/b02e4c4b3-booking231-sql-timeout-restored.json",
+                          "SQL_workload_evidence": "docs/family-integration/evidence/trek-521/b02e4c4b4-booking231-full-SQL-workload.json",
+                          "batch_command_evidence": "docs/family-integration/evidence/trek-521/b02e4c4b5-booking231-batch-command.json",
+                          "batch_packet_evidence": "docs/family-integration/evidence/trek-521/b02e4c4b6-booking231-batch-packet.json",
+                          "production_backend_evidence": "docs/family-integration/evidence/trek-521/b02e4c4b7-booking231-backend-cutover.json"
+                        },
+                        {
+                          "id": "B02e4c4c",
+                          "title": "Actual protected-HTTP product acceptance and corresponding-source publication",
+                          "status": "in_progress_local_zone_repair_qualified_fresh232_rollout_pending",
+                          "evidence": "docs/family-integration/evidence/trek-521/b02e4c4c2-booking231-dashboard-workload.json",
+                          "remaining": [
+                            "Freeze/rebuild a new candidate including the locally qualified request and cancellation changes; do not activate the older artifact.",
+                            "Qualify the new protected native desktop/phone matrix with bounded workload/wait observations under the unchanged eight-second limit; the prior hosted timeout cause is not proven.",
+                            "Corresponding-source publication and compatible activation/smoke."
+                          ]
+                        },
+                        {
+                          "id": "B02e4c4d",
+                          "title": "Compatible Cloudflare activation, actual-site smoke and final QA retirement",
+                          "status": "pending_product_timeout_repair_and_source_publication"
+                        }
+                      ],
+                      "evidence": "docs/family-integration/evidence/trek-521/b02e4c4b-booking231-stopped-restored.json"
+                    }
+                  ]
+                },
+                {
+                  "id": "B02e4d",
+                  "title": "Exact artifact and hosted acceptance followed by controlled rollout",
+                  "status": "after_B02e4c"
                 }
               ]
             }
           ]
+        },
+        {
+          "id": "B02f",
+          "title": "Reference-safe booking removal/Trash and original lifecycle recovery",
+          "status": "planned_after_allocation_contract",
+          "acceptance": "Retain or explicitly reconcile stays, files, expenses, visits and allocations; do not expose raw reservation deletion."
+        },
+        {
+          "id": "B02g",
+          "title": "Baseline booking import, automation and remaining governance contexts",
+          "status": "planned",
+          "acceptance": "Connect parser review to qualified creation, preserve complete clocks and requested companions, and implement truthful current Direct/Propose behavior. Unconfigured AI/providers remain unavailable."
+        },
+        {
+          "id": "B02h",
+          "title": "Booking attachment/cost integration across B03 and B04",
+          "status": "open_cross_phase_dependency",
+          "depends_on": [
+            "B03",
+            "B04"
+          ],
+          "acceptance": "Database companions are transactional; uploaded bytes are separately durable, recoverable follow-ups. These dependencies keep B02 open but do not block independent B03/B04 work."
         }
       ],
       "validation": {
@@ -3014,6 +3591,421 @@
           "source_published": false,
           "hosted_changes": 0,
           "private_Auth_and_Family_rows_not_copied": true
+        },
+        "production_planner_profile": {
+          "status": "locally_qualified_current_hosted_admission_pending",
+          "source_commit": "80ec204ef58fe7829b7655cca069249fef095775",
+          "evidence": "docs/family-integration/evidence/trek-521/b02d4c1-production-planner-profile.json",
+          "real_production_profile_App_desktop_phone_checks": 22,
+          "distinct_complete_read_HTTP_SQL_checks": 11,
+          "client_tests": 222,
+          "new_production_profile_tests": 13,
+          "client_suites": 5,
+          "client_TypeScript": true,
+          "scoped_lint_errors": 0,
+          "scoped_lint_warnings": 0,
+          "production_profile": "primary-complete-planner-production-v1",
+          "exact_source_and_production_site_checks_preserved": true,
+          "historical_candidate_preview_and_fallback_behavior_preserved": true,
+          "raw_table_file_unknown_RPC_and_other_sources_refused": true,
+          "real_Auth_MFA_PostgREST": true,
+          "real_IndexedDB_Web_Locks_and_generated_workers": true,
+          "failed_precache_rollback_retained_work_and_signout": true,
+          "legacy_transport_and_lodging_originals_and_independent_companions_preserved": true,
+          "local_schema": 210,
+          "pending_migrations": 15,
+          "new_migrations": 0,
+          "Family_release_build": true,
+          "full_artifact_files": 3799,
+          "precompressed_asset_files": 314,
+          "full_source_vector_files": 11473,
+          "artifact_credential_scan_passed": true,
+          "Cloudflare_dry_run_passed": true,
+          "artifact_unchanged_after_dry_run": true,
+          "current_production_predecessor_verified": true,
+          "hosted_migration_count": 195,
+          "Supabase_status": "ACTIVE_HEALTHY",
+          "required_Edge_functions_active": 4,
+          "owned_RAM_fixture_cleanups": 3,
+          "private_exclusions": 756,
+          "source_published": false,
+          "Worker_uploaded": false,
+          "hosted_changes": 0
+        },
+        "schema210_product_admission": {
+          "status": "locally_qualified_hosted_acceptance_pending",
+          "source_commit": "56c61bd1880ef2d9cb27e4f2d80efa0c434d497c",
+          "evidence": "docs/family-integration/evidence/trek-521/b02d4c2-qualified-admission-recovery.json",
+          "helper_tests": 101,
+          "new_admission_contract_tests": 16,
+          "existing_release_regressions": 85,
+          "native_admission_checks": 14,
+          "real_GoTrue_TOTP_PostgREST": true,
+          "product_qualification_mocked_in_native_rehearsal": false,
+          "unchanged_schema210_driver_accepts_concrete_reader": true,
+          "exact_website_files": 3799,
+          "pinned_current_and_historical_witnesses": 14,
+          "wrong_project_Family_person_MFA_membership_and_revoked_session_refused": true,
+          "changed_evidence_artifact_source_CA_deadline_concurrency_and_response_failures_refused": true,
+          "read_only_retained_Edge_functions": 4,
+          "complete_Auth_policy_fields": 244,
+          "complete_offline_SDK_import_maps_and_versions_bound": true,
+          "retained_Edge_source_matches_current_checkout": true,
+          "leaked_password_protection_enabled": true,
+          "public_signup_disabled": true,
+          "approved_recovery_archive_and_inventory_files_rehashed": 5,
+          "previous_full_media_object_verification_reused": 77040,
+          "media_objects_rehashed_this_batch": 0,
+          "controlled_transaction_time_capture_still_required": true,
+          "operator_input_binding_validated": true,
+          "owned_RAM_fixture_cleanups": 1,
+          "original_Docker_resources_preserved": true,
+          "all15_pending_migrations_unchanged": true,
+          "application_and_Edge_code_unchanged": true,
+          "historical_release_profiles_unchanged": true,
+          "private_exclusions": 760,
+          "source_published": false,
+          "Worker_uploaded": false,
+          "hosted_changes": 0
+        },
+        "schema210_exact_staging": {
+          "status": "inactive_staged_hosted_acceptance_pending",
+          "source_commit": "24aa97fc4cc1d2cde0f4bf20c068947460c09928",
+          "evidence": "docs/family-integration/evidence/trek-521/b02d4c3-exact-source-Worker-staging.json",
+          "source_export_distinct_tests": 38,
+          "new_scope_cases": 11,
+          "source_export_test_executions": 46,
+          "repeated_inherited_publisher_tests": 8,
+          "metadata_classifier_tests": 7,
+          "publisher_shell_checks": 28,
+          "publisher_Python_contract_checks": 95,
+          "failed": 0,
+          "skipped": 0,
+          "clean_npm_ci_and_website_build": true,
+          "archive_and_dist_scans_passed": true,
+          "exact_frozen_source_commit_preserved": true,
+          "explicit_later_scope_review_pinned": true,
+          "retained_source_files": 19210,
+          "frozen_source_private_omissions": 756,
+          "master_private_exclusions_unchanged": 760,
+          "known_public_origin_occurrences_reviewed": 22,
+          "immutable_report_origin_fields_reviewed": 11,
+          "additional_source_files_excluded": 0,
+          "generic_secret_scanner_unchanged": true,
+          "all_other_secret_findings_still_refused": true,
+          "exact_staged_artifact_files": 3799,
+          "existing22_App_worker_browser_checks_reused": true,
+          "existing14_native_admission_checks_reused": true,
+          "normal_Cloudflare_dry_run": true,
+          "Cloudflare_inactive_version_uploads": 1,
+          "preview_Access_challenged": true,
+          "static_only_bindings_and_complete_headers_read_back": true,
+          "active_deployment_and_routes_unchanged": true,
+          "detached_operator_source_and_input_binding_identical": true,
+          "approved_recovery_binding_unchanged": true,
+          "source_published": false,
+          "production_activated": false,
+          "hosted_database_Auth_Edge_changes": 0,
+          "production_changes": 0,
+          "all15_migration_sources_and_website_runtime_unchanged": true
+        },
+        "schema210_hosted_preflight": {
+          "status": "qualified_no_cutover",
+          "evidence": "docs/family-integration/evidence/trek-521/b02d4d1-hosted-preflight.json",
+          "hosted_schema": 195,
+          "exact_baseline_commands": 17,
+          "new_commands_absent": 31,
+          "real_TLS_native_CLI_role_preflight": true,
+          "full_retained_Edge_functions": 4,
+          "complete_Auth_fields": 244,
+          "all_organization_owners_MFA_enabled": true,
+          "genuine_QA_GoTrue_TOTP_AAL2_session": true,
+          "actual_read_only_driver_checkpoint_passed": true,
+          "live_product_mutations": 0,
+          "QA_globally_signed_out": true,
+          "QA_disabled": true,
+          "QA_sessions": 0,
+          "approved_backup_objects_represented": 77040,
+          "approved_backup_bytes": 30091759257,
+          "fresh_content_metadata_inventory_matches": true,
+          "golden_JSONB_vectors": 100,
+          "new_full_media_byte_rehash": false,
+          "executor_entry_guards": 4,
+          "QA_closeout_failure_cases": 8,
+          "source_export_distinct_tests": 41,
+          "source_export_test_executions": 49,
+          "repeated_inherited_tests": 8,
+          "new_prepared_tag_tests": 3,
+          "publisher_shell_checks": 28,
+          "publisher_Python_contract_checks": 95,
+          "failed": 0,
+          "skipped": 0,
+          "source_package_files": 19210,
+          "frozen_private_omissions": 756,
+          "master_private_exclusions_unchanged": 760,
+          "staged_version_and_Access_verified": true,
+          "production_routes_unchanged": true,
+          "all15_migrations_and_frozen_website_unchanged": true,
+          "application_and_Edge_source_unchanged": true,
+          "database_migrations_applied": 0,
+          "release_journal_created": false,
+          "release_pause_started": false,
+          "Edge_or_Auth_configuration_changes": 0,
+          "source_published": false,
+          "website_activated": false,
+          "hosted_schema210_product_acceptance": false
+        },
+        "schema210_product_gate_preparation": {
+          "evidence": "docs/family-integration/evidence/trek-521/b02d4d2-product-gate-preparation.json",
+          "desktop_phone_product_checks": 13,
+          "desktop_cases": 7,
+          "phone_cases": 6,
+          "real_local_HTTP_API_responses": 1203,
+          "created_synthetic_QA_trips": 3,
+          "actual_GoTrue_TOTP_AAL2": true,
+          "actual_SQL_PostgREST": true,
+          "actual_full_frozen_App": true,
+          "actual_IndexedDB_and_Web_Locks": true,
+          "transport_and_lodging_committed_reply_drops": 4,
+          "committed_lost_reply_recovery_without_resubmission": true,
+          "source_scope_and_admission_tests": 50,
+          "hosted_entry_refusal_checks": 3,
+          "public_smoke_admission_checks": 1,
+          "prepared_critical_public_asset_paths": 58,
+          "failed": 0,
+          "skipped": 0,
+          "all_six_gate_sources_unchanged_during_final_rehearsal": true,
+          "frozen_product_source_clean": true,
+          "controlled_original_QA_lifecycle_entry_prepared": true,
+          "new_raw_table_mutations_allowed": 0,
+          "new_unreviewed_RPC_fallbacks": 0,
+          "new_shared_calls_from_local_rehearsal": 0,
+          "all_owned_RAM_fixtures_cleaned": true,
+          "original_Docker_data_preserved": true,
+          "all15_migration_bytes_unchanged": true,
+          "website_Auth_Edge_runtime_unchanged": true,
+          "master_private_exclusions": 766,
+          "old760_private_rows_unchanged": true,
+          "new_private_operator_paths": 6,
+          "frozen_website_source_omissions": 756,
+          "website_build_or_source_offer_changed": false,
+          "hosted_schema": 195,
+          "QA_disabled": true,
+          "QA_sessions": 0,
+          "hosted_QA_reactivations_this_batch": 0,
+          "hosted_product_writes": 0,
+          "hosted_schema_or_Auth_Edge_configuration_changes": 0,
+          "Cloudflare_uploads_or_activations": 0,
+          "source_published": false,
+          "hosted_product_acceptance": false,
+          "actual_public_site_smoke_run": false
+        },
+        "current_closeout_and_allocation_foundation": {
+          "status": "32_case_local_foundation_qualified_B02_not_complete",
+          "workflow_inventory": [
+            {
+              "id": "booking-read",
+              "title": "Planner booking/transport list and dashboard upcoming",
+              "status": "released_primary_planner_secondary_surfaces_not_requalified",
+              "current": "Published complete planner is released; keep dashboard/upcoming and other readers in the final whole-workflow acceptance.",
+              "original_acceptance": [
+                "Read ordinary and multi-day transport rows without mixing endpoint/calendar generations.",
+                "Refuse foreign or stale session/identity changes during await; verify reload/canonical cache behavior."
+              ]
+            },
+            {
+              "id": "booking-create",
+              "title": "Desktop/phone new booking",
+              "status": "partial_header_date_creation_released",
+              "current": "Native ordinary creation still refuses confirmed clocks, travelers, file/cost effects and other companions; do not infer completion from manual transport or hotel bundles.",
+              "original_acceptance": [
+                "Create each booking type, retry a lost committed reply without a duplicate and cold reload the same ID.",
+                "Verify failed companions retain a recoverable saved operation and deny other-Family/stale sessions."
+              ]
+            },
+            {
+              "id": "booking-existing-edit",
+              "title": "Existing booking details, date-only fields and status",
+              "status": "implemented_observed_protocol_primary_profile_not_admitted",
+              "current": "The observed details coordinator exists, but its details RPCs and POST save route are absent from primary read/write admission. Qualify the full native path with the remaining ordinary booking contract.",
+              "original_acceptance": [
+                "Existing text/status/explicit-null/date-only edits, unchanged metadata and original-ID reload.",
+                "Lost reply, disposed editor, changed scope, failed local persistence, business refusal and historical receipt recovery."
+              ]
+            },
+            {
+              "id": "booking-delete",
+              "title": "Remove a booking",
+              "status": "open_reference_safe_lifecycle",
+              "current": "Receipt-backed lifecycle, linked stays/files/expenses/allocations and recoverable removal/restore remain required.",
+              "original_acceptance": [
+                "Referenced booking removal, refused linked content, retry, reload and proposed changes preserve stable identities."
+              ]
+            },
+            {
+              "id": "booking-travelers",
+              "title": "Booking traveler picker and follow-up",
+              "status": "normalized_foundation_locally_qualified_not_deployed",
+              "current": "This batch supplies same-Trip/same-Family Person associations. Versioned authoritative commands, full create/edit integration, copy/transfer, native allocation UI and retained recovery still remain.",
+              "original_acceptance": [
+                "Add/remove permitted travelers, reject foreign people and concurrent stale selections, then cold reload the exact allocation."
+              ]
+            },
+            {
+              "id": "transport-edit-and-order",
+              "title": "Transport chain editing and planner positions",
+              "status": "manual_transport_released_automated_paths_held",
+              "current": "Released manual documents preserve header/route/clock identities. Automated transit/generation remains explicitly disabled in Family mode; retain current route/position acceptance as qualified, not permission to expose unconnected automation.",
+              "original_acceptance": [
+                "Inject a failure at each aggregate write boundary and prove no partial chain or identity loss.",
+                "Retry lost commits, preserve surviving endpoint IDs, reject cross-reservation links and reload multi-day positions."
+              ]
+            },
+            {
+              "id": "booking-import",
+              "title": "Booking document extraction, review and progress",
+              "status": "bounded_parser_implemented_primary_confirmation_held",
+              "current": "Bounded local extraction exists; normal primary import/confirmation and durable review/companion persistence require qualification. Unconfigured AI/provider services are not a successful empty import.",
+              "original_acceptance": [
+                "Accepted document types, parser failure, close/reopen and lost reply preserve retained inputs and the same review intent.",
+                "Confirmed review creates once and reloads the booking, allocations and requested companion results."
+              ]
+            },
+            {
+              "id": "stays-read",
+              "title": "Day panel/phone lodging read",
+              "status": "released_complete_snapshot",
+              "current": "Reuse the released complete planner/lodging/booking generation and inherited scope/session checks.",
+              "original_acceptance": [
+                "One complete generation for stays, links and planner; revoked context, retained Trash and cache reload cannot publish mixed generations."
+              ]
+            },
+            {
+              "id": "stays-create-edit-trash",
+              "title": "Native day-panel/phone stay lifecycle and atomic hotel companion",
+              "status": "released_qualified_lodging_lifecycle",
+              "current": "The released native numbered-day hotel/arrival lifecycle is qualified. General booking allocation, files, prices and any additional governance contexts remain their own requirements.",
+              "original_acceptance": [
+                "Create/edit/trash/restore, arrival retained-visit behavior, original operation retry/cancel and unchanged linked IDs.",
+                "Refuse stale scopes and failed inner writes atomically; verify desktop/phone cold reload and retained recovery."
+              ]
+            },
+            {
+              "id": "aux-observed-booking-form",
+              "title": "Observed booking detail read and original save",
+              "status": "implemented_primary_profile_not_admitted",
+              "current": "The original-detail session/receipt implementation alone does not admit its native save route or details RPC to production.",
+              "original_acceptance": [
+                "Exercise actual caller under original actor/source/Family/Trip context; preserve current backend authority and refuse stale, denied, revoked and other-Family access.",
+                "Confirm durable outcome by original operation/receipt and canonical reread; no optimistic success, changed retry identity, unfiltered public content or substitute empty response may qualify a missing service."
+              ]
+            },
+            {
+              "id": "aux-stay-session",
+              "title": "Original stay submit and uncertain outcome",
+              "status": "released_qualified_original_command",
+              "current": "Reuse admitted original stay commands and their independent linked outcomes; preserve unknown work before any new command.",
+              "original_acceptance": [
+                "Exercise actual caller under original actor/source/Family/Trip context; preserve current backend authority and refuse stale, denied, revoked and other-Family access.",
+                "Confirm durable outcome by original operation/receipt and canonical reread; no optimistic success, changed retry identity, unfiltered public content or substitute empty response may qualify a missing service."
+              ]
+            },
+            {
+              "id": "aux-stay-recovery",
+              "title": "Check and retry an original stay save",
+              "status": "released_qualified_recovery",
+              "current": "Released committed-reply recovery, Trash/restore and later dates preserve canonical IDs. No silent replacement after uncertain saves.",
+              "original_acceptance": [
+                "Exercise actual caller under original actor/source/Family/Trip context; preserve current backend authority and refuse stale, denied, revoked and other-Family access.",
+                "Confirm durable outcome by original operation/receipt and canonical reread; no optimistic success, changed retry identity, unfiltered public content or substitute empty response may qualify a missing service."
+              ]
+            },
+            {
+              "id": "booking-observed-creation",
+              "title": "Observed booking creation context, original retry and terminal cancellation",
+              "status": "released_header_date_protocol_full_companions_open",
+              "current": "The current v1 header/date create and outcome/cancel protocol is released; additional DB companions need a new atomic command while old receipts remain readable.",
+              "original_acceptance": [
+                "Exercise actual desktop/phone callbacks, lost replies, cross-tab retry/cancel, exact original preservation and cleanup/export.",
+                "Qualify real signed HTTP/Auth/MFA and canonical cold reload before admission; preserve original source/actor/Trip/layer and unsupported-companion refusal."
+              ]
+            }
+          ],
+          "evidence": "docs/family-integration/evidence/trek-521/b02e1-reservation-travelers-foundation.json",
+          "hosted_schema": 210,
+          "pending_migration": "supabase/migrations/20261201071334_family_reservation_travelers.sql"
+        },
+        "booking_units": {
+          "evidence": "docs/family-integration/evidence/trek-521/b02e2-booking-unit-commands.json",
+          "tests": 54,
+          "failed": 0,
+          "skipped": 0,
+          "real_Auth_TOTP_PostgREST": true,
+          "hosted_changes": 0,
+          "native_admitted": false
+        },
+        "booking_allocation_read": {
+          "evidence": "docs/family-integration/evidence/trek-521/b02e3a-booking-allocation-read.json",
+          "real_service_cases": 20,
+          "frontend_cases": 398,
+          "hosted_changes": 0,
+          "normal_save_admitted": false
+        },
+        "booking_unit_native_save": {
+          "evidence": "docs/family-integration/evidence/trek-521/b02e3b1-booking-unit-native-save.json",
+          "frontend_cases": 1126,
+          "new_session_cases": 39,
+          "new_real_service_cases": 0,
+          "hosted_changes": 0,
+          "normal_save_admitted": false
+        },
+        "booking_review_recovery": {
+          "evidence": "docs/family-integration/evidence/trek-521/b02e3b2-booking-review-recovery.json",
+          "real_service_cases": 33,
+          "frontend_cases": 1157,
+          "hosted_changes": 0,
+          "normal_reviewer_admitted": false
+        },
+        "booking_proposal_workspace": {
+          "evidence": "docs/family-integration/evidence/trek-521/b02e3c1-booking-proposal-workspace.json",
+          "real_service_cases": 21,
+          "frontend_cases": 1385,
+          "new_workspace_cases": 35,
+          "hosted_changes": 0,
+          "normal_reviewer_admitted": false,
+          "temporary_offline_review_preservation": true
+        },
+        "ordinary_booking_backend": {
+          "evidence": "docs/family-integration/evidence/trek-521/b02e3c2a-ordinary-booking-backend.json",
+          "real_service_cases": 126,
+          "new_ordinary_cases": 52,
+          "existing_functional_cases": 74,
+          "hosted_changes": 0,
+          "website_v2_admitted": false
+        },
+        "ordinary_booking_v2_website": {
+          "evidence": "docs/family-integration/evidence/trek-521/b02e3c2b-ordinary-booking-website.json",
+          "implementation_commit": "da0943d28dd31280a1c8f1dfaaeabde6fcf6647d",
+          "frontend_cases": 1426,
+          "new_ordinary_cases": 41,
+          "real_SQL_Auth_TOTP_REST_read_cases": 17,
+          "skipped": 0,
+          "both_TypeScript_checks": true,
+          "normal_startup_admission": false,
+          "actual_browser_API_acceptance": false,
+          "hosted_mutations": 0,
+          "component_export_contract_cases": 27
+        },
+        "ordinary_booking_browser_API": {
+          "evidence": "docs/family-integration/evidence/trek-521/b02e3c2c-ordinary-booking-browser.json",
+          "implementation_commit": "994d746e17f30746d35dd8f29d6e801e627a46bc",
+          "Chrome_cases": 36,
+          "frontend_cases": 1437,
+          "retained_link_regressions": 11,
+          "skipped": 0,
+          "both_TypeScript_checks": true,
+          "normal_startup_admission": false,
+          "hosted_mutations": 0
         }
       },
       "creation_stages": [
@@ -5267,8 +6259,8 @@
     }
   ],
   "chunk_count": 79,
-  "execution_branch": "codex/trek-v5.2.1-family-delivery",
-  "implementation_commit": "7fabee12e004da933bd7d82f8abdc4546276171d",
+  "execution_branch": "codex/booking231-finalize-20261202",
+  "implementation_commit": "9c6f80591b6ea43bcdd07a63bc6d54ab1aea304b",
   "map_provider_compatibility": {
     "implementation_commit": "0e755d6fd34d6d968e6f9872c77522f6e68d706e",
     "verification": "MapLibre-only candidate: 630 focused cases across 38 files, 25 locale cases, four build-plugin cases and 90 real SDK/hook browser checks pass. Full and website-only canonical builds match 3798 assets; 180 packages/2973 files verify against cached archives. Mapbox GL/RTL runtime modules are absent. SDK-boundary UI tests and generated browser data; not hosted or native-device acceptance.",
@@ -5564,23 +6556,70 @@
       "evidence": "docs/family-integration/evidence/trek-521/production-issues-release-20261129.json"
     },
     "latest_local_boundary_review": {
-      "source_commit": "e6759fe7b4cf69992a1e69aeaa27d7e97fa3a37b",
-      "exclusions": 755,
-      "all_previous_746_rows_byte_exact": true,
+      "source_commit": "d7761bd63e95869a7fe86a57eed85bd2da5ee82b",
+      "website_source_commit": "bbc4150505ac1a25b8879d38aba06cb9fecdfe02",
+      "frozen_scope_review_commit": "bbc4150505ac1a25b8879d38aba06cb9fecdfe02",
+      "exclusions": 848,
+      "all_previous845_rows_and_bytes_exact": true,
       "new_private_paths": [
-        "scripts/backend/release210_driver.py",
-        "scripts/backend/release210_driver.test.py",
-        "scripts/backend/release210_execution.py",
-        "scripts/backend/release210_execution.test.py",
-        "scripts/backend/release210_journal.py",
-        "scripts/backend/release210_packet.py",
-        "scripts/backend/release210_sequence.py",
-        "scripts/backend/release210_sequence.test.py",
-        "supabase/tests/rehearse_release210_driver.py"
+        "scripts/backend/release231_qualification.py",
+        "scripts/backend/release231_admission.py",
+        "scripts/backend/release231_admission.test.py"
       ],
-      "complete_client_API_build_and_control_source_retained": true,
+      "all_website_build_and_test_source_retained": true,
       "published": false,
-      "evidence": "docs/family-integration/evidence/trek-521/b02d4b3-schema210-release-driver.json"
+      "evidence": "docs/family-integration/evidence/trek-521/b02e4c3a-booking231-release-preparation.json"
+    },
+    "latest_frozen_source_review": {
+      "source_commit": "80ec204ef58fe7829b7655cca069249fef095775",
+      "scope_review_commit": "8e45d66a2855c415370125b4834c7ca5db513b39",
+      "driver_source_commit": "24aa97fc4cc1d2cde0f4bf20c068947460c09928",
+      "source_files_retained": 19210,
+      "frozen_source_exclusions": 756,
+      "master760_rows_unchanged": true,
+      "source_tag": "source-20261201-80ec204",
+      "Worker_version": "6203bbd3-005c-41ea-9653-82b1a063187e",
+      "published": false,
+      "evidence": "docs/family-integration/evidence/trek-521/b02d4c3-exact-source-Worker-staging.json"
+    },
+    "latest_candidate_timing_boundary_review": {
+      "private_exclusions": 860,
+      "previous859_rows_exact": 852,
+      "updated_private_paths": [
+        "scripts/backend/release231_driver.py",
+        "scripts/backend/release231_driver.test.py",
+        "scripts/backend/release231_execution.py",
+        "scripts/backend/release231_execution.test.py",
+        "scripts/backend/release231_journal.py",
+        "scripts/backend/release231_sequence.py",
+        "supabase/tests/rehearse_release231_driver.py"
+      ],
+      "new_private_paths": [
+        "scripts/backend/release231_timing.py"
+      ],
+      "frozen_website_scope_848_unchanged": true,
+      "original_failed_operator_and_packet_preserved": true,
+      "source_commit": "945ae762845b00453d123a4687fc5fb3353637d4",
+      "published": false,
+      "evidence": "docs/family-integration/evidence/trek-521/b02e4c4b1-booking231-local-timing.json"
+    },
+    "latest_timed_command_boundary_review": {
+      "private_exclusions": 861,
+      "previous860_rows_exact": 855,
+      "updated_private_paths": [
+        "scripts/backend/release231_command.py",
+        "scripts/backend/release231_command.test.py",
+        "scripts/backend/release231_runtime.py",
+        "scripts/backend/release231_qualification.py",
+        "scripts/backend/release231_qualification.test.py"
+      ],
+      "new_private_paths": [
+        "supabase/tests/rehearse_release231_command.py"
+      ],
+      "frozen_website_scope_848_unchanged": true,
+      "source_commit": "9c6f80591b6ea43bcdd07a63bc6d54ab1aea304b",
+      "published": false,
+      "evidence": "docs/family-integration/evidence/trek-521/b02e4c4b2-booking231-timed-command.json"
     }
   },
   "upstream_patch_release": {
@@ -8725,6 +9764,90 @@
       "evidence": "docs/family-integration/evidence/trek-521/b02d4b3-schema210-release-driver.json",
       "application_runtime_changed": false,
       "production_changed": false
+    },
+    {
+      "scope": "B02d4c1 explicit production planner profile and frozen release artifact",
+      "source_commit": "80ec204ef58fe7829b7655cca069249fef095775",
+      "evidence": "docs/family-integration/evidence/trek-521/b02d4c1-production-planner-profile.json",
+      "application_runtime_changed": true,
+      "production_changed": false
+    },
+    {
+      "scope": "B02d4c2 concrete schema210 reader, fresh retained-service readback and approved recovery binding",
+      "source_commit": "56c61bd1880ef2d9cb27e4f2d80efa0c434d497c",
+      "evidence": "docs/family-integration/evidence/trek-521/b02d4c2-qualified-admission-recovery.json",
+      "application_runtime_changed": false,
+      "production_changed": false
+    },
+    {
+      "scope": "B02d4c3 exact frozen-source review, clean build and one inactive Access-protected Worker stage",
+      "source_commit": "24aa97fc4cc1d2cde0f4bf20c068947460c09928",
+      "evidence": "docs/family-integration/evidence/trek-521/b02d4c3-exact-source-Worker-staging.json",
+      "application_runtime_changed": false,
+      "production_changed": false,
+      "Cloudflare_inactive_version_uploads": 1
+    },
+    {
+      "scope": "B02e4b1 backend native declaration and actual normal App proposer controls",
+      "source_commit": "b8046cc5180b6bc2746a3a77d19b3c3ca5e34c0b",
+      "evidence": "docs/family-integration/evidence/trek-521/b02e4b1-booking-native-admission.json",
+      "application_runtime_changed": true,
+      "production_changed": false,
+      "Cloudflare_inactive_version_uploads": 0
+    },
+    {
+      "scope": "B02e4b2 exact retained production210 / complete booking compatibility",
+      "source_commit": "e81076c11885a95526bccb5a19b2827757346250",
+      "evidence": "docs/family-integration/evidence/trek-521/b02e4b2-booking-production-compatibility.json",
+      "application_runtime_changed": false,
+      "production_changed": false,
+      "Cloudflare_inactive_version_uploads": 0
+    },
+    {
+      "scope": "B02e4c1 separately bound complete booking production profile and actual release build",
+      "source_commit": "fe32c84e160e6fc1e13fb6266098fefa384244a3",
+      "evidence": "docs/family-integration/evidence/trek-521/b02e4c1-booking-production-profile.json",
+      "application_runtime_changed": true,
+      "production_changed": false,
+      "Cloudflare_inactive_version_uploads": 0
+    },
+    {
+      "scope": "B02e4c2a fresh backup, cold restore and schema210 to231 migration/admission rollback",
+      "source_commit": "64297f4fac08146debee57b0ea1fa81b68566164",
+      "evidence": "docs/family-integration/evidence/trek-521/b02e4c2a-booking231-fresh-recovery.json",
+      "application_runtime_changed": false,
+      "production_changed": false,
+      "Cloudflare_inactive_version_uploads": 0
+    },
+    {
+      "scope": "B02e4c2b1 pinned booking231 SQL cutover and finite operator context recovery",
+      "source_commit": "5a9933874e202334ca23ac46d2b680990e985b59",
+      "evidence": "docs/family-integration/evidence/trek-521/b02e4c2b1-booking231-SQL-context-controls.json",
+      "application_runtime_changed": false,
+      "production_changed": false
+    },
+    {
+      "scope": "B02e4c2b2 physical booking231 owner, TLS/SCRAM, capture and HTTP admission",
+      "source_commit": "2d9c8831b46cafedcd3a830498ac45cd76849ab3",
+      "evidence": "docs/family-integration/evidence/trek-521/b02e4c2b2-booking231-physical-owner.json",
+      "application_runtime_changed": false,
+      "production_changed": false
+    },
+    {
+      "scope": "B02e4c2b3 schema231 durable journal and complete ordered release driver",
+      "source_commit": "d55eae66fcda286142a5a412190ae6fb1efdb226",
+      "evidence": "docs/family-integration/evidence/trek-521/b02e4c2b3-booking231-release-driver.json",
+      "application_runtime_changed": false,
+      "production_changed": false
+    },
+    {
+      "scope": "B02e4c3a clean-build prerequisite, frozen complete-booking artifact and exact local packet",
+      "source_commit": "d7761bd63e95869a7fe86a57eed85bd2da5ee82b",
+      "website_source_commit": "bbc4150505ac1a25b8879d38aba06cb9fecdfe02",
+      "evidence": "docs/family-integration/evidence/trek-521/b02e4c3a-booking231-release-preparation.json",
+      "application_runtime_changed": false,
+      "build_pipeline_changed": true,
+      "production_changed": false
     }
   ],
   "local_candidate_refresh": {
@@ -8754,31 +9877,37 @@
     "historical_superseded_by_production": "docs/family-integration/evidence/trek-521/b02b3c3f-production-rollout.json"
   },
   "local_followup_release_readiness": {
-    "status": "local_release_mechanisms_qualified_production_admission_and_candidate_refresh_pending",
-    "reason": "B02d4b3 locally qualifies the schema210 durable release journal, complete source/website/service bindings, concrete driver, explicit credential handoff and read-only outcome inspection. All33 native driver checks and131 helper tests pass, including normal execution and four lost-receipt cases resolved without repeating actions. The driver verifies four retained offline Edge installations and complete protected Auth policy using GET only; their code/settings need no repeated installation. Three nonce-owned RAM targets were removed. The production product-admission adapter, current hosted preimages and exact website/Worker staging remain B02d4c before hosted acceptance/cutover. Production, all15 migrations and historical profiles are unchanged; v5.2.2 remains deferred.",
-    "current_App_inputs_sha256": "82e8a5964218f21cd747bc34b342e0169b894542890cad257f81d3d5b7ca98a6",
+    "status": "in_progress_frozen_booking231_artifact_qualified_operational_package_next",
+    "reason": "B02e4c3a locally freezes the complete-booking website and input packet. A real clean build exposed a Plyr package-manager-only install hook; the corrected website installer validates all8 locked hook identities, skips unrelated dependency hooks and explicitly rebuilds only3 required tools. Dependency versions/package manifests and the C1 App-input hash are unchanged. The corrected reviewed frozen source yields3802 immutable files at family-2026.12.01.1. Fifteen installer tests,95 publisher contracts,27 source-export contracts, one compiler check,17 TLS reader contracts,12 real-artifact/recovery/input-binding checks and the Cloudflare dry run pass. Read-only live checks confirm healthy project, owner MFA and unchanged4 Edge/244-field Auth inventories. The approved backup archive/catalog/inventories are rehashed; earlier77040-object media verification is reused without new media rehash. The separate clean operator d7761bd63 reproduces every binding. No QA reactivation, hosted write, source publication, upload or activation occurred. C3b execution/inspection/QA-closeout package qualification and protected inactive staging remain before exact-artifact/hosted acceptance. Production remains last qualified schema210; TREK v5.2.2 stays deferred.",
+    "current_App_inputs_sha256": "b63b03e4dc7cca25f65394b1a26d8e5dd1fa18d6b07c2d2929539b4e9a5ef7aa",
     "staged_App_inputs_sha256": "2fbb1890bc893166033ceb11f1410c7fad44d99e43e2b624aea5b0226a56eb2b",
     "website_candidate_refresh_required": true,
     "pending_new_feature_migrations": [
-      "20261130012105_family_observed_transport_routes.sql",
-      "20261130022837_family_transport_leg_clock_contract.sql",
-      "20261130024652_family_transport_leg_timing_persistence.sql",
-      "20261130030657_family_transport_document_domain.sql",
-      "20261130033804_family_observed_transport_documents.sql",
-      "20261130041043_family_transport_booking_snapshot.sql",
-      "20261130045238_family_transport_conversion_foundation.sql",
-      "20261130051801_family_observed_transport_conversion.sql",
-      "20261130054251_family_transport_provenance_transfer.sql",
-      "20261130065030_family_numbered_stay_spans.sql",
-      "20261130071825_family_governed_stay_creation.sql",
-      "20261130180522_family_governed_stay_changes.sql",
-      "20261130205443_family_transport_catalog_choices.sql",
-      "20261130210902_family_stay_review_recovery.sql",
-      "20261130213256_family_complete_planner_read.sql"
+      "20261201071334_family_reservation_travelers.sql",
+      "20261201073931_family_observed_booking_units.sql",
+      "20261201082505_family_booking_unit_planner_read.sql",
+      "20261201092122_family_booking_unit_review_recovery.sql",
+      "20261201094512_family_booking_review_workspace_read.sql",
+      "20261201102225_family_ordinary_booking_unit_fields.sql",
+      "20261201104625_family_complete_ordinary_booking_read.sql",
+      "20261201120219_family_ordinary_booking_timing_contract.sql",
+      "20261201122231_family_ordinary_booking_timing_storage.sql",
+      "20261201125103_family_observed_booking_timing_units.sql",
+      "20261201132909_family_complete_timed_booking_read.sql",
+      "20261201144554_family_hotel_booking_companion_contract.sql",
+      "20261201151059_family_observed_hotel_booking_units.sql",
+      "20261201154256_family_hotel_location_companions.sql",
+      "20261201163137_family_complete_hotel_booking_read.sql",
+      "20261201175735_family_booking_type_conversion_contract.sql",
+      "20261201182102_family_booking_conversion_storage.sql",
+      "20261201191342_family_observed_booking_conversions.sql",
+      "20261201200007_family_booking_conversion_reads_transfer.sql",
+      "20261201215030_family_converted_hotel_timing_compatibility.sql",
+      "20261201223835_family_complete_booking_native_admission.sql"
     ],
-    "new_frozen_source_commit": "b40122dc79384a07d10b3f5198b3319969f0d9ff",
-    "new_frozen_release_id": "family-2026.11.29.6-rc.1",
-    "new_frozen_asset_manifest_sha256": "5528b5ffbc535f7c523d62c38b1b274b54d2daa7df81ce2948efcb127c8cc584",
+    "new_frozen_source_commit": "80ec204ef58fe7829b7655cca069249fef095775",
+    "new_frozen_release_id": "family-2026.11.30.1-rc.1",
+    "new_frozen_asset_manifest_sha256": "cefa2674065101ce62afd92eeb4ac005873570eb534d30acd9e39ab87aaf91be",
     "new_frozen_artifact_locally_qualified": true,
     "new_frozen_artifact_uploaded": true,
     "schema195_SQL_controls_evidence": "docs/family-integration/evidence/trek-521/b02b3c3e-batched-platform-permissions.json",
@@ -8847,12 +9976,135 @@
     "planner_worker_App_evidence": "docs/family-integration/evidence/trek-521/b02d3c-planner-worker.json",
     "fresh_pending210_recovery_evidence": "docs/family-integration/evidence/trek-521/b02d4a-fresh-recovery-pending-rollback.json",
     "schema210_release_controls_required": false,
-    "production_planner_admission_required": true,
+    "production_planner_admission_required": false,
     "schema210_native_SQL_controls_evidence": "docs/family-integration/evidence/trek-521/b02d4b1-schema210-SQL-controls.json",
     "schema210_CLI_owner_evidence": "docs/family-integration/evidence/trek-521/b02d4b2-schema210-CLI-owner.json",
     "schema210_release_driver_evidence": "docs/family-integration/evidence/trek-521/b02d4b3-schema210-release-driver.json",
     "schema210_packet_driver_qualified": true,
-    "schema210_driver_hosted_preflight_required": true
+    "schema210_driver_hosted_preflight_required": false,
+    "production_planner_profile_evidence": "docs/family-integration/evidence/trek-521/b02d4c1-production-planner-profile.json",
+    "production_planner_profile_qualified": true,
+    "schema210_product_admission_evidence": "docs/family-integration/evidence/trek-521/b02d4c2-qualified-admission-recovery.json",
+    "production_planner_admission_locally_qualified": true,
+    "schema210_fresh_retained_installations_qualified": true,
+    "schema210_approved_recovery_bound": true,
+    "schema210_operator_source_commit": "24aa97fc4cc1d2cde0f4bf20c068947460c09928",
+    "schema210_current_inputs_sha256": "2dbe500391568cdd82f460412f50f4f3ea1197c6bf0632361bf2147745fc1f79",
+    "schema210_current_runtime_sha256": "e3e70aeff074384c15cac776a951e52ff4e403d7c93de90726fbf26218aa2b97",
+    "schema210_source_Worker_staging_required": false,
+    "schema210_hosted_product_acceptance": true,
+    "schema210_exact_staging_evidence": "docs/family-integration/evidence/trek-521/b02d4c3-exact-source-Worker-staging.json",
+    "schema210_staged_version": "6203bbd3-005c-41ea-9653-82b1a063187e",
+    "schema210_expected_active_predecessor": "622b35b1-e2a6-4b65-921a-1f0601212037",
+    "schema210_frozen_operator_commit": "24aa97fc4cc1d2cde0f4bf20c068947460c09928",
+    "schema210_candidate_source_commit": "80ec204ef58fe7829b7655cca069249fef095775",
+    "schema210_candidate_source_tag": "source-20261201-80ec204",
+    "schema210_scope_review_commit": "8e45d66a2855c415370125b4834c7ca5db513b39",
+    "schema210_source_published": true,
+    "schema210_production_activated": true,
+    "schema210_hosted_preflight_evidence": "docs/family-integration/evidence/trek-521/b02d4d1-hosted-preflight.json",
+    "schema210_prepared_manifest_sha256": "9732d85cbcb57bdbe4907d168ff95889dfa780b2b278d1c7604b3d58eb9e1b69",
+    "schema210_production_approval_received": true,
+    "schema210_postinstall_acceptance_runner_prepared": true,
+    "schema210_product_gate_source_commit": "2d46e5d7f1fb6e23142d847edcc9d7fe2f9b0ffd",
+    "schema210_product_gate_evidence": "docs/family-integration/evidence/trek-521/b02d4d2-product-gate-preparation.json",
+    "schema210_production_evidence": "docs/family-integration/evidence/trek-521/b02d4d3-production-rollout.json",
+    "schema210_product_scope_correction_commit": "e46b7fd82",
+    "schema210_actual_site_delivery_passed": true,
+    "new_local_schema_candidate": 230,
+    "new_local_evidence": "docs/family-integration/evidence/trek-521/b02e4a-complete-booking-normal-startup.json",
+    "ordinary_booking_v2_website_qualified": true,
+    "ordinary_booking_v2_actual_browser_API_qualified": true,
+    "ordinary_booking_timing_contract_qualified": true,
+    "ordinary_booking_timing_persistence_qualified": true,
+    "ordinary_booking_timing_UI_qualified": true,
+    "ordinary_booking_timing_storage_qualified": true,
+    "ordinary_booking_timing_observed_commands_qualified": true,
+    "ordinary_booking_timing_complete_read_qualified": true,
+    "ordinary_booking_timing_actual_browser_qualified": true,
+    "ordinary_booking_timing_browser_evidence": "docs/family-integration/evidence/trek-521/b02e3c3d-timed-booking-browser.json",
+    "hotel_booking_companion_contract_qualified": true,
+    "hotel_booking_companion_contract_evidence": "docs/family-integration/evidence/trek-521/b02e3c4a-hotel-companion-contract.json",
+    "hotel_booking_observed_writer_qualified": false,
+    "hotel_booking_existing_lodging_writer_qualified": true,
+    "hotel_booking_existing_lodging_writer_evidence": "docs/family-integration/evidence/trek-521/b02e3c4b1-observed-hotel-booking-units.json",
+    "hotel_booking_location_companions_qualified": true,
+    "hotel_booking_ordinary_conversion_pending": false,
+    "hotel_booking_location_companions_evidence": "docs/family-integration/evidence/trek-521/b02e3c4b2-observed-hotel-location-units.json",
+    "hotel_booking_backend_writer_qualified": true,
+    "hotel_booking_complete_read_qualified": true,
+    "hotel_booking_complete_read_evidence": "docs/family-integration/evidence/trek-521/b02e3c4c1-complete-hotel-booking-read.json",
+    "hotel_booking_shared_address_initialization_qualified": true,
+    "hotel_booking_shared_forms_recovery_qualified": true,
+    "hotel_booking_shared_forms_recovery_evidence": "docs/family-integration/evidence/trek-521/b02e3c4c2-shared-hotel-forms-recovery.json",
+    "hotel_booking_unit_normal_admission": false,
+    "hotel_booking_actual_browser_API_acceptance_pending": false,
+    "hotel_booking_actual_browser_API_acceptance_qualified": true,
+    "hotel_booking_actual_browser_API_acceptance_evidence": "docs/family-integration/evidence/trek-521/b02e3c4d-hotel-booking-browser.json",
+    "booking_type_conversion_contract_qualified": true,
+    "booking_type_conversion_contract_evidence": "docs/family-integration/evidence/trek-521/b02e3c5a-booking-type-conversion-contract.json",
+    "booking_conversion_storage_qualified": true,
+    "booking_conversion_storage_evidence": "docs/family-integration/evidence/trek-521/b02e3c5b1-booking-conversion-storage.json",
+    "booking_conversion_observed_writer_qualified": true,
+    "booking_conversion_observed_writer_evidence": "docs/family-integration/evidence/trek-521/b02e3c5b2-observed-booking-conversions.json",
+    "booking_conversion_reads_copy_export_pending": false,
+    "booking_conversion_reads_copy_export_qualified": true,
+    "booking_conversion_reads_copy_export_evidence": "docs/family-integration/evidence/trek-521/b02e3c5c-booking-conversion-transfer.json",
+    "booking_conversion_shared_UI_pending": false,
+    "booking_conversion_journals_qualified": true,
+    "booking_conversion_journals_evidence": "docs/family-integration/evidence/trek-521/b02e3c5d1-booking-conversion-journals.json",
+    "booking_conversion_shared_review_presentation_pending": false,
+    "booking_conversion_shared_form_qualified": true,
+    "booking_conversion_shared_form_evidence": "docs/family-integration/evidence/trek-521/b02e3c5d2-booking-conversion-forms.json",
+    "booking_conversion_shared_review_qualified": true,
+    "booking_conversion_shared_review_evidence": "docs/family-integration/evidence/trek-521/b02e3c5d3-booking-conversion-review.json",
+    "booking_conversion_full_form_browser_acceptance_pending": false,
+    "booking_conversion_full_form_browser_acceptance_qualified": true,
+    "booking_conversion_full_form_browser_evidence": "docs/family-integration/evidence/trek-521/b02e3c5e-complete-booking-browser.json",
+    "complete_booking_normal_App_candidate_qualified": true,
+    "complete_booking_normal_App_candidate_evidence": "docs/family-integration/evidence/trek-521/b02e4a-complete-booking-normal-startup.json",
+    "complete_booking_backend_native_admission_pending": false,
+    "complete_booking_prior_production_client_compatibility_pending": false,
+    "complete_booking_backend_native_admission_qualified": true,
+    "complete_booking_backend_native_admission_evidence": "docs/family-integration/evidence/trek-521/b02e4b1-booking-native-admission.json",
+    "complete_booking_normal_App_native_authorship_qualified": true,
+    "complete_booking_backend_native_migration": "20261201223835_family_complete_booking_native_admission.sql",
+    "complete_booking_release_driver_requalification_pending": false,
+    "complete_booking_prior_production_client_compatibility_qualified": true,
+    "complete_booking_prior_production_client_compatibility_evidence": "docs/family-integration/evidence/trek-521/b02e4b2-booking-production-compatibility.json",
+    "complete_booking_production_profile_preparation_pending": false,
+    "complete_booking_production_profile_locally_qualified": true,
+    "complete_booking_production_profile_evidence": "docs/family-integration/evidence/trek-521/b02e4c1-booking-production-profile.json",
+    "complete_booking_fresh_recovery_cutover_preparation_pending": false,
+    "complete_booking_final_frozen_source_artifact_pending": false,
+    "complete_booking_fresh_recovery_locally_qualified": true,
+    "complete_booking_fresh_recovery_evidence": "docs/family-integration/evidence/trek-521/b02e4c2a-booking231-fresh-recovery.json",
+    "complete_booking_cutover_controls_qualification_pending": false,
+    "complete_booking_SQL_cutover_controls_qualified": true,
+    "complete_booking_CLI_SQL_context_recovery_qualified": true,
+    "complete_booking_SQL_cutover_controls_evidence": "docs/family-integration/evidence/trek-521/b02e4c2b1-booking231-SQL-context-controls.json",
+    "complete_booking_physical_owner_transport_driver_qualification_pending": false,
+    "complete_booking_physical_owner_transport_qualified": true,
+    "complete_booking_physical_owner_evidence": "docs/family-integration/evidence/trek-521/b02e4c2b2-booking231-physical-owner.json",
+    "complete_booking_release_driver_locally_qualified": true,
+    "complete_booking_release_driver_evidence": "docs/family-integration/evidence/trek-521/b02e4c2b3-booking231-release-driver.json",
+    "complete_booking_durable_journal_qualified": true,
+    "complete_booking_final_operational_packet_pending": true,
+    "complete_booking_hosted_acceptance_pending": true,
+    "complete_booking_final_frozen_artifact_locally_qualified": true,
+    "complete_booking_final_frozen_artifact_evidence": "docs/family-integration/evidence/trek-521/b02e4c3a-booking231-release-preparation.json",
+    "complete_booking_final_operational_packet_locally_prepared": true,
+    "complete_booking_execution_closeout_package_qualification_pending": true,
+    "complete_booking_protected_inactive_Worker_staging_pending": true,
+    "complete_booking_exact_artifact_product_acceptance_pending": true,
+    "latest_booking231_followup": {
+      "status": "second_attempt_stopped_untouched210_restored_SQL_workload_qualification_required",
+      "evidence": "docs/family-integration/evidence/trek-521/b02e4c4b3-booking231-sql-timeout-restored.json",
+      "next": "Qualify the SQL migration workload locally before another production attempt. Evaluate individually bounded per-migration requests within one physical-owner transaction, retaining whole-group rollback, exact ledger/nonce/identity validation, immutable receipts and the original release/credential/capture bounds. Exercise production-like DDL duration and the private full-data/catalog shape, reply loss and rollback. Only then prepare a fresh nonce/capture/packet for new review. Never replay either consumed attempt. TREK v5.2.2 remains deferred; no outside-chat owner action is needed for local qualification.",
+      "hosted_changes_this_chunk": true,
+      "permanent_business_schema_changes": 0,
+      "production_website_changes": 0
+    }
   },
   "qualification_corrections": [
     {
@@ -8871,49 +10123,65 @@
     }
   ],
   "current_rollout_preparation": {
-    "status": "released",
-    "operator_commit": "74a19d6df583f5abf7ae4f25e20623e4e14139e3",
-    "website_commit": "bbd8f0a592feeb71fbadb1b09f6be1fd0631e7d1",
-    "release_id": "family-2026.11.29.5-rc.1",
-    "inactive_version": null,
-    "expected_active_version": "ce9ff1ee-6586-40dd-817b-97bcb8aa0254",
-    "backup_generation": "pre-booking195-cutover-20261129",
-    "current_evidence": "docs/family-integration/evidence/trek-521/b02b3c3f-production-rollout.json",
-    "supersedes_inactive193_version": "8f5f3438-696d-4e1b-a230-c69c30a8bccd",
-    "use_historical193_execution_runner": false,
+    "status": "production_released_and_verified",
+    "operator_commit": "24aa97fc4cc1d2cde0f4bf20c068947460c09928",
+    "website_commit": "80ec204ef58fe7829b7655cca069249fef095775",
+    "release_id": "family-2026.11.30.1-rc.1",
+    "inactive_version": "6203bbd3-005c-41ea-9653-82b1a063187e",
+    "expected_active_version": "622b35b1-e2a6-4b65-921a-1f0601212037",
+    "backup_generation": "pre-planner210-cutover-20261130",
+    "current_evidence": "docs/family-integration/evidence/trek-521/b02d4d3-production-rollout.json",
+    "manifest_sha256": "9732d85cbcb57bdbe4907d168ff95889dfa780b2b278d1c7604b3d58eb9e1b69",
+    "inputs_sha256": "2dbe500391568cdd82f460412f50f4f3ea1197c6bf0632361bf2147745fc1f79",
+    "runtime_acceptance_sha256": "e3e70aeff074384c15cac776a951e52ff4e403d7c93de90726fbf26218aa2b97",
+    "source_tag": "source-20261201-80ec204",
+    "schema_before": 195,
+    "schema_after": 210,
+    "pending_migrations": 0,
     "approved_for_production_activation": true,
-    "manifest_sha256": "c5d0748ddc4f6e4de14e85bdd11c23b66eb2d6421b0145c6d9b426332424b166",
-    "inputs_sha256": "0a3c2d1d4e016f4c605b22d1a5391c226913db6dc6382e0e7f36835e6872bd59",
-    "private_execution_procedure": "docs/backend-origin/release195-execution-procedure.md",
+    "source_published": true,
     "QA_disabled": true,
     "QA_sessions": 0,
-    "active_version": "ce9ff1ee-6586-40dd-817b-97bcb8aa0254",
-    "previous_active_version": "55b5e0a2-4d51-40cb-b6c7-e6d128344a3e",
-    "approval_received": true,
-    "runtime_acceptance_sha256": "c81c834828be54455068dc3802f9f8a823d3918d5cfdcad1472cfe11935caa1a",
-    "source_published": true,
-    "source_tag": "source-20261129-bbd8f0a",
-    "actual_site_smoke_passed": true,
-    "historical_schema195_batch": true
+    "source_publisher_implementation": "50cd878c4",
+    "postinstall_acceptance_runner_prepared": true,
+    "product_gate_source_commit": "2d46e5d7f1fb6e23142d847edcc9d7fe2f9b0ffd",
+    "product_gate_evidence": "docs/family-integration/evidence/trek-521/b02d4d2-product-gate-preparation.json",
+    "production_approval_received": true,
+    "website_activated": true,
+    "active_version": "6203bbd3-005c-41ea-9653-82b1a063187e",
+    "hosted_product_acceptance": true,
+    "actual_site_delivery_passed": true
   },
   "current_production": {
-    "verified_at": "2026-11-30T00:42:02.409998+00:00",
-    "website_source": "b40122dc79384a07d10b3f5198b3319969f0d9ff",
-    "cloudflare_version": "622b35b1-e2a6-4b65-921a-1f0601212037",
-    "cloudflare_deployment": "80947240-6ab7-4614-ba86-affd7b893384",
+    "verified_at": "2026-12-01T07:01:03.466017+00:00",
+    "website_source": "80ec204ef58fe7829b7655cca069249fef095775",
+    "cloudflare_version": "6203bbd3-005c-41ea-9653-82b1a063187e",
+    "cloudflare_deployment": "1d18a9d8-2d4e-4178-aecb-958a62850544",
     "percentage": 100,
-    "release_id": "family-2026.11.29.6-rc.1",
-    "backend_operator_source": "74a19d6df583f5abf7ae4f25e20623e4e14139e3",
-    "migration_count": 195,
-    "last_migration": "20261129181547",
-    "source_tag": "source-20261130-b40122d",
-    "source_mirror_commit": "db510575feb3d5720fc9544a180dcc84ac7ac2e2",
-    "actual_site_desktop_phone_smoke_passed": true,
-    "evidence": "docs/family-integration/evidence/trek-521/production-issues-release-20261129.json",
-    "post_release_feedback": "docs/family-integration/evidence/trek-521/production-issues-20261129.json",
-    "previous_website_version": "ce9ff1ee-6586-40dd-817b-97bcb8aa0254",
-    "backend_installation_evidence": "docs/family-integration/evidence/trek-521/b02b3c3f-production-rollout.json",
-    "post_release_feedback_status": "reliability_batch_released_feature_contracts_remain_open"
+    "release_id": "family-2026.11.30.1-rc.1",
+    "backend_operator_source": "fde306220f8ab1a08b589eb37520a9baeccd810d",
+    "migration_count": 233,
+    "last_migration": "20261203030744",
+    "source_tag": "source-20261201-80ec204",
+    "source_mirror_commit": "af4c4801a82a491418b676a2a285097237190aec",
+    "hosted_desktop_phone_product_acceptance": true,
+    "actual_site_Chrome_asset_delivery_passed": true,
+    "QA_disabled": true,
+    "QA_sessions": 0,
+    "evidence": "docs/family-integration/evidence/trek-521/b02d4d3-production-rollout.json",
+    "previous_website_version": "622b35b1-e2a6-4b65-921a-1f0601212037",
+    "backend_verified_at": "2026-12-03T04:16:29Z",
+    "backend_evidence": "docs/family-integration/evidence/trek-521/b02e4c4c8-schema233-product-held.json",
+    "hosted_desktop_phone_product_acceptance_scope": "Historical schema210 website release; new schema231 protected-browser acceptance remains pending",
+    "schema231_protected_product_acceptance_pending": true,
+    "protected_candidate_checkpoint_evidence": "docs/family-integration/evidence/trek-521/b02e4c4c1-booking231-protected-product-held.json",
+    "schema232_incremental_receipt": "cf0b4c78e957a9aa6aa1bf4e1fe0c17a5935a20e493542ab2bb2315b9a436fd1",
+    "schema232_backend_independently_verified": true,
+    "full_protected_product_acceptance_pending": true,
+    "website_unchanged_after_schema232": true,
+    "schema233_incremental_receipt": "043eb80e4f11dc238a469a554f91495f8d6b274b99981c03417be517dffc9cac",
+    "schema233_backend_independently_verified": true,
+    "website_unchanged_after_schema233": true
   },
   "production_issue_triage": {
     "date": "2026-11-29",
@@ -8996,10 +10264,284 @@
   },
   "current_website_release": {
     "status": "released",
-    "source": "b40122dc79384a07d10b3f5198b3319969f0d9ff",
-    "Cloudflare_version": "622b35b1-e2a6-4b65-921a-1f0601212037",
-    "source_tag": "source-20261130-b40122d",
+    "source": "80ec204ef58fe7829b7655cca069249fef095775",
+    "Cloudflare_version": "6203bbd3-005c-41ea-9653-82b1a063187e",
+    "source_tag": "source-20261201-80ec204",
     "website_only": true,
-    "evidence": "docs/family-integration/evidence/trek-521/production-issues-release-20261129.json"
+    "evidence": "docs/family-integration/evidence/trek-521/b02d4d3-production-rollout.json"
+  },
+  "current_production_previous": {
+    "verified_at": "2026-11-30T00:42:02.409998+00:00",
+    "website_source": "b40122dc79384a07d10b3f5198b3319969f0d9ff",
+    "cloudflare_version": "622b35b1-e2a6-4b65-921a-1f0601212037",
+    "cloudflare_deployment": "80947240-6ab7-4614-ba86-affd7b893384",
+    "percentage": 100,
+    "release_id": "family-2026.11.29.6-rc.1",
+    "backend_operator_source": "74a19d6df583f5abf7ae4f25e20623e4e14139e3",
+    "migration_count": 195,
+    "last_migration": "20261129181547",
+    "source_tag": "source-20261130-b40122d",
+    "source_mirror_commit": "db510575feb3d5720fc9544a180dcc84ac7ac2e2",
+    "actual_site_desktop_phone_smoke_passed": true,
+    "evidence": "docs/family-integration/evidence/trek-521/production-issues-release-20261129.json",
+    "post_release_feedback": "docs/family-integration/evidence/trek-521/production-issues-20261129.json",
+    "previous_website_version": "ce9ff1ee-6586-40dd-817b-97bcb8aa0254",
+    "backend_installation_evidence": "docs/family-integration/evidence/trek-521/b02b3c3f-production-rollout.json",
+    "post_release_feedback_status": "reliability_batch_released_feature_contracts_remain_open"
+  },
+  "finalization_resume": {
+    "date": "2026-12-02",
+    "source": "/private/tmp/family-booking231-final-packet-20261201/resumed-delivery-source-20261202",
+    "base_commit": "d7761bd63e95869a7fe86a57eed85bd2da5ee82b",
+    "interrupted_temporary_source_preserved": true,
+    "missing_tracked_files_in_interrupted_source": 438,
+    "implementation_and_frozen_artifact_checkouts_intact": true,
+    "only_three_staged_handover_files_carried_over": true,
+    "hosted_changes": 0
+  },
+  "current_booking231_preparation": {
+    "date": "2026-12-03",
+    "status": "incremental233_protocol_qualified_prepare_live_operation_next",
+    "operator_source_commit": "fde306220f8ab1a08b589eb37520a9baeccd810d",
+    "website_source_commit": "bbc4150505ac1a25b8879d38aba06cb9fecdfe02",
+    "release_id": "family-2026.12.01.1",
+    "artifact": {
+      "files": 3802,
+      "sha256": "bac68ed0cdfafe4ae5058ae9b90850a837a5f114da66ba2a4e980a27c74f12c1",
+      "asset_manifest_sha256": "51e1fb34675b1b714bab095bdcf12c2c3b08a062ac51229a26174427f610d3c7"
+    },
+    "evidence": "docs/family-integration/evidence/trek-521/b02e4c4c7-incremental233-qualified.json",
+    "local_packet_manifest_sha256": "5c5fb4e287e73efbe5fe8efb6738977aea2997b3e7e36c2a4686b1245bd6d0fc",
+    "exact_artifact_product_acceptance": true,
+    "execute_ready": false,
+    "hosted_acceptance": false,
+    "full_release_admission": false,
+    "hosted_changes": true,
+    "next": "Freeze exact source/capture/input bindings, prepare a new233 operation nonce, archive it and execute once after final preflight. Independently verify/capture233, then full protected native/baseline desktop/phone acceptance before source publication and activation. Consumed231/232 never replay. v5.2.2 deferred.",
+    "stage_uploader_source_commit": "0149d721548ec62dddbb4155dd4c9ccc2b7bce11",
+    "execution_requires_exact_manifest_approval_and_fresh_hosted_preflight": false,
+    "production_changes": true,
+    "Supabase_changes": true,
+    "inactive_Cloudflare_version": "cd450701-14b7-43d5-9305-437f7fe8791d",
+    "source_published": false,
+    "production_activated": false,
+    "fresh_read_only_hosted_preflight_qualified": true,
+    "actual_hosted_credential_transport_qualified": true,
+    "authenticated_QA_session_qualification_pending": false,
+    "explicit_exact_manifest_execution_approval_pending": false,
+    "reviewed_manifest_approval_received": true,
+    "effective_execution_admission": false,
+    "consumed_manifest_sha256": "5c5fb4e287e73efbe5fe8efb6738977aea2997b3e7e36c2a4686b1245bd6d0fc",
+    "execution_replay_permitted": false,
+    "new_packet_required": false,
+    "successful_cutover": true,
+    "migrations_committed": 21,
+    "live_schema": 232,
+    "normal_admissions_restored": true,
+    "QA_disabled": true,
+    "QA_sessions": 0,
+    "authenticated_QA_session_qualification_completed_for_failed_attempt": true,
+    "hosted_mutations_occurred": true,
+    "permanent_business_schema_changes": 21,
+    "production_website_changes": 0,
+    "candidate_timing_source_commit": "945ae762845b00453d123a4687fc5fb3353637d4",
+    "candidate_timing_evidence": "docs/family-integration/evidence/trek-521/b02e4c4b1-booking231-local-timing.json",
+    "candidate_timing_locally_qualified": true,
+    "production_command_timing_integration_pending": false,
+    "execute_ready_for_consumed_attempt": true,
+    "hosted_changes_this_chunk": false,
+    "new_production_packet_created": true,
+    "candidate_operator_source_commit": "fde306220f8ab1a08b589eb37520a9baeccd810d",
+    "timed_command_locally_qualified": true,
+    "timed_command_evidence": "docs/family-integration/evidence/trek-521/b02e4c4b2-booking231-timed-command.json",
+    "held_timed_packet_manifest_sha256": "fe16ba48e9640b58efa83dbfe461cf0674c443c86accb1256487bf6ea85b53ae",
+    "held_timed_packet_executable": false,
+    "final_timed_packet_sealing_pending": false,
+    "consumed_operator_source_commit": "fde306220f8ab1a08b589eb37520a9baeccd810d",
+    "reviewed_approval_received_for_consumed_attempt": true,
+    "hosted_changes_in_consumed_attempt": true,
+    "hosted_mutations_in_consumed_attempt": true,
+    "replacement_preflight_evidence": "docs/family-integration/evidence/trek-521/b02e4c4a2-booking231-replacement-preflight.json",
+    "actual_authenticated_QA_session_qualified_for_consumed_replacement": true,
+    "final_health_issues": [],
+    "final_health_coverage": "complete",
+    "SQL_workload_qualification_required": false,
+    "production_like_DDL_duration_and_full_data_required": false,
+    "consumed_attempts": [
+      {
+        "manifest_sha256": "d42f88b8bbf59445b372f1dbc5555da66fb32a4e7b8ddd05b7878e063078da89",
+        "operator_source_commit": "2048b326f3cda07c7898608bf83371744bb9df42",
+        "restored_schema": 210,
+        "never_replay": true
+      },
+      {
+        "manifest_sha256": "cc74e07955785f720ca2ead25347ca4d815fa8773c3edf2c2182f21e872f43df",
+        "operator_source_commit": "9c6f80591b6ea43bcdd07a63bc6d54ab1aea304b",
+        "restored_schema": 210,
+        "never_replay": true
+      },
+      {
+        "manifest_sha256": "5c5fb4e287e73efbe5fe8efb6738977aea2997b3e7e36c2a4686b1245bd6d0fc",
+        "operator_source_commit": "fde306220f8ab1a08b589eb37520a9baeccd810d",
+        "committed_schema": 231,
+        "successful": true,
+        "never_replay": true
+      }
+    ],
+    "SQL_workload_candidate_source_commit": "18a7befb98a9c5a900e27c29f5de63d477524192",
+    "SQL_workload_evidence": "docs/family-integration/evidence/trek-521/b02e4c4b4-booking231-full-SQL-workload.json",
+    "SQL_workload_locally_qualified": true,
+    "full_native_capture_credential_and_command_timing_qualification_required": false,
+    "production_command_batching_integration_pending": false,
+    "batch_command_candidate_source_commit": "609ad5002a96cc76cacb14da4ba3eb619159bd4a",
+    "batch_command_evidence": "docs/family-integration/evidence/trek-521/b02e4c4b5-booking231-batch-command.json",
+    "batch_command_qualification_sha256": "1fb53830ad53b12973b8a38c89c203d958d60e5ca8bb9185670323a9e712bb64",
+    "batch_command_native_qualified": true,
+    "actual_package_reader_v3_qualification_pending": false,
+    "batch_packet_evidence": "docs/family-integration/evidence/trek-521/b02e4c4b6-booking231-batch-packet.json",
+    "actual_package_reader_v3_qualified": true,
+    "isolated_packet_checks": 17,
+    "latest_readonly_preflight_observed_at": "2026-12-02T22:41:33.355529+00:00",
+    "actual_authenticated_QA_session_pending": false,
+    "backend_execution_evidence": "docs/family-integration/evidence/trek-521/b02e4c4b7-booking231-backend-cutover.json",
+    "authenticated_QA_session_qualification_completed_for_successful_attempt": true,
+    "packet_consumed_successfully": true,
+    "independent_poststate_qualified": true,
+    "baseline_hosted_matrix_qualified": true,
+    "baseline_hosted_browser_checks": 13,
+    "native_desktop_checks": 5,
+    "native_phone_matrix_complete": false,
+    "protected_product_acceptance_evidence": "docs/family-integration/evidence/trek-521/b02e4c4c1-booking231-protected-product-held.json",
+    "hosted_change_scope_this_chunk": "None. Only local source, isolated RAM/Auth/REST and offline archive rehearsal.",
+    "rollout_blocker": "UI and overlapping verifier SQL57014 with shared locks granted; redundant app header/cover reads and verifier sequencing under review",
+    "timeout_limit_unchanged": true,
+    "root_cause_proven": false,
+    "local_dashboard_workload_repair_qualified": true,
+    "local_frontend_regression_tests": 293,
+    "local_fixture_guards": 10,
+    "local_native_desktop_phone_cases": 10,
+    "new_candidate_required": true,
+    "older_inactive_candidate_contains_fix": false,
+    "local_24_synthetic_Trip_workload": true,
+    "refreshed_website_source_commit": "94bf411b8dd079997503c6b7acb507096633cc22",
+    "refreshed_website_release": "family-2026.12.02.1",
+    "refreshed_protected_product_check": {
+      "native_desktop": 5,
+      "native_phone": 5,
+      "baseline_desktop_completed_before_failure": 4,
+      "baseline_complete": false,
+      "copy_SQL_state": "57014",
+      "copy_failure_UTC": "2026-12-03T01:26:45.477Z",
+      "failure_context": "validate_named_visit_zone -> tg_stay_guard -> copied trip_stays insert",
+      "single_hosted_UTC_name_membership_ms": 280.311,
+      "wait_sample_count": 154,
+      "persistent_copy_lock_cause_established": false,
+      "QA_retired_and_sessions_zero": true,
+      "Access_removed_and_owner_policies_restored": true,
+      "Chromium_retired": true,
+      "active_production_version": "6203bbd3-005c-41ea-9653-82b1a063187e",
+      "source_publication_or_activation_this_check": false
+    },
+    "local_time_zone_repair": {
+      "migration": "20261203013627",
+      "evidence": "docs/family-integration/evidence/trek-521/b02e4c4c3-booking231-copy-zone-repair.json",
+      "private_names_only_reference_table": true,
+      "only_two_private_function_bodies_changed": true,
+      "all_owner_ACL_and_function_flags_unchanged": true,
+      "preserved_original_rows": 301656,
+      "preserved_original_table_projections": 294,
+      "SQL_input_cases": 12509,
+      "DST_roundtrips": 30,
+      "actual_HTTP_checks": 14,
+      "API_timeout_seconds": 8,
+      "deployed": false,
+      "hosted_copy_total_cause_proven": false
+    },
+    "incremental232_committed": true,
+    "incremental232_manifest_sha256": "cf0b4c78e957a9aa6aa1bf4e1fe0c17a5935a20e493542ab2bb2315b9a436fd1",
+    "incremental232_never_replay": true,
+    "full_protected_acceptance": false,
+    "latest_native_passed": 10,
+    "latest_baseline_passed": 2,
+    "local233_checks_passed": 19,
+    "local233_qualified": true,
+    "incremental233_executable": false,
+    "incremental233_hosted": true,
+    "incremental233_never_replay": true
+  },
+  "current_planner_read_diagnostic": {
+    "actual_GoTrue_AAL2": true,
+    "read_calls": 4,
+    "Trip_data_writes": 0,
+    "results": [
+      {
+        "label": "single-v1",
+        "rpc": "get_family_complete_planner_view_v1",
+        "status": 200,
+        "seconds": 0.8774,
+        "format": "family.complete-planner-view.v1",
+        "code": null
+      },
+      {
+        "label": "single-v6",
+        "rpc": "get_family_complete_planner_view_v6",
+        "status": 200,
+        "seconds": 0.44047,
+        "format": "family.complete-planner-view.v6",
+        "code": null
+      },
+      {
+        "label": "pair-v1",
+        "rpc": "get_family_complete_planner_view_v1",
+        "status": 200,
+        "seconds": 0.403841,
+        "format": "family.complete-planner-view.v1",
+        "code": null
+      },
+      {
+        "label": "pair-v6",
+        "rpc": "get_family_complete_planner_view_v6",
+        "status": 200,
+        "seconds": 0.513299,
+        "format": "family.complete-planner-view.v6",
+        "code": null
+      }
+    ],
+    "reproduces_timeout": false,
+    "retry_automated": false,
+    "latest_evidence": "docs/family-integration/evidence/trek-521/b02e4c4c8-schema233-product-held.json",
+    "shared_locks_granted_no_blockers": true,
+    "UI_verifier_overlap": true,
+    "app_header_cover_fanout_under_review": true,
+    "root_cause_proven": false
+  },
+  "current_planner_shared_read_candidate": {
+    "migration": "20261203030744_family_planner_shared_read_guard.sql",
+    "candidate_schema": 233,
+    "live_schema": 232,
+    "status": "local_qualified_fresh_successor_rollout_pending",
+    "checks_passed": 19,
+    "qualification_sha256": "986488bf3a8e4bc296d5a6406ae50bcd487cfc6a37b93aeca9bcb883e92b6e00",
+    "executed_harness_sha256": "5e1ed201daed9de2883dc884714cbcf8a7b64b524bc12dd1aec7c791f517538e",
+    "migration_applied_to_hosted": false,
+    "complete_hosted_product_acceptance": false,
+    "next": "Prepare fresh nonce-bound232-to233 increment with exact prestate, rollback and recovery capture; qualify refusal/lost-reply cases before guarded application. Then a fresh protected native+baseline desktop/phone run with direct verifier diagnostics, and publish/activate only on complete acceptance. Consumed231/232 never replay; v5.2.2 deferred."
+  },
+  "current_planner_shared_read_rollout": {
+    "status": "schema233_committed_independently_verified_product_held",
+    "baseline": 232,
+    "target": 233,
+    "recipe_unit_tests": 21,
+    "operator_guard_tests": 5,
+    "native_check_count": 20,
+    "qualification_sha256": "e70b6a34d5467103accca42b59281f896dacc0e7453dca9668c15da323f7922a",
+    "production_migration_executed": false,
+    "full_hosted_product_acceptance": false,
+    "next": "Freeze exact source/capture/input bindings, prepare a new233 operation nonce, archive it and execute once after final preflight. Independently verify/capture233, then full protected native/baseline desktop/phone acceptance before source publication and activation. Consumed231/232 never replay. v5.2.2 deferred.",
+    "evidence": "docs/family-integration/evidence/trek-521/b02e4c4c8-schema233-product-held.json",
+    "committed": true,
+    "never_replay": true,
+    "manifest_sha256": "043eb80e4f11dc238a469a554f91495f8d6b274b99981c03417be517dffc9cac",
+    "full_hosted_acceptance": false
   }
 }

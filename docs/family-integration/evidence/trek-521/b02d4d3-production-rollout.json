@@ -1,0 +1,230 @@
+{
+  "format": "family-planner210-production-rollout.v1",
+  "stage": "B02d4d3",
+  "date": "2026-12-01",
+  "user_timezone": "America/New_York",
+  "recorded_at": "2026-12-01T07:01:03.466017+00:00",
+  "status": "production_released_hosted_acceptance_and_actual_delivery_passed",
+  "production_approval_received": true,
+  "backend_operator_commit": "24aa97fc4cc1d2cde0f4bf20c068947460c09928",
+  "initial_frozen_gate_commit": "2d46e5d7f1fb6e23142d847edcc9d7fe2f9b0ffd",
+  "private_scope_correction_commit": "e46b7fd82",
+  "website_source": "80ec204ef58fe7829b7655cca069249fef095775",
+  "source_tag": "source-20261201-80ec204",
+  "source_mirror_commit": "af4c4801a82a491418b676a2a285097237190aec",
+  "Cloudflare": {
+    "format": "family-release210-Cloudflare-activation-v1",
+    "at": "2026-12-01T06:55:35.534557+00:00",
+    "source": "80ec204ef58fe7829b7655cca069249fef095775",
+    "version": "6203bbd3-005c-41ea-9653-82b1a063187e",
+    "deployment": "1d18a9d8-2d4e-4178-aecb-958a62850544",
+    "percentage": 100,
+    "previous_version": "622b35b1-e2a6-4b65-921a-1f0601212037",
+    "source_mirror_commit": "af4c4801a82a491418b676a2a285097237190aec",
+    "source_tag": "source-20261201-80ec204",
+    "routes_unchanged": true,
+    "preview_Access_challenged": true,
+    "static_only_runtime_unchanged": true,
+    "activation_outcome": {
+      "exit_code": 0
+    }
+  },
+  "backend_manifest_sha256": "9732d85cbcb57bdbe4907d168ff95889dfa780b2b278d1c7604b3d58eb9e1b69",
+  "backend_inputs_sha256": "2dbe500391568cdd82f460412f50f4f3ea1197c6bf0632361bf2147745fc1f79",
+  "exact_applied_migration_sha256": {
+    "20261130012105_family_observed_transport_routes.sql": "1ee5a8db9cea23ea3e05cd8125452f2272937822637d9d6fd903101b0b3397d5",
+    "20261130022837_family_transport_leg_clock_contract.sql": "ef271920533ca12a1bcba15f842013471ee33b4d15bd744f13cc088bda4c881f",
+    "20261130024652_family_transport_leg_timing_persistence.sql": "bc42e0ff4b07a385c8cbe428c8045eb3b902ba6acaa9fbcbb9aecb383fda4108",
+    "20261130030657_family_transport_document_domain.sql": "ba3e4519dd4f3b819030f51891b605d319a208ae91edc6f5df7d526ec6c006f7",
+    "20261130033804_family_observed_transport_documents.sql": "7bd85fdc8cea55a477d1845e587b579c9d13f77869ca41dce230ad747b8c2aa9",
+    "20261130041043_family_transport_booking_snapshot.sql": "ffbf6e0f31db9b9ef2152657ef24b8db3de8cf422385d77480c4b91a1c976301",
+    "20261130045238_family_transport_conversion_foundation.sql": "b7fe85d37c7cbd981de1b5e287440e40f6c7cebf1bf081e047434373fad57db8",
+    "20261130051801_family_observed_transport_conversion.sql": "49a6af543fcc5fcae8839e20573452cafec083e5fc0ea97cf628b9bf8a69567d",
+    "20261130054251_family_transport_provenance_transfer.sql": "83192775de7be3d040c2e2f6e63d7aa474e20d291da97b41e8379a2bdc412d4f",
+    "20261130065030_family_numbered_stay_spans.sql": "8ab63b0a0ec5d11e5b7226051e91e2523880fac26a8b66bb2b8b258b7a9c2440",
+    "20261130071825_family_governed_stay_creation.sql": "339d9d6b42b30231ac084a423b712b5e11f6b83c803ca765ee1a09bc1043c56e",
+    "20261130180522_family_governed_stay_changes.sql": "1d354d2444bde461d93d32972e401c6c0a596278b7d32e253cf13364a08c6085",
+    "20261130205443_family_transport_catalog_choices.sql": "0fd2cfc178575fd72798838bef1e3ee41f3c2e62da6004527f7df4048f0c3d71",
+    "20261130210902_family_stay_review_recovery.sql": "ee9bd4aa53e8babee4160ae02b8b152b3240f1cbbc47dab53bc6effa68f0d1b2",
+    "20261130213256_family_complete_planner_read.sql": "183a1de7e1a63859eb480e19d2c528b2f737c85e66961e51079aaafe2e296abc"
+  },
+  "database": {
+    "before": 195,
+    "after": 210,
+    "last_migration": "20261130213256",
+    "applied_migrations": 15,
+    "accepted_steps": [
+      "pause",
+      "database",
+      "installations",
+      "acceptance",
+      "reopen"
+    ],
+    "retained_Edge_and_Auth_configuration_unchanged": true,
+    "normal_admissions_restored": true,
+    "release_window_and_Storage_guards_removed": true,
+    "dispatcher_active": true
+  },
+  "recovery": {
+    "approved_generation": "pre-planner210-cutover-20261130",
+    "cutover_capture_sha256": "83062be66e4b3f192f017487b1e3626f8c351b5a831e1d005bea70df4c4cbce3",
+    "cutover_capture_bytes": 33515345,
+    "external_capture_and_journal_copied": true,
+    "earlier_backup_and_77040_media_objects_preserved": true,
+    "new_full_media_byte_rehash": false
+  },
+  "hosted_product": {
+    "distinct_cases": 13,
+    "desktop_cases": 7,
+    "phone_cases": 6,
+    "retained_successful_desktop_cases": 4,
+    "additional_native_cases_in_final_continuation": 9,
+    "actual_SQL_and_GoTrue_TOTP_AAL2": true,
+    "actual_IndexedDB_Web_Locks": true,
+    "frozen_App_static_bytes": true,
+    "real_commit_reply_drops": 4,
+    "committed_reply_recovery_without_resubmission": true,
+    "failed": 0,
+    "uncaught_browser_errors": 0,
+    "scope_tests": 54
+  },
+  "hosted_scope_correction": {
+    "cause": "Dashboard background planner and task reads include an older Trip in the approved private QA Family; the original guard admitted reads only after a new scenario creation.",
+    "read_only_older_Trip_admission": "Explicit actual-SQL list restricted to the approved QA Family and QA creator; exact actor/session checks and reviewed RPC list remain mandatory.",
+    "older_Trip_writes_and_copy_sources_still_refused": true,
+    "original_creation_and_completed_mutations_retained": true,
+    "no_automatic_failed_command_replay_or_replacement": true,
+    "no_application_or_schema_fix_required": true
+  },
+  "product_cases": [
+    {
+      "profile": "desktop",
+      "label": "native New Trip saves MXN and seven undated days",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "native complete transport preserves fractional clocks and recovers committed lost reply after reload without resubmission",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "native numbered lodging saves separate hotel/arrival companions and recovers its actual committed lost reply",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "native lodging edit, Trash and restore preserve stay, arrival and independent hotel identities",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "native copy preserves numbered plans, transport clocks and separate lodging companions with fresh identities",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "later date assignment preserves day, lodging and arrival identities",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "cold reload publishes canonical content without horizontal overflow",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "native New Trip saves MXN and seven undated days",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "native complete transport preserves fractional clocks and recovers committed lost reply after reload without resubmission",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "native numbered lodging saves separate hotel/arrival companions and recovers its actual committed lost reply",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "native lodging edit, Trash and restore preserve stay, arrival and independent hotel identities",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "later date assignment preserves day, lodging and arrival identities",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "cold reload publishes canonical content without horizontal overflow",
+      "passed": true
+    }
+  ],
+  "source_publication": {
+    "format": "family-release210-source-publication-v1",
+    "at": "2026-12-01T06:55:06.815803+00:00",
+    "source": "80ec204ef58fe7829b7655cca069249fef095775",
+    "tag": "source-20261201-80ec204",
+    "Worker_version": "6203bbd3-005c-41ea-9653-82b1a063187e",
+    "source_mirror_commit": "af4c4801a82a491418b676a2a285097237190aec",
+    "previous_mirror_commit": "db510575feb3d5720fc9544a180dcc84ac7ac2e2",
+    "atomic_main_and_tag": true,
+    "retained_source_files": 19210,
+    "private_omissions": 756,
+    "clean_install_build_and_scans_passed": true,
+    "production_activated": false
+  },
+  "actual_delivery": {
+    "public_asset_hashes_checked": 58,
+    "actual_Chrome_navigation_and_same_origin_fetch": true,
+    "dashboard_HTML_exact": true,
+    "CSP_present": true,
+    "nosniff": true,
+    "generic_HTTP_client_rejected_1010": true,
+    "protection_settings_unchanged": true
+  },
+  "QA": {
+    "disabled": true,
+    "sessions": 0,
+    "globally_signed_out": true,
+    "retired_login_rejected": true,
+    "credentials_or_session_files_created": false
+  },
+  "private_component": {
+    "master_exclusions": 766,
+    "frozen_website_omissions": 756,
+    "retained_source_files": 19210,
+    "new_private_source_paths": 0,
+    "existing_private_scope_files_updated": 2
+  },
+  "private_proof_sha256": {
+    "backend_execution": "8ac479c6358eb5aabc4a4116e31a6bf7e77266e4a5e541df2a3171b667c78ea4",
+    "backend_QA_retirement": "70188c1b037ad6ceb0fcc9cc48728f651191642b8e6a665c1bc6a84f7630816c",
+    "external_cutover_capture": "277e311a0561e7917423820af525a345d0cee3477163c523e38e42e567c6f27c",
+    "first_hosted_guard_stop": "dc8b053f4fc2184a6cef082dd8b4cad811694a3d223616491f3f3f297019aa58",
+    "first_hosted_creation": "28558463aa168bfb9a60b689f20f480e677b7363480e280e11895c07be157b88",
+    "original_readonly_inspection": "83dca047706c143bcac6b7cfaafb365e31d9d921a93678ec18302260d0396e4c",
+    "original_inspection_retirement": "5dd1ae733a06e5e85ce88f1996a1d7d4a4afebd43cbc3f9594430cb8ffc3c6c5",
+    "retained_desktop_native_checks": "d135a02fcbc5ced6277c147689d2878fad18cbc04141a4c1e87a474e013ad96f",
+    "retained_desktop_original_commands": "d580b1f3995a90014d63254cf5342950cbdef28e7043f3ac198a4045d6ee3997",
+    "retained_desktop_retirement": "96944be29ce13bc1197d7cf3a30436bb6e13d1aaba3fe3a7b2292ee31519bb43",
+    "completed_hosted_product": "7deac01e39d471c547b63338331555f8b01af35618e3f3d6ce2868448e24235b",
+    "final_QA_retirement": "e1c130fdc0e4a59b0fa882a2c12439a6885a9ccfd1682bfec5438148d917a2f1",
+    "continuation_source_binding": "f6cc85b3a6c6ec8ce3eee3f26e007234f5e015556c0c619c8198134b8e66dd20",
+    "source_publication": "21aacc39d7479f507c3087b0f4ed16860329ad8c71f8cc1fbd0c3cde8f269812",
+    "activation": "d14dcfd28764faf6a2918a84f9cbadf3c947a490e056bf670bdfba1d004d4e9a",
+    "actual_site_delivery": "9dca5c1745b7987aeb7650758c264284fcb3da0f47406de374e2d81f76de5f9c",
+    "hosted_closeout": "b148e08927adf07f3a02b4ee59025fe6564d1af7ac356d12213dbd8f12b3d43e",
+    "scope_regression": "2d2aa413a0269688a0463a09550881e5c1456ff059104e54136f853d7524ac23"
+  },
+  "qualification_limits": [
+    "Thirteen distinct product cases span the preserved first creation, four completed desktop cases, a read-only original inspection and the explicit final continuation; they are not thirteen newly repeated tests in one clean session.",
+    "Authenticated product checks use the exact frozen App with genuine hosted API responses; actual production delivery was separately verified in Chrome.",
+    "Service-worker update cases and native official-app/device acceptance were not rerun live in this batch.",
+    "B02 phase closeout, remaining baseline phases and TREK v5.2.2 remain separate work."
+  ],
+  "next": "Close B02 against its original transport/stay, attachment-link and governance acceptance inventory using the released schema210 source. Identify any remaining qualified or gated paths before marking B02 complete and starting B03 private files/attachments. Preserve existing product records and complete unknown commands before any new writes. TREK v5.2.2 remains deferred; no user action is required now."
+}

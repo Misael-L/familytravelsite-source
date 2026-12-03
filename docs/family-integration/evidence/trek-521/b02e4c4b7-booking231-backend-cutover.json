@@ -1,0 +1,184 @@
+{
+  "format": "family-booking231-production-backend-cutover.v1",
+  "recorded_at": "2026-12-02T23:11:52.818733+00:00",
+  "status": "schema231_backend_complete_reopened_QA_retired_website_acceptance_pending",
+  "approved_manifest_sha256": "5c5fb4e287e73efbe5fe8efb6738977aea2997b3e7e36c2a4686b1245bd6d0fc",
+  "operator_source_commit": "fde306220f8ab1a08b589eb37520a9baeccd810d",
+  "website_source_commit": "bbc4150505ac1a25b8879d38aba06cb9fecdfe02",
+  "approval_basis": "User explicitly approved the preceding exact backend-only manifest request in chat.",
+  "result": {
+    "schema_from": 210,
+    "schema_to": 231,
+    "migrations_committed": 21,
+    "last_migration": "20261201223835",
+    "catalog_commands": 87,
+    "all_command_definitions_owners_ACLs_exact": true,
+    "normal_session_hook": true,
+    "export_cron_active": true,
+    "no_cutover_window": true,
+    "all_five_durable_release_steps_accepted_in_order": true,
+    "two_explicit_closed_owner_handoffs": true,
+    "replayed": false
+  },
+  "actual_timing": {
+    "release_to_reopen_seconds": 440.646,
+    "database_intent_to_capture_seconds": 187.003,
+    "capture_to_database_receipt_seconds": 63.06,
+    "database_step_seconds": 250.063
+  },
+  "finite_bounds": {
+    "SQL_request": 30,
+    "capture": 240,
+    "database": 290,
+    "credential": 300,
+    "release": 600
+  },
+  "capture": {
+    "bytes": 33988232,
+    "sha256": "b6a88cc31d3c802773c23c770b35db78312ac4d8c38339c3627f9e6044d9e4b5",
+    "sealed": true,
+    "quarantined": false,
+    "new_approved_backup_child": true,
+    "capture_journal_and_result_rehashed": true,
+    "old_backups_and_media_preserved": true,
+    "closeout_metadata_appended": 6
+  },
+  "QA": {
+    "global_logout": true,
+    "disabled": true,
+    "sessions": 0,
+    "retired_login_rejected": true,
+    "client_closed": true,
+    "credential_or_session_files_created": false,
+    "closeout_proves_retirement_only": true,
+    "release_state_independently_verified": true
+  },
+  "retained": {
+    "Edge_functions": 4,
+    "complete_Auth_fields": 244,
+    "complete_installations_sha256": "d9c04d8ae7995708a23154d8580fc795deb8d968500c10bb55cec0e1a3019da5",
+    "service_code_and_Auth_policy_unchanged": true
+  },
+  "public_delivery": {
+    "active_version": "6203bbd3-005c-41ea-9653-82b1a063187e",
+    "inactive_candidate": "e6a19336-20d6-4038-92fd-3cc87991e3ea",
+    "website_status": 200,
+    "unchanged_HTML_and_CSP_nosniff": true,
+    "anonymous_bootstrap_status": 401,
+    "maintenance_PT503_absent": true,
+    "Cloudflare_uploads": 0,
+    "Cloudflare_activation": false,
+    "source_publication": false
+  },
+  "verification_refinement": {
+    "initial_independent_checker_used_positional_order": true,
+    "exact_signature_mapping_verified_all87": true,
+    "verifier_only_correction_no_production_mutation": true,
+    "earlier_failed_verifier_logs_preserved": true
+  },
+  "issues": {
+    "checks": [
+      {
+        "type": "security",
+        "status": "complete"
+      },
+      {
+        "type": "performance",
+        "status": "complete"
+      },
+      {
+        "type": "health",
+        "status": "complete"
+      }
+    ],
+    "current_groups": [
+      {
+        "id": "auth_rls_initplan",
+        "title": "Auth RLS Initialization Plan",
+        "severity": "warning",
+        "category": "performance",
+        "affected_count": 34
+      },
+      {
+        "id": "authenticated_security_definer_function_executable",
+        "title": "Signed-In Users Can Execute SECURITY DEFINER Function",
+        "severity": "warning",
+        "category": "security",
+        "affected_count": 318
+      },
+      {
+        "id": "multiple_permissive_policies",
+        "title": "Multiple Permissive Policies",
+        "severity": "warning",
+        "category": "performance",
+        "affected_count": 397
+      },
+      {
+        "id": "auth_db_connections_absolute",
+        "title": "Auth DB Connection Strategy is not Percentage",
+        "severity": "info",
+        "category": "performance",
+        "affected_count": 1
+      },
+      {
+        "id": "rls_enabled_no_policy",
+        "title": "RLS Enabled No Policy",
+        "severity": "info",
+        "category": "security",
+        "affected_count": 104
+      },
+      {
+        "id": "unindexed_foreign_keys",
+        "title": "Unindexed foreign keys",
+        "severity": "info",
+        "category": "performance",
+        "affected_count": 177
+      },
+      {
+        "id": "unused_index",
+        "title": "Unused Index",
+        "severity": "info",
+        "category": "performance",
+        "affected_count": 308
+      }
+    ],
+    "initial_critical_health_alert": "log_data_api_error_rate_high",
+    "maintenance_503s_observed": true,
+    "post_reopen_observed_Data_API_statuses": [
+      200,
+      401
+    ],
+    "post_reopen_observed_Data_API_5xx": 0,
+    "final_health_clear": true,
+    "existing_warning_info_categories_not_claimed_resolved": true,
+    "detailed_remediation_links_retained_in_private_archived_advisory_receipt": true
+  },
+  "qualifications": {
+    "real_hosted_QA_password_MFA_Family_session": true,
+    "real_hosted_SQL_capture_migrations_readbacks_and_retirement": true,
+    "previous118_focused_106_native_and17_isolated_packet_checks_reused_at_their_scope": true,
+    "actual_protected_HTTP_desktop_phone_product_acceptance_pending": true,
+    "no_new_website_activation": true
+  },
+  "private_source_boundary": {
+    "exclusions": 869,
+    "all869_rows_and_bytes_unchanged": true,
+    "frozen_website_scope848_unchanged": true
+  },
+  "manifest_consumed_successfully": true,
+  "execution_replay_permitted": false,
+  "source_published": false,
+  "production_website_activated": false,
+  "next": "B02e4c4c: qualify the unchanged protected website artifact against the now-live schema231 backend, preserving scoped QA and retirement controls. Then complete corresponding-source publication and compatible Cloudflare activation/smoke as the subsequent reviewed release steps. The backend manifest is consumed successfully and must never execute again. The production website is still6203bbd3; the e6a19336 candidate stays inactive. TREK v5.2.2 remains deferred.",
+  "private_proof_sha256": {
+    "execution-intent.json": "aa5ac193cdddd5199a1ecdb1679764777c39d0a9cfa9c61a315621edea3a3a96",
+    "execution-outcome.json": "3a7499fd5d4b2114ae3ba67b57840edf3f221d766683511749096309bf4024bd",
+    "hosted-poststate-proof.json": "dd0ca0e83896bdb20fe9b4b4f01ac2d942284d87e3060adaa814003c048556cb",
+    "public-access-proof.json": "80fff09bf3cabb3d0dffd58c984317f9333172978da99ce7ef30f1bbb76ec3e0",
+    "completed-archive-proof.json": "cbcba88b598a6ca8b228a93bfaa227aff2ce982fe555997dda92201114ed934c",
+    "API-status-proof.json": "5522346a14af099937d6293ea9835c3c4aa0096fa9629f9ac8b439c1af07abd1",
+    "project-issues-initial-private.json": "689eda883347c91a0715c64d31aefa6e4cd5178daee42a7b8d9136c5bc7faa71",
+    "project-issues-final-summary.json": "0658aae4bcced3a2cb2c46676bc2528eff2fe02ac17067f3eb47508672c59f20",
+    "verify-hosted-poststate-v3.py": "77fbeb12bde46c70dfc23eaed3792e94cf887fe99949f0ee2e431b3ec4a625ee"
+  }
+}

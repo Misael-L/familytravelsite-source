@@ -1,0 +1,337 @@
+{
+  "format": "family-ordinary-booking-browser-evidence.v1",
+  "stage": "B02e3c2c",
+  "date": "2026-12-01",
+  "user_timezone": "America/New_York",
+  "recorded_at": "2026-12-01T11:56:06.544783+00:00",
+  "status": "locally_qualified_browser_API_candidate_not_deployed",
+  "implementation_commit": "994d746e17f30746d35dd8f29d6e801e627a46bc",
+  "preceding_evidence": "docs/family-integration/evidence/trek-521/b02e3c2b-ordinary-booking-website.json",
+  "fix": {
+    "problem": "The complete planner projection preserved a current ordinary booking venue/stop in Trash, but whole-bundle reconciliation accepted only active pool/visit identities and refused the legitimate Trip reload. Earlier component checks had not exercised that final bundle guard.",
+    "behavior": "Derive per-booking retained allowances only from the already checked complete v3 packet. Apply an allowance only to that exact reservation row and matching place/assignment slot. Do not add retained facts to the active pool, reuse catalog aliases, or authorize files, costs, tasks, a different booking, a different Trip, or arbitrary linked-place arrays. Earlier read generations retain their original refusal.",
+    "new_regression_cases": 11,
+    "backend_or_schema_changed": false
+  },
+  "qualification": {
+    "Chrome_cases": 36,
+    "desktop_cases": 18,
+    "phone_cases": 18,
+    "Chrome_failed": 0,
+    "Chrome_skipped": 0,
+    "real_Auth_TOTP_PostgREST": true,
+    "claim_injection": false,
+    "real_IndexedDB": true,
+    "real_Web_Locks": true,
+    "actual_native_desktop_phone": true,
+    "source_unchanged_during_qualification": true,
+    "browser_proof_sha256": "9f790c53e46c3d4568b5af5f0444cf63c1ad42afd823496501609d047ccfb83c",
+    "application_inputs_sha256": "29a908671d2ec0656b67d1bd3d4a4b4a82ace62111039a540b6d15eaa680ec04",
+    "fault_injections": [
+      {
+        "profile": "desktop",
+        "role": "owner",
+        "kind": "save-reply-lost"
+      },
+      {
+        "profile": "desktop",
+        "role": "owner",
+        "kind": "save-reply-lost"
+      },
+      {
+        "profile": "desktop",
+        "role": "owner",
+        "kind": "save-not-sent"
+      },
+      {
+        "profile": "desktop",
+        "role": "owner",
+        "kind": "cancel-reply-lost"
+      },
+      {
+        "profile": "desktop",
+        "role": "owner",
+        "kind": "review-reply-lost"
+      },
+      {
+        "profile": "desktop",
+        "role": "child",
+        "kind": "cancel-reply-lost"
+      },
+      {
+        "profile": "phone",
+        "role": "owner",
+        "kind": "save-reply-lost"
+      },
+      {
+        "profile": "phone",
+        "role": "owner",
+        "kind": "save-reply-lost"
+      },
+      {
+        "profile": "phone",
+        "role": "owner",
+        "kind": "save-not-sent"
+      },
+      {
+        "profile": "phone",
+        "role": "owner",
+        "kind": "cancel-reply-lost"
+      },
+      {
+        "profile": "phone",
+        "role": "owner",
+        "kind": "review-reply-lost"
+      },
+      {
+        "profile": "phone",
+        "role": "child",
+        "kind": "cancel-reply-lost"
+      }
+    ],
+    "cases": [
+      {
+        "profile": "desktop",
+        "label": "real password/TOTP sign-in loads seven undated days and the coherent v3 candidate",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "canonical venue, stop and Person facts load without replacing the independent booking address",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "actual type, saved place, stop, address and complete Person replacement commit together",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "reload preserves all ordinary fields without replaying a writer",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "explicit unlink and empty Person selection clear booking facts without changing shared places",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "actual new Parking stays undated and unassigned without invented clocks",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "actual forms show retained Trash choices and a note-only save preserves both links",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "retained links can be explicitly removed through the actual form",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "lost committed save reply retries the exact original without executing twice",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "cold planner recovery checks a committed original and fully refreshes without a duplicate",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "an unsent v2 original remains exportable and generic background flush does not replay it",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "lost cancellation finishes after a new sign-in without publishing the unsent edit",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "stale opening is refused as a whole and remains cancellable without automatic rebase",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "actual proposer form submits a complete proposal without overlaying published facts",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "actual full review shows readable venue and retries a lost approval without deciding twice",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "actual full rejection preserves every published ordinary field",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "new-sign-in author withdrawal recovers a lost reply without publishing the proposal",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "mixed v1/v2 original rows, hashes and proofs remain exact in real IndexedDB",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "real password/TOTP sign-in loads seven undated days and the coherent v3 candidate",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "canonical venue, stop and Person facts load without replacing the independent booking address",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "actual type, saved place, stop, address and complete Person replacement commit together",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "reload preserves all ordinary fields without replaying a writer",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "explicit unlink and empty Person selection clear booking facts without changing shared places",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "actual new Parking stays undated and unassigned without invented clocks",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "actual forms show retained Trash choices and a note-only save preserves both links",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "retained links can be explicitly removed through the actual form",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "lost committed save reply retries the exact original without executing twice",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "cold planner recovery checks a committed original and fully refreshes without a duplicate",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "an unsent v2 original remains exportable and generic background flush does not replay it",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "lost cancellation finishes after a new sign-in without publishing the unsent edit",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "stale opening is refused as a whole and remains cancellable without automatic rebase",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "actual proposer form submits a complete proposal without overlaying published facts",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "actual full review shows readable venue and retries a lost approval without deciding twice",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "actual full rejection preserves every published ordinary field",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "new-sign-in author withdrawal recovers a lost reply without publishing the proposal",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "mixed v1/v2 original rows, hashes and proofs remain exact in real IndexedDB",
+        "passed": true
+      }
+    ],
+    "frontend_cases": 1437,
+    "frontend_files": 44,
+    "new_retained_reference_cases": 11,
+    "frontend_failed": 0,
+    "frontend_skipped": 0,
+    "frontend_report_sha256": "dc00198f4d1108d8d90ddf90ab345718a16235914ba557392f29a491a8a66cec",
+    "client_TypeScript": true,
+    "backend_TypeScript": true,
+    "targeted_lint_errors": 0,
+    "targeted_lint_warnings": 0,
+    "owned_fixture_cleanup": {
+      "only_owned_resources_removed": true,
+      "RAM_released": true,
+      "source_untouched": true,
+      "hosted_changes": 0
+    },
+    "all_failed_attempt_owned_resources_cleaned": true,
+    "component_export_contract_cases": 27,
+    "canvas_TypeScript": true,
+    "canvas_ledger_equal": true
+  },
+  "acceptance_notes": [
+    "The actual desktop ReservationModal, phone MReservationSheet and shared Family review components are compiled with the explicit ordinary-booking candidate cohort. All saves, contexts, outcomes and decisions use real SDK/REST services and unchanged versioned original/review journals.",
+    "Real failures include aborting only the response after a confirmed committed request, unsent requests, and lost cancellation/approval/withdrawal replies. Each failed request finishes before retry counts or cold navigation are asserted.",
+    "The guarded proposal entry closes when the successful decision invalidates its publication and the complete Trip is refreshed. Acceptance verifies the newly served actual booking rather than relying on a transient result message in an invalidated dialog.",
+    "Mixed original preservation uses a real server-cancelled v1 original and exact terminal proof in real IndexedDB, followed by v2 work. It does not claim acceptance of an entire frozen prior App or service-worker update."
+  ],
+  "source_sha256": {
+    "supabase/tests/ordinary_booking_browser.py": "cecdc5cecbc25aee5fd5a425077f31e9c9699063859bc24dddab93af5c7bd635",
+    "client/tests/browser/ordinary-booking/fixture.tsx": "4707ccec17199e3a68c23a59d33e2e30fb770f2d06ed3a7c199b9eff368eb657",
+    "client/tests/browser/ordinary-booking/run.mjs": "688d21cfcb520b198553dbfaddd624af7866652b942bb28fcd739cb1ae2ef180",
+    "client/tests/browser/ordinary-booking/index.html": "b319cc1a6b6d5556eb7bdc81c7ad4f893b0df5983ca4a1a81228115ce5bc1cfe"
+  },
+  "migration": {
+    "candidate_schema": 217,
+    "new_migrations_this_batch": 0,
+    "hosted_applied": false
+  },
+  "production": {
+    "schema_last_qualified": 210,
+    "Cloudflare_version_last_qualified": "6203bbd3-005c-41ea-9653-82b1a063187e",
+    "hosted_observation_this_batch": false,
+    "hosted_mutations": 0
+  },
+  "QA_reactivations": 0,
+  "source_published": false,
+  "Cloudflare_activated": false,
+  "normal_writer_or_reviewer_admission_changed": false,
+  "limits": [
+    "Normal App startup, a full prior App build, service-worker updates, official mobile and hosted production acceptance remain separate admission/rollout gates.",
+    "Explicit named-zone clock edits and atomic hotel/stay companions remain open; file/cost/import companions still require coordinated complete contracts.",
+    "The local schema remains217 with the same seven unapplied211\u2013217 candidate migrations. No new database design or permissions change was needed for the read-projection correction."
+  ],
+  "next": "B02e3c3: design and qualify explicit named-zone ordinary-booking clocks, overnight/DST choices and preservation of legacy instants. Then B02e3c4 atomic hotel/stay companions, B02e3c5 complete shared form/proposal/review acceptance, and B02e4 compatibility/admission/controlled rollout. Normal startup admission remains unchanged; B02 and B03/B04 dependencies remain open. TREK v5.2.2 stays deferred.",
+  "private_component": {
+    "previous_exclusions": 780,
+    "previous_rows_preserved": 780,
+    "private_exclusions": 781,
+    "new_private_paths": [
+      "supabase/tests/ordinary_booking_browser.py"
+    ],
+    "frontend_sources_omitted": false
+  }
+}

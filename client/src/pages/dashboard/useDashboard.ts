@@ -31,7 +31,7 @@ import {
  * DashboardPage component is a pure wiring container that renders what this
  * returns. Behaviour is identical to the previous in-component logic.
  */
-export function useDashboard() {
+export function useDashboard({ loadHeroBundle = true }: { loadHeroBundle?: boolean } = {}) {
   const [trips, setTrips] = useState<DashboardTrip[]>([])
   const [archivedTrips, setArchivedTrips] = useState<DashboardTrip[]>([])
   const [isLoading, setIsLoading] = useState<boolean>(true)
@@ -164,18 +164,23 @@ export function useDashboard() {
   // that trip is only borrowed for the header and must stay in the grid, or a user
   // whose trips are all finished (or undated) sees "No trips yet". #1706
   const spotlight = featured || trips[0] || null
+  const spotlightId = spotlight?.id
   const rest = featured ? trips.filter(t => t.id !== featured.id) : trips
 
   // Pull the spotlight trip's members + places so the boarding pass can show
   // real buddies and place thumbnails instead of placeholders.
   useEffect(() => {
-    if (!spotlight) { setHeroBundle(null); return }
+    setHeroBundle(null)
+    if (!loadHeroBundle || spotlightId == null) return
     let cancelled = false
-    tripsApi.bundle(spotlight.id)
-      .then((b: HeroBundle) => { if (!cancelled) setHeroBundle({ members: b.members || [], places: b.places || [] }) })
-      .catch(() => { if (!cancelled) setHeroBundle(null) })
+    const session = captureReadSession(), owner = useAuthStore.getState().user?.id
+    const current = () => !cancelled && session.current()
+      && useAuthStore.getState().isAuthenticated && useAuthStore.getState().user?.id === owner
+    tripsApi.bundle(spotlightId)
+      .then((b: HeroBundle) => { if (current()) setHeroBundle({ members: b.members || [], places: b.places || [] }) })
+      .catch(() => { if (current()) setHeroBundle(null) })
     return () => { cancelled = true }
-  }, [spotlight?.id])
+  }, [loadHeroBundle, spotlightId])
 
   const handleCreate = async (tripData: TripCreateRequest) => {
     try {

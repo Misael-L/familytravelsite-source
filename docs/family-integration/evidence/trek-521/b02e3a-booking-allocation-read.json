@@ -1,0 +1,108 @@
+{
+  "format": "family-booking-allocation-read-evidence.v1",
+  "stage": "B02e3a",
+  "date": "2026-12-01",
+  "recorded_at": "2026-12-01T08:46:04.436468+00:00",
+  "user_timezone": "America/New_York",
+  "status": "locally_qualified_prerequisite_read_and_payload_contracts",
+  "implementation_commit": "f8ef9fb2451e33e3446944803ca1a02161e6a969",
+  "prerequisite_discovered": "Native forms report a traveler-change flag, but the released complete planner does not return booking Person allocations. Connect and qualify canonical read/identity facts before allowing a shared form to initialize, save or recover that selection.",
+  "preceding_evidence": "docs/family-integration/evidence/trek-521/b02e2-booking-unit-commands.json",
+  "architecture": [
+    "A new get_family_complete_planner_view_v2 wrapper retains the v1 body and adds one explicit allocation entry for every booking, plus same-Family Person roster facts, under the same Trip lock and current private-session fence. Old function bodies and grants are unchanged.",
+    "The v2 client refuses missing/duplicate bookings, duplicate/foreign Persons, mismatched revisions and unknown fields. An empty allocation means unassigned; it is never expanded to the Family roster. Archived assigned Persons remain explicit in the read.",
+    "Canonical Person identities project through the existing person namespace. Guests require no Auth account. Signed avatar presentation comes from the already-authorized member read and is matched by that same Person key; no Storage paths, emails or Auth identity are added by the new read.",
+    "An explicit bookingAllocations option selects v2 only within the complete planner candidate. The normal bootstrap and primary HTTPS writer profile remain unchanged; no new RPC is admitted by those production boundaries.",
+    "Strict booking-unit context/command/receipt/outcome codecs preserve exact original Trip, actor, operation, booking and publication intent. A Direct original cannot be reported as proposed/rejected. Contexts cannot borrow another booking or calendar association.",
+    "The shared native payload mapper accepts explicit selected Person keys and supported ordinary fields; file/cost/import and unsupported location/metadata effects continue to refuse the complete unit. This mapper is prepared, not connected to normal form saves in this batch."
+  ],
+  "validation": {
+    "real_SQL_Auth_TOTP_PostgREST_cases": 20,
+    "frontend_cases": 398,
+    "new_wire_and_projection_cases": 39,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "actual_HTTP_and_TOTP": true,
+    "claim_injection": false,
+    "migration_failure_rollback": true,
+    "prior_function_bodies_and_ACLs_unchanged": true,
+    "booking_party_read_save_races": true,
+    "guest_copy_Trash_revocation_and_foreign_Family": true,
+    "fixture_origin": "Owned real-service wire shapes; UUIDs remapped and canonical sets re-sorted. Observation hashes remain opaque and these normalized fixtures are never executed against a database.",
+    "owned_fixture_cleanups": [
+      {
+        "fixture_suffix": "a",
+        "sha256": "5243b201679818bfb4717a7728db5202117584d2bb2c8ad63e3e2af8d62ff4f2",
+        "only_owned_resources_removed": true,
+        "RAM_released": true,
+        "source_untouched": true,
+        "hosted_changes": 0
+      },
+      {
+        "fixture_suffix": "b",
+        "sha256": "5243b201679818bfb4717a7728db5202117584d2bb2c8ad63e3e2af8d62ff4f2",
+        "only_owned_resources_removed": true,
+        "RAM_released": true,
+        "source_untouched": true,
+        "hosted_changes": 0
+      }
+    ],
+    "client_TypeScript": true,
+    "lint_errors": 0,
+    "preexisting_large_cohort_function_warning": true,
+    "private_proof_sha256": "8c564b8fd3c9cf63eb07b4dd1484177e72b38a52e6e8b59eed506254d4dbb13e",
+    "component_export_regressions": 27,
+    "canvas_TypeScript": true,
+    "canvas_ledger_equal": true
+  },
+  "migration": {
+    "path": "supabase/migrations/20261201082505_family_booking_unit_planner_read.sql",
+    "sha256": "8ec7a262f53bea90e891847cb0acb1207f0b2f15a6eafa59a791d8071afbbb64",
+    "candidate_schema": 213,
+    "pending_prerequisites": [
+      "20261201071334_family_reservation_travelers.sql",
+      "20261201073931_family_observed_booking_units.sql"
+    ],
+    "hosted_applied": false
+  },
+  "frontend_sha256": {
+    "client/src/integrations/family/bookingUnitContract.ts": "9cf5779e9a27a30f3520c6933c815b9856f8fb2a8254d20a048a39d02a74bc82",
+    "client/src/integrations/family/bookingUnitContract.test.ts": "63fa3a3b05ce3a8257936425654ac763f664eeb745727bf2b5fb339188e1e291",
+    "client/src/integrations/family/nativeBookingUnit.ts": "07cd0da05582eb6c18a6efc15d8e659dd0d7a0b1bf999539c2a556016dfe97f6",
+    "client/src/integrations/family/completePlannerContract.ts": "b93cbc347f3b30c02645620fdf4bd21ad6bb2fcc4a96273439eb9ba906846f27",
+    "client/src/integrations/family/completePlannerProjection.ts": "90068df8d09e568e104079cc432168d0a97ad286ab1f93bb2f722090d31eca16",
+    "client/src/integrations/family/completePlannerRead.ts": "717420e0eefa0014a4545b0e7215ca18248d2c4c6977b9826422e036c2f3749d",
+    "client/src/integrations/family/plannerCohort.ts": "d25cb0e7f7ac91f7882241736a2c4931498f985c44495170992734964d8b466f",
+    "client/src/integrations/family/plannerCohortBundle.ts": "f18a80cb9c3bc4fc7dc403401d5713cd318d20268987af1559e23fc4ba6c2b72",
+    "client/tests/helpers/fixtures/bookingUnits.json": "7f5fad594ef0d434bce2a51b71f05d0f79f61d8be2a3ed143378e52832def8cb"
+  },
+  "private_component": {
+    "previous_exclusions": 770,
+    "previous_rows_preserved": 770,
+    "new_private_paths": [
+      "supabase/migrations/20261201082505_family_booking_unit_planner_read.sql",
+      "supabase/tests/booking_unit_planner_read.py"
+    ],
+    "private_exclusions": 772,
+    "frontend_sources_omitted": false
+  },
+  "production": {
+    "schema_last_qualified": 210,
+    "Cloudflare_version_last_qualified": "6203bbd3-005c-41ea-9653-82b1a063187e",
+    "hosted_observation_this_batch": false,
+    "hosted_mutations": 0
+  },
+  "QA_reactivations": 0,
+  "source_published": false,
+  "Cloudflare_activated": false,
+  "normal_save_admission_changed": false,
+  "qualification_limits": [
+    "Read boundary and form payload preparation only. B02e3 stays open for durable original handling, typed transports and both real shared-form save callbacks; B02e4 retains complete browser and controlled production acceptance.",
+    "No new unit queue/journal domain, request handler, proposal review UI or native writer capability is enabled here. Preserve earlier original formats and all unqualified companion refusals when implementing them.",
+    "The398 frontend cases include existing JSDOM desktop/phone callbacks and boundary regressions. They are not a claim of new real-browser or hosted acceptance.",
+    "The final20 real-service cases are counted once; earlier rehearsal runs are not added to that total.",
+    "No hosted database/Auth/Storage changes, source publication or Cloudflare activation occurred."
+  ],
+  "next": "B02e3b: retain exact booking-unit originals with lossless v1 journal compatibility, add typed request/outcome handlers, and connect explicit Person selections to the shared desktop/phone create/edit callbacks. Preserve Direct/Propose intent, qualify proposal/review recovery and explicit cancellation, and refuse unsupported companions as a whole. Complete native ordinary-field acceptance before admission; B02e4 remains real desktop/phone and controlled rollout. B02 and B03/B04 dependencies stay open; TREK v5.2.2 remains deferred."
+}

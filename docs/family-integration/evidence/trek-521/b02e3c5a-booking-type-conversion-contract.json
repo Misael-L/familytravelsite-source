@@ -1,0 +1,105 @@
+{
+  "format": "family-booking-type-conversion-contract-evidence.v1",
+  "stage": "B02e3c5a",
+  "date": "2026-12-01",
+  "user_timezone": "America/New_York",
+  "recorded_at": "2026-12-01T18:17:11.200678+00:00",
+  "status": "locally_qualified_not_deployed",
+  "implementation_commit": "ac38092139056477a5c246b0ffbaa62116a511e8",
+  "preceding_evidence": "docs/family-integration/evidence/trek-521/b02e3c4d-hotel-booking-browser.json",
+  "qualification": {
+    "SQL_Auth_API_cases": 80,
+    "shared_client_SQL_vectors": 61,
+    "SQL_failed": 0,
+    "SQL_errors": 0,
+    "SQL_skipped": 0,
+    "frontend_cases": 233,
+    "frontend_failed": 0,
+    "frontend_skipped": 0,
+    "client_TypeScript": true,
+    "lint_errors": 0,
+    "lint_warnings": 0,
+    "component_export_contract_cases": 27,
+    "real_Auth_TOTP_PostgREST": true,
+    "claim_injection": false,
+    "forced_migration_rollback_at_22012": true,
+    "prior_function_bodies_and_ACLs_unchanged": true,
+    "no_business_DML": true,
+    "owned_fixture_cleanup": {
+      "only_owned_resources_removed": true,
+      "RAM_released": true,
+      "source_untouched": true,
+      "hosted_changes": 0
+    },
+    "superseded_diagnostic_cleanup": {
+      "only_owned_resources_removed": true,
+      "RAM_released": true,
+      "source_untouched": true,
+      "hosted_changes": 0
+    },
+    "SQL_source_frozen_at_qualification": true,
+    "server_inputs_unchanged_since_SQL_qualification": true,
+    "client_test_cleanup_requalified": {
+      "path": "client/src/integrations/family/bookingTypeConversionContract.test.ts",
+      "SQL_qualification_hash": "01fe915811aff57969545e7a84552ac66cb85ebb4a676c767097c188c0928698",
+      "final_hash": "8c42b1991946f247d967e47015f02d2a0af4f1e4e66d3e112022ff1fa2d0e762",
+      "change": "Use optional fixture lookup instead of a non-null assertion; all233 focused client tests and TypeScript rerun after this client-test-only lint cleanup."
+    },
+    "SQL_proof_sha256": "ef7710537f88ac798b5042910b679585d91e4942ab0e662a3e61358021551bc6",
+    "client_report_sha256": "7387ee0679ae073d96ae0b12c07f8e4d73b693658e0e5cf70bc819e710736b56"
+  },
+  "acceptance": [
+    "Explicit hotel/ordinary conversion direction, reason, clocks, venue, linked visit, stay and shared/new lodging choices validate strictly in both runtimes.",
+    "Owned same-Trip references, stale type/day facts, active/occupied/retained stays, venue/stay agreement, shared-place acknowledgements and allocated identities are checked before any DML.",
+    "Detaching retains the entire stay/arrival. Existing reservation clocks, microseconds and metadata identifiers beyond JavaScript safe integers stay exact.",
+    "Actual timing replacement validates owned days and exact microseconds; retaining timing invents no date, midnight, offset or stay guidance.",
+    "The existing v1-v5 writer protocols refuse an injected conversion as a whole unit. Private helpers have no client/service grants or public RPC aliases.",
+    "Forced migration failure preserves prior function bodies, ACLs and the business graph. The local fixture and its RAM are removed; original local source is unchanged."
+  ],
+  "source_sha256": {
+    "client/src/integrations/family/bookingTypeConversionContract.test.ts": "8c42b1991946f247d967e47015f02d2a0af4f1e4e66d3e112022ff1fa2d0e762",
+    "client/src/integrations/family/bookingTypeConversionContract.ts": "cae0aea4d7a5496920613bbe4972d2d997e81b8070923643ba9b927701ba1949",
+    "client/tests/fixtures/booking-type-conversion-v1.json": "60361a90c2ae47a1aec71c7a7ef4308196895ece531692e33092ee11e4b6d60f",
+    "docs/family-integration/booking-type-conversion-contract.md": "6bb1019ccfae084c7b6ff617f41c9d3449e1c390120b3b4342bfd42b27911e3d",
+    "docs/family-integration/hotel-booking-forms-recovery.md": "45d72ee4cd3a2d23ab9228e83ec725ec59d838d54b34689b9dd73f1b530a4d99",
+    "scripts/family/website-source-publication-policy.json": "63fb80bad4d3bf0c7ca6568352f1d5eb578cb756a40b8175e4f9c84c9096e2e7",
+    "supabase/migrations/20261201175735_family_booking_type_conversion_contract.sql": "43a902c954345028dc13001da8dabcd2b10439feabf47811e2665f74eb55cab8",
+    "supabase/tests/booking_type_conversion_contract.py": "cbb8a73179c4b264cc4649167e2d777062811bc098df042cab8174d462a6b086"
+  },
+  "architecture": "docs/family-integration/booking-type-conversion-contract.md",
+  "backend": {
+    "new_migration": "20261201175735_family_booking_type_conversion_contract.sql",
+    "local_candidate_schema": 226,
+    "public_RPCs_added": 0,
+    "new_tables": 0,
+    "old_function_bodies_changed": 0,
+    "new_write_permits": 0,
+    "hosted_applied": false
+  },
+  "production": {
+    "schema_last_qualified": 210,
+    "Cloudflare_version_last_qualified": "6203bbd3-005c-41ea-9653-82b1a063187e",
+    "hosted_observation_this_batch": false,
+    "hosted_mutations": 0
+  },
+  "normal_writer_or_reviewer_admission_changed": false,
+  "source_published": false,
+  "Cloudflare_activated": false,
+  "QA_reactivations": 0,
+  "limits": [
+    "Contract and reference resolution only: no conversion writer, UI control, normal admission or conversion browser qualification.",
+    "Generic timing invariant expansion, immutable provenance, atomic combined authority/governance/recovery, complete read/copy/export, remaining field/effect support and actual browser acceptance remain B02e3c5.",
+    "Candidate migrations211-226 are local only. Existing production claims are last-qualified history, not a new hosted observation. TREK v5.2.2 remains deferred."
+  ],
+  "private_component": {
+    "previous_exclusions": 800,
+    "previous_rows_and_bytes_preserved": 800,
+    "new_private_paths": [
+      "supabase/migrations/20261201175735_family_booking_type_conversion_contract.sql",
+      "supabase/tests/booking_type_conversion_contract.py"
+    ],
+    "private_exclusions": 802,
+    "frontend_sources_omitted": false
+  },
+  "next": "B02e3c5b1: extend normalized reservation timing invariants to hotel clocks and add immutable conversion provenance with controlled before/after guards. Then atomic observed conversion/governance/recovery, coherent read/copy/export, explicit shared conversion UI, remaining coordinated effects/fields and actual browser acceptance. Normal authoring remains held; TREK v5.2.2 stays deferred."
+}

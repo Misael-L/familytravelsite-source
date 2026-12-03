@@ -1,0 +1,115 @@
+{
+  "format": "family-booking-conversion-journals-evidence.v1",
+  "stage": "B02e3c5d1",
+  "date": "2026-12-01",
+  "user_timezone": "America/New_York",
+  "recorded_at": "2026-12-01T20:47:42.103078+00:00",
+  "status": "locally_qualified_not_deployed",
+  "implementation_commit": "4e25a93f2c71e58852e37f6ad7a9bffc22fefebb",
+  "preceding_evidence": "docs/family-integration/evidence/trek-521/b02e3c5c-booking-conversion-transfer.json",
+  "architecture": "docs/family-integration/booking-conversion-journals.md",
+  "qualification": {
+    "SQL_Auth_API_cases": 8,
+    "client_cases": 301,
+    "new_conversion_journal_client_cases": 30,
+    "prior_contract_read_session_review_and_archive_regressions": 271,
+    "component_export_contract_cases": 27,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "real_Auth_TOTP_PostgREST": true,
+    "claim_injection": false,
+    "source_frozen": true,
+    "all_function_bodies_and_ACLs_unchanged": true,
+    "pinned_CLI_local_advisors": true,
+    "new_advisor_findings": 0,
+    "client_TypeScript": true,
+    "targeted_lint_zero_warnings": true,
+    "SQL_proof_sha256": "df781ac24a784d8c4dff0b800140336ebf0c701f15988747e39652c404216b30",
+    "client_log_sha256": "ebcc225e1654946111db274f1a7f07b32771444681260efd1ab415a1ae9dbb82",
+    "actual_API_fixture_exact": true,
+    "preceding_v8_reader_exact_except_type_import": true,
+    "owned_fixture_cleanup": {
+      "only_owned_resources_removed": true,
+      "RAM_released": true,
+      "source_untouched": true,
+      "hosted_changes": 0
+    }
+  },
+  "acceptance": [
+    "Explicit v6 context validates actual hotel/ordinary state, clocks, venue, numbered days, stays, roster, complete impacts and observation digests. Both transport paths reject create before RPC; ordinary opening refuses conversion contexts.",
+    "Mixed v1-v6 proposal views validate author-only exact originals, reviewer redaction, current state/reference completeness and distinct allocated conversion identities. Actual approval, rejection and combined authority changes pass.",
+    "Saves and reviews select their exact v6 execute/outcome endpoints. Review wrapper wire format remains outcome.v2. Historical grammars and endpoint selection remain unchanged.",
+    "Queue schemas17/18 remain opaque to generic replay. Sticky archive.v9 preserves all other domains; the actual preceding v8 reader refuses reads/rewrites of v9.",
+    "Lost save/review replies resolve through matching durable outcomes. Lost cancellation replies retain pending journals before recovery. Proposal approval preserves the exact author original.",
+    "Successor sessions can inspect/cancel but cannot redispatch old saves. Offline/disposed/wrong-source contexts, mismatched proof and corrupted hashes fail without removal. Unresolved work blocks clearAll."
+  ],
+  "backend": {
+    "local_candidate_schema": 229,
+    "new_migrations": 0,
+    "function_bodies_modified": 0,
+    "ACLs_modified": 0,
+    "hosted_applied": false,
+    "normal_admission": false
+  },
+  "frontend": {
+    "queue_save_schema": 17,
+    "queue_review_schema": 18,
+    "archive_format": "family.original-command-archive.v9",
+    "generic_queue_format_changed": false,
+    "v6_context_handler_mixed_review_and_journal_qualified": true,
+    "shared_conversion_controls_implemented": false,
+    "shared_conversion_review_presentation_implemented": false,
+    "normal_read_profile_changed": false
+  },
+  "production": {
+    "schema_last_qualified": 210,
+    "Cloudflare_version_last_qualified": "6203bbd3-005c-41ea-9653-82b1a063187e",
+    "hosted_observation_this_batch": false,
+    "hosted_mutations": 0
+  },
+  "source_sha256": {
+    "client/src/db/originalCommandArchive.ts": "2bae2ea4100aedccada2e3e2655b5787aadddf6270166d2075bdc73de1b304bb",
+    "client/src/integrations/family/bookingConversionContextContract.ts": "13c0f41b8b26a1e6d32010acf5f864ab8dcc4d62ebbf3df8db69ab392c08c7f4",
+    "client/src/integrations/family/bookingConversionJournals.test.ts": "a37429ec2c142b34e5b914bc020289ee7546b3b871033f592619846d49409807",
+    "client/src/integrations/family/bookingReviewWorkspaceContract.ts": "18d133777af0cdb957c9753a0f62290deba9fc381284e1d163eba3387864ff83",
+    "client/src/integrations/family/bookingUnitHandler.ts": "e3832082cd1d3322cc5a74f7a841d48ce04d6098dbffbc47c040334f06f126ad",
+    "client/src/integrations/family/bookingUnitQueue.ts": "9eceeae44da4fa5035bdc2ef01e0cf607caef7a639775cd4970051ddea317e1d",
+    "client/src/integrations/family/bookingUnitReviewContract.ts": "11adf32ab23d5d5fabba9a0725d2f9f588b562e5ceb6f8751503a73212f89c37",
+    "client/src/integrations/family/bookingUnitReviewHandler.ts": "99df897fda65099be7ed4f54a41ff03699478020e72e43986b4264770cb6f969",
+    "client/src/integrations/family/bookingUnitReviewQueue.ts": "4625c2a9f9975c41591e4e301f612745c09d12de2a69e4a96f3ef7a1cb24902e",
+    "client/src/integrations/family/bookingUnitReviewTransport.ts": "19fc0391bf4da64405bee5780d4162a213d6b3eabcf388072e550c492f541f8b",
+    "client/src/integrations/family/bookingUnitTransport.ts": "e54cea0445966be0b943a88902facf2da222bc4bd2794a5233f05d3bca06b132",
+    "client/src/integrations/family/bookingUnitVersions.ts": "08226e80474a37c1389193381315a724d4994929fae6b1f550f0b2b16d9fdcba",
+    "client/src/integrations/family/observedBookingUnit.ts": "74577865a56a87cdc5d15f0e86c050d1c90f3714fe66931fbff2af6da63d2967",
+    "client/tests/fixtures/originalCommandArchive-fecd81c.ts": "1cd482cca16c53f83d6c015c8b5e4f5645e8c8dfe6d947e8f3609b7bb224bd8f",
+    "client/tests/helpers/fixtures/bookingConversionJournals.json": "71c9f8f57994389a7f1ce3a923bbbdf40c09f900aede1d0a333058a57bb663ce",
+    "client/tests/helpers/ordinaryBookingWebsite.ts": "00a958d2aeda435cff9fd057e7342c4d0200f4bd86f9e467ea4204ef9e3076a3",
+    "docs/family-integration/booking-conversion-journals.md": "d91167447510d029a1f6bcc6ce50037d29216a44771fc43e3a5f32a7a3eabc63",
+    "supabase/tests/booking_conversion_journals.py": "1ed0056c65e3bafca2611a28a3927bf0e9ac04dd89ac09279799e070ae906fed"
+  },
+  "qualification_corrections": [
+    "Use existing archive domain names and distinct domain entries in a cross-domain preservation test; the journal correctly refused an invalid test fixture.",
+    "Narrow the existing ordinary-booking website fixture so it explicitly rejects v6 instead of pretending to simulate conversion effects.",
+    "Split conversion identity checking into a named review helper and remove non-null assertions to keep zero-warning lint without suppressions."
+  ],
+  "limits": [
+    "C5d stays in progress. Explicit shared form/session controls are C5d2; shared mixed-review presentation/recovery controls are C5d3.",
+    "C5e coordinated effects and full actual desktop/phone acceptance still precede B02e4 rollout and normal admission.",
+    "API tests exercise the local schema229. Production schema210 and 19 pending local migrations remain last-qualified history, not a new hosted observation.",
+    "No new browser end-to-end qualification is claimed for the still-unimplemented conversion controls. TREK v5.2.2 remains deferred."
+  ],
+  "private_component": {
+    "previous_exclusions": 808,
+    "previous_rows_and_bytes_preserved": 808,
+    "new_private_paths": [
+      "supabase/tests/booking_conversion_journals.py"
+    ],
+    "private_exclusions": 809,
+    "all_browser_contract_handler_fixture_and_journal_source_retained": true
+  },
+  "source_published": false,
+  "Cloudflare_activated": false,
+  "QA_reactivations": 0,
+  "next": "B02e3c5d2: connect explicit shared conversion form/session controls to the qualified v6 context, writer and retained journals. Then C5d3 shared mixed-review presentation/recovery controls and C5e remaining coordinated effects/full actual desktop-phone form acceptance before admission and B02e4 rollout. TREK v5.2.2 remains deferred."
+}

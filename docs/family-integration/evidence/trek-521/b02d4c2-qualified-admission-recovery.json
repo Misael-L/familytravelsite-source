@@ -1,0 +1,526 @@
+{
+  "format": "family-schema210-admission-recovery-evidence.v1",
+  "stage": "B02d4c2",
+  "date": "2026-11-30",
+  "user_timezone": "America/New_York",
+  "recorded_at": "2026-12-01T04:08:34.012633+00:00",
+  "status": "locally_qualified_fresh_readonly_services_and_recovery_bound_not_staged_or_deployed",
+  "source_commit": "56c61bd1880ef2d9cb27e4f2d80efa0c434d497c",
+  "validation": {
+    "helper_tests": 101,
+    "new_admission_contract_tests": 16,
+    "existing_release_regressions": 85,
+    "native_admission_checks": 14,
+    "real_GoTrue_TOTP_PostgREST": true,
+    "product_qualification_mocked_in_native_rehearsal": false,
+    "unchanged_schema210_driver_accepts_concrete_reader": true,
+    "exact_website_files": 3799,
+    "pinned_current_and_historical_witnesses": 14,
+    "wrong_project_Family_person_MFA_membership_and_revoked_session_refused": true,
+    "changed_evidence_artifact_source_CA_deadline_concurrency_and_response_failures_refused": true,
+    "read_only_retained_Edge_functions": 4,
+    "complete_Auth_policy_fields": 244,
+    "complete_offline_SDK_import_maps_and_versions_bound": true,
+    "retained_Edge_source_matches_current_checkout": true,
+    "leaked_password_protection_enabled": true,
+    "public_signup_disabled": true,
+    "approved_recovery_archive_and_inventory_files_rehashed": 5,
+    "previous_full_media_object_verification_reused": 77040,
+    "media_objects_rehashed_this_batch": 0,
+    "controlled_transaction_time_capture_still_required": true,
+    "operator_input_binding_validated": true,
+    "owned_RAM_fixture_cleanups": 1,
+    "original_Docker_resources_preserved": true,
+    "all15_pending_migrations_unchanged": true,
+    "application_and_Edge_code_unchanged": true,
+    "historical_release_profiles_unchanged": true,
+    "private_exclusions": 760,
+    "source_published": false,
+    "Worker_uploaded": false,
+    "hosted_changes": 0,
+    "source_publication_regression_tests": 39
+  },
+  "source_sha256": {
+    "scripts/backend/release210_admission.py": "d918525a4f405a40df4cf42d6ffcc0fc5fcbe86e5693fe9d86bbfd93882f3854",
+    "scripts/backend/release210_admission.test.py": "9db411051c6204a9fad114f7f628ea5f8d1f7dd2622d44dff39d007166173b2b",
+    "scripts/backend/release210_qualification.py": "ff9275ea327e913cfe7f26db97024a89e96735ea827bcb43a13d01041387294a",
+    "supabase/tests/rehearse_release210_admission.py": "d743d837b792ebbb3d2cc65b6929ab0ad2e779a1b5b1fedce3b1e9fc7833fb59"
+  },
+  "website_build": {
+    "source_commit": "80ec204ef58fe7829b7655cca069249fef095775",
+    "release_id": "family-2026.11.30.1-rc.1",
+    "App_inputs_sha256": "2dbe6d2ced1d192aee175970d2e2c099fb67f758335548fa8c4268beadd3a992",
+    "artifact": {
+      "files": 3799,
+      "sha256": "9e34c8485e52e3e969479a8f33253449e9c7ee5414e3aa85665e1b18e7c5c4db",
+      "asset_manifest_sha256": "cefa2674065101ce62afd92eeb4ac005873570eb534d30acd9e39ab87aaf91be"
+    },
+    "public_config_receipt_sha256": "dc2f5d074596dbd197f717e1047868b452847d3fb12a737fb989dd9526345b33",
+    "build_descriptor_sha256": "29740286b7d99b6b8e6dcaad3fbf83ab233d76157478f63d49d939080dbbf7f8",
+    "production_writer_profile": "primary-complete-planner-production-v1"
+  },
+  "qualification_witnesses": [
+    {
+      "name": "s08c3c3b-mfa-trip-flows.json",
+      "sha256": "ce0c91069c0ce21f8537e0179b3d85c901ec19a5cecc9afc3f60a3e08a214eb5",
+      "bytes": 5901
+    },
+    {
+      "name": "s08c3c3b-current-Edge-runtime.json",
+      "sha256": "e84c76f04b3b0d4ba4903c7fce89e108a6b0e7d73ce11c43a9e66017df496b6c",
+      "bytes": 10907
+    },
+    {
+      "name": "s08c3c3b-recovery-prior-client.json",
+      "sha256": "d66ddc6eaf1ac9177da2a8f9c60011e725f72b73d483d5225a6e2e31ec0c8905",
+      "bytes": 25002
+    },
+    {
+      "name": "s08c3c3b-invitation-worker-flows.json",
+      "sha256": "e283146bafb3a894c227c186320d91256bdfd3ec477563372ed56eb5f3f29fbf",
+      "bytes": 31091
+    },
+    {
+      "name": "s08c3c3b-auth-failure-recovery.json",
+      "sha256": "b2d0142919d9cbe0c429b8fbfcab391fc1d8adbc4c7fc462c765da9f76d3556b",
+      "bytes": 40696
+    },
+    {
+      "name": "s08d4-auth-product-refresh.json",
+      "sha256": "b701aca2a20ac3e4365e518e387554743bf925fdaba5aa95727504a3e36e86c5",
+      "bytes": 43039
+    },
+    {
+      "name": "b02b3c3b-frozen-booking-artifact.json",
+      "sha256": "85bcb8c8efea1439f75be0c299bb37f4fa489ef8616eafaeec2ca327b13cca7d",
+      "bytes": 45623
+    },
+    {
+      "name": "b02b3c3c1-schema195-SQL-controls.json",
+      "sha256": "829a752eb3eb3060b7b5deb73141e397b708aede4c3708bc446647f2eed923d8",
+      "bytes": 11678
+    },
+    {
+      "name": "b02b3c3e-batched-platform-permissions.json",
+      "sha256": "6259f947c95e85e52c04d84d23c0054585958c2cd578be8114bbacd8469e31de",
+      "bytes": 12556
+    },
+    {
+      "name": "b02d4a-fresh-recovery-pending-rollback.json",
+      "sha256": "e3cb1f5751f3ea4251a12b7eae07880d8d93ffc72ccdef4329fc488b30a6633c",
+      "bytes": 7879
+    },
+    {
+      "name": "b02d4b1-schema210-SQL-controls.json",
+      "sha256": "d553ee81645b8401267b008158849bfb51fdcd843f380b5e16310f2e5d034e85",
+      "bytes": 9417
+    },
+    {
+      "name": "b02d4b2-schema210-CLI-owner.json",
+      "sha256": "33ddfcabe33e77f1c2b9baf4bc0e4411ba4009d288c7b7b1bfa96c3df5c364bc",
+      "bytes": 14521
+    },
+    {
+      "name": "b02d4b3-schema210-release-driver.json",
+      "sha256": "843c2060de000b810830b9f3afd7eec9c6ca358d9ed90162dbb6d7d784687e8b",
+      "bytes": 12777
+    },
+    {
+      "name": "b02d4c1-production-planner-profile.json",
+      "sha256": "a3e784f4443a1bbddecd81e6c1b9665822064ead357b40fdb79863b960f2f867",
+      "bytes": 14998
+    }
+  ],
+  "native_cases": [
+    {
+      "name": "owned_RAM_schema210_has_no_source_Auth_or_Family_rows",
+      "passed": true
+    },
+    {
+      "name": "genuine_GoTrue_TOTP_AAL2_and_live_session",
+      "passed": true
+    },
+    {
+      "name": "real_concrete_reader_requires_exact_product_and_live_GoTrue_Family_reads",
+      "passed": true
+    },
+    {
+      "name": "unchanged_schema210_driver_accepts_the_concrete_reader_contract",
+      "passed": true
+    },
+    {
+      "name": "changed_evidence_refused_before_any_HTTP",
+      "passed": true
+    },
+    {
+      "name": "unqualified_website_cannot_be_replaced_by_good_live_session",
+      "passed": true
+    },
+    {
+      "name": "wrong_Family_refused_by_actual_bootstrap",
+      "passed": true
+    },
+    {
+      "name": "wrong_person_refused_by_actual_bootstrap",
+      "passed": true
+    },
+    {
+      "name": "real_AAL1_owner_cannot_substitute_for_verified_MFA",
+      "passed": true
+    },
+    {
+      "name": "current_membership_suspension_refuses_still_signed_token",
+      "passed": true
+    },
+    {
+      "name": "restored_live_membership_is_observed_without_cached_acceptance",
+      "passed": true
+    },
+    {
+      "name": "revoked_real_session_refuses_still_signed_AAL2_token",
+      "passed": true
+    },
+    {
+      "name": "admission_emits_only_the_two_closed_read_only_endpoints",
+      "passed": true
+    },
+    {
+      "name": "source_and_all3799_frozen_website_files_unchanged",
+      "passed": true
+    }
+  ],
+  "read_only_API_requests": [
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/rpc/get_my_auth_bootstrap",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/rpc/get_my_auth_bootstrap",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/rpc/get_my_auth_bootstrap",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/rpc/get_my_auth_bootstrap",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/rpc/get_my_auth_bootstrap",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/rpc/get_my_auth_bootstrap",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/rpc/get_my_auth_bootstrap",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/auth/v1/user",
+      "status": 403
+    }
+  ],
+  "retained_installations": {
+    "format": "family-retained-installations210-v1",
+    "functions": [
+      {
+        "slug": "approve-access-request",
+        "function_id": "b3a2ccb6-e0eb-429e-a125-99b7e6b7bbf4",
+        "version": 6,
+        "bundle_sha256": "77165f3982881207169f6fcabd06e3ce1332f2dc000cc98106e962ab66ea52ab",
+        "verify_jwt": true,
+        "entrypoint": "index.ts",
+        "import_map": true,
+        "files": [
+          {
+            "name": "deno.json",
+            "bytes": 97,
+            "sha256": "902fad0e0b0943736ce2fc2d5ab3d8b20bde7aeb2e0683c08bb4f455fbdc3c5d"
+          },
+          {
+            "name": "index.ts",
+            "bytes": 5234,
+            "sha256": "1a17915e311672e85365dcea4da771ee2128f8fce1144a05a6159d74769082af"
+          },
+          {
+            "name": "vendor/supabase.js",
+            "bytes": 587207,
+            "sha256": "d9f371683cbc5a3396d5766fa2608e6a8333281f7b97da241d3a68b06a076be7"
+          }
+        ],
+        "file_set_sha256": "c020d76f2555dafe327fe4ce517765ca698ca5a9290d5a229697496e614f62b4"
+      },
+      {
+        "slug": "finalize-private-upload",
+        "function_id": "c3c77110-792e-4835-bb5a-70099e5654fb",
+        "version": 8,
+        "bundle_sha256": "669d3b09206d45540d67707ec7ae4da24bcc3fe380fc7917814da5458ce8b257",
+        "verify_jwt": true,
+        "entrypoint": "index.ts",
+        "import_map": true,
+        "files": [
+          {
+            "name": "deno.json",
+            "bytes": 97,
+            "sha256": "902fad0e0b0943736ce2fc2d5ab3d8b20bde7aeb2e0683c08bb4f455fbdc3c5d"
+          },
+          {
+            "name": "index.ts",
+            "bytes": 12063,
+            "sha256": "b9c94fb866c273bb301a823e26667c43978327dee72bdb703886589351f61717"
+          },
+          {
+            "name": "inspect.ts",
+            "bytes": 7190,
+            "sha256": "db8b3b86ca52ee00ee5ec507d49dd473eb56b079134fb305a827a656ac36b9c1"
+          },
+          {
+            "name": "vendor/supabase.js",
+            "bytes": 587207,
+            "sha256": "d9f371683cbc5a3396d5766fa2608e6a8333281f7b97da241d3a68b06a076be7"
+          }
+        ],
+        "file_set_sha256": "287e6ddc0360317ac990347343d83265f4e731e9e2e97970a1dcbd3e065c6761"
+      },
+      {
+        "slug": "get-family-export-download",
+        "function_id": "81a541e9-456f-486b-918f-33a11b2fae3a",
+        "version": 2,
+        "bundle_sha256": "7d8883ba4b8e10b6b5929557ae31f43fd6c6ff9578cb57b42cac22a97f9921ff",
+        "verify_jwt": true,
+        "entrypoint": "index.ts",
+        "import_map": true,
+        "files": [
+          {
+            "name": "deno.json",
+            "bytes": 97,
+            "sha256": "902fad0e0b0943736ce2fc2d5ab3d8b20bde7aeb2e0683c08bb4f455fbdc3c5d"
+          },
+          {
+            "name": "guards.ts",
+            "bytes": 2931,
+            "sha256": "5649bfd67189b30d5c0e6ab549d1df77bd5d2e95c61f43fe444c3ef823a1361d"
+          },
+          {
+            "name": "index.ts",
+            "bytes": 3071,
+            "sha256": "05a36c7373a44e8e436c90e7353f9c09abf60666345b371554cb626314798b38"
+          },
+          {
+            "name": "vendor/supabase.js",
+            "bytes": 587207,
+            "sha256": "d9f371683cbc5a3396d5766fa2608e6a8333281f7b97da241d3a68b06a076be7"
+          }
+        ],
+        "file_set_sha256": "e7ff8dd7151d0890ea54a008cee52999e536ab912b55af553aaff6f4af3fa5a2"
+      },
+      {
+        "slug": "dispatch-family-exports",
+        "function_id": "876c6e02-36a3-4bd8-aeea-053d5ed024fb",
+        "version": 2,
+        "bundle_sha256": "5c1229e932a5c5cf863834f2c47e1cc2d2974dc0f015420aa0377350dc73b772",
+        "verify_jwt": false,
+        "entrypoint": "index.ts",
+        "import_map": true,
+        "files": [
+          {
+            "name": "cleanup.ts",
+            "bytes": 3711,
+            "sha256": "62c72020dcebb2765e58db0531ec13253e8c06bc08aa21f7a2a41b2ec61c9bbd"
+          },
+          {
+            "name": "deno.json",
+            "bytes": 97,
+            "sha256": "902fad0e0b0943736ce2fc2d5ab3d8b20bde7aeb2e0683c08bb4f455fbdc3c5d"
+          },
+          {
+            "name": "guards.ts",
+            "bytes": 1821,
+            "sha256": "f4fe4e808eaef0063f254c617f4776bfd86ab9ae4314a0c643e79b1ad727b1ce"
+          },
+          {
+            "name": "index.ts",
+            "bytes": 4727,
+            "sha256": "9f5fe7a76280dc4e3ff57d919c98dd7b85be688572620d27d62efe741aa7d352"
+          },
+          {
+            "name": "vendor/supabase.js",
+            "bytes": 587207,
+            "sha256": "d9f371683cbc5a3396d5766fa2608e6a8333281f7b97da241d3a68b06a076be7"
+          }
+        ],
+        "file_set_sha256": "e9d444725fb99748a14ba6f773372c25df5cac3674fe3f8349ce19fe55725894"
+      }
+    ],
+    "auth": {
+      "complete_policy_sha256": "7545e96656ac6160b35ab8df62de2ff5a8441b875e0aa2b715cc349aad9398dc",
+      "complete_field_count": 244,
+      "password_hibp_enabled": true,
+      "disable_signup": true
+    }
+  },
+  "retained_observed_at": "2026-12-01T04:00:01.150075+00:00",
+  "approved_recovery": {
+    "format": "family-release210-approved-recovery-v1",
+    "project_origin_sha256": "49541fb74cbba4a2bfa2313e79c3163d8f68682a46f458b554633c3ac7d3f40d",
+    "generation": "pre-planner210-cutover-20261130",
+    "snapshot_created_at": "2026-12-01T01:36:23.860276+00:00",
+    "receipts": {
+      "COMPLETE.json": "f444b7855c0fd4f724eb4a1cf436de03452dcc88ef84e7a474b2421639662edc",
+      "snapshot/snapshot.json": "3745554bc89bad7d1c3afe7918aa4e0946573863ea5314fe2678a9eb00458c5c",
+      "verification.json": "dff0079e2f4333d09518954af352e8a92567e703604d945ee62962b2cc7cb9b2"
+    },
+    "files": {
+      "snapshot/database.dump": {
+        "sha256": "7e06f934fef1882218b002b37a2a6dd7a3a9f411e24924f8e23cc9376d275f3f",
+        "bytes": 33503679
+      },
+      "snapshot/buckets.json": {
+        "sha256": "20424ec7a840bf1cee4d2fde5912fe53567ce95d44c526e9daecb03d77fd7433",
+        "bytes": 2709
+      },
+      "snapshot/objects.jsonl": {
+        "sha256": "8230e8fc6c11ff12febc8580d16f266a5b92c993720f26db7d3a62ebd7af0a1c",
+        "bytes": 47254167
+      },
+      "snapshot/roles.json": {
+        "sha256": "4acf55e29dad28c30e29f7145aefd63c5791f7f25125734cf2b7b2a09d7e5c91",
+        "bytes": 9545
+      },
+      "verified-objects.jsonl": {
+        "sha256": "6e07975fc315c002b6378d874cd86458d8da67030ee4c5f6d5268049aca3bf8e",
+        "bytes": 55064249
+      }
+    },
+    "cold_restore_and_prefix_rollback_witness": {
+      "name": "b02d4a-fresh-recovery-pending-rollback.json",
+      "sha256": "e3cb1f5751f3ea4251a12b7eae07880d8d93ffc72ccdef4329fc488b30a6633c",
+      "bytes": 7879
+    },
+    "previous_full_media_verification_reused": true,
+    "media_objects_rehashed_this_call": 0,
+    "transaction_time_locked_capture_still_required": true,
+    "hosted_changes": 0
+  },
+  "input_binding": {
+    "inputs_sha256": "ba1a4bd182eb5d20849014b4b6d415d03ea692fdcc7a1a9d6a483269d907d7ac",
+    "runtime_acceptance_sha256": "ab7f17478e533aeb4846ee0366d95777bb7d36bff7de777dd9d83c94f1d24a2c",
+    "installations_sha256": "b1c19dc23405d76a3ca7e1752e266883272abb9d72f9b376b5b7dcc609090535",
+    "hosted_acceptance_established": false
+  },
+  "exact_pending_migration_sha256": {
+    "20261130012105_family_observed_transport_routes.sql": "1ee5a8db9cea23ea3e05cd8125452f2272937822637d9d6fd903101b0b3397d5",
+    "20261130022837_family_transport_leg_clock_contract.sql": "ef271920533ca12a1bcba15f842013471ee33b4d15bd744f13cc088bda4c881f",
+    "20261130024652_family_transport_leg_timing_persistence.sql": "bc42e0ff4b07a385c8cbe428c8045eb3b902ba6acaa9fbcbb9aecb383fda4108",
+    "20261130030657_family_transport_document_domain.sql": "ba3e4519dd4f3b819030f51891b605d319a208ae91edc6f5df7d526ec6c006f7",
+    "20261130033804_family_observed_transport_documents.sql": "7bd85fdc8cea55a477d1845e587b579c9d13f77869ca41dce230ad747b8c2aa9",
+    "20261130041043_family_transport_booking_snapshot.sql": "ffbf6e0f31db9b9ef2152657ef24b8db3de8cf422385d77480c4b91a1c976301",
+    "20261130045238_family_transport_conversion_foundation.sql": "b7fe85d37c7cbd981de1b5e287440e40f6c7cebf1bf081e047434373fad57db8",
+    "20261130051801_family_observed_transport_conversion.sql": "49a6af543fcc5fcae8839e20573452cafec083e5fc0ea97cf628b9bf8a69567d",
+    "20261130054251_family_transport_provenance_transfer.sql": "83192775de7be3d040c2e2f6e63d7aa474e20d291da97b41e8379a2bdc412d4f",
+    "20261130065030_family_numbered_stay_spans.sql": "8ab63b0a0ec5d11e5b7226051e91e2523880fac26a8b66bb2b8b258b7a9c2440",
+    "20261130071825_family_governed_stay_creation.sql": "339d9d6b42b30231ac084a423b712b5e11f6b83c803ca765ee1a09bc1043c56e",
+    "20261130180522_family_governed_stay_changes.sql": "1d354d2444bde461d93d32972e401c6c0a596278b7d32e253cf13364a08c6085",
+    "20261130205443_family_transport_catalog_choices.sql": "0fd2cfc178575fd72798838bef1e3ee41f3c2e62da6004527f7df4048f0c3d71",
+    "20261130210902_family_stay_review_recovery.sql": "ee9bd4aa53e8babee4160ae02b8b152b3240f1cbbc47dab53bc6effa68f0d1b2",
+    "20261130213256_family_complete_planner_read.sql": "183a1de7e1a63859eb480e19d2c528b2f737c85e66961e51079aaafe2e296abc"
+  },
+  "private_proof_sha256": {
+    "/private/tmp/family-release210-admission-native-20261130-a/admission-proof.json": "790234367ec70601a1ca68ea514e5f98fc47bedbf16072a227f9ffc44755ebb9",
+    "/private/tmp/family-release210-admission-native-20261130-a/cleanup-proof.json": "5243b201679818bfb4717a7728db5202117584d2bb2c8ad63e3e2af8d62ff4f2",
+    "/private/tmp/family-release210-admission-20261130/helper-results.json": "12df8b6f6023163053f551ec2a2b8b4b9e4e143e5a91aa78747b6f8e98922442",
+    "/private/tmp/family-release210-admission-20261130/retained-hosted-observation.json": "ecbf2318dbf1efd7eee169bdd267757ea852db6a227b1e47624b3b22e75ca250",
+    "/private/tmp/family-release210-admission-20261130/approved-recovery-binding.json": "38165fffbe95373d4fd66e8857a370bce5d07f0f61df9018ed13512d549d7c82",
+    "/private/tmp/family-release210-admission-20261130/qualified-runtime.json": "ab7f17478e533aeb4846ee0366d95777bb7d36bff7de777dd9d83c94f1d24a2c",
+    "/private/tmp/family-release210-admission-20261130/release-input-binding.json": "e1db46abe59408106607b38bde1004fe985951f4c4a3c1ec1823a98bec444192",
+    "/private/tmp/family-release210-admission-20261130/source-scan.json": "2667005249bd4276295b8ccfcd816605d657d0b19f24acc971fda6b9b9bd3022",
+    "/private/tmp/family-release210-admission-20261130/source-refusal-checks.json": "71e3ec6839fb92086cfe532c315bfd80aa1c1e8559d5f01b7ea9c9b9cd483da2",
+    "/private/tmp/family-release210-admission-20261130/publication-test-results.json": "cab0cf136df5574745c2a5e4e059a5fbc2b08dfa1d4e95231284bf9dc44cde82"
+  },
+  "private_source_boundary": {
+    "source_commit": "56c61bd1880ef2d9cb27e4f2d80efa0c434d497c",
+    "exclusions": 760,
+    "all_previous_756_rows_byte_exact": true,
+    "new_private_paths": [
+      "scripts/backend/release210_admission.py",
+      "scripts/backend/release210_admission.test.py",
+      "scripts/backend/release210_qualification.py",
+      "supabase/tests/rehearse_release210_admission.py"
+    ],
+    "complete_client_API_build_and_control_source_retained": true,
+    "published": false
+  },
+  "qualification_limits": {
+    "read_only_hosted_service_observation": true,
+    "production_QA_account_modified": false,
+    "full_hosted_product_acceptance": false,
+    "transaction_time_locked_capture": false,
+    "fresh_full_media_rehash": false,
+    "all_Family_features_complete": false,
+    "full_offline_planner": false,
+    "physical_native_clients": false,
+    "exact_source_and_Worker_staging": false,
+    "source_published": false,
+    "Worker_uploaded": false,
+    "production_activated": false,
+    "hosted_changes": 0
+  },
+  "verification_notes": "A native macOS sandbox blocked the localhost test socket; the identical tests passed with the authorized localhost permission. The existing Supabase CLI credential was reused in memory through its normal exact profile entry for GET-only Management reads; token values, complete Auth values and Edge source bodies were not logged or persisted. Native acceptance used synthetic accounts and actual signed MFA sessions, without mocking product qualification. Historical controls and runtime bytes were not changed.",
+  "next": "B02d4c3 prepare and verify the exact corresponding website source and Worker staging for the frozen80ec204ef artifact, preserving the qualified schema210 reader, current retained-service commitments and approved recovery generation. Before any hosted cutover, refresh time-sensitive preflight observations and the operator binding; the database-first controlled rollout, locked transaction-time capture and actual hosted product acceptance remain B02d4d. Keep all15 pending migrations byte exact and TREK v5.2.2 deferred.",
+  "additional_source_refusal_checks": [
+    {
+      "check": "dirty_operator_source_refused",
+      "passed": true
+    },
+    {
+      "check": "wrong_operator_commit_refused",
+      "passed": true
+    }
+  ]
+}

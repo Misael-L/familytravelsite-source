@@ -223,6 +223,68 @@ const routes = [
 ] as const;
 
 describe('installed planner through actual application/Axios handlers', () => {
+  it('reduces 12 concurrent handlers to two pending header waves without settled reuse', async () => {
+    const outer = deferred<typeof header>(), inner = deferred<typeof header>();
+    const fetch = vi.spyOn(repo.readers.trips, 'fetchTripById')
+      .mockReturnValueOnce(outer.promise)
+      .mockReturnValueOnce(inner.promise);
+    const headers = vi.spyOn(repo, 'tripHeader');
+    const native = (await repo.views()).ids.register('trip', trip);
+    const pending = Promise.all([
+      handle(request(`/trips/${trip}/budget`)),
+      handle(request(`/trips/${native}/budget/settlement`)),
+      handle(request(`/map-markers/${trip}`)),
+      handle(request(`/trips/${trip}/files`)),
+      handle(request(`/trips/${trip}/members`)),
+      handle(request(`/map-layers/${trip}`)),
+      handle(request(`/day-schedule/${trip}`)),
+      handle(request(`/day-tints/${trip}`)),
+      handle(request(`/trip-warnings/${trip}`)),
+      handle(request(`/view-contributions/plan/${trip}`)),
+      handle(request(`/trips/${trip}/docsync/status`)),
+      handle(request(`/trips/${trip}/tours`)),
+    ]);
+    await vi.waitFor(() => expect(fetch).toHaveBeenCalledOnce());
+    expect(repo.readers.files.listTripFiles).not.toHaveBeenCalled();
+    expect(repo.readers.expenses.listTripExpenses).not.toHaveBeenCalled();
+    outer.resolve(header);
+    await vi.waitFor(() => expect(fetch).toHaveBeenCalledTimes(2));
+    // Nested handlers must recheck membership after the outer read settles;
+    // their overlapping requests share a new flight rather than a cached grant.
+    await new Promise(resolve => setTimeout(resolve, 0));
+    expect(fetch).toHaveBeenCalledTimes(2);
+    inner.resolve(header);
+    const [budget, settlement, map, files, members] = await pending;
+    expect(budget).toMatchObject({ items: [expect.objectContaining({ total_price: 40 })] });
+    expect(settlement).toMatchObject({ currency: 'USD' });
+    expect(map).toEqual({ markers: [] });
+    expect(files).toMatchObject({ files: [expect.objectContaining({ original_name: 'Guide.pdf' })] });
+    expect(members).toMatchObject({ members: expect.any(Array) });
+    expect(headers).toHaveBeenCalledTimes(18);
+    expect(fetch).toHaveBeenCalledTimes(2);
+    await handle(request(`/trips/${trip}/files`));
+    expect(fetch).toHaveBeenCalledTimes(3);
+    expect(legacy).not.toHaveBeenCalled();
+  });
+  it.each([null, { ...header, id: uuid(90) }, { ...header, family_id: uuid(91) }])(
+    'a denied shared header stops every concurrent ancillary handler: %j', async bad => {
+      const wait = deferred<Awaited<ReturnType<typeof familyReaders.trips.fetchTripById>>>();
+      const fetch = vi.spyOn(repo.readers.trips, 'fetchTripById').mockReturnValueOnce(wait.promise);
+      const refused = Promise.all(['budget', 'files', 'members', 'packing'].map(suffix =>
+        expect(handle(request(`/trips/${trip}/${suffix}`))).rejects.toMatchObject({
+          status: 403, code: 'trip_scope_unavailable',
+        })
+      ));
+      await vi.waitFor(() => expect(fetch).toHaveBeenCalledOnce());
+      wait.resolve(bad);
+      await refused;
+      expect(repo.readers.files.listTripFiles).not.toHaveBeenCalled();
+      expect(repo.readers.expenses.listTripExpenses).not.toHaveBeenCalled();
+      expect(repo.readers.listTripTravelers).not.toHaveBeenCalled();
+      expect(sdk.rpc).not.toHaveBeenCalled();
+      expect(legacy).not.toHaveBeenCalled();
+    }
+  );
   it.each(routes)(
     '%s accepts canonical and registered native Trip identity without legacy reads',
     async (path, expected) => {

@@ -196,6 +196,13 @@ class ComponentExport(FixtureMixin, unittest.TestCase):
 class ComponentPublisher(FixtureMixin, unittest.TestCase):
     def setUp(self):
         super().setUp()
+        install_policy = json.loads((ROOT / 'scripts/family/website-dependency-install-policy.json').read_text())
+        # npm itself is substituted here; the real installer still validates
+        # the exact reviewed hook identities before invoking that substitute.
+        self.put('package-lock.json', json.dumps({'lockfileVersion': 3, 'packages': {
+            row['path']: {'version': row['version'], 'integrity': row['integrity'], 'hasInstallScript': True}
+            for row in install_policy['packages']}}))
+        self.commit()
         self.remote = self.base / 'mirror.git'
         subprocess.run(['git', 'init', '-q', '--bare', str(self.remote)], check=True)
         self.shim = self.base / 'shim'
@@ -256,7 +263,10 @@ if sys.argv[1:]==['run','build:web']:
         result = self.publish('--website-only', '--push', '--verify-build')
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         rows = [json.loads(line) for line in (self.base / 'build.log').read_text().splitlines()]
-        self.assertEqual([r['args'] for r in rows], [['ci'], ['run', 'build:web']])
+        self.assertEqual([r['args'] for r in rows], [
+            ['ci', '--ignore-scripts', '--no-audit', '--no-fund'],
+            ['rebuild', '--ignore-scripts=false', '--offline', '@swc/core@1.16.22', 'esbuild@0.28.2', 'workerd@1.20261127.1'],
+            ['run', 'build:web']])
         self.assertEqual({r['profile'] for r in rows}, {'maplibre-only-v1'})
         self.assertEqual(rows[-1]['commit'], self.git('rev-parse', 'HEAD'))
         paths = subprocess.check_output(['git', '-C', str(self.remote), 'ls-tree', '-r', '--name-only', 'main'], text=True).splitlines()

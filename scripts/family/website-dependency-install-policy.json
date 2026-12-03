@@ -1,0 +1,70 @@
+{
+  "format": "family-website-dependency-install-policy-v1",
+  "lockfileVersion": 3,
+  "packages": [
+    {
+      "path": "node_modules/@scarf/scarf",
+      "name": "@scarf/scarf",
+      "version": "1.4.0",
+      "integrity": "sha512-xxeapPiUXdZAE3che6f3xogoJPeZgig6omHEy1rIY5WVsB3H2BHNnZH+gHG6x91SCWyQCzWGsuL2Hh3ClO5/qQ==",
+      "action": "skip",
+      "reason": "Dependency analytics reporting is outside the browser build."
+    },
+    {
+      "path": "node_modules/@swc/core",
+      "name": "@swc/core",
+      "version": "1.16.22",
+      "integrity": "sha512-kFqhtSmmNSZqJXIK0l9rF+oNg2efaZoeNbN/4qwbNTWfMRKApc6n7rKx827bw8K+4kmu7iH0LZ144QJTQzulHw==",
+      "action": "rebuild",
+      "reason": "Native SWC compiler binding used by the website Vite React compiler."
+    },
+    {
+      "path": "node_modules/better-sqlite3",
+      "name": "better-sqlite3",
+      "version": "13.0.3",
+      "integrity": "sha512-RbOBxmLBG8uvFUc15X9+9SFemKcQ0WBuISBVkpuiaUB2qblC8UWlHEjdWVoZ8AdhSwmoEgsiXKfopX0CQxaACQ==",
+      "action": "skip",
+      "reason": "Server SQLite native binding is outside the browser build."
+    },
+    {
+      "path": "node_modules/esbuild",
+      "name": "esbuild",
+      "version": "0.28.2",
+      "integrity": "sha512-HKVLS8dvII+xoKW9kmqxbRKrnWEXfJJr/FZhhJmiqIB0e053QNYFqOBouTMO/k5sID4MvCiUCvv8b9M4h32wIA==",
+      "action": "rebuild",
+      "reason": "Platform esbuild executable used by the website build tools."
+    },
+    {
+      "path": "node_modules/fsevents",
+      "name": "fsevents",
+      "version": "2.3.3",
+      "integrity": "sha512-5xoDfX+fL7faATnagmWPpbFtwh/R77WmMMqqHGS65C3vvB0YHrgF+B1YmZ3441tMj5n63k0212XNoJwzlhffQw==",
+      "action": "skip",
+      "reason": "Optional macOS file watching is outside the production browser build."
+    },
+    {
+      "path": "node_modules/msw",
+      "name": "msw",
+      "version": "2.15.0",
+      "integrity": "sha512-2wQAmKkQKxRuXvYJxVhPGG0wZNBQyD06oJvxqw90XqLvptdqxdlHrFUfEteKkpaNORX3Xzc+HtEl/q0nfmN2wQ==",
+      "action": "skip",
+      "reason": "Development service-worker setup is outside the production browser build."
+    },
+    {
+      "path": "node_modules/plyr",
+      "name": "plyr",
+      "version": "3.8.5",
+      "integrity": "sha512-SqGU1s76fq4lI8ABYhi1uxwrcLGYqmyiMazFAUIOQKKwt6S7FfflEMljLaM3SV8HUUb1KdZ04FY/SNFRpPZHUw==",
+      "action": "skip",
+      "reason": "Package-manager-only preinstall invokes untracked npx only-allow pnpm; shipped browser assets need no install hook."
+    },
+    {
+      "path": "node_modules/workerd",
+      "name": "workerd",
+      "version": "1.20261127.1",
+      "integrity": "sha512-0iiH4PRpbGnXCh9MWYczOWciw6d0ddFZ1W/I/W8qCRS2oZSNv6swptZ/n1U5pJRyrYaO9Eh6oo3Kc7+iPix4hg==",
+      "action": "rebuild",
+      "reason": "Platform workerd executable required by the website Cloudflare Vite build tools."
+    }
+  ]
+}

@@ -6,7 +6,7 @@ import type { CostCategory } from './tripExpenses';
  * one table; filter by type. Do not mount Nest ReservationModal.
  */
 
-export const BOOKING_TYPES = ['hotel', 'restaurant', 'event', 'tour', 'other'] as const;
+export const BOOKING_TYPES = ['hotel', 'restaurant', 'event', 'tour', 'parking', 'other'] as const;
 export const TRANSPORT_TYPES = [
   'flight',
   'train',

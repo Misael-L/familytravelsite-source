@@ -11,7 +11,13 @@ export type OriginalCommandEntry = {
   proof: unknown;
 };
 export type OriginalCommandDomain =
-  'booking_creation' | 'transport_route' | 'transport_document' | 'transport_conversion' | 'stay_management';
+  | 'booking_creation'
+  | 'transport_route'
+  | 'transport_document'
+  | 'transport_conversion'
+  | 'stay_management'
+  | 'booking_units'
+  | 'booking_unit_reviews';
 type Domains = Record<OriginalCommandDomain, OriginalCommandEntry[]>;
 const emptyDomains = (): Domains => ({
   booking_creation: [],
@@ -19,6 +25,8 @@ const emptyDomains = (): Domains => ({
   transport_document: [],
   transport_conversion: [],
   stay_management: [],
+  booking_units: [],
+  booking_unit_reviews: [],
 });
 const object = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
 function validEntries(value: unknown): value is OriginalCommandEntry[] {
@@ -51,7 +59,41 @@ const archiveFields = new Map<string, readonly OriginalCommandDomain[]>([
     'family.original-command-archive.v5',
     ['booking_creation', 'transport_route', 'transport_document', 'transport_conversion', 'stay_management'],
   ],
+  [
+    'family.original-command-archive.v6',
+    [
+      'booking_creation',
+      'transport_route',
+      'transport_document',
+      'transport_conversion',
+      'stay_management',
+      'booking_units',
+    ],
+  ],
+  [
+    'family.original-command-archive.v7',
+    [
+      'booking_creation',
+      'transport_route',
+      'transport_document',
+      'transport_conversion',
+      'stay_management',
+      'booking_units',
+      'booking_unit_reviews',
+    ],
+  ],
 ]);
+const bookingArchiveFields: readonly OriginalCommandDomain[] = [
+  'booking_creation',
+  'transport_route',
+  'transport_document',
+  'transport_conversion',
+  'stay_management',
+  'booking_units',
+  'booking_unit_reviews',
+];
+archiveFields.set('family.original-command-archive.v8', bookingArchiveFields);
+archiveFields.set('family.original-command-archive.v9', bookingArchiveFields);
 function archiveDomains(a: Record<string, unknown>): Domains | null {
   if (a.format === 'family.booking-creation-archive.v1') {
     return Object.keys(a).sort().join(',') === 'entries,format' && validEntries(a.entries)
@@ -106,6 +148,75 @@ export function originalCommandCount(meta: unknown, rows: readonly QueuedMutatio
         .flat()
         .filter((e) => !rows.some((r) => r.id === e.id)).length;
 }
+function priorArchiveFormat(meta: unknown) {
+  return object(meta) && object(meta.familyBookingCreationArchive)
+    ? meta.familyBookingCreationArchive.format
+    : undefined;
+}
+function ordinaryArchiveRequired(domains: Domains, prior: unknown) {
+  return (
+    prior === 'family.original-command-archive.v8' ||
+    [...domains.booking_units, ...domains.booking_unit_reviews].some((e) => (e.row.schemaVersion ?? 0) >= 9)
+  );
+}
+function legacyArchive(
+  domains: Domains,
+  prior: unknown,
+  domain: OriginalCommandDomain,
+  entries: OriginalCommandEntry[]
+) {
+  return domain === 'booking_unit_reviews' ||
+    domains.booking_unit_reviews.length > 0 ||
+    prior === 'family.original-command-archive.v7'
+    ? { format: 'family.original-command-archive.v7', ...domains }
+    : domain === 'booking_units' || domains.booking_units.length > 0 || prior === 'family.original-command-archive.v6'
+      ? {
+          format: 'family.original-command-archive.v6',
+          booking_creation: domains.booking_creation,
+          transport_route: domains.transport_route,
+          transport_document: domains.transport_document,
+          transport_conversion: domains.transport_conversion,
+          stay_management: domains.stay_management,
+          booking_units: domains.booking_units,
+        }
+      : domain === 'stay_management' ||
+          domains.stay_management.length > 0 ||
+          prior === 'family.original-command-archive.v5'
+        ? {
+            format: 'family.original-command-archive.v5',
+            booking_creation: domains.booking_creation,
+            transport_route: domains.transport_route,
+            transport_document: domains.transport_document,
+            transport_conversion: domains.transport_conversion,
+            stay_management: domains.stay_management,
+          }
+        : domain === 'transport_conversion' ||
+            prior === 'family.original-command-archive.v4' ||
+            domains.transport_conversion.length > 0
+          ? {
+              format: 'family.original-command-archive.v4',
+              booking_creation: domains.booking_creation,
+              transport_route: domains.transport_route,
+              transport_document: domains.transport_document,
+              transport_conversion: domains.transport_conversion,
+            }
+          : domain === 'transport_document' ||
+              prior === 'family.original-command-archive.v3' ||
+              domains.transport_document.length > 0
+            ? {
+                format: 'family.original-command-archive.v3',
+                booking_creation: domains.booking_creation,
+                transport_route: domains.transport_route,
+                transport_document: domains.transport_document,
+              }
+            : domain === 'booking_creation' && domains.transport_route.length === 0
+              ? { format: 'family.booking-creation-archive.v1', entries }
+              : {
+                  format: 'family.original-command-archive.v2',
+                  booking_creation: domains.booking_creation,
+                  transport_route: domains.transport_route,
+                };
+}
 /** Merge one domain without normalizing or rewriting another protocol's original. */
 export function originalCommandMetadata(
   meta: unknown,
@@ -115,43 +226,15 @@ export function originalCommandMetadata(
   const domains = originalCommandDomains(meta);
   if (!domains) throw new Error('Original command preservation journal is unsupported. Nothing was removed.');
   domains[domain] = entries;
-  const priorV3 =
-    object(meta) &&
-    object(meta.familyBookingCreationArchive) &&
-    meta.familyBookingCreationArchive.format === 'family.original-command-archive.v3';
-  const priorV4 =
-    object(meta) &&
-    object(meta.familyBookingCreationArchive) &&
-    meta.familyBookingCreationArchive.format === 'family.original-command-archive.v4';
-  const archive =
-    domain === 'stay_management' ||
-    domains.stay_management.length > 0 ||
-    (object(meta) &&
-      object(meta.familyBookingCreationArchive) &&
-      meta.familyBookingCreationArchive.format === 'family.original-command-archive.v5')
-      ? { format: 'family.original-command-archive.v5', ...domains }
-      : domain === 'transport_conversion' || priorV4 || domains.transport_conversion.length > 0
-        ? {
-            format: 'family.original-command-archive.v4',
-            booking_creation: domains.booking_creation,
-            transport_route: domains.transport_route,
-            transport_document: domains.transport_document,
-            transport_conversion: domains.transport_conversion,
-          }
-        : domain === 'transport_document' || priorV3 || domains.transport_document.length > 0
-          ? {
-              format: 'family.original-command-archive.v3',
-              booking_creation: domains.booking_creation,
-              transport_route: domains.transport_route,
-              transport_document: domains.transport_document,
-            }
-          : domain === 'booking_creation' && domains.transport_route.length === 0
-            ? { format: 'family.booking-creation-archive.v1', entries }
-            : {
-                format: 'family.original-command-archive.v2',
-                booking_creation: domains.booking_creation,
-                transport_route: domains.transport_route,
-              };
+  const prior = priorArchiveFormat(meta);
+  const conversion =
+    prior === 'family.original-command-archive.v9' ||
+    [...domains.booking_units, ...domains.booking_unit_reviews].some((e) => (e.row.schemaVersion ?? 0) >= 17);
+  const archive = conversion
+    ? { format: 'family.original-command-archive.v9', ...domains }
+    : ordinaryArchiveRequired(domains, prior)
+      ? { format: 'family.original-command-archive.v8', ...domains }
+      : legacyArchive(domains, prior, domain, entries);
   const result: SyncMeta = {
     tripId: ORIGINAL_COMMAND_ARCHIVE_KEY,
     status: 'idle',

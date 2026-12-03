@@ -20,6 +20,14 @@ function settlementMessage(task: RetainedTask, result: 'committed' | 'cancelled'
     : 'The saved bag change was cancelled and archived. Loading the current Trip…';
 }
 
+function recoveryLabels(task: RetainedTask | null, domain: string) {
+  const cancellation = task?.intent === 'cancel-restore' || task?.intent === 'cancel-command';
+  return {
+    check: task?.checkLabel ?? `Check retained ${domain} save`,
+    retry: task?.retryLabel ?? (cancellation ? 'Retry original cancellation' : `Retry original ${domain} save`),
+  };
+}
+
 /** Recovery is owned by the failed read, not by an unpublished or previous native Trip. */
 export function FamilyPlannerTaskRecovery({
   problem,
@@ -98,6 +106,7 @@ export function FamilyPlannerTaskRecovery({
   }, [recovery]);
   const domain = task?.domain ?? (recovery.replacement ? 'packing' : 'task');
   const unavailable = busy || offline;
+  const labels = recoveryLabels(task, domain);
   const settle = async (result: 'unknown' | 'committed' | 'cancelled') => {
     if (!task) return;
     if (!live.current || !problem.current()) return;
@@ -131,7 +140,7 @@ export function FamilyPlannerTaskRecovery({
               disabled={unavailable}
               onClick={() => void run(() => confirm(false))}
             >
-              Check retained {domain} save
+              {labels.check}
             </button>
             <button
               type="button"
@@ -139,9 +148,7 @@ export function FamilyPlannerTaskRecovery({
               disabled={unavailable}
               onClick={() => void run(() => confirm(true))}
             >
-              {task.intent === 'cancel-restore' || task.intent === 'cancel-command'
-                ? 'Retry original cancellation'
-                : `Retry original ${domain} save`}
+              {labels.retry}
             </button>
           </>
         )}

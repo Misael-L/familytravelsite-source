@@ -1,0 +1,103 @@
+{
+  "format": "family-ordinary-booking-timing-contract-evidence.v1",
+  "stage": "B02e3c3a",
+  "date": "2026-12-01",
+  "user_timezone": "America/New_York",
+  "recorded_at": "2026-12-01T12:17:19.900364+00:00",
+  "status": "locally_qualified_temporal_foundation_persistence_and_UI_pending",
+  "implementation_commit": "c328d45bdfac27cf6f7c98baa1ac99aa8cbd1116",
+  "preceding_evidence": "docs/family-integration/evidence/trek-521/b02e3c2c-ordinary-booking-browser.json",
+  "behavior": {
+    "common_named_zone": true,
+    "complete_start_end_intent": true,
+    "undated_numbered_day_identity_preserved": true,
+    "explicit_midnight": true,
+    "no_default_date_zone_offset_or_duration": true,
+    "no_implicit_overnight": true,
+    "DST_offset_roundtrip_verified_by_PostgreSQL": true,
+    "exact_microsecond_strings": true,
+    "client_arithmetic_is_not_regional_or_day_ownership_certification": true,
+    "legacy_instants_unchanged": true
+  },
+  "qualification": {
+    "SQL_Auth_API_cases": 109,
+    "shared_ordinary_vectors": 51,
+    "unchanged_transport_vectors": 46,
+    "failed": 0,
+    "skipped": 0,
+    "real_Auth_TOTP_PostgREST": true,
+    "claim_injection": false,
+    "forced_migration_rollback": true,
+    "all_prior_function_bodies_and_ACLs_unchanged": true,
+    "existing_booking_graph_unchanged_by_validation": true,
+    "source_frozen_before_execution": true,
+    "SQL_proof_sha256": "1dd7d32e31388f5dd92984c53b6b0447e704e955c8459aaeb41994e0b40525df",
+    "frontend_cases": 201,
+    "frontend_files": 4,
+    "frontend_failed": 0,
+    "frontend_skipped": 0,
+    "frontend_report_sha256": "e2090c702ca5739646c553617e3a469e0f71bdc484cf03077c271bc9c5279e0c",
+    "client_TypeScript": true,
+    "targeted_lint_errors": 0,
+    "targeted_lint_warnings": 0,
+    "owned_fixture_cleanup": {
+      "only_owned_resources_removed": true,
+      "RAM_released": true,
+      "source_untouched": true,
+      "hosted_changes": 0
+    },
+    "failed_attempt_cleanup": {
+      "only_owned_resources_removed": true,
+      "RAM_released": true,
+      "source_untouched": true,
+      "hosted_changes": 0
+    },
+    "component_export_contract_cases": 27,
+    "canvas_TypeScript": true,
+    "canvas_ledger_equal": true
+  },
+  "source_sha256": {
+    "supabase/migrations/20261201120219_family_ordinary_booking_timing_contract.sql": "3f1c2683fa09294c3db170ca75cc90d806ab3ad9a942aabf05508992ac1f0432",
+    "supabase/tests/ordinary_booking_timing.py": "7bef2e35f6665a3e32646dcc88471a2e281e800be301a6b1dc580ebd022dd753",
+    "client/src/integrations/family/ordinaryBookingTimingContract.ts": "0581958e0a811a37b410a69f0dd1ac97272472eabe0946191334c64e10b277a3",
+    "client/src/integrations/family/ordinaryBookingTimingContract.test.ts": "a8fb944c90fdda6751a847761ae32d2ab4700b943eee18c2797e71b3f795a340",
+    "client/tests/fixtures/ordinary-booking-timing-v1.json": "7567d475533c3201323f31c28e39db6893c89904b1cdc220deca04d40788bde4",
+    "docs/family-integration/ordinary-booking-timing-contract.md": "129c76d41f9b4aa1843e72b4f679e75b90513c7986f7b12d5ddd8516b785dfef"
+  },
+  "migration": {
+    "file": "supabase/migrations/20261201120219_family_ordinary_booking_timing_contract.sql",
+    "candidate_schema": 218,
+    "new_functions": 1,
+    "new_tables": 0,
+    "private_invoker_only": true,
+    "public_RPC_added": false,
+    "browser_and_service_execute_grants": false,
+    "hosted_applied": false
+  },
+  "production": {
+    "schema_last_qualified": 210,
+    "Cloudflare_version_last_qualified": "6203bbd3-005c-41ea-9653-82b1a063187e",
+    "hosted_observation_this_batch": false,
+    "hosted_mutations": 0
+  },
+  "QA_reactivations": 0,
+  "source_published": false,
+  "Cloudflare_activated": false,
+  "normal_writer_or_reviewer_admission_changed": false,
+  "limits": [
+    "No timing persistence, versioned timing writer or website timing editor is admitted by this foundation. The validator is not authorization; a future complete parent must lock/authorize the Trip and compare all original observations.",
+    "Existing v1/v2 booking originals and transport helpers remain unchanged. The prior ordinary booking browser qualification is historical and is not a timing-editor acceptance claim.",
+    "Calendar/copy/export coordination, explicit legacy replacement, hotel/stay companions, actual timed forms, compatibility and hosted rollout remain open."
+  ],
+  "next": "B02e3c3b: normalized ordinary timing persistence, complete observed command/review/original protocols, and legacy/calendar/copy/export safeguards. Then B02e3c3c coherent read and shared website timing forms/recovery, B02e3c3d actual desktop/phone API/browser acceptance, B02e3c4 hotel/stay companions, B02e3c5 complete form acceptance and B02e4 controlled rollout. Normal startup admission stays unchanged. TREK v5.2.2 remains deferred.",
+  "private_component": {
+    "previous_exclusions": 781,
+    "previous_rows_preserved": 781,
+    "private_exclusions": 783,
+    "new_private_paths": [
+      "supabase/migrations/20261201120219_family_ordinary_booking_timing_contract.sql",
+      "supabase/tests/ordinary_booking_timing.py"
+    ],
+    "frontend_sources_omitted": false
+  }
+}

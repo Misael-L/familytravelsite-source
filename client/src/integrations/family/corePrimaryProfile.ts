@@ -2,7 +2,13 @@ import policy from '../../../corePrimaryProfiles.json';
 import { coreHttpsWriterProfileEnabled, writerOriginHash } from './coreHttpsWriterProfile';
 
 export type PrimaryCoreMode = 'write' | 'read' | 'blocked' | undefined;
-const productionSiteProfiles = [policy.production, policy.plannerCandidate, policy.plannerProduction];
+const productionSiteProfiles = [
+  policy.production,
+  policy.plannerCandidate,
+  policy.plannerProduction,
+  policy.bookingCandidate,
+  policy.bookingProduction,
+];
 const primaryProfiles = [...productionSiteProfiles, policy.preview, policy.fallback, policy.mexicoPreview];
 
 export function isPrimaryMexicoPreviewBuild(env: Record<string, unknown> = import.meta.env): boolean {

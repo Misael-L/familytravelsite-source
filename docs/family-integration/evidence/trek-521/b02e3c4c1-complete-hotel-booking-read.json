@@ -1,0 +1,98 @@
+{
+  "format": "family-complete-hotel-booking-read-evidence.v1",
+  "stage": "B02e3c4c1",
+  "date": "2026-12-01",
+  "user_timezone": "America/New_York",
+  "implementation_commit": "ad929a11aab5f16fc63f18ec109128df19687bdc",
+  "qualification": {
+    "format": "family-complete-hotel-booking-read.v1",
+    "tests": 61,
+    "new_read_cases": 24,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "source_frozen": true,
+    "source_sha256": {
+      "supabase/migrations/20261201163137_family_complete_hotel_booking_read.sql": "cf6fcd6dad792ac7d1997e266a68a56f2d1397b0d382892332d837720007471e",
+      "supabase/tests/hotel_booking_website_read.py": "519eb4023ab11135a9ef3279bf71d8dd5de128f34d5660f474c01dcc1dffe781"
+    },
+    "candidate_schema": 225,
+    "real_Auth_TOTP_PostgREST": true,
+    "claim_injection": false,
+    "forced_migration_rollback_at_22012": true,
+    "all_prior_function_bodies_and_ACLs_unchanged": true,
+    "business_graph_unchanged_on_migration": true,
+    "hosted_changes": 0,
+    "native_admission": false
+  },
+  "owned_fixture_cleanup": {
+    "only_owned_resources_removed": true,
+    "RAM_released": true,
+    "source_untouched": true,
+    "hosted_changes": 0
+  },
+  "client": {
+    "total_cases": 877,
+    "new_cases": 53,
+    "failures": 0,
+    "skipped": 0,
+    "TypeScript": true,
+    "targeted_lint": {
+      "errors": 0,
+      "new_warnings": 0,
+      "existing_warnings": 3,
+      "baseline_warnings": 3,
+      "existing_metrics_not_increased": true
+    },
+    "actual_synthetic_API_views": 12
+  },
+  "component_export_contract_cases": 27,
+  "architecture": {
+    "public_authenticated_RPCs": 1,
+    "new_tables": 0,
+    "new_columns": 0,
+    "new_business_writes": 0,
+    "venue_registry": "One complete registry, with nullable hotel classification. Null is unclassified legacy; explicit empty pair is a classified clear. Nonhotel representation remains exact.",
+    "read": "V5 wraps the existing locked v4 read. Only the format and hotel-aware venue registry change; every other v4 field and all prior function bodies/ACLs remain exact.",
+    "projection": "Cloned canonical hotel snapshot preserves independent venue, saved location, active/retained stay identity and Trip revision. A classified clear defeats shared-place fallback in the shared desktop/phone initializer.",
+    "composition": "Explicit hotelBookingRead requires complete allocation/ordinary/timing read prerequisites. No normal startup, profile or writer admission is changed."
+  },
+  "acceptance": [
+    "Address-only, classified-empty and unclassified hotels remain distinct without fabricated stays, dates or pins.",
+    "Mixed ordinary microseconds, timing/provenance, allocations, active/off-calendar/retained stays and links remain coherent with the same Trip revision.",
+    "Current Auth/TOTP/AAL/Family/Trip restrictions, read purity, racing hotel transaction, pending proposal/no overlay, approval, copy/export and migration failure rollback pass.",
+    "Client corruption checks reject incomplete/foreign/disagreeing facts. Delayed read source/actor/lease/online/layer/abort changes and retained-original Trip guards prevent publication; refused/downgraded APIs have no fallback.",
+    "Trashed hotel place allowances are scoped to their exact checked booking, never another booking/file/cost or missing reference. Old read generations retain their original scope."
+  ],
+  "backend": {
+    "migration": "supabase/migrations/20261201163137_family_complete_hotel_booking_read.sql",
+    "local_candidate_schema": 225,
+    "hosted_applied": false
+  },
+  "production": {
+    "schema_last_qualified": 210,
+    "Cloudflare_version_last_qualified": "6203bbd3-005c-41ea-9653-82b1a063187e",
+    "hosted_observation_this_batch": false,
+    "hosted_mutations": 0
+  },
+  "QA_reactivations": 0,
+  "source_published": false,
+  "Cloudflare_activated": false,
+  "normal_writer_or_reviewer_admission_changed": false,
+  "limits": [
+    "This completes the coherent read prerequisite within B02e3c4c; shared hotel save/review forms and browser recovery remain B02e3c4c2.",
+    "No new real-browser/API qualification is claimed; that remains B02e3c4d.",
+    "Candidate migrations211-225 are local only. Hotel/ordinary conversion remains B02e3c5, and TREK v5.2.2 stays deferred."
+  ],
+  "next": "B02e3c4c2: shared desktop/phone hotel form state and fields, explicit stay/location/arrival choices, v5 save/review routing and retained original browser recovery. Then B02e3c4d actual browser/API acceptance, B02e3c5 complete fields and explicit hotel/ordinary conversion policy, and B02e4 compatibility/admission/controlled rollout. Normal startup admission stays unchanged; TREK v5.2.2 remains deferred.",
+  "private_component": {
+    "previous_exclusions": 796,
+    "previous_rows_preserved": 796,
+    "private_exclusions": 798,
+    "new_private_paths": [
+      "supabase/migrations/20261201163137_family_complete_hotel_booking_read.sql",
+      "supabase/tests/hotel_booking_website_read.py"
+    ],
+    "frontend_sources_omitted": false
+  }
+}

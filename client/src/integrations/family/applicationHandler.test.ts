@@ -122,6 +122,80 @@ function readers(outcomes: Record<string, 'direct' | 'propose' | 'deny'>): Famil
   };
 }
 
+describe('upcoming reservations dashboard workload', () => {
+  function deferred<T>() {
+    let resolve!: (value: T) => void;
+    const promise = new Promise<T>(ok => { resolve = ok; });
+    return { promise, resolve };
+  }
+  async function setup() {
+    const repo = new FamilyFrontendRepository(async () => session, readers({})), views = await repo.views();
+    const trips = Array.from({ length: 24 }, (_, index) => views.trip({ ...trip, id: uuid(100 + index), title: `Trip ${index}` }));
+    vi.spyOn(repo, 'listTrips').mockResolvedValue({ trips });
+    const handle = createFamilyApplicationHandler(repo);
+    const request = (signal?: AbortSignal) => handle({ method: 'GET', pathname: '/reservations/upcoming', query: new URLSearchParams(), body: undefined, signal });
+    return { repo, views, trips, request };
+  }
+  it('bounds 24 Trip reads and still returns the earliest twenty, including later-listed Trips', async () => {
+    const { repo, views, trips, request } = await setup();
+    type List = Awaited<ReturnType<typeof repo.reservationList>>;
+    const gates = trips.map(() => deferred<List>());
+    let active = 0, peak = 0;
+    const calls = vi.spyOn(repo, 'reservationList').mockImplementation(async value => {
+      const index = trips.findIndex(row => row.id === value);
+      active++; peak = Math.max(peak, active);
+      try { return await gates[index].promise; } finally { active--; }
+    });
+    const response = request();
+    for (let batch = 0; batch < 8; batch++) {
+      await vi.waitFor(() => expect(calls).toHaveBeenCalledTimes((batch + 1) * 3));
+      expect(active).toBe(3);
+      for (let index = batch * 3; index < batch * 3 + 3; index++) {
+        const row = (suffix: number, startsAt: string | null) => views.reservation({ ...flight,
+          id: uuid(200 + index * 3 + suffix), tripId: uuid(100 + index), startsAt });
+        gates[index].resolve({ reservations: [
+          row(0, `2099-01-${String(24 - index).padStart(2, '0')}T10:00:00.000Z`),
+          row(1, null), row(2, '2000-01-01T00:00:00.000Z'),
+        ] });
+      }
+    }
+    const result = await response as { reservations: Array<{ trip_title: string; reservation_time: string }> };
+    expect(peak).toBe(3);
+    expect(result.reservations).toHaveLength(20);
+    expect(result.reservations.map(row => row.trip_title)).toEqual(Array.from({ length: 20 }, (_, n) => `Trip ${23 - n}`));
+    expect(result.reservations[0].reservation_time).toBe('2099-01-01T10:00:00.000Z');
+    expect(calls).toHaveBeenCalledTimes(24);
+  });
+  it('stops scheduling more Trips when a read fails instead of reporting a partial success', async () => {
+    const { repo, request } = await setup();
+    const calls = vi.spyOn(repo, 'reservationList').mockRejectedValue(new Error('Read refused'));
+    await expect(request()).rejects.toThrow('Read refused');
+    expect(calls).toHaveBeenCalledTimes(3);
+  });
+  it('stops scheduling more Trips when the dashboard request is aborted', async () => {
+    const { repo, request } = await setup(), controller = new AbortController();
+    const gate = deferred<Awaited<ReturnType<typeof repo.reservationList>>>();
+    const calls = vi.spyOn(repo, 'reservationList').mockReturnValue(gate.promise);
+    const response = request(controller.signal);
+    const rejected = expect(response).rejects.toMatchObject({ name: 'AbortError' });
+    await vi.waitFor(() => expect(calls).toHaveBeenCalledTimes(3));
+    controller.abort(); gate.resolve({ reservations: [] });
+    await rejected;
+    expect(calls).toHaveBeenCalledTimes(3);
+  });
+  it('stops scheduling more Trips when their original Family context retires', async () => {
+    const { repo, request } = await setup();
+    const gate = deferred<Awaited<ReturnType<typeof repo.reservationList>>>();
+    const calls = vi.spyOn(repo, 'reservationList').mockReturnValue(gate.promise);
+    const response = request();
+    const rejected = expect(response).rejects.toMatchObject({ status: 409 });
+    await vi.waitFor(() => expect(calls).toHaveBeenCalledTimes(3));
+    repo.clear(); gate.resolve({ reservations: [] });
+    await rejected;
+    expect(calls).toHaveBeenCalledTimes(3);
+  });
+});
+
 it('dispatches only scoped Road trip and Tour reads for an ordinary preview trip', async () => {
   const repo = new FamilyFrontendRepository(async () => session, readers({}));
   const handle = createFamilyApplicationHandler(repo);

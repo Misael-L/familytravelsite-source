@@ -1,0 +1,94 @@
+{
+  "format": "family-ordinary-booking-backend-evidence.v1",
+  "stage": "B02e3c2a",
+  "date": "2026-12-01",
+  "user_timezone": "America/New_York",
+  "recorded_at": "2026-12-01T10:41:28.218539+00:00",
+  "status": "locally_qualified_backend_candidate_not_deployed",
+  "implementation_commit": "3fe6178a95a538219818a3fb1ba2c953323d4f72",
+  "preceding_evidence": "docs/family-integration/evidence/trek-521/b02e3c1-booking-proposal-workspace.json",
+  "architecture": [
+    "A normalized optional one-to-one trip_reservation_venues row holds booking-owned address text and a canonical Trip saved-location reference. It does not replace a shared catalog address or edit the Trip saved location. A completely empty venue has no row. Composite foreign keys enforce the booking/Trip and saved-location/Trip relationships; indexed foreign-key paths and private-session/Trip assurance RLS protect reads. Raw authenticated and service-role writes remain revoked.",
+    "The existing booking header remains the only source for its type and existing stop identity. A validated composite booking-to-stop foreign key rejects cross-Trip links while preserving the former DELETE SET NULL behavior. Parking is an ordinary booking category. Legacy catalog links, hotel/stay companions and transport documents still require their complete contracts rather than implicit conversion.",
+    "V2 uses the existing immutable booking operation/resolution ledger. Full originals include the desired ordinary fields, explicit complete Person selection, booking/roster/Trip hashes and a bounded reference fingerprint. Complete context/review reads include reference facts under the Trip lock. Target references are checked before publication, with archived/trash restrictions for new links and explicit preservation of retained unchanged links.",
+    "V1 validation and saved command/outcome bytes remain unchanged. V2 validates its extra fields and adapts only a server-private common-write view after checking the full v2 observation. The v1 reviewer refuses v2 originals so it cannot approve only a subset; the v2 reviewer handles both original versions with unchanged decision and cancellation semantics. No unknown operation is silently rebased or replayed under another protocol.",
+    "A private transaction-local permit authorizes only the exact checked ordinary type transition. Its actor, source type, destination type, booking identity and transaction must match; all instants, zone and timing classification remain identical. Existing clock and transport-conversion guards remain effective. The permit is removed before completion and cannot be written by API roles.",
+    "Header fields, type, independent civil dates, venue, stop link and Person allocations commit or roll back together. Equality checks avoid an INSERT ON CONFLICT no-op triggering a false aggregate revision. Proposal rejection, withdrawal and review cancellation keep published content unchanged. Retries return historical receipts even after later changes or a successor sign-in.",
+    "Trip copying remaps booking, canonical saved-location and stop identities while retaining booking address text and the exact Person selection. Missing active saved-location maps refuse the whole copy. Family exports include venue rows and the original protocol discriminator on redacted proposal intents; session and observation details remain private."
+  ],
+  "qualification": {
+    "real_SQL_Auth_TOTP_REST_cases": 126,
+    "new_ordinary_cases": 52,
+    "existing_v1_functional_cases": 53,
+    "shared_review_cases": 21,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "actual_Auth_TOTP_PostgREST": true,
+    "claim_injection": false,
+    "forced_migration_rollback": true,
+    "all_other_prior_function_bodies_unchanged": true,
+    "all_prior_function_ACLs_unchanged": true,
+    "reviewed_changed_function_bodies": [
+      "family_auth.tg_booking_timing_foundation()",
+      "build_family_export_v1(uuid)",
+      "copy_family_trip_v1(uuid,uuid,text)",
+      "review_family_booking_unit_v1(jsonb)",
+      "family_auth.tg_booking_unit_binding_v1()"
+    ],
+    "superseded_inventory_assertion": "booking_units.test_52 replaced by complete pre-216 body/ACL inventory with five reviewed changes",
+    "old_inventory_replacement": "The pre-212 exact-function assertion is replaced, not skipped as a failure: the fixture checks every pre-216 body and ACL, permits exactly the five explicitly reviewed body changes and preserves every prior ACL.",
+    "no_op_revision": true,
+    "late_failure_rollbacks": true,
+    "save_cancel_and_duplicate_races": true,
+    "private_session_RLS_and_composite_FKs": true,
+    "retained_link_preservation": true,
+    "copy_and_export": true,
+    "named_zone_and_legacy_instants_preserved": true,
+    "reference_overflow_no_truncation": true,
+    "owned_fixture_cleanup": {
+      "only_owned_resources_removed": true,
+      "RAM_released": true,
+      "source_untouched": true,
+      "hosted_changes": 0
+    },
+    "backend_proof_sha256": "0b4c2351e3114b12fcd59afa4e51162727bc1b89ed73402cdf040c4ff9ae8806",
+    "frontend_changed": false,
+    "new_frontend_or_browser_qualification": false
+  },
+  "source_sha256": {
+    "supabase/migrations/20261201102225_family_ordinary_booking_unit_fields.sql": "dd137bcd7b8fd15eabbafb9f87d29473731ecf2910881070c260a7d561fdae98",
+    "supabase/tests/ordinary_booking_units.py": "b6e4d4601acaea3bd0ad10c1c565e334db417778badf0fda7e1d6a0cfccf4990"
+  },
+  "migration": {
+    "path": "supabase/migrations/20261201102225_family_ordinary_booking_unit_fields.sql",
+    "candidate_schema": 216,
+    "hosted_applied": false
+  },
+  "private_component": {
+    "previous_exclusions": 776,
+    "previous_rows_preserved": 776,
+    "new_private_paths": [
+      "supabase/migrations/20261201102225_family_ordinary_booking_unit_fields.sql",
+      "supabase/tests/ordinary_booking_units.py"
+    ],
+    "private_exclusions": 778,
+    "frontend_sources_omitted": false
+  },
+  "production": {
+    "schema_last_qualified": 210,
+    "Cloudflare_version_last_qualified": "6203bbd3-005c-41ea-9653-82b1a063187e",
+    "hosted_observation_this_batch": false,
+    "hosted_mutations": 0
+  },
+  "QA_reactivations": 0,
+  "source_published": false,
+  "Cloudflare_activated": false,
+  "normal_writer_or_reviewer_admission_changed": false,
+  "limits": [
+    "Backend qualification precedes website integration. Current website codecs/read projections do not yet accept these v2 fields or Parking. B02e3c2 remains open.",
+    "The same-Trip stop constraint validates existing rows transactionally. Hosted preflight must identify and resolve malformed legacy links before rollout; this candidate does not rewrite them.",
+    "Explicit clock changes, hotel/stay companions and files/cost/import workflows remain separate complete-save requirements. No production compatibility or real-browser acceptance is claimed for v2."
+  ],
+  "next": "B02e3c2b: connect the qualified ordinary booking v2 through complete planner/read projection, strict versioned frontend codecs, native desktop/phone field-to-canonical-ID translation and retained original/review recovery. Preserve v1 originals verbatim and refuse unsupported hotel/clock/file/cost/import companions together. Then B02e3c2c actual browser/API acceptance, explicit zone-aware timing, hotel/stay companions and B02e4 rollout. Normal startup admission stays unchanged; B02 and B03/B04 dependencies remain open; TREK v5.2.2 stays deferred."
+}

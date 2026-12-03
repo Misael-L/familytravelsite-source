@@ -1,0 +1,143 @@
+{
+  "format": "family-booking-conversion-forms-evidence.v1",
+  "stage": "B02e3c5d2",
+  "date": "2026-12-01",
+  "user_timezone": "America/New_York",
+  "recorded_at": "2026-12-01T21:14:00.651711+00:00",
+  "status": "locally_qualified_not_deployed",
+  "implementation_commit": "27e1e6bff1c70321e22889b7bce35a6f9154a3ef",
+  "preceding_evidence": "docs/family-integration/evidence/trek-521/b02e3c5d1-booking-conversion-journals.json",
+  "architecture": "docs/family-integration/booking-conversion-forms.md",
+  "qualification": {
+    "SQL_Auth_API_cases": 6,
+    "actual_TypeScript_form_generated_commands": 5,
+    "client_cases": 469,
+    "new_form_session_read_and_component_cases": 30,
+    "prior_contract_form_read_review_and_archive_regressions": 439,
+    "component_export_contract_cases": 27,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "real_Auth_TOTP_PostgREST": true,
+    "claim_injection": false,
+    "source_frozen": true,
+    "all_function_bodies_and_ACLs_unchanged": true,
+    "new_migrations": 0,
+    "pinned_CLI_local_advisors": true,
+    "new_advisor_findings": 0,
+    "client_TypeScript": true,
+    "new_and_shared_module_lint_zero_warnings": true,
+    "legacy_shell_cohort_lint": [
+      {
+        "file": "src/components/Planner/ReservationModal.tsx",
+        "baseline_warnings": 7,
+        "candidate_warnings": 6,
+        "new_rule_occurrences": 0
+      },
+      {
+        "file": "src/mobile/screens/trip/sheets/MReservationSheet.tsx",
+        "baseline_warnings": 8,
+        "candidate_warnings": 7,
+        "new_rule_occurrences": 0
+      },
+      {
+        "file": "src/integrations/family/plannerCohort.ts",
+        "baseline_warnings": 1,
+        "candidate_warnings": 1,
+        "new_rule_occurrences": 0
+      }
+    ],
+    "legacy_new_warning_rule_occurrences": 0,
+    "actual_API_fixture_exact": true,
+    "SQL_proof_sha256": "b6cba6a8d7287b86e502fa84d70ec7ceff817f4a154157d7745f7ad6ce2b49c6",
+    "client_log_sha256": "0df10f057de86cad16414bfbb6444112e30acf0d74253c6b4d4b1e4db7f5cf86",
+    "owned_fixture_cleanup": {
+      "only_owned_resources_removed": true,
+      "RAM_released": true,
+      "source_untouched": true,
+      "hosted_changes": 0
+    },
+    "earlier_diagnostic_fixtures_cleaned": true
+  },
+  "acceptance": [
+    "Both shells open the same explicit conversion form from saved facts. Cancellation returns to existing typed edits; a type-field edit never selects the conversion writer.",
+    "The observed session binds saved raw booking/allocation/venue/timing/stay and revision to a v6 context. Pure shared presentation inputs carry no fabricated format, Auth scope or observation.",
+    "The form owns explicit target type/reason, traveler selection, clock retain/replace, venue/visit selection, stay detachment/link/create, shared-place impacts and one combined publication choice.",
+    "Actual API qualification caught legacy venue classification: the local form now requires explicit selection or clearing before dispatch. Original legacy metadata and instants stay preserved.",
+    "Five TypeScript-built commands pass real API writes: legacy preservation, exact classified clocks, atomic lodging/stay/arrival creation and retry, independent stay detachment, proposal/no-overlay/approval.",
+    "Lost replies and failed refresh recover one retained original. Changed intent, offline state, closed/disposed context, source/sign-in changes and private database retirement refuse before a replacement dispatch.",
+    "Five actual complete API result views pass the v6 coherent reader and reopen through observed conversion sessions. Older response generations refuse without fallback. Full hotel/timing prerequisites are required."
+  ],
+  "backend": {
+    "local_candidate_schema": 229,
+    "new_migrations": 0,
+    "function_bodies_modified": 0,
+    "ACLs_modified": 0,
+    "hosted_applied": false,
+    "normal_admission": false
+  },
+  "frontend": {
+    "shared_conversion_controls_implemented": true,
+    "both_native_shells_share_fields_and_session": true,
+    "explicit_local_cohort_option": "bookingConversions",
+    "opted_in_complete_read_generation": 6,
+    "normal_startup_changed": false,
+    "shared_conversion_review_presentation_implemented": false,
+    "normal_read_profile_changed": false
+  },
+  "production": {
+    "schema_last_qualified": 210,
+    "Cloudflare_version_last_qualified": "6203bbd3-005c-41ea-9653-82b1a063187e",
+    "hosted_observation_this_batch": false,
+    "hosted_mutations": 0
+  },
+  "source_sha256": {
+    "client/src/components/Planner/ReservationModal.tsx": "106566c1a76e1015da57ba0b626c73d541236b28b88ea10d2885fdbcf27efc61",
+    "client/src/integrations/family/BookingConversionFields.tsx": "a9907650194e7fa50bb906ed12400ca338ca2fa38eee164cbfa764acb62a4eb4",
+    "client/src/integrations/family/BookingTimingFields.tsx": "93f53fc58dd10e79d493a13211f8442a2a65dc10e04cfd89374d86b950a1e4e2",
+    "client/src/integrations/family/HotelBookingFields.tsx": "0b48db54e05f5faa1830c23ed7b73649de6c2b614c208b490e79e0b26a4c0d37",
+    "client/src/integrations/family/bookingConversionDraft.ts": "abf2c00cc3c1cf7873e772db8f54ceea51741b5e9d548f6c9d8d1b4b2264558a",
+    "client/src/integrations/family/bookingConversionForm.test.tsx": "debf2abe1c0a4c84e636474acd692f317b8cd8bb1b37eaa1e3e066a3838914dc",
+    "client/src/integrations/family/bookingConversionFormBridge.live.test.ts": "ada9ea919c010d58337514f869ee03d4447d8e799f351bbecc41d8b1b421505d",
+    "client/src/integrations/family/bookingConversionFormsRead.test.ts": "86fce2fcf7d32c2236e591af1ac506d1f800e1e1041e09b867c5229288f0545b",
+    "client/src/integrations/family/bookingTimingDraft.ts": "a2e60b183bb4e2039cb4593420519be3352dfa58b107f28a79b53893fc9eaa0c",
+    "client/src/integrations/family/completePlannerRead.ts": "af4678daf9d8620aa16a3607266db84c55a79aeb5ed1920b5502b7cf6624e540",
+    "client/src/integrations/family/hotelBookingDraft.ts": "75ac526d8fd2082814ddb4b79c4b99fa7c61b4ccdbd1cb692df1bb0bda6b93b6",
+    "client/src/integrations/family/observedBookingConversion.ts": "ae9fdb2f76ab53595e952ee668342f946a4d3b9bcd131903944dad30bbd902f0",
+    "client/src/integrations/family/observedBookingUnit.ts": "a9e97e98335caab5281e276eea5cb33bfdd1216c2ec0eb1a0e7b9841f5e93e3d",
+    "client/src/integrations/family/plannerCohort.ts": "f50867072e9c51b390d5a339ceb59b6d0e25a19c8a23b03ac3d580973bf9368b",
+    "client/src/integrations/family/plannerCohortBookings.ts": "77fbe033088c8d215c663eb52550860b3a67380193d7ac3912f187810d33e27e",
+    "client/src/integrations/family/plannerCohortBundle.ts": "f17ef2eca91bc5fe4c33d50a677a5c007399c7a49dd8378a8a917931ecd85aef",
+    "client/src/integrations/family/useBookingConversionDialog.tsx": "0db5bd56a9c38807e8f3f58c2468b397a609d54587521eb3dafed8ff94df6779",
+    "client/src/mobile/screens/trip/sheets/MReservationSheet.tsx": "f6e32fd08248628e372f3aa186f6958e51178fbc228c08c9e1acd904e04fe08e",
+    "client/src/repo/plannerBookingPort.ts": "e498e990ce741636ebee8b86601e285957ffc9feea1c942ce545a6a81961e1b5",
+    "client/tests/helpers/fixtures/bookingConversionForms.json": "899fa2ebfce9b445ef824bb56f5b6979ff99dba5d8d526418840803f43db4172",
+    "docs/family-integration/booking-conversion-forms.md": "b26486395a076674ed7b0a83442b60ea8e2562ba92802853f8582c841f739d1c",
+    "supabase/tests/booking_conversion_forms.py": "092b54899085eba83debb7d44f40d6b7094769b41fba8f54b372ea9c9d727166"
+  },
+  "qualification_corrections": [
+    "Require explicit classification of an unclassified legacy venue before retention, as demonstrated by the actual API refusal; preserve the original metadata.",
+    "Move the owned API command bridge into a dedicated public live test so UI interaction tests can evolve independently of the frozen API producer.",
+    "Select the explicit venue choice in both shell acceptance tests and use an ES2020-compatible lookup in a test fixture.",
+    "Keep pure form contexts structurally typed, extract identity/header validation helpers and hoist close handlers without suppressing lint rules."
+  ],
+  "limits": [
+    "C5d remains in progress. Shared mixed-review presentation and retained recovery controls are C5d3.",
+    "C5e remaining coordinated effects and full actual desktop/phone browser acceptance still precede B02e4 rollout and normal admission. These are component and real local API qualifications, not new real-browser acceptance.",
+    "The three existing native shell/cohort files have14 prior warnings, down from16; new/shared modules pass zero-warning lint and no new legacy rule occurrence is introduced.",
+    "Candidate211-229 and19 pending migrations remain local. Production figures are last-qualified history, not a new hosted observation. TREK v5.2.2 remains deferred."
+  ],
+  "private_component": {
+    "previous_exclusions": 809,
+    "previous_rows_and_bytes_preserved": 809,
+    "new_private_paths": [
+      "supabase/tests/booking_conversion_forms.py"
+    ],
+    "private_exclusions": 810,
+    "all_browser_fields_drafts_sessions_ports_read_selectors_bridge_fixtures_tests_and_build_source_retained": true
+  },
+  "source_published": false,
+  "Cloudflare_activated": false,
+  "QA_reactivations": 0,
+  "next": "B02e3c5d3: shared mixed-review presentation and retained recovery controls for conversion proposals. Then C5e remaining coordinated effects and full actual desktop/phone form acceptance before normal admission and B02e4 rollout. TREK v5.2.2 remains deferred."
+}

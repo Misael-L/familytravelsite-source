@@ -1,13 +1,18 @@
+import { useBookingConversionDialog } from '../../integrations/family/useBookingConversionDialog';
+import { HotelBookingFields } from '../../integrations/family/HotelBookingFields';
+import { hotelBookingHeaderData } from '../../integrations/family/hotelBookingDraft';
+import { BookingTimingFields } from '../../integrations/family/BookingTimingFields';
 import { BookingCompanionUnavailable } from '../../repo/plannerBookingPort';
 import { usePlannerBookingForm } from '../../integrations/family/usePlannerBookingForm';
 import { PlannerBookingFormScope } from '../../integrations/family/PlannerBookingFormScope';
-import { useEffect, useRef, useMemo, useId } from 'react'
+import { useEffect, useLayoutEffect, useRef, useMemo, useId } from 'react'
 import { useEditorInitialization } from '../../integrations/family/useEditorInitialization'
 import { useParams } from 'react-router'
 import { useTripStore } from '../../store/tripStore'
 import { useAddonStore } from '../../store/addonStore'
 import CustomSelect from '../shared/CustomSelect'
 import { BookingCodeInput } from '../shared/BookingCode'
+import { retainedBookingChoices, retainedBookingStops } from '../../integrations/family/ordinaryBookingPresentation';
 import { buildAssignmentOptions } from './assignmentOptions'
 import AddressInput from './AddressInput'
 import { Link2 } from 'lucide-react'
@@ -75,8 +80,14 @@ export function ReservationModal({ isOpen, onClose, onSave, reservation, days, p
   const fileInputRef = useRef(null)
   const titleId = useId()
 
-  const booking = usePlannerBookingForm(isOpen, { tripId: String(tripId), original: reservation, accommodations, places, withCheckInEnd: true });
-  const closeBooking = () => { booking.close(); onClose(); };
+  const {
+    form, setForm, set, isSaving, setIsSaving, pendingFiles, setPendingFiles, travelerIds, setTravelerIds, toggleTraveler,
+    isEndBeforeStart, endTimeBeforeStartTime, dateBounds: tripDateRange, startDate, startTime, setStartDate, setStartTime, takeStopDay,
+    pickPlace, pickHotelPlace, pickHotelStart, pickHotelEnd, stayPin, saveData: buildSaveData,
+  } = useReservationForm(EMPTY_FORM, days, places)
+  const booking = usePlannerBookingForm(isOpen, { tripId: String(tripId), original: reservation, accommodations, places, withCheckInEnd: true, kind: form.type === 'hotel' ? 'hotel' : 'ordinary' });
+  const conversion = useBookingConversionDialog(isOpen, {tripId:String(tripId),original:reservation,accommodations,places,withCheckInEnd:true,people:tripMembers},()=>closeBooking());
+  function closeBooking() { conversion.close(); booking.close(); onClose(); }
   const isBudgetEnabled = useAddonStore(s => s.isEnabled('budget'))
   const deleteBudgetItem = useTripStore(s => s.deleteBudgetItem)
   // Set right before submit when the user clicked create/edit expense.
@@ -85,11 +96,10 @@ export function ReservationModal({ isOpen, onClose, onSave, reservation, days, p
     onError: error => toast.error(error instanceof BookingCompanionUnavailable ? error.message : t('common.unknownError')),
   })
 
-  const {
-    form, setForm, set, isSaving, setIsSaving, pendingFiles, setPendingFiles, travelerIds, setTravelerIds, toggleTraveler,
-    isEndBeforeStart, endTimeBeforeStartTime, dateBounds: tripDateRange, startDate, startTime, setStartDate, setStartTime, takeStopDay,
-    pickPlace, pickHotelPlace, pickHotelStart, pickHotelEnd, stayPin, saveData: buildSaveData,
-  } = useReservationForm(EMPTY_FORM, days, places)
+
+  useLayoutEffect(() => {
+    if (booking.initialTravelers) setTravelerIds(new Set(booking.initialTravelers));
+  }, [booking.initialTravelers, setTravelerIds]);
   const attach = useBookingFileAttach({ reservation, files, setPendingFiles, toast, t, guard: booking.guard })
   const followUp = useBookingFollowUp({
     session: isOpen ? (reservation ?? prefill ?? 'new') : null,
@@ -97,8 +107,8 @@ export function ReservationModal({ isOpen, onClose, onSave, reservation, days, p
   })
 
   const assignmentOptions = useMemo(
-    () => buildAssignmentOptions(days, assignments, t, locale),
-    [days, assignments, t, locale]
+    () => retainedBookingStops(buildAssignmentOptions(days, assignments, t, locale), reservation),
+    [days, assignments, t, locale, reservation]
   )
 
   const initialValues = useEditorInitialization(isOpen, reservation ?? prefill, [reservation, prefill, selectedDayId, defaultAssignmentId])
@@ -150,11 +160,11 @@ export function ReservationModal({ isOpen, onClose, onSave, reservation, days, p
   const handleSubmit = async (e?: { preventDefault?: () => void }) => {
     e?.preventDefault?.()
     if (!form.title.trim()) return
-    if (isEndBeforeStart) { toast.error(t('reservations.validation.endBeforeStart')); return }
+    if (!booking.timing && !booking.hotel && isEndBeforeStart) { toast.error(t('reservations.validation.endBeforeStart')); return }
     if (filesNeedConnection(pendingFiles, !!onFileUpload)) { toast.error(t('reservations.filesNeedConnection')); return }
     setIsSaving(true)
     try {
-      const saveData = buildSaveData({ assignmentId: form.assignment_id, isEdit: !!reservation?.id, withCheckInEnd: true })
+      const saveData: Record<string, unknown> = booking.hotel ? hotelBookingHeaderData(form) : buildSaveData({ assignmentId: form.assignment_id, isEdit: !!reservation?.id, withCheckInEnd: true })
       // Imported booking → auto-create the linked cost from the parsed price (what the
       // old direct import did). Only on create (not edit) and only when there's a price.
       if (!reservation && prefill && isBudgetEnabled) {
@@ -163,8 +173,8 @@ export function ReservationModal({ isOpen, onClose, onSave, reservation, days, p
       }
       const withExpense = expense.take();
       if (booking.active()) {
-        await booking.save(saveData, { travelers: travelersChanged(reservation, travelerIds).changed, files: pendingFiles.length, cost: withExpense, importing: prefill });
-        toast.success(t('trip.toast.reservationUpdated')); closeBooking(); return;
+        const result = await booking.save(saveData, { travelers: travelersChanged(reservation, travelerIds).changed, files: pendingFiles.length, cost: withExpense, importing: prefill }, [...travelerIds]);
+        toast.success(result.status === 'proposed' ? 'Booking proposal submitted for Family review.' : t('trip.toast.reservationUpdated')); closeBooking(); return;
       }
       const saved = await onSave(saveData as Record<string, string | number | null> & { title: string }, followUp.steps(form.title))
       // Open the Costs editor for the saved booking when the user asked to
@@ -185,7 +195,7 @@ export function ReservationModal({ isOpen, onClose, onSave, reservation, days, p
   const status = form.status === 'confirmed' ? 'confirmed' : 'pending'
   const tone: StatusTone = form.type === 'transit' ? 'transit' : status
   const shownType = typeInfo(form.type)
-  const saveDisabled = isSaving || !form.title.trim() || isEndBeforeStart
+  const saveDisabled = booking.loading || isSaving || !form.title.trim() || (!booking.timing && !booking.hotel && isEndBeforeStart)
   const dayOptions = days.map(d => {
     const dateBadge = d.date ? (formatDate(d.date, locale) ?? undefined) : undefined
     const dayBadge = d.title ? t('dayplan.dayN', { n: d.day_number }) : undefined
@@ -217,7 +227,7 @@ export function ReservationModal({ isOpen, onClose, onSave, reservation, days, p
             label={t('reservations.bookingType')}
             value={form.type}
             onChange={value => set('type', value)}
-            options={TYPE_OPTIONS.map(o => ({
+            options={TYPE_OPTIONS.filter(o => !booking.hotelMode || !reservation || (o.value === 'hotel') === (reservation.type === 'hotel')).map(o => ({
               value: o.value,
               label: t(o.labelKey),
               icon: <o.Icon size={14} style={{ color: typeInfo(o.value).color }} />,
@@ -234,25 +244,26 @@ export function ReservationModal({ isOpen, onClose, onSave, reservation, days, p
       <FooterSpacer />
       <DialogButton onClick={closeBooking}>{t('common.cancel')}</DialogButton>
       <DialogButton variant="primary" onClick={handleSubmit} disabled={saveDisabled}>
-        {isSaving ? t('common.saving') : reservation ? t('common.update') : t('common.add')}
+        {isSaving ? t('common.saving') : booking.publication === 'propose' ? 'Submit proposal' : reservation ? t('common.update') : t('common.add')}
       </DialogButton>
     </DialogFooter>
   )
 
   return (
-    <PlannerBookingFormScope guard={booking.guard}>
+    <>{conversion.dialog}<PlannerBookingFormScope guard={booking.guard}>
     <DialogShell
-      open={isOpen}
+      open={conversion.parentVisible}
       onClose={closeBooking}
       labelledBy={titleId}
       width="editor"
       align="top"
       // A stray click beside the editor asks before the typing is lost (#2253).
-      discardGuard={{ form, files: pendingFiles.length, travelers: [...travelerIds] }}
+      discardGuard={{ form, files: pendingFiles.length, travelers: [...travelerIds], timing: booking.timing?.draft, hotel: booking.hotel?.draft }}
       onSubmit={handleSubmit}
       header={header}
       footer={footer}
     >
+      {conversion.launcher}
       {/* When: the plan stop it belongs to, then start and end (hidden for hotels) */}
       {form.type !== 'hotel' && (
         <div className="flex flex-col gap-3">
@@ -263,7 +274,7 @@ export function ReservationModal({ isOpen, onClose, onSave, reservation, days, p
                 onChange={value => {
                   set('assignment_id', value)
                   const opt = assignmentOptions.find(o => o.value === value)
-                  if (opt?.dayDate) takeStopDay(opt.dayDate)
+                  if (opt?.dayDate && !booking.timing) takeStopDay(opt.dayDate)
                 }}
                 placeholder={t('reservations.pickAssignment')}
                 options={[
@@ -275,6 +286,7 @@ export function ReservationModal({ isOpen, onClose, onSave, reservation, days, p
               />
             </EditorField>
           )}
+          {booking.timing ? <BookingTimingFields context={booking.timing.context} value={booking.timing.draft} change={booking.changeTiming}/> : booking.loading ? <p>Loading booking timing…</p> : (
           <div className={GRID_2}>
             <EditorField label={t('reservations.date')}>
               <CustomDatePicker
@@ -305,6 +317,7 @@ export function ReservationModal({ isOpen, onClose, onSave, reservation, days, p
               <CustomTimePicker value={form.reservation_end_time} onChange={v => set('reservation_end_time', v)} />
             </EditorField>
           </div>
+          )}
         </div>
       )}
 
@@ -320,6 +333,7 @@ export function ReservationModal({ isOpen, onClose, onSave, reservation, days, p
               options={[
                 { value: '', label: '—' },
                 ...places.map(p => ({ value: p.id, label: p.name })),
+                ...(retainedBookingChoices(reservation).place && !places.some(p => p.id === reservation?.place_id) ? [retainedBookingChoices(reservation).place!] : []),
               ]}
               searchable
               size="sm"
@@ -333,7 +347,8 @@ export function ReservationModal({ isOpen, onClose, onSave, reservation, days, p
       )}
 
       {/* The stay: place and nights, then the check-in window */}
-      {form.type === 'hotel' && (
+      {form.type === 'hotel' && booking.hotel && <HotelBookingFields context={booking.hotel.context} value={booking.hotel.draft} change={booking.changeHotel}/>}
+      {form.type === 'hotel' && !booking.hotel && (
         <>
           <div className="flex flex-col gap-3">
             <div className={GRID_3}>
@@ -401,7 +416,7 @@ export function ReservationModal({ isOpen, onClose, onSave, reservation, days, p
             placeholder={t('reservations.confirmationPlaceholder')} className={INPUT} />
         </EditorField>
         <EditorField label={t('reservations.travelers.label')}>
-          <TravelerPicker tripMembers={tripMembers} selectedIds={travelerIds} onToggle={toggleTraveler} />
+          <fieldset className="m-0 min-w-0 border-0 p-0" disabled={booking.loading}><TravelerPicker tripMembers={tripMembers} selectedIds={travelerIds} onToggle={toggleTraveler} /></fieldset>
         </EditorField>
       </div>
 
@@ -420,7 +435,7 @@ export function ReservationModal({ isOpen, onClose, onSave, reservation, days, p
         expense={expense}
       />
     </DialogShell>
-    </PlannerBookingFormScope>
+    </PlannerBookingFormScope></>
   )
 }
 

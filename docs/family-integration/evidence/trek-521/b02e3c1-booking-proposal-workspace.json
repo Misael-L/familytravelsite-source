@@ -1,0 +1,118 @@
+{
+  "format": "family-booking-proposal-workspace-evidence.v1",
+  "stage": "B02e3c1",
+  "date": "2026-12-01",
+  "user_timezone": "America/New_York",
+  "recorded_at": "2026-12-01T10:16:42.553062+00:00",
+  "status": "locally_qualified_shared_proposal_and_review_UI_not_deployed",
+  "implementation_commit": "a2825478b58455c26efd4f9f04fa71d6d970029c",
+  "preceding_evidence": "docs/family-integration/evidence/trek-521/b02e3b2-booking-review-recovery.json",
+  "scope_decision": "The remaining shared form fields include local clocks without a zone choice, lodging companions and location/stop links. They need coordinated versioned writes. This batch completes the already-qualified proposal/review UI and preserves complete refusals for those fields; it does not claim all B02e3c fields are implemented.",
+  "architecture": [
+    "A new read composes the pending proposal queue and allocation-coherent complete planner under the same Trip aggregate lock/revision. Current booking rows are deduplicated by booking identity and missing bookings remain explicit. The view is bounded without truncation, uses canonical Person labels/guest flags and preserves all earlier function bodies and ACLs.",
+    "Only the exact proposal author/User/Person receives their immutable original command for withdrawal/recovery on another device. Other reviewers receive redacted proposal intent without author sign-in or observation data. Scope, proposal identities, complete current rows and author originals are validated together.",
+    "ReservationsPanel and MBookingsTab both expose the same shared dialog through an explicit qualified owner port. Normal startup does not select that port. The UI shows current versus submitted values and the full proposed traveler selection; empty means Unassigned. Guest and inactive Person labels do not depend on Auth identity.",
+    "Approval/rejection retains the complete immutable reviewer operation and note before dispatch, joins duplicate submissions and refuses changed retries. Failed refresh retries the known original rather than executing twice. Exact-author withdrawal uses either the retained original or the exact server original and only calls outcome/cancel, never original execution.",
+    "Closing the dialog preserves unknown work. Reopening exposes shared retained recovery with review-specific labels, explicit cancellation confirmation and export access. Source/account/session/Trip changes, closed forms and mutated/copied read snapshots cannot adopt or rebase a review.",
+    "Current permission changes are checked by the existing writer; reviewer cancellation and author proposal withdrawal remain distinct. A proposal that was already approved is reported as already published, never as newly withdrawn. All approved changes and the Person selection remain the original whole unit.",
+    "Temporary offline mode disables server actions without ending an open review or clearing its note. Reconnection permits the unchanged review to continue. A dialog first opened offline can explicitly refresh after reconnecting without closing. Read requests require an empty object, never arrays or arbitrary bodies."
+  ],
+  "remaining_fields": [
+    "Ordinary type transitions, venue text, saved-place and existing-stop relations; parking remains outside the current five-type grammar until its domain contract is designed.",
+    "Explicit untimed/timed/legacy-unclassified semantics, named-zone conversion, DST ambiguity, overnight dates and preservation of untouched legacy instants; no UTC or today inference.",
+    "Hotel/stay linkage, stay dates and clocks, check-in window/overnight offset, shared location edits and stable stay/arrival identities; phone omission must preserve desktop-only facts.",
+    "File/cost/import companions remain whole-save refusals and B03/B04 dependencies. Full native/browser and controlled rollout acceptance remains required."
+  ],
+  "validation": {
+    "real_SQL_Auth_TOTP_REST_cases": 21,
+    "frontend_cases": 1385,
+    "frontend_files": 42,
+    "new_workspace_cases": 35,
+    "source_export_cases": 27,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "actual_Auth_TOTP_PostgREST": true,
+    "claim_injection": false,
+    "forced_migration_rollback": true,
+    "all_prior_function_bodies_and_ACLs_unchanged": true,
+    "coherent_read_write_and_review_races": true,
+    "author_only_originals": true,
+    "new_sign_in_withdrawal": true,
+    "client_TypeScript": true,
+    "targeted_lint_errors": 0,
+    "targeted_lint_warnings": 0,
+    "frontend_method": "Actual ReservationsPanel and MBookingsTab entries, the shared Modal and confirmation/recovery controls rendered in JSDOM, real Axios typed adapters and IndexedDB transactions with injected RPC ledger. No new real-browser or hosted acceptance.",
+    "fixture_origin": "Owned real-service reviewer and author wire shapes; UUIDs remapped and canonical UUID arrays re-sorted. Observation hashes are opaque and these synthetic fixtures are never sent to a database.",
+    "owned_fixture_cleanup": {
+      "only_owned_resources_removed": true,
+      "RAM_released": true,
+      "source_untouched": true,
+      "hosted_changes": 0
+    },
+    "backend_proof_sha256": "842c433073c35e0611666895bb44d491274ae9e1affa7780ff17bbb23e027131",
+    "frontend_report_sha256": "908d0669e5dde465769ec5037ef6daac4ff5ce88312a0c901bec864e62959561",
+    "repeated_runs_counted_once": true,
+    "full_regression_cases": 1384,
+    "final_focused_cases": 35,
+    "final_focused_report_sha256": "455b6895beb4a410daafbe0012e9178f4cc5faf5101b38a271743cd1cdbfb54a",
+    "frontend_union_sha256": "bd570d8168ebc025d50d391ae9d42c729b8ccb0626dbf961af3c278011300434",
+    "temporary_offline_review_preservation": true,
+    "initial_offline_reconnect_refresh": true
+  },
+  "source_sha256": {
+    "client/src/components/Planner/ReservationsPanel.tsx": "fa68f6b4884147a1420531f81de6e6a5581999b2d70a0669e3bb4512b355107a",
+    "client/src/integrations/family/BookingReviewDecision.tsx": "237d7f621acc9531d1c4faeb1706df1090025c070c6e54f2a27a4b7a7b2478a0",
+    "client/src/integrations/family/BookingReviewProposalDetails.tsx": "776221c58a852187050bc0dcdb63e4c029023bfffc2af1042b3c52b88e7349ab",
+    "client/src/integrations/family/FamilyBookingReview.tsx": "5646e18661a99abd4359359f6a70e251bf020dc9a82d0adf2dc0fd6acf1adc2d",
+    "client/src/integrations/family/FamilyPlannerTaskRecovery.tsx": "db24d6cd6c78b0a05182702833d10a72b2b02b26216e2265830e78564f7a9f29",
+    "client/src/integrations/family/bookingReviewPresentation.ts": "55d51e90e06d56fef35eab52b7955b6ec549f4fb9fcd4e5887a236ae5855b18d",
+    "client/src/integrations/family/bookingReviewWorkspace.test.tsx": "2058c0f63147b78b7b1ffd62327f98a9371c7359c196a24d59a140e9994df027",
+    "client/src/integrations/family/bookingReviewWorkspaceContract.ts": "6f385d54f6f72917caace42f34d2cc5289bd5236a394085a7fcf8dae8287bc50",
+    "client/src/integrations/family/bookingReviewWorkspacePort.ts": "f339c66540832e6cb3c373e5ed88d6126ac2def659d3f9dbdf46e943247e16c9",
+    "client/src/integrations/family/bookingUnitReviewHandler.ts": "bd9d62fafff801cef11e9154e78d70220ed2c06d5da9ec5a938ff25e3065f864",
+    "client/src/integrations/family/bookingUnitReviewTransport.ts": "fc8e8337a2b79d6852bd86d49cf1e713453628d720ba29b65ad6d6abb40059c2",
+    "client/src/integrations/family/plannerBookingUnitReviewRecovery.ts": "ea3f5b5cef5837141a7f0974e847aff93730fef642efbbb9afd2c369d9455a4c",
+    "client/src/integrations/family/plannerBoundaryOwner.ts": "6c11aaa51ba8b93e7c0994a25dc85a6a8e0c0df44c6fc3df03e0936ce7446566",
+    "client/src/integrations/family/plannerCohort.ts": "52284b1a4bb5aba8388c1269c48115dd0c243f395d64532512227bcb2d952a4d",
+    "client/src/integrations/family/plannerTaskRecovery.ts": "2a0689cc3aa4c540a833adb37c3cb46aa7e5f22f2bcc1a732858a9662e25e016",
+    "client/src/mobile/screens/trip/tabs/MBookingsTab.tsx": "16e37281bb9f4f8c78ef2c020d3811776c2a93c9b6041c7964ebb978e461999a",
+    "client/tests/helpers/familyBookingReviewWorkspace.ts": "edbeac20d7f4dece3510a63d50545ce6658e36af81ac705926db04c3eb956443",
+    "client/tests/helpers/fixtures/bookingReviewWorkspace.json": "6fd0d2bd479c87368c104c2611e01ee921edf36c147417376cc9ffe4436a98dc",
+    "supabase/migrations/20261201094512_family_booking_review_workspace_read.sql": "0b5933c42871d91d863cc55812b57d56b01f83a52d52111fee0c402873e8a950",
+    "supabase/tests/booking_review_workspace.py": "651be5a2e197c65482b876ea3f26f679eef0b0e29207a98cb4d0032582851a0b"
+  },
+  "private_component": {
+    "previous_exclusions": 774,
+    "previous_rows_preserved": 774,
+    "new_private_paths": [
+      "supabase/migrations/20261201094512_family_booking_review_workspace_read.sql",
+      "supabase/tests/booking_review_workspace.py"
+    ],
+    "private_exclusions": 776,
+    "frontend_sources_omitted": false
+  },
+  "migration": {
+    "path": "supabase/migrations/20261201094512_family_booking_review_workspace_read.sql",
+    "sha256": "0b5933c42871d91d863cc55812b57d56b01f83a52d52111fee0c402873e8a950",
+    "candidate_schema": 215,
+    "hosted_applied": false
+  },
+  "production": {
+    "schema_last_qualified": 210,
+    "Cloudflare_version_last_qualified": "6203bbd3-005c-41ea-9653-82b1a063187e",
+    "hosted_observation_this_batch": false,
+    "hosted_mutations": 0
+  },
+  "QA_reactivations": 0,
+  "source_published": false,
+  "Cloudflare_activated": false,
+  "normal_writer_or_reviewer_admission_changed": false,
+  "qualification_limits": [
+    "The shared proposal/review UI is qualified for current unit fields. B02e3c remains open for the ordinary form fields and coordinated companions listed above.",
+    "The frontend cases use actual shared components in JSDOM; they do not replace B02e4 real-browser/backend acceptance and controlled rollout.",
+    "No hosted schema/Auth/Storage setting, source publication or Cloudflare activation occurred."
+  ],
+  "next": "B02e3c2: complete non-hotel ordinary booking type, venue text, saved-place and existing-stop fields through an additive versioned atomic unit and shared native adapter. Translate presentation IDs explicitly, validate same-Trip/current references, preserve old originals and refuse unsupported companions together. Then complete named-zone timing, hotel/stay companions and full native acceptance before B02e4 rollout. B02/B03/B04 dependencies stay open; TREK v5.2.2 remains deferred.",
+  "initial_implementation_commit": "d123b0b8fba594abb138942fd84b698f94901b55"
+}

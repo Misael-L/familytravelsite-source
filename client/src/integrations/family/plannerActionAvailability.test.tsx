@@ -1,3 +1,4 @@
+import { assertRawBookingSaveAllowed, installPlannerBookingPort } from '../../repo/plannerBookingPort';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { buildPlanner, buildTripActions } from '../../../tests/helpers/mobileTrip';
 import { cleanup, fireEvent, render, screen } from '../../../tests/helpers/render';
@@ -15,6 +16,8 @@ import {
   useFamilyUiPermissions,
   type FamilyPermissionController,
 } from './uiPermissions';
+
+vi.mock('./runtime', () => ({ isFamilyFrontendActive: () => true }));
 
 const actions = [
   ['day_edit', 'trip.schedule.manage', true],
@@ -213,4 +216,24 @@ describe('relative calendar assignment availability', () => {
       release();
     }
   });
+});
+
+it('complete native booking proposals are available in published view without admitting legacy actions', () => {
+  const c = controller('published', 'propose', false);
+  useFamilyUiPermissions.setState({ controller: c });
+  expect(familyCanDo('reservation_edit', c)).toBe(false);
+  const release = installPlannerBookingPort({ proposalMode: true, open: vi.fn() });
+  try {
+    expect(familyCanDo('reservation_edit', c)).toBe(true);
+    expect(familyReservationEditable({ type: 'hotel' })).toBe(true);
+    expect(familyReservationEditable({ type: 'flight' })).toBe(false);
+    for (const action of ['place_edit', 'day_edit', 'budget_edit', 'file_edit', 'trip_delete'])
+      expect(familyCanDo(action, c), action).toBe(false);
+    expect(familyCanDo('reservation_edit', controller('published', 'deny', false))).toBe(false);
+    expect(familyCanDo('reservation_edit', { ...c, isCurrent: () => false })).toBe(false);
+    expect(() => assertRawBookingSaveAllowed()).toThrow('Open the booking form');
+  } finally {
+    release();
+  }
+  expect(familyCanDo('reservation_edit', c)).toBe(false);
 });

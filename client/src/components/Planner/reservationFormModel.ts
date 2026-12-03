@@ -1,3 +1,4 @@
+import { hotelBookingFormAddress } from '../../integrations/family/hotelBookingPresentation';
 import { FileText, Hotel, ParkingSquare, Ticket, Users, Utensils, type LucideIcon } from 'lucide-react';
 
 import type { Accommodation, Day, Place, Reservation } from '../../types';
@@ -118,7 +119,7 @@ export function reservationFieldsFrom(
     hotel_end_day: acc?.end_day_id || '',
     // The linked place carries the address; reservations saved without a
     // place (or before the accommodation existed) keep it in location.
-    hotel_address: places.find((p) => p.id == acc?.place_id)?.address || res.location || '',
+    hotel_address: hotelBookingFormAddress(res, places.find((p) => p.id == acc?.place_id)?.address),
   };
 }
 

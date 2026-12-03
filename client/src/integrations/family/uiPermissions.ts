@@ -2,6 +2,7 @@ import { isTransportReservationType } from '@trek/shared';
 import { create } from 'zustand';
 import { hasReadOnlySession } from '../../db/readOnlySession';
 import type { FamilyControllerValue } from './controllerContext';
+import { currentPlannerBookingPort } from '../../repo/plannerBookingPort';
 import { writeModeForCapability } from './legacy/pages/familyTripWorkspace/workspaceGovernanceModel';
 import { isFamilyFrontendActive } from './runtime';
 const capabilities: Record<string, string> = {
@@ -35,6 +36,8 @@ export function familyCanDo(action: string, controller: FamilyPermissionControll
   const key = capabilities[action];
   if (!key) return false;
   const gov = controller.gov;
+  if (action === 'reservation_edit' && gov.layer === 'published' &&
+      gov.actionOutcomes[key] === 'propose' && currentPlannerBookingPort()?.proposalMode === true) return true;
   if (action === 'trip_assign_dates')
     return (
       gov.layer === 'published' &&
@@ -60,6 +63,13 @@ export function transportPlannerActionsAvailable(): boolean {
     c.gov.actionOutcomes['trip.reservations.manage'] === 'direct';
 }
 export const automatedTransportActionsAvailable = () => !isFamilyFrontendActive();
+
+/** Complete proposal forms do not admit legacy inline status, title or delete mutations. */
+export function familyBookingProposalOnly(): boolean {
+  const c = useFamilyUiPermissions.getState().controller;
+  return currentPlannerBookingPort()?.proposalMode === true && c?.gov.layer === 'published' &&
+    c.gov.actionOutcomes['trip.reservations.manage'] === 'propose';
+}
 
 export function familyReservationEditable(reservation: { type: string }): boolean {
   return (

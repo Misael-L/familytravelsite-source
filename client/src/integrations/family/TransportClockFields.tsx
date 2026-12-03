@@ -6,7 +6,9 @@ export function TransportClockFields({
   value,
   days,
   change,
+  showTimeZone = true,
 }: {
+  showTimeZone?: boolean;
   label: string;
   value: TransportClockDraft;
   days: readonly TransportFormDay[];
@@ -79,15 +81,17 @@ export function TransportClockFields({
           onChange={(e) => change({ ...value, local_time: transportNullableInput(e.target.value) })}
         />
       </TransportFormField>
-      <TransportFormField label="Time zone">
-        <input
-          className={transportInput}
-          value={value.time_zone ?? ''}
-          placeholder="America/New_York"
-          spellCheck={false}
-          onChange={(e) => change({ ...value, time_zone: transportNullableInput(e.target.value) })}
-        />
-      </TransportFormField>
+      {showTimeZone && (
+        <TransportFormField label="Time zone">
+          <input
+            className={transportInput}
+            value={value.time_zone ?? ''}
+            placeholder="America/New_York"
+            spellCheck={false}
+            onChange={(e) => change({ ...value, time_zone: transportNullableInput(e.target.value) })}
+          />
+        </TransportFormField>
+      )}
       <TransportFormField
         label="UTC offset"
         hint="Optional, for a known local date/time and time zone. A repeated clock change can require an explicit offset."

@@ -1,0 +1,421 @@
+{
+  "format": "family-booking231-timed-command.v1",
+  "date": "2026-12-02",
+  "recorded_at": "2026-12-02T20:56:10.104642+00:00",
+  "implementation_commit": "9c6f80591b6ea43bcdd07a63bc6d54ab1aea304b",
+  "status": "locally_qualified_timed_command_fresh_hosted_preflight_and_sealing_pending",
+  "command_profile": "family-release231-command-profile-v2",
+  "timing": {
+    "name": "two-handoff-v1",
+    "release_seconds": 600,
+    "credential_seconds": 300,
+    "database_seconds": 290,
+    "capture_seconds": 240,
+    "SQL_seconds": 30,
+    "handoffs": [
+      "paused210",
+      "committed231"
+    ]
+  },
+  "compatibility": {
+    "legacy_profile_offline_and_inspection_only": true,
+    "legacy_execution_refused_before_credentials": true,
+    "old_operator_and_consumed_packet_preserved": true,
+    "SQL_and_physical_owner_witnesses_unchanged": true,
+    "exact_five_timed_source_replacements_bound_to_prior_native_witness": true,
+    "unrelated_source_drift_refused": true
+  },
+  "focused_tests": {
+    "total": 230,
+    "suites": {
+      "command-tests.log": {
+        "passed": 56,
+        "sha256": "87693c49660fca4ef6dccd6d11c22de056165cb55b4f4688e7740c38578dd843"
+      },
+      "qualification-tests-v2.log": {
+        "passed": 17,
+        "sha256": "4b855e87500830498564647ca3840ba01bef45cdfa9cb61963fe6b1e241e3ebf"
+      },
+      "release231_driver-tests.log": {
+        "passed": 21,
+        "sha256": "03447504526945296223fc3dfa9bd4e070ebda9ffd261ee70e2599b8c976a70f"
+      },
+      "release231_execution-tests.log": {
+        "passed": 24,
+        "sha256": "ac22fbae2e52c2ac0979f9a5281b050f3c1cd45c48058f2885f48a2c4693835d"
+      },
+      "release231_sequence-tests.log": {
+        "passed": 42,
+        "sha256": "62bf55cfc7c8066d0f95f8bc57536ced078bc19fe569c9da654b2720eff2edd9"
+      },
+      "owner-tests-configured.log": {
+        "passed": 13,
+        "sha256": "504334941e35e2e567be725b9db1a42454796ff1d7cd85c60f2ef44f81abe8b9"
+      },
+      "release231_closeout-tests.log": {
+        "passed": 14,
+        "sha256": "62e6bd3a77554540929dd26eab6204ab86056dc07bacce00a71e4482e9f4bcb8"
+      },
+      "release231_staging-tests.log": {
+        "passed": 16,
+        "sha256": "86f4d6bcb0a5fce7c6fad3be1a66a077e94338826c194033651cd123f24dd8c8"
+      },
+      "source-export-tests.log": {
+        "passed": 27,
+        "sha256": "2f51676544834a124d39c9a68676d555db933035719dcf601946ef173b449e8a"
+      }
+    }
+  },
+  "native": {
+    "total": 53,
+    "failed": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "case": "none",
+        "passed": 14,
+        "schema": 231,
+        "checks": [
+          {
+            "name": "real_command_lifecycle_uses_actual_password_TOTP_and_retires_QA",
+            "passed": true
+          },
+          {
+            "name": "SQL_proves_zero_QA_sessions_and_disabled_identity",
+            "passed": true
+          },
+          {
+            "name": "retired_QA_token_rejected",
+            "passed": true
+          },
+          {
+            "name": "all_runtime_credentials_erased",
+            "passed": true
+          },
+          {
+            "name": "exact_real_database_commit_boundary",
+            "passed": true
+          },
+          {
+            "name": "unrelated_actor_and_numbered_trip_booking_export_preserved",
+            "passed": true
+          },
+          {
+            "name": "native_handoffs_have_no_live_physical_owner",
+            "passed": true
+          },
+          {
+            "name": "two_handoffs_and_local_capture_archive_verified",
+            "passed": true
+          },
+          {
+            "name": "normal_API_hook_scheduler_reopened",
+            "passed": true
+          },
+          {
+            "name": "existing_journal_refuses_execution_before_runtime",
+            "passed": true
+          },
+          {
+            "name": "read_only_inspection_reconciles_without_rebind_or_reopen",
+            "passed": true
+          },
+          {
+            "name": "inspection_again_retires_QA",
+            "passed": true
+          },
+          {
+            "name": "bounded_SQL_GET_only_Management_sources_unchanged",
+            "passed": true
+          },
+          {
+            "name": "credentials_not_in_durable_journal",
+            "passed": true
+          }
+        ],
+        "credential_purposes": [
+          "initial",
+          "handoff-before-locked-capture",
+          "handoff-after-closed-database",
+          "retirement-readonly",
+          "initial",
+          "retirement-readonly"
+        ],
+        "proof_sha256": "a03658b42a3070bebd24295beb3a9587f0e821beca86fb20542f774a9cae0dd3",
+        "cleanup_sha256": "5243b201679818bfb4717a7728db5202117584d2bb2c8ad63e3e2af8d62ff4f2"
+      },
+      {
+        "case": "capture-handoff",
+        "passed": 13,
+        "schema": 210,
+        "checks": [
+          {
+            "name": "real_command_lifecycle_uses_actual_password_TOTP_and_retires_QA",
+            "passed": true
+          },
+          {
+            "name": "SQL_proves_zero_QA_sessions_and_disabled_identity",
+            "passed": true
+          },
+          {
+            "name": "retired_QA_token_rejected",
+            "passed": true
+          },
+          {
+            "name": "all_runtime_credentials_erased",
+            "passed": true
+          },
+          {
+            "name": "exact_real_database_commit_boundary",
+            "passed": true
+          },
+          {
+            "name": "unrelated_actor_and_numbered_trip_booking_export_preserved",
+            "passed": true
+          },
+          {
+            "name": "native_handoffs_have_no_live_physical_owner",
+            "passed": true
+          },
+          {
+            "name": "failed_attempt_stays_paused_without_automatic_resume",
+            "passed": true
+          },
+          {
+            "name": "existing_journal_refuses_execution_before_runtime",
+            "passed": true
+          },
+          {
+            "name": "read_only_inspection_reconciles_without_rebind_or_reopen",
+            "passed": true
+          },
+          {
+            "name": "inspection_again_retires_QA",
+            "passed": true
+          },
+          {
+            "name": "bounded_SQL_GET_only_Management_sources_unchanged",
+            "passed": true
+          },
+          {
+            "name": "credentials_not_in_durable_journal",
+            "passed": true
+          }
+        ],
+        "credential_purposes": [
+          "initial",
+          "handoff-before-locked-capture",
+          "retirement-readonly",
+          "initial",
+          "retirement-readonly"
+        ],
+        "proof_sha256": "40966d16671717fab4f1d9ba4f531b4d1e364501896166dcfbdb63f9f9f2a71e",
+        "cleanup_sha256": "5243b201679818bfb4717a7728db5202117584d2bb2c8ad63e3e2af8d62ff4f2"
+      },
+      {
+        "case": "committed-handoff",
+        "passed": 13,
+        "schema": 231,
+        "checks": [
+          {
+            "name": "real_command_lifecycle_uses_actual_password_TOTP_and_retires_QA",
+            "passed": true
+          },
+          {
+            "name": "SQL_proves_zero_QA_sessions_and_disabled_identity",
+            "passed": true
+          },
+          {
+            "name": "retired_QA_token_rejected",
+            "passed": true
+          },
+          {
+            "name": "all_runtime_credentials_erased",
+            "passed": true
+          },
+          {
+            "name": "exact_real_database_commit_boundary",
+            "passed": true
+          },
+          {
+            "name": "unrelated_actor_and_numbered_trip_booking_export_preserved",
+            "passed": true
+          },
+          {
+            "name": "native_handoffs_have_no_live_physical_owner",
+            "passed": true
+          },
+          {
+            "name": "failed_attempt_stays_paused_without_automatic_resume",
+            "passed": true
+          },
+          {
+            "name": "existing_journal_refuses_execution_before_runtime",
+            "passed": true
+          },
+          {
+            "name": "read_only_inspection_reconciles_without_rebind_or_reopen",
+            "passed": true
+          },
+          {
+            "name": "inspection_again_retires_QA",
+            "passed": true
+          },
+          {
+            "name": "bounded_SQL_GET_only_Management_sources_unchanged",
+            "passed": true
+          },
+          {
+            "name": "credentials_not_in_durable_journal",
+            "passed": true
+          }
+        ],
+        "credential_purposes": [
+          "initial",
+          "handoff-before-locked-capture",
+          "handoff-after-closed-database",
+          "retirement-readonly",
+          "initial",
+          "retirement-readonly"
+        ],
+        "proof_sha256": "259c1e3a4901515a2289ada744b09cb9cfb922932e088e47c5ed6728a9fe45d0",
+        "cleanup_sha256": "5243b201679818bfb4717a7728db5202117584d2bb2c8ad63e3e2af8d62ff4f2"
+      },
+      {
+        "case": "database-reply",
+        "passed": 13,
+        "schema": 231,
+        "checks": [
+          {
+            "name": "real_command_lifecycle_uses_actual_password_TOTP_and_retires_QA",
+            "passed": true
+          },
+          {
+            "name": "SQL_proves_zero_QA_sessions_and_disabled_identity",
+            "passed": true
+          },
+          {
+            "name": "retired_QA_token_rejected",
+            "passed": true
+          },
+          {
+            "name": "all_runtime_credentials_erased",
+            "passed": true
+          },
+          {
+            "name": "exact_real_database_commit_boundary",
+            "passed": true
+          },
+          {
+            "name": "unrelated_actor_and_numbered_trip_booking_export_preserved",
+            "passed": true
+          },
+          {
+            "name": "native_handoffs_have_no_live_physical_owner",
+            "passed": true
+          },
+          {
+            "name": "failed_attempt_stays_paused_without_automatic_resume",
+            "passed": true
+          },
+          {
+            "name": "existing_journal_refuses_execution_before_runtime",
+            "passed": true
+          },
+          {
+            "name": "read_only_inspection_reconciles_without_rebind_or_reopen",
+            "passed": true
+          },
+          {
+            "name": "inspection_again_retires_QA",
+            "passed": true
+          },
+          {
+            "name": "bounded_SQL_GET_only_Management_sources_unchanged",
+            "passed": true
+          },
+          {
+            "name": "credentials_not_in_durable_journal",
+            "passed": true
+          }
+        ],
+        "credential_purposes": [
+          "initial",
+          "handoff-before-locked-capture",
+          "retirement-readonly",
+          "initial",
+          "retirement-readonly"
+        ],
+        "proof_sha256": "f464217830a61467e927624521ce509c5f05e90621e94b660658fe7d0b278f08",
+        "cleanup_sha256": "5243b201679818bfb4717a7728db5202117584d2bb2c8ad63e3e2af8d62ff4f2"
+      }
+    ],
+    "real_PostgreSQL_TLS_SCRAM_Auth_TOTP_pg_dump": true,
+    "actual_command_run_and_ProductionRuntime_execute_and_inspect": true,
+    "retired_QA_disabled_with_zero_sessions_and_old_token_rejected": true,
+    "unrelated_actor_and_numbered_trip_booking_export_preserved": true,
+    "owned_RAM_resources_cleaned": true,
+    "production_CLI_acquisition_modeled": true,
+    "Management_GET_only_model": true,
+    "native_package_loading_modeled": true,
+    "website_and_product_acceptance_synthetic": true
+  },
+  "held_actual_package": {
+    "operator_source_commit": "9c6f80591b6ea43bcdd07a63bc6d54ab1aea304b",
+    "manifest_sha256": "fe16ba48e9640b58efa83dbfe461cf0674c443c86accb1256487bf6ea85b53ae",
+    "exact_frozen_artifact_and_approved_recovery_binding": true,
+    "execute_ready": false,
+    "native_command_evidence_not_yet_sealed_into_final_packet": true,
+    "fresh_hosted_preflight_pending": true,
+    "source_of_prior_hosted_observations_explicitly_historical": true,
+    "proof_sha256": "1d6530278cebb0538592f84fbd0bf8e761c2d168de0895745f4cb0312bbeb8de"
+  },
+  "isolated_actual_entrypoint": {
+    "passed": 12,
+    "failed": 0,
+    "credential_accesses": 0,
+    "hosted_requests": 0,
+    "release_dispatches": 0,
+    "packet_bytes_preserved": true,
+    "proof_sha256": "5dc440dd374d6a32985c51c5529d94ffa23c66ad5d6aa81969c56f9ce5d48fb8"
+  },
+  "source_sha256": {
+    "supabase/tests/rehearse_release231_command.py": "42fac3ea6ecc7e048ef522c166f6c69613e6ddfed2f4c66e2d4bb20afd21a23e",
+    "scripts/backend/release231_command.py": "603c0bd39339c86f80c5d7ffdf84c7278368a3b4a87cd2522513d02cef267439",
+    "scripts/backend/release231_runtime.py": "c2ce6678884f055fd1efccb0086321c77df5166feb3e68391a1a0f7c48d65b25",
+    "scripts/backend/release231_execution.py": "01a72fb1f58580f40408f14c748e1cbd076c8bcdc21df026597bef185b3e8753",
+    "scripts/backend/release231_driver.py": "4195fdeaf98322fc5d5d6c954d4a47a9b3976ac369384600c917057c876d592d",
+    "scripts/backend/release231_qualification.py": "99f57882be534bec61199eb509d3adb0be5dbcc369d079e7df2255f613215ae3",
+    "scripts/backend/release231_timing.py": "1d955e65339e29d2d68a38865f45ae1ac458924beb8963467179d2b96ed5a539",
+    "scripts/backend/release231_closeout.py": "86b432fc1541882b18596d8ad13638d53b652eaeaf5bde1be09c034d501d0390",
+    "supabase/tests/release231_owner_fixture.py": "f23eab71fff42355cf56007c05fa2042fa8019a167296776ae35a4ad1f5f8008"
+  },
+  "source_boundary": {
+    "private_exclusions": 861,
+    "previous860_rows_exact": 855,
+    "updated_private_paths": [
+      "scripts/backend/release231_command.py",
+      "scripts/backend/release231_command.test.py",
+      "scripts/backend/release231_runtime.py",
+      "scripts/backend/release231_qualification.py",
+      "scripts/backend/release231_qualification.test.py"
+    ],
+    "new_private_paths": [
+      "supabase/tests/rehearse_release231_command.py"
+    ],
+    "frozen_website_scope_848_unchanged": true
+  },
+  "App_inputs_sha256": "db11d3774a08f378f8dd7e79f5c541b2665b3f72415f99731dad26ed1363f6df",
+  "prior_delayed_native_timing_witness_reused": "docs/family-integration/evidence/trek-521/b02e4c4b1-booking231-local-timing.json",
+  "prior_exact_artifact186_case_product_acceptance_reused": true,
+  "website_migrations_Edge_Auth_policy_bytes_unchanged": true,
+  "new_browser_acceptance_claimed": false,
+  "full_hosted_acceptance": false,
+  "production_schema_last_verified": 210,
+  "hosted_changes": 0,
+  "external_backup_writes": 0,
+  "source_publication": false,
+  "Cloudflare_uploads": 0,
+  "Cloudflare_activation": false,
+  "next": "Fresh read-only hosted preflight and final exact packet sealing for the qualified timed operator; then a newly reviewed bounded cutover, protected-HTTP product acceptance, corresponding source publication and Cloudflare activation. Keep the consumed attempt non-replayable and its capture quarantined. TREK v5.2.2 remains deferred; no outside-chat owner action is needed for the next local/read-only work."
+}

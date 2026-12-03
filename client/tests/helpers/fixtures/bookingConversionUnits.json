@@ -1,0 +1,435 @@
+{
+  "direct": {
+    "format": "family.booking-unit.v6",
+    "publication": "direct",
+    "operation_id": "38a78aa9-f735-421a-8d9e-d075b4ae0943",
+    "reservation_id": "2ff739a2-a910-4b27-a7d3-deea9eb1eb08",
+    "scope": {
+      "layer": "published",
+      "trip_id": "f8923d16-43bb-451b-9464-0e41755fad75",
+      "user_id": "c757fa0d-64bc-4788-89da-c156bd246c0d",
+      "version": 1,
+      "family_id": "6b53df1f-340d-493f-bfcb-78a4081c743b",
+      "person_id": "99716887-8e7e-4ce9-bc3d-3d1cd47d5219",
+      "session_id": "b2780f4c-a048-48bd-b934-9f0ff43ff63c"
+    },
+    "observation": {
+      "state_sha256": "93b4051c9218ad6d3f1cd7db6996ea7fbe47db35974490af803dc4ac182d12fb",
+      "roster_sha256": "804e9dc1d5a1c089f42572eacb9906908e8e37db5d1e76460d207c176a288fa8",
+      "trip_revision": 10,
+      "locations_sha256": "614d8badbeedc2591326ef920ecd7764d88e3a8b97407b5a0ab9645636061aa5",
+      "companions_sha256": "49a4e5dbdc563a3b843e3dcf2f3327b50da32fea73df45ef8645d7cbe2da94b6"
+    },
+    "action": "update",
+    "booking": {
+      "notes": "Independent converted note"
+    },
+    "conversion": {
+      "format": "family.booking-type-conversion-choice.v1",
+      "from_type": "hotel",
+      "to_type": "event",
+      "reason": "The reservation is an event, not lodging",
+      "timing": {
+        "kind": "retain"
+      },
+      "venue": {
+        "kind": "set",
+        "value": {
+          "location_id": null,
+          "address_text": null
+        }
+      },
+      "visit": {
+        "kind": "retain"
+      },
+      "hotel": {
+        "format": "family.hotel-booking-companion.v1",
+        "kind": "retain"
+      },
+      "location": {
+        "format": "family.hotel-location-companion.v1",
+        "kind": "retain"
+      }
+    },
+    "travelers": [
+      "9f216ff7-bc13-478d-bfc4-040ecee8ad36"
+    ]
+  },
+  "direct_outcome": {
+    "format": "family.booking-unit-outcome.v6",
+    "status": "committed",
+    "trip_id": "f8923d16-43bb-451b-9464-0e41755fad75",
+    "operation_id": "38a78aa9-f735-421a-8d9e-d075b4ae0943",
+    "current_scope": {
+      "layer": "published",
+      "trip_id": "f8923d16-43bb-451b-9464-0e41755fad75",
+      "user_id": "c757fa0d-64bc-4788-89da-c156bd246c0d",
+      "version": 1,
+      "family_id": "6b53df1f-340d-493f-bfcb-78a4081c743b",
+      "person_id": "99716887-8e7e-4ce9-bc3d-3d1cd47d5219",
+      "session_id": "b2780f4c-a048-48bd-b934-9f0ff43ff63c"
+    },
+    "reservation_id": "2ff739a2-a910-4b27-a7d3-deea9eb1eb08",
+    "acknowledgement": {
+      "action": "update",
+      "format": "family.booking-unit-receipt.v1",
+      "status": "committed",
+      "changed": true,
+      "trip_id": "f8923d16-43bb-451b-9464-0e41755fad75",
+      "operation_id": "38a78aa9-f735-421a-8d9e-d075b4ae0943",
+      "reservation_id": "2ff739a2-a910-4b27-a7d3-deea9eb1eb08",
+      "read_current_required": true
+    }
+  },
+  "manual": {
+    "format": "family.booking-unit.v6",
+    "publication": "direct",
+    "operation_id": "cca1349d-1b96-4147-83b4-57ba9c001241",
+    "reservation_id": "c84a9ca6-147c-4de5-9805-0ace01fb55dc",
+    "scope": {
+      "layer": "published",
+      "trip_id": "7c3365f2-dfb2-4f13-a75d-7bf50494f16b",
+      "user_id": "c757fa0d-64bc-4788-89da-c156bd246c0d",
+      "version": 1,
+      "family_id": "6b53df1f-340d-493f-bfcb-78a4081c743b",
+      "person_id": "99716887-8e7e-4ce9-bc3d-3d1cd47d5219",
+      "session_id": "b2780f4c-a048-48bd-b934-9f0ff43ff63c"
+    },
+    "observation": {
+      "state_sha256": "c4657a44bec47d559a6da5ffacf443a0c92d2b77d05c7a30b1e889192092299a",
+      "roster_sha256": "804e9dc1d5a1c089f42572eacb9906908e8e37db5d1e76460d207c176a288fa8",
+      "trip_revision": 9,
+      "locations_sha256": "942c93053968eae693912ced4b8e7831519ab28aa4d101e2c18c0fad104795fe",
+      "companions_sha256": "f8caf76a378b04c606df185759dcd542a5bd93c008e44e3c070aac4916dea534"
+    },
+    "action": "update",
+    "booking": {},
+    "conversion": {
+      "format": "family.booking-type-conversion-choice.v1",
+      "from_type": "event",
+      "to_type": "hotel",
+      "reason": "The reservation is an event, not lodging",
+      "timing": {
+        "kind": "retain"
+      },
+      "venue": {
+        "kind": "set",
+        "value": {
+          "location_id": "73194aa8-8af8-43f1-ad14-be3c2c86ff4f",
+          "address_text": "Independent reservation address"
+        }
+      },
+      "visit": {
+        "kind": "retain"
+      },
+      "hotel": {
+        "format": "family.hotel-booking-companion.v1",
+        "kind": "create",
+        "target": {
+          "id": "dc114ae1-669d-4545-bd83-3f2306a962fc",
+          "location_id": "73194aa8-8af8-43f1-ad14-be3c2c86ff4f",
+          "dates": {
+            "kind": "trip_days",
+            "arrival": {
+              "id": "0044d515-0658-4152-8e8b-2ec9187f47ae",
+              "day_index": 1,
+              "civil_day": null
+            },
+            "departure": {
+              "id": "dada3190-5d67-49f5-ad38-e20ae11de64f",
+              "day_index": 3,
+              "civil_day": null
+            }
+          },
+          "check_in_time": "15:00:59",
+          "check_in_window_end": "01:30:09",
+          "check_out_time": "11:00:13",
+          "check_in_window_end_day_offset": 1,
+          "time_zone": "America/New_York",
+          "notes": "Independent stay guidance"
+        },
+        "arrival": {
+          "policy": "ensure",
+          "visit_id": "749e205f-ce63-4f6a-b8c2-16ff94f2d64f"
+        }
+      },
+      "location": {
+        "format": "family.hotel-location-companion.v1",
+        "kind": "create_manual",
+        "location_id": "73194aa8-8af8-43f1-ad14-be3c2c86ff4f",
+        "label": "Explicit lodging",
+        "address": "Trip-owned address",
+        "coordinates": null
+      }
+    },
+    "travelers": []
+  },
+  "manual_outcome": {
+    "format": "family.booking-unit-outcome.v6",
+    "status": "committed",
+    "trip_id": "7c3365f2-dfb2-4f13-a75d-7bf50494f16b",
+    "operation_id": "cca1349d-1b96-4147-83b4-57ba9c001241",
+    "current_scope": {
+      "layer": "published",
+      "trip_id": "7c3365f2-dfb2-4f13-a75d-7bf50494f16b",
+      "user_id": "c757fa0d-64bc-4788-89da-c156bd246c0d",
+      "version": 1,
+      "family_id": "6b53df1f-340d-493f-bfcb-78a4081c743b",
+      "person_id": "99716887-8e7e-4ce9-bc3d-3d1cd47d5219",
+      "session_id": "b2780f4c-a048-48bd-b934-9f0ff43ff63c"
+    },
+    "reservation_id": "c84a9ca6-147c-4de5-9805-0ace01fb55dc",
+    "acknowledgement": {
+      "action": "update",
+      "format": "family.booking-unit-receipt.v1",
+      "status": "committed",
+      "changed": true,
+      "trip_id": "7c3365f2-dfb2-4f13-a75d-7bf50494f16b",
+      "operation_id": "cca1349d-1b96-4147-83b4-57ba9c001241",
+      "reservation_id": "c84a9ca6-147c-4de5-9805-0ace01fb55dc",
+      "read_current_required": true
+    }
+  },
+  "proposal": {
+    "format": "family.booking-unit.v6",
+    "publication": "propose",
+    "operation_id": "e2f7a811-05c4-4f90-94e5-c58618d30aba",
+    "reservation_id": "7f154ee8-821d-4aa6-93de-c6c1f6d56e46",
+    "scope": {
+      "layer": "published",
+      "trip_id": "49acef4c-9c08-4da5-bb84-00e699c94a12",
+      "user_id": "5b6dec39-12af-4965-9ecb-bb5058e5b105",
+      "version": 1,
+      "family_id": "6b53df1f-340d-493f-bfcb-78a4081c743b",
+      "person_id": "9f216ff7-bc13-478d-bfc4-040ecee8ad36",
+      "session_id": "957b4d0b-c5cf-4f74-bb91-c656392f4528"
+    },
+    "observation": {
+      "state_sha256": "5054d5f1b86d0d608ca6971426ed31a03cc6a867b59dbed48772cf46e4111fbe",
+      "roster_sha256": "804e9dc1d5a1c089f42572eacb9906908e8e37db5d1e76460d207c176a288fa8",
+      "trip_revision": 10,
+      "locations_sha256": "af182dd2b3000927fc8838f05702aba7e336f0655f90db256ccba339c9f0c9f1",
+      "companions_sha256": "65bdecbc586df7118fc7835ee5ae833d333bc5b8862f9e8f35a99d65286a773b"
+    },
+    "action": "update",
+    "booking": {},
+    "conversion": {
+      "format": "family.booking-type-conversion-choice.v1",
+      "from_type": "hotel",
+      "to_type": "event",
+      "reason": "The reservation is an event, not lodging",
+      "timing": {
+        "kind": "retain"
+      },
+      "venue": {
+        "kind": "set",
+        "value": {
+          "location_id": null,
+          "address_text": null
+        }
+      },
+      "visit": {
+        "kind": "retain"
+      },
+      "hotel": {
+        "format": "family.hotel-booking-companion.v1",
+        "kind": "retain"
+      },
+      "location": {
+        "format": "family.hotel-location-companion.v1",
+        "kind": "retain"
+      }
+    },
+    "travelers": []
+  },
+  "review": {
+    "format": "family.booking-unit-review.v1",
+    "operation_id": "38598071-e8cf-42b4-b21f-39275129099d",
+    "scope": {
+      "layer": "published",
+      "trip_id": "49acef4c-9c08-4da5-bb84-00e699c94a12",
+      "user_id": "c757fa0d-64bc-4788-89da-c156bd246c0d",
+      "version": 1,
+      "family_id": "6b53df1f-340d-493f-bfcb-78a4081c743b",
+      "person_id": "99716887-8e7e-4ce9-bc3d-3d1cd47d5219",
+      "session_id": "b2780f4c-a048-48bd-b934-9f0ff43ff63c"
+    },
+    "proposal_id": "3916c347-0cc1-479e-99c3-732c38eec3d1",
+    "command_sha256": "8a76a04461410e8160acf756deeb76999ad00412e1d05f3f19070c6c786bdac8",
+    "accept": true,
+    "note": null
+  },
+  "approved_outcome": {
+    "format": "family.booking-unit-outcome.v6",
+    "status": "committed",
+    "trip_id": "49acef4c-9c08-4da5-bb84-00e699c94a12",
+    "operation_id": "e2f7a811-05c4-4f90-94e5-c58618d30aba",
+    "current_scope": {
+      "layer": "published",
+      "trip_id": "49acef4c-9c08-4da5-bb84-00e699c94a12",
+      "user_id": "5b6dec39-12af-4965-9ecb-bb5058e5b105",
+      "version": 1,
+      "family_id": "6b53df1f-340d-493f-bfcb-78a4081c743b",
+      "person_id": "9f216ff7-bc13-478d-bfc4-040ecee8ad36",
+      "session_id": "957b4d0b-c5cf-4f74-bb91-c656392f4528"
+    },
+    "reservation_id": "7f154ee8-821d-4aa6-93de-c6c1f6d56e46",
+    "acknowledgement": {
+      "action": "update",
+      "format": "family.booking-unit-receipt.v1",
+      "status": "committed",
+      "changed": true,
+      "trip_id": "49acef4c-9c08-4da5-bb84-00e699c94a12",
+      "operation_id": "e2f7a811-05c4-4f90-94e5-c58618d30aba",
+      "reservation_id": "7f154ee8-821d-4aa6-93de-c6c1f6d56e46",
+      "read_current_required": true
+    }
+  },
+  "successor": {
+    "format": "family.booking-unit.v6",
+    "publication": "direct",
+    "operation_id": "8c466389-4a4e-474b-9cce-38bca8a3ae91",
+    "reservation_id": "1a1835f9-b74d-4878-bdf8-d884bafa6a96",
+    "scope": {
+      "layer": "published",
+      "trip_id": "c1ca494a-fff5-4452-b822-b3a7aad2573a",
+      "user_id": "c757fa0d-64bc-4788-89da-c156bd246c0d",
+      "version": 1,
+      "family_id": "6b53df1f-340d-493f-bfcb-78a4081c743b",
+      "person_id": "99716887-8e7e-4ce9-bc3d-3d1cd47d5219",
+      "session_id": "b2780f4c-a048-48bd-b934-9f0ff43ff63c"
+    },
+    "observation": {
+      "state_sha256": "e2d6ae47e72ede5f2636b875ce3833e4b5893f16a0c2a3d9cab803676e4fd44c",
+      "roster_sha256": "804e9dc1d5a1c089f42572eacb9906908e8e37db5d1e76460d207c176a288fa8",
+      "trip_revision": 9,
+      "locations_sha256": "2939b6b3a645a958a31a24917f3ea155eebb18a2d5a09d372108c3569c076026",
+      "companions_sha256": "34849b7571d19b0946b1ddcc3bc0b69e44e79fa7df116c71c02ac8fa16a71dc7"
+    },
+    "action": "update",
+    "booking": {},
+    "conversion": {
+      "format": "family.booking-type-conversion-choice.v1",
+      "from_type": "hotel",
+      "to_type": "event",
+      "reason": "The reservation is an event, not lodging",
+      "timing": {
+        "kind": "retain"
+      },
+      "venue": {
+        "kind": "set",
+        "value": {
+          "location_id": null,
+          "address_text": null
+        }
+      },
+      "visit": {
+        "kind": "retain"
+      },
+      "hotel": {
+        "format": "family.hotel-booking-companion.v1",
+        "kind": "retain"
+      },
+      "location": {
+        "format": "family.hotel-location-companion.v1",
+        "kind": "retain"
+      }
+    },
+    "travelers": []
+  },
+  "successor_outcome": {
+    "format": "family.booking-unit-outcome.v6",
+    "status": "committed",
+    "trip_id": "c1ca494a-fff5-4452-b822-b3a7aad2573a",
+    "operation_id": "8c466389-4a4e-474b-9cce-38bca8a3ae91",
+    "current_scope": {
+      "layer": "published",
+      "trip_id": "c1ca494a-fff5-4452-b822-b3a7aad2573a",
+      "user_id": "c757fa0d-64bc-4788-89da-c156bd246c0d",
+      "version": 1,
+      "family_id": "6b53df1f-340d-493f-bfcb-78a4081c743b",
+      "person_id": "99716887-8e7e-4ce9-bc3d-3d1cd47d5219",
+      "session_id": "3a428675-a7e1-4adf-afa8-43ec84c84122"
+    },
+    "reservation_id": "1a1835f9-b74d-4878-bdf8-d884bafa6a96",
+    "acknowledgement": {
+      "action": "update",
+      "format": "family.booking-unit-receipt.v1",
+      "status": "committed",
+      "changed": true,
+      "trip_id": "c1ca494a-fff5-4452-b822-b3a7aad2573a",
+      "operation_id": "8c466389-4a4e-474b-9cce-38bca8a3ae91",
+      "reservation_id": "1a1835f9-b74d-4878-bdf8-d884bafa6a96",
+      "read_current_required": true
+    }
+  },
+  "cancelled": {
+    "format": "family.booking-unit.v6",
+    "publication": "direct",
+    "operation_id": "9001d4b7-9b7b-4aac-ab0b-e19a663261a8",
+    "reservation_id": "0a3a9dad-9576-4323-934d-113d6f3ffe63",
+    "scope": {
+      "layer": "published",
+      "trip_id": "e7803a5d-e72c-44da-803b-5c3ef584ddbe",
+      "user_id": "c757fa0d-64bc-4788-89da-c156bd246c0d",
+      "version": 1,
+      "family_id": "6b53df1f-340d-493f-bfcb-78a4081c743b",
+      "person_id": "99716887-8e7e-4ce9-bc3d-3d1cd47d5219",
+      "session_id": "b2780f4c-a048-48bd-b934-9f0ff43ff63c"
+    },
+    "observation": {
+      "state_sha256": "7044e053ea89d11c60735e22164042de7d90b9355763405e071ca50f1fb06af6",
+      "roster_sha256": "804e9dc1d5a1c089f42572eacb9906908e8e37db5d1e76460d207c176a288fa8",
+      "trip_revision": 9,
+      "locations_sha256": "c2d6fcfbb14577d3c240da21327341bb5a0c2319c9fadc3c9b172153a90ee694",
+      "companions_sha256": "44c3608349fddab11f4e9cde29a16507aff09f3562fea2efdb7742ce51eb20e5"
+    },
+    "action": "update",
+    "booking": {},
+    "conversion": {
+      "format": "family.booking-type-conversion-choice.v1",
+      "from_type": "hotel",
+      "to_type": "event",
+      "reason": "The reservation is an event, not lodging",
+      "timing": {
+        "kind": "retain"
+      },
+      "venue": {
+        "kind": "set",
+        "value": {
+          "location_id": "d08b4045-60cf-49f9-b5b3-3ee8dff999e0",
+          "address_text": null
+        }
+      },
+      "visit": {
+        "kind": "retain"
+      },
+      "hotel": {
+        "format": "family.hotel-booking-companion.v1",
+        "kind": "retain"
+      },
+      "location": {
+        "format": "family.hotel-location-companion.v1",
+        "kind": "retain"
+      }
+    },
+    "travelers": []
+  },
+  "cancelled_outcome": {
+    "format": "family.booking-unit-outcome.v6",
+    "status": "cancelled",
+    "trip_id": "e7803a5d-e72c-44da-803b-5c3ef584ddbe",
+    "operation_id": "9001d4b7-9b7b-4aac-ab0b-e19a663261a8",
+    "current_scope": {
+      "layer": "published",
+      "trip_id": "e7803a5d-e72c-44da-803b-5c3ef584ddbe",
+      "user_id": "c757fa0d-64bc-4788-89da-c156bd246c0d",
+      "version": 1,
+      "family_id": "6b53df1f-340d-493f-bfcb-78a4081c743b",
+      "person_id": "99716887-8e7e-4ce9-bc3d-3d1cd47d5219",
+      "session_id": "9f5df483-8095-444b-86b0-3fccbb7bb5f0"
+    },
+    "reservation_id": "0a3a9dad-9576-4323-934d-113d6f3ffe63",
+    "acknowledgement": null
+  }
+}

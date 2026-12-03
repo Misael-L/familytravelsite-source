@@ -9,6 +9,8 @@ umask 077
 SCRIPT_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SOURCE_ROOT="$SCRIPT_ROOT"
 COMMIT="HEAD"
+SCOPE_COMMIT=""
+SOURCE_TAG=""
 CHECK_ONLY=0
 VERIFY_BUILD=0
 PUSH=0
@@ -21,12 +23,15 @@ WORKERS_VERSION_ID="${WORKERS_VERSION_ID:-}"
 EXPECTED_MAIN_OID="${EXPECTED_MAIN_OID:-}"
 DEPLOYMENT_ORIGIN="${DEPLOYMENT_ORIGIN:-https://familytravelsite.lmisael0721.workers.dev}"
 SCANNER="$SCRIPT_ROOT/client/tests/unit/family/secretScan.ts"
+ARCHIVE_SCANNER="$SCRIPT_ROOT/scripts/family/scan-website-source.mjs"
 
 usage() {
   cat <<'EOF'
 Usage: scripts/publish-corresponding-source.sh [options]
 
   --commit <rev>              Tracked commit to archive (default: HEAD)
+  --scope-commit <sha>        Later immutable website-only scope review; source bytes stay at --commit
+  --source-tag <tag>          Preserve a prepared source-YYYYMMDD-SHORTSHA tag; suffix must match --commit
   --source-repo <dir>         Git repository to archive (default: this FamilyTravelSite tree)
   --check                     Archive + artifact secret scan only (default when --push is omitted)
   --origin <url>              Exact approved production or integration-preview origin
@@ -51,6 +56,14 @@ while [[ $# -gt 0 ]]; do
       ;;
     --source-repo)
       SOURCE_ROOT="$(cd "${2:?}" && pwd)"
+      shift 2
+      ;;
+    --scope-commit)
+      SCOPE_COMMIT="${2:?}"
+      shift 2
+      ;;
+    --source-tag)
+      SOURCE_TAG="${2:?}"
       shift 2
       ;;
     --origin)
@@ -104,6 +117,10 @@ done
 if [[ "$PUSH" -eq 0 ]]; then
   CHECK_ONLY=1
 fi
+if [[ -n "$SCOPE_COMMIT" && "$WEBSITE_ONLY" -ne 1 ]]; then
+  echo "A separate scope review requires --website-only; nothing was published." >&2
+  exit 2
+fi
 if [[ "$WEBSITE_ONLY" -eq 1 && "$PUSH" -eq 1 && "$VERIFY_BUILD" -ne 1 ]]; then
   echo "Website-only publication requires --verify-build; nothing was pushed." >&2
   exit 2
@@ -131,17 +148,31 @@ SHORT_SHA="$(git rev-parse --short=7 "$FULL_SHA")"
 SUBJECT="$(git log -1 --format='%s' "$FULL_SHA")"
 STAMP="$(date -u +%Y%m%d)"
 TAG="source-${STAMP}-${SHORT_SHA}"
+if [[ -n "$SOURCE_TAG" ]]; then
+  TAG="$(python3 - "$SOURCE_TAG" "$SHORT_SHA" <<'TAG_PY'
+import datetime, re, sys
+tag, suffix = sys.argv[1:]
+if not re.fullmatch(r'source-[0-9]{8}-' + re.escape(suffix), tag):
+    raise SystemExit('Prepared source tag must bind the selected source commit')
+try:
+    datetime.datetime.strptime(tag[7:15], '%Y%m%d')
+except ValueError:
+    raise SystemExit('Prepared source tag requires a valid calendar date') from None
+print(tag)
+TAG_PY
+)"
+fi
 if [[ -z "$OUT_DIR" ]]; then
   OUT_DIR="$(mktemp -d "${TMPDIR:-/tmp}/familytravelsite-source.XXXXXX")"
 fi
 
 # Inspect the immutable Git tree and all tar members before creating source files.
 # Only this reviewed operational plan may be omitted; changed content needs review.
-OUT_DIR="$(python3 - "$SOURCE_ROOT" "$FULL_SHA" "$OUT_DIR" "$DEPLOYMENT_ORIGIN" "$PUSH" "$REMOTE" "$WEBSITE_ONLY" "$SCRIPT_ROOT/scripts/family" <<'ARCHIVE_PY'
+OUT_DIR="$(python3 - "$SOURCE_ROOT" "$FULL_SHA" "$OUT_DIR" "$DEPLOYMENT_ORIGIN" "$PUSH" "$REMOTE" "$WEBSITE_ONLY" "$SCRIPT_ROOT/scripts/family" "$SCOPE_COMMIT" <<'ARCHIVE_PY'
 from pathlib import Path, PurePosixPath
 import hashlib, json, os, re, subprocess, sys, tarfile, tempfile
 from urllib.parse import urlsplit
-source, commit, output, origin, push, remote, website_only, driver_scripts = sys.argv[1:]
+source, commit, output, origin, push, remote, website_only, driver_scripts, scope_commit = sys.argv[1:]
 # Public metadata must not embed remote credentials or signed query strings.
 if any(c in remote for c in ('\n', '\r', '\x00')):
     raise SystemExit('Invalid source mirror remote')
@@ -177,7 +208,7 @@ if website_only == '1':
     # Load the trusted driver, never execute code from --source-repo.
     sys.path.insert(0, driver_scripts)
     from website_component_source import export_component
-    export_component(source, commit, root)
+    export_component(source, commit, root, scope_commit=scope_commit or None)
     print(root)
     raise SystemExit(0)
 plan = '.cursor/plans/existing-family-backend-integration.plan.md'
@@ -274,7 +305,7 @@ if [[ -n "$forbidden_paths" ]]; then
 fi
 
 scan_archive() {
-  NODE_NO_WARNINGS=1 node --experimental-strip-types "$SCANNER" --mode=artifact --repo=FamilyTravelSite --kind=archive --root="$1"
+  NODE_NO_WARNINGS=1 node --experimental-strip-types "$ARCHIVE_SCANNER" --mode=artifact --repo=FamilyTravelSite --kind=archive --root="$1"
 }
 
 scan_dist() {
@@ -324,8 +355,10 @@ if [[ "$VERIFY_BUILD" -eq 1 ]]; then
     cd "$BUILD_DIR"
     if [[ "$WEBSITE_ONLY" -eq 1 ]]; then
       export FAMILY_MAP_DISTRIBUTION=maplibre-only-v1
+      node "$SCRIPT_ROOT/scripts/family/website-dependency-install.mjs"
+    else
+      npm ci
     fi
-    npm ci
     FAMILY_SOURCE_COMMIT="$FULL_SHA" npm run build:web
   )
   if [[ ! -d "$BUILD_DIR/client/dist" ]]; then

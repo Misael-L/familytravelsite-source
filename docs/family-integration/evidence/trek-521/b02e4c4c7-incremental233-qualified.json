@@ -1,0 +1,142 @@
+{
+  "format": "family-incremental233-qualified.v1",
+  "date": "2026-12-03",
+  "status": "qualified_prepare_guarded_live_increment_next",
+  "baseline": 232,
+  "target": 233,
+  "migration": "20261203030744_family_planner_shared_read_guard.sql",
+  "migration_source_unchanged_from_19_check_qualification": true,
+  "recipe_unit_tests": 21,
+  "operator_guard_tests": 5,
+  "native_checks": [
+    "actual_fresh232_restore_and_guarded_pristine232_classification",
+    "forced_late233_failure_rolls_back_all_recipe_effects",
+    "stale_function_catalog_refused",
+    "API_role_timeout_drift_refused",
+    "normal_hook_drift_refused",
+    "getter_API_ACL_drift_refused",
+    "existing_zone_catalog_RLS_drift_refused",
+    "concurrent_recipe_advisory_lock_refused_without_side_effect",
+    "concurrent_ledger_lock_refused_without_side_effect",
+    "four_native_definition_hashes_equal_exact_captured_guarded_replacements",
+    "actual_unread_commit_reply_independently_classifies_exact_durable233_receipt",
+    "consumed_same_nonce_replay_refused",
+    "wrong_operation_nonce_independent_classification_refused",
+    "consumed233_baseline_cannot_generate_new_recipe",
+    "malformed_nonce_rejected_before_SQL",
+    "changed_migration_source_rejected_before_SQL",
+    "all_original232_rows_roles_membership_options_sequences_preserved_after_apply",
+    "compensating_rollback_exact232_schema_readers_restored_and_exact233_ledger_retained",
+    "compensated_but_consumed233_history_cannot_be_classified_pristine",
+    "final_original232_projections_duplicates_sequences_roles_and_capture_unchanged"
+  ],
+  "native_check_count": 20,
+  "actual_fresh232_restore": true,
+  "modeled_predecessor_ledger": false,
+  "fresh_capture": {
+    "bytes": 34573741,
+    "consistent_read_only_pg_dump": true,
+    "shared_snapshot_with_future_write_owner": false,
+    "qualified_restore": true,
+    "media_payloads_not_modified": true
+  },
+  "lost_reply": {
+    "client_acknowledgement_read": false,
+    "exact_SQL_bytes_sent": 145944,
+    "independent_connection_observed_exact_receipt": true,
+    "owning_client_retired_after_commit_observation": true
+  },
+  "four_native_reader_revisions": {
+    "public.get_family_complete_planner_view_v1(uuid)": {
+      "before_definition_sha256": "4ae5041f4e741afc44e9d15f848e47f095ffa4e4e7175d293a31c9e219fd41fb",
+      "after_definition_sha256": "40b8ed3aaefaf8b56daa99308afeebd358ef220766fe936f937567f4a2a95b95",
+      "expected_guarded_replacement_sha256": "40b8ed3aaefaf8b56daa99308afeebd358ef220766fe936f937567f4a2a95b95",
+      "metadata_unchanged": true,
+      "ACL_unchanged": true,
+      "captured_predecessor_exact": true,
+      "replacement_anchors": 2
+    },
+    "public.get_family_complete_planner_view_v2(uuid)": {
+      "before_definition_sha256": "161a9237cd506f10096c402dcbdab3605e54509cd417dfbab91689060b8bcae2",
+      "after_definition_sha256": "c81e04e0e301b17cae22931e7b84b56049f41a9436e4a5c2d55c372bdc43ca34",
+      "expected_guarded_replacement_sha256": "c81e04e0e301b17cae22931e7b84b56049f41a9436e4a5c2d55c372bdc43ca34",
+      "metadata_unchanged": true,
+      "ACL_unchanged": true,
+      "captured_predecessor_exact": true,
+      "replacement_anchors": 2
+    },
+    "public.get_family_complete_planner_view_v6(uuid)": {
+      "before_definition_sha256": "a022505d4cfa5b26d2db045103d4365530a6fac7998908b2fc639b05223fa6c1",
+      "after_definition_sha256": "0762806d9310651d675b94ad7514c1944a53c4ee4105e842b0d99bf6efa0d892",
+      "expected_guarded_replacement_sha256": "0762806d9310651d675b94ad7514c1944a53c4ee4105e842b0d99bf6efa0d892",
+      "metadata_unchanged": true,
+      "ACL_unchanged": true,
+      "captured_predecessor_exact": true,
+      "replacement_anchors": 2
+    },
+    "public.get_family_stay_management_view_v1(uuid,jsonb,integer)": {
+      "before_definition_sha256": "4b00b25d1cf9e3f7b5e85e64c7605e342325ac60b7fc823f6d62c3ce3ab5e880",
+      "after_definition_sha256": "3f1b35d9f88e7cd45675cc35c9d079f8c76e856e915c5e06ee8fd0bc2f74e76a",
+      "expected_guarded_replacement_sha256": "3f1b35d9f88e7cd45675cc35c9d079f8c76e856e915c5e06ee8fd0bc2f74e76a",
+      "metadata_unchanged": true,
+      "ACL_unchanged": true,
+      "captured_predecessor_exact": true,
+      "replacement_anchors": 1
+    }
+  },
+  "public_api": {
+    "catalog_count": 87,
+    "unchanged_definitions": 83,
+    "exact_reader_body_revisions": 4,
+    "all_existing_owners_and_ACLs_unchanged": true,
+    "new_helper_private_and_denied_to_API_roles": true
+  },
+  "preservation": {
+    "projections": 309,
+    "rows": 303869,
+    "all_original_column_projection_multisets_identical": true,
+    "duplicate_multiplicity_preserved": true,
+    "original232_ledger_rows_preserved": true,
+    "only_excluded_ledger_version": "20261203030744",
+    "RLS_registry_compared_without_exemptions": true,
+    "archived_sequences_unchanged": 6
+  },
+  "roles": {
+    "roles": 32,
+    "memberships": 22,
+    "only_local_CLI_expiry_model_excepted": true,
+    "source_role_configs_unchanged": true,
+    "source_membership_options_unchanged": true,
+    "local_grantor_model_deviation": true,
+    "source_membership_grantors_checked": false
+  },
+  "durable_receipt_retained_after_compensating_rollback": true,
+  "local_fixture_cleanup_complete": true,
+  "source_bytes_unchanged": true,
+  "qualification_sha256": "e70b6a34d5467103accca42b59281f896dacc0e7453dca9668c15da323f7922a",
+  "source_sha256": {
+    "supabase/tests/release231_SQL_workload_fixture.py": "8aa583ce2a69139b24adb75c054f645af0fa4fb315e827b6f13378fb0de3462a",
+    "scripts/backend/release233_reads.py": "917597be8da42bea80138a71deb5c7751f9b3336d3283d94797b1758e37309c0",
+    "supabase/migrations/20261203030744_family_planner_shared_read_guard.sql": "4e014b0c84d757fa44b6f1ff7a97418c0777ee8ee5c3fe23fe8cde251c034e66",
+    "supabase/rollback_family_planner_shared_read_guard.sql": "0462167f0e06f4027327791ce970275effe4f0f5e79e4e6a5f871a9c053dfab0",
+    "docs/backend-origin/release233-migrations.json": "8967c878389166a4adacfb06266b2a5e65cfa19b74d5289ef8975ad54b0f0c40"
+  },
+  "review_fixes_before_live": {
+    "canonical_fixed_reader_signature_keys": true,
+    "internal_helper_oid_serializes_as_numeric": true,
+    "poststate_admits_exact_four_revisions": true,
+    "observation_credential_renewed_only_after_closed_verified_owner": true
+  },
+  "operator_statement_timeout_seconds": 25,
+  "physical_channel_timeout_seconds": 30,
+  "normal_API_statement_timeout_seconds": 8,
+  "current_production_schema": 232,
+  "current_production_website": "6203bbd3-005c-41ea-9653-82b1a063187e",
+  "inactive_website": "cd450701-14b7-43d5-9305-437f7fe8791d",
+  "production_migration_executed": false,
+  "old231_or232_operations_replayed": false,
+  "full_hosted_product_acceptance": false,
+  "source_published": false,
+  "website_activated": false,
+  "next": "Freeze exact source/capture/input bindings, prepare a new233 operation nonce, archive it and execute once after final preflight. Independently verify/capture233, then full protected native/baseline desktop/phone acceptance before source publication and activation. Consumed231/232 never replay. v5.2.2 deferred."
+}

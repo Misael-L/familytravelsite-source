@@ -1,0 +1,209 @@
+{
+  "format": "family-booking231-protected-product-checkpoint.v1",
+  "recorded_at": "2026-12-02T23:50:43.778773+00:00",
+  "status": "baseline13_passed_native_desktop5_phone_SQL_timeout_release_held",
+  "website_source_commit": "bbc4150505ac1a25b8879d38aba06cb9fecdfe02",
+  "inactive_version": "e6a19336-20d6-4038-92fd-3cc87991e3ea",
+  "active_version_unchanged": "6203bbd3-005c-41ea-9653-82b1a063187e",
+  "schema": 231,
+  "new_migrations": 0,
+  "backend_release_replayed": false,
+  "completed_baseline_matrix": {
+    "passed": 13,
+    "failed": 0,
+    "desktop": 7,
+    "touch_phone": 6,
+    "checks": [
+      {
+        "profile": "desktop",
+        "label": "native New Trip saves MXN and seven undated days",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "native complete transport preserves fractional clocks and recovers committed lost reply after reload without resubmission",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "native numbered lodging saves separate hotel/arrival companions and recovers its actual committed lost reply",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "native lodging edit, Trash and restore preserve stay, arrival and independent hotel identities",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "native copy preserves numbered plans, transport clocks and separate lodging companions with fresh identities",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "later date assignment preserves day, lodging and arrival identities",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "cold reload publishes canonical content without horizontal overflow",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "native New Trip saves MXN and seven undated days",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "native complete transport preserves fractional clocks and recovers committed lost reply after reload without resubmission",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "native numbered lodging saves separate hotel/arrival companions and recovers its actual committed lost reply",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "native lodging edit, Trash and restore preserve stay, arrival and independent hotel identities",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "later date assignment preserves day, lodging and arrival identities",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "cold reload publishes canonical content without horizontal overflow",
+        "passed": true
+      }
+    ],
+    "actual_hosted_API_calls": 1688,
+    "uncaught_errors": 0
+  },
+  "incomplete_native_matrix": {
+    "desktop_passed": 5,
+    "desktop_checks": [
+      "native New Trip saves MXN and seven undated days",
+      "native complete hotel booking creation persists one undated reservation through v5",
+      "native hotel detail edit updates the same saved booking",
+      "native type conversion commits once and cold recovery confirms the lost reply without resubmission",
+      "cold reload retains the converted booking and has no horizontal overflow"
+    ],
+    "phone_complete": false,
+    "complete_matrix_acceptance": false,
+    "phone_failed_before_first_scenario": true,
+    "phone_new_trip_not_committed_by_followup_SQL": true
+  },
+  "blocker": {
+    "code": "57014",
+    "planner_HTTP_status": 500,
+    "authenticated_statement_timeout_seconds": 8,
+    "planner_error_at": "2026-12-02T23:43:39.941Z",
+    "proposal_error_at": "2026-12-02T23:43:36.460Z",
+    "planner_context": "private_session_current / session_meets_private_assurance / require_trip_location_access / require_booking_stay_read / transport_view_v3 / complete_planner_v1 through v6",
+    "proposal_context": "proposal_audience_branches insert; family_branches foreign-key key-share lookup",
+    "exact_root_cause_proven": false,
+    "timeout_raised": false,
+    "authorization_relaxed": false,
+    "production_function_definitions_changed": false,
+    "further_hosted_flow_retries_held": true
+  },
+  "qualification_mode": {
+    "actual_hosted_GoTrue_MFA_Family_sessions_and_PostgREST": true,
+    "user_JWTs_forwarded_unchanged": true,
+    "actual_protected_HTTPS_assets_compared_to_frozen_bytes": true,
+    "logical_production_origin_with_verified_candidate_asset_forwarding": true,
+    "immutable_verified_HTTP_response_cache_used_in_native_followup": true,
+    "direct_preview_origin_writes_qualified": false,
+    "successful_business_responses_fabricated": false,
+    "service_worker": false,
+    "physical_phone": false,
+    "official_app": false,
+    "external_map_providers_not_qualified": true,
+    "prior186_local_matrix_not_recast_as_hosted": true
+  },
+  "guards": {
+    "baseline_cases": 59,
+    "native_cases": 60,
+    "overlapping_cases_not_summed_as_distinct": true,
+    "current_actor_Person_Family_session_and_Trip_boundaries_preserved": true
+  },
+  "controlled_access": {
+    "temporary_sessions": 6,
+    "all_identities_and_policies_removed": true,
+    "owner_policies_preserved": true,
+    "anonymous_preview_challenge_restored": true,
+    "credentials_written": false,
+    "bypass_rules_added": 0
+  },
+  "QA": {
+    "reactivations": 4,
+    "all_global_retirements_complete": true,
+    "disabled": true,
+    "sessions": 0,
+    "retired_login_rejected": true,
+    "credential_files_created": false,
+    "committed_synthetic_Trips_and_originals_preserved_for_audit": true
+  },
+  "independent_poststate": {
+    "exact_commands": 87,
+    "Edge_functions_unchanged": 4,
+    "Auth_policy_fields_unchanged": 244,
+    "normal_hook": true,
+    "export_cron_active": true,
+    "no_maintenance": true,
+    "schema": 231
+  },
+  "harness_corrections": {
+    "readonly_hook_helper_corrected_before_QA": true,
+    "initial_asset_assertion_original_status_digest_not_recorded": true,
+    "SDK_asset_independent_exact_recheck_passed": true,
+    "all3802_frozen_local_files_exact": true,
+    "post_reload_navigation_now_waits_for_normal_App_shell": true,
+    "failed_and_partial_runs_preserved_not_presented_as_complete_acceptance": true
+  },
+  "private_exclusions": 869,
+  "all869_private_rows_and_bytes_unchanged": true,
+  "frozen848_scope_unchanged": true,
+  "source_published": false,
+  "Cloudflare_uploads": 0,
+  "Cloudflare_activated": false,
+  "full_release_admission": false,
+  "next": "B02e4c4c: reproduce and repair the real schema231 cold dashboard/phone timeout before further hosted QA or publication. PostgreSQL logs show57014 in the v6 planner private-session/assurance chain and a concurrent trip proposal FK read; the exact blocking or workload cause remains unproven. Preserve the eight-second authenticated limit and all authorization/locking semantics; qualify the corrected database or website candidate locally before another hosted attempt. Corresponding-source publication and activation remain held. Backend manifests are consumed and never replayable; TREK v5.2.2 remains deferred.",
+  "private_proof_sha256": {
+    "protected-delivery-proof.json": "318b09cf077dcfa1060cf68a5568e0075345438dabed5983ded7ba4069cf8864",
+    "sdk-delivery-inspection-proof.json": "841179dec7fd119bb7909f16f9d1c6ba73ab5cd437fda9c02a76704bd2fc0fc7",
+    "hosted-poststate-proof.json": "ce36a868cadcbd7cc726bbd2d17cb563deb2aac5266f1ab268e5dc5b076b07b4",
+    "scope-tests.log": "b558dd72d1ade461864761fbb231684686c939495eda9bfe88633c25ac50cb18",
+    "native-scope-tests.log": "a47170a0fd1464be045398188b78bf45ab7e5a42f3de5757bcc6b5e46954b433",
+    "baseline-harness-source.json": "f2d47f2187d1071f62f4268ca2b0ada8be6b5c7704db793a1b1fca4435cfa9ef",
+    "timeout-context-private.json": "fce35911c0fb1531de31aa2eba5e34d1499b0c3d741c2b91d97ce461542b28c6",
+    "role-timeout-settings-private.json": "6c7f9f4f885698b47e989f3264647ed626f22d8c991af2a63c0e5b940c73bf0e",
+    "planner-statement-statistics-private.json": "8ce5f6c71847bdb354316cc70946b98cf11b9789e75c2e82ccb248f60b8941d6",
+    "project-issue-summary-private.json": "19ff2f04d0bc763cbf99747fc6c0038ffb20e7ee4279ba1267813b93098a9628",
+    "product-a/intent.json": "1b706ee50d48f0b9facc5c2e5b985dcbf70cf35d06a8a0966dcd811a384956b6",
+    "product-a/QA-closeout-proof.json": "02b3ff3e143c6c0d7e0b91be6bdc1f21167fd3c0aca05f780cfa52c5109fb24c",
+    "product-a/browser-private.log": "b056e6b652033e1830301d669a427b9ec3089a19194259429c815b38d7151a5c",
+    "product-b/intent.json": "04d375f7fe65b01d3c3d6bdf0357817957bc01548816cb17fa6f25143f9d1a36",
+    "product-b/QA-closeout-proof.json": "3ea672cf920632981be640bd7e22548a7a83f16585ff98a2811feaef96a4c45a",
+    "product-b/browser-private.log": "93481e7db974abf7961ea737a770f0147a4b30d3b001c5ca5bdec2ac0513651a",
+    "product-c/intent.json": "7c4999ae78f8ee1472f0e4160113f443fe29c0ef529c01301d39744b727d2ab3",
+    "product-c/QA-closeout-proof.json": "3ea672cf920632981be640bd7e22548a7a83f16585ff98a2811feaef96a4c45a",
+    "product-c/browser-private.log": "75abec0cdae1fab289fbfaf62f6f202780c6a4aa2053e8f52aff050b86e4512c",
+    "product-d/intent.json": "453f3fb8f4505adb387951255dc4c3e1178b69bfab8d0d52473949f69546c9f7",
+    "product-d/QA-closeout-proof.json": "3ea672cf920632981be640bd7e22548a7a83f16585ff98a2811feaef96a4c45a",
+    "product-d/browser-private.log": "959e43ec483816c9c641b56ea0e1145d863ed71ca69324f52b26ed9802cf9a24",
+    "product-a/product-browser-proof.json": "b0d4e844d90a03d8102e79b920c07fa756a83520ec594e49243ead980b0cbee2",
+    "product-d/phone-failure-private.json": "5cb8da5ba6bee93e08b9ff599850a66beb26c4ad258539b138cf56706b87061a",
+    "product-d/phone-API-refusal-private.json": "6c800527fd30acae62e8679220609cc006c5545f3c3fba5ed0f252e3f78daa39",
+    "delivery-access-proof.json": "9aec970293fc0a14d0fb5e745f03400dc9e36ab508c0c8c2f0e61a47a7158536",
+    "product-a-access-proof.json": "6596b40cd4b2c38f084570a723b88c72b03b6069b3b1ec9a6ec1f07b43ac5a80",
+    "product-b-access-proof.json": "06863cb696ec8a8db16f5ea0b84cd2098baaf646f9e37c4b70b2b763874d9fac",
+    "sdk-asset-inspection-access-proof.json": "f8e74a91d255d7d3d1889ec13416cba045ba98fa0df6473edd56e7df3ecaefb2",
+    "product-c-access-proof.json": "d3c09f4b56edefba6d1d26772772b04359ddb3d5532183e3cdb0992d6c07105c",
+    "product-d-access-proof.json": "7333696ebb37eda6028de8a8eee7f801973176162d97a8d75a66074112273cc2"
+  }
+}

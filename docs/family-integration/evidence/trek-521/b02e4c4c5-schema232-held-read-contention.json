@@ -1,0 +1,96 @@
+{
+  "format": "family-schema232-hosted-acceptance-held.v1",
+  "date": "2026-12-03",
+  "schema232_committed": true,
+  "migration": "20261203013627_family_named_time_zone_catalog.sql",
+  "incremental_manifest_sha256": "cf0b4c78e957a9aa6aa1bf4e1fe0c17a5935a20e493542ab2bb2315b9a436fd1",
+  "consumed_never_replay": true,
+  "normal_hook_cron_API_limits_and_roles_preserved": true,
+  "public_command_definitions_and_ACLs_preserved": 87,
+  "separate_consistent_before_after_captures_sealed": true,
+  "captures_share_snapshot": false,
+  "active_website": "6203bbd3-005c-41ea-9653-82b1a063187e",
+  "inactive_website": "cd450701-14b7-43d5-9305-437f7fe8791d",
+  "website_source": "94bf411b8dd079997503c6b7acb507096633cc22",
+  "protected_product": {
+    "native_passed": 10,
+    "baseline_passed": 1,
+    "baseline_complete": false,
+    "failed_direct_verifier_RPC": "get_family_complete_planner_view_v1",
+    "failed_response_body_not_recorded": true,
+    "PostgreSQL_log_SQLSTATE": "57014",
+    "exclusive_trip_recovery_advisory_wait_seconds": 4.499283,
+    "timeout_context": "transport_schedule_state_v1 startup inside complete planner view",
+    "timeout_context_does_not_establish_CPU_root_cause": true,
+    "transport_save_HTTP_status": 200,
+    "transport_save_calls": 1,
+    "transport_save_duration_ms": 454,
+    "acceptance_proof_created": false,
+    "Trip_copy_not_reached_this_attempt": true,
+    "native_and_baseline_harness_inputs_preserved": 10
+  },
+  "read_diagnostic": {
+    "actual_GoTrue_AAL2": true,
+    "read_calls": 4,
+    "Trip_data_writes": 0,
+    "results": [
+      {
+        "label": "single-v1",
+        "rpc": "get_family_complete_planner_view_v1",
+        "status": 200,
+        "seconds": 0.8774,
+        "format": "family.complete-planner-view.v1",
+        "code": null
+      },
+      {
+        "label": "single-v6",
+        "rpc": "get_family_complete_planner_view_v6",
+        "status": 200,
+        "seconds": 0.44047,
+        "format": "family.complete-planner-view.v6",
+        "code": null
+      },
+      {
+        "label": "pair-v1",
+        "rpc": "get_family_complete_planner_view_v1",
+        "status": 200,
+        "seconds": 0.403841,
+        "format": "family.complete-planner-view.v1",
+        "code": null
+      },
+      {
+        "label": "pair-v6",
+        "rpc": "get_family_complete_planner_view_v6",
+        "status": 200,
+        "seconds": 0.513299,
+        "format": "family.complete-planner-view.v6",
+        "code": null
+      }
+    ],
+    "reproduces_timeout": false,
+    "retry_automated": false
+  },
+  "retirement": {
+    "QA_disabled": true,
+    "sessions": 0,
+    "global_logout": true,
+    "retired_login_rejected": true,
+    "temporary_Access_removed": true,
+    "owner_Access_policy_restored": true,
+    "owned_Chromium_stopped": true,
+    "independent_cleanup_complete": true
+  },
+  "critical_advisors": {
+    "issues": [],
+    "coverage": "complete"
+  },
+  "inherited_security_warning": {
+    "class": "authenticated_security_definer_function_executable",
+    "affected_functions": 318,
+    "public_function_security_unchanged_by232": true,
+    "not_blanket_revoked": true
+  },
+  "source_published": false,
+  "website_activated": false,
+  "next": "Local shared planner-reader qualification, preserving exclusive mutation/review/recovery paths. Fresh successor rollout and complete protected native/baseline acceptance still required. TREK v5.2.2 deferred."
+}

@@ -12,6 +12,7 @@ import { installPlannerStayWritePort } from '../../repo/plannerStayPort';
 import { installPlannerTaskPort } from '../../repo/plannerTaskPort';
 import { installFamilyCommandRetention } from '../../sync/retainedCommand';
 import { createFamilyApplicationHandler } from './applicationHandler';
+import { createBookingReviewWorkspacePort } from './bookingReviewWorkspacePort';
 import {
   coherentStayQualificationEnabled,
   nativeStayControlsQualificationEnabled,
@@ -52,9 +53,9 @@ import { createPlannerTaskHandler, createPlannerTaskReader } from './plannerTask
 import { createPlannerViewReader } from './plannerView';
 import { FamilyApiError, type FamilyFrontendRepository } from './repository';
 import { createStayWorkspacePort } from './stayWorkspacePort';
-import { createTransportNativePort } from './transportNativePort';
 import { createTaskCommandHandler } from './taskCommandHandler';
 import type { FamilyHandler } from './transport';
+import { createTransportNativePort } from './transportNativePort';
 import { familyCanDo, useFamilyUiPermissions } from './uiPermissions';
 
 type Options = Parameters<typeof createPlannerViewReader>[1] & {
@@ -76,12 +77,129 @@ type Options = Parameters<typeof createPlannerViewReader>[1] & {
   transportForms?: boolean;
   /** Complete published read candidate; no change to default startup admission. */
   completePlanner?: boolean;
+  /** Allocation facts in the qualified complete read; no writer admission. */
+  bookingAllocations?: boolean;
+  /** Explicit form qualification only; normal website startup does not set this. */
+  bookingUnits?: boolean;
+  /** Ordinary App startup requires explicit server qualification, independent of permission. */
+  nativeBookingControls?: boolean;
+  /** Shared proposal UI candidate, held from normal startup pending full booking acceptance. */
+  bookingReview?: boolean;
+  ordinaryBookings?: boolean;
+  /** Timing read qualification only. Does not admit the v3 writer or form controls. */
+  timedBookingRead?: boolean;
+  /** Explicit local hotel read qualification only; no website writer admission. */
+  hotelBookingRead?: boolean;
+  /** Shared hotel forms/review candidate; held from normal startup. */
+  hotelBookings?: boolean;
+  /** Explicit local conversion form candidate; held from normal startup. */
+  bookingConversions?: boolean;
+  /** Complete timing forms/recovery candidate, held from normal startup. */
+  timedBookings?: boolean;
 };
+function plannerBundleOptions(options: Options, source: () => string) {
+  return {
+    source,
+    categoryMetadata: options.categoryMetadata,
+    categoryIdentity: options.categoryIdentity,
+    bagManagement: options.bagManagement,
+    completeTransport: options.transportForms === true || options.transportConversion === true,
+    completePlanner: options.completePlanner,
+    bookingAllocations: options.bookingAllocations,
+    ordinaryBookings: options.ordinaryBookings,
+    timedBookingRead: options.timedBookingRead,
+    hotelBookingRead: options.hotelBookingRead,
+    bookingConversionRead: options.bookingConversions,
+  };
+}
+function checkHotelBookings(options: Options) {
+  if (options.bookingConversions && !options.hotelBookings)
+    throw new FamilyApiError(
+      409,
+      'booking_conversion_read_required',
+      'Conversions require the complete hotel/timing form candidate.'
+    );
+  if (
+    options.hotelBookings &&
+    (!options.hotelBookingRead ||
+      !options.timedBookings ||
+      !options.bookingUnits ||
+      !options.bookingReview ||
+      !options.completePlanner ||
+      !options.bookingAllocations ||
+      !options.ordinaryBookings)
+  )
+    throw new FamilyApiError(
+      409,
+      'hotel_booking_forms_required',
+      'Hotel forms require the complete hotel read, ordinary/timing save and review candidate.'
+    );
+}
+function checkTimedBookings(options: Options) {
+  checkHotelBookings(options);
+  if (
+    options.hotelBookingRead &&
+    (!options.completePlanner || !options.bookingAllocations || !options.ordinaryBookings || !options.timedBookingRead)
+  )
+    throw new FamilyApiError(
+      409,
+      'hotel_booking_read_required',
+      'Hotel facts require the complete timed booking read.'
+    );
+  if (
+    options.timedBookings &&
+    (!options.timedBookingRead ||
+      !options.ordinaryBookings ||
+      !options.bookingUnits ||
+      !options.bookingReview ||
+      !options.completePlanner ||
+      !options.bookingAllocations)
+  )
+    throw new FamilyApiError(
+      409,
+      'timed_booking_forms_required',
+      'Timing forms require the complete timed read, ordinary save and review candidate.'
+    );
+}
 function bookingIntegration(options: Options) {
-  return { creation: options.bookingCreation ?? false, transportConversion: options.transportConversion || options.transportForms,
-    transportDocument: options.transportForms === true };
+  checkTimedBookings(options);
+  if (options.timedBookingRead && (!options.completePlanner || !options.ordinaryBookings))
+    throw new FamilyApiError(
+      409,
+      'timed_booking_read_required',
+      'Timing facts require the complete ordinary booking candidate.'
+    );
+  if (
+    options.ordinaryBookings &&
+    (!options.completePlanner || !options.bookingAllocations || !options.bookingUnits || !options.bookingReview)
+  )
+    throw new FamilyApiError(
+      409,
+      'ordinary_booking_read_required',
+      'Ordinary booking fields require the complete v2 save, review and coherent read candidate.'
+    );
+  if (options.bookingReview && (!options.completePlanner || !options.bookingAllocations))
+    throw new FamilyApiError(
+      409,
+      'booking_review_read_required',
+      'Booking review requires the complete allocation read.'
+    );
+  if (options.bookingUnits && (!options.completePlanner || !options.bookingAllocations))
+    throw new FamilyApiError(409, 'booking_unit_read_required', 'Booking saves require the complete allocation read.');
+  return {
+    bookingUnits: options.bookingUnits,
+    requireNativeControls: options.nativeBookingControls,
+    timedBookings: options.timedBookings,
+    hotelBookings: options.hotelBookings,
+    bookingConversions: options.bookingConversions,
+    ordinaryBookings: options.ordinaryBookings,
+    creation: options.bookingCreation ?? false,
+    transportConversion: options.transportConversion || options.transportForms,
+    transportDocument: options.transportForms === true,
+  };
 }
 /** Native planner composition: the same ports and handler serve explicit fixtures and normal bootstrap. */
+// eslint-disable-next-line max-lines-per-function -- One cohort owns installation and teardown of all planner ports.
 export function createFamilyPlannerCohort(repo: FamilyFrontendRepository, options: Options) {
   let installed = false,
     disposed = false;
@@ -102,10 +220,29 @@ export function createFamilyPlannerCohort(repo: FamilyFrontendRepository, option
     source,
     disposed: () => disposed,
   });
-  const transportForms = createTransportNativePort(repo, reader, bookings, { qualified: options.transportForms === true,
-    source, disposed: () => disposed, refresh: hydrateTrip });
-  const boundary = new PlannerBoundaryOwner(repo, governance, options.stayManagement ? stayWorkspace : undefined,
-    options.transportForms ? transportForms : undefined);
+  const bookingReview = createBookingReviewWorkspacePort(repo, hydrateTrip, {
+    qualified: options.bookingReview,
+    requireNativeControls: options.nativeBookingControls,
+    ordinary: options.ordinaryBookings,
+    timed: options.timedBookings,
+    hotel: options.hotelBookings,
+    conversion: options.bookingConversions,
+    source,
+    disposed: () => disposed,
+  });
+  const transportForms = createTransportNativePort(repo, reader, bookings, {
+    qualified: options.transportForms === true,
+    source,
+    disposed: () => disposed,
+    refresh: hydrateTrip,
+  });
+  const boundary = new PlannerBoundaryOwner(
+    repo,
+    governance,
+    options.stayManagement ? stayWorkspace : undefined,
+    options.transportForms ? transportForms : undefined,
+    options.bookingReview ? bookingReview : undefined
+  );
   const taskWrites = new PlannerCohortTasks(repo, {
     source: source,
     disposed: () => disposed,
@@ -123,14 +260,7 @@ export function createFamilyPlannerCohort(repo: FamilyFrontendRepository, option
     allowed: () => familyCanDo('packing_edit', useFamilyUiPermissions.getState().controller),
     revalidate: (trip) => (boundary.get() ? Promise.resolve() : refreshPlanner(trip)),
   });
-  const bundle = createPlannerBundle(repo, reader, app, () => disposed, {
-    source,
-    categoryMetadata: options.categoryMetadata,
-    categoryIdentity: options.categoryIdentity,
-    bagManagement: options.bagManagement,
-    completeTransport: options.transportForms === true || options.transportConversion === true,
-    completePlanner: options.completePlanner,
-  });
+  const bundle = createPlannerBundle(repo, reader, app, () => disposed, plannerBundleOptions(options, source));
   const reads = new PlannerCohortReads(repo, reader, bundle, {
     boundary,
     coherentStays,
@@ -147,6 +277,7 @@ export function createFamilyPlannerCohort(repo: FamilyFrontendRepository, option
       governance.reset();
       bookings.reset();
       stayWorkspace.reset();
+      bookingReview.reset();
       transportForms.reset();
       editor.cancelEditor();
       creation.dispose();
@@ -165,7 +296,10 @@ export function createFamilyPlannerCohort(repo: FamilyFrontendRepository, option
     return reads.refresh(value);
   }
   const { packing, handlers } = createResourceHandlers(repo, reader, source, () => disposed, options);
-  const handle = cohortHandler(() => disposed, bundle, reader, app, { ...handlers, completePlanner: options.completePlanner });
+  const handle = cohortHandler(() => disposed, bundle, reader, app, {
+    ...handlers,
+    completePlanner: options.completePlanner,
+  });
   function install() {
     if (installed || disposed) throw new Error('Planner cohort cannot be installed twice');
     const release = installCohortPorts({
@@ -203,6 +337,7 @@ export function createFamilyPlannerCohort(repo: FamilyFrontendRepository, option
       installed = false;
       disposed = true;
       stayWorkspace.reset();
+      bookingReview.reset();
       transportForms.reset();
       finish();
     };
@@ -212,6 +347,7 @@ export function createFamilyPlannerCohort(repo: FamilyFrontendRepository, option
       if (installed) throw new Error('Release the installed planner before disposing it');
       disposed = true;
       stayWorkspace.reset();
+      bookingReview.reset();
       transportForms.reset();
       reads.cancel();
       reader.dispose();
@@ -225,6 +361,7 @@ export function createFamilyPlannerCohort(repo: FamilyFrontendRepository, option
     governance,
     bookings,
     stayWorkspace,
+    bookingReview,
     transportForms,
     creation,
     assignments,
@@ -254,7 +391,12 @@ function createResourceHandlers(
     transportForms?: boolean;
   } = {}
 ) {
-  const bookingReader = createPlannerBookingReader(repo, disposed, source, options.transportConversion === true || options.transportForms === true),
+  const bookingReader = createPlannerBookingReader(
+      repo,
+      disposed,
+      source,
+      options.transportConversion === true || options.transportForms === true
+    ),
     bookingHandler = createPlannerBookingHandler(repo, reader, bookingReader);
   const tasks = createPlannerTaskReader(repo, disposed, source);
   const taskReads = createPlannerTaskHandler(tasks),
@@ -530,7 +672,14 @@ function installCohortWrites({
   }
   let undoBooking: () => void;
   try {
-    undoBooking = installPlannerBookingPort({ open: (request) => bookings.open(request) });
+    undoBooking = installPlannerBookingPort({
+      unitMode: bookings.unitMode,
+      proposalMode: bookings.proposalMode,
+      hotelMode: bookings.hotelMode,
+      conversionMode: bookings.conversionMode,
+      openConversion: (request) => bookings.openConversion(request),
+      open: (request) => bookings.open(request),
+    });
   } catch (error) {
     undoCalendar();
     undoAssignment();

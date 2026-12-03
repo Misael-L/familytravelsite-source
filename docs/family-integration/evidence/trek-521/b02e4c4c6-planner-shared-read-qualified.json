@@ -1,0 +1,174 @@
+{
+  "format": "family-planner-shared-read-local-qualification.v1",
+  "date": "2026-12-03",
+  "status": "local_qualified_fresh_successor_rollout_pending",
+  "live_schema": 232,
+  "candidate_schema": 233,
+  "migration": "20261203030744_family_planner_shared_read_guard.sql",
+  "migration_applied_to_hosted": false,
+  "source_sha256": {
+    "supabase/migrations/20261203013627_family_named_time_zone_catalog.sql": "2d1f95edccb891c4cc6140852d1bd16fbf792b9c551445898f7d78c1540f3407",
+    "supabase/migrations/20261203030744_family_planner_shared_read_guard.sql": "4e014b0c84d757fa44b6f1ff7a97418c0777ee8ee5c3fe23fe8cde251c034e66",
+    "supabase/rollback_family_planner_shared_read_guard.sql": "0462167f0e06f4027327791ce970275effe4f0f5e79e4e6a5f871a9c053dfab0",
+    "supabase/tests/planner_shared_read_guard.sql": "e51b21d2b52eb329cfd1616bf5980053ccc1a2d73f5aabb0ecad06fbaf312a39",
+    "docs/backend-origin/release233-migrations.json": "8967c878389166a4adacfb06266b2a5e65cfa19b74d5289ef8975ad54b0f0c40"
+  },
+  "executed_harness_sha256": "5e1ed201daed9de2883dc884714cbcf8a7b64b524bc12dd1aec7c791f517538e",
+  "qualification_sha256": "986488bf3a8e4bc296d5a6406ae50bcd487cfc6a37b93aeca9bcb883e92b6e00",
+  "complete": true,
+  "checks": [
+    {
+      "name": "qualified232_raw_SQL_applied_with_original231_ledger",
+      "passed": true
+    },
+    {
+      "name": "forced_late233_failure_rolls_back_all_catalog_changes",
+      "passed": true,
+      "SQLSTATE": "22012"
+    },
+    {
+      "name": "exact_four_reader_bodies_only_metadata_and_all_writers_preserved",
+      "passed": true
+    },
+    {
+      "name": "all_six_complete_planner_contracts_under_injected_AAL2",
+      "passed": true
+    },
+    {
+      "name": "two_complete_readers_queued_actual_cancellation_writer_no_upgrade",
+      "passed": true
+    },
+    {
+      "name": "actual_writer_blocks_shared_planner_until_rollback",
+      "passed": true
+    },
+    {
+      "name": "actual_same_operation_writers_serialize_and_rollback",
+      "passed": true
+    },
+    {
+      "name": "review_cancel_exclusive_boundary_cancel_first",
+      "passed": true
+    },
+    {
+      "name": "review_cancel_exclusive_boundary_review_first",
+      "passed": true
+    },
+    {
+      "name": "auth_refusal_aal1_hook",
+      "passed": true,
+      "SQLSTATE": "42501"
+    },
+    {
+      "name": "auth_refusal_aal1_getter",
+      "passed": true,
+      "SQLSTATE": "42501"
+    },
+    {
+      "name": "auth_refusal_missing_session_hook",
+      "passed": true,
+      "SQLSTATE": "42501"
+    },
+    {
+      "name": "auth_refusal_missing_session_getter",
+      "passed": true,
+      "SQLSTATE": "42501"
+    },
+    {
+      "name": "auth_refusal_unrecognized_actor_hook",
+      "passed": true,
+      "SQLSTATE": "42501"
+    },
+    {
+      "name": "auth_refusal_unrecognized_actor_getter",
+      "passed": true,
+      "SQLSTATE": "42501"
+    },
+    {
+      "name": "private_helper_API_denied_and_exact_scope_mismatch_refused",
+      "passed": true
+    },
+    {
+      "name": "complete_projection_identical_after_all_rolled_back_business_controls",
+      "passed": true
+    },
+    {
+      "name": "233_compensating_rollback_exact232_schema_restored",
+      "passed": true
+    },
+    {
+      "name": "all_original231_rows_duplicate_multiplicity_sequences_roles_preserved",
+      "passed": true
+    }
+  ],
+  "checks_passed": 19,
+  "errors": [],
+  "read_boundary": {
+    "new_private_helper": "family_auth.lock_complete_planner_read(uuid,jsonb)",
+    "patched_existing_getters": 4,
+    "nested_stay_reader_shared": true,
+    "all_other_functions_and_writer_bodies_unchanged": true,
+    "all_existing_getter_metadata_unchanged": true,
+    "API_execution_denied_for_private_helper": true,
+    "all_six_complete_planner_versions_exercised": true,
+    "API_statement_timeout_seconds": 8,
+    "JIT": "off",
+    "read_reentry_with_queued_exclusive_writer_passed": true,
+    "actual_cancellation_writers_serialize": true,
+    "actual_review_cancel_orderings_preserved": true,
+    "hook_and_getter_auth_denials_tested_separately": true
+  },
+  "local_auth_model": {
+    "injected_claims": true,
+    "GoTrue_issuance": false,
+    "local_QA_original_Auth_row_restored_exactly": true,
+    "local_session_removed": true
+  },
+  "preservation": {
+    "projections": 308,
+    "rows": 302508,
+    "all_original_column_projection_multisets_identical": true,
+    "duplicate_multiplicity_preserved": true,
+    "original231_ledger_rows_preserved": true,
+    "only_excluded_ledger_version": null,
+    "RLS_registry_compared_without_exemptions": true,
+    "archived_sequences_unchanged": 6
+  },
+  "roles": {
+    "roles": 32,
+    "memberships": 22,
+    "only_local_CLI_expiry_model_excepted": false,
+    "source_role_configs_unchanged": true,
+    "source_membership_options_unchanged": true,
+    "local_grantor_model_deviation": true,
+    "source_membership_grantors_checked": false
+  },
+  "rollback": {
+    "forced_late_failure": true,
+    "compensating_exact232_schema_restored": true,
+    "migration_ledger_written": false
+  },
+  "owned_fixture_cleanup_complete": true,
+  "business_changes_committed": false,
+  "SQL_experiment_executed": false,
+  "SQL_experiment_counted_as_qualification": false,
+  "failed_harness_attempts_preserved": 2,
+  "failed_attempts_original_rows_and_cleanup_passed": true,
+  "existing_website": {
+    "source": "94bf411b8dd079997503c6b7acb507096633cc22",
+    "files": 3802,
+    "exact_bytes_still_unchanged": true,
+    "inactive_version": "cd450701-14b7-43d5-9305-437f7fe8791d",
+    "active_version": "6203bbd3-005c-41ea-9653-82b1a063187e"
+  },
+  "independent_source_review_outstanding_findings": 0,
+  "pure232_guard_tests": 11,
+  "migration_inventory_tests": 8,
+  "current_strict_migration_inventory": 233,
+  "product_scope_tests": 54,
+  "production_8s_timeout_resolution_proven": false,
+  "complete_hosted_product_acceptance": false,
+  "source_published": false,
+  "website_activated": false,
+  "next": "Prepare fresh nonce-bound232-to233 increment with exact prestate, rollback and recovery capture; qualify refusal/lost-reply cases before guarded application. Then a fresh protected native+baseline desktop/phone run with direct verifier diagnostics, and publish/activate only on complete acceptance. Consumed231/232 never replay; v5.2.2 deferred."
+}

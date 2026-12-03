@@ -1,0 +1,215 @@
+{
+  "format": "family-booking-conversion-storage-evidence.v1",
+  "stage": "B02e3c5b1",
+  "date": "2026-12-01",
+  "user_timezone": "America/New_York",
+  "recorded_at": "2026-12-01T19:07:05.638647+00:00",
+  "status": "locally_qualified_not_deployed",
+  "implementation_commit": "0af656b98b2d14c7a926bc198d26f926935dce5b",
+  "preceding_evidence": "docs/family-integration/evidence/trek-521/b02e3c5a-booking-type-conversion-contract.json",
+  "qualification": {
+    "SQL_Auth_API_cases": 84,
+    "new_storage_history_cases": 34,
+    "ordinary_storage_regressions": 31,
+    "conversion_reference_regressions": 19,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "real_Auth_TOTP_PostgREST": true,
+    "claim_injection": false,
+    "forced_migration_rollback_at_22012": true,
+    "all_prior_ACLs_unchanged": true,
+    "patched_function_bodies": [
+      "family_auth.assert_ordinary_booking_timing_v1(uuid)"
+    ],
+    "all_other_prior_function_bodies_unchanged": true,
+    "business_graph_unchanged_on_migration": true,
+    "source_frozen": true,
+    "SQL_proof_sha256": "4aa267d40423fd770c3ffbcacccfea30bafeda0b52b56d758536942a206be521",
+    "owned_fixture_cleanup": {
+      "only_owned_resources_removed": true,
+      "RAM_released": true,
+      "source_untouched": true,
+      "hosted_changes": 0
+    },
+    "diagnostic_fixture_cleanups": [
+      {
+        "stage": "family-booking-conversion-storage-20261201-a",
+        "only_owned_resources_removed": true,
+        "RAM_released": true,
+        "source_untouched": true,
+        "hosted_changes": 0
+      },
+      {
+        "stage": "family-booking-conversion-storage-20261201-b",
+        "only_owned_resources_removed": true,
+        "RAM_released": true,
+        "source_untouched": true,
+        "hosted_changes": 0
+      },
+      {
+        "stage": "family-booking-conversion-storage-20261201-c",
+        "only_owned_resources_removed": true,
+        "RAM_released": true,
+        "source_untouched": true,
+        "hosted_changes": 0
+      },
+      {
+        "stage": "family-booking-conversion-storage-20261201-d",
+        "only_owned_resources_removed": true,
+        "RAM_released": true,
+        "source_untouched": true,
+        "hosted_changes": 0
+      },
+      {
+        "stage": "family-booking-conversion-storage-20261201-e",
+        "only_owned_resources_removed": true,
+        "RAM_released": true,
+        "source_untouched": true,
+        "hosted_changes": 0
+      },
+      {
+        "stage": "family-booking-conversion-storage-20261201-f",
+        "only_owned_resources_removed": true,
+        "RAM_released": true,
+        "source_untouched": true,
+        "hosted_changes": 0
+      },
+      {
+        "stage": "family-conversion-advisor-probe-20261201",
+        "only_owned_resources_removed": true,
+        "RAM_released": true,
+        "source_untouched": true,
+        "hosted_changes": 0
+      },
+      {
+        "stage": "family-conversion-advisor-probe-20261201-b",
+        "only_owned_resources_removed": true,
+        "RAM_released": true,
+        "source_untouched": true,
+        "hosted_changes": 0
+      }
+    ],
+    "pinned_CLI_local_advisors": true,
+    "fixture_TLS_private_key_confined_to_memory_and_owned_RAM": true,
+    "new_unreviewed_advisor_findings": 0,
+    "new_advisor_errors": 0,
+    "new_advisor_warnings": 0,
+    "reviewed_advisor_INFO_findings": [
+      {
+        "name": "rls_enabled_no_policy",
+        "level": "INFO",
+        "cache_key": "rls_enabled_no_policy_family_auth_booking_conversion_results_v1",
+        "metadata": {
+          "name": "booking_conversion_results_v1",
+          "schema": "family_auth",
+          "type": "table"
+        }
+      },
+      {
+        "name": "unused_index",
+        "level": "INFO",
+        "cache_key": "unused_index_family_auth_booking_conversion_originals_v1_booking_conversion_originals_trip_idx",
+        "metadata": {
+          "name": "booking_conversion_originals_v1",
+          "schema": "family_auth",
+          "type": "table"
+        }
+      },
+      {
+        "name": "unused_index",
+        "level": "INFO",
+        "cache_key": "unused_index_family_auth_booking_conversion_originals_v1_booking_conversion_originals_person_idx",
+        "metadata": {
+          "name": "booking_conversion_originals_v1",
+          "schema": "family_auth",
+          "type": "table"
+        }
+      },
+      {
+        "name": "unused_index",
+        "level": "INFO",
+        "cache_key": "unused_index_family_auth_booking_conversion_originals_v1_booking_conversion_originals_actor_idx",
+        "metadata": {
+          "name": "booking_conversion_originals_v1",
+          "schema": "family_auth",
+          "type": "table"
+        }
+      },
+      {
+        "name": "rls_enabled_no_policy",
+        "level": "INFO",
+        "cache_key": "rls_enabled_no_policy_family_auth_booking_conversion_originals_v1",
+        "metadata": {
+          "name": "booking_conversion_originals_v1",
+          "schema": "family_auth",
+          "type": "table"
+        }
+      }
+    ],
+    "advisor_review": "Deny-all private tables intentionally have no policies or client/service grants; all three new indexes cover required foreign keys. An empty test database has no workload statistics. No new errors, warnings or uncovered foreign keys are accepted.",
+    "component_export_contract_cases": 27,
+    "obsolete_baseline_assertion_excluded": "Schema219 test31 asserted absence of the v3 API installed in schema220. Schema219 test18 blanket hotel refusal is replaced by hotel clock acceptance plus new test34 retaining transport and ordinary legacy-catalog refusal. All31 other storage regressions run."
+  },
+  "acceptance": [
+    "Hotel reservations use the same normalized timing pair as ordinary bookings, preserving undated days, civil dates, explicit zones/DST offsets and microseconds independently of stay guidance.",
+    "Existing ordinary storage, header/type/calendar guards, old writer refusals and private API boundaries remain qualified.",
+    "Append-only originals and results capture complete actual snapshots with exact metadata, clock precision, related stays/arrivals, references, travelers and cost allocations.",
+    "Repeated conversions append consecutive events; concurrent same-original attempts cannot fork history. Partial, wrong-target, changed-after-capture and false-preimage attempts roll back.",
+    "Deleted live bookings and revoked sessions do not erase history; expired or foreign sessions cannot bind new capture, and retained reservation identities cannot be reused.",
+    "Private deny-all ACLs and RLS, failure rollback, the one planned invariant-wrapper change and all other prior function bodies/ACLs are checked against owned local services."
+  ],
+  "source_sha256": {
+    "docs/family-integration/booking-conversion-storage.md": "50ee7e804b818d6c61f9e6d2aedca4d3c9ea567978a61616fe330c1958f16de3",
+    "docs/family-integration/booking-type-conversion-contract.md": "aeb9671e4a64084b820584d11cbff6a31fe5f7a1f8da3bd726440006b3cd6672",
+    "scripts/family/website-source-publication-policy.json": "10e778c72270623122d70028875c8835c291f99881ef12d25901fdd6d5711937",
+    "supabase/migrations/20261201182102_family_booking_conversion_storage.sql": "eee0fce5e532d375ea3cdcd2a64567c2e56978e56bef7b834cf6ed4b3670d498",
+    "supabase/tests/booking_conversion_storage.py": "0e38295382110bc358bae5b77887fe853dd1d4f0de5e4e945dce882c08ca63f6"
+  },
+  "architecture": "docs/family-integration/booking-conversion-storage.md",
+  "backend": {
+    "new_migration": "20261201182102_family_booking_conversion_storage.sql",
+    "local_candidate_schema": 227,
+    "new_private_history_tables": 2,
+    "public_conversion_RPCs_added": 0,
+    "new_header_write_permits": 0,
+    "old_source_migrations_modified": 0,
+    "normal_admission": false,
+    "hosted_applied": false
+  },
+  "production": {
+    "schema_last_qualified": 210,
+    "Cloudflare_version_last_qualified": "6203bbd3-005c-41ea-9653-82b1a063187e",
+    "hosted_observation_this_batch": false,
+    "hosted_mutations": 0
+  },
+  "qualification_corrections": [
+    "Use a verified loopback TLS relay for the pinned local advisor CLI; the test key remains in process memory and the owned database RAM disk.",
+    "Cover the full composite Trip/Family foreign key with the existing new Trip index.",
+    "Use distinct SQL aliases for snapshot cost allocations and bounds checks.",
+    "Replace the obsolete blanket hotel-refusal case with positive hotel clock coverage and retained transport/catalog refusal; keep the absent-v3 assertion retired at its historical baseline.",
+    "Preserve stay business facts while allowing the established link-trigger revision/timestamp advancement.",
+    "Seed the synthetic USD catalog entry and supply the complete traveler Family identity in the cost/allocation fixture."
+  ],
+  "frontend_runtime_changed": false,
+  "source_published": false,
+  "Cloudflare_activated": false,
+  "QA_reactivations": 0,
+  "limits": [
+    "Storage/history foundation only. Actual public conversion, current combined authority, retained review/recovery and exact header permits remain B02e3c5b2.",
+    "Successful simple legacy conversions run under trusted local SQL; this does not admit a website or native conversion flow. Complete read/copy/export, lifecycle compatibility, shared controls and actual browser qualification remain before rollout.",
+    "Five reviewed informational advisor findings are deliberate private deny-all tables and unused new required indexes in an empty test database. No new errors, warnings or uncovered foreign keys remain.",
+    "Candidate211-227 is local only. Production facts are last-qualified history, not new hosted observations. TREK v5.2.2 remains deferred."
+  ],
+  "private_component": {
+    "previous_exclusions": 802,
+    "previous_rows_and_bytes_preserved": 802,
+    "new_private_paths": [
+      "supabase/migrations/20261201182102_family_booking_conversion_storage.sql",
+      "supabase/tests/booking_conversion_storage.py"
+    ],
+    "private_exclusions": 804,
+    "frontend_sources_omitted": false
+  },
+  "next": "B02e3c5b2: observed atomic hotel/ordinary conversion with exact before/after header permits, combined Family authority, Direct/Propose governance and retained retry/review recovery. Then coherent read/copy/export lineage, shared controls, remaining coordinated fields/effects and actual browser acceptance. Normal admission remains held; TREK v5.2.2 stays deferred."
+}

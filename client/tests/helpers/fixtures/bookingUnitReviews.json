@@ -1,0 +1,69 @@
+{
+  "command": {
+    "format": "family.booking-unit-review.v1",
+    "operation_id": "684c0964-770b-5c24-b207-2e4f20fee1f6",
+    "scope": {
+      "layer": "published",
+      "trip_id": "802a66f5-7889-5658-8450-d647f01bea36",
+      "user_id": "d22b5970-3d48-5c77-ab32-c347cbe548eb",
+      "version": 1,
+      "family_id": "149409f3-d255-5d51-a330-4fc4cd7cd286",
+      "person_id": "65105810-390f-51c0-9532-a863b559f153",
+      "session_id": "387e5471-c156-5e39-ada8-adcc7ae93a47"
+    },
+    "proposal_id": "6241c353-d05f-5d3d-aa16-6967c7561481",
+    "command_sha256": "fe091ec2b9b516a4361ce99fc272dee75d47cb39f4c23aababa005be90adef3b",
+    "accept": true,
+    "note": null
+  },
+  "proposal": {
+    "id": "6241c353-d05f-5d3d-aa16-6967c7561481",
+    "intent": {
+      "action": "update",
+      "booking": {
+        "title": "Reviewed original title"
+      },
+      "travelers": ["65105810-390f-51c0-9532-a863b559f153"],
+      "publication": "propose",
+      "reservation_id": "b2f400b8-c71e-5c76-8aab-c79de41ed62d"
+    },
+    "status": "proposed",
+    "can_review": true,
+    "resolution": null,
+    "operation_id": "58c2e37c-f24f-5a58-b8eb-24115100df39",
+    "command_sha256": "fe091ec2b9b516a4361ce99fc272dee75d47cb39f4c23aababa005be90adef3b",
+    "author_person_id": "d5b1827a-a64c-560a-8563-210768d52b8d"
+  },
+  "unknown": {
+    "format": "family.booking-unit-review-outcome.v1",
+    "status": "unknown",
+    "proposal_id": "6241c353-d05f-5d3d-aa16-6967c7561481",
+    "operation_id": "684c0964-770b-5c24-b207-2e4f20fee1f6",
+    "current_scope": {
+      "layer": "published",
+      "trip_id": "802a66f5-7889-5658-8450-d647f01bea36",
+      "user_id": "d22b5970-3d48-5c77-ab32-c347cbe548eb",
+      "version": 1,
+      "family_id": "149409f3-d255-5d51-a330-4fc4cd7cd286",
+      "person_id": "65105810-390f-51c0-9532-a863b559f153",
+      "session_id": "387e5471-c156-5e39-ada8-adcc7ae93a47"
+    },
+    "acknowledgement": null
+  },
+  "cancelled": {
+    "format": "family.booking-unit-review-outcome.v2",
+    "status": "cancelled",
+    "proposal_id": "6241c353-d05f-5d3d-aa16-6967c7561481",
+    "operation_id": "684c0964-770b-5c24-b207-2e4f20fee1f6",
+    "current_scope": {
+      "layer": "published",
+      "trip_id": "802a66f5-7889-5658-8450-d647f01bea36",
+      "user_id": "d22b5970-3d48-5c77-ab32-c347cbe548eb",
+      "version": 1,
+      "family_id": "149409f3-d255-5d51-a330-4fc4cd7cd286",
+      "person_id": "65105810-390f-51c0-9532-a863b559f153",
+      "session_id": "387e5471-c156-5e39-ada8-adcc7ae93a47"
+    },
+    "acknowledgement": null
+  }
+}

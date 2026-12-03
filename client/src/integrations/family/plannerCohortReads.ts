@@ -250,6 +250,11 @@ export class PlannerCohortReads {
     });
     return this.full(checked.core.trip_id, false, { guard, revision: checked.core.trip_revision });
   }
+  private retireSupersededHeader(prior: FullFlight | null, value: number | string, loading: boolean) {
+    if (!loading || !prior?.current() || prior.published) return;
+    const trip = this.tripKey(value);
+    if (this.tripKey(prior.trip) === trip) this.repo.retireTripHeaderRead(trip);
+  }
   /** Startup's stays read and reconnect hydration join the same complete original observation. */
   private full(
     value: number | string,
@@ -264,6 +269,7 @@ export class PlannerCohortReads {
       return Promise.reject(this.blocked());
     }
     if (!loading && !this.visible(value)) return Promise.reject(this.blocked());
+    this.retireSupersededHeader(prior, value, loading);
     // Keep the native phone sheets mounted for a previously served private
     // scope. This is display continuity, never permission to skip a fresh read.
     const warm = this.loadedScope,

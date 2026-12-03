@@ -1,0 +1,112 @@
+{
+  "format": "family-hotel-booking-companion-contract-evidence.v1",
+  "stage": "B02e3c4a",
+  "date": "2026-12-01",
+  "user_timezone": "America/New_York",
+  "recorded_at": "2026-12-01T15:03:06.769111+00:00",
+  "status": "locally_qualified_private_foundation_not_deployed",
+  "implementation_commit": "baa136f25bc336aaa1816ff27cb57afef6e16331",
+  "preceding_evidence": "docs/family-integration/evidence/trek-521/b02e3c3d-timed-booking-browser.json",
+  "architecture": "Reuse normalized reservations, stay guidance, day spans, optional booking links and owned arrivals. No new business table, duplicate editable metadata or inferred appointment timestamp.",
+  "contract": {
+    "format": "family.hotel-booking-companion.v1",
+    "choices": [
+      "retain",
+      "unlink",
+      "link",
+      "create",
+      "update"
+    ],
+    "arrival_policies": [
+      "preserve",
+      "ensure",
+      "release"
+    ],
+    "omission": "preserve the complete current observed original field",
+    "explicit_null": "clear nullable fields only",
+    "guidance_precision": "existing time(0); reject fractional input rather than round",
+    "independent_fields": [
+      "reservation notes and confirmation",
+      "reservation calendar/legacy instants",
+      "stay notes",
+      "saved-location address/catalog facts",
+      "vendor metadata"
+    ]
+  },
+  "qualification": {
+    "SQL_cases": 86,
+    "shared_merge_vectors": 54,
+    "shared_companion_vectors": 23,
+    "frontend_cases": 82,
+    "existing_contract_regression_cases": 190,
+    "failed": 0,
+    "skipped": 0,
+    "candidate_schema": 222,
+    "real_Auth_TOTP_PostgREST": true,
+    "claim_injection": false,
+    "forced_migration_rollback_at_22012": true,
+    "all_prior_function_bodies_and_ACLs_unchanged": true,
+    "business_graph_unchanged_on_migration": true,
+    "legacy_hotel_timestamp_microseconds_and_vendor_integer_preserved": true,
+    "private_helpers_no_client_or_service_role_grants": true,
+    "no_public_RPCs_added": true,
+    "no_business_DML_added": true,
+    "source_frozen": true,
+    "client_TypeScript": true,
+    "lint_errors": 0,
+    "lint_warnings": 0,
+    "component_export_contract_cases": 27,
+    "cleanup": {
+      "only_owned_resources_removed": true,
+      "RAM_released": true,
+      "source_untouched": true,
+      "hosted_changes": 0
+    },
+    "SQL_proof_sha256": "ae1eff13a4d9ff63a472cc6e292c05a2505fc6cc90b8ee674e3205b540bb101f",
+    "client_report_sha256": "5a581e9e8481d97a7f742b8080af69445ed3e5447d2ebc617d5677580ed974c1",
+    "canvas_TypeScript": true,
+    "canvas_ledger_equal": true
+  },
+  "source_sha256": {
+    "client/src/integrations/family/hotelBookingCompanionContract.test.ts": "cf363491d6dda5e785f4da7258f2b72a6c409479b2cc2b0eab81ca8aa205bd00",
+    "client/src/integrations/family/hotelBookingCompanionContract.ts": "a93f4dc88841124f7a3bba2b57072db88fe2ec92cfbcaadff5467c0b2cd53039",
+    "client/tests/fixtures/hotel-booking-companion-v1.json": "bd8557b9bccf9901902c895fc70d477c4f1daf1d4b22c07b5ff8a16b0b4e030f",
+    "docs/family-integration/hotel-booking-companion-contract.md": "0dc7ae0f0adb86892c4c356812c1c77b5851c6a80ff3174e9b6d72a5b0ed4b36",
+    "supabase/migrations/20261201144554_family_hotel_booking_companion_contract.sql": "df590bf68392457dd3d35b9aa19ec3e949bbc7f1faa19c658431dcb4229b08d7",
+    "supabase/tests/hotel_booking_companion_contract.py": "133aa17cf56e29088f60c7b9256b3749c142c9b2563d3ac1d00e56c257ed1c8a"
+  },
+  "migration": {
+    "file": "supabase/migrations/20261201144554_family_hotel_booking_companion_contract.sql",
+    "local_candidate_schema": 222,
+    "hosted_applied": false,
+    "private_helpers": 3,
+    "new_business_tables": 0,
+    "existing_function_bodies_or_grants_changed": 0
+  },
+  "production": {
+    "schema_last_qualified": 210,
+    "Cloudflare_version_last_qualified": "6203bbd3-005c-41ea-9653-82b1a063187e",
+    "hosted_observation_this_batch": false,
+    "hosted_mutations": 0
+  },
+  "QA_reactivations": 0,
+  "source_published": false,
+  "Cloudflare_activated": false,
+  "normal_writer_or_reviewer_admission_changed": false,
+  "limits": [
+    "Private grammar and pure merge only: current same-Trip references, linking ownership, selected source/catalog and permissions still require the observed writer.",
+    "No writer, ledger/recovery protocol, coherent hotel read or native form admission is added in this foundation. These remain B02e3c4b-c4d.",
+    "No actual browser or hosted acceptance was run for hotel companions. Candidate migrations211-222 are local only."
+  ],
+  "next": "B02e3c4b: versioned observed atomic hotel booking/stay/link/arrival writer with current reservation and schedule authority, exact original outcomes and whole-unit proposals/review. Then B02e3c4c coherent read/shared forms/recovery, B02e3c4d actual desktop/phone browser acceptance, B02e3c5 full form qualification and B02e4 controlled compatibility/admission/rollout. Normal startup stays unchanged; TREK v5.2.2 remains deferred.",
+  "private_component": {
+    "previous_exclusions": 790,
+    "previous_rows_preserved": 790,
+    "private_exclusions": 792,
+    "new_private_paths": [
+      "supabase/migrations/20261201144554_family_hotel_booking_companion_contract.sql",
+      "supabase/tests/hotel_booking_companion_contract.py"
+    ],
+    "frontend_sources_omitted": false
+  }
+}

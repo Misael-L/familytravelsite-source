@@ -1,0 +1,219 @@
+{
+  "format": "family-release231-command-package-evidence.v1",
+  "recorded_at": "2026-12-02T18:11:44.978376+00:00",
+  "status": "locally_qualified_protected_staging_pending",
+  "operator_source_commit": "4911656ffc9138bbd3580730d9a7ba1c4187ce37",
+  "website_source_commit": "bbc4150505ac1a25b8879d38aba06cb9fecdfe02",
+  "release_id": "family-2026.12.01.1",
+  "manifest_sha256": "8c04e854d4c6030d5b3ba4433adaf2ab686f1583cdd66f7aaac5f64703e6f9b9",
+  "command_transport_and_lifecycle_tests": 43,
+  "existing_execution_contracts": 15,
+  "existing_driver_contracts": 14,
+  "real_loopback_TLS_cases": 3,
+  "actual_isolated_entrypoint_checks": [
+    {
+      "name": "offline-check",
+      "passed": true,
+      "accepted": true,
+      "allowed_local_Git_commands": 22,
+      "credential_or_network_attempts": []
+    },
+    {
+      "name": "held-execution",
+      "passed": true,
+      "accepted": false,
+      "allowed_local_Git_commands": 22,
+      "credential_or_network_attempts": [],
+      "error_type": "CommandFailure"
+    },
+    {
+      "name": "held-inspection",
+      "passed": true,
+      "accepted": false,
+      "allowed_local_Git_commands": 22,
+      "credential_or_network_attempts": [],
+      "error_type": "CommandFailure"
+    },
+    {
+      "name": "ambiguous-modes",
+      "passed": true,
+      "accepted": false,
+      "allowed_local_Git_commands": 0,
+      "credential_or_network_attempts": [],
+      "error_type": "SystemExit"
+    },
+    {
+      "name": "readiness-flip",
+      "passed": true,
+      "accepted": false,
+      "allowed_local_Git_commands": 0,
+      "credential_or_network_attempts": [],
+      "error_type": "CommandFailure"
+    },
+    {
+      "name": "legacy-profile",
+      "passed": true,
+      "accepted": false,
+      "allowed_local_Git_commands": 0,
+      "credential_or_network_attempts": [],
+      "error_type": "CommandFailure"
+    },
+    {
+      "name": "changed-operator",
+      "passed": true,
+      "accepted": false,
+      "allowed_local_Git_commands": 0,
+      "credential_or_network_attempts": [],
+      "error_type": "CommandFailure"
+    },
+    {
+      "name": "changed-window",
+      "passed": true,
+      "accepted": false,
+      "allowed_local_Git_commands": 0,
+      "credential_or_network_attempts": [],
+      "error_type": "CommandFailure"
+    },
+    {
+      "name": "changed-lifetime",
+      "passed": true,
+      "accepted": false,
+      "allowed_local_Git_commands": 0,
+      "credential_or_network_attempts": [],
+      "error_type": "CommandFailure"
+    },
+    {
+      "name": "other-QA-actor",
+      "passed": true,
+      "accepted": false,
+      "allowed_local_Git_commands": 0,
+      "credential_or_network_attempts": [],
+      "error_type": "CommandFailure"
+    },
+    {
+      "name": "changed-runtime",
+      "passed": true,
+      "accepted": false,
+      "allowed_local_Git_commands": 11,
+      "credential_or_network_attempts": [],
+      "error_type": "CommandFailure"
+    },
+    {
+      "name": "changed-recovery",
+      "passed": true,
+      "accepted": false,
+      "allowed_local_Git_commands": 11,
+      "credential_or_network_attempts": [],
+      "error_type": "CommandFailure"
+    },
+    {
+      "name": "unknown-profile-field",
+      "passed": true,
+      "accepted": false,
+      "allowed_local_Git_commands": 0,
+      "credential_or_network_attempts": [],
+      "error_type": "CommandFailure"
+    }
+  ],
+  "native_QA": {
+    "passed": 2,
+    "schemas": [
+      210,
+      231
+    ],
+    "observations": [
+      {
+        "schema": 210,
+        "real_password_and_TOTP": true,
+        "issued_user_JWT_unchanged": true,
+        "wrong_account_refused_before_HTTP": true,
+        "real_old_token_rejected": true,
+        "QA_disabled": true,
+        "SQL_sessions": 0,
+        "unrelated_actor_unchanged": true,
+        "client_credentials_erased": true,
+        "closeout_sha256": "99e375c04d6da1cf6f61767d62101a745ce2ec93519e67d4a8c7c509758e9fb9"
+      },
+      {
+        "schema": 231,
+        "real_password_and_TOTP": true,
+        "issued_user_JWT_unchanged": true,
+        "wrong_account_refused_before_HTTP": true,
+        "real_old_token_rejected": true,
+        "QA_disabled": true,
+        "SQL_sessions": 0,
+        "unrelated_actor_unchanged": true,
+        "client_credentials_erased": true,
+        "closeout_sha256": "1be5c2696216c22de28262da44b4bd6e139ba0b354d62d7f4bc9dadbc8e81777"
+      }
+    ],
+    "real_GoTrue_Postgres_TOTP": true,
+    "actual_user_JWTs_forwarded_unchanged": true,
+    "HTTP_and_SQL_transports_mapped_only_to_owned_local_fixture": true,
+    "production_credential_acquisition_modeled": true,
+    "production_Family_session_binding_not_exercised": true,
+    "actual_full_release_not_exercised": true,
+    "owned_RAM_and_service_cleanup": {
+      "only_owned_resources_removed": true,
+      "RAM_released": true,
+      "source_untouched": true,
+      "hosted_changes": 0
+    }
+  },
+  "exact_previous_frozen186_case_acceptance_reused": true,
+  "App_inputs_and_compiled_artifact_unchanged": true,
+  "controls": {
+    "source_identity_covers_all_operator_code": true,
+    "controls_committed_through_website_evidence": true,
+    "complete_profile_committed_through_website_evidence": true,
+    "SQL_readback_credential_before_first_QA_write": true,
+    "actor_lock_shared_across_packages": true,
+    "independent_retirement_on_partial_open_interrupt_and_client_close_failure": true,
+    "inspection_never_applies_rebinds_resumes_or_reopens": true,
+    "inspection_includes_explicit_temporary_QA_Auth_lifecycle": true,
+    "max_release_seconds": 600,
+    "credential_lifetime_seconds": 300,
+    "capture_timeout_seconds": 240,
+    "capture_copy_exclusive_private_and_rehashed": true,
+    "no_source_publication_or_Worker_activation_code": true
+  },
+  "source_sha256": {
+    "scripts/backend/release231_command.py": "44a3efcabde2ebb893edd6eb365246eea24a8858633d2718db5b9303fdf96a4b",
+    "scripts/backend/release231_runtime.py": "40f462522211562d5de48152820a4d9380b82b7e96d97e5aa7d536185f697c01",
+    "scripts/backend/release231_command.test.py": "11ce0605fa1d610f70b6c2207b047c58236f6ab31569ca25bd0792b7141196ff",
+    "supabase/tests/release231_qa_lifecycle.py": "98af48bc616b68d91a1e326a55801ba80d9755af112dee0dd97cd87ecd62a34b"
+  },
+  "source_boundary": {
+    "private_exclusions": 857,
+    "all_previous853_rows_and_bytes_preserved": true,
+    "new_canonical_private_paths": 4,
+    "frozen_website_scope_remains_848": true
+  },
+  "manual_source_review": {
+    "account_scope_and_credential_boundaries_checked": true,
+    "specialized_review_agent_available": false
+  },
+  "private_proof_sha256": {
+    "command-tests-final-v2.log": "3fbeea40dd2b358f67980f55a6ad428b6f6a073bca1d81db51a6b36d80546195",
+    "execution-regression.log": "0a68c8e523ff4149a7a47ace7db1b5f8872a392ecb4dd25017499518555bec5e",
+    "driver-regression.log": "9720dbf637e397fed9857627839b46b0a54475adf2bd212df88c4763a76a944d",
+    "package-proof-v2.json": "47660d5b73f7381f246527ab1f6adc0886c80578784061fd20e66aa54279af5e",
+    "entrypoint-audit-proof-v2.json": "ec75fcde149697a3ccc01e208de06fd24e28473b0354cbaf3ec43b15cd654bbe"
+  },
+  "native_private_proof_sha256": "bfe626c9b9ac6a1dbfc1f5b29b0eda9790ad609fcdd02c8d25514683802805c2",
+  "native_cleanup_sha256": "5243b201679818bfb4717a7728db5202117584d2bb2c8ad63e3e2af8d62ff4f2",
+  "retained_service_observation_reused": true,
+  "approved_backup_archive_and_inventories_rechecked": true,
+  "full_media_verification_reused_without_new_media_payload_rehash": true,
+  "hosted_preflight_pending": true,
+  "execute_ready": false,
+  "candidate_version": null,
+  "hosted_acceptance": false,
+  "full_release_admission": false,
+  "hosted_changes": 0,
+  "hosted_QA_reactivations": 0,
+  "source_published": false,
+  "Cloudflare_uploaded": false,
+  "Cloudflare_activated": false,
+  "next": "B02e4c3b3: qualify protected inactive Cloudflare staging from the exact frozen3802-file artifact; verify deployment/version metadata, Access and the unchanged active predecessor. Then fresh hosted preimage/session checks, exact backend execution/inspection, hosted product acceptance and corresponding-source publication/activation. The command package stays non-executable until staging is qualified. TREK v5.2.2 stays deferred."
+}

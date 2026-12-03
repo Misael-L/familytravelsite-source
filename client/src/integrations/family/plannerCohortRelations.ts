@@ -1,4 +1,5 @@
 import type { FamilyIdentityRegistry } from './identity';
+import type { RetainedOrdinaryLinks } from './ordinaryBookingRelations';
 import type { ProjectedPlannerState } from './plannerProjection';
 import { FamilyApiError } from './repository';
 
@@ -6,7 +7,8 @@ import { FamilyApiError } from './repository';
 export function reconcilePlannerResources<T extends Record<string, unknown[]>>(
   resources: T,
   state: ProjectedPlannerState,
-  ids: FamilyIdentityRegistry
+  ids: FamilyIdentityRegistry,
+  retainedBookings: RetainedOrdinaryLinks = new Map()
 ): T {
   const trip = ids.register('trip', state.trip_id),
     pool = new Set(state.locations.map((l) => ids.register('place', l.id))),
@@ -24,10 +26,10 @@ export function reconcilePlannerResources<T extends Record<string, unknown[]>>(
       'planner_resource_identity',
       'A retained attachment/booking/cost link needs an explicit identity bridge.'
     );
-  const place = (value: unknown) => {
+  const place = (value: unknown, retained?: number | null) => {
     if (value == null) return value;
     if (typeof value !== 'number' || !Number.isSafeInteger(value)) throw invalid();
-    if (pool.has(value)) return value;
+    if (pool.has(value) || value === retained) return value;
     const saved = aliases.get(value);
     if (saved === undefined) throw invalid();
     return saved;
@@ -39,12 +41,19 @@ export function reconcilePlannerResources<T extends Record<string, unknown[]>>(
         if (!raw || typeof raw !== 'object') throw invalid();
         const row = { ...raw } as Record<string, unknown>;
         if ('trip_id' in row && row.trip_id !== trip) throw invalid();
-        for (const k of ['place_id', 'accommodation_place_id']) if (k in row) row[k] = place(row[k]);
-        if (row.assignment_id != null && (typeof row.assignment_id !== 'number' || !visits.has(row.assignment_id)))
+        const retained =
+          key === 'reservations' && typeof row.id === 'number' ? retainedBookings.get(row.id) : undefined;
+        for (const k of ['place_id', 'accommodation_place_id'])
+          if (k in row) row[k] = place(row[k], k === 'place_id' ? retained?.place : undefined);
+        if (
+          row.assignment_id != null &&
+          (typeof row.assignment_id !== 'number' ||
+            (!visits.has(row.assignment_id) && row.assignment_id !== retained?.visit))
+        )
           throw invalid();
         if ('linked_place_ids' in row) {
           if (!Array.isArray(row.linked_place_ids)) throw invalid();
-          row.linked_place_ids = row.linked_place_ids.map(place);
+          row.linked_place_ids = row.linked_place_ids.map((value) => place(value));
         }
         return row;
       }),

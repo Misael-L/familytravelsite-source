@@ -74,6 +74,8 @@ function approvedWriterProfile(value, pair) {
       primaryPolicy.mexicoPreview,
       primaryPolicy.plannerCandidate,
       primaryPolicy.plannerProduction,
+      primaryPolicy.bookingCandidate,
+      primaryPolicy.bookingProduction,
     ].includes(value)
   ) {
     if (pair.policy !== 'family-primary' || pair.originSha256 !== primaryPolicy.originSha256) refuse();

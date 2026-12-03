@@ -1,0 +1,115 @@
+{
+  "format": "family-booking-review-recovery-evidence.v1",
+  "stage": "B02e3b2",
+  "date": "2026-12-01",
+  "user_timezone": "America/New_York",
+  "recorded_at": "2026-12-01T09:37:38.659019+00:00",
+  "status": "locally_qualified_exact_review_dispatch_recovery_not_deployed",
+  "implementation_commit": "125b644a9a5ab8547c90bf0b0e7090bd8f2e67bb",
+  "preceding_evidence": "docs/family-integration/evidence/trek-521/b02e3b1-booking-unit-native-save.json",
+  "architecture": [
+    "An immutable private cancellation ledger records one exact reviewer operation per actor. Its proposal FK owns the Trip relationship, avoiding a second stored Trip key. Actor/Person/proposal/scope/digest binding, current private sessions, RLS and revoked direct table access preserve Family boundaries. All FK lookup paths are indexed.",
+    "Cancellation concerns an unknown original review dispatch, not the proposal. It leaves the Family proposal pending and reviewable by a fresh operation. Existing completed approval/rejection and superseding Family decisions remain final. The same Trip aggregate lock serializes review, cancellation and proposer withdrawal.",
+    "The existing v1 reviewer writer gains only one cancellation guard immediately after its reviewed Trip lock. Its ACL and every other prior function body/ACL remain unchanged. The migration asserts the exact source lock boundary. Historical v1 outcome grammar stays unchanged; a new v2 outcome explicitly represents cancellation.",
+    "Typed review commands retain the proposal-author booking identity separately from the reviewer operation. Receipts are checked against the author operation, booking, action and accept/reject choice; outcomes also bind source, Trip, Family, Person, actor, proposal and review operation. The original sign-in is required to execute; a successor may inspect or cancel its own original.",
+    "Browser review originals use opaque queue schema8 and a separate v7 journal domain. Exact frozen v6 readers hold v7 pending and refuse rewriting it. All six older domains and their writer bytes are preserved. Review originals are stored before dispatch and pending cancellation is stored before its network request.",
+    "Exclusive locking and compare-and-set retain exact originals through response loss, proof-write failure, actor/source/session changes and superseding decisions. Cold recovery works while the complete planner read is held and can resume cancellation with only the journal row. Explicit confirmation explains that cancelling the attempt does not decide its proposal.",
+    "Complete native review entry/editing and full ordinary fields remain B02e3c. The normal bootstrap and primary HTTPS writer allowlist are unchanged; this qualification does not admit the new reviewer or complete booking writer into production."
+  ],
+  "validation": {
+    "real_SQL_Auth_TOTP_REST_cases": 33,
+    "frontend_cases": 1157,
+    "frontend_files": 36,
+    "new_review_recovery_cases": 29,
+    "new_archive_compatibility_cases": 2,
+    "total_archive_cases": 21,
+    "source_export_cases": 27,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "forced_migration_rollback": true,
+    "all_prior_function_ACLs_unchanged": true,
+    "all_other_prior_function_bodies_unchanged": true,
+    "existing_writer_delta": "one cancellation guard after the same Trip lock; ACL unchanged",
+    "actual_Auth_TOTP_PostgREST": true,
+    "claim_injection": false,
+    "concurrent_cancel_review_and_competing_review_cases": true,
+    "current_session_Trash_and_Family_access_cases": true,
+    "SQL_checks": "Owned fixture checks private ledger RLS, raw-table denial, public/private EXECUTE grants, definer search_path, immutable rows and proposal/Trip/Family binding; FK indexes are explicit in the reviewed migration.",
+    "client_TypeScript": true,
+    "targeted_lint_errors": 0,
+    "targeted_lint_warnings": 0,
+    "frozen_v6_body_sha256": "5d29cfeb2f35e0c05bdfeb7db0ec39574ca4bff05ef821260b866727111304c2",
+    "frontend_method": "Actual Axios adapter/typed handler and IndexedDB queue/journal with injected RPC ledger; JSDOM uses the shared confirmation control. This is not native governance editor, real browser or hosted acceptance.",
+    "fixture_origin": "UUID-remapped owned real-service wire shapes; canonical UUID arrays re-sorted. The command digest is opaque, and this synthetic fixture is never executed against a database.",
+    "owned_fixture_cleanups": [
+      {
+        "fixture_suffix": "a",
+        "only_owned_resources_removed": true,
+        "RAM_released": true,
+        "source_untouched": true,
+        "hosted_changes": 0
+      },
+      {
+        "fixture_suffix": "b",
+        "only_owned_resources_removed": true,
+        "RAM_released": true,
+        "source_untouched": true,
+        "hosted_changes": 0
+      }
+    ],
+    "backend_proof_sha256": "7abf91b9ce2f5a3c35bbe753085fba6a4d50ac7d4c1146ce5e58f2a744afeb7b",
+    "frontend_report_sha256": "5e814b01bb98bb082226f99c57e495be08fb99078f2fa88122a7a00ccbbc61d7",
+    "repeated_runs_counted_once": true
+  },
+  "source_sha256": {
+    "client/src/db/originalCommandArchive.test.ts": "3fa648514e40e580ecd0a56065f291bb8b6c547f2ab854cccee3533f110da9a4",
+    "client/src/db/originalCommandArchive.ts": "030ba5983d591e3b0487bcc4d0cf04795992a9501e5a050e8094abbffde1ca4e",
+    "client/src/integrations/family/bookingUnitHandler.ts": "c3d6ef397a957f06d35a24dfd89ded90dd885cae9f4eb9aed5bbd25c2190d3d6",
+    "client/src/integrations/family/bookingUnitReviewContract.ts": "c0b7090533586472630a62aa5c142f2ee93dadcdbfd8e03274b336d94ab1cb6a",
+    "client/src/integrations/family/bookingUnitReviewHandler.ts": "76aadcc597b25a8a2a094d7faed52fb337feb58bd00cf620b5b4eca7636375fd",
+    "client/src/integrations/family/bookingUnitReviewQueue.ts": "d31eb42775f5e00e79d4e40069923d39aad6c62fdf91daea42765ad3b2214602",
+    "client/src/integrations/family/bookingUnitReviewRecovery.test.tsx": "b687d1caa0968ff5eec12afa00b4d1113f565f45ac7ca421a4611f828b1fd0db",
+    "client/src/integrations/family/bookingUnitReviewRecovery.ts": "ae2b345f97a1f9cae375292a01a3983c0d903df32c8a0e802cc5607ae32f4ede",
+    "client/src/integrations/family/bookingUnitReviewTransport.ts": "6f417446bce31bc2bbce0c319c3c4b82d2527f95f03121b88806097e4a147ff1",
+    "client/src/integrations/family/planApiHandler.ts": "8b18d505a946cd193a6441f100f75acfd701fa3a3bc11eef44da4d1ab22938d8",
+    "client/src/integrations/family/plannerBookingUnitReviewRecovery.ts": "030a28027a9b9f27b4d7cf11327c60bc671183a3484dcf8bdd18e9b7897ea0bc",
+    "client/src/integrations/family/plannerCommandRecovery.ts": "c74e0037985ae24965a33311edec34814e4f416dffa8af268e086716558ae214",
+    "client/tests/fixtures/originalCommandArchive-f82f5d0.ts": "f55166355a80b8810c6e6e8fb2d36e98cef853920d0f3410daa518a5f38692b4",
+    "client/tests/helpers/fixtures/bookingUnitReviews.json": "101ec4694ddc59ec357d2e81046a796231f217c1125552b95dc5fbdb9ebacb21",
+    "supabase/migrations/20261201092122_family_booking_unit_review_recovery.sql": "f2345c96c0cc4191782ae4202475f04291b6483325432cccefe2ea48d567b43f",
+    "supabase/tests/booking_unit_review_recovery.py": "fcdf9d522cf5398ed5cc864f17b4c0a17ed4345e2c13c8910d41f83024574b02"
+  },
+  "private_component": {
+    "previous_exclusions": 772,
+    "previous_rows_preserved": 772,
+    "new_private_paths": [
+      "supabase/migrations/20261201092122_family_booking_unit_review_recovery.sql",
+      "supabase/tests/booking_unit_review_recovery.py"
+    ],
+    "private_exclusions": 774,
+    "frontend_sources_omitted": false
+  },
+  "migration": {
+    "path": "supabase/migrations/20261201092122_family_booking_unit_review_recovery.sql",
+    "sha256": "f2345c96c0cc4191782ae4202475f04291b6483325432cccefe2ea48d567b43f",
+    "candidate_schema": 214,
+    "hosted_applied": false
+  },
+  "production": {
+    "schema_last_qualified": 210,
+    "Cloudflare_version_last_qualified": "6203bbd3-005c-41ea-9653-82b1a063187e",
+    "hosted_observation_this_batch": false,
+    "hosted_mutations": 0
+  },
+  "QA_reactivations": 0,
+  "source_published": false,
+  "Cloudflare_activated": false,
+  "normal_writer_or_reviewer_admission_changed": false,
+  "qualification_limits": [
+    "The reviewer entry/editor UI and complete ordinary booking field acceptance remain B02e3c; B02e3 and B02 are open.",
+    "The final 33 real-service and 1,157 frontend cases are counted once. Earlier runs and focused rechecks are not added.",
+    "The source export tests qualify packaging behavior; the final exact local component export/scan are recorded in the private handoff proof. No publication, hosted migration or activation occurred."
+  ],
+  "next": "B02e3c: finish complete ordinary booking fields and native proposal/review acceptance using the qualified save/review originals. Preserve explicit Person selection, Direct/Propose intent and complete companion refusals; do not lift writer admission early. B02e4 remains real backend/browser acceptance and controlled rollout. B02 and B03/B04 dependencies remain open; TREK v5.2.2 stays deferred."
+}

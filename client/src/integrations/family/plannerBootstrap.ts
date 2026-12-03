@@ -1,3 +1,4 @@
+import { completeBookingProfileEnabled } from './completeBookingProfile';
 import { completePlannerQualificationEnabled } from './completePlannerQualification';
 import { primaryCoreMode } from './corePrimaryProfile';
 import {
@@ -24,10 +25,21 @@ export function isPlannerRequest(path: string): boolean {
 /** One composition owns transport dispatch, native ports and the route controller together. */
 export function installFamilyPlanner(repo: FamilyFrontendRepository, application: FamilyHandler) {
   const complete = completePlannerQualificationEnabled();
+  const bookings = completeBookingProfileEnabled();
   const recovery = packingRecoveryQualificationEnabled();
   const bags = packingBagQualificationEnabled() || recovery;
   const cohort = createFamilyPlannerCohort(repo, {
     completePlanner: complete,
+    bookingAllocations: bookings,
+    bookingUnits: bookings,
+    nativeBookingControls: bookings,
+    bookingReview: bookings,
+    ordinaryBookings: bookings,
+    timedBookingRead: bookings,
+    timedBookings: bookings,
+    hotelBookingRead: bookings,
+    hotelBookings: bookings,
+    bookingConversions: bookings,
     stayManagement: complete,
     transportForms: complete,
     bagManagement: bags,

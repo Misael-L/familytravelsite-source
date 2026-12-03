@@ -3,7 +3,7 @@
   "component": "website",
   "default_action": "retain_exact_git_blob_and_executable_bit",
   "required_map_profile": "maplibre-only-v1",
-  "scope_review_source_commit": "e6759fe7b4cf69992a1e69aeaa27d7e97fa3a37b",
+  "scope_review_source_commit": "56c61bd1880ef2d9cb27e4f2d80efa0c434d497c",
   "scope_decision": "Retain the complete website/client/API/build source. Exclude only this exact reviewed private backend and operational-plan set. No backend licence grant or production activation is inferred.",
   "mandatory_prefixes": [
     "client/",
@@ -34,7 +34,7 @@
     "scripts/family/website-source-publication-policy.json",
     "scripts/family/website_component_source.py"
   ],
-  "exclusions_sha256": "b0c920f91871026ddac188e3d37d4cd0772b57bddf458b758e3570a584e26fe2",
+  "exclusions_sha256": "40d3c8e0ca1e73828de4adac6bea2493728afa093628d2b3eaccd931ffc2d4d2",
   "exclusions": [
     {
       "path": ".cursor/plans/existing-family-backend-integration.plan.md",
@@ -135,6 +135,13 @@
       "reason": "separate_private_backend_component"
     },
     {
+      "path": "docs/backend-origin/named-time-zone-catalog.md",
+      "mode": "100644",
+      "bytes": 9369,
+      "sha256": "cc7359d794a3cb7f34080578436c509562eff2bf34fe634d8f4dfe3d4d8f1abe",
+      "reason": "separate_private_backend_component"
+    },
+    {
       "path": "docs/backend-origin/patches/approve-access-request-authority.patch",
       "mode": "100644",
       "bytes": 1454,
@@ -205,6 +212,13 @@
       "reason": "separate_private_backend_component"
     },
     {
+      "path": "docs/backend-origin/planner-shared-read-guard.md",
+      "mode": "100644",
+      "bytes": 7484,
+      "sha256": "8fe19255eaa13dffb9429eacb6852c6d8a229cece99fae90634900f82117cc20",
+      "reason": "separate_private_backend_component"
+    },
+    {
       "path": "docs/backend-origin/release195-execution-procedure.md",
       "mode": "100644",
       "bytes": 13297,
@@ -230,6 +244,41 @@
       "mode": "100644",
       "bytes": 5029,
       "sha256": "6cde0bff40377b19848991f4e6b4d6071f447acf153c1b41edbda16120331472",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "docs/backend-origin/release231-command-catalog.json",
+      "mode": "100644",
+      "bytes": 80579,
+      "sha256": "5e73f6328ccff09e2e2a7245f3e4cc81a9b5de089792b8be28ec3adf8d27a930",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "docs/backend-origin/release231-migrations.json",
+      "mode": "100644",
+      "bytes": 6301,
+      "sha256": "0fcb92139c0fec6ed6fbbd66fe0097215fc556f775d511586cebce01fd47ee57",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "docs/backend-origin/release232-migrations.json",
+      "mode": "100644",
+      "bytes": 524,
+      "sha256": "a9ce8149ed1d6560428fc39f99ba6ff11e124026ee24421e235258848c3a2b4c",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "docs/backend-origin/release233-migrations.json",
+      "mode": "100644",
+      "bytes": 614,
+      "sha256": "8967c878389166a4adacfb06266b2a5e65cfa19b74d5289ef8975ad54b0f0c40",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "docs/backend-origin/release233-reader-revisions.json",
+      "mode": "100644",
+      "bytes": 2244,
+      "sha256": "20e7882bdafdb4e1a97f199fa3d5bf75b39f172ee926241d0dbba9bf32b45edb",
       "reason": "separate_private_backend_component"
     },
     {
@@ -1451,6 +1500,20 @@
       "reason": "separate_private_backend_component"
     },
     {
+      "path": "scripts/backend/release210_admission.py",
+      "mode": "100644",
+      "bytes": 3513,
+      "sha256": "d918525a4f405a40df4cf42d6ffcc0fc5fcbe86e5693fe9d86bbfd93882f3854",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release210_admission.test.py",
+      "mode": "100644",
+      "bytes": 10806,
+      "sha256": "9db411051c6204a9fad114f7f628ea5f8d1f7dd2622d44dff39d007166173b2b",
+      "reason": "separate_private_backend_component"
+    },
+    {
       "path": "scripts/backend/release210_driver.py",
       "mode": "100644",
       "bytes": 21661,
@@ -1493,6 +1556,48 @@
       "reason": "separate_private_backend_component"
     },
     {
+      "path": "scripts/backend/release210_product_browser.mjs",
+      "mode": "100644",
+      "bytes": 28743,
+      "sha256": "170102440483c6860fcaa07200777defa9f2fe64091ef9a6f6601077aceb35d1",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release210_product_hosted.py",
+      "mode": "100644",
+      "bytes": 11739,
+      "sha256": "1b08600bef4ecd3f3c4c5130b33b6d495ccbe9d32a87011d3c9bd57a703ff545",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release210_product_run.mjs",
+      "mode": "100644",
+      "bytes": 3829,
+      "sha256": "ec02dbb4f66996cd7ee25594f158d53d51fd4a0054b7ede17b3937ae21b19b81",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release210_product_scope.mjs",
+      "mode": "100644",
+      "bytes": 12225,
+      "sha256": "22739c8df832b86b2c6f45786675f7abeb4b83ccb711fd324d3a59dd5e581d51",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release210_product_scope.test.mjs",
+      "mode": "100644",
+      "bytes": 12314,
+      "sha256": "ee836732f2e60bf25b35289824285cf5a998b51129c5279f1a6b3a4b18162989",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release210_qualification.py",
+      "mode": "100644",
+      "bytes": 11976,
+      "sha256": "ff9275ea327e913cfe7f26db97024a89e96735ea827bcb43a13d01041387294a",
+      "reason": "separate_private_backend_component"
+    },
+    {
       "path": "scripts/backend/release210_sequence.py",
       "mode": "100644",
       "bytes": 12189,
@@ -1504,6 +1609,251 @@
       "mode": "100644",
       "bytes": 25541,
       "sha256": "95e097154eb4820d64752e2583cf97815ffde56d09fb31fc1f06445c90e762b4",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release231_admission.py",
+      "mode": "100644",
+      "bytes": 3685,
+      "sha256": "c0fad556e69bae9e3181e7154da8f19a892da4c02ed773c3d38e08f335a244a2",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release231_admission.test.py",
+      "mode": "100644",
+      "bytes": 11482,
+      "sha256": "a8f62484ee1cfa97b8a8b11e6b848227305dd3ab04d7c2bf83547ace7e5b77ed",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release231_batch_command.test.py",
+      "mode": "100644",
+      "reason": "separate_private_backend_component",
+      "bytes": 6994,
+      "sha256": "a11e054b8bb15503abfd8a943697d9630a25efff6fc73aecb35aeb9e9e840c0b"
+    },
+    {
+      "path": "scripts/backend/release231_batch_driver.py",
+      "mode": "100644",
+      "reason": "separate_private_backend_component",
+      "bytes": 4181,
+      "sha256": "aa2babe782d152adbe2a1ae8bb4349abffe34dd83ffce98c75973e84a29752ea"
+    },
+    {
+      "path": "scripts/backend/release231_batch_qualification.py",
+      "mode": "100644",
+      "reason": "separate_private_backend_component",
+      "bytes": 5292,
+      "sha256": "c8894e63ac66508a629b49b6cbfaeaf13569663751b414b8e05491624056d193"
+    },
+    {
+      "path": "scripts/backend/release231_batches.py",
+      "mode": "100644",
+      "bytes": 2911,
+      "sha256": "088d9b28c88d21b9d0bc23946d69b6bcf2b1f27bff7786bfa4397cafd86cbcfe",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release231_batches.test.py",
+      "mode": "100644",
+      "bytes": 5864,
+      "sha256": "a4401cac96e2a2024ad7cdb3da01d8f73ca0c67c9dd8c6526e726c05a6cb7c1f",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release231_closeout.py",
+      "mode": "100644",
+      "bytes": 3933,
+      "sha256": "86b432fc1541882b18596d8ad13638d53b652eaeaf5bde1be09c034d501d0390",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release231_closeout.test.py",
+      "mode": "100644",
+      "bytes": 7497,
+      "sha256": "ed0333e6ec50ac19d5060897b52db9b0e75feb753fdacab6a31fada8eccb9fef",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release231_command.py",
+      "mode": "100644",
+      "bytes": 19002,
+      "sha256": "d9ca23369868fe546ba4c8cd7db9a1be557ac4323f94f3c56d8e5af5a9e18c7f",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release231_command.test.py",
+      "mode": "100644",
+      "bytes": 43865,
+      "sha256": "29bb72158cd8ddaa467996c704a9e4411dcc62b9145753ffcffd11f1323c01ff",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release231_controls.test.py",
+      "mode": "100644",
+      "bytes": 8149,
+      "sha256": "c638f098a0e82b3b80f516d286ef160f7b566729267c6e8710991e526e02e7a5",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release231_driver.py",
+      "mode": "100644",
+      "bytes": 23168,
+      "sha256": "4195fdeaf98322fc5d5d6c954d4a47a9b3976ac369384600c917057c876d592d",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release231_driver.test.py",
+      "mode": "100644",
+      "bytes": 12534,
+      "sha256": "16d375a4aebe30a6fd480b064a5f83dec014004582dd24d826807e430e96d6dd",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release231_execution.py",
+      "mode": "100644",
+      "bytes": 14078,
+      "sha256": "01a72fb1f58580f40408f14c748e1cbd076c8bcdc21df026597bef185b3e8753",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release231_execution.test.py",
+      "mode": "100644",
+      "bytes": 16947,
+      "sha256": "03efc3f9df98e5907fd26b52740fee5de5d936d347c95ab499db6111d1298b70",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release231_journal.py",
+      "mode": "100644",
+      "bytes": 19585,
+      "sha256": "1a94280a35d59b73effe04ad1db26c77f63578cc7ef3f295f89743b423f559b9",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release231_maintenance.py",
+      "mode": "100644",
+      "bytes": 22109,
+      "sha256": "6a308f0db1525bcf9ff71260e367f5beece16be4cac7cee4f6d936f5fa9ac687",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release231_media.py",
+      "mode": "100644",
+      "bytes": 3435,
+      "sha256": "0c5a0d6a9ec4b8a573283aa2757479733f13bb4719630617ad7ebf104e529893",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release231_operator.py",
+      "mode": "100644",
+      "bytes": 1583,
+      "sha256": "86fee4c3f058e48c28acc51392f8573e3f413e90971a5f011bcf6483b6b9ab59",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release231_owner.test.py",
+      "mode": "100644",
+      "bytes": 6398,
+      "sha256": "51716acd4cba4342705d7c60ea20ec144dc9c981f4be55598eee882c9e56e473",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release231_packet.py",
+      "mode": "100644",
+      "bytes": 6651,
+      "sha256": "59d1b964ed6a41aa52e3b7c57e1a97e0e3c6cfb30d00cdead7131860e87f46fa",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release231_qualification.py",
+      "mode": "100644",
+      "bytes": 19282,
+      "sha256": "99f57882be534bec61199eb509d3adb0be5dbcc369d079e7df2255f613215ae3",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release231_qualification.test.py",
+      "mode": "100644",
+      "bytes": 9861,
+      "sha256": "9905fa6f7faefeaf64e083a224379141c61337237e2919d2e176c536741ce36a",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release231_recovery.py",
+      "mode": "100644",
+      "bytes": 6874,
+      "sha256": "e6aff88af259ec134a9c32db9386d7f8222e0338b2a3f58309d9a037d7f9d0e3",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release231_runtime.py",
+      "mode": "100644",
+      "bytes": 27439,
+      "sha256": "63628b12e7c0d5796ad00a88e42d49e191aa9bec3027197986a06c73f1a4c4bd",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release231_sequence.py",
+      "mode": "100644",
+      "bytes": 12777,
+      "sha256": "e71fb1215a5b5f7aaf94a86575910d984fd4518beb6bf06476b03263c3612272",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release231_sequence.test.py",
+      "mode": "100644",
+      "bytes": 34945,
+      "sha256": "f2f9c0e7f67bbf55c1264a4496674b45776c4ea9b26b85a123cdd29c57613723",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release231_staging.py",
+      "mode": "100644",
+      "bytes": 17635,
+      "sha256": "03880619625a7200ffe178c6efd79ead6aa85444277455e754ca02be9c881aa9",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release231_staging.test.py",
+      "mode": "100644",
+      "bytes": 9135,
+      "sha256": "7a6e00a17841d5c9560990a3399ff41da703bb8d3967a337c088232c1dc6c3b9",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release231_timing.py",
+      "mode": "100644",
+      "bytes": 991,
+      "sha256": "1d955e65339e29d2d68a38865f45ae1ac458924beb8963467179d2b96ed5a539",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release232_zone.py",
+      "mode": "100644",
+      "bytes": 19500,
+      "sha256": "42e9ca766c3960046f6314283d0192745c1b6a777426a41c8024e3e5db07b600",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release232_zone.test.py",
+      "mode": "100644",
+      "bytes": 6006,
+      "sha256": "4f07f7133e2aa9018edb62ecc5e6871fedcf365598a574af2bded24a0a35b38e",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release233_reads.py",
+      "mode": "100644",
+      "bytes": 21383,
+      "sha256": "917597be8da42bea80138a71deb5c7751f9b3336d3283d94797b1758e37309c0",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release233_reads.test.py",
+      "mode": "100644",
+      "bytes": 16529,
+      "sha256": "1a11cc77adeff2171e68020c1fdcd992b3e09eb65d237cc858fb1c66fc22cde9",
       "reason": "separate_private_backend_component"
     },
     {
@@ -1624,6 +1974,48 @@
       "bytes": 3053,
       "sha256": "6d4e44daf06a9e9727b60bd12bf5b7e178386ce97a62c55b0cc415b37cfe7536",
       "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/family/release231_controls.test.py",
+      "mode": "100644",
+      "bytes": 8149,
+      "sha256": "c638f098a0e82b3b80f516d286ef160f7b566729267c6e8710991e526e02e7a5",
+      "reason": "exact_copy_of_private_backend_component"
+    },
+    {
+      "path": "scripts/family/release231_maintenance.py",
+      "mode": "100644",
+      "bytes": 22109,
+      "sha256": "6a308f0db1525bcf9ff71260e367f5beece16be4cac7cee4f6d936f5fa9ac687",
+      "reason": "exact_copy_of_private_backend_component"
+    },
+    {
+      "path": "scripts/family/release231_media.py",
+      "mode": "100644",
+      "bytes": 3435,
+      "sha256": "0c5a0d6a9ec4b8a573283aa2757479733f13bb4719630617ad7ebf104e529893",
+      "reason": "exact_copy_of_private_backend_component"
+    },
+    {
+      "path": "scripts/family/release231_operator.py",
+      "mode": "100644",
+      "bytes": 1583,
+      "sha256": "86fee4c3f058e48c28acc51392f8573e3f413e90971a5f011bcf6483b6b9ab59",
+      "reason": "exact_copy_of_private_backend_component"
+    },
+    {
+      "path": "scripts/family/release231_owner.test.py",
+      "mode": "100644",
+      "bytes": 6398,
+      "sha256": "51716acd4cba4342705d7c60ea20ec144dc9c981f4be55598eee882c9e56e473",
+      "reason": "exact_copy_of_private_backend_component"
+    },
+    {
+      "path": "scripts/family/release231_recovery.py",
+      "mode": "100644",
+      "bytes": 6874,
+      "sha256": "e6aff88af259ec134a9c32db9386d7f8222e0338b2a3f58309d9a037d7f9d0e3",
+      "reason": "exact_copy_of_private_backend_component"
     },
     {
       "path": "scripts/fill_workspace_es419.py",
@@ -3390,6 +3782,195 @@
       "reason": "separate_private_backend_component"
     },
     {
+      "path": "supabase/migrations/20261201071334_family_reservation_travelers.sql",
+      "mode": "100644",
+      "bytes": 3851,
+      "sha256": "dea133f5f913e4bc8690478b288b48bc30a55e6c375a5feb5da1e8d4fd26ae7c",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261201073931_family_observed_booking_units.sql",
+      "mode": "100644",
+      "bytes": 39897,
+      "sha256": "3afb64baeedd58164a30e38691277fc7b9b01e66a3d84c82de637c96dc4496fb",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261201082505_family_booking_unit_planner_read.sql",
+      "mode": "100644",
+      "bytes": 2760,
+      "sha256": "8ec7a262f53bea90e891847cb0acb1207f0b2f15a6eafa59a791d8071afbbb64",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261201092122_family_booking_unit_review_recovery.sql",
+      "mode": "100644",
+      "bytes": 7663,
+      "sha256": "f2345c96c0cc4191782ae4202475f04291b6483325432cccefe2ea48d567b43f",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261201094512_family_booking_review_workspace_read.sql",
+      "mode": "100644",
+      "bytes": 3538,
+      "sha256": "0b5933c42871d91d863cc55812b57d56b01f83a52d52111fee0c402873e8a950",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261201102225_family_ordinary_booking_unit_fields.sql",
+      "mode": "100644",
+      "bytes": 41760,
+      "sha256": "dd137bcd7b8fd15eabbafb9f87d29473731ecf2910881070c260a7d561fdae98",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261201104625_family_complete_ordinary_booking_read.sql",
+      "mode": "100644",
+      "bytes": 1455,
+      "sha256": "1d00e9e6d563f2ce679fc3f6cbdd23644167c656906b3189a73c0cafb2f3a3df",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261201120219_family_ordinary_booking_timing_contract.sql",
+      "mode": "100644",
+      "bytes": 5393,
+      "sha256": "3f1c2683fa09294c3db170ca75cc90d806ab3ad9a942aabf05508992ac1f0432",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261201122231_family_ordinary_booking_timing_storage.sql",
+      "mode": "100644",
+      "bytes": 21787,
+      "sha256": "0261afbf6a96c5a85203282ad02d5650c857807aabf85474f60268cd119b0809",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261201125103_family_observed_booking_timing_units.sql",
+      "mode": "100644",
+      "bytes": 38676,
+      "sha256": "afaeb8b63845546a8d7589ade50229e98ca946262cbeb225bd39068a093b4419",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261201132909_family_complete_timed_booking_read.sql",
+      "mode": "100644",
+      "bytes": 1512,
+      "sha256": "2190ee20470820bca55778b26631067f327e7fa51b16d7c3aa713190eab774a8",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261201144554_family_hotel_booking_companion_contract.sql",
+      "mode": "100644",
+      "bytes": 7763,
+      "sha256": "df590bf68392457dd3d35b9aa19ec3e949bbc7f1faa19c658431dcb4229b08d7",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261201151059_family_observed_hotel_booking_units.sql",
+      "mode": "100644",
+      "bytes": 36595,
+      "sha256": "d675b7b50aa84d67213db2b4933dddb639160ded0549f2824add9c34d38e984a",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261201154256_family_hotel_location_companions.sql",
+      "mode": "100644",
+      "bytes": 42911,
+      "sha256": "f6ddb225710faa3558c549d0cdd190d5953a3cee694d0fb9f9edf9d5ea833977",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261201163137_family_complete_hotel_booking_read.sql",
+      "mode": "100644",
+      "bytes": 1541,
+      "sha256": "cf6fcd6dad792ac7d1997e266a68a56f2d1397b0d382892332d837720007471e",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261201175735_family_booking_type_conversion_contract.sql",
+      "mode": "100644",
+      "bytes": 13388,
+      "sha256": "43a902c954345028dc13001da8dabcd2b10439feabf47811e2665f74eb55cab8",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261201182102_family_booking_conversion_storage.sql",
+      "mode": "100644",
+      "bytes": 25221,
+      "sha256": "eee0fce5e532d375ea3cdcd2a64567c2e56978e56bef7b834cf6ed4b3670d498",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261201191342_family_observed_booking_conversions.sql",
+      "mode": "100644",
+      "bytes": 36581,
+      "sha256": "2986097720267554f227ccae49bd9a700c3ee0060752fa046b3b295f74fe7209",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261201200007_family_booking_conversion_reads_transfer.sql",
+      "mode": "100644",
+      "bytes": 17752,
+      "sha256": "819b67157dca4ccde5d5e1ba04e39eb20ec041daa6b887fa43f8ad72640044ac",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261201215030_family_converted_hotel_timing_compatibility.sql",
+      "mode": "100644",
+      "bytes": 1397,
+      "sha256": "f7a7fcad223ea7b6a31a3a01c1404b37bb6e4c482b74e46a7e079bd65d459350",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261201223835_family_complete_booking_native_admission.sql",
+      "mode": "100644",
+      "bytes": 1092,
+      "sha256": "28f74ca85c37b181d51bef972a9a5eaf7689c55ce868074945c64dac7c609023",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261203013627_family_named_time_zone_catalog.sql",
+      "mode": "100644",
+      "bytes": 7476,
+      "sha256": "2d1f95edccb891c4cc6140852d1bd16fbf792b9c551445898f7d78c1540f3407",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261203030744_family_planner_shared_read_guard.sql",
+      "mode": "100644",
+      "bytes": 7507,
+      "sha256": "4e014b0c84d757fa44b6f1ff7a97418c0777ee8ee5c3fe23fe8cde251c034e66",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_complete_booking_native_admission.sql",
+      "mode": "100644",
+      "bytes": 1092,
+      "sha256": "07228ccf742e91c635eaeef2147431251180a5e96e50280ecd0fd9767467c0a5",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_converted_hotel_timing_compatibility.sql",
+      "mode": "100644",
+      "bytes": 1371,
+      "sha256": "56271070c7c991e85d0293b8c75672e843615892bcf63c1dfb7baca17e738ecf",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_named_time_zone_catalog.sql",
+      "mode": "100644",
+      "bytes": 6064,
+      "sha256": "021f299725d490e5a2322144c010b4a21ebdd68d79ac6ff1a226b23c796a13cf",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_planner_shared_read_guard.sql",
+      "mode": "100644",
+      "bytes": 5406,
+      "sha256": "0462167f0e06f4027327791ce970275effe4f0f5e79e4e6a5f871a9c053dfab0",
+      "reason": "separate_private_backend_component"
+    },
+    {
       "path": "supabase/tests/atomic_plan_entries.py",
       "mode": "100644",
       "bytes": 17741,
@@ -3408,6 +3989,62 @@
       "mode": "100644",
       "bytes": 26153,
       "sha256": "6cab4b44b8842eb76abc59130d1d2022c9d84b59b4bd9f7946505ffb221e16df",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/booking_client_compatibility.py",
+      "mode": "100644",
+      "bytes": 7429,
+      "sha256": "2b6348670ce3a9765fc9389a74f048382db244763e7095c8b2cd1672afbffbc7",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/booking_complete_browser.py",
+      "mode": "100644",
+      "bytes": 12206,
+      "sha256": "48b4b3f0dbee60906e021e745a03368c2a0f67c863c1238d67221fa8a9c81bc6",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/booking_conversion_forms.py",
+      "mode": "100644",
+      "bytes": 9008,
+      "sha256": "092b54899085eba83debb7d44f40d6b7094769b41fba8f54b372ea9c9d727166",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/booking_conversion_journals.py",
+      "mode": "100644",
+      "bytes": 7168,
+      "sha256": "1ed0056c65e3bafca2611a28a3927bf0e9ac04dd89ac09279799e070ae906fed",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/booking_conversion_reviews.py",
+      "mode": "100644",
+      "bytes": 12296,
+      "sha256": "15591ade668bbd3afd79f12991dfee2d93e83b398a56b2f2a307468e4278d155",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/booking_conversion_storage.py",
+      "mode": "100644",
+      "bytes": 30560,
+      "sha256": "0e38295382110bc358bae5b77887fe853dd1d4f0de5e4e945dce882c08ca63f6",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/booking_conversion_transfer.py",
+      "mode": "100644",
+      "bytes": 23601,
+      "sha256": "ca1819526da068a0501065d769aa5769c965b713cc421dc33451e753ef99eb3a",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/booking_conversion_units.py",
+      "mode": "100644",
+      "bytes": 30144,
+      "sha256": "dff882c9530559c87eb99202d2e6b10d30a7f9aeff709d45ded5388b0771fc5a",
       "reason": "separate_private_backend_component"
     },
     {
@@ -3434,8 +4071,8 @@
     {
       "path": "supabase/tests/booking_creation_fixture_guard.test.py",
       "mode": "100644",
-      "bytes": 3358,
-      "sha256": "2f43b6c41c26fc2d2e865ac4c33ae16f1f95b965df0823f5011a1b6907f7eadb",
+      "bytes": 8832,
+      "sha256": "e59cdca6ac6324df0c08be59073faf5a1b04b1e83cb05d36eabe5221e803b044",
       "reason": "separate_private_backend_component"
     },
     {
@@ -3455,8 +4092,8 @@
     {
       "path": "supabase/tests/booking_creation_http_fixture.py",
       "mode": "100644",
-      "bytes": 22508,
-      "sha256": "de130584bcd73748eaff0ea6187a40487d3f47ddc3e4fae9bbf5e93aa78eff33",
+      "bytes": 24303,
+      "sha256": "6a2bd12f02648e334398d369d795eb56f50943ecb0baa490f07b636b04b321ce",
       "reason": "separate_private_backend_component"
     },
     {
@@ -3464,6 +4101,48 @@
       "mode": "100644",
       "bytes": 15190,
       "sha256": "6b94d1aa2cde87f44caa8737dea7d72603ee9e3c6792536d8955f5157cd68aad",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/booking_frozen_artifact.py",
+      "mode": "100644",
+      "bytes": 24624,
+      "sha256": "d249c6efce493bfb3b7a7179518a436c8b8db69ef7c59e86c6b81f505dd7df0c",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/booking_frozen_artifact.test.py",
+      "mode": "100644",
+      "bytes": 15215,
+      "sha256": "17376b6799d319cc094807ab0872ee867f711505b09e9ec92b4e9008022ab38c",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/booking_native_admission.py",
+      "mode": "100644",
+      "bytes": 10925,
+      "sha256": "f78d4a57fc4747424a5aa6e5cb6255bfe9299de2793caba808e968e813f916e5",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/booking_production_profile.py",
+      "mode": "100644",
+      "bytes": 6404,
+      "sha256": "5ac34824056bc3885ed48ed97f73cd237fda7863cb7a5142707a7b9ce43ba5e9",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/booking_review_workspace.py",
+      "mode": "100644",
+      "bytes": 11531,
+      "sha256": "651be5a2e197c65482b876ea3f26f679eef0b0e29207a98cb4d0032582851a0b",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/booking_startup_app.py",
+      "mode": "100644",
+      "bytes": 5771,
+      "sha256": "8d2f5ade16b27dd9b54bcef1e12fe04c99385cdb9a198efc639fbf4c56f034b0",
       "reason": "separate_private_backend_component"
     },
     {
@@ -3478,6 +4157,34 @@
       "mode": "100644",
       "bytes": 3541,
       "sha256": "9752110f40484cd8d8fe6139bf866b88a933cdcc9500af7f5a8644afca506e87",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/booking_type_conversion_contract.py",
+      "mode": "100644",
+      "bytes": 15383,
+      "sha256": "cbb8a73179c4b264cc4649167e2d777062811bc098df042cab8174d462a6b086",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/booking_unit_planner_read.py",
+      "mode": "100644",
+      "bytes": 10796,
+      "sha256": "95608f3480f26dd396476c8e7dad292aa29f9f290e7ba52986bc64046291905f",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/booking_unit_review_recovery.py",
+      "mode": "100644",
+      "bytes": 18796,
+      "sha256": "fcdf9d522cf5398ed5cc864f17b4c0a17ed4345e2c13c8910d41f83024574b02",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/booking_units.py",
+      "mode": "100644",
+      "bytes": 33968,
+      "sha256": "c70ef4902840739a450ff7940cac3928a437d0060c67ef23e02aecb635153614",
       "reason": "separate_private_backend_component"
     },
     {
@@ -3768,6 +4475,48 @@
       "reason": "separate_private_backend_component"
     },
     {
+      "path": "supabase/tests/hotel_booking_browser.py",
+      "mode": "100644",
+      "bytes": 6366,
+      "sha256": "b306bcabca362f6810d7669a260ac2268ab2f5340b140f13f497495f81010e8f",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/hotel_booking_companion_contract.py",
+      "mode": "100644",
+      "bytes": 13692,
+      "sha256": "133aa17cf56e29088f60c7b9256b3749c142c9b2563d3ac1d00e56c257ed1c8a",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/hotel_booking_forms.py",
+      "mode": "100644",
+      "bytes": 4730,
+      "sha256": "170cfc5b60cf1fd51b8abe15da8dc07431e415adeac765f7a063f277e72f057e",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/hotel_booking_units.py",
+      "mode": "100644",
+      "bytes": 32221,
+      "sha256": "d9b087bf2cb95e8fcce349cbbf188cfe73092b09957c0d25f0bdae4268e79302",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/hotel_booking_website_read.py",
+      "mode": "100644",
+      "bytes": 16805,
+      "sha256": "519eb4023ab11135a9ef3279bf71d8dd5de128f34d5660f474c01dcc1dffe781",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/hotel_location_units.py",
+      "mode": "100644",
+      "bytes": 29825,
+      "sha256": "7cdabcbb65dd896834be2b5827f326400de000dfbaaad31bddfa05188983669a",
+      "reason": "separate_private_backend_component"
+    },
+    {
       "path": "supabase/tests/journey_aggregate_recovery.py",
       "mode": "100644",
       "bytes": 16486,
@@ -3835,6 +4584,41 @@
       "mode": "100644",
       "bytes": 9352,
       "sha256": "dee6a468cfd43e60f5707020ed91b47e978b69fe2880f068ec4a3e825a8d97ef",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/ordinary_booking_browser.py",
+      "mode": "100644",
+      "bytes": 5780,
+      "sha256": "cecdc5cecbc25aee5fd5a425077f31e9c9699063859bc24dddab93af5c7bd635",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/ordinary_booking_timing.py",
+      "mode": "100644",
+      "bytes": 10429,
+      "sha256": "7bef2e35f6665a3e32646dcc88471a2e281e800be301a6b1dc580ebd022dd753",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/ordinary_booking_timing_storage.py",
+      "mode": "100644",
+      "bytes": 22439,
+      "sha256": "1cd491860db61fa6c12d8bbf84f83fdc4c98a07441dac4a2b9e9d1ed0700bd7d",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/ordinary_booking_units.py",
+      "mode": "100644",
+      "bytes": 31252,
+      "sha256": "b6e4d4601acaea3bd0ad10c1c565e334db417778badf0fda7e1d6a0cfccf4990",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/ordinary_booking_website_read.py",
+      "mode": "100644",
+      "bytes": 10849,
+      "sha256": "42e79d5944d196a4373e2d40498f288e0f753095340b55f83ab5c821cecf1138",
       "reason": "separate_private_backend_component"
     },
     {
@@ -4433,6 +5217,20 @@
       "reason": "separate_private_backend_component"
     },
     {
+      "path": "supabase/tests/planner_production_browser.py",
+      "mode": "100644",
+      "bytes": 16773,
+      "sha256": "fa2f65e18c4c4a265a75da163b78dd9b13b68b7fc06e1f435ebfa5f7a3deb7c3",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/planner_shared_read_guard.sql",
+      "mode": "100644",
+      "bytes": 16337,
+      "sha256": "e51b21d2b52eb329cfd1616bf5980053ccc1a2d73f5aabb0ecad06fbaf312a39",
+      "reason": "separate_private_backend_component"
+    },
+    {
       "path": "supabase/tests/planner_state.py",
       "mode": "100644",
       "bytes": 9461,
@@ -4755,6 +5553,13 @@
       "reason": "separate_private_backend_component"
     },
     {
+      "path": "supabase/tests/rehearse_release210_admission.py",
+      "mode": "100644",
+      "bytes": 10215,
+      "sha256": "d743d837b792ebbb3d2cc65b6929ab0ad2e779a1b5b1fedce3b1e9fc7833fb59",
+      "reason": "separate_private_backend_component"
+    },
+    {
       "path": "supabase/tests/rehearse_release210_driver.py",
       "mode": "100644",
       "bytes": 18187,
@@ -4766,6 +5571,41 @@
       "mode": "100644",
       "bytes": 15728,
       "sha256": "8380a6888f8ac96282baa9a0a8e241ecf2aa40647899246e0827cb96023c9324",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/rehearse_release231_SQL_workload.py",
+      "mode": "100644",
+      "bytes": 11516,
+      "sha256": "23b4637d15d758458dfcb342114f2b1b4617e66c3ec16a1be81780d6f6086028",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/rehearse_release231_batch_command.py",
+      "mode": "100644",
+      "reason": "separate_private_backend_component",
+      "bytes": 23802,
+      "sha256": "f0f6965a9d6e95ad75ba67b11ffb23512375c85c7ae63db24f0e89f63a1bf28c"
+    },
+    {
+      "path": "supabase/tests/rehearse_release231_command.py",
+      "mode": "100644",
+      "bytes": 18739,
+      "sha256": "42fac3ea6ecc7e048ef522c166f6c69613e6ddfed2f4c66e2d4bb20afd21a23e",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/rehearse_release231_driver.py",
+      "mode": "100644",
+      "bytes": 22200,
+      "sha256": "3912a90a23e1708ededd56cbfc6836419295ec5b9552260cf67e1dff56339ab6",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/rehearse_release231_owner.py",
+      "mode": "100644",
+      "bytes": 16956,
+      "sha256": "e08bcba3c5be9aa8815cbd2b1d65a5fd1faa9d3a62e502dfd92b020de8b4b164",
       "reason": "separate_private_backend_component"
     },
     {
@@ -4902,6 +5742,41 @@
       "reason": "separate_private_backend_component"
     },
     {
+      "path": "supabase/tests/release210_product_browser.py",
+      "mode": "100644",
+      "bytes": 6265,
+      "sha256": "b3187935620f8a7a551bf33371ff0742c753b2735f64e7137e960f3b7b70be19",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/release231_SQL_workload_fixture.py",
+      "mode": "100644",
+      "bytes": 19274,
+      "sha256": "8aa583ce2a69139b24adb75c054f645af0fa4fb315e827b6f13378fb0de3462a",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/release231_owner_fixture.py",
+      "mode": "100644",
+      "bytes": 9186,
+      "sha256": "f23eab71fff42355cf56007c05fa2042fa8019a167296776ae35a4ad1f5f8008",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/release231_qa_lifecycle.py",
+      "mode": "100644",
+      "bytes": 9754,
+      "sha256": "98af48bc616b68d91a1e326a55801ba80d9755af112dee0dd97cd87ecd62a34b",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/reservation_travelers.py",
+      "mode": "100644",
+      "bytes": 17638,
+      "sha256": "4a26ac8fa56af333b036a463e210ff6ae5550e14fa36dfeee581cad2b9cdb193",
+      "reason": "separate_private_backend_component"
+    },
+    {
       "path": "supabase/tests/saved_locations.py",
       "mode": "100644",
       "bytes": 20736,
@@ -4976,6 +5851,41 @@
       "mode": "100644",
       "bytes": 21301,
       "sha256": "ac3d5313f3a50463ccadc3c4c18dd412d9198cbc54d1a2501bb27e1afa25929d",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/time_zone_catalog.sql",
+      "mode": "100644",
+      "bytes": 16316,
+      "sha256": "032f5662520613a4a07e93264ae50c7cf3178c8bf473edd3c0b3427637fca21c",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/time_zone_catalog_http.py",
+      "mode": "100644",
+      "bytes": 23825,
+      "sha256": "c6d26a6d8832c9bf31c40b26193c0b794240ea2ef5b83ec9e586088207c35504",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/timed_booking_browser.py",
+      "mode": "100644",
+      "bytes": 6641,
+      "sha256": "66dae8f2f29acd558ef907dcaf0ea1efa2a421c6722340fecdbb4ed25ae8c915",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/timed_booking_units.py",
+      "mode": "100644",
+      "bytes": 29328,
+      "sha256": "013e88861dbfe989c377775be38c74ef98bdeeb3fbb7ca593d01a6c3e9a97ac4",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/timed_booking_website_read.py",
+      "mode": "100644",
+      "bytes": 16017,
+      "sha256": "a8b18c5be57d8865adeaf8b3f1a9f38ad23b001ec37a6b3df3390d66736cae2b",
       "reason": "separate_private_backend_component"
     },
     {
@@ -5454,6 +6364,521 @@
       ],
       "scope": "Refresh four exact private release operator/test hashes for qualified product evidence and the bounded live-session adapter; website, API, client, tests and build material remain retained.",
       "reason": "separate_private_backend_component"
+    },
+    {
+      "source_commit": "bf6f1a883d6407fafa5abd8ced95064def675c48",
+      "paths": [
+        "scripts/backend/release210_product_browser.mjs",
+        "scripts/backend/release210_product_hosted.py",
+        "scripts/backend/release210_product_run.mjs",
+        "scripts/backend/release210_product_scope.mjs",
+        "scripts/backend/release210_product_scope.test.mjs",
+        "supabase/tests/release210_product_browser.py"
+      ],
+      "scope": "Six private backend release-qualification/operator paths only. All760 earlier exclusion rows and all mandatory website, API, client and build sources remain byte exact. The frozen80ec204 website offer continues to use its prior8e45d66 scope review; no publication or licence grant is inferred.",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "source_commit": "d132a3334885a3ef9a5f00fa5b98bd126a566477",
+      "paths": [
+        "scripts/backend/release210_product_hosted.py"
+      ],
+      "scope": "Refresh the one private product-QA operator hash for exact qualified input/target/CA checks. The other765 exclusions and all website/API/build source remain unchanged. No hosted operation or publication is authorized by this review.",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "source_commit": "2d9d0fc75186dff500210a7c04abe80e564438d3",
+      "paths": [
+        "scripts/backend/release210_product_scope.mjs",
+        "scripts/backend/release210_product_scope.test.mjs",
+        "supabase/migrations/20261201071334_family_reservation_travelers.sql",
+        "supabase/tests/reservation_travelers.py"
+      ],
+      "scope": "Review the normalized same-Trip/same-Family reservation-to-Person backend foundation and owned RAM/Auth/REST test. Refresh only the two existing private QA scope hashes from e46b7fd82. All other764 prior exclusions and every website/API/build source stay exact. No hosted migration, source publication or activation is authorized by this review.",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "source_commit": "8da45e29363ff4845a4863dd78b44fee3f881a24",
+      "paths": [
+        "supabase/migrations/20261201073931_family_observed_booking_units.sql",
+        "supabase/tests/booking_units.py"
+      ],
+      "scope": "Review only the observed booking-fields/Person allocation command migration and owned real Auth/REST qualification. All768 earlier exclusions and every existing website/API/build byte remain unchanged. No hosted migration, publication or activation is authorized by this review.",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "source_commit": "f8ef9fb2451e33e3446944803ca1a02161e6a969",
+      "paths": [
+        "supabase/migrations/20261201082505_family_booking_unit_planner_read.sql",
+        "supabase/tests/booking_unit_planner_read.py"
+      ],
+      "scope": "Review only the versioned allocation-coherent planner read and owned Auth/REST qualification. Preserve all770 previous private exclusions. Keep every new frontend contract, native payload mapper, projection, fixture and test in the public website component. No hosted application, source publication or activation is authorized by this review.",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "source_commit": "125b644a9a5ab8547c90bf0b0e7090bd8f2e67bb",
+      "paths": [
+        "supabase/migrations/20261201092122_family_booking_unit_review_recovery.sql",
+        "supabase/tests/booking_unit_review_recovery.py"
+      ],
+      "scope": "Review only the immutable booking-review cancellation ledger, exact guarded writer delta, versioned v2 outcome and owned Auth/API qualification. Preserve every previous private exclusion. Retain all client review contracts, handlers, recovery/journal modules, confirmation integration, synthetic fixtures and tests in the website component. No hosted migration, source publication or activation occurs.",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "source_commit": "a2825478b58455c26efd4f9f04fa71d6d970029c",
+      "paths": [
+        "supabase/migrations/20261201094512_family_booking_review_workspace_read.sql",
+        "supabase/tests/booking_review_workspace.py"
+      ],
+      "scope": "Review only the coherent booking proposal/current-booking/Person read and owned Auth/API qualification. Preserve all774 earlier private exclusions and bytes. Retain every new shared UI, session port, codec, synthetic fixture and test in the website component. No hosted migration, source publication or production activation occurs.",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "source_commit": "3fe6178a95a538219818a3fb1ba2c953323d4f72",
+      "paths": [
+        "supabase/migrations/20261201102225_family_ordinary_booking_unit_fields.sql",
+        "supabase/tests/ordinary_booking_units.py"
+      ],
+      "scope": "Only the normalized ordinary-booking backend migration and its synthetic Auth/API qualification are separate private backend implementation. Preserve all776 prior excluded paths and exact bytes. No website/client source is removed, no hosted migration is applied and no source is published or activated.",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "source_commit": "da0943d28dd31280a1c8f1dfaaeabde6fcf6647d",
+      "paths": [
+        "supabase/migrations/20261201104625_family_complete_ordinary_booking_read.sql",
+        "supabase/tests/ordinary_booking_website_read.py"
+      ],
+      "scope": "Only the coherent ordinary-booking complete read and its owned real Auth/API qualification are private backend material. Preserve all778 earlier excluded rows and exact bytes. Retain every new frontend codec, native form integration, projection, recovery path, synthetic fixture and test. No hosted migration, source publication or activation occurs.",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "source_commit": "994d746e17f30746d35dd8f29d6e801e627a46bc",
+      "paths": [
+        "supabase/tests/ordinary_booking_browser.py"
+      ],
+      "scope": "Only the owned synthetic local Auth/database browser orchestrator is separate private backend qualification. Preserve all780 prior exclusions and exact bytes. Retain every frontend read-guard fix, regression, actual native browser fixture, runner, HTML and instructions. No hosted access, source publication or activation is authorized by this source review.",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "source_commit": "c328d45bdfac27cf6f7c98baa1ac99aa8cbd1116",
+      "paths": [
+        "supabase/migrations/20261201120219_family_ordinary_booking_timing_contract.sql",
+        "supabase/tests/ordinary_booking_timing.py"
+      ],
+      "scope": "Only the private non-writing ordinary timing validator migration and its owned SQL/Auth/API qualification are separate backend implementation. Preserve all781 prior exclusions and exact bytes. Retain the client timing codec, shared vectors, tests and design specification. No hosted migration, writer admission, source publication or activation occurs.",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "source_commit": "34d77dcb404d4349b701558d9279c0b6d5dae19d",
+      "paths": [
+        "supabase/migrations/20261201122231_family_ordinary_booking_timing_storage.sql",
+        "supabase/tests/ordinary_booking_timing_storage.py"
+      ],
+      "scope": "Only the normalized ordinary timing storage/constraint/copy/export backend migration and its owned SQL/Auth/API qualification are separate backend material. Preserve all783 prior excluded rows and exact bytes. Retain the complete client timing-state codec, tests and public specification. No public timing authoring admission, hosted migration, source publication or activation occurs.",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "source_commit": "c80a3e02109c49e25cb557316fde235579227a3a",
+      "paths": [
+        "supabase/migrations/20261201125103_family_observed_booking_timing_units.sql",
+        "supabase/tests/timed_booking_units.py"
+      ],
+      "scope": "Only the complete observed timing-command/legacy-provenance backend migration and its owned SQL/Auth/API qualification are private backend material. Preserve all785 prior exclusions and exact bytes. Retain all new client command/context/outcome codecs, tests and public timing specification. No hosted migration, website timing admission, source publication or activation occurs.",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "source_commit": "c8a04ba644605dd17c2181be0438cf616777ada0",
+      "paths": [
+        "supabase/migrations/20261201132909_family_complete_timed_booking_read.sql",
+        "supabase/tests/timed_booking_website_read.py"
+      ],
+      "scope": "Only the new complete timed-booking reader migration and owned SQL/Auth/API read qualification are separate private backend material. Preserve all787 prior exclusions and bytes. Keep all website/client contracts, session fences, projections, synthetic API packets, tests and the public timing specification. No hosted migration, timing controls, v3 writer/reviewer admission, publication or activation occurs.",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "source_commit": "4c69315a9bdb872791a907e4823c36a63e4794b7",
+      "paths": [
+        "supabase/tests/timed_booking_units.py"
+      ],
+      "scope": "Refresh only the owned timing-command qualification hash to capture actual terminal review/withdrawal/cancellation responses for the website codec. No runtime SQL or API permission changes. Preserve all788 other private exclusions and bytes; retain every shared form, version dispatcher, journal/recovery change, test, synthetic API packet and public specification. No hosted mutation, normal timing admission, source publication or activation occurs.",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "source_commit": "74b696d98fdd056c3da7c9e29e6788b83ef09282",
+      "paths": [
+        "supabase/tests/timed_booking_browser.py"
+      ],
+      "scope": "Only the new owned schema221 SQL/Auth/browser orchestrator is separate private backend qualification. Preserve all789 prior exclusions and exact bytes. Retain the complete compiled-browser fixture/runner/instructions, visible timing-comparison labels and all client/API/build source. No runtime migration, hosted access, source publication, production activation or normal timing admission occurs.",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "source_commit": "baa136f25bc336aaa1816ff27cb57afef6e16331",
+      "paths": [
+        "supabase/migrations/20261201144554_family_hotel_booking_companion_contract.sql",
+        "supabase/tests/hotel_booking_companion_contract.py"
+      ],
+      "scope": "Only the private hotel/stay grammar migration and owned SQL/Auth/API qualification are separate backend components. Preserve all790 previous rows and exact bytes. Retain complete client contract, shared vectors/tests and architecture documentation. No public writer, normal startup admission, source publication or hosted change.",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "source_commit": "794e9f3698f72b1762e6a6a39d16d511170a2f52",
+      "paths": [
+        "supabase/migrations/20261201151059_family_observed_hotel_booking_units.sql",
+        "supabase/tests/hotel_booking_units.py"
+      ],
+      "scope": "Only the new atomic hotel unit migration and owned SQL/Auth/API qualification are separate private backend implementation. Preserve all792 prior exclusions and bytes. Retain the complete website/client contract, tests, synthetic wire fixtures and architecture documentation. No normal writer admission or hosted/source publication action occurs.",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "source_commit": "661f3dae7b11ff3e68aa880ec3f06772df671ec1",
+      "paths": [
+        "supabase/migrations/20261201154256_family_hotel_location_companions.sql",
+        "supabase/tests/hotel_location_units.py"
+      ],
+      "scope": "Only the new hotel/location unit migration and nonce-owned SQL/Auth/API qualification are separate private backend implementation. Preserve all794 prior exclusions and exact bytes. Retain complete website/client contracts, tests, synthetic API packets and architecture documentation. No website startup admission or hosted/source publication action occurs.",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "source_commit": "ad929a11aab5f16fc63f18ec109128df19687bdc",
+      "paths": [
+        "supabase/migrations/20261201163137_family_complete_hotel_booking_read.sql",
+        "supabase/tests/hotel_booking_website_read.py"
+      ],
+      "scope": "Only the new locked hotel read migration and nonce-owned SQL/Auth/API qualification belong to the separate private backend. Preserve all796 previous exclusions and exact bytes. Retain every client contract, projection, session/form-initialization test, synthetic actual API fixture and architecture/build source. No normal admission or hosted/publication action.",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "source_commit": "3e5afd3bd88ce41a6a1aeefd8fbf91d65f8567a5",
+      "paths": [
+        "supabase/tests/hotel_booking_forms.py"
+      ],
+      "scope": "Only the nonce-owned SQL/Auth/TOTP/API hotel form packet capture belongs to the private backend component. All798 previous private rows/bytes stay exact. Retain every shared client form, draft, review, routing, journal/session source and test, actual synthetic API fixture, documentation and build source. No hosted or normal-admission change.",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "source_commit": "87782bcdcd3d082eb584498234c9bf127e4d986a",
+      "paths": [
+        "supabase/tests/hotel_booking_browser.py"
+      ],
+      "scope": "Only the new nonce-owned local SQL/Auth/TOTP/browser service orchestrator belongs to the private backend component. All799 previous exclusions and bytes stay exact. Retain the actual client field/review changes, accessible-name regression, complete browser fixture/runner/HTML/README and architecture/build source. No normal admission, hosted or publication action.",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "source_commit": "ac38092139056477a5c246b0ffbaa62116a511e8",
+      "paths": [
+        "supabase/migrations/20261201175735_family_booking_type_conversion_contract.sql",
+        "supabase/tests/booking_type_conversion_contract.py"
+      ],
+      "scope": "Only the new private non-writing PostgreSQL conversion helpers and nonce-owned local qualification harness are excluded. Preserve all800 previous private rows and bytes. Retain complete client contracts/tests/shared vectors, architecture and API/build source. No public writer, write permit, source publication or hosted/admission change.",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "source_commit": "0af656b98b2d14c7a926bc198d26f926935dce5b",
+      "paths": [
+        "supabase/migrations/20261201182102_family_booking_conversion_storage.sql",
+        "supabase/tests/booking_conversion_storage.py"
+      ],
+      "scope": "Only the new private generic reservation-timing/history migration and nonce-owned local SQL/Auth/API/advisor qualification harness are excluded. Preserve all802 previous private rows and bytes. Retain all website/client/API/build contracts, architecture and qualification metadata. No source publication, hosted action, public conversion writer or normal admission.",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "source_commit": "0e87b3eab230109a06523d440be885da420e0380",
+      "paths": [
+        "supabase/migrations/20261201191342_family_observed_booking_conversions.sql",
+        "supabase/tests/booking_conversion_units.py"
+      ],
+      "scope": "Only the new private observed conversion migration and nonce-owned SQL/Auth/API/advisor harness are excluded. Preserve all804 previous private rows and bytes. Retain complete new client contracts, actual synthetic wire fixtures, tests, architecture and qualification metadata. No hosted action, publication, activation or normal admission.",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "source_commit": "ca3028f86bd062f83458085da09a1848f92da80a",
+      "paths": [
+        "supabase/migrations/20261201200007_family_booking_conversion_reads_transfer.sql",
+        "supabase/tests/booking_conversion_transfer.py"
+      ],
+      "scope": "Only the new private conversion transfer migration and owned local SQL/Auth/API/advisor harness are excluded. Preserve all806 previous private rows and bytes. Retain all new/changed client read/export/projection/validation source, actual synthetic API fixtures and tests, architecture and qualification records. No hosted action, publication, activation or normal admission.",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "source_commit": "4e25a93f2c71e58852e37f6ad7a9bffc22fefebb",
+      "paths": [
+        "supabase/tests/booking_conversion_journals.py"
+      ],
+      "scope": "Exclude only the new owned local Auth/TOTP/PostgREST/advisor fixture harness. Preserve all808 previous private rows and bytes. Retain every changed/new browser contract, handler, journal, transport, actual synthetic API packet, frozen historical reader, test and architecture/evidence record. No hosted action or normal admission.",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "source_commit": "27e1e6bff1c70321e22889b7bce35a6f9154a3ef",
+      "paths": [
+        "supabase/tests/booking_conversion_forms.py"
+      ],
+      "scope": "Exclude only the new owned local Auth/TOTP/PostgREST/advisor fixture harness. Preserve all809 prior private rows and bytes. Retain every conversion field, draft, session, port, selector, both native-shell integrations, actual synthetic API fixture, public qualification bridge, client test and architecture/evidence record. No hosted action or normal admission.",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "source_commit": "90dfa1209ac089998c772c544880c33c82e8ea91",
+      "paths": [
+        "supabase/tests/booking_conversion_reviews.py"
+      ],
+      "scope": "Exclude only the new owned local Auth/TOTP/PostgREST/advisor review fixture harness. Preserve all810 previous private rows and bytes. Retain all changed/new review UI, intent builder, shared session, recovery, selector, public bridge/helper, actual synthetic API fixtures, client tests and architecture/evidence source. No hosted action or normal admission.",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "source_commit": "bb1a0836e61950c6a1c413ace3a3be00a89f8c0f",
+      "paths": [
+        "supabase/tests/booking_complete_browser.py",
+        "supabase/migrations/20261201215030_family_converted_hotel_timing_compatibility.sql",
+        "supabase/rollback_family_converted_hotel_timing_compatibility.sql"
+      ],
+      "scope": "Exclude only the new nonce-owned local schema230 browser-service orchestrator and exact compatibility migration/reverse patch. Preserve all811 prior private rows and bytes. Retain the full compiled browser fixture, runner, index, README and acceptance architecture/evidence source. No publication, hosted operation or normal admission.",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "source_commit": "26a2bef3a0bb1a3eb387aa5560389ace676b20a3",
+      "paths": [
+        "supabase/tests/booking_startup_app.py"
+      ],
+      "scope": "Exclude only the new owned schema230 normal-App service/actor orchestrator. Preserve all814 prior private rows and bytes. Retain the full startup profile, transport/SDK boundaries, bootstrap/public build config, normal-App runner/README, client tests and architecture/evidence source. No publication, deployment, hosted operation or production writer admission.",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "source_commit": "9d194b499bdf54578cc37082d3f2a6f9d3c5172f",
+      "paths": [
+        "supabase/migrations/20261201223835_family_complete_booking_native_admission.sql",
+        "supabase/rollback_family_complete_booking_native_admission.sql",
+        "supabase/tests/booking_native_admission.py"
+      ],
+      "reason": "Complete booking admission declarations, exact rollback and owned real-service operator are private backend; complete client, UI and public browser qualification source retained."
+    },
+    {
+      "source_commit": "88f0f05f6cb7919723e07f34f20ab06870c81461",
+      "paths": [
+        "supabase/tests/booking_client_compatibility.py"
+      ],
+      "reason": "Owned local database/Auth compatibility operator is private backend. The complete ordinary App, immutable-artifact validator, browser lifecycle and build/test source remain public and exact."
+    },
+    {
+      "source_commit": "20946c4ba197999d0baff7e361f42be1d5b38de6",
+      "paths": [
+        "supabase/tests/booking_production_profile.py"
+      ],
+      "reason": "B02e4c1 private owned-service production-profile operator; all website runtime, profile, build, browser validation and test source retained."
+    },
+    {
+      "source_commit": "9605c8da46e17743283e9cee188fdd2c5b2b9105",
+      "paths": [
+        "docs/backend-origin/release231-migrations.json"
+      ],
+      "reason": "B02e4c2 exact private backend migration successor inventory; all existing migration SQL and historical manifests remain unchanged."
+    },
+    {
+      "source_commit": "2c6aed7faae1a928a657fe809ca038efc8f541cf",
+      "paths": [
+        "docs/backend-origin/release231-command-catalog.json",
+        "scripts/family/release231_operator.py",
+        "scripts/family/release231_maintenance.py",
+        "scripts/family/release231_recovery.py",
+        "scripts/family/release231_controls.test.py"
+      ],
+      "reason": "B02e4c2b private schema210 to231 command inventory and closed cutover/finite-recovery controls. Every existing private row and all website/runtime/browser/build source remain unchanged."
+    },
+    {
+      "source_commit": "8b0f46526d4577a6c6e6b01c72fed1df788bd465",
+      "paths": [
+        "scripts/backend/release231_operator.py",
+        "scripts/backend/release231_maintenance.py",
+        "scripts/backend/release231_recovery.py",
+        "scripts/backend/release231_controls.test.py"
+      ],
+      "reason": "Canonical private backend copies of the exact native-qualified SQL/operator/recovery source; scripts/family counterparts remain byte-identical compatibility aliases. These Python operators are independent of the website/client APIs and build. All previous821 private rows/bytes and all website runtime, browser tests and build source remain intact."
+    },
+    {
+      "source_commit": "9cc1f9a6d110e6664c4ff93ea266e4c3964c97aa",
+      "paths": [
+        "scripts/backend/release231_media.py",
+        "scripts/backend/release231_owner.test.py",
+        "scripts/family/release231_media.py",
+        "scripts/family/release231_owner.test.py",
+        "supabase/tests/rehearse_release231_owner.py",
+        "supabase/tests/release231_owner_fixture.py"
+      ],
+      "reason": "B02e4c2b2 private physical release owner, frozen import aliases and synthetic TLS/HTTP acceptance. All previous830 rows/bytes and all website runtime, API, browser and build sources remain intact."
+    },
+    {
+      "source_commit": "c07114d96f8d1634d1a4cfce2d67464ac59de381",
+      "paths": [
+        "scripts/backend/release231_driver.py",
+        "scripts/backend/release231_driver.test.py",
+        "scripts/backend/release231_execution.py",
+        "scripts/backend/release231_execution.test.py",
+        "scripts/backend/release231_journal.py",
+        "scripts/backend/release231_packet.py",
+        "scripts/backend/release231_sequence.py",
+        "scripts/backend/release231_sequence.test.py",
+        "supabase/tests/rehearse_release231_driver.py"
+      ],
+      "reason": "B02e4c2b3 private durable schema231 journal, ordered release driver and synthetic TLS/HTTP rehearsal. All previous836 private rows/bytes and website/API/browser/build sources stay intact."
+    },
+    {
+      "source_commit": "07f424c7634b8249bc91060697ae1bac0d7a611d",
+      "paths": [
+        "scripts/backend/release231_admission.py",
+        "scripts/backend/release231_admission.test.py",
+        "scripts/backend/release231_qualification.py"
+      ],
+      "reason": "B02e4c3 private frozen-booking qualification/recovery binding and concrete read-only admission reader. Previous845 rows and bytes remain exact; public build fix and all website source remain retained."
+    },
+    {
+      "source_commit": "bbc4150505ac1a25b8879d38aba06cb9fecdfe02",
+      "paths": [
+        "scripts/backend/release231_admission.py",
+        "scripts/backend/release231_admission.test.py",
+        "scripts/backend/release231_qualification.py"
+      ],
+      "reason": "Rebind the private reader and qualification to the reviewed final frozen artifact; pending exact-artifact acceptance remains blocked. All previous845 original private rows and bytes remain exact. Frozen website publication uses its own immutable source/scope commit."
+    },
+    {
+      "source_commit": "19bf38fc21fa5e64b43a95306e11c321155164af",
+      "paths": [
+        "scripts/backend/release231_closeout.py",
+        "scripts/backend/release231_closeout.test.py",
+        "supabase/tests/booking_frozen_artifact.py",
+        "supabase/tests/booking_frozen_artifact.test.py"
+      ],
+      "reason": "Private frozen-artifact native fixture, owned Chromium/Worker cleanup and schema231 scoped QA-closeout contracts. All previous848 rows/bytes are unchanged; public harness remains retained and frozen website source/scope stays bbc4150."
+    },
+    {
+      "source_commit": "a048a2562aaee9bab8eceef0aa57da2e7d7d1472",
+      "paths": [
+        "supabase/tests/booking_frozen_artifact.py",
+        "supabase/tests/booking_frozen_artifact.test.py"
+      ],
+      "reason": "Reviewed owned process-group cleanup observes all live descendants, distinguishes unsignalable zombie-only groups and refuses live or foreign-user failures. Exact frozen website and all other exclusions remain unchanged."
+    },
+    {
+      "source_commit": "758bdd7a89aee7073999ec916bf5e39696fa6fc4",
+      "paths": [
+        "supabase/tests/booking_frozen_artifact.py",
+        "supabase/tests/booking_frozen_artifact.test.py"
+      ],
+      "reason": "macOS negative UIDs outside the owned process group are parsed without weakening ownership checks. Local closed-address reuse still refuses a real live listener. All23 focused cases and three real owned Wrangler start/stop checks pass."
+    },
+    {
+      "source_commit": "932c39197e2cbda2149cba08bfbe406499a4ae07",
+      "paths": [
+        "scripts/backend/release231_qualification.py",
+        "scripts/backend/release231_qualification.test.py"
+      ],
+      "reason": "Bind the private release reader to independently completed exact frozen-artifact acceptance, complete186-case native matrix, owned cleanup and exact harness sources; add refusal contracts. Original847 unrelated private rows/bytes stay exact; the existing qualification row is explicitly reviewed and updated, with one new canonical private test. Frozen website source/publication scope remains bbc4150 and full/hosted acceptance remains false."
+    },
+    {
+      "source_commit": "ace7f1193b134c302d8af85634c1a3bb9ceb1aa3",
+      "paths": [
+        "scripts/backend/release231_command.py",
+        "scripts/backend/release231_command.test.py",
+        "scripts/backend/release231_runtime.py",
+        "supabase/tests/release231_qa_lifecycle.py"
+      ],
+      "reason": "Private closed231 command/package guard, exact-account lifecycle and bounded transports, immutable capture preservation, and owned local GoTrue QA fixture. All previous853 private rows and bytes remain exact; website source and frozen publication scope stay bbc4150. No production acceptance or deployment is inferred."
+    },
+    {
+      "source_commit": "a78cdfeee2fc985aa753fb14cd6aa4236c6f9429",
+      "paths": [
+        "scripts/backend/release231_command.test.py",
+        "supabase/tests/release231_qa_lifecycle.py"
+      ],
+      "reason": "Correct the historical210 maintenance module import and cover native fixture import with an explicit no-service/no-credential regression. The runtime and command bytes are unchanged."
+    },
+    {
+      "source_commit": "c8c783bca54de9f536e5198b7e9511b445f80543",
+      "paths": [
+        "supabase/tests/release231_qa_lifecycle.py"
+      ],
+      "reason": "Route native Auth Admin PUT/DELETE directly to the validated owned loopback GoTrue service; the shared browser gateway supports GET/POST only. Production command/runtime bytes remain unchanged."
+    },
+    {
+      "source_commit": "90139ae342deeddf5196670a7ffb2cadc43b4657",
+      "paths": [
+        "scripts/backend/release231_command.py",
+        "scripts/backend/release231_command.test.py"
+      ],
+      "reason": "Commit every non-derived command profile field, including readiness and staging identity, through the website evidence into the approved manifest. Derived manifest/input/runtime/target hashes remain independently verified. The43-case suite refuses readiness flips and source-tag changes outside that commitment."
+    },
+    {
+      "source_commit": "60dcac236d1ff8587dd4a5788737267c8516cf41",
+      "paths": [
+        "scripts/backend/release231_staging.py",
+        "scripts/backend/release231_staging.test.py"
+      ],
+      "reason": "Private frozen231 inactive-stage uploader, bounded GET-only version/Access reader, durable one-attempt intent and full header/SPA readback guards. All previous857 private rows/bytes remain exact; actual website source and its848-file omission scope remain bbc4150. No source publication, activation or Supabase change is authorized by the scope receipt."
+    },
+    {
+      "source_commit": "0149d721548ec62dddbb4155dd4c9ccc2b7bce11",
+      "paths": [
+        "scripts/backend/release231_command.test.py",
+        "scripts/backend/release231_runtime.py",
+        "scripts/backend/release231_staging.py",
+        "scripts/backend/release231_staging.test.py"
+      ],
+      "reason": "Use the pinned Wrangler-supported WRITE_LOGS=false switch instead of treating /dev/null as a log directory. Only the credential command environment and staging child environment change; the complete ProductionRuntime class, HTTP, MFA, SQL retirement and capture logic have identical ASTs.44 command and16 staging contracts cover the follow-up. The successful inactive upload remains bound to its original source and is never retried."
+    },
+    {
+      "source_commit": "3c2a3b62b235ea859f680e3091bda072fcafcd81",
+      "paths": [
+        "scripts/backend/release231_command.test.py",
+        "scripts/backend/release231_runtime.py"
+      ],
+      "reason": "Fresh GET-only hosted preflight exposed Deadline(180) exceeding the ordinary120-second I/O bound before credentials. Use the existing120-second deadline without enlarging shared bounds. Six new concrete preflight regressions preserve the real deadline and cover complete read-only traversal, inspection, active/staged identity drift, owner MFA and carried expiry.50 command contracts pass including3 real local TLS cases. Other runtime methods, the frozen website, SQL and inactive upload remain unchanged."
+    },
+    {
+      "source_commit": "cdfdb73987739d5e51965bbd092f6881a3e78c9b",
+      "paths": [
+        "scripts/backend/release231_driver.py",
+        "scripts/backend/release231_driver.test.py",
+        "scripts/backend/release231_execution.py",
+        "scripts/backend/release231_execution.test.py",
+        "scripts/backend/release231_journal.py",
+        "scripts/backend/release231_sequence.py",
+        "scripts/backend/release231_timing.py",
+        "supabase/tests/rehearse_release231_driver.py"
+      ],
+      "reason": "Candidate timed231 operation: retain600s journal/window,300s credentials,240s capture and30s SQL bounds; give the enclosing database step290s and explicitly hand off closed owners at paused210 before capture and committed231 afterward. Exact old recipes, migration bytes, frozen website, failed packet and production state stay unchanged. Ordinary120s deadlines remain unchanged. New timing helper is private operator code; the CLI/production packet is not yet switched to this locally qualified path."
+    },
+    {
+      "source_commit": "1d7b07068a00e2af9bb7adf2516e5edc1d75ded7",
+      "paths": [
+        "scripts/backend/release231_command.py",
+        "scripts/backend/release231_command.test.py",
+        "scripts/backend/release231_runtime.py",
+        "scripts/backend/release231_qualification.py",
+        "scripts/backend/release231_qualification.test.py",
+        "supabase/tests/rehearse_release231_command.py"
+      ],
+      "reason": "Explicit command v2 binds the previously qualified native two-handoff witness and exact600/300/290/240/30 limits. New execution uses paused210/committed231 handoffs; legacy v1 is offline/inspection-only. Actual local PostgreSQL/TLS/Auth command fixtures qualify closeout and stopped-journal inspection, with Management/CLI/product inputs explicitly modeled. No new migration, website artifact, hosted write, source publication or release activation. Preserve historical SQL/physical-owner inventories; only the five explicitly enumerated timed driver paths can succeed their historical hashes using the independently pinned timing witness. Other source drift remains rejected."
+    },
+    {
+      "source_commit": "eadea682a5babce601dd6fe439f6915a68bc975c",
+      "paths": [
+        "scripts/backend/release231_batches.py",
+        "scripts/backend/release231_batches.test.py",
+        "supabase/tests/release231_SQL_workload_fixture.py",
+        "supabase/tests/rehearse_release231_SQL_workload.py"
+      ],
+      "reason": "Candidate per-migration SQL requests retain one owning transaction, original30s request bound and whole-group commit/rollback. New full-data offline RAM qualification uses the approved schema210 archive without a network, ports, host mounts or API services. Historical release controller, production driver/command, website, migrations and all861 prior private rows/bytes remain unchanged. No production admission or packet is established."
+    },
+    {
+      "source_commit": "5c029572136c86b7e176df5c9eae1a5065bab592",
+      "paths": [
+        "scripts/backend/release231_batch_driver.py",
+        "scripts/backend/release231_batch_qualification.py",
+        "scripts/backend/release231_batch_command.test.py",
+        "supabase/tests/rehearse_release231_batch_command.py"
+      ],
+      "updated_paths": [
+        "scripts/backend/release231_command.py",
+        "scripts/backend/release231_runtime.py"
+      ],
+      "reason": "Explicit v3 atomic-batch driver/command with manifest-bound native witness. Historical driver/controller/timing sources and all SQL/website/Edge/Auth source stay unchanged. Four new private operational paths and two reviewed command/runtime row updates; local qualification establishes no production packet or execution admission. The v3 inspector separately verifies an untouched210 rollback and records absence while retaining the pending journal intent; it cannot accept a commit, rebind, reopen or replay."
     }
   ]
 }

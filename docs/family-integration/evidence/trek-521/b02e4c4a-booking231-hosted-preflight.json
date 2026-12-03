@@ -1,0 +1,356 @@
+{
+  "format": "family-booking231-hosted-readonly-preflight-evidence.v1",
+  "recorded_at": "2026-12-02T19:22:46.081345+00:00",
+  "status": "read_only_hosted_preflight_qualified_exact_execution_approval_pending",
+  "operator_source_commit": "2048b326f3cda07c7898608bf83371744bb9df42",
+  "website_source_commit": "bbc4150505ac1a25b8879d38aba06cb9fecdfe02",
+  "staged_version": "e6a19336-20d6-4038-92fd-3cc87991e3ea",
+  "release_id": "family-2026.12.01.1",
+  "manifest_sha256": "d42f88b8bbf59445b372f1dbc5555da66fb32a4e7b8ddd05b7878e063078da89",
+  "preflight_fix": {
+    "initial_failure_before_credentials_or_HTTP": true,
+    "failed_budget_seconds": 180,
+    "ordinary_deadline_max_seconds": 120,
+    "corrected_budget_seconds": 120,
+    "shared_limit_not_enlarged": true,
+    "concrete_preflight_regressions": 6,
+    "command_transport_lifecycle_and_TLS_contracts": 50,
+    "real_loopback_TLS_cases": 3,
+    "actual_corrected_GET_and_SQL_path_passed": true,
+    "previous_other_runtime_method_ASTs_unchanged": true,
+    "previous_native210_231_QA_lifecycle_acceptance_reused": true
+  },
+  "actual_isolated_packet_checks": [
+    {
+      "name": "offline-staged-check",
+      "passed": true,
+      "accepted": true,
+      "error_type": null,
+      "credential_or_network_attempts": []
+    },
+    {
+      "name": "missing-execution-approval",
+      "passed": true,
+      "accepted": false,
+      "error_type": "CommandFailure",
+      "credential_or_network_attempts": []
+    },
+    {
+      "name": "wrong-execution-approval",
+      "passed": true,
+      "accepted": false,
+      "error_type": "CommandFailure",
+      "credential_or_network_attempts": []
+    },
+    {
+      "name": "inspection-without-journal",
+      "passed": true,
+      "accepted": false,
+      "error_type": "FileNotFoundError",
+      "credential_or_network_attempts": []
+    },
+    {
+      "name": "existing-journal-never-replayed",
+      "passed": true,
+      "accepted": false,
+      "error_type": "CommandFailure",
+      "credential_or_network_attempts": []
+    },
+    {
+      "name": "readiness-mutation",
+      "passed": true,
+      "accepted": false,
+      "error_type": "CommandFailure",
+      "credential_or_network_attempts": []
+    },
+    {
+      "name": "changed-staged-version",
+      "passed": true,
+      "accepted": false,
+      "error_type": "CommandFailure",
+      "credential_or_network_attempts": []
+    }
+  ],
+  "packet_bytes_preserved": true,
+  "original_v4_packet_preserved": true,
+  "frozen_website_and_migrations_unchanged": true,
+  "previous_frozen186_local_App_acceptance_reused": true,
+  "live_read_only": {
+    "observed_at": "2026-12-02T19:19:25.073439+00:00",
+    "healthy_exact_project": true,
+    "organization_owner_MFA_enabled": true,
+    "exact_active_predecessor": "6203bbd3-005c-41ea-9653-82b1a063187e",
+    "staged_version_metadata_exact": true,
+    "inactive_Access_challenge": true,
+    "actual_existing_CLI_and_keychain_credential_transport_qualified": true,
+    "credentials_or_raw_private_responses_saved": false,
+    "database_facts": {
+      "schema": 210,
+      "window": false,
+      "versions_sha256": "2c7b5f2980b403a1b5f24c623c1364158ff31092431fe931d0c54be8ec940d88"
+    },
+    "baseline_pause_admission_assertion_passed": true,
+    "baseline_commands": 48,
+    "baseline_definition_owner_and_ACL_mismatches": 0,
+    "complete_retained_Edge_functions": 4,
+    "complete_Auth_fields": 244,
+    "retained_installations_sha256": "d9c04d8ae7995708a23154d8580fc795deb8d968500c10bb55cec0e1a3019da5",
+    "closed_signup": true,
+    "leaked_password_protection": true,
+    "QA_disabled": true,
+    "QA_sessions": 0,
+    "QA_person_family_membership_and_user_binding_intact": true,
+    "QA_other_family_memberships": 0,
+    "no_QA_reactivation": true,
+    "no_authenticated_QA_session_opened": true,
+    "approved_recovery_volume_available": true,
+    "approved_backup_free_space_at_least4GiB": true,
+    "no_external_backup_write": true
+  },
+  "advisor_checks": [
+    {
+      "type": "security",
+      "status": "complete"
+    },
+    {
+      "type": "performance",
+      "status": "complete"
+    },
+    {
+      "type": "health",
+      "status": "complete"
+    }
+  ],
+  "advisor_groups": [
+    {
+      "id": "auth_rls_initplan",
+      "title": "Auth RLS Initialization Plan",
+      "category": "performance",
+      "severity": "warning",
+      "affected_count": 34,
+      "official_remediation_documentation_path": "/docs/guides/database/database-linter?lint=0003_auth_rls_initplan"
+    },
+    {
+      "id": "authenticated_security_definer_function_executable",
+      "title": "Signed-In Users Can Execute SECURITY DEFINER Function",
+      "category": "security",
+      "severity": "warning",
+      "affected_count": 279,
+      "official_remediation_documentation_path": "/docs/guides/database/database-linter?lint=0029_authenticated_security_definer_function_executable"
+    },
+    {
+      "id": "multiple_permissive_policies",
+      "title": "Multiple Permissive Policies",
+      "category": "performance",
+      "severity": "warning",
+      "affected_count": 397,
+      "official_remediation_documentation_path": "/docs/guides/database/database-linter?lint=0006_multiple_permissive_policies"
+    },
+    {
+      "id": "auth_db_connections_absolute",
+      "title": "Auth DB Connection Strategy is not Percentage",
+      "category": "performance",
+      "severity": "info",
+      "affected_count": 1,
+      "official_remediation_documentation_path": "/docs/guides/deployment/going-into-prod"
+    },
+    {
+      "id": "rls_enabled_no_policy",
+      "title": "RLS Enabled No Policy",
+      "category": "security",
+      "severity": "info",
+      "affected_count": 92,
+      "official_remediation_documentation_path": "/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy"
+    },
+    {
+      "id": "unindexed_foreign_keys",
+      "title": "Unindexed foreign keys",
+      "category": "performance",
+      "severity": "info",
+      "affected_count": 174,
+      "official_remediation_documentation_path": "/docs/guides/database/database-linter?lint=0001_unindexed_foreign_keys"
+    },
+    {
+      "id": "unused_index",
+      "title": "Unused Index",
+      "category": "performance",
+      "severity": "info",
+      "affected_count": 279,
+      "official_remediation_documentation_path": "/docs/guides/database/database-linter?lint=0005_unused_index"
+    }
+  ],
+  "advisor_scope": "Advisory groups, not vulnerability counts; command/receipt authorization patterns have prior baseline reviews. This check does not claim every issue resolved.",
+  "prior_advisory_pattern_review": "docs/family-integration/evidence/trek-521/security-review.json",
+  "no_critical_advisories": true,
+  "no_health_advisories": true,
+  "approval_scope": {
+    "schema_baseline": 210,
+    "schema_target": 231,
+    "migrations": [
+      {
+        "file": "20261201071334_family_reservation_travelers.sql",
+        "sha256": "dea133f5f913e4bc8690478b288b48bc30a55e6c375a5feb5da1e8d4fd26ae7c",
+        "reason": "B02e1: normalized booking allocations. RPC/UI authoring stays unadmitted.",
+        "packet": "B02e/B02e4c2"
+      },
+      {
+        "file": "20261201073931_family_observed_booking_units.sql",
+        "sha256": "3afb64baeedd58164a30e38691277fc7b9b01e66a3d84c82de637c96dc4496fb",
+        "reason": "B02e2: one immutable booking-fields/Person-allocation intent. Native admission",
+        "packet": "B02e/B02e4c2"
+      },
+      {
+        "file": "20261201082505_family_booking_unit_planner_read.sql",
+        "sha256": "8ec7a262f53bea90e891847cb0acb1207f0b2f15a6eafa59a791d8071afbbb64",
+        "reason": "B02e3a: allocation facts must share the complete planner's Trip lock/revision.",
+        "packet": "B02e/B02e4c2"
+      },
+      {
+        "file": "20261201092122_family_booking_unit_review_recovery.sql",
+        "sha256": "f2345c96c0cc4191782ae4202475f04291b6483325432cccefe2ea48d567b43f",
+        "reason": "B02e3b2: cancel an exact unknown review dispatch without deciding its proposal.",
+        "packet": "B02e/B02e4c2"
+      },
+      {
+        "file": "20261201094512_family_booking_review_workspace_read.sql",
+        "sha256": "0b5933c42871d91d863cc55812b57d56b01f83a52d52111fee0c402873e8a950",
+        "reason": "B02e3c1: one coherent proposal/current-booking/Person snapshot for shared review.",
+        "packet": "B02e/B02e4c2"
+      },
+      {
+        "file": "20261201102225_family_ordinary_booking_unit_fields.sql",
+        "sha256": "dd137bcd7b8fd15eabbafb9f87d29473731ecf2910881070c260a7d561fdae98",
+        "reason": "B02e3c2a: ordinary booking fields and canonical venue/visit links.",
+        "packet": "B02e/B02e4c2"
+      },
+      {
+        "file": "20261201104625_family_complete_ordinary_booking_read.sql",
+        "sha256": "1d00e9e6d563f2ce679fc3f6cbdd23644167c656906b3189a73c0cafb2f3a3df",
+        "reason": "B02e3c2b: ordinary venue/reference facts share the complete published Trip read.",
+        "packet": "B02e/B02e4c2"
+      },
+      {
+        "file": "20261201120219_family_ordinary_booking_timing_contract.sql",
+        "sha256": "3f1c2683fa09294c3db170ca75cc90d806ab3ad9a942aabf05508992ac1f0432",
+        "reason": "B02e3c3a: private, non-writing ordinary booking timing validation.",
+        "packet": "B02e/B02e4c2"
+      },
+      {
+        "file": "20261201122231_family_ordinary_booking_timing_storage.sql",
+        "sha256": "0261afbf6a96c5a85203282ad02d5650c857807aabf85474f60268cd119b0809",
+        "reason": "B02e3c3b1: normalized ordinary timing storage and compatibility invariants.",
+        "packet": "B02e/B02e4c2"
+      },
+      {
+        "file": "20261201125103_family_observed_booking_timing_units.sql",
+        "sha256": "afaeb8b63845546a8d7589ade50229e98ca946262cbeb225bd39068a093b4419",
+        "reason": "B02e3c3b2: complete observed ordinary timing commands; native admission stays off.",
+        "packet": "B02e/B02e4c2"
+      },
+      {
+        "file": "20261201132909_family_complete_timed_booking_read.sql",
+        "sha256": "2190ee20470820bca55778b26631067f327e7fa51b16d7c3aa713190eab774a8",
+        "reason": "B02e3c3c: timing facts join the established locked complete planner read.",
+        "packet": "B02e/B02e4c2"
+      },
+      {
+        "file": "20261201144554_family_hotel_booking_companion_contract.sql",
+        "sha256": "df590bf68392457dd3d35b9aa19ec3e949bbc7f1faa19c658431dcb4229b08d7",
+        "reason": "B02e3c4a: private normalized hotel/stay intent and omission-preserving merge.",
+        "packet": "B02e/B02e4c2"
+      },
+      {
+        "file": "20261201151059_family_observed_hotel_booking_units.sql",
+        "sha256": "d675b7b50aa84d67213db2b4933dddb639160ded0549f2824add9c34d38e984a",
+        "reason": "B02e3c4b1: one observed hotel reservation/stay/link/arrival operation. Native admission remains off.",
+        "packet": "B02e/B02e4c2"
+      },
+      {
+        "file": "20261201154256_family_hotel_location_companions.sql",
+        "sha256": "f6ddb225710faa3558c549d0cdd190d5953a3cee694d0fb9f9edf9d5ea833977",
+        "reason": "B02e3c4b2: booking-owned hotel addresses and explicit Trip location companions.",
+        "packet": "B02e/B02e4c2"
+      },
+      {
+        "file": "20261201163137_family_complete_hotel_booking_read.sql",
+        "sha256": "cf6fcd6dad792ac7d1997e266a68a56f2d1397b0d382892332d837720007471e",
+        "reason": "B02e3c4c1: preserve hotel venue classification in the locked complete read.",
+        "packet": "B02e/B02e4c2"
+      },
+      {
+        "file": "20261201175735_family_booking_type_conversion_contract.sql",
+        "sha256": "43a902c954345028dc13001da8dabcd2b10439feabf47811e2665f74eb55cab8",
+        "reason": "B02e3c5a: conversion choices and non-writing reference resolution.",
+        "packet": "B02e/B02e4c2"
+      },
+      {
+        "file": "20261201182102_family_booking_conversion_storage.sql",
+        "sha256": "eee0fce5e532d375ea3cdcd2a64567c2e56978e56bef7b834cf6ed4b3670d498",
+        "reason": "B02e3c5b1: shared reservation timing and append-only conversion history.",
+        "packet": "B02e/B02e4c2"
+      },
+      {
+        "file": "20261201191342_family_observed_booking_conversions.sql",
+        "sha256": "2986097720267554f227ccae49bd9a700c3ee0060752fa046b3b295f74fe7209",
+        "reason": "B02e3c5b2: complete observed conversion units; normal website controls stay off.",
+        "packet": "B02e/B02e4c2"
+      },
+      {
+        "file": "20261201200007_family_booking_conversion_reads_transfer.sql",
+        "sha256": "819b67157dca4ccde5d5e1ba04e39eb20ec041daa6b887fa43f8ad72640044ac",
+        "reason": "B02e3c5c: current facts, immutable copy edges and filtered portable history.",
+        "packet": "B02e/B02e4c2"
+      },
+      {
+        "file": "20261201215030_family_converted_hotel_timing_compatibility.sql",
+        "sha256": "f7a7fcad223ea7b6a31a3a01c1404b37bb6e4c482b74e46a7e079bd65d459350",
+        "reason": "begin;",
+        "packet": "B02e/B02e4c2"
+      },
+      {
+        "file": "20261201223835_family_complete_booking_native_admission.sql",
+        "sha256": "28f74ca85c37b181d51bef972a9a5eaf7689c55ce868074945c64dac7c609023",
+        "reason": "Complete booking UI qualification only. Actor/session/Family and command authority are unchanged.",
+        "packet": "B02e/B02e4c2"
+      }
+    ],
+    "maximum_release_seconds": 600,
+    "credential_lifetime_seconds": 300,
+    "capture_timeout_seconds": 240,
+    "temporary_QA_Auth_setup_and_global_retirement": true,
+    "locked_capture_and_journal_in_new_approved_backup_child": true,
+    "retained_Edge_and_Auth_policy_are_read_only": true,
+    "website_source_publication": false,
+    "Cloudflare_activation": false
+  },
+  "private_source_boundary": {
+    "private_exclusions": 859,
+    "previous859_rows_exact": 857,
+    "explicitly_updated_existing_rows": 2,
+    "new_private_paths": 0,
+    "frozen_website_scope_remains848": true
+  },
+  "private_proof_sha256": {
+    "hosted-preflight-proof.json": "2f2f4c47b530551dbcc41cc77b8e2a0d515f451918c41720bb08974205a0792c",
+    "actual-hosted/hosted-preflight-proof.json": "c893aef95c053e268a93414608bff455f3294e0c6ae4c39e766130cd3199db2a",
+    "preflight-regression-before-fix.log": "f37ee52ef5a07ce2ef239b6a5147d4ec5c5d0ae35a171e239196430f5f1a605b",
+    "command-tests-full.log": "7b400a84b3b7d73fdf942be8893e88b38ff5be10506e7cbcdd2a89d462599677",
+    "preflight-fix-continuity.json": "380c57fda5b997249a17bf2245727270ac2ec7619558951cc01487b329903a19",
+    "project-issues-summary.json": "12182f2136b81bd751fadcb540ed62f195644066c08f6992180c760e71db629c",
+    "staged-package-proof-v5.json": "d486dca6816343489b07fdb8c92cc3ccfa0ac5598649c4b555470a4300337567",
+    "staged-entrypoint-audit-v5.json": "61c404087fec13312212ca0d837fd0437725b6d3242cb5830b2b6678885f2347"
+  },
+  "execute_ready": true,
+  "explicit_exact_manifest_approval_required": true,
+  "authenticated_QA_session_qualification_pending": true,
+  "actual_uploaded_HTTP_asset_acceptance_pending": true,
+  "hosted_acceptance": false,
+  "full_release_admission": false,
+  "schema231_applied_hosted": false,
+  "Supabase_changes": 0,
+  "Cloudflare_changes": 0,
+  "QA_reactivations": 0,
+  "source_published": false,
+  "production_activated": false,
+  "next": "B02e4c4b: obtain explicit approval for backend-only manifest d42f88b8bbf59445b372f1dbc5555da66fb32a4e7b8ddd05b7878e063078da89, then repeat fresh preflight, temporarily qualify the already approved QA identity, apply the exact21 migrations from schema210 to231 under the bounded maintenance/capture/journal sequence, verify readbacks and retire QA. Actual protected-HTTP product acceptance, source publication and Cloudflare activation remain subsequent gates. Never repeat the completed inactive upload. TREK v5.2.2 stays deferred."
+}

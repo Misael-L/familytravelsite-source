@@ -1,0 +1,361 @@
+{
+  "format": "family-booking231-physical-owner-evidence.v1",
+  "stage": "B02e4c2b2",
+  "date": "2026-12-01",
+  "recorded_at": "2026-12-02T01:10:17.720865+00:00",
+  "implementation_commit": "2d9c8831b46cafedcd3a830498ac45cd76849ab3",
+  "previous_commit": "9cc1f9a6d110e6664c4ff93ea266e4c3964c97aa",
+  "status": "locally_qualified_release_journal_driver_pending",
+  "validation": {
+    "normal_native_cases": 31,
+    "lost_commit_reply_native_cases": 32,
+    "distinct_named_cases": 33,
+    "owner_contracts": 13,
+    "canonical_owner_import_contracts": 13,
+    "source_export_contracts": 27,
+    "real_pg_dump_captures": 6,
+    "quarantined_captures": 5,
+    "TLS_verify_full": true,
+    "SCRAM": true,
+    "plaintext_wrong_host_CA_password_and_expired_credentials_refused": true,
+    "actual_Auth_and_PostgREST": true,
+    "real_HTTP_anon_member_service_admission": true,
+    "retained_physical_PID_backend_start_transaction_and_nonce_bound": true,
+    "live_prior_owner_blocks_recovery": true,
+    "lost_owner_rolls_back_all21_files": true,
+    "uncertain_commit_does_not_automatically_replay": true,
+    "independent_schema231_observed_before_explicit_reopen": true,
+    "original_numbered_trip_booking_and_export_graph_preserved": true,
+    "retired_exports_still_disabled": 4,
+    "owned_RAM_services_and_keys_cleaned": true,
+    "no_new_migration_or_application_runtime_change": true
+  },
+  "normal_cases": [
+    {
+      "name": "canonical210_empty_source_identity_then_synthetic_numbered_trip",
+      "passed": true
+    },
+    {
+      "name": "non_superuser_operator_without_direct_cron_update_or_parameter_ACL",
+      "passed": true
+    },
+    {
+      "name": "actual_psql_TLS_verify_full_SCRAM_and_explicit_SET_ROLE",
+      "passed": true
+    },
+    {
+      "name": "plaintext_operator_login_refused",
+      "passed": true
+    },
+    {
+      "name": "mismatched_TLS_hostname_refused",
+      "passed": true
+    },
+    {
+      "name": "untrusted_TLS_CA_refused",
+      "passed": true
+    },
+    {
+      "name": "wrong_password_refused",
+      "passed": true
+    },
+    {
+      "name": "real_anon_member_service_HTTP_admissions_closed",
+      "passed": true
+    },
+    {
+      "name": "unchanged_expiry_cannot_rebind_context",
+      "passed": true
+    },
+    {
+      "name": "partial_schema_rejected_without_mutation",
+      "passed": true
+    },
+    {
+      "name": "real_pg_dump_held_owner_and_sha256_1",
+      "passed": true
+    },
+    {
+      "name": "live_prior_owner_refuses_recovery",
+      "passed": true
+    },
+    {
+      "name": "closing_owner_quarantines_capture_without_reopening",
+      "passed": true
+    },
+    {
+      "name": "expired_SCRAM_login_refused",
+      "passed": true
+    },
+    {
+      "name": "renewal_does_not_silently_change_normal_context",
+      "passed": true
+    },
+    {
+      "name": "wrong_prior_context_cannot_recover",
+      "passed": true
+    },
+    {
+      "name": "explicit210_recovery_keeps_original_deadline_and_acceptance",
+      "passed": true
+    },
+    {
+      "name": "old_generation_replay_refused",
+      "passed": true
+    },
+    {
+      "name": "real_pg_dump_held_owner_and_sha256_2",
+      "passed": true
+    },
+    {
+      "name": "all21_files_live_in_owner_but_invisible_to_other_connection",
+      "passed": true
+    },
+    {
+      "name": "lost_owner_rolls_back21_files_and_invalidates_capture",
+      "passed": true
+    },
+    {
+      "name": "real_pg_dump_held_owner_and_sha256_3",
+      "passed": true
+    },
+    {
+      "name": "physical_commit_ack_matches_same_backend_and_schema231",
+      "passed": true
+    },
+    {
+      "name": "independent_connection_observes231_and_HTTP_stays_closed",
+      "passed": true
+    },
+    {
+      "name": "explicit231_recovery_does_not_replay_files_or_reopen",
+      "passed": true
+    },
+    {
+      "name": "wrong_runtime_acceptance_cannot_reopen",
+      "passed": true
+    },
+    {
+      "name": "original_numbered_trip_booking_export_rows_preserved",
+      "passed": true
+    },
+    {
+      "name": "temporary_controls_removed_scheduler_restored",
+      "passed": true
+    },
+    {
+      "name": "actual_member_HTTP_bootstrap_restored_after_explicit_reopen",
+      "passed": true
+    },
+    {
+      "name": "four_retired_service_exports_remain_disabled",
+      "passed": true
+    },
+    {
+      "name": "unchanged_sources_and_finite_SQL_request_bounds",
+      "passed": true
+    }
+  ],
+  "lost_reply_cases": [
+    {
+      "name": "canonical210_empty_source_identity_then_synthetic_numbered_trip",
+      "passed": true
+    },
+    {
+      "name": "non_superuser_operator_without_direct_cron_update_or_parameter_ACL",
+      "passed": true
+    },
+    {
+      "name": "actual_psql_TLS_verify_full_SCRAM_and_explicit_SET_ROLE",
+      "passed": true
+    },
+    {
+      "name": "plaintext_operator_login_refused",
+      "passed": true
+    },
+    {
+      "name": "mismatched_TLS_hostname_refused",
+      "passed": true
+    },
+    {
+      "name": "untrusted_TLS_CA_refused",
+      "passed": true
+    },
+    {
+      "name": "wrong_password_refused",
+      "passed": true
+    },
+    {
+      "name": "real_anon_member_service_HTTP_admissions_closed",
+      "passed": true
+    },
+    {
+      "name": "unchanged_expiry_cannot_rebind_context",
+      "passed": true
+    },
+    {
+      "name": "partial_schema_rejected_without_mutation",
+      "passed": true
+    },
+    {
+      "name": "real_pg_dump_held_owner_and_sha256_1",
+      "passed": true
+    },
+    {
+      "name": "live_prior_owner_refuses_recovery",
+      "passed": true
+    },
+    {
+      "name": "closing_owner_quarantines_capture_without_reopening",
+      "passed": true
+    },
+    {
+      "name": "expired_SCRAM_login_refused",
+      "passed": true
+    },
+    {
+      "name": "renewal_does_not_silently_change_normal_context",
+      "passed": true
+    },
+    {
+      "name": "wrong_prior_context_cannot_recover",
+      "passed": true
+    },
+    {
+      "name": "explicit210_recovery_keeps_original_deadline_and_acceptance",
+      "passed": true
+    },
+    {
+      "name": "old_generation_replay_refused",
+      "passed": true
+    },
+    {
+      "name": "real_pg_dump_held_owner_and_sha256_2",
+      "passed": true
+    },
+    {
+      "name": "all21_files_live_in_owner_but_invisible_to_other_connection",
+      "passed": true
+    },
+    {
+      "name": "lost_owner_rolls_back21_files_and_invalidates_capture",
+      "passed": true
+    },
+    {
+      "name": "real_pg_dump_held_owner_and_sha256_3",
+      "passed": true
+    },
+    {
+      "name": "uncertain_commit_has_no_receipt_and_quarantines_capture",
+      "passed": true
+    },
+    {
+      "name": "uncertain_commit_is_terminal_without_replay",
+      "passed": true
+    },
+    {
+      "name": "independent_connection_observes231_and_HTTP_stays_closed",
+      "passed": true
+    },
+    {
+      "name": "explicit231_recovery_does_not_replay_files_or_reopen",
+      "passed": true
+    },
+    {
+      "name": "wrong_runtime_acceptance_cannot_reopen",
+      "passed": true
+    },
+    {
+      "name": "original_numbered_trip_booking_export_rows_preserved",
+      "passed": true
+    },
+    {
+      "name": "temporary_controls_removed_scheduler_restored",
+      "passed": true
+    },
+    {
+      "name": "actual_member_HTTP_bootstrap_restored_after_explicit_reopen",
+      "passed": true
+    },
+    {
+      "name": "four_retired_service_exports_remain_disabled",
+      "passed": true
+    },
+    {
+      "name": "unchanged_sources_and_finite_SQL_request_bounds",
+      "passed": true
+    }
+  ],
+  "source_sha256": {
+    "scripts/family/release231_operator.py": "86fee4c3f058e48c28acc51392f8573e3f413e90971a5f011bcf6483b6b9ab59",
+    "scripts/family/release231_maintenance.py": "6a308f0db1525bcf9ff71260e367f5beece16be4cac7cee4f6d936f5fa9ac687",
+    "scripts/family/release231_recovery.py": "e6aff88af259ec134a9c32db9386d7f8222e0338b2a3f58309d9a037d7f9d0e3",
+    "scripts/family/release231_media.py": "0c5a0d6a9ec4b8a573283aa2757479733f13bb4719630617ad7ebf104e529893",
+    "supabase/tests/release231_owner_fixture.py": "f23eab71fff42355cf56007c05fa2042fa8019a167296776ae35a4ad1f5f8008",
+    "supabase/tests/rehearse_release231_owner.py": "e08bcba3c5be9aa8815cbd2b1d65a5fd1faa9d3a62e502dfd92b020de8b4b164",
+    "scripts/backend/psql_channel.py": "1154755d80c591710c714e04c1db7001397ceabbef9961d0cdd02e59bb32ec3c",
+    "scripts/backend/release_io.py": "f78d6b80bc92035772e30489578272aee6b3378abfb4e8c4438492f3accd9382",
+    "scripts/family/media_control.py": "b8cd9c93d080c9792e870a841f4a79713e976856be89a8d7d25698f88b8c7755",
+    "docs/backend-origin/release231-command-catalog.json": "5e73f6328ccff09e2e2a7245f3e4cc81a9b5de089792b8be28ec3adf8d27a930",
+    "docs/backend-origin/release231-migrations.json": "0fcb92139c0fec6ed6fbbd66fe0097215fc556f775d511586cebce01fd47ee57",
+    "supabase/migrations/20261201071334_family_reservation_travelers.sql": "dea133f5f913e4bc8690478b288b48bc30a55e6c375a5feb5da1e8d4fd26ae7c",
+    "supabase/migrations/20261201073931_family_observed_booking_units.sql": "3afb64baeedd58164a30e38691277fc7b9b01e66a3d84c82de637c96dc4496fb",
+    "supabase/migrations/20261201082505_family_booking_unit_planner_read.sql": "8ec7a262f53bea90e891847cb0acb1207f0b2f15a6eafa59a791d8071afbbb64",
+    "supabase/migrations/20261201092122_family_booking_unit_review_recovery.sql": "f2345c96c0cc4191782ae4202475f04291b6483325432cccefe2ea48d567b43f",
+    "supabase/migrations/20261201094512_family_booking_review_workspace_read.sql": "0b5933c42871d91d863cc55812b57d56b01f83a52d52111fee0c402873e8a950",
+    "supabase/migrations/20261201102225_family_ordinary_booking_unit_fields.sql": "dd137bcd7b8fd15eabbafb9f87d29473731ecf2910881070c260a7d561fdae98",
+    "supabase/migrations/20261201104625_family_complete_ordinary_booking_read.sql": "1d00e9e6d563f2ce679fc3f6cbdd23644167c656906b3189a73c0cafb2f3a3df",
+    "supabase/migrations/20261201120219_family_ordinary_booking_timing_contract.sql": "3f1c2683fa09294c3db170ca75cc90d806ab3ad9a942aabf05508992ac1f0432",
+    "supabase/migrations/20261201122231_family_ordinary_booking_timing_storage.sql": "0261afbf6a96c5a85203282ad02d5650c857807aabf85474f60268cd119b0809",
+    "supabase/migrations/20261201125103_family_observed_booking_timing_units.sql": "afaeb8b63845546a8d7589ade50229e98ca946262cbeb225bd39068a093b4419",
+    "supabase/migrations/20261201132909_family_complete_timed_booking_read.sql": "2190ee20470820bca55778b26631067f327e7fa51b16d7c3aa713190eab774a8",
+    "supabase/migrations/20261201144554_family_hotel_booking_companion_contract.sql": "df590bf68392457dd3d35b9aa19ec3e949bbc7f1faa19c658431dcb4229b08d7",
+    "supabase/migrations/20261201151059_family_observed_hotel_booking_units.sql": "d675b7b50aa84d67213db2b4933dddb639160ded0549f2824add9c34d38e984a",
+    "supabase/migrations/20261201154256_family_hotel_location_companions.sql": "f6ddb225710faa3558c549d0cdd190d5953a3cee694d0fb9f9edf9d5ea833977",
+    "supabase/migrations/20261201163137_family_complete_hotel_booking_read.sql": "cf6fcd6dad792ac7d1997e266a68a56f2d1397b0d382892332d837720007471e",
+    "supabase/migrations/20261201175735_family_booking_type_conversion_contract.sql": "43a902c954345028dc13001da8dabcd2b10439feabf47811e2665f74eb55cab8",
+    "supabase/migrations/20261201182102_family_booking_conversion_storage.sql": "eee0fce5e532d375ea3cdcd2a64567c2e56978e56bef7b834cf6ed4b3670d498",
+    "supabase/migrations/20261201191342_family_observed_booking_conversions.sql": "2986097720267554f227ccae49bd9a700c3ee0060752fa046b3b295f74fe7209",
+    "supabase/migrations/20261201200007_family_booking_conversion_reads_transfer.sql": "819b67157dca4ccde5d5e1ba04e39eb20ec041daa6b887fa43f8ad72640044ac",
+    "supabase/migrations/20261201215030_family_converted_hotel_timing_compatibility.sql": "f7a7fcad223ea7b6a31a3a01c1404b37bb6e4c482b74e46a7e079bd65d459350",
+    "supabase/migrations/20261201223835_family_complete_booking_native_admission.sql": "28f74ca85c37b181d51bef972a9a5eaf7689c55ce868074945c64dac7c609023"
+  },
+  "source_boundary": {
+    "exclusions": 836,
+    "previous830_rows_and_bytes_exact": true,
+    "new_private_paths": [
+      "scripts/backend/release231_media.py",
+      "scripts/backend/release231_owner.test.py",
+      "scripts/family/release231_media.py",
+      "scripts/family/release231_owner.test.py",
+      "supabase/tests/rehearse_release231_owner.py",
+      "supabase/tests/release231_owner_fixture.py"
+    ],
+    "canonical_and_compatibility_copies_exact": true,
+    "all_website_API_browser_and_build_source_retained": true
+  },
+  "private_proof_sha256": {
+    "native-normal/proof.json": "46b4ef61a8e003d327244d0a5d3362b22a3bb9adc0ab77273b5a5ef3d77a564f",
+    "native-normal/cleanup-proof.json": "5243b201679818bfb4717a7728db5202117584d2bb2c8ad63e3e2af8d62ff4f2",
+    "native-uncertain/proof.json": "1f8324ebcc1c703700ae8ec46c3c67bb59c0bc69c09fcb496a338656b1cc8316",
+    "native-uncertain/cleanup-proof.json": "5243b201679818bfb4717a7728db5202117584d2bb2c8ad63e3e2af8d62ff4f2",
+    "owner-tests.log": "3cc25e989b108018a8eb9dc0e58fa4d95bd93b0e26e80d803e12f39491aafaea",
+    "canonical-owner-tests.log": "ffe5c9d82ed1cdddba9ae3ca6105bdfcf97c8d950cc2adda156e521fc4ef9af3",
+    "component-tests.log": "172b0c81ac6b6a156e7ce701e3b1f54cef61c8bf426fd5e05c12b876c0dd3bc2"
+  },
+  "limits": {
+    "synthetic_data_only": true,
+    "loopback_routing_only": true,
+    "private_original_backup_Auth_and_media_not_network_exposed": true,
+    "runtime_binding_is_fixture_attestation": true,
+    "durable_release_journal_driver_sequence": false,
+    "hosted_operator_and_product_acceptance": false,
+    "full_release_admission": false,
+    "hosted_changes": 0,
+    "QA_reactivations": 0,
+    "source_published": false,
+    "Cloudflare_uploads": 0,
+    "Cloudflare_activated": false
+  },
+  "next": "B02e4c2b3: bind the schema231 durable uncertain-result journal and full release driver to the qualified physical owner, recovery and receipts. Then B02e4c3 final operational packet/frozen source/artifact and B02e4d exact artifact/hosted acceptance before controlled rollout. Production remains last-qualified schema210; TREK v5.2.2 stays deferred."
+}

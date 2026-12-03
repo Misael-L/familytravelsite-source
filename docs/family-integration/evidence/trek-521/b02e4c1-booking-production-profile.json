@@ -1,0 +1,1035 @@
+{
+  "format": "family-complete-booking-production-profile-evidence.v1",
+  "recorded_at": "2026-12-02T00:07:02.822999+00:00",
+  "implementation_commit": "fe32c84e160e6fc1e13fb6266098fefa384244a3",
+  "previous_commit": "20946c4ba197999d0baff7e361f42be1d5b38de6",
+  "status": "locally_qualified_not_deployed",
+  "candidate_schema": 231,
+  "production_schema_last_qualified": 210,
+  "pending_local_migrations": 21,
+  "production_profile": {
+    "name": "primary-complete-booking-production-v1",
+    "separate_explicit_selection": true,
+    "approved_source_site_and_no_qualification_markers": true,
+    "complete_planner_and_all_ten_booking_switches": true,
+    "native_backend_controls_required": true,
+    "older_production_preview_fallback_behavior_unchanged": true,
+    "candidate_only_helper_excludes_production": true,
+    "exact_native_and_historical_SDK_protocol_boundary": true
+  },
+  "release_build": {
+    "enabled": true,
+    "version": "family-2026.12.01.1-rc.1",
+    "source_commit": "fe32c84e160e6fc1e13fb6266098fefa384244a3",
+    "public_receipt_and_descriptor_verified": true,
+    "final_publishable_artifact": false,
+    "App_inputs_sha256": "db11d3774a08f378f8dd7e79f5c541b2665b3f72415f99731dad26ed1363f6df"
+  },
+  "browser": {
+    "passed": 186,
+    "failed": 0,
+    "skipped": 0,
+    "desktop": 93,
+    "phone_viewport": 93,
+    "checks": [
+      {
+        "profile": "desktop",
+        "label": "normal App password and real TOTP sign-in selects the bound booking candidate",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "normal bootstrap loads coherent v6 facts into the source-owned database without a custom React root or planner install",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "exact unmodified production210 opens normally at the same source and website before new work exists",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "normal native creation uses the complete hotel writer and preserves unchosen dates",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "actual native hotel detail edit uses the admitted v5 SDK path",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema15 pending hotel: already-open production210 preserves exact original work on visibility sync",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema15 pending hotel: cold production210 startup and real reconnect preserve every queue/journal byte",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema15 pending hotel: actual old-client download preserves the opaque queue and full journal without automatic replay",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema15 pending hotel: actual cache clearing preserves pending originals and terminal history",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema15 pending hotel: candidate startup recovers the same retained source/actor database without rebasing",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema15 committed hotel: cancellation checks and retains the already committed result without sending a cancellation or another save",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "normal App cold recovery confirms a lost hotel reply without a second save",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema17 pending conversion: already-open production210 preserves exact original work on visibility sync",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema17 pending conversion: cold production210 startup and real reconnect preserve every queue/journal byte",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema17 pending conversion: actual old-client download preserves the opaque queue and full journal without automatic replay",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema17 pending conversion: actual cache clearing preserves pending originals and terminal history",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema17 pending conversion: candidate startup recovers the same retained source/actor database without rebasing",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "normal conversion entrypoint and schema17 cold recovery commit the exact outbound original once",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "normal inbound conversion resolves actual Person identities and commits a new lodging and booking address while retaining precise clocks",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "normal hotel editing after conversion preserves the classified clock aggregate",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "normal real proposer opens native conversion controls and submits the whole proposal without publishing an overlay",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "normal proposal author sees retained full intent and cannot approve their own proposal",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "normal native review displays the complete proposal authored through normal App controls",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "warm retained production210 holds archive-only history before the next candidate operation",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema18 pending review: already-open production210 preserves exact original work on visibility sync",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema18 pending review: cold production210 startup and real reconnect preserve every queue/journal byte",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema18 pending review: actual old-client download preserves the opaque queue and full journal without automatic replay",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema18 pending review: actual cache clearing preserves pending originals and terminal history",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema18 pending review: candidate startup recovers the same retained source/actor database without rebasing",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema18 committed review: cancellation checks and retains the already committed result without sending a cancellation or another save",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "normal schema18 review recovery resolves a lost approval after cold startup without another decision",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema17 unsent earlier-session conversion: already-open production210 preserves exact original work on visibility sync",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema17 unsent earlier-session conversion: cold production210 startup and real reconnect preserve every queue/journal byte",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema17 unsent earlier-session conversion: actual old-client download preserves the opaque queue and full journal without automatic replay",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema17 unsent earlier-session conversion: actual cache clearing preserves pending originals and terminal history",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema17 unsent earlier-session conversion: actual old global sign-out revokes the real session and preserves all opaque work",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema17 unsent earlier-session conversion: candidate startup recovers the same retained source/actor database without rebasing",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "actual normal sign-out and later sign-in preserve the exact conversion and refuse redispatch from the earlier session",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema17 cancelled unsent conversion: real cancellation outcome reply is lost while the original and cancellation intent remain retained",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "warm retained production210 holds archive-only history before the next candidate operation",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema17 cancelled unsent conversion armed cancellation: already-open production210 preserves exact original work on visibility sync",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema17 cancelled unsent conversion armed cancellation: cold production210 startup and real reconnect preserve every queue/journal byte",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema17 cancelled unsent conversion armed cancellation: actual old-client download preserves the opaque queue and full journal without automatic replay",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema17 cancelled unsent conversion armed cancellation: actual cache clearing preserves pending originals and terminal history",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema17 cancelled unsent conversion armed cancellation: actual old global sign-out revokes the real session and preserves all opaque work",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema17 cancelled unsent conversion armed cancellation: candidate startup recovers the same retained source/actor database without rebasing",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema17 cancelled unsent conversion: successor real MFA settles the exact cancellation intent with the correct cancelled result",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "warm retained production210 holds archive-only history before the next candidate operation",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "normal successor recovery cancels the earlier conversion without applying it or changing the published hotel",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "cold normal startup retains terminal decisions and uses no legacy header creation writer",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema15 unsent hotel: already-open production210 preserves exact original work on visibility sync",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema15 unsent hotel: cold production210 startup and real reconnect preserve every queue/journal byte",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema15 unsent hotel: actual old-client download preserves the opaque queue and full journal without automatic replay",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema15 unsent hotel: actual cache clearing preserves pending originals and terminal history",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema15 unsent hotel: actual old global sign-out revokes the real session and preserves all opaque work",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema15 unsent hotel: candidate startup recovers the same retained source/actor database without rebasing",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema15 cancelled unsent hotel: real cancellation outcome reply is lost while the original and cancellation intent remain retained",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "warm retained production210 holds archive-only history before the next candidate operation",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema15 cancelled unsent hotel armed cancellation: already-open production210 preserves exact original work on visibility sync",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema15 cancelled unsent hotel armed cancellation: cold production210 startup and real reconnect preserve every queue/journal byte",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema15 cancelled unsent hotel armed cancellation: actual old-client download preserves the opaque queue and full journal without automatic replay",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema15 cancelled unsent hotel armed cancellation: actual cache clearing preserves pending originals and terminal history",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema15 cancelled unsent hotel armed cancellation: actual old global sign-out revokes the real session and preserves all opaque work",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema15 cancelled unsent hotel armed cancellation: candidate startup recovers the same retained source/actor database without rebasing",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema15 cancelled unsent hotel: successor real MFA settles the exact cancellation intent with the correct cancelled result",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "warm retained production210 holds archive-only history before the next candidate operation",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "old-client cancellation lifecycle never publishes the unsent schema15 hotel edit",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "warm retained production210 holds archive-only history before the next candidate operation",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema18 unsent review: already-open production210 preserves exact original work on visibility sync",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema18 unsent review: cold production210 startup and real reconnect preserve every queue/journal byte",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema18 unsent review: actual old-client download preserves the opaque queue and full journal without automatic replay",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema18 unsent review: actual cache clearing preserves pending originals and terminal history",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema18 unsent review: actual old global sign-out revokes the real session and preserves all opaque work",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema18 unsent review: candidate startup recovers the same retained source/actor database without rebasing",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema18 cancelled unsent review: real cancellation outcome reply is lost while the original and cancellation intent remain retained",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "warm retained production210 holds archive-only history before the next candidate operation",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema18 cancelled unsent review armed cancellation: already-open production210 preserves exact original work on visibility sync",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema18 cancelled unsent review armed cancellation: cold production210 startup and real reconnect preserve every queue/journal byte",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema18 cancelled unsent review armed cancellation: actual old-client download preserves the opaque queue and full journal without automatic replay",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema18 cancelled unsent review armed cancellation: actual cache clearing preserves pending originals and terminal history",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema18 cancelled unsent review armed cancellation: actual old global sign-out revokes the real session and preserves all opaque work",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema18 cancelled unsent review armed cancellation: candidate startup recovers the same retained source/actor database without rebasing",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "schema18 cancelled unsent review: successor real MFA settles the exact cancellation intent with the correct cancelled result",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "warm retained production210 holds archive-only history before the next candidate operation",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "cancelling the retained schema18 review attempt preserves the actual pending Family proposal and published booking",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "a later explicit native rejection uses a new reviewer original and does not execute the cancelled approval",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "archive-only v9 history: already-open production210 preserves exact original work on visibility sync",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "archive-only v9 history: cold production210 startup and real reconnect preserve every queue/journal byte",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "archive-only v9 history: actual old-client download preserves the opaque queue and full journal without automatic replay",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "archive-only v9 history: actual cache clearing preserves pending originals and terminal history",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "archive-only v9 history: actual old global sign-out revokes the real session and preserves all opaque work",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "archive-only v9 history: candidate startup recovers the same retained source/actor database without rebasing",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "candidate cold startup after old archive-only cache clear and real sign-out preserves terminal history",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "normal App password and real TOTP sign-in selects the bound booking candidate",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "normal bootstrap loads coherent v6 facts into the source-owned database without a custom React root or planner install",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "exact unmodified production210 opens normally at the same source and website before new work exists",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "normal native creation uses the complete hotel writer and preserves unchosen dates",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "actual native hotel detail edit uses the admitted v5 SDK path",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema15 pending hotel: already-open production210 preserves exact original work on visibility sync",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema15 pending hotel: cold production210 startup and real reconnect preserve every queue/journal byte",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema15 pending hotel: actual old-client download preserves the opaque queue and full journal without automatic replay",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema15 pending hotel: actual cache clearing preserves pending originals and terminal history",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema15 pending hotel: candidate startup recovers the same retained source/actor database without rebasing",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema15 committed hotel: cancellation checks and retains the already committed result without sending a cancellation or another save",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "normal App cold recovery confirms a lost hotel reply without a second save",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema17 pending conversion: already-open production210 preserves exact original work on visibility sync",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema17 pending conversion: cold production210 startup and real reconnect preserve every queue/journal byte",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema17 pending conversion: actual old-client download preserves the opaque queue and full journal without automatic replay",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema17 pending conversion: actual cache clearing preserves pending originals and terminal history",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema17 pending conversion: candidate startup recovers the same retained source/actor database without rebasing",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "normal conversion entrypoint and schema17 cold recovery commit the exact outbound original once",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "normal inbound conversion resolves actual Person identities and commits a new lodging and booking address while retaining precise clocks",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "normal hotel editing after conversion preserves the classified clock aggregate",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "normal real proposer opens native conversion controls and submits the whole proposal without publishing an overlay",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "normal proposal author sees retained full intent and cannot approve their own proposal",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "normal native review displays the complete proposal authored through normal App controls",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "warm retained production210 holds archive-only history before the next candidate operation",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema18 pending review: already-open production210 preserves exact original work on visibility sync",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema18 pending review: cold production210 startup and real reconnect preserve every queue/journal byte",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema18 pending review: actual old-client download preserves the opaque queue and full journal without automatic replay",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema18 pending review: actual cache clearing preserves pending originals and terminal history",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema18 pending review: candidate startup recovers the same retained source/actor database without rebasing",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema18 committed review: cancellation checks and retains the already committed result without sending a cancellation or another save",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "normal schema18 review recovery resolves a lost approval after cold startup without another decision",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema17 unsent earlier-session conversion: already-open production210 preserves exact original work on visibility sync",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema17 unsent earlier-session conversion: cold production210 startup and real reconnect preserve every queue/journal byte",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema17 unsent earlier-session conversion: actual old-client download preserves the opaque queue and full journal without automatic replay",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema17 unsent earlier-session conversion: actual cache clearing preserves pending originals and terminal history",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema17 unsent earlier-session conversion: actual old global sign-out revokes the real session and preserves all opaque work",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema17 unsent earlier-session conversion: candidate startup recovers the same retained source/actor database without rebasing",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "actual normal sign-out and later sign-in preserve the exact conversion and refuse redispatch from the earlier session",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema17 cancelled unsent conversion: real cancellation outcome reply is lost while the original and cancellation intent remain retained",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "warm retained production210 holds archive-only history before the next candidate operation",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema17 cancelled unsent conversion armed cancellation: already-open production210 preserves exact original work on visibility sync",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema17 cancelled unsent conversion armed cancellation: cold production210 startup and real reconnect preserve every queue/journal byte",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema17 cancelled unsent conversion armed cancellation: actual old-client download preserves the opaque queue and full journal without automatic replay",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema17 cancelled unsent conversion armed cancellation: actual cache clearing preserves pending originals and terminal history",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema17 cancelled unsent conversion armed cancellation: actual old global sign-out revokes the real session and preserves all opaque work",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema17 cancelled unsent conversion armed cancellation: candidate startup recovers the same retained source/actor database without rebasing",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema17 cancelled unsent conversion: successor real MFA settles the exact cancellation intent with the correct cancelled result",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "warm retained production210 holds archive-only history before the next candidate operation",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "normal successor recovery cancels the earlier conversion without applying it or changing the published hotel",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "cold normal startup retains terminal decisions and uses no legacy header creation writer",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema15 unsent hotel: already-open production210 preserves exact original work on visibility sync",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema15 unsent hotel: cold production210 startup and real reconnect preserve every queue/journal byte",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema15 unsent hotel: actual old-client download preserves the opaque queue and full journal without automatic replay",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema15 unsent hotel: actual cache clearing preserves pending originals and terminal history",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema15 unsent hotel: actual old global sign-out revokes the real session and preserves all opaque work",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema15 unsent hotel: candidate startup recovers the same retained source/actor database without rebasing",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema15 cancelled unsent hotel: real cancellation outcome reply is lost while the original and cancellation intent remain retained",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "warm retained production210 holds archive-only history before the next candidate operation",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema15 cancelled unsent hotel armed cancellation: already-open production210 preserves exact original work on visibility sync",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema15 cancelled unsent hotel armed cancellation: cold production210 startup and real reconnect preserve every queue/journal byte",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema15 cancelled unsent hotel armed cancellation: actual old-client download preserves the opaque queue and full journal without automatic replay",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema15 cancelled unsent hotel armed cancellation: actual cache clearing preserves pending originals and terminal history",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema15 cancelled unsent hotel armed cancellation: actual old global sign-out revokes the real session and preserves all opaque work",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema15 cancelled unsent hotel armed cancellation: candidate startup recovers the same retained source/actor database without rebasing",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema15 cancelled unsent hotel: successor real MFA settles the exact cancellation intent with the correct cancelled result",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "warm retained production210 holds archive-only history before the next candidate operation",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "old-client cancellation lifecycle never publishes the unsent schema15 hotel edit",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "warm retained production210 holds archive-only history before the next candidate operation",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema18 unsent review: already-open production210 preserves exact original work on visibility sync",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema18 unsent review: cold production210 startup and real reconnect preserve every queue/journal byte",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema18 unsent review: actual old-client download preserves the opaque queue and full journal without automatic replay",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema18 unsent review: actual cache clearing preserves pending originals and terminal history",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema18 unsent review: actual old global sign-out revokes the real session and preserves all opaque work",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema18 unsent review: candidate startup recovers the same retained source/actor database without rebasing",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema18 cancelled unsent review: real cancellation outcome reply is lost while the original and cancellation intent remain retained",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "warm retained production210 holds archive-only history before the next candidate operation",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema18 cancelled unsent review armed cancellation: already-open production210 preserves exact original work on visibility sync",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema18 cancelled unsent review armed cancellation: cold production210 startup and real reconnect preserve every queue/journal byte",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema18 cancelled unsent review armed cancellation: actual old-client download preserves the opaque queue and full journal without automatic replay",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema18 cancelled unsent review armed cancellation: actual cache clearing preserves pending originals and terminal history",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema18 cancelled unsent review armed cancellation: actual old global sign-out revokes the real session and preserves all opaque work",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema18 cancelled unsent review armed cancellation: candidate startup recovers the same retained source/actor database without rebasing",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "schema18 cancelled unsent review: successor real MFA settles the exact cancellation intent with the correct cancelled result",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "warm retained production210 holds archive-only history before the next candidate operation",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "cancelling the retained schema18 review attempt preserves the actual pending Family proposal and published booking",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "a later explicit native rejection uses a new reviewer original and does not execute the cancelled approval",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "archive-only v9 history: already-open production210 preserves exact original work on visibility sync",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "archive-only v9 history: cold production210 startup and real reconnect preserve every queue/journal byte",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "archive-only v9 history: actual old-client download preserves the opaque queue and full journal without automatic replay",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "archive-only v9 history: actual cache clearing preserves pending originals and terminal history",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "archive-only v9 history: actual old global sign-out revokes the real session and preserves all opaque work",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "archive-only v9 history: candidate startup recovers the same retained source/actor database without rebasing",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "candidate cold startup after old archive-only cache clear and real sign-out preserves terminal history",
+        "passed": true
+      }
+    ],
+    "immutable_production": {
+      "source": "80ec204ef58fe7829b7655cca069249fef095775",
+      "version": "6203bbd3-005c-41ea-9653-82b1a063187e",
+      "files": 3799,
+      "manifest": "cefa2674065101ce62afd92eeb4ac005873570eb534d30acd9e39ab87aaf91be",
+      "entry": "/assets/index-DH-sSHIw.js",
+      "entryBytes": 1402240,
+      "entrySha": "d738a6e00d78645a7019edfbe4b2416c0383b572f98753e067e4df041037fbc5",
+      "profile": "primary-complete-planner-production-v1",
+      "rebuilt": false,
+      "modified": false
+    },
+    "actual_normal_App": true,
+    "real_Auth_TOTP_PostgREST": true,
+    "download_exports": 20,
+    "exports_active_user_Person_Family_Trip_source_exact": true,
+    "actual_old_global_signouts": 14,
+    "old_token_succeeds_before_logout_and_denied_after": true,
+    "no_older_client_booking_or_table_mutations": true,
+    "armed_cancellations_schema15_17_18_and_terminal_v9_preserved": true,
+    "committed_results_preserved": true,
+    "cancelled_unsent_review_leaves_proposal_pending": true,
+    "unknown_earlier_session_execution_refused": true,
+    "successful_business_responses_fabricated": false,
+    "source_frozen": true
+  },
+  "client_tests": {
+    "passed": 1148,
+    "files": 33,
+    "TypeScript": true,
+    "targeted_lint_zero_warnings": true,
+    "new_production_profile_cases": 36
+  },
+  "component_export_contract_cases": 27,
+  "database": {
+    "reused_admission_cases": 65,
+    "all_bodies_and_ACLs_unchanged": true,
+    "new_advisor_findings": 0,
+    "new_migrations": 0
+  },
+  "private_service_cleanup": {
+    "only_owned_resources_removed": true,
+    "RAM_released": true,
+    "source_untouched": true,
+    "hosted_changes": 0
+  },
+  "source_boundary": {
+    "exclusions": 820,
+    "previous819_rows_and_bytes_exact": true,
+    "new_private_paths": [
+      "supabase/tests/booking_production_profile.py"
+    ],
+    "all_runtime_profile_build_and_browser_source_retained": true
+  },
+  "private_proofs": {
+    "app-browser-proof.json": "da76c8b165ad59dec05c95015d8217a61f4b18a00e412df8c7995f1be184952b",
+    "native-admission-proof.json": "9cfe0d2eab303a4100ed0663b7dd85348782126401a0b0967895acee43e2b346",
+    "cleanup-proof.json": "5243b201679818bfb4717a7728db5202117584d2bb2c8ad63e3e2af8d62ff4f2",
+    "export-scope-audit.json": "545f18a00404b17b7de1a50f9255d0764eed9c26035d3458d341f055fed6618e"
+  },
+  "hosted_changes": 0,
+  "source_published": false,
+  "Cloudflare_uploads": 0,
+  "Cloudflare_activated": false,
+  "QA_reactivations": 0,
+  "physical_device": false,
+  "service_worker": false,
+  "official_app": false,
+  "next": "B02e4c2: fresh recovery/cutover capture and complete rollback preparation, then B02e4c3 frozen website source, operational packet and final artifact. B02e4d exact-artifact and hosted acceptance precede controlled rollout. Production remains unchanged and TREK v5.2.2 stays deferred."
+}

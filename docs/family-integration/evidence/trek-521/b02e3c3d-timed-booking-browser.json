@@ -1,0 +1,487 @@
+{
+  "format": "family-timed-booking-browser-evidence.v1",
+  "stage": "B02e3c3d",
+  "date": "2026-12-01",
+  "user_timezone": "America/New_York",
+  "recorded_at": "2026-12-01T14:40:42.173756+00:00",
+  "status": "locally_browser_qualified_not_deployed",
+  "implementation_commit": "74b696d98fdd056c3da7c9e29e6788b83ef09282",
+  "preceding_evidence": "docs/family-integration/evidence/trek-521/b02e3c3c2-shared-timing-controls-recovery.json",
+  "qualification": {
+    "browser_cases": 60,
+    "desktop_cases": 30,
+    "phone_cases": 30,
+    "failed": 0,
+    "skipped": 0,
+    "candidate_schema": 221,
+    "actual_compiled_shared_forms_review_and_cohort": true,
+    "real_Auth_TOTP_PostgREST": true,
+    "real_IndexedDB": true,
+    "real_Web_Locks": true,
+    "transport_faults": 12,
+    "legacy_originals_verified_in_SQL": true,
+    "all_application_inputs_rechecked_unchanged": true,
+    "application_inputs_sha256": "f7ef2018b641a5fef513e8d17d440d9f9444e89533224b797c0b80fe5b4fca3c",
+    "qualification_sources_unchanged": true,
+    "browser_proof_sha256": "f5838114f9cfa2e0b030b236e003925d5f53954a396fd8f7d9122e8f1d6be108",
+    "frontend_cases": 125,
+    "frontend_failed": 0,
+    "frontend_skipped": 0,
+    "frontend_report_sha256": "7922f89d5ccfd104546cc98d5efa40ded59527662fba797bfff61a0db3912cb2",
+    "client_TypeScript": true,
+    "lint_errors": 0,
+    "lint_warnings": 0,
+    "component_export_contract_cases": 27,
+    "owned_fixture_cleanup": {
+      "only_owned_resources_removed": true,
+      "RAM_released": true,
+      "source_untouched": true,
+      "hosted_changes": 0
+    },
+    "diagnostic_fixture_cleanups": [
+      {
+        "only_owned_resources_removed": true,
+        "RAM_released": true,
+        "source_untouched": true,
+        "hosted_changes": 0
+      },
+      {
+        "only_owned_resources_removed": true,
+        "RAM_released": true,
+        "source_untouched": true,
+        "hosted_changes": 0
+      },
+      {
+        "only_owned_resources_removed": true,
+        "RAM_released": true,
+        "source_untouched": true,
+        "hosted_changes": 0
+      }
+    ],
+    "private_credential_payload_removed": true,
+    "screenshots_visually_reviewed": [
+      "desktop-timing-fold-editor.png",
+      "phone-timing-fold-editor.png",
+      "desktop-timing-review.png",
+      "phone-timing-review.png"
+    ],
+    "canvas_TypeScript": true,
+    "canvas_ledger_equal": true
+  },
+  "runtime_fix": "Visible Current timing and Proposed timing labels clarify the stacked phone review. The API, schema, command, journal and permission implementations are unchanged.",
+  "harness_corrections": [
+    "A dated Trip may contain a fully undated booking. The new-booking case checks explicit unspecified intent instead of assuming the parent itinerary is undated.",
+    "The stale-calendar case now uses the actual planner calendar writer, which selects the dated or undated API; it does not call the undated-only function after date assignment."
+  ],
+  "acceptance": [
+    "Actual desktop and phone forms keep numbered clocks undated, retain exact local microseconds across reload and update observed day dates without implicitly confirming an instant.",
+    "Explicit named-zone offsets handle DST folds, overnight and end-only timing; explicit empty timing clears the classified facts. The actual server refuses a DST gap atomically and the exact original remains cancellable.",
+    "Legacy note edits retain original timestamps; explicit replacement needs a reason and the original full header is verified in owned SQL. Ordinary venue/stop/Person edits and retained Trash references remain coherent.",
+    "Actual committed-response loss, cold saved-request recovery, blocked dispatch, new-sign-in cancellation, stale openings, proposal isolation, lost approval/reload recovery, rejection and new-sign-in withdrawal preserve exact originals without duplicate writes or decisions.",
+    "Generic background flush leaves schemas11/12 opaque. Real v1/v2 cancellation receipts, row hashes and terminal proofs remain exact beside v3 work in real IndexedDB. Browser requests are restricted to the two local service origins, with no uncaught page errors.",
+    "Desktop and phone timing editor/review screenshots were inspected. Visible before/after timing labels resolve an ambiguity in the stacked phone layout."
+  ],
+  "cases": [
+    {
+      "profile": "desktop",
+      "label": "real password/TOTP sign-in loads seven undated days and the coherent v4 timing candidate",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "real v1/v2 cancellation receipts seed immutable prior originals beside the timing candidate",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "canonical venue, stop and Person facts load without replacing the independent booking address",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "actual numbered-day clock remains undated and unconfirmed without an invented instant",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "reload retains exact local microseconds and unknown timing without replay",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "real calendar assignment updates the observed Trip day without confirming its clock",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "explicit DST-fold offsets permit later real instants with earlier wall clocks and preserve microseconds",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "note-only native saves omit timing and preserve the complete classified clock state",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "an explicit later end day handles overnight timing without automatic rollover",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "end-only timing uses its chosen date and never invents a start",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "explicit empty timing clears classified clocks and calendar facts",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "an ordinary note edit preserves the original legacy microsecond timestamp",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "legacy replacement requires an explicit reason and exposes only its retention flag",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "actual named-zone DST gap refuses every edit and its exact original remains cancellable",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "actual type, saved place, stop, address and complete Person replacement commit together",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "reload preserves all ordinary fields without replaying a writer",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "explicit unlink and empty Person selection clear booking facts without changing shared places",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "actual new Parking stays undated and unassigned without invented clocks",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "actual forms show retained Trash choices and a note-only save preserves both links",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "retained links can be explicitly removed through the actual form",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "lost committed save reply retries the exact original without executing twice",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "cold planner recovery checks a committed original and fully refreshes without a duplicate",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "an unsent v3 timing original remains exportable and generic background flush does not replay it",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "lost cancellation finishes after a new sign-in without publishing the unsent edit",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "stale opening is refused as a whole and remains cancellable without automatic rebase",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "actual proposer form submits a complete proposal without overlaying published facts",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "actual full review shows readable venue and retries a lost approval without deciding twice",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "actual full rejection preserves every published ordinary field",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "new-sign-in author withdrawal recovers a lost reply without publishing the proposal",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "mixed v1/v2/v3 original rows, hashes and proofs remain exact in real IndexedDB",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "real password/TOTP sign-in loads seven undated days and the coherent v4 timing candidate",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "real v1/v2 cancellation receipts seed immutable prior originals beside the timing candidate",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "canonical venue, stop and Person facts load without replacing the independent booking address",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "actual numbered-day clock remains undated and unconfirmed without an invented instant",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "reload retains exact local microseconds and unknown timing without replay",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "real calendar assignment updates the observed Trip day without confirming its clock",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "explicit DST-fold offsets permit later real instants with earlier wall clocks and preserve microseconds",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "note-only native saves omit timing and preserve the complete classified clock state",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "an explicit later end day handles overnight timing without automatic rollover",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "end-only timing uses its chosen date and never invents a start",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "explicit empty timing clears classified clocks and calendar facts",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "an ordinary note edit preserves the original legacy microsecond timestamp",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "legacy replacement requires an explicit reason and exposes only its retention flag",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "actual named-zone DST gap refuses every edit and its exact original remains cancellable",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "actual type, saved place, stop, address and complete Person replacement commit together",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "reload preserves all ordinary fields without replaying a writer",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "explicit unlink and empty Person selection clear booking facts without changing shared places",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "actual new Parking stays undated and unassigned without invented clocks",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "actual forms show retained Trash choices and a note-only save preserves both links",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "retained links can be explicitly removed through the actual form",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "lost committed save reply retries the exact original without executing twice",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "cold planner recovery checks a committed original and fully refreshes without a duplicate",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "an unsent v3 timing original remains exportable and generic background flush does not replay it",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "lost cancellation finishes after a new sign-in without publishing the unsent edit",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "stale opening is refused as a whole and remains cancellable without automatic rebase",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "actual proposer form submits a complete proposal without overlaying published facts",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "actual full review shows readable venue and retries a lost approval without deciding twice",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "actual full rejection preserves every published ordinary field",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "new-sign-in author withdrawal recovers a lost reply without publishing the proposal",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "mixed v1/v2/v3 original rows, hashes and proofs remain exact in real IndexedDB",
+      "passed": true
+    }
+  ],
+  "faults": [
+    {
+      "profile": "desktop",
+      "role": "owner",
+      "kind": "save-reply-lost"
+    },
+    {
+      "profile": "desktop",
+      "role": "owner",
+      "kind": "save-reply-lost"
+    },
+    {
+      "profile": "desktop",
+      "role": "owner",
+      "kind": "save-not-sent"
+    },
+    {
+      "profile": "desktop",
+      "role": "owner",
+      "kind": "cancel-reply-lost"
+    },
+    {
+      "profile": "desktop",
+      "role": "owner",
+      "kind": "review-reply-lost"
+    },
+    {
+      "profile": "desktop",
+      "role": "child",
+      "kind": "cancel-reply-lost"
+    },
+    {
+      "profile": "phone",
+      "role": "owner",
+      "kind": "save-reply-lost"
+    },
+    {
+      "profile": "phone",
+      "role": "owner",
+      "kind": "save-reply-lost"
+    },
+    {
+      "profile": "phone",
+      "role": "owner",
+      "kind": "save-not-sent"
+    },
+    {
+      "profile": "phone",
+      "role": "owner",
+      "kind": "cancel-reply-lost"
+    },
+    {
+      "profile": "phone",
+      "role": "owner",
+      "kind": "review-reply-lost"
+    },
+    {
+      "profile": "phone",
+      "role": "child",
+      "kind": "cancel-reply-lost"
+    }
+  ],
+  "source_sha256": {
+    "client/src/integrations/family/BookingTimingReviewDetails.tsx": "7ee4251b603a19ebccca46fcd6233076f1b1f50ca3ff6272a1dc345ecd4ec451",
+    "client/tests/browser/timed-booking/README.md": "1a1108b264a8b3e935a0a46cdc21239d55f779674b1232b564d2cb8a60a252ec",
+    "client/tests/browser/timed-booking/fixture.tsx": "b26cd46f98e1d5e21aa103f58ec193e104f34fff4ce7054ec8ad89a5f1c85e29",
+    "client/tests/browser/timed-booking/index.html": "0463b6d59d735b023f26122f30a73fd72b3ab34d36212890b4ab3c8a2e6d20f0",
+    "client/tests/browser/timed-booking/run.mjs": "e3209d1c40e70f0f009e6d00aa35b3fcc450b0717767f8b59dcf676ea326dfd1",
+    "supabase/tests/timed_booking_browser.py": "66dae8f2f29acd558ef907dcaf0ea1efa2a421c6722340fecdbb4ed25ae8c915"
+  },
+  "backend": {
+    "new_migrations": 0,
+    "local_candidate_schema": 221,
+    "runtime_SQL_changes": false,
+    "hosted_applied": false
+  },
+  "production": {
+    "schema_last_qualified": 210,
+    "Cloudflare_version_last_qualified": "6203bbd3-005c-41ea-9653-82b1a063187e",
+    "hosted_observation_this_batch": false,
+    "hosted_mutations": 0
+  },
+  "QA_reactivations": 0,
+  "source_published": false,
+  "Cloudflare_activated": false,
+  "normal_writer_or_reviewer_admission_changed": false,
+  "limits": [
+    "The run uses actual headless Chrome at desktop and phone viewport/touch settings, not physical devices or the installed official mobile app.",
+    "The compiled actual product entrypoints and complete planner cohort are an explicit local candidate. Default App bootstrap, prior installations/service workers, frozen release admission and hosted acceptance remain separate gates.",
+    "Hotel/stay and coordinated file/cost/import companions remain open. Candidate migrations211-221 are local only. No production or Supabase hosted setting changed."
+  ],
+  "next": "B02e3c4: atomic hotel/stay booking companions and omitted-field preservation. Then B02e3c5 complete shared form/proposal/review acceptance and B02e4 compatibility/admission/controlled rollout. Ordinary timing is now locally browser-qualified; normal startup admission stays unchanged. TREK v5.2.2 remains deferred.",
+  "private_component": {
+    "previous_exclusions": 789,
+    "previous_rows_preserved": 789,
+    "private_exclusions": 790,
+    "new_private_paths": [
+      "supabase/tests/timed_booking_browser.py"
+    ],
+    "frontend_sources_omitted": false
+  }
+}

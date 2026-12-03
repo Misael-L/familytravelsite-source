@@ -227,6 +227,7 @@ async function updateReservationStatus(
 ) {
   const { repo, tripId, b, views } = s;
   const { reservations, changes, staged, unsupported } = o;
+  if (existing.type === 'parking') return unsupported('Use the complete ordinary booking form.');
   if (existing.type === 'transit') unsupported('Stored transit records are read-only.');
   const status = b.status === 'confirmed' ? ('confirmed' as const) : ('pending' as const);
   await repo.write(
@@ -242,7 +243,7 @@ async function updateReservationStatus(
             targetId: existing.id,
             payload: changes.payloadReservationUpsert({
               ...existing,
-              type: existing.type as reservationsBackend.BookingType,
+              type: existing.type as Exclude<reservationsBackend.BookingType, 'parking'>,
               status,
             }),
           })
@@ -313,6 +314,7 @@ async function saveBooking(s: TripResourceMutationState, o: TripResourceMutation
   const { reservations, changes, staged, metadata, optionalText, unsupported } = o;
   const { common, bookings, reservationId, type } = input;
   if (!reservations.isBookingType(type)) return unsupported('Unsupported Family booking type.');
+  if (type === 'parking') return unsupported('Use the complete ordinary booking form.');
   const old = bookings.find((r) => r.id === reservationId);
   const draft: reservationsBackend.FamilyBookingDraft = {
     ...common,
@@ -343,7 +345,7 @@ async function saveBooking(s: TripResourceMutationState, o: TripResourceMutation
         op: reservationId ? 'update' : 'add',
         targetTable: 'trip_reservations',
         targetId: reservationId,
-        payload: changes.payloadReservationUpsert(draft),
+        payload: changes.payloadReservationUpsert({ ...draft, type }),
         tripDayId: draft.startTripDayId,
       });
     }

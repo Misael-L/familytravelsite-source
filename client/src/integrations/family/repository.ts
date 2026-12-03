@@ -107,6 +107,9 @@ export class FamilyFrontendRepository {
   private tripEpochs = new Map<string, number>();
   private layerEpochs = new Map<string, number>();
   private resourceTasks = new Map<string, Promise<unknown>>();
+  private tripHeaderTasks = new Map<string, { key: string; task: Promise<FamilyCore['trip']> }>();
+  private tripListTask: Promise<Awaited<ReturnType<typeof trips.listFamilyTrips>>> | null = null;
+  private tripListEpoch = 0;
   private bookingRecords = new Map<string, Promise<reservations.FamilyTripReservation[]>>();
   private transportRecords = new Map<string, Promise<reservations.FamilyTransportReservation[]>>();
   private cores = new Map<string, Promise<FamilyCore>>();
@@ -223,9 +226,12 @@ export class FamilyFrontendRepository {
   }
   clear() {
     this.generation++;
+    this.tripListEpoch++;
+    this.tripListTask = null;
     this.tripEpochs.clear();
     this.layerEpochs.clear();
     this.resourceTasks.clear();
+    this.tripHeaderTasks.clear();
     this.bookingRecords.clear();
     this.transportRecords.clear();
     clearFamilyReads();
@@ -259,8 +265,11 @@ export class FamilyFrontendRepository {
     };
   }
   private invalidateRecords(tripId: string) {
+    this.tripListEpoch++;
+    this.tripListTask = null;
     this.invalidateReservations(tripId);
     this.tripEpochs.set(tripId, (this.tripEpochs.get(tripId) ?? 0) + 1);
+    this.tripHeaderTasks.delete(tripId);
     this.cores.delete(tripId);
     this.policies.delete(tripId);
     this.notifyContext(tripId);
@@ -279,6 +288,7 @@ export class FamilyFrontendRepository {
   }
   claimPlannerController() {
     this.plannerControllerClaims++;
+    this.tripHeaderTasks.clear();
     this.cores.clear();
     this.policies.clear();
     this.controllerLayers.clear();
@@ -287,6 +297,7 @@ export class FamilyFrontendRepository {
       if (!released) {
         released = true;
         this.plannerControllerClaims--;
+        this.tripHeaderTasks.clear();
         this.cores.clear();
         this.policies.clear();
         this.controllerLayers.clear();
@@ -327,7 +338,7 @@ export class FamilyFrontendRepository {
       task = context
         .perform(() =>
           Promise.all([
-            this.readers.trips.fetchTripById(tripId),
+            this.tripHeader(tripId),
             this.readers.days.listTripDays(tripId),
             this.readers.places.listTripPlaces(tripId),
             this.readers.schedule.listScheduleItems(tripId),
@@ -401,14 +412,44 @@ export class FamilyFrontendRepository {
     const context = await this.tripContext(input.tripId);
     return context.perform(() => changes.upsertTripChangeDraftOp(input));
   }
+  /** A newer explicit planner load must not join the header of a superseded load. */
+  retireTripHeaderRead(tripId: string) {
+    this.refreshContext();
+    this.tripHeaderTasks.delete(tripId);
+  }
   /** Canonical membership/header read; never loads the legacy city/day/schedule aggregate. */
   async tripHeader(value: number | string) {
     const context = await this.tripContext(value),
       session = await this.session();
-    const trip = await context.perform(() => this.readers.trips.fetchTripById(context.tripId));
-    if (!trip || trip.id !== context.tripId || trip.family_id !== session.familyId)
-      throw new FamilyApiError(403, 'trip_scope_unavailable', 'This Trip is unavailable in the current Family.');
-    return trip;
+    context.assertCurrent();
+    const { tripId } = context;
+    const key = JSON.stringify([
+      this.scope,
+      this.generation,
+      tripId,
+      this.tripEpochs.get(tripId) ?? 0,
+      this.layerEpochs.get(tripId) ?? 0,
+    ]);
+    let pending = this.tripHeaderTasks.get(tripId);
+    if (!pending || pending.key !== key) {
+      // Install before dispatch so every overlapping caller shares the enriched
+      // header read. A settled header never serves as cached permission evidence.
+      const task = Promise.resolve().then(async () => {
+        const trip = await context.perform(() => this.readers.trips.fetchTripById(tripId));
+        if (!trip || trip.id !== tripId || trip.family_id !== session.familyId)
+          throw new FamilyApiError(403, 'trip_scope_unavailable', 'This Trip is unavailable in the current Family.');
+        return trip;
+      });
+      pending = { key, task };
+      this.tripHeaderTasks.set(tripId, pending);
+      const owned = pending;
+      const retire = () => {
+        if (this.tripHeaderTasks.get(tripId) === owned) this.tripHeaderTasks.delete(tripId);
+      };
+      void task.then(retire, retire);
+    }
+    const task = pending.task;
+    return context.perform(() => task);
   }
   async trip(value: number | string) {
     const context = await this.tripContext(value),
@@ -420,7 +461,24 @@ export class FamilyFrontendRepository {
     const session = await this.session(),
       context = this.captureContext(),
       v = await context.perform(() => this.views());
-    const all = await context.perform(() => this.readers.trips.listFamilyTrips(session.familyId));
+    // Active, archive and upcoming dashboard requests all need the same enriched
+    // Family list. Share only the in-flight read, never a settled/stale snapshot.
+    const epoch = this.tripListEpoch;
+    const check = () => {
+      context.assertCurrent();
+      if (epoch !== this.tripListEpoch)
+        throw new FamilyApiError(409, 'stale_read', 'The Trip list changed. Reload before retrying.');
+    };
+    let task = this.tripListTask;
+    if (task === null) {
+      task = context.perform(() => this.readers.trips.listFamilyTrips(session.familyId)).finally(() => {
+        if (this.tripListTask === task) this.tripListTask = null;
+      });
+      this.tripListTask = task;
+    }
+    const currentTask = task;
+    const all = await context.perform(() => currentTask);
+    check();
     return { trips: (archived ? all.archivedTrips : all.trips).map((t) => v.trip(t)) };
   }
   async dayList(value: number | string) {

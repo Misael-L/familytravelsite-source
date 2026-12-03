@@ -12,7 +12,9 @@ import { captureReadSession } from '../../sync/readSession';
 import type { Category, Tag } from '../../types';
 import { createCoherentPlannerBundle } from './coherentPlannerBundle';
 import { coherentStayQualificationEnabled } from './coherentStayQualification';
+import { bookingTravelerPresentation } from './completePlannerProjection';
 import { createCompletePlannerReader } from './completePlannerRead';
+import { retainedOrdinaryBookingLinks } from './ordinaryBookingRelations';
 import { createPackingCategoryTransport } from './packingCategoryTransport';
 import { createPackingCategoryV2Transport } from './packingCategoryV2Transport';
 import { assertBookingCalendar, createPlannerBookingReader } from './plannerBookings';
@@ -36,7 +38,59 @@ type BundleOptions = {
   bagManagement?: boolean;
   completeTransport?: boolean;
   completePlanner?: boolean;
+  /** Explicit local allocation-read qualification; no default website admission. */
+  bookingAllocations?: boolean;
+  ordinaryBookings?: boolean;
+  timedBookingRead?: boolean;
+  hotelBookingRead?: boolean;
+  bookingConversionRead?: boolean;
 };
+function qualifiedCompleteReader(repo: FamilyFrontendRepository, disposed: () => boolean, options: BundleOptions) {
+  if (options.bookingConversionRead && (!options.hotelBookingRead || !options.completePlanner))
+    throw new FamilyApiError(
+      409,
+      'booking_conversion_read_required',
+      'Conversions require the complete hotel/timing read.'
+    );
+  if (
+    options.hotelBookingRead &&
+    (!options.completePlanner || !options.bookingAllocations || !options.ordinaryBookings || !options.timedBookingRead)
+  )
+    throw new FamilyApiError(
+      409,
+      'hotel_booking_read_required',
+      'Hotel facts require the complete timed booking read.'
+    );
+  if (
+    options.timedBookingRead &&
+    (!options.completePlanner || !options.ordinaryBookings || !options.bookingAllocations)
+  )
+    throw new FamilyApiError(
+      409,
+      'timed_booking_read_required',
+      'Timing facts require the complete ordinary booking read.'
+    );
+  if (options.bookingAllocations && !options.completePlanner)
+    throw new FamilyApiError(409, 'booking_allocations_read', 'Booking allocations require the complete planner read.');
+  return options.completePlanner
+    ? createCompletePlannerReader(repo, disposed, options.source, options.bookingAllocations, {
+        ordinaryBookings: options.ordinaryBookings,
+        timedBookingRead: options.timedBookingRead,
+        hotelBookingRead: options.hotelBookingRead,
+        bookingConversionRead: options.bookingConversionRead,
+      })
+    : null;
+}
+function bookingMemberResources(reservations: unknown, members: unknown) {
+  const people = resource(members, 'members', tripMemberSchema.passthrough());
+  return {
+    reservations: bookingTravelerPresentation(
+      resource(reservations, 'reservations', reservationSchema.passthrough()),
+      people
+    ),
+    members: people,
+  };
+}
 /** Planner pool/days/visits come from one checked view. Ancillary tabs remain separate authenticated reads. */
 export function createPlannerBundle(
   repo: FamilyFrontendRepository,
@@ -47,7 +101,7 @@ export function createPlannerBundle(
 ) {
   const options = typeof sourceOrOptions === 'function' ? { source: sourceOrOptions } : sourceOrOptions;
   const source = options.source;
-  const complete = options.completePlanner ? createCompletePlannerReader(repo, disposed, source) : null;
+  const complete = qualifiedCompleteReader(repo, disposed, options);
   const coherent =
     !complete && coherentStayQualificationEnabled() ? createCoherentPlannerBundle(repo, disposed, source) : null;
   const bookings = createPlannerBookingReader(repo, disposed, source, options.completeTransport === true);
@@ -78,7 +132,7 @@ export function createPlannerBundle(
           const [view, header, packing, todo, budget, reservations, files, members, categories, tags] =
             await Promise.all([
               viewTask,
-              repo.readers.trips.fetchTripById(trip),
+              repo.tripHeader(trip),
               packingReader.read(trip, signal, guard),
               tasks.read(trip, signal, guard),
               get('budget'),
@@ -113,14 +167,14 @@ export function createPlannerBundle(
               packingItems: packing.items,
               todoItems: todo.items, // Already checked and projected from the canonical task packet.
               budgetItems: resource(budget, 'items', budgetItemSchema.passthrough()),
-              reservations: resource(reservations, 'reservations', reservationSchema.passthrough()),
+              ...bookingMemberResources(reservations, members),
               files: fileRows(files),
-              members: resource(members, 'members', tripMemberSchema.passthrough()),
               categories: resource(categories, 'categories', categorySchema) as Category[],
               tags: resource(tags, 'tags', tagSchema.passthrough()) as Tag[],
             },
             view.state,
-            ids
+            ids,
+            retainedOrdinaryBookingLinks((await combined)?.view, ids)
           );
           const result = checkedBundleResult({
             familyStayProjection: (await combined)?.stays as StayProjection | undefined,

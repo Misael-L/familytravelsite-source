@@ -1,0 +1,157 @@
+{
+  "format": "family-observed-booking-conversions-evidence.v1",
+  "stage": "B02e3c5b2",
+  "date": "2026-12-01",
+  "user_timezone": "America/New_York",
+  "recorded_at": "2026-12-01T19:50:10.403489+00:00",
+  "status": "locally_qualified_not_deployed",
+  "implementation_commit": "0e87b3eab230109a06523d440be885da420e0380",
+  "preceding_evidence": "docs/family-integration/evidence/trek-521/b02e3c5b1-booking-conversion-storage.json",
+  "qualification": {
+    "SQL_Auth_API_cases": 123,
+    "new_observed_conversion_cases": 39,
+    "history_storage_reference_regressions": 84,
+    "client_contract_cases": 153,
+    "component_export_contract_cases": 27,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "real_Auth_TOTP_PostgREST": true,
+    "claim_injection": false,
+    "forced_migration_rollback_at_22012": true,
+    "late_transaction_failure_rolls_back_header_history_and_all_children": true,
+    "new_child_inserts_blocked_by_aggregate_root_locks": true,
+    "source_frozen": true,
+    "all_prior_ACLs_unchanged": true,
+    "patched_function_bodies": [
+      "family_auth.tg_booking_timing_foundation()",
+      "family_auth.tg_booking_unit_binding_v1()",
+      "family_auth.tg_ordinary_timing_compatibility_guard_v1()"
+    ],
+    "all_other_prior_function_bodies_unchanged": true,
+    "business_graph_unchanged_on_migration": true,
+    "pinned_CLI_local_advisors": true,
+    "new_unreviewed_advisor_findings": 0,
+    "new_advisor_errors": 0,
+    "new_advisor_warnings": 0,
+    "reviewed_advisor_INFO_findings": [
+      {
+        "name": "unused_index",
+        "level": "INFO",
+        "cache_key": "unused_index_family_auth_booking_conversion_write_context_v6_booking_conversion_write_operation_idx",
+        "metadata": {
+          "name": "booking_conversion_write_context_v6",
+          "schema": "family_auth",
+          "type": "table"
+        }
+      },
+      {
+        "name": "rls_enabled_no_policy",
+        "level": "INFO",
+        "cache_key": "rls_enabled_no_policy_family_auth_booking_conversion_write_context_v6",
+        "metadata": {
+          "name": "booking_conversion_write_context_v6",
+          "schema": "family_auth",
+          "type": "table"
+        }
+      }
+    ],
+    "advisor_review": "The only two new INFO findings are an unused required operation FK index in an empty fixture and intentional deny-all RLS on a private temporary permit table. No browser/service access is granted to silence advisors.",
+    "client_TypeScript": true,
+    "targeted_lint_zero_warnings": true,
+    "SQL_proof_sha256": "114443cc4efa66e747dac4f7551c96a4cbf0c5e31908dcffcc2e08489ef15b05",
+    "client_log_sha256": "ba2368bb9843d27f5665388f50b4225c21ea4b1433b3698880658dbdac111836",
+    "owned_fixture_cleanup": {
+      "only_owned_resources_removed": true,
+      "RAM_released": true,
+      "source_untouched": true,
+      "hosted_changes": 0
+    },
+    "diagnostic_fixture_cleanups": [
+      {
+        "stage": "family-booking-conversion-units-20261201-a",
+        "only_owned_resources_removed": true,
+        "RAM_released": true,
+        "source_untouched": true,
+        "hosted_changes": 0
+      },
+      {
+        "stage": "family-booking-conversion-units-20261201-b",
+        "only_owned_resources_removed": true,
+        "RAM_released": true,
+        "source_untouched": true,
+        "hosted_changes": 0
+      },
+      {
+        "stage": "family-booking-conversion-units-20261201-c",
+        "only_owned_resources_removed": true,
+        "RAM_released": true,
+        "source_untouched": true,
+        "hosted_changes": 0
+      }
+    ]
+  },
+  "acceptance": [
+    "Existing operation/resolution ledgers retain exact v6 originals, explicit Direct/Propose decisions and original-session retry receipts; no child operation or duplicate proposal ledger.",
+    "Actual Direct hotel/ordinary conversions preserve metadata, microseconds, desired travelers, active file links, expenses and payer/share allocations; explicit clock replacement remains independent of stay guidance.",
+    "Manual lodging, new stay, owned arrival, typed venue, booking fields and history publish together. A forced failure on final history capture rolls everything back and the original can then retry successfully.",
+    "Every current booking/scheduling capability is required, plus place authority for shared/manual changes. Denied Direct never falls back. Current reviewer authority and active original author are independently checked.",
+    "Proposals create no business/history/child overlay. Stale approval refuses; rejection and withdrawal resolve without losing concurrent facts.",
+    "Same-original concurrent saves apply once. Competing opening observations cannot both apply. Successor-session outcome/cancellation, revoked-session refusal and unknown attempt tombstones remain bound to the exact original.",
+    "Old command grammars reject v6. New review entry points reject older protocols while mixed queues and historical receipts remain usable. All other prior function bodies and ACLs stay unchanged.",
+    "Complete current reads keep normal controls disabled; opaque observation digests avoid exposing private conversion snapshots."
+  ],
+  "architecture": "docs/family-integration/observed-booking-conversions.md",
+  "source_sha256": {
+    "client/src/integrations/family/bookingConversionUnitContract.test.ts": "73fb47f867f5c96abaee40b2c42fa60fbf2295911506c144b2f2986739043cf0",
+    "client/src/integrations/family/bookingConversionUnitContract.ts": "20c9f0560eb7c0737d6cc9fcb8da69ec24115292fbf1da45ed11cafa5326afec",
+    "client/tests/helpers/fixtures/bookingConversionUnits.json": "5aad0fe2258b455f56510bed9fe21330dd1e8240a283dc47b2375a22d291ed90",
+    "docs/family-integration/booking-conversion-storage.md": "ca21646633bd848de14a8cde998c13e5fc1848d6f9c7607c5016149364732edd",
+    "docs/family-integration/observed-booking-conversions.md": "ea3a714e82b9e76c991687bc878f394be4e800e9a33d283f281e5bff36b9df1f",
+    "supabase/migrations/20261201191342_family_observed_booking_conversions.sql": "2986097720267554f227ccae49bd9a700c3ee0060752fa046b3b295f74fe7209",
+    "supabase/tests/booking_conversion_units.py": "dff882c9530559c87eb99202d2e6b10d30a7f9aeff709d45ded5388b0771fc5a"
+  },
+  "backend": {
+    "new_migration": "20261201191342_family_observed_booking_conversions.sql",
+    "local_candidate_schema": 228,
+    "new_private_permit_tables": 1,
+    "new_authenticated_RPCs": 6,
+    "old_source_migrations_modified": 0,
+    "normal_admission": false,
+    "hosted_applied": false
+  },
+  "production": {
+    "schema_last_qualified": 210,
+    "Cloudflare_version_last_qualified": "6203bbd3-005c-41ea-9653-82b1a063187e",
+    "hosted_observation_this_batch": false,
+    "hosted_mutations": 0
+  },
+  "qualification_corrections": [
+    "Use nullable capability scopes for denial and the child/traveler actor rather than a Patriarch policy bypass.",
+    "Use the existing day title field in the stale-day fixture.",
+    "Require explicit ordinary visit clearing on conversion to hotel; stay arrival remains separate. Add the refusal before business writes.",
+    "Refuse an already occupied stay, then exercise explicit detach and relink without changing its guidance.",
+    "Freeze aggregate roots and venue/link rows before companion reads, and compare the full retained observation after the remaining base locks; qualify concurrent file/cost child insertion refusal.",
+    "Build the new outcome schema from the qualified base shape and reapply all base outcome consistency checks."
+  ],
+  "limits": [
+    "No normal website authoring/reviewer control or retained UI journal is admitted by this batch. C5d remains required.",
+    "C5c read/copy/export/lifecycle lineage and C5e complete coordinated effects plus actual desktop/phone acceptance remain before B02e4 rollout.",
+    "Files and costs are observed/preserved, not mutated by the conversion command. Unsupported effects reject the whole unit.",
+    "Candidate211-228 is local only. Production figures are last-qualified historical facts, not a new hosted observation. TREK v5.2.2 remains deferred."
+  ],
+  "private_component": {
+    "previous_exclusions": 804,
+    "previous_rows_and_bytes_preserved": 804,
+    "new_private_paths": [
+      "supabase/migrations/20261201191342_family_observed_booking_conversions.sql",
+      "supabase/tests/booking_conversion_units.py"
+    ],
+    "private_exclusions": 806,
+    "all_new_client_contract_tests_and_synthetic_wire_fixtures_retained": true
+  },
+  "source_published": false,
+  "Cloudflare_activated": false,
+  "QA_reactivations": 0,
+  "next": "B02e3c5c: qualify coherent conversion reads, legacy compatibility and copy/export lineage, including retained history and lifecycle boundaries. Then shared explicit controls/journals, remaining coordinated fields/effects and complete desktop/phone acceptance. Normal admission remains held; TREK v5.2.2 stays deferred."
+}

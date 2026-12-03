@@ -1,0 +1,490 @@
+{
+  "format": "family-complete-booking-native-admission-evidence.v1",
+  "recorded_at": "2026-12-01T23:03:39.262321+00:00",
+  "previous_commit": "9d194b499bdf54578cc37082d3f2a6f9d3c5172f",
+  "implementation_commit": "b8046cc5180b6bc2746a3a77d19b3c3ca5e34c0b",
+  "status": "locally_qualified_not_deployed",
+  "candidate_schema": 231,
+  "production_schema_last_qualified": 210,
+  "pending_local_migrations": 21,
+  "migration": "20261201223835_family_complete_booking_native_admission.sql",
+  "migration_sha256": "28f74ca85c37b181d51bef972a9a5eaf7689c55ce868074945c64dac7c609023",
+  "rollback_sha256": "07228ccf742e91c635eaeef2147431251180a5e96e50280ecd0fd9767467c0a5",
+  "database": {
+    "format": "family-booking-native-admission-proof.v1",
+    "checks": [
+      {
+        "name": "late migration failure rolls back every declaration and leaves the populated business graph exact",
+        "passed": true
+      },
+      {
+        "name": "exactly five public context/view bodies change with every existing signature and ACL preserved",
+        "passed": true
+      },
+      {
+        "name": "admission changes no booking clock calendar traveler cost file stay proposal original or review fact",
+        "passed": true
+      },
+      {
+        "name": "explicit rollback restores all original bodies and deterministic reapply changes declarations only",
+        "passed": true
+      },
+      {
+        "name": "a second admission against unexpected body state refuses atomically",
+        "passed": true
+      },
+      {
+        "name": "real AAL2 owner receives admitted v1 context with unchanged actor scope and Direct/Propose authority",
+        "passed": true
+      },
+      {
+        "name": "real AAL2 proposer receives admitted v1 context with unchanged actor scope and Direct/Propose authority",
+        "passed": true
+      },
+      {
+        "name": "anonymous cannot use the admitted v1 context",
+        "passed": true
+      },
+      {
+        "name": "AAL1 cannot use the admitted v1 context",
+        "passed": true
+      },
+      {
+        "name": "foreign Family cannot use the admitted v1 context",
+        "passed": true
+      },
+      {
+        "name": "real owner receives admitted v1 review without synthetic claims",
+        "passed": true
+      },
+      {
+        "name": "real proposer receives admitted v1 review without synthetic claims",
+        "passed": true
+      },
+      {
+        "name": "anonymous cannot use the admitted v1 review",
+        "passed": true
+      },
+      {
+        "name": "AAL1 cannot use the admitted v1 review",
+        "passed": true
+      },
+      {
+        "name": "foreign Family cannot use the admitted v1 review",
+        "passed": true
+      },
+      {
+        "name": "real AAL2 owner receives admitted v2 context with unchanged actor scope and Direct/Propose authority",
+        "passed": true
+      },
+      {
+        "name": "real AAL2 proposer receives admitted v2 context with unchanged actor scope and Direct/Propose authority",
+        "passed": true
+      },
+      {
+        "name": "anonymous cannot use the admitted v2 context",
+        "passed": true
+      },
+      {
+        "name": "AAL1 cannot use the admitted v2 context",
+        "passed": true
+      },
+      {
+        "name": "foreign Family cannot use the admitted v2 context",
+        "passed": true
+      },
+      {
+        "name": "real owner receives admitted v2 review without synthetic claims",
+        "passed": true
+      },
+      {
+        "name": "real proposer receives admitted v2 review without synthetic claims",
+        "passed": true
+      },
+      {
+        "name": "anonymous cannot use the admitted v2 review",
+        "passed": true
+      },
+      {
+        "name": "AAL1 cannot use the admitted v2 review",
+        "passed": true
+      },
+      {
+        "name": "foreign Family cannot use the admitted v2 review",
+        "passed": true
+      },
+      {
+        "name": "real AAL2 owner receives admitted v3 context with unchanged actor scope and Direct/Propose authority",
+        "passed": true
+      },
+      {
+        "name": "real AAL2 proposer receives admitted v3 context with unchanged actor scope and Direct/Propose authority",
+        "passed": true
+      },
+      {
+        "name": "anonymous cannot use the admitted v3 context",
+        "passed": true
+      },
+      {
+        "name": "AAL1 cannot use the admitted v3 context",
+        "passed": true
+      },
+      {
+        "name": "foreign Family cannot use the admitted v3 context",
+        "passed": true
+      },
+      {
+        "name": "real owner receives admitted v3 review without synthetic claims",
+        "passed": true
+      },
+      {
+        "name": "real proposer receives admitted v3 review without synthetic claims",
+        "passed": true
+      },
+      {
+        "name": "anonymous cannot use the admitted v3 review",
+        "passed": true
+      },
+      {
+        "name": "AAL1 cannot use the admitted v3 review",
+        "passed": true
+      },
+      {
+        "name": "foreign Family cannot use the admitted v3 review",
+        "passed": true
+      },
+      {
+        "name": "real AAL2 owner receives admitted v4 context with unchanged actor scope and Direct/Propose authority",
+        "passed": true
+      },
+      {
+        "name": "real AAL2 proposer receives admitted v4 context with unchanged actor scope and Direct/Propose authority",
+        "passed": true
+      },
+      {
+        "name": "anonymous cannot use the admitted v4 context",
+        "passed": true
+      },
+      {
+        "name": "AAL1 cannot use the admitted v4 context",
+        "passed": true
+      },
+      {
+        "name": "foreign Family cannot use the admitted v4 context",
+        "passed": true
+      },
+      {
+        "name": "real owner receives admitted v4 review without synthetic claims",
+        "passed": true
+      },
+      {
+        "name": "real proposer receives admitted v4 review without synthetic claims",
+        "passed": true
+      },
+      {
+        "name": "anonymous cannot use the admitted v4 review",
+        "passed": true
+      },
+      {
+        "name": "AAL1 cannot use the admitted v4 review",
+        "passed": true
+      },
+      {
+        "name": "foreign Family cannot use the admitted v4 review",
+        "passed": true
+      },
+      {
+        "name": "real AAL2 owner receives admitted v5 context with unchanged actor scope and Direct/Propose authority",
+        "passed": true
+      },
+      {
+        "name": "real AAL2 proposer receives admitted v5 context with unchanged actor scope and Direct/Propose authority",
+        "passed": true
+      },
+      {
+        "name": "anonymous cannot use the admitted v5 context",
+        "passed": true
+      },
+      {
+        "name": "AAL1 cannot use the admitted v5 context",
+        "passed": true
+      },
+      {
+        "name": "foreign Family cannot use the admitted v5 context",
+        "passed": true
+      },
+      {
+        "name": "real owner receives admitted v5 review without synthetic claims",
+        "passed": true
+      },
+      {
+        "name": "real proposer receives admitted v5 review without synthetic claims",
+        "passed": true
+      },
+      {
+        "name": "anonymous cannot use the admitted v5 review",
+        "passed": true
+      },
+      {
+        "name": "AAL1 cannot use the admitted v5 review",
+        "passed": true
+      },
+      {
+        "name": "foreign Family cannot use the admitted v5 review",
+        "passed": true
+      },
+      {
+        "name": "real AAL2 owner receives admitted v6 context with unchanged actor scope and Direct/Propose authority",
+        "passed": true
+      },
+      {
+        "name": "real AAL2 proposer receives admitted v6 context with unchanged actor scope and Direct/Propose authority",
+        "passed": true
+      },
+      {
+        "name": "anonymous cannot use the admitted v6 context",
+        "passed": true
+      },
+      {
+        "name": "AAL1 cannot use the admitted v6 context",
+        "passed": true
+      },
+      {
+        "name": "foreign Family cannot use the admitted v6 context",
+        "passed": true
+      },
+      {
+        "name": "real owner receives admitted v6 review without synthetic claims",
+        "passed": true
+      },
+      {
+        "name": "real proposer receives admitted v6 review without synthetic claims",
+        "passed": true
+      },
+      {
+        "name": "anonymous cannot use the admitted v6 review",
+        "passed": true
+      },
+      {
+        "name": "AAL1 cannot use the admitted v6 review",
+        "passed": true
+      },
+      {
+        "name": "foreign Family cannot use the admitted v6 review",
+        "passed": true
+      }
+    ],
+    "passed": 65,
+    "failed": 0,
+    "changed_public_bodies": 5,
+    "all_ACLs_preserved": true,
+    "populated_graph_preserved": true,
+    "migration_failure_rollback": true,
+    "explicit_rollback_reapply": true,
+    "real_Auth_TOTP_PostgREST": true,
+    "hosted_changes": 0
+  },
+  "browser": {
+    "passed": 30,
+    "failed": 0,
+    "skipped": 0,
+    "checks": [
+      {
+        "profile": "desktop",
+        "label": "normal App password and real TOTP sign-in selects the bound booking candidate",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "normal bootstrap loads coherent v6 facts into the source-owned database without a custom React root or planner install",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "normal native creation uses the complete hotel writer and preserves unchosen dates",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "actual native hotel detail edit uses the admitted v5 SDK path",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "normal App cold recovery confirms a lost hotel reply without a second save",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "normal conversion entrypoint and schema17 cold recovery commit the exact outbound original once",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "normal inbound conversion resolves actual Person identities and commits a new lodging and booking address while retaining precise clocks",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "normal hotel editing after conversion preserves the classified clock aggregate",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "normal real proposer opens native conversion controls and submits the whole proposal without publishing an overlay",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "normal proposal author sees retained full intent and cannot approve their own proposal",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "normal native review displays the complete proposal authored through normal App controls",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "normal schema18 review recovery resolves a lost approval after cold startup without another decision",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "actual normal sign-out and later sign-in preserve the exact conversion and refuse redispatch from the earlier session",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "normal successor recovery cancels the earlier conversion without applying it or changing the published hotel",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "cold normal startup retains terminal decisions and uses no legacy header creation writer",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "normal App password and real TOTP sign-in selects the bound booking candidate",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "normal bootstrap loads coherent v6 facts into the source-owned database without a custom React root or planner install",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "normal native creation uses the complete hotel writer and preserves unchosen dates",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "actual native hotel detail edit uses the admitted v5 SDK path",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "normal App cold recovery confirms a lost hotel reply without a second save",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "normal conversion entrypoint and schema17 cold recovery commit the exact outbound original once",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "normal inbound conversion resolves actual Person identities and commits a new lodging and booking address while retaining precise clocks",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "normal hotel editing after conversion preserves the classified clock aggregate",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "normal real proposer opens native conversion controls and submits the whole proposal without publishing an overlay",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "normal proposal author sees retained full intent and cannot approve their own proposal",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "normal native review displays the complete proposal authored through normal App controls",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "normal schema18 review recovery resolves a lost approval after cold startup without another decision",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "actual normal sign-out and later sign-in preserve the exact conversion and refuse redispatch from the earlier session",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "normal successor recovery cancels the earlier conversion without applying it or changing the published hotel",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "cold normal startup retains terminal decisions and uses no legacy header creation writer",
+        "passed": true
+      }
+    ],
+    "default_App_bootstrap": true,
+    "real_Auth_TOTP_PostgREST": true,
+    "native_author_proposals": true,
+    "own_proposal_approval_refused": true,
+    "inline_mutations_hidden_for_proposer": true,
+    "client_and_fixture_inputs_frozen": true,
+    "App_inputs_sha256": "b63b03e4dc7cca25f65394b1a26d8e5dd1fa18d6b07c2d2929539b4e9a5ef7aa",
+    "successful_business_responses_fabricated": false,
+    "physical_device": false,
+    "service_worker": false,
+    "official_app": false
+  },
+  "client_tests": 1110,
+  "client_TypeScript": true,
+  "lint": {
+    "errors": 0,
+    "new_warnings": 0,
+    "preexisting_UI_warnings": 5
+  },
+  "private_service_cleanup": {
+    "only_owned_resources_removed": true,
+    "RAM_released": true,
+    "source_untouched": true,
+    "hosted_changes": 0
+  },
+  "source_boundary": {
+    "exclusions": 818,
+    "previous815_rows_and_bytes_exact": true,
+    "new_private_paths": [
+      "supabase/migrations/20261201223835_family_complete_booking_native_admission.sql",
+      "supabase/rollback_family_complete_booking_native_admission.sql",
+      "supabase/tests/booking_native_admission.py"
+    ],
+    "all_client_UI_ports_test_and_build_sources_retained": true
+  },
+  "private_proofs": {
+    "app-browser-proof.json": "b28cfd0c567a91e3891844f38031c027bf76242bc6ab4baca10e88ddaecc7871",
+    "native-admission-proof.json": "9cfe0d2eab303a4100ed0663b7dd85348782126401a0b0967895acee43e2b346",
+    "cleanup-proof.json": "5243b201679818bfb4717a7728db5202117584d2bb2c8ad63e3e2af8d62ff4f2"
+  },
+  "new_advisor_findings": 0,
+  "hosted_changes": 0,
+  "source_published": false,
+  "Cloudflare_activated": false,
+  "QA_reactivations": 0,
+  "exact_retained_production_client_qualified": false,
+  "next": "B02e4b2: qualify exact retained schema210 production-client bytes against complete-booking pending originals, cancellation intent and archive-only history. Then B02e4c fresh recovery/cutover, rollback and frozen source/artifact preparation, followed by B02e4d exact artifact/hosted acceptance and controlled rollout. Production and TREK v5.2.2 admission remain held."
+}

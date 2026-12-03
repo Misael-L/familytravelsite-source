@@ -1,0 +1,103 @@
+{
+  "format": "family-observed-hotel-location-units-evidence.v1",
+  "stage": "B02e3c4b2",
+  "date": "2026-12-01",
+  "user_timezone": "America/New_York",
+  "implementation_commit": "661f3dae7b11ff3e68aa880ec3f06772df671ec1",
+  "qualification": {
+    "format": "family-hotel-location-units-proof.v1",
+    "tests": 71,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "source_frozen": true,
+    "source_sha256": {
+      "supabase/migrations/20261201154256_family_hotel_location_companions.sql": "f6ddb225710faa3558c549d0cdd190d5953a3cee694d0fb9f9edf9d5ea833977",
+      "supabase/tests/hotel_location_units.py": "7cdabcbb65dd896834be2b5827f326400de000dfbaaad31bddfa05188983669a"
+    },
+    "candidate_schema": 224,
+    "real_Auth_TOTP_PostgREST": true,
+    "claim_injection": false,
+    "forced_migration_rollback_at_22012": true,
+    "only_prior_functions_changed": [
+      "family_auth.tg_booking_unit_binding_v1()",
+      "family_auth.tg_booking_venue_parent_v2()",
+      "family_auth.tg_booking_venue_type_v2()"
+    ],
+    "all_prior_ACLs_unchanged": true,
+    "business_graph_unchanged_on_migration": true,
+    "hosted_changes": 0,
+    "native_admission": false
+  },
+  "owned_fixture_cleanup": {
+    "only_owned_resources_removed": true,
+    "RAM_released": true,
+    "source_untouched": true,
+    "hosted_changes": 0
+  },
+  "client": {
+    "total_client_cases": 324,
+    "new_client_cases": 32,
+    "failures": 0,
+    "skipped": 0,
+    "TypeScript": true,
+    "targeted_lint": true,
+    "actual_synthetic_API_packets": true
+  },
+  "component_export_contract_cases": 27,
+  "architecture": {
+    "existing_venue_relation_extended": true,
+    "new_business_tables": 0,
+    "new_ledgers": 0,
+    "new_transaction_permits": 0,
+    "empty_hotel_venue": "Explicit classified clear; no row remains legacy/unclassified. Ordinary venues remain nonempty.",
+    "location": "Explicit retain/manual creation/shared override patch; exact decimal pins and acknowledged active references plus retained counts.",
+    "permission_domains": [
+      "trip.reservations.manage",
+      "trip.schedule.manage",
+      "trip.places.manage"
+    ],
+    "proposal": "One immutable v5 unit with no child business DML at proposal; old protocols unchanged.",
+    "deferred_final_consistency": true
+  },
+  "acceptance": [
+    "Booking addresses remain independent of saved-place and catalog facts, including hotels without stay/dates.",
+    "Explicit new manual place, optional stay/arrival and Person allocations commit as one observed Direct/Propose unit; a late refusal rolls all children back.",
+    "Shared overrides require exact affected acknowledgements and current reservation/schedule/place rights. Null catalog overrides restore inheritance; omissions preserve; typed no-ops do not change business rows.",
+    "Whole original observations, immutable retry hashing, actual Auth/TOTP/AAL/session/Family checks, successor sessions, original review cancellation and final outcomes remain authoritative.",
+    "Copy/export retain classified-empty venues and remap full same-Trip references; old hotel flows and original receipts remain qualified."
+  ],
+  "ledger_correction": "Static review found the original history constraint capped accepted hotel requests at128KiB. The same ledger now enforces per-protocol bounds; actual API save/recovery and unknown cancellation above128KiB pass forv5, and the earlier admittedv4 size mismatch is repaired without rewriting originals.",
+  "diagnostic_harness_corrections": "Hotel-only readiness now seeds a hotel; the copy/export fixture proposes a new venue on an unlinked hotel rather than contradicting an existing stay. The earlier refusals caused no partial business writes.",
+  "backend": {
+    "migration": "supabase/migrations/20261201154256_family_hotel_location_companions.sql",
+    "local_candidate_schema": 224,
+    "hosted_applied": false
+  },
+  "production": {
+    "schema_last_qualified": 210,
+    "Cloudflare_version_last_qualified": "6203bbd3-005c-41ea-9653-82b1a063187e",
+    "hosted_observation_this_batch": false,
+    "hosted_mutations": 0
+  },
+  "QA_reactivations": 0,
+  "source_published": false,
+  "Cloudflare_activated": false,
+  "normal_writer_or_reviewer_admission_changed": false,
+  "limits": [
+    "The shared website forms, retained browser journals and actual browser/API acceptance remain subsequent chunks.",
+    "Hotel/ordinary conversion still needs explicit link/timing policy before normal writer admission.",
+    "Candidate migrations211-224 remain local only. TREK v5.2.2 stays deferred."
+  ],
+  "next": "B02e3c4c: coherent hotel website read, shared desktop/phone forms and retained original recovery. Then B02e3c4d actual browser/API acceptance, B02e3c5 complete fields and explicit hotel/ordinary type-conversion link/timing policy, and B02e4 compatibility/admission/controlled rollout. Normal startup admission stays unchanged; TREK v5.2.2 remains deferred.",
+  "private_component": {
+    "previous_exclusions": 794,
+    "previous_rows_preserved": 794,
+    "private_exclusions": 796,
+    "new_private_paths": [
+      "supabase/migrations/20261201154256_family_hotel_location_companions.sql",
+      "supabase/tests/hotel_location_units.py"
+    ],
+    "frontend_sources_omitted": false
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "format": "family-booking231-release-preparation-evidence.v1",
+  "stage": "B02e4c3a",
+  "date": "2026-12-01",
+  "recorded_at": "2026-12-02T02:02:33.565061+00:00",
+  "previous_commit": "a68cb9ff276b2d697c9eee3c281999c5763e70c1",
+  "operator_source_commit": "d7761bd63e95869a7fe86a57eed85bd2da5ee82b",
+  "website_source_commit": "bbc4150505ac1a25b8879d38aba06cb9fecdfe02",
+  "release_id": "family-2026.12.01.1",
+  "build_proof_sha256": "f732c6050d9762dd03e6f436ab499a3e73f687d8dc890f24e1c2853662e27f7b",
+  "asset_manifest_sha256": "51e1fb34675b1b714bab095bdcf12c2c3b08a062ac51229a26174427f610d3c7",
+  "artifact_files": 3802,
+  "source_App_inputs_sha256": "db11d3774a08f378f8dd7e79f5c541b2665b3f72415f99731dad26ed1363f6df",
+  "C1_App_inputs_exact": true,
+  "C1_186_browser_cases_reused": true,
+  "exact_artifact_browser_cases": 0,
+  "exact_artifact_acceptance_pending": true,
+  "review_fixes": {
+    "pending_artifact_acceptance_blocks_before_authenticated_requests": true,
+    "unreviewed_rebuild_selector_matches_rejected": true,
+    "final_artifact_rebuilt_from_reviewed_source": true
+  },
+  "qualification_sources_sha256": {
+    "scripts/backend/release231_qualification.py": "6184711d5d018055dadf5fd1307d2194c64ba421be6d539d43f2b3615a54944b",
+    "scripts/backend/release231_admission.py": "c0fad556e69bae9e3181e7154da8f19a892da4c02ed773c3d38e08f335a244a2",
+    "scripts/backend/release231_admission.test.py": "a8f62484ee1cfa97b8a8b11e6b848227305dd3ab04d7c2bf83547ace7e5b77ed"
+  },
+  "private_proof_sha256": {
+    "local-packet-proof.json": "c399f0bc08f4678178413239f2f3eba9644abc01c0c056836971a229ac0c0d2d",
+    "isolated-operator-proof.json": "6a302f640ac1fca5f7258ebe84338668e8bac649d282b047ee4dcfbd2bfa2d70",
+    "retained-services-proof.json": "2375f1aa7db81079dc6dc1db4ea56740e54bde9940db09d1cf2049e9a7379667",
+    "install-tests.log": "2316e7569cb4390ea15cf992227738369c1ee2ff79b33723d8dbeca4ec6a3ced",
+    "publisher-tests.log": "5de8416cfb1c36615a866771c85d27286983702539d1c99b4bf2e52f2cb1e9a1",
+    "final-component-tests.log": "7b5385101c5b10b38af7d2b266f94ae09329009d37ff0c9118031198d7c54dfa",
+    "toolchain-tests.log": "54e5848a232e4569cb8d435b01c8403f02ce4dd6702afa681375e09f10bc4d25",
+    "admission-tests.log": "cefd5d0f9a27864d50e23778e4a2c86840b5150f1cb2a68bd6c756b9b710b09f",
+    "worker-dry-run.log": "7c3ec354cf9757083cd8e8c7a872c018dbcaae99368493ea19fe2be2e5b02f45",
+    "prepare-packet.py": "b0a4ad10c85e99fbfd03247ae6430b35952029b341a4ec0d4e50395c3aca6105",
+    "read-services.py": "3af5768b90d01f523a694a939099fe9480deb33cada1f0ac3f1e1b68aeb34ded",
+    "resume-checkout-proof-20261202.json": "82df49e2248f4d307d70bb4dafbe33aa1de0368c4e5726fa3afee1513c2c9995"
+  },
+  "prepared_packet_files_sha256": {
+    "execution-profile.json": "b734c1b169bfbacfb0ee1fee90ce1d015b27dae918e9803f53b005ee973cb8f3",
+    "input-binding.json": "37d9190126f8c23cb9b4d39ba5cf0b31eeb83cddece0d7fcc08cc140f8caf4db",
+    "prepared-manifest.json": "9a965435a93b4ae7829728bd4f0360250cbcc5a2996725854cd860902fca20a2",
+    "recovery-evidence.json": "33e8a3995b37fa5cb7f3141f202a0d22d86c455ea884f003cf4b7f41bc70d140",
+    "retained-installations.json": "244c074901efceb8bc33d1d58bf91cbd14e1135a815537007986121316a2b324",
+    "runtime-evidence.json": "9d12f1954e868ea10224c25e5e3a3a0f29b3089bd5ef34130fd38d55d879723c",
+    "website-evidence.json": "948620ab8809012595d78fd1c1091e69b1b41c7e4c88378440fc8f0abefaf4a6"
+  },
+  "manifest_sha256": "061a7249534f627fbe2f76da441ffba474cb6844f9c140b19fdf98d93145a05f",
+  "validation": {
+    "clean_offline_npm_ci_and_build": true,
+    "installer_tests": 15,
+    "publisher_contract_cases": 95,
+    "component_source_cases": 27,
+    "toolchain_cases": 1,
+    "reader_TLS_contracts": 17,
+    "local_packet_checks": 12,
+    "Cloudflare_dry_run": true,
+    "independent_operator_clone_bindings_exact": true,
+    "actual_website_files_bound": true,
+    "all21_migrations_bound": true,
+    "approved_backup_archive_and_source_inventory_rehashed": true,
+    "media_objects_rehashed_this_turn": 0,
+    "earlier77040_media_verification_reused": true,
+    "live_retained_services_GET_only": true,
+    "retained_Edge_functions": 4,
+    "complete_Auth_fields": 244,
+    "organization_owner_MFA_enabled": true
+  },
+  "source_boundary": {
+    "private_exclusions": 848,
+    "previous845_rows_and_bytes_exact": true,
+    "public_build_helper_and_tests_retained": true
+  },
+  "remaining": {
+    "execution_inspection_closeout_wrapper_qualification": true,
+    "protected_inactive_Worker_staging": true,
+    "fresh_hosted_preimage": true,
+    "exact_artifact_browser_acceptance": true,
+    "hosted_product_acceptance": true,
+    "final_source_publication_and_activation": true
+  },
+  "hosted_mutations": 0,
+  "source_published": false,
+  "Cloudflare_uploads": 0,
+  "Cloudflare_activated": false,
+  "QA_reactivations": 0,
+  "full_release_admission": false,
+  "next": "B02e4c3b: qualify the exact execution/inspection and schema231 QA-closeout package, then prepare a protected inactive Cloudflare version and bind its deployment readbacks. B02e4d exact frozen-artifact and hosted product acceptance still precede controlled rollout. No change to production; TREK v5.2.2 stays deferred.",
+  "finalization_resume": {
+    "date": "2026-12-02",
+    "source": "/private/tmp/family-booking231-final-packet-20261201/resumed-delivery-source-20261202",
+    "base_commit": "d7761bd63e95869a7fe86a57eed85bd2da5ee82b",
+    "interrupted_temporary_source_preserved": true,
+    "missing_tracked_files_in_interrupted_source": 438,
+    "implementation_and_frozen_artifact_checkouts_intact": true,
+    "only_three_staged_handover_files_carried_over": true,
+    "hosted_changes": 0
+  }
+}

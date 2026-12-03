@@ -1,3 +1,4 @@
+import { FamilyBookingReviewEntry } from '../../../../integrations/family/FamilyBookingReview';
 import { MapPin } from 'lucide-react'
 import MDancingTrek from '../../../components/MDancingTrek'
 import { RES_ICONS } from '../../../../components/Planner/DayPlanSidebar.constants'
@@ -41,6 +42,7 @@ export default function MBookingsTab({ planner, shell }: MTabScreenProps) {
 
   return (
     <TabScroller wide="full" reservationList={{ scope: listScope, label: t('reservations.title') }}>
+      <FamilyBookingReviewEntry />
       {showTravelerFilter && (
         <TravelerFilterRow
           members={planner.tripMembers}

@@ -1,6 +1,10 @@
+import { useBookingConversionDialog } from '../../../../integrations/family/useBookingConversionDialog';
+import { HotelBookingFields } from '../../../../integrations/family/HotelBookingFields';
+import { hotelBookingHeaderData } from '../../../../integrations/family/hotelBookingDraft';
+import { BookingTimingFields } from '../../../../integrations/family/BookingTimingFields';
 import { usePlannerBookingForm } from '../../../../integrations/family/usePlannerBookingForm';
 import { PlannerBookingFormScope } from '../../../../integrations/family/PlannerBookingFormScope';
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useState } from 'react'
 import { Link2, Ticket } from 'lucide-react'
 import MSheet from '../../../components/MSheet'
 import MWalletButton from '../../../components/MWalletButton'
@@ -19,6 +23,7 @@ import {
 } from '../../../../components/Planner/reservationFormModel'
 import { useReservationForm } from '../../../../components/Planner/useReservationForm'
 import StayPinStatus from '../../../../components/Planner/StayPinStatus'
+import { retainedBookingChoices, retainedBookingStops } from '../../../../integrations/family/ordinaryBookingPresentation';
 import { buildAssignmentOptions } from '../../../../components/Planner/assignmentOptions'
 import type { BookingExpenseRequest } from '../../../../components/Planner/BookingCostsSection.types'
 import type { TripPlanner } from '../MTripShell'
@@ -59,26 +64,30 @@ export default function MReservationSheet({ planner, onOpenExpense }: MReservati
     importReviewActive, advanceImportReview,
     handleSaveReservation, canUploadFiles,
   } = planner
-  const booking = usePlannerBookingForm(showReservationModal, { tripId, original: editingReservation, accommodations: tripAccommodations, places, withCheckInEnd: false });
-  const { locale } = useTranslation()
-
-  const isBudgetEnabled = useAddonStore(s => s.isEnabled('budget'))
-
   const {
     form, setForm, set, isSaving, setIsSaving, pendingFiles, setPendingFiles, travelerIds, setTravelerIds, toggleTraveler,
     isEndBeforeStart, endTimeBeforeStartTime, dateBounds, startDate, startTime, setStartDate, setStartTime, takeStopDay,
     pickPlace, pickHotelPlace, pickHotelStart, pickHotelEnd, stayPin, saveData: buildSaveData,
   } = useReservationForm(EMPTY, days, places)
+  const booking = usePlannerBookingForm(showReservationModal, { tripId, original: editingReservation, accommodations: tripAccommodations, places, withCheckInEnd: false, kind: form.type === 'hotel' ? 'hotel' : 'ordinary' });
+  const { locale } = useTranslation()
+
+  const isBudgetEnabled = useAddonStore(s => s.isEnabled('budget'))
+
+
   // The import review hands the open sheet its next booking without closing it.
   const session = showReservationModal ? (editingReservation ?? reservationPrefill ?? 'new') : null
+  useLayoutEffect(() => {
+    if (booking.initialTravelers) setTravelerIds(new Set(booking.initialTravelers));
+  }, [booking.initialTravelers, setTravelerIds]);
   const followUp = useBookingFollowUp({
     session,
     tripId, original: editingReservation, travelerIds, pendingFiles, setPendingFiles,
     upload: canUploadFiles ? fd => planner.tripActions.addFile(tripId, fd) : undefined, t,
   })
   const assignmentOptions = useMemo(
-    () => buildAssignmentOptions(days, assignments, t, locale),
-    [days, assignments, t, locale],
+    () => retainedBookingStops(buildAssignmentOptions(days, assignments, t, locale), editingReservation),
+    [days, assignments, t, locale, editingReservation],
   )
 
   // Ref (not state) so handleSubmit reads the intent set by the same click.
@@ -132,12 +141,13 @@ export default function MReservationSheet({ planner, onOpenExpense }: MReservati
   }, [session])
 
   const res = snap.res
+  const conversion = useBookingConversionDialog(showReservationModal, {tripId,original:editingReservation,accommodations:tripAccommodations,places,withCheckInEnd:false,people:tripMembers},()=>handleClose());
   const isHotel = form.type === 'hotel'
 
   const fmtDate = (d?: string | null) =>
     d ? new Date(`${d.slice(0, 10)}T00:00:00Z`).toLocaleDateString(locale, { day: 'numeric', month: 'short', timeZone: 'UTC' }) : undefined
 
-  const placeOptions = [{ value: '', label: '—' }, ...places.map(p => ({ value: p.id, label: p.name }))]
+  const placeOptions = [{ value: '', label: '—' }, ...places.map(p => ({ value: p.id, label: p.name })), ...(retainedBookingChoices(editingReservation).place && !places.some(p => p.id === editingReservation?.place_id) ? [retainedBookingChoices(editingReservation).place!] : [])]
   const hotelPlaceOptions = [{ value: '', label: '—' }, ...stayPlaces(places, form.hotel_place_id).map(p => ({ value: p.id, label: p.name }))]
   const dayOptions = days.map(d => ({
     value: d.id,
@@ -150,7 +160,7 @@ export default function MReservationSheet({ planner, onOpenExpense }: MReservati
   const tripMinDate = dateBounds.min
   const tripMaxDate = dateBounds.max
 
-  const handleClose = () => {
+  function handleClose() {
     booking.close();
     if (importReviewActive) { advanceImportReview(); return }
     planner.setReservationModalDayId(null)
@@ -161,15 +171,15 @@ export default function MReservationSheet({ planner, onOpenExpense }: MReservati
 
   const handleSubmit = async () => {
     // Only the costs button reaches this without the footer's date check.
-    if (isEndBeforeStart) { toast.error(t('reservations.validation.endBeforeStart')); return }
+    if (!booking.timing && !booking.hotel && isEndBeforeStart) { toast.error(t('reservations.validation.endBeforeStart')); return }
     if (filesNeedConnection(pendingFiles, canUploadFiles)) { toast.error(t('reservations.filesNeedConnection')); return }
     const withExpense = expense.take()
     setIsSaving(true)
     try {
-      const saveData = buildSaveData({ assignmentId, isEdit: !!snap.res?.id, withCheckInEnd: false })
+      const saveData: Record<string, unknown> = booking.hotel ? hotelBookingHeaderData(form) : buildSaveData({ assignmentId, isEdit: !!snap.res?.id, withCheckInEnd: false })
       if (booking.active()) {
-        await booking.save(saveData, { travelers: travelersChanged(res, travelerIds).changed, files: pendingFiles.length, cost: withExpense, importing: importReviewActive || reservationPrefill });
-        toast.success(t('trip.toast.reservationUpdated')); handleClose(); return;
+        const result = await booking.save(saveData, { travelers: travelersChanged(res, travelerIds).changed, files: pendingFiles.length, cost: withExpense, importing: importReviewActive || reservationPrefill }, [...travelerIds]);
+        toast.success(result.status === 'proposed' ? 'Booking proposal submitted for Family review.' : t('trip.toast.reservationUpdated')); handleClose(); return;
       }
       const saved = await handleSaveReservation(saveData as never, followUp.steps(form.title))
       const expenseRequest = expenseRequestAfterSave(withExpense, saved, form, days)
@@ -183,13 +193,13 @@ export default function MReservationSheet({ planner, onOpenExpense }: MReservati
   }
 
   return (
-    <PlannerBookingFormScope guard={booking.guard}>
+    <>{conversion.dialog}<PlannerBookingFormScope guard={booking.guard}>
     <MSheet
-      open={showReservationModal}
+      open={conversion.parentVisible}
       onClose={handleClose}
       form
       ariaLabel={res ? t('reservations.editTitle') : t('reservations.newTitle')}
-      discardGuard={showReservationModal ? { form, files: pendingFiles.length, travelers: [...travelerIds] } : undefined}
+      discardGuard={showReservationModal ? { form, files: pendingFiles.length, travelers: [...travelerIds], timing: booking.timing?.draft, hotel: booking.hotel?.draft } : undefined}
     >
       <FormSheetHeader
         icon={Ticket}
@@ -199,13 +209,14 @@ export default function MReservationSheet({ planner, onOpenExpense }: MReservati
       />
 
       <FormSheetBody>
+        {conversion.launcher}
         {/* A saved booking goes into Apple Wallet (iOS app only). */}
         <MWalletButton tripId={tripId} reservationId={savedId(res)} onError={toast.error} className="mb-1 mt-2 flex" />
 
         {/* BOOKING TYPE */}
         <Eyebrow className="mb-[6px] mt-2 uppercase">{t('reservations.bookingType')}</Eyebrow>
         <div className="flex flex-wrap gap-[6px]">
-          {TYPE_OPTIONS.map(({ value, labelKey, Icon }) => (
+          {TYPE_OPTIONS.filter(o => !booking.hotelMode || !res || (o.value === 'hotel') === (res.type === 'hotel')).map(({ value, labelKey, Icon }) => (
             <button
               key={value}
               type="button"
@@ -236,6 +247,7 @@ export default function MReservationSheet({ planner, onOpenExpense }: MReservati
 
         {!isHotel && (
           <>
+            {booking.timing ? <BookingTimingFields context={booking.timing.context} value={booking.timing.draft} change={booking.changeTiming}/> : booking.loading ? <p>Loading booking timing…</p> : <>
             <div className="mt-3 flex gap-2">
               <div className="min-w-0 flex-[1.2]">
                 <Eyebrow className="mb-[5px] uppercase">{t('reservations.date')}</Eyebrow>
@@ -275,6 +287,8 @@ export default function MReservationSheet({ planner, onOpenExpense }: MReservati
               </div>
             )}
 
+            </>}
+
             {/* PLACE / ACTIVITY */}
             <Eyebrow className="mb-[5px] mt-3 uppercase">{t('reservations.meta.linkPlace')}</Eyebrow>
             <CustomSelect
@@ -298,7 +312,8 @@ export default function MReservationSheet({ planner, onOpenExpense }: MReservati
           </>
         )}
 
-        {isHotel && (
+        {isHotel && booking.hotel && <HotelBookingFields context={booking.hotel.context} value={booking.hotel.draft} change={booking.changeHotel}/>}
+        {isHotel && !booking.hotel && (
           <>
             <Eyebrow className="mb-[5px] mt-3 uppercase">{t('reservations.meta.hotelPlace')}</Eyebrow>
             <CustomSelect
@@ -389,7 +404,7 @@ export default function MReservationSheet({ planner, onOpenExpense }: MReservati
         <MBookingNotes t={t} value={form.notes} onChange={value => set('notes', value)} />
 
         {/* TRAVELERS */}
-        <MBookingTravelers t={t} tripMembers={tripMembers} selectedIds={travelerIds} onToggle={toggleTraveler} />
+        <fieldset className="m-0 min-w-0 border-0 p-0" disabled={booking.loading}><MBookingTravelers t={t} tripMembers={tripMembers} selectedIds={travelerIds} onToggle={toggleTraveler} /></fieldset>
 
         {/* LINK TO A STOP IN THE PLAN (#2216) */}
         {!isHotel && assignmentOptions.length > 0 && (
@@ -402,7 +417,7 @@ export default function MReservationSheet({ planner, onOpenExpense }: MReservati
                 const opt = assignmentOptions.find(o => o.value === value)
                 // Same courtesy as the desktop dialog: an undated booking takes
                 // the day of the stop it was just linked to.
-                if (opt?.dayDate) takeStopDay(opt.dayDate)
+                if (opt?.dayDate && !booking.timing) takeStopDay(opt.dayDate)
               }}
               placeholder={t('reservations.pickAssignment')}
               options={[{ value: '', label: t('reservations.noAssignment') }, ...assignmentOptions]}
@@ -420,7 +435,7 @@ export default function MReservationSheet({ planner, onOpenExpense }: MReservati
           setPendingFiles={setPendingFiles}
           canUploadFiles={canUploadFiles}
           showCosts={isBudgetEnabled}
-          createDisabled={!form.title.trim() || isSaving}
+          createDisabled={booking.loading || !form.title.trim() || isSaving}
           onCreate={expense.create}
           onEdit={item => { try { booking.guard(); onOpenExpense({ editItem: item }); } catch (error) { toast.error(error instanceof Error ? error.message : t('common.unknownError')); } }}
         />
@@ -430,10 +445,10 @@ export default function MReservationSheet({ planner, onOpenExpense }: MReservati
         onCancel={handleClose}
         cancelLabel={t('common.cancel')}
         onSubmit={handleSubmit}
-        submitLabel={isSaving ? t('common.saving') : res ? t('common.update') : t('common.add')}
-        submitDisabled={!form.title.trim() || isSaving || isEndBeforeStart}
+        submitLabel={isSaving ? t('common.saving') : booking.publication === 'propose' ? 'Submit proposal' : res ? t('common.update') : t('common.add')}
+        submitDisabled={booking.loading || !form.title.trim() || isSaving || (!booking.timing && !booking.hotel && isEndBeforeStart)}
       />
     </MSheet>
-    </PlannerBookingFormScope>
+    </PlannerBookingFormScope></>
   )
 }

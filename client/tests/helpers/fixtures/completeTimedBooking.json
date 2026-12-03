@@ -1,0 +1,1731 @@
+{
+  "confirmed": {
+    "scope": {
+      "layer": "published",
+      "trip_id": "08b98ff7-ceef-4e29-be4f-2ff7617865ae",
+      "user_id": "336f36bd-a02a-47d7-acc3-5cf88336d6f8",
+      "version": 1,
+      "family_id": "d8d8485a-e667-4d26-afdb-672a7fca340a",
+      "person_id": "d16ccc8c-198d-4f59-b62d-6c6bac30efea",
+      "session_id": "a31fc114-7c28-4f23-831c-209d0224cd84"
+    },
+    "format": "family.complete-planner-view.v4",
+    "planner": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "08b98ff7-ceef-4e29-be4f-2ff7617865ae",
+        "user_id": "336f36bd-a02a-47d7-acc3-5cf88336d6f8",
+        "family_id": "d8d8485a-e667-4d26-afdb-672a7fca340a",
+        "person_id": "d16ccc8c-198d-4f59-b62d-6c6bac30efea"
+      },
+      "state": {
+        "days": [],
+        "notes": [],
+        "visits": [],
+        "trip_id": "08b98ff7-ceef-4e29-be4f-2ff7617865ae",
+        "version": 1,
+        "family_id": "d8d8485a-e667-4d26-afdb-672a7fca340a",
+        "locations": [],
+        "destinations": [],
+        "trip_revision": 5
+      },
+      "version": 1,
+      "bindings": [],
+      "readiness": {
+        "ready": true,
+        "blockers": []
+      },
+      "operations": [],
+      "draft_token": null
+    },
+    "lodgings": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "08b98ff7-ceef-4e29-be4f-2ff7617865ae",
+        "user_id": "336f36bd-a02a-47d7-acc3-5cf88336d6f8",
+        "version": 1,
+        "family_id": "d8d8485a-e667-4d26-afdb-672a7fca340a",
+        "person_id": "d16ccc8c-198d-4f59-b62d-6c6bac30efea",
+        "session_id": "a31fc114-7c28-4f23-831c-209d0224cd84"
+      },
+      "stays": [],
+      "trash": {
+        "items": [],
+        "allowed": true,
+        "has_more": false,
+        "next_cursor": null
+      },
+      "format": "family.stay-management-view.v1",
+      "revision": 5,
+      "native_controls": false,
+      "change_proposals": [],
+      "creation_proposals": []
+    },
+    "revision": 5,
+    "transport": {
+      "format": "family.transport-booking-view.v3",
+      "documents": [],
+      "conversions": [],
+      "booking_view": {
+        "days": [],
+        "trip_id": "08b98ff7-ceef-4e29-be4f-2ff7617865ae",
+        "user_id": "336f36bd-a02a-47d7-acc3-5cf88336d6f8",
+        "version": 1,
+        "bookings": [
+          {
+            "legs": [],
+            "dates": {
+              "trip_id": "08b98ff7-ceef-4e29-be4f-2ff7617865ae",
+              "end_date": "2027-04-02",
+              "revision": 2,
+              "end_day_id": null,
+              "start_date": "2027-04-01",
+              "start_day_id": null,
+              "reservation_id": "df0d7705-99d6-4af4-9264-882ed36973fe"
+            },
+            "record": {
+              "id": "df0d7705-99d6-4af4-9264-882ed36973fe",
+              "url": null,
+              "type": "event",
+              "notes": null,
+              "title": "Allocation booking",
+              "status": "pending",
+              "ends_at": "2027-04-02T10:00:00.654321+00:00",
+              "trip_id": "08b98ff7-ceef-4e29-be4f-2ff7617865ae",
+              "hotel_id": null,
+              "metadata": {},
+              "place_id": null,
+              "starts_at": "2027-04-01T09:00:00.123456+00:00",
+              "time_zone": "UTC",
+              "created_at": "2026-12-01T13:38:04.878637+00:00",
+              "sort_order": 0,
+              "updated_at": "2026-12-01T13:38:04.878637+00:00",
+              "timing_kind": "timed",
+              "end_trip_day_id": null,
+              "schedule_item_id": null,
+              "confirmation_code": null,
+              "start_trip_day_id": null,
+              "copy_origin_retained": false,
+              "conversion_original_sha256": null
+            },
+            "endpoints": [],
+            "visit_state": "none"
+          }
+        ],
+        "family_id": "d8d8485a-e667-4d26-afdb-672a7fca340a",
+        "person_id": "d16ccc8c-198d-4f59-b62d-6c6bac30efea",
+        "trip_revision": 5
+      },
+      "copy_origins": []
+    },
+    "stay_links": [],
+    "booking_roster": [
+      {
+        "active": true,
+        "is_guest": false,
+        "person_id": "367b287a-27fc-4544-bce9-60d670e10465",
+        "display_name": "Synthetic booking actor"
+      },
+      {
+        "active": true,
+        "is_guest": false,
+        "person_id": "d16ccc8c-198d-4f59-b62d-6c6bac30efea",
+        "display_name": "Synthetic booking actor"
+      }
+    ],
+    "booking_venues": [
+      {
+        "venue": {
+          "location_id": null,
+          "address_text": null
+        },
+        "reservation_id": "df0d7705-99d6-4af4-9264-882ed36973fe"
+      }
+    ],
+    "booking_timings": [
+      {
+        "timing": {
+          "format": "family.ordinary-booking-timing-state.v1",
+          "intent": {
+            "end": {
+              "date": {
+                "kind": "civil",
+                "value": "2027-04-02"
+              },
+              "local_time": "10:00:00.654321",
+              "utc_offset_seconds": 0
+            },
+            "start": {
+              "date": {
+                "kind": "civil",
+                "value": "2027-04-01"
+              },
+              "local_time": "09:00:00.123456",
+              "utc_offset_seconds": 0
+            },
+            "format": "family.ordinary-booking-timing.v1",
+            "time_zone": "UTC"
+          },
+          "derived": {
+            "format": "family.ordinary-booking-timing-result.v1",
+            "end_date": "2027-04-02",
+            "time_zone": "UTC",
+            "start_date": "2027-04-01",
+            "timing_kind": "timed",
+            "end_utc_microseconds": "1806660000654321",
+            "has_unresolved_clock": false,
+            "start_utc_microseconds": "1806570000123456"
+          },
+          "trip_id": "08b98ff7-ceef-4e29-be4f-2ff7617865ae",
+          "revision": 3,
+          "reservation_id": "df0d7705-99d6-4af4-9264-882ed36973fe"
+        },
+        "reservation_id": "df0d7705-99d6-4af4-9264-882ed36973fe",
+        "legacy_original_retained": false
+      }
+    ],
+    "booking_references": {
+      "visits": [],
+      "locations": []
+    },
+    "booking_allocations": [
+      {
+        "person_ids": [],
+        "reservation_id": "df0d7705-99d6-4af4-9264-882ed36973fe"
+      }
+    ]
+  },
+  "undated": {
+    "scope": {
+      "layer": "published",
+      "trip_id": "ec1f57c5-5499-48e2-b77c-086c4e89defe",
+      "user_id": "336f36bd-a02a-47d7-acc3-5cf88336d6f8",
+      "version": 1,
+      "family_id": "d8d8485a-e667-4d26-afdb-672a7fca340a",
+      "person_id": "d16ccc8c-198d-4f59-b62d-6c6bac30efea",
+      "session_id": "a31fc114-7c28-4f23-831c-209d0224cd84"
+    },
+    "format": "family.complete-planner-view.v4",
+    "planner": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "ec1f57c5-5499-48e2-b77c-086c4e89defe",
+        "user_id": "336f36bd-a02a-47d7-acc3-5cf88336d6f8",
+        "family_id": "d8d8485a-e667-4d26-afdb-672a7fca340a",
+        "person_id": "d16ccc8c-198d-4f59-b62d-6c6bac30efea"
+      },
+      "state": {
+        "days": [
+          {
+            "id": "388fc347-a4b9-49de-bcf8-5f796a1eb24f",
+            "title": null,
+            "trip_id": "ec1f57c5-5499-48e2-b77c-086c4e89defe",
+            "revision": 1,
+            "civil_day": null,
+            "day_index": 1,
+            "updated_at": "2026-12-01T13:38:07.074916+00:00"
+          }
+        ],
+        "notes": [],
+        "visits": [],
+        "trip_id": "ec1f57c5-5499-48e2-b77c-086c4e89defe",
+        "version": 1,
+        "family_id": "d8d8485a-e667-4d26-afdb-672a7fca340a",
+        "locations": [],
+        "destinations": [],
+        "trip_revision": 6
+      },
+      "version": 1,
+      "bindings": [],
+      "readiness": {
+        "ready": true,
+        "blockers": []
+      },
+      "operations": [],
+      "draft_token": null
+    },
+    "lodgings": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "ec1f57c5-5499-48e2-b77c-086c4e89defe",
+        "user_id": "336f36bd-a02a-47d7-acc3-5cf88336d6f8",
+        "version": 1,
+        "family_id": "d8d8485a-e667-4d26-afdb-672a7fca340a",
+        "person_id": "d16ccc8c-198d-4f59-b62d-6c6bac30efea",
+        "session_id": "a31fc114-7c28-4f23-831c-209d0224cd84"
+      },
+      "stays": [],
+      "trash": {
+        "items": [],
+        "allowed": true,
+        "has_more": false,
+        "next_cursor": null
+      },
+      "format": "family.stay-management-view.v1",
+      "revision": 6,
+      "native_controls": false,
+      "change_proposals": [],
+      "creation_proposals": []
+    },
+    "revision": 6,
+    "transport": {
+      "format": "family.transport-booking-view.v3",
+      "documents": [],
+      "conversions": [],
+      "booking_view": {
+        "days": [
+          {
+            "id": "388fc347-a4b9-49de-bcf8-5f796a1eb24f",
+            "title": null,
+            "revision": 1,
+            "civil_day": null,
+            "day_index": 1
+          }
+        ],
+        "trip_id": "ec1f57c5-5499-48e2-b77c-086c4e89defe",
+        "user_id": "336f36bd-a02a-47d7-acc3-5cf88336d6f8",
+        "version": 1,
+        "bookings": [
+          {
+            "legs": [],
+            "dates": {
+              "trip_id": "ec1f57c5-5499-48e2-b77c-086c4e89defe",
+              "end_date": null,
+              "revision": 1,
+              "end_day_id": null,
+              "start_date": null,
+              "start_day_id": null,
+              "reservation_id": "139bbfe5-91de-4ec6-9ab7-c503668d6ca8"
+            },
+            "record": {
+              "id": "139bbfe5-91de-4ec6-9ab7-c503668d6ca8",
+              "url": null,
+              "type": "event",
+              "notes": null,
+              "title": "Allocation booking",
+              "status": "pending",
+              "ends_at": null,
+              "trip_id": "ec1f57c5-5499-48e2-b77c-086c4e89defe",
+              "hotel_id": null,
+              "metadata": {},
+              "place_id": null,
+              "starts_at": null,
+              "time_zone": null,
+              "created_at": "2026-12-01T13:38:06.883457+00:00",
+              "sort_order": 0,
+              "updated_at": "2026-12-01T13:38:06.883457+00:00",
+              "timing_kind": "untimed",
+              "end_trip_day_id": null,
+              "schedule_item_id": null,
+              "confirmation_code": null,
+              "start_trip_day_id": null,
+              "copy_origin_retained": false,
+              "conversion_original_sha256": null
+            },
+            "endpoints": [],
+            "visit_state": "none"
+          }
+        ],
+        "family_id": "d8d8485a-e667-4d26-afdb-672a7fca340a",
+        "person_id": "d16ccc8c-198d-4f59-b62d-6c6bac30efea",
+        "trip_revision": 6
+      },
+      "copy_origins": []
+    },
+    "stay_links": [],
+    "booking_roster": [
+      {
+        "active": true,
+        "is_guest": false,
+        "person_id": "367b287a-27fc-4544-bce9-60d670e10465",
+        "display_name": "Synthetic booking actor"
+      },
+      {
+        "active": true,
+        "is_guest": false,
+        "person_id": "d16ccc8c-198d-4f59-b62d-6c6bac30efea",
+        "display_name": "Synthetic booking actor"
+      }
+    ],
+    "booking_venues": [
+      {
+        "venue": {
+          "location_id": null,
+          "address_text": null
+        },
+        "reservation_id": "139bbfe5-91de-4ec6-9ab7-c503668d6ca8"
+      }
+    ],
+    "booking_timings": [
+      {
+        "timing": {
+          "format": "family.ordinary-booking-timing-state.v1",
+          "intent": {
+            "end": {
+              "date": {
+                "kind": "unspecified"
+              },
+              "local_time": null,
+              "utc_offset_seconds": null
+            },
+            "start": {
+              "date": {
+                "kind": "day",
+                "day_id": "388fc347-a4b9-49de-bcf8-5f796a1eb24f",
+                "observed_civil_day": null
+              },
+              "local_time": "09:00:00",
+              "utc_offset_seconds": null
+            },
+            "format": "family.ordinary-booking-timing.v1",
+            "time_zone": "America/New_York"
+          },
+          "derived": {
+            "format": "family.ordinary-booking-timing-result.v1",
+            "end_date": null,
+            "time_zone": null,
+            "start_date": null,
+            "timing_kind": "untimed",
+            "end_utc_microseconds": null,
+            "has_unresolved_clock": true,
+            "start_utc_microseconds": null
+          },
+          "trip_id": "ec1f57c5-5499-48e2-b77c-086c4e89defe",
+          "revision": 3,
+          "reservation_id": "139bbfe5-91de-4ec6-9ab7-c503668d6ca8"
+        },
+        "reservation_id": "139bbfe5-91de-4ec6-9ab7-c503668d6ca8",
+        "legacy_original_retained": false
+      }
+    ],
+    "booking_references": {
+      "visits": [],
+      "locations": []
+    },
+    "booking_allocations": [
+      {
+        "person_ids": [],
+        "reservation_id": "139bbfe5-91de-4ec6-9ab7-c503668d6ca8"
+      }
+    ]
+  },
+  "assigned_unconfirmed": {
+    "scope": {
+      "layer": "published",
+      "trip_id": "80eb15f8-7f8e-4460-b282-62ffe2dfeff9",
+      "user_id": "336f36bd-a02a-47d7-acc3-5cf88336d6f8",
+      "version": 1,
+      "family_id": "d8d8485a-e667-4d26-afdb-672a7fca340a",
+      "person_id": "d16ccc8c-198d-4f59-b62d-6c6bac30efea",
+      "session_id": "a31fc114-7c28-4f23-831c-209d0224cd84"
+    },
+    "format": "family.complete-planner-view.v4",
+    "planner": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "80eb15f8-7f8e-4460-b282-62ffe2dfeff9",
+        "user_id": "336f36bd-a02a-47d7-acc3-5cf88336d6f8",
+        "family_id": "d8d8485a-e667-4d26-afdb-672a7fca340a",
+        "person_id": "d16ccc8c-198d-4f59-b62d-6c6bac30efea"
+      },
+      "state": {
+        "days": [
+          {
+            "id": "08fd9619-65dd-42fa-bc9c-14ebe2553d13",
+            "title": null,
+            "trip_id": "80eb15f8-7f8e-4460-b282-62ffe2dfeff9",
+            "revision": 2,
+            "civil_day": "2027-04-01",
+            "day_index": 1,
+            "updated_at": "2026-12-01T13:38:09.812944+00:00"
+          }
+        ],
+        "notes": [],
+        "visits": [],
+        "trip_id": "80eb15f8-7f8e-4460-b282-62ffe2dfeff9",
+        "version": 1,
+        "family_id": "d8d8485a-e667-4d26-afdb-672a7fca340a",
+        "locations": [],
+        "destinations": [],
+        "trip_revision": 7
+      },
+      "version": 1,
+      "bindings": [],
+      "readiness": {
+        "ready": true,
+        "blockers": []
+      },
+      "operations": [],
+      "draft_token": null
+    },
+    "lodgings": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "80eb15f8-7f8e-4460-b282-62ffe2dfeff9",
+        "user_id": "336f36bd-a02a-47d7-acc3-5cf88336d6f8",
+        "version": 1,
+        "family_id": "d8d8485a-e667-4d26-afdb-672a7fca340a",
+        "person_id": "d16ccc8c-198d-4f59-b62d-6c6bac30efea",
+        "session_id": "a31fc114-7c28-4f23-831c-209d0224cd84"
+      },
+      "stays": [],
+      "trash": {
+        "items": [],
+        "allowed": true,
+        "has_more": false,
+        "next_cursor": null
+      },
+      "format": "family.stay-management-view.v1",
+      "revision": 7,
+      "native_controls": false,
+      "change_proposals": [],
+      "creation_proposals": []
+    },
+    "revision": 7,
+    "transport": {
+      "format": "family.transport-booking-view.v3",
+      "documents": [],
+      "conversions": [],
+      "booking_view": {
+        "days": [
+          {
+            "id": "08fd9619-65dd-42fa-bc9c-14ebe2553d13",
+            "title": null,
+            "revision": 2,
+            "civil_day": "2027-04-01",
+            "day_index": 1
+          }
+        ],
+        "trip_id": "80eb15f8-7f8e-4460-b282-62ffe2dfeff9",
+        "user_id": "336f36bd-a02a-47d7-acc3-5cf88336d6f8",
+        "version": 1,
+        "bookings": [
+          {
+            "legs": [],
+            "dates": {
+              "trip_id": "80eb15f8-7f8e-4460-b282-62ffe2dfeff9",
+              "end_date": null,
+              "revision": 1,
+              "end_day_id": null,
+              "start_date": null,
+              "start_day_id": null,
+              "reservation_id": "90b7532b-9650-4388-86d4-542da90eaedd"
+            },
+            "record": {
+              "id": "90b7532b-9650-4388-86d4-542da90eaedd",
+              "url": null,
+              "type": "event",
+              "notes": null,
+              "title": "Allocation booking",
+              "status": "pending",
+              "ends_at": null,
+              "trip_id": "80eb15f8-7f8e-4460-b282-62ffe2dfeff9",
+              "hotel_id": null,
+              "metadata": {},
+              "place_id": null,
+              "starts_at": null,
+              "time_zone": null,
+              "created_at": "2026-12-01T13:38:08.481066+00:00",
+              "sort_order": 0,
+              "updated_at": "2026-12-01T13:38:08.481066+00:00",
+              "timing_kind": "untimed",
+              "end_trip_day_id": null,
+              "schedule_item_id": null,
+              "confirmation_code": null,
+              "start_trip_day_id": null,
+              "copy_origin_retained": false,
+              "conversion_original_sha256": null
+            },
+            "endpoints": [],
+            "visit_state": "none"
+          }
+        ],
+        "family_id": "d8d8485a-e667-4d26-afdb-672a7fca340a",
+        "person_id": "d16ccc8c-198d-4f59-b62d-6c6bac30efea",
+        "trip_revision": 7
+      },
+      "copy_origins": []
+    },
+    "stay_links": [],
+    "booking_roster": [
+      {
+        "active": true,
+        "is_guest": false,
+        "person_id": "367b287a-27fc-4544-bce9-60d670e10465",
+        "display_name": "Synthetic booking actor"
+      },
+      {
+        "active": true,
+        "is_guest": false,
+        "person_id": "d16ccc8c-198d-4f59-b62d-6c6bac30efea",
+        "display_name": "Synthetic booking actor"
+      }
+    ],
+    "booking_venues": [
+      {
+        "venue": {
+          "location_id": null,
+          "address_text": null
+        },
+        "reservation_id": "90b7532b-9650-4388-86d4-542da90eaedd"
+      }
+    ],
+    "booking_timings": [
+      {
+        "timing": {
+          "format": "family.ordinary-booking-timing-state.v1",
+          "intent": {
+            "end": {
+              "date": {
+                "kind": "unspecified"
+              },
+              "local_time": null,
+              "utc_offset_seconds": null
+            },
+            "start": {
+              "date": {
+                "kind": "day",
+                "day_id": "08fd9619-65dd-42fa-bc9c-14ebe2553d13",
+                "observed_civil_day": "2027-04-01"
+              },
+              "local_time": "09:00:00",
+              "utc_offset_seconds": null
+            },
+            "format": "family.ordinary-booking-timing.v1",
+            "time_zone": "UTC"
+          },
+          "derived": {
+            "format": "family.ordinary-booking-timing-result.v1",
+            "end_date": null,
+            "time_zone": null,
+            "start_date": "2027-04-01",
+            "timing_kind": "untimed",
+            "end_utc_microseconds": null,
+            "has_unresolved_clock": true,
+            "start_utc_microseconds": null
+          },
+          "trip_id": "80eb15f8-7f8e-4460-b282-62ffe2dfeff9",
+          "revision": 4,
+          "reservation_id": "90b7532b-9650-4388-86d4-542da90eaedd"
+        },
+        "reservation_id": "90b7532b-9650-4388-86d4-542da90eaedd",
+        "legacy_original_retained": false
+      }
+    ],
+    "booking_references": {
+      "visits": [],
+      "locations": []
+    },
+    "booking_allocations": [
+      {
+        "person_ids": [],
+        "reservation_id": "90b7532b-9650-4388-86d4-542da90eaedd"
+      }
+    ]
+  },
+  "unclassified": {
+    "scope": {
+      "layer": "published",
+      "trip_id": "c12e4797-58eb-4e19-9ffd-ae628c76a9ea",
+      "user_id": "336f36bd-a02a-47d7-acc3-5cf88336d6f8",
+      "version": 1,
+      "family_id": "d8d8485a-e667-4d26-afdb-672a7fca340a",
+      "person_id": "d16ccc8c-198d-4f59-b62d-6c6bac30efea",
+      "session_id": "a31fc114-7c28-4f23-831c-209d0224cd84"
+    },
+    "format": "family.complete-planner-view.v4",
+    "planner": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "c12e4797-58eb-4e19-9ffd-ae628c76a9ea",
+        "user_id": "336f36bd-a02a-47d7-acc3-5cf88336d6f8",
+        "family_id": "d8d8485a-e667-4d26-afdb-672a7fca340a",
+        "person_id": "d16ccc8c-198d-4f59-b62d-6c6bac30efea"
+      },
+      "state": {
+        "days": [],
+        "notes": [],
+        "visits": [],
+        "trip_id": "c12e4797-58eb-4e19-9ffd-ae628c76a9ea",
+        "version": 1,
+        "family_id": "d8d8485a-e667-4d26-afdb-672a7fca340a",
+        "locations": [],
+        "destinations": [],
+        "trip_revision": 4
+      },
+      "version": 1,
+      "bindings": [],
+      "readiness": {
+        "ready": true,
+        "blockers": []
+      },
+      "operations": [],
+      "draft_token": null
+    },
+    "lodgings": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "c12e4797-58eb-4e19-9ffd-ae628c76a9ea",
+        "user_id": "336f36bd-a02a-47d7-acc3-5cf88336d6f8",
+        "version": 1,
+        "family_id": "d8d8485a-e667-4d26-afdb-672a7fca340a",
+        "person_id": "d16ccc8c-198d-4f59-b62d-6c6bac30efea",
+        "session_id": "a31fc114-7c28-4f23-831c-209d0224cd84"
+      },
+      "stays": [],
+      "trash": {
+        "items": [],
+        "allowed": true,
+        "has_more": false,
+        "next_cursor": null
+      },
+      "format": "family.stay-management-view.v1",
+      "revision": 4,
+      "native_controls": false,
+      "change_proposals": [],
+      "creation_proposals": []
+    },
+    "revision": 4,
+    "transport": {
+      "format": "family.transport-booking-view.v3",
+      "documents": [],
+      "conversions": [],
+      "booking_view": {
+        "days": [],
+        "trip_id": "c12e4797-58eb-4e19-9ffd-ae628c76a9ea",
+        "user_id": "336f36bd-a02a-47d7-acc3-5cf88336d6f8",
+        "version": 1,
+        "bookings": [
+          {
+            "legs": [],
+            "dates": {
+              "trip_id": "c12e4797-58eb-4e19-9ffd-ae628c76a9ea",
+              "end_date": null,
+              "revision": 1,
+              "end_day_id": null,
+              "start_date": null,
+              "start_day_id": null,
+              "reservation_id": "b56bb6a0-6a88-4995-9b35-c96ecd6b5c01"
+            },
+            "record": {
+              "id": "b56bb6a0-6a88-4995-9b35-c96ecd6b5c01",
+              "url": null,
+              "type": "event",
+              "notes": null,
+              "title": "Allocation booking",
+              "status": "pending",
+              "ends_at": null,
+              "trip_id": "c12e4797-58eb-4e19-9ffd-ae628c76a9ea",
+              "hotel_id": null,
+              "metadata": {},
+              "place_id": null,
+              "starts_at": null,
+              "time_zone": null,
+              "created_at": "2026-12-01T13:38:02.386967+00:00",
+              "sort_order": 0,
+              "updated_at": "2026-12-01T13:38:02.386967+00:00",
+              "timing_kind": "untimed",
+              "end_trip_day_id": null,
+              "schedule_item_id": null,
+              "confirmation_code": null,
+              "start_trip_day_id": null,
+              "copy_origin_retained": false,
+              "conversion_original_sha256": null
+            },
+            "endpoints": [],
+            "visit_state": "none"
+          }
+        ],
+        "family_id": "d8d8485a-e667-4d26-afdb-672a7fca340a",
+        "person_id": "d16ccc8c-198d-4f59-b62d-6c6bac30efea",
+        "trip_revision": 4
+      },
+      "copy_origins": []
+    },
+    "stay_links": [],
+    "booking_roster": [
+      {
+        "active": true,
+        "is_guest": false,
+        "person_id": "367b287a-27fc-4544-bce9-60d670e10465",
+        "display_name": "Synthetic booking actor"
+      },
+      {
+        "active": true,
+        "is_guest": false,
+        "person_id": "d16ccc8c-198d-4f59-b62d-6c6bac30efea",
+        "display_name": "Synthetic booking actor"
+      }
+    ],
+    "booking_venues": [
+      {
+        "venue": {
+          "location_id": null,
+          "address_text": null
+        },
+        "reservation_id": "b56bb6a0-6a88-4995-9b35-c96ecd6b5c01"
+      }
+    ],
+    "booking_timings": [
+      {
+        "timing": null,
+        "reservation_id": "b56bb6a0-6a88-4995-9b35-c96ecd6b5c01",
+        "legacy_original_retained": false
+      }
+    ],
+    "booking_references": {
+      "visits": [],
+      "locations": []
+    },
+    "booking_allocations": [
+      {
+        "person_ids": [],
+        "reservation_id": "b56bb6a0-6a88-4995-9b35-c96ecd6b5c01"
+      }
+    ]
+  },
+  "mixed": {
+    "scope": {
+      "layer": "published",
+      "trip_id": "12180bdf-5a1f-4608-b479-84cd13af648f",
+      "user_id": "336f36bd-a02a-47d7-acc3-5cf88336d6f8",
+      "version": 1,
+      "family_id": "d8d8485a-e667-4d26-afdb-672a7fca340a",
+      "person_id": "d16ccc8c-198d-4f59-b62d-6c6bac30efea",
+      "session_id": "a31fc114-7c28-4f23-831c-209d0224cd84"
+    },
+    "format": "family.complete-planner-view.v4",
+    "planner": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "12180bdf-5a1f-4608-b479-84cd13af648f",
+        "user_id": "336f36bd-a02a-47d7-acc3-5cf88336d6f8",
+        "family_id": "d8d8485a-e667-4d26-afdb-672a7fca340a",
+        "person_id": "d16ccc8c-198d-4f59-b62d-6c6bac30efea"
+      },
+      "state": {
+        "days": [],
+        "notes": [],
+        "visits": [],
+        "trip_id": "12180bdf-5a1f-4608-b479-84cd13af648f",
+        "version": 1,
+        "family_id": "d8d8485a-e667-4d26-afdb-672a7fca340a",
+        "locations": [],
+        "destinations": [],
+        "trip_revision": 5
+      },
+      "version": 1,
+      "bindings": [],
+      "readiness": {
+        "ready": true,
+        "blockers": []
+      },
+      "operations": [],
+      "draft_token": null
+    },
+    "lodgings": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "12180bdf-5a1f-4608-b479-84cd13af648f",
+        "user_id": "336f36bd-a02a-47d7-acc3-5cf88336d6f8",
+        "version": 1,
+        "family_id": "d8d8485a-e667-4d26-afdb-672a7fca340a",
+        "person_id": "d16ccc8c-198d-4f59-b62d-6c6bac30efea",
+        "session_id": "a31fc114-7c28-4f23-831c-209d0224cd84"
+      },
+      "stays": [],
+      "trash": {
+        "items": [],
+        "allowed": true,
+        "has_more": false,
+        "next_cursor": null
+      },
+      "format": "family.stay-management-view.v1",
+      "revision": 5,
+      "native_controls": false,
+      "change_proposals": [],
+      "creation_proposals": []
+    },
+    "revision": 5,
+    "transport": {
+      "format": "family.transport-booking-view.v3",
+      "documents": [],
+      "conversions": [],
+      "booking_view": {
+        "days": [],
+        "trip_id": "12180bdf-5a1f-4608-b479-84cd13af648f",
+        "user_id": "336f36bd-a02a-47d7-acc3-5cf88336d6f8",
+        "version": 1,
+        "bookings": [
+          {
+            "legs": [],
+            "dates": {
+              "trip_id": "12180bdf-5a1f-4608-b479-84cd13af648f",
+              "end_date": null,
+              "revision": 1,
+              "end_day_id": null,
+              "start_date": null,
+              "start_day_id": null,
+              "reservation_id": "3e8c67bd-7cef-43bf-97e5-1e90807617b0"
+            },
+            "record": {
+              "id": "3e8c67bd-7cef-43bf-97e5-1e90807617b0",
+              "url": null,
+              "type": "event",
+              "notes": null,
+              "title": "Allocation booking",
+              "status": "pending",
+              "ends_at": null,
+              "trip_id": "12180bdf-5a1f-4608-b479-84cd13af648f",
+              "hotel_id": null,
+              "metadata": {},
+              "place_id": null,
+              "starts_at": null,
+              "time_zone": null,
+              "created_at": "2026-12-01T13:38:04.332097+00:00",
+              "sort_order": 0,
+              "updated_at": "2026-12-01T13:38:04.332097+00:00",
+              "timing_kind": "untimed",
+              "end_trip_day_id": null,
+              "schedule_item_id": null,
+              "confirmation_code": null,
+              "start_trip_day_id": null,
+              "copy_origin_retained": false,
+              "conversion_original_sha256": null
+            },
+            "endpoints": [],
+            "visit_state": "none"
+          },
+          {
+            "legs": [],
+            "dates": {
+              "trip_id": "12180bdf-5a1f-4608-b479-84cd13af648f",
+              "end_date": null,
+              "revision": 1,
+              "end_day_id": null,
+              "start_date": null,
+              "start_day_id": null,
+              "reservation_id": "e2fdb672-ac8d-4e64-acf4-d5ef35be31f1"
+            },
+            "record": {
+              "id": "e2fdb672-ac8d-4e64-acf4-d5ef35be31f1",
+              "url": null,
+              "type": "hotel",
+              "notes": null,
+              "title": "Synthetic unlinked lodging",
+              "status": "pending",
+              "ends_at": null,
+              "trip_id": "12180bdf-5a1f-4608-b479-84cd13af648f",
+              "hotel_id": null,
+              "metadata": {},
+              "place_id": null,
+              "starts_at": null,
+              "time_zone": null,
+              "created_at": "2026-12-01T13:38:04.501544+00:00",
+              "sort_order": 0,
+              "updated_at": "2026-12-01T13:38:04.501544+00:00",
+              "timing_kind": "untimed",
+              "end_trip_day_id": null,
+              "schedule_item_id": null,
+              "confirmation_code": null,
+              "start_trip_day_id": null,
+              "copy_origin_retained": false,
+              "conversion_original_sha256": null
+            },
+            "endpoints": [],
+            "visit_state": "none"
+          }
+        ],
+        "family_id": "d8d8485a-e667-4d26-afdb-672a7fca340a",
+        "person_id": "d16ccc8c-198d-4f59-b62d-6c6bac30efea",
+        "trip_revision": 5
+      },
+      "copy_origins": []
+    },
+    "stay_links": [],
+    "booking_roster": [
+      {
+        "active": true,
+        "is_guest": false,
+        "person_id": "367b287a-27fc-4544-bce9-60d670e10465",
+        "display_name": "Synthetic booking actor"
+      },
+      {
+        "active": true,
+        "is_guest": false,
+        "person_id": "d16ccc8c-198d-4f59-b62d-6c6bac30efea",
+        "display_name": "Synthetic booking actor"
+      }
+    ],
+    "booking_venues": [
+      {
+        "venue": {
+          "location_id": null,
+          "address_text": null
+        },
+        "reservation_id": "3e8c67bd-7cef-43bf-97e5-1e90807617b0"
+      },
+      {
+        "venue": {
+          "location_id": null,
+          "address_text": null
+        },
+        "reservation_id": "e2fdb672-ac8d-4e64-acf4-d5ef35be31f1"
+      }
+    ],
+    "booking_timings": [
+      {
+        "timing": null,
+        "reservation_id": "3e8c67bd-7cef-43bf-97e5-1e90807617b0",
+        "legacy_original_retained": false
+      },
+      {
+        "timing": null,
+        "reservation_id": "e2fdb672-ac8d-4e64-acf4-d5ef35be31f1",
+        "legacy_original_retained": false
+      }
+    ],
+    "booking_references": {
+      "visits": [],
+      "locations": []
+    },
+    "booking_allocations": [
+      {
+        "person_ids": [],
+        "reservation_id": "3e8c67bd-7cef-43bf-97e5-1e90807617b0"
+      },
+      {
+        "person_ids": [],
+        "reservation_id": "e2fdb672-ac8d-4e64-acf4-d5ef35be31f1"
+      }
+    ]
+  },
+  "nonfinite": {
+    "scope": {
+      "layer": "published",
+      "trip_id": "d981e812-ca29-48b6-8312-5f78f1d66386",
+      "user_id": "336f36bd-a02a-47d7-acc3-5cf88336d6f8",
+      "version": 1,
+      "family_id": "d8d8485a-e667-4d26-afdb-672a7fca340a",
+      "person_id": "d16ccc8c-198d-4f59-b62d-6c6bac30efea",
+      "session_id": "a31fc114-7c28-4f23-831c-209d0224cd84"
+    },
+    "format": "family.complete-planner-view.v4",
+    "planner": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "d981e812-ca29-48b6-8312-5f78f1d66386",
+        "user_id": "336f36bd-a02a-47d7-acc3-5cf88336d6f8",
+        "family_id": "d8d8485a-e667-4d26-afdb-672a7fca340a",
+        "person_id": "d16ccc8c-198d-4f59-b62d-6c6bac30efea"
+      },
+      "state": {
+        "days": [],
+        "notes": [],
+        "visits": [],
+        "trip_id": "d981e812-ca29-48b6-8312-5f78f1d66386",
+        "version": 1,
+        "family_id": "d8d8485a-e667-4d26-afdb-672a7fca340a",
+        "locations": [],
+        "destinations": [],
+        "trip_revision": 5
+      },
+      "version": 1,
+      "bindings": [],
+      "readiness": {
+        "ready": true,
+        "blockers": []
+      },
+      "operations": [],
+      "draft_token": null
+    },
+    "lodgings": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "d981e812-ca29-48b6-8312-5f78f1d66386",
+        "user_id": "336f36bd-a02a-47d7-acc3-5cf88336d6f8",
+        "version": 1,
+        "family_id": "d8d8485a-e667-4d26-afdb-672a7fca340a",
+        "person_id": "d16ccc8c-198d-4f59-b62d-6c6bac30efea",
+        "session_id": "a31fc114-7c28-4f23-831c-209d0224cd84"
+      },
+      "stays": [],
+      "trash": {
+        "items": [],
+        "allowed": true,
+        "has_more": false,
+        "next_cursor": null
+      },
+      "format": "family.stay-management-view.v1",
+      "revision": 5,
+      "native_controls": false,
+      "change_proposals": [],
+      "creation_proposals": []
+    },
+    "revision": 5,
+    "transport": {
+      "format": "family.transport-booking-view.v3",
+      "documents": [],
+      "conversions": [],
+      "booking_view": {
+        "days": [],
+        "trip_id": "d981e812-ca29-48b6-8312-5f78f1d66386",
+        "user_id": "336f36bd-a02a-47d7-acc3-5cf88336d6f8",
+        "version": 1,
+        "bookings": [
+          {
+            "legs": [],
+            "dates": {
+              "trip_id": "d981e812-ca29-48b6-8312-5f78f1d66386",
+              "end_date": null,
+              "revision": 1,
+              "end_day_id": null,
+              "start_date": null,
+              "start_day_id": null,
+              "reservation_id": "03a66b83-6a82-4cfd-8a50-b5c0df154ebb"
+            },
+            "record": {
+              "id": "03a66b83-6a82-4cfd-8a50-b5c0df154ebb",
+              "url": null,
+              "type": "event",
+              "notes": null,
+              "title": "Allocation booking",
+              "status": "pending",
+              "ends_at": null,
+              "trip_id": "d981e812-ca29-48b6-8312-5f78f1d66386",
+              "hotel_id": null,
+              "metadata": {},
+              "place_id": null,
+              "starts_at": null,
+              "time_zone": null,
+              "created_at": "2026-12-01T13:38:12.868289+00:00",
+              "sort_order": 0,
+              "updated_at": "2026-12-01T13:38:12.868289+00:00",
+              "timing_kind": "untimed",
+              "end_trip_day_id": null,
+              "schedule_item_id": null,
+              "confirmation_code": null,
+              "start_trip_day_id": null,
+              "copy_origin_retained": false,
+              "conversion_original_sha256": null
+            },
+            "endpoints": [],
+            "visit_state": "none"
+          },
+          {
+            "legs": [],
+            "dates": {
+              "trip_id": "d981e812-ca29-48b6-8312-5f78f1d66386",
+              "end_date": null,
+              "revision": 1,
+              "end_day_id": null,
+              "start_date": null,
+              "start_day_id": null,
+              "reservation_id": "ed11b881-0bd7-4957-9e22-294f504eee35"
+            },
+            "record": {
+              "id": "ed11b881-0bd7-4957-9e22-294f504eee35",
+              "url": null,
+              "type": "event",
+              "notes": null,
+              "title": "Synthetic nonfinite original",
+              "status": "pending",
+              "ends_at": "infinity",
+              "trip_id": "d981e812-ca29-48b6-8312-5f78f1d66386",
+              "hotel_id": null,
+              "metadata": {},
+              "place_id": null,
+              "starts_at": "-infinity",
+              "time_zone": null,
+              "created_at": "2026-12-01T13:38:13.091859+00:00",
+              "sort_order": 0,
+              "updated_at": "2026-12-01T13:38:13.091859+00:00",
+              "timing_kind": "legacy_unclassified",
+              "end_trip_day_id": null,
+              "schedule_item_id": null,
+              "confirmation_code": null,
+              "start_trip_day_id": null,
+              "copy_origin_retained": false,
+              "conversion_original_sha256": null
+            },
+            "endpoints": [],
+            "visit_state": "none"
+          }
+        ],
+        "family_id": "d8d8485a-e667-4d26-afdb-672a7fca340a",
+        "person_id": "d16ccc8c-198d-4f59-b62d-6c6bac30efea",
+        "trip_revision": 5
+      },
+      "copy_origins": []
+    },
+    "stay_links": [],
+    "booking_roster": [
+      {
+        "active": true,
+        "is_guest": false,
+        "person_id": "367b287a-27fc-4544-bce9-60d670e10465",
+        "display_name": "Synthetic booking actor"
+      },
+      {
+        "active": true,
+        "is_guest": false,
+        "person_id": "d16ccc8c-198d-4f59-b62d-6c6bac30efea",
+        "display_name": "Synthetic booking actor"
+      }
+    ],
+    "booking_venues": [
+      {
+        "venue": {
+          "location_id": null,
+          "address_text": null
+        },
+        "reservation_id": "03a66b83-6a82-4cfd-8a50-b5c0df154ebb"
+      },
+      {
+        "venue": {
+          "location_id": null,
+          "address_text": null
+        },
+        "reservation_id": "ed11b881-0bd7-4957-9e22-294f504eee35"
+      }
+    ],
+    "booking_timings": [
+      {
+        "timing": null,
+        "reservation_id": "03a66b83-6a82-4cfd-8a50-b5c0df154ebb",
+        "legacy_original_retained": false
+      },
+      {
+        "timing": null,
+        "reservation_id": "ed11b881-0bd7-4957-9e22-294f504eee35",
+        "legacy_original_retained": false
+      }
+    ],
+    "booking_references": {
+      "visits": [],
+      "locations": []
+    },
+    "booking_allocations": [
+      {
+        "person_ids": [],
+        "reservation_id": "03a66b83-6a82-4cfd-8a50-b5c0df154ebb"
+      },
+      {
+        "person_ids": [],
+        "reservation_id": "ed11b881-0bd7-4957-9e22-294f504eee35"
+      }
+    ]
+  },
+  "empty": {
+    "scope": {
+      "layer": "published",
+      "trip_id": "5791e9bd-2f0a-4083-b001-474557800611",
+      "user_id": "336f36bd-a02a-47d7-acc3-5cf88336d6f8",
+      "version": 1,
+      "family_id": "d8d8485a-e667-4d26-afdb-672a7fca340a",
+      "person_id": "d16ccc8c-198d-4f59-b62d-6c6bac30efea",
+      "session_id": "a31fc114-7c28-4f23-831c-209d0224cd84"
+    },
+    "format": "family.complete-planner-view.v4",
+    "planner": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "5791e9bd-2f0a-4083-b001-474557800611",
+        "user_id": "336f36bd-a02a-47d7-acc3-5cf88336d6f8",
+        "family_id": "d8d8485a-e667-4d26-afdb-672a7fca340a",
+        "person_id": "d16ccc8c-198d-4f59-b62d-6c6bac30efea"
+      },
+      "state": {
+        "days": [],
+        "notes": [],
+        "visits": [],
+        "trip_id": "5791e9bd-2f0a-4083-b001-474557800611",
+        "version": 1,
+        "family_id": "d8d8485a-e667-4d26-afdb-672a7fca340a",
+        "locations": [],
+        "destinations": [],
+        "trip_revision": 5
+      },
+      "version": 1,
+      "bindings": [],
+      "readiness": {
+        "ready": true,
+        "blockers": []
+      },
+      "operations": [],
+      "draft_token": null
+    },
+    "lodgings": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "5791e9bd-2f0a-4083-b001-474557800611",
+        "user_id": "336f36bd-a02a-47d7-acc3-5cf88336d6f8",
+        "version": 1,
+        "family_id": "d8d8485a-e667-4d26-afdb-672a7fca340a",
+        "person_id": "d16ccc8c-198d-4f59-b62d-6c6bac30efea",
+        "session_id": "a31fc114-7c28-4f23-831c-209d0224cd84"
+      },
+      "stays": [],
+      "trash": {
+        "items": [],
+        "allowed": true,
+        "has_more": false,
+        "next_cursor": null
+      },
+      "format": "family.stay-management-view.v1",
+      "revision": 5,
+      "native_controls": false,
+      "change_proposals": [],
+      "creation_proposals": []
+    },
+    "revision": 5,
+    "transport": {
+      "format": "family.transport-booking-view.v3",
+      "documents": [],
+      "conversions": [],
+      "booking_view": {
+        "days": [],
+        "trip_id": "5791e9bd-2f0a-4083-b001-474557800611",
+        "user_id": "336f36bd-a02a-47d7-acc3-5cf88336d6f8",
+        "version": 1,
+        "bookings": [],
+        "family_id": "d8d8485a-e667-4d26-afdb-672a7fca340a",
+        "person_id": "d16ccc8c-198d-4f59-b62d-6c6bac30efea",
+        "trip_revision": 5
+      },
+      "copy_origins": []
+    },
+    "stay_links": [],
+    "booking_roster": [
+      {
+        "active": true,
+        "is_guest": false,
+        "person_id": "367b287a-27fc-4544-bce9-60d670e10465",
+        "display_name": "Synthetic booking actor"
+      },
+      {
+        "active": true,
+        "is_guest": false,
+        "person_id": "d16ccc8c-198d-4f59-b62d-6c6bac30efea",
+        "display_name": "Synthetic booking actor"
+      }
+    ],
+    "booking_venues": [],
+    "booking_timings": [],
+    "booking_references": {
+      "visits": [],
+      "locations": []
+    },
+    "booking_allocations": []
+  },
+  "fold": {
+    "scope": {
+      "layer": "published",
+      "trip_id": "694fd7ba-283b-4408-8fbe-933828aa7dea",
+      "user_id": "336f36bd-a02a-47d7-acc3-5cf88336d6f8",
+      "version": 1,
+      "family_id": "d8d8485a-e667-4d26-afdb-672a7fca340a",
+      "person_id": "d16ccc8c-198d-4f59-b62d-6c6bac30efea",
+      "session_id": "a31fc114-7c28-4f23-831c-209d0224cd84"
+    },
+    "format": "family.complete-planner-view.v4",
+    "planner": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "694fd7ba-283b-4408-8fbe-933828aa7dea",
+        "user_id": "336f36bd-a02a-47d7-acc3-5cf88336d6f8",
+        "family_id": "d8d8485a-e667-4d26-afdb-672a7fca340a",
+        "person_id": "d16ccc8c-198d-4f59-b62d-6c6bac30efea"
+      },
+      "state": {
+        "days": [],
+        "notes": [],
+        "visits": [],
+        "trip_id": "694fd7ba-283b-4408-8fbe-933828aa7dea",
+        "version": 1,
+        "family_id": "d8d8485a-e667-4d26-afdb-672a7fca340a",
+        "locations": [],
+        "destinations": [],
+        "trip_revision": 5
+      },
+      "version": 1,
+      "bindings": [],
+      "readiness": {
+        "ready": true,
+        "blockers": []
+      },
+      "operations": [],
+      "draft_token": null
+    },
+    "lodgings": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "694fd7ba-283b-4408-8fbe-933828aa7dea",
+        "user_id": "336f36bd-a02a-47d7-acc3-5cf88336d6f8",
+        "version": 1,
+        "family_id": "d8d8485a-e667-4d26-afdb-672a7fca340a",
+        "person_id": "d16ccc8c-198d-4f59-b62d-6c6bac30efea",
+        "session_id": "a31fc114-7c28-4f23-831c-209d0224cd84"
+      },
+      "stays": [],
+      "trash": {
+        "items": [],
+        "allowed": true,
+        "has_more": false,
+        "next_cursor": null
+      },
+      "format": "family.stay-management-view.v1",
+      "revision": 5,
+      "native_controls": false,
+      "change_proposals": [],
+      "creation_proposals": []
+    },
+    "revision": 5,
+    "transport": {
+      "format": "family.transport-booking-view.v3",
+      "documents": [],
+      "conversions": [],
+      "booking_view": {
+        "days": [],
+        "trip_id": "694fd7ba-283b-4408-8fbe-933828aa7dea",
+        "user_id": "336f36bd-a02a-47d7-acc3-5cf88336d6f8",
+        "version": 1,
+        "bookings": [
+          {
+            "legs": [],
+            "dates": {
+              "trip_id": "694fd7ba-283b-4408-8fbe-933828aa7dea",
+              "end_date": "2027-11-07",
+              "revision": 2,
+              "end_day_id": null,
+              "start_date": "2027-11-07",
+              "start_day_id": null,
+              "reservation_id": "2ba74002-c092-4da4-be09-b0b8b9257a32"
+            },
+            "record": {
+              "id": "2ba74002-c092-4da4-be09-b0b8b9257a32",
+              "url": null,
+              "type": "event",
+              "notes": null,
+              "title": "Allocation booking",
+              "status": "pending",
+              "ends_at": "2027-11-07T06:15:00+00:00",
+              "trip_id": "694fd7ba-283b-4408-8fbe-933828aa7dea",
+              "hotel_id": null,
+              "metadata": {},
+              "place_id": null,
+              "starts_at": "2027-11-07T05:45:00+00:00",
+              "time_zone": "America/New_York",
+              "created_at": "2026-12-01T13:38:34.518334+00:00",
+              "sort_order": 0,
+              "updated_at": "2026-12-01T13:38:34.518334+00:00",
+              "timing_kind": "timed",
+              "end_trip_day_id": null,
+              "schedule_item_id": null,
+              "confirmation_code": null,
+              "start_trip_day_id": null,
+              "copy_origin_retained": false,
+              "conversion_original_sha256": null
+            },
+            "endpoints": [],
+            "visit_state": "none"
+          }
+        ],
+        "family_id": "d8d8485a-e667-4d26-afdb-672a7fca340a",
+        "person_id": "d16ccc8c-198d-4f59-b62d-6c6bac30efea",
+        "trip_revision": 5
+      },
+      "copy_origins": []
+    },
+    "stay_links": [],
+    "booking_roster": [
+      {
+        "active": true,
+        "is_guest": false,
+        "person_id": "367b287a-27fc-4544-bce9-60d670e10465",
+        "display_name": "Synthetic booking actor"
+      },
+      {
+        "active": true,
+        "is_guest": false,
+        "person_id": "d16ccc8c-198d-4f59-b62d-6c6bac30efea",
+        "display_name": "Synthetic booking actor"
+      }
+    ],
+    "booking_venues": [
+      {
+        "venue": {
+          "location_id": null,
+          "address_text": null
+        },
+        "reservation_id": "2ba74002-c092-4da4-be09-b0b8b9257a32"
+      }
+    ],
+    "booking_timings": [
+      {
+        "timing": {
+          "format": "family.ordinary-booking-timing-state.v1",
+          "intent": {
+            "end": {
+              "date": {
+                "kind": "civil",
+                "value": "2027-11-07"
+              },
+              "local_time": "01:15:00",
+              "utc_offset_seconds": -18000
+            },
+            "start": {
+              "date": {
+                "kind": "civil",
+                "value": "2027-11-07"
+              },
+              "local_time": "01:45:00",
+              "utc_offset_seconds": -14400
+            },
+            "format": "family.ordinary-booking-timing.v1",
+            "time_zone": "America/New_York"
+          },
+          "derived": {
+            "format": "family.ordinary-booking-timing-result.v1",
+            "end_date": "2027-11-07",
+            "time_zone": "America/New_York",
+            "start_date": "2027-11-07",
+            "timing_kind": "timed",
+            "end_utc_microseconds": "1825568100000000",
+            "has_unresolved_clock": false,
+            "start_utc_microseconds": "1825566300000000"
+          },
+          "trip_id": "694fd7ba-283b-4408-8fbe-933828aa7dea",
+          "revision": 3,
+          "reservation_id": "2ba74002-c092-4da4-be09-b0b8b9257a32"
+        },
+        "reservation_id": "2ba74002-c092-4da4-be09-b0b8b9257a32",
+        "legacy_original_retained": false
+      }
+    ],
+    "booking_references": {
+      "visits": [],
+      "locations": []
+    },
+    "booking_allocations": [
+      {
+        "person_ids": [],
+        "reservation_id": "2ba74002-c092-4da4-be09-b0b8b9257a32"
+      }
+    ]
+  },
+  "independent_calendar": {
+    "scope": {
+      "layer": "published",
+      "trip_id": "c0ab868d-efd9-46c6-aa40-79b63bd3ca86",
+      "user_id": "336f36bd-a02a-47d7-acc3-5cf88336d6f8",
+      "version": 1,
+      "family_id": "d8d8485a-e667-4d26-afdb-672a7fca340a",
+      "person_id": "d16ccc8c-198d-4f59-b62d-6c6bac30efea",
+      "session_id": "a31fc114-7c28-4f23-831c-209d0224cd84"
+    },
+    "format": "family.complete-planner-view.v4",
+    "planner": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "c0ab868d-efd9-46c6-aa40-79b63bd3ca86",
+        "user_id": "336f36bd-a02a-47d7-acc3-5cf88336d6f8",
+        "family_id": "d8d8485a-e667-4d26-afdb-672a7fca340a",
+        "person_id": "d16ccc8c-198d-4f59-b62d-6c6bac30efea"
+      },
+      "state": {
+        "days": [
+          {
+            "id": "56c5567a-7404-414f-be5c-c2c5889e0c3a",
+            "title": null,
+            "trip_id": "c0ab868d-efd9-46c6-aa40-79b63bd3ca86",
+            "revision": 2,
+            "civil_day": "2027-04-01",
+            "day_index": 1,
+            "updated_at": "2026-12-01T13:38:10.723738+00:00"
+          }
+        ],
+        "notes": [],
+        "visits": [],
+        "trip_id": "c0ab868d-efd9-46c6-aa40-79b63bd3ca86",
+        "version": 1,
+        "family_id": "d8d8485a-e667-4d26-afdb-672a7fca340a",
+        "locations": [],
+        "destinations": [],
+        "trip_revision": 8
+      },
+      "version": 1,
+      "bindings": [],
+      "readiness": {
+        "ready": true,
+        "blockers": []
+      },
+      "operations": [],
+      "draft_token": null
+    },
+    "lodgings": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "c0ab868d-efd9-46c6-aa40-79b63bd3ca86",
+        "user_id": "336f36bd-a02a-47d7-acc3-5cf88336d6f8",
+        "version": 1,
+        "family_id": "d8d8485a-e667-4d26-afdb-672a7fca340a",
+        "person_id": "d16ccc8c-198d-4f59-b62d-6c6bac30efea",
+        "session_id": "a31fc114-7c28-4f23-831c-209d0224cd84"
+      },
+      "stays": [],
+      "trash": {
+        "items": [],
+        "allowed": true,
+        "has_more": false,
+        "next_cursor": null
+      },
+      "format": "family.stay-management-view.v1",
+      "revision": 8,
+      "native_controls": false,
+      "change_proposals": [],
+      "creation_proposals": []
+    },
+    "revision": 8,
+    "transport": {
+      "format": "family.transport-booking-view.v3",
+      "documents": [],
+      "conversions": [],
+      "booking_view": {
+        "days": [
+          {
+            "id": "56c5567a-7404-414f-be5c-c2c5889e0c3a",
+            "title": null,
+            "revision": 2,
+            "civil_day": "2027-04-01",
+            "day_index": 1
+          }
+        ],
+        "trip_id": "c0ab868d-efd9-46c6-aa40-79b63bd3ca86",
+        "user_id": "336f36bd-a02a-47d7-acc3-5cf88336d6f8",
+        "version": 1,
+        "bookings": [
+          {
+            "legs": [],
+            "dates": {
+              "trip_id": "c0ab868d-efd9-46c6-aa40-79b63bd3ca86",
+              "end_date": null,
+              "revision": 2,
+              "end_day_id": null,
+              "start_date": "2027-03-31",
+              "start_day_id": null,
+              "reservation_id": "a4fb5d61-7083-45ab-a603-f5d1031f2fe2"
+            },
+            "record": {
+              "id": "a4fb5d61-7083-45ab-a603-f5d1031f2fe2",
+              "url": null,
+              "type": "event",
+              "notes": null,
+              "title": "Allocation booking",
+              "status": "pending",
+              "ends_at": null,
+              "trip_id": "c0ab868d-efd9-46c6-aa40-79b63bd3ca86",
+              "hotel_id": null,
+              "metadata": {},
+              "place_id": null,
+              "starts_at": null,
+              "time_zone": null,
+              "created_at": "2026-12-01T13:38:10.510215+00:00",
+              "sort_order": 0,
+              "updated_at": "2026-12-01T13:38:10.510215+00:00",
+              "timing_kind": "untimed",
+              "end_trip_day_id": null,
+              "schedule_item_id": null,
+              "confirmation_code": null,
+              "start_trip_day_id": null,
+              "copy_origin_retained": false,
+              "conversion_original_sha256": null
+            },
+            "endpoints": [],
+            "visit_state": "none"
+          }
+        ],
+        "family_id": "d8d8485a-e667-4d26-afdb-672a7fca340a",
+        "person_id": "d16ccc8c-198d-4f59-b62d-6c6bac30efea",
+        "trip_revision": 8
+      },
+      "copy_origins": []
+    },
+    "stay_links": [],
+    "booking_roster": [
+      {
+        "active": true,
+        "is_guest": false,
+        "person_id": "367b287a-27fc-4544-bce9-60d670e10465",
+        "display_name": "Synthetic booking actor"
+      },
+      {
+        "active": true,
+        "is_guest": false,
+        "person_id": "d16ccc8c-198d-4f59-b62d-6c6bac30efea",
+        "display_name": "Synthetic booking actor"
+      }
+    ],
+    "booking_venues": [
+      {
+        "venue": {
+          "location_id": null,
+          "address_text": null
+        },
+        "reservation_id": "a4fb5d61-7083-45ab-a603-f5d1031f2fe2"
+      }
+    ],
+    "booking_timings": [
+      {
+        "timing": {
+          "format": "family.ordinary-booking-timing-state.v1",
+          "intent": {
+            "end": {
+              "date": {
+                "kind": "unspecified"
+              },
+              "local_time": null,
+              "utc_offset_seconds": null
+            },
+            "start": {
+              "date": {
+                "kind": "day",
+                "day_id": "56c5567a-7404-414f-be5c-c2c5889e0c3a",
+                "observed_civil_day": "2027-04-01"
+              },
+              "local_time": "09:00:00",
+              "utc_offset_seconds": null
+            },
+            "format": "family.ordinary-booking-timing.v1",
+            "time_zone": "UTC"
+          },
+          "derived": {
+            "format": "family.ordinary-booking-timing-result.v1",
+            "end_date": null,
+            "time_zone": null,
+            "start_date": "2027-04-01",
+            "timing_kind": "untimed",
+            "end_utc_microseconds": null,
+            "has_unresolved_clock": true,
+            "start_utc_microseconds": null
+          },
+          "trip_id": "c0ab868d-efd9-46c6-aa40-79b63bd3ca86",
+          "revision": 3,
+          "reservation_id": "a4fb5d61-7083-45ab-a603-f5d1031f2fe2"
+        },
+        "reservation_id": "a4fb5d61-7083-45ab-a603-f5d1031f2fe2",
+        "legacy_original_retained": false
+      }
+    ],
+    "booking_references": {
+      "visits": [],
+      "locations": []
+    },
+    "booking_allocations": [
+      {
+        "person_ids": [],
+        "reservation_id": "a4fb5d61-7083-45ab-a603-f5d1031f2fe2"
+      }
+    ]
+  }
+}

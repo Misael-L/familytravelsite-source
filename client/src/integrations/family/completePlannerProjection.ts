@@ -1,10 +1,31 @@
+import type { TripMember } from '@trek/shared';
 import { accommodationSchema } from '@trek/shared';
-import type { Accommodation } from '../../types';
+import type { Accommodation, Reservation } from '../../types';
 import type { checkedCompletePlannerView } from './completePlannerContract';
+import { projectHotelBooking } from './hotelBookingProjection';
 import type { FamilyIdentityRegistry } from './identity';
+import { projectOrdinaryBooking } from './ordinaryBookingProjection';
 import { projectBooking } from './plannerBookings';
+import { FamilyApiError } from './repository';
 import type { StayWorkspaceRow } from './stayWorkspacePort';
 import type { FamilyViews } from './views';
+
+/** Assignment identity comes from the locked packet; optional signed avatars come
+ * from the already-authorized member read, matched by the canonical Person key. */
+export function bookingTravelerPresentation(reservations: Reservation[], members: TripMember[]) {
+  const people = new Map(members.map((m) => [m.id, m]));
+  return reservations.map((r) =>
+    !('family_booking_allocation' in r)
+      ? r
+      : {
+          ...r,
+          travelers: r.travelers?.map((p) => {
+            const member = people.get(p.user_id);
+            return member ? { ...p, avatar: member.avatar, avatar_url: member.avatar_url } : p;
+          }),
+        }
+  );
+}
 export type CompleteAccommodation = Accommodation & { family_lodging: StayWorkspaceRow };
 function stayAnchors(
   row: StayWorkspaceRow,
@@ -64,6 +85,14 @@ export function projectCompleteReservations(
   views: FamilyViews
 ) {
   const { packet, documents, conversions, origins } = checked.transport;
+  const roster =
+    checked.view.format !== 'family.complete-planner-view.v1'
+      ? new Map(checked.view.booking_roster.map((r) => [r.person_id, r]))
+      : null;
+  const allocations =
+    checked.view.format !== 'family.complete-planner-view.v1'
+      ? new Map(checked.view.booking_allocations.map((r) => [r.reservation_id, r.person_ids]))
+      : null;
   const links = new Map(checked.view.stay_links.map((link) => [link.reservation_id, link]));
   const placed = new Set(
     checked.view.lodgings.stays
@@ -72,8 +101,45 @@ export function projectCompleteReservations(
   );
   return packet.bookings.map((row) => {
     const link = links.get(row.record.id);
+    const personIds = allocations?.get(row.record.id);
+    const timing =
+      'booking_timings' in checked.view
+        ? checked.view.booking_timings.find((t) => t.reservation_id === row.record.id)
+        : undefined;
+    if ('booking_timings' in checked.view && !timing)
+      throw new FamilyApiError(502, 'booking_timing_incomplete', 'The complete booking timing is missing.');
+    if (allocations && !personIds)
+      throw new FamilyApiError(502, 'booking_allocations_incomplete', 'The complete booking allocation is missing.');
+    const travelers = personIds?.map((id) => {
+      const person = roster?.get(id);
+      if (!person) throw new FamilyApiError(502, 'booking_person_missing', 'The allocated Person is missing.');
+      return {
+        user_id: views.ids.register('person', id),
+        username: person.display_name,
+        is_guest: person.is_guest ? 1 : 0,
+      };
+    });
     return {
       ...projectBooking(row, packet, views, documents.get(row.record.id)),
+      ...(personIds
+        ? {
+            travelers,
+            family_booking_allocation: {
+              person_ids: structuredClone(personIds),
+              trip_revision: checked.view.revision,
+            },
+          }
+        : {}),
+      ...projectOrdinaryBooking(checked.view, row, views.ids),
+      ...projectHotelBooking(checked.view, row, views.ids),
+      ...(timing
+        ? {
+            family_booking_timing: {
+              ...structuredClone(timing),
+              trip_revision: checked.view.revision,
+            },
+          }
+        : {}),
       // A native hotel card can attach only to a placed active lodging. Retained
       // or off-calendar associations stay explicit in the complete canonical link.
       accommodation_id:

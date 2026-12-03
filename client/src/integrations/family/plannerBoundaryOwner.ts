@@ -34,7 +34,8 @@ export class PlannerBoundaryOwner {
     readonly repository: FamilyFrontendRepository,
     readonly governance: PlannerGovernancePort,
     readonly stayWorkspace?: import('./stayWorkspacePort').StayWorkspacePort,
-    readonly transportForms?: import('./transportNativePort').TransportNativePort
+    readonly transportForms?: import('./transportNativePort').TransportNativePort,
+    readonly bookingReview?: import('./bookingReviewWorkspacePort').BookingReviewWorkspacePort
   ) {}
   private notify = () => {
     for (const fn of this.listeners) fn();

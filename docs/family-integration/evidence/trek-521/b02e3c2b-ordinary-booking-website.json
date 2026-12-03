@@ -1,0 +1,87 @@
+{
+  "format": "family-ordinary-booking-website-evidence.v1",
+  "stage": "B02e3c2b",
+  "date": "2026-12-01",
+  "user_timezone": "America/New_York",
+  "recorded_at": "2026-12-01T11:22:38.703273+00:00",
+  "status": "locally_qualified_website_candidate_not_deployed",
+  "implementation_commit": "da0943d28dd31280a1c8f1dfaaeabde6fcf6647d",
+  "preceding_evidence": "docs/family-integration/evidence/trek-521/b02e3c2a-ordinary-booking-backend.json",
+  "architecture": [
+    "The complete planner v3 reader composes its already-qualified v2 under the same private-session and aggregate lock, then includes one explicit nullable venue per booking and the full bounded canonical location/stop reference set. The frontend checks booking coverage, unique identities, Trip scope and agreement with active planner facts. A missing or inconsistent version is refused without falling back to a partial read.",
+    "Existing native desktop and phone forms share a v2 translator. Numeric presentation keys resolve only in their place/assignment namespaces and observed eligible Trip references. UUID strings and Person keys cannot become a saved venue/stop. Booking address text stays independent from the saved-place address. Retained current choices remain visible as in Trash and can be explicitly cleared.",
+    "Strict generation-specific context, original, receipt/outcome and review routing adds venue, stop and ordinary type fields without stripping them through v1. New ordinary booking creates include an explicit nullable venue/stop and exact complete Person selection; undated creates remain undated. Ordinary type/Parking edits, address, saved-place/stop unlinks, civil dates and Person changes share a single original operation.",
+    "The save context must match the original served snapshot and Trip revision. Source/account/session/Trip/layer, offline and closed-form fences remain active. Unsupported clock, hotel/stay, file, expense and import companions refuse the combined save before retention. Raw legacy Parking writes are explicitly refused rather than sent to an unsupported earlier backend.",
+    "New unit originals use queue schema9 and v2 reviewer originals schema10. Archive v8 retains both without rewriting older schema7/8 originals, row hashes or terminal proofs. Frozen v1 parsers stay strict; mismatched row/body versions and old-format outcomes for new commands are refused. Unknown work remains retained, with explicit retry/outcome/cancel recovery; no silent replay or rebase occurs.",
+    "Coherent v2 proposal reads label their original protocol. Shared desktop/phone review UI displays venue and stop names/addresses instead of raw objects, and dispatches the correct reviewer protocol. New-sign-in author withdrawal inspects/cancels the exact original. Lost save/review/withdrawal replies and known-result refresh failures do not execute an operation twice.",
+    "All runtime frontend source, fixtures, codecs and tests remain in the website component. Only the new coherent private SQL read and its owned Auth/API test are added to the private backend exclusions; all778 earlier exclusion rows and exact bytes remain unchanged."
+  ],
+  "qualification": {
+    "frontend_cases": 1426,
+    "test_files": 43,
+    "unique_assertion_titles_with_file": 1424,
+    "new_ordinary_cases": 41,
+    "actual_native_desktop_phone_component_cases": 2,
+    "frontend_failed": 0,
+    "frontend_skipped": 0,
+    "frontend_report_sha256": "c304f9d1bd48545ea9fcec5967b442003e3f5d792d1932c676e48290ebb6510d",
+    "real_SQL_Auth_TOTP_REST_read_cases": 17,
+    "actual_Auth_TOTP_PostgREST": true,
+    "claim_injection": false,
+    "forced_migration_rollback": true,
+    "all_prior_function_bodies_and_ACLs_unchanged": true,
+    "backend_read_proof_sha256": "24c254a7037f7514d844049eba1fdc3fb71977427a7a9002535ffe65f9760a21",
+    "owned_fixture_cleanup": {
+      "only_owned_resources_removed": true,
+      "RAM_released": true,
+      "source_untouched": true,
+      "hosted_changes": 0
+    },
+    "client_TypeScript": true,
+    "backend_TypeScript": true,
+    "targeted_lint_errors": 0,
+    "targeted_lint_warnings": 1,
+    "lint_warning_disposition": "The established createFamilyPlannerCohort length warning remains; the candidate adds only explicit ordinary integration wiring. New protocol/projection helpers have no lint warnings.",
+    "new_real_browser_qualification": false,
+    "actual_forms_service_environment": "JSDOM component checks with real-service synthetic wire snapshots; actual browser/API acceptance remains B02e3c2c.",
+    "component_export_contract_cases": 27,
+    "preexisting_lint_warning_verified_on_preceding_HEAD": true,
+    "canvas_TypeScript": true,
+    "canvas_ledger_equal": true
+  },
+  "source_sha256": {
+    "supabase/migrations/20261201104625_family_complete_ordinary_booking_read.sql": "1d00e9e6d563f2ce679fc3f6cbdd23644167c656906b3189a73c0cafb2f3a3df",
+    "supabase/tests/ordinary_booking_website_read.py": "42e79d5944d196a4373e2d40498f288e0f753095340b55f83ab5c821cecf1138"
+  },
+  "migration": {
+    "path": "supabase/migrations/20261201104625_family_complete_ordinary_booking_read.sql",
+    "candidate_schema": 217,
+    "hosted_applied": false
+  },
+  "private_component": {
+    "previous_exclusions": 778,
+    "previous_rows_preserved": 778,
+    "private_exclusions": 780,
+    "new_private_paths": [
+      "supabase/migrations/20261201104625_family_complete_ordinary_booking_read.sql",
+      "supabase/tests/ordinary_booking_website_read.py"
+    ],
+    "frontend_sources_omitted": false
+  },
+  "production": {
+    "schema_last_qualified": 210,
+    "Cloudflare_version_last_qualified": "6203bbd3-005c-41ea-9653-82b1a063187e",
+    "hosted_observation_this_batch": false,
+    "hosted_mutations": 0
+  },
+  "QA_reactivations": 0,
+  "source_published": false,
+  "Cloudflare_activated": false,
+  "normal_writer_or_reviewer_admission_changed": false,
+  "limits": [
+    "This qualifies the explicitly opted-in candidate integration, not real-browser/API acceptance or ordinary-field admission in production. B02e3c2 and B02 remain open.",
+    "New explicit clock changes and atomic hotel/stay companions remain separate requirements. File/cost/import effects still refuse the complete coordinated save.",
+    "The complete v3 read is a new candidate migration; the prior216 backend and all existing deployed function bodies/ACLs are unchanged in this batch. Hosted preflight and rollback acceptance still precede rollout."
+  ],
+  "next": "B02e3c2c: qualify the actual desktop and phone ordinary-booking forms against disposable real Auth/TOTP/PostgREST services: create/edit/type/address/saved-place/stop/explicit Person selection, proposal/review/withdrawal, stale facts, lost replies, cold recovery, retained Trash references and old-client journal preservation. Keep normal startup admission closed until complete acceptance; then explicit named-zone clocks, hotel/stay companions and B02e4 rollout. B02 and B03/B04 dependencies remain open; TREK v5.2.2 stays deferred."
+}

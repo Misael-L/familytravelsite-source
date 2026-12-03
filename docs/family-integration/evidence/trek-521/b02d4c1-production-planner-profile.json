@@ -1,0 +1,271 @@
+{
+  "format": "family-production-planner-profile-evidence.v1",
+  "date": "2026-11-30",
+  "user_timezone": "America/New_York",
+  "recorded_at": "2026-12-01T03:46:25.380190+00:00",
+  "stage": "B02d4c1",
+  "status": "locally_qualified_exact_artifact_not_staged_or_live",
+  "source_commit": "80ec204ef58fe7829b7655cca069249fef095775",
+  "validation": {
+    "real_production_profile_App_desktop_phone_checks": 22,
+    "distinct_complete_read_HTTP_SQL_checks": 11,
+    "client_tests": 222,
+    "new_production_profile_tests": 13,
+    "client_suites": 5,
+    "client_TypeScript": true,
+    "scoped_lint_errors": 0,
+    "scoped_lint_warnings": 0,
+    "production_profile": "primary-complete-planner-production-v1",
+    "exact_source_and_production_site_checks_preserved": true,
+    "historical_candidate_preview_and_fallback_behavior_preserved": true,
+    "raw_table_file_unknown_RPC_and_other_sources_refused": true,
+    "real_Auth_MFA_PostgREST": true,
+    "real_IndexedDB_Web_Locks_and_generated_workers": true,
+    "failed_precache_rollback_retained_work_and_signout": true,
+    "legacy_transport_and_lodging_originals_and_independent_companions_preserved": true,
+    "local_schema": 210,
+    "pending_migrations": 15,
+    "new_migrations": 0,
+    "Family_release_build": true,
+    "full_artifact_files": 3799,
+    "precompressed_asset_files": 314,
+    "full_source_vector_files": 11473,
+    "artifact_credential_scan_passed": true,
+    "Cloudflare_dry_run_passed": true,
+    "artifact_unchanged_after_dry_run": true,
+    "current_production_predecessor_verified": true,
+    "hosted_migration_count": 195,
+    "Supabase_status": "ACTIVE_HEALTHY",
+    "required_Edge_functions_active": 4,
+    "owned_RAM_fixture_cleanups": 3,
+    "private_exclusions": 756,
+    "source_published": false,
+    "Worker_uploaded": false,
+    "hosted_changes": 0
+  },
+  "build": {
+    "source_commit": "80ec204ef58fe7829b7655cca069249fef095775",
+    "release_id": "family-2026.11.30.1-rc.1",
+    "App_inputs_sha256": "2dbe6d2ced1d192aee175970d2e2c099fb67f758335548fa8c4268beadd3a992",
+    "artifact": {
+      "files": 3799,
+      "sha256": "9e34c8485e52e3e969479a8f33253449e9c7ee5414e3aa85665e1b18e7c5c4db",
+      "asset_manifest_sha256": "cefa2674065101ce62afd92eeb4ac005873570eb534d30acd9e39ab87aaf91be"
+    },
+    "public_config_receipt_sha256": "dc2f5d074596dbd197f717e1047868b452847d3fb12a737fb989dd9526345b33",
+    "build_descriptor_sha256": "29740286b7d99b6b8e6dcaad3fbf83ab233d76157478f63d49d939080dbbf7f8",
+    "production_writer_profile": "primary-complete-planner-production-v1"
+  },
+  "browser_proof_sha256": "e6095ec2e82899c3803bd28020a6c3322182c1cc3671d607377e4340d1bf04a9",
+  "browser_source_vector_sha256": "e6ad64d360bfce074ee3f7c58367d654449517bda5a4a846227dfbf8b188f168",
+  "source_sha256": {
+    "client/corePrimaryProfiles.json": "1442b2bd388dd8f4dca652ac76158a13b5406f37c19f8fe8c8ad25c3ae02fbc5",
+    "client/publicClientConfig.mjs": "40d70437fed9939e88e5bc1dda57108ab594a9b92f9cca2b2234b2210bb44e9a",
+    "client/src/integrations/family/completePlannerProduction.test.ts": "00891e6c6d8bbcd18f01c28be426d2eed8cf35b5cecddd122860bf7ea1026fc7",
+    "client/src/integrations/family/completePlannerProfile.ts": "8d3d7e3b8ebcf143d088ba1423390b4aeb7bb11c988a8d58c34034f6cb19b8e5",
+    "client/src/integrations/family/corePrimaryProfile.ts": "0c6f1cda4767521bc68d42358345d745519a3c705371399dd84bca1ae7e6ca83",
+    "client/tests/browser/planner-production/README.md": "e3cc11f03a0e0d0aa63d7d59a9c99884c27a5dfc1b6ffcedd527f89e6123303a",
+    "client/tests/browser/planner-production/run.mjs": "db05c3c89ba731a0d8045d45d81b63b6a70a1e4a8bf7beaeda81d84f42cd9caa",
+    "supabase/tests/planner_production_browser.py": "fa2f65e18c4c4a265a75da163b78dd9b13b68b7fc06e1f435ebfa5f7a3deb7c3"
+  },
+  "browser_cases": [
+    {
+      "profile": "desktop",
+      "label": "real production worker controls password/MFA and the ordinary Trip at the exact reviewed HTTPS origin",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "actual release notice and generated-worker takeover load the complete candidate App",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "actual worker-controlled native form retains the unchanged original after an unreceived transport save",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "a genuine failed precache leaves the candidate shell usable and the exact transport original protected",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "a subsequent launch completes real rollback to frozen production without interpreting or replaying newer work",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "offline deep-link boot uses the installed shell and preserves complete pending work without claiming complete offline planning",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "restored network and candidate worker resume the same original exactly once and publish canonical transport",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "real production-worker rollback preserves the complete lodging original and newer terminal journals",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "candidate-worker upgrade settles lodging once and keeps the same canonical stay",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "actual shared Cache Storage holds public same-origin shell assets and no authenticated API/storage responses",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "actual sign-out and worker-controlled cold reload cannot resurrect private Trip publication",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "real production worker controls password/MFA and the ordinary Trip at the exact reviewed HTTPS origin",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "actual release notice and generated-worker takeover load the complete candidate App",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "actual worker-controlled native form retains the unchanged original after an unreceived transport save",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "a genuine failed precache leaves the candidate shell usable and the exact transport original protected",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "a subsequent launch completes real rollback to frozen production without interpreting or replaying newer work",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "offline deep-link boot uses the installed shell and preserves complete pending work without claiming complete offline planning",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "restored network and candidate worker resume the same original exactly once and publish canonical transport",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "real production-worker rollback preserves the complete lodging original and newer terminal journals",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "candidate-worker upgrade settles lodging once and keeps the same canonical stay",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "actual shared Cache Storage holds public same-origin shell assets and no authenticated API/storage responses",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "actual sign-out and worker-controlled cold reload cannot resurrect private Trip publication",
+      "passed": true
+    }
+  ],
+  "complete_read_HTTP_SQL_checks": [
+    "anonymous is refused without changing business rows",
+    "AAL1 is refused without changing business rows",
+    "foreign Family is refused without changing business rows",
+    "missing Trip is refused without changing business rows",
+    "owner reads the complete current published graph without a write",
+    "travelling child reads the complete current published graph without a write",
+    "anon cannot execute the new private read",
+    "service_role cannot execute the new private read",
+    "definer ownership, fixed path and explicit authenticated grant pass local catalog audit",
+    "concurrent calendar writer serializes the aggregate; every component sees the same new revision",
+    "a still-signed JWT with a revoked live session cannot read the private graph"
+  ],
+  "worker_requests": 3596,
+  "frozen_production": {
+    "source_commit": "b40122dc79384a07d10b3f5198b3319969f0d9ff",
+    "release_id": "family-2026.11.29.6-rc.1",
+    "files": 3798,
+    "asset_manifest_sha256": "5528b5ffbc535f7c523d62c38b1b274b54d2daa7df81ce2948efcb127c8cc584",
+    "App_inputs_sha256": "2fbb1890bc893166033ceb11f1410c7fad44d99e43e2b624aea5b0226a56eb2b",
+    "entry_sha256": "16ca8e8cfc145cf4cddd4a48500f3e1533e06c447333986d1fd4db90952be22a"
+  },
+  "private_source_boundary": {
+    "source_commit": "80ec204ef58fe7829b7655cca069249fef095775",
+    "exclusions": 756,
+    "all_previous_755_rows_byte_exact": true,
+    "new_private_paths": [
+      "supabase/tests/planner_production_browser.py"
+    ],
+    "complete_client_API_build_and_control_source_retained": true,
+    "published": false
+  },
+  "private_proof_sha256": {
+    "/private/tmp/family-planner-worker-production-browser-20261130-c/browser-proof.json": "e6095ec2e82899c3803bd28020a6c3322182c1cc3671d607377e4340d1bf04a9",
+    "/private/tmp/family-planner-production-20261130/unit-tests.log": "a3df215e2f0eabc29b477709c9e75405d7cefc8f729d4c50eae70cded17095be",
+    "/private/tmp/family-planner-production-20261130/client-typecheck.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/family-planner-production-20261130/lint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/private/tmp/family-planner-production-20261130/source-scan.json": "0c90b7a5ddd5e6e8597a315164b244fe6a61743e41863379587026f844e1a2e3",
+    "/private/tmp/family-planner-production-20261130/artifact-scan-private.json": "9acf0317267aebd30ba3313bc65afc18fc6cd808baaa40b5c333f7849ad5a0c4",
+    "/private/tmp/family-planner-production-20261130/cloudflare-dry-run-private.log": "6843a802707f20c96796e418f54653e6fe399b2026819f7e0680181135cc8ad1",
+    "/private/tmp/family-planner-production-20261130/cloudflare-deployments-private.json": "6390cc9c9190323a14a3e26a4fe7888fa4e8c1e929a2d545ba0474d703c159d5",
+    "/private/tmp/family-planner-production-20261130/hosted-component-observation.json": "61facd57e55c8adbe3a3acc0e0b4209fc5393c0a6c82ed8f17cbe34cf03c7dce",
+    "/private/tmp/family-planner-production-20261130/hosted-migration-observation.json": "7c0c8d489dab7275b0a59cc71b2c03930fa4233d28e6526e7e82a0eaf7ebf573",
+    "/private/tmp/family-planner-production-20261130/fixture-contract-preflight.json": "f4b3d4569517331d295bde44a528951c7fec671ebbd9cbe5f15f980ce6805f08"
+  },
+  "current_hosted_observations": {
+    "read_only": true,
+    "Cloudflare_version": "622b35b1-e2a6-4b65-921a-1f0601212037",
+    "Cloudflare_percentage": 100,
+    "migration_count": 195,
+    "last_migration": "20261129181547",
+    "Supabase_status": "ACTIVE_HEALTHY",
+    "required_Edge_functions_active": 4,
+    "full_function_bytes_and_complete_Auth_policy_not_yet_qualified": true
+  },
+  "exact_pending_migration_sha256": {
+    "20261130012105_family_observed_transport_routes.sql": "1ee5a8db9cea23ea3e05cd8125452f2272937822637d9d6fd903101b0b3397d5",
+    "20261130022837_family_transport_leg_clock_contract.sql": "ef271920533ca12a1bcba15f842013471ee33b4d15bd744f13cc088bda4c881f",
+    "20261130024652_family_transport_leg_timing_persistence.sql": "bc42e0ff4b07a385c8cbe428c8045eb3b902ba6acaa9fbcbb9aecb383fda4108",
+    "20261130030657_family_transport_document_domain.sql": "ba3e4519dd4f3b819030f51891b605d319a208ae91edc6f5df7d526ec6c006f7",
+    "20261130033804_family_observed_transport_documents.sql": "7bd85fdc8cea55a477d1845e587b579c9d13f77869ca41dce230ad747b8c2aa9",
+    "20261130041043_family_transport_booking_snapshot.sql": "ffbf6e0f31db9b9ef2152657ef24b8db3de8cf422385d77480c4b91a1c976301",
+    "20261130045238_family_transport_conversion_foundation.sql": "b7fe85d37c7cbd981de1b5e287440e40f6c7cebf1bf081e047434373fad57db8",
+    "20261130051801_family_observed_transport_conversion.sql": "49a6af543fcc5fcae8839e20573452cafec083e5fc0ea97cf628b9bf8a69567d",
+    "20261130054251_family_transport_provenance_transfer.sql": "83192775de7be3d040c2e2f6e63d7aa474e20d291da97b41e8379a2bdc412d4f",
+    "20261130065030_family_numbered_stay_spans.sql": "8ab63b0a0ec5d11e5b7226051e91e2523880fac26a8b66bb2b8b258b7a9c2440",
+    "20261130071825_family_governed_stay_creation.sql": "339d9d6b42b30231ac084a423b712b5e11f6b83c803ca765ee1a09bc1043c56e",
+    "20261130180522_family_governed_stay_changes.sql": "1d354d2444bde461d93d32972e401c6c0a596278b7d32e253cf13364a08c6085",
+    "20261130205443_family_transport_catalog_choices.sql": "0fd2cfc178575fd72798838bef1e3ee41f3c2e62da6004527f7df4048f0c3d71",
+    "20261130210902_family_stay_review_recovery.sql": "ee9bd4aa53e8babee4160ae02b8b152b3240f1cbbc47dab53bc6effa68f0d1b2",
+    "20261130213256_family_complete_planner_read.sql": "183a1de7e1a63859eb480e19d2c528b2f737c85e66961e51079aaafe2e296abc"
+  },
+  "qualification_limits": {
+    "explicit_production_profile_selected": true,
+    "existing_legacy_default_profile_unchanged": true,
+    "concrete_release_product_admission_reader": false,
+    "full_current_hosted_preimage_binding": false,
+    "all_App_routes_or_roles": false,
+    "full_offline_planner": false,
+    "physical_native_clients": false,
+    "hosted_product_acceptance": false,
+    "source_published": false,
+    "Worker_uploaded": false,
+    "production_activated": false,
+    "hosted_changes": 0
+  },
+  "verification_corrections": "The initial TypeScript child exhausted its default4GB heap; the complete check passed with an explicit8GB process limit. The new profile selector was simplified to keep lint at zero warnings. The copied browser harness first refused its fixture namespace, then a renamed format label; both targets were removed. The producer/consumer schema, format and existing strict proxy namespace were checked before the fresh successful native run. No shared proxy guard, private API response, identity, migration or historical profile expectation was relaxed.",
+  "next": "B02d4c2 bind the concrete production product-qualification reader to this frozen production-profile artifact and its canonical App inputs, then validate fresh complete hosted Edge/Auth preimages and approved recovery evidence. B02d4c3 prepares and verifies exact source/Worker staging before B02d4d hosted acceptance/cutover. A local browser pass, dry run or healthy metadata is not a substitute for those gates. Keep all15 migrations unchanged and v5.2.2 deferred."
+}

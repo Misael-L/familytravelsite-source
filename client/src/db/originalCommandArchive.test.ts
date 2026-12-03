@@ -3,6 +3,8 @@ import * as prior from '../../tests/fixtures/bookingCreationArchive-b40122d';
 import * as frozenV3 from '../../tests/fixtures/originalCommandArchive-55f306d';
 import * as frozenV2 from '../../tests/fixtures/originalCommandArchive-7c3c5fb';
 import * as frozenV4 from '../../tests/fixtures/originalCommandArchive-c70a66e';
+import * as frozenV5 from '../../tests/fixtures/originalCommandArchive-e20d186';
+import * as frozenV6 from '../../tests/fixtures/originalCommandArchive-f82f5d0';
 import type { QueuedMutation } from './offlineDb';
 import {
   originalCommandBlocks,
@@ -161,4 +163,68 @@ it('keeps stay originals opaque to the exact prior v4 interpreter and preserves 
   expect(() => frozenV4.originalCommandMetadata(after, 'transport_conversion', [])).toThrow('unsupported');
   expect(originalCommandDomains(after)?.stay_management).toEqual([entry('stay')]);
   expect(originalCommandDomains(after)?.transport_conversion).toEqual([entry('transport')]);
+});
+it('preserves all five older domains while the frozen v5 interpreter holds new booking originals opaque', () => {
+  let before = originalCommandMetadata(undefined, 'booking_creation', [entry('booking')]);
+  for (const domain of ['transport_route', 'transport_document', 'transport_conversion', 'stay_management'] as const)
+    before = originalCommandMetadata(before, domain, [entry(domain)]);
+  const after = originalCommandMetadata(before, 'booking_units', [entry('unit')]);
+  expect(frozenV5.originalCommandDomains(before)).not.toBeNull();
+  expect(frozenV5.originalCommandDomains(after)).toBeNull();
+  expect(frozenV5.originalCommandPending(after)).toBe(true);
+  expect(() => frozenV5.originalCommandMetadata(after, 'stay_management', [])).toThrow('unsupported');
+  for (const domain of [
+    'booking_creation',
+    'transport_route',
+    'transport_document',
+    'transport_conversion',
+    'stay_management',
+  ] as const)
+    expect(originalCommandDomains(after)[domain]).toEqual(originalCommandDomains(before)[domain]);
+  expect(originalCommandDomains(after).booking_units).toEqual([entry('unit')]);
+  expect(
+    (originalCommandMetadata(after, 'transport_route', []).familyBookingCreationArchive as { format: string }).format
+  ).toBe('family.original-command-archive.v6');
+});
+it('does not upgrade a legacy v5 journal when no booking unit has been stored', () => {
+  const old = frozenV5.originalCommandMetadata(undefined, 'stay_management', [entry('stay')]);
+  expect(originalCommandMetadata(old, 'transport_document', [])).toEqual(
+    frozenV5.originalCommandMetadata(old, 'transport_document', [])
+  );
+});
+
+it('preserves all six earlier domains while frozen v6 holds booking review originals opaque', () => {
+  let old = originalCommandMetadata(undefined, 'booking_creation', [entry('creation')]);
+  for (const domain of [
+    'transport_route',
+    'transport_document',
+    'transport_conversion',
+    'stay_management',
+    'booking_units',
+  ] as const)
+    old = originalCommandMetadata(old, domain, [entry(domain)]);
+  const next = originalCommandMetadata(old, 'booking_unit_reviews', [entry('review', 'pending')]);
+  expect(frozenV6.originalCommandDomains(old)).not.toBeNull();
+  expect(frozenV6.originalCommandDomains(next)).toBeNull();
+  expect(frozenV6.originalCommandPending(next)).toBe(true);
+  expect(() => frozenV6.originalCommandMetadata(next, 'booking_units', [])).toThrow('unsupported');
+  for (const domain of [
+    'booking_creation',
+    'transport_route',
+    'transport_document',
+    'transport_conversion',
+    'stay_management',
+    'booking_units',
+  ] as const)
+    expect(originalCommandDomains(next)[domain]).toEqual(originalCommandDomains(old)[domain]);
+  expect(originalCommandDomains(next).booking_unit_reviews).toEqual([entry('review', 'pending')]);
+  expect(
+    (originalCommandMetadata(next, 'booking_units', []).familyBookingCreationArchive as { format: string }).format
+  ).toBe('family.original-command-archive.v7');
+});
+it('keeps v6 writer bytes unchanged until a booking review domain is stored', () => {
+  const old = frozenV6.originalCommandMetadata(undefined, 'booking_units', [entry('unit')]);
+  expect(originalCommandMetadata(old, 'transport_route', [])).toEqual(
+    frozenV6.originalCommandMetadata(old, 'transport_route', [])
+  );
 });

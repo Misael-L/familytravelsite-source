@@ -1,0 +1,99 @@
+{
+  "format": "family-shared-hotel-booking-forms-recovery-evidence.v1",
+  "stage": "B02e3c4c2",
+  "date": "2026-12-01",
+  "user_timezone": "America/New_York",
+  "implementation_commit": "3e5afd3bd88ce41a6a1aeefd8fbf91d65f8567a5",
+  "SQL_API": {
+    "format": "family-hotel-booking-form-packets.v1",
+    "tests": 4,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "candidate_schema": 225,
+    "real_Auth_TOTP_PostgREST": true,
+    "claim_injection": false,
+    "source_frozen": true,
+    "source_sha256": {
+      "supabase/tests/hotel_booking_forms.py": "170cfc5b60cf1fd51b8abe15da8dc07431e415adeac765f7a063f277e72f057e"
+    },
+    "hosted_changes": 0,
+    "native_admission": false
+  },
+  "owned_fixture_cleanup": {
+    "only_owned_resources_removed": true,
+    "RAM_released": true,
+    "source_untouched": true,
+    "hosted_changes": 0
+  },
+  "client": {
+    "format": "family-hotel-forms-selected-test-proof.v1",
+    "total_cases": 969,
+    "new_cases": 57,
+    "previous_regressions": 912,
+    "files": 30,
+    "failures": 0,
+    "skipped": 0,
+    "broader_report": "/private/tmp/family-hotel-forms-client-20261201.json",
+    "final_affected_report": "/private/tmp/hotel-forms-client-final-focused-20261201.json",
+    "selection": "Use final57 affected cases and unchanged912 regression cases; do not double-count earlier affected runs."
+  },
+  "client_TypeScript": true,
+  "targeted_lint": {
+    "errors": 0,
+    "warnings": 16,
+    "new_warnings": 0,
+    "existing_warning_occurrences_preserved": true,
+    "note": "The16 existing warning occurrences remain in the native shells and cohort composition. Function size/complexity metrics increased for the added integration; all new modules have zero warnings. No rule was suppressed."
+  },
+  "component_export_contract_cases": 27,
+  "actual_synthetic_API_packet_capture": true,
+  "architecture": {
+    "shared_forms": "One draft and field component serves desktop and phone. Reservation dates/notes/address, stay span/guidance/notes, and shared saved-place overrides remain independent.",
+    "write": "One observed v5 operation owns header, venue, Person selection, stay, arrival and shared-place companions. Applicable booking/schedule/place permissions all permit the explicitly selected Direct/Propose mode; no fallback or child saves.",
+    "location": "Unknown pins remain null. Exact decimal text is explicit. Shared edits require observed affected-reference acknowledgement; catalog override resets stay distinct from omission.",
+    "retained_stays": "Retained identity only; keeping the original stay permits booking-only edits. Restore before changing its relationship. The unclassified null venue is normalized correctly for independent address-only classification.",
+    "review": "Complete v4/v5 companion details render beside independent booking facts. Mixed historical proposals, current registry/reference binding and author original checks are retained.",
+    "recovery": "Historical schemas7/9/11 and8/10/12 stay exact. Hotel v4 uses13/14, v5 uses15/16. Retain before dispatch; recover exact decisions and refuse altered retries, source/actor/session/offline/layer/closed openings. No successor resubmission.",
+    "composition": "hotelBookings requires complete hotel/timing/ordinary/allocation read and save/review prerequisites. Original edit domains remain fixed; changing the kind of a new form closes late prior openings without rebasing typed drafts."
+  },
+  "acceptance": [
+    "Both DOM-rendered native form shells save the complete hotel window/guidance through v5 without legacy callbacks.",
+    "Actual local SQL/Auth/TOTP/API capture verifies creation, shared-place patch, author/reviewer views, approval and historical v4 view packets.",
+    "Strict drafts preserve unedited facts by omission, unknown metadata/timestamps, undated bookings, exact coordinates and distinct address ownership.",
+    "Lost replies, cold schema15/16 journal recovery, failed refreshes, explicit proposals and successor cancellation pass without duplicate child or unit saves.",
+    "Existing ordinary/timing/planner, historical journal and review regressions remain passing."
+  ],
+  "backend": {
+    "local_candidate_schema": 225,
+    "new_migrations": 0,
+    "new_tables": 0,
+    "new_columns": 0,
+    "hosted_applied": false
+  },
+  "production": {
+    "schema_last_qualified": 210,
+    "Cloudflare_version_last_qualified": "6203bbd3-005c-41ea-9653-82b1a063187e",
+    "hosted_observation_this_batch": false,
+    "hosted_mutations": 0
+  },
+  "QA_reactivations": 0,
+  "source_published": false,
+  "Cloudflare_activated": false,
+  "normal_writer_or_reviewer_admission_changed": false,
+  "limits": [
+    "DOM transport simulations and actual API capture are separate qualification layers. Full real-browser/API acceptance is B02e3c4d.",
+    "File/cost/import companions still refuse the whole hotel save; remaining full-form and explicit hotel/ordinary conversion policy is B02e3c5.",
+    "Candidate211-225 stays local; B02e4 precedes normal admission. TREK v5.2.2 remains deferred."
+  ],
+  "next": "B02e3c4d: actual desktop/phone hotel companion browser/API acceptance on an owned local schema225 fixture, including create/edit, independent addresses, stay/location/arrival choices, proposal/review and retained reply/refresh recovery. Then B02e3c5 complete fields and explicit hotel/ordinary conversion policy, and B02e4 compatibility/admission/controlled rollout. Normal startup stays unchanged; TREK v5.2.2 remains deferred.",
+  "private_component": {
+    "previous_exclusions": 798,
+    "previous_rows_and_bytes_preserved": 798,
+    "private_exclusions": 799,
+    "new_private_paths": [
+      "supabase/tests/hotel_booking_forms.py"
+    ],
+    "frontend_sources_omitted": false
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "format": "family-incremental232-local-qualification.v1",
+  "status": "local_qualified_prepare_live_increment_next",
+  "migration": "20261203013627_family_named_time_zone_catalog.sql",
+  "baseline": 231,
+  "target": 232,
+  "current_production_schema": 231,
+  "current_production_website": "6203bbd3-005c-41ea-9653-82b1a063187e",
+  "inactive_website": "cd450701-14b7-43d5-9305-437f7fe8791d",
+  "recipe_guard_tests": 11,
+  "migration_inventory_tests": 8,
+  "native_incremental_checks": [
+    "fresh231_restore_and_physical_CLI_owner",
+    "forced_late_failure_rolls_back_ledger_catalog_and_both_helpers",
+    "API_limit_drift_refused_before_mutation",
+    "concurrent_migration_refused_without_wait_or_side_effect",
+    "lost_commit_reply_independently_resolves_exact232_receipt",
+    "consumed_increment_refuses_replay",
+    "foreign_operation_nonce_refused",
+    "all_fresh_original_rows_roles_memberships_sequences_preserved",
+    "compensating_schema_rollback_exact_history_retained"
+  ],
+  "fresh_capture": {
+    "bytes": 34554678,
+    "schema": 231,
+    "consistent_readonly_pg_dump": true,
+    "snapshot_shared_with_write_owner": false,
+    "qualified_restore": true,
+    "media_payloads_unchanged": true
+  },
+  "preservation": {
+    "projections": 308,
+    "rows": 302508,
+    "all_original_column_projection_multisets_identical": true,
+    "duplicate_multiplicity_preserved": true,
+    "original231_ledger_rows_preserved": true,
+    "only_excluded_ledger_version": "20261203013627",
+    "RLS_registry_compared_without_exemptions": true,
+    "archived_sequences_unchanged": 6
+  },
+  "roles": {
+    "roles": 32,
+    "memberships": 22,
+    "only_local_CLI_expiry_model_excepted": true,
+    "source_role_configs_unchanged": true,
+    "source_membership_options_unchanged": true,
+    "local_grantor_model_deviation": true,
+    "source_membership_grantors_checked": false
+  },
+  "SQL_contracts": {
+    "checks": [
+      {
+        "name": "all_names_and_generated_variants",
+        "passed": true,
+        "details": {
+          "inputs": 12509,
+          "visit_accepted": 554,
+          "accepted_aliases": 5,
+          "transport_accepted": 1152
+        }
+      },
+      {
+        "name": "catalog_exact_private_indexed",
+        "passed": true,
+        "details": {
+          "engine_names": 1196
+        }
+      },
+      {
+        "name": "DST_explicit_offset_and_session_zone_roundtrips",
+        "passed": true,
+        "details": {
+          "calls": 30,
+          "session_timezones": 3
+        }
+      },
+      {
+        "name": "helper_security_and_API_denials",
+        "passed": true,
+        "details": {
+          "API_roles": 3,
+          "actual_denied_calls": 9
+        }
+      },
+      {
+        "name": "NULL_and_unresolved_contract",
+        "passed": true,
+        "details": {
+          "transport_vectors": 10,
+          "no_domain_rows_needed": true,
+          "NULL_zone_visit_rejected": true
+        }
+      }
+    ],
+    "failed": 0,
+    "format": "family-time-zone-catalog-regression.v1",
+    "passed": 5,
+    "local_only": true,
+    "application_rows_created": 0,
+    "engine_names_scanned_once": true,
+    "transaction_rollback_required": true
+  },
+  "source_sha256": {
+    "/private/tmp/family-zone232-rollout-20261203/qualify-increment-d.py": "dfa432092cb4052dfcf659f210e1c9063722782c24e20f38748c1f5e60cb3728",
+    "/private/tmp/family-zone232-rollout-20261203/fresh_restore_fixture.py": "7ac130e2ba88f7b481aa322c89b31f443721ca371a8968720de5b8315cce4a3b",
+    "/private/tmp/family-booking231-final-packet-20261201/resumed-delivery-source-20261202/scripts/backend/release232_zone.py": "42e9ca766c3960046f6314283d0192745c1b6a777426a41c8024e3e5db07b600",
+    "/private/tmp/family-booking231-final-packet-20261201/resumed-delivery-source-20261202/supabase/migrations/20261203013627_family_named_time_zone_catalog.sql": "2d1f95edccb891c4cc6140852d1bd16fbf792b9c551445898f7d78c1540f3407",
+    "/private/tmp/family-booking231-final-packet-20261201/resumed-delivery-source-20261202/supabase/rollback_family_named_time_zone_catalog.sql": "021f299725d490e5a2322144c010b4a21ebdd68d79ac6ff1a226b23c796a13cf"
+  },
+  "qualification_sha256": "baca32184b3255c1635e3279738fed79857c6b7a3c3bd8c9c4e5dcf2b5075a96",
+  "native_GUC_serializer_probe_sha256": "c6a7d5ec4ffae892a55e92f14b32a2699a1fd92644b78fe36ed52993437e8d01",
+  "operator_statement_timeout_seconds": 25,
+  "operator_channel_timeout_seconds": 30,
+  "business_API_timeouts_seconds": {
+    "anonymous": 3,
+    "authenticated": 8
+  },
+  "database_migration_applied": false,
+  "old231_execution_manifest_replayed": false,
+  "source_published": false,
+  "website_activated": false,
+  "next": "Prepare fresh exact one-file production manifest; repeat live preimages, commit once with nonce-bound ledger receipt, independently inspect/capture232, then full protected immutable website native+baseline acceptance. v5.2.2 remains deferred."
+}

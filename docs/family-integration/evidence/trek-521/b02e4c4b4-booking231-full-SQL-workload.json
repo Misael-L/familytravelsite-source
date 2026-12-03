@@ -1,0 +1,273 @@
+{
+  "format": "family-booking231-full-SQL-workload.v1",
+  "recorded_at": "2026-12-02T22:01:01.645575+00:00",
+  "status": "candidate_SQL_batching_locally_qualified_full_native_command_integration_pending",
+  "source_commit": "18a7befb98a9c5a900e27c29f5de63d477524192",
+  "production": {
+    "schema": 210,
+    "website_version": "6203bbd3-005c-41ea-9653-82b1a063187e",
+    "unchanged_this_chunk": true,
+    "hosted_changes": 0,
+    "QA_state_reused_from_last_verified_restoration": "disabled_with_zero_sessions",
+    "fresh_hosted_observation": false
+  },
+  "implementation": {
+    "per_migration_requests": 21,
+    "same_physical_owner_and_transaction": true,
+    "one_final_commit": true,
+    "partial_commits": false,
+    "request_limit_seconds": 30,
+    "database_bound_seconds": 290,
+    "release_bound_seconds": 600,
+    "credential_bound_seconds": 300,
+    "capture_bound_seconds": 240,
+    "production_driver_and_command_unchanged": true,
+    "no_production_profile_selects_candidate": true,
+    "uncertain_reply_terminal_no_reconnect_or_replay": true
+  },
+  "tests": {
+    "focused": 36,
+    "failed": 0,
+    "skipped": 0,
+    "suites": {
+      "batching": 7,
+      "owner": 13,
+      "controls": 12,
+      "isolation": 4
+    },
+    "real_SQL_checks": 27,
+    "real_SQL_cases": [
+      {
+        "case": "monolithic-real",
+        "elapsed_seconds": 3.131,
+        "committed": false,
+        "error": null,
+        "migration_request_count": 1,
+        "per_request_seconds": [
+          3.036
+        ],
+        "all_request_bounds_at_most30": true,
+        "injected_delays": [],
+        "single_request_no_reconnect": true,
+        "synthetic_capture_digest_association": true
+      },
+      {
+        "case": "monolithic-delayed",
+        "elapsed_seconds": 30.276,
+        "committed": false,
+        "error": "LeaseFailure",
+        "migration_request_count": 1,
+        "per_request_seconds": [
+          30.177
+        ],
+        "all_request_bounds_at_most30": true,
+        "injected_delays": [],
+        "single_request_no_reconnect": true,
+        "synthetic_capture_digest_association": true,
+        "in_DO_delay_strategy": {
+          "after_each_migration_seconds": 2,
+          "planned_migrations": 21,
+          "actual_completion_interrupted_by_30_second_guard": true
+        }
+      },
+      {
+        "case": "middle-reply-loss",
+        "elapsed_seconds": 2.408,
+        "committed": false,
+        "error": "LeaseFailure",
+        "migration_request_count": 11,
+        "per_request_seconds": [
+          0.189,
+          0.204,
+          0.179,
+          0.188,
+          0.191,
+          0.209,
+          0.189,
+          0.189,
+          0.232,
+          0.212,
+          0.199
+        ],
+        "all_request_bounds_at_most30": true,
+        "injected_delays": [],
+        "single_request_no_reconnect": true,
+        "synthetic_capture_digest_association": true
+      },
+      {
+        "case": "single-request-timeout",
+        "elapsed_seconds": 31.562,
+        "committed": false,
+        "error": "LeaseFailure",
+        "migration_request_count": 8,
+        "per_request_seconds": [
+          0.186,
+          0.203,
+          0.182,
+          0.184,
+          0.187,
+          0.206,
+          0.183,
+          30.13
+        ],
+        "all_request_bounds_at_most30": true,
+        "injected_delays": [
+          31
+        ],
+        "single_request_no_reconnect": true,
+        "synthetic_capture_digest_association": true
+      },
+      {
+        "case": "batched-delayed-commit",
+        "elapsed_seconds": 47.376,
+        "committed": true,
+        "error": null,
+        "migration_request_count": 21,
+        "per_request_seconds": [
+          2.208,
+          2.217,
+          2.207,
+          2.213,
+          2.221,
+          2.25,
+          2.213,
+          2.189,
+          2.244,
+          2.239,
+          2.202,
+          2.239,
+          2.227,
+          2.224,
+          2.242,
+          2.241,
+          2.245,
+          2.237,
+          2.247,
+          2.205,
+          2.251
+        ],
+        "all_request_bounds_at_most30": true,
+        "injected_delays": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "single_request_no_reconnect": true,
+        "synthetic_capture_digest_association": true
+      }
+    ]
+  },
+  "full_data": {
+    "approved_original_schema210_archive_sha256": "a768069b3bb706611e95c42f36b2d7099c964e31f07766550f1752d8cc155ffe",
+    "projections": 294,
+    "rows": 301656,
+    "all_original_column_projection_multisets_identical": true,
+    "duplicate_multiplicity_preserved": true,
+    "old210_ledger_rows_preserved": true,
+    "new_columns_excluded_from_old_projection": true,
+    "exact_expected_RLS_registry_additions": 2,
+    "storage_metadata_records": 77040,
+    "media_payload_not_recopied_or_rehashed": true,
+    "archived_sequences_unchanged": 6,
+    "roles": 32,
+    "memberships": 22,
+    "only_local_CLI_expiry_model_excepted": true
+  },
+  "permissions": {
+    "copied_storage_owner_preserved": true,
+    "postgres_nonsuperuser": true,
+    "policy_create_alter_comment_drop_passed": true,
+    "unlisted_table_policy_refused": true,
+    "platform_role_elevation_refused": true,
+    "only_storage_objects_delegated": true,
+    "source_role_memberships_and_attributes_unchanged": true
+  },
+  "isolated_fixture": {
+    "network": "none",
+    "ports": 0,
+    "host_mounts": 0,
+    "data_RAM_MiB": 1024,
+    "memory_MiB": 2048,
+    "copied_Storage_owner_unchanged": true,
+    "SQL_execution_as_managed_nonsuperuser": true,
+    "cleanup": {
+      "only_exact_owned_target_removed": true,
+      "RAM_copy_discarded": true,
+      "no_hosted_changes": true,
+      "errors": []
+    }
+  },
+  "earlier_failed_fixture_witnesses_preserved": [
+    {
+      "witness": "full-data-run",
+      "promoted": false,
+      "only_owned_fixture_cleaned": true,
+      "hosted_changes": 0
+    },
+    {
+      "witness": "full-data-run-v2",
+      "promoted": false,
+      "only_owned_fixture_cleaned": true,
+      "hosted_changes": 0
+    },
+    {
+      "witness": "full-data-run-v3",
+      "promoted": false,
+      "only_owned_fixture_cleaned": true,
+      "hosted_changes": 0
+    },
+    {
+      "witness": "full-data-run-v4",
+      "promoted": false,
+      "only_owned_fixture_cleaned": true,
+      "hosted_changes": 0
+    }
+  ],
+  "limitations": [
+    "The undelayed old request completed in this offline environment; the exact slow hosted internal statement remains unidentified.",
+    "Explicit sleeps reproduce SQL elapsed-time combinations; they do not reproduce production load or latency.",
+    "API pause canaries and the fresh-capture digest association are models in this SQL-only fixture.",
+    "TLS/HTTP, real capture, production credential acquisition, product acceptance and complete native driver/command admission are not qualified by this witness.",
+    "Earlier frozen website acceptance remains at its original scope; no new website/build/Edge/Auth/migration source changes occurred."
+  ],
+  "source_boundary": {
+    "private_exclusions": 865,
+    "all_previous861_rows_and_bytes_unchanged": true,
+    "new_private_paths": 4,
+    "frozen_website_scope848_unchanged": true
+  },
+  "new_production_packet_created": false,
+  "effective_execution_admission": false,
+  "consumed_packets_never_replay": true,
+  "private_proofs_sha256": {
+    "proof.json": "ff35b24293d27dffce51b4b04a5f2e89277be39c0f2669ee90bb0da10b7bb728",
+    "case-results.json": "2f8a697ea09ecd3730867377849370c116dd1d1b682a6cc6a2808c6b7b335c6d",
+    "cold-preservation-proof.json": "54ac14674f4b83ea96505420f1dd1abb7ec837c0601a177a9968f70df2a2c8f0",
+    "final-preservation-proof.json": "1c1571ca4a2071cf02cc97c73afce70bb923177bcd16719ac64511684a8efbd2",
+    "policy-delegation-proof.json": "0fa510336d0874ff6052cb26ad61bf3e38106019def85167ceccf7a33f622586",
+    "cleanup-proof.json": "8cb7e0eb58568e56ff88ce5661e53e3ebe88cdd238d109f2c8fd1c379e792170"
+  },
+  "references": [
+    "https://github.com/supabase/supautils#manage-policies",
+    "https://www.postgresql.org/docs/17/runtime-config-client.html#GUC-STATEMENT-TIMEOUT"
+  ],
+  "next": "Integrate the qualified candidate batching controller into a new closed driver/command profile, then qualify the actual credential, capture, maintenance-window and final-commit timing together in an owned native fixture. Retain the original 30-second request and enclosing release/credential/capture bounds. Only after that passes prepare a new nonce/capture/exact packet for review and fresh hosted admission. Never replay either consumed attempt. TREK v5.2.2 remains deferred; no outside-chat owner action is needed for local integration."
+}

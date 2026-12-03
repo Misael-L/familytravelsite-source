@@ -1,0 +1,140 @@
+{
+  "format": "family-booking231-stopped-cutover-restored-evidence.v1",
+  "recorded_at": "2026-12-02T19:53:26.974957+00:00",
+  "status": "cutover_stopped_schema210_restored_local_timing_qualification_required",
+  "operator_source_commit": "2048b326f3cda07c7898608bf83371744bb9df42",
+  "website_source_commit": "bbc4150505ac1a25b8879d38aba06cb9fecdfe02",
+  "attempted_manifest_sha256": "d42f88b8bbf59445b372f1dbc5555da66fb32a4e7b8ddd05b7878e063078da89",
+  "one_execution_attempt": true,
+  "automatic_migration_replays": 0,
+  "successful_cutover": false,
+  "migrations_committed": 0,
+  "schema": 210,
+  "latest_migration": "20261130213256",
+  "staged_version_still_inactive": "e6a19336-20d6-4038-92fd-3cc87991e3ea",
+  "reviewed_scope_approved_by_followup_continuation": true,
+  "fresh_hosted_preflight_passed": true,
+  "real_approved_QA_password_MFA_and_Family_session_qualified": true,
+  "exact_local_artifact_qualification_reused": true,
+  "failure": {
+    "error_type": "LeaseFailure",
+    "phase": "backend231_execution_started",
+    "accepted_journal_steps": [
+      "pause"
+    ],
+    "uncertain_database_intent_preserved": true,
+    "locked_capture_sealed_before_dispatch": true,
+    "quarantined_capture_bytes": 33987236,
+    "quarantined_capture_not_valid_for_new_release": true,
+    "database_intent_at": "2026-12-02T19:29:35.154Z",
+    "sealed_capture_at": "2026-12-02T19:33:02.403Z",
+    "owner_disconnect_at": "2026-12-02T19:33:35.212Z",
+    "database_step_configured_seconds": 240,
+    "failure_timing_consistent_with_shared_database_step_budget": true,
+    "precise_failure_subcause_not_yet_locally_reproduced": true,
+    "server_logs_show_DDL_execution_and_open_transaction_client_disconnect": true,
+    "request_shape": {
+      "group_bytes": 3197609,
+      "total_request_bytes": 3287899,
+      "over4MiB": false,
+      "explicit_reply_markers": 1,
+      "forbidden_meta_lines": false
+    },
+    "readonly_payload_transport_probe": {
+      "format": "family-booking231-readonly-transport-size-observation.v1",
+      "observed_at": "2026-12-02T19:42:37.373253+00:00",
+      "cases": [
+        {
+          "payload_bytes": 1220,
+          "passed": true,
+          "elapsed_seconds": 0.759
+        },
+        {
+          "payload_bytes": 1048772,
+          "passed": true,
+          "elapsed_seconds": 0.732
+        },
+        {
+          "payload_bytes": 3197805,
+          "passed": true,
+          "elapsed_seconds": 0.43
+        }
+      ],
+      "only_constant_comment_and_readonly_SELECT": true,
+      "source_or_business_payload_sent": false,
+      "QA_changes": 0,
+      "maintenance_changes": 0,
+      "schema_changes": 0
+    },
+    "read_only_baseline_ledger_digest_execution_ms": 129.676,
+    "limits": "Sub-second read-only constant-comment transfer does not measure DDL execution. No claim that every SQL statement completed or that the lease guard is defective."
+  },
+  "restoration": {
+    "explicit_untouched_abort_recipe_qualified": true,
+    "baseline_command_bodies_owners_and_paused_ACLs_checked_before_abort": true,
+    "new_release_commands_absent_before_abort": true,
+    "only_CLI_expiry_changed_during_explicit_recovery": true,
+    "restored_schema210_no_window": true,
+    "restored_dispatcher_and_session_hook": true,
+    "maintenance_upper_bound_seconds": 379,
+    "original_failed_journal_bytes_preserved": true,
+    "no_automatic_forward_reconcile_or_replay": true
+  },
+  "QA_retirement": {
+    "global_logout": true,
+    "disabled": true,
+    "retired_password_login_rejected": true,
+    "SQL_sessions": 0,
+    "schema": 210,
+    "all_retirement_actions_complete": true,
+    "credentials_erased": true,
+    "no_full_product_acceptance_claim": true
+  },
+  "recovery_archive": {
+    "approved_generation": "pre-booking231-cutover-20261201",
+    "new_failed_attempt_child": true,
+    "files": 10,
+    "original_backup_and_media_preserved": true,
+    "quarantined_capture_not_promoted": true,
+    "external_copy_hashes_verified": true
+  },
+  "post_restore": {
+    "public_HTML_exact_previous_production": true,
+    "public_HTTP_status": 200,
+    "CSP_present": true,
+    "nosniff": true,
+    "normal_anonymous_authorization_status": 401,
+    "maintenance_PT503_absent": true,
+    "independent_connected_SQL_schema210_zero_sessions_normal_hook_active_dispatcher_and_no_window": true
+  },
+  "source_policy": {
+    "private_exclusions": 859,
+    "all_rows_and_private_source_bytes_unchanged": true
+  },
+  "private_proof_sha256": {
+    "execution-intent.json": "6fffb196dcc3441b199bf4ed9ad1ed4e1edae5e4ec879348eedde7bb0c95fb14",
+    "execution-outcome.json": "01533ae8d7e3f68d706df79c05d945bfccd76c2d5838973049447914674dc82b",
+    "untouched-baseline-restore-proof.json": "ca9267a754da9291805d1e079abb5810f738dd05d0b323ff4c382106ea18402e",
+    "failed-attempt-archive-proof.json": "bf377b3f78db7472657e9cbea4bf3a59d4bf35772545e015521ea13e8773eef9",
+    "owner-database-log-summary.json": "ef23b4b7818b85ab16b467c7081867d66b2e314937c513e8307a1d80eaf6006d",
+    "request-shape-proof.json": "62b4e6178411e1aa3c05a74db882d8f12a468bb78830504bb687fd03a4c7f14d",
+    "readonly-transport-size-proof.json": "0d2872f600e46b1024dd07367f615c2d0870d7c5772aa37bf6ac0e7021128ba9",
+    "public-site-smoke-proof.json": "156fb265d3686725ad060c61161dd7ad394b17e3aa65034e099217ac0027c99c",
+    "admission-restored-proof.json": "02dea39f6eac92054ff2c6a2ab3617b0195a859e7e64859198e776a06a708caf",
+    "credential-command-diagnostic.json": "cb953d0a64f278b69742843679f33049018c415041e2a34fcdc8b83ee10f7c9c"
+  },
+  "QA_closeout_sha256": "ee6c191892c42b7a67d9afb35d621cab518bf2f18811421100a95b05b78dfb74",
+  "sealed_profile_execute_ready": true,
+  "effective_execution_admission": false,
+  "existing_journal_refuses_reexecution_before_credentials": true,
+  "new_packet_required": true,
+  "hosted_mutations_occurred": true,
+  "permanent_business_schema_changes": 0,
+  "retained_Edge_or_Auth_policy_changes": 0,
+  "Cloudflare_changes": 0,
+  "source_published": false,
+  "website_activated": false,
+  "full_release_admission": false,
+  "full_hosted_product_acceptance": false,
+  "next": "B02e4c4b remains incomplete: reproduce the long-capture/large-SQL database step locally, qualify its explicit timing and credential-handoff orchestration, and prepare a fresh nonce/packet/capture only after the failure is understood. The consumed d42f88b8 journal is permanently non-replayable; retain the verified untouched210 abort and quarantined backup. No further production cutover, website activation or source publication is admitted by this failed attempt. TREK v5.2.2 stays deferred; no outside-chat owner action is needed for the local investigation."
+}

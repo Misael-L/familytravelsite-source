@@ -1,0 +1,285 @@
+{
+  "format": "family-booking-traveler-foundation.v1",
+  "stage": "B02e1",
+  "date": "2026-12-01",
+  "recorded_at": "2026-12-01T07:31:18.690024+00:00",
+  "user_timezone": "America/New_York",
+  "status": "locally_qualified_foundation_commands_and_UI_unadmitted",
+  "implementation_commit": "2d9d0fc75186dff500210a7c04abe80e564438d3",
+  "closeout_inventory": [
+    {
+      "id": "booking-read",
+      "title": "Planner booking/transport list and dashboard upcoming",
+      "status": "released_primary_planner_secondary_surfaces_not_requalified",
+      "current": "Published complete planner is released; keep dashboard/upcoming and other readers in the final whole-workflow acceptance.",
+      "original_acceptance": [
+        "Read ordinary and multi-day transport rows without mixing endpoint/calendar generations.",
+        "Refuse foreign or stale session/identity changes during await; verify reload/canonical cache behavior."
+      ]
+    },
+    {
+      "id": "booking-create",
+      "title": "Desktop/phone new booking",
+      "status": "partial_header_date_creation_released",
+      "current": "Native ordinary creation still refuses confirmed clocks, travelers, file/cost effects and other companions; do not infer completion from manual transport or hotel bundles.",
+      "original_acceptance": [
+        "Create each booking type, retry a lost committed reply without a duplicate and cold reload the same ID.",
+        "Verify failed companions retain a recoverable saved operation and deny other-Family/stale sessions."
+      ]
+    },
+    {
+      "id": "booking-existing-edit",
+      "title": "Existing booking details, date-only fields and status",
+      "status": "implemented_observed_protocol_primary_profile_not_admitted",
+      "current": "The observed details coordinator exists, but its details RPCs and POST save route are absent from primary read/write admission. Qualify the full native path with the remaining ordinary booking contract.",
+      "original_acceptance": [
+        "Existing text/status/explicit-null/date-only edits, unchanged metadata and original-ID reload.",
+        "Lost reply, disposed editor, changed scope, failed local persistence, business refusal and historical receipt recovery."
+      ]
+    },
+    {
+      "id": "booking-delete",
+      "title": "Remove a booking",
+      "status": "open_reference_safe_lifecycle",
+      "current": "Receipt-backed lifecycle, linked stays/files/expenses/allocations and recoverable removal/restore remain required.",
+      "original_acceptance": [
+        "Referenced booking removal, refused linked content, retry, reload and proposed changes preserve stable identities."
+      ]
+    },
+    {
+      "id": "booking-travelers",
+      "title": "Booking traveler picker and follow-up",
+      "status": "normalized_foundation_locally_qualified_not_deployed",
+      "current": "This batch supplies same-Trip/same-Family Person associations. Versioned authoritative commands, full create/edit integration, copy/transfer, native allocation UI and retained recovery still remain.",
+      "original_acceptance": [
+        "Add/remove permitted travelers, reject foreign people and concurrent stale selections, then cold reload the exact allocation."
+      ]
+    },
+    {
+      "id": "transport-edit-and-order",
+      "title": "Transport chain editing and planner positions",
+      "status": "manual_transport_released_automated_paths_held",
+      "current": "Released manual documents preserve header/route/clock identities. Automated transit/generation remains explicitly disabled in Family mode; retain current route/position acceptance as qualified, not permission to expose unconnected automation.",
+      "original_acceptance": [
+        "Inject a failure at each aggregate write boundary and prove no partial chain or identity loss.",
+        "Retry lost commits, preserve surviving endpoint IDs, reject cross-reservation links and reload multi-day positions."
+      ]
+    },
+    {
+      "id": "booking-import",
+      "title": "Booking document extraction, review and progress",
+      "status": "bounded_parser_implemented_primary_confirmation_held",
+      "current": "Bounded local extraction exists; normal primary import/confirmation and durable review/companion persistence require qualification. Unconfigured AI/provider services are not a successful empty import.",
+      "original_acceptance": [
+        "Accepted document types, parser failure, close/reopen and lost reply preserve retained inputs and the same review intent.",
+        "Confirmed review creates once and reloads the booking, allocations and requested companion results."
+      ]
+    },
+    {
+      "id": "stays-read",
+      "title": "Day panel/phone lodging read",
+      "status": "released_complete_snapshot",
+      "current": "Reuse the released complete planner/lodging/booking generation and inherited scope/session checks.",
+      "original_acceptance": [
+        "One complete generation for stays, links and planner; revoked context, retained Trash and cache reload cannot publish mixed generations."
+      ]
+    },
+    {
+      "id": "stays-create-edit-trash",
+      "title": "Native day-panel/phone stay lifecycle and atomic hotel companion",
+      "status": "released_qualified_lodging_lifecycle",
+      "current": "The released native numbered-day hotel/arrival lifecycle is qualified. General booking allocation, files, prices and any additional governance contexts remain their own requirements.",
+      "original_acceptance": [
+        "Create/edit/trash/restore, arrival retained-visit behavior, original operation retry/cancel and unchanged linked IDs.",
+        "Refuse stale scopes and failed inner writes atomically; verify desktop/phone cold reload and retained recovery."
+      ]
+    },
+    {
+      "id": "aux-observed-booking-form",
+      "title": "Observed booking detail read and original save",
+      "status": "implemented_primary_profile_not_admitted",
+      "current": "The original-detail session/receipt implementation alone does not admit its native save route or details RPC to production.",
+      "original_acceptance": [
+        "Exercise actual caller under original actor/source/Family/Trip context; preserve current backend authority and refuse stale, denied, revoked and other-Family access.",
+        "Confirm durable outcome by original operation/receipt and canonical reread; no optimistic success, changed retry identity, unfiltered public content or substitute empty response may qualify a missing service."
+      ]
+    },
+    {
+      "id": "aux-stay-session",
+      "title": "Original stay submit and uncertain outcome",
+      "status": "released_qualified_original_command",
+      "current": "Reuse admitted original stay commands and their independent linked outcomes; preserve unknown work before any new command.",
+      "original_acceptance": [
+        "Exercise actual caller under original actor/source/Family/Trip context; preserve current backend authority and refuse stale, denied, revoked and other-Family access.",
+        "Confirm durable outcome by original operation/receipt and canonical reread; no optimistic success, changed retry identity, unfiltered public content or substitute empty response may qualify a missing service."
+      ]
+    },
+    {
+      "id": "aux-stay-recovery",
+      "title": "Check and retry an original stay save",
+      "status": "released_qualified_recovery",
+      "current": "Released committed-reply recovery, Trash/restore and later dates preserve canonical IDs. No silent replacement after uncertain saves.",
+      "original_acceptance": [
+        "Exercise actual caller under original actor/source/Family/Trip context; preserve current backend authority and refuse stale, denied, revoked and other-Family access.",
+        "Confirm durable outcome by original operation/receipt and canonical reread; no optimistic success, changed retry identity, unfiltered public content or substitute empty response may qualify a missing service."
+      ]
+    },
+    {
+      "id": "booking-observed-creation",
+      "title": "Observed booking creation context, original retry and terminal cancellation",
+      "status": "released_header_date_protocol_full_companions_open",
+      "current": "The current v1 header/date create and outcome/cancel protocol is released; additional DB companions need a new atomic command while old receipts remain readable.",
+      "original_acceptance": [
+        "Exercise actual desktop/phone callbacks, lost replies, cross-tab retry/cancel, exact original preservation and cleanup/export.",
+        "Qualify real signed HTTP/Auth/MFA and canonical cold reload before admission; preserve original source/actor/Trip/layer and unsupported-companion refusal."
+      ]
+    }
+  ],
+  "source_review": {
+    "released_source": "80ec204ef58fe7829b7655cca069249fef095775",
+    "App_and_adapter_source_unchanged": true,
+    "anchors_sha256": {
+      "client/src/integrations/family/coreHttpsPlannerPackingBoundary.ts": "2114aa47e38c4a032442241df0daf4313a76928b403bb1c0859890a8ed3312b3",
+      "client/src/integrations/family/nativeBookingCreation.ts": "e5b6cd3c6d6effb582629f7e757de743c16a578adc06ba57f9680512bbdcf103",
+      "client/src/integrations/family/nativeBookingDetails.ts": "5274123a6f8840e62e7eb77efe4267f51e5c567fccab3e9667465053d7668946",
+      "client/src/integrations/family/bookingDetailsHandler.ts": "d7838d830fa4a8032ecb44f503e1ae4c5b0d3a8caaed30d9626990358fbc2e9d",
+      "client/src/integrations/family/plannerCohortBookings.ts": "26a273d52e8768ea2e80b948c82dc08c1e444294ed092813240ab20a1d2ace45",
+      "client/src/integrations/family/bookingImportJobs.ts": "a06ad5a58ccd15cb12cf93cbbe4b6f1befc35df9dd7ba9555683405063d966f7",
+      "client/src/integrations/family/applicationHandler.ts": "c9f331dd0faa75046f69a6275d54ab9d2dd8409726836ddcf96157a4a2d0eff6",
+      "client/src/integrations/family/uiPermissions.ts": "100d561586f720886de512c3e2063370e68c61c34d508c4168ea89b9a9fd1c28",
+      "client/src/integrations/family/completePlannerRead.ts": "749337b5437a65b09ee402863b711bcdbbc095d4001d8d813e8498202496909b",
+      "client/src/integrations/family/nativeStayLifecycle.ts": "b5111862d49fb2f688ca9296661bc0f21b9da3e46efd7eca6c26ef356c8590c7"
+    },
+    "historical_baseline_traces_preserved": true,
+    "no_whole_B02_completion_claim": true
+  },
+  "architecture": {
+    "relation": "public.trip_reservation_travelers",
+    "canonical_identity": "Family Person, including a guest without an Auth account",
+    "primary_key": [
+      "reservation_id",
+      "person_id"
+    ],
+    "constraint_discriminators": [
+      "trip_id",
+      "family_id"
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "reservation_id",
+          "trip_id"
+        ],
+        "parent": "trip_reservations(id,trip_id)",
+        "delete": "CASCADE"
+      },
+      {
+        "columns": [
+          "trip_id",
+          "person_id"
+        ],
+        "parent": "trip_travelers(trip_id,person_id)",
+        "delete": "NO ACTION; DEFERRABLE INITIALLY IMMEDIATE"
+      },
+      {
+        "columns": [
+          "trip_id",
+          "family_id"
+        ],
+        "parent": "trips(id,family_id)",
+        "delete": "NO ACTION; DEFERRABLE INITIALLY IMMEDIATE"
+      },
+      {
+        "columns": [
+          "person_id",
+          "family_id"
+        ],
+        "parent": "people(id,family_id)",
+        "delete": "NO ACTION; DEFERRABLE INITIALLY IMMEDIATE"
+      }
+    ],
+    "tradeoffs": [
+      "Use Person UUIDs rather than Auth users or copied names/avatars, so guests keep the same domain identity.",
+      "Use composite foreign keys rather than only a mutable eligibility trigger; family_id is an explicit constraint discriminator to reject malformed legacy rosters and future Person Family moves.",
+      "Direct roster removal/reassignment is blocked while allocated. Explicit transaction-level reconciliation may defer the roster constraint while preserving the final Person membership.",
+      "Empty means unassigned. No inferred all-traveler allocation and no speculative backfill.",
+      "Reuse existing Trip lock/revision and Trash freeze; do not rewrite parent booking records or change older RPC wire shapes.",
+      "Indexed booking, roster and reverse-Person lookups avoid unindexed referential checks."
+    ],
+    "permissions": "RLS enabled; restrictive real-session and Trip assurance plus visible reservation/roster parent policies. Authenticated SELECT only. No public/anon/authenticated/service-role allocation writer.",
+    "assurance_inventory_registered": true
+  },
+  "validation": {
+    "final_cases": 32,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "actual_SQL_Auth_TOTP_PostgREST": true,
+    "claim_injection": false,
+    "forced_transactional_migration_rollback": true,
+    "parent_rows_and_all_prior_function_bodies_ACLs_preserved": true,
+    "concurrent_roster_removal_no_orphans": true,
+    "revoked_session_and_other_Family_reads_refused": true,
+    "guest_without_account_supported": true,
+    "malformed_cross_Family_roster_refused": true,
+    "Trip_Trash_hides_and_freezes_allocations": true,
+    "old_booking_read_shape_preserved": true,
+    "component_export_regressions": 27,
+    "owned_RAM_fixtures_cleaned": 3,
+    "original_Docker_resources_preserved": true
+  },
+  "migration": {
+    "file": "supabase/migrations/20261201071334_family_reservation_travelers.sql",
+    "sha256": "dea133f5f913e4bc8690478b288b48bc30a55e6c375a5feb5da1e8d4fd26ae7c",
+    "tested_from_schema": 210,
+    "tested_to_schema": 211,
+    "applied_hosted": false
+  },
+  "private_component": {
+    "private_exclusions": 768,
+    "prior_unchanged": 764,
+    "updated_private_paths": [
+      "scripts/backend/release210_product_scope.mjs",
+      "scripts/backend/release210_product_scope.test.mjs"
+    ],
+    "new_private_paths": [
+      "supabase/migrations/20261201071334_family_reservation_travelers.sql",
+      "supabase/tests/reservation_travelers.py"
+    ],
+    "source_commit": "2d9d0fc75186dff500210a7c04abe80e564438d3",
+    "website_source_unchanged": true,
+    "published": false
+  },
+  "production": {
+    "schema": 210,
+    "allocation_relation_installed": false,
+    "QA_disabled": true,
+    "QA_sessions": 0,
+    "method": "Supabase read-only catalog observation"
+  },
+  "production_changes": 0,
+  "website_changes": 0,
+  "QA_reactivations": 0,
+  "source_published": false,
+  "Cloudflare_activated": false,
+  "private_proof_sha256": {
+    "final_foundation": "b02db4ffd8b928f8e32389b06659fef1fb6a87550ebd2e0dca78ea8bdfe3cc58",
+    "final_log": "2282ce2e815b05dcb0ddc8e548dc9985143ef328be946af2b2fa682c74a9f539",
+    "final_cleanup": "5243b201679818bfb4717a7728db5202117584d2bb2c8ad63e3e2af8d62ff4f2",
+    "prior_fixture_cleanup_a": "5243b201679818bfb4717a7728db5202117584d2bb2c8ad63e3e2af8d62ff4f2",
+    "prior_fixture_cleanup_b": "5243b201679818bfb4717a7728db5202117584d2bb2c8ad63e3e2af8d62ff4f2",
+    "component_tests": "1e9b03ddb15cd8fbd34b6a2af88f9a25d17d08df5747d04fb3a313e3fab61c0e"
+  },
+  "test_source_sha256": {
+    "supabase/migrations/20261201071334_family_reservation_travelers.sql": "dea133f5f913e4bc8690478b288b48bc30a55e6c375a5feb5da1e8d4fd26ae7c",
+    "supabase/tests/reservation_travelers.py": "4a26ac8fa56af333b036a463e210ff6ae5550e14fa36dfeee581cad2b9cdb193",
+    "supabase/tests/booking_creation_http_fixture.py": "de130584bcd73748eaff0ea6187a40487d3f47ddc3e4fae9bbf5e93aa78eff33"
+  },
+  "qualification_limits": [
+    "Foundation only: no versioned allocation command, native UI save, copy/transfer allocation retention or production admission is claimed.",
+    "Existing ordinary detail editing, removal, import/generation and companion gates remain recorded gaps, not completed features.",
+    "The 32 cases qualify the final candidate. Earlier fixture runs are not added to that count.",
+    "No hosted migrations, Auth/account changes, Storage changes, publication or activation occurred."
+  ],
+  "next": "B02e2: version the reservation allocation context/desired-state command and its outcome/recovery receipts, with current Direct/Propose authority and atomic creation/edit companions. Preserve v1 booking receipts and existing original work. Bind copy/transport conversion before any allocation writer is admitted; then integrate ordinary booking fields and native forms. B02 stays open for removal, import/automation and B03/B04 file/cost dependencies. TREK v5.2.2 remains deferred."
+}

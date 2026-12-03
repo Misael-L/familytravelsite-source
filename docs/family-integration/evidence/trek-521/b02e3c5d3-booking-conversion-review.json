@@ -1,0 +1,118 @@
+{
+  "format": "family-booking-conversion-review-evidence.v1",
+  "stage": "B02e3c5d3",
+  "date": "2026-12-01",
+  "user_timezone": "America/New_York",
+  "recorded_at": "2026-12-01T21:30:57.437335+00:00",
+  "status": "locally_qualified_not_deployed",
+  "implementation_commit": "90dfa1209ac089998c772c544880c33c82e8ea91",
+  "preceding_evidence": "docs/family-integration/evidence/trek-521/b02e3c5d2-booking-conversion-forms.json",
+  "architecture": "docs/family-integration/booking-conversion-review.md",
+  "qualification": {
+    "SQL_Auth_API_cases": 8,
+    "actual_TypeScript_review_generated_commands": 7,
+    "client_cases": 508,
+    "new_shared_review_component_and_recovery_cases": 39,
+    "prior_form_read_review_and_archive_regressions": 469,
+    "component_export_contract_cases": 27,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "real_Auth_TOTP_PostgREST": true,
+    "claim_injection": false,
+    "source_frozen": true,
+    "all_function_bodies_and_ACLs_unchanged": true,
+    "new_migrations": 0,
+    "pinned_CLI_local_advisors": true,
+    "new_advisor_findings": 0,
+    "client_TypeScript": true,
+    "shared_module_lint_zero_warnings": true,
+    "legacy_cohort_factory_warnings": 1,
+    "baseline_cohort_factory_warnings": 1,
+    "new_legacy_warning_rule_occurrences": 0,
+    "actual_API_fixture_exact": true,
+    "SQL_proof_sha256": "3debc38153cb7b71dfd4cc70f072f58021d08ac7c1506c7cf03df419702a0173",
+    "client_log_sha256": "ecb123b13f037ed539110e20ade50e9155bbbb208f86fae061c408aa37db5045",
+    "owned_fixture_cleanup": {
+      "only_owned_resources_removed": true,
+      "RAM_released": true,
+      "source_untouched": true,
+      "hosted_changes": 0
+    }
+  },
+  "acceptance": [
+    "Both native booking tabs render the same complete conversion details: direction/reason, header/travelers, retained or replaced microsecond clocks and separate legacy reason, venue/visit retain or explicit clear/set, independent stay/span/guidance/arrival, shared-place values/reset/coordinates and all affected-reference counts.",
+    "An explicit conversion candidate selects the v6 mixed view; v1/v5 proposals keep their exact historical review and outcome endpoints. Incorrect view generations refuse without fallback.",
+    "One shared TypeScript builder binds exact proposal digest, author operation/reservation/action, reviewer scope, decision and note. Changed displayed conversion data or changed retry decisions cannot replace its retained original.",
+    "Lost review replies and known decisions with failed refresh recover without another decision. Later sign-ins can inspect/cancel old originals but cannot redispatch unknown old attempts.",
+    "Cancelling an unknown review attempt preserves its proposal for a fresh decision; cancelling a lost author withdrawal resolves the exact v6 booking original instead. Both common cold-recovery paths work after the pending proposal disappears.",
+    "Known source-type changes or missing current bookings disable approval while rejection remains available under authority. Read-only viewers cannot obtain decision controls. Offline/closed/retired account/server/database changes preserve originals.",
+    "Real API checks approve an outbound clock/detach conversion, publish inbound manual lodging/stay/arrival atomically, reject shared-place edits without business changes, decide mixed protocols, recover cancellation, withdraw as exact author and deny changed current authority. All prior function bodies/ACLs stay exact."
+  ],
+  "backend": {
+    "local_candidate_schema": 229,
+    "new_migrations": 0,
+    "function_bodies_modified": 0,
+    "ACLs_modified": 0,
+    "hosted_applied": false,
+    "normal_admission": false
+  },
+  "frontend": {
+    "shared_conversion_review_presentation_implemented": true,
+    "shared_conversion_review_and_author_recovery_qualified": true,
+    "both_native_booking_tabs_use_same_review": true,
+    "explicit_local_cohort_option": "bookingConversions",
+    "opted_in_mixed_review_generation": 6,
+    "normal_startup_changed": false,
+    "normal_read_profile_changed": false,
+    "full_actual_desktop_phone_browser_acceptance_pending": true
+  },
+  "production": {
+    "schema_last_qualified": 210,
+    "Cloudflare_version_last_qualified": "6203bbd3-005c-41ea-9653-82b1a063187e",
+    "hosted_observation_this_batch": false,
+    "hosted_mutations": 0
+  },
+  "source_sha256": {
+    "client/src/integrations/family/BookingConversionReviewDetails.tsx": "4ed2f6218e44005840ad6a4af675dfc48e5170b6cea6d584a1311310203d211a",
+    "client/src/integrations/family/BookingReviewDecision.tsx": "2c4493987aa395fafeb4346479239e3bb56ac371599f13aad7a1ef49842f2365",
+    "client/src/integrations/family/BookingReviewProposalDetails.tsx": "2d37220b29caea1d3439089d93d054ba4cb1f65283f0c962c62272b030e26bef",
+    "client/src/integrations/family/BookingTimingReviewDetails.tsx": "dc5f94583c9041691a6678f9da08b5e299390d70fd908650bd38cf7bba01a76f",
+    "client/src/integrations/family/FamilyBookingReview.tsx": "49e7afefe0e4b0a7f94cb729915ba488cc8b36e8e67f558411fb42469fc281b5",
+    "client/src/integrations/family/HotelBookingReviewDetails.tsx": "f95719261b506f91e821df4854c181838e91c595903c455b3b8de744c14823cb",
+    "client/src/integrations/family/bookingConversionReview.test.tsx": "4f55c472fec85948e776ed9cf34eb5d1e578224c326ea5b629936e5240a8d876",
+    "client/src/integrations/family/bookingConversionReviewBridge.live.test.ts": "d861a26dbc59c160e7b2b4dc5d130385f5d6bd4e3f888cc40ca4c1eedf1538fb",
+    "client/src/integrations/family/bookingReviewIntent.ts": "4cadff847167b2121e95606465193fd39e2610a1bb60baec1a279649495b4ceb",
+    "client/src/integrations/family/bookingReviewWorkspacePort.ts": "3f7465c710a8fe0794c4d03d7508a3fd95f6cd51ffe66696ddc3f4925d657e30",
+    "client/src/integrations/family/plannerBookingUnitRecovery.ts": "2c85c4141741dd51455d9ad965587a50bf890db14c4e452a82c60e875976a311",
+    "client/src/integrations/family/plannerBookingUnitReviewRecovery.ts": "10652e13088c619796b26dc4f757b6c39c0aabf7a8997e1a7311136bfdfa6883",
+    "client/src/integrations/family/plannerCohort.ts": "fd9cf0aa2d33f038e2527814fb806afeae4aa02e7500c266a468c1dbed3c6071",
+    "client/tests/helpers/familyBookingConversionReview.ts": "f731e9b899ee2eeef03772963930893ba8cc5689e41c0a5bfc0a76d65f5cc5f9",
+    "client/tests/helpers/fixtures/bookingConversionReviews.json": "618c9f7a24477cbde509457af073dc08eb83d5e078a8f04d8a8d2700967844a2",
+    "docs/family-integration/booking-conversion-review.md": "6d3b5c423e94b8908d1b03f1cb45dcc3c80310247c250f23f7460e6b0c2015df",
+    "supabase/tests/booking_conversion_reviews.py": "15591ade668bbd3afd79f12991dfee2d93e83b398a56b2f2a307468e4278d155"
+  },
+  "qualification_corrections": [
+    "Select conversion list entries by their full directional text rather than an exact text node that also includes the author.",
+    "Keep the new test imports in sync after adding fixture-validation and modal-reopen cases. No backend/API qualification correction was needed."
+  ],
+  "limits": [
+    "C5d is locally qualified; C5e remaining coordinated effects and full actual desktop/phone browser acceptance still precede B02e4 rollout and normal admission. These are component and real local API checks, not new real-renderer acceptance.",
+    "Only active stay details available in the coherent review view are displayed; retained facts are not invented. Server observation and relationship checks remain authoritative.",
+    "The existing cohort factory retains one prior length warning. All changed shared review/session/recovery modules pass zero-warning lint; no new legacy rule occurrence is introduced.",
+    "Candidate211-229 and19 pending migrations remain local. Production figures are last-qualified history, not a new hosted observation. TREK v5.2.2 remains deferred."
+  ],
+  "private_component": {
+    "previous_exclusions": 810,
+    "previous_rows_and_bytes_preserved": 810,
+    "new_private_paths": [
+      "supabase/tests/booking_conversion_reviews.py"
+    ],
+    "private_exclusions": 811,
+    "all_browser_review_session_recovery_API_selector_bridge_fixture_test_and_build_source_retained": true
+  },
+  "source_published": false,
+  "Cloudflare_activated": false,
+  "QA_reactivations": 0,
+  "next": "B02e3c5e: finish remaining coordinated fields/effects and full actual desktop/phone form acceptance before normal writer/reviewer admission and B02e4 rollout. C5d shared conversion controls and review/recovery are locally qualified. TREK v5.2.2 remains deferred."
+}

@@ -457,6 +457,27 @@ describe('P04f native planner load, observed editor and queue cohort', () => {
     expect(useTripStore.getState().trip).toEqual(before);
     expect(useTripStore.getState().error).toBeNull();
   });
+  it.each(['uuid', 'native', 'native-string'] as const)(
+    'a newer %s load supersedes a cold persisted native-ID header before the old read settles', async selector => {
+      const native = (await cohortState.repo.views()).ids.register('trip', trip);
+      cohortState.repo.clear();
+      expect(cohortState.repo.knownViews()).toBeNull();
+      let finish!: (value: unknown) => void;
+      const original = cohortState.repo.readers.trips.fetchTripById;
+      vi.mocked(original).mockImplementationOnce(() => new Promise(resolve => { finish = resolve; }));
+      const older = useTripStore.getState().loadTrip(String(native)).catch(error => error);
+      await waitFor(() => expect(finish).toBeTypeOf('function'));
+      expect(cohortState.repo.knownViews()?.ids.uuid('trip', native)).toBe(trip);
+      const value = selector === 'uuid' ? trip : selector === 'native' ? native : String(native);
+      await useTripStore.getState().loadTrip(value);
+      const published = useTripStore.getState().trip;
+      expect(published).not.toBeNull();
+      finish(await original(trip));
+      expect(await older).toMatchObject({ code: 'planner_load_superseded' });
+      expect(useTripStore.getState().trip).toBe(published);
+      expect(useTripStore.getState().error).toBeNull();
+    }
+  );
   it('the editor uses its served assignment notes even if a stale native day copy differs', async () => {
     await load();
     cohortState.publishedVisit = {
@@ -536,7 +557,7 @@ describe('P04f native planner load, observed editor and queue cohort', () => {
     // join. Every such scope fence must refuse without replacing this Trip.
     const failure = expect(task).rejects.toMatchObject({
       status: 409,
-      code: expect.stringMatching(/^(planner_bundle_changed|stale_planner_view|packing_view_changed|task_view_changed|booking_view_changed)$/),
+      code: expect.stringMatching(/^(planner_bundle_changed|stale_planner_view|packing_view_changed|task_view_changed|booking_view_changed|planner_application_changed)$/),
     });
     finish(await original(trip));
     await failure;

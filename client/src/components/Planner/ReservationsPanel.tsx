@@ -1,3 +1,4 @@
+import { FamilyBookingReviewEntry } from '../../integrations/family/FamilyBookingReview';
 import { useCallback, useMemo, type CSSProperties } from 'react'
 import { Download, Plane, Plus, SearchX } from 'lucide-react'
 import { useTripStore } from '../../store/tripStore'
@@ -280,6 +281,7 @@ export default function ReservationsPanel({
   return (
     <div role="region" aria-label={t(titleKey)} tabIndex={-1} data-reservation-list={listScope} className="flex h-full flex-col font-[family-name:var(--font-system)]">
       <div className="px-7 pt-6 max-md:px-4 max-md:pt-4">
+        <FamilyBookingReviewEntry />
         <BookingsHeader
           title={t(titleKey)}
           total={reservations.length}

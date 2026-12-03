@@ -1,0 +1,119 @@
+{
+  "format": "family-complete-timed-booking-read-evidence.v1",
+  "stage": "B02e3c3c1",
+  "date": "2026-12-01",
+  "user_timezone": "America/New_York",
+  "recorded_at": "2026-12-01T13:46:46.126004+00:00",
+  "status": "locally_qualified_coherent_timing_read_controls_journals_pending",
+  "implementation_commit": "c8a04ba644605dd17c2181be0438cf616777ada0",
+  "preceding_evidence": "docs/family-integration/evidence/trek-521/b02e3c3b2-observed-timed-booking-units.json",
+  "protocol": {
+    "API": "get_family_complete_planner_view_v4",
+    "response": "family.complete-planner-view.v4",
+    "one_entry_per_booking": true,
+    "exact_existing_v3_base": true,
+    "read_bound_bytes": 16777216,
+    "raw_timing_table_access": false,
+    "explicit_read_candidate": "timedBookingRead",
+    "normal_website_admission_changed": false
+  },
+  "qualification": {
+    "SQL_Auth_API_cases": 81,
+    "new_read_cases": 20,
+    "historical_cases": 61,
+    "failed": 0,
+    "skipped": 0,
+    "real_Auth_TOTP_PostgREST": true,
+    "claim_injection": false,
+    "forced_migration_rollback_at_22012": true,
+    "all_prior_function_bodies_and_ACLs_unchanged": true,
+    "prior_booking_graph_unchanged_on_migration": true,
+    "source_frozen_before_execution": true,
+    "SQL_proof_sha256": "87348ccdff9ba83a52f41f122c50088d4a0f71b4520d68449393b50978403269",
+    "frontend_cases": 691,
+    "new_read_client_cases": 65,
+    "frontend_files": 19,
+    "frontend_failed": 0,
+    "frontend_skipped": 0,
+    "frontend_report_sha256": "8a194bcc72b11d428e24773e03bf23f7e407baefd96ed5e607517c9df1f15d84",
+    "exact_API_packet_client_roundtrips": 9,
+    "public_API_fixture_sha256": "5625ce1967f430691c831c9648725b95b1b8f81b19329449dd52f83bb4b2b8df",
+    "client_TypeScript": true,
+    "targeted_lint_errors": 0,
+    "targeted_lint_warnings": 1,
+    "introduced_lint_warning_rules": 0,
+    "retained_lint_warning": "Existing createFamilyPlannerCohort function-size warning; baseline and candidate each have one.",
+    "component_export_contract_cases": 27,
+    "owned_fixture_cleanup": {
+      "only_owned_resources_removed": true,
+      "RAM_released": true,
+      "source_untouched": true,
+      "hosted_changes": 0
+    },
+    "diagnostic_fixture_cleanup": {
+      "only_owned_resources_removed": true,
+      "RAM_released": true,
+      "source_untouched": true,
+      "hosted_changes": 0
+    },
+    "diagnostic_correction": "Initial test setup attempted a dated day on an undated Trip. The existing calendar invariant correctly refused it. The final test uses the real calendar-assignment command; all81 final cases pass.",
+    "canvas_TypeScript": true,
+    "canvas_ledger_equal": true
+  },
+  "acceptance": [
+    "The authenticated complete read retains the established aggregate Trip lock and emits timing state and a provenance-present flag for every reservation without exposing original snapshots or applying-session metadata.",
+    "Client validation binds coverage, Trip/booking identities, current numbered-day observations, derived results, exact microsecond instants and compatibility headers before projection. Existing venue/reference, allocation, lodging and retained-link checks remain active.",
+    "Unconfirmed numbered clocks coexist with independent calendar facts and remain unconfirmed after assigning Trip dates. Legacy non-finite timestamps stay opaque. Exact normalized timing and the Trip revision survive native booking projection without shared mutable aliases.",
+    "Delayed responses are refused after source, account, lease, sign-out, Trip layer, offline or abort changes and local-work guard refusal. Wrong-generation or unavailable reads never downgrade to an older endpoint. Existing normal v3 selection is unchanged.",
+    "Real concurrent save/read returns a coherent old or new aggregate. Pending proposals do not overlay published timing; approval publishes the complete booking, timing and Person unit."
+  ],
+  "source_sha256": {
+    "client/src/integrations/family/completePlannerContract.ts": "1613ab05a33c141edd83dff7cfb96d2a38a6af3aba73f98b68e354effda9b047",
+    "client/src/integrations/family/completePlannerProjection.ts": "be0203731453274a6fb485b869973b6a018983d2e675af468ec7218749ece6c6",
+    "client/src/integrations/family/completePlannerRead.ts": "b0e5955afd68f021850ad4191d85e2bfb1277846fe9f7a441ee44229b796f877",
+    "client/src/integrations/family/ordinaryBookingProjection.ts": "4d9d54ae45c8d968192e5309d08a7628b823319021c8f6ac81228637ffe9309a",
+    "client/src/integrations/family/ordinaryBookingRelations.ts": "948cae10b4912b7d729ba63004020091d9bdbca2391e1d70cd574beecfd35d8d",
+    "client/src/integrations/family/plannerCohort.ts": "cd2c9f71f1f1d58a49923372f8e4d3a21ab371433aea6405f7e98b917380943e",
+    "client/src/integrations/family/plannerCohortBundle.ts": "2c8590d2ef4a138875acc20f6afdb82585c090b4e6c01460cdeb3b68d78863f8",
+    "client/src/integrations/family/timedBookingReadContract.test.ts": "6772229d22751de4dd46b38a6715a99029398ad53953cb90c33c14720f5d252d",
+    "client/src/integrations/family/timedBookingReadContract.ts": "795cb6055a4584feb29ec9a699b063797f5dad3696b325dff0a64e24b3b13484",
+    "client/src/integrations/family/timedBookingReadSession.test.ts": "084976c9c0dc39a564075735c55cbf23f6ff6da72a2cfbd14f68f4f9b3d59282",
+    "client/tests/helpers/fixtures/completeTimedBooking.json": "5625ce1967f430691c831c9648725b95b1b8f81b19329449dd52f83bb4b2b8df",
+    "docs/family-integration/ordinary-booking-timing-contract.md": "9c6d8e9b12bd93b3f0e69336a7fac1a6e6e2293d322769abdab70cd292eea1c8",
+    "supabase/migrations/20261201132909_family_complete_timed_booking_read.sql": "2190ee20470820bca55778b26631067f327e7fa51b16d7c3aa713190eab774a8",
+    "supabase/tests/timed_booking_website_read.py": "a8b18c5be57d8865adeaf8b3f1a9f38ad23b001ec37a6b3df3390d66736cae2b"
+  },
+  "migration": {
+    "file": "supabase/migrations/20261201132909_family_complete_timed_booking_read.sql",
+    "candidate_schema": 221,
+    "new_tables": 0,
+    "new_public_APIs": 1,
+    "hosted_applied": false
+  },
+  "production": {
+    "schema_last_qualified": 210,
+    "Cloudflare_version_last_qualified": "6203bbd3-005c-41ea-9653-82b1a063187e",
+    "hosted_observation_this_batch": false,
+    "hosted_mutations": 0
+  },
+  "QA_reactivations": 0,
+  "source_published": false,
+  "Cloudflare_activated": false,
+  "normal_writer_or_reviewer_admission_changed": false,
+  "limits": [
+    "This qualifies the coherent online read and projection only. Shared timing controls, v3 journal dispatch, proposal presentation and actual desktop/phone browser timing acceptance remain open.",
+    "The read switch is an explicit local candidate. Production remains unchanged; candidate migrations211-221 have not been applied to the hosted database.",
+    "Hotel/stay, coordinated file/cost/import companions, full form acceptance and controlled rollout remain later gates."
+  ],
+  "next": "B02e3c3c2: integrate v3 originals/outcomes into the shared create/edit/review timing controls and immutable booking/review journals, preserving historical originals and exact recovery. Then B02e3c3d actual desktop/phone timing API/browser acceptance, B02e3c4 hotel/stay companions, B02e3c5 complete shared form acceptance and B02e4 compatibility/admission/controlled rollout. Normal startup admission stays unchanged. TREK v5.2.2 remains deferred.",
+  "private_component": {
+    "previous_exclusions": 787,
+    "previous_rows_preserved": 787,
+    "private_exclusions": 789,
+    "new_private_paths": [
+      "supabase/migrations/20261201132909_family_complete_timed_booking_read.sql",
+      "supabase/tests/timed_booking_website_read.py"
+    ],
+    "frontend_sources_omitted": false
+  }
+}

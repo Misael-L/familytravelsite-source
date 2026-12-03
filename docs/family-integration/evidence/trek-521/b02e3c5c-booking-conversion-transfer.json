@@ -1,0 +1,190 @@
+{
+  "format": "family-booking-conversion-transfer-evidence.v1",
+  "stage": "B02e3c5c",
+  "date": "2026-12-01",
+  "user_timezone": "America/New_York",
+  "recorded_at": "2026-12-01T20:20:44.034843+00:00",
+  "status": "locally_qualified_not_deployed",
+  "implementation_commit": "ca3028f86bd062f83458085da09a1848f92da80a",
+  "preceding_evidence": "docs/family-integration/evidence/trek-521/b02e3c5b2-observed-booking-conversions.json",
+  "architecture": "docs/family-integration/booking-conversion-transfer.md",
+  "qualification": {
+    "SQL_Auth_API_cases": 68,
+    "new_transfer_cases": 32,
+    "hotel_read_regressions": 24,
+    "conversion_writer_regressions": 12,
+    "client_cases": 215,
+    "new_transfer_client_cases": 33,
+    "client_read_projection_journal_regressions": 182,
+    "component_export_contract_cases": 27,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "real_Auth_TOTP_PostgREST": true,
+    "claim_injection": false,
+    "forced_migration_rollback_at_22012": true,
+    "late_copy_failure_rolls_back_proposal_and_receipt": true,
+    "source_frozen": true,
+    "patched_function_bodies": [
+      "build_family_export_v1(uuid)",
+      "copy_family_trip_v1(uuid,uuid,text)",
+      "family_auth.tg_booking_conversion_identity_v1()"
+    ],
+    "all_other_prior_function_bodies_unchanged": true,
+    "all_prior_ACLs_unchanged": true,
+    "business_graph_unchanged_on_migration": true,
+    "pinned_CLI_local_advisors": true,
+    "new_unreviewed_advisor_findings": 0,
+    "new_advisor_errors": 0,
+    "new_advisor_warnings": 0,
+    "reviewed_advisor_INFO_findings": [
+      {
+        "name": "unused_index",
+        "level": "INFO",
+        "cache_key": "unused_index_family_auth_booking_conversion_copy_origins_v1_booking_conversion_copy_trip_idx",
+        "metadata": {
+          "name": "booking_conversion_copy_origins_v1",
+          "schema": "family_auth",
+          "type": "table"
+        }
+      },
+      {
+        "name": "unused_index",
+        "level": "INFO",
+        "cache_key": "unused_index_family_auth_booking_conversion_copy_origins_v1_booking_conversion_copy_parent_idx",
+        "metadata": {
+          "name": "booking_conversion_copy_origins_v1",
+          "schema": "family_auth",
+          "type": "table"
+        }
+      },
+      {
+        "name": "unused_index",
+        "level": "INFO",
+        "cache_key": "unused_index_family_auth_booking_conversion_copy_origins_v1_booking_conversion_copy_receipt_idx",
+        "metadata": {
+          "name": "booking_conversion_copy_origins_v1",
+          "schema": "family_auth",
+          "type": "table"
+        }
+      },
+      {
+        "name": "unused_index",
+        "level": "INFO",
+        "cache_key": "unused_index_family_auth_booking_conversion_copy_origins_v1_booking_conversion_copy_source_idx",
+        "metadata": {
+          "name": "booking_conversion_copy_origins_v1",
+          "schema": "family_auth",
+          "type": "table"
+        }
+      },
+      {
+        "name": "unused_index",
+        "level": "INFO",
+        "cache_key": "unused_index_family_auth_booking_conversion_copy_origins_v1_booking_conversion_copy_event_idx",
+        "metadata": {
+          "name": "booking_conversion_copy_origins_v1",
+          "schema": "family_auth",
+          "type": "table"
+        }
+      },
+      {
+        "name": "rls_enabled_no_policy",
+        "level": "INFO",
+        "cache_key": "rls_enabled_no_policy_family_auth_booking_conversion_copy_origins_v1",
+        "metadata": {
+          "name": "booking_conversion_copy_origins_v1",
+          "schema": "family_auth",
+          "type": "table"
+        }
+      }
+    ],
+    "advisor_review": "Five unused required FK indexes in an empty fixture and one intentional deny-all private RLS table are reviewed. No client/service access is granted and no index removed to silence advisors.",
+    "client_TypeScript": true,
+    "targeted_lint_zero_warnings": true,
+    "SQL_proof_sha256": "b1711ab989e1226fa29dacb0c99ec235dbc769eb6eb3b4d3e85ea69eac2b628c",
+    "client_log_sha256": "39c96dff326952585ad39646902b940bfbddf9fe9c40ea026113a384b7fe61f2",
+    "owned_fixture_cleanup": {
+      "only_owned_resources_removed": true,
+      "RAM_released": true,
+      "source_untouched": true,
+      "hosted_changes": 0
+    },
+    "diagnostic_fixtures_cleaned": [
+      "family-booking-conversion-transfer-20261201-a",
+      "family-booking-conversion-transfer-20261201-b",
+      "family-booking-conversion-transfer-20261201-c"
+    ]
+  },
+  "acceptance": [
+    "The complete v6 read includes controlled event/copy summaries with exact record markers and a registry count. Missing, duplicate, truncated or mismatched provenance refuses in the actual client parser.",
+    "Classified hotel clocks retain exact microseconds under explicit v6 validation while independent stay/venue/arrival guidance and current raw booking comparisons remain coherent. Older contract refusal is preserved.",
+    "Copies retain one immutable immediate source edge and the frozen last local conversion/parent edge, preserving both inherited and later local history without cloning snapshots or fabricating conversions.",
+    "Actual copies, copy-of-copy, concurrent retry, source/target deletion, reserved identity, hidden source access and Trash/Restore work. A forced late copy-edge failure rolls back the entire proposal and receipt.",
+    "Family exports include before/after portable text with separate digests, explicit filtering policy, active inventory checks and omission counts. Historical payer/share rows follow retained expense IDs.",
+    "The actual producer/client JSON/TextEncoder path preserves opaque large integers and microseconds and refuses incorrect hashes, owners, weakened policies, protected structured fields and orphan allocations.",
+    "Only the existing copy/export bodies and retained-identity guard change. All prior ACLs and every other prior function body remain exact. No historical migration file is modified."
+  ],
+  "backend": {
+    "new_migration": "20261201200007_family_booking_conversion_reads_transfer.sql",
+    "local_candidate_schema": 229,
+    "new_private_lineage_tables": 1,
+    "new_authenticated_read_RPCs": 1,
+    "old_source_migrations_modified": 0,
+    "normal_admission": false,
+    "hosted_applied": false
+  },
+  "frontend": {
+    "v6_complete_parser_and_projection_qualified": true,
+    "normal_read_profile_changed": false,
+    "shared_conversion_controls_or_journals_admitted": false
+  },
+  "production": {
+    "schema_last_qualified": 210,
+    "Cloudflare_version_last_qualified": "6203bbd3-005c-41ea-9653-82b1a063187e",
+    "hosted_observation_this_batch": false,
+    "hosted_mutations": 0
+  },
+  "source_sha256": {
+    "client/src/integrations/family/bookingConversionExportContract.ts": "9da0af37d0f40ad2aa6df2d9b0880de5f95894f277f925a2f8bbe67d2b54278a",
+    "client/src/integrations/family/bookingConversionReadContract.ts": "86ecf40afd40b687a64a8d01ad3421831d825984d45223a8d0dfd7bfe64c834a",
+    "client/src/integrations/family/bookingConversionTransfer.test.ts": "15340b57c1b1e82e170cc9ba817da3737ca9478dbb7f46c2f1d03b4f7e68ecfa",
+    "client/src/integrations/family/completePlannerContract.ts": "e556ecf4765f53c465b003df3725fff113e5050f5abc809a54d552bd8eee1cc3",
+    "client/src/integrations/family/hotelBookingProjection.ts": "49f25ef3d94f3100c6eee6763ce892d60b9384afa62ee03597f470641522890a",
+    "client/src/integrations/family/observedBookingUnit.ts": "82f707338cfdc57f45fc38380906006b9f95ad71b50e63baf6d00396756d2457",
+    "client/src/integrations/family/timedBookingReadContract.ts": "87ca5ef6b76ef35782d446bb22aeb6f5bfa9e4b534e41ef21ff1251186c1b6fe",
+    "client/tests/helpers/fixtures/bookingConversionTransfer.json": "80327962857172eefa89fb05ab97fb3d9ffbb0b21c1c76779c743c15cacf0f70",
+    "docs/family-integration/booking-conversion-transfer.md": "f6aa884b02ea2343c031f32d9c39ac0d22b1f7070e939e0649649b91c91531d5",
+    "docs/family-integration/observed-booking-conversions.md": "e8be22082266882e0dd0ffadeaff3d31a303b21e99796afbff9439744684bbec",
+    "supabase/migrations/20261201200007_family_booking_conversion_reads_transfer.sql": "819b67157dca4ccde5d5e1ba04e39eb20ec041daa6b887fa43f8ad72640044ac",
+    "supabase/tests/booking_conversion_transfer.py": "ca1819526da068a0501065d769aa5769c965b713cc421dc33451e753ef99eb3a"
+  },
+  "qualification_corrections": [
+    "Correct one SQL quote in the new portable event constructor before the migration compiled.",
+    "Compare PostgreSQL public regprocedure identities in their actual unqualified form in the function-drift fixture.",
+    "Use the copy receipt trip_id and separate the JSONB cast from WHERE in two acceptance fixtures.",
+    "Keep hotel clock admission explicit in v6 and remove read-only conversion markers before raw stay/save comparisons.",
+    "Split current-marker checking into a named client helper to retain zero-warning complexity checks without suppressing lint."
+  ],
+  "limits": [
+    "Shared controls and retained journals remain C5d; coordinated effects and actual full desktop/phone form acceptance remain C5e before B02e4 rollout.",
+    "The existing normal read selector remains v5 until shared integration qualification. Classified hotel clocks and complete new provenance require v6; older clients fail closed rather than dropping those facts.",
+    "Portable history is filtered, has its own checksum and cannot restore/replay a live booking. Exact private audit originals remain unchanged.",
+    "Trip hard deletion with retained audit history remains restricted. This batch adds no history purge, retention bypass, hosted export delivery or new writer admission.",
+    "Candidate211-229 is local. Production figures are last-qualified history, not a new hosted observation. TREK v5.2.2 remains deferred."
+  ],
+  "private_component": {
+    "previous_exclusions": 806,
+    "previous_rows_and_bytes_preserved": 806,
+    "new_private_paths": [
+      "supabase/migrations/20261201200007_family_booking_conversion_reads_transfer.sql",
+      "supabase/tests/booking_conversion_transfer.py"
+    ],
+    "private_exclusions": 808,
+    "all_client_read_export_build_and_projection_source_retained": true
+  },
+  "source_published": false,
+  "Cloudflare_activated": false,
+  "QA_reactivations": 0,
+  "next": "B02e3c5d: connect shared explicit conversion controls and retained save/proposal/review recovery journals to the qualified v6 writer/read contracts. Then C5e remaining coordinated effects and complete actual desktop/phone form acceptance before normal admission and B02e4 rollout. TREK v5.2.2 remains deferred."
+}

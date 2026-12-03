@@ -1,0 +1,96 @@
+{
+  "format": "family-booking-unit-native-save-evidence.v1",
+  "stage": "B02e3b1",
+  "date": "2026-12-01",
+  "recorded_at": "2026-12-01T09:17:30.542265+00:00",
+  "user_timezone": "America/New_York",
+  "status": "locally_qualified_shared_save_and_original_recovery_not_admitted",
+  "implementation_commit": "3a63d66f54d4b9288af77899ce33ef5fe5b7e28e",
+  "preceding_evidence": "docs/family-integration/evidence/trek-521/b02e3a-booking-allocation-read.json",
+  "behavior": [
+    "The same desktop ReservationModal and phone MReservationSheet use the opt-in complete booking session. The observed canonical Person selection seeds once when context is ready; Save and traveler changes wait for that context. Late contexts cannot seed a closed or reopened form. No Auth UUID is substituted for a Person key, and an empty selection stays explicit.",
+    "A complete immutable booking-unit original is stored in IndexedDB before dispatch. Its queue schema7 is opaque to generic queue interpreters. The bounded v6 preservation journal adds booking_units while preserving all five old domains; writers of older domains retain v6 when it is present. A frozen exact v5 parser refuses to rewrite v6 and holds it pending.",
+    "Strict typed context/commands/outcome/cancel handlers and transports bind source, Trip, actor, current sign-in, original operation and publication choice, with bounded inputs and responses. The original sign-in is required for retry dispatch; a successor sign-in may inspect or cancel its own exact original. Generic detail endpoints and normal primary writer admission are unchanged.",
+    "Recovery queries the durable original outcome before dispatch, uses an exclusive queue lock and atomic queue/journal compare-and-set, and joins duplicate clicks. Changed retry fields or selections are refused. Explicit cancellation is armed durably before its request and can resume after response loss or from the journal without a live queue row.",
+    "Direct stays Direct and never silently becomes Propose. A submitted proposal returns a distinct result and visible proposal wording; it never fabricates a published Reservation. Proposal withdrawal and later terminal outcomes are handled using the original booking command. Reviewer dispatch cancellation is a separate remaining contract.",
+    "Known commit or proposal outcomes refresh the coherent complete read before returning to the form. A refresh failure can retry the same retained original without another execution. Closure, source/account/session retirement, layer changes and failed proof writes cannot adopt or discard a late result.",
+    "Booking field and traveler changes remain one unit. Unqualified file, cost, import, location and metadata companions still refuse the entire operation; complete ordinary-field acceptance remains B02e3c. The opt-in bookingUnits flag requires completePlanner plus bookingAllocations. Normal bootstrap and the primary HTTPS allowlist remain unchanged."
+  ],
+  "validation": {
+    "frontend_cases": 1126,
+    "frontend_files": 35,
+    "new_complete_session_cases": 39,
+    "new_archive_compatibility_cases": 2,
+    "total_archive_cases": 19,
+    "failed": 0,
+    "skipped": 0,
+    "final_focused_recheck_cases": 39,
+    "focused_cases_counted_once": true,
+    "client_TypeScript": true,
+    "source_export_contract_cases": 27,
+    "lint_errors": 0,
+    "lint_warnings": 15,
+    "lint_scope": "All new production modules, archive implementation and shared hook are clean. Existing large UI/cohort functions and their existing warnings remain; both UI components acquire explicit proposal-label branches.",
+    "test_method": "JSDOM actual desktop/phone callbacks, real IndexedDB transactions through fake-indexeddb and owned Web Lock fixture, real Axios adapter and typed request handler with injected RPC ledger. No new real browser, SQL/Auth/REST or hosted execution in this batch.",
+    "source_frozen_v5_body_sha256": "853e9e0c90e6470d0806b5e10155ab68eb6335091cb4802e27282410a767eddb",
+    "report_sha256": "5b3fe8ed896036045ea1fd5e345edd3132cf9524fb84a989ef3e9dde5b1f5ecb",
+    "focused_report_sha256": "9e4495c722a5bb302b4b7eef520cd3d427bfebea6dfd36866217df74543f2681",
+    "earlier_real_backend_qualification": "B02e2 has54 real SQL/Auth/TOTP/REST cases; B02e3a has20. Those remain preceding evidence and are not counted as newly executed here."
+  },
+  "frontend_sha256": {
+    "client/src/components/Planner/ReservationModal.tsx": "72257f067860bbdd864192ea27d40c4eae7c5232e465f884c032a1ffd0bc30de",
+    "client/src/db/originalCommandArchive.test.ts": "afd65736d433504696a6f532d7d5adbc2d30b5b0ce66cca02207fe67a7335b62",
+    "client/src/db/originalCommandArchive.ts": "5d29cfeb2f35e0c05bdfeb7db0ec39574ca4bff05ef821260b866727111304c2",
+    "client/src/integrations/family/bookingUnitContract.ts": "fe8f8b02d0b229e423ff33f4f171ed7400eae51ca05f44cf4c6accdb89c46aeb",
+    "client/src/integrations/family/bookingUnitHandler.ts": "d0080b3e7dc79515c0752f5b2214a5e5fd69c407463f457c0cc840b3cf9366be",
+    "client/src/integrations/family/bookingUnitProtocol.ts": "14a6391ad79dba9e64e9bdcdec8c921dd280528c721b1dc2f89d57262c680544",
+    "client/src/integrations/family/bookingUnitQueue.ts": "45642c74c10dceaca5e100ac8ec94bc9218a1ccd076f6c1fc5665e2932f47979",
+    "client/src/integrations/family/bookingUnitRecovery.ts": "87e145e8783e56ec8ac15ea14d0c9c337aeff1ef1f5f6039223a2a296c0f64f9",
+    "client/src/integrations/family/bookingUnitSession.test.tsx": "4404adb518e1bcc037556f1f4821a46c09407b0ba56dca33a67e14af427271d3",
+    "client/src/integrations/family/bookingUnitTransport.ts": "dc67065c949a7f563f27524aaea32416fcda5737dbd777427b0a455a581cb09c",
+    "client/src/integrations/family/observedBookingUnit.ts": "df0befae3edefd1545ec5a938a5f60aafb91fa4075cb64f7f16cca242fb79e0a",
+    "client/src/integrations/family/planApiHandler.ts": "d6542bab7f725561229e4f5ab0526d979126a5088b9829a25e15a3174df99e8a",
+    "client/src/integrations/family/plannerBookingUnitRecovery.ts": "544e0cd64ad3d21ed5863f09485d3d96a41323e7d1fffe2e918e7ff3b54c9320",
+    "client/src/integrations/family/plannerCohort.ts": "91771f22efe293945139abb72d757bbe0b8b1ce3dfc1bcc01076f8b49bd53f66",
+    "client/src/integrations/family/plannerCohortBookings.ts": "58bc7aa87a2b1cb1211ae9be7b888c828ace37ebd5bddff0e34d2904bae4809e",
+    "client/src/integrations/family/plannerCommandRecovery.ts": "2800bda7e9a5e2f5ad741be0f7e06378ef19888fc5202f7c14afdc65b851517d",
+    "client/src/integrations/family/usePlannerBookingForm.ts": "ac36c4aff511ed65b4c33a860685cadf0df7bcfaafc752a4eeec182ea4aa1f56",
+    "client/src/mobile/screens/trip/sheets/MReservationSheet.tsx": "4a8ebe9592193529978fed699d061e9815d0097f92a99de597122d3436f9ea57",
+    "client/src/repo/plannerBookingPort.ts": "700eaacc509d30f775e8d92c03ea51b1cb84db59fee8e7adfb9a79934a109543",
+    "client/tests/fixtures/originalCommandArchive-e20d186.ts": "233fddc9564a27c2fdfe4adb38d59fabf330c542eef6e8ec88b271d80d6c6af0"
+  },
+  "private_component": {
+    "private_exclusions": 772,
+    "previous_rows_and_bytes_preserved": 772,
+    "new_private_paths": [],
+    "publication_policy_unchanged": true,
+    "all_new_frontend_sources_to_be_retained": true
+  },
+  "schema": {
+    "candidate": 213,
+    "new_migrations_this_batch": 0,
+    "pending_prerequisites": [
+      "20261201071334_family_reservation_travelers.sql",
+      "20261201073931_family_observed_booking_units.sql",
+      "20261201082505_family_booking_unit_planner_read.sql"
+    ],
+    "hosted_applied": false
+  },
+  "production": {
+    "schema_last_qualified": 210,
+    "Cloudflare_version_last_qualified": "6203bbd3-005c-41ea-9653-82b1a063187e",
+    "hosted_observation_this_batch": false,
+    "hosted_mutations": 0
+  },
+  "QA_reactivations": 0,
+  "source_published": false,
+  "Cloudflare_activated": false,
+  "normal_save_admission_changed": false,
+  "qualification_limits": [
+    "B02e3b is split into shared save/recovery b1 (this evidence) and reviewer dispatch/cancellation b2 (next). Reviewer UI and reviewer command recovery are not qualified by this batch.",
+    "The shared native callbacks are actual production components rendered in JSDOM with synthetic service fixtures. This is not real browser or hosted acceptance.",
+    "Full ordinary fields/companions, proposal review and normal writer admission remain open. No feature gate is lifted to mask unfinished behavior.",
+    "Source export tests validate the packaging contract; final exact local export/scan are recorded in the private handoff proof. No publication or deployment has occurred."
+  ],
+  "next": "B02e3b2: finish exact reviewer-command dispatch, outcome and explicit cancellation/recovery before connecting native proposal review. Then B02e3c completes ordinary booking fields and native proposal/review acceptance before writer admission; B02e4 retains real backend/browser acceptance and controlled rollout. Keep prior v1 originals and all unqualified companion refusals. B02 and B03/B04 dependencies remain open; TREK v5.2.2 remains deferred."
+}

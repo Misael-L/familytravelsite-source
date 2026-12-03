@@ -1,0 +1,687 @@
+{
+  "format": "family-complete-booking-browser-evidence.v1",
+  "stage": "B02e3c5e",
+  "date": "2026-12-01",
+  "user_timezone": "America/New_York",
+  "recorded_at": "2026-12-01T22:06:36.101489+00:00",
+  "status": "locally_qualified_not_deployed",
+  "implementation_commit": "bb1a0836e61950c6a1c413ace3a3be00a89f8c0f",
+  "preceding_evidence": "docs/family-integration/evidence/trek-521/b02e3c5d3-booking-conversion-review.json",
+  "architecture": "docs/family-integration/complete-booking-acceptance.md",
+  "qualification": {
+    "browser_cases": 80,
+    "desktop_cases": 40,
+    "phone_viewport_cases": 40,
+    "client_cases": 512,
+    "new_legacy_reference_preflight_cases": 4,
+    "component_export_contract_cases": 27,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "real_Auth_TOTP_PostgREST": true,
+    "real_IndexedDB": true,
+    "real_Web_Locks": true,
+    "source_frozen": true,
+    "post_migration_function_bodies_and_ACLs_unchanged": true,
+    "changed_private_validator_bodies": 1,
+    "all_other_bodies_and_all_ACLs_unchanged": true,
+    "new_migrations": 1,
+    "compatibility_checks": 9,
+    "new_advisor_findings": 0,
+    "client_TypeScript": true,
+    "new_harness_lint_zero_warnings": true
+  },
+  "browser": {
+    "cases": [
+      {
+        "profile": "desktop",
+        "label": "real password/TOTP sign-in loads coherent schema230 with an undated unclassified hotel",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "real historical v1-v4 cancellations seed immutable originals beside v5",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "independent booking address and Person selection save without inventing dates or a stay",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "new native hotel and manual saved lodging commit atomically with unknown pins, no stay and no dates",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "native hotel creates a numbered undated stay and owned arrival with full seconds, window and zone",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "end-only reservation dates stay independent of numbered stay dates and arrival",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "reload preserves complete hotel facts without replay",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "phone and desktop stay patches preserve unedited window seconds, overnight offset, zone and notes",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "acknowledged shared place address and exact decimal coordinates change without rewriting the reservation address",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "coordinate reset clears the explicit pin without guessing a replacement",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "unlink and existing-stay relink preserve original stay and arrival identities",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "off-calendar stay dates release the owned arrival as an independent stop without adding Trip days",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "ensuring arrival on numbered days reuses the matching released stop without duplicating ownership",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "classified venue clears stay empty after reload instead of inheriting a shared address",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "mismatched booking venue and stay refuse before any partial save or journal dispatch",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "catalog address overrides reset to inheritance while reservation-specific text remains independent",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "retained stay identity permits independent address classification without exposing or changing trashed stay content",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "lost committed hotel reply recovers the exact schema15 operation without executing twice",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "cold browser recovery inspects a committed hotel operation and refreshes without another save",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "a failed complete read after commit retries the confirmed original without duplicate writes",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "unsent schema15 work remains exportable and generic background flush does not replay it",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "new-sign-in cancellation recovers a lost reply without submitting prior unsent work",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "stale hotel opening refuses the whole unit and remains cancellable without rebasing",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "explicit proposer hotel, stay and new-place companions have no published overlay or child rows",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "full hotel review and schema16 cold recovery publish all companions once after a lost approval reply",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "rejection preserves published hotel facts and creates no proposed place",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "new-sign-in proposal withdrawal recovers a lost reply without publishing hotel children",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "file and expense actions refuse the whole unit without saving header edits or invoking a legacy writer",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "conversion starts from saved facts and returning preserves unsaved native parent edits",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "legacy venue and linked stay require explicit choices before any journal or partial write",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "outbound conversion saves every header and traveler once, retains legacy microseconds and detaches an unchanged stay/arrival after a lost reply",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "native ordinary editing after conversion preserves original metadata and exact legacy clocks",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "inbound proposal with header, clocks, lodging, stay, arrival and travelers produces no published overlay or child records",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "actual conversion review and schema18 cold recovery commit precise overnight clocks and all hotel companions exactly once",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "native hotel header editing after conversion preserves classified microseconds and linked stay identity",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "conversion rejection keeps the full published hotel unchanged",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "later-sign-in conversion withdrawal recovers an actual lost cancellation response without publishing",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "an unsent conversion remains exportable, is never background replayed and is cancellable after later sign-in",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "stale conversion observation refuses the complete unit and preserves exact cancellable original",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "label": "v1-v6 original bytes, hashes and terminal proofs remain exact in real IndexedDB",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "real password/TOTP sign-in loads coherent schema230 with an undated unclassified hotel",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "real historical v1-v4 cancellations seed immutable originals beside v5",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "independent booking address and Person selection save without inventing dates or a stay",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "new native hotel and manual saved lodging commit atomically with unknown pins, no stay and no dates",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "native hotel creates a numbered undated stay and owned arrival with full seconds, window and zone",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "end-only reservation dates stay independent of numbered stay dates and arrival",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "reload preserves complete hotel facts without replay",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "phone and desktop stay patches preserve unedited window seconds, overnight offset, zone and notes",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "acknowledged shared place address and exact decimal coordinates change without rewriting the reservation address",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "coordinate reset clears the explicit pin without guessing a replacement",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "unlink and existing-stay relink preserve original stay and arrival identities",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "off-calendar stay dates release the owned arrival as an independent stop without adding Trip days",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "ensuring arrival on numbered days reuses the matching released stop without duplicating ownership",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "classified venue clears stay empty after reload instead of inheriting a shared address",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "mismatched booking venue and stay refuse before any partial save or journal dispatch",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "catalog address overrides reset to inheritance while reservation-specific text remains independent",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "retained stay identity permits independent address classification without exposing or changing trashed stay content",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "lost committed hotel reply recovers the exact schema15 operation without executing twice",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "cold browser recovery inspects a committed hotel operation and refreshes without another save",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "a failed complete read after commit retries the confirmed original without duplicate writes",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "unsent schema15 work remains exportable and generic background flush does not replay it",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "new-sign-in cancellation recovers a lost reply without submitting prior unsent work",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "stale hotel opening refuses the whole unit and remains cancellable without rebasing",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "explicit proposer hotel, stay and new-place companions have no published overlay or child rows",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "full hotel review and schema16 cold recovery publish all companions once after a lost approval reply",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "rejection preserves published hotel facts and creates no proposed place",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "new-sign-in proposal withdrawal recovers a lost reply without publishing hotel children",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "file and expense actions refuse the whole unit without saving header edits or invoking a legacy writer",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "conversion starts from saved facts and returning preserves unsaved native parent edits",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "legacy venue and linked stay require explicit choices before any journal or partial write",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "outbound conversion saves every header and traveler once, retains legacy microseconds and detaches an unchanged stay/arrival after a lost reply",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "native ordinary editing after conversion preserves original metadata and exact legacy clocks",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "inbound proposal with header, clocks, lodging, stay, arrival and travelers produces no published overlay or child records",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "actual conversion review and schema18 cold recovery commit precise overnight clocks and all hotel companions exactly once",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "native hotel header editing after conversion preserves classified microseconds and linked stay identity",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "conversion rejection keeps the full published hotel unchanged",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "later-sign-in conversion withdrawal recovers an actual lost cancellation response without publishing",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "an unsent conversion remains exportable, is never background replayed and is cancellable after later sign-in",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "stale conversion observation refuses the complete unit and preserves exact cancellable original",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "label": "v1-v6 original bytes, hashes and terminal proofs remain exact in real IndexedDB",
+        "passed": true
+      }
+    ],
+    "faults": [
+      {
+        "profile": "desktop",
+        "role": "owner",
+        "kind": "save-reply-lost"
+      },
+      {
+        "profile": "desktop",
+        "role": "owner",
+        "kind": "save-reply-lost"
+      },
+      {
+        "profile": "desktop",
+        "role": "owner",
+        "kind": "refresh-not-sent"
+      },
+      {
+        "profile": "desktop",
+        "role": "owner",
+        "kind": "save-not-sent"
+      },
+      {
+        "profile": "desktop",
+        "role": "owner",
+        "kind": "cancel-reply-lost"
+      },
+      {
+        "profile": "desktop",
+        "role": "owner",
+        "kind": "review-reply-lost"
+      },
+      {
+        "profile": "desktop",
+        "role": "child",
+        "kind": "cancel-reply-lost"
+      },
+      {
+        "profile": "desktop",
+        "role": "owner",
+        "kind": "save-reply-lost"
+      },
+      {
+        "profile": "desktop",
+        "role": "owner",
+        "kind": "review-reply-lost"
+      },
+      {
+        "profile": "desktop",
+        "role": "child",
+        "kind": "cancel-reply-lost"
+      },
+      {
+        "profile": "desktop",
+        "role": "owner",
+        "kind": "save-not-sent"
+      },
+      {
+        "profile": "phone",
+        "role": "owner",
+        "kind": "save-reply-lost"
+      },
+      {
+        "profile": "phone",
+        "role": "owner",
+        "kind": "save-reply-lost"
+      },
+      {
+        "profile": "phone",
+        "role": "owner",
+        "kind": "refresh-not-sent"
+      },
+      {
+        "profile": "phone",
+        "role": "owner",
+        "kind": "save-not-sent"
+      },
+      {
+        "profile": "phone",
+        "role": "owner",
+        "kind": "cancel-reply-lost"
+      },
+      {
+        "profile": "phone",
+        "role": "owner",
+        "kind": "review-reply-lost"
+      },
+      {
+        "profile": "phone",
+        "role": "child",
+        "kind": "cancel-reply-lost"
+      },
+      {
+        "profile": "phone",
+        "role": "owner",
+        "kind": "save-reply-lost"
+      },
+      {
+        "profile": "phone",
+        "role": "owner",
+        "kind": "review-reply-lost"
+      },
+      {
+        "profile": "phone",
+        "role": "child",
+        "kind": "cancel-reply-lost"
+      },
+      {
+        "profile": "phone",
+        "role": "owner",
+        "kind": "save-not-sent"
+      }
+    ],
+    "application_inputs_sha256": "80f07dc9e3c7ba96c8e378d978cccfb3d11d682e15b34e588cd19043463ef4ee",
+    "source_sha256": {
+      "supabase/tests/booking_complete_browser.py": "48b4b3f0dbee60906e021e745a03368c2a0f67c863c1238d67221fa8a9c81bc6",
+      "supabase/migrations/20261201215030_family_converted_hotel_timing_compatibility.sql": "f7a7fcad223ea7b6a31a3a01c1404b37bb6e4c482b74e46a7e079bd65d459350",
+      "supabase/rollback_family_converted_hotel_timing_compatibility.sql": "56271070c7c991e85d0293b8c75672e843615892bcf63c1dfb7baca17e738ecf",
+      "client/tests/browser/booking-complete/fixture.tsx": "5ad1b5c7e475c6fea3e11ec04f2380ea6286adad57e0eb62589538ff56691020",
+      "client/tests/browser/booking-complete/run.mjs": "2a85d1bea7b69cef58530520d313ee0324297537357216fae58773fc7be614f6",
+      "client/tests/browser/booking-complete/index.html": "c1e9e81b83ffa41cdda69f6ea61dedfac038bff91afa2ddcac6e576a03cd27e9"
+    },
+    "product_success_responses_mocked": false,
+    "source_network_requests_outside_owned_services": 0
+  },
+  "frontend": {
+    "shared_legacy_reference_venue_guidance": true,
+    "explicit_venue_preflight_before_journaling": true,
+    "new_desktop_phone_and_reference_cases": 4,
+    "normal_admission": false
+  },
+  "backend": {
+    "local_candidate_schema": 230,
+    "new_migrations": 1,
+    "function_bodies_modified": 1,
+    "ACLs_modified": 0,
+    "hosted_applied": false,
+    "normal_admission": false
+  },
+  "boundaries": {
+    "default_App_bootstrap": false,
+    "service_worker": false,
+    "official_mobile": false,
+    "physical_device": false,
+    "normal_read_profile_changed": false,
+    "normal_writer_reviewer_admission_changed": false,
+    "independent_file_cost_import_features_admitted": false
+  },
+  "production": {
+    "schema_last_qualified": 210,
+    "hosted_observation_this_batch": false,
+    "hosted_mutations": 0
+  },
+  "source_sha256": {
+    "client/src/integrations/family/BookingConversionFields.tsx": "af816677c22f1dbfdec16143393dc5eadb92c481b9576261d7befe22a4a3b30d",
+    "client/src/integrations/family/bookingConversionDraft.ts": "cf61284d4a18e57da13eb6ab0bbc045c7deac2617b0fe14c7a51945947923795",
+    "client/src/integrations/family/bookingConversionForm.test.tsx": "76b15811aa98a6af6852a13922e626724110e71613e65988aaabea28f3c0241f",
+    "client/tests/browser/booking-complete/README.md": "a243fe4b10a37963aebf2a75abfe18352a87af443663d666c17679b5177679c3",
+    "client/tests/browser/booking-complete/fixture.tsx": "5ad1b5c7e475c6fea3e11ec04f2380ea6286adad57e0eb62589538ff56691020",
+    "client/tests/browser/booking-complete/index.html": "c1e9e81b83ffa41cdda69f6ea61dedfac038bff91afa2ddcac6e576a03cd27e9",
+    "client/tests/browser/booking-complete/run.mjs": "2a85d1bea7b69cef58530520d313ee0324297537357216fae58773fc7be614f6",
+    "docs/family-integration/complete-booking-acceptance.md": "1635a38ea4477fcdd9f140ee094ee264ac63010c596742608f49061d319758ba",
+    "supabase/migrations/20261201215030_family_converted_hotel_timing_compatibility.sql": "f7a7fcad223ea7b6a31a3a01c1404b37bb6e4c482b74e46a7e079bd65d459350",
+    "supabase/rollback_family_converted_hotel_timing_compatibility.sql": "56271070c7c991e85d0293b8c75672e843615892bcf63c1dfb7baca17e738ecf",
+    "supabase/tests/booking_complete_browser.py": "48b4b3f0dbee60906e021e745a03368c2a0f67c863c1238d67221fa8a9c81bc6"
+  },
+  "owned_fixture_cleanup": {
+    "only_owned_resources_removed": true,
+    "RAM_released": true,
+    "source_untouched": true,
+    "hosted_changes": 0
+  },
+  "compatibility_migration": {
+    "format": "family-converted-hotel-compatibility-proof.v1",
+    "checks": [
+      {
+        "name": "reproduced schema229 title-only edit refusal after classified hotel conversion",
+        "passed": true
+      },
+      {
+        "name": "injected migration failure restores all bodies ACLs and business facts",
+        "passed": true
+      },
+      {
+        "name": "exactly one private validation body changes and every ACL stays exact",
+        "passed": true
+      },
+      {
+        "name": "explicit rollback restores schema229 body exactly and reapply is deterministic without data changes",
+        "passed": true
+      },
+      {
+        "name": "same v5 header original succeeds once after the fix and retains exact clock intent and instants",
+        "passed": true
+      },
+      {
+        "name": "existing v5 hotel proposal review retains precise classified clocks without a new protocol",
+        "passed": true
+      },
+      {
+        "name": "old hotel calendar replacement is refused as a whole even with matching submitted dates",
+        "passed": true
+      },
+      {
+        "name": "unqualified clock updates remain rejected by existing timing guards",
+        "passed": true
+      },
+      {
+        "name": "stale complete hotel observations still refuse without rebasing or partial writes",
+        "passed": true
+      }
+    ],
+    "passed": 9,
+    "failed": 0,
+    "new_migrations": 1,
+    "changed_private_function": "family_auth.check_booking_unit_current_v4(jsonb)",
+    "all_other_bodies_and_all_ACLs_unchanged": true,
+    "migration_failure_rollback": true,
+    "explicit_rollback_reapply": true,
+    "real_Auth_TOTP_PostgREST": true,
+    "hosted_changes": 0
+  },
+  "qualification_corrections": [
+    "Preserve the original hotel cohort option names when copying the new public fixture.",
+    "Use a distinct synthetic lodging for an owned arrival; matching existing stops can legitimately be reused.",
+    "Detaching preserves stay business facts and arrival identity while observation revisions correctly advance.",
+    "A normalized venue can still have legacy hotel_id/place_id references; the form must mirror the server requirement to confirm the venue before journaling.",
+    "Full browser acceptance exposed the old unconditional timing-row rejection for converted hotels; add the exact private compatibility migration and reverse patch before admission.",
+    "Wrap the fixture-only expense callback in its void handler and keep a legacy callback tripwire and immediate guard assertions."
+  ],
+  "limits": [
+    "Candidate-only headless Chrome desktop and touch phone viewport acceptance; default startup, physical devices, official mobile and service-worker flows remain separate gates.",
+    "Files, costs and import effects stay explicitly unavailable and refuse whole booking saves. Their complete independent feature work remains in the delivery plan.",
+    "The schema230 cohort remains opt-in; B02e4 must qualify normal admission, compatibility and controlled rollout.",
+    "Production schema210 is last-qualified history, not a fresh hosted observation. Twenty pending migrations remain local and TREK v5.2.2 stays deferred."
+  ],
+  "private_component": {
+    "previous_exclusions": 811,
+    "previous_rows_and_bytes_preserved": 811,
+    "new_private_paths": [
+      "supabase/tests/booking_complete_browser.py",
+      "supabase/migrations/20261201215030_family_converted_hotel_timing_compatibility.sql",
+      "supabase/rollback_family_converted_hotel_timing_compatibility.sql"
+    ],
+    "private_exclusions": 814,
+    "all_browser_fixture_runner_test_index_README_and_build_source_retained": true
+  },
+  "source_published": false,
+  "Cloudflare_activated": false,
+  "QA_reactivations": 0,
+  "next": "B02e4: verify default website admission and retained-client compatibility for the complete schema230 booking cohort, then prepare controlled recovery/cutover and rollout. C5 full native desktop/phone candidate acceptance is locally qualified. Normal admission remains held; TREK v5.2.2 stays deferred."
+}

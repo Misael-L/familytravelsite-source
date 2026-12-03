@@ -1,3 +1,4 @@
+import { familyBookingProposalOnly } from '../../../integrations/family/uiPermissions'
 import type { CSSProperties, ReactNode } from 'react'
 import { AlertCircle, ChevronDown, ChevronUp, FileText, Plane } from 'lucide-react'
 import type { Reservation, TripFile } from '../../../types'
@@ -116,7 +117,7 @@ export function StatusDot({ r, canToggle, onToggle, size = 8 }: { r: Reservation
   const { t } = useTranslation()
   const tone = toneOf(r)
   const dot = <span className="block flex-none rounded-full" style={{ width: size, height: size, background: toneColor(tone) }} />
-  if (!canToggle || tone === 'transit') return <span className="grid h-[22px] w-[22px] flex-none place-items-center">{dot}</span>
+  if (!canToggle || familyBookingProposalOnly() || tone === 'transit') return <span className="grid h-[22px] w-[22px] flex-none place-items-center">{dot}</span>
   const next = tone === 'confirmed' ? t('reservations.pending') : t('reservations.confirmed')
   const label = t('reservations.status.switchTo', { status: next })
   return (
@@ -205,6 +206,7 @@ export function AirTrailPill({ r, pill = false }: { r: Reservation; pill?: boole
 
 /** A round 26 px action on a card head, quiet until the card is hovered or focused. */
 export function RoundAction({ label, onClick, children, danger = false }: { label: string; onClick: () => void; children: ReactNode; danger?: boolean }) {
+  if (danger && familyBookingProposalOnly()) return null
   return (
     <Tooltip label={label}>
       <button

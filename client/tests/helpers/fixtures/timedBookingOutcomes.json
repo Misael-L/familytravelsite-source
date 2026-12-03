@@ -1,0 +1,430 @@
+{
+  "approved_outcome_case": {
+    "command": {
+      "format": "family.booking-unit.v3",
+      "publication": "propose",
+      "operation_id": "7bb25e2b-a1f5-4045-9a9a-06056754b1bf",
+      "reservation_id": "7baeb720-7c80-45a4-88ca-404a5c1a4d2f",
+      "scope": {
+        "layer": "published",
+        "trip_id": "037d1ea6-9b73-4436-92b9-b8e053c92e3b",
+        "user_id": "b737f38a-1ce5-4f5b-8f9f-73440441146e",
+        "version": 1,
+        "family_id": "49836865-6613-49ab-88b5-5b90c3fd661f",
+        "person_id": "10b71b16-d7fa-40c6-b3c5-80151483c9b6",
+        "session_id": "cb595f60-c1e8-4820-9dd2-444b1f939f1d"
+      },
+      "observation": {
+        "days_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "state_sha256": "45f3c716c31d6ee410a88adbab83948c8fe732316cdf37ee27051b2949e38ab9",
+        "roster_sha256": "8fbb33a586e6afe2a4bd1eb6d3229b7574148500745c76af2cc3879e84c949ac",
+        "trip_revision": 4,
+        "references_sha256": "7da919def75e0aee3fe2948d2a64e8a35a61bec92ce77a348202ffde038f56bc"
+      },
+      "action": "update",
+      "booking": {
+        "title": "Proposed complete clock",
+        "timing": {
+          "intent": {
+            "format": "family.ordinary-booking-timing.v1",
+            "time_zone": "UTC",
+            "start": {
+              "date": {
+                "kind": "civil",
+                "value": "2027-04-01"
+              },
+              "local_time": "09:00",
+              "utc_offset_seconds": 0
+            },
+            "end": {
+              "date": {
+                "kind": "unspecified"
+              },
+              "local_time": null,
+              "utc_offset_seconds": null
+            }
+          },
+          "legacy_replacement_reason": null
+        }
+      },
+      "travelers": [
+        "10b71b16-d7fa-40c6-b3c5-80151483c9b6"
+      ]
+    },
+    "outcome": {
+      "format": "family.booking-unit-outcome.v3",
+      "status": "committed",
+      "trip_id": "037d1ea6-9b73-4436-92b9-b8e053c92e3b",
+      "operation_id": "7bb25e2b-a1f5-4045-9a9a-06056754b1bf",
+      "current_scope": {
+        "layer": "published",
+        "trip_id": "037d1ea6-9b73-4436-92b9-b8e053c92e3b",
+        "user_id": "b737f38a-1ce5-4f5b-8f9f-73440441146e",
+        "version": 1,
+        "family_id": "49836865-6613-49ab-88b5-5b90c3fd661f",
+        "person_id": "10b71b16-d7fa-40c6-b3c5-80151483c9b6",
+        "session_id": "cb595f60-c1e8-4820-9dd2-444b1f939f1d"
+      },
+      "reservation_id": "7baeb720-7c80-45a4-88ca-404a5c1a4d2f",
+      "acknowledgement": {
+        "action": "update",
+        "format": "family.booking-unit-receipt.v1",
+        "status": "committed",
+        "changed": true,
+        "trip_id": "037d1ea6-9b73-4436-92b9-b8e053c92e3b",
+        "operation_id": "7bb25e2b-a1f5-4045-9a9a-06056754b1bf",
+        "reservation_id": "7baeb720-7c80-45a4-88ca-404a5c1a4d2f",
+        "read_current_required": true
+      }
+    }
+  },
+  "rejected_outcome_case": {
+    "command": {
+      "format": "family.booking-unit.v3",
+      "publication": "propose",
+      "operation_id": "f3dbb82d-dccd-4f31-beb4-916d97e47eff",
+      "reservation_id": "49ca8720-c7d4-4767-8357-76210636a624",
+      "scope": {
+        "layer": "published",
+        "trip_id": "0481c770-fa00-490a-8ed7-9153b08697a1",
+        "user_id": "b737f38a-1ce5-4f5b-8f9f-73440441146e",
+        "version": 1,
+        "family_id": "49836865-6613-49ab-88b5-5b90c3fd661f",
+        "person_id": "10b71b16-d7fa-40c6-b3c5-80151483c9b6",
+        "session_id": "cb595f60-c1e8-4820-9dd2-444b1f939f1d"
+      },
+      "observation": {
+        "days_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "state_sha256": "67c8beda9e2fdde654481c4ce78f23dc951a8d9b7dc8064075d29f3ff5e98ba6",
+        "roster_sha256": "8fbb33a586e6afe2a4bd1eb6d3229b7574148500745c76af2cc3879e84c949ac",
+        "trip_revision": 4,
+        "references_sha256": "7da919def75e0aee3fe2948d2a64e8a35a61bec92ce77a348202ffde038f56bc"
+      },
+      "action": "update",
+      "booking": {
+        "title": "Proposed complete clock",
+        "timing": {
+          "intent": {
+            "format": "family.ordinary-booking-timing.v1",
+            "time_zone": null,
+            "start": {
+              "date": {
+                "kind": "unspecified"
+              },
+              "local_time": null,
+              "utc_offset_seconds": null
+            },
+            "end": {
+              "date": {
+                "kind": "unspecified"
+              },
+              "local_time": null,
+              "utc_offset_seconds": null
+            }
+          },
+          "legacy_replacement_reason": null
+        }
+      },
+      "travelers": [
+        "10b71b16-d7fa-40c6-b3c5-80151483c9b6"
+      ]
+    },
+    "outcome": {
+      "format": "family.booking-unit-outcome.v3",
+      "status": "rejected",
+      "trip_id": "0481c770-fa00-490a-8ed7-9153b08697a1",
+      "operation_id": "f3dbb82d-dccd-4f31-beb4-916d97e47eff",
+      "current_scope": {
+        "layer": "published",
+        "trip_id": "0481c770-fa00-490a-8ed7-9153b08697a1",
+        "user_id": "b737f38a-1ce5-4f5b-8f9f-73440441146e",
+        "version": 1,
+        "family_id": "49836865-6613-49ab-88b5-5b90c3fd661f",
+        "person_id": "10b71b16-d7fa-40c6-b3c5-80151483c9b6",
+        "session_id": "cb595f60-c1e8-4820-9dd2-444b1f939f1d"
+      },
+      "reservation_id": "49ca8720-c7d4-4767-8357-76210636a624",
+      "acknowledgement": {
+        "action": "update",
+        "format": "family.booking-unit-receipt.v1",
+        "status": "rejected",
+        "changed": false,
+        "trip_id": "0481c770-fa00-490a-8ed7-9153b08697a1",
+        "operation_id": "f3dbb82d-dccd-4f31-beb4-916d97e47eff",
+        "reservation_id": "49ca8720-c7d4-4767-8357-76210636a624",
+        "read_current_required": true
+      }
+    }
+  },
+  "withdrawn_outcome_case": {
+    "command": {
+      "format": "family.booking-unit.v3",
+      "publication": "propose",
+      "operation_id": "266f5145-02b4-4e70-ba23-904a52ae72ec",
+      "reservation_id": "49ca8720-c7d4-4767-8357-76210636a624",
+      "scope": {
+        "layer": "published",
+        "trip_id": "0481c770-fa00-490a-8ed7-9153b08697a1",
+        "user_id": "b737f38a-1ce5-4f5b-8f9f-73440441146e",
+        "version": 1,
+        "family_id": "49836865-6613-49ab-88b5-5b90c3fd661f",
+        "person_id": "10b71b16-d7fa-40c6-b3c5-80151483c9b6",
+        "session_id": "cb595f60-c1e8-4820-9dd2-444b1f939f1d"
+      },
+      "observation": {
+        "days_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "state_sha256": "67c8beda9e2fdde654481c4ce78f23dc951a8d9b7dc8064075d29f3ff5e98ba6",
+        "roster_sha256": "8fbb33a586e6afe2a4bd1eb6d3229b7574148500745c76af2cc3879e84c949ac",
+        "trip_revision": 4,
+        "references_sha256": "7da919def75e0aee3fe2948d2a64e8a35a61bec92ce77a348202ffde038f56bc"
+      },
+      "action": "update",
+      "booking": {
+        "title": "Proposed complete clock",
+        "timing": {
+          "intent": {
+            "format": "family.ordinary-booking-timing.v1",
+            "time_zone": null,
+            "start": {
+              "date": {
+                "kind": "unspecified"
+              },
+              "local_time": null,
+              "utc_offset_seconds": null
+            },
+            "end": {
+              "date": {
+                "kind": "unspecified"
+              },
+              "local_time": null,
+              "utc_offset_seconds": null
+            }
+          },
+          "legacy_replacement_reason": null
+        }
+      },
+      "travelers": [
+        "10b71b16-d7fa-40c6-b3c5-80151483c9b6"
+      ]
+    },
+    "outcome": {
+      "format": "family.booking-unit-outcome.v3",
+      "status": "cancelled",
+      "trip_id": "0481c770-fa00-490a-8ed7-9153b08697a1",
+      "operation_id": "266f5145-02b4-4e70-ba23-904a52ae72ec",
+      "current_scope": {
+        "layer": "published",
+        "trip_id": "0481c770-fa00-490a-8ed7-9153b08697a1",
+        "user_id": "b737f38a-1ce5-4f5b-8f9f-73440441146e",
+        "version": 1,
+        "family_id": "49836865-6613-49ab-88b5-5b90c3fd661f",
+        "person_id": "10b71b16-d7fa-40c6-b3c5-80151483c9b6",
+        "session_id": "cb595f60-c1e8-4820-9dd2-444b1f939f1d"
+      },
+      "reservation_id": "49ca8720-c7d4-4767-8357-76210636a624",
+      "acknowledgement": {
+        "action": "update",
+        "format": "family.booking-unit-receipt.v1",
+        "status": "cancelled",
+        "changed": false,
+        "trip_id": "0481c770-fa00-490a-8ed7-9153b08697a1",
+        "operation_id": "266f5145-02b4-4e70-ba23-904a52ae72ec",
+        "reservation_id": "49ca8720-c7d4-4767-8357-76210636a624",
+        "read_current_required": true
+      }
+    }
+  },
+  "cancelled_outcome_case": {
+    "command": {
+      "format": "family.booking-unit.v3",
+      "publication": "direct",
+      "operation_id": "e00bde02-6c0d-4750-a46e-7a73d1bba3d2",
+      "reservation_id": "784d2fa9-05ac-4073-a964-4ab53f16e215",
+      "scope": {
+        "layer": "published",
+        "trip_id": "728189e0-ce5b-41df-affd-02113ce66209",
+        "user_id": "cee01ff4-759c-49d1-82f0-b26a65fc418b",
+        "version": 1,
+        "family_id": "49836865-6613-49ab-88b5-5b90c3fd661f",
+        "person_id": "ab27ffd8-8099-4b1f-b01d-f805b90abaee",
+        "session_id": "657bff28-8f33-49c6-92fe-0c57bb499550"
+      },
+      "observation": {
+        "days_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "state_sha256": "4baf6af3b4b56106596fdd111e0fbd8bddd403b5c8c415df829c9486d5acb338",
+        "roster_sha256": "8fbb33a586e6afe2a4bd1eb6d3229b7574148500745c76af2cc3879e84c949ac",
+        "trip_revision": 4,
+        "references_sha256": "7da919def75e0aee3fe2948d2a64e8a35a61bec92ce77a348202ffde038f56bc"
+      },
+      "action": "update",
+      "booking": {
+        "timing": {
+          "intent": {
+            "format": "family.ordinary-booking-timing.v1",
+            "time_zone": null,
+            "start": {
+              "date": {
+                "kind": "unspecified"
+              },
+              "local_time": null,
+              "utc_offset_seconds": null
+            },
+            "end": {
+              "date": {
+                "kind": "unspecified"
+              },
+              "local_time": null,
+              "utc_offset_seconds": null
+            }
+          },
+          "legacy_replacement_reason": null
+        }
+      },
+      "travelers": []
+    },
+    "outcome": {
+      "format": "family.booking-unit-outcome.v3",
+      "status": "cancelled",
+      "trip_id": "728189e0-ce5b-41df-affd-02113ce66209",
+      "operation_id": "e00bde02-6c0d-4750-a46e-7a73d1bba3d2",
+      "current_scope": {
+        "layer": "published",
+        "trip_id": "728189e0-ce5b-41df-affd-02113ce66209",
+        "user_id": "cee01ff4-759c-49d1-82f0-b26a65fc418b",
+        "version": 1,
+        "family_id": "49836865-6613-49ab-88b5-5b90c3fd661f",
+        "person_id": "ab27ffd8-8099-4b1f-b01d-f805b90abaee",
+        "session_id": "657bff28-8f33-49c6-92fe-0c57bb499550"
+      },
+      "reservation_id": "784d2fa9-05ac-4073-a964-4ab53f16e215",
+      "acknowledgement": null
+    }
+  },
+  "review_view": {
+    "days": [],
+    "scope": {
+      "layer": "published",
+      "trip_id": "0ba443b8-5722-423c-98b9-de16e979dcec",
+      "user_id": "cee01ff4-759c-49d1-82f0-b26a65fc418b",
+      "version": 1,
+      "family_id": "49836865-6613-49ab-88b5-5b90c3fd661f",
+      "person_id": "ab27ffd8-8099-4b1f-b01d-f805b90abaee",
+      "session_id": "657bff28-8f33-49c6-92fe-0c57bb499550"
+    },
+    "format": "family.booking-unit-review-view.v3",
+    "roster": [
+      {
+        "active": true,
+        "is_guest": false,
+        "person_id": "10b71b16-d7fa-40c6-b3c5-80151483c9b6",
+        "display_name": "Synthetic booking actor"
+      },
+      {
+        "active": true,
+        "is_guest": false,
+        "person_id": "ab27ffd8-8099-4b1f-b01d-f805b90abaee",
+        "display_name": "Synthetic booking actor"
+      }
+    ],
+    "current": [
+      {
+        "state": {
+          "venue": {
+            "location_id": null,
+            "address_text": null
+          },
+          "timing": null,
+          "booking": {
+            "dates": {
+              "trip_id": "0ba443b8-5722-423c-98b9-de16e979dcec",
+              "end_date": null,
+              "revision": 1,
+              "end_day_id": null,
+              "start_date": null,
+              "start_day_id": null,
+              "reservation_id": "b5af69ee-3c0b-416d-acee-29743375e478"
+            },
+            "record": {
+              "id": "b5af69ee-3c0b-416d-acee-29743375e478",
+              "url": null,
+              "type": "event",
+              "notes": null,
+              "title": "Allocation booking",
+              "status": "pending",
+              "ends_at": null,
+              "trip_id": "0ba443b8-5722-423c-98b9-de16e979dcec",
+              "hotel_id": null,
+              "metadata": {},
+              "place_id": null,
+              "starts_at": null,
+              "time_zone": null,
+              "created_at": "2026-12-01T14:04:49.088076+00:00",
+              "sort_order": 0,
+              "updated_at": "2026-12-01T14:04:49.088076+00:00",
+              "timing_kind": "untimed",
+              "end_trip_day_id": null,
+              "schedule_item_id": null,
+              "confirmation_code": null,
+              "start_trip_day_id": null
+            }
+          },
+          "travelers": [],
+          "legacy_original_retained": false
+        },
+        "reservation_id": "b5af69ee-3c0b-416d-acee-29743375e478"
+      }
+    ],
+    "revision": 4,
+    "proposals": [
+      {
+        "id": "753646bc-c4c7-47e1-9084-ec3f1d68ee81",
+        "intent": {
+          "action": "update",
+          "booking": {
+            "title": "Proposed complete clock",
+            "timing": {
+              "intent": {
+                "end": {
+                  "date": {
+                    "kind": "unspecified"
+                  },
+                  "local_time": null,
+                  "utc_offset_seconds": null
+                },
+                "start": {
+                  "date": {
+                    "kind": "civil",
+                    "value": "2027-04-01"
+                  },
+                  "local_time": "09:00",
+                  "utc_offset_seconds": 0
+                },
+                "format": "family.ordinary-booking-timing.v1",
+                "time_zone": "UTC"
+              },
+              "legacy_replacement_reason": null
+            }
+          },
+          "travelers": [
+            "10b71b16-d7fa-40c6-b3c5-80151483c9b6"
+          ],
+          "publication": "propose",
+          "reservation_id": "b5af69ee-3c0b-416d-acee-29743375e478"
+        },
+        "status": "proposed",
+        "protocol": "family.booking-unit.v3",
+        "can_review": true,
+        "resolution": null,
+        "operation_id": "f8d974e6-54a8-4554-90ea-d1aa6474f5f0",
+        "own_original": null,
+        "command_sha256": "131f5d06a975749c1692bf9af1e9c16a202351ee3413471f426909a7ba18d30e",
+        "author_person_id": "10b71b16-d7fa-40c6-b3c5-80151483c9b6"
+      }
+    ],
+    "references": {
+      "visits": [],
+      "locations": []
+    },
+    "native_controls": false
+  }
+}

@@ -16,10 +16,12 @@ const original: FamilySession = {
 };
 function deferred<T>() {
   let resolve!: (v: T) => void;
-  const promise = new Promise<T>((r) => {
+  let reject!: (error: Error) => void;
+  const promise = new Promise<T>((r, fail) => {
     resolve = r;
+    reject = fail;
   });
-  return { promise, resolve };
+  return { promise, resolve, reject };
 }
 function fileRecord(): Awaited<ReturnType<typeof familyReaders.files.listTripFiles>>[number] {
   return {
@@ -105,6 +107,203 @@ beforeEach(() => {
 });
 
 describe('Family context through actual repository and HTTP orchestration', () => {
+  it('shares pending canonical/native headers with core, then reads a fresh settled header', async () => {
+    const f = fixture(), wait = deferred<ReturnType<typeof f.row>>();
+    const native = (await f.repo.views()).ids.register('trip', trip);
+    f.readers.trips.fetchTripById.mockReturnValueOnce(wait.promise);
+    const first = f.repo.tripHeader(trip), second = f.repo.tripHeader(native), core = f.repo.core(trip);
+    await vi.waitFor(() => expect(f.readers.trips.fetchTripById).toHaveBeenCalledOnce());
+    wait.resolve(f.row());
+    const [a, b, c] = await Promise.all([first, second, core]);
+    expect(a).toEqual(f.row());
+    expect(b).toBe(a);
+    expect(c.trip).toBe(a);
+    expect(f.readers.trips.fetchTripById).toHaveBeenCalledOnce();
+    const changed = { ...f.row(), title: 'Fresh header' };
+    f.readers.trips.fetchTripById.mockResolvedValueOnce(changed);
+    expect(await f.repo.tripHeader(trip)).toEqual(changed);
+    expect(f.readers.trips.fetchTripById).toHaveBeenCalledTimes(2);
+  });
+  it('evicts a shared header failure so the next caller retries the actual reader', async () => {
+    const f = fixture(), wait = deferred<ReturnType<typeof f.row>>();
+    f.readers.trips.fetchTripById.mockReturnValueOnce(wait.promise);
+    const failed = Promise.all([
+      expect(f.repo.tripHeader(trip)).rejects.toThrow('Header unavailable'),
+      expect(f.repo.tripHeader(trip)).rejects.toThrow('Header unavailable'),
+    ]);
+    await vi.waitFor(() => expect(f.readers.trips.fetchTripById).toHaveBeenCalledOnce());
+    wait.reject(new Error('Header unavailable'));
+    await failed;
+    expect(await f.repo.tripHeader(trip)).toEqual(f.row());
+    expect(f.readers.trips.fetchTripById).toHaveBeenCalledTimes(2);
+  });
+  it.each(['missing', 'trip', 'family'])(
+    'fails closed for a shared %s header and never retains the denied result', async kind => {
+      const f = fixture();
+      type Header = Awaited<ReturnType<typeof familyReaders.trips.fetchTripById>>;
+      const wait = deferred<Header>();
+      vi.spyOn(f.repo.readers.trips, 'fetchTripById').mockReturnValueOnce(wait.promise);
+      const refused = Promise.all([
+        expect(f.repo.tripHeader(trip)).rejects.toMatchObject({ status: 403, code: 'trip_scope_unavailable' }),
+        expect(f.repo.tripHeader(trip)).rejects.toMatchObject({ status: 403, code: 'trip_scope_unavailable' }),
+        expect(f.repo.core(trip)).rejects.toMatchObject({ status: 403, code: 'trip_scope_unavailable' }),
+      ]);
+      await vi.waitFor(() => expect(f.readers.trips.fetchTripById).toHaveBeenCalledOnce());
+      wait.resolve(kind === 'missing' ? null : { ...f.row(), [kind === 'trip' ? 'id' : 'family_id']: id(90) });
+      await refused;
+      expect(await f.repo.tripHeader(trip)).toEqual(f.row());
+      expect(f.readers.trips.fetchTripById).toHaveBeenCalledTimes(2);
+    }
+  );
+  it.each(['user', 'person', 'family', 'source', 'layer', 'invalidate', 'clear'])(
+    'rejects old shared headers after %s changes without evicting their replacement', async kind => {
+      const f = fixture(), old = deferred<ReturnType<typeof f.row>>(), next = deferred<ReturnType<typeof f.row>>();
+      const originalRow = f.row();
+      f.readers.trips.fetchTripById.mockReturnValueOnce(old.promise).mockReturnValueOnce(next.promise);
+      const refused = Promise.all([
+        expect(f.repo.tripHeader(trip)).rejects.toMatchObject({ status: 409 }),
+        expect(f.repo.tripHeader(trip)).rejects.toMatchObject({ status: 409 }),
+      ]);
+      await vi.waitFor(() => expect(f.readers.trips.fetchTripById).toHaveBeenCalledOnce());
+      if (kind === 'invalidate') f.repo.invalidate(trip);
+      else if (kind === 'clear') f.repo.clear();
+      else f.change(kind);
+      const replacement = f.repo.tripHeader(trip);
+      await vi.waitFor(() => expect(f.readers.trips.fetchTripById).toHaveBeenCalledTimes(2));
+      old.resolve(originalRow);
+      await refused;
+      const joined = f.repo.tripHeader(trip);
+      await new Promise(resolve => setTimeout(resolve, 0));
+      expect(f.readers.trips.fetchTripById).toHaveBeenCalledTimes(2);
+      next.resolve(f.row());
+      expect(await replacement).toEqual(f.row());
+      expect(await joined).toEqual(f.row());
+      expect(f.readers.trips.fetchTripById).toHaveBeenCalledTimes(2);
+    }
+  );
+  it('does not let a rejected old header evict the pending replacement', async () => {
+    const f = fixture(), old = deferred<ReturnType<typeof f.row>>(), next = deferred<ReturnType<typeof f.row>>();
+    f.readers.trips.fetchTripById.mockReturnValueOnce(old.promise).mockReturnValueOnce(next.promise);
+    const refused = expect(f.repo.tripHeader(trip)).rejects.toMatchObject({ status: 409 });
+    await vi.waitFor(() => expect(f.readers.trips.fetchTripById).toHaveBeenCalledOnce());
+    f.repo.invalidate(trip);
+    const replacement = f.repo.tripHeader(trip);
+    await vi.waitFor(() => expect(f.readers.trips.fetchTripById).toHaveBeenCalledTimes(2));
+    old.reject(new Error('Old read failed'));
+    await refused;
+    const joined = f.repo.tripHeader(trip);
+    await new Promise(resolve => setTimeout(resolve, 0));
+    expect(f.readers.trips.fetchTripById).toHaveBeenCalledTimes(2);
+    next.resolve(f.row());
+    expect(await replacement).toEqual(await joined);
+    expect(f.readers.trips.fetchTripById).toHaveBeenCalledTimes(2);
+  });
+  it.each(['claim', 'release'])(
+    'detaches a pending header on controller %s without old cleanup removing the new read', async kind => {
+      const f = fixture(), old = deferred<ReturnType<typeof f.row>>(), next = deferred<ReturnType<typeof f.row>>();
+      let release = kind === 'release' ? f.repo.claimPlannerController() : undefined;
+      f.readers.trips.fetchTripById.mockReturnValueOnce(old.promise).mockReturnValueOnce(next.promise);
+      const first = f.repo.tripHeader(trip);
+      await vi.waitFor(() => expect(f.readers.trips.fetchTripById).toHaveBeenCalledOnce());
+      if (kind === 'claim') release = f.repo.claimPlannerController();
+      if (!release) throw new Error('Expected an owned planner controller');
+      if (kind === 'release') release();
+      const replacement = f.repo.tripHeader(trip);
+      await vi.waitFor(() => expect(f.readers.trips.fetchTripById).toHaveBeenCalledTimes(2));
+      old.resolve(f.row());
+      await first;
+      const joined = f.repo.tripHeader(trip);
+      await new Promise(resolve => setTimeout(resolve, 0));
+      expect(f.readers.trips.fetchTripById).toHaveBeenCalledTimes(2);
+      next.resolve(f.row());
+      expect(await replacement).toEqual(await joined);
+      expect(f.readers.trips.fetchTripById).toHaveBeenCalledTimes(2);
+      release();
+    }
+  );
+  it('keeps different Trips independent, including invalidation of only one pending header', async () => {
+    const f = fixture(), other = id(20);
+    const a = deferred<ReturnType<typeof f.row>>(), b = deferred<ReturnType<typeof f.row>>();
+    vi.spyOn(f.repo.readers.trips, 'fetchTripById').mockImplementation(value => value === trip ? a.promise : b.promise);
+    const refused = expect(f.repo.tripHeader(trip)).rejects.toMatchObject({ status: 409 });
+    const second = f.repo.tripHeader(other);
+    await vi.waitFor(() => expect(f.readers.trips.fetchTripById).toHaveBeenCalledTimes(2));
+    expect(f.readers.trips.fetchTripById).toHaveBeenCalledWith(trip);
+    expect(f.readers.trips.fetchTripById).toHaveBeenCalledWith(other);
+    f.repo.invalidate(trip);
+    const joined = f.repo.tripHeader(other);
+    await new Promise(resolve => setTimeout(resolve, 0));
+    expect(f.readers.trips.fetchTripById).toHaveBeenCalledTimes(2);
+    a.resolve(f.row());
+    b.resolve({ ...f.row(), id: other });
+    await refused;
+    expect((await second).id).toBe(other);
+    expect(await joined).toEqual(await second);
+    expect(f.readers.trips.fetchTripById).toHaveBeenCalledTimes(2);
+  });
+  it('rejects a header across a layer change even when the layer returns to its original value', async () => {
+    const f = fixture(), wait = deferred<ReturnType<typeof f.row>>();
+    f.readers.trips.fetchTripById.mockReturnValueOnce(wait.promise);
+    const refused = expect(f.repo.tripHeader(trip)).rejects.toMatchObject({ status: 409 });
+    await vi.waitFor(() => expect(f.readers.trips.fetchTripById).toHaveBeenCalledOnce());
+    f.repo.setLayer(trip, 'myDraft');
+    f.repo.setLayer(trip, 'published');
+    wait.resolve(f.row());
+    await refused;
+    expect(await f.repo.tripHeader(trip)).toEqual(f.row());
+    expect(f.readers.trips.fetchTripById).toHaveBeenCalledTimes(2);
+  });
+  it('shares overlapping active/archive list consumers, then performs a fresh read on the next refresh', async () => {
+    const f = fixture(), wait = deferred<Awaited<ReturnType<typeof f.readers.trips.listFamilyTrips>>>();
+    f.readers.trips.listFamilyTrips.mockReturnValueOnce(wait.promise);
+    const active = f.client.get('/trips');
+    const archived = f.client.get('/trips?archived=1');
+    const third = f.client.get('/trips');
+    await vi.waitFor(() => expect(f.readers.trips.listFamilyTrips).toHaveBeenCalledOnce());
+    wait.resolve({ trips: [f.row()], archivedTrips: [{ ...f.row(), id: id(20), is_archived: 1 }] });
+    const results = await Promise.all([active, archived, third]);
+    expect(results[0].data.trips[0].family_uuid).toBe(trip);
+    expect(results[1].data.trips[0].family_uuid).toBe(id(20));
+    expect(results[2].data).toEqual(results[0].data);
+    expect(f.readers.trips.listFamilyTrips).toHaveBeenCalledOnce();
+    await f.client.get('/trips');
+    expect(f.readers.trips.listFamilyTrips).toHaveBeenCalledTimes(2);
+  });
+  it('retries a shared list failure instead of retaining an error or an empty success', async () => {
+    const f = fixture();
+    f.readers.trips.listFamilyTrips.mockRejectedValueOnce(new Error('Read unavailable'));
+    await expect(f.repo.listTrips()).rejects.toThrow('Read unavailable');
+    expect((await f.repo.listTrips()).trips).toHaveLength(1);
+    expect(f.readers.trips.listFamilyTrips).toHaveBeenCalledTimes(2);
+  });
+  it.each(['user', 'person', 'family', 'source', 'invalidate'])(
+    'rejects shared old list completions after %s changes without evicting the replacement read', async kind => {
+      const f = fixture();
+      type List = Awaited<ReturnType<typeof f.readers.trips.listFamilyTrips>>;
+      const old = deferred<List>(), next = deferred<List>(), originalRow = f.row();
+      f.readers.trips.listFamilyTrips.mockReturnValueOnce(old.promise).mockReturnValueOnce(next.promise);
+      const first = f.repo.listTrips(), second = f.repo.listTrips(true);
+      const refused = Promise.all([
+        expect(first).rejects.toMatchObject({ status: 409 }),
+        expect(second).rejects.toMatchObject({ status: 409 }),
+      ]);
+      await vi.waitFor(() => expect(f.readers.trips.listFamilyTrips).toHaveBeenCalledOnce());
+      if (kind === 'invalidate') f.repo.invalidate(trip);
+      else f.change(kind);
+      const replacement = f.repo.listTrips();
+      await vi.waitFor(() => expect(f.readers.trips.listFamilyTrips).toHaveBeenCalledTimes(2));
+      old.resolve({ trips: [originalRow], archivedTrips: [] });
+      await refused;
+      const joined = f.repo.listTrips(true);
+      // Old cleanup must not remove the still-pending replacement.
+      // Let the public async session/view fences finish before releasing it.
+      await new Promise(resolve => setTimeout(resolve, 0));
+      next.resolve({ trips: [f.row()], archivedTrips: [] });
+      expect((await replacement).trips[0].title).toBe(f.row().title);
+      expect((await joined).trips).toEqual([]);
+      expect(f.readers.trips.listFamilyTrips).toHaveBeenCalledTimes(2);
+    }
+  );
   it.each(['person', 'family', 'source'])(
     'replaces cached records for same-account %s changes while preserving numeric IDs',
     async (kind) => {

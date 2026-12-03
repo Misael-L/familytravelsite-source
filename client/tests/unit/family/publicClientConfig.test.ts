@@ -1,3 +1,4 @@
+import primaryPolicy from '../../../corePrimaryProfiles.json';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -453,3 +454,11 @@ describe('reviewed compiler-folded public origin contexts', () => {
     expect(receipt.chunks).toHaveLength(2);
   });
 });
+
+it.each([primaryPolicy.bookingCandidate, primaryPolicy.bookingProduction])(
+  'refuses complete booking profile %s on the isolated fixture source',
+  (profile) => {
+    const input = { ...env(), [primaryPolicy.field]: profile };
+    expect(() => createPublicClientConfigReceipt(bundle(code({ ...fields(), ...input })), '5.1.4', commit, input)).toThrow();
+  }
+);

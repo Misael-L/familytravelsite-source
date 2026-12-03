@@ -1,5 +1,6 @@
 import { FAMILY_AVATAR_BUCKET, SIGNED_URL_EXPIRES_SEC } from '@family/backend/supabase/personAvatars';
 import { TRIP_COVER_PATH, TRIP_COVER_SIGN_SECONDS } from '@family/backend/supabase/tripCovers';
+import { allowsCompleteBookingRpc, isCompleteBookingRequest } from './bookingBoundary';
 import { completePlannerProfileEnabled } from './completePlannerProfile';
 import {
   coreHttpsCombinedProfileEnabled,
@@ -156,7 +157,8 @@ export function assertCoreHttpsPlannerPackingRequest(request: Pick<FamilyRequest
   if (primary === 'blocked') refused(true, primary);
   if (!coreHttpsPlannerPackingProfileEnabled() || ['GET', 'HEAD'].includes(request.method)) return;
   const taskEnabled = coreHttpsCombinedProfileEnabled();
-  if (allowsNativeBooking(request, primary)) return;
+  if (isCompleteBookingRequest(request.method, request.pathname) || allowsNativeBooking(request, primary))
+    return;
   if (
     (primary === 'write' || primary === 'read') &&
     request.method === 'POST' &&
@@ -255,6 +257,7 @@ function allowsRpc(
 ) {
   const name = pathname.match(/^\/rest\/v1\/rpc\/([a-z0-9_]+)$/)?.[1];
   return (
+    allowsCompleteBookingRpc(name, body) ??
     allowsCompletePlannerCandidateRpc(name, body) ??
     allowsDocumentRead(name, primary, body) ??
     allowsCoreRpc(pathname, taskEnabled, primary, body)

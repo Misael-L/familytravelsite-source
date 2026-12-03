@@ -1,0 +1,1411 @@
+{
+  "format": "family-ordinary-booking-timing-vectors.v1",
+  "days": {
+    "first": "a1111111-1111-4111-8111-111111111111",
+    "second": "b2222222-2222-4222-8222-222222222222",
+    "foreign": "c3333333-3333-4333-8333-333333333333"
+  },
+  "cases": [
+    {
+      "name": "explicit empty timing",
+      "timing": {
+        "format": "family.ordinary-booking-timing.v1",
+        "time_zone": null,
+        "start": {
+          "date": {
+            "kind": "unspecified"
+          },
+          "local_time": null,
+          "utc_offset_seconds": null
+        },
+        "end": {
+          "date": {
+            "kind": "unspecified"
+          },
+          "local_time": null,
+          "utc_offset_seconds": null
+        }
+      },
+      "client": true,
+      "server": true,
+      "result": {
+        "format": "family.ordinary-booking-timing-result.v1",
+        "start_utc_microseconds": null,
+        "end_utc_microseconds": null,
+        "start_date": null,
+        "end_date": null,
+        "timing_kind": "untimed",
+        "time_zone": null,
+        "has_unresolved_clock": false
+      }
+    },
+    {
+      "name": "known zone without invented clocks",
+      "timing": {
+        "format": "family.ordinary-booking-timing.v1",
+        "time_zone": "Asia/Tokyo",
+        "start": {
+          "date": {
+            "kind": "unspecified"
+          },
+          "local_time": null,
+          "utc_offset_seconds": null
+        },
+        "end": {
+          "date": {
+            "kind": "unspecified"
+          },
+          "local_time": null,
+          "utc_offset_seconds": null
+        }
+      },
+      "client": true,
+      "server": true,
+      "result": {
+        "format": "family.ordinary-booking-timing-result.v1",
+        "start_utc_microseconds": null,
+        "end_utc_microseconds": null,
+        "start_date": null,
+        "end_date": null,
+        "timing_kind": "untimed",
+        "time_zone": null,
+        "has_unresolved_clock": false
+      }
+    },
+    {
+      "name": "date only has no instant",
+      "timing": {
+        "format": "family.ordinary-booking-timing.v1",
+        "time_zone": "UTC",
+        "start": {
+          "date": {
+            "kind": "civil",
+            "value": "2027-04-01"
+          },
+          "local_time": null,
+          "utc_offset_seconds": null
+        },
+        "end": {
+          "date": {
+            "kind": "unspecified"
+          },
+          "local_time": null,
+          "utc_offset_seconds": null
+        }
+      },
+      "client": true,
+      "server": true,
+      "result": {
+        "format": "family.ordinary-booking-timing-result.v1",
+        "start_utc_microseconds": null,
+        "end_utc_microseconds": null,
+        "start_date": "2027-04-01",
+        "end_date": null,
+        "timing_kind": "untimed",
+        "time_zone": null,
+        "has_unresolved_clock": false
+      }
+    },
+    {
+      "name": "unknown date retains morning clock",
+      "timing": {
+        "format": "family.ordinary-booking-timing.v1",
+        "time_zone": "Asia/Tokyo",
+        "start": {
+          "date": {
+            "kind": "unspecified"
+          },
+          "local_time": "09:00",
+          "utc_offset_seconds": null
+        },
+        "end": {
+          "date": {
+            "kind": "unspecified"
+          },
+          "local_time": null,
+          "utc_offset_seconds": null
+        }
+      },
+      "client": true,
+      "server": true,
+      "result": {
+        "format": "family.ordinary-booking-timing-result.v1",
+        "start_utc_microseconds": null,
+        "end_utc_microseconds": null,
+        "start_date": null,
+        "end_date": null,
+        "timing_kind": "untimed",
+        "time_zone": null,
+        "has_unresolved_clock": true
+      }
+    },
+    {
+      "name": "unspecified end day never infers overnight",
+      "timing": {
+        "format": "family.ordinary-booking-timing.v1",
+        "time_zone": "UTC",
+        "start": {
+          "date": {
+            "kind": "unspecified"
+          },
+          "local_time": "23:00",
+          "utc_offset_seconds": null
+        },
+        "end": {
+          "date": {
+            "kind": "unspecified"
+          },
+          "local_time": "01:00",
+          "utc_offset_seconds": null
+        }
+      },
+      "client": true,
+      "server": true,
+      "result": {
+        "format": "family.ordinary-booking-timing-result.v1",
+        "start_utc_microseconds": null,
+        "end_utc_microseconds": null,
+        "start_date": null,
+        "end_date": null,
+        "timing_kind": "untimed",
+        "time_zone": null,
+        "has_unresolved_clock": true
+      }
+    },
+    {
+      "name": "explicit midnight is a real instant",
+      "timing": {
+        "format": "family.ordinary-booking-timing.v1",
+        "time_zone": "UTC",
+        "start": {
+          "date": {
+            "kind": "civil",
+            "value": "2027-04-01"
+          },
+          "local_time": "00:00",
+          "utc_offset_seconds": 0
+        },
+        "end": {
+          "date": {
+            "kind": "unspecified"
+          },
+          "local_time": null,
+          "utc_offset_seconds": null
+        }
+      },
+      "client": true,
+      "server": true,
+      "result": {
+        "format": "family.ordinary-booking-timing-result.v1",
+        "start_utc_microseconds": "1806537600000000",
+        "end_utc_microseconds": null,
+        "start_date": "2027-04-01",
+        "end_date": null,
+        "timing_kind": "timed",
+        "time_zone": "UTC",
+        "has_unresolved_clock": false
+      }
+    },
+    {
+      "name": "end-only clock remains end-only",
+      "timing": {
+        "format": "family.ordinary-booking-timing.v1",
+        "time_zone": "UTC",
+        "start": {
+          "date": {
+            "kind": "unspecified"
+          },
+          "local_time": null,
+          "utc_offset_seconds": null
+        },
+        "end": {
+          "date": {
+            "kind": "civil",
+            "value": "2027-04-01"
+          },
+          "local_time": "11:30",
+          "utc_offset_seconds": 0
+        }
+      },
+      "client": true,
+      "server": true,
+      "result": {
+        "format": "family.ordinary-booking-timing-result.v1",
+        "start_utc_microseconds": null,
+        "end_utc_microseconds": "1806579000000000",
+        "start_date": null,
+        "end_date": "2027-04-01",
+        "timing_kind": "timed",
+        "time_zone": "UTC",
+        "has_unresolved_clock": false
+      }
+    },
+    {
+      "name": "overnight civil dates are explicit",
+      "timing": {
+        "format": "family.ordinary-booking-timing.v1",
+        "time_zone": "UTC",
+        "start": {
+          "date": {
+            "kind": "civil",
+            "value": "2027-04-01"
+          },
+          "local_time": "23:00",
+          "utc_offset_seconds": 0
+        },
+        "end": {
+          "date": {
+            "kind": "civil",
+            "value": "2027-04-02"
+          },
+          "local_time": "01:00",
+          "utc_offset_seconds": 0
+        }
+      },
+      "client": true,
+      "server": true,
+      "result": {
+        "format": "family.ordinary-booking-timing-result.v1",
+        "start_utc_microseconds": "1806620400000000",
+        "end_utc_microseconds": "1806627600000000",
+        "start_date": "2027-04-01",
+        "end_date": "2027-04-02",
+        "timing_kind": "timed",
+        "time_zone": "UTC",
+        "has_unresolved_clock": false
+      }
+    },
+    {
+      "name": "same-day reversed clocks need an explicit choice",
+      "timing": {
+        "format": "family.ordinary-booking-timing.v1",
+        "time_zone": "UTC",
+        "start": {
+          "date": {
+            "kind": "civil",
+            "value": "2027-04-01"
+          },
+          "local_time": "23:00",
+          "utc_offset_seconds": null
+        },
+        "end": {
+          "date": {
+            "kind": "civil",
+            "value": "2027-04-01"
+          },
+          "local_time": "01:00",
+          "utc_offset_seconds": null
+        }
+      },
+      "client": false,
+      "server": false
+    },
+    {
+      "name": "reversed confirmed range is refused",
+      "timing": {
+        "format": "family.ordinary-booking-timing.v1",
+        "time_zone": "UTC",
+        "start": {
+          "date": {
+            "kind": "civil",
+            "value": "2027-04-01"
+          },
+          "local_time": "23:00",
+          "utc_offset_seconds": 0
+        },
+        "end": {
+          "date": {
+            "kind": "civil",
+            "value": "2027-04-01"
+          },
+          "local_time": "01:00",
+          "utc_offset_seconds": 0
+        }
+      },
+      "client": false,
+      "server": false
+    },
+    {
+      "name": "equal confirmed instants are permitted",
+      "timing": {
+        "format": "family.ordinary-booking-timing.v1",
+        "time_zone": "UTC",
+        "start": {
+          "date": {
+            "kind": "civil",
+            "value": "2027-04-01"
+          },
+          "local_time": "12:00",
+          "utc_offset_seconds": 0
+        },
+        "end": {
+          "date": {
+            "kind": "civil",
+            "value": "2027-04-01"
+          },
+          "local_time": "12:00",
+          "utc_offset_seconds": 0
+        }
+      },
+      "client": true,
+      "server": true,
+      "result": {
+        "format": "family.ordinary-booking-timing-result.v1",
+        "start_utc_microseconds": "1806580800000000",
+        "end_utc_microseconds": "1806580800000000",
+        "start_date": "2027-04-01",
+        "end_date": "2027-04-01",
+        "timing_kind": "timed",
+        "time_zone": "UTC",
+        "has_unresolved_clock": false
+      }
+    },
+    {
+      "name": "microsecond ordering is exact",
+      "timing": {
+        "format": "family.ordinary-booking-timing.v1",
+        "time_zone": "UTC",
+        "start": {
+          "date": {
+            "kind": "civil",
+            "value": "2027-04-01"
+          },
+          "local_time": "12:00:00.000001",
+          "utc_offset_seconds": 0
+        },
+        "end": {
+          "date": {
+            "kind": "civil",
+            "value": "2027-04-01"
+          },
+          "local_time": "12:00:00.000002",
+          "utc_offset_seconds": 0
+        }
+      },
+      "client": true,
+      "server": true,
+      "result": {
+        "format": "family.ordinary-booking-timing-result.v1",
+        "start_utc_microseconds": "1806580800000001",
+        "end_utc_microseconds": "1806580800000002",
+        "start_date": "2027-04-01",
+        "end_date": "2027-04-01",
+        "timing_kind": "timed",
+        "time_zone": "UTC",
+        "has_unresolved_clock": false
+      }
+    },
+    {
+      "name": "microsecond reversal is refused",
+      "timing": {
+        "format": "family.ordinary-booking-timing.v1",
+        "time_zone": "UTC",
+        "start": {
+          "date": {
+            "kind": "civil",
+            "value": "2027-04-01"
+          },
+          "local_time": "12:00:00.000002",
+          "utc_offset_seconds": 0
+        },
+        "end": {
+          "date": {
+            "kind": "civil",
+            "value": "2027-04-01"
+          },
+          "local_time": "12:00:00.000001",
+          "utc_offset_seconds": 0
+        }
+      },
+      "client": false,
+      "server": false
+    },
+    {
+      "name": "New York fold permits later instant with earlier wall clock",
+      "timing": {
+        "format": "family.ordinary-booking-timing.v1",
+        "time_zone": "America/New_York",
+        "start": {
+          "date": {
+            "kind": "civil",
+            "value": "2027-11-07"
+          },
+          "local_time": "01:45",
+          "utc_offset_seconds": -14400
+        },
+        "end": {
+          "date": {
+            "kind": "civil",
+            "value": "2027-11-07"
+          },
+          "local_time": "01:15",
+          "utc_offset_seconds": -18000
+        }
+      },
+      "client": true,
+      "server": true,
+      "result": {
+        "format": "family.ordinary-booking-timing-result.v1",
+        "start_utc_microseconds": "1825566300000000",
+        "end_utc_microseconds": "1825568100000000",
+        "start_date": "2027-11-07",
+        "end_date": "2027-11-07",
+        "timing_kind": "timed",
+        "time_zone": "America/New_York",
+        "has_unresolved_clock": false
+      }
+    },
+    {
+      "name": "New York fold needs both choices",
+      "timing": {
+        "format": "family.ordinary-booking-timing.v1",
+        "time_zone": "America/New_York",
+        "start": {
+          "date": {
+            "kind": "civil",
+            "value": "2027-11-07"
+          },
+          "local_time": "01:45",
+          "utc_offset_seconds": null
+        },
+        "end": {
+          "date": {
+            "kind": "civil",
+            "value": "2027-11-07"
+          },
+          "local_time": "01:15",
+          "utc_offset_seconds": null
+        }
+      },
+      "client": false,
+      "server": false
+    },
+    {
+      "name": "New York reversed fold choices are refused",
+      "timing": {
+        "format": "family.ordinary-booking-timing.v1",
+        "time_zone": "America/New_York",
+        "start": {
+          "date": {
+            "kind": "civil",
+            "value": "2027-11-07"
+          },
+          "local_time": "01:15",
+          "utc_offset_seconds": -18000
+        },
+        "end": {
+          "date": {
+            "kind": "civil",
+            "value": "2027-11-07"
+          },
+          "local_time": "01:45",
+          "utc_offset_seconds": -14400
+        }
+      },
+      "client": false,
+      "server": false
+    },
+    {
+      "name": "New York gap cannot be confirmed",
+      "timing": {
+        "format": "family.ordinary-booking-timing.v1",
+        "time_zone": "America/New_York",
+        "start": {
+          "date": {
+            "kind": "civil",
+            "value": "2027-03-14"
+          },
+          "local_time": "02:30",
+          "utc_offset_seconds": -18000
+        },
+        "end": {
+          "date": {
+            "kind": "unspecified"
+          },
+          "local_time": null,
+          "utc_offset_seconds": null
+        }
+      },
+      "client": true,
+      "server": false
+    },
+    {
+      "name": "New York gap can remain explicitly unresolved",
+      "timing": {
+        "format": "family.ordinary-booking-timing.v1",
+        "time_zone": "America/New_York",
+        "start": {
+          "date": {
+            "kind": "civil",
+            "value": "2027-03-14"
+          },
+          "local_time": "02:30",
+          "utc_offset_seconds": null
+        },
+        "end": {
+          "date": {
+            "kind": "unspecified"
+          },
+          "local_time": null,
+          "utc_offset_seconds": null
+        }
+      },
+      "client": true,
+      "server": true,
+      "result": {
+        "format": "family.ordinary-booking-timing-result.v1",
+        "start_utc_microseconds": null,
+        "end_utc_microseconds": null,
+        "start_date": "2027-03-14",
+        "end_date": null,
+        "timing_kind": "untimed",
+        "time_zone": null,
+        "has_unresolved_clock": true
+      }
+    },
+    {
+      "name": "wrong seasonal offset is refused by PostgreSQL",
+      "timing": {
+        "format": "family.ordinary-booking-timing.v1",
+        "time_zone": "America/New_York",
+        "start": {
+          "date": {
+            "kind": "civil",
+            "value": "2027-07-01"
+          },
+          "local_time": "12:00",
+          "utc_offset_seconds": -18000
+        },
+        "end": {
+          "date": {
+            "kind": "unspecified"
+          },
+          "local_time": null,
+          "utc_offset_seconds": null
+        }
+      },
+      "client": true,
+      "server": false
+    },
+    {
+      "name": "Lord Howe half-hour fold is explicit",
+      "timing": {
+        "format": "family.ordinary-booking-timing.v1",
+        "time_zone": "Australia/Lord_Howe",
+        "start": {
+          "date": {
+            "kind": "civil",
+            "value": "2027-04-04"
+          },
+          "local_time": "01:45",
+          "utc_offset_seconds": 39600
+        },
+        "end": {
+          "date": {
+            "kind": "civil",
+            "value": "2027-04-04"
+          },
+          "local_time": "01:30",
+          "utc_offset_seconds": 37800
+        }
+      },
+      "client": true,
+      "server": true,
+      "result": {
+        "format": "family.ordinary-booking-timing-result.v1",
+        "start_utc_microseconds": "1806763500000000",
+        "end_utc_microseconds": "1806764400000000",
+        "start_date": "2027-04-04",
+        "end_date": "2027-04-04",
+        "timing_kind": "timed",
+        "time_zone": "Australia/Lord_Howe",
+        "has_unresolved_clock": false
+      }
+    },
+    {
+      "name": "Kathmandu quarter-hour offset",
+      "timing": {
+        "format": "family.ordinary-booking-timing.v1",
+        "time_zone": "Asia/Kathmandu",
+        "start": {
+          "date": {
+            "kind": "civil",
+            "value": "2027-04-01"
+          },
+          "local_time": "09:15",
+          "utc_offset_seconds": 20700
+        },
+        "end": {
+          "date": {
+            "kind": "unspecified"
+          },
+          "local_time": null,
+          "utc_offset_seconds": null
+        }
+      },
+      "client": true,
+      "server": true,
+      "result": {
+        "format": "family.ordinary-booking-timing-result.v1",
+        "start_utc_microseconds": "1806550200000000",
+        "end_utc_microseconds": null,
+        "start_date": "2027-04-01",
+        "end_date": null,
+        "timing_kind": "timed",
+        "time_zone": "Asia/Kathmandu",
+        "has_unresolved_clock": false
+      }
+    },
+    {
+      "name": "Chatham quarter-hour seasonal offset",
+      "timing": {
+        "format": "family.ordinary-booking-timing.v1",
+        "time_zone": "Pacific/Chatham",
+        "start": {
+          "date": {
+            "kind": "civil",
+            "value": "2027-01-01"
+          },
+          "local_time": "09:00",
+          "utc_offset_seconds": 49500
+        },
+        "end": {
+          "date": {
+            "kind": "unspecified"
+          },
+          "local_time": null,
+          "utc_offset_seconds": null
+        }
+      },
+      "client": true,
+      "server": true,
+      "result": {
+        "format": "family.ordinary-booking-timing-result.v1",
+        "start_utc_microseconds": "1798744500000000",
+        "end_utc_microseconds": null,
+        "start_date": "2027-01-01",
+        "end_date": null,
+        "timing_kind": "timed",
+        "time_zone": "Pacific/Chatham",
+        "has_unresolved_clock": false
+      }
+    },
+    {
+      "name": "unknown named zone is rejected by PostgreSQL",
+      "timing": {
+        "format": "family.ordinary-booking-timing.v1",
+        "time_zone": "Missing/Zone",
+        "start": {
+          "date": {
+            "kind": "unspecified"
+          },
+          "local_time": "09:00",
+          "utc_offset_seconds": null
+        },
+        "end": {
+          "date": {
+            "kind": "unspecified"
+          },
+          "local_time": null,
+          "utc_offset_seconds": null
+        }
+      },
+      "client": true,
+      "server": false
+    },
+    {
+      "name": "abbreviation is not a named zone",
+      "timing": {
+        "format": "family.ordinary-booking-timing.v1",
+        "time_zone": "EST",
+        "start": {
+          "date": {
+            "kind": "unspecified"
+          },
+          "local_time": "09:00",
+          "utc_offset_seconds": null
+        },
+        "end": {
+          "date": {
+            "kind": "unspecified"
+          },
+          "local_time": null,
+          "utc_offset_seconds": null
+        }
+      },
+      "client": false,
+      "server": false
+    },
+    {
+      "name": "fixed offset expression is not a named zone",
+      "timing": {
+        "format": "family.ordinary-booking-timing.v1",
+        "time_zone": "+01:00",
+        "start": {
+          "date": {
+            "kind": "civil",
+            "value": "2027-04-01"
+          },
+          "local_time": "09:00",
+          "utc_offset_seconds": 3600
+        },
+        "end": {
+          "date": {
+            "kind": "unspecified"
+          },
+          "local_time": null,
+          "utc_offset_seconds": null
+        }
+      },
+      "client": false,
+      "server": false
+    },
+    {
+      "name": "complete date and zone are required for offset",
+      "timing": {
+        "format": "family.ordinary-booking-timing.v1",
+        "time_zone": "UTC",
+        "start": {
+          "date": {
+            "kind": "unspecified"
+          },
+          "local_time": "09:00",
+          "utc_offset_seconds": 0
+        },
+        "end": {
+          "date": {
+            "kind": "unspecified"
+          },
+          "local_time": null,
+          "utc_offset_seconds": null
+        }
+      },
+      "client": false,
+      "server": false
+    },
+    {
+      "name": "clock is required for offset",
+      "timing": {
+        "format": "family.ordinary-booking-timing.v1",
+        "time_zone": "UTC",
+        "start": {
+          "date": {
+            "kind": "civil",
+            "value": "2027-04-01"
+          },
+          "local_time": null,
+          "utc_offset_seconds": 0
+        },
+        "end": {
+          "date": {
+            "kind": "unspecified"
+          },
+          "local_time": null,
+          "utc_offset_seconds": null
+        }
+      },
+      "client": false,
+      "server": false
+    },
+    {
+      "name": "zone is required for offset",
+      "timing": {
+        "format": "family.ordinary-booking-timing.v1",
+        "time_zone": null,
+        "start": {
+          "date": {
+            "kind": "civil",
+            "value": "2027-04-01"
+          },
+          "local_time": "09:00",
+          "utc_offset_seconds": 0
+        },
+        "end": {
+          "date": {
+            "kind": "unspecified"
+          },
+          "local_time": null,
+          "utc_offset_seconds": null
+        }
+      },
+      "client": false,
+      "server": false
+    },
+    {
+      "name": "24-hour clock normalization is refused",
+      "timing": {
+        "format": "family.ordinary-booking-timing.v1",
+        "time_zone": "UTC",
+        "start": {
+          "date": {
+            "kind": "civil",
+            "value": "2027-04-01"
+          },
+          "local_time": "24:00",
+          "utc_offset_seconds": 0
+        },
+        "end": {
+          "date": {
+            "kind": "unspecified"
+          },
+          "local_time": null,
+          "utc_offset_seconds": null
+        }
+      },
+      "client": false,
+      "server": false
+    },
+    {
+      "name": "leap seconds are refused",
+      "timing": {
+        "format": "family.ordinary-booking-timing.v1",
+        "time_zone": "UTC",
+        "start": {
+          "date": {
+            "kind": "civil",
+            "value": "2027-04-01"
+          },
+          "local_time": "23:59:60",
+          "utc_offset_seconds": 0
+        },
+        "end": {
+          "date": {
+            "kind": "unspecified"
+          },
+          "local_time": null,
+          "utc_offset_seconds": null
+        }
+      },
+      "client": false,
+      "server": false
+    },
+    {
+      "name": "excess precision is refused",
+      "timing": {
+        "format": "family.ordinary-booking-timing.v1",
+        "time_zone": "UTC",
+        "start": {
+          "date": {
+            "kind": "civil",
+            "value": "2027-04-01"
+          },
+          "local_time": "12:00:00.1234567",
+          "utc_offset_seconds": 0
+        },
+        "end": {
+          "date": {
+            "kind": "unspecified"
+          },
+          "local_time": null,
+          "utc_offset_seconds": null
+        }
+      },
+      "client": false,
+      "server": false
+    },
+    {
+      "name": "impossible date is refused",
+      "timing": {
+        "format": "family.ordinary-booking-timing.v1",
+        "time_zone": "UTC",
+        "start": {
+          "date": {
+            "kind": "civil",
+            "value": "2027-02-29"
+          },
+          "local_time": "12:00",
+          "utc_offset_seconds": 0
+        },
+        "end": {
+          "date": {
+            "kind": "unspecified"
+          },
+          "local_time": null,
+          "utc_offset_seconds": null
+        }
+      },
+      "client": false,
+      "server": false
+    },
+    {
+      "name": "lower calendar boundary",
+      "timing": {
+        "format": "family.ordinary-booking-timing.v1",
+        "time_zone": "UTC",
+        "start": {
+          "date": {
+            "kind": "civil",
+            "value": "0001-01-01"
+          },
+          "local_time": "00:00",
+          "utc_offset_seconds": 0
+        },
+        "end": {
+          "date": {
+            "kind": "unspecified"
+          },
+          "local_time": null,
+          "utc_offset_seconds": null
+        }
+      },
+      "client": true,
+      "server": true,
+      "result": {
+        "format": "family.ordinary-booking-timing-result.v1",
+        "start_utc_microseconds": "-62135596800000000",
+        "end_utc_microseconds": null,
+        "start_date": "0001-01-01",
+        "end_date": null,
+        "timing_kind": "timed",
+        "time_zone": "UTC",
+        "has_unresolved_clock": false
+      }
+    },
+    {
+      "name": "upper calendar boundary",
+      "timing": {
+        "format": "family.ordinary-booking-timing.v1",
+        "time_zone": "UTC",
+        "start": {
+          "date": {
+            "kind": "civil",
+            "value": "9999-12-31"
+          },
+          "local_time": "23:59:59.999999",
+          "utc_offset_seconds": 0
+        },
+        "end": {
+          "date": {
+            "kind": "unspecified"
+          },
+          "local_time": null,
+          "utc_offset_seconds": null
+        }
+      },
+      "client": true,
+      "server": true,
+      "result": {
+        "format": "family.ordinary-booking-timing-result.v1",
+        "start_utc_microseconds": "253402300799999999",
+        "end_utc_microseconds": null,
+        "start_date": "9999-12-31",
+        "end_date": null,
+        "timing_kind": "timed",
+        "time_zone": "UTC",
+        "has_unresolved_clock": false
+      }
+    },
+    {
+      "name": "resolved UTC below supported calendar is refused",
+      "timing": {
+        "format": "family.ordinary-booking-timing.v1",
+        "time_zone": "Etc/GMT-1",
+        "start": {
+          "date": {
+            "kind": "civil",
+            "value": "0001-01-01"
+          },
+          "local_time": "00:00",
+          "utc_offset_seconds": 3600
+        },
+        "end": {
+          "date": {
+            "kind": "unspecified"
+          },
+          "local_time": null,
+          "utc_offset_seconds": null
+        }
+      },
+      "client": false,
+      "server": false
+    },
+    {
+      "name": "different dates cannot reverse ordinary calendar facts",
+      "timing": {
+        "format": "family.ordinary-booking-timing.v1",
+        "time_zone": "UTC",
+        "start": {
+          "date": {
+            "kind": "civil",
+            "value": "2027-04-02"
+          },
+          "local_time": "01:00",
+          "utc_offset_seconds": null
+        },
+        "end": {
+          "date": {
+            "kind": "civil",
+            "value": "2027-04-01"
+          },
+          "local_time": "23:00",
+          "utc_offset_seconds": null
+        }
+      },
+      "client": false,
+      "server": false
+    },
+    {
+      "name": "numbered overnight keeps both day identities",
+      "timing": {
+        "format": "family.ordinary-booking-timing.v1",
+        "time_zone": "Asia/Tokyo",
+        "start": {
+          "date": {
+            "kind": "day",
+            "day_id": "a1111111-1111-4111-8111-111111111111",
+            "observed_civil_day": null
+          },
+          "local_time": "23:00",
+          "utc_offset_seconds": null
+        },
+        "end": {
+          "date": {
+            "kind": "day",
+            "day_id": "b2222222-2222-4222-8222-222222222222",
+            "observed_civil_day": null
+          },
+          "local_time": "01:00",
+          "utc_offset_seconds": null
+        }
+      },
+      "client": true,
+      "server": true,
+      "result": {
+        "format": "family.ordinary-booking-timing-result.v1",
+        "start_utc_microseconds": null,
+        "end_utc_microseconds": null,
+        "start_date": null,
+        "end_date": null,
+        "timing_kind": "untimed",
+        "time_zone": null,
+        "has_unresolved_clock": true
+      }
+    },
+    {
+      "name": "same undated day reverse needs a later day",
+      "timing": {
+        "format": "family.ordinary-booking-timing.v1",
+        "time_zone": "Asia/Tokyo",
+        "start": {
+          "date": {
+            "kind": "day",
+            "day_id": "a1111111-1111-4111-8111-111111111111",
+            "observed_civil_day": null
+          },
+          "local_time": "23:00",
+          "utc_offset_seconds": null
+        },
+        "end": {
+          "date": {
+            "kind": "day",
+            "day_id": "a1111111-1111-4111-8111-111111111111",
+            "observed_civil_day": null
+          },
+          "local_time": "01:00",
+          "utc_offset_seconds": null
+        }
+      },
+      "client": false,
+      "server": false
+    },
+    {
+      "name": "SQL checks numbered day order",
+      "timing": {
+        "format": "family.ordinary-booking-timing.v1",
+        "time_zone": "UTC",
+        "start": {
+          "date": {
+            "kind": "day",
+            "day_id": "b2222222-2222-4222-8222-222222222222",
+            "observed_civil_day": null
+          },
+          "local_time": "09:00",
+          "utc_offset_seconds": null
+        },
+        "end": {
+          "date": {
+            "kind": "day",
+            "day_id": "a1111111-1111-4111-8111-111111111111",
+            "observed_civil_day": null
+          },
+          "local_time": "10:00",
+          "utc_offset_seconds": null
+        }
+      },
+      "client": true,
+      "server": false
+    },
+    {
+      "name": "SQL checks day ownership",
+      "timing": {
+        "format": "family.ordinary-booking-timing.v1",
+        "time_zone": "UTC",
+        "start": {
+          "date": {
+            "kind": "day",
+            "day_id": "c3333333-3333-4333-8333-333333333333",
+            "observed_civil_day": null
+          },
+          "local_time": "09:00",
+          "utc_offset_seconds": null
+        },
+        "end": {
+          "date": {
+            "kind": "unspecified"
+          },
+          "local_time": null,
+          "utc_offset_seconds": null
+        }
+      },
+      "client": true,
+      "server": false
+    },
+    {
+      "name": "SQL checks stale observed day",
+      "timing": {
+        "format": "family.ordinary-booking-timing.v1",
+        "time_zone": "UTC",
+        "start": {
+          "date": {
+            "kind": "day",
+            "day_id": "a1111111-1111-4111-8111-111111111111",
+            "observed_civil_day": "2027-04-01"
+          },
+          "local_time": "09:00",
+          "utc_offset_seconds": 0
+        },
+        "end": {
+          "date": {
+            "kind": "unspecified"
+          },
+          "local_time": null,
+          "utc_offset_seconds": null
+        }
+      },
+      "client": true,
+      "server": false
+    },
+    {
+      "name": "unknown day date cannot be confirmed with an offset",
+      "timing": {
+        "format": "family.ordinary-booking-timing.v1",
+        "time_zone": "UTC",
+        "start": {
+          "date": {
+            "kind": "day",
+            "day_id": "a1111111-1111-4111-8111-111111111111",
+            "observed_civil_day": null
+          },
+          "local_time": "09:00",
+          "utc_offset_seconds": 0
+        },
+        "end": {
+          "date": {
+            "kind": "unspecified"
+          },
+          "local_time": null,
+          "utc_offset_seconds": null
+        }
+      },
+      "client": false,
+      "server": false
+    },
+    {
+      "name": "unknown event fields are refused",
+      "timing": {
+        "format": "family.ordinary-booking-timing.v1",
+        "time_zone": null,
+        "start": {
+          "date": {
+            "kind": "unspecified"
+          },
+          "local_time": null,
+          "utc_offset_seconds": null,
+          "extra": "uncoordinated"
+        },
+        "end": {
+          "date": {
+            "kind": "unspecified"
+          },
+          "local_time": null,
+          "utc_offset_seconds": null
+        }
+      },
+      "client": false,
+      "server": false
+    },
+    {
+      "name": "uncoordinated companions are refused",
+      "timing": {
+        "format": "family.ordinary-booking-timing.v1",
+        "time_zone": null,
+        "start": {
+          "date": {
+            "kind": "unspecified"
+          },
+          "local_time": null,
+          "utc_offset_seconds": null
+        },
+        "end": {
+          "date": {
+            "kind": "unspecified"
+          },
+          "local_time": null,
+          "utc_offset_seconds": null
+        },
+        "cost": {}
+      },
+      "client": false,
+      "server": false
+    },
+    {
+      "name": "omission does not mean clear",
+      "timing": {
+        "format": "family.ordinary-booking-timing.v1",
+        "time_zone": null,
+        "start": {
+          "date": {
+            "kind": "unspecified"
+          },
+          "local_time": null,
+          "utc_offset_seconds": null
+        }
+      },
+      "client": false,
+      "server": false
+    },
+    {
+      "name": "null event does not mean clear",
+      "timing": {
+        "format": "family.ordinary-booking-timing.v1",
+        "time_zone": null,
+        "start": {
+          "date": {
+            "kind": "unspecified"
+          },
+          "local_time": null,
+          "utc_offset_seconds": null
+        },
+        "end": null
+      },
+      "client": false,
+      "server": false
+    },
+    {
+      "name": "date basis is strict",
+      "timing": {
+        "format": "family.ordinary-booking-timing.v1",
+        "time_zone": null,
+        "start": {
+          "date": {
+            "kind": "unspecified",
+            "today": true
+          },
+          "local_time": null,
+          "utc_offset_seconds": null
+        },
+        "end": {
+          "date": {
+            "kind": "unspecified"
+          },
+          "local_time": null,
+          "utc_offset_seconds": null
+        }
+      },
+      "client": false,
+      "server": false
+    },
+    {
+      "name": "posix namespace is not an ordinary named zone",
+      "timing": {
+        "format": "family.ordinary-booking-timing.v1",
+        "time_zone": "posix/America/New_York",
+        "start": {
+          "date": {
+            "kind": "unspecified"
+          },
+          "local_time": null,
+          "utc_offset_seconds": null
+        },
+        "end": {
+          "date": {
+            "kind": "unspecified"
+          },
+          "local_time": null,
+          "utc_offset_seconds": null
+        }
+      },
+      "client": false,
+      "server": false
+    },
+    {
+      "name": "right namespace is not an ordinary named zone",
+      "timing": {
+        "format": "family.ordinary-booking-timing.v1",
+        "time_zone": "right/UTC",
+        "start": {
+          "date": {
+            "kind": "unspecified"
+          },
+          "local_time": null,
+          "utc_offset_seconds": null
+        },
+        "end": {
+          "date": {
+            "kind": "unspecified"
+          },
+          "local_time": null,
+          "utc_offset_seconds": null
+        }
+      },
+      "client": false,
+      "server": false
+    },
+    {
+      "name": "zone whitespace is not normalized",
+      "timing": {
+        "format": "family.ordinary-booking-timing.v1",
+        "time_zone": "UTC\n",
+        "start": {
+          "date": {
+            "kind": "unspecified"
+          },
+          "local_time": null,
+          "utc_offset_seconds": null
+        },
+        "end": {
+          "date": {
+            "kind": "unspecified"
+          },
+          "local_time": null,
+          "utc_offset_seconds": null
+        }
+      },
+      "client": false,
+      "server": false
+    },
+    {
+      "name": "clock whitespace is not normalized",
+      "timing": {
+        "format": "family.ordinary-booking-timing.v1",
+        "time_zone": null,
+        "start": {
+          "date": {
+            "kind": "unspecified"
+          },
+          "local_time": "09:00\n",
+          "utc_offset_seconds": null
+        },
+        "end": {
+          "date": {
+            "kind": "unspecified"
+          },
+          "local_time": null,
+          "utc_offset_seconds": null
+        }
+      },
+      "client": false,
+      "server": false
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { familyBookingProposalOnly } from '../../../../integrations/family/uiPermissions'
 import { FileText, type LucideIcon, Pencil, Trash2 } from 'lucide-react';
 
 import type { useReservationCard } from '../../../../components/Planner/bookings/useReservationCard';
@@ -76,14 +77,14 @@ export function CardActions({ onEdit, onDelete, t }: { onEdit: () => void; onDel
       >
         <Pencil size={12} strokeWidth={2} />
       </button>
-      <button
+      {!familyBookingProposalOnly() && <button
         type="button"
         onClick={onDelete}
         aria-label={t('common.delete')}
         className="flex h-[26px] w-[26px] flex-none items-center justify-center rounded-full bg-[color:var(--m-ic)] text-m-muted"
       >
         <Trash2 size={12} strokeWidth={2} />
-      </button>
+      </button>}
     </>
   );
 }

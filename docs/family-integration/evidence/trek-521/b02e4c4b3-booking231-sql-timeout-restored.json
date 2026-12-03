@@ -1,0 +1,120 @@
+{
+  "format": "family-booking231-sql-timeout-restored.v1",
+  "recorded_at": "2026-12-02T21:23:04.420217+00:00",
+  "operator_source_commit": "9c6f80591b6ea43bcdd07a63bc6d54ab1aea304b",
+  "website_source_commit": "bbc4150505ac1a25b8879d38aba06cb9fecdfe02",
+  "attempted_manifest_sha256": "cc74e07955785f720ca2ead25347ca4d815fa8773c3edf2c2182f21e872f43df",
+  "exact_approval_basis": "User continuation directly answered the exact replacement-manifest approval request.",
+  "status": "stopped_SQL_response_deadline_untouched210_restored_local_SQL_workload_qualification_required",
+  "result": {
+    "migrations_committed": 0,
+    "schema": 210,
+    "normal_admissions_restored": true,
+    "QA_global_logout": true,
+    "QA_disabled": true,
+    "retired_QA_login_rejected": true,
+    "QA_sessions": 0,
+    "normal_session_hook": true,
+    "export_cron_active": true,
+    "no_cutover_window": true
+  },
+  "failure": {
+    "outer": "LeaseFailure",
+    "inner": "ChannelFailure",
+    "message": "SQL response deadline exceeded; outcome requires inspection",
+    "phase": "apply_release_group",
+    "request_shape": {
+      "migrations": 21,
+      "SQL_group_bytes": 3197609,
+      "SQL_group_sha256": "f72847a9424dfb371ff732aa81010521799fcb71186cbfdd6f3f4e69a1c2240f",
+      "one_outer_DO": true,
+      "SQL_response_bound_seconds": 30,
+      "database_enclosing_bound_seconds": 290,
+      "database_intent_to_capture_receipt_seconds": 201.209,
+      "database_intent_to_completed_QA_retirement_seconds": 242.486,
+      "enclosing_database_budget_not_exhausted": true,
+      "actual_SQL_channel_deadline_observed": true,
+      "artificial_sleep_absent": true
+    },
+    "independent_owner_DDL_events": 14,
+    "server_owner_disconnect_observed": true,
+    "server_error_event_observed": false,
+    "specific_slow_internal_statement_not_yet_identified": true,
+    "no_migration_replay": true,
+    "no_timeout_or_ownership_guard_bypass": true
+  },
+  "locked_capture": {
+    "bytes": 33987802,
+    "sealed": true,
+    "quarantined": true,
+    "accepted_for_future_release": false
+  },
+  "restoration": {
+    "qualified_untouched210_abort": true,
+    "baseline_command_bodies_owners_and_paused_ACLs_verified_before_abort": true,
+    "future_commands_absent": true,
+    "original_nonce_retained": true,
+    "expiry_only_context_generation_from": 1,
+    "expiry_only_context_generation_to": 2,
+    "original_failed_journal_bytes_preserved": true,
+    "independent_hosted_GET_and_readonly_SQL_passed": true,
+    "baseline_catalog_commands": 48,
+    "catalog_mismatches": 0,
+    "retained_Edge_functions": 4,
+    "complete_Auth_field_count": 244,
+    "retained_installations_unchanged": true
+  },
+  "public_delivery": {
+    "website_status": 200,
+    "exact_previous_HTML_and_CSP_nosniff": true,
+    "anonymous_bootstrap_status": 401,
+    "maintenance_PT503_absent": true,
+    "active_predecessor_unchanged": true,
+    "protected_inactive_candidate_unchanged": true
+  },
+  "issues": {
+    "security_performance_health_coverage_complete": true,
+    "maintenance_interval_Data_API_5xx_observed": true,
+    "post_restore_observed_requests_only_200_or401": true,
+    "initial_health_alert": "log_data_api_error_rate_high",
+    "final_health_issues": [],
+    "final_health_coverage": "complete",
+    "existing_security_performance_notices_not_claimed_resolved": true
+  },
+  "archive": {
+    "files": 10,
+    "new_private_failed_attempt_child": true,
+    "all_copies_rehashed": true,
+    "earlier_backups_and_media_preserved": true
+  },
+  "qualifications": {
+    "previous230_focused_tests_and53_synthetic_native_checks_reused_at_their_stated_scope": true,
+    "production_SQL_duration_not_qualified_by_those_fast_local_cases": true,
+    "no_new_product_or_release_success_claimed": true,
+    "full_data_and_production_like_SQL_duration_required_before_next_attempt": true
+  },
+  "all_861_private_source_rows_and_bytes_unchanged": true,
+  "release_code_migrations_and_website_bytes_unchanged": true,
+  "temporary_hosted_maintenance_QA_and_expiry_changes": true,
+  "permanent_business_schema_changes": 0,
+  "Cloudflare_uploads": 0,
+  "Cloudflare_activation": false,
+  "source_publication": false,
+  "private_proof_sha256": {
+    "execution-intent.json": "2689533ad72ec5e7c269fee97868826cb11524788103b2027fc9415f20034b52",
+    "execution-outcome.json": "cc38b32847aaa64d5758c88bf8452b9a36de2dc8d07431822d25965191175fea",
+    "untouched-baseline-restore-proof.json": "64e147147ecb3dea84fbd7733e27d078805e695cc3a539f2183fa9846a18aa74",
+    "failed-attempt-archive-proof.json": "6f291ff8cbb1296b7f419ec35a2931ecfaa58365fbe8f765452577d32749a145",
+    "independent-restored-hosted-v2/hosted-preflight-proof.json": "e3ecaa546c68329af37456dffe98b9848df78cdfbc115ec7e3abff28d0995f27",
+    "public-access-proof.json": "ea2087af918a5092904efe3577ff12a2a37369fc6318000071bb6dd24a76abdd",
+    "API-status-by-minute.json": "f023dc69ec1bb888e6bb673ad2106d6dc8b9118e2e3174d9aca2bfa08a996b1d",
+    "owner-DDL-events.json": "804d33bf06b04a7c723a0a69d409344ed705f582c34060a49bcd2ad1f3e444a2",
+    "post-restore-issues.json": "593f1ab1bbd66bd9cecfa6692f1b5dbffbe79abd99da08d2300fa6bc184b16c8",
+    "final-health.json": "f5efa74e5d35c495bfc5330d20b541f1cffdaacddd332e6ef7fd6c63457daa62",
+    "request-shape-proof.json": "8548798553cae99609ee00e9be59ee8ca61bef40aa0e05ff5ef5f1565381f8b4"
+  },
+  "references": [
+    "https://www.postgresql.org/docs/17/runtime-config-client.html#GUC-STATEMENT-TIMEOUT"
+  ],
+  "next": "Qualify the SQL migration workload locally before another production attempt. Evaluate individually bounded per-migration requests within one physical-owner transaction, retaining whole-group rollback, exact ledger/nonce/identity validation, immutable receipts and the original release/credential/capture bounds. Exercise production-like DDL duration and the private full-data/catalog shape, reply loss and rollback. Only then prepare a fresh nonce/capture/packet for new review. Never replay either consumed attempt. TREK v5.2.2 remains deferred; no outside-chat owner action is needed for local qualification."
+}

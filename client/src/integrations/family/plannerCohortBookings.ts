@@ -7,8 +7,11 @@ import { captureQueueSession } from '../../sync/queueSession';
 import type { Reservation } from '../../types';
 import { getSupabaseUrl } from './legacy/data/supabase/env';
 import { bookingJson } from './nativeBookingDetails';
+import { openObservedBookingConversion } from './observedBookingConversion';
 import { openObservedBookingCreation } from './observedBookingCreation';
 import { openObservedBookingEditor } from './observedBookingEditor';
+import { openObservedBookingUnit } from './observedBookingUnit';
+import { openObservedHotelBookingUnit } from './observedHotelBookingUnit';
 import { openObservedTransportConversion } from './observedTransportConversion';
 import { openObservedTransportDocument } from './observedTransportDocument';
 import { openObservedTransportRoute } from './observedTransportRoute';
@@ -21,6 +24,24 @@ export class PlannerCohortBookings {
   private transportIntegration: boolean;
   private documentIntegration: boolean;
   private conversionIntegration: boolean;
+  private unitIntegration: boolean;
+  private requireNativeControls: boolean;
+  private ordinaryIntegration: boolean;
+  private timedIntegration: boolean;
+  private hotelIntegration: boolean;
+  private bookingConversionIntegration: boolean;
+  get conversionMode() {
+    return this.bookingConversionIntegration;
+  }
+  get hotelMode() {
+    return this.hotelIntegration;
+  }
+  get unitMode() {
+    return this.unitIntegration;
+  }
+  get proposalMode() {
+    return this.unitIntegration && this.requireNativeControls;
+  }
   constructor(
     private repo: FamilyFrontendRepository,
     private hydrate: (trip: number | string) => Promise<void>,
@@ -31,12 +52,24 @@ export class PlannerCohortBookings {
       | 'native'
       | {
           creation?: boolean | 'native';
+          bookingUnits?: boolean;
+          requireNativeControls?: boolean;
+          ordinaryBookings?: boolean;
+          timedBookings?: boolean;
+          hotelBookings?: boolean;
+          bookingConversions?: boolean;
           transport?: boolean;
           transportDocument?: boolean;
           transportConversion?: boolean;
         } = false
   ) {
     this.creationIntegration = typeof integration === 'object' ? (integration.creation ?? false) : integration;
+    this.unitIntegration = typeof integration === 'object' && integration.bookingUnits === true;
+    this.requireNativeControls = typeof integration === 'object' && integration.requireNativeControls === true;
+    this.bookingConversionIntegration = typeof integration === 'object' && integration.bookingConversions === true;
+    this.hotelIntegration = typeof integration === 'object' && integration.hotelBookings === true;
+    this.timedIntegration = typeof integration === 'object' && integration.timedBookings === true;
+    this.ordinaryIntegration = typeof integration === 'object' && integration.ordinaryBookings === true;
     this.transportIntegration = typeof integration === 'object' && integration.transport === true;
     this.documentIntegration = typeof integration === 'object' && integration.transportDocument === true;
     this.conversionIntegration = typeof integration === 'object' && integration.transportConversion === true;
@@ -45,6 +78,21 @@ export class PlannerCohortBookings {
     this.epoch++;
     for (const close of this.sessions) close();
     this.sessions.clear();
+  }
+  async openConversion(request: PlannerBookingRequest) {
+    const epoch = this.epoch;
+    const form = await openObservedBookingConversion(this.repo, request, this.hydrate, {
+      qualified: this.bookingConversionIntegration,
+      requireNativeControls: this.requireNativeControls,
+      source: this.source,
+      disposed: () => this.disposed() || epoch !== this.epoch,
+    });
+    const close = () => {
+      form.close();
+      this.sessions.delete(close);
+    };
+    this.sessions.add(close);
+    return { ...form, close };
   }
   async openTransportConversion(request: { tripId: number | string; reservationId: number | string }) {
     const epoch = this.epoch;
@@ -88,22 +136,45 @@ export class PlannerCohortBookings {
     this.sessions.add(close);
     return { ...form, close };
   }
+  private async openUnit(request: PlannerBookingRequest): Promise<PlannerBookingSession> {
+    const epoch = this.epoch;
+    const open =
+      this.hotelIntegration && (request.original?.type === 'hotel' || (!request.original && request.kind === 'hotel'))
+        ? openObservedHotelBookingUnit
+        : openObservedBookingUnit;
+    const form = await open(this.repo, request, this.hydrate, {
+      qualified: true,
+      requireNativeControls: this.requireNativeControls,
+      ordinary: this.ordinaryIntegration,
+      timed: this.timedIntegration,
+      source: this.source,
+      disposed: () => this.disposed() || epoch !== this.epoch,
+    });
+    const close = () => {
+      form.close();
+      this.sessions.delete(close);
+    };
+    this.sessions.add(close);
+    return { ...form, close };
+  }
+  private async openCreation(request: PlannerBookingRequest): Promise<PlannerBookingSession> {
+    const epoch = this.epoch;
+    const created = await openObservedBookingCreation(this.repo, request, this.hydrate, {
+      disposed: () => this.disposed() || epoch !== this.epoch,
+      source: this.source,
+      requireNativeControls: this.creationIntegration === 'native',
+    });
+    const close = () => {
+      created.close();
+      this.sessions.delete(close);
+    };
+    this.sessions.add(close);
+    return { ...created, close };
+  }
   async open(request: PlannerBookingRequest): Promise<PlannerBookingSession> {
+    if (this.unitIntegration) return this.openUnit(request);
     const original = request.original;
-    if (!original && this.creationIntegration) {
-      const epoch = this.epoch;
-      const created = await openObservedBookingCreation(this.repo, request, this.hydrate, {
-        disposed: () => this.disposed() || epoch !== this.epoch,
-        source: this.source,
-        requireNativeControls: this.creationIntegration === 'native',
-      });
-      const close = () => {
-        created.close();
-        this.sessions.delete(close);
-      };
-      this.sessions.add(close);
-      return { ...created, close };
-    }
+    if (!original && this.creationIntegration) return this.openCreation(request);
     if (!original)
       throw new FamilyApiError(
         409,

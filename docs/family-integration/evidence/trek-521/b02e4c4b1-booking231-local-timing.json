@@ -1,0 +1,208 @@
+{
+  "format": "family-booking231-local-timing.v1",
+  "date": "2026-12-02",
+  "recorded_at": "2026-12-02T20:24:33.089054+00:00",
+  "implementation_commit": "945ae762845b00453d123a4687fc5fb3353637d4",
+  "previous_handover_commit": "cdfdb73987739d5e51965bbd092f6881a3e78c9b",
+  "status": "candidate_timing_path_locally_qualified_production_command_integration_pending",
+  "finding": {
+    "shared_database240_budget_failure_reproduced_deterministically": true,
+    "historical_live_inner_exception_not_preserved": true,
+    "precise_historical_live_subcause_not_conclusively_established": true,
+    "delayed_native_case_exceeds_old240_database_budget": true
+  },
+  "timing_profile": {
+    "name": "two-handoff-v1",
+    "release_seconds": 600,
+    "credential_seconds": 300,
+    "database_step_seconds": 290,
+    "nested_capture_seconds": 240,
+    "per_SQL_request_seconds": 30,
+    "handoffs": [
+      "paused210",
+      "committed231"
+    ],
+    "original_deadline_and_nonce_retained": true,
+    "expiry_only_context_generations": [
+      1,
+      2
+    ],
+    "all_physical_owners_closed_before_each_handoff": true,
+    "automatic_retry_or_renewal": false,
+    "existing_journal_replay": false
+  },
+  "focused_tests": [
+    {
+      "log": "driver-tests.log",
+      "passed": 21,
+      "log_sha256": "4a3388ff73a66619d93e1216fd2a1c4a3927d8e89e15ed7cec6fb0bfc9097182"
+    },
+    {
+      "log": "execution-tests-v2.log",
+      "passed": 24,
+      "log_sha256": "b2925344b86ec97533f610cc69a9552567fc173c595ebba00664999e2f8d2cc2"
+    },
+    {
+      "log": "sequence-tests.log",
+      "passed": 42,
+      "log_sha256": "1a9ea4e169b8d2c125d46ec6587e0ce32b29f13b352b6f8aeecdd62a0291ff9c"
+    },
+    {
+      "log": "owner-tests.log",
+      "passed": 13,
+      "log_sha256": "f7099095ce220672d978bc5cbfd1d904ca72bec00806a6b4a9f6e440fb16104d"
+    },
+    {
+      "log": "command-regressions.log",
+      "passed": 50,
+      "log_sha256": "d79550f735d72093a9919535d1595b4348ff65bcbc7551c538d50b9ca8e9a3a2"
+    },
+    {
+      "log": "source-export-contracts.log",
+      "passed": 27,
+      "log_sha256": "a70419887ce7c2f9b979cf50206a4160b49b7d385715395ff6362fdcfe8fc673"
+    }
+  ],
+  "focused_tests_total": 177,
+  "native_runs": [
+    {
+      "case": "native-timed-normal",
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "database_intent_to_receipt_seconds": 6.669,
+      "capture_completion_delay_seconds": [],
+      "SQL_delay_seconds": [],
+      "schema_after_local_run": 231,
+      "credential_handoffs": [
+        "paused210",
+        "committed231"
+      ],
+      "real_PostgreSQL_TLS_SCRAM_GoTrue_and_pg_dump": true,
+      "synthetic_data_only": true,
+      "Management_model_GET_only": true,
+      "website_and_product_acceptance_synthetic": true,
+      "owned_resources_cleaned": true,
+      "RAM_released": true,
+      "source_untouched": true,
+      "proof_sha256": "7997785ffd9f370b5c50231bbb76ce3ce35c461cc1369d2a7fc7521f1fac4606",
+      "cleanup_sha256": "5243b201679818bfb4717a7728db5202117584d2bb2c8ad63e3e2af8d62ff4f2"
+    },
+    {
+      "case": "native-timed-delayed",
+      "passed": 13,
+      "failed": 0,
+      "skipped": 0,
+      "database_intent_to_receipt_seconds": 250.023,
+      "capture_completion_delay_seconds": [
+        220.075
+      ],
+      "SQL_delay_seconds": [
+        25
+      ],
+      "schema_after_local_run": 231,
+      "credential_handoffs": [
+        "paused210",
+        "committed231"
+      ],
+      "real_PostgreSQL_TLS_SCRAM_GoTrue_and_pg_dump": true,
+      "synthetic_data_only": true,
+      "Management_model_GET_only": true,
+      "website_and_product_acceptance_synthetic": true,
+      "owned_resources_cleaned": true,
+      "RAM_released": true,
+      "source_untouched": true,
+      "proof_sha256": "a04f36f0782d5f2d2d509bd7075d1b567f210c03c397cd5d42efa8b61c944e33",
+      "cleanup_sha256": "5243b201679818bfb4717a7728db5202117584d2bb2c8ad63e3e2af8d62ff4f2"
+    }
+  ],
+  "tested_controls": [
+    "finite nested capture cannot outlive database parent",
+    "old shared240 design fails while same workload fits explicit database290",
+    "mixed legacy and timed profiles refused before journal admission",
+    "failed handoff and uncertain context preserve durable intent",
+    "lost reply at every modeled step never replays",
+    "either handoff expiry preserves original600-second window",
+    "retained synthetic trip, booking and export survive real native migration",
+    "normal API, scheduler and hook return after native reopen"
+  ],
+  "source_sha256": {
+    "scripts/backend/release231_journal.py": "1a94280a35d59b73effe04ad1db26c77f63578cc7ef3f295f89743b423f559b9",
+    "scripts/backend/release231_sequence.py": "e71fb1215a5b5f7aaf94a86575910d984fd4518beb6bf06476b03263c3612272",
+    "scripts/backend/release231_packet.py": "59d1b964ed6a41aa52e3b7c57e1a97e0e3c6cfb30d00cdead7131860e87f46fa",
+    "scripts/backend/release231_driver.py": "4195fdeaf98322fc5d5d6c954d4a47a9b3976ac369384600c917057c876d592d",
+    "scripts/backend/release231_execution.py": "01a72fb1f58580f40408f14c748e1cbd076c8bcdc21df026597bef185b3e8753",
+    "scripts/backend/release231_timing.py": "1d955e65339e29d2d68a38865f45ae1ac458924beb8963467179d2b96ed5a539",
+    "supabase/tests/rehearse_release231_driver.py": "3912a90a23e1708ededd56cbfc6836419295ec5b9552260cf67e1dff56339ab6",
+    "supabase/tests/release231_owner_fixture.py": "f23eab71fff42355cf56007c05fa2042fa8019a167296776ae35a4ad1f5f8008",
+    "scripts/family/release231_operator.py": "86fee4c3f058e48c28acc51392f8573e3f413e90971a5f011bcf6483b6b9ab59",
+    "scripts/family/release231_maintenance.py": "6a308f0db1525bcf9ff71260e367f5beece16be4cac7cee4f6d936f5fa9ac687",
+    "scripts/family/release231_recovery.py": "e6aff88af259ec134a9c32db9386d7f8222e0338b2a3f58309d9a037d7f9d0e3",
+    "scripts/family/release231_media.py": "0c5a0d6a9ec4b8a573283aa2757479733f13bb4719630617ad7ebf104e529893",
+    "docs/backend-origin/release231-command-catalog.json": "5e73f6328ccff09e2e2a7245f3e4cc81a9b5de089792b8be28ec3adf8d27a930",
+    "docs/backend-origin/release231-migrations.json": "0fcb92139c0fec6ed6fbbd66fe0097215fc556f775d511586cebce01fd47ee57",
+    "supabase/migrations/20261201071334_family_reservation_travelers.sql": "dea133f5f913e4bc8690478b288b48bc30a55e6c375a5feb5da1e8d4fd26ae7c",
+    "supabase/migrations/20261201073931_family_observed_booking_units.sql": "3afb64baeedd58164a30e38691277fc7b9b01e66a3d84c82de637c96dc4496fb",
+    "supabase/migrations/20261201082505_family_booking_unit_planner_read.sql": "8ec7a262f53bea90e891847cb0acb1207f0b2f15a6eafa59a791d8071afbbb64",
+    "supabase/migrations/20261201092122_family_booking_unit_review_recovery.sql": "f2345c96c0cc4191782ae4202475f04291b6483325432cccefe2ea48d567b43f",
+    "supabase/migrations/20261201094512_family_booking_review_workspace_read.sql": "0b5933c42871d91d863cc55812b57d56b01f83a52d52111fee0c402873e8a950",
+    "supabase/migrations/20261201102225_family_ordinary_booking_unit_fields.sql": "dd137bcd7b8fd15eabbafb9f87d29473731ecf2910881070c260a7d561fdae98",
+    "supabase/migrations/20261201104625_family_complete_ordinary_booking_read.sql": "1d00e9e6d563f2ce679fc3f6cbdd23644167c656906b3189a73c0cafb2f3a3df",
+    "supabase/migrations/20261201120219_family_ordinary_booking_timing_contract.sql": "3f1c2683fa09294c3db170ca75cc90d806ab3ad9a942aabf05508992ac1f0432",
+    "supabase/migrations/20261201122231_family_ordinary_booking_timing_storage.sql": "0261afbf6a96c5a85203282ad02d5650c857807aabf85474f60268cd119b0809",
+    "supabase/migrations/20261201125103_family_observed_booking_timing_units.sql": "afaeb8b63845546a8d7589ade50229e98ca946262cbeb225bd39068a093b4419",
+    "supabase/migrations/20261201132909_family_complete_timed_booking_read.sql": "2190ee20470820bca55778b26631067f327e7fa51b16d7c3aa713190eab774a8",
+    "supabase/migrations/20261201144554_family_hotel_booking_companion_contract.sql": "df590bf68392457dd3d35b9aa19ec3e949bbc7f1faa19c658431dcb4229b08d7",
+    "supabase/migrations/20261201151059_family_observed_hotel_booking_units.sql": "d675b7b50aa84d67213db2b4933dddb639160ded0549f2824add9c34d38e984a",
+    "supabase/migrations/20261201154256_family_hotel_location_companions.sql": "f6ddb225710faa3558c549d0cdd190d5953a3cee694d0fb9f9edf9d5ea833977",
+    "supabase/migrations/20261201163137_family_complete_hotel_booking_read.sql": "cf6fcd6dad792ac7d1997e266a68a56f2d1397b0d382892332d837720007471e",
+    "supabase/migrations/20261201175735_family_booking_type_conversion_contract.sql": "43a902c954345028dc13001da8dabcd2b10439feabf47811e2665f74eb55cab8",
+    "supabase/migrations/20261201182102_family_booking_conversion_storage.sql": "eee0fce5e532d375ea3cdcd2a64567c2e56978e56bef7b834cf6ed4b3670d498",
+    "supabase/migrations/20261201191342_family_observed_booking_conversions.sql": "2986097720267554f227ccae49bd9a700c3ee0060752fa046b3b295f74fe7209",
+    "supabase/migrations/20261201200007_family_booking_conversion_reads_transfer.sql": "819b67157dca4ccde5d5e1ba04e39eb20ec041daa6b887fa43f8ad72640044ac",
+    "supabase/migrations/20261201215030_family_converted_hotel_timing_compatibility.sql": "f7a7fcad223ea7b6a31a3a01c1404b37bb6e4c482b74e46a7e079bd65d459350",
+    "supabase/migrations/20261201223835_family_complete_booking_native_admission.sql": "28f74ca85c37b181d51bef972a9a5eaf7689c55ce868074945c64dac7c609023"
+  },
+  "scope_proof_sha256": "76b9b105db7faf72aa069b86f560e90b96342bbd94701071b157de69f9caab11",
+  "source_boundary": {
+    "private_exclusions": 860,
+    "previous859_rows_exact": 852,
+    "updated_private_paths": [
+      "scripts/backend/release231_driver.py",
+      "scripts/backend/release231_driver.test.py",
+      "scripts/backend/release231_execution.py",
+      "scripts/backend/release231_execution.test.py",
+      "scripts/backend/release231_journal.py",
+      "scripts/backend/release231_sequence.py",
+      "supabase/tests/rehearse_release231_driver.py"
+    ],
+    "new_private_paths": [
+      "scripts/backend/release231_timing.py"
+    ],
+    "frozen_website_scope_848_unchanged": true,
+    "original_failed_operator_and_packet_preserved": true
+  },
+  "App_inputs_sha256": "db11d3774a08f378f8dd7e79f5c541b2665b3f72415f99731dad26ed1363f6df",
+  "scope_limits": {
+    "production_command_and_runtime_unchanged": true,
+    "QA_lifecycle_unchanged": true,
+    "production_entry_point_does_not_use_candidate_timed_path": true,
+    "new_production_packet_created": false,
+    "old_consumed_packet_never_replayed": true,
+    "website_migration_Edge_and_Auth_policy_bytes_unchanged": true,
+    "new_browser_acceptance_claimed": false,
+    "full_hosted_acceptance_claimed": false,
+    "Management_model_not_hosted_API_qualification": true,
+    "native_timed_fault_matrix_not_claimed": true,
+    "prior_frozen_artifact186_case_acceptance_reused_unchanged": true
+  },
+  "production_state": {
+    "live_schema": 210,
+    "normal_admissions_previously_restored": true,
+    "QA_previously_disabled_with_zero_sessions": true,
+    "hosted_changes_this_chunk": 0,
+    "Cloudflare_activation": false,
+    "source_publication": false
+  },
+  "next": "Integrate the two-handoff profile into the closed command, exact-input inspection and QA lifecycle; qualify its refusal/fault paths and bind fresh evidence before a new nonce, packet, capture and reviewed hosted preflight. The spent attempt remains non-replayable. TREK v5.2.2 remains deferred."
+}

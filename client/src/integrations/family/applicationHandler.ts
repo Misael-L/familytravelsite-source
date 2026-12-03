@@ -562,11 +562,19 @@ async function handleApplicationDiscovery(context: ApplicationContext) {
   if (routes.upcoming()) {
     const today = new Date().toISOString().slice(0, 10),
       trips = (await repo.listTrips(false)).trips;
-    const lists = await Promise.all(
-      trips.map(async (trip) =>
-        (await repo.reservationList(trip.id)).reservations.map((row) => ({ ...row, trip_title: trip.title }))
-      )
-    );
+    const lists = [];
+    // A large Family can have many Trips. Avoid flooding PostgREST with every
+    // Trip's hydration at once while a new proposal is being created. Still
+    // inspect every Trip before selecting the earliest twenty reservations.
+    for (let offset = 0; offset < trips.length; offset += 3) {
+      if (request.signal?.aborted) throw new DOMException('Aborted', 'AbortError');
+      lists.push(...await Promise.all(
+        trips.slice(offset, offset + 3).map(async (trip) =>
+          (await repo.reservationList(trip.id)).reservations.map((row) => ({ ...row, trip_title: trip.title }))
+        )
+      ));
+    }
+    if (request.signal?.aborted) throw new DOMException('Aborted', 'AbortError');
     return {
       reservations: lists
         .flat()

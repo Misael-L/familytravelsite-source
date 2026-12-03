@@ -20,6 +20,8 @@ import { acknowledgeTaskIntent, parkTaskRefusal, taskIntentUrl, taskJson } from 
 import { checkTaskAcknowledgement, createTaskTransport, type TaskRpc } from './taskTransport';
 
 export type RetainedTask = {
+  checkLabel?: string;
+  retryLabel?: string;
   settlementMessage?: (result: 'committed' | 'cancelled') => string;
   domain?: 'task' | 'packing' | 'stay' | 'planner' | 'booking';
   intent?: 'cancel-restore' | 'cancel-command';

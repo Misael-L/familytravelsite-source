@@ -1,5 +1,7 @@
+import { handleFamilyBookingUnitReview } from './bookingUnitReviewHandler';
 import { handleFamilyBookingCalendar } from './bookingCalendarHandler';
 import { handleFamilyBookingCreation } from './bookingCreationHandler';
+import { handleFamilyBookingUnit } from './bookingUnitHandler';
 import { handleFamilyBookingDetails } from './bookingDetailsHandler';
 import { handleFamilyBookingStayView } from './bookingStayRead';
 import { handleFamilyDestinationBridge } from './destinationBridge';
@@ -28,6 +30,8 @@ import { handleFamilyVisitForm } from './visitFormHandler';
 import { handleFamilyVisitTiming } from './visitTiming';
 
 const handlers = [
+  handleFamilyBookingUnitReview,
+  handleFamilyBookingUnit,
   handleFamilyStayManagement,
   handleFamilyTransportConversion,
   handleFamilyTransportDocument,

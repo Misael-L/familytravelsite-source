@@ -1,3 +1,4 @@
+import { familyBookingProposalOnly } from '../../../integrations/family/uiPermissions'
 import { FamilyExpenseReadStatus } from '../../../integrations/family/FamilyReadStatus'
 import { useState, type ReactNode } from 'react'
 import { CalendarDays, Copy, FolderOpen, Pencil, RefreshCw, MapPin, Route as RouteIcon, Wallet } from 'lucide-react'
@@ -61,6 +62,7 @@ export interface BookingDetailDialogProps {
  */
 export default function BookingDetailDialog(p: BookingDetailDialogProps) {
   const { r, facts } = p
+  const canMutate = p.canEdit && !familyBookingProposalOnly()
   const { t, locale } = useTranslation()
   const toast = useToast()
   const updateReservation = useTripStore(s => s.updateReservation)
@@ -121,12 +123,12 @@ export default function BookingDetailDialog(p: BookingDetailDialogProps) {
       labelId={titleId}
       onClose={p.onClose}
       title={displayTitle(r)}
-      onTitleClick={p.canEdit ? () => { setName(r.title); setRenaming(true) } : undefined}
+      onTitleClick={canMutate ? () => { setName(r.title); setRenaming(true) } : undefined}
       titleTooltip={t('reservations.rename')}
       sub={sub}
       pills={(
         <>
-          {tone !== 'transit' && <StatusPill status={tone} onToggle={p.canEdit ? p.onToggleStatus : undefined} />}
+          {tone !== 'transit' && <StatusPill status={tone} onToggle={canMutate ? p.onToggleStatus : undefined} />}
           <TypePill type={r.type} />
           {facts.day && (
             <span className={PILL}>
@@ -154,7 +156,7 @@ export default function BookingDetailDialog(p: BookingDetailDialogProps) {
     />
   )
 
-  const footer = (p.onShowOnMap || p.onChangeRoute || p.canEdit || p.onEdit) && (
+  const footer = (p.onShowOnMap || p.onChangeRoute || canMutate || p.onEdit) && (
     <DialogFooter>
       {p.onShowOnMap && (
         <DialogButton onClick={p.onShowOnMap} aria-pressed={!!p.onMap} active={!!p.onMap} icon={facts.endpoints.length >= 2 ? <RouteIcon size={14} strokeWidth={2} /> : <MapPin size={14} strokeWidth={2} />}>
@@ -165,7 +167,7 @@ export default function BookingDetailDialog(p: BookingDetailDialogProps) {
         <DialogButton onClick={p.onChangeRoute} icon={<RefreshCw size={14} strokeWidth={2} />}>{t('transit.changeRoute')}</DialogButton>
       )}
       <FooterSpacer />
-      {p.canEdit && <DeleteButton onClick={p.onDelete} />}
+      {canMutate && <DeleteButton onClick={p.onDelete} />}
       {p.onEdit && (
         <DialogButton variant="primary" onClick={p.onEdit} icon={<Pencil size={14} strokeWidth={2} />}>{t('common.edit')}</DialogButton>
       )}

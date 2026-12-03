@@ -7,12 +7,43 @@ import { completeTripCapture } from './plannerCompleteCapture';
 import { projectPlannerState } from './plannerProjection';
 import type { PlannerReadGuard } from './plannerReadGuard';
 import { FamilyApiError, type FamilyFrontendRepository } from './repository';
+type BookingReadOptions = {
+  ordinaryBookings?: boolean;
+  timedBookingRead?: boolean;
+  hotelBookingRead?: boolean;
+  bookingConversionRead?: boolean;
+};
+function readGeneration(allocations: boolean, choice: boolean | BookingReadOptions) {
+  const ordinary = typeof choice === 'boolean' ? choice : choice.ordinaryBookings;
+  const timed = typeof choice === 'object' && choice.timedBookingRead;
+  const hotel = typeof choice === 'object' && choice.hotelBookingRead;
+  const conversion = typeof choice === 'object' && choice.bookingConversionRead;
+  if (conversion && !hotel)
+    throw new FamilyApiError(409, 'booking_conversion_read_required', 'Conversions require the complete hotel read.');
+  if (hotel && (!timed || !ordinary || !allocations))
+    throw new FamilyApiError(
+      409,
+      'hotel_booking_read_required',
+      'Hotel facts require the complete timed booking read.'
+    );
+  if (timed && (!ordinary || !allocations))
+    throw new FamilyApiError(
+      409,
+      'timed_booking_read_required',
+      'Timing facts require the complete ordinary booking read.'
+    );
+  const version = conversion ? 6 : hotel ? 5 : timed ? 4 : ordinary ? 3 : allocations ? 2 : 1;
+  return { rpc: `get_family_complete_planner_view_v${version}`, format: `family.complete-planner-view.v${version}` };
+}
 /** Published online candidate. Never interprets this complete packet as an older offline-cache grammar. */
 export function createCompletePlannerReader(
   repo: FamilyFrontendRepository,
   disposed: () => boolean,
-  source: () => string
+  source: () => string,
+  bookingAllocations = false,
+  bookingRead: boolean | BookingReadOptions = false
 ) {
+  const generation = readGeneration(bookingAllocations, bookingRead);
   return {
     read: async (value: string | number, signal?: AbortSignal, guard?: PlannerReadGuard) => {
       const lease = captureReadSession(),
@@ -62,13 +93,20 @@ export function createCompletePlannerReader(
         check();
       };
       await fence();
-      const response = await getSupabaseBrowserClient().rpc('get_family_complete_planner_view_v1', { p_trip_id: trip });
+      const request = getSupabaseBrowserClient().rpc(generation.rpc, { p_trip_id: trip });
+      const response = await (signal ? request.abortSignal(signal) : request);
       await fence();
       if (response.error)
         throw new FamilyApiError(
           503,
           'complete_planner_unavailable',
           'The complete planner read was refused or unavailable.'
+        );
+      if (response.data?.format !== generation.format)
+        throw new FamilyApiError(
+          502,
+          'complete_planner_generation',
+          'The complete planner returned another read generation.'
         );
       const checked = await checkedCompletePlannerView(response.data, {
         trip_id: trip,

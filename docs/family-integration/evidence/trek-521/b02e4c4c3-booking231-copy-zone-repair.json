@@ -1,0 +1,208 @@
+{
+  "format": "family-booking231-copy-zone-repair.v1",
+  "status": "local_incremental_zone_repair_SQL_and_HTTP_qualified_hosted_acceptance_pending",
+  "website_source_commit": "94bf411b8dd079997503c6b7acb507096633cc22",
+  "candidate_Cloudflare_version": "cd450701-14b7-43d5-9305-437f7fe8791d",
+  "active_Cloudflare_version": "6203bbd3-005c-41ea-9653-82b1a063187e",
+  "backend_live_schema": 231,
+  "local_incremental_migration": "20261203013627",
+  "protected_hosted_checks": {
+    "native": 10,
+    "baseline_desktop_completed": 4,
+    "baseline_acceptance_complete": false,
+    "copy_failure_SQL_state": "57014",
+    "copy_request_ms": 11925,
+    "copy_failure_context": "validate_named_visit_zone -> tg_stay_guard -> INSERT copied stays",
+    "bounded_wait_samples": 154,
+    "persistent_copy_lock_cause_proven": false,
+    "QA_disabled_zero_sessions": true,
+    "Access_token_and_policy_removed_owner_inventory_restored": true,
+    "independent_Chromium_retirement": true
+  },
+  "measured_hotspot": {
+    "single_hosted_UTC_membership_execution_ms": 280.311,
+    "three_zone_validator_execution_ms": 397.477,
+    "full_copy_total_cause_established": false
+  },
+  "local_full_data": {
+    "format": "family-time-zone-full-data.v1",
+    "complete": true,
+    "hosted_calls": 0,
+    "database_network": "none",
+    "input_sha256": {
+      "supabase/migrations/20261203013627_family_named_time_zone_catalog.sql": "2d1f95edccb891c4cc6140852d1bd16fbf792b9c551445898f7d78c1540f3407",
+      "supabase/rollback_family_named_time_zone_catalog.sql": "021f299725d490e5a2322144c010b4a21ebdd68d79ac6ff1a226b23c796a13cf",
+      "supabase/tests/time_zone_catalog.sql": "032f5662520613a4a07e93264ae50c7cf3178c8bf473edd3c0b3427637fca21c"
+    },
+    "forced_failure_atomic_rollback": true,
+    "compensating_rollback_exact_schema": true,
+    "SQL_contracts": {
+      "checks": [
+        {
+          "name": "all_names_and_generated_variants",
+          "passed": true,
+          "details": {
+            "inputs": 12509,
+            "visit_accepted": 554,
+            "accepted_aliases": 5,
+            "transport_accepted": 1152
+          }
+        },
+        {
+          "name": "catalog_exact_private_indexed",
+          "passed": true,
+          "details": {
+            "engine_names": 1196
+          }
+        },
+        {
+          "name": "DST_explicit_offset_and_session_zone_roundtrips",
+          "passed": true,
+          "details": {
+            "calls": 30,
+            "session_timezones": 3
+          }
+        },
+        {
+          "name": "helper_security_and_API_denials",
+          "passed": true,
+          "details": {
+            "API_roles": 3,
+            "actual_denied_calls": 9
+          }
+        },
+        {
+          "name": "NULL_and_unresolved_contract",
+          "passed": true,
+          "details": {
+            "transport_vectors": 10,
+            "no_domain_rows_needed": true,
+            "NULL_zone_visit_rejected": true
+          }
+        }
+      ],
+      "failed": 0,
+      "format": "family-time-zone-catalog-regression.v1",
+      "passed": 5,
+      "local_only": true,
+      "application_rows_created": 0,
+      "engine_names_scanned_once": true,
+      "transaction_rollback_required": true
+    },
+    "original_data_preserved": {
+      "projections": 294,
+      "rows": 301656,
+      "all_original_column_projection_multisets_identical": true,
+      "duplicate_multiplicity_preserved": true,
+      "old210_ledger_rows_preserved": true,
+      "new_columns_excluded_from_old_projection": true,
+      "exact_expected_RLS_registry_additions": 2
+    },
+    "original_sequences_preserved": {
+      "archived_sequences_unchanged": 6
+    },
+    "original_roles_preserved": {
+      "roles": 32,
+      "memberships": 22,
+      "only_local_CLI_expiry_model_excepted": false
+    }
+  },
+  "local_full_data_cleanup": {
+    "only_exact_owned_target_removed": true,
+    "RAM_copy_discarded": true,
+    "no_hosted_changes": true,
+    "errors": []
+  },
+  "hosted_database_change_in_this_repair": false,
+  "source_published": false,
+  "website_activated": false,
+  "backend231_manifest_replay": false,
+  "upstream_upgrade_deferred": "v5.2.2",
+  "next": "Prepare a separate fresh incremental migration232/recovery/catalog binding; never replay consumed231 manifests. Then guarded hosted application and exact protected desktop/phone native+baseline acceptance. Local timing improvement does not establish complete hosted copy root cause or production acceptance.",
+  "proof_sha256": {
+    "full_data": "9ba4ba198b05245c87bc4b7879d5ad61d6a664daa5ae31da6c77216455e43d1d",
+    "full_data_cleanup": "8cb7e0eb58568e56ff88ce5661e53e3ebe88cdd238d109f2c8fd1c379e792170",
+    "exact_QA_intent": "9438eec683f7923e26cd90373d065a59b5f275dc10cfb07601c6913aa31ca160",
+    "QA_closeout": "3ea672cf920632981be640bd7e22548a7a83f16585ff98a2811feaef96a4c45a",
+    "parent_closeout": "3275a92ca15b83ab8b4d92acaf5e33936617457d5a34fddb65d78bd02b07babc"
+  },
+  "local_HTTP": {
+    "checks": [
+      "actual-role-timeouts-hook-jit",
+      "before-changed-retry",
+      "before-identity-retry",
+      "only-two-function-bodies-changed-owners-acls-flags-identical",
+      "after-changed-retry",
+      "after-identity-retry",
+      "cross-family-copy",
+      "cross-family-stay",
+      "anonymous-copy",
+      "anonymous-stay",
+      "aal1-copy",
+      "aal1-stay",
+      "late-copy-atomic-refusal",
+      "nine-zoned-undated-stay-hotel-arrival-companions"
+    ],
+    "check_count": 14,
+    "real_Auth_TOTP_PostgREST": true,
+    "synthetic_stays": 9,
+    "zones": 3,
+    "undated_days": 7,
+    "copy_seconds": {
+      "before": 0.516138,
+      "before-retry": 0.0064,
+      "before-changed-retry": 0.007007,
+      "after": 0.116166,
+      "after-retry": 0.006776,
+      "after-changed-retry": 0.00653,
+      "cross-family-copy": 0.004985,
+      "anonymous-copy": 0.004511,
+      "aal1-copy": 0.004453,
+      "late-copy-atomic-refusal": 0.043261
+    },
+    "validator_timing": {
+      "before": {
+        "code": "00000",
+        "seconds": 1.001688,
+        "iterations": 60
+      },
+      "after": {
+        "code": "00000",
+        "seconds": 0.00127,
+        "iterations": 60
+      }
+    },
+    "helper_catalog_only_two_body_changes": true,
+    "ledger_unchanged_during_rehearsal": true,
+    "cleanup": {
+      "only_owned_resources_removed": true,
+      "RAM_released": true,
+      "source_untouched": true,
+      "hosted_changes": 0
+    },
+    "first_failed_fixture": {
+      "reason": "Unsupported fractional stay-clock values were refused with22023; changed fixture to existing whole-second input contract. DST microsecond checks remain separate.",
+      "cleanup_complete": true
+    },
+    "proof_sha256": "5bd03d36e9efac961149ba56bc2041fc9d75987b894944f6703a36674f2f86b7",
+    "runner_sha256": "c6d26a6d8832c9bf31c40b26193c0b794240ea2ef5b83ec9e586088207c35504"
+  },
+  "local_24_Trip_HTTP_workload": {
+    "complete": true,
+    "stays": 6,
+    "readableTrips": 24,
+    "concurrent_planners": 4,
+    "concurrent_proposals": 1,
+    "copy_before_seconds": 0.323561,
+    "copy_after_seconds": 0.081035,
+    "unchanged_API_timeout_seconds": 8,
+    "anonymous_AAL1_foreign_family_denial": true,
+    "hosted_calls": 0,
+    "cleanup_complete": true
+  },
+  "source_export_contracts": {
+    "component": 27,
+    "scope": 22,
+    "passed": true
+  }
+}

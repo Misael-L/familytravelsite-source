@@ -20,14 +20,18 @@ assert.equal(await realpath(input), input);
 assert.equal((await stat(input)).mode & 0o077, 0);
 const f = JSON.parse(await readFile(input, 'utf8')),
   output = path.dirname(input);
-assert.equal(f.format, 'family-booking-production-fixture.v1');
-assert.equal(f.schema, 231);
+const lifecycle = f.format === 'family-booking-lifecycle-baseline-fixture.v1';
+assert.ok(lifecycle || f.format === 'family-booking-production-fixture.v1');
+assert.equal(f.schema, lifecycle ? 233 : 231);
+if (lifecycle) assert.ok(f.candidate_root);
 assert.match(f.nonce, /^[a-f0-9]{32}$/);
 assert.match(f.api, /^http:\/\/127\.0\.0\.1:59[89][0-9][0-9]$/);
 const hash = (v) => createHash('sha256').update(v).digest('hex');
 const prior = await production210(f.prior_artifact, f.logical_api);
 f.anon_key = prior.publicKey;
 const policy = JSON.parse(await readFile(path.join(client, 'corePrimaryProfiles.json'), 'utf8'));
+const selectedProfile = lifecycle ? policy.lifecycleProduction : policy.bookingProduction;
+const readName = lifecycle ? 'get_family_complete_planner_view_v8' : 'get_family_complete_planner_view_v6';
 const releaseVersion='family-2026.12.01.1-rc.1';
 for(const key of Object.keys(process.env))if(key.startsWith('VITE_'))delete process.env[key];
 if (!f.candidate_root) Object.assign(process.env,{APP_VERSION:releaseVersion,FAMILY_RELEASE_BUILD:'1',FAMILY_SOURCE_COMMIT:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),FAMILY_MAP_DISTRIBUTION:'maplibre-only-v1'});
@@ -82,12 +86,15 @@ for (const file of [
 ])
   fixtureSources[file] = hash(await readFile(path.join(root, file)));
 if (f.candidate_root) {
-  assert.equal(f.candidate_root, '/private/tmp/family-booking-release-20261201-bbc4150');
-  for (const file of ['supabase/tests/booking_frozen_artifact.py', 'supabase/tests/booking_frozen_artifact.test.py'])
+  if (lifecycle) {
+    assert.match(f.candidate_root, /^\/private\/tmp\/family-booking-release-20261203-lifecycle-[a-f0-9]{9,40}$/);
+    assert.equal(hash(await readFile(path.join(f.candidate_root, 'build-proof.json'))), f.candidate_proof_sha256);
+  } else assert.equal(f.candidate_root, '/private/tmp/family-booking-release-20261201-bbc4150');
+  for (const file of lifecycle ? ['supabase/tests/booking_lifecycle_baseline.py'] : ['supabase/tests/booking_frozen_artifact.py', 'supabase/tests/booking_frozen_artifact.test.py'])
     fixtureSources[file] = hash(await readFile(path.join(root, file)));
 }
 const released = f.candidate_root
-  ? await releaseArtifact(f.candidate_root, sourceSha, f.anon_key, f.logical_api, policy.bookingProduction)
+  ? await releaseArtifact(f.candidate_root, sourceSha, f.anon_key, f.logical_api, selectedProfile)
   : null;
 const expectedVersion = released ? released.proof.release_id : releaseVersion,
   sourceCommit = released ? released.proof.source_commit : process.env.FAMILY_SOURCE_COMMIT;
@@ -104,7 +111,7 @@ if (released) {
       '\nVITE_SUPABASE_ANON_KEY=' +
       f.anon_key +
       '\nVITE_FAMILY_CORE_WRITER_PROFILE=' +
-      policy.bookingProduction +
+      selectedProfile +
       '\n',
     { mode: 0o600 }
   );
@@ -121,14 +128,14 @@ if (released) {
       'import.meta.env.VITE_DATA_PLANE': JSON.stringify('supabase'),
       'import.meta.env.VITE_SUPABASE_URL': JSON.stringify(f.logical_api),
       'import.meta.env.VITE_SUPABASE_ANON_KEY': JSON.stringify(f.anon_key),
-      'import.meta.env.VITE_FAMILY_CORE_WRITER_PROFILE': JSON.stringify(policy.bookingProduction),
+      'import.meta.env.VITE_FAMILY_CORE_WRITER_PROFILE': JSON.stringify(selectedProfile),
       'import.meta.env.VITE_MAPBOX_ACCESS_TOKEN': JSON.stringify(''),
     },
     build: { outDir: dist, emptyOutDir: false },
   });
 }
 const receipt=JSON.parse(await readFile(path.join(dist,'family-public-config.json'),'utf8'));
-assert.equal(receipt.writerProfile,policy.bookingProduction);assert.equal(receipt.version,expectedVersion);assert.equal(receipt.sourceCommit,sourceCommit);
+assert.equal(receipt.writerProfile,selectedProfile);assert.equal(receipt.version,expectedVersion);assert.equal(receipt.sourceCommit,sourceCommit);
 const descriptor=JSON.parse(await readFile(path.join(dist,'family-build.json'),'utf8'));assert.equal(descriptor.version,expectedVersion);
 const mime = {
   '.html': 'text/html',
@@ -216,7 +223,7 @@ async function openForm(page, title) {
     .click();
   await titleField(page).fill(title);
 }
-let browser, browserServer;
+let browser, browserServer, runError;
 try {
   if (released) {
     browserServer = await chromium.launchServer({
@@ -433,7 +440,7 @@ try {
     };
     const reloadTrip = () => page.goto(f.logical_site + '/trips/' + actor.trip_id);
     try {
-      const facts = () => api('get_family_complete_planner_view_v6', { p_trip_id: actor.trip_id });
+      const facts = () => api(readName, { p_trip_id: actor.trip_id });
       const recordOf = (v, id) => v.transport.booking_view.bookings.find((b) => b.record.id === id).record;
       const edit = async (name) => {
         const article = page.getByRole('article', { name, exact: true });
@@ -478,12 +485,12 @@ try {
       assert.ok((await localWork(page)).some((d) => d.name.startsWith('trek-offline-f1-')));
       assert.ok(
         statuses.some(
-          (s) => s.profile === profile && s.path.endsWith('/get_family_complete_planner_view_v6') && s.status === 200
+          (s) => s.profile === profile && s.path.endsWith('/'+readName) && s.status === 200
         )
       );
       record(
         profile,
-        'normal bootstrap loads coherent v6 facts into the source-owned database without a custom React root or planner install'
+        'normal bootstrap loads coherent '+(lifecycle?'v8':'v6')+' facts into the source-owned database without a custom React root or planner install'
       );
       await openWarm(true);
       await openForm(page, 'Normal App created hotel');
@@ -668,8 +675,9 @@ try {
       assert.equal(creates, 0);
       const archives = (await localWork(page))
         .map((d) => d.journal?.familyBookingCreationArchive)
-        .filter((a) => a?.format === 'family.original-command-archive.v9');
+        .filter((a) => a?.format === (lifecycle ? 'family.original-command-archive.v10' : 'family.original-command-archive.v9'));
       for (const a of archives) {
+        if (lifecycle) assert.deepEqual(a.booking_lifecycle, []);
         const retained = [...a.booking_units, ...a.booking_unit_reviews];
         assert.equal(new Set(retained.map((e) => e.row.body.command.scope.user_id)).size, 1);
       }
@@ -720,7 +728,7 @@ try {
       await expect.poll(async()=>(await api('get_family_booking_unit_review_view_v6',{p_trip_id:actor.trip_id})).proposals.length,{timeout:30000}).toBe(0);
       assert.equal(recordOf(await facts(),actor.review_id).type,'event');
       record(profile,'a later explicit native rejection uses a new reviewer original and does not execute the cancelled approval');
-      await oldProbe('archive-only v9 history', {warm:true,logout:true,terminal:true});
+      await oldProbe('archive-only '+(lifecycle?'v10':'v9')+' history', {warm:true,logout:true,terminal:true});
       assert.equal((await rows(page)).length,0);
       await bookings(page);
       record(profile,'candidate cold startup after old archive-only cache clear and real sign-out preserves terminal history');
@@ -744,7 +752,7 @@ try {
   if (released) {
     assert.equal(checks.length, 186);
     assert.deepEqual(
-      await releaseArtifact(f.candidate_root, sourceSha, f.anon_key, f.logical_api, policy.bookingProduction),
+      await releaseArtifact(f.candidate_root, sourceSha, f.anon_key, f.logical_api, selectedProfile),
       released
     );
   }
@@ -788,6 +796,7 @@ try {
         cancelledReads,
         default_App_bootstrap_exercised: true,
         release_build:true,
+        lifecycle_baseline:lifecycle,
         release_version:expectedVersion,
         release_source_commit:sourceCommit,
         ...(released ? { frozen_artifact: released.proof, frozen_artifact_manifest_revalidated: true,
@@ -799,7 +808,7 @@ try {
         logouts,
         source_owned_database: true,
         production_origin_profile: true,
-        production_profile: policy.bookingProduction,
+        production_profile: selectedProfile,
         actual_native_desktop_phone: true,
         real_Auth_PostgREST: true,
         SDK_or_successful_API_responses_synthesized: false,
@@ -837,12 +846,14 @@ try {
     ) + '\n',
     { mode: 0o600 }
   );
-  throw error;
+  runError = error;
 } finally {
   const closeErrors = [];
   for (const owned of [browser, browserServer]) {
     try { if (owned) await owned.close(); }
     catch (error) { closeErrors.push(error); }
   }
-  if (closeErrors.length) throw new AggregateError(closeErrors, 'Owned browser cleanup failed');
+  if (closeErrors.length) runError = new AggregateError([...(runError ? [runError] : []), ...closeErrors], 'Owned browser cleanup failed');
 }
+
+if (runError) throw runError;

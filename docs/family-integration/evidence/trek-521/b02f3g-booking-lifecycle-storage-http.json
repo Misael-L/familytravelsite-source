@@ -1,0 +1,208 @@
+{
+  "format": "family-b02f3g-booking-lifecycle-storage-http.v1",
+  "date": "2026-12-03",
+  "status": "local_actual_private_Storage_API_worker_and_advisors_qualified_B02f4_pending",
+  "scope": "Real local GoTrue/TOTP, PostgREST and Storage with synthetic accounts/files. No hosted calls, normal-bootstrap or lifecycle admission changes.",
+  "candidate_sha256": {
+    "supabase/tests/booking_lifecycle_storage_http.py": "e1d211985817aaa91d6187538707cb6520ba0ff3ce96fd082676ae2f7064d1cd",
+    "supabase/tests/booking_lifecycle_storage_worker.ts": "af51d1817c35a9ef9b54c287d0d987b1f31410d818e1b8a10681da21fdff7aa2",
+    "docs/family-integration/booking-lifecycle-storage-acceptance.md": "389de4bd56f41b4ca0b5882864bd5ab10de9548321a8ac51f9e7f3bac343212f"
+  },
+  "candidate_backend_sha256": {
+    "supabase/migrations/20261203054407_family_booking_lifecycle_foundation.sql": "baa385d3f1b61407d8b6b8c7bbc69650fcf60532523fd3d00e778435c873eb92",
+    "supabase/migrations/20261203171201_family_booking_lifecycle_commands.sql": "88e873739c31a8a519c00603cda86e8703bd08a55395e2e6daf8facf753c0aac",
+    "supabase/migrations/20261203180725_family_booking_lifecycle_integration.sql": "e05337edf941b438d8f03bbaa460e1966f8a0063de6139dc74b92c62e57fc1b8",
+    "supabase/migrations/20261203185634_family_booking_lifecycle_api.sql": "5fae107269b4d3cdf34c1315cdd2ac2ba9e1326f6c9024c2730bcc3260c22454",
+    "supabase/migrations/20261203204158_family_booking_lifecycle_storage_guard.sql": "571e1743efffa818a01d34652708c331454e0f67b3ff8c7051b3a2b519231d01"
+  },
+  "checks": {
+    "passed": true,
+    "total": 44,
+    "names": [
+      "postgres_owner_is_nonsuperuser",
+      "no_new_catalog_advisor_findings",
+      "exact_predecessor_function_catalog_after_rollback",
+      "rollback_advisors_match_baseline",
+      "owner_and_outsider_have_real_AAL2_sessions",
+      "real_member_upload_and_registration_image",
+      "real_member_upload_and_registration_confirmation",
+      "real_member_upload_and_registration_expired",
+      "real_member_upload_and_registration_unrelated",
+      "before_Trash_hash_image",
+      "before_Trash_hash_confirmation",
+      "before_Trash_hash_independently_expired_retained_bytes",
+      "private_bytes_refuse_anonymous",
+      "private_bytes_refuse_AAL1",
+      "private_bytes_refuse_foreign_Family",
+      "file_Trash_remains_hidden_to_member_before_booking_Trash",
+      "context_admission_remains_closed_trash",
+      "real_Trash_command_commits",
+      "during_Trash_hash_image",
+      "during_Trash_hash_confirmation",
+      "during_Trash_hash_independently_expired_retained_bytes",
+      "direct_member_remove_does_not_bypass_private_file_policy",
+      "after_member_remove_attempt_hash_image",
+      "after_member_remove_attempt_hash_confirmation",
+      "after_member_remove_attempt_hash_independently_expired_retained_bytes",
+      "actual_worker_skips_retained_and_deletes_unrelated",
+      "actual_worker_calls_remove_only_once",
+      "after_actual_worker_hash_image",
+      "after_actual_worker_hash_confirmation",
+      "after_actual_worker_hash_independently_expired_retained_bytes",
+      "unrelated_bytes_are_actually_removed",
+      "unrelated_metadata_is_removed",
+      "retained_file_records_and_links_unchanged_by_Trash_and_worker",
+      "context_admission_remains_closed_restore",
+      "real_restore_commits_same_booking",
+      "after_restore_hash_image",
+      "after_restore_hash_confirmation",
+      "after_restore_hash_independently_expired_retained_bytes",
+      "booking_restore_does_not_restore_independently_trashed_file",
+      "complete_view_keeps_same_restored_booking",
+      "real_owner_global_signout",
+      "revoked_owner_session_cannot_download_private_bytes",
+      "fixture_ledger_remains_233",
+      "source_ledger_remains_187"
+    ],
+    "real_GoTrue_TOTP_signed_JWT_PostgREST_Storage": true,
+    "direct_Trash_and_same_ID_restore": true,
+    "current_context_dispatch_and_native_admission_flags": false,
+    "active_PNG_and_PDF_hashes_and_sizes_preserved": true,
+    "independently_expired_file_bytes_retained_without_changing_file_Trash_state": true,
+    "file_records_and_booking_links_exactly_preserved": true,
+    "anonymous_AAL1_foreign_Family_and_revoked_session_downloads_denied": true,
+    "direct_member_remove_does_not_delete_private_bytes": true
+  },
+  "worker": {
+    "outcome": {
+      "status": 200,
+      "body": {
+        "claimed": 2,
+        "deleted": 1,
+        "gone": 0,
+        "skipped": 1,
+        "failed": 0
+      }
+    },
+    "rpcCalls": 5,
+    "removeCalls": 1
+  },
+  "missing_object_response": {
+    "http_status": 400,
+    "body": {
+      "statusCode": "404",
+      "error": "not_found",
+      "message": "Object not found"
+    }
+  },
+  "synthetic_assets": [
+    {
+      "sha256": "83b9c655f194f0a78dc40e821fba36033ff6dcc94a48331886624634c64979b7",
+      "bytes": 68,
+      "label": "image"
+    },
+    {
+      "sha256": "39a931bbd0c24175c6c648d8c1ee16759bea0cbc45f2b5cec59cdd7e0b682650",
+      "bytes": 613,
+      "label": "confirmation"
+    },
+    {
+      "sha256": "acc4737ca412246475bd96b7632069561cd460471f06610f7454d9c1e08763b2",
+      "bytes": 28,
+      "label": "expired"
+    },
+    {
+      "sha256": "970403e8f085939554d94ea1850161c79bccf811d5c9c683645e9f18fba39a18",
+      "bytes": 25,
+      "label": "unrelated"
+    }
+  ],
+  "catalog_advisors": {
+    "pinned_CLI": "2.109.1",
+    "baseline_findings": 1034,
+    "INFO": 665,
+    "WARN": 369,
+    "ERROR": 0,
+    "categories": [
+      {
+        "level": "INFO",
+        "name": "unindexed_foreign_keys",
+        "count": 179
+      },
+      {
+        "level": "WARN",
+        "name": "auth_rls_initplan",
+        "count": 34
+      },
+      {
+        "level": "INFO",
+        "name": "unused_index",
+        "count": 378
+      },
+      {
+        "level": "WARN",
+        "name": "multiple_permissive_policies",
+        "count": 335
+      },
+      {
+        "level": "INFO",
+        "name": "rls_enabled_no_policy",
+        "count": 108
+      }
+    ],
+    "candidate_identical_to_baseline": true,
+    "rollback_identical_to_baseline": true,
+    "exact_predecessor_function_catalog_restored": true,
+    "all_baseline_findings_resolved": false
+  },
+  "source_checks": {
+    "component": 27,
+    "scope": 22,
+    "scanner": 7,
+    "total": 56,
+    "passed": true
+  },
+  "worker_bridge_TypeScript": "passed_noEmit_ES2022_bundler",
+  "worker_bridge_format": "passed",
+  "fixture": {
+    "exact_image_ids": {
+      "db": "sha256:7f9767b254b1c1fbb6621fa2224d1a7dc11b9d149c554ea749643bb1d921559f",
+      "auth": "sha256:55317705734c469aa56fde1b0915480102863e3cc2a50b8431d451b1d838d687",
+      "rest": "sha256:b9d08b0ef5306d50304e6e05bfc88ca35a04bcddc7a1c3d38950b8df70a5ebda",
+      "storage": "sha256:e6d99645dcd8e8c2e3cb9a70c75c90bd291ba4d2a418cd6feca3b3ab87e639ac"
+    },
+    "new_nonce_owned_services": "PostgreSQL_GoTrue_PostgREST_Storage_with_RAM_and_loopback_ports",
+    "source_clone": "marked_local_schema_and_static_capability_and_migration_metadata_only; no_source_Family_Auth_rows_credentials_or_media",
+    "database_owner": "postgres_nonsuperuser",
+    "platform_role_model": "explicit_server_Auth_Storage_read_and_Auth_row_lock_dependencies; source_existing_browser_Storage_privileges_replayed; not_exact_production_role_config_restore",
+    "temporary_test_API_EXECUTE": "authenticated_for_four_existing_closed_lifecycle_and_v7_functions_only; no_admission_flag_changes",
+    "fixture_ledger": 233,
+    "marked_source_ledger": 187,
+    "candidate_raw_SQL_migrations_without_invented_receipts": 5,
+    "actual_sign_in_claim_injection": false,
+    "cleanup_complete": true,
+    "all_failed_attempts_retired": true
+  },
+  "qualification_limits": {
+    "browser_or_physical_phone_or_native_shell": false,
+    "full_Direct_Propose_distinct_author_reviewer_matrix": false,
+    "cross_commit_worker_command_race": false,
+    "cold_or_lost_response_or_real_browser_lock_acceptance": false,
+    "signed_URL_and_browser_cache_revocation": false,
+    "general_file_authoring_and_every_Storage_error_retry_path": false,
+    "full_restored_production_data_or_role_configuration_acceptance": false,
+    "exact_built_product_admission_and_rollout": false
+  },
+  "remaining": [
+    "B02f4_complete_role_stale_session_concurrency_and_cold_lost_reply_acceptance",
+    "real_browser_coordination_and_desktop_phone_product_qualification",
+    "exact_artifact_and_coordinated_client_server_admission_then_reviewed_rollout"
+  ],
+  "hosted_calls": false,
+  "QA_reactivation": false,
+  "backup_changes": false,
+  "backend_SQL_changed": false,
+  "source_published": false,
+  "deployed": false,
+  "upstream_upgrade": "TREK v5.2.2 deferred"
+}

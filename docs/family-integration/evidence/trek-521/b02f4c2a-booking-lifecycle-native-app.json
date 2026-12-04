@@ -1,0 +1,329 @@
+{
+  "format": "family-booking-lifecycle-native-app-acceptance.v1",
+  "date": "2026-12-03",
+  "scope": "B02f4c2a",
+  "status": "locally_qualified_normal_App_candidate_not_deployed",
+  "App_source_commit": "ed5164be495d4988165ff0dba4176c7c17a9cb1a",
+  "parent_qualification_commit": "ad6feb2419af3c932b56b223e0b80aee8ae37290",
+  "candidate_sha256": {
+    "supabase/tests/booking_lifecycle_app.py": "f48ccef2121f1eb4d1fe18bded8ab846c98dd5cbda82c93a3e4ce312c43bc8e7",
+    "client/tests/browser/booking-lifecycle-app/run.mjs": "ee38afe77ceba1f5ac3b70516c5401d13f3fc6c60cac1f7a8fc32904db19f048",
+    "client/tests/browser/booking-lifecycle-app/build.mjs": "8ac2f9fe00e203ebbd9b8e813fb739334f23d7b5a8d4d454195e4e3d9f3f471b",
+    "client/src/mobile/screens/trip/tabs/MBookingsTab.tsx": "7f51ee460948e7834e29f987248bd58a59f4c0791c1c1cfffc2c7b10e6f8201b",
+    "client/src/mobile/screens/trip/tabs/MTransportsTab.tsx": "dbb7f3efce58825686fbb9e912521fc903d60f1bcf85fd6fa10b185facb2de8a",
+    "docs/family-integration/booking-lifecycle-native-app-acceptance.md": "f67ac4ac6d72144e4e22b98fd3c37edaaef5928a0a3a3f64a7b753080ea384f5"
+  },
+  "inherited_fixture_source_sha256": {
+    "supabase/tests/booking_lifecycle_acceptance.py": "713de51e20af845433ef8893a5c4dbff8930a2b0b30c928604cb45ce903d2169",
+    "supabase/tests/booking_lifecycle_storage_http.py": "e1d211985817aaa91d6187538707cb6520ba0ff3ce96fd082676ae2f7064d1cd",
+    "client/tests/browser/planner-worker/primaryProxy.mjs": "db27e0bf89f98dc589775b2717a6356e0f4065681071dee2e603f7ce712860e6",
+    "client/tests/browser/booking-compatibility/production210.mjs": "b96db6b7f03b4a86d1eb1cdd9864905689dc4e39ad032dde3cec2b7da7066579",
+    "supabase/migrations/20261203054407_family_booking_lifecycle_foundation.sql": "baa385d3f1b61407d8b6b8c7bbc69650fcf60532523fd3d00e778435c873eb92",
+    "supabase/migrations/20261203171201_family_booking_lifecycle_commands.sql": "88e873739c31a8a519c00603cda86e8703bd08a55395e2e6daf8facf753c0aac",
+    "supabase/migrations/20261203180725_family_booking_lifecycle_integration.sql": "e05337edf941b438d8f03bbaa460e1966f8a0063de6139dc74b92c62e57fc1b8",
+    "supabase/migrations/20261203185634_family_booking_lifecycle_api.sql": "5fae107269b4d3cdf34c1315cdd2ac2ba9e1326f6c9024c2730bcc3260c22454",
+    "supabase/migrations/20261203204158_family_booking_lifecycle_storage_guard.sql": "571e1743efffa818a01d34652708c331454e0f67b3ff8c7051b3a2b519231d01",
+    "supabase/migrations/20261203231751_family_booking_lifecycle_native.sql": "3d1919d9bf1d39137816d25c83f98239629d98681df5f77d275d6fbc399eee6b"
+  },
+  "application_inputs_sha256": "939050d09a0d24aa9f0c2d38b86f0e5aa401901920c1878aee8c9bcde55c8639",
+  "candidate_artifact": {
+    "files": 3484,
+    "manifest_sha256": "a5f3e30d6e3dc7df0ff0b1e53416507272ddcba409dac1e0d257f515439d8672",
+    "entry": {
+      "path": "/assets/index-CuxNiwhO.js",
+      "bytes": 1500185,
+      "sha256": "fdf9e6b69fd2201c50a46999e5a966d456360c307463d493e67585d08e33a21a"
+    },
+    "profile": "primary-complete-booking-lifecycle-candidate-v1",
+    "public_config_receipt": true,
+    "source_committed": true,
+    "unpromoted": true
+  },
+  "older_artifact": {
+    "source": "80ec204ef58fe7829b7655cca069249fef095775",
+    "version": "6203bbd3-005c-41ea-9653-82b1a063187e",
+    "files": 3799,
+    "manifest": "cefa2674065101ce62afd92eeb4ac005873570eb534d30acd9e39ab87aaf91be",
+    "entry": "/assets/index-DH-sSHIw.js",
+    "entryBytes": 1402240,
+    "entrySha": "d738a6e00d78645a7019edfbe4b2416c0383b572f98753e067e4df041037fbc5",
+    "profile": "primary-complete-planner-production-v1",
+    "rebuilt": false,
+    "modified": false
+  },
+  "qualification": {
+    "browser_checks": 42,
+    "desktop_checks": 21,
+    "phone_emulation_checks": 21,
+    "API_setup_checks": 32,
+    "controlled_request_reply_faults": 4,
+    "actual_global_signouts": 6,
+    "real_Auth_TOTP_PostgREST": true,
+    "ordinary_index_main_App_bootstrap": true,
+    "service_workers_enabled": true,
+    "actual_generated_worker_requests": true,
+    "synthetic_originals_seeded": false,
+    "actual_UI_command_proposal_review_cancellation_creation": true,
+    "source_owned_IndexedDB_and_journal_cold_preservation": true,
+    "actual_native_v2_v8_grammars": true,
+    "phone_native_regressions": 80,
+    "regression_files": 3,
+    "full_client_TypeScript": true,
+    "runner_lint_errors": 0,
+    "runner_lint_warnings": 0,
+    "phone_tab_lint_errors": 0,
+    "phone_tab_lint_existing_warnings": 3,
+    "phone_tab_lint_new_findings": 0,
+    "syntax_and_runner_build_format": true,
+    "source_checks": 56,
+    "service_fixtures_retired": 3,
+    "source_preflight_failure_no_service": 1,
+    "task_created_dependency_links_removed": 2,
+    "system_trust_changed": false,
+    "hosted_calls": false
+  },
+  "checks": [
+    {
+      "profile": "desktop",
+      "label": "ordinary App signs in with real MFA and selects the native v8 cohort and visible lifecycle entry",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "actual ordinary-app lifecycle confirmation retains companions and sends no early command",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "Direct UI Trash commits once and authoritative native read retains same booking cost and traveler",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "actual painted lifecycle dialog fits the desktop or touch-phone viewport",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "exact old App/worker refuses published Trash under the native backend without stale resurrection or mutation",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "same-ID UI restore recovers active publication while preserving the original linked cost",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "real offline and reconnect fence disables UI dispatch without replaying a booking action",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "actual UI-created original survives a committed server save with its reply withheld",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "ordinary cold startup finds the exact source-owned original and journal without automatic resubmission",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "actual product recovery inspects the committed receipt and reloads native state without duplicate save",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "cold unknown-attempt recovery preserves the real UI original after a request never reached the server",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "unknown original inspection and cancellation confirmation do not execute the abandoned action",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "explicit cold cancellation records the same original terminally without changing the active booking",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "real Child UI offers Propose and leaves the published booking active pending Family review",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "different real Parent approves the original proposal and preserves the exact multiline review note",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "distinct reviewer rejection settles the proposal while keeping the original booking active",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "author withdrawal is available from the actually retained proposal and requires confirmation",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "actual author withdraws the exact pending proposal without deleting or moving its booking",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "actual owner global sign-out revokes its live token retains exact private originals and hides booking on cold boot",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "actual proposer global sign-out revokes its live token retains exact private originals and hides booking on cold boot",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "actual reviewer global sign-out revokes its live token retains exact private originals and hides booking on cold boot",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "ordinary App signs in with real MFA and selects the native v8 cohort and visible lifecycle entry",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "actual ordinary-app lifecycle confirmation retains companions and sends no early command",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "Direct UI Trash commits once and authoritative native read retains same booking cost and traveler",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "actual painted lifecycle dialog fits the desktop or touch-phone viewport",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "exact old App/worker refuses published Trash under the native backend without stale resurrection or mutation",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "same-ID UI restore recovers active publication while preserving the original linked cost",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "real offline and reconnect fence disables UI dispatch without replaying a booking action",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "actual UI-created original survives a committed server save with its reply withheld",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "ordinary cold startup finds the exact source-owned original and journal without automatic resubmission",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "actual product recovery inspects the committed receipt and reloads native state without duplicate save",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "cold unknown-attempt recovery preserves the real UI original after a request never reached the server",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "unknown original inspection and cancellation confirmation do not execute the abandoned action",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "explicit cold cancellation records the same original terminally without changing the active booking",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "real Child UI offers Propose and leaves the published booking active pending Family review",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "different real Parent approves the original proposal and preserves the exact multiline review note",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "distinct reviewer rejection settles the proposal while keeping the original booking active",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "author withdrawal is available from the actually retained proposal and requires confirmation",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "actual author withdraws the exact pending proposal without deleting or moving its booking",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "actual owner global sign-out revokes its live token retains exact private originals and hides booking on cold boot",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "actual proposer global sign-out revokes its live token retains exact private originals and hides booking on cold boot",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "actual reviewer global sign-out revokes its live token retains exact private originals and hides booking on cold boot",
+      "passed": true
+    }
+  ],
+  "controlled_faults": [
+    {
+      "kind": "committed-reply-dropped",
+      "path": "/rest/v1/rpc/save_family_booking_lifecycle_v2"
+    },
+    {
+      "kind": "blocked-before-dispatch",
+      "path": "/rest/v1/rpc/save_family_booking_lifecycle_v2"
+    },
+    {
+      "kind": "committed-reply-dropped",
+      "path": "/rest/v1/rpc/save_family_booking_lifecycle_v2"
+    },
+    {
+      "kind": "blocked-before-dispatch",
+      "path": "/rest/v1/rpc/save_family_booking_lifecycle_v2"
+    }
+  ],
+  "runtime_fix": "Both dedicated phone booking and transport tabs now expose the existing controller-bound lifecycle entry, including an empty active list. Older profiles still have no admitted lifecycle port.",
+  "limits": [
+    "Touch-phone emulation, not a physical phone or official native shell.",
+    "The old App refusal uses an independent context, not same-database old-worker takeover with actual retained originals.",
+    "Generated-worker requests observed; exact final artifact update/takeover/private-cache boundaries remain the next unit.",
+    "Synthetic expense/traveler companions, no linked file bytes or signed-URL qualification in this unit.",
+    "This is not the final production-profile/release artifact or an exact hosted-role/database restore.",
+    "Three service fixtures retired and one preflight-only failure retained; no source Family/Auth/media copied."
+  ],
+  "production_lifecycle_admission": false,
+  "hosted_changes": false,
+  "source_published": false,
+  "deployed": false,
+  "next": "B02f4c2b: freeze/qualify the production profile and final artifact; verify actual native retained-original/old-client/service-worker compatibility and the required complete release matrix for its exact bytes. Fresh ordered recovery/rollout remains B02f4c3. Six migrations and cleanup worker stay local; never replay consumed233 executors. TREK v5.2.2 deferred."
+}

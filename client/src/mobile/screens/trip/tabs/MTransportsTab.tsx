@@ -1,4 +1,5 @@
 import MDancingTrek from '../../../components/MDancingTrek'
+import { FamilyBookingLifecycleEntry } from '../../../../integrations/family/FamilyBookingLifecycle';
 import { transportPlannerActionsAvailable } from '../../../../integrations/family/uiPermissions'
 import { RES_ICONS } from '../../../../components/Planner/DayPlanSidebar.constants'
 import { formatPriceText } from '../../../../utils/formatters'
@@ -42,6 +43,7 @@ export default function MTransportsTab({ planner, shell }: MTabScreenProps) {
 
   return (
     <TabScroller wide="full" reservationList={{ scope: listScope, label: t('transport.title') }}>
+      <FamilyBookingLifecycleEntry />
       {showTravelerFilter && (
         <TravelerFilterRow
           members={planner.tripMembers}

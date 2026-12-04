@@ -1,0 +1,302 @@
+{
+  "format": "family-booking-lifecycle-worker-acceptance.v1",
+  "date": "2026-12-03",
+  "scope": "B02f4b2b",
+  "status": "locally_qualified_not_admitted",
+  "parent_source": "c2bb6357b2e927a3d3cf9ed3a9dc6f4fbe01e0dc",
+  "candidate_sha256": {
+    "supabase/tests/booking_lifecycle_worker.py": "a2322b5f0d0d0251c492313d8683b6053064020900f2374c5b6dc9168c0a2909",
+    "client/tests/browser/booking-lifecycle-worker/run.mjs": "1cbd4c77f9044764beb8c635bdf9b021d3daf1b655c7526bdd7c41be3ca7e706",
+    "docs/family-integration/booking-lifecycle-worker-acceptance.md": "6f1919a343501091fa6b1f21ae2dc3b8cf40da9305a23d86e82b87e1b4268d13"
+  },
+  "inherited_source_sha256": {
+    "supabase/tests/booking_lifecycle_acceptance.py": "713de51e20af845433ef8893a5c4dbff8930a2b0b30c928604cb45ce903d2169",
+    "supabase/tests/booking_lifecycle_storage_http.py": "e1d211985817aaa91d6187538707cb6520ba0ff3ce96fd082676ae2f7064d1cd",
+    "client/tests/browser/planner-worker/primaryProxy.mjs": "db27e0bf89f98dc589775b2717a6356e0f4065681071dee2e603f7ce712860e6",
+    "client/tests/browser/booking-lifecycle-compatibility/seed.mjs": "73cded781170ca4e278eec6f136de22ac8b7fa41cbf4fd60883500e181b39ce7",
+    "supabase/migrations/20261203054407_family_booking_lifecycle_foundation.sql": "baa385d3f1b61407d8b6b8c7bbc69650fcf60532523fd3d00e778435c873eb92",
+    "supabase/migrations/20261203171201_family_booking_lifecycle_commands.sql": "88e873739c31a8a519c00603cda86e8703bd08a55395e2e6daf8facf753c0aac",
+    "supabase/migrations/20261203180725_family_booking_lifecycle_integration.sql": "e05337edf941b438d8f03bbaa460e1966f8a0063de6139dc74b92c62e57fc1b8",
+    "supabase/migrations/20261203185634_family_booking_lifecycle_api.sql": "5fae107269b4d3cdf34c1315cdd2ac2ba9e1326f6c9024c2730bcc3260c22454",
+    "supabase/migrations/20261203204158_family_booking_lifecycle_storage_guard.sql": "571e1743efffa818a01d34652708c331454e0f67b3ff8c7051b3a2b519231d01"
+  },
+  "application_inputs_sha256": "730963cac543ff9fe434fd13ae278295a963c6f524edb8d2e52b666957ed180d",
+  "artifact_manifest_sha256": {
+    "prior": "cefa2674065101ce62afd92eeb4ac005873570eb534d30acd9e39ab87aaf91be",
+    "candidate": "841b780fd987a207b2df6ce2299c6d02105e6a44b206c7d537b935904d228214"
+  },
+  "older_artifact": {
+    "source": "80ec204ef58fe7829b7655cca069249fef095775",
+    "version": "6203bbd3-005c-41ea-9653-82b1a063187e",
+    "files": 3799,
+    "manifest": "cefa2674065101ce62afd92eeb4ac005873570eb534d30acd9e39ab87aaf91be",
+    "entry": "/assets/index-DH-sSHIw.js",
+    "entryBytes": 1402240,
+    "entrySha": "d738a6e00d78645a7019edfbe4b2416c0383b572f98753e067e4df041037fbc5",
+    "profile": "primary-complete-planner-production-v1",
+    "rebuilt": false,
+    "modified": false
+  },
+  "current_artifact": {
+    "files": 3484,
+    "entry": "/assets/index-AfsCHPrL.js",
+    "entryBytes": 1480630,
+    "entrySha": "211bd7ff2712002b8176968be7679d2c775a919f8a9a78ced19d2422c6e0c733",
+    "unpromoted": true,
+    "rebuilt_for_this_unit": false
+  },
+  "qualification": {
+    "browser_checks": 38,
+    "desktop_checks": 19,
+    "phone_emulation_checks": 19,
+    "API_setup_checks": 32,
+    "focused_regression_tests": 61,
+    "source_checks": 56,
+    "actual_generated_workers": true,
+    "actual_worker_network_requests": 4790,
+    "actual_App_Auth_TOTP_PostgREST": true,
+    "shared_IndexDB_CacheStorage_and_Web_Locks": true,
+    "forced_precache_refusals": 4,
+    "actual_global_signouts": 2,
+    "actual_Trash_and_same_ID_restore": true,
+    "old_reader_refusals": [
+      {
+        "profile": "desktop",
+        "version": 1,
+        "code": "0A000"
+      },
+      {
+        "profile": "desktop",
+        "version": 6,
+        "code": "0A000"
+      },
+      {
+        "profile": "phone",
+        "version": 1,
+        "code": "0A000"
+      },
+      {
+        "profile": "phone",
+        "version": 6,
+        "code": "0A000"
+      }
+    ],
+    "Python_JavaScript_syntax": true,
+    "lint_errors": 0,
+    "lint_warnings": 0,
+    "formatting": true,
+    "client_TypeScript": "inherited_B02f4b2a_unchanged_App_inputs_not_rerun",
+    "owned_attempts_retired": 4,
+    "temporary_TLS_keys_and_runtime_inputs_removed": true,
+    "system_trust_changed": false,
+    "hosted_calls": false
+  },
+  "checks": [
+    {
+      "profile": "desktop",
+      "label": "old generated worker controls real HTTPS shell and precached index",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "worker-controlled ordinary App completes real password TOTP and Trip bootstrap",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "actual release notice reload completes new generated-worker takeover",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "current worker cold boot holds exact schema19 original and v10 journal without replay",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "real failed rollback precache preserves usable current shell and original work",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "next launch completes real old-worker rollback while retaining opaque lifecycle work",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "offline deep link is served by the installed worker and preserves original work",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "current worker upgrade after offline rollback preserves exact opaque work without dispatch",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "actual shared Cache Storage contains no authenticated API or private Storage responses",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "real global sign-out clears legacy private caches keeps public cache and exact originals and revokes token",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "worker-controlled signed-out cold boot cannot resurrect private Trip publication",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "stale-reader case starts from a real current-worker live Trip",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "actual scoped lifecycle commit puts the same booking in Trash without admitting old App writers",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "actual old complete-reader versions refuse instead of relabelling retained booking active",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "current worker cold read refusal hides stale booking rather than publishing cached active data",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "explicit old-reader retry neither resurrects nor mutates the retained booking",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "offline worker boot after observed reader refusal cannot resurrect the cached active booking",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "actual old-worker rollback still refuses published Trash and cannot resurrect the booking",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "same-ID canonical restore lets an explicit fresh old-format read recover without App mutation",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "old generated worker controls real HTTPS shell and precached index",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "worker-controlled ordinary App completes real password TOTP and Trip bootstrap",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "actual release notice reload completes new generated-worker takeover",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "current worker cold boot holds exact schema19 original and v10 journal without replay",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "real failed rollback precache preserves usable current shell and original work",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "next launch completes real old-worker rollback while retaining opaque lifecycle work",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "offline deep link is served by the installed worker and preserves original work",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "current worker upgrade after offline rollback preserves exact opaque work without dispatch",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "actual shared Cache Storage contains no authenticated API or private Storage responses",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "real global sign-out clears legacy private caches keeps public cache and exact originals and revokes token",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "worker-controlled signed-out cold boot cannot resurrect private Trip publication",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "stale-reader case starts from a real current-worker live Trip",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "actual scoped lifecycle commit puts the same booking in Trash without admitting old App writers",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "actual old complete-reader versions refuse instead of relabelling retained booking active",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "current worker cold read refusal hides stale booking rather than publishing cached active data",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "explicit old-reader retry neither resurrects nor mutates the retained booking",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "offline worker boot after observed reader refusal cannot resurrect the cached active booking",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "actual old-worker rollback still refuses published Trash and cannot resurrect the booking",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "same-ID canonical restore lets an explicit fresh old-format read recover without App mutation",
+      "passed": true
+    }
+  ],
+  "limits": [
+    "Unknown command and v10 journal deliberately seeded into actual App-selected owner DB under Web Lock; not normal-App Trash creation.",
+    "Trash and restore through scoped local API with actual browser user JWT; normal UI admission remains closed.",
+    "Offline worker shell and no stale booking after observed refusal; not complete private offline planning or all historical cached formats.",
+    "Retained production210 artifact predates immediate233 website; exact release artifact and positive normal startup remain B02f4c.",
+    "Desktop/touch-phone Chromium emulation, not physical phones or native shell.",
+    "No signed-URL revocation or general file authoring claim; prior authenticated Storage-byte qualification remains separate.",
+    "Fresh synthetic fixture, schema/static metadata clone only; non-superuser platform model is not exact hosted role restore."
+  ],
+  "application_runtime_changed": false,
+  "backend_SQL_changed": false,
+  "normal_lifecycle_admission": false,
+  "hosted_changes": false,
+  "source_published": false,
+  "deployed": false,
+  "next": "B02f4c: qualify coordinated server/client/grants/profile admission, positive normal-startup controls and final exact artifact with recovery/rollback before controlled rollout. Five migrations plus cleanup worker remain local; never replay consumed233 executors. B02g then follows; TREK v5.2.2 deferred."
+}

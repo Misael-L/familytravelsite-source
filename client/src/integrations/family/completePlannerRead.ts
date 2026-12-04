@@ -1,5 +1,6 @@
 import { isEffectivelyOffline } from '../../sync/networkMode';
 import { captureReadSession } from '../../sync/readSession';
+import { checkedLifecyclePlannerView } from './bookingLifecycleReadContract';
 import { checkedCompletePlannerView } from './completePlannerContract';
 import { projectCompleteLodgings, projectCompleteReservations } from './completePlannerProjection';
 import { getSupabaseBrowserClient } from './legacy/data/supabase/client';
@@ -12,12 +13,25 @@ type BookingReadOptions = {
   timedBookingRead?: boolean;
   hotelBookingRead?: boolean;
   bookingConversionRead?: boolean;
+  bookingLifecycleRead?: boolean;
+  nativeLifecycle?: boolean;
 };
+function nativeLifecycleGeneration(options: BookingReadOptions) {
+  if (!options.nativeLifecycle) return;
+  if (!options.bookingLifecycleRead)
+    throw new FamilyApiError(
+      409,
+      'booking_lifecycle_native_read_required',
+      'Native lifecycle requires the complete lifecycle read.'
+    );
+  return { rpc: 'get_family_complete_planner_view_v8', format: 'family.complete-planner-view.v8' };
+}
 function readGeneration(allocations: boolean, choice: boolean | BookingReadOptions) {
-  const ordinary = typeof choice === 'boolean' ? choice : choice.ordinaryBookings;
-  const timed = typeof choice === 'object' && choice.timedBookingRead;
-  const hotel = typeof choice === 'object' && choice.hotelBookingRead;
-  const conversion = typeof choice === 'object' && choice.bookingConversionRead;
+  const options = typeof choice === 'boolean' ? { ordinaryBookings: choice } : choice;
+  const ordinary = options.ordinaryBookings,
+    timed = options.timedBookingRead,
+    hotel = options.hotelBookingRead,
+    conversion = options.bookingConversionRead;
   if (conversion && !hotel)
     throw new FamilyApiError(409, 'booking_conversion_read_required', 'Conversions require the complete hotel read.');
   if (hotel && (!timed || !ordinary || !allocations))
@@ -32,7 +46,16 @@ function readGeneration(allocations: boolean, choice: boolean | BookingReadOptio
       'timed_booking_read_required',
       'Timing facts require the complete ordinary booking read.'
     );
-  const version = conversion ? 6 : hotel ? 5 : timed ? 4 : ordinary ? 3 : allocations ? 2 : 1;
+  const lifecycle = options.bookingLifecycleRead;
+  if (lifecycle && !conversion)
+    throw new FamilyApiError(
+      409,
+      'booking_lifecycle_read_required',
+      'Booking Trash requires the complete conversion read.'
+    );
+  const native = nativeLifecycleGeneration(options);
+  if (native) return native;
+  const version = lifecycle ? 7 : conversion ? 6 : hotel ? 5 : timed ? 4 : ordinary ? 3 : allocations ? 2 : 1;
   return { rpc: `get_family_complete_planner_view_v${version}`, format: `family.complete-planner-view.v${version}` };
 }
 /** Published online candidate. Never interprets this complete packet as an older offline-cache grammar. */
@@ -108,13 +131,23 @@ export function createCompletePlannerReader(
           'complete_planner_generation',
           'The complete planner returned another read generation.'
         );
-      const checked = await checkedCompletePlannerView(response.data, {
+      const scope = {
         trip_id: trip,
         family_id: actor.familyId,
         user_id: actor.userId,
         person_id: actor.personId,
-        layer: 'published',
-      });
+        layer: 'published' as const,
+      };
+      const lifecycle = ['family.complete-planner-view.v7', 'family.complete-planner-view.v8'].includes(
+        generation.format
+      )
+        ? await checkedLifecyclePlannerView(
+            response.data,
+            scope,
+            generation.format === 'family.complete-planner-view.v8'
+          )
+        : undefined;
+      const checked = lifecycle?.complete ?? (await checkedCompletePlannerView(response.data, scope));
       await fence();
       if (!checked.planner.readiness.ready)
         throw new FamilyApiError(
@@ -130,13 +163,38 @@ export function createCompletePlannerReader(
           'complete_planner_readiness',
           'The complete planner contains unclassified records.'
         );
-      return {
-        planner: { ...checked.planner, state, [completeTripCapture]: undefined },
-        booking: { packet: checked.transport.packet, reservations: projectCompleteReservations(checked, views), fence },
-        stays: projectCompleteLodgings(checked, ids),
-        view: checked.view,
-        fence,
-      };
+      return projectRead(checked, state, views, lifecycle, fence);
     },
+  };
+}
+
+/** Keep all checked source facts while separating the two native presentation sets. */
+function projectRead(
+  checked: Awaited<ReturnType<typeof checkedCompletePlannerView>>,
+  state: Awaited<ReturnType<typeof projectPlannerState>>,
+  views: Awaited<ReturnType<FamilyFrontendRepository['views']>>,
+  lifecycle: Awaited<ReturnType<typeof checkedLifecyclePlannerView>> | undefined,
+  fence: () => Promise<void>
+) {
+  const allReservations = projectCompleteReservations(checked, views);
+  const trashIds = new Set(lifecycle?.trashedReservationIds.map((id) => views.ids.register('reservation', id)));
+  return {
+    ...(lifecycle
+      ? {
+          lifecycle: {
+            view: lifecycle.view,
+            retainedReservations: allReservations.filter((r) => trashIds.has(r.id)),
+          },
+        }
+      : {}),
+    planner: { ...checked.planner, state, [completeTripCapture]: undefined },
+    booking: {
+      packet: checked.transport.packet,
+      reservations: allReservations.filter((r) => !trashIds.has(r.id)),
+      fence,
+    },
+    stays: projectCompleteLodgings(checked, views.ids),
+    view: checked.view,
+    fence,
   };
 }

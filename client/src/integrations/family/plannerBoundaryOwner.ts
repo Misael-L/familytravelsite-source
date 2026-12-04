@@ -19,7 +19,7 @@ export type PlannerPublication = {
   layer: 'published' | 'myDraft';
   current: () => boolean;
 };
-const coreFields = ['trip', 'places', 'days', 'assignments', 'dayNotes'] as const;
+const coreFields = ['trip', 'places', 'days', 'assignments', 'dayNotes', 'familyBookingLifecycle'] as const;
 /** A publication is issued only by a checked cohort commit, never by legacy core reads. */
 export class PlannerBoundaryOwner {
   private publication: PlannerPublication | null = null;
@@ -33,10 +33,26 @@ export class PlannerBoundaryOwner {
   constructor(
     readonly repository: FamilyFrontendRepository,
     readonly governance: PlannerGovernancePort,
-    readonly stayWorkspace?: import('./stayWorkspacePort').StayWorkspacePort,
-    readonly transportForms?: import('./transportNativePort').TransportNativePort,
-    readonly bookingReview?: import('./bookingReviewWorkspacePort').BookingReviewWorkspacePort
+    private readonly services: {
+      stayWorkspace?: import('./stayWorkspacePort').StayWorkspacePort;
+      transportForms?: import('./transportNativePort').TransportNativePort;
+      bookingReview?: import('./bookingReviewWorkspacePort').BookingReviewWorkspacePort;
+      bookingLifecycle?: import('./bookingLifecycleWorkspacePort').BookingLifecycleWorkspacePort;
+    } = {}
   ) {}
+  get stayWorkspace() {
+    return this.services.stayWorkspace;
+  }
+  get transportForms() {
+    return this.services.transportForms;
+  }
+  get bookingReview() {
+    return this.services.bookingReview;
+  }
+  get bookingLifecycle() {
+    return this.services.bookingLifecycle;
+  }
+
   private notify = () => {
     for (const fn of this.listeners) fn();
   };

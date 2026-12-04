@@ -27,6 +27,7 @@ const bundleFields = [
   'todoItems',
   'budgetItems',
   'reservations',
+  'familyBookingLifecycle',
   'files',
   'tags',
   'categories',
@@ -44,6 +45,7 @@ export class PlannerCohortReads {
     private environment: {
       boundary: PlannerBoundaryOwner;
       coherentStays?: boolean;
+      bookingLifecycle?: boolean;
       disposed: () => boolean;
       source: () => string;
       reset: (keepPackingDrafts?: boolean) => void;
@@ -122,6 +124,7 @@ export class PlannerCohortReads {
     if (error instanceof FamilyApiError && error.code === 'planner_local_work') {
       problem.taskRecovery = createPlannerCommandRecovery(this.repo, owner.trip, {
         source: this.environment.source,
+        bookingLifecycle: this.environment.bookingLifecycle,
         current: () => owner.current() && this.environment.boundary.getProblem() === problem,
         prepareCurrent: (current, guard) => this.prepareNativeRecovery(owner, problem, current, guard),
       });

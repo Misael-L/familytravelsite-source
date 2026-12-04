@@ -1,0 +1,282 @@
+{
+  "format": "family-b02f2-booking-lifecycle-commands.v1",
+  "date": "2026-12-03",
+  "status": "private_backend_locally_qualified_client_integration_pending",
+  "scope": "Private lifecycle command, proposal/review and original outcome/cancellation functions. No public API execution, website admission or hosted changes.",
+  "candidate_sha256": {
+    "supabase/migrations/20261203171201_family_booking_lifecycle_commands.sql": "88e873739c31a8a519c00603cda86e8703bd08a55395e2e6daf8facf753c0aac",
+    "supabase/rollback_family_booking_lifecycle_commands.sql": "888efb4c336fb14029c853bc796c38e5ee959f2fc772af6e404b2ac68e507544",
+    "supabase/tests/booking_lifecycle_commands.sql": "064005b2625e94a11843ca8834b92f4987b70580593a6688de25b66b20492f5e",
+    "supabase/tests/booking_lifecycle_commands_fixture.py": "f61cf68494447c9e1b11236358ab80ba854ed1474c086fe5134e27b60079a260",
+    "docs/backend-origin/booking-lifecycle-commands.md": "4f9f4a094394631bf34f3a7c86c5df3af0b3af1ef506a1a9ad51552d4351b89a"
+  },
+  "storage": {
+    "immutable_intent_relations": 1,
+    "immutable_resolution_relations": 1,
+    "actor_operation_namespace": "shared across lifecycle/review kinds and Trips",
+    "API_privileges": "none",
+    "physical_booking_deletion": false
+  },
+  "SQL": {
+    "checks": 52,
+    "format": "family.booking-lifecycle-commands-sql.v1",
+    "results": [
+      {
+        "name": "active_stay_reference_is_retained_and_requires_reconciliation",
+        "passed": true
+      },
+      {
+        "name": "API_roles_cannot_execute_lifecycle_functions",
+        "passed": true
+      },
+      {
+        "name": "approval_applies_original_and_resolves_queue_atomically",
+        "passed": true
+      },
+      {
+        "name": "archived_Person_cannot_recover_original",
+        "passed": true
+      },
+      {
+        "name": "author_withdrawal_is_terminal_and_late_review_is_refused",
+        "passed": true
+      },
+      {
+        "name": "banned_actor_cannot_dispatch",
+        "passed": true
+      },
+      {
+        "name": "cancel_unknown_review_keeps_proposal_pending",
+        "passed": true
+      },
+      {
+        "name": "changed_original_cannot_reuse_operation_id",
+        "passed": true
+      },
+      {
+        "name": "changed_review_cannot_reuse_operation_id",
+        "passed": true
+      },
+      {
+        "name": "context_pure_and_admission_closed",
+        "passed": true
+      },
+      {
+        "name": "current_day_reference_requires_explicit_reconciliation",
+        "passed": true
+      },
+      {
+        "name": "current_Direct_authority_required_for_review",
+        "passed": true
+      },
+      {
+        "name": "current_member_can_have_Propose_without_Direct",
+        "passed": true
+      },
+      {
+        "name": "direct_trash_commits_generation_one",
+        "passed": true
+      },
+      {
+        "name": "exact_retry_returns_original_without_second_effect",
+        "passed": true
+      },
+      {
+        "name": "expired_session_cannot_recover_original",
+        "passed": true
+      },
+      {
+        "name": "fresh_review_after_cancellation_can_reject_without_publishing",
+        "passed": true
+      },
+      {
+        "name": "late_receipt_failure_rolls_back_state_audit_and_original",
+        "passed": true
+      },
+      {
+        "name": "ledgers_private_with_RLS",
+        "passed": true
+      },
+      {
+        "name": "lost_Direct_authority_prevents_dispatch_but_not_own_receipt_inspection",
+        "passed": true
+      },
+      {
+        "name": "missing_session_and_mismatched_assurance_cannot_dispatch_or_recover",
+        "passed": true
+      },
+      {
+        "name": "nonempty_rollback_retains_originals",
+        "passed": true
+      },
+      {
+        "name": "noop_does_not_materialize_lifecycle",
+        "passed": true
+      },
+      {
+        "name": "null_cancellation_is_refused",
+        "passed": true
+      },
+      {
+        "name": "old_receipt_recovery_does_not_reapply_after_restore",
+        "passed": true
+      },
+      {
+        "name": "original_ledger_cannot_certify_unapplied_generation",
+        "passed": true
+      },
+      {
+        "name": "original_ledger_cannot_certify_wrong_lifecycle_state",
+        "passed": true
+      },
+      {
+        "name": "originals_and_resolutions_are_immutable",
+        "passed": true
+      },
+      {
+        "name": "other_review_attempt_sees_terminal_proposal",
+        "passed": true
+      },
+      {
+        "name": "pending_lifecycle_proposal_blocks_conflicting_direct_intent",
+        "passed": true
+      },
+      {
+        "name": "private_dispatch_holds_Trip_and_actor_operation_fences_against_second_connection",
+        "passed": true
+      },
+      {
+        "name": "private_protocol_functions_present",
+        "passed": true
+      },
+      {
+        "name": "proposal_is_unpublished_and_queue_omits_session_details",
+        "passed": true
+      },
+      {
+        "name": "Propose_authority_cannot_publish_directly",
+        "passed": true
+      },
+      {
+        "name": "resolved_proposal_cannot_receive_second_decision",
+        "passed": true
+      },
+      {
+        "name": "restore_noop_has_no_generation_change",
+        "passed": true
+      },
+      {
+        "name": "restore_retains_identity_and_advances_generation",
+        "passed": true
+      },
+      {
+        "name": "review_requires_original_proposal_digest",
+        "passed": true
+      },
+      {
+        "name": "review_retry_and_outcome_keep_exact_terminal_receipt",
+        "passed": true
+      },
+      {
+        "name": "shared_actor_operation_namespace_spans_command_kinds",
+        "passed": true
+      },
+      {
+        "name": "stale_approval_does_not_resolve_or_overwrite_current_references",
+        "passed": true
+      },
+      {
+        "name": "stale_generation_is_refused_atomically",
+        "passed": true
+      },
+      {
+        "name": "strict_commands_refuse_missing_extra_malformed_and_draft_fields",
+        "passed": true
+      },
+      {
+        "name": "successor_can_recover_review_without_resubmitting",
+        "passed": true
+      },
+      {
+        "name": "successor_recovers_but_cannot_dispatch_original",
+        "passed": true
+      },
+      {
+        "name": "suspended_member_cannot_inspect_or_cancel",
+        "passed": true
+      },
+      {
+        "name": "synthetic_graph_satisfies_deferred_constraints",
+        "passed": true
+      },
+      {
+        "name": "trash_preserves_booking_and_expense_identity_facts",
+        "passed": true
+      },
+      {
+        "name": "unclassified_reference_contract_prevents_dispatch",
+        "passed": true
+      },
+      {
+        "name": "unknown_original_cancellation_is_terminal_and_repeatable",
+        "passed": true
+      },
+      {
+        "name": "unknown_outcome_read_is_pure",
+        "passed": true
+      },
+      {
+        "name": "valid_session_cannot_inspect_foreign_Family_lifecycle_queue",
+        "passed": true
+      }
+    ],
+    "local_only": true,
+    "hosted_auth_tested": false,
+    "trash_transition_admitted": false
+  },
+  "fixture": {
+    "ledger_count": 232,
+    "raw_prerequisites": [
+      "20261203030744",
+      "20261203054407"
+    ],
+    "raw_candidate": "20261203171201",
+    "fabricated_ledger": false,
+    "modeled_Auth_claims": true,
+    "real_GoTrue_or_signed_JWT_qualification": false,
+    "HTTP_calls": false,
+    "network_disabled": true,
+    "bounded_ram": true,
+    "owned_cleanup_complete": true,
+    "private_proof_sha256": "6e902524daa9225e6e16e7f2f4684d854dea4ec241be24acf743fbd5c7f0a4a4"
+  },
+  "preservation": {
+    "existing_functions_identical_after_apply": true,
+    "rollback_schema_exact": true,
+    "rollback_functions_exact": true,
+    "all_original_column_projections_identical": true,
+    "original_projection_count": 309,
+    "roles_verified": true,
+    "sequences_verified": true,
+    "sealed_capture_verified": true,
+    "source_bytes_unchanged": true
+  },
+  "publication_tests": {
+    "component_export": 27,
+    "frozen_scope": 22,
+    "source_scanner": 7
+  },
+  "qualification_limits": [
+    "Second-connection SQL probe verifies held Trip/actor-operation locks, not cross-commit client races.",
+    "Stored role transitions and foreign-Family denial are tested with modeled claims; distinct-author/reviewer hosted acceptance is not claimed.",
+    "No real GoTrue issuance, HTTP reply loss, cold browser persistence, native phone or production acceptance.",
+    "Existing read/write/copy/export paths and retained client recovery require B02f3 integration before any admission."
+  ],
+  "hosted_changes": false,
+  "production_baseline": {
+    "schema": 233,
+    "cloudflare_version": "4725b6ee-d540-4b42-8b7f-0190c5bf9358",
+    "source_tag": "source-20261203-1e1c0d7"
+  },
+  "next": "B02f3: coherent lifecycle reads, legacy writer/copy/export fences, retained client protocol and native Trash/restore; admission stays closed through full B02f4 qualification."
+}

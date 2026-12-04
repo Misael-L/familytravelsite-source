@@ -1,0 +1,327 @@
+{
+  "format": "family-b02f1-booking-lifecycle-foundation.v1",
+  "date": "2026-12-03",
+  "status": "locally_qualified_private_not_deployed",
+  "scope": "Typed lifecycle state, declared reference inventory and private observations/locks only; no Trash/restore command or API/native admission.",
+  "candidate_sha256": {
+    "supabase/migrations/20261203054407_family_booking_lifecycle_foundation.sql": "baa385d3f1b61407d8b6b8c7bbc69650fcf60532523fd3d00e778435c873eb92",
+    "supabase/rollback_family_booking_lifecycle_foundation.sql": "ec016b188ba02af0880b4f6fe2389ef27eb8508a66098e8e9d94494a50ba5ea6",
+    "supabase/tests/booking_lifecycle_foundation.sql": "8d9069de1c916c9ae27ff313da74cbb43f482378341e8103b6c9c78454904906",
+    "supabase/tests/booking_lifecycle_foundation_fixture.py": "7a9b6fb91adf730f208afbde7c8bbe408b8b815a55caf0cc7c76600f14f324f7",
+    "docs/backend-origin/booking-lifecycle-foundation.md": "60a9ad33c542cb63bf397621351ac8956d63d526d4c1de70167689efb025a9ae"
+  },
+  "fixture": {
+    "ledger_migration_count": 232,
+    "prerequisite_function_schema_applied_as_raw_SQL": 233,
+    "candidate_applied_as_raw_SQL": "20261203054407",
+    "fabricated_ledger": false,
+    "network_disabled": true,
+    "bounded_ram": true,
+    "modeled_hosted_Auth": false,
+    "owned_cleanup_complete": true,
+    "private_proof_sha256": "22cb292472af7f522d2964baf8897dd6fe69e4730bc7d42883ae7467010ba7a9"
+  },
+  "SQL": {
+    "checks": 64,
+    "format": "family.booking-lifecycle-foundation-sql.v1",
+    "results": [
+      {
+        "name": "absent_lifecycle_is_generation_zero",
+        "passed": true
+      },
+      {
+        "name": "all_five_private_helpers_present",
+        "passed": true
+      },
+      {
+        "name": "booking_header_contract_unchanged",
+        "passed": true
+      },
+      {
+        "name": "changed_set_null_target_columns_are_unclassified_and_observed",
+        "passed": true
+      },
+      {
+        "name": "conservative_dependency_fact_change_invalidates_observation",
+        "passed": true
+      },
+      {
+        "name": "cross_family_lifecycle_refused",
+        "passed": true
+      },
+      {
+        "name": "cross_family_trash_actor_refused",
+        "passed": true
+      },
+      {
+        "name": "cross_trip_lifecycle_refused",
+        "passed": true
+      },
+      {
+        "name": "every_incoming_foreign_key_inventoried",
+        "passed": true
+      },
+      {
+        "name": "existing_booking_requires_no_lifecycle_backfill",
+        "passed": true
+      },
+      {
+        "name": "existing_history_hard_delete_guard_remains_enabled",
+        "passed": true
+      },
+      {
+        "name": "expense_link_in_inventory",
+        "passed": true
+      },
+      {
+        "name": "foreign_booking_inventory_refused",
+        "passed": true
+      },
+      {
+        "name": "foreign_booking_state_refused",
+        "passed": true
+      },
+      {
+        "name": "future_empty_foreign_key_is_observed",
+        "passed": true
+      },
+      {
+        "name": "future_foreign_key_rows_are_observed",
+        "passed": true
+      },
+      {
+        "name": "historical_binding_alone_does_not_permanently_block_trash",
+        "passed": true
+      },
+      {
+        "name": "historical_binding_changes_reference_witness",
+        "passed": true
+      },
+      {
+        "name": "inventory_and_link_changes_preserve_booking_facts",
+        "passed": true
+      },
+      {
+        "name": "inventory_does_not_return_expense_text",
+        "passed": true
+      },
+      {
+        "name": "lifecycle_generation_cannot_be_reset",
+        "passed": true
+      },
+      {
+        "name": "lifecycle_generation_changes_preserve_business_record",
+        "passed": true
+      },
+      {
+        "name": "lifecycle_identity_is_immutable",
+        "passed": true
+      },
+      {
+        "name": "lifecycle_rls_enabled",
+        "passed": true
+      },
+      {
+        "name": "lifecycle_storage_preserves_booking_bytes",
+        "passed": true
+      },
+      {
+        "name": "materialized_generation_cannot_be_deleted",
+        "passed": true
+      },
+      {
+        "name": "new_expense_link_invalidates_observation",
+        "passed": true
+      },
+      {
+        "name": "no_function_admission_booking_lifecycle_observation_v1_anon",
+        "passed": true
+      },
+      {
+        "name": "no_function_admission_booking_lifecycle_observation_v1_authenticated",
+        "passed": true
+      },
+      {
+        "name": "no_function_admission_booking_lifecycle_observation_v1_service_role",
+        "passed": true
+      },
+      {
+        "name": "no_function_admission_booking_lifecycle_reference_inventory_v1_anon",
+        "passed": true
+      },
+      {
+        "name": "no_function_admission_booking_lifecycle_reference_inventory_v1_authenticated",
+        "passed": true
+      },
+      {
+        "name": "no_function_admission_booking_lifecycle_reference_inventory_v1_service_role",
+        "passed": true
+      },
+      {
+        "name": "no_function_admission_booking_lifecycle_state_v1_anon",
+        "passed": true
+      },
+      {
+        "name": "no_function_admission_booking_lifecycle_state_v1_authenticated",
+        "passed": true
+      },
+      {
+        "name": "no_function_admission_booking_lifecycle_state_v1_service_role",
+        "passed": true
+      },
+      {
+        "name": "no_function_admission_get_booking_lifecycle_context_v1_anon",
+        "passed": true
+      },
+      {
+        "name": "no_function_admission_get_booking_lifecycle_context_v1_authenticated",
+        "passed": true
+      },
+      {
+        "name": "no_function_admission_get_booking_lifecycle_context_v1_service_role",
+        "passed": true
+      },
+      {
+        "name": "no_function_admission_lock_booking_lifecycle_v1_anon",
+        "passed": true
+      },
+      {
+        "name": "no_function_admission_lock_booking_lifecycle_v1_authenticated",
+        "passed": true
+      },
+      {
+        "name": "no_function_admission_lock_booking_lifecycle_v1_service_role",
+        "passed": true
+      },
+      {
+        "name": "no_function_admission_tg_booking_lifecycle_guard_v1_anon",
+        "passed": true
+      },
+      {
+        "name": "no_function_admission_tg_booking_lifecycle_guard_v1_authenticated",
+        "passed": true
+      },
+      {
+        "name": "no_function_admission_tg_booking_lifecycle_guard_v1_service_role",
+        "passed": true
+      },
+      {
+        "name": "no_lifecycle_api_policy",
+        "passed": true
+      },
+      {
+        "name": "no_table_admission_anon",
+        "passed": true
+      },
+      {
+        "name": "no_table_admission_authenticated",
+        "passed": true
+      },
+      {
+        "name": "no_table_admission_service_role",
+        "passed": true
+      },
+      {
+        "name": "nonempty_rollback_refused_without_losing_lifecycle_state",
+        "passed": true
+      },
+      {
+        "name": "nonpositive_lifecycle_revision_refused",
+        "passed": true
+      },
+      {
+        "name": "observation_independent_of_caller_time_and_date_style",
+        "passed": true
+      },
+      {
+        "name": "one_lifecycle_row_per_booking",
+        "passed": true
+      },
+      {
+        "name": "oversize_complete_inventory_is_refused",
+        "passed": true
+      },
+      {
+        "name": "reference_inventory_repeatable_without_writes",
+        "passed": true
+      },
+      {
+        "name": "restored_active_state_has_new_generation",
+        "passed": true
+      },
+      {
+        "name": "retained_day_binding_is_observed",
+        "passed": true
+      },
+      {
+        "name": "set_null_column_subset_is_bound_to_reference_witness",
+        "passed": true
+      },
+      {
+        "name": "synthetic_graph_deferred_constraints_validated",
+        "passed": true
+      },
+      {
+        "name": "transport_endpoint_in_inventory",
+        "passed": true
+      },
+      {
+        "name": "trash_timestamp_requires_actor",
+        "passed": true
+      },
+      {
+        "name": "typed_reference_inventory",
+        "passed": true
+      },
+      {
+        "name": "unclassified_dependency_requires_reconciliation",
+        "passed": true
+      },
+      {
+        "name": "unlinked_booking_has_no_active_dependency",
+        "passed": true
+      }
+    ],
+    "local_only": true,
+    "hosted_auth_tested": false,
+    "trash_transition_admitted": false
+  },
+  "preservation": {
+    "preexisting_functions_identical_after_apply": true,
+    "rollback_schema_exact": true,
+    "rollback_functions_exact": true,
+    "original_column_projections_identical": true,
+    "original_projection_count": 309,
+    "roles_preserved": true,
+    "sequences_preserved": true,
+    "sealed_capture_verified": true,
+    "source_bytes_unchanged": true
+  },
+  "publication_regression_tests": {
+    "component_export": 27,
+    "frozen_source_scope": 22,
+    "source_scanner": 7,
+    "exact_new_private_exclusions": 5
+  },
+  "review": {
+    "resolved": [
+      "transitive event/span witnesses",
+      "historical bindings separated from active blockers",
+      "generation reset protection",
+      "exact SET NULL target-column witness",
+      "runner cleanup/reporting and loaded-source binding"
+    ],
+    "remaining_scope": [
+      "No new live Auth/API/browser or concurrency acceptance.",
+      "Private read/lock context uses inherited session/membership helpers; its complete positive/negative lifecycle authorization suite belongs to B02f2.",
+      "Seven fixed typed original-history families are covered; arbitrary JSON history references and remaining writer/copy/export fencing require later command integration."
+    ]
+  },
+  "hosted_changes": false,
+  "production_baseline": {
+    "schema": 233,
+    "cloudflare_version": "4725b6ee-d540-4b42-8b7f-0190c5bf9358",
+    "source_tag": "source-20261203-1e1c0d7"
+  },
+  "next": "B02f2: observed Trash/restore commands, current authority and immutable original-operation recovery; admission remains closed."
+}

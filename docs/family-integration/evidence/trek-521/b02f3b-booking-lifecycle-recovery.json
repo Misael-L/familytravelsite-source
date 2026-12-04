@@ -1,0 +1,112 @@
+{
+  "format": "family-b02f3b-booking-lifecycle-recovery.v1",
+  "date": "2026-12-03",
+  "status": "local_retained_client_and_guarded_adapter_qualified_native_and_SQL_API_pending",
+  "scope": "Exact lifecycle/review originals, guarded candidate adapter/transport, persisted recovery and explicit cold-planner composition. No normal startup admission or hosted changes.",
+  "candidate_sha256": {
+    "client/src/db/originalCommandArchive.test.ts": "f4868f71d3fd30d0546e0cd63406a9516b98bdaa04569b9867c0449b153fe094",
+    "client/src/db/originalCommandArchive.ts": "42b6e724962f12d733738ff8f5d43539b274d6e70dbc2eb7da6b0ca5a58c75fc",
+    "client/src/integrations/family/plannerCommandRecovery.ts": "b1bb9d721c056a4f3948daccf79be732495d27d53bbc1d811323b18a53535942",
+    "client/src/db/bookingLifecycleArchive.test.ts": "654549467557781fd59ce292e37ab9e33d606fd0f64d65734489c07c35cb5f1b",
+    "client/src/integrations/family/bookingLifecycleContract.test.ts": "eb6d68f532c1621f2fe85e272ba94fe1670eb7ffca75821c71d2f84a4030656a",
+    "client/src/integrations/family/bookingLifecycleContract.ts": "76b791a0f1e9eb024ed4098170ae15a6682857a17cf3f6ded02d3e4f63a8fb71",
+    "client/src/integrations/family/bookingLifecycleHandler.ts": "11d394244c6f14243d2e7cb3e5dcc912ab55e0da35553788e214338358846879",
+    "client/src/integrations/family/bookingLifecycleQueue.ts": "dbb1d7c697548169fd97f4b75e6d6ccf7b2a1ad66634480ba6c3f739b24c9f59",
+    "client/src/integrations/family/bookingLifecycleRecovery.test.ts": "933ffcda6539436e02ee8713e55e9d40336aebf15131176c2802e5fbab157bb0",
+    "client/src/integrations/family/bookingLifecycleRecovery.ts": "984f725de078f9a5c84b5743c5f5c248aba3ba10079dce3b959e0bbaf9b039fc",
+    "client/src/integrations/family/bookingLifecycleTransport.ts": "3018d836fd1db9aec60e67efdaddabd65eec3ca091b3d46f41f04162432dd5d0",
+    "client/src/integrations/family/plannerBookingLifecycleRecovery.ts": "2188b82d1bedd39d46d60b61aaf73a8aaaa06681a93f36d34e552540d589f045",
+    "client/tests/fixtures/originalCommandArchive-a6c0c3.ts": "fbe73e545726bbc3826bae4eef4fd1bd10da072bbc3bc2ed3019b0dd62aecf50",
+    "client/tests/helpers/bookingLifecycle.ts": "7307f3d174bd48227d8f03530b8d7799eacabcb818d058c588b777d661bd18ab",
+    "docs/family-integration/booking-lifecycle-recovery.md": "e826c8639f77bd486bd260af00fdcc473560c6f607e45e8964e2c611077d66b6"
+  },
+  "client_checks": {
+    "total": 232,
+    "files": 8,
+    "lifecycle_contract": 30,
+    "lifecycle_recovery": 48,
+    "archive_current_and_v10": 27,
+    "existing_complete_lifecycle_read": 24,
+    "existing_conversion_transfer": 33,
+    "existing_booking_review": 29,
+    "existing_booking_session": 41,
+    "passed": true,
+    "full_client_TypeScript": "passed_8192MiB_heap",
+    "targeted_lint": "passed_without_warnings",
+    "format": "passed"
+  },
+  "protocol": {
+    "queue_schema": 19,
+    "archive_format": "family.original-command-archive.v10",
+    "shared_operation_namespace": [
+      "lifecycle",
+      "review"
+    ],
+    "exact_previous_v9_parser": "opaque_preservation_and_rewrite_refusal",
+    "legacy_formats_before_lifecycle_use": "writer_representation_preserved",
+    "proposal_withdrawal": "typed_pending_witness_preserves_previous_proposal_outcome",
+    "terminal_decision": "exact_row_and_sha256_and_validated_outcome_before_queue_removal",
+    "successor_session": "inspection_and_cancellation_only",
+    "automatic_generic_replay": false
+  },
+  "modeled_coverage": [
+    "persist_before_dispatch",
+    "lifecycle_direct_and_proposal",
+    "review_approve_and_reject",
+    "lost_dispatch_reply",
+    "lost_cancellation_reply",
+    "IndexedDB_reopening",
+    "successor_inspection_and_cancellation_without_dispatch",
+    "unknown_cancellation_never_replays_original",
+    "armed_withdrawal_retains_prior_proposal_proof",
+    "pure_check_does_not_disarm_withdrawal_or_unblock_planner",
+    "proposal_resolution_between_submit_and_outcome",
+    "changed_proposal_identity_refused",
+    "stale_source_actor_Family_Person_layer_Trip_owner_offline_disposal",
+    "abort_or_row_change_after_commit_preserves_original",
+    "queue_change_during_outcome_refused_before_dispatch",
+    "cooperating_recovery_objects_share_queue_lock",
+    "Web_Locks_unavailable_refuses",
+    "damaged_archive_hash_refuses_before_RPC",
+    "cross_domain_ID_and_pending_work_guards",
+    "terminal_proof_survives_later_planner_refresh_failure",
+    "cold_candidate_recovery_precedes_planner_read",
+    "superseded_review_does_not_claim_execution",
+    "default_handler_refuses_before_auth_or_RPC",
+    "legacy_booking_review_read_conversion_regressions"
+  ],
+  "qualification_limits": {
+    "IndexedDB": "fake-indexeddb",
+    "Web_Locks": "modeled_local_lock_implementation",
+    "adapter": "real_client_Axios_adapter_in_process_with_injected_RPC_model",
+    "actual_HTTP": false,
+    "real_GoTrue_or_signed_JWT": false,
+    "new_native_Trash_controls": false,
+    "actual_SQL_API_wrappers": false,
+    "cross_commit_server_or_real_browser_tabs": false,
+    "physical_phone": false
+  },
+  "prerequisite_evidence": [
+    "docs/family-integration/evidence/trek-521/b02f2-booking-lifecycle-commands.json",
+    "docs/family-integration/evidence/trek-521/b02f3a-booking-lifecycle-integration.json"
+  ],
+  "remaining": [
+    "qualified_SQL_API_wrappers_and_execution_admission",
+    "candidate_v7_planner_store_publication",
+    "desktop_and_phone_Trash_restore_review_controls_bypassing_physical_delete_cache",
+    "Storage_byte_availability_and_cleanup_worker_qualification",
+    "B02f4_actual_Auth_API_distinct_actor_cross_commit_reply_loss_cold_product_and_rollout"
+  ],
+  "SQL_changes": false,
+  "hosted_calls": false,
+  "source_published": false,
+  "lifecycle_admission": false,
+  "upstream_upgrade": "TREK v5.2.2 deferred",
+  "source_checks": {
+    "component": 27,
+    "scope": 22,
+    "scanner": 7,
+    "total": 56,
+    "passed": true
+  }
+}

@@ -12,6 +12,11 @@ import { installPlannerStayWritePort } from '../../repo/plannerStayPort';
 import { installPlannerTaskPort } from '../../repo/plannerTaskPort';
 import { installFamilyCommandRetention } from '../../sync/retainedCommand';
 import { createFamilyApplicationHandler } from './applicationHandler';
+import { createBookingLifecycleHandler } from './bookingLifecycleHandler';
+import {
+  createBookingLifecycleWorkspacePort,
+  type BookingLifecycleWorkspacePort,
+} from './bookingLifecycleWorkspacePort';
 import { createBookingReviewWorkspacePort } from './bookingReviewWorkspacePort';
 import {
   coherentStayQualificationEnabled,
@@ -96,6 +101,12 @@ type Options = Parameters<typeof createPlannerViewReader>[1] & {
   bookingConversions?: boolean;
   /** Complete timing forms/recovery candidate, held from normal startup. */
   timedBookings?: boolean;
+  /** Complete lifecycle candidate only. Default startup and native admission stay held. */
+  bookingLifecycle?: boolean;
+  /** Explicit lifecycle UI qualification; normal bootstrap remains closed. */
+  bookingLifecycleControls?: boolean;
+  /** Versioned native server/read boundary; never inferred from a candidate fixture toggle. */
+  nativeLifecycle?: boolean;
 };
 function plannerBundleOptions(options: Options, source: () => string) {
   return {
@@ -110,6 +121,8 @@ function plannerBundleOptions(options: Options, source: () => string) {
     timedBookingRead: options.timedBookingRead,
     hotelBookingRead: options.hotelBookingRead,
     bookingConversionRead: options.bookingConversions,
+    bookingLifecycleRead: options.bookingLifecycle,
+    nativeLifecycle: options.nativeLifecycle,
   };
 }
 function checkHotelBookings(options: Options) {
@@ -161,8 +174,29 @@ function checkTimedBookings(options: Options) {
       'Timing forms require the complete timed read, ordinary save and review candidate.'
     );
 }
+function checkLifecycleControls(options: Options) {
+  if (options.nativeLifecycle && (!options.bookingLifecycleControls || !options.nativeBookingControls))
+    throw new FamilyApiError(
+      409,
+      'booking_lifecycle_native_required',
+      'Native lifecycle requires the complete server-admitted controls.'
+    );
+  if (options.bookingLifecycleControls && !options.bookingLifecycle)
+    throw new FamilyApiError(
+      409,
+      'booking_lifecycle_controls_required',
+      'Booking Trash controls require the complete lifecycle read.'
+    );
+}
 function bookingIntegration(options: Options) {
   checkTimedBookings(options);
+  checkLifecycleControls(options);
+  if (options.bookingLifecycle && !options.bookingConversions)
+    throw new FamilyApiError(
+      409,
+      'booking_lifecycle_read_required',
+      'Booking Trash requires the complete conversion candidate.'
+    );
   if (options.timedBookingRead && (!options.completePlanner || !options.ordinaryBookings))
     throw new FamilyApiError(
       409,
@@ -236,13 +270,18 @@ export function createFamilyPlannerCohort(repo: FamilyFrontendRepository, option
     disposed: () => disposed,
     refresh: hydrateTrip,
   });
-  const boundary = new PlannerBoundaryOwner(
-    repo,
-    governance,
-    options.stayManagement ? stayWorkspace : undefined,
-    options.transportForms ? transportForms : undefined,
-    options.bookingReview ? bookingReview : undefined
-  );
+  const bookingLifecycle = createBookingLifecycleWorkspacePort(repo, hydrateTrip, {
+    qualified: options.bookingLifecycleControls,
+    requireAdmission: options.nativeBookingControls !== false,
+    source,
+    disposed: () => disposed,
+  });
+  const boundary = new PlannerBoundaryOwner(repo, governance, {
+    stayWorkspace: options.stayManagement ? stayWorkspace : undefined,
+    transportForms: options.transportForms ? transportForms : undefined,
+    bookingReview: options.bookingReview ? bookingReview : undefined,
+    bookingLifecycle: options.bookingLifecycleControls ? bookingLifecycle : undefined,
+  });
   const taskWrites = new PlannerCohortTasks(repo, {
     source: source,
     disposed: () => disposed,
@@ -264,6 +303,7 @@ export function createFamilyPlannerCohort(repo: FamilyFrontendRepository, option
   const reads = new PlannerCohortReads(repo, reader, bundle, {
     boundary,
     coherentStays,
+    bookingLifecycle: options.bookingLifecycle,
     disposed: () => disposed,
     source: source,
     tasks: (packet) => taskWrites.publish(packet),
@@ -278,6 +318,7 @@ export function createFamilyPlannerCohort(repo: FamilyFrontendRepository, option
       bookings.reset();
       stayWorkspace.reset();
       bookingReview.reset();
+      bookingLifecycle.reset();
       transportForms.reset();
       editor.cancelEditor();
       creation.dispose();
@@ -298,6 +339,11 @@ export function createFamilyPlannerCohort(repo: FamilyFrontendRepository, option
   const { packing, handlers } = createResourceHandlers(repo, reader, source, () => disposed, options);
   const handle = cohortHandler(() => disposed, bundle, reader, app, {
     ...handlers,
+    lifecycle: createBookingLifecycleHandler(repo, {
+      qualified: options.bookingLifecycle,
+      nativeLifecycle: options.nativeLifecycle,
+      source,
+    }),
     completePlanner: options.completePlanner,
   });
   function install() {
@@ -310,7 +356,15 @@ export function createFamilyPlannerCohort(repo: FamilyFrontendRepository, option
       packingWrites,
       governance,
       boundary,
-      writers: { editor, creation, assignments, calendar, bookings, reportError: options.reportError },
+      writers: {
+        editor,
+        creation,
+        assignments,
+        calendar,
+        bookings,
+        lifecycle: options.bookingLifecycleControls ? bookingLifecycle : undefined,
+        reportError: options.reportError,
+      },
       readPort: cohortReadPort(reads, coherentStays, { loadTrip, refreshPlanner, hydrateTrip }),
     });
     let releaseNotes: () => void;
@@ -338,6 +392,7 @@ export function createFamilyPlannerCohort(repo: FamilyFrontendRepository, option
       disposed = true;
       stayWorkspace.reset();
       bookingReview.reset();
+      bookingLifecycle.reset();
       transportForms.reset();
       finish();
     };
@@ -348,6 +403,7 @@ export function createFamilyPlannerCohort(repo: FamilyFrontendRepository, option
       disposed = true;
       stayWorkspace.reset();
       bookingReview.reset();
+      bookingLifecycle.reset();
       transportForms.reset();
       reads.cancel();
       reader.dispose();
@@ -362,6 +418,7 @@ export function createFamilyPlannerCohort(repo: FamilyFrontendRepository, option
     bookings,
     stayWorkspace,
     bookingReview,
+    bookingLifecycle,
     transportForms,
     creation,
     assignments,
@@ -563,10 +620,18 @@ function cohortHandler(
   bundle: ReturnType<typeof createPlannerBundle>,
   reader: ReturnType<typeof createPlannerViewReader>,
   app: FamilyHandler,
-  resources: { bookings: FamilyHandler; tasks: FamilyHandler; packing: FamilyHandler; completePlanner?: boolean }
+  resources: {
+    bookings: FamilyHandler;
+    tasks: FamilyHandler;
+    packing: FamilyHandler;
+    lifecycle: FamilyHandler;
+    completePlanner?: boolean;
+  }
 ): FamilyHandler {
   return async (request) => {
     if (isDisposed()) throw new FamilyApiError(409, 'planner_cohort_disposed', 'This planner session ended.');
+    const lifecycle = await resources.lifecycle(request);
+    if (lifecycle !== NOT_HANDLED) return lifecycle;
     const m = request.pathname.match(/^\/trips\/([^/]+)\/bundle$/);
     if (m) {
       if (request.method !== 'GET' || request.query.size)
@@ -594,12 +659,10 @@ function cohortHandler(
         'planner_writer_not_cut_over',
         'This native writer is not connected to the planner cohort. Original work is retained.'
       );
-    const packingResult = await resources.packing(request);
-    if (packingResult !== NOT_HANDLED) return packingResult;
-    const taskResult = await resources.tasks(request);
-    if (taskResult !== NOT_HANDLED) return taskResult;
-    const bookingResult = await resources.bookings(request);
-    if (bookingResult !== NOT_HANDLED) return bookingResult;
+    for (const handler of [resources.packing, resources.tasks, resources.bookings]) {
+      const result = await handler(request);
+      if (result !== NOT_HANDLED) return result;
+    }
     const result = await reader.native(request);
     return result === NOT_HANDLED ? app(request) : result;
   };
@@ -611,6 +674,7 @@ function installCohortWrites({
   assignments,
   calendar,
   bookings,
+  lifecycle,
   reportError,
 }: {
   editor: PlannerCohortEditor;
@@ -618,6 +682,7 @@ function installCohortWrites({
   assignments: PlannerCohortAssignments;
   calendar: PlannerCohortCalendar;
   bookings: PlannerCohortBookings;
+  lifecycle?: BookingLifecycleWorkspacePort;
   reportError: Options['reportError'];
 }) {
   const undoEdit = installPlannerEditorPort({
@@ -673,6 +738,7 @@ function installCohortWrites({
   let undoBooking: () => void;
   try {
     undoBooking = installPlannerBookingPort({
+      ...(lifecycle ? { trash: lifecycle.requestTrash } : {}),
       unitMode: bookings.unitMode,
       proposalMode: bookings.proposalMode,
       hotelMode: bookings.hotelMode,

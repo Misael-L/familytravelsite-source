@@ -1,6 +1,6 @@
 # Complete booking frozen release and local packet
 
-Current state (2026-12-03 UTC): schema233 is committed once, independently verified and archived. Production website6203bbd3 remains active. Inactive94bf411/cd450701 passed10 native protected cases, but broader acceptance stopped after2 desktop cases when both the UI and overlapping independent verifier hit SQL57014 with shared locks granted and no blockers. QA, Access and Chromium cleanup passed. Next investigate redundant app header/cover reads and verifier sequencing, then qualify a new exact candidate if frontend bytes change. Publication/activation remain held; consumed231/232/233 operations never replay. TREK v5.2.2 deferred.
+Current state (2026-12-03 UTC): source1e1c0d745 is published as source-20261203-1e1c0d7, and Cloudflare4725b6ee is active at100%. The exact artifact passes10 native/13 baseline desktop/phone checks with1274 actual API calls and zero HTTP/uncaught browser errors. All3802 publication-rebuild files match the tested artifact. Production descriptor/security-header checks and actual-site anonymous desktop/phone sign-in/entry checks pass. Supabase remains233, QA is banned with0sessions, and critical security/performance/health checks are complete with no issues. The first local publication failure is preserved; a separate reviewed successor succeeded. Continue remaining B02 integration/governance; TREK v5.2.2 deferred.
 
 B02e4c3a freezes website source `bbc4150505ac1a25b8879d38aba06cb9fecdfe02`, version `family-2026.12.01.1`, and all 3,802 artifact files. Separate operator source `d7761bd63e95869a7fe86a57eed85bd2da5ee82b` binds that artifact, the 21 migrations/catalog, four complete retained Edge inventories, complete Auth-policy hash and the three website/runtime/recovery evidence files. Its clean isolated checkout reproduces the same bindings. The manifest is a local preparation commitment; the profile explicitly refuses execution until its remaining gates are qualified.
 
@@ -249,3 +249,334 @@ The baseline records344 requests, including84 Trip reads and81 cover-path reads.
 All cleanup passed: global logout, QA banned, rejected retired login, zero sessions, original owner Access restored, temporary policy/token removed, Chromium retired and backend contracts verified. Ten exact attempted harness sources are preserved by their intent hashes. Original saves are retained and never resubmitted. No website publication or activation occurred. Next qualify the smallest evidence-backed correction and a fresh immutable candidate if frontend source changes, then complete protected full-flow acceptance. No outside-chat action is required. TREK v5.2.2 remains deferred.
 
 Evidence: [schema233 and product acceptance hold](evidence/trek-521/b02e4c4c8-schema233-product-held.json).
+
+## Header workload correction and complete protected product qualification (2026-12-03 UTC)
+
+Source1e1c0d745 shares only pending Trip-header reads within the current actor/source/Trip/revision/layer context. Core and planner bundle consumers use the same checked reader; completed successes and failures are not retained as permission evidence. A newer explicit full load detaches a superseded pending header, including a cold persisted numeric selector that later resolves to a UUID. Old completions cannot evict the replacement, and context/layer/Trip changes still refuse stale results. The local12-handler burst makes18 logical header calls through2 actual SDK reads. All498 distinct focused regressions, stable-source client TypeScript, clean targeted lint and independent source review pass.
+
+A fresh website-only offline build retains all required source bytes/modes and885 exact private exclusions. Source/dist scans and Cloudflare dry runs pass; all3802 compiled files are bound to releasefamily-2026.12.03.1 and staged once as Access-protected4725b6ee. The older94bf411/cd450701 candidate remains unpromoted. The revised private QA observer waits for the current UI v6 packet, settled API reads and visible matching stay facts across two frames before one independent verifier. Fifty offline readiness checks and8 wrapper checks pass; deadline/late-callback and hidden-paragraph findings are resolved.
+
+The exact new artifact passes10 native and13 baseline desktop/phone checks against real hosted GoTrue/MFA/PostgREST. Creation with MXN and numbered undated days, transport and lodging committed-reply-loss recovery without resubmission, separate hotel/arrival identities, lodging edit/Trash/restore, copy, later date assignment and cold reload all pass. All1274 API calls have zero HTTP or uncaught browser errors; the maximum observed request duration is3949ms under unchanged8-second API limits. This is viewport qualification at the logical production origin with exact candidate assets fetched over protected HTTPS, not physical-phone, service-worker or direct-preview-origin write acceptance.
+
+QA is globally signed out, disabled, rejected on retired login and has zero sessions. Both Chromium groups are retired, temporary Access is removed, owner policies restored and before/after schema233 contracts are exact. Source publication's first attempt stopped before push because the isolated checkout lacked the TypeScript scanner dependency. Independent remote refs prove the mirror stillaf4c4801 and the new tag absent; the consumed intent/output/log remain preserved. The ignored reference to qualified TypeScript6.0.3 now passes import and full archive scanning without changing tracked source. A separately reviewed launcher/intent/output is being prepared; no failed intent will replay. Production remains6203bbd3 until source publication and one-time activation/smoke finish. No owner action is needed.
+
+Evidence: [header repair and full protected product qualification](evidence/trek-521/b02e4c4c9-header-read-product-qualified.json).
+
+## Qualified header/booking website activated (2026-12-03 UTC)
+
+The separate corrected publication attempt passed its scanner/dependency preflight, rebuilt and scanned the website-only export, and atomically published source-20261203-1e1c0d7 at public mirrorc376668c. All3802 rebuilt files equal the exact protected-test artifact; no replacement artifact was substituted. The original failed intent/output remains preserved and was never replayed.
+
+Cloudflare version4725b6ee-d540-4b42-8b7f-0190c5bf9358 is active at100% under deploymentbdd7905b-c569-4b0d-b34f-90c34cb6553f. Independent nonce-bound readback confirms this activation; actual production descriptors, source/release identity and security/cache headers match. Fresh anonymous Chrome desktop/phone contexts render sign-in without horizontal overflow, failed site assets or uncaught errors, and receive the exact tested entry bytes; both contexts/browser close afterward. The23 authenticated product cases retain their protected exact-artifact scope; authenticated flows were not repeated after activation, and this does not qualify physical phones, service-worker updates or the official native shell.
+
+A final read-only primary check confirms schema233, QA banned and zero sessions. Critical security, performance and health checks complete with no issues. The website followup adds no migrations or Edge/Auth changes. Owner Access and normal production access remain intact. Continue the remaining B02 transport/stay integration and governance acceptance, then the later baseline chunks; B06 Collections authoring and TREK v5.2.2 remain in their existing order. No owner action is required for this completed rollout.
+
+## B02f1 local lifecycle foundation (2026-12-03)
+
+The next private foundation is locally qualified: separate same-Trip/same-Family lifecycle state, monotonic retained generations, typed FK/semantic/history observations and private context/lock helpers. There is no public lifecycle command, grant or native admission. All64 real PostgreSQL checks pass, including nonempty rollback refusal, historical-only binding classification and exact SET NULL target-column changes.49 publication/export and7 source-scanner tests pass.
+
+The sealed232 RAM restore applies233 raw SQL before its baseline and the candidate without fabricating ledger entries. All309 original full-column projections, role records, six archived sequences and the sealed capture remain preserved; original functions are unchanged after apply, and empty rollback restores the exact prior schema/catalog. The final owned RAM fixture is retired. Earlier failed fixture runs are retained privately and do not qualify the candidate. No new hosted Auth/API/browser, cross-session concurrency or production acceptance is claimed.
+
+See [the sanitized foundation evidence](evidence/trek-521/b02f1-booking-lifecycle-foundation.json). Continue B02f2 observed lifecycle commands and original-operation recovery, then coherent readers/writer fences/native Trash and full qualification before release. Production remains Cloudflare4725b6ee/schema233. B02 remains in progress and TREK v5.2.2 remains deferred.
+
+## B02f2 private command protocol (2026-12-03)
+
+The private booking Trash/restore, proposal/review and original outcome/cancellation protocol is locally qualified. One immutable intent ledger owns the actor/operation namespace across both command kinds; one resolution relation records final decisions.52 PostgreSQL controls pass, including actual stored Direct/Propose role checks, retries, successor sessions, withdrawal/review cancellation, stale references, receipt-state integrity and late-failure atomic rollback. A second SQL connection verifies held Trip/operation locks.
+
+The offline232 restore applies233 and the exact lifecycle foundation as raw prerequisites, with no fabricated ledger entries. Existing functions, all309 original column projections, roles, six archived sequences and the sealed capture remain preserved. Empty rollback returns the pre-command schema/catalog exactly; nonempty history prevents rollback. All owned fixtures are retired.27 component-export,22 scope and7 scanner regression tests pass.
+
+This is private SQL protocol qualification with modeled Auth, not real GoTrue/JWT/API, cross-commit, distinct-author/reviewer hosted, cold browser or phone acceptance. See [the sanitized command evidence](evidence/trek-521/b02f2-booking-lifecycle-commands.json). Continue B02f3 coherent reads, existing writer/copy/export fences, retained client protocol and native Trash. Admission remains closed through full B02f4 qualification. Cloudflare4725b6ee and schema233 are unchanged; TREK v5.2.2 remains deferred.
+
+## B02f3a local read and compatibility integration
+
+The booking lifecycle candidate now has a v7 read that retains the complete v6
+source facts alongside a separately checked active/Trash registry. The existing
+booking/transport/complete list generations refuse a Trash set outside the new
+private read boundary. Sixteen mutable relations protect retained header,
+companion, expense and file links. Original copy receipts remain recoverable;
+fresh copies with Trash and legacy exports omitting lifecycle history refuse.
+The five function insertions preserve all other body/catalog metadata.
+
+The owned network-disabled RAM fixture passes56 actual SQL controls, including
+real date assignment, derived calendar maintenance, late-read failure cleanup
+and nonempty rollback refusal. Empty rollback restores the exact schema and
+function catalog. All309 original full-column projections (303,869 rows), roles
+and six sequences remain unchanged, and the owned fixture is retired. The client
+passes24 new lifecycle contracts plus55 existing complete/conversion checks.
+These use modeled local Auth and a synthetic wrapper around an earlier v6
+fixture, not real v7 HTTP/browser acceptance. The evidence is
+`evidence/trek-521/b02f3a-booking-lifecycle-integration.json`.
+
+B02f3 remains in progress: retained original lifecycle/review journals, guarded
+API dispatch/recovery, candidate planner publication and native desktop/phone
+Trash/restore/review controls are next. The old physical-delete cache path must
+not be used because it deletes linked cached costs. Storage bytes/cleanup-worker
+races and full B02f4 actual Auth/API, cold, reply-loss, distinct-actor and
+cross-commit/product acceptance remain required. The complete v7 reader and all
+lifecycle writers remain unadmitted. No production change, source publication,
+QA reactivation or backup occurred; TREK v5.2.2 stays deferred.
+
+## B02f3b retained lifecycle client and adapter recovery
+
+The local candidate now retains exact lifecycle and review originals in shared
+queue schema19/archivev10. Guarded candidate adapter/transport seams bind the
+source, account, published Trip, original sign-in, operation and proposal. Cold
+recovery can inspect/cancel before a complete planner read. Successor sessions
+cannot dispatch an original. A withdrawal retains its previous proposal receipt
+and stays pending through pure inspection; terminal settlement preserves the
+exact row/hash/proof before removing the queue row. No cached linked cost is
+deleted. Previous v9 clients hold v10 opaque, and earlier archive writers keep
+their representation until lifecycle use.
+
+All232 selected client tests pass across eight files, including48 lifecycle
+recovery cases and existing booking/review/read/conversion regressions. Full
+client TypeScript, targeted lint without warnings and formatting pass. New
+recovery uses fake IndexedDB/modeled Web Locks and the real in-process Axios
+adapter with injected RPC responses; it does not qualify actual HTTP, GoTrue,
+signed JWT, real browser tabs or server cross-commit races. See
+`evidence/trek-521/b02f3b-booking-lifecycle-recovery.json` and
+`booking-lifecycle-recovery.md`.
+
+The API handler is explicitly opt-in and not installed by normal startup. Its
+public SQL wrapper names are preparation seams: those wrappers/grants still
+need qualification, along with candidate v7 planner/store publication and native
+desktop/phone Trash/restore/review controls. Storage bytes/cleanup-worker checks
+and all B02f4 product/rollout gates remain open. No SQL, hosted settings, source
+publication, deployment, QA account or backup changed in this unit.
+
+## B02f3c SQL API boundary and candidate v7 reader
+
+Six public-schema wrappers now delegate to the private lifecycle protocol. All
+application-role execution stays revoked. The context exposes current capability,
+closed admission, typed blockers and preserved-link counts; private catalog and
+history details stay private. The strict client contracts and candidate adapter
+accept contexts and proposal queues. The opt-in v7 complete reader checks the
+whole packet before returning separate active and retained booking sets while
+preserving original source facts. It does not publish stores or delete costs.
+
+All 42 PostgreSQL controls and 307 selected client tests across 11 files pass.
+The SQL suite uses actual authenticated-role calls with modeled local Auth;
+23 examples are sanitized into client shape/binding fixtures. Six regression
+cases caught and then verified the fix for asynchronous read failures bypassing
+the typed error mapper. Full client
+TypeScript, targeted lint without warnings and formatting pass. The owned RAM
+fixture preserves all 309 original projections (303,869 rows), role configuration
+and membership options, six sequences and the sealed archive. Source membership
+grantor identity remains a documented local restore limitation. Exact empty
+rollback restores the prior schema/functions, and API-only rollback preserves
+lifecycle history. The fixture is retired. See
+`evidence/trek-521/b02f3c-booking-lifecycle-api.json`.
+
+B02f3 remains open for full planner cohort/store publication and native desktop
+and phone Trash/restore/review controls. Storage availability/cleanup checks and
+B02f4 actual Auth/API, distinct-actor, cross-commit, browser coordination,
+cold/reply-loss/product and rollout acceptance remain required. No hosted change,
+source publication, QA reactivation or backup occurred. Cloudflare4725b6ee and
+Supabase233 remain the recorded production baseline; TREK v5.2.2 stays deferred.
+
+## B02f3d complete lifecycle cohort and cold recovery
+
+The explicit lifecycle candidate now loads one complete v7 source and publishes
+active and retained booking sets with the full Trip. Both sets receive canonical
+Person/avatar presentation and resource reconciliation. The original expense
+amounts, currency, notes and booking/file links survive Trash and same-ID restore.
+The lifecycle snapshot is in memory, clears on Trip reset and publishes null for
+older complete readers. The existing physical-delete cost cleanup is bypassed.
+
+Cold load offers the retained lifecycle inspector before a Trip read. The shared
+original journal now blocks reads for pending work on this Trip even after its
+queue row is gone, including work arriving during a read. Unrelated Trip work
+stays preserved without blocking this one. The v6 hotel reference classifier
+also now matches the hotel projection's existing v5/v6 support.
+
+All 692 selected client tests across 19 files pass, including 27 new cohort cases
+and existing booking/review/calendar/contents/arrangement/profile regressions.
+The 56 source checks, full client TypeScript and integration formatting pass.
+The evidence distinguishes injected SDK/fake IndexedDB/modeled Web Locks and DOM
+regressions from new actual Auth/HTTP/browser/phone acceptance. See
+`evidence/trek-521/b02f3d-booking-lifecycle-planner.json` and
+`booking-lifecycle-planner.md` for scope and the exact lint qualification. The nine
+integration files are lint-clean; the Trip store retains its nine baseline
+warnings with no new findings. Queued and journal-only cancellation now also
+exercise the checked cohort API, durable receipt and current-Trip reload in
+process, without implicitly restoring an already trashed booking.
+
+B02f3 stays open for native desktop/phone Trash, restore and lifecycle review
+controls with truthful retained cost/file presentation. Storage-byte/cleanup
+qualification and B02f4 product/rollout gates remain required. No SQL, hosted
+settings, QA account, backup, source publication or deployment changed here.
+Cloudflare4725b6ee and Supabase233 remain the recorded production baseline;
+TREK v5.2.2 remains deferred.
+
+## B02f3e shared booking Trash, restore and Family review controls
+
+The explicit lifecycle candidate now routes both the desktop remove hook and
+phone reservation card to the same checked Trash confirmation, bypassing
+physical deletion. A shared planner workspace displays active/retained bookings,
+preserved expense amounts/currencies, file records and travelers. Fresh context
+controls Direct/Propose, restore and review. Exact originals are retained before
+dispatch; unknown replies, explicit cancellation and cold recovery keep using
+that original. Review notes cannot change on retry. Author withdrawal checks the
+matching retained proposal receipt and requires its own confirmation; this does
+not provide fresh-device withdrawal without the original.
+
+All 888 selected tests across 26 files pass, including 26 new lifecycle-control
+cases. The 56 source checks, full client TypeScript and formatting pass. Thirteen
+targeted files are lint-clean; the two touched legacy files retain their six
+existing warnings with no new findings. The owned tests use injected SDK
+responses, fake IndexedDB, modeled Web Locks and DOM desktop/phone paths, not
+actual HTTP, real browser layout or physical-phone acceptance. See
+`booking-lifecycle-controls.md` and
+`evidence/trek-521/b02f3e-booking-lifecycle-controls.json`.
+
+Storage byte availability and cleanup-worker qualification remain next, followed
+by B02f4 actual Auth/API, distinct actors, browser coordination, cross-commit,
+cold/reply-loss/product and rollout gates. Default server admission remains
+required, normal bootstrap is unchanged, and SQL application-role grants and
+admission flags remain closed. No SQL, hosted calls, QA account, backup, source
+publication or deployment changed here. Supabase233 and Cloudflare4725b6ee remain
+the recorded production baseline; TREK v5.2.2 remains deferred.
+
+## B02f3f retained-file cleanup interlock
+
+The local reproduction found cleanup could arm byte deletion for an expired
+attachment still linked to booking Trash, before its later metadata deletion
+failed. Migration `20261203204158` adds a private two-way Trip-lock interlock:
+due enqueue skips retained files, revalidation closes unarmed retained claims as
+skips, and new booking Trash refuses an already-armed attachment deletion. Only
+two exact predecessor bodies change, with OIDs, ACLs and other metadata intact.
+The worker also refuses armed-reference conflicts without remove/complete/fail.
+
+The 35 new SQL controls, 98 earlier SQL regressions, actual second-connection
+trigger lock check, 17 worker tests and 56 source checks pass. Empty rollback
+restores the exact schema/functions; nonempty lifecycle history refuses it.
+All 309 original projections (303,869 rows), role settings/membership options,
+six sequences and the sealed capture are preserved. The owned fixture is retired.
+See `evidence/trek-521/b02f3f-booking-lifecycle-storage.json`.
+
+These are SQL metadata/policy checks and an injected worker test, not actual
+Storage-byte delivery. The pinned CLI advisor attempt could not connect through
+the offline image's unsupported Unix-socket forwarding path; that temporary
+test relay was removed. Actual private upload/download hashes, worker/API
+coordination and baseline/candidate/rollback catalog advisors remain next in the
+owned API fixture, followed by B02f4 Auth/browser/cross-commit/product gates.
+No hosted service, QA account, backup, source publication, cleanup schedule or
+deployment changed. Supabase233/Cloudflare4725b6ee remain the recorded baseline;
+TREK v5.2.2 remains deferred.
+
+## B02f3g actual private Storage, worker and catalog acceptance
+
+All 44 local controls pass with real GoTrue/TOTP, signed JWT, PostgREST and
+Storage. Active PNG/PDF hashes and sizes survive booking Trash, a direct member
+remove attempt, actual cleanup and same-ID restore. A separately expired file
+keeps its own file-Trash state while its retained bytes remain intact. The real
+worker claims two jobs, skips the retained attachment and deletes only the
+unrelated canary, whose missing object and metadata are independently checked.
+Retained file records and booking links remain exactly unchanged.
+
+Anonymous, AAL1, other-Family and globally signed-out sessions cannot download
+the active private image. Candidate and rollback catalog advisors exactly match
+the predecessor baseline (665 INFO, 369 performance WARN, zero ERROR); no new
+findings are introduced. Empty rollback restores the exact function catalog.
+The 56 source checks and worker-bridge TypeScript/formatting also pass. See
+`booking-lifecycle-storage-acceptance.md` and
+`evidence/trek-521/b02f3g-booking-lifecycle-storage-http.json`.
+
+The fixture clones schema/static metadata only and uses synthetic Families,
+Auth accounts and files. Explicit platform read/row-lock dependencies allow a
+non-superuser server role; this is not an exact production-role restore. Its
+temporary API grants leave context admission flags false. The fixture ledger
+stays233 and source ledger187; all owned services/network are retired. No hosted
+setting, QA account, backup, source publication or deployment changed.
+
+B02f3's local candidate qualification is complete. B02f4 now follows for the
+full Direct/Propose/distinct-reviewer and stale-session matrix, cross-commit
+worker/command races, browser coordination, cold/lost-response desktop/phone
+product acceptance, exact-artifact/coordinated admission and controlled rollout.
+Signed URLs, browser caches and general file authoring are not qualified by
+these authenticated byte checks. Supabase233/Cloudflare4725b6ee remain the
+recorded production baseline; TREK v5.2.2 remains deferred.
+
+## B02f4a real role, session and cross-commit acceptance
+
+All 108 checks pass against owned synthetic GoTrue/TOTP/PostgREST/Storage with
+six distinct AAL2 actors. Direct/Propose authority, user/Person/Family/session
+binding, untrusted user metadata, distinct-author approval/rejection, exact
+retry, immutable review decisions, cancellation and successor-session recovery
+are exercised through actual HTTP. Live role/traveler/membership/Person changes,
+real Auth ban and real global sign-out refuse the corresponding old signed
+requests without partial business writes.
+
+Five ordered cross-commit races use actual separate API transactions: Trash
+wins cleanup and preserves exact bytes/links; cleanup wins and Trash refuses
+without claiming retention; review wins withdrawal; withdrawal wins review;
+and competing reviewers produce one canonical resolution. The SQL gate orders
+arrival at the existing Trip lock only; it never executes a business action or
+injects claims. See `booking-lifecycle-role-acceptance.md` and
+`evidence/trek-521/b02f4a-booking-lifecycle-acceptance.json`.
+
+The invalid membership enum in the first test attempt was corrected, and both
+owned fixture attempts are retired. Python compilation and 56 source checks
+pass. No runtime/schema fix was needed. B02f3g's advisor and platform-model
+qualifications remain inherited for the unchanged backend; this is not an
+exact production-role restore or exhaustive race proof.
+
+B02f4b now covers real browser coordination, private original ownership,
+cold/lost-response and receipt recovery after live capability revocation,
+complete desktop/phone product and compatibility acceptance. B02f4c then
+qualifies compatible server/client admission contracts, grants/profile and
+exact artifact before controlled rollout. Current literal-false admission
+remains closed. No hosted settings, QA account, backup, source publication or
+deployment changed; Supabase233/Cloudflare4725b6ee remain the recorded baseline.
+TREK v5.2.2 remains deferred.
+
+
+## B02f4b1: actual shared-control browser recovery
+
+66 real Chrome checks pass at desktop and phone-emulation viewports, with actual GoTrue/TOTP/PostgREST, IndexedDB and Web Locks. Eighteen request/reply fault injections qualify exact-original retry, cold and journal-only cancellation recovery, receipt inspection after live Direct permission revocation, successor-session refusal/cancellation, account/private-database isolation and source/Person/layer/owner/session/disposal fences. Actual two-tab recovery waits for the existing queue lock. Different-actor proposal approval/rejection, exact private review-note recovery and explicit author withdrawal pass without raw deletion. All four owned fixture attempts are retired; earlier failures were test setup/assertion/locator issues. Full client TypeScript, Python/JavaScript syntax, formatting and56 source checks pass; targeted lint has zero errors and two test-only Fast Refresh warnings. No application or SQL change was needed.
+
+Evidence: `docs/family-integration/evidence/trek-521/b02f4b1-booking-lifecycle-browser.json`. B02f4b remains open for full App/bootstrap and older-client/queue/service-worker compatibility. B02f4c still precedes admission or rollout. Supabase233/Cloudflare4725b6ee remain unchanged; five lifecycle migrations and cleanup-worker changes remain unadmitted. No hosted call, QA activation, backup, source publication or deployment; TREK v5.2.2 remains deferred.
+
+
+## B02f4b2a: normal App and exact older-build preservation
+
+96 normal-App desktop/phone checks pass against actual owned Auth/TOTP/PostgREST and source-owned IndexedDB. The current-source production-profile App and exact3799-file production210 build preserve schema19 command/review rows, armed journal-only withdrawals and terminal v10 proposal receipts through warm/cold startup, reconnect,16 actual exports, cache controls,8 real global sign-outs and successor MFA. Both retained-work v1 and source-bound typed original-work v3 downloads preserve exact originals; the latter hash and owner are verified using a fixture decoder independently tested against the production encoder. Every case owns its own synthetic Trip; before/after complete Trip graphs are exact and neither App sends a lifecycle mutation. These are seeded compatibility records, not normal-App lifecycle creation.
+
+Three strict seed/codec tests, full client TypeScript, lint without warnings, Python/JavaScript syntax and formatting pass. All five owned attempts are retired. Missing cached workspace tool links and test-only expectations/format/Trip-isolation mistakes were corrected; no application or SQL fix was needed. Source checks and exact exported-source scan accompany the committed handover. Evidence: `docs/family-integration/evidence/trek-521/b02f4b2a-booking-lifecycle-app-compatibility.json`. Next: actual service-worker/update/private-cache and stale-reader behavior. B02f4c still requires coordinated normal-startup admission and exact-artifact qualification. No hosted, QA, backup, publication or deployment change; Supabase233/Cloudflare4725b6ee recorded baseline and five unadmitted migrations/cleanup-worker update remain. TREK v5.2.2 deferred.
+
+
+## B02f4b2b: actual generated workers and stale booking readers
+
+38 real browser checks pass (19 desktop and19 touch-phone), with actual generated workers, HTTPS loopback delivery and real Auth/TOTP/PostgREST. Actual Reload page updates, refused-precache rollback, next-launch recovery and offline deep-link shell delivery preserve the exact synthetic schema19 original, complete v10 journal and owner marker without replay. Cache audit and two real global sign-outs retire legacy private cache canaries while preserving a public map canary and original work; the same real token is refused afterward. Separate real API Trash transitions make v1/v6 refuse with0A000. Current cold/explicit-retry/offline and old-worker rollback paths never resurrect the booking; same-ID canonical restore recovers a fresh read. Normal lifecycle UI admission stays closed.
+
+The source-bound unpromoted B02f4b2a artifact and exact retained production210 artifact are unchanged. Four forced precache refusals,32 API setup checks and61 focused handover/notice/private-cache regressions pass. All four owned attempts and temporary TLS/runtime inputs are retired. Canonical manifest ordering and test-only Try again locators were corrected; no runtime or schema change was needed. Source-scope/export checks accompany this handover. Full client TypeScript is inherited for unchanged App inputs, not a new run.
+
+See `booking-lifecycle-worker-acceptance.md` and `evidence/trek-521/b02f4b2b-booking-lifecycle-worker.json`. This qualifies worker shell/cache behavior and stale readers, not all private offline planning, signed URLs, physical/native devices or exact immediate233 website bytes. B02f4b local qualification is complete. Next B02f4c coordinates compatible server/client/grants/profile, positive normal-startup controls and final exact-artifact recovery/rollback before rollout. Five migrations and cleanup-worker update remain local/unadmitted; Supabase233/Cloudflare4725b6ee, QA, backups and source publication are unchanged. Never replay consumed233 executors. B02g follows; TREK v5.2.2 remains deferred. No outside-chat action is currently required.
+
+
+## B02f4c1: versioned native lifecycle boundary
+
+The additive native migration introduces v2 context/proposal/command/recovery RPCs and v8 complete reads. Only authenticated receives the seven exact grants; historical closed v1/v7 contracts, private business/session/role checks, original commands, receipts and operation identities remain unchanged. One source/site-bound candidate composes the new complete read, handler and controls through ordinary bootstrap. Existing profiles stay unchanged. Both native route and installed SDK boundaries allow only exact new lifecycle requests and reject unrelated writes. No production lifecycle profile is inferred.
+
+157 actual synthetic GoTrue/TOTP/PostgREST/ACL/session/rollback checks pass with six actors, plus656 client tests in15 files, full client TypeScript, lint without warnings, formatting and Python syntax. Injected native migration failure restores the catalog/ACLs. Post-write additive rollback preserves all retained business/original rows and exact predecessor functions/grants. Installation creates no new advisor findings; after workload, only16 disappearing unused-index INFO notices are allowed, with warning/error findings unchanged. All three owned attempts are retired. Fixture TLS setup ordering and overly strict unused-index comparison were corrected; three new complexity warnings were resolved with routing helpers. Source-scope/export checks accompany this commit.
+
+See `booking-lifecycle-native-admission.md` and `evidence/trek-521/b02f4c1-booking-lifecycle-native.json`. Next B02f4c2 qualifies the actual changed App build and positive normal-startup desktop/phone Direct/Propose/distinct-review/recovery flows, older clients/workers and final production profile/artifact. This unit's bootstrap checks are model tests, not that browser acceptance. Earlier worker bytes lack these new inputs. Fresh recovery/ordered rollout follows as B02f4c3. After writes, rollback must keep retained lifecycle state and old-reader/storage guards. Six migrations plus cleanup worker remain local; Supabase233/Cloudflare4725b6ee, QA, backups, publication and deployment unchanged. TREK v5.2.2 deferred; no outside-chat action currently required.
+
+
+## B02f4c2a: actual ordinary-App lifecycle flows
+
+42 browser checks pass (21 desktop and21 touch-phone) using the ordinary committed index/main/App, native candidate profile, real Auth/TOTP/PostgREST and generated workers enabled. All commands are created by the UI, not injected seeds. Direct Trash/restore, source-owned original/journal preservation after actual cold reload, committed-reply recovery without duplicate POST, unknown-attempt inspection/confirmed cancellation, Child Propose, different Parent approval/rejection with exact multiline note, author withdrawal and six actual global sign-outs pass. The same valid token is refused after logout, while exact journal history survives and cold sign-in hides private booking content. Four transport faults exercise before-dispatch and committed-reply loss. An independent exact production210 App context refuses real published Trash without mutation or stale rendering.
+
+Both phone booking/transport tabs lacked the shared lifecycle entry; the small integration fix is committed as ed5164be4. Eighty phone/native-control regressions, full client TypeScript, warning-free runner lint, syntax/formatting and the unchanged phone-lint baseline (three warnings, zero errors/new findings) pass. The successful3484-file source-bound candidate entry is index-CuxNiwhO.js. Three created fixtures are retired, one initial source preflight created no service, and both task-created cached-tool links are removed. Synthetic EUR setup and a CORS-preflight counter were corrected; no automatic replay defect was found. The first baseline lint exhausted the default Node heap; its explicit8GiB comparison passed. Source-scope/export checks accompany this handover.
+
+Evidence: `evidence/trek-521/b02f4c2a-booking-lifecycle-native-app.json`; runbook: `booking-lifecycle-native-app-acceptance.md`. This qualifies native ordinary-App flows in a candidate, not physical/native phones, file bytes/signed URLs, all historical formats, same-context old-worker takeover or a final production-profile artifact. Next B02f4c2b freezes and qualifies those final source/profile/bytes and retained-original/worker compatibility boundaries before B02f4c3 fresh ordered recovery/rollout. Six migrations and cleanup worker remain local; Supabase233/Cloudflare4725b6ee, hosted QA, backups, source publication and deployment unchanged. TREK v5.2.2 remains deferred; no outside-chat action currently required.
+
+
+## B02f4c2b1: production profile and actual-original workers
+
+The separately bound lifecycle production profile now composes the same qualified v2/v8 boundary as the candidate. Older profiles retain their existing behavior. No migration, grants, authority or original-work grammar changes were needed.222 profile/source/SDK tests and391 planner/lifecycle regressions pass (613 across16 files), along with full client TypeScript, warning-free targeted lint and syntax/format checks. The first broad test attempt overlapped the shared-source rebuild and could not resolve its temporarily absent compiled package; rerunning after that build completed passed all12 selected suites.
+
+74 real browser checks pass (37 desktop and37 touch-phone), with32 inherited API setup checks. All originals are created by the ordinary UI, not seeds. Four actual same-private-DB worker cycles carry committed-reply-lost Trash commands and distinct Parent reviews with exact multiline notes through failed precache, old takeover, actual product export, offline worker-served deep links and current takeover. Exact queue/journal/source-owner identities and complete synthetic graph hashes remain unchanged; no automatic mutation is sent. Four old-product exports retain exact originals; six actual global sign-outs revoke the previously valid token and preserve exact history. Six request/reply faults and nine refused precache requests exercise four failed-installation sequences. Actual shared Cache Storage contains public assets only.
+
+The committed App source a2df29164 builds release family-2026.12.03.2-rc.1 with profile primary-complete-booking-lifecycle-production-v1. Its3481 files, full sorted manifest and index-CgcoAw4K.js entry are bound in evidence. An independent reader verifies the exact frozen copy and refuses changed App inputs, API origin and profile. Cloudflare dry run passes; no artifact rebuild follows browser acceptance. The first copy verifier used filesystem component ordering rather than canonical relative-path ordering; the corrected canonical comparison matched all tested bytes without a rebuild or artifact change. One owned synthetic fixture is retired, ephemeral TLS removed, and exactly two task-created cached tool links removed. Source-scope/export checks accompany closeout.
+
+Evidence: evidence/trek-521/b02f4c2b1-booking-lifecycle-production-worker.json; runbook: booking-lifecycle-production-worker-acceptance.md. This production-profile candidate is explicitly non-executable: full release admission remains false. Production210 is an unchanged older binary, not immediate233; final publishable-source/packet binding, immediate233 compatibility and the complete baseline exact-artifact matrix remain B02f4c2b2. Physical/native devices and file bytes/signed URLs are not newly qualified. Fresh six-migration/cleanup-worker recovery and ordered rollout remain B02f4c3. After writes, rollback must retain lifecycle state and old-reader/Storage guards. Supabase233/Cloudflare4725b6ee, QA, backups, publication and deployment are unchanged. TREK v5.2.2 is deferred; no outside-chat action is currently needed.

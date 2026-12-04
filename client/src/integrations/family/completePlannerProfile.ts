@@ -6,8 +6,13 @@ export function completePlannerProfileEnabled(
   site = globalThis.location?.origin
 ): boolean {
   return (
-    [policy.plannerCandidate, policy.plannerProduction, policy.bookingCandidate, policy.bookingProduction].includes(
-      env[policy.field] as string
-    ) && primaryCoreMode(env, site) === 'write'
+    [
+      policy.plannerCandidate,
+      policy.plannerProduction,
+      policy.bookingCandidate,
+      policy.bookingProduction,
+      policy.lifecycleCandidate,
+      policy.lifecycleProduction,
+    ].includes(env[policy.field] as string) && primaryCoreMode(env, site) === 'write'
   );
 }

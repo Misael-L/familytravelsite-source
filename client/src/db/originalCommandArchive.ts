@@ -17,7 +17,8 @@ export type OriginalCommandDomain =
   | 'transport_conversion'
   | 'stay_management'
   | 'booking_units'
-  | 'booking_unit_reviews';
+  | 'booking_unit_reviews'
+  | 'booking_lifecycle';
 type Domains = Record<OriginalCommandDomain, OriginalCommandEntry[]>;
 const emptyDomains = (): Domains => ({
   booking_creation: [],
@@ -27,9 +28,10 @@ const emptyDomains = (): Domains => ({
   stay_management: [],
   booking_units: [],
   booking_unit_reviews: [],
+  booking_lifecycle: [],
 });
 const object = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
-function validEntries(value: unknown): value is OriginalCommandEntry[] {
+function validEntries(value: unknown, lifecycle = false): value is OriginalCommandEntry[] {
   return (
     Array.isArray(value) &&
     value.length <= ORIGINAL_COMMAND_ARCHIVE_MAX_ROWS &&
@@ -44,7 +46,14 @@ function validEntries(value: unknown): value is OriginalCommandEntry[] {
         object(e.row) &&
         e.row.id === e.id &&
         ['pending', 'committed', 'cancelled'].includes(String(e.state)) &&
-        (e.state === 'pending' ? e.proof === null : object(e.proof))
+        (e.state === 'pending'
+          ? e.proof === null ||
+            (lifecycle &&
+              object(e.proof) &&
+              Object.keys(e.proof).sort().join(',') === 'format,previous_outcome' &&
+              e.proof.format === 'family.booking-lifecycle-cancellation.v1' &&
+              object(e.proof.previous_outcome))
+          : object(e.proof))
     )
   );
 }
@@ -94,6 +103,11 @@ const bookingArchiveFields: readonly OriginalCommandDomain[] = [
 ];
 archiveFields.set('family.original-command-archive.v8', bookingArchiveFields);
 archiveFields.set('family.original-command-archive.v9', bookingArchiveFields);
+archiveFields.set('family.original-command-archive.v10', [...bookingArchiveFields, 'booking_lifecycle']);
+function legacyDomains(domains: Domains) {
+  const { booking_lifecycle: _lifecycle, ...legacy } = domains;
+  return legacy;
+}
 function archiveDomains(a: Record<string, unknown>): Domains | null {
   if (a.format === 'family.booking-creation-archive.v1') {
     return Object.keys(a).sort().join(',') === 'entries,format' && validEntries(a.entries)
@@ -104,7 +118,9 @@ function archiveDomains(a: Record<string, unknown>): Domains | null {
   if (
     !fields ||
     Object.keys(a).sort().join(',') !== ['format', ...fields].sort().join(',') ||
-    !fields.every((key) => validEntries(a[key]))
+    !fields.every((key) =>
+      validEntries(a[key], a.format === 'family.original-command-archive.v10' && key === 'booking_lifecycle')
+    )
   )
     return null;
   const result = emptyDomains();
@@ -168,7 +184,7 @@ function legacyArchive(
   return domain === 'booking_unit_reviews' ||
     domains.booking_unit_reviews.length > 0 ||
     prior === 'family.original-command-archive.v7'
-    ? { format: 'family.original-command-archive.v7', ...domains }
+    ? { format: 'family.original-command-archive.v7', ...legacyDomains(domains) }
     : domain === 'booking_units' || domains.booking_units.length > 0 || prior === 'family.original-command-archive.v6'
       ? {
           format: 'family.original-command-archive.v6',
@@ -230,11 +246,17 @@ export function originalCommandMetadata(
   const conversion =
     prior === 'family.original-command-archive.v9' ||
     [...domains.booking_units, ...domains.booking_unit_reviews].some((e) => (e.row.schemaVersion ?? 0) >= 17);
-  const archive = conversion
-    ? { format: 'family.original-command-archive.v9', ...domains }
-    : ordinaryArchiveRequired(domains, prior)
-      ? { format: 'family.original-command-archive.v8', ...domains }
-      : legacyArchive(domains, prior, domain, entries);
+  const lifecycle =
+    domain === 'booking_lifecycle' ||
+    prior === 'family.original-command-archive.v10' ||
+    domains.booking_lifecycle.length > 0;
+  const archive = lifecycle
+    ? { format: 'family.original-command-archive.v10', ...domains }
+    : conversion
+      ? { format: 'family.original-command-archive.v9', ...legacyDomains(domains) }
+      : ordinaryArchiveRequired(domains, prior)
+        ? { format: 'family.original-command-archive.v8', ...legacyDomains(domains) }
+        : legacyArchive(domains, prior, domain, entries);
   const result: SyncMeta = {
     tripId: ORIGINAL_COMMAND_ARCHIVE_KEY,
     status: 'idle',

@@ -8,6 +8,8 @@ const productionSiteProfiles = [
   policy.plannerProduction,
   policy.bookingCandidate,
   policy.bookingProduction,
+  policy.lifecycleCandidate,
+  policy.lifecycleProduction,
 ];
 const primaryProfiles = [...productionSiteProfiles, policy.preview, policy.fallback, policy.mexicoPreview];
 

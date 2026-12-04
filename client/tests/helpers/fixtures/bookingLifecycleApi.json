@@ -1,0 +1,822 @@
+{
+  "format": "family.booking-lifecycle-api-fixture.v1",
+  "qualification": "Actual local SQL shapes; all UUIDs and digests substituted. Not reusable database observations or HTTP acceptance.",
+  "examples": {
+    "proposals": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "10000000-0000-4000-8000-000000000003",
+        "user_id": "10000000-0000-4000-8000-00000000000f",
+        "version": 1,
+        "family_id": "10000000-0000-4000-8000-000000000008",
+        "person_id": "10000000-0000-4000-8000-00000000000d",
+        "session_id": "10000000-0000-4000-8000-000000000002"
+      },
+      "format": "family.booking-lifecycle-proposals.v1",
+      "proposals": [
+        {
+          "id": "10000000-0000-4000-8000-000000000009",
+          "action": "trash",
+          "can_review": false,
+          "operation_id": "10000000-0000-4000-8000-000000000006",
+          "command_sha256": "7f4eb0c059e5c26dbb3c4ffdb73011c234e618d6b8f02e7f1c8908dbbc5be053",
+          "reservation_id": "10000000-0000-4000-8000-00000000000b",
+          "author_person_id": "10000000-0000-4000-8000-00000000000d"
+        }
+      ],
+      "native_controls": false
+    },
+    "command_direct": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "10000000-0000-4000-8000-000000000003",
+        "user_id": "10000000-0000-4000-8000-00000000000f",
+        "version": 1,
+        "family_id": "10000000-0000-4000-8000-000000000008",
+        "person_id": "10000000-0000-4000-8000-00000000000d",
+        "session_id": "10000000-0000-4000-8000-000000000002"
+      },
+      "action": "trash",
+      "format": "family.booking-lifecycle.v1",
+      "observation": {
+        "format": "family.booking-lifecycle-observation.v1",
+        "record_sha256": "de9c2c541b3f7992504aa2ab49730cc73c3e9bd6787a68bf07613dea1594c305",
+        "trip_revision": 1,
+        "lifecycle_sha256": "8ab3df62791e6c5fe5c5c7410314761abd1308de0f293536c81ad1993b5f57d2",
+        "references_sha256": "660dd7d57bdff4dd5a1ef531877dbef16ffb497d372e901e3ba8f81308defcf3",
+        "lifecycle_revision": 0
+      },
+      "publication": "direct",
+      "operation_id": "10000000-0000-4000-8000-000000000001",
+      "reservation_id": "10000000-0000-4000-8000-00000000000b"
+    },
+    "context_active": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "10000000-0000-4000-8000-000000000003",
+        "user_id": "10000000-0000-4000-8000-00000000000f",
+        "version": 1,
+        "family_id": "10000000-0000-4000-8000-000000000008",
+        "person_id": "10000000-0000-4000-8000-00000000000d",
+        "session_id": "10000000-0000-4000-8000-000000000002"
+      },
+      "state": {
+        "format": "family.booking-lifecycle-state.v1",
+        "trip_id": "10000000-0000-4000-8000-000000000003",
+        "revision": 0,
+        "trashed_at": null,
+        "reservation_id": "10000000-0000-4000-8000-00000000000b",
+        "trashed_by_person_id": null
+      },
+      "format": "family.booking-lifecycle-api-context.v1",
+      "blockers": [],
+      "admission": {
+        "dispatch": false,
+        "native_controls": false
+      },
+      "authority": {
+        "direct": true,
+        "propose": true
+      },
+      "observation": {
+        "format": "family.booking-lifecycle-observation.v1",
+        "record_sha256": "de9c2c541b3f7992504aa2ab49730cc73c3e9bd6787a68bf07613dea1594c305",
+        "trip_revision": 1,
+        "lifecycle_sha256": "8ab3df62791e6c5fe5c5c7410314761abd1308de0f293536c81ad1993b5f57d2",
+        "references_sha256": "660dd7d57bdff4dd5a1ef531877dbef16ffb497d372e901e3ba8f81308defcf3",
+        "lifecycle_revision": 0
+      },
+      "preserved_counts": {
+        "files": 1,
+        "expenses": 1,
+        "travelers": 0
+      },
+      "dependency_blocks": {
+        "trash": false,
+        "restore": false
+      }
+    },
+    "outcome_direct": {
+      "format": "family.booking-lifecycle-outcome.v1",
+      "status": "committed",
+      "operation_id": "10000000-0000-4000-8000-000000000001",
+      "current_scope": {
+        "layer": "published",
+        "trip_id": "10000000-0000-4000-8000-000000000003",
+        "user_id": "10000000-0000-4000-8000-00000000000f",
+        "version": 1,
+        "family_id": "10000000-0000-4000-8000-000000000008",
+        "person_id": "10000000-0000-4000-8000-00000000000d",
+        "session_id": "10000000-0000-4000-8000-000000000002"
+      },
+      "reservation_id": "10000000-0000-4000-8000-00000000000b",
+      "acknowledgement": {
+        "action": "trash",
+        "format": "family.booking-lifecycle-receipt.v1",
+        "status": "committed",
+        "changed": true,
+        "trip_id": "10000000-0000-4000-8000-000000000003",
+        "proposal_id": null,
+        "operation_id": "10000000-0000-4000-8000-000000000001",
+        "reservation_id": "10000000-0000-4000-8000-00000000000b",
+        "lifecycle_revision": 1,
+        "read_current_required": true
+      }
+    },
+    "receipt_direct": {
+      "action": "trash",
+      "format": "family.booking-lifecycle-receipt.v1",
+      "status": "committed",
+      "changed": true,
+      "trip_id": "10000000-0000-4000-8000-000000000003",
+      "proposal_id": null,
+      "operation_id": "10000000-0000-4000-8000-000000000001",
+      "reservation_id": "10000000-0000-4000-8000-00000000000b",
+      "lifecycle_revision": 1,
+      "read_current_required": true
+    },
+    "command_propose": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "10000000-0000-4000-8000-000000000003",
+        "user_id": "10000000-0000-4000-8000-00000000000f",
+        "version": 1,
+        "family_id": "10000000-0000-4000-8000-000000000008",
+        "person_id": "10000000-0000-4000-8000-00000000000d",
+        "session_id": "10000000-0000-4000-8000-000000000002"
+      },
+      "action": "trash",
+      "format": "family.booking-lifecycle.v1",
+      "observation": {
+        "format": "family.booking-lifecycle-observation.v1",
+        "record_sha256": "de9c2c541b3f7992504aa2ab49730cc73c3e9bd6787a68bf07613dea1594c305",
+        "trip_revision": 1,
+        "lifecycle_sha256": "bf88530c1a48c68a3c9b2b488414504f4e7f1e53822f100e346478a8f9205826",
+        "references_sha256": "6b37d055cf919995ede7f52359cfca64b9458b789c7745e2329ff7d34a464fea",
+        "lifecycle_revision": 2
+      },
+      "publication": "propose",
+      "operation_id": "10000000-0000-4000-8000-000000000006",
+      "reservation_id": "10000000-0000-4000-8000-00000000000b"
+    },
+    "command_restore": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "10000000-0000-4000-8000-000000000003",
+        "user_id": "10000000-0000-4000-8000-00000000000f",
+        "version": 1,
+        "family_id": "10000000-0000-4000-8000-000000000008",
+        "person_id": "10000000-0000-4000-8000-00000000000d",
+        "session_id": "10000000-0000-4000-8000-000000000002"
+      },
+      "action": "restore",
+      "format": "family.booking-lifecycle.v1",
+      "observation": {
+        "format": "family.booking-lifecycle-observation.v1",
+        "record_sha256": "de9c2c541b3f7992504aa2ab49730cc73c3e9bd6787a68bf07613dea1594c305",
+        "trip_revision": 1,
+        "lifecycle_sha256": "26142e30e426ee350826d8b5efb7d39e6318692f8278580aff9794662039f70a",
+        "references_sha256": "0f133342a596d8c243dc3b49b9ea4d48c726af123f649054152ff9a49ef74c81",
+        "lifecycle_revision": 1
+      },
+      "publication": "direct",
+      "operation_id": "10000000-0000-4000-8000-000000000012",
+      "reservation_id": "10000000-0000-4000-8000-00000000000b"
+    },
+    "context_blocked": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "10000000-0000-4000-8000-000000000000",
+        "user_id": "10000000-0000-4000-8000-00000000000f",
+        "version": 1,
+        "family_id": "10000000-0000-4000-8000-000000000008",
+        "person_id": "10000000-0000-4000-8000-00000000000d",
+        "session_id": "10000000-0000-4000-8000-000000000002"
+      },
+      "state": {
+        "format": "family.booking-lifecycle-state.v1",
+        "trip_id": "10000000-0000-4000-8000-000000000000",
+        "revision": 0,
+        "trashed_at": null,
+        "reservation_id": "10000000-0000-4000-8000-000000000011",
+        "trashed_by_person_id": null
+      },
+      "format": "family.booking-lifecycle-api-context.v1",
+      "blockers": [
+        {
+          "id": "10000000-0000-4000-8000-00000000000e",
+          "kind": "current_day"
+        },
+        {
+          "id": null,
+          "kind": "unsupported_reference"
+        }
+      ],
+      "admission": {
+        "dispatch": false,
+        "native_controls": false
+      },
+      "authority": {
+        "direct": true,
+        "propose": true
+      },
+      "observation": {
+        "format": "family.booking-lifecycle-observation.v1",
+        "record_sha256": "b0bff166a051c9f2cfe893afcf21907009b15837d2250b3f7b41e3079379fe53",
+        "trip_revision": 1,
+        "lifecycle_sha256": "ed605c8072e9fd91a0776c2df811c4964db7e02d4c67ce719aed69e260310d2c",
+        "references_sha256": "999191c4ab365ad89b9eebcfd6df63760d350e31df788a258a184b8261c89635",
+        "lifecycle_revision": 0
+      },
+      "preserved_counts": {
+        "files": 0,
+        "expenses": 0,
+        "travelers": 0
+      },
+      "dependency_blocks": {
+        "trash": true,
+        "restore": true
+      }
+    },
+    "context_trashed": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "10000000-0000-4000-8000-000000000003",
+        "user_id": "10000000-0000-4000-8000-00000000000f",
+        "version": 1,
+        "family_id": "10000000-0000-4000-8000-000000000008",
+        "person_id": "10000000-0000-4000-8000-00000000000d",
+        "session_id": "10000000-0000-4000-8000-000000000002"
+      },
+      "state": {
+        "format": "family.booking-lifecycle-state.v1",
+        "trip_id": "10000000-0000-4000-8000-000000000003",
+        "revision": 1,
+        "trashed_at": "2026-12-03T19:07:58.22288+00:00",
+        "reservation_id": "10000000-0000-4000-8000-00000000000b",
+        "trashed_by_person_id": "10000000-0000-4000-8000-00000000000d"
+      },
+      "format": "family.booking-lifecycle-api-context.v1",
+      "blockers": [],
+      "admission": {
+        "dispatch": false,
+        "native_controls": false
+      },
+      "authority": {
+        "direct": true,
+        "propose": true
+      },
+      "observation": {
+        "format": "family.booking-lifecycle-observation.v1",
+        "record_sha256": "de9c2c541b3f7992504aa2ab49730cc73c3e9bd6787a68bf07613dea1594c305",
+        "trip_revision": 1,
+        "lifecycle_sha256": "26142e30e426ee350826d8b5efb7d39e6318692f8278580aff9794662039f70a",
+        "references_sha256": "0f133342a596d8c243dc3b49b9ea4d48c726af123f649054152ff9a49ef74c81",
+        "lifecycle_revision": 1
+      },
+      "preserved_counts": {
+        "files": 1,
+        "expenses": 1,
+        "travelers": 0
+      },
+      "dependency_blocks": {
+        "trash": false,
+        "restore": false
+      }
+    },
+    "receipt_propose": {
+      "action": "trash",
+      "format": "family.booking-lifecycle-receipt.v1",
+      "status": "proposed",
+      "changed": false,
+      "trip_id": "10000000-0000-4000-8000-000000000003",
+      "proposal_id": "10000000-0000-4000-8000-000000000009",
+      "operation_id": "10000000-0000-4000-8000-000000000006",
+      "reservation_id": "10000000-0000-4000-8000-00000000000b",
+      "lifecycle_revision": null,
+      "read_current_required": true
+    },
+    "receipt_restore": {
+      "action": "restore",
+      "format": "family.booking-lifecycle-receipt.v1",
+      "status": "committed",
+      "changed": true,
+      "trip_id": "10000000-0000-4000-8000-000000000003",
+      "proposal_id": null,
+      "operation_id": "10000000-0000-4000-8000-000000000012",
+      "reservation_id": "10000000-0000-4000-8000-00000000000b",
+      "lifecycle_revision": 2,
+      "read_current_required": true
+    },
+    "complete_trashed": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "10000000-0000-4000-8000-000000000003",
+        "user_id": "10000000-0000-4000-8000-00000000000f",
+        "version": 1,
+        "family_id": "10000000-0000-4000-8000-000000000008",
+        "person_id": "10000000-0000-4000-8000-00000000000d",
+        "session_id": "10000000-0000-4000-8000-000000000002"
+      },
+      "format": "family.complete-planner-view.v7",
+      "complete": {
+        "scope": {
+          "layer": "published",
+          "trip_id": "10000000-0000-4000-8000-000000000003",
+          "user_id": "10000000-0000-4000-8000-00000000000f",
+          "version": 1,
+          "family_id": "10000000-0000-4000-8000-000000000008",
+          "person_id": "10000000-0000-4000-8000-00000000000d",
+          "session_id": "10000000-0000-4000-8000-000000000002"
+        },
+        "format": "family.complete-planner-view.v6",
+        "planner": {
+          "scope": {
+            "layer": "published",
+            "trip_id": "10000000-0000-4000-8000-000000000003",
+            "user_id": "10000000-0000-4000-8000-00000000000f",
+            "family_id": "10000000-0000-4000-8000-000000000008",
+            "person_id": "10000000-0000-4000-8000-00000000000d"
+          },
+          "state": {
+            "days": [],
+            "notes": [],
+            "visits": [],
+            "trip_id": "10000000-0000-4000-8000-000000000003",
+            "version": 1,
+            "family_id": "10000000-0000-4000-8000-000000000008",
+            "locations": [],
+            "destinations": [],
+            "trip_revision": 1
+          },
+          "version": 1,
+          "bindings": [],
+          "readiness": {
+            "ready": true,
+            "blockers": []
+          },
+          "operations": [],
+          "draft_token": null
+        },
+        "lodgings": {
+          "scope": {
+            "layer": "published",
+            "trip_id": "10000000-0000-4000-8000-000000000003",
+            "user_id": "10000000-0000-4000-8000-00000000000f",
+            "version": 1,
+            "family_id": "10000000-0000-4000-8000-000000000008",
+            "person_id": "10000000-0000-4000-8000-00000000000d",
+            "session_id": "10000000-0000-4000-8000-000000000002"
+          },
+          "stays": [],
+          "trash": {
+            "items": [],
+            "allowed": true,
+            "has_more": false,
+            "next_cursor": null
+          },
+          "format": "family.stay-management-view.v1",
+          "revision": 1,
+          "native_controls": false,
+          "change_proposals": [],
+          "creation_proposals": []
+        },
+        "revision": 1,
+        "transport": {
+          "format": "family.transport-booking-view.v3",
+          "documents": [],
+          "conversions": [],
+          "booking_view": {
+            "days": [],
+            "trip_id": "10000000-0000-4000-8000-000000000003",
+            "user_id": "10000000-0000-4000-8000-00000000000f",
+            "version": 1,
+            "bookings": [
+              {
+                "legs": [],
+                "dates": {
+                  "trip_id": "10000000-0000-4000-8000-000000000003",
+                  "end_date": null,
+                  "revision": 1,
+                  "end_day_id": null,
+                  "start_date": null,
+                  "start_day_id": null,
+                  "reservation_id": "10000000-0000-4000-8000-00000000000b"
+                },
+                "record": {
+                  "id": "10000000-0000-4000-8000-00000000000b",
+                  "url": null,
+                  "type": "other",
+                  "notes": null,
+                  "title": "Preserved API booking",
+                  "status": "confirmed",
+                  "ends_at": null,
+                  "trip_id": "10000000-0000-4000-8000-000000000003",
+                  "hotel_id": null,
+                  "metadata": {},
+                  "place_id": null,
+                  "starts_at": null,
+                  "time_zone": null,
+                  "created_at": "2026-12-03T19:07:58.118364+00:00",
+                  "sort_order": 0,
+                  "updated_at": "2026-12-03T19:07:58.118364+00:00",
+                  "timing_kind": "untimed",
+                  "end_trip_day_id": null,
+                  "schedule_item_id": null,
+                  "confirmation_code": null,
+                  "start_trip_day_id": null,
+                  "copy_origin_retained": false,
+                  "conversion_original_sha256": null,
+                  "booking_conversion_copy_retained": false,
+                  "booking_conversion_history_count": 0
+                },
+                "endpoints": [],
+                "visit_state": "none"
+              },
+              {
+                "legs": [],
+                "dates": {
+                  "trip_id": "10000000-0000-4000-8000-000000000003",
+                  "end_date": null,
+                  "revision": 1,
+                  "end_day_id": null,
+                  "start_date": null,
+                  "start_day_id": null,
+                  "reservation_id": "10000000-0000-4000-8000-000000000010"
+                },
+                "record": {
+                  "id": "10000000-0000-4000-8000-000000000010",
+                  "url": null,
+                  "type": "other",
+                  "notes": null,
+                  "title": "Other API booking",
+                  "status": "pending",
+                  "ends_at": null,
+                  "trip_id": "10000000-0000-4000-8000-000000000003",
+                  "hotel_id": null,
+                  "metadata": {},
+                  "place_id": null,
+                  "starts_at": null,
+                  "time_zone": null,
+                  "created_at": "2026-12-03T19:07:58.118364+00:00",
+                  "sort_order": 0,
+                  "updated_at": "2026-12-03T19:07:58.118364+00:00",
+                  "timing_kind": "untimed",
+                  "end_trip_day_id": null,
+                  "schedule_item_id": null,
+                  "confirmation_code": null,
+                  "start_trip_day_id": null,
+                  "copy_origin_retained": false,
+                  "conversion_original_sha256": null,
+                  "booking_conversion_copy_retained": false,
+                  "booking_conversion_history_count": 0
+                },
+                "endpoints": [],
+                "visit_state": "none"
+              }
+            ],
+            "family_id": "10000000-0000-4000-8000-000000000008",
+            "person_id": "10000000-0000-4000-8000-00000000000d",
+            "trip_revision": 1
+          },
+          "copy_origins": []
+        },
+        "stay_links": [],
+        "booking_roster": [
+          {
+            "active": true,
+            "is_guest": false,
+            "person_id": "10000000-0000-4000-8000-00000000000d",
+            "display_name": "Fixture person 0"
+          }
+        ],
+        "booking_venues": [
+          {
+            "venue": {
+              "location_id": null,
+              "address_text": null
+            },
+            "reservation_id": "10000000-0000-4000-8000-00000000000b"
+          },
+          {
+            "venue": {
+              "location_id": null,
+              "address_text": null
+            },
+            "reservation_id": "10000000-0000-4000-8000-000000000010"
+          }
+        ],
+        "booking_timings": [
+          {
+            "timing": null,
+            "reservation_id": "10000000-0000-4000-8000-00000000000b",
+            "legacy_original_retained": false
+          },
+          {
+            "timing": null,
+            "reservation_id": "10000000-0000-4000-8000-000000000010",
+            "legacy_original_retained": false
+          }
+        ],
+        "booking_references": {
+          "visits": [],
+          "locations": []
+        },
+        "booking_allocations": [
+          {
+            "person_ids": [],
+            "reservation_id": "10000000-0000-4000-8000-00000000000b"
+          },
+          {
+            "person_ids": [],
+            "reservation_id": "10000000-0000-4000-8000-000000000010"
+          }
+        ],
+        "booking_conversion_provenance": [
+          {
+            "state": "active",
+            "events": [],
+            "copy_origin": null,
+            "reservation_id": "10000000-0000-4000-8000-00000000000b"
+          },
+          {
+            "state": "active",
+            "events": [],
+            "copy_origin": null,
+            "reservation_id": "10000000-0000-4000-8000-000000000010"
+          }
+        ],
+        "booking_conversion_provenance_count": 2
+      },
+      "revision": 1,
+      "lifecycle": [
+        {
+          "format": "family.booking-lifecycle-state.v1",
+          "trip_id": "10000000-0000-4000-8000-000000000003",
+          "revision": 1,
+          "trashed_at": "2026-12-03T19:07:58.22288+00:00",
+          "reservation_id": "10000000-0000-4000-8000-00000000000b",
+          "trashed_by_person_id": "10000000-0000-4000-8000-00000000000d"
+        },
+        {
+          "format": "family.booking-lifecycle-state.v1",
+          "trip_id": "10000000-0000-4000-8000-000000000003",
+          "revision": 0,
+          "trashed_at": null,
+          "reservation_id": "10000000-0000-4000-8000-000000000010",
+          "trashed_by_person_id": null
+        }
+      ],
+      "native_controls": false
+    },
+    "command_cancelled": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "10000000-0000-4000-8000-000000000003",
+        "user_id": "10000000-0000-4000-8000-00000000000f",
+        "version": 1,
+        "family_id": "10000000-0000-4000-8000-000000000008",
+        "person_id": "10000000-0000-4000-8000-00000000000d",
+        "session_id": "10000000-0000-4000-8000-000000000002"
+      },
+      "action": "restore",
+      "format": "family.booking-lifecycle.v1",
+      "observation": {
+        "format": "family.booking-lifecycle-observation.v1",
+        "record_sha256": "de9c2c541b3f7992504aa2ab49730cc73c3e9bd6787a68bf07613dea1594c305",
+        "trip_revision": 1,
+        "lifecycle_sha256": "26142e30e426ee350826d8b5efb7d39e6318692f8278580aff9794662039f70a",
+        "references_sha256": "0f133342a596d8c243dc3b49b9ea4d48c726af123f649054152ff9a49ef74c81",
+        "lifecycle_revision": 1
+      },
+      "publication": "direct",
+      "operation_id": "10000000-0000-4000-8000-000000000004",
+      "reservation_id": "10000000-0000-4000-8000-00000000000b"
+    },
+    "outcome_cancelled": {
+      "format": "family.booking-lifecycle-outcome.v1",
+      "status": "cancelled",
+      "operation_id": "10000000-0000-4000-8000-000000000004",
+      "current_scope": {
+        "layer": "published",
+        "trip_id": "10000000-0000-4000-8000-000000000003",
+        "user_id": "10000000-0000-4000-8000-00000000000f",
+        "version": 1,
+        "family_id": "10000000-0000-4000-8000-000000000008",
+        "person_id": "10000000-0000-4000-8000-00000000000d",
+        "session_id": "10000000-0000-4000-8000-00000000000c"
+      },
+      "reservation_id": "10000000-0000-4000-8000-00000000000b",
+      "acknowledgement": null
+    },
+    "context_propose_only": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "10000000-0000-4000-8000-000000000003",
+        "user_id": "10000000-0000-4000-8000-00000000000f",
+        "version": 1,
+        "family_id": "10000000-0000-4000-8000-000000000008",
+        "person_id": "10000000-0000-4000-8000-00000000000d",
+        "session_id": "10000000-0000-4000-8000-000000000002"
+      },
+      "state": {
+        "format": "family.booking-lifecycle-state.v1",
+        "trip_id": "10000000-0000-4000-8000-000000000003",
+        "revision": 2,
+        "trashed_at": null,
+        "reservation_id": "10000000-0000-4000-8000-00000000000b",
+        "trashed_by_person_id": null
+      },
+      "format": "family.booking-lifecycle-api-context.v1",
+      "blockers": [],
+      "admission": {
+        "dispatch": false,
+        "native_controls": false
+      },
+      "authority": {
+        "direct": false,
+        "propose": true
+      },
+      "observation": {
+        "format": "family.booking-lifecycle-observation.v1",
+        "record_sha256": "de9c2c541b3f7992504aa2ab49730cc73c3e9bd6787a68bf07613dea1594c305",
+        "trip_revision": 1,
+        "lifecycle_sha256": "bf88530c1a48c68a3c9b2b488414504f4e7f1e53822f100e346478a8f9205826",
+        "references_sha256": "6b37d055cf919995ede7f52359cfca64b9458b789c7745e2329ff7d34a464fea",
+        "lifecycle_revision": 2
+      },
+      "preserved_counts": {
+        "files": 1,
+        "expenses": 1,
+        "travelers": 0
+      },
+      "dependency_blocks": {
+        "trash": false,
+        "restore": false
+      }
+    },
+    "review_command_approved": {
+      "note": null,
+      "scope": {
+        "layer": "published",
+        "trip_id": "10000000-0000-4000-8000-000000000003",
+        "user_id": "10000000-0000-4000-8000-00000000000f",
+        "version": 1,
+        "family_id": "10000000-0000-4000-8000-000000000008",
+        "person_id": "10000000-0000-4000-8000-00000000000d",
+        "session_id": "10000000-0000-4000-8000-000000000002"
+      },
+      "accept": true,
+      "format": "family.booking-lifecycle-review.v1",
+      "proposal_id": "10000000-0000-4000-8000-000000000009",
+      "operation_id": "10000000-0000-4000-8000-000000000005",
+      "command_sha256": "7f4eb0c059e5c26dbb3c4ffdb73011c234e618d6b8f02e7f1c8908dbbc5be053"
+    },
+    "review_outcome_approved": {
+      "format": "family.booking-lifecycle-review-outcome.v1",
+      "status": "committed",
+      "proposal_id": "10000000-0000-4000-8000-000000000009",
+      "operation_id": "10000000-0000-4000-8000-000000000005",
+      "current_scope": {
+        "layer": "published",
+        "trip_id": "10000000-0000-4000-8000-000000000003",
+        "user_id": "10000000-0000-4000-8000-00000000000f",
+        "version": 1,
+        "family_id": "10000000-0000-4000-8000-000000000008",
+        "person_id": "10000000-0000-4000-8000-00000000000d",
+        "session_id": "10000000-0000-4000-8000-000000000002"
+      },
+      "acknowledgement": {
+        "format": "family.booking-lifecycle-review-receipt.v1",
+        "result": {
+          "action": "trash",
+          "format": "family.booking-lifecycle-receipt.v1",
+          "status": "committed",
+          "changed": true,
+          "trip_id": "10000000-0000-4000-8000-000000000003",
+          "proposal_id": "10000000-0000-4000-8000-000000000009",
+          "operation_id": "10000000-0000-4000-8000-000000000006",
+          "reservation_id": "10000000-0000-4000-8000-00000000000b",
+          "lifecycle_revision": 3,
+          "read_current_required": true
+        },
+        "decision": "approved",
+        "proposal_id": "10000000-0000-4000-8000-000000000009",
+        "operation_id": "10000000-0000-4000-8000-000000000005",
+        "read_current_required": true
+      }
+    },
+    "review_receipt_approved": {
+      "format": "family.booking-lifecycle-review-receipt.v1",
+      "result": {
+        "action": "trash",
+        "format": "family.booking-lifecycle-receipt.v1",
+        "status": "committed",
+        "changed": true,
+        "trip_id": "10000000-0000-4000-8000-000000000003",
+        "proposal_id": "10000000-0000-4000-8000-000000000009",
+        "operation_id": "10000000-0000-4000-8000-000000000006",
+        "reservation_id": "10000000-0000-4000-8000-00000000000b",
+        "lifecycle_revision": 3,
+        "read_current_required": true
+      },
+      "decision": "approved",
+      "proposal_id": "10000000-0000-4000-8000-000000000009",
+      "operation_id": "10000000-0000-4000-8000-000000000005",
+      "read_current_required": true
+    },
+    "review_command_cancelled": {
+      "note": null,
+      "scope": {
+        "layer": "published",
+        "trip_id": "10000000-0000-4000-8000-000000000003",
+        "user_id": "10000000-0000-4000-8000-00000000000f",
+        "version": 1,
+        "family_id": "10000000-0000-4000-8000-000000000008",
+        "person_id": "10000000-0000-4000-8000-00000000000d",
+        "session_id": "10000000-0000-4000-8000-000000000002"
+      },
+      "accept": true,
+      "format": "family.booking-lifecycle-review.v1",
+      "proposal_id": "10000000-0000-4000-8000-000000000009",
+      "operation_id": "10000000-0000-4000-8000-000000000007",
+      "command_sha256": "7f4eb0c059e5c26dbb3c4ffdb73011c234e618d6b8f02e7f1c8908dbbc5be053"
+    },
+    "review_outcome_cancelled": {
+      "format": "family.booking-lifecycle-review-outcome.v1",
+      "status": "cancelled",
+      "proposal_id": "10000000-0000-4000-8000-000000000009",
+      "operation_id": "10000000-0000-4000-8000-000000000007",
+      "current_scope": {
+        "layer": "published",
+        "trip_id": "10000000-0000-4000-8000-000000000003",
+        "user_id": "10000000-0000-4000-8000-00000000000f",
+        "version": 1,
+        "family_id": "10000000-0000-4000-8000-000000000008",
+        "person_id": "10000000-0000-4000-8000-00000000000d",
+        "session_id": "10000000-0000-4000-8000-000000000002"
+      },
+      "acknowledgement": null
+    },
+    "outcome_approved_proposal": {
+      "format": "family.booking-lifecycle-outcome.v1",
+      "status": "committed",
+      "operation_id": "10000000-0000-4000-8000-000000000006",
+      "current_scope": {
+        "layer": "published",
+        "trip_id": "10000000-0000-4000-8000-000000000003",
+        "user_id": "10000000-0000-4000-8000-00000000000f",
+        "version": 1,
+        "family_id": "10000000-0000-4000-8000-000000000008",
+        "person_id": "10000000-0000-4000-8000-00000000000d",
+        "session_id": "10000000-0000-4000-8000-000000000002"
+      },
+      "reservation_id": "10000000-0000-4000-8000-00000000000b",
+      "acknowledgement": {
+        "action": "trash",
+        "format": "family.booking-lifecycle-receipt.v1",
+        "status": "committed",
+        "changed": true,
+        "trip_id": "10000000-0000-4000-8000-000000000003",
+        "proposal_id": "10000000-0000-4000-8000-000000000009",
+        "operation_id": "10000000-0000-4000-8000-000000000006",
+        "reservation_id": "10000000-0000-4000-8000-00000000000b",
+        "lifecycle_revision": 3,
+        "read_current_required": true
+      }
+    },
+    "review_command_superseded": {
+      "note": null,
+      "scope": {
+        "layer": "published",
+        "trip_id": "10000000-0000-4000-8000-000000000003",
+        "user_id": "10000000-0000-4000-8000-00000000000f",
+        "version": 1,
+        "family_id": "10000000-0000-4000-8000-000000000008",
+        "person_id": "10000000-0000-4000-8000-00000000000d",
+        "session_id": "10000000-0000-4000-8000-000000000002"
+      },
+      "accept": true,
+      "format": "family.booking-lifecycle-review.v1",
+      "proposal_id": "10000000-0000-4000-8000-000000000009",
+      "operation_id": "10000000-0000-4000-8000-00000000000a",
+      "command_sha256": "7f4eb0c059e5c26dbb3c4ffdb73011c234e618d6b8f02e7f1c8908dbbc5be053"
+    },
+    "review_outcome_superseded": {
+      "format": "family.booking-lifecycle-review-outcome.v1",
+      "status": "superseded",
+      "proposal_id": "10000000-0000-4000-8000-000000000009",
+      "operation_id": "10000000-0000-4000-8000-00000000000a",
+      "current_scope": {
+        "layer": "published",
+        "trip_id": "10000000-0000-4000-8000-000000000003",
+        "user_id": "10000000-0000-4000-8000-00000000000f",
+        "version": 1,
+        "family_id": "10000000-0000-4000-8000-000000000008",
+        "person_id": "10000000-0000-4000-8000-00000000000d",
+        "session_id": "10000000-0000-4000-8000-000000000002"
+      },
+      "acknowledgement": null
+    }
+  }
+}

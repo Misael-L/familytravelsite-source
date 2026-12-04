@@ -34,7 +34,7 @@
     "scripts/family/website-source-publication-policy.json",
     "scripts/family/website_component_source.py"
   ],
-  "exclusions_sha256": "40d3c8e0ca1e73828de4adac6bea2493728afa093628d2b3eaccd931ffc2d4d2",
+  "exclusions_sha256": "40aa4973eda5c4de43d37741f3539516c7a6fb66eda79bcdac06fd251b24e4e7",
   "exclusions": [
     {
       "path": ".cursor/plans/existing-family-backend-integration.plan.md",
@@ -111,6 +111,41 @@
       "mode": "100644",
       "bytes": 9327,
       "sha256": "4082e4579861b35483c9dc818e6d4fe37b34383895b91ceb9db00e2b9cada4a3",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "docs/backend-origin/booking-lifecycle-api.md",
+      "mode": "100644",
+      "bytes": 5533,
+      "sha256": "84c1386b53113b6319bb3f2e69154733b27ebd9f17a74b034c8d31eb9e4c6f7f",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "docs/backend-origin/booking-lifecycle-commands.md",
+      "mode": "100644",
+      "bytes": 5877,
+      "sha256": "4f9f4a094394631bf34f3a7c86c5df3af0b3af1ef506a1a9ad51552d4351b89a",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "docs/backend-origin/booking-lifecycle-foundation.md",
+      "mode": "100644",
+      "bytes": 4692,
+      "sha256": "60a9ad33c542cb63bf397621351ac8956d63d526d4c1de70167689efb025a9ae",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "docs/backend-origin/booking-lifecycle-integration.md",
+      "mode": "100644",
+      "bytes": 4886,
+      "sha256": "a24dbfa607b807278141f65c302361ca3644975f85d80230709eff3a6bd90cef",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "docs/backend-origin/booking-lifecycle-storage.md",
+      "mode": "100644",
+      "bytes": 3676,
+      "sha256": "87988dd14dd87d19c4cb845be3a580bca554bc328de3ce76d12206a4fcf19f1a",
       "reason": "separate_private_backend_component"
     },
     {
@@ -1628,23 +1663,23 @@
     {
       "path": "scripts/backend/release231_batch_command.test.py",
       "mode": "100644",
-      "reason": "separate_private_backend_component",
       "bytes": 6994,
-      "sha256": "a11e054b8bb15503abfd8a943697d9630a25efff6fc73aecb35aeb9e9e840c0b"
+      "sha256": "a11e054b8bb15503abfd8a943697d9630a25efff6fc73aecb35aeb9e9e840c0b",
+      "reason": "separate_private_backend_component"
     },
     {
       "path": "scripts/backend/release231_batch_driver.py",
       "mode": "100644",
-      "reason": "separate_private_backend_component",
       "bytes": 4181,
-      "sha256": "aa2babe782d152adbe2a1ae8bb4349abffe34dd83ffce98c75973e84a29752ea"
+      "sha256": "aa2babe782d152adbe2a1ae8bb4349abffe34dd83ffce98c75973e84a29752ea",
+      "reason": "separate_private_backend_component"
     },
     {
       "path": "scripts/backend/release231_batch_qualification.py",
       "mode": "100644",
-      "reason": "separate_private_backend_component",
       "bytes": 5292,
-      "sha256": "c8894e63ac66508a629b49b6cbfaeaf13569663751b414b8e05491624056d193"
+      "sha256": "c8894e63ac66508a629b49b6cbfaeaf13569663751b414b8e05491624056d193",
+      "reason": "separate_private_backend_component"
     },
     {
       "path": "scripts/backend/release231_batches.py",
@@ -2167,8 +2202,8 @@
     {
       "path": "supabase/functions/dispatch-storage-cleanup/README.md",
       "mode": "100644",
-      "bytes": 1853,
-      "sha256": "6288a8b34469d54481c4b8b0306c6f88d0a2a7bfcd4530a45f6d28ed896b498d",
+      "bytes": 2504,
+      "sha256": "c3878d86bde0a6706436e1f533745d98cf67eeeea5dbf29db6a27eba70821794",
       "reason": "separate_private_backend_component"
     },
     {
@@ -2181,15 +2216,15 @@
     {
       "path": "supabase/functions/dispatch-storage-cleanup/worker.test.ts",
       "mode": "100644",
-      "bytes": 7629,
-      "sha256": "98ca8bac2efd46d8b96cb6fedc52befb09fe27556cb413952f291fee42c41e97",
+      "bytes": 8917,
+      "sha256": "c2e6bbf900f9192e3c968f290aefa7bda486bd8493708c51e2f55a491b1fd50f",
       "reason": "separate_private_backend_component"
     },
     {
       "path": "supabase/functions/dispatch-storage-cleanup/worker.ts",
       "mode": "100644",
-      "bytes": 4743,
-      "sha256": "e3f9caf585bfb571c524c60820e55dec09688919b3b7ae6b9a21a47f4b276f8a",
+      "bytes": 5119,
+      "sha256": "96b255f0343344b0fc44a8a39a59edc7d5a43cc30e8b6404c7a58ee2ce46f82a",
       "reason": "separate_private_backend_component"
     },
     {
@@ -3943,6 +3978,90 @@
       "reason": "separate_private_backend_component"
     },
     {
+      "path": "supabase/migrations/20261203054407_family_booking_lifecycle_foundation.sql",
+      "mode": "100644",
+      "bytes": 26052,
+      "sha256": "baa385d3f1b61407d8b6b8c7bbc69650fcf60532523fd3d00e778435c873eb92",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261203171201_family_booking_lifecycle_commands.sql",
+      "mode": "100644",
+      "bytes": 33806,
+      "sha256": "88e873739c31a8a519c00603cda86e8703bd08a55395e2e6daf8facf753c0aac",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261203180725_family_booking_lifecycle_integration.sql",
+      "mode": "100644",
+      "bytes": 12813,
+      "sha256": "e05337edf941b438d8f03bbaa460e1966f8a0063de6139dc74b92c62e57fc1b8",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261203185634_family_booking_lifecycle_api.sql",
+      "mode": "100644",
+      "bytes": 5219,
+      "sha256": "5fae107269b4d3cdf34c1315cdd2ac2ba9e1326f6c9024c2730bcc3260c22454",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261203204158_family_booking_lifecycle_storage_guard.sql",
+      "mode": "100644",
+      "bytes": 5398,
+      "sha256": "571e1743efffa818a01d34652708c331454e0f67b3ff8c7051b3a2b519231d01",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261203231751_family_booking_lifecycle_native.sql",
+      "mode": "100644",
+      "bytes": 5268,
+      "sha256": "3d1919d9bf1d39137816d25c83f98239629d98681df5f77d275d6fbc399eee6b",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_booking_lifecycle_api.sql",
+      "mode": "100644",
+      "bytes": 2089,
+      "sha256": "37e8ce369dc03db1179e7bf996dbe74811a10afbe6cb94f9576a22adc416c23e",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_booking_lifecycle_commands.sql",
+      "mode": "100644",
+      "bytes": 1705,
+      "sha256": "888efb4c336fb14029c853bc796c38e5ee959f2fc772af6e404b2ac68e507544",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_booking_lifecycle_foundation.sql",
+      "mode": "100644",
+      "bytes": 1086,
+      "sha256": "ec016b188ba02af0880b4f6fe2389ef27eb8508a66098e8e9d94494a50ba5ea6",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_booking_lifecycle_integration.sql",
+      "mode": "100644",
+      "bytes": 4289,
+      "sha256": "4ae5bc1b91f4dced076013ef47eb11dc18ed1b585b9ce99341969f760dbc26b7",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_booking_lifecycle_native.sql",
+      "mode": "100644",
+      "bytes": 602,
+      "sha256": "4b3b199d3a14e376d29d04845b0786dbdbd2b2b2c7a1e4eb848c360e4cc2a285",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_booking_lifecycle_storage_guard.sql",
+      "mode": "100644",
+      "bytes": 3429,
+      "sha256": "3ac6c58ef1a2cceab8e187df6be2cf3158c7810fc9ea9fdb69da2004cabadac5",
+      "reason": "separate_private_backend_component"
+    },
+    {
       "path": "supabase/rollback_family_complete_booking_native_admission.sql",
       "mode": "100644",
       "bytes": 1092,
@@ -4115,6 +4234,146 @@
       "mode": "100644",
       "bytes": 15215,
       "sha256": "17376b6799d319cc094807ab0872ee867f711505b09e9ec92b4e9008022ab38c",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/booking_lifecycle_acceptance.py",
+      "mode": "100644",
+      "bytes": 22795,
+      "sha256": "713de51e20af845433ef8893a5c4dbff8930a2b0b30c928604cb45ce903d2169",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/booking_lifecycle_api.sql",
+      "mode": "100644",
+      "bytes": 22813,
+      "sha256": "f74a5a54625fabc24e6d22e104241fc931be57b04c23582fff50e1f50b6b196d",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/booking_lifecycle_api_fixture.py",
+      "mode": "100644",
+      "bytes": 9398,
+      "sha256": "51c0d67600acba01ad8eade6c5846e7522a5abb9a197b9c4a65b7184293fcae0",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/booking_lifecycle_app.py",
+      "mode": "100644",
+      "bytes": 9701,
+      "sha256": "42dcaad0f989d745995c0760a50e6f373362aaa98aea00b66deacea0df1ed2f3",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/booking_lifecycle_baseline.py",
+      "mode": "100644",
+      "bytes": 13499,
+      "sha256": "c8bc5e4356deccfdc7c78157c8cb6d2975d6065b29db309bb90e1d8e64e5d8ec",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/booking_lifecycle_browser.py",
+      "mode": "100644",
+      "bytes": 6920,
+      "sha256": "bac1a697e6ce76d53be48d17fd1bcf619793b1ce9517b33d1bcc5a1ed9dd47ec",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/booking_lifecycle_commands.sql",
+      "mode": "100644",
+      "bytes": 32216,
+      "sha256": "064005b2625e94a11843ca8834b92f4987b70580593a6688de25b66b20492f5e",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/booking_lifecycle_commands_fixture.py",
+      "mode": "100644",
+      "bytes": 6049,
+      "sha256": "f61cf68494447c9e1b11236358ab80ba854ed1474c086fe5134e27b60079a260",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/booking_lifecycle_compatibility.py",
+      "mode": "100644",
+      "bytes": 7038,
+      "sha256": "12d58696fd5179d142f9518dc1210d7f845bf332ab8772bd5445c3da6fda2667",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/booking_lifecycle_foundation.sql",
+      "mode": "100644",
+      "bytes": 21088,
+      "sha256": "8d9069de1c916c9ae27ff313da74cbb43f482378341e8103b6c9c78454904906",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/booking_lifecycle_foundation_fixture.py",
+      "mode": "100644",
+      "bytes": 16578,
+      "sha256": "7a9b6fb91adf730f208afbde7c8bbe408b8b815a55caf0cc7c76600f14f324f7",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/booking_lifecycle_integration.sql",
+      "mode": "100644",
+      "bytes": 22132,
+      "sha256": "cd8de978809ff10433f421d74e19d38f02f8d15fe1beb9402adc0b3f21682b95",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/booking_lifecycle_integration_fixture.py",
+      "mode": "100644",
+      "bytes": 9788,
+      "sha256": "85ab2d55a9fd5a5acdcea08d10a7afc1e8b7066c39200366d4bc8dde25c5dd63",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/booking_lifecycle_native.py",
+      "mode": "100644",
+      "bytes": 8205,
+      "sha256": "1195bac616757c9730f4499671d9b05522722672ecdcbc5bb7a796fc4484a2ed",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/booking_lifecycle_races.py",
+      "mode": "100644",
+      "bytes": 9304,
+      "sha256": "b64ec5f2fcfad87059f963b535b37bbca7ea68f7894f52e56138115c4da2aefe",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/booking_lifecycle_storage.sql",
+      "mode": "100644",
+      "bytes": 16198,
+      "sha256": "46d2c4fae063386a5ce0757f116dafbc009d59e5ab5ff6bd418a5b6763818832",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/booking_lifecycle_storage_fixture.py",
+      "mode": "100644",
+      "bytes": 13075,
+      "sha256": "08d25af9a5c84bbad6c39f09fb76e4c1c3dd128614d3863bd6600071afe85152",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/booking_lifecycle_storage_http.py",
+      "mode": "100644",
+      "bytes": 22020,
+      "sha256": "e1d211985817aaa91d6187538707cb6520ba0ff3ce96fd082676ae2f7064d1cd",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/booking_lifecycle_storage_worker.ts",
+      "mode": "100644",
+      "bytes": 1901,
+      "sha256": "af51d1817c35a9ef9b54c287d0d987b1f31410d818e1b8a10681da21fdff7aa2",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/booking_lifecycle_worker.py",
+      "mode": "100644",
+      "bytes": 7240,
+      "sha256": "a2322b5f0d0d0251c492313d8683b6053064020900f2374c5b6dc9168c0a2909",
       "reason": "separate_private_backend_component"
     },
     {
@@ -5583,9 +5842,9 @@
     {
       "path": "supabase/tests/rehearse_release231_batch_command.py",
       "mode": "100644",
-      "reason": "separate_private_backend_component",
       "bytes": 23802,
-      "sha256": "f0f6965a9d6e95ad75ba67b11ffb23512375c85c7ae63db24f0e89f63a1bf28c"
+      "sha256": "f0f6965a9d6e95ad75ba67b11ffb23512375c85c7ae63db24f0e89f63a1bf28c",
+      "reason": "separate_private_backend_component"
     },
     {
       "path": "supabase/tests/rehearse_release231_command.py",
@@ -6879,6 +7138,44 @@
         "scripts/backend/release231_runtime.py"
       ],
       "reason": "Explicit v3 atomic-batch driver/command with manifest-bound native witness. Historical driver/controller/timing sources and all SQL/website/Edge/Auth source stay unchanged. Four new private operational paths and two reviewed command/runtime row updates; local qualification establishes no production packet or execution admission. The v3 inspector separately verifies an untouched210 rollback and records absence while retaining the pending journal intent; it cannot accept a commit, rebind, reopen or replay."
+    },
+    {
+      "source_commit": "bd95868d621696f9cd67dbae84cd6a6fed4faedd",
+      "paths": [
+        "supabase/tests/booking_lifecycle_worker.py"
+      ],
+      "reason": "Private backend-only synthetic lifecycle worker acceptance driver. Retain all browser/App/proxy/build source and public evidence. All916 previous private rows remain byte/mode exact. No production admission, publication or deployment is established."
+    },
+    {
+      "source_commit": "9f2d3ca08e31c5f67fc08e8a4655d4434ddaaa15",
+      "paths": [
+        "supabase/migrations/20261203231751_family_booking_lifecycle_native.sql",
+        "supabase/rollback_family_booking_lifecycle_native.sql",
+        "supabase/tests/booking_lifecycle_native.py"
+      ],
+      "reason": "Three additive private backend components: native lifecycle v2/v8 RPC migration, exact additive rollback and synthetic Auth/API/ACL/advisor qualification. All917 previous private rows remain byte/mode exact. All new website/client/profile/adapter/build source and public evidence retained. Local candidate qualification creates no production release or licence grant."
+    },
+    {
+      "source_commit": "68f0aba5fb06d59850f32d3440463e0d3a6753ca",
+      "paths": [
+        "supabase/tests/booking_lifecycle_app.py"
+      ],
+      "reason": "Private backend-only ordinary-App synthetic lifecycle acceptance driver. All920 prior private rows remain byte/mode exact. The entire new browser runner/build recipe, phone integration, App/profile/adapter source and public evidence remain retained. This scope review grants no production admission, source publication or deployment."
+    },
+    {
+      "source_commit": "a2df29164ac50ac105fd71943100cccf68369e33",
+      "paths": [
+        "supabase/tests/booking_lifecycle_app.py"
+      ],
+      "reason": "Same private backend-only ordinary-App synthetic acceptance driver; adds explicit production-release mode, bounded worker/browser checks and freezes the inherited decoder source. All other920 private exclusions stay byte/mode exact. Entire production profile, browser/build/worker source and qualification evidence remain retained. No production admission, publication or deployment."
+    },
+    {
+      "source_commit": "ab6f4c9e54e6a7855a27f28c20649f7432e33157",
+      "paths": [
+        "supabase/tests/booking_lifecycle_app.py",
+        "supabase/tests/booking_lifecycle_baseline.py"
+      ],
+      "reason": "Private synthetic backend-only schema233 plus six lifecycle migration qualifier and exact-artifact baseline driver. All920 other private rows remain byte/mode exact. Entire new deployed233 artifact reader, browser matrix, frozen-artifact verification and build source stay retained. No hosted change, publication or rollout admission."
     }
   ]
 }

@@ -1,0 +1,327 @@
+{
+  "format": "family-b02f3a-booking-lifecycle-integration.v1",
+  "date": "2026-12-03",
+  "status": "local_read_compatibility_qualified_retained_client_pending",
+  "scope": "Complete lifecycle read grammar, legacy list/writer/copy/export compatibility and client contract validation; no hosted or native admission.",
+  "candidate_sha256": {
+    "supabase/migrations/20261203180725_family_booking_lifecycle_integration.sql": "e05337edf941b438d8f03bbaa460e1966f8a0063de6139dc74b92c62e57fc1b8",
+    "supabase/rollback_family_booking_lifecycle_integration.sql": "4ae5bc1b91f4dced076013ef47eb11dc18ed1b585b9ce99341969f760dbc26b7",
+    "supabase/tests/booking_lifecycle_integration.sql": "cd8de978809ff10433f421d74e19d38f02f8d15fe1beb9402adc0b3f21682b95",
+    "supabase/tests/booking_lifecycle_integration_fixture.py": "85ab2d55a9fd5a5acdcea08d10a7afc1e8b7066c39200366d4bc8dde25c5dd63",
+    "docs/backend-origin/booking-lifecycle-integration.md": "a24dbfa607b807278141f65c302361ca3644975f85d80230709eff3a6bd90cef",
+    "client/src/integrations/family/bookingLifecycleReadContract.ts": "79ba0b25b1d0eab377f0e516d375e09e90eb340f16d959423347c2ec22dc247d",
+    "client/src/integrations/family/bookingLifecycleReadContract.test.ts": "755d88057e7f733a1b9264476fc7d4e00fbb2ef3d287bde096038671bc5a2e5b"
+  },
+  "SQL": {
+    "checks": 56,
+    "format": "family.booking-lifecycle-integration-sql.v1",
+    "results": [
+      {
+        "name": "active_booking_legacy_edit_remains_available",
+        "passed": true
+      },
+      {
+        "name": "all_active_restore_reopens_legacy_complete_read",
+        "passed": true
+      },
+      {
+        "name": "all_bookings_have_generation_zero_without_backfill",
+        "passed": true
+      },
+      {
+        "name": "authenticated_raw_booking_read_hides_Trash",
+        "passed": true
+      },
+      {
+        "name": "caller_configuration_cannot_forge_private_read_permit",
+        "passed": true
+      },
+      {
+        "name": "complete_read_and_private_permit_not_admitted_anon",
+        "passed": true
+      },
+      {
+        "name": "complete_read_and_private_permit_not_admitted_authenticated",
+        "passed": true
+      },
+      {
+        "name": "complete_read_and_private_permit_not_admitted_service_role",
+        "passed": true
+      },
+      {
+        "name": "expense_link_cannot_be_created_unlinked_or_deleted_behind_Trash",
+        "passed": true
+      },
+      {
+        "name": "file_byte_identity_deletion_and_purge_fenced_but_notes_allowed",
+        "passed": true
+      },
+      {
+        "name": "file_link_insert_retarget_and_delete_are_fenced",
+        "passed": true
+      },
+      {
+        "name": "foreign_Trip_refusal_leaves_no_permit",
+        "passed": true
+      },
+      {
+        "name": "fresh_copy_cannot_turn_Trash_into_active_clone",
+        "passed": true
+      },
+      {
+        "name": "header_grammar_stays_21_columns",
+        "passed": true
+      },
+      {
+        "name": "independent_expense_facts_remain_editable_without_unlinking",
+        "passed": true
+      },
+      {
+        "name": "late_nested_read_failure_rolls_back_private_permit",
+        "passed": true
+      },
+      {
+        "name": "later_read_succeeds_after_nested_failure_without_residual_permit",
+        "passed": true
+      },
+      {
+        "name": "legacy_anchor_edit_without_maintenance_context_is_refused",
+        "passed": true
+      },
+      {
+        "name": "legacy_list_refuses_Trash_get_family_complete_planner_view_v1",
+        "passed": true
+      },
+      {
+        "name": "legacy_list_refuses_Trash_get_family_complete_planner_view_v2",
+        "passed": true
+      },
+      {
+        "name": "legacy_list_refuses_Trash_get_family_complete_planner_view_v3",
+        "passed": true
+      },
+      {
+        "name": "legacy_list_refuses_Trash_get_family_complete_planner_view_v4",
+        "passed": true
+      },
+      {
+        "name": "legacy_list_refuses_Trash_get_family_complete_planner_view_v5",
+        "passed": true
+      },
+      {
+        "name": "legacy_list_refuses_Trash_get_family_complete_planner_view_v6",
+        "passed": true
+      },
+      {
+        "name": "legacy_list_refuses_Trash_get_family_trip_booking_view_v1",
+        "passed": true
+      },
+      {
+        "name": "legacy_list_refuses_Trash_get_family_trip_booking_view_v2",
+        "passed": true
+      },
+      {
+        "name": "legacy_list_refuses_Trash_get_family_trip_transport_booking_view_v1",
+        "passed": true
+      },
+      {
+        "name": "legacy_list_refuses_Trash_get_family_trip_transport_booking_view_v2",
+        "passed": true
+      },
+      {
+        "name": "legacy_list_refuses_Trash_get_family_trip_transport_booking_view_v3",
+        "passed": true
+      },
+      {
+        "name": "legacy_portable_export_cannot_omit_lifecycle_history",
+        "passed": true
+      },
+      {
+        "name": "legacy_stay_workspace_refuses_incomplete_booking_grammar",
+        "passed": true
+      },
+      {
+        "name": "nonempty_guard_rollback_refuses_without_removing_feature",
+        "passed": true
+      },
+      {
+        "name": "original_copy_receipt_remains_recoverable_after_Trash",
+        "passed": true
+      },
+      {
+        "name": "owned_or_stay_companion_insert_fenced_trip_reservation_calendar_dates",
+        "passed": true
+      },
+      {
+        "name": "owned_or_stay_companion_insert_fenced_trip_reservation_endpoints",
+        "passed": true
+      },
+      {
+        "name": "owned_or_stay_companion_insert_fenced_trip_reservation_leg_events",
+        "passed": true
+      },
+      {
+        "name": "owned_or_stay_companion_insert_fenced_trip_reservation_legs",
+        "passed": true
+      },
+      {
+        "name": "owned_or_stay_companion_insert_fenced_trip_reservation_schedules",
+        "passed": true
+      },
+      {
+        "name": "owned_or_stay_companion_insert_fenced_trip_reservation_timing_events",
+        "passed": true
+      },
+      {
+        "name": "owned_or_stay_companion_insert_fenced_trip_reservation_timings",
+        "passed": true
+      },
+      {
+        "name": "owned_or_stay_companion_insert_fenced_trip_reservation_travelers",
+        "passed": true
+      },
+      {
+        "name": "owned_or_stay_companion_insert_fenced_trip_reservation_venues",
+        "passed": true
+      },
+      {
+        "name": "owned_or_stay_companion_insert_fenced_trip_stay_booking_links",
+        "passed": true
+      },
+      {
+        "name": "permit_does_not_authorize_a_later_legacy_read",
+        "passed": true
+      },
+      {
+        "name": "private_calendar_maintenance_context_cannot_edit_trashed_booking_facts",
+        "passed": true
+      },
+      {
+        "name": "private_derived_anchor_maintenance_preserves_independent_date_facts",
+        "passed": true
+      },
+      {
+        "name": "read_permit_removed_on_success",
+        "passed": true
+      },
+      {
+        "name": "real_calendar_assignment_preserves_numbered_day_ids_and_trashed_civil_facts",
+        "passed": true
+      },
+      {
+        "name": "restore_does_not_erase_export_history_requirement",
+        "passed": true
+      },
+      {
+        "name": "restore_preserves_coordinated_calendar_projections",
+        "passed": true
+      },
+      {
+        "name": "restored_booking_identity_still_protects_immutable_lifecycle_history",
+        "passed": true
+      },
+      {
+        "name": "trash_command_still_commits_under_compatibility_guards",
+        "passed": true
+      },
+      {
+        "name": "trash_preserves_header_expense_and_file_link",
+        "passed": true
+      },
+      {
+        "name": "trashed_header_is_neither_editable_nor_physically_deletable",
+        "passed": true
+      },
+      {
+        "name": "v7_preserves_checked_complete_v6_and_closed_controls",
+        "passed": true
+      },
+      {
+        "name": "v7_retains_complete_facts_and_separate_current_Trash_state",
+        "passed": true
+      }
+    ],
+    "local_only": true,
+    "hosted_auth_tested": false,
+    "trash_transition_admitted": false
+  },
+  "preservation": {
+    "projections": 309,
+    "rows": 303869,
+    "all_original_column_projection_multisets_identical": true,
+    "duplicate_multiplicity_preserved": true,
+    "original232_ledger_rows_preserved": true,
+    "only_excluded_ledger_version": null,
+    "RLS_registry_compared_without_exemptions": true,
+    "archived_sequences_unchanged": 6
+  },
+  "rollback": {
+    "schema_exact": true,
+    "function_catalog_exact": true,
+    "reviewed_function_body_replacements": [
+      "family_auth.lock_complete_planner_read(uuid,jsonb)",
+      "public.build_family_export_v1(uuid)",
+      "public.copy_family_trip_v1(uuid,uuid,text)",
+      "public.get_family_stay_management_view_v1(uuid,jsonb,integer)",
+      "public.get_family_trip_booking_view_v1(uuid)"
+    ],
+    "all_other_function_metadata_and_bodies_identical": true,
+    "roles_preserved": true,
+    "owned_fixture_retired": true
+  },
+  "client": {
+    "contract_tests": 24,
+    "existing_complete_and_conversion_regressions": 55,
+    "total": 79,
+    "checked_complete_v6_preserved": true,
+    "activated": false,
+    "TypeScript": "passed_full_client_with_8192MiB_heap",
+    "targeted_lint": "passed",
+    "format": "passed"
+  },
+  "compatibility": {
+    "old_booking_list_generations": [
+      1,
+      2
+    ],
+    "old_transport_list_generations": [
+      1,
+      2,
+      3
+    ],
+    "old_complete_list_generations": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "guarded_mutable_relations": 16,
+    "original_copy_receipt_recovery_preserved": true,
+    "new_copy_with_Trash": "refused",
+    "legacy_portable_export_with_lifecycle_history": "refused",
+    "Boolean_RLS_helper_only": "authenticated",
+    "complete_v7_RPC_execution_grants": []
+  },
+  "not_qualified": [
+    "retained lifecycle/review browser journal and API dispatch/outcome/cancellation",
+    "candidate store publication and native desktop/phone Trash/restore/review",
+    "Storage byte availability and cleanup-worker races",
+    "real GoTrue and signed JWT/HTTP",
+    "distinct-author/reviewer and cross-commit delivery races",
+    "cold persistence, lost HTTP replies and full product acceptance"
+  ],
+  "hosted_changes": false,
+  "source_published": false,
+  "lifecycle_admission": false,
+  "upstream_upgrade": "TREK v5.2.2 deferred",
+  "source_regression_tests": {
+    "component": 27,
+    "scope": 22,
+    "scanner": 7,
+    "total": 56,
+    "passed": true
+  },
+  "SQL_proof_sha256": "4c15b488ba6fde6f0f85e775c00c79fabea0df215cd92b294d9c97e99e03dfb3"
+}

@@ -228,3 +228,25 @@ it('keeps v6 writer bytes unchanged until a booking review domain is stored', ()
     frozenV6.originalCommandMetadata(old, 'transport_route', [])
   );
 });
+
+it('preserves v10 lifecycle originals across every later legacy-domain merge without downgrading', () => {
+  const e = entry('lifecycle', 'pending');
+  let meta = originalCommandMetadata(undefined, 'booking_lifecycle', [e]);
+  for (const domain of [
+    'booking_creation',
+    'transport_route',
+    'transport_document',
+    'transport_conversion',
+    'stay_management',
+    'booking_units',
+    'booking_unit_reviews',
+  ] as const) {
+    meta = originalCommandMetadata(meta, domain, [entry(domain)]);
+    expect((meta.familyBookingCreationArchive as { format: string }).format).toBe(
+      'family.original-command-archive.v10'
+    );
+    expect(originalCommandDomains(meta)?.booking_lifecycle).toEqual([e]);
+  }
+  expect(originalCommandPending(meta)).toBe(true);
+  expect(() => originalCommandMetadata(meta, 'booking_units', [entry('lifecycle')])).toThrow();
+});

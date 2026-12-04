@@ -1,8 +1,8 @@
-import primaryPolicy from '../../../corePrimaryProfiles.json';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
+import primaryPolicy from '../../../corePrimaryProfiles.json';
 import { renderFamilySecurityHeaders } from '../../../familySecurityHeaders.mjs';
 import {
   PUBLIC_CONFIG_ASSET,
@@ -455,10 +455,14 @@ describe('reviewed compiler-folded public origin contexts', () => {
   });
 });
 
-it.each([primaryPolicy.bookingCandidate, primaryPolicy.bookingProduction])(
-  'refuses complete booking profile %s on the isolated fixture source',
-  (profile) => {
-    const input = { ...env(), [primaryPolicy.field]: profile };
-    expect(() => createPublicClientConfigReceipt(bundle(code({ ...fields(), ...input })), '5.1.4', commit, input)).toThrow();
-  }
-);
+it.each([
+  primaryPolicy.bookingCandidate,
+  primaryPolicy.bookingProduction,
+  primaryPolicy.lifecycleCandidate,
+  primaryPolicy.lifecycleProduction,
+])('refuses complete booking profile %s on the isolated fixture source', (profile) => {
+  const input = { ...env(), [primaryPolicy.field]: profile };
+  expect(() =>
+    createPublicClientConfigReceipt(bundle(code({ ...fields(), ...input })), '5.1.4', commit, input)
+  ).toThrow();
+});

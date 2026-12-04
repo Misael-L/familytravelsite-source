@@ -1,4 +1,3 @@
-import { createPlannerBookingUnitReviewRecovery } from './plannerBookingUnitReviewRecovery';
 import {
   nativeStayCommandQualificationEnabled,
   nativeStayWriteQualificationEnabled,
@@ -7,7 +6,9 @@ import type { NativeStaySessionEnvironment } from './nativeStayCommandSession';
 import { packingRecoveryQualificationEnabled } from './offlineTripQualification';
 import { createPlannerArrangementRecovery } from './plannerArrangementRecovery';
 import { createPlannerBookingCreationRecovery } from './plannerBookingCreationRecovery';
+import { createPlannerBookingLifecycleRecovery } from './plannerBookingLifecycleRecovery';
 import { createPlannerBookingUnitRecovery } from './plannerBookingUnitRecovery';
+import { createPlannerBookingUnitReviewRecovery } from './plannerBookingUnitReviewRecovery';
 import { createPlannerCreationRecovery } from './plannerCreationRecovery';
 import { createPlannerEditorRecovery } from './plannerEditorRecovery';
 import { createPlannerNativeStayRecovery } from './plannerNativeStayRecovery';
@@ -28,6 +29,7 @@ export function createPlannerCommandRecovery(
     source: () => string;
     current: () => boolean;
     prepareCurrent?: NativeStaySessionEnvironment['prepareCurrent'];
+    bookingLifecycle?: boolean;
   }
 ): PlannerTaskRecovery {
   const qualified = packingRecoveryQualificationEnabled() && environment.source() === 'http://127.0.0.1:56041';
@@ -40,6 +42,8 @@ export function createPlannerCommandRecovery(
   const bookings = createPlannerBookingCreationRecovery(repo, trip, environment);
   const bookingReviews = createPlannerBookingUnitReviewRecovery(repo, trip, environment);
   const bookingUnits = createPlannerBookingUnitRecovery(repo, trip, environment);
+  const lifecycle =
+    environment.bookingLifecycle === true ? createPlannerBookingLifecycleRecovery(repo, trip, environment) : null;
   const conversions = createPlannerTransportConversionRecovery(repo, trip, environment);
   const documents = createPlannerTransportDocumentRecovery(repo, trip, environment);
   const routes = createPlannerTransportRouteRecovery(repo, trip, environment);
@@ -51,6 +55,7 @@ export function createPlannerCommandRecovery(
     ...(qualified ? { replacement: packing.replacement, replacements: packing.replacements } : {}),
     async inspect(visible, signal) {
       return (
+        (await lifecycle?.inspect(visible, signal)) ??
         (await bookingReviews.inspect(visible, signal)) ??
         (await bookingUnits.inspect(visible, signal)) ??
         (await websiteStays.inspect(visible, signal)) ??

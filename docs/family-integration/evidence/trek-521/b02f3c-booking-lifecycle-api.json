@@ -1,0 +1,188 @@
+{
+  "format": "family-b02f3c-booking-lifecycle-api.v1",
+  "date": "2026-12-03",
+  "status": "local_SQL_API_boundary_and_candidate_v7_projection_qualified_native_store_pending",
+  "scope": "Six closed SQL API wrappers, stable context/proposal contracts and opt-in complete v7 reader projection. Existing lifecycle authority and command recovery remain the business implementation. No execution grants, normal startup, native controls or hosted changes.",
+  "candidate_sha256": {
+    "supabase/migrations/20261203185634_family_booking_lifecycle_api.sql": "5fae107269b4d3cdf34c1315cdd2ac2ba9e1326f6c9024c2730bcc3260c22454",
+    "supabase/rollback_family_booking_lifecycle_api.sql": "37e8ce369dc03db1179e7bf996dbe74811a10afbe6cb94f9576a22adc416c23e",
+    "supabase/tests/booking_lifecycle_api.sql": "f74a5a54625fabc24e6d22e104241fc931be57b04c23582fff50e1f50b6b196d",
+    "supabase/tests/booking_lifecycle_api_fixture.py": "51c0d67600acba01ad8eade6c5846e7522a5abb9a197b9c4a65b7184293fcae0",
+    "docs/backend-origin/booking-lifecycle-api.md": "84c1386b53113b6319bb3f2e69154733b27ebd9f17a74b034c8d31eb9e4c6f7f",
+    "client/src/integrations/family/bookingLifecycleContextContract.ts": "5674e124b4c67c1472d93c90e74fe7829d000a56d6c8838808757d8a4bba7e92",
+    "client/src/integrations/family/bookingLifecycleHandler.ts": "59cf240a04cf457d942e2985c48e191d2584b0e87b008e9e53630474e7d19779",
+    "client/src/integrations/family/bookingLifecycleTransport.ts": "547ea4b32ff635e144aae82e94e35978409254da21dec947c111a5776bfbf845",
+    "client/src/integrations/family/completePlannerRead.ts": "91e2c0f7fb5bba2c3080e450cab4812f36ecc47bb80dbd7c2f8a46c474a25379",
+    "client/src/integrations/family/bookingLifecycleApi.test.ts": "95366c01d7aa9222bf1e30dd1ad383df207798c151fc0538ec2be36a713879d6",
+    "client/tests/helpers/fixtures/bookingLifecycleApi.json": "717082f5a9eed4724db4a4d6a723d6f67a994483aed7c02fe432a8fb8f515e5c"
+  },
+  "SQL_checks": {
+    "total": 42,
+    "passed": true,
+    "controls": [
+      "all_API_calls_and_v7_denied_by_default_anon",
+      "all_API_calls_and_v7_denied_by_default_authenticated",
+      "all_API_calls_and_v7_denied_by_default_service_role",
+      "API_authority_is_current_stored_Direct_or_Propose",
+      "API_dispatch_does_not_open_legacy_Trash_blind_read",
+      "API_metadata_closed_get_family_booking_lifecycle_context_v1",
+      "API_metadata_closed_get_family_booking_lifecycle_outcome_v1",
+      "API_metadata_closed_get_family_booking_lifecycle_proposals_v1",
+      "API_metadata_closed_get_family_booking_lifecycle_review_outcome_v1",
+      "API_metadata_closed_review_family_booking_lifecycle_v1",
+      "API_metadata_closed_save_family_booking_lifecycle_v1",
+      "authenticated_direct_dispatch_delegates_private_command",
+      "authenticated_exact_retry_returns_frozen_original_receipt",
+      "authenticated_outcome_binds_exact_original",
+      "authenticated_restore_retains_original_booking_identity",
+      "authenticated_wrapper_returns_current_context_but_admission_stays_closed",
+      "cancelled_original_remains_terminal_in_original_session",
+      "current_Direct_actor_can_review_and_recover_exact_original",
+      "preserved_counts_use_distinct_file_identity_and_exact_linked_costs",
+      "Propose_only_actor_cannot_review_through_public_wrapper",
+      "Propose_only_dispatch_is_unpublished_and_queue_has_no_review_authority",
+      "public_context_omits_private_catalog_and_history_inventory",
+      "public_queue_does_not_expose_original_sessions_notes_or_admission",
+      "resolved_proposal_outcome_retains_its_original_proposal_identity",
+      "review_cancellation_does_not_withdraw_the_proposal",
+      "rollback_refuses_an_admitted_API_surface_without_removing_functions",
+      "successor_can_recover_committed_original_through_wrapper",
+      "successor_can_terminally_cancel_unknown_original",
+      "successor_cannot_dispatch_original_through_wrapper",
+      "successor_unknown_inspection_is_not_a_mutation",
+      "temporarily_callable_v7_keeps_all_facts_and_full_lifecycle_registry",
+      "temporary_wrapper_grant_does_not_expose_private_commands_or_ledger",
+      "trashed_context_preserves_linked_records",
+      "unadmitted_API_rollback_preserves_private_originals_state_and_guards",
+      "unexecuted_review_is_explicitly_superseded",
+      "unknown_FK_contract_maps_to_opaque_blocker_even_without_matching_rows",
+      "unknown_private_relation_name_is_not_public_context",
+      "unlinked_context_has_no_invented_dependency_block",
+      "valid_authenticated_actor_cannot_read_foreign_Trip_or_unknown_booking",
+      "wrapper_does_not_coerce_null_cancellation_choice",
+      "wrapper_does_not_strip_unknown_command_fields",
+      "wrapper_rechecks_current_banned_user_not_just_JWT_role"
+    ],
+    "actual_authenticated_role_calls": true,
+    "claims": "modeled_local_Auth_not_GoTrue_or_signed_JWT",
+    "temporary_API_grants": "test_transaction_only_then_rolled_back",
+    "default_public_anon_authenticated_service_role_execution": false,
+    "preexisting_functions_identical_after_apply": true,
+    "rollback_schema_exact": true,
+    "rollback_functions_exact": true,
+    "API_only_rollback_preserves_nonempty_lifecycle_history": true,
+    "owned_fixture_network": "disabled",
+    "owned_fixture_retired": true,
+    "migration_ledger": {
+      "restored": 232,
+      "raw_function_prerequisite": 233,
+      "fabricated_rows": false
+    },
+    "original_projections": {
+      "projections": 309,
+      "rows": 303869,
+      "all_original_column_projection_multisets_identical": true,
+      "duplicate_multiplicity_preserved": true,
+      "original232_ledger_rows_preserved": true,
+      "only_excluded_ledger_version": null,
+      "RLS_registry_compared_without_exemptions": true,
+      "archived_sequences_unchanged": 6
+    },
+    "original_roles": {
+      "roles": 32,
+      "memberships": 22,
+      "only_local_CLI_expiry_model_excepted": false,
+      "source_role_configs_unchanged": true,
+      "source_membership_options_unchanged": true,
+      "local_grantor_model_deviation": true,
+      "source_membership_grantors_checked": false
+    },
+    "original_sequences": {
+      "archived_sequences_unchanged": 6
+    },
+    "sealed_capture_unchanged": true
+  },
+  "client_checks": {
+    "total": 307,
+    "files": 11,
+    "new_SQL_shape_API_contract_tests": 39,
+    "passed": true,
+    "full_client_TypeScript": "passed_8192MiB_heap",
+    "targeted_lint": "passed_without_warnings",
+    "format": "passed",
+    "SQL_shape_fixture": {
+      "examples": 23,
+      "identities_substituted": 19,
+      "digests_substituted": 11,
+      "personal_labels_substituted": 1,
+      "sha256": "717082f5a9eed4724db4a4d6a723d6f67a994483aed7c02fe432a8fb8f515e5c",
+      "source": "actual_local_SQL",
+      "signed_tokens_or_HTTP": false
+    },
+    "existing_reader_generations": "unchanged_unless_v7_explicitly_opted_in",
+    "complete_v7": "entire_v6_and_lifecycle_registry_validated_before_projection",
+    "active_and_retained_sets": "separate_native_projections_with_original_source_packet_preserved",
+    "linked_cost_cache": "no_deletion_or_store_publication",
+    "async_error_mapping": {
+      "regression_before_fix": {
+        "failed": 6,
+        "passed": 33
+      },
+      "after_fix": {
+        "passed": 39,
+        "failed": 0
+      },
+      "cases": "permission and unavailable-function errors plus malformed input on both read routes; correct status and typed code, no malformed-input RPC"
+    }
+  },
+  "API_context": {
+    "format": "family.booking-lifecycle-api-context.v1",
+    "current_capability_separate_from_admission": true,
+    "dependency_blocks": [
+      "active_stay",
+      "current_day",
+      "active_visit",
+      "unsupported_reference"
+    ],
+    "unknown_relationships": "one_opaque_unsupported_marker",
+    "private_catalog_and_histories": "not_exposed",
+    "preserved_counts": "scoped_expenses_distinct_files_and_traveler_links_metadata_only",
+    "proposal_uniqueness": "proposal_id_and_author_person_plus_operation_id"
+  },
+  "qualification_limits": {
+    "real_GoTrue_or_signed_JWT": false,
+    "actual_HTTP": false,
+    "client_IndexedDB": "fake-indexeddb",
+    "client_Web_Locks": "modeled",
+    "actual_SQL_examples": "shape_and_binding_projections_after_UUID_digest_and_personal_label_substitution_not_exact_HTTP_witness",
+    "full_cohort_store_publication": false,
+    "new_native_Trash_controls": false,
+    "Storage_bytes_and_cleanup_worker_races": false,
+    "cross_commit_distinct_actors_real_browser_coordination": false,
+    "physical_phone": false,
+    "official_hosted_advisors": "not_run_this_unit"
+  },
+  "prerequisite_evidence": [
+    "docs/family-integration/evidence/trek-521/b02f2-booking-lifecycle-commands.json",
+    "docs/family-integration/evidence/trek-521/b02f3a-booking-lifecycle-integration.json",
+    "docs/family-integration/evidence/trek-521/b02f3b-booking-lifecycle-recovery.json"
+  ],
+  "remaining": [
+    "candidate_full_v7_planner_cohort_and_store_publication",
+    "native_desktop_phone_Trash_restore_review_without_physical_delete_cache_path",
+    "Storage_byte_availability_and_cleanup_worker_qualification",
+    "B02f4_actual_Auth_API_distinct_actor_cross_commit_browser_cold_reply_loss_product_and_rollout"
+  ],
+  "source_checks": {
+    "component": 27,
+    "scope": 22,
+    "scanner": 7,
+    "total": 56,
+    "passed": true
+  },
+  "SQL_changes": "one_pending_closed_API_migration",
+  "hosted_calls": false,
+  "source_published": false,
+  "lifecycle_admission": false,
+  "upstream_upgrade": "TREK v5.2.2 deferred"
+}

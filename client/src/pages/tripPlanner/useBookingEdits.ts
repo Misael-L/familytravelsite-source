@@ -193,6 +193,9 @@ export function useBookingEdits(options: BookingEditsOptions) {
     const action = capture()
     try {
       action.assertCurrent()
+      const trash = currentPlannerBookingPort()?.trash
+      if (trash) { trash(tripId, id); return }
+      assertRawBookingSaveAllowed(guardedBookingWrites.current)
       await action.perform(() => tripActions.deleteReservation(tripId, id))
       action.effect(() => toast.success(t('trip.toast.deleted')))
       // Refresh accommodations in case a hotel booking was deleted

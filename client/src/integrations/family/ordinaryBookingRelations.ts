@@ -11,7 +11,9 @@ export function retainedOrdinaryBookingLinks(
   const result = new Map<number, { place: number | null; visit: number | null }>();
   if (!view || !('booking_references' in view)) return result;
   for (const booking of view.transport.booking_view.bookings) {
-    const hotel = view.format === 'family.complete-planner-view.v5' && booking.record.type === 'hotel';
+    const hotel =
+      (view.format === 'family.complete-planner-view.v5' || view.format === 'family.complete-planner-view.v6') &&
+      booking.record.type === 'hotel';
     if (!hotel && !['restaurant', 'event', 'tour', 'parking', 'other'].includes(booking.record.type)) continue;
     const venue = view.booking_venues.find((v) => v.reservation_id === booking.record.id)?.venue;
     const location = view.booking_references.locations.find((l) => l.id === venue?.location_id);

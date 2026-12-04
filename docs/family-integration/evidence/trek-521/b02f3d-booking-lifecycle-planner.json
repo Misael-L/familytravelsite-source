@@ -1,0 +1,105 @@
+{
+  "format": "family-b02f3d-booking-lifecycle-planner.v1",
+  "date": "2026-12-03",
+  "status": "local_full_cohort_store_and_cold_recovery_qualified_native_controls_pending",
+  "scope": "Explicit complete lifecycle cohort: one checked v7 source, reconciled active/retained native sets, atomic Trip publication and cold original recovery. No SQL or normal-startup admission changes.",
+  "candidate_sha256": {
+    "client/src/integrations/family/bookingLifecycleReadContract.ts": "68d8b77bca4711dce0610afb1a9686dea1fc780093b9d6b3c7eb4b770f7840cf",
+    "client/src/integrations/family/ordinaryBookingRelations.ts": "65f91a8d95ed1344be8269cd643554d8728096ae4ad44091edd63825b1b7815d",
+    "client/src/integrations/family/plannerBoundaryOwner.ts": "98272c9bebcd68ef05f648744d5a468f3f3fc94c9167b2d9f8602f60a0b302f5",
+    "client/src/integrations/family/plannerCohort.ts": "fb0acf27189f55cb052e9320758d9cb3713edc6b419f2b247ac0950749585573",
+    "client/src/integrations/family/plannerCohortBundle.ts": "4f72289fff077cb9405c3669ade1ad3adffe8cbe43292dd1c82be0b20d9972c7",
+    "client/src/integrations/family/plannerCohortReads.ts": "fa1170fe85744cd1a4fae7cf48d67ece847522ba07972cd92cc0b0b4191ca78d",
+    "client/src/integrations/family/plannerReadGuard.ts": "8b5b9ee7ea3f26090d46f1dff930d906a110fd10162d7e23ee888a1601f64180",
+    "client/src/store/tripStore.ts": "ed6ecec37b1f002e44338c7889172a1a8fa1c0b1eddc2384f1ac06a43c62ecf3",
+    "client/src/integrations/family/plannerBookingLifecycleProjection.ts": "7546b5a45422fe4d325bca7b313fb61d743ff49cc32bcfb39348488a72e5b35f",
+    "client/src/integrations/family/bookingLifecycleCohort.test.ts": "083836769986c111a391569600d96ba18efcd29623c03dfbe7c4ee91a43f7228",
+    "docs/family-integration/booking-lifecycle-planner.md": "f416c34b0888d834416f05e5c07971d39c19f1c0b32893770d7ba8a787eaa07e"
+  },
+  "client_checks": {
+    "total": 692,
+    "files": 19,
+    "new_cohort_cases": 27,
+    "read_guard_regressions": 12,
+    "passed": true,
+    "unhandled_errors": 0,
+    "full_client_TypeScript": "passed_8192MiB_heap",
+    "integration_target_lint": "passed_9_files_without_warnings",
+    "Trip_store_lint": {
+      "baseline_existing_warnings": 9,
+      "current_warnings": 9,
+      "new_warning_categories": 0,
+      "errors": 0,
+      "comparison": "same_rule_severity_message_multiset; legacy_factory_line_count_normalized",
+      "baseline_stdin_heap_MiB": 8192
+    },
+    "format": "passed_for_9_integration_files; original_Trip_store_style_preserved"
+  },
+  "covered": [
+    "one_complete_v7_read_and_atomic_full_Trip_publication",
+    "full_checked_source_and_retained_rows_separate_from_active_reservations",
+    "expense_amount_currency_notes_and_booking_links_preserved",
+    "attachment_metadata_and_original_booking_links_preserved",
+    "restoration_moves_same_identity_to_active_and_keeps_lifecycle_generation",
+    "retained_Person_travelers_receive_current_authorized_member_avatar_presentation",
+    "complete_v6_reads_remain_v6_and_publish_null_lifecycle_snapshot",
+    "Trip_reset_clears_lifecycle_data",
+    "lifecycle_data_replacement_retires_prior_planner_publication",
+    "closed_default_API_before_SQL_and_explicit_candidate_checked_routes",
+    "incomplete_conversion_prerequisites_refuse_before_port_installation",
+    "queued_and_archive_only_cold_lifecycle_recovery_before_any_Trip_RPC",
+    "malformed_original_journal_refuses_read",
+    "unrelated_Trip_pending_cancellation_preserved_without_blocking_this_Trip",
+    "journal_only_cancellation_arriving_during_read_prevents_final_commit",
+    "budget_or_files_failure_preserves_entire_previously_published_Trip",
+    "delayed_source_actor_private_owner_layer_offline_disposal_or_local_edit_refuses_publication",
+    "incomplete_lifecycle_registry_does_not_partially_replace_current_data",
+    "v6_hotel_reference_classification_matches_existing_complete_hotel_projection",
+    "existing_booking_review_conversion_calendar_contents_arrangement_and_profile_regressions",
+    "queued_and_journal_only_cancellation_through_checked_cohort_API_durable_receipt_then_current_Trip_reload_without_restoring_another_operations_Trash"
+  ],
+  "regression_fixed": {
+    "journal_only_pending_work": "Shared original journal checked per Trip alongside queued rows; pending originals remain intact.",
+    "v6_hotel_reference_classification": {
+      "before": false,
+      "after": true,
+      "fixture": "existing_SQL_produced_complete_v6_baseline"
+    }
+  },
+  "qualification_limits": {
+    "new_lifecycle_database_execution": false,
+    "real_GoTrue_or_signed_JWT": false,
+    "actual_lifecycle_HTTP": false,
+    "IndexedDB": "fake-indexeddb",
+    "Web_Locks": "modeled_test_lock_implementation",
+    "SDK": "injected_responses_at_both_existing_client_entry_points",
+    "data": "sanitized_actual_SQL_v7_shape_plus_modeled_transition_and_ancillary_rows",
+    "native_regressions": "existing_DOM_flows_only; new_Trash_restore_review_controls_not_implemented_here",
+    "new_lifecycle_browser_or_physical_phone": false,
+    "cross_commit_or_real_tab_coordination": false,
+    "Storage_bytes_and_cleanup_worker_races": false
+  },
+  "source_checks": {
+    "component": 27,
+    "scope": 22,
+    "scanner": 7,
+    "total": 56,
+    "passed": true
+  },
+  "prerequisite_evidence": [
+    "docs/family-integration/evidence/trek-521/b02f3a-booking-lifecycle-integration.json",
+    "docs/family-integration/evidence/trek-521/b02f3b-booking-lifecycle-recovery.json",
+    "docs/family-integration/evidence/trek-521/b02f3c-booking-lifecycle-api.json"
+  ],
+  "remaining": [
+    "native_desktop_phone_Trash_restore_review_controls_and_retained_cost_file_presentation",
+    "Storage_byte_availability_and_cleanup_worker_qualification",
+    "B02f4_actual_Auth_API_distinct_actor_browser_cross_commit_cold_reply_loss_product_and_rollout"
+  ],
+  "SQL_changes": false,
+  "offline_schema_or_generic_cache_changes": false,
+  "hosted_calls": false,
+  "source_published": false,
+  "lifecycle_admission": false,
+  "upstream_upgrade": "TREK v5.2.2 deferred"
+}

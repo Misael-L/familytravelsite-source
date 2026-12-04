@@ -1,0 +1,531 @@
+{
+  "format": "family-booking-lifecycle-browser-acceptance.v1",
+  "date": "2026-12-03",
+  "status": "locally_qualified_shared_controls_not_admitted",
+  "scope": "B02f4b1",
+  "candidate_sha256": {
+    "supabase/tests/booking_lifecycle_browser.py": "bac1a697e6ce76d53be48d17fd1bcf619793b1ce9517b33d1bcc5a1ed9dd47ec",
+    "client/tests/browser/booking-lifecycle/fixture.tsx": "aec9ac91711235669591ec504641dd681b03a84d94d8787c89f8a95a28eb2aa7",
+    "client/tests/browser/booking-lifecycle/index.html": "6b106781e2d285d2e4fdc87d3dc4bde907a5c4d71c5b369483c5b7e6a58023a5",
+    "client/tests/browser/booking-lifecycle/run.mjs": "0bdaea719e3fb28a9ad024bd92ace2e4ee7b41acdc5e5118d6c6db0abb2ecdb8",
+    "docs/family-integration/booking-lifecycle-browser-acceptance.md": "8a911c9dbcb39e4a8deeb9d935b5ab29aaf1c97df4ba3c25f12789c9f857b24b"
+  },
+  "inherited_runtime_sha256": {
+    "supabase/tests/booking_lifecycle_storage_http.py": "e1d211985817aaa91d6187538707cb6520ba0ff3ce96fd082676ae2f7064d1cd",
+    "supabase/tests/booking_lifecycle_storage_worker.ts": "af51d1817c35a9ef9b54c287d0d987b1f31410d818e1b8a10681da21fdff7aa2",
+    "supabase/tests/booking_creation_http_fixture.py": "6a2bd12f02648e334398d369d795eb56f50943ecb0baa490f07b636b04b321ce",
+    "supabase/tests/booking_creation_http.py": "8112901f90a433c9bc0811eb992f40af07b4f4e7b8f962e81955082736f0b745",
+    "supabase/migrations/20261203054407_family_booking_lifecycle_foundation.sql": "baa385d3f1b61407d8b6b8c7bbc69650fcf60532523fd3d00e778435c873eb92",
+    "supabase/migrations/20261203171201_family_booking_lifecycle_commands.sql": "88e873739c31a8a519c00603cda86e8703bd08a55395e2e6daf8facf753c0aac",
+    "supabase/migrations/20261203180725_family_booking_lifecycle_integration.sql": "e05337edf941b438d8f03bbaa460e1966f8a0063de6139dc74b92c62e57fc1b8",
+    "supabase/migrations/20261203185634_family_booking_lifecycle_api.sql": "5fae107269b4d3cdf34c1315cdd2ac2ba9e1326f6c9024c2730bcc3260c22454",
+    "supabase/migrations/20261203204158_family_booking_lifecycle_storage_guard.sql": "571e1743efffa818a01d34652708c331454e0f67b3ff8c7051b3a2b519231d01"
+  },
+  "qualification": {
+    "browser_checks": 66,
+    "desktop_checks": 33,
+    "phone_emulation_checks": 33,
+    "API_setup_checks": 32,
+    "fault_injections": 18,
+    "failed": 0,
+    "skipped": 0,
+    "actual_Chrome": true,
+    "actual_GoTrue_TOTP_PostgREST": true,
+    "actual_IndexedDB_and_Web_Locks": true,
+    "full_client_TypeScript": true,
+    "Python_compilation": true,
+    "JavaScript_syntax": true,
+    "formatting": true,
+    "targeted_lint": {
+      "errors": 0,
+      "warnings": 2,
+      "warning_rule": "react-refresh/only-export-components",
+      "warning_scope": "Standalone test fixture components without HMR",
+      "runner_globals": ["fetch", "navigator"]
+    },
+    "source_control_checks": 56,
+    "cleanup_complete": true,
+    "application_inputs_unchanged": true
+  },
+  "checks": [
+    {
+      "profile": "desktop",
+      "label": "real secure-context Web Locks and IndexedDB are available",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "shared native removal opens explicit confirmation without physical deletion or early dispatch",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "Direct Trash preserves bill amount currency and booking identity",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "complete authoritative v7 publication retains the booking and expense presentation",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "same-ID restore preserves original bill travelers and generation sequence",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "painted desktop or phone dialog fits the viewport",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "offline controls refuse new retained work",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "actual committed reply loss retains exact original and shows no optimistic removal",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "retry after commit inspects durable receipt without a second mutation",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "request loss before dispatch leaves server unchanged and original retained",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "explicit retry transmits byte-equivalent operation observation and publication",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "cancellation requires its own confirmation",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "cold boot discovers armed journal-only cancellation without reconstructing the original",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "journal-only recovery confirms cancellation without dispatching the abandoned mutation",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "durable receipt remains recoverable after live Direct capability revocation",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "new real GoTrue sign-in cannot dispatch an earlier-session original",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "successor session can explicitly cancel its own unknown original",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "second real tab waits for the existing exclusive queue Web Lock",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "cross-tab recovery shares the exact IndexedDB original and sends no duplicate save",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "real account switch opens another private database without exposing the previous original",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "returning account retains the exact original and can cancel it from its new sign-in",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "source retirement refuses the captured workspace before any mutation",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "actor retirement refuses the captured workspace before any mutation",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "layer retirement refuses the captured workspace before any mutation",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "owner retirement refuses the captured workspace before any mutation",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "session retirement refuses the captured workspace before any mutation",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "dispose retirement refuses the captured workspace before any mutation",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "Propose-only traveler submits an original without publishing Trash",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "lost approval reply keeps reviewer operation exact note and decision locked",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "cold reviewer recovery confirms one decision and author receipt omits private review note",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "different reviewer rejection leaves the booking active",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "explicit author withdrawal retains original proof and leaves published booking unchanged",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "label": "all real desktop or phone controls avoid the legacy physical delete path",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "real secure-context Web Locks and IndexedDB are available",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "shared native removal opens explicit confirmation without physical deletion or early dispatch",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "Direct Trash preserves bill amount currency and booking identity",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "complete authoritative v7 publication retains the booking and expense presentation",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "same-ID restore preserves original bill travelers and generation sequence",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "painted desktop or phone dialog fits the viewport",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "offline controls refuse new retained work",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "actual committed reply loss retains exact original and shows no optimistic removal",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "retry after commit inspects durable receipt without a second mutation",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "request loss before dispatch leaves server unchanged and original retained",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "explicit retry transmits byte-equivalent operation observation and publication",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "cancellation requires its own confirmation",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "cold boot discovers armed journal-only cancellation without reconstructing the original",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "journal-only recovery confirms cancellation without dispatching the abandoned mutation",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "durable receipt remains recoverable after live Direct capability revocation",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "new real GoTrue sign-in cannot dispatch an earlier-session original",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "successor session can explicitly cancel its own unknown original",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "second real tab waits for the existing exclusive queue Web Lock",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "cross-tab recovery shares the exact IndexedDB original and sends no duplicate save",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "real account switch opens another private database without exposing the previous original",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "returning account retains the exact original and can cancel it from its new sign-in",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "source retirement refuses the captured workspace before any mutation",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "actor retirement refuses the captured workspace before any mutation",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "layer retirement refuses the captured workspace before any mutation",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "owner retirement refuses the captured workspace before any mutation",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "session retirement refuses the captured workspace before any mutation",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "dispose retirement refuses the captured workspace before any mutation",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "Propose-only traveler submits an original without publishing Trash",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "lost approval reply keeps reviewer operation exact note and decision locked",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "cold reviewer recovery confirms one decision and author receipt omits private review note",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "different reviewer rejection leaves the booking active",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "explicit author withdrawal retains original proof and leaves published booking unchanged",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "label": "all real desktop or phone controls avoid the legacy physical delete path",
+      "passed": true
+    }
+  ],
+  "faults": [
+    {
+      "profile": "desktop",
+      "role": "owner",
+      "kind": "save-reply-lost"
+    },
+    {
+      "profile": "desktop",
+      "role": "owner",
+      "kind": "save-not-sent"
+    },
+    {
+      "profile": "desktop",
+      "role": "owner",
+      "kind": "save-not-sent"
+    },
+    {
+      "profile": "desktop",
+      "role": "owner",
+      "kind": "cancel-reply-lost"
+    },
+    {
+      "profile": "desktop",
+      "role": "owner",
+      "kind": "save-reply-lost"
+    },
+    {
+      "profile": "desktop",
+      "role": "owner",
+      "kind": "save-not-sent"
+    },
+    {
+      "profile": "desktop",
+      "role": "owner",
+      "kind": "save-reply-lost"
+    },
+    {
+      "profile": "desktop",
+      "role": "owner",
+      "kind": "save-not-sent"
+    },
+    {
+      "profile": "desktop",
+      "role": "reviewer",
+      "kind": "review-reply-lost"
+    },
+    {
+      "profile": "phone",
+      "role": "owner",
+      "kind": "save-reply-lost"
+    },
+    {
+      "profile": "phone",
+      "role": "owner",
+      "kind": "save-not-sent"
+    },
+    {
+      "profile": "phone",
+      "role": "owner",
+      "kind": "save-not-sent"
+    },
+    {
+      "profile": "phone",
+      "role": "owner",
+      "kind": "cancel-reply-lost"
+    },
+    {
+      "profile": "phone",
+      "role": "owner",
+      "kind": "save-reply-lost"
+    },
+    {
+      "profile": "phone",
+      "role": "owner",
+      "kind": "save-not-sent"
+    },
+    {
+      "profile": "phone",
+      "role": "owner",
+      "kind": "save-reply-lost"
+    },
+    {
+      "profile": "phone",
+      "role": "owner",
+      "kind": "save-not-sent"
+    },
+    {
+      "profile": "phone",
+      "role": "reviewer",
+      "kind": "review-reply-lost"
+    }
+  ],
+  "API_setup_checks": [
+    "six_distinct_real_GoTrue_AAL2_actors",
+    "default_closed_anon_get_family_booking_lifecycle_context_v1",
+    "default_closed_anon_save_family_booking_lifecycle_v1",
+    "default_closed_anon_get_family_booking_lifecycle_outcome_v1",
+    "default_closed_anon_review_family_booking_lifecycle_v1",
+    "default_closed_anon_get_family_booking_lifecycle_review_outcome_v1",
+    "default_closed_anon_get_family_booking_lifecycle_proposals_v1",
+    "default_closed_anon_get_family_complete_planner_view_v7",
+    "default_closed_authenticated_get_family_booking_lifecycle_context_v1",
+    "default_closed_authenticated_save_family_booking_lifecycle_v1",
+    "default_closed_authenticated_get_family_booking_lifecycle_outcome_v1",
+    "default_closed_authenticated_review_family_booking_lifecycle_v1",
+    "default_closed_authenticated_get_family_booking_lifecycle_review_outcome_v1",
+    "default_closed_authenticated_get_family_booking_lifecycle_proposals_v1",
+    "default_closed_authenticated_get_family_complete_planner_view_v7",
+    "default_closed_service_role_get_family_booking_lifecycle_context_v1",
+    "default_closed_service_role_save_family_booking_lifecycle_v1",
+    "default_closed_service_role_get_family_booking_lifecycle_outcome_v1",
+    "default_closed_service_role_review_family_booking_lifecycle_v1",
+    "default_closed_service_role_get_family_booking_lifecycle_review_outcome_v1",
+    "default_closed_service_role_get_family_booking_lifecycle_proposals_v1",
+    "default_closed_service_role_get_family_complete_planner_view_v7",
+    "current_scope_and_authority_owner",
+    "current_scope_and_authority_reviewer",
+    "current_scope_and_authority_proposer",
+    "current_scope_and_authority_reader",
+    "current_scope_and_authority_guest",
+    "context_denied_anonymous",
+    "context_denied_foreign",
+    "context_denied_AAL1",
+    "proposer_can_edit_own_metadata_without_auth_grant",
+    "forged_user_metadata_is_not_authorization"
+  ],
+  "application_inputs_sha256": "74b2d3e280b5cef5b0d2e3f08edcd86aa034a0be30fd8a506c778c72ec464ab8",
+  "limits": [
+    "Explicit shared-component candidate, not default App/bootstrap or exact release artifact acceptance.",
+    "390px Chrome touch/mobile emulation, not a physical phone or official mobile shell.",
+    "No service worker or old binary qualified in this unit.",
+    "No signed-URL/browser-cache revocation or Storage-byte claim; inherited B02f3g qualification remains separate.",
+    "Three browser actors and selected transitions; not exhaustive role/race acceptance.",
+    "Fixture-only authenticated grants; all dispatch/native admission declarations remain false.",
+    "Earlier test-only setup/async assertion/filled-textarea locator failures were retired; final exact source passes."
+  ],
+  "remaining": [
+    "B02f4b2 full App/bootstrap, old-client/queue/service-worker compatibility and remaining recovery.",
+    "B02f4c coordinated contract/grant/profile admission, exact artifact and controlled rollout.",
+    "B02g and subsequent plan work; TREK v5.2.2 deferred."
+  ],
+  "backend_SQL_changed": false,
+  "application_runtime_changed": false,
+  "hosted_calls": false,
+  "QA_reactivation": false,
+  "backup_changes": false,
+  "source_published": false,
+  "deployed": false,
+  "upstream_upgrade": "deferred"
+}

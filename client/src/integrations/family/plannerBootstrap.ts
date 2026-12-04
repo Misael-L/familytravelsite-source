@@ -1,3 +1,4 @@
+import { bookingLifecycleProfileEnabled } from './bookingLifecycleProfile';
 import { completeBookingProfileEnabled } from './completeBookingProfile';
 import { completePlannerQualificationEnabled } from './completePlannerQualification';
 import { primaryCoreMode } from './corePrimaryProfile';
@@ -26,6 +27,7 @@ export function isPlannerRequest(path: string): boolean {
 export function installFamilyPlanner(repo: FamilyFrontendRepository, application: FamilyHandler) {
   const complete = completePlannerQualificationEnabled();
   const bookings = completeBookingProfileEnabled();
+  const lifecycle = bookingLifecycleProfileEnabled();
   const recovery = packingRecoveryQualificationEnabled();
   const bags = packingBagQualificationEnabled() || recovery;
   const cohort = createFamilyPlannerCohort(repo, {
@@ -40,6 +42,9 @@ export function installFamilyPlanner(repo: FamilyFrontendRepository, application
     hotelBookingRead: bookings,
     hotelBookings: bookings,
     bookingConversions: bookings,
+    bookingLifecycle: lifecycle,
+    bookingLifecycleControls: lifecycle,
+    nativeLifecycle: lifecycle,
     stayManagement: complete,
     transportForms: complete,
     bagManagement: bags,

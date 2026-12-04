@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { currentPlannerBookingPort } from '../../../repo/plannerBookingPort';
 
 import type { Reservation } from '../../../types';
 
@@ -31,7 +32,19 @@ export function useReservationDelete(
 
   return {
     pendingDelete,
-    requestDelete: setPendingDelete,
+    requestDelete: (r: Reservation) => {
+      const trash = currentPlannerBookingPort()?.trash;
+      if (!trash) {
+        setPendingDelete(r);
+        return;
+      }
+      try {
+        beforeDelete?.(r);
+        trash(r.trip_id, r.id);
+      } catch {
+        onError();
+      }
+    },
     cancelDelete: () => setPendingDelete(null),
     confirmDelete,
   };

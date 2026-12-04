@@ -35,6 +35,8 @@ export type PlannerBookingConversionSession = {
   close: () => void;
 };
 export type PlannerBookingPort = {
+  /** Opens a retained lifecycle confirmation; never performs physical deletion. */
+  trash?: (trip: number | string, reservation: number) => void;
   /** Opens complete observed proposal forms; it never grants direct mutations. */
   proposalMode?: boolean;
   conversionMode?: boolean;

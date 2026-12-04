@@ -1,0 +1,242 @@
+{
+  "format": "family-b02f3f-booking-lifecycle-storage.v1",
+  "date": "2026-12-03",
+  "status": "SQL_cleanup_interlock_and_worker_locally_qualified_actual_Storage_bytes_and_advisors_pending",
+  "scope": "Prevent cleanup from deleting retained booking attachment bytes before a later metadata refusal. Local candidate only, no new grants, lifecycle admission or cleanup dispatch.",
+  "candidate_sha256": {
+    "supabase/migrations/20261203204158_family_booking_lifecycle_storage_guard.sql": "571e1743efffa818a01d34652708c331454e0f67b3ff8c7051b3a2b519231d01",
+    "supabase/rollback_family_booking_lifecycle_storage_guard.sql": "3ac6c58ef1a2cceab8e187df6be2cf3158c7810fc9ea9fdb69da2004cabadac5",
+    "supabase/tests/booking_lifecycle_storage.sql": "46d2c4fae063386a5ce0757f116dafbc009d59e5ab5ff6bd418a5b6763818832",
+    "supabase/tests/booking_lifecycle_storage_fixture.py": "08d25af9a5c84bbad6c39f09fb76e4c1c3dd128614d3863bd6600071afe85152",
+    "supabase/functions/dispatch-storage-cleanup/worker.ts": "96b255f0343344b0fc44a8a39a59edc7d5a43cc30e8b6404c7a58ee2ce46f82a",
+    "supabase/functions/dispatch-storage-cleanup/worker.test.ts": "c2e6bbf900f9192e3c968f290aefa7bda486bd8493708c51e2f55a491b1fd50f",
+    "supabase/functions/dispatch-storage-cleanup/README.md": "c3878d86bde0a6706436e1f533745d98cf67eeeea5dbf29db6a27eba70821794",
+    "docs/backend-origin/booking-lifecycle-storage.md": "87988dd14dd87d19c4cb845be3a580bca554bc328de3ce76d12206a4fcf19f1a"
+  },
+  "regression_reproduced": {
+    "before_revalidate": {
+      "ok": true,
+      "action": "delete",
+      "reason": "armed"
+    },
+    "before_metadata_completion_SQLSTATE": "0A000",
+    "actual_Storage_delete_performed": false
+  },
+  "SQL_checks": {
+    "new_controls": 35,
+    "earlier_integration": 56,
+    "earlier_API": 42,
+    "total": 133,
+    "passed": true,
+    "new_results": [
+      {
+        "name": "all_current_links_hold_active_and_expired_files",
+        "passed": true
+      },
+      {
+        "name": "armed_conflict_preserves_lease_for_operator_reconciliation",
+        "passed": true
+      },
+      {
+        "name": "armed_deletion_refuses_new_Trash_before_state_or_intent_commit",
+        "passed": true
+      },
+      {
+        "name": "current_member_can_read_active_file_metadata_while_booking_is_Trash",
+        "passed": true
+      },
+      {
+        "name": "current_member_Storage_SELECT_policy_survives_booking_Trash",
+        "passed": true
+      },
+      {
+        "name": "due_enqueue_does_not_mark_retained_expired_file",
+        "passed": true
+      },
+      {
+        "name": "due_enqueue_does_not_requeue_retained_expired_file",
+        "passed": true
+      },
+      {
+        "name": "explicit_file_purge_cannot_bypass_retained_booking_guard",
+        "passed": true
+      },
+      {
+        "name": "fenced_failure_disarms_before_next_explicit_Trash",
+        "passed": true
+      },
+      {
+        "name": "late_completion_is_idempotent_skip_not_metadata_delete",
+        "passed": true
+      },
+      {
+        "name": "new_private_helpers_not_admitted_anon",
+        "passed": true
+      },
+      {
+        "name": "new_private_helpers_not_admitted_authenticated",
+        "passed": true
+      },
+      {
+        "name": "new_private_helpers_not_admitted_service_role",
+        "passed": true
+      },
+      {
+        "name": "new_Trash_can_commit_after_explicit_cleanup_failure",
+        "passed": true
+      },
+      {
+        "name": "nonempty_history_refuses_guard_rollback",
+        "passed": true
+      },
+      {
+        "name": "preexisting_armed_conflict_is_refused_not_silently_disarmed",
+        "passed": true
+      },
+      {
+        "name": "preexisting_claim_skips_before_Storage_delete",
+        "passed": true
+      },
+      {
+        "name": "refused_Trash_does_not_advance_lifecycle_generation",
+        "passed": true
+      },
+      {
+        "name": "refused_Trash_leaves_no_partial_original",
+        "passed": true
+      },
+      {
+        "name": "restore_preserves_original_file_and_link_identity",
+        "passed": true
+      },
+      {
+        "name": "restore_releases_current_Trash_hold",
+        "passed": true
+      },
+      {
+        "name": "restored_booking_no_longer_blocks_independently_expired_file",
+        "passed": true
+      },
+      {
+        "name": "retained_skip_closes_only_its_lease_without_arming",
+        "passed": true
+      },
+      {
+        "name": "same_booking_restores_after_skipped_cleanup",
+        "passed": true
+      },
+      {
+        "name": "Trash_preserves_exact_active_file_record",
+        "passed": true
+      },
+      {
+        "name": "Trash_preserves_exact_file_link",
+        "passed": true
+      },
+      {
+        "name": "Trash_preserves_Storage_catalog_rows_not_byte_claim",
+        "passed": true
+      },
+      {
+        "name": "Trash_with_unarmed_pending_cleanup_commits",
+        "passed": true
+      },
+      {
+        "name": "unlink_cannot_turn_retained_attachment_into_orphan",
+        "passed": true
+      },
+      {
+        "name": "unrelated_completion_keeps_original_cleanup_contract",
+        "passed": true
+      },
+      {
+        "name": "unrelated_expired_file_still_arms",
+        "passed": true
+      },
+      {
+        "name": "unrelated_expired_file_still_enqueues",
+        "passed": true
+      },
+      {
+        "name": "unrelated_file_is_not_retained",
+        "passed": true
+      },
+      {
+        "name": "wrong_worker_cannot_disarm_or_skip_retained_job",
+        "passed": true
+      },
+      {
+        "name": "wrong_worker_preserves_original_lease",
+        "passed": true
+      }
+    ],
+    "second_connection_Trip_lock_exclusion": true,
+    "cross_commit_worker_race": false,
+    "rollback_schema_exact": true,
+    "rollback_function_catalog_exact": true,
+    "reviewed_function_body_replacements": [
+      "public.enqueue_due_storage_cleanup()",
+      "public.revalidate_storage_cleanup_job(uuid,text)"
+    ],
+    "all_other_function_metadata_and_bodies_identical": true
+  },
+  "worker_checks": {
+    "total": 17,
+    "new_cases": 4,
+    "passed": true,
+    "retained_skip_calls_Storage": false,
+    "armed_conflict_calls_Storage_complete_or_fail": false,
+    "dependency_injected_local_only": true
+  },
+  "preservation": {
+    "original_table_projections": 309,
+    "original_rows": 303869,
+    "full_column_multisets_and_duplicate_multiplicity_unchanged": true,
+    "role_configuration_and_membership_options_preserved": true,
+    "original_sequence_count": 6,
+    "sealed_capture_preserved": true,
+    "owned_fixture_retired": true,
+    "membership_grantor_identity": "modeled_local_restore_limit; source_grantor_identity_not_qualified"
+  },
+  "source_checks": {
+    "component": 27,
+    "scope": 22,
+    "scanner": 7,
+    "total": 56,
+    "passed": true
+  },
+  "qualification_limits": {
+    "Auth": "modeled_local_claims_and_sessions; no_real_GoTrue_or_signed_JWT",
+    "Storage": "SQL_catalog_rows_and_SELECT_policies_only; no_upload_download_or_private_byte_hash_qualification",
+    "worker": "real_worker_with_injected_RPC_and_remove_callback; no_actual_Storage_API",
+    "second_connection": "actual_Trip_lock_exclusion_at_lifecycle_trigger; not_full_cross_commit_command_worker_race",
+    "catalog_advisors": {
+      "attempted": true,
+      "passed": false,
+      "reason": "Pinned_CLI_could_not_connect_through_offline_Unix_socket_relay; image_netcat_lacks_Unix_socket_forwarding",
+      "test_relay_removed": true,
+      "remaining": "Run_baseline_candidate_and_rollback_advisors_in_the_owned_API_fixture_before_admission"
+    },
+    "native_or_browser_acceptance": false
+  },
+  "SQL_migration": "20261203204158",
+  "prior_lifecycle_migrations_unchanged": [
+    "20261203054407",
+    "20261203171201",
+    "20261203180725",
+    "20261203185634"
+  ],
+  "remaining": [
+    "actual_private_Storage_upload_download_hashes_through_Trash_and_restore",
+    "catalog_advisors_in_owned_API_fixture_before_admission",
+    "actual_worker_API_and_cross_commit_coordination",
+    "B02f4_actual_Auth_distinct_actors_browser_cold_reply_loss_exact_product_and_controlled_rollout"
+  ],
+  "hosted_calls": false,
+  "cleanup_dispatch_enabled": false,
+  "QA_reactivation": false,
+  "backup_changes": false,
+  "source_published": false,
+  "deployed": false,
+  "upstream_upgrade": "TREK v5.2.2 deferred"
+}

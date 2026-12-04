@@ -10,6 +10,7 @@ import { z } from 'zod';
 import { isEffectivelyOffline } from '../../sync/networkMode';
 import { captureReadSession } from '../../sync/readSession';
 import type { Category, Tag } from '../../types';
+import type { BookingLifecycleSnapshot } from './bookingLifecycleReadContract';
 import { createCoherentPlannerBundle } from './coherentPlannerBundle';
 import { coherentStayQualificationEnabled } from './coherentStayQualification';
 import { bookingTravelerPresentation } from './completePlannerProjection';
@@ -17,6 +18,7 @@ import { createCompletePlannerReader } from './completePlannerRead';
 import { retainedOrdinaryBookingLinks } from './ordinaryBookingRelations';
 import { createPackingCategoryTransport } from './packingCategoryTransport';
 import { createPackingCategoryV2Transport } from './packingCategoryV2Transport';
+import { projectPlannerBookingLifecycle } from './plannerBookingLifecycleProjection';
 import { assertBookingCalendar, createPlannerBookingReader } from './plannerBookings';
 import { reconcilePlannerResources } from './plannerCohortRelations';
 import { captureCompleteTrip, completeTripCapture, retireRefusedCompleteTrip } from './plannerCompleteCapture';
@@ -44,8 +46,16 @@ type BundleOptions = {
   timedBookingRead?: boolean;
   hotelBookingRead?: boolean;
   bookingConversionRead?: boolean;
+  bookingLifecycleRead?: boolean;
+  nativeLifecycle?: boolean;
 };
 function qualifiedCompleteReader(repo: FamilyFrontendRepository, disposed: () => boolean, options: BundleOptions) {
+  if (options.bookingLifecycleRead && (!options.completePlanner || !options.bookingConversionRead))
+    throw new FamilyApiError(
+      409,
+      'booking_lifecycle_read_required',
+      'Booking Trash requires the complete conversion read.'
+    );
   if (options.bookingConversionRead && (!options.hotelBookingRead || !options.completePlanner))
     throw new FamilyApiError(
       409,
@@ -78,14 +88,19 @@ function qualifiedCompleteReader(repo: FamilyFrontendRepository, disposed: () =>
         timedBookingRead: options.timedBookingRead,
         hotelBookingRead: options.hotelBookingRead,
         bookingConversionRead: options.bookingConversionRead,
+        bookingLifecycleRead: options.bookingLifecycleRead,
+        nativeLifecycle: options.nativeLifecycle,
       })
     : null;
 }
-function bookingMemberResources(reservations: unknown, members: unknown) {
+function bookingMemberResources(reservations: unknown, members: unknown, lifecycle?: BookingLifecycleSnapshot) {
   const people = resource(members, 'members', tripMemberSchema.passthrough());
   return {
     reservations: bookingTravelerPresentation(
-      resource(reservations, 'reservations', reservationSchema.passthrough()),
+      [
+        ...resource(reservations, 'reservations', reservationSchema.passthrough()),
+        ...(lifecycle?.retainedReservations ?? []),
+      ],
       people
     ),
     members: people,
@@ -162,30 +177,29 @@ export function createPlannerBundle(
           if (!header || header.id !== trip || header.family_id !== session.familyId)
             throw new FamilyApiError(403, 'planner_bundle_scope', 'Trip header scope is unavailable.');
           assertBookingCalendar(reservations.packet, view.state);
+          const current = await combined;
           const related = reconcilePlannerResources(
             {
               packingItems: packing.items,
               todoItems: todo.items, // Already checked and projected from the canonical task packet.
               budgetItems: resource(budget, 'items', budgetItemSchema.passthrough()),
-              ...bookingMemberResources(reservations, members),
+              ...bookingMemberResources(reservations, members, current?.lifecycle),
               files: fileRows(files),
               categories: resource(categories, 'categories', categorySchema) as Category[],
               tags: resource(tags, 'tags', tagSchema.passthrough()) as Tag[],
             },
             view.state,
             ids,
-            retainedOrdinaryBookingLinks((await combined)?.view, ids)
+            retainedOrdinaryBookingLinks(current?.view, ids)
           );
           const result = checkedBundleResult({
-            familyStayProjection: (await combined)?.stays as StayProjection | undefined,
-            familyTaskSnapshot: todo.packet,
-            familyPackingSnapshot: packing.packet,
-            ...(packing.categoryPacket ? { familyPackingCategorySnapshot: packing.categoryPacket } : {}),
-            familyPackingProjection: packingProjection(packing),
+            familyStayProjection: current?.stays as StayProjection | undefined,
+            ...resourceSnapshots(todo, packing),
             trip: tripCalendarHeader(header, ids, view.state.trip_revision),
             days: view.state.native.days,
             places: view.state.native.places,
             ...related,
+            ...projectPlannerBookingLifecycle(current?.lifecycle, related.reservations, ids),
           });
           if (!complete)
             await captureCompleteTrip({
@@ -331,5 +345,17 @@ function packingProjection(packing: Awaited<ReturnType<ReturnType<typeof createP
     bags: packing.bags,
     assignees: packing.assignees,
     ...(packing.categoryViews ? { categoryViews: packing.categoryViews } : {}),
+  };
+}
+
+function resourceSnapshots(
+  todo: Awaited<ReturnType<ReturnType<typeof createPlannerTaskReader>['read']>>,
+  packing: Parameters<typeof packingProjection>[0]
+) {
+  return {
+    familyTaskSnapshot: todo.packet,
+    familyPackingSnapshot: packing.packet,
+    ...(packing.categoryPacket ? { familyPackingCategorySnapshot: packing.categoryPacket } : {}),
+    familyPackingProjection: packingProjection(packing),
   };
 }

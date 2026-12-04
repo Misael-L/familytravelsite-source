@@ -1,6 +1,7 @@
 import { useLayoutEffect, useMemo, useSyncExternalStore, type PropsWithChildren } from 'react';
 import { useParams } from 'react-router';
 import { useTripStore } from '../../store/tripStore';
+import { FamilyBookingLifecycle } from './FamilyBookingLifecycle';
 import { FamilyPlannerReadProblem } from './FamilyPlannerReadProblem';
 import { FamilyStayManagement } from './FamilyStayManagement';
 import { FamilyStayWorkspace } from './FamilyStayWorkspace';
@@ -62,6 +63,7 @@ function PlannerController({ owner, children }: PropsWithChildren<{ owner: Plann
       {children}
       <FamilyPlannerReadProblem owner={owner} />
       <StayControls owner={owner} />
+      {owner.bookingLifecycle && <FamilyBookingLifecycle port={owner.bookingLifecycle} />}
     </FamilyPlannerControllerContext.Provider>
   );
 }

@@ -1,0 +1,775 @@
+{
+  "format": "family-booking-lifecycle-app-compatibility.v1",
+  "date": "2026-12-03",
+  "status": "locally_qualified_opaque_preservation_not_admitted",
+  "scope": "B02f4b2a",
+  "candidate_sha256": {
+    "supabase/tests/booking_lifecycle_compatibility.py": "12d58696fd5179d142f9518dc1210d7f845bf332ab8772bd5445c3da6fda2667",
+    "client/tests/browser/booking-lifecycle-compatibility/run.mjs": "86b150b9a90db060b16ad53a75a2e4120ee4fdb1157f832efc84285bb6788326",
+    "client/tests/browser/booking-lifecycle-compatibility/seed.mjs": "73cded781170ca4e278eec6f136de22ac8b7fa41cbf4fd60883500e181b39ce7",
+    "client/src/integrations/family/bookingLifecycleCompatibilitySeed.test.ts": "10729fb09d36f03e8c7634b522fe3dc83c8085110114b865742b90b7f0523d26",
+    "docs/family-integration/booking-lifecycle-app-compatibility.md": "3b414705d0c449b85363c2c6e5aee30542f5b22866111eb69dc5e5db8fc731f0"
+  },
+  "inherited_runtime_sha256": {
+    "supabase/tests/booking_lifecycle_storage_http.py": "e1d211985817aaa91d6187538707cb6520ba0ff3ce96fd082676ae2f7064d1cd",
+    "supabase/tests/booking_lifecycle_storage_worker.ts": "af51d1817c35a9ef9b54c287d0d987b1f31410d818e1b8a10681da21fdff7aa2",
+    "supabase/tests/booking_creation_http_fixture.py": "6a2bd12f02648e334398d369d795eb56f50943ecb0baa490f07b636b04b321ce",
+    "supabase/tests/booking_creation_http.py": "8112901f90a433c9bc0811eb992f40af07b4f4e7b8f962e81955082736f0b745",
+    "supabase/migrations/20261203054407_family_booking_lifecycle_foundation.sql": "baa385d3f1b61407d8b6b8c7bbc69650fcf60532523fd3d00e778435c873eb92",
+    "supabase/migrations/20261203171201_family_booking_lifecycle_commands.sql": "88e873739c31a8a519c00603cda86e8703bd08a55395e2e6daf8facf753c0aac",
+    "supabase/migrations/20261203180725_family_booking_lifecycle_integration.sql": "e05337edf941b438d8f03bbaa460e1966f8a0063de6139dc74b92c62e57fc1b8",
+    "supabase/migrations/20261203185634_family_booking_lifecycle_api.sql": "5fae107269b4d3cdf34c1315cdd2ac2ba9e1326f6c9024c2730bcc3260c22454",
+    "supabase/migrations/20261203204158_family_booking_lifecycle_storage_guard.sql": "571e1743efffa818a01d34652708c331454e0f67b3ff8c7051b3a2b519231d01"
+  },
+  "qualification": {
+    "browser_checks": 96,
+    "desktop_checks": 48,
+    "phone_emulation_checks": 48,
+    "actual_exports": 16,
+    "retained_work_v1_exports": 14,
+    "source_bound_original_work_v3_exports": 2,
+    "actual_global_signouts": 8,
+    "API_setup_checks": 32,
+    "strict_seed_and_codec_tests": 3,
+    "source_control_checks": 56,
+    "full_client_TypeScript": true,
+    "targeted_lint_errors": 0,
+    "targeted_lint_warnings": 0,
+    "Python_JavaScript_syntax": true,
+    "formatting": true,
+    "owned_fixtures_retired": 5,
+    "hosted_calls": false
+  },
+  "older_artifact": {
+    "source": "80ec204ef58fe7829b7655cca069249fef095775",
+    "version": "6203bbd3-005c-41ea-9653-82b1a063187e",
+    "files": 3799,
+    "manifest": "cefa2674065101ce62afd92eeb4ac005873570eb534d30acd9e39ab87aaf91be",
+    "entry": "/assets/index-DH-sSHIw.js",
+    "entryBytes": 1402240,
+    "entrySha": "d738a6e00d78645a7019edfbe4b2416c0383b572f98753e067e4df041037fbc5",
+    "profile": "primary-complete-planner-production-v1",
+    "rebuilt": false,
+    "modified": false
+  },
+  "application_inputs_sha256": "730963cac543ff9fe434fd13ae278295a963c6f524edb8d2e52b666957ed180d",
+  "checks": [
+    {
+      "profile": "desktop",
+      "kind": "unknown",
+      "label": "unmodified current-source normal App signs in through real MFA without admitting lifecycle controls",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "kind": "unknown",
+      "label": "exact pinned production210 App opens normally before future-format work exists",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "kind": "unknown",
+      "label": "valid synthetic original is placed only in the actual App-selected source-owned IndexedDB database",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "kind": "unknown",
+      "label": "warm older App and real reconnect preserve exact queue journal and actor marker without replay",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "kind": "unknown",
+      "label": "current cold App startup holds future work without dispatching or rewriting it",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "kind": "unknown",
+      "label": "current actual product export retains exact opaque rows and v10 journal",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "kind": "unknown",
+      "label": "current cache controls preserve original bytes and terminal history",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "kind": "unknown",
+      "label": "prior cold App startup holds future work without dispatching or rewriting it",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "kind": "unknown",
+      "label": "prior actual product export retains exact opaque rows and v10 journal",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "kind": "unknown",
+      "label": "prior cache controls preserve original bytes and terminal history",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "kind": "unknown",
+      "label": "old product global sign-out actually revokes its previously valid token and preserves retained work",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "kind": "unknown",
+      "label": "successor MFA returns to the same source-owned originals with no Trip graph changes",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "kind": "withdrawal",
+      "label": "unmodified current-source normal App signs in through real MFA without admitting lifecycle controls",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "kind": "withdrawal",
+      "label": "exact pinned production210 App opens normally before future-format work exists",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "kind": "withdrawal",
+      "label": "valid synthetic original is placed only in the actual App-selected source-owned IndexedDB database",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "kind": "withdrawal",
+      "label": "warm older App and real reconnect preserve exact queue journal and actor marker without replay",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "kind": "withdrawal",
+      "label": "current cold App startup holds future work without dispatching or rewriting it",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "kind": "withdrawal",
+      "label": "current actual product export retains exact opaque rows and v10 journal",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "kind": "withdrawal",
+      "label": "current cache controls preserve original bytes and terminal history",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "kind": "withdrawal",
+      "label": "prior cold App startup holds future work without dispatching or rewriting it",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "kind": "withdrawal",
+      "label": "prior actual product export retains exact opaque rows and v10 journal",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "kind": "withdrawal",
+      "label": "prior cache controls preserve original bytes and terminal history",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "kind": "withdrawal",
+      "label": "old product global sign-out actually revokes its previously valid token and preserves retained work",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "kind": "withdrawal",
+      "label": "successor MFA returns to the same source-owned originals with no Trip graph changes",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "kind": "terminal",
+      "label": "unmodified current-source normal App signs in through real MFA without admitting lifecycle controls",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "kind": "terminal",
+      "label": "exact pinned production210 App opens normally before future-format work exists",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "kind": "terminal",
+      "label": "valid synthetic original is placed only in the actual App-selected source-owned IndexedDB database",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "kind": "terminal",
+      "label": "warm older App and real reconnect preserve exact queue journal and actor marker without replay",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "kind": "terminal",
+      "label": "current App loads normally with known terminal history and preserves it without replay",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "kind": "terminal",
+      "label": "current actual product export retains exact opaque rows and v10 journal",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "kind": "terminal",
+      "label": "current cache controls preserve original bytes and terminal history",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "kind": "terminal",
+      "label": "prior cold App startup holds future work without dispatching or rewriting it",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "kind": "terminal",
+      "label": "prior actual product export retains exact opaque rows and v10 journal",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "kind": "terminal",
+      "label": "prior cache controls preserve original bytes and terminal history",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "kind": "terminal",
+      "label": "old product global sign-out actually revokes its previously valid token and preserves retained work",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "kind": "terminal",
+      "label": "successor MFA returns to the same source-owned originals with no Trip graph changes",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "kind": "review",
+      "label": "unmodified current-source normal App signs in through real MFA without admitting lifecycle controls",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "kind": "review",
+      "label": "exact pinned production210 App opens normally before future-format work exists",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "kind": "review",
+      "label": "valid synthetic original is placed only in the actual App-selected source-owned IndexedDB database",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "kind": "review",
+      "label": "warm older App and real reconnect preserve exact queue journal and actor marker without replay",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "kind": "review",
+      "label": "current cold App startup holds future work without dispatching or rewriting it",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "kind": "review",
+      "label": "current actual product export retains exact opaque rows and v10 journal",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "kind": "review",
+      "label": "current cache controls preserve original bytes and terminal history",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "kind": "review",
+      "label": "prior cold App startup holds future work without dispatching or rewriting it",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "kind": "review",
+      "label": "prior actual product export retains exact opaque rows and v10 journal",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "kind": "review",
+      "label": "prior cache controls preserve original bytes and terminal history",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "kind": "review",
+      "label": "old product global sign-out actually revokes its previously valid token and preserves retained work",
+      "passed": true
+    },
+    {
+      "profile": "desktop",
+      "kind": "review",
+      "label": "successor MFA returns to the same source-owned originals with no Trip graph changes",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "kind": "unknown",
+      "label": "unmodified current-source normal App signs in through real MFA without admitting lifecycle controls",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "kind": "unknown",
+      "label": "exact pinned production210 App opens normally before future-format work exists",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "kind": "unknown",
+      "label": "valid synthetic original is placed only in the actual App-selected source-owned IndexedDB database",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "kind": "unknown",
+      "label": "warm older App and real reconnect preserve exact queue journal and actor marker without replay",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "kind": "unknown",
+      "label": "current cold App startup holds future work without dispatching or rewriting it",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "kind": "unknown",
+      "label": "current actual product export retains exact opaque rows and v10 journal",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "kind": "unknown",
+      "label": "current cache controls preserve original bytes and terminal history",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "kind": "unknown",
+      "label": "prior cold App startup holds future work without dispatching or rewriting it",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "kind": "unknown",
+      "label": "prior actual product export retains exact opaque rows and v10 journal",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "kind": "unknown",
+      "label": "prior cache controls preserve original bytes and terminal history",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "kind": "unknown",
+      "label": "old product global sign-out actually revokes its previously valid token and preserves retained work",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "kind": "unknown",
+      "label": "successor MFA returns to the same source-owned originals with no Trip graph changes",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "kind": "withdrawal",
+      "label": "unmodified current-source normal App signs in through real MFA without admitting lifecycle controls",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "kind": "withdrawal",
+      "label": "exact pinned production210 App opens normally before future-format work exists",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "kind": "withdrawal",
+      "label": "valid synthetic original is placed only in the actual App-selected source-owned IndexedDB database",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "kind": "withdrawal",
+      "label": "warm older App and real reconnect preserve exact queue journal and actor marker without replay",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "kind": "withdrawal",
+      "label": "current cold App startup holds future work without dispatching or rewriting it",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "kind": "withdrawal",
+      "label": "current actual product export retains exact opaque rows and v10 journal",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "kind": "withdrawal",
+      "label": "current cache controls preserve original bytes and terminal history",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "kind": "withdrawal",
+      "label": "prior cold App startup holds future work without dispatching or rewriting it",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "kind": "withdrawal",
+      "label": "prior actual product export retains exact opaque rows and v10 journal",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "kind": "withdrawal",
+      "label": "prior cache controls preserve original bytes and terminal history",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "kind": "withdrawal",
+      "label": "old product global sign-out actually revokes its previously valid token and preserves retained work",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "kind": "withdrawal",
+      "label": "successor MFA returns to the same source-owned originals with no Trip graph changes",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "kind": "terminal",
+      "label": "unmodified current-source normal App signs in through real MFA without admitting lifecycle controls",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "kind": "terminal",
+      "label": "exact pinned production210 App opens normally before future-format work exists",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "kind": "terminal",
+      "label": "valid synthetic original is placed only in the actual App-selected source-owned IndexedDB database",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "kind": "terminal",
+      "label": "warm older App and real reconnect preserve exact queue journal and actor marker without replay",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "kind": "terminal",
+      "label": "current App loads normally with known terminal history and preserves it without replay",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "kind": "terminal",
+      "label": "current actual product export retains exact opaque rows and v10 journal",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "kind": "terminal",
+      "label": "current cache controls preserve original bytes and terminal history",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "kind": "terminal",
+      "label": "prior cold App startup holds future work without dispatching or rewriting it",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "kind": "terminal",
+      "label": "prior actual product export retains exact opaque rows and v10 journal",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "kind": "terminal",
+      "label": "prior cache controls preserve original bytes and terminal history",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "kind": "terminal",
+      "label": "old product global sign-out actually revokes its previously valid token and preserves retained work",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "kind": "terminal",
+      "label": "successor MFA returns to the same source-owned originals with no Trip graph changes",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "kind": "review",
+      "label": "unmodified current-source normal App signs in through real MFA without admitting lifecycle controls",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "kind": "review",
+      "label": "exact pinned production210 App opens normally before future-format work exists",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "kind": "review",
+      "label": "valid synthetic original is placed only in the actual App-selected source-owned IndexedDB database",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "kind": "review",
+      "label": "warm older App and real reconnect preserve exact queue journal and actor marker without replay",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "kind": "review",
+      "label": "current cold App startup holds future work without dispatching or rewriting it",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "kind": "review",
+      "label": "current actual product export retains exact opaque rows and v10 journal",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "kind": "review",
+      "label": "current cache controls preserve original bytes and terminal history",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "kind": "review",
+      "label": "prior cold App startup holds future work without dispatching or rewriting it",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "kind": "review",
+      "label": "prior actual product export retains exact opaque rows and v10 journal",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "kind": "review",
+      "label": "prior cache controls preserve original bytes and terminal history",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "kind": "review",
+      "label": "old product global sign-out actually revokes its previously valid token and preserves retained work",
+      "passed": true
+    },
+    {
+      "profile": "phone",
+      "kind": "review",
+      "label": "successor MFA returns to the same source-owned originals with no Trip graph changes",
+      "passed": true
+    }
+  ],
+  "exports": [
+    {
+      "profile": "desktop",
+      "kind": "unknown",
+      "variant": "current",
+      "format": "family.retained-work.v1",
+      "sha256": "badd303e6eab5bb3a3dc43b10abcccb1b5f9970137b795f65f0838662f24b484"
+    },
+    {
+      "profile": "desktop",
+      "kind": "unknown",
+      "variant": "prior",
+      "format": "family.retained-work.v1",
+      "sha256": "d002f40adaff5da95325a1e9091b71b2f3f12b5f8bc6c36c80410eeb6ec2243c"
+    },
+    {
+      "profile": "desktop",
+      "kind": "withdrawal",
+      "variant": "current",
+      "format": "family.retained-work.v1",
+      "sha256": "8acb03b4d064d87c79877cf3769eff3b50e7dc5140c18ffaddc492fd1904b04f"
+    },
+    {
+      "profile": "desktop",
+      "kind": "withdrawal",
+      "variant": "prior",
+      "format": "family.retained-work.v1",
+      "sha256": "d690684ae7d2ac1f482e5ed6239eba1d601e5839ac1703b2e0c64b722ff8d0f6"
+    },
+    {
+      "profile": "desktop",
+      "kind": "terminal",
+      "variant": "current",
+      "format": "family.original-work.v3",
+      "sha256": "ec0dd3fbb3ec6b900e4fd1c09e72d8e54581b50443af107e5e8a82aa539be6dd"
+    },
+    {
+      "profile": "desktop",
+      "kind": "terminal",
+      "variant": "prior",
+      "format": "family.retained-work.v1",
+      "sha256": "85751a1b10160cc0a41660ec4dbecad4a82d87f21dac83b1cfec8f5e3020c044"
+    },
+    {
+      "profile": "desktop",
+      "kind": "review",
+      "variant": "current",
+      "format": "family.retained-work.v1",
+      "sha256": "5bc610c0442ba5725eb78c41ed1090f5206920cc6e2984330008f64703f87ba8"
+    },
+    {
+      "profile": "desktop",
+      "kind": "review",
+      "variant": "prior",
+      "format": "family.retained-work.v1",
+      "sha256": "f24112e499fd8d2eb68b58e2369f63f20dbf728204a201e053b49e5f9fb3cf2c"
+    },
+    {
+      "profile": "phone",
+      "kind": "unknown",
+      "variant": "current",
+      "format": "family.retained-work.v1",
+      "sha256": "afe0d0fc131bb8b53e5e7f228f85ab2ac543343241b029b564df2a344573b5cf"
+    },
+    {
+      "profile": "phone",
+      "kind": "unknown",
+      "variant": "prior",
+      "format": "family.retained-work.v1",
+      "sha256": "07b464c8ffdb7c2417747fe1b094689f97b499ff4a1866dd6858212d8b9d1ffd"
+    },
+    {
+      "profile": "phone",
+      "kind": "withdrawal",
+      "variant": "current",
+      "format": "family.retained-work.v1",
+      "sha256": "9a45d288b131147b62e40859a1a6e1f205e10748d5991ac05dc5fc3ecf8201eb"
+    },
+    {
+      "profile": "phone",
+      "kind": "withdrawal",
+      "variant": "prior",
+      "format": "family.retained-work.v1",
+      "sha256": "8f491baed8e645b9fe35a87aa2939e04c05a0fcfbedb9fa7a40a6470ed3e3172"
+    },
+    {
+      "profile": "phone",
+      "kind": "terminal",
+      "variant": "current",
+      "format": "family.original-work.v3",
+      "sha256": "96b43c391e9c355265ac737d0b2213b77cb6e9d89a56d1913b3563e9f1153d26"
+    },
+    {
+      "profile": "phone",
+      "kind": "terminal",
+      "variant": "prior",
+      "format": "family.retained-work.v1",
+      "sha256": "1398137d7c6a08e3c6f7a9d3e48fff7b45d1642c7f319d7b3e3b86aac9b14ef3"
+    },
+    {
+      "profile": "phone",
+      "kind": "review",
+      "variant": "current",
+      "format": "family.retained-work.v1",
+      "sha256": "b9a908ac18efb527053f666d2208ff24e1d1bad1cffb2a7ee6ef79fbf217b851"
+    },
+    {
+      "profile": "phone",
+      "kind": "review",
+      "variant": "prior",
+      "format": "family.retained-work.v1",
+      "sha256": "13aa4822ad8f9f3871ca205b294daa6ee5711af493daf9e77f204bb28bd2ceb2"
+    }
+  ],
+  "source_bound_database_marker_exact": true,
+  "queue_and_v10_journal_exact": true,
+  "Trip_graph_unchanged_per_case": true,
+  "App_lifecycle_mutation_requests": 0,
+  "synthetic_compatibility_originals": true,
+  "limits": [
+    "New Trash/review originals are synthetic protocol fixtures validated against the actual parser and encoder; normal App lifecycle creation is not admitted.",
+    "Current working-source production-profile build, not the final release artifact or exact immediately deployed233 website bytes.",
+    "Exact older production210 build is checked; other historical binaries are not all covered.",
+    "Service workers and WebSockets blocked; providers refused and recorded.",
+    "Touch/phone Chrome emulation, not a physical phone or official native shell.",
+    "Actual published Trash visibility and old-reader handling still precede release admission.",
+    "Temporary authenticated grants only in owned fixture; server/client admission declarations remain literalfalse.",
+    "Earlier tools/setup/terminal-view/export-format/Trip-isolation test issues were corrected; all owned attempts retired."
+  ],
+  "remaining": [
+    "B02f4b2b actual service-worker/update/private-cache and stale-reader behavior.",
+    "B02f4c compatible server/client/grants/profile, positive normal startup, exact artifact, recovery/rollback and controlled rollout.",
+    "B02g and remaining baseline work; TREK v5.2.2 deferred."
+  ],
+  "application_runtime_changed": false,
+  "backend_SQL_changed": false,
+  "hosted_changes": false,
+  "QA_reactivation": false,
+  "backup_changes": false,
+  "source_published": false,
+  "deployed": false
+}

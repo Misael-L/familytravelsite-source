@@ -36,6 +36,7 @@ export class PlannerBoundaryOwner {
     private readonly services: {
       stayWorkspace?: import('./stayWorkspacePort').StayWorkspacePort;
       transportForms?: import('./transportNativePort').TransportNativePort;
+      transportProposals?: import('./transportProposalPort').TransportProposalPort;
       bookingReview?: import('./bookingReviewWorkspacePort').BookingReviewWorkspacePort;
       bookingLifecycle?: import('./bookingLifecycleWorkspacePort').BookingLifecycleWorkspacePort;
     } = {}
@@ -45,6 +46,9 @@ export class PlannerBoundaryOwner {
   }
   get transportForms() {
     return this.services.transportForms;
+  }
+  get transportProposals() {
+    return this.services.transportProposals;
   }
   get bookingReview() {
     return this.services.bookingReview;

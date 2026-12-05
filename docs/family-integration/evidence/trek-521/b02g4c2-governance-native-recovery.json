@@ -1,0 +1,148 @@
+{
+  "format": "family-b02g4c2-governance-native-recovery.v1",
+  "date": "2026-12-04",
+  "unit": "B02g4c2",
+  "status": "locally_qualified_native_governance_original_and_cold_recovery_candidate",
+  "code_commit": "0f42a8223590fbadf45ff1387ea0afe3175d26f0",
+  "baseline_commit": "12ebfd99b141325c1d97fbd240867fa9a96f9290",
+  "qualified_scope": [
+    "Source-owned governance v2 queue stamp23 and original-command archive v11 preserve exact originals, terminal acknowledgement/cancellation proofs, row metadata and earlier archive domains. Generic and frozen earlier clients retain the new dialect opaque; historical v1 work is not converted or replayed.",
+    "Explicit recovery checks the original outcome before retry, requires its original sign-in for execution and permits current authorized sign-in inspection/cancellation without rebinding. Unknown cancellation is journaled before dispatch and survives archive-only reload. Terminal proof and queued-row deletion commit atomically.",
+    "Explicit candidate native port carries the complete observed v2 context through the actual proposal confirmation and current per-module Direct/Propose model. Changed confirmation/intent/source/actor/Family/Person/layer/sign-in and unqualified payloads refuse before a replacement is minted.",
+    "Normal planner recovery dispatcher and existing product recovery/cancellation controls expose Check, exact Retry and a second cancellation confirmation while complete Trip entry is held. Terminal recovery performs a fresh guarded complete Trip load, never publishes the historical receipt; a failed refresh preserves its durable proof.",
+    "Separate recovery engines serialize retry/cancel under the existing Web Lock. Interrupted cancellation, lost replies, old sign-in unknown/committed outcomes and retired responses preserve the original. Native default server admission remains required; only explicit local candidates opt out.",
+    "Default startup, health/import feature gates, hosted schema240, all three closed migrations and the frozen production artifact remain unchanged."
+  ],
+  "validation": {
+    "client_tests": 1770,
+    "client_test_files": 59,
+    "client_skipped": 0,
+    "final_focused_tests": 128,
+    "new_recovery_cases": 22,
+    "new_actual_cohort_cases": 6,
+    "new_archive_compatibility_case": 1,
+    "owned_local_HTTP_tests": 8,
+    "owned_HTTP_skipped": 0,
+    "real_SQL_Auth_TOTP_PostgREST": true,
+    "real_service_fixture": "owned schema240 clone plus unchanged closed241/242/243 migrations",
+    "exact_real_service_sources_frozen": true,
+    "new_SQL_migrations": 0,
+    "new_advisor_scan": false,
+    "advisor_baseline": "B02g4c1 exact unchanged SQL migration/advisor proof",
+    "browser_checks": 16,
+    "browser_profiles": [
+      "desktop1440x1000",
+      "phone390x844"
+    ],
+    "browser_RPC_Auth": "controlled synthetic service",
+    "browser_real_source_owned_IndexedDB_and_Web_Locks": true,
+    "browser_true_page_reload": true,
+    "browser_qualified_completion": "real product recovery controls with a guarded completion callback; actual full cohort publication separately tested",
+    "browser_source_inputs_sha256": "7a6d2afc2e15679db74b773e167fb70094490c61acefe25b567a8808c0eaeb0c",
+    "browser_artifact_manifest_sha256": "9abc8e9c3b6bc2e09c1ca567e62b4663d2e8fb3545736102f91a1c1756494246",
+    "browser_artifact_files": 1722,
+    "browser_console_or_uncaught_errors": 0,
+    "screenshots_inspected": true,
+    "client_TypeScript": "passed_8192_MiB_heap",
+    "targeted_ESLint": "passed_zero_warnings",
+    "source_contract_checks": 66,
+    "independent_source_verification": "recorded in local source-validation.json before preservation",
+    "temporary_API_grants_reclosed": true,
+    "runtime_credentials_removed": true,
+    "only_owned_services_removed": true,
+    "retained_source_database_untouched": true,
+    "hosted_acceptance": false,
+    "physical_phone_or_official_app_acceptance": false,
+    "logs": {
+      "client-final-tests.json": {
+        "path": "/private/tmp/family-b02g4c2-governance-20261204/client-final-tests.json",
+        "bytes": 545809,
+        "sha256": "37e9da14fe4ea870cdf680bca14fde6dc71b6eca2caee558fb6e6ab780f7a030"
+      },
+      "test-selection.json": {
+        "path": "/private/tmp/family-b02g4c2-governance-20261204/test-selection.json",
+        "bytes": 7334,
+        "sha256": "5beb957a7f6ca3bdb2e4ed511abe3b6d934c3934f1eed35a8cf22a69d238d88a"
+      },
+      "focused-final.json": {
+        "path": "/private/tmp/family-b02g4c2-governance-20261204/focused-final.json",
+        "bytes": 49256,
+        "sha256": "2e2d695be4c3f433c2161422911cf915f91b11a1164f2b4d5361d519402ae6ac"
+      },
+      "live-d/proof.json": {
+        "path": "/private/tmp/family-b02g4c2-governance-20261204/live-d/proof.json",
+        "bytes": 700,
+        "sha256": "3df305f6f342dd2fc244ec0ce29319808c5b295413173c5873276f5aa1f1762f"
+      },
+      "live-d/client-tests.json": {
+        "path": "/private/tmp/family-b02g4c2-governance-20261204/live-d/client-tests.json",
+        "bytes": 3812,
+        "sha256": "4acebf0b0f42839ca0d723b9f2994f2f162ecba015bb9ca85b5b2eae263e0314"
+      },
+      "live-d/services/cleanup-proof.json": {
+        "path": "/private/tmp/family-b02g4c2-governance-20261204/live-d/services/cleanup-proof.json",
+        "bytes": 108,
+        "sha256": "5243b201679818bfb4717a7728db5202117584d2bb2c8ad63e3e2af8d62ff4f2"
+      },
+      "live-d/frozen-source-sha256.json": {
+        "path": "/private/tmp/family-b02g4c2-governance-20261204/live-d/frozen-source-sha256.json",
+        "bytes": 3425,
+        "sha256": "5cca20607aa74e72fd8457903687eaec3a27d95351b6ed1020e65d843cbec0d7"
+      },
+      "browser-d/proof.json": {
+        "path": "/private/tmp/family-b02g4c2-governance-20261204/browser-d/proof.json",
+        "bytes": 1210,
+        "sha256": "15d062044910b5c2ac8da92e886462e2d540ffaaf29ab977ea062737c38dbfe3"
+      },
+      "browser-d/desktop-governance-cancel.png": {
+        "path": "/private/tmp/family-b02g4c2-governance-20261204/browser-d/desktop-governance-cancel.png",
+        "bytes": 55544,
+        "sha256": "80cb6cf9b447f37193d39768180a9137ca697935c8fabf950f98f2a7940a31fe"
+      },
+      "browser-d/phone-governance-cancel.png": {
+        "path": "/private/tmp/family-b02g4c2-governance-20261204/browser-d/phone-governance-cancel.png",
+        "bytes": 111979,
+        "sha256": "a07aa94b07b369f8eed0c00fd1af4cc86b9231a18e7d966dd60bea0ca0d9fb04"
+      },
+      "code-review.json": {
+        "path": "/private/tmp/family-b02g4c2-governance-20261204/code-review.json",
+        "bytes": 1823,
+        "sha256": "89a5191c2b39abb1866760d6e3b4015d517a7cfd948872e358332db83c79dc2c"
+      },
+      "source-tests.json": {
+        "path": "/private/tmp/family-b02g4c2-governance-20261204/source-tests.json",
+        "bytes": 327,
+        "sha256": "57f204290a481a5c3c402a4862105fd13406cfdd17d56b7151c2841bde6f847b"
+      },
+      "source-tests.log": {
+        "path": "/private/tmp/family-b02g4c2-governance-20261204/source-tests.log",
+        "bytes": 463,
+        "sha256": "3ac8e3b15b30624d096d275fead7f4114d09ec32102d5dee544848c4b1d68a4d"
+      },
+      "tsc-release.log": {
+        "path": "/private/tmp/family-b02g4c2-governance-20261204/tsc-release.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "lint-release.log": {
+        "path": "/private/tmp/family-b02g4c2-governance-20261204/lint-release.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "source_scope": {
+    "previous_private_exclusions": 1030,
+    "new_private_exclusions": 1,
+    "all_client_and_browser_sources_retained": true
+  },
+  "handover": "docs/family-integration/governance-original-native.md",
+  "local_stage": "/private/tmp/family-b02g4c2-governance-20261204",
+  "source_published": false,
+  "hosted_changes": false,
+  "execution_ready": false,
+  "default_native_v2_admission": false,
+  "production_schema": 240,
+  "next_unit": "B02g4c3",
+  "TREK_522_deferred": true
+}

@@ -1,5 +1,6 @@
 import { isTransportType, type TransportType } from '../supabase/tripReservations'
 import type { FamilyImportItem } from './types'
+import { importDateTime, importPrice } from './sourceValues'
 
 function asRecord(v: unknown): Record<string, unknown> | null {
   if (!v || typeof v !== 'object' || Array.isArray(v)) return null
@@ -41,19 +42,9 @@ function formatAddress(address: unknown): string | null {
   return joined || null
 }
 
-/** ISO date or date-time; keep date+time when present. */
+/** Preserve date-only, local and explicitly offset source values without inventing UTC. */
 export function toIsoish(v: unknown): string | null {
-  if (!v) return null
-  if (typeof v === 'string') {
-    const s = v.trim()
-    if (!s) return null
-    const m = s.match(/^(\d{4}-\d{2}-\d{2})(?:[T\s](\d{2}:\d{2}))?/)
-    if (!m) return null
-    return m[2] ? `${m[1]}T${m[2]}:00.000Z` : `${m[1]}T00:00:00.000Z`
-  }
-  const obj = asRecord(v)
-  if (obj && typeof obj['@value'] === 'string') return toIsoish(obj['@value'])
-  return null
+  return importDateTime(v)?.value ?? null
 }
 
 function named(v: unknown): { name: string | null; url: string | null; address: string | null } {
@@ -71,9 +62,7 @@ function item(
   partial: Omit<FamilyImportItem, 'needsReview'> & { needsReview?: boolean },
 ): FamilyImportItem {
   const title = partial.title.trim()
-  const needsReview = partial.needsReview
-    ?? (!title || (!partial.startsAt && !partial.endsAt))
-  return { ...partial, title: title || partial.sourceFileName, needsReview }
+  return { ...partial, title: title || partial.sourceFileName, needsReview: true }
 }
 
 function mapLodging(node: Record<string, unknown>, fileName: string): FamilyImportItem | null {
@@ -91,6 +80,7 @@ function mapLodging(node: Record<string, unknown>, fileName: string): FamilyImpo
     url: venue.url ?? str(node.url),
     venueName: title,
     sourceFileName: fileName,
+    price: importPrice(node),
   })
 }
 
@@ -109,6 +99,7 @@ function mapFood(node: Record<string, unknown>, fileName: string): FamilyImportI
     url: venue.url ?? str(node.url),
     venueName: title,
     sourceFileName: fileName,
+    price: importPrice(node),
   })
 }
 
@@ -129,6 +120,7 @@ function mapEvent(node: Record<string, unknown>, fileName: string): FamilyImport
     url: event.url ?? str(node.url),
     venueName: loc.name ?? title,
     sourceFileName: fileName,
+    price: importPrice(node),
   })
 }
 
@@ -172,6 +164,7 @@ function mapTransport(
     url: rf.url,
     venueName: rf.name,
     sourceFileName: fileName,
+    price: importPrice(node),
     needsReview: true,
     iataFrom: iataOf(flight?.departureAirport),
     iataTo: iataOf(flight?.arrivalAirport),

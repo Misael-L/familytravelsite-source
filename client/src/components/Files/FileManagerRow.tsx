@@ -1,3 +1,4 @@
+import { fileLifecyclePresentation,fileCleanupLabel } from './fileLifecyclePresentation'
 import { Trash2, ExternalLink, Download, MapPin, Ticket, StickyNote, Star, RotateCcw, Pencil } from 'lucide-react'
 import type { TripFile } from '../../types'
 import type { FileManagerState } from './useFileManager'
@@ -63,6 +64,7 @@ export function FileRow(p: FileManagerState & { file: TripFile; isTrash?: boolea
           </button>
         </div>
 
+        {isTrash&&fileCleanupLabel(file)&&<p role="status" className="text-xs text-content-muted">{fileCleanupLabel(file)}</p>}
         {file.description && (
           <p style={{ fontSize: 'calc(11.5px * var(--fs-scale-caption, 1))', color: 'var(--text-faint)', margin: '2px 0 0', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{file.description}</p>
         )}
@@ -71,6 +73,9 @@ export function FileRow(p: FileManagerState & { file: TripFile; isTrash?: boolea
           {!!file.file_size && <span style={{ fontSize: 'calc(11px * var(--fs-scale-caption, 1))', color: 'var(--text-faint)' }}>{formatSize(file.file_size)}</span>}
           <span style={{ fontSize: 'calc(11px * var(--fs-scale-caption, 1))', color: 'var(--text-faint)' }}>{formatDateWithLocale(file.created_at, locale)}</span>
 
+          {file.family_legacy_places?.map(p => (
+            <SourceBadge key={`legacy:${p.id}`} icon={MapPin} kind={t('files.sourcePlan')} label={p.name} />
+          ))}
           {linked.places.map(p => (
             <SourceBadge key={p.id} icon={MapPin} kind={t('files.sourcePlan')} label={p.name} />
           ))}
@@ -89,8 +94,8 @@ export function FileRow(p: FileManagerState & { file: TripFile; isTrash?: boolea
       <div className="file-actions" style={{ display: 'flex', gap: 2, flexShrink: 0 }}>
         {isTrash ? (
           <>
-            {can('file_delete', trip) && <RowAction label={t('files.restore') || 'Restore'} tone="success" onClick={() => handleRestore(file.id)}><RotateCcw size={14} /></RowAction>}
-            {can('file_delete', trip) && <RowAction label={t('common.delete')} tone="danger" onClick={() => handlePermanentDelete(file.id)}><Trash2 size={14} /></RowAction>}
+            {can('file_delete', trip) && fileLifecyclePresentation(file)?.restore!==false && <RowAction label={t('files.restore') || 'Restore'} tone="success" onClick={() => handleRestore(file.id)}><RotateCcw size={14} /></RowAction>}
+            {can('file_delete', trip) && fileLifecyclePresentation(file)?.purge!==false && <RowAction label={t('common.delete')} tone="danger" onClick={() => handlePermanentDelete(file.id)}><Trash2 size={14} /></RowAction>}
           </>
         ) : (
           <>

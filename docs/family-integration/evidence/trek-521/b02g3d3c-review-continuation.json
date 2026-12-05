@@ -1,0 +1,213 @@
+{
+  "format": "family-b02g3d3c-review-continuation.v1",
+  "date": "2026-12-04",
+  "unit": "B02g3d3c",
+  "status": "locally_qualified_source_re_review_and_separate_terminal_attempt_candidate",
+  "code_commit": "d11cc028a2b4bc86ea67ad04bb84bf7d615920e3",
+  "baseline_commit": "ed13de5f80e640f64ff8ec81f0955659716feaf3",
+  "qualified_scope": [
+    "Explicit source re-review appends a new entry in the same retained job. Earlier source review, native draft, original save and binary documents remain unchanged; document rows/bytes are shared rather than copied.",
+    "family.import-review.v4 stores strict forward-only single-successor history links, cross-checked against child previousItemId markers, parent source/draft revisions, document identity and exact bound/draft indexes. Older job generations refuse continuation fields/markers. Missing, duplicate, backward, incomplete or downgraded history refuses without deleting work.",
+    "One IndexedDB transaction appends the child and history index. Parent snapshot and current-leaf checks prevent stale/concurrent forms from creating two successors or overwriting earlier edits. Both child and index write failures roll back. The existing source/actor/Trip/private-session lifetime fences remain authoritative.",
+    "A separate save attempt requires a new original recovery check with a confirmed cancelled/rejected result. The strict original binding, hashed archived row/proof and absent queued original are independently checked; original metadata is compared again inside the append transaction. Unknown, pending, proposed, committed, changed, unavailable and session-ended results refuse.",
+    "Native recovery still checks historical bound entries without opening a creation context or redispatching them. Source edits, skips, native draft updates, legacy saves and native writes refuse historical entries. New ordinary/hotel/transport saves allocate distinct original and reservation identities under fresh native contexts.",
+    "The UI separately confirms creation of a new entry, resets source approvals and final native confirmation, shows earlier source choices/native edits read only, and opens the fresh source entry after terminal recovery. Earlier native payloads are kept for reference instead of being automatically transplanted into new allocations. Original source values/follow-ups remain available for explicit review.",
+    "Ordinary/hotel proposal withdrawal is reachable through the existing original cancellation protocol. A proposed booking alone cannot start another attempt. Rejection and cancellation retain their original records. Source selector accessible labels are explicit and browser-qualified.",
+    "Cold reopen preserves history and current-entry admission. Lossless original-work export retains history markers, both entries and original binary inputs without enabling automatic replay."
+  ],
+  "local_storage": {
+    "IndexedDB_schema": 15,
+    "new_tables": 0,
+    "new_indexes": 0,
+    "schema_migration_required": false,
+    "job_format": "family.import-review.v4",
+    "maximum_continuations_per_job": 64,
+    "maximum_parsed_root_items": 500,
+    "draft_format": "family.import-native-draft.v1",
+    "confirmation_format": "family.import-native-confirmation.v1",
+    "binding_format": "family.import-native-save.v1"
+  },
+  "admission_limits": {
+    "candidate_only": true,
+    "installed_in_application_startup": false,
+    "bookingImport": false,
+    "aiParsing": false,
+    "manual_transport_gate_unchanged": true,
+    "full_application_shell_and_hosted_acceptance_pending": true,
+    "requested_unqualified_file_or_cost_companions_still_block_whole_save": true,
+    "new_review_source_approvals": "Unchecked; each extracted field and requested follow-up needs explicit confirmation.",
+    "native_edit_carryover": "Earlier native edits remain read only alongside the new entry; fresh native details use the newly confirmed source and current native context. No old final receipt/command is copied.",
+    "legacy_records": "Historical binding readers remain supported for recovery. A new review entry requires a checked explicit source receipt; unsupported older raw review data is preserved and refused.",
+    "ordinary_publication": "Actual ordinary context default Direct/Propose behavior is unchanged. Transport Propose and remaining governance contexts are B02g4."
+  },
+  "validation": {
+    "client_tests": 906,
+    "new_continuation_cases": 32,
+    "source_contract_checks": 66,
+    "desktop_phone_browser_checks": 44,
+    "new_browser_continuation_checks": 14,
+    "client_TypeScript": "passed_8192_MiB_heap",
+    "targeted_ESLint": "passed_zero_warnings",
+    "git_diff_check": "passed",
+    "fixtures": "Actual source-owned IndexedDB/repository, extractor/retention, native writers, original queues/hashed archives, adapter/handlers and complete v8 reader/PlannerCohort publisher. RPC/Auth and ancillary reads are controlled fixtures. Installed Chrome exercises compiled shared candidate React UI/CSS and actual File/Blob/IndexedDB on desktop/phone.",
+    "browser_profiles": [
+      "desktop",
+      "phone"
+    ],
+    "browser_checks": [
+      "desktop/ordinary/shared-fields-and-fit",
+      "desktop/ordinary/confirmed-save-and-full-refresh",
+      "desktop/ordinary/same-original-recovery",
+      "desktop/hotel/shared-fields-and-fit",
+      "desktop/hotel/confirmed-save-and-full-refresh",
+      "desktop/hotel/same-original-recovery",
+      "desktop/transport/shared-fields-and-fit",
+      "desktop/transport/confirmed-save-and-full-refresh",
+      "desktop/transport/same-original-recovery",
+      "desktop/cold-reopen-kept-draft",
+      "desktop/lost-reply-original-kept",
+      "desktop/route-replacement-confirmation",
+      "desktop/proposal-is-not-publication",
+      "desktop/new-sign-in-explicit-revalidation",
+      "desktop/private-session-ended-clears-fields",
+      "desktop/re-review-explicit-and-earlier-edits-readable",
+      "desktop/cold-chain-reopen-and-fresh-confirmation",
+      "desktop/re-reviewed-entry-saves-with-shared-original-document",
+      "desktop/ordinary/cancelled-original-kept-and-new-attempt-saved",
+      "desktop/hotel/cancelled-original-kept-and-new-attempt-saved",
+      "desktop/transport/cancelled-original-kept-and-new-attempt-saved",
+      "desktop/rejection-permits-separate-confirmation-proposed-does-not",
+      "phone/ordinary/shared-fields-and-fit",
+      "phone/ordinary/confirmed-save-and-full-refresh",
+      "phone/ordinary/same-original-recovery",
+      "phone/hotel/shared-fields-and-fit",
+      "phone/hotel/confirmed-save-and-full-refresh",
+      "phone/hotel/same-original-recovery",
+      "phone/transport/shared-fields-and-fit",
+      "phone/transport/confirmed-save-and-full-refresh",
+      "phone/transport/same-original-recovery",
+      "phone/cold-reopen-kept-draft",
+      "phone/lost-reply-original-kept",
+      "phone/route-replacement-confirmation",
+      "phone/proposal-is-not-publication",
+      "phone/new-sign-in-explicit-revalidation",
+      "phone/private-session-ended-clears-fields",
+      "phone/re-review-explicit-and-earlier-edits-readable",
+      "phone/cold-chain-reopen-and-fresh-confirmation",
+      "phone/re-reviewed-entry-saves-with-shared-original-document",
+      "phone/ordinary/cancelled-original-kept-and-new-attempt-saved",
+      "phone/hotel/cancelled-original-kept-and-new-attempt-saved",
+      "phone/transport/cancelled-original-kept-and-new-attempt-saved",
+      "phone/rejection-permits-separate-confirmation-proposed-does-not"
+    ],
+    "browser_uncaught_errors": 0,
+    "hosted_calls": 0,
+    "new_real_SQL_or_Auth_acceptance": false,
+    "physical_phone_or_official_app_acceptance": false,
+    "logs": {
+      "tests-qualified.log": {
+        "path": "/private/tmp/family-b02g3d3c-import-20261204/tests-qualified.log",
+        "bytes": 3053,
+        "sha256": "3bb82bde0c372e5d0ac740406b8126c9c4b316dd76c03e4aa4f2441242d34dfe"
+      },
+      "test-selection.json": {
+        "path": "/private/tmp/family-b02g3d3c-import-20261204/test-selection.json",
+        "bytes": 3989,
+        "sha256": "95d5c6037da44677e127ac56bfe59c6553d93c2a2aac0240ced4f6d162545d94"
+      },
+      "typescript-qualified.log": {
+        "path": "/private/tmp/family-b02g3d3c-import-20261204/typescript-qualified.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "lint-qualified.log": {
+        "path": "/private/tmp/family-b02g3d3c-import-20261204/lint-qualified.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "lint-selection.json": {
+        "path": "/private/tmp/family-b02g3d3c-import-20261204/lint-selection.json",
+        "bytes": 1619,
+        "sha256": "0d6224bd1e4529dce9080d44eddbe69b2c0a06cc7968394f13982282102ddae0"
+      },
+      "source-tests.log": {
+        "path": "/private/tmp/family-b02g3d3c-import-20261204/source-tests.log",
+        "bytes": 672,
+        "sha256": "73583268cbfae8d989b86a5bce961321ff6efa3b5c36e7376c68b774bf7be10d"
+      },
+      "reviewed-application-files.json": {
+        "path": "/private/tmp/family-b02g3d3c-import-20261204/reviewed-application-files.json",
+        "bytes": 1431,
+        "sha256": "ab09de5f6e09c8121dd2061d3ab696cb689e18b0dc286a8a4494b24136bff874"
+      },
+      "browser-final.log": {
+        "path": "/private/tmp/family-b02g3d3c-import-20261204/browser-final.log",
+        "bytes": 5023,
+        "sha256": "ec77dcb340eaf890c498ccc8b52043312e48b6bebd9c818626052feb82f20429"
+      },
+      "browser-final/proof.json": {
+        "path": "/private/tmp/family-b02g3d3c-import-20261204/browser-final/proof.json",
+        "bytes": 2664,
+        "sha256": "c6b07e5a61966145354f0d80fd4687a38670934013d6d1d8c5c39ccf1830b26a"
+      }
+    },
+    "screenshots": {
+      "desktop-earlier-work.png": {
+        "path": "/private/tmp/family-b02g3d3c-import-20261204/browser-final/desktop-earlier-work.png",
+        "bytes": 99475,
+        "sha256": "0089e881034ec44fa0bba776c608dd409847e585ee92b005807096e93db0e430"
+      },
+      "desktop-hotel.png": {
+        "path": "/private/tmp/family-b02g3d3c-import-20261204/browser-final/desktop-hotel.png",
+        "bytes": 85334,
+        "sha256": "ccd2648665dbc36aacb71859e68e39232ba4a58e81c979659303a6104451a93a"
+      },
+      "desktop-ordinary.png": {
+        "path": "/private/tmp/family-b02g3d3c-import-20261204/browser-final/desktop-ordinary.png",
+        "bytes": 67215,
+        "sha256": "479a880652ee47b721662198a3acf63bfb39604b66d2a229f79d0cfab1414316"
+      },
+      "desktop-transport.png": {
+        "path": "/private/tmp/family-b02g3d3c-import-20261204/browser-final/desktop-transport.png",
+        "bytes": 69123,
+        "sha256": "9b5c36f10c62635264fab3b625fb52b44da7f1be0a837bdd4cf9d3bffb91abab"
+      },
+      "phone-earlier-work.png": {
+        "path": "/private/tmp/family-b02g3d3c-import-20261204/browser-final/phone-earlier-work.png",
+        "bytes": 181377,
+        "sha256": "716066c0e7aae267ba67c583afdf64d0ef8d24194da1e32ffc7bc99708a6e5b0"
+      },
+      "phone-hotel.png": {
+        "path": "/private/tmp/family-b02g3d3c-import-20261204/browser-final/phone-hotel.png",
+        "bytes": 127797,
+        "sha256": "ed70c0cd27ca90ed39a710ffe407fdd8e701e6898ee9be2bce7cb3c652cba35c"
+      },
+      "phone-ordinary.png": {
+        "path": "/private/tmp/family-b02g3d3c-import-20261204/browser-final/phone-ordinary.png",
+        "bytes": 113375,
+        "sha256": "527a75d4d4d9b377977251051b8b7d20fdcf1fd3671fcb76920b312528d767c6"
+      },
+      "phone-transport.png": {
+        "path": "/private/tmp/family-b02g3d3c-import-20261204/browser-final/phone-transport.png",
+        "bytes": 127538,
+        "sha256": "5b434dc0b24341af3527b02d3661162c405d67de11184acb000c105c9ccc794f"
+      }
+    }
+  },
+  "production": {
+    "changed": false,
+    "Cloudflare_version": "1baab22c-54df-4b6c-9c7a-2d2caa45b54a",
+    "Supabase_schema": 240,
+    "public_source_tag": "source-20261204-cfab67c",
+    "hosted_calls": 0
+  },
+  "Supabase_migrations_added": 0,
+  "Edge_updates": 0,
+  "website_rebuilt": false,
+  "local_browser_fixture_built": true,
+  "source_published": false,
+  "execution_ready": false,
+  "full_import_qualified": false,
+  "next": "B02g4: qualify automation, transport Propose and remaining general governance contexts; keep unconfigured AI/providers unavailable. Complete requested B02h/B03/B04 companions and B02g5 full retained application/hosted flow and release qualification before changing import gates or production. TREK v5.2.2 remains deferred.",
+  "handover": "docs/family-integration/booking-import-review-continuation.md"
+}

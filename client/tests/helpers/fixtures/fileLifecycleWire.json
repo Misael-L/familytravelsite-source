@@ -1,0 +1,699 @@
+{
+  "active_context": {
+    "scope": {
+      "layer": "published",
+      "trip_id": "b714d8c0-ec13-40fb-af0c-0a63312d07ac",
+      "user_id": "5584aa76-0f3a-4f90-a616-4f29535d1a14",
+      "version": 1,
+      "family_id": "cf9fcd43-12c6-455b-a19d-843dcb773b1b",
+      "person_id": "53d1c4a8-08fc-4249-acd0-e98875ac4f4f",
+      "session_id": "a5ba94fa-6814-4b46-8e75-a082b666fb36"
+    },
+    "state": {
+      "file": {
+        "id": "9528474e-fcd1-46ff-a130-cb527b44e922",
+        "links": [],
+        "starred": false,
+        "trip_id": "b714d8c0-ec13-40fb-af0c-0a63312d07ac",
+        "mime_type": "application/pdf",
+        "created_at": "2026-12-05T00:01:20.098987+00:00",
+        "deleted_at": null,
+        "size_bytes": 123,
+        "description": null,
+        "uploaded_by": "53d1c4a8-08fc-4249-acd0-e98875ac4f4f",
+        "storage_path": "cf9fcd43-12c6-455b-a19d-843dcb773b1b/b714d8c0-ec13-40fb-af0c-0a63312d07ac/9528474e-fcd1-46ff-a130-cb527b44e922_ticket.pdf",
+        "original_name": "Synthetic ticket.pdf",
+        "purge_enqueued_at": null
+      },
+      "phase": "active",
+      "cleanup": null,
+      "purge_started": false,
+      "day_recovery_held": false,
+      "object_registered": true
+    },
+    "format": "family.trip-file-lifecycle-context.v1",
+    "file_id": "9528474e-fcd1-46ff-a130-cb527b44e922",
+    "admission": {
+      "purge": false,
+      "trash": true,
+      "restore": true
+    },
+    "observation": {
+      "state_sha256": "4db3ec02007ff5212313fe3f4b13d87d09e477c17e3daa5e1ac820f36f615545",
+      "trip_revision": 3
+    },
+    "native_controls": false
+  },
+  "trash_command": {
+    "format": "family.trip-file-lifecycle-command.v1",
+    "scope": {
+      "layer": "published",
+      "trip_id": "67494dd2-23cd-45e9-9bb9-85ead0ff8e2c",
+      "user_id": "5584aa76-0f3a-4f90-a616-4f29535d1a14",
+      "version": 1,
+      "family_id": "cf9fcd43-12c6-455b-a19d-843dcb773b1b",
+      "person_id": "53d1c4a8-08fc-4249-acd0-e98875ac4f4f",
+      "session_id": "a5ba94fa-6814-4b46-8e75-a082b666fb36"
+    },
+    "operation_id": "a9cc4239-4ff3-4969-8547-7fe4ca974bbb",
+    "file_id": "0c4dc753-7296-4475-85f0-f0c03586188f",
+    "observation": {
+      "state_sha256": "68367c79cdce6141a4c405932a85fb743d4791e08981435e340132f46a1dc37e",
+      "trip_revision": 5
+    },
+    "action": "trash"
+  },
+  "trash_receipt": {
+    "state": "published",
+    "action": "trash",
+    "format": "family.trip-file-lifecycle-receipt.v1",
+    "changed": true,
+    "file_id": "0c4dc753-7296-4475-85f0-f0c03586188f",
+    "trip_id": "67494dd2-23cd-45e9-9bb9-85ead0ff8e2c",
+    "phase_after": "trashed",
+    "operation_id": "a9cc4239-4ff3-4969-8547-7fe4ca974bbb",
+    "bytes_deleted": false,
+    "state_sha256_after": "495ff3ff1643caed78fb20299532e62cc134a2c343b115dc915bb49b4841227c",
+    "trip_revision_after": 6,
+    "trip_revision_before": 5,
+    "read_current_required": true
+  },
+  "trashed_context": {
+    "scope": {
+      "layer": "published",
+      "trip_id": "67494dd2-23cd-45e9-9bb9-85ead0ff8e2c",
+      "user_id": "5584aa76-0f3a-4f90-a616-4f29535d1a14",
+      "version": 1,
+      "family_id": "cf9fcd43-12c6-455b-a19d-843dcb773b1b",
+      "person_id": "53d1c4a8-08fc-4249-acd0-e98875ac4f4f",
+      "session_id": "a5ba94fa-6814-4b46-8e75-a082b666fb36"
+    },
+    "state": {
+      "file": {
+        "id": "0c4dc753-7296-4475-85f0-f0c03586188f",
+        "links": [
+          {
+            "id": "4b065e4a-8be1-46a6-afb3-426b6a25ebb5",
+            "kind": "reservation",
+            "target_id": "dfb403ab-7509-42fa-ba41-ecb4bb5e08a2"
+          }
+        ],
+        "starred": false,
+        "trip_id": "67494dd2-23cd-45e9-9bb9-85ead0ff8e2c",
+        "mime_type": "application/pdf",
+        "created_at": "2026-12-05T00:01:21.323396+00:00",
+        "deleted_at": "2026-12-05T00:01:21.59727+00:00",
+        "size_bytes": 123,
+        "description": null,
+        "uploaded_by": "53d1c4a8-08fc-4249-acd0-e98875ac4f4f",
+        "storage_path": "cf9fcd43-12c6-455b-a19d-843dcb773b1b/67494dd2-23cd-45e9-9bb9-85ead0ff8e2c/0c4dc753-7296-4475-85f0-f0c03586188f_ticket.pdf",
+        "original_name": "Synthetic ticket.pdf",
+        "purge_enqueued_at": null
+      },
+      "phase": "trashed",
+      "cleanup": null,
+      "purge_started": false,
+      "day_recovery_held": false,
+      "object_registered": true
+    },
+    "format": "family.trip-file-lifecycle-context.v1",
+    "file_id": "0c4dc753-7296-4475-85f0-f0c03586188f",
+    "admission": {
+      "purge": false,
+      "trash": true,
+      "restore": true
+    },
+    "observation": {
+      "state_sha256": "495ff3ff1643caed78fb20299532e62cc134a2c343b115dc915bb49b4841227c",
+      "trip_revision": 6
+    },
+    "native_controls": false
+  },
+  "restore_command": {
+    "format": "family.trip-file-lifecycle-command.v1",
+    "scope": {
+      "layer": "published",
+      "trip_id": "bc3cd181-6d9c-43c7-8ad8-221656985f07",
+      "user_id": "5584aa76-0f3a-4f90-a616-4f29535d1a14",
+      "version": 1,
+      "family_id": "cf9fcd43-12c6-455b-a19d-843dcb773b1b",
+      "person_id": "53d1c4a8-08fc-4249-acd0-e98875ac4f4f",
+      "session_id": "a5ba94fa-6814-4b46-8e75-a082b666fb36"
+    },
+    "operation_id": "d82e4287-d8a8-4eb6-964d-3ca620ebe567",
+    "file_id": "c44bc584-5314-4e47-8246-77674ffb1f4c",
+    "observation": {
+      "state_sha256": "858414cb2793f70be480f08204b775dd8ddb4b4ab687b960b18b98ea4abb6039",
+      "trip_revision": 4
+    },
+    "action": "restore"
+  },
+  "restore_receipt": {
+    "state": "published",
+    "action": "restore",
+    "format": "family.trip-file-lifecycle-receipt.v1",
+    "changed": true,
+    "file_id": "c44bc584-5314-4e47-8246-77674ffb1f4c",
+    "trip_id": "bc3cd181-6d9c-43c7-8ad8-221656985f07",
+    "phase_after": "active",
+    "operation_id": "d82e4287-d8a8-4eb6-964d-3ca620ebe567",
+    "bytes_deleted": false,
+    "state_sha256_after": "5960ed7b5741729b012a7d3c8f313581504abe1c612b04045fb1d889c81daccf",
+    "trip_revision_after": 5,
+    "trip_revision_before": 4,
+    "read_current_required": true
+  },
+  "purge_command": {
+    "format": "family.trip-file-lifecycle-command.v1",
+    "scope": {
+      "layer": "published",
+      "trip_id": "f9bb219a-0914-4a4d-9adc-2d491f9df563",
+      "user_id": "5584aa76-0f3a-4f90-a616-4f29535d1a14",
+      "version": 1,
+      "family_id": "cf9fcd43-12c6-455b-a19d-843dcb773b1b",
+      "person_id": "53d1c4a8-08fc-4249-acd0-e98875ac4f4f",
+      "session_id": "a5ba94fa-6814-4b46-8e75-a082b666fb36"
+    },
+    "operation_id": "a9996f87-bc00-4c08-ba0f-de330ee8e7d8",
+    "file_id": "2f1dbe77-f996-4306-9824-a6159767a0eb",
+    "observation": {
+      "state_sha256": "ee1045b255d4722c30e88126ee21b8f8f189fc68bdffa6080dc67af8c95a02cf",
+      "trip_revision": 4
+    },
+    "action": "purge"
+  },
+  "purge_receipt": {
+    "state": "published",
+    "action": "purge",
+    "format": "family.trip-file-lifecycle-receipt.v1",
+    "changed": true,
+    "file_id": "2f1dbe77-f996-4306-9824-a6159767a0eb",
+    "trip_id": "f9bb219a-0914-4a4d-9adc-2d491f9df563",
+    "phase_after": "purge_queued",
+    "operation_id": "a9996f87-bc00-4c08-ba0f-de330ee8e7d8",
+    "bytes_deleted": false,
+    "state_sha256_after": "e833ea7abcf2444a6a99fb90758dd401e25a8a81d2041cb1ce67ab04280b4a3e",
+    "trip_revision_after": 5,
+    "trip_revision_before": 4,
+    "read_current_required": true
+  },
+  "queued_context": {
+    "scope": {
+      "layer": "published",
+      "trip_id": "f9bb219a-0914-4a4d-9adc-2d491f9df563",
+      "user_id": "5584aa76-0f3a-4f90-a616-4f29535d1a14",
+      "version": 1,
+      "family_id": "cf9fcd43-12c6-455b-a19d-843dcb773b1b",
+      "person_id": "53d1c4a8-08fc-4249-acd0-e98875ac4f4f",
+      "session_id": "a5ba94fa-6814-4b46-8e75-a082b666fb36"
+    },
+    "state": {
+      "file": {
+        "id": "2f1dbe77-f996-4306-9824-a6159767a0eb",
+        "links": [],
+        "starred": false,
+        "trip_id": "f9bb219a-0914-4a4d-9adc-2d491f9df563",
+        "mime_type": "application/pdf",
+        "created_at": "2026-12-05T00:01:24.980945+00:00",
+        "deleted_at": "2026-12-05T00:01:25.145238+00:00",
+        "size_bytes": 123,
+        "description": null,
+        "uploaded_by": "53d1c4a8-08fc-4249-acd0-e98875ac4f4f",
+        "storage_path": "cf9fcd43-12c6-455b-a19d-843dcb773b1b/f9bb219a-0914-4a4d-9adc-2d491f9df563/2f1dbe77-f996-4306-9824-a6159767a0eb_ticket.pdf",
+        "original_name": "Synthetic ticket.pdf",
+        "purge_enqueued_at": "2026-12-05T00:01:25.159937+00:00"
+      },
+      "phase": "purge_queued",
+      "cleanup": {
+        "id": "cdeee758-b709-44da-8c2b-abf7bad1ff81",
+        "status": "pending",
+        "delete_armed": false,
+        "completion_reason": null
+      },
+      "purge_started": false,
+      "day_recovery_held": false,
+      "object_registered": true
+    },
+    "format": "family.trip-file-lifecycle-context.v1",
+    "file_id": "2f1dbe77-f996-4306-9824-a6159767a0eb",
+    "admission": {
+      "purge": true,
+      "trash": true,
+      "restore": true
+    },
+    "observation": {
+      "state_sha256": "e833ea7abcf2444a6a99fb90758dd401e25a8a81d2041cb1ce67ab04280b4a3e",
+      "trip_revision": 5
+    },
+    "native_controls": false
+  },
+  "deleting_context": {
+    "scope": {
+      "layer": "published",
+      "trip_id": "623573e8-f291-4a48-9662-d2639cafa018",
+      "user_id": "5584aa76-0f3a-4f90-a616-4f29535d1a14",
+      "version": 1,
+      "family_id": "cf9fcd43-12c6-455b-a19d-843dcb773b1b",
+      "person_id": "53d1c4a8-08fc-4249-acd0-e98875ac4f4f",
+      "session_id": "a5ba94fa-6814-4b46-8e75-a082b666fb36"
+    },
+    "state": {
+      "file": {
+        "id": "3a83534b-83c7-4950-91f5-62fb9ad63bcc",
+        "links": [],
+        "starred": false,
+        "trip_id": "623573e8-f291-4a48-9662-d2639cafa018",
+        "mime_type": "application/pdf",
+        "created_at": "2026-12-05T00:01:27.240032+00:00",
+        "deleted_at": "2026-12-05T00:01:27.303388+00:00",
+        "size_bytes": 123,
+        "description": null,
+        "uploaded_by": "53d1c4a8-08fc-4249-acd0-e98875ac4f4f",
+        "storage_path": "cf9fcd43-12c6-455b-a19d-843dcb773b1b/623573e8-f291-4a48-9662-d2639cafa018/3a83534b-83c7-4950-91f5-62fb9ad63bcc_ticket.pdf",
+        "original_name": "Synthetic ticket.pdf",
+        "purge_enqueued_at": "2026-12-05T00:01:27.316855+00:00"
+      },
+      "phase": "deleting",
+      "cleanup": {
+        "id": "40b050f8-1a49-494d-8e4d-f8e392b1a601",
+        "status": "processing",
+        "delete_armed": true,
+        "completion_reason": null
+      },
+      "purge_started": true,
+      "day_recovery_held": false,
+      "object_registered": true
+    },
+    "format": "family.trip-file-lifecycle-context.v1",
+    "file_id": "3a83534b-83c7-4950-91f5-62fb9ad63bcc",
+    "admission": {
+      "purge": true,
+      "trash": true,
+      "restore": false
+    },
+    "observation": {
+      "state_sha256": "79221cc34170c21ef4962897f3c8f974f12892c033d369cdd379025eea12d999",
+      "trip_revision": 5
+    },
+    "native_controls": false
+  },
+  "day_held_context": {
+    "scope": {
+      "layer": "published",
+      "trip_id": "bdd25d67-64c9-44d6-9181-b921b50ac7bc",
+      "user_id": "5584aa76-0f3a-4f90-a616-4f29535d1a14",
+      "version": 1,
+      "family_id": "cf9fcd43-12c6-455b-a19d-843dcb773b1b",
+      "person_id": "53d1c4a8-08fc-4249-acd0-e98875ac4f4f",
+      "session_id": "a5ba94fa-6814-4b46-8e75-a082b666fb36"
+    },
+    "state": {
+      "file": {
+        "id": "0c8155c6-ed8f-418b-b5cc-99fc1869e222",
+        "links": [],
+        "starred": false,
+        "trip_id": "bdd25d67-64c9-44d6-9181-b921b50ac7bc",
+        "mime_type": "application/pdf",
+        "created_at": "2026-12-05T00:01:29.97149+00:00",
+        "deleted_at": "2026-12-05T00:01:30.1785+00:00",
+        "size_bytes": 123,
+        "description": null,
+        "uploaded_by": "53d1c4a8-08fc-4249-acd0-e98875ac4f4f",
+        "storage_path": "cf9fcd43-12c6-455b-a19d-843dcb773b1b/bdd25d67-64c9-44d6-9181-b921b50ac7bc/0c8155c6-ed8f-418b-b5cc-99fc1869e222_ticket.pdf",
+        "original_name": "Synthetic ticket.pdf",
+        "purge_enqueued_at": null
+      },
+      "phase": "trashed",
+      "cleanup": null,
+      "purge_started": false,
+      "day_recovery_held": true,
+      "object_registered": true
+    },
+    "format": "family.trip-file-lifecycle-context.v1",
+    "file_id": "0c8155c6-ed8f-418b-b5cc-99fc1869e222",
+    "admission": {
+      "purge": false,
+      "trash": true,
+      "restore": true
+    },
+    "observation": {
+      "state_sha256": "be60b13be9c07cb6188cc580af540ec3a54dffa95bbaf593bd8cf26dc565a52a",
+      "trip_revision": 6
+    },
+    "native_controls": false
+  },
+  "cancelled_command": {
+    "format": "family.trip-file-lifecycle-command.v1",
+    "scope": {
+      "layer": "published",
+      "trip_id": "c366a40e-6e73-4193-b4d2-c8f196691e02",
+      "user_id": "5584aa76-0f3a-4f90-a616-4f29535d1a14",
+      "version": 1,
+      "family_id": "cf9fcd43-12c6-455b-a19d-843dcb773b1b",
+      "person_id": "53d1c4a8-08fc-4249-acd0-e98875ac4f4f",
+      "session_id": "a5ba94fa-6814-4b46-8e75-a082b666fb36"
+    },
+    "operation_id": "89c5f526-7dde-4db5-86db-f34cb89a5fd2",
+    "file_id": "ae559041-ef41-4a9d-b39b-c0ee0170a793",
+    "observation": {
+      "state_sha256": "7908f274d90d2759a78096f084cb5d743fc8a6b2cc25b8d5d73c730d95e7e435",
+      "trip_revision": 3
+    },
+    "action": "trash"
+  },
+  "cancelled_outcome": {
+    "status": "cancelled",
+    "acknowledgement": null
+  },
+  "unknown_outcome": {
+    "status": "unknown",
+    "acknowledgement": null
+  },
+  "active_view": {
+    "files": [],
+    "scope": {
+      "layer": "published",
+      "trip_id": "12c90c96-4256-4526-8427-a0615eb8b74a",
+      "user_id": "5584aa76-0f3a-4f90-a616-4f29535d1a14",
+      "version": 1,
+      "family_id": "cf9fcd43-12c6-455b-a19d-843dcb773b1b",
+      "person_id": "53d1c4a8-08fc-4249-acd0-e98875ac4f4f",
+      "session_id": "a5ba94fa-6814-4b46-8e75-a082b666fb36"
+    },
+    "trash": false,
+    "format": "family.trip-files-lifecycle-view.v1",
+    "trip_revision": 4,
+    "native_controls": false
+  },
+  "trash_view": {
+    "files": [
+      {
+        "scope": {
+          "layer": "published",
+          "trip_id": "12c90c96-4256-4526-8427-a0615eb8b74a",
+          "user_id": "5584aa76-0f3a-4f90-a616-4f29535d1a14",
+          "version": 1,
+          "family_id": "cf9fcd43-12c6-455b-a19d-843dcb773b1b",
+          "person_id": "53d1c4a8-08fc-4249-acd0-e98875ac4f4f",
+          "session_id": "a5ba94fa-6814-4b46-8e75-a082b666fb36"
+        },
+        "state": {
+          "file": {
+            "id": "f96f3343-fd92-4abf-936b-60dc32283e68",
+            "links": [],
+            "starred": false,
+            "trip_id": "12c90c96-4256-4526-8427-a0615eb8b74a",
+            "mime_type": "application/pdf",
+            "created_at": "2026-12-05T00:02:00.53325+00:00",
+            "deleted_at": "2026-12-05T00:02:00.617271+00:00",
+            "size_bytes": 123,
+            "description": null,
+            "uploaded_by": "53d1c4a8-08fc-4249-acd0-e98875ac4f4f",
+            "storage_path": "cf9fcd43-12c6-455b-a19d-843dcb773b1b/12c90c96-4256-4526-8427-a0615eb8b74a/f96f3343-fd92-4abf-936b-60dc32283e68_ticket.pdf",
+            "original_name": "Synthetic ticket.pdf",
+            "purge_enqueued_at": null
+          },
+          "phase": "trashed",
+          "cleanup": null,
+          "purge_started": false,
+          "day_recovery_held": false,
+          "object_registered": true
+        },
+        "format": "family.trip-file-lifecycle-context.v1",
+        "file_id": "f96f3343-fd92-4abf-936b-60dc32283e68",
+        "admission": {
+          "purge": true,
+          "trash": true,
+          "restore": true
+        },
+        "observation": {
+          "state_sha256": "1fba9fc03ae0787b7a8a94718a698e6d867941e3bfd8fd5bf0200bcf5dfc9edc",
+          "trip_revision": 4
+        },
+        "native_controls": false
+      }
+    ],
+    "scope": {
+      "layer": "published",
+      "trip_id": "12c90c96-4256-4526-8427-a0615eb8b74a",
+      "user_id": "5584aa76-0f3a-4f90-a616-4f29535d1a14",
+      "version": 1,
+      "family_id": "cf9fcd43-12c6-455b-a19d-843dcb773b1b",
+      "person_id": "53d1c4a8-08fc-4249-acd0-e98875ac4f4f",
+      "session_id": "a5ba94fa-6814-4b46-8e75-a082b666fb36"
+    },
+    "trash": true,
+    "format": "family.trip-files-lifecycle-view.v1",
+    "trip_revision": 4,
+    "native_controls": false
+  },
+  "retry_context": {
+    "scope": {
+      "layer": "published",
+      "trip_id": "ac8fd8f2-80a6-487f-bbc7-8be614de2eb0",
+      "user_id": "5584aa76-0f3a-4f90-a616-4f29535d1a14",
+      "version": 1,
+      "family_id": "cf9fcd43-12c6-455b-a19d-843dcb773b1b",
+      "person_id": "53d1c4a8-08fc-4249-acd0-e98875ac4f4f",
+      "session_id": "a5ba94fa-6814-4b46-8e75-a082b666fb36"
+    },
+    "state": {
+      "file": {
+        "id": "f29b31a9-011f-416f-ac9a-60ef5d10dd2e",
+        "links": [],
+        "starred": false,
+        "trip_id": "ac8fd8f2-80a6-487f-bbc7-8be614de2eb0",
+        "mime_type": "application/pdf",
+        "created_at": "2026-12-05T00:02:02.078004+00:00",
+        "deleted_at": "2026-12-05T00:02:02.141204+00:00",
+        "size_bytes": 123,
+        "description": null,
+        "uploaded_by": "53d1c4a8-08fc-4249-acd0-e98875ac4f4f",
+        "storage_path": "cf9fcd43-12c6-455b-a19d-843dcb773b1b/ac8fd8f2-80a6-487f-bbc7-8be614de2eb0/f29b31a9-011f-416f-ac9a-60ef5d10dd2e_ticket.pdf",
+        "original_name": "Synthetic ticket.pdf",
+        "purge_enqueued_at": "2026-12-05T00:02:02.155895+00:00"
+      },
+      "phase": "purge_retry",
+      "cleanup": {
+        "id": "29532bbd-eafd-4544-83b1-683df39a8e6f",
+        "status": "retry",
+        "delete_armed": false,
+        "completion_reason": null
+      },
+      "purge_started": true,
+      "day_recovery_held": false,
+      "object_registered": true
+    },
+    "format": "family.trip-file-lifecycle-context.v1",
+    "file_id": "f29b31a9-011f-416f-ac9a-60ef5d10dd2e",
+    "admission": {
+      "purge": true,
+      "trash": true,
+      "restore": false
+    },
+    "observation": {
+      "state_sha256": "0fca7400bcb26181c84b08fb61a7e061de958dedc1894466d610324431ea3afd",
+      "trip_revision": 5
+    },
+    "native_controls": false
+  },
+  "failed_context": {
+    "scope": {
+      "layer": "published",
+      "trip_id": "ac8fd8f2-80a6-487f-bbc7-8be614de2eb0",
+      "user_id": "5584aa76-0f3a-4f90-a616-4f29535d1a14",
+      "version": 1,
+      "family_id": "cf9fcd43-12c6-455b-a19d-843dcb773b1b",
+      "person_id": "53d1c4a8-08fc-4249-acd0-e98875ac4f4f",
+      "session_id": "a5ba94fa-6814-4b46-8e75-a082b666fb36"
+    },
+    "state": {
+      "file": {
+        "id": "f29b31a9-011f-416f-ac9a-60ef5d10dd2e",
+        "links": [],
+        "starred": false,
+        "trip_id": "ac8fd8f2-80a6-487f-bbc7-8be614de2eb0",
+        "mime_type": "application/pdf",
+        "created_at": "2026-12-05T00:02:02.078004+00:00",
+        "deleted_at": "2026-12-05T00:02:02.141204+00:00",
+        "size_bytes": 123,
+        "description": null,
+        "uploaded_by": "53d1c4a8-08fc-4249-acd0-e98875ac4f4f",
+        "storage_path": "cf9fcd43-12c6-455b-a19d-843dcb773b1b/ac8fd8f2-80a6-487f-bbc7-8be614de2eb0/f29b31a9-011f-416f-ac9a-60ef5d10dd2e_ticket.pdf",
+        "original_name": "Synthetic ticket.pdf",
+        "purge_enqueued_at": "2026-12-05T00:02:02.155895+00:00"
+      },
+      "phase": "purge_failed",
+      "cleanup": {
+        "id": "29532bbd-eafd-4544-83b1-683df39a8e6f",
+        "status": "dead_letter",
+        "delete_armed": false,
+        "completion_reason": null
+      },
+      "purge_started": true,
+      "day_recovery_held": false,
+      "object_registered": true
+    },
+    "format": "family.trip-file-lifecycle-context.v1",
+    "file_id": "f29b31a9-011f-416f-ac9a-60ef5d10dd2e",
+    "admission": {
+      "purge": false,
+      "trash": true,
+      "restore": false
+    },
+    "observation": {
+      "state_sha256": "b68c0134902a23081abefe5605874d2479adb1e41b64e9337094056b12c2bab0",
+      "trip_revision": 5
+    },
+    "native_controls": false
+  },
+  "metadata_trashed_context": {
+    "scope": {
+      "layer": "published",
+      "trip_id": "335eee82-46c2-45c8-873d-5f2d925333bc",
+      "user_id": "5584aa76-0f3a-4f90-a616-4f29535d1a14",
+      "version": 1,
+      "family_id": "cf9fcd43-12c6-455b-a19d-843dcb773b1b",
+      "person_id": "53d1c4a8-08fc-4249-acd0-e98875ac4f4f",
+      "session_id": "a5ba94fa-6814-4b46-8e75-a082b666fb36"
+    },
+    "state": {
+      "file": {
+        "id": "935504a4-a00b-4294-980d-b5fade9fcf4c",
+        "links": [],
+        "starred": false,
+        "trip_id": "335eee82-46c2-45c8-873d-5f2d925333bc",
+        "mime_type": "application/pdf",
+        "created_at": "2026-12-05T00:02:04.962268+00:00",
+        "deleted_at": "2026-12-05T00:02:05.044077+00:00",
+        "size_bytes": 123,
+        "description": "Keep this committed original",
+        "uploaded_by": "53d1c4a8-08fc-4249-acd0-e98875ac4f4f",
+        "storage_path": "cf9fcd43-12c6-455b-a19d-843dcb773b1b/335eee82-46c2-45c8-873d-5f2d925333bc/935504a4-a00b-4294-980d-b5fade9fcf4c_ticket.pdf",
+        "original_name": "Synthetic ticket.pdf",
+        "purge_enqueued_at": null
+      },
+      "phase": "trashed",
+      "cleanup": null,
+      "purge_started": false,
+      "day_recovery_held": false,
+      "object_registered": true
+    },
+    "format": "family.trip-file-lifecycle-context.v1",
+    "file_id": "935504a4-a00b-4294-980d-b5fade9fcf4c",
+    "admission": {
+      "purge": true,
+      "trash": true,
+      "restore": true
+    },
+    "observation": {
+      "state_sha256": "9e7906c52e94c8d6c5db2b727c400ddc9a23da07bec125cea817fd2bc0f7f1ba",
+      "trip_revision": 5
+    },
+    "native_controls": false
+  },
+  "purged_context": {
+    "scope": {
+      "layer": "published",
+      "trip_id": "997d4c33-62f4-4a22-b1ae-650472677b50",
+      "user_id": "5584aa76-0f3a-4f90-a616-4f29535d1a14",
+      "version": 1,
+      "family_id": "cf9fcd43-12c6-455b-a19d-843dcb773b1b",
+      "person_id": "53d1c4a8-08fc-4249-acd0-e98875ac4f4f",
+      "session_id": "a5ba94fa-6814-4b46-8e75-a082b666fb36"
+    },
+    "state": {
+      "file": null,
+      "phase": "purged",
+      "cleanup": {
+        "id": "7fe341b7-e1a9-4bb2-a7bf-78f5f819f7a3",
+        "status": "done",
+        "delete_armed": true,
+        "completion_reason": "deleted"
+      },
+      "purge_started": true,
+      "day_recovery_held": false,
+      "object_registered": false
+    },
+    "format": "family.trip-file-lifecycle-context.v1",
+    "file_id": "62b5b1cd-7792-4974-a1b6-269d02e371f4",
+    "admission": {
+      "purge": false,
+      "trash": false,
+      "restore": false
+    },
+    "observation": {
+      "state_sha256": "6a8d0a9e90ae933b55a29ccafa644d08eaa8709e4fc12f422c1eeb7200e1168f",
+      "trip_revision": 6
+    },
+    "native_controls": false
+  },
+  "committed_outcome": {
+    "status": "committed",
+    "acknowledgement": {
+      "state": "published",
+      "action": "purge",
+      "format": "family.trip-file-lifecycle-receipt.v1",
+      "changed": false,
+      "file_id": "62b5b1cd-7792-4974-a1b6-269d02e371f4",
+      "trip_id": "997d4c33-62f4-4a22-b1ae-650472677b50",
+      "phase_after": "purge_queued",
+      "operation_id": "738e2d65-892a-48d8-ba35-accde7e1497b",
+      "bytes_deleted": false,
+      "state_sha256_after": "be176467cc7447dc09ea6d45c6c29f37509db4fcd5d1dce0273565746daec452",
+      "trip_revision_after": 5,
+      "trip_revision_before": 5,
+      "read_current_required": true
+    }
+  },
+  "uncertain_delete_context": {
+    "scope": {
+      "layer": "published",
+      "trip_id": "394ce995-1d73-482b-8a73-9371f5f462fe",
+      "user_id": "5584aa76-0f3a-4f90-a616-4f29535d1a14",
+      "version": 1,
+      "family_id": "cf9fcd43-12c6-455b-a19d-843dcb773b1b",
+      "person_id": "53d1c4a8-08fc-4249-acd0-e98875ac4f4f",
+      "session_id": "a5ba94fa-6814-4b46-8e75-a082b666fb36"
+    },
+    "state": {
+      "file": {
+        "id": "fd111ba1-1c94-49ce-92ab-c5dc42274dbb",
+        "links": [],
+        "starred": false,
+        "trip_id": "394ce995-1d73-482b-8a73-9371f5f462fe",
+        "mime_type": "application/pdf",
+        "created_at": "2026-12-05T00:02:15.803771+00:00",
+        "deleted_at": "2026-12-05T00:02:15.964226+00:00",
+        "size_bytes": 123,
+        "description": null,
+        "uploaded_by": "53d1c4a8-08fc-4249-acd0-e98875ac4f4f",
+        "storage_path": "cf9fcd43-12c6-455b-a19d-843dcb773b1b/394ce995-1d73-482b-8a73-9371f5f462fe/fd111ba1-1c94-49ce-92ab-c5dc42274dbb_ticket.pdf",
+        "original_name": "Synthetic ticket.pdf",
+        "purge_enqueued_at": "2026-12-05T00:02:15.979748+00:00"
+      },
+      "phase": "purge_retry",
+      "cleanup": {
+        "id": "3e7ff38c-1ca3-421a-9b97-fcacff107c6e",
+        "status": "retry",
+        "delete_armed": false,
+        "completion_reason": null
+      },
+      "purge_started": true,
+      "day_recovery_held": false,
+      "object_registered": true
+    },
+    "format": "family.trip-file-lifecycle-context.v1",
+    "file_id": "fd111ba1-1c94-49ce-92ab-c5dc42274dbb",
+    "admission": {
+      "purge": true,
+      "trash": true,
+      "restore": false
+    },
+    "observation": {
+      "state_sha256": "928d2bb07b978c522936682ee0f51d6023e78e0ae16e776d2e7076e3e5466cab",
+      "trip_revision": 5
+    },
+    "native_controls": false
+  }
+}

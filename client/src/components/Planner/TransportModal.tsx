@@ -86,6 +86,7 @@ export function TransportModal(props: TransportModalProps) {
   const { id } = useParams<{ id: string }>()
   if (binding.owned || isFamilyFrontendActive()) return props.isOpen ? <FamilyTransportEditor
     key={`${id}/${props.reservation?.id ?? 'new'}`} port={binding.owner?.transportForms}
+    proposalPort={binding.owner?.transportProposals} normalized={!!(props.reservation as { family_transport_document?: unknown } | undefined)?.family_transport_document}
     request={{ tripId: id ?? '', reservationId: props.reservation?.id, importing: !!props.prefill,
       automated: !!props.initialAutomated || !!props.transitPrefill }} onClose={props.onClose} /> : null
   return <LegacyTransportModal {...props} />

@@ -8,7 +8,7 @@ import { object, text, optionalText, number, array } from './applicationValues';
 import { captureFamilyActor } from './actorContext';
 import { handleFamilyCatalogMap } from './catalogMapHandler';
 import { onFamilyActorChange } from './actorEvents';
-import { familyImportStatus, startFamilyImport } from './bookingImportJobs';
+import { assertFamilyImportMode, familyImportStatus, startFamilyImport } from './bookingImportJobs';
 import { handleFamilyBudget } from './budgetHandler';
 import { handleFamilyCollection } from './collectionHandler';
 import { expenseDraft, expenseRates } from './expenseDraft';
@@ -678,7 +678,7 @@ async function handleTripPreflight(context: TripRequestContext) {
   if (tripRoutes.bookingImport()) {
     if (!(request.body instanceof FormData))
       throw new FamilyApiError(422, 'files_required', 'Choose booking documents.');
-    if (request.body.get('mode') === 'force-ai') unsupported('AI extraction is not configured.');
+    assertFamilyImportMode(request.body);
     return startFamilyImport(
       repo,
       tripId,

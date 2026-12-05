@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildPlanRows, hotelChipsForDay } from './planTimelineModel'
+import { buildPlanRows, cityPillsForDay, hotelChipsForDay } from './planTimelineModel'
 import type { MergedItem } from '../../../../utils/dayMerge'
 import type { Accommodation, Day, Place, Reservation, RouteSegment } from '../../../../types'
 
@@ -8,6 +8,18 @@ import type { Accommodation, Day, Place, Reservation, RouteSegment } from '../..
 const zooStop = [
   { type: 'place', sortKey: 0, data: { id: 11, day_id: 5, order_index: 0, place: { id: 1, name: 'Zoo' } } },
 ] as unknown as MergedItem[]
+
+describe('cityPillsForDay', () => {
+  const t = (_key: string, values?: Record<string, string | number>) => `Day ${values?.n}`
+  it('does not invent a numbered day after selection is cleared', () => {
+    expect(cityPillsForDay(undefined, t)).toEqual([])
+    expect(cityPillsForDay({ day_number: 0 } as Day, t)).toEqual([])
+  })
+  it('uses the restored day number or its explicit city title', () => {
+    expect(cityPillsForDay({ day_number: 1 } as Day, t)).toEqual(['Day 1'])
+    expect(cityPillsForDay({ day_number: 2, title: 'Tokyo → Kyoto' } as Day, t)).toEqual(['Tokyo', 'Kyoto'])
+  })
+})
 
 describe('buildPlanRows', () => {
   it('FE-MOBILE-PLANROWS-001: carries every booking linked to the stop, earliest first (#2201)', () => {

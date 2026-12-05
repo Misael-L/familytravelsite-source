@@ -1,3 +1,5 @@
+import { installPlannerFileLifecyclePort } from '../../repo/plannerFileLifecyclePort';
+import { RetainedFileLifecyclePort } from './fileSelectionPort';
 import api from '../../api/client';
 import { installPlannerAssignmentPort } from '../../repo/plannerAssignmentPort';
 import { installPlannerBookingPort } from '../../repo/plannerBookingPort';
@@ -5,6 +7,9 @@ import { installPlannerCalendarPort } from '../../repo/plannerCalendarPort';
 import { installPlannerCreationPort } from '../../repo/plannerCreationPort';
 import { installPlannerDayNotePort } from '../../repo/plannerDayNotePort';
 import { installPlannerEditorPort, type PlannerEditorRequest } from '../../repo/plannerEditorPort';
+import { installPlannerFileCommandPort } from '../../repo/plannerFileCommandPort';
+import { RetainedFileCommandPort } from './fileCommandPort';
+import { installPlannerFileUploadPort } from '../../repo/plannerFileUploadPort';
 import { installPlannerGovernancePort } from '../../repo/plannerGovernancePort';
 import { installPlannerPackingPort } from '../../repo/plannerPackingPort';
 import { installPlannerReadPort } from '../../repo/plannerReadPort';
@@ -23,6 +28,8 @@ import {
   nativeStayControlsQualificationEnabled,
   nativeStayWriteQualificationEnabled,
 } from './coherentStayQualification';
+import { createGovernanceOriginalHandler } from './governanceOriginalHandler';
+import { GovernanceOriginalPort } from './governanceOriginalPort';
 import { getSupabaseUrl } from './legacy/data/supabase/env';
 import { NOT_HANDLED } from './listHandler';
 import { createNativeStayControls } from './nativeStayControls';
@@ -61,10 +68,21 @@ import { createStayWorkspacePort } from './stayWorkspacePort';
 import { createTaskCommandHandler } from './taskCommandHandler';
 import type { FamilyHandler } from './transport';
 import { createTransportNativePort } from './transportNativePort';
+import { createTransportProposalPort } from './transportProposalPort';
+import { RetainedTripFileUploadPort } from './tripFileUploadPort';
 import { familyCanDo, useFamilyUiPermissions } from './uiPermissions';
 
 type Options = Parameters<typeof createPlannerViewReader>[1] & {
+  /** Explicit local Files qualification only; default startup stays closed. */
+  fileUploadRecovery?: boolean;
+  /** Explicit complete Files candidate; normal startup remains closed. */
+  fileCommands?: boolean;
+  fileLifecycle?: boolean;
   application?: FamilyHandler;
+  /** Complete governance original/recovery candidate; normal startup remains held. */
+  governanceOriginals?: boolean;
+  /** false only for an explicitly qualified local native fixture. */
+  nativeGovernanceControls?: boolean;
   reportError: (error: unknown) => void;
   /** SDK qualification only; native category controls remain gated. */
   categoryMetadata?: boolean;
@@ -80,6 +98,8 @@ type Options = Parameters<typeof createPlannerViewReader>[1] & {
   stayManagement?: boolean;
   /** Complete native form candidate only; normal App admission remains held. */
   transportForms?: boolean;
+  /** Complete transport Direct/Propose and review candidate; default startup remains closed. */
+  transportProposals?: boolean;
   /** Complete published read candidate; no change to default startup admission. */
   completePlanner?: boolean;
   /** Allocation facts in the qualified complete read; no writer admission. */
@@ -116,6 +136,8 @@ function plannerBundleOptions(options: Options, source: () => string) {
     bagManagement: options.bagManagement,
     completeTransport: options.transportForms === true || options.transportConversion === true,
     completePlanner: options.completePlanner,
+    fileCommands: options.fileCommands,
+    fileLifecycle: options.fileLifecycle,
     bookingAllocations: options.bookingAllocations,
     ordinaryBookings: options.ordinaryBookings,
     timedBookingRead: options.timedBookingRead,
@@ -247,7 +269,21 @@ export function createFamilyPlannerCohort(repo: FamilyFrontendRepository, option
   const dayNotes = new PlannerDayNotes(repo, hydrateTrip);
   const calendar = new PlannerCohortCalendar(repo, hydrateTrip, source, () => disposed);
   const bookings = new PlannerCohortBookings(repo, hydrateTrip, () => disposed, source, bookingIntegration(options));
-  const governance = cohortGovernance(repo, source, () => disposed, hydrateTrip, loadTrip);
+  const governance = options.governanceOriginals
+    ? new GovernanceOriginalPort(repo, {
+        source,
+        disposed: () => disposed,
+        hydrate: (trip) => reads.hydrate(trip),
+        changeLayer: (trip) => reads.load(trip),
+        requireAdmission: options.nativeGovernanceControls !== false,
+      })
+    : cohortGovernance(
+        repo,
+        source,
+        () => disposed,
+        (trip, guard) => reads.hydrateGovernance(trip, guard),
+        loadTrip
+      );
   const stayWorkspace = createStayWorkspacePort(repo, reader, hydrateTrip, {
     qualified: options.stayManagement === true,
     completePlanner: options.completePlanner === true,
@@ -270,6 +306,23 @@ export function createFamilyPlannerCohort(repo: FamilyFrontendRepository, option
     disposed: () => disposed,
     refresh: hydrateTrip,
   });
+  if (
+    options.transportProposals &&
+    (!options.transportForms || !options.completePlanner || !options.bookingAllocations)
+  )
+    throw new FamilyApiError(
+      409,
+      'transport_proposal_read_required',
+      'Complete transport proposals require the coherent transport/allocation form candidate.'
+    );
+  const transportProposals = options.transportProposals
+    ? createTransportProposalPort(repo, hydrateTrip, {
+        qualified: true,
+        requireNativeControls: options.nativeBookingControls !== false,
+        source,
+        disposed: () => disposed,
+      })
+    : undefined;
   const bookingLifecycle = createBookingLifecycleWorkspacePort(repo, hydrateTrip, {
     qualified: options.bookingLifecycleControls,
     requireAdmission: options.nativeBookingControls !== false,
@@ -279,6 +332,7 @@ export function createFamilyPlannerCohort(repo: FamilyFrontendRepository, option
   const boundary = new PlannerBoundaryOwner(repo, governance, {
     stayWorkspace: options.stayManagement ? stayWorkspace : undefined,
     transportForms: options.transportForms ? transportForms : undefined,
+    transportProposals,
     bookingReview: options.bookingReview ? bookingReview : undefined,
     bookingLifecycle: options.bookingLifecycleControls ? bookingLifecycle : undefined,
   });
@@ -299,11 +353,33 @@ export function createFamilyPlannerCohort(repo: FamilyFrontendRepository, option
     allowed: () => familyCanDo('packing_edit', useFamilyUiPermissions.getState().controller),
     revalidate: (trip) => (boundary.get() ? Promise.resolve() : refreshPlanner(trip)),
   });
+  assertFileLifecycleConfiguration(options);
+  if (options.fileCommands && !options.completePlanner) throw new FamilyApiError(409, 'file_complete_read_required', 'File editing requires the complete planner read.');
+  const fileCommands = options.fileCommands ? new RetainedFileCommandPort(repo, {
+    source, disposed: () => disposed,
+    allowed: () => familyCanDo('file_edit', useFamilyUiPermissions.getState().controller),
+    confirmCurrent: (context, guard) => reads.hydrateFileCommand(context, guard),
+    fileLifecycle:options.fileLifecycle,
+    confirmRecovery:(context,guard)=>reads.hydrateFileCommand(context,guard),
+    block: (trip) => reads.hydrate(trip),
+  }) : undefined;
+  const fileLifecycle=options.fileLifecycle?new RetainedFileLifecyclePort(repo,{source,disposed:()=>disposed,allowed:()=>familyCanDo('file_delete',useFamilyUiPermissions.getState().controller),refresh:trip=>reads.hydrate(trip),block:trip=>reads.hydrate(trip),confirmCurrent:(current,guard)=>reads.hydrateFileCommand(current,guard)}):undefined;
   const bundle = createPlannerBundle(repo, reader, app, () => disposed, plannerBundleOptions(options, source));
+  const fileUploads = options.fileUploadRecovery
+    ? new RetainedTripFileUploadPort(repo, {
+        source,
+        disposed: () => disposed,
+        allowed: () => familyCanDo('file_upload', useFamilyUiPermissions.getState().controller),
+        refresh: (trip) => reads.hydrate(trip),
+      })
+    : undefined;
   const reads = new PlannerCohortReads(repo, reader, bundle, {
     boundary,
     coherentStays,
     bookingLifecycle: options.bookingLifecycle,
+    governanceOriginals: options.governanceOriginals,
+    fileCommands: options.fileCommands,
+    fileLifecycle: options.fileLifecycle,
     disposed: () => disposed,
     source: source,
     tasks: (packet) => taskWrites.publish(packet),
@@ -320,6 +396,7 @@ export function createFamilyPlannerCohort(repo: FamilyFrontendRepository, option
       bookingReview.reset();
       bookingLifecycle.reset();
       transportForms.reset();
+      transportProposals?.reset();
       editor.cancelEditor();
       creation.dispose();
       assignments.reset();
@@ -344,6 +421,7 @@ export function createFamilyPlannerCohort(repo: FamilyFrontendRepository, option
       nativeLifecycle: options.nativeLifecycle,
       source,
     }),
+    governanceOriginal: createGovernanceOriginalHandler(repo, { qualified: options.governanceOriginals, source }),
     completePlanner: options.completePlanner,
   });
   function install() {
@@ -368,9 +446,19 @@ export function createFamilyPlannerCohort(repo: FamilyFrontendRepository, option
       readPort: cohortReadPort(reads, coherentStays, { loadTrip, refreshPlanner, hydrateTrip }),
     });
     let releaseNotes: () => void;
+    let releaseFiles = () => {};
+    let releaseFileCommands = () => {};
+    let releaseFileLifecycle = () => {};
     try {
       releaseNotes = installPlannerDayNotePort(dayNotes);
+      if (fileUploads) releaseFiles = installPlannerFileUploadPort(fileUploads);
+      if (fileCommands) releaseFileCommands = installPlannerFileCommandPort(fileCommands);
+      if(fileLifecycle)releaseFileLifecycle=installPlannerFileLifecyclePort(fileLifecycle);
     } catch (error) {
+      releaseFileLifecycle();
+      releaseFileCommands();
+      releaseFiles();
+      releaseNotes?.();
       release();
       throw error;
     }
@@ -380,6 +468,11 @@ export function createFamilyPlannerCohort(repo: FamilyFrontendRepository, option
       reads,
       () => disposed,
       () => {
+        releaseFileLifecycle();
+      releaseFileCommands();
+        fileCommands?.reset();
+        releaseFiles();
+        fileUploads?.reset();
         releaseNotes();
         dayNotes.reset();
         release();
@@ -394,6 +487,7 @@ export function createFamilyPlannerCohort(repo: FamilyFrontendRepository, option
       bookingReview.reset();
       bookingLifecycle.reset();
       transportForms.reset();
+      transportProposals?.reset();
       finish();
     };
   }
@@ -401,14 +495,20 @@ export function createFamilyPlannerCohort(repo: FamilyFrontendRepository, option
     dispose: () => {
       if (installed) throw new Error('Release the installed planner before disposing it');
       disposed = true;
+      fileUploads?.reset();
+      fileCommands?.reset();
       stayWorkspace.reset();
       bookingReview.reset();
       bookingLifecycle.reset();
       transportForms.reset();
+      transportProposals?.reset();
       reads.cancel();
       reader.dispose();
     },
     packing,
+    fileUploads,
+    fileCommands,
+    fileLifecycle,
     tasks: taskWrites,
     packingWrites,
     packingCategoriesV2,
@@ -420,6 +520,7 @@ export function createFamilyPlannerCohort(repo: FamilyFrontendRepository, option
     bookingReview,
     bookingLifecycle,
     transportForms,
+    transportProposals,
     creation,
     assignments,
     calendar,
@@ -514,7 +615,7 @@ function installCohortPorts({
   reads: PlannerCohortReads;
   taskWrites: PlannerCohortTasks;
   packingWrites: PlannerCohortPacking;
-  governance: PlannerCohortGovernance;
+  governance: import('../../repo/plannerGovernancePort').PlannerGovernancePort & { reset: () => void };
   boundary: PlannerBoundaryOwner;
   writers: Parameters<typeof installCohortWrites>[0];
   readPort: Parameters<typeof installCohortReads>[0];
@@ -625,13 +726,12 @@ function cohortHandler(
     tasks: FamilyHandler;
     packing: FamilyHandler;
     lifecycle: FamilyHandler;
+    governanceOriginal: FamilyHandler;
     completePlanner?: boolean;
   }
 ): FamilyHandler {
   return async (request) => {
     if (isDisposed()) throw new FamilyApiError(409, 'planner_cohort_disposed', 'This planner session ended.');
-    const lifecycle = await resources.lifecycle(request);
-    if (lifecycle !== NOT_HANDLED) return lifecycle;
     const m = request.pathname.match(/^\/trips\/([^/]+)\/bundle$/);
     if (m) {
       if (request.method !== 'GET' || request.query.size)
@@ -659,7 +759,13 @@ function cohortHandler(
         'planner_writer_not_cut_over',
         'This native writer is not connected to the planner cohort. Original work is retained.'
       );
-    for (const handler of [resources.packing, resources.tasks, resources.bookings]) {
+    for (const handler of [
+      resources.governanceOriginal,
+      resources.lifecycle,
+      resources.packing,
+      resources.tasks,
+      resources.bookings,
+    ]) {
       const result = await handler(request);
       if (result !== NOT_HANDLED) return result;
     }
@@ -791,7 +897,7 @@ function cohortGovernance(
   repo: FamilyFrontendRepository,
   source: () => string,
   disposed: () => boolean,
-  hydrate: (trip: number | string) => Promise<void>,
+  hydrate: (trip: string, guard: import('./plannerReadGuard').PlannerReadGuard) => Promise<void>,
   changeLayer: (trip: number | string) => Promise<void>
 ) {
   return new PlannerCohortGovernance(repo, { source, disposed, hydrate, changeLayer });
@@ -830,4 +936,8 @@ function withStayWriter(
     releaseStay();
     release();
   };
+}
+
+function assertFileLifecycleConfiguration(options:Options){
+ if(options.fileLifecycle&&(!options.fileCommands||!options.completePlanner))throw new FamilyApiError(409,'file_lifecycle_complete_read','File Trash requires complete file metadata and planner reads.');
 }

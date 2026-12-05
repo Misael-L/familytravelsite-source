@@ -76,3 +76,35 @@ it('preserves both manual and automated launchers in the existing non-Family fro
   expect(transportPlannerActionsAvailable()).toBe(true);
   expect(automatedTransportActionsAvailable()).toBe(true);
 });
+
+it('admits candidate propose forms without granting unrelated schedule Direct permission', () => {
+  const c = { ...controller(), transportProposals: () => true };
+  c.gov.actionOutcomes['trip.reservations.manage'] = 'propose';
+  c.gov.actionOutcomes['trip.schedule.manage'] = 'deny';
+  useFamilyUiPermissions.setState({ controller: c as never });
+  expect(transportPlannerActionsAvailable()).toBe(true);
+  expect(
+    familyReservationEditable({
+      type: 'train',
+      family_transport_document: { format: 'family.transport-document-state.v1' },
+    })
+  ).toBe(true);
+  expect(familyReservationEditable({ type: 'train' })).toBe(false);
+  expect(familyReservationEditable({ type: 'transit', family_transport_document: {} })).toBe(false);
+  expect(automatedTransportActionsAvailable()).toBe(false);
+});
+it.each(['read-only', 'stale', 'draft', 'deny', 'candidate-off'])(
+  'keeps candidate transport forms closed in %s',
+  (kind) => {
+    const c = { ...controller(), transportProposals: () => true };
+    c.gov.actionOutcomes['trip.reservations.manage'] = 'propose';
+    c.gov.actionOutcomes['trip.schedule.manage'] = 'deny';
+    if (kind === 'read-only') state.readOnly = true;
+    if (kind === 'stale') c.isCurrent = () => false;
+    if (kind === 'draft') c.gov.layer = 'myDraft';
+    if (kind === 'deny') c.gov.actionOutcomes['trip.reservations.manage'] = 'deny';
+    if (kind === 'candidate-off') c.transportProposals = () => false;
+    useFamilyUiPermissions.setState({ controller: c as never });
+    expect(transportPlannerActionsAvailable()).toBe(false);
+  }
+);

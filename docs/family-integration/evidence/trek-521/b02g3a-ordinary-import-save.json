@@ -1,0 +1,124 @@
+{
+  "format": "family-b02g3a-ordinary-import-save.v1",
+  "unit": "B02g3a",
+  "date": "2026-12-04",
+  "status": "locally_qualified_ordinary_import_save_recovery_full_import_pending",
+  "code_commit": "08d424e3770b72ea8989a5870a317321e0a3bab6",
+  "baseline_commit": "ff1f820b49b2d6a949266dec92df6bef5dc195ae",
+  "qualified_scope": [
+    "Reviewed ordinary imported bookings use the existing native complete timed-booking form, API adapter/handler, immutable queue and original-operation recovery.",
+    "The import association and its exact queued command commit in one IndexedDB transaction before command dispatch. Storage failure rolls both back.",
+    "The first bound item upgrades its job to review format v2 with an exact bound-item index. Older v1 review readers refuse it; missing links and unknown binding versions remain held.",
+    "Bound review edits/skips are refused. A reopened item uses its original command instead of opening another create context; concurrent forms cannot create two bookings from one item.",
+    "The existing recovery engine handles committed lost replies, unknown results, proposals, withdrawal and lost withdrawal replies. A later sign-in can inspect/cancel but cannot execute an unknown earlier-session original.",
+    "Date/time precision, explicit travelers and Direct/Propose outcomes use the existing complete booking protocol. Confirmed decisions survive failed refresh and recover without another create."
+  ],
+  "admission_limits": {
+    "ordinary_domain": [
+      "restaurant",
+      "event",
+      "tour",
+      "parking",
+      "other"
+    ],
+    "private_integration_only": true,
+    "Family_import_UI": "disabled",
+    "health_bookingImport": false,
+    "health_aiParsing": false,
+    "file_cost_stay_requests": "Refused as a whole before booking-protocol requests; original documents and requested choices remain retained.",
+    "hotel_transport_imports": "Not admitted by this ordinary path.",
+    "new_attempt_after_terminal_cancel_or_rejection": "No automatic unbinding or second create; explicit review/new-attempt UX remains unqualified."
+  },
+  "local_storage": {
+    "IndexedDB_schema": 15,
+    "job_formats_read": [
+      "family.import-review.v1",
+      "family.import-review.v2"
+    ],
+    "binding_format": "family.import-booking-save.v1",
+    "new_IndexedDB_tables": 0,
+    "new_Supabase_migrations": 0
+  },
+  "validation": {
+    "client_tests": 224,
+    "new_import_save_cases": 20,
+    "source_contract_checks": 66,
+    "client_TypeScript": "passed_with_8192_MiB_heap",
+    "targeted_client_ESLint": "passed_zero_warnings",
+    "git_diff_check": "passed",
+    "backend_checks": "Not repeated: no backend, SQL, Edge or shared API contract changes.",
+    "fixtures": "Real source-owned IndexedDB/repository, actual native form, API adapter, handler, queue and recovery. Auth/context/RPC persistence and Trip hydration are controlled local fixtures; Web Locks are simulated.",
+    "logs": {
+      "qualified-tests.log": {
+        "path": "/private/tmp/family-b02g3a-import-20261204/qualified-tests.log",
+        "sha256": "1fe318eaef24c2eac5bb664548753f1c46be5e2b04a3d69f8d0a16c3006c5463",
+        "bytes": 1048
+      },
+      "client-typecheck-final.log": {
+        "path": "/private/tmp/family-b02g3a-import-20261204/client-typecheck-final.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "client-typecheck-status.json": {
+        "path": "/private/tmp/family-b02g3a-import-20261204/client-typecheck-status.json",
+        "sha256": "e89df0eae5ec7db81135aed16463968955c578bcc4f2ec43172eff351f080c17",
+        "bytes": 17
+      },
+      "lint-final.log": {
+        "path": "/private/tmp/family-b02g3a-import-20261204/lint-final.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "source-tests-status.json": {
+        "path": "/private/tmp/family-b02g3a-import-20261204/source-tests-status.json",
+        "sha256": "08fc4954aed31e2e59ea7b3fdd98b1b1dcb252092bfe3ed1a3d2bbea1448225f",
+        "bytes": 120
+      },
+      "source_boundary-tests.log": {
+        "path": "/private/tmp/family-b02g3a-import-20261204/source_boundary-tests.log",
+        "sha256": "888a0c0ed615e57d32cf72be501b0c355f33b8613c81dfdaa99db33d7959487e",
+        "bytes": 103
+      },
+      "website_source_review-tests.log": {
+        "path": "/private/tmp/family-b02g3a-import-20261204/website_source_review-tests.log",
+        "sha256": "70b04c7ed71d6d9a5b4155b9ad023862b28fe8962bfb99ad0e161122661889d9",
+        "bytes": 111
+      },
+      "website_component_source-tests.log": {
+        "path": "/private/tmp/family-b02g3a-import-20261204/website_component_source-tests.log",
+        "sha256": "2226312656a7b463e28455eadcf53ae2024ef8cefb48c8984385062f7f5a0924",
+        "bytes": 127
+      },
+      "website_scoped_source-tests.log": {
+        "path": "/private/tmp/family-b02g3a-import-20261204/website_scoped_source-tests.log",
+        "sha256": "e410bcf80a5e5e9202aea844d4fa38588d24356d27a383bb69b8ebfe609b99d5",
+        "bytes": 122
+      }
+    }
+  },
+  "diagnostics": {
+    "initial_TypeScript": "Caught a union member access that required an explicit booking-type guard; corrected before final passing check.",
+    "lint": "Removed added non-null assertions with explicit narrowing/required fixture values. Final targeted lint has no warnings."
+  },
+  "remaining": [
+    "Hotel and transport imported native save/recovery adapters.",
+    "Visible retained review/resume UI, complete source/field confirmation and explicit new attempt after cancellation/rejection.",
+    "File/cost companion qualification and full coherent-read desktop/phone/browser acceptance.",
+    "Fresh complete candidate build and hosted rollout acceptance before import flags change."
+  ],
+  "production": {
+    "changed_this_batch": false,
+    "Cloudflare_version": "1baab22c-54df-4b6c-9c7a-2d2caa45b54a",
+    "Supabase_schema": 240,
+    "public_source_tag": "source-20261204-cfab67c",
+    "last_live_qualification": "B02f4c3c5; no new hosted calls or acceptance in this batch."
+  },
+  "Supabase_migrations_added": 0,
+  "Edge_updates": 0,
+  "website_rebuilt": false,
+  "source_published": false,
+  "execution_ready": false,
+  "full_import_qualified": false,
+  "next": "B02g3b: connect retained hotel reviews to the qualified complete hotel/stay operation and its immutable recovery. Transport import integration follows in B02g3c; native review/resume UI and coherent refresh follow in B02g3d. File/cost follow-ups retain B02h/B03/B04 admission requirements.",
+  "handover": "docs/family-integration/booking-import-native-save.md"
+}

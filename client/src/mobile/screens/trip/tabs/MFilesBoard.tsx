@@ -1,5 +1,6 @@
 import { ExternalLink, Link2, MoreHorizontal, Star, Wallet } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { PdfDocumentPreview } from '../../../../components/Files/PdfDocumentPreview';
 import { useFilePreview } from '../../../../hooks/useFilePreview';
 
 import { formatSize, isImage, isWalletPass } from '../../../../components/Files/FileManager.helpers';
@@ -15,8 +16,6 @@ type Planner = MTabScreenProps['planner'];
 /** The product's name, the same in every language. */
 const APPLE_WALLET = 'Apple Wallet';
 const isPdf = (file: TripFile) => file.mime_type === 'application/pdf';
-/** Whether the engine draws a PDF inside the page (a headless or locked-down one says no). */
-const pdfInPage = () => typeof navigator !== 'undefined' && navigator.pdfViewerEnabled === true;
 
 /**
  * A file's signed address for showing it in place (a tile's picture, the
@@ -225,7 +224,7 @@ function FileHeading({ file, shownInPlace }: { file: TripFile; shownInPlace: boo
 export function FilePreviewPane({ file, planner, onOpen, onStar, onLinks, onMenu }: FilePreviewPaneProps) {
   const { t } = planner;
   const image = isImage(file.mime_type);
-  const pdf = isPdf(file) && pdfInPage();
+  const pdf = isPdf(file);
   const src = useSignedUrl(file.url, image || pdf, file);
   const linked = linkedFileTargets(file, planner.places, planner.reservations, planner.TRANSPORT_TYPES);
   const canEdit = planner.can('file_edit', planner.trip);
@@ -248,15 +247,8 @@ export function FilePreviewPane({ file, planner, onOpen, onStar, onLinks, onMenu
         />
       )}
       {pdf && src && (
-        <div className="relative aspect-[4/5] max-h-[56dvh] w-full overflow-hidden rounded-2xl border border-[color:var(--m-rowbr)] bg-m-sheetop">
-          <object
-            data={`${src}#view=FitH`}
-            type="application/pdf"
-            title={file.original_name}
-            className="absolute inset-0 h-full w-full"
-          >
-            <TypeArt file={file} large />
-          </object>
+        <div className="flex aspect-[4/5] max-h-[56dvh] w-full overflow-hidden rounded-2xl border border-[color:var(--m-rowbr)] bg-m-sheetop">
+          <PdfDocumentPreview url={src} name={file.original_name} t={t} />
         </div>
       )}
 

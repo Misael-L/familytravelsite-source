@@ -1,3 +1,8 @@
+import { createPlannerFileSelectionRecovery } from './plannerFileSelectionRecovery';
+import type { MetadataRecoveryEnvironment } from './fileMetadataRecoverySession';
+import type { FileSelectionEnvironment } from './fileSelectionSession';
+import { createPlannerFileCommandRecovery } from './plannerFileCommandRecovery';
+import type { FileCommandEnvironment } from './fileCommandSession';
 import {
   nativeStayCommandQualificationEnabled,
   nativeStayWriteQualificationEnabled,
@@ -11,6 +16,7 @@ import { createPlannerBookingUnitRecovery } from './plannerBookingUnitRecovery';
 import { createPlannerBookingUnitReviewRecovery } from './plannerBookingUnitReviewRecovery';
 import { createPlannerCreationRecovery } from './plannerCreationRecovery';
 import { createPlannerEditorRecovery } from './plannerEditorRecovery';
+import { createPlannerGovernanceOriginalRecovery } from './plannerGovernanceOriginalRecovery';
 import { createPlannerNativeStayRecovery } from './plannerNativeStayRecovery';
 import { createPlannerPackingRecovery } from './plannerPackingRecovery';
 import { createPlannerStayRecovery } from './plannerStayRecovery';
@@ -30,8 +36,20 @@ export function createPlannerCommandRecovery(
     current: () => boolean;
     prepareCurrent?: NativeStaySessionEnvironment['prepareCurrent'];
     bookingLifecycle?: boolean;
+    governanceOriginals?: boolean;
+    fileCommands?: boolean;
+    fileLifecycle?:boolean;
+    prepareFileRecovery?:MetadataRecoveryEnvironment['prepareCurrent'];
+    prepareSelection?:FileSelectionEnvironment['prepareCurrent'];
+    onFileCancelled?: () => Promise<void>;
+    prepareFiles?: FileCommandEnvironment['prepareCurrent'];
   }
 ): PlannerTaskRecovery {
+  const selections=environment.fileLifecycle?createPlannerFileSelectionRecovery(repo,trip,environment):null;
+  const files = environment.fileCommands ? createPlannerFileCommandRecovery(repo, trip, environment) : null;
+  const governance = environment.governanceOriginals
+    ? createPlannerGovernanceOriginalRecovery(repo, trip, environment)
+    : null;
   const qualified = packingRecoveryQualificationEnabled() && environment.source() === 'http://127.0.0.1:56041';
   const stays = nativeStayWriteQualificationEnabled() ? createPlannerStayRecovery(repo, trip, environment) : null;
   const nativeStays = nativeStayCommandQualificationEnabled()
@@ -51,26 +69,15 @@ export function createPlannerCommandRecovery(
   const arrangements = createPlannerArrangementRecovery(repo, trip, environment);
   const packing = createPlannerPackingRecovery(repo, trip, { ...environment, bagCommands: qualified }),
     tasks = createPlannerTaskRecovery(repo, trip, environment);
+  const inspectors: Array<Pick<PlannerTaskRecovery, 'inspect'> | null> = [selections, files, governance, lifecycle, bookingReviews, bookingUnits, websiteStays, conversions, documents, bookings, routes, creation, edits, arrangements, nativeStays, stays, packing, tasks];
   return {
     ...(qualified ? { replacement: packing.replacement, replacements: packing.replacements } : {}),
     async inspect(visible, signal) {
-      return (
-        (await lifecycle?.inspect(visible, signal)) ??
-        (await bookingReviews.inspect(visible, signal)) ??
-        (await bookingUnits.inspect(visible, signal)) ??
-        (await websiteStays.inspect(visible, signal)) ??
-        (await conversions.inspect(visible, signal)) ??
-        (await documents.inspect(visible, signal)) ??
-        (await bookings.inspect(visible, signal)) ??
-        (await routes.inspect(visible, signal)) ??
-        (await creation.inspect(visible)) ??
-        (await edits.inspect(visible)) ??
-        (await arrangements.inspect(visible)) ??
-        (await nativeStays?.inspect(visible)) ??
-        (await stays?.inspect(visible)) ??
-        (await packing.inspect(visible)) ??
-        tasks.inspect(visible)
-      );
+      for (const inspector of inspectors) {
+        const result = await inspector?.inspect(visible, signal);
+        if (result) return result;
+      }
+      return null;
     },
     export: tasks.export,
   };

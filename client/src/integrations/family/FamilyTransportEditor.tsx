@@ -6,15 +6,19 @@ import { FamilyPlannerTaskRecovery } from './FamilyPlannerTaskRecovery';
 import { FamilyTransportCatalog } from './FamilyTransportCatalog';
 import { FamilyTransportConversion } from './FamilyTransportConversion';
 import { FamilyTransportFrame } from './FamilyTransportFrame';
+import { FamilyTransportProposalEditor } from './FamilyTransportProposalEditor';
 import { TransportDocumentFields } from './TransportDocumentFields';
 import type { TransportFormCatalog } from './transportFormCatalog';
 import { transportFormDocument, type TransportFormDraft } from './transportFormDraft';
 import { assertConversionFacts } from './transportLegacyDraft';
 import { transportNativeError, transportNativeSaveLabel, transportNativeTitle } from './transportNativeError';
 import type { TransportNativePort, TransportNativeRequest, TransportNativeSession } from './transportNativePort';
+import type { TransportProposalPort } from './transportProposalPort';
 
 type Props = {
   port: TransportNativePort | undefined;
+  proposalPort?: TransportProposalPort;
+  normalized?: boolean;
   request: TransportNativeRequest;
   phone?: boolean;
   onClose: () => void;
@@ -29,6 +33,15 @@ export function FamilyTransportEditor(props: Props) {
     }),
     [props.port, props.request.tripId, props.request.reservationId]
   );
+  if (props.proposalPort && (props.request.reservationId === undefined || props.normalized))
+    return (
+      <FamilyTransportProposalEditor
+        port={props.proposalPort}
+        request={props.request}
+        phone={props.phone}
+        onClose={props.onClose}
+      />
+    );
   return <TransportEditorOpening key={identity.key} {...props} />;
 }
 function TransportEditorOpening({

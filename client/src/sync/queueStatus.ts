@@ -31,7 +31,7 @@ export async function readQueueStatus(
     bookingArchived,
   } = await db.transaction(
     'r',
-    [db.mutationQueue, db.syncMeta, ...(includeImportSources ? [db.importFiles] : [])],
+    [db.mutationQueue, db.syncMeta, ...(includeImportSources ? [db.importFiles, db.familyFileUploads] : [])],
     async () => ({
       rows: await db.mutationQueue.toArray(),
       archived: await db.syncMeta.get(PACKING_TERMINAL_ARCHIVE_KEY),
@@ -40,7 +40,7 @@ export async function readQueueStatus(
       paused: new Set(
         sourceDatabaseName(db.name) ? ((await db.syncMeta.get(SOURCE_PAUSE_KEY))?.sourcePaused ?? []) : []
       ),
-      sources: includeImportSources ? await db.importFiles.count() : 0,
+      sources: includeImportSources ? (await db.importFiles.count()) + (await db.familyFileUploads.count()) : 0,
     })
   );
   session.assertCurrent();

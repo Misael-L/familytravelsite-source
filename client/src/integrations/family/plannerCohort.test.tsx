@@ -71,6 +71,79 @@ it.each(['queued', 'archive-only'] as const)('cold normal planner routes %s book
   expect(await bookingArchiveSnapshot(captureWriteSession())).toEqual(before);
 });
 
+it('governance keeps its confirmed original through failed real hydration and completes the retry', async () => {
+  await load('myDraft');
+  const { repo, session, cohort, source } = cohortState;
+  const scope = {
+    version: 1 as const,
+    trip_id: trip,
+    family_id: family,
+    person_id: session.personId,
+    user_id: session.userId,
+    layer: 'myDraft' as const,
+  };
+  const observation = {
+    record: { id: uuid(9901), trip_id: trip, owner_person_id: session.personId },
+    operations: [
+      {
+        id: uuid(9902),
+        draft_id: uuid(9901),
+        module: 'trip_place' as const,
+        op: 'add' as const,
+        sort_order: 0,
+        payload: {
+          contract: 'family.plan_change.v2',
+          schema_version: 2,
+          domain: 'location',
+          action: 'create',
+          changes: { source: { kind: 'manual' }, label: 'Governance fixture' },
+        },
+      },
+    ],
+  };
+  const context = {
+    version: 1 as const,
+    scope,
+    source_url: source,
+    draft: observation,
+    requests: [],
+    permissions: { can_mutate: true, can_draft: true, outcomes: {} },
+  };
+  const intent = { action: 'submit' as const, target: observation.record.id, observation, parameters: {} };
+  const rpc = required(db.rpc.getMockImplementation()),
+    sent: unknown[] = [];
+  db.rpc.mockImplementation(async (name, args) => {
+    if (name !== 'execute_family_plan_governance_v1') return rpc(name, args);
+    sent.push(structuredClone(args));
+    return {
+      data: {
+        version: 1,
+        trip_id: trip,
+        operation_id: args.p_operation_id,
+        action: 'submit',
+        target_id: observation.record.id,
+        result: { request_id: uuid(9903) },
+      },
+      error: null,
+    };
+  });
+  cohortState.readonlyFailure = true;
+  await expect(cohort.governance.execute(trip, intent, context)).rejects.toMatchObject({ code: 'governance_refresh' });
+  const original = (await offlineDb.mutationQueue.toArray())[0];
+  expect(original.body).toMatchObject({ observation, operation_id: original.id });
+  const before = useTripStore.getState();
+  await expect(useTripStore.getState().hydrateActiveTrip(trip)).rejects.toMatchObject({ code: 'planner_local_work' });
+  expectVisibleRetained(before);
+  expect(await offlineDb.mutationQueue.get(original.id)).toEqual(original);
+  cohortState.readonlyFailure = false;
+  await cohort.governance.execute(trip, intent, context);
+  expect(sent).toHaveLength(2);
+  expect(sent[1]).toEqual(sent[0]);
+  expect(await offlineDb.mutationQueue.count()).toBe(0);
+  expect(repo.getLayer(trip)).toBe('myDraft');
+  await useTripStore.getState().hydrateActiveTrip(trip);
+});
+
 describe('P04f native planner load, observed editor and queue cohort', () => {
   it('loads real Trip store from one new planner view without calling legacy core or populating generic caches', async () => {
     await load();
@@ -1138,4 +1211,33 @@ it('U04-B cold planner failure routes packing recovery, preserving unknown work 
   expect(useTripStore.getState().packingItems).toEqual([]);
   expect(db.rpc.mock.calls.filter(([name]) => name === 'execute_family_trip_packing_v1')).toHaveLength(0);
   await expect(failure.retry()).rejects.toBeDefined();
+});
+
+
+it('shares a pending original publication with same-Trip file reads while competing originals stay blocked', async () => {
+  const { PlannerCohortReads } = await import('./plannerCohortReads');
+  const { guardedPlannerRead } = await import('./plannerReadGuard');
+  const { captureReadSession } = await import('../../sync/readSession');
+  const implementation = PlannerCohortReads.prototype.load;
+  const readers: InstanceType<typeof PlannerCohortReads>[] = [];
+  vi.spyOn(PlannerCohortReads.prototype, 'load').mockImplementation(function(this: InstanceType<typeof PlannerCohortReads>, value) {
+    readers.push(this);
+    return implementation.call(this,value);
+  });
+  await load();
+  const current = required(readers[readers.length - 1]), native = required(useTripStore.getState().trip).id;
+  const gate = await startupTaskGate();
+  db.rpc.mockClear();
+  await guardedPlannerRead(captureReadSession(), {uuid:trip,native}, () => new Error('Original lease ended'), async guard => {
+    const original = current.hydrateGovernance(trip,guard);
+    await waitFor(() => expect(gate.entered()).toBe(true));
+    const fileRead = current.hydrate(native);
+    expect(fileRead).toBe(original);
+    await expect(current.hydrateGovernance(trip,guard)).rejects.toMatchObject({code:'planner_local_work'});
+    await expect(current.hydrate(uuid(999))).rejects.toMatchObject({code:'planner_local_work'});
+    gate.finish();
+    await Promise.all([original,fileRead]);
+  });
+  expect(db.rpc.mock.calls.filter(([name]) => name === 'get_family_trip_tasks_v1')).toHaveLength(1);
+  expect(useTripStore.getState().trip?.id).toBe(native);
 });

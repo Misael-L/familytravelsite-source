@@ -1,3 +1,7 @@
+import { fileSelectionOriginal,fileSelectionOriginalUrl,fileSelectionQueue } from './fileSelectionOriginal';
+import { bindFileSelectionReceipt } from './fileSelectionContract';
+import { fileOriginal, fileOriginalUrl, fileCommandQueue } from './fileCommandOriginal';
+import { bindFileReceipt } from './fileCommandV2Contract';
 import Dexie from 'dexie';
 import { BOOKING_CREATION_ARCHIVE_KEY, bookingCreationArchiveEntries } from '../../db/bookingCreationArchive';
 import { CREATION_TERMINAL_ARCHIVE_KEY, hasPendingCreationTerminal } from '../../db/creationTerminalArchive';
@@ -8,6 +12,7 @@ import { acquireQueueLock } from '../../sync/queueLock';
 import { captureReadSession, type ReadSession } from '../../sync/readSession';
 import { creationAffects } from './creationIntentQueue';
 import { FamilyApiError } from './errors';
+import { governanceCommand, governanceReceipt } from './governanceContract';
 import { sameOriginalStayRow } from './originalStayIntentQueue';
 import type { FamilyFrontendRepository } from './repository';
 
@@ -206,6 +211,59 @@ export async function createOriginalStayReadGuard(
       !retained.url.startsWith(`/trips/${trip.uuid}/family/native-stays/`))
   )
     throw blocked();
+  return createRetainedReadGuard(session, trip, retained, blocked);
+}
+/** A separately checked file protocol; the native-stay exemption remains unchanged. */
+export async function createConfirmedFileReadGuard(
+  session: ReadSession, trip: Trip, expected: QueuedMutation | undefined,
+  blocked: () => Error, confirmation: {original: unknown; acknowledgement: unknown}
+) {
+  const p = fileOriginal.parse(confirmation.original);
+  bindFileReceipt(confirmation.acknowledgement, p.command);
+  const retained = expected ? structuredClone(expected) : undefined;
+  if (p.command.scope.trip_id !== trip.uuid || (retained &&
+    (!fileCommandQueue.matches(retained, p, trip.native) || retained.status === 'syncing' || retained.url !== fileOriginalUrl(p))))
+    throw blocked();
+  return createRetainedReadGuard(session, trip, retained, blocked);
+}
+export async function createConfirmedSelectionReadGuard(session:ReadSession,trip:Trip,expected:QueuedMutation|undefined,blocked:()=>Error,confirmation:{original:unknown;acknowledgement:unknown}){
+ const p=fileSelectionOriginal.parse(confirmation.original);bindFileSelectionReceipt(confirmation.acknowledgement,p.command);const retained=expected?structuredClone(expected):undefined;
+ if(p.command.scope.trip_id!==trip.uuid||(retained&&(!fileSelectionQueue.matches(retained,p,trip.native)||retained.status==='syncing'||retained.url!==fileSelectionOriginalUrl(p))))throw blocked();
+ return createRetainedReadGuard(session,trip,retained,blocked);
+}
+/** Only after this exact governance receipt was checked, under its exclusive queue lock. */
+export async function createConfirmedGovernanceReadGuard(
+  session: ReadSession,
+  trip: Trip,
+  expected: QueuedMutation,
+  acknowledgement: unknown,
+  blocked: () => Error
+) {
+  const retained = structuredClone(expected),
+    command = governanceCommand.parse(retained.body),
+    receipt = governanceReceipt.parse(acknowledgement);
+  if (
+    retained.tripId !== trip.native ||
+    retained.id !== command.operation_id ||
+    retained.status === 'syncing' ||
+    retained.method !== 'POST' ||
+    retained.retentionPolicy !== 'family-original-v1' ||
+    command.scope.trip_id !== trip.uuid ||
+    retained.url !== `/trips/${trip.uuid}/family/governance/commands` ||
+    receipt.trip_id !== trip.uuid ||
+    receipt.operation_id !== command.operation_id ||
+    receipt.action !== command.action ||
+    receipt.target_id !== command.target_id
+  )
+    throw blocked();
+  return createRetainedReadGuard(session, trip, retained, blocked);
+}
+async function createRetainedReadGuard(
+  session: ReadSession,
+  trip: Trip,
+  retained: QueuedMutation | undefined,
+  blocked: () => Error
+) {
   let active = true;
   const owner = {
     ...session,

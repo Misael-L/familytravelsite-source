@@ -1,5 +1,6 @@
 import { openFile as openFileUrl } from '../../utils/fileDownload'
 import type { FileManagerState } from './useFileManager'
+import { PdfDocumentPreview } from './PdfDocumentPreview'
 import { FilePreviewDialog } from './FileManagerPreviewDialog'
 
 /** A PDF read in place, in the planner's dialog: the name on the head band, open and download beside it. */
@@ -18,16 +19,7 @@ export function PdfPreviewModal(S: FileManagerState) {
       bodyClassName="flex min-h-0 flex-1 flex-col"
       iconClassName="text-danger"
     >
-      <object
-        data={previewFileUrl ? `${previewFileUrl}#view=FitH` : undefined}
-        type="application/pdf"
-        className="h-[74vh] w-full border-0"
-        title={previewFile.original_name}
-      >
-        <p className="p-6 text-center text-content-muted">
-          <button type="button" onClick={openInTab} className="text-content underline">{t('files.downloadPdf')}</button>
-        </p>
-      </object>
+      <PdfDocumentPreview url={previewFileUrl || ''} name={previewFile.original_name} t={t} />
     </FilePreviewDialog>
   )
 }

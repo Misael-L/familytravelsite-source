@@ -8,6 +8,7 @@ import type { TripFile } from '../../../../types'
 import { translateApiError } from '../../../../i18n'
 import type { TripPlanner } from '../MTripShell'
 import { Eyebrow, TileHeader } from '../sheets/MTripSheetUi'
+import { FamilyFileDayLinks } from '../../../../components/Files/FamilyFileDayLinks'
 
 interface MFileLinkSheetProps {
   planner: TripPlanner
@@ -25,6 +26,7 @@ interface MFileLinkSheetProps {
  */
 export default function MFileLinkSheet({ planner, file, onClose }: MFileLinkSheetProps) {
   const { t, tripId, places, reservations, TRANSPORT_TYPES, tripActions, toast } = planner
+  const canEdit = planner.can('file_edit', planner.trip)
   const open = file != null
 
   const heldRef = useRef<TripFile | null>(file)
@@ -41,12 +43,12 @@ export default function MFileLinkSheet({ planner, file, onClose }: MFileLinkShee
   const refresh = () => tripActions.loadFiles(tripId)
 
   const toggle = async (field: FileLinkField, targetId: number) => {
-    if (busyKey) return
+    if (busyKey || !planner.can('file_edit', planner.trip)) return
     const key = `${field === 'place_id' ? 'p' : 'r'}${targetId}`
     setBusyKey(key)
     try {
       await toggleFileLink(tripId, shown, field, targetId, PHONE_FILE_LINK_RULES)
-      refresh()
+      await refresh()
     } catch (err) {
       toast.error(translateApiError(t, err, 'files.toast.assignError'))
     } finally {
@@ -59,7 +61,7 @@ export default function MFileLinkSheet({ planner, file, onClose }: MFileLinkShee
 
   const bookingReservations = reservations.filter(r => !TRANSPORT_TYPES.has(r.type))
   const transportReservations = reservations.filter(r => TRANSPORT_TYPES.has(r.type))
-  const isEmpty = places.length === 0 && reservations.length === 0
+  const isEmpty = places.length === 0 && reservations.length === 0 && (!file?.family_linked_day_ids || planner.days.length === 0)
 
   return (
     <MSheet open={open} onClose={onClose} variant="card" material="glass" ariaLabel={t('files.linkTitle')}>
@@ -74,6 +76,9 @@ export default function MFileLinkSheet({ planner, file, onClose }: MFileLinkShee
       </div>
 
       <div className="m-scroll-fade mt-2 min-h-0 flex-1 overflow-y-auto px-[18px] pb-[18px] pt-[14px]">
+        {file && <FamilyFileDayLinks file={file} canEdit={() => planner.can('file_edit', planner.trip)} days={planner.days} t={t} refresh={refresh} disabled={busyKey !== null || !canEdit}
+          onBusyChange={busy => setBusyKey(busy ? 'day' : null)}
+          onError={err => toast.error(translateApiError(t, err, 'files.toast.assignError'))} />}
         {isEmpty && (
           <div className="py-8 text-center font-geist text-[0.78125rem] text-m-faint">{t('files.linkEmpty')}</div>
         )}
@@ -83,7 +88,7 @@ export default function MFileLinkSheet({ planner, file, onClose }: MFileLinkShee
             <Eyebrow className="mb-[6px] mt-3">{t('files.assignPlace')}</Eyebrow>
             <div className="flex flex-col gap-1">
               {places.map(p => (
-                <LinkRow key={`p${p.id}`} icon={MapPin} label={p.name} active={placeIds.has(p.id)} busy={busyKey === `p${p.id}`} onClick={() => togglePlace(p.id)} />
+                <LinkRow key={`p${p.id}`} icon={MapPin} label={p.name} active={placeIds.has(p.id)} busy={busyKey === `p${p.id}`} disabled={busyKey !== null || !canEdit} onClick={() => togglePlace(p.id)} />
               ))}
             </div>
           </>
@@ -94,7 +99,7 @@ export default function MFileLinkSheet({ planner, file, onClose }: MFileLinkShee
             <Eyebrow className="mb-[6px] mt-3">{t('files.assignBooking')}</Eyebrow>
             <div className="flex flex-col gap-1">
               {bookingReservations.map(r => (
-                <LinkRow key={`r${r.id}`} icon={Ticket} label={r.title} active={resIds.has(r.id)} busy={busyKey === `r${r.id}`} onClick={() => toggleReservation(r.id)} />
+                <LinkRow key={`r${r.id}`} icon={Ticket} label={r.title} active={resIds.has(r.id)} busy={busyKey === `r${r.id}`} disabled={busyKey !== null || !canEdit} onClick={() => toggleReservation(r.id)} />
               ))}
             </div>
           </>
@@ -105,7 +110,7 @@ export default function MFileLinkSheet({ planner, file, onClose }: MFileLinkShee
             <Eyebrow className="mb-[6px] mt-3">{t('files.assignTransport')}</Eyebrow>
             <div className="flex flex-col gap-1">
               {transportReservations.map(r => (
-                <LinkRow key={`r${r.id}`} icon={TrainFront} label={r.title} active={resIds.has(r.id)} busy={busyKey === `r${r.id}`} onClick={() => toggleReservation(r.id)} />
+                <LinkRow key={`r${r.id}`} icon={TrainFront} label={r.title} active={resIds.has(r.id)} busy={busyKey === `r${r.id}`} disabled={busyKey !== null || !canEdit} onClick={() => toggleReservation(r.id)} />
               ))}
             </div>
           </>
@@ -115,18 +120,19 @@ export default function MFileLinkSheet({ planner, file, onClose }: MFileLinkShee
   )
 }
 
-function LinkRow({ icon: Icon, label, active, busy, onClick }: {
+function LinkRow({ icon: Icon, label, active, busy, disabled, onClick }: {
   icon: LucideIcon
   label: string
   active: boolean
   busy: boolean
+  disabled: boolean
   onClick: () => void
 }) {
   return (
     <button
       type="button"
       onClick={onClick}
-      disabled={busy}
+      disabled={disabled}
       className={`flex w-full items-center gap-[10px] rounded-[13px] border px-3 py-[10px] text-start disabled:opacity-60 ${
         active ? 'border-[color:var(--m-act)] bg-[color:var(--m-ic)]' : 'border-[color:var(--m-rowbr)] bg-m-card'
       }`}

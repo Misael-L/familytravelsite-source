@@ -1,0 +1,33 @@
+# B03d2e — Controlled cleanup, Undo retention and uncertainty
+
+Locally qualified; no production changes. The recorded production baseline remains schema240 and source-20261204-cfab67c. This unit adds one pending migration249, `20261205071204_family_day_file_retention_completion.sql`, and its guarded rollback. The earlier248 migrations are unchanged. Nine migrations241–249 await a superseding release packet. Cleanup/recovery scheduling, ordinary Files admission, expiration admission, source publication and hosted settings remain unchanged. TREK v5.2.2 is deferred.
+
+## Recovery rights and immutable history
+
+The previous lifecycle reader, legacy purge and worker considered every retained day/file link an active hold, including completed Undo. The historical link also referenced the disposable live file registration, so removing that registration could destroy neither the link nor its identity. These are separate lifetimes.
+
+A shared private predicate now distinguishes active, completed and explicitly expired file holds. Active Undo protects the file in all three paths. Completed Undo releases its historical hold; any restored live attachment still blocks purge until explicit unlink. Releasing one of several holds does not release the others. History, reversals and retained links remain immutable and unchanged.
+
+`retained_trip_file_identities_v1` stores the typed original identity, path and first-retained metadata independently of live registration. Existing history is backfilled without rewriting it. Retained links reference that ledger, so checked Storage completion can remove the disposable registration while preserving audit relationships. New retained links capture identity under the same parent recovery lock. Triggers reject changes to retained file IDs/paths, identity rebinding after reclamation, and mutation/deletion of the ledger. A retained live registration can be removed only after the cleanup arm and authoritative Storage absence checks.
+
+A later Trip revision alone is not expiration: moving a file to Trash also advances it. Five-year-old synthetic history remains active, and normal lifecycle requests cannot release their own holds. There is no automatic TTL or new user-facing expiration action. The separate `trip_day_file_retention_expirations_v1` ledger records an exact, explicitly reviewed supersession decision: original Undo revision, current observed Trip revision, original author/operation, database operator role, reason and time. The private expiration function takes the Trip recovery lock, rejects stale/non-superseded/completed observations, and has no application or service-role grant. It was called only in the disposable local fixture. Its existence does not authorize hosted expiration or reclamation. An expired Undo cannot restore over the later calendar work.
+
+## Actual cleanup and recovery
+
+51 final checks use fresh nonce-owned schema249, real Auth/password/TOTP, PostgREST, private Storage and the compiled canonical cleanup Edge worker. The managed database owner is not a superuser during qualification. The worker source and dependencies are unchanged. Default admission is checked closed before and after a temporary local qualification grant.
+
+Actual Storage deletion and SQL completion pass for completed and explicitly expired holds, including legacy enqueue. Original links, history/reversals and file-identity witnesses survive reclamation. Active holds prevent any Storage DELETE and preserve the entire known test original at its original path. Full byte comparisons also pass for held uncertain originals and the concurrent expiration/arming case. These are small synthetic files; large-document/browser qualification remains the prior B03d2d evidence.
+
+A lost claim response and unavailable revalidation leave an unarmed lease; a later stale-lease retry performs exactly one delete. A lost delete response preserves the original arm, worker token, path barrier and history. Unknown metadata never proves absence. A present original remains held and is not deleted again. Confirmed absence reconciles SQL using the original lease without another DELETE. A lost completion response retains the committed tombstone; restarting does not repeat deletion. Only one independently executed Storage API deletion is used to finish the deliberately rejected-delete fixture; the worker itself never retries that ambiguous delete.
+
+The active/expired decision and arming share the parent recovery lock. Their race yields a safe skipped job or one armed path, without deleting bytes during the race. Existing35 barrier regressions pass, including restoration/arming and media-reference races, wrong-token refusal, immutable barriers and stale-claim recovery. The earlier schema246 legacy-import/backfill test is not reclassified as a new schema249 run. Another52 worker/metadata unit tests and66 source/publication contracts pass.
+
+Injected migration failure rolls back the new tables, functions and FK change. Rollback succeeds with unreclaimed history, and is refused after any audited expiration or reclaimed identity. Rollback locks parent tables before checking that boundary, so concurrent decisions cannot disappear through rollback. Application roles cannot expire holds or read/write the private ledgers. Local database advisors add no security/integrity finding; their only new results are two INFO unused-index notices for the explicit parent/author lookup indexes, retained for relationship maintenance.
+
+Cleanup continues through the Storage API; see Supabase's [object deletion guidance](https://supabase.com/docs/guides/storage/management/delete-objects). This does not qualify provider lifecycle/versioning, native devices, a production scheduler or hosted cleanup admission.
+
+## Preservation and next unit
+
+All four owned development/qualification service sets were removed, temporary service credentials removed and RAM released. The protected source container remains schema187. Earlier failed/adaptive outputs are unpromoted; only the final frozen-source `qualified-c` run supplies acceptance evidence. The production website artifact remains unchanged. No database/Auth/media backup was newly captured and no external checkpoint was copied.
+
+B03d2 is now locally qualified. B03d3 prepares the superseding production artifact, complete nine-migration order, response headers, API admission, recovery/rollback, source and operator packet. It must retain a current recovery reader for prior-client originals and the separate cleanup/expiration gates. B04/B07 companions and actual rollout remain separate. No outside-chat action is required for the next local unit.

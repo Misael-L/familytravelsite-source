@@ -1,3 +1,4 @@
+import { assertFileCurrentPublication,checkedCurrentFileRead,currentFileScope,currentFileRevision,isCurrentFileRead,type CurrentFileRead } from './fileCurrentPublication';
 import type { PlannerStayRead } from '../../repo/plannerReadPort';
 import { useTripStore, type TripStoreState } from '../../store/tripStore';
 import { captureReadSession, type ReadSession } from '../../sync/readSession';
@@ -28,6 +29,7 @@ const bundleFields = [
   'budgetItems',
   'reservations',
   'familyBookingLifecycle',
+  'familyFileWorkspace',
   'files',
   'tags',
   'categories',
@@ -46,6 +48,9 @@ export class PlannerCohortReads {
       boundary: PlannerBoundaryOwner;
       coherentStays?: boolean;
       bookingLifecycle?: boolean;
+      governanceOriginals?: boolean;
+      fileCommands?: boolean;
+      fileLifecycle?: boolean;
       disposed: () => boolean;
       source: () => string;
       reset: (keepPackingDrafts?: boolean) => void;
@@ -125,8 +130,15 @@ export class PlannerCohortReads {
       problem.taskRecovery = createPlannerCommandRecovery(this.repo, owner.trip, {
         source: this.environment.source,
         bookingLifecycle: this.environment.bookingLifecycle,
+        governanceOriginals: this.environment.governanceOriginals,
+        fileCommands: this.environment.fileCommands,
+        fileLifecycle:this.environment.fileLifecycle,
+        prepareFileRecovery:(current,guard)=>this.prepareOriginalRecovery(owner,problem,current,guard),
+        prepareSelection:(current,guard)=>this.prepareOriginalRecovery(owner,problem,current,guard),
+        onFileCancelled: () => useTripStore.getState().trip === null ? this.load(owner.trip) : this.hydrate(owner.trip),
         current: () => owner.current() && this.environment.boundary.getProblem() === problem,
-        prepareCurrent: (current, guard) => this.prepareNativeRecovery(owner, problem, current, guard),
+        prepareCurrent: (current, guard) => this.prepareOriginalRecovery(owner, problem, current, guard),
+        prepareFiles: (current, guard) => this.prepareOriginalRecovery(owner, problem, current, guard),
       });
     }
     this.environment.boundary.setProblem(problem);
@@ -230,6 +242,26 @@ export class PlannerCohortReads {
   hydrate(value: number | string) {
     return this.full(value, false);
   }
+  /** Confirmed governance only: the caller owns an exact retained-row guard and queue lock. */
+  hydrateGovernance(value: number | string, guard: PlannerReadGuard) {
+    const ids = this.repo.knownViews()?.ids;
+    if (!ids || !this.visible(value)) return Promise.reject(this.blocked());
+    const trip = this.tripKey(value);
+    guard.assertTrip({ uuid: trip, native: ids.register('trip', trip) });
+    return this.full(value, false, { guard });
+  }
+  hydrateFileCommand(current: CurrentFileRead, guard: PlannerReadGuard) {
+    if (!this.environment.fileCommands || !this.visible(currentFileScope(current).trip_id)) return Promise.reject(this.blocked());
+    const ids = this.repo.knownViews()?.ids;
+    if (!ids) return Promise.reject(this.blocked());
+    const trip=currentFileScope(current).trip_id;
+    guard.assertTrip({ uuid: trip, native: ids.register('trip',trip) });
+    return this.full(trip, false, { guard, revision: currentFileRevision(current), file: current });
+  }
+  private assertFilePublication(current: CurrentFileRead, bundle: Awaited<ReturnType<Bundle>>) {
+    const ids=this.repo.knownViews()?.ids;if(!ids)throw this.blocked();
+    assertFileCurrentPublication(current,bundle.familyFileWorkspace,{files:bundle.files,ids,revision:bundle.trip.family_calendar.trip_revision,blocked:()=>this.blocked()});
+  }
   /** Original-command completion only. Cold recovery remains held until its publication handoff is qualified. */
   hydrateNativeStay(current: NativeStayView, guard: PlannerReadGuard) {
     if (
@@ -258,15 +290,23 @@ export class PlannerCohortReads {
     const trip = this.tripKey(value);
     if (this.tripKey(prior.trip) === trip) this.repo.retireTripHeaderRead(trip);
   }
+  private blockingOriginal(prior: FullFlight | null, value: number | string, loading: boolean): FullFlight | null {
+    return prior?.current() && prior.original && (!loading || prior.trip === this.tripKey(value)) ? prior : null;
+  }
   /** Startup's stays read and reconnect hydration join the same complete original observation. */
   private full(
     value: number | string,
     loading: boolean,
-    original?: { guard: PlannerReadGuard; revision: number }
+    original?: { guard: PlannerReadGuard; revision?: number; file?: CurrentFileRead }
   ): Promise<void> {
-    const prior = this.fullFlight;
-    if (prior?.current() && prior.original && (!loading || prior.trip === this.tripKey(value)))
+    const prior = this.fullFlight, originalRead = this.blockingOriginal(prior, value, loading);
+    if (originalRead) {
+      // Trash and native file refreshes may arrive while the original's checked
+      // publication is finishing. Share that read; never supersede its lease or
+      // admit a second original command or another Trip through it.
+      if (!loading && !original && originalRead.trip === this.tripKey(value)) return originalRead.promise;
       return Promise.reject(this.blocked());
+    }
     if (!loading && prior?.current() && !prior.published) {
       if (!original && !prior.original && prior.trip === this.tripKey(value)) return prior.promise;
       return Promise.reject(this.blocked());
@@ -300,10 +340,11 @@ export class PlannerCohortReads {
             const bundle = await this.bundle(value, undefined, guard);
             result = bundle;
             if (
-              original &&
-              (!bundle.familyStayProjection || bundle.trip.family_calendar.trip_revision < original.revision)
+              original?.revision !== undefined &&
+              ((!original.file && !bundle.familyStayProjection) || bundle.trip.family_calendar.trip_revision < original.revision)
             )
               throw this.blocked();
+            if (original?.file) this.assertFilePublication(original.file, bundle);
             await guard.commit(() => {
               check();
               this.publishComplete(bundle, owner, before, publish, { loading, cold });
@@ -362,20 +403,21 @@ export class PlannerCohortReads {
     publish();
     this.rememberLoadedScope(owner);
   }
-  private async prepareNativeRecovery(
+  private async prepareOriginalRecovery(
     owner: ReturnType<PlannerCohortReads['owner']>,
     problem: PlannerReadProblem,
-    current: NativeStayView,
+    current: NativeStayView | CurrentFileRead,
     guard: PlannerReadGuard
   ): Promise<OriginalStayPreparedRefresh> {
     const before = useTripStore.getState();
+    const file = isCurrentFileRead(current);
+    const trip = file ? currentFileScope(current).trip_id : current.core.trip_id;
     const check = () => {
       if (
-        !nativeStayCommandQualificationEnabled() ||
-        !this.environment.coherentStays ||
+        (file ? !this.environment.fileCommands : !nativeStayCommandQualificationEnabled() || !this.environment.coherentStays) ||
         !owner.current() ||
         this.environment.boundary.getProblem() !== problem ||
-        current.core.trip_id !== owner.trip ||
+        trip !== owner.trip ||
         (before.trip !== null && this.tripKey(before.trip.id) !== owner.trip)
       )
         throw this.blocked();
@@ -384,12 +426,15 @@ export class PlannerCohortReads {
     if (this.fullFlight?.current()) throw this.blocked();
     const session = await this.repo.session();
     check();
-    const checked = checkedNativeStayView(current, {
+    const expected = {
       trip_id: owner.trip,
       family_id: session.familyId,
       person_id: session.personId,
       user_id: session.userId,
-    });
+    };
+    const revision = file
+      ? currentFileRevision(checkedCurrentFileRead(current,expected))
+      : checkedNativeStayView(current, expected).core.trip_revision;
     let result: Awaited<ReturnType<Bundle>> | undefined;
     let settled = false;
     const flight: FullFlight = {
@@ -422,8 +467,9 @@ export class PlannerCohortReads {
           result = bundle;
           check();
           readCheck();
-          if (!bundle.familyStayProjection || bundle.trip.family_calendar.trip_revision < checked.core.trip_revision)
+          if ((!file && !bundle.familyStayProjection) || bundle.trip.family_calendar.trip_revision < revision)
             throw this.blocked();
+          if (file) this.assertFilePublication(current, bundle);
           this.unchanged(before, bundleFields);
           return () => {
             check();

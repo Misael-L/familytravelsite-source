@@ -9,7 +9,7 @@ export function FamilyTransportCatalog({
   disabled,
   add,
 }: {
-  session: TransportNativeSession;
+  session: Pick<TransportNativeSession, 'catalog' | 'current'>;
   disabled: boolean;
   add: (choices: TransportFormCatalog) => void;
 }) {

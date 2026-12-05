@@ -1,0 +1,131 @@
+{
+  "format": "family-b03c2-reference-safe-cleanup.v1",
+  "unit": "B03c2",
+  "date": "2026-12-04",
+  "status": "locally_qualified_closed_foundation",
+  "candidate_schema": 247,
+  "implementation_commit": "d0a63ec960ec49105879c27ffc6934046cf98a72",
+  "database": {
+    "format": "family-file-cleanup-barrier-qualification.v1",
+    "passed": true,
+    "tests": 36,
+    "failures": 0,
+    "errors": 0,
+    "schema": 247,
+    "actual_SQL_Auth_TOTP_Storage": true,
+    "managed_owner_not_superuser": true,
+    "injected_failure_rollback": true,
+    "empty_rollback_reapply": true,
+    "backfill_history_rollback_refused": true,
+    "service_recovery_default_closed": true,
+    "new_advisor_warnings_or_errors": 0,
+    "reviewed_advisor_INFO": 1,
+    "hosted_changes": false,
+    "execution_ready": false
+  },
+  "compiled_worker": {
+    "format": "family-file-cleanup-worker-http.v1",
+    "passed": true,
+    "checks": [
+      {
+        "name": "CRON_auth_required",
+        "passed": true
+      },
+      {
+        "name": "default_closed_before_enqueue",
+        "passed": true
+      },
+      {
+        "name": "canonical_compiled_worker_deletes_and_completes",
+        "passed": true
+      },
+      {
+        "name": "actual_delete_with_lost_result_stays_armed",
+        "passed": true
+      },
+      {
+        "name": "bounded_metadata_absence_reconciles_without_second_delete",
+        "passed": true
+      },
+      {
+        "name": "unexecuted_provider_failure_still_holds_original",
+        "passed": true
+      },
+      {
+        "name": "present_original_not_redeleted",
+        "passed": true
+      },
+      {
+        "name": "failed_info_probe_never_falls_back_to_delete",
+        "passed": true
+      },
+      {
+        "name": "lost_completion_reply_keeps_committed_tombstone",
+        "passed": true
+      },
+      {
+        "name": "restart_after_lost_completion_does_not_redelete",
+        "passed": true
+      },
+      {
+        "name": "current_reference_skips_actual_Storage_delete",
+        "passed": true
+      },
+      {
+        "name": "recovery_admission_closed_again",
+        "passed": true
+      }
+    ],
+    "actual_compiled_Edge_SQL_Auth_TOTP_Storage": true,
+    "eszip_sha256": "8622cb03736ef66d76a42af45319ea9891a4ae71917c07192b901076c4e145e2",
+    "managed_owner_not_superuser": true,
+    "hosted_changes": false,
+    "execution_ready": false
+  },
+  "worker_unit_tests": 52,
+  "source_contracts": 66,
+  "targeted_worker_probe_typescript": true,
+  "lint_zero_warnings": true,
+  "reviewed_inputs_sha256": {
+    "supabase/migrations/20261205001753_family_retained_file_cleanup_barriers.sql": "343b5bd4081154e54e4b123ee3cd158b01117972f401124f14a3e8ce1d8c9a30",
+    "supabase/rollback_family_retained_file_cleanup_barriers.sql": "bd74588a10e5c815f824e90e79e69069339f3b20b12e71b1c3dddf52bf0aab5e",
+    "supabase/tests/file_cleanup_barriers.py": "542cf54bf0600cdbd7084ff50d0961e44d279caa615c01a5cd10daf8bbfae6c6",
+    "supabase/tests/file_cleanup_worker_http.py": "2650e6db84823610ba5598f3d8e15a58c4598e676ae5d7b4aa11c502d160a411",
+    "supabase/functions/dispatch-storage-cleanup/index.ts": "f1fc5c8b6b3b26da30ae4d9f219b73a7dbc1f928dfeedf994b9d7b66009b0765",
+    "supabase/functions/dispatch-storage-cleanup/worker.ts": "85b566962c1610ac812effd1342e58e9bc66ffa7a4dbbb6a02f87c40609b0065",
+    "supabase/functions/dispatch-storage-cleanup/worker.test.ts": "e8bf60e82529e81e3744a68f113e79b4c7852163c4fcdbb42e1e570606d71087",
+    "supabase/functions/dispatch-storage-cleanup/observe.ts": "f63709f6a8ce26c43d0335efbb8e404a3d0a9c46dfc39220d6b429da7f685f24",
+    "supabase/functions/dispatch-storage-cleanup/observe.test.ts": "b3c7803dfd7043fcb5f9f720f2ce38e537ab517d5c477dc037fb47f86afca704"
+  },
+  "cleanup": {
+    "format": "family-b03c2-cleanup-audit.v1",
+    "complete": true,
+    "runs": [
+      "edge-a",
+      "edge-b",
+      "edge-c",
+      "edge-final",
+      "edge-qualified",
+      "sql-a",
+      "sql-b",
+      "sql-c",
+      "sql-final",
+      "sql-qualified"
+    ],
+    "owned_containers_absent": 55,
+    "owned_networks_absent": 10,
+    "temporary_credentials_absent": true,
+    "source_marker_unchanged": true,
+    "source_schema": 187,
+    "qualified_runs": [
+      "sql-qualified",
+      "edge-qualified"
+    ],
+    "hosted_changes": false
+  },
+  "default_recovery_admission": false,
+  "default_native_admission_unchanged": true,
+  "hosted_changes": false,
+  "execution_ready": false,
+  "next_unit": "B03c3"
+}

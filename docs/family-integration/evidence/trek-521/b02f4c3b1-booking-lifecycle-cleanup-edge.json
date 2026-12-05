@@ -1,0 +1,116 @@
+{
+  "format": "family-booking-lifecycle-cleanup-edge-inputs.v1",
+  "unit": "B02f4c3b1",
+  "status": "complete_cleanup_inputs_and_compiled_runtime_qualified_not_deployed",
+  "operator_source_commit": "0d51062c7431f6588e2ddf017b33a8c18b84dace",
+  "predecessor": {
+    "function": "dispatch-storage-cleanup",
+    "version": 3,
+    "bundle_sha256": "5a2d7a4333fca3fa4e784b8aea701076216bd6e8d1e39c386c45f7badcf1e7aa",
+    "complete_download_files": 3,
+    "raw_source_preserved": true,
+    "automatic_reinstallation_allowed": false
+  },
+  "candidate": {
+    "complete_function_files": 5,
+    "artifact_manifest_sha256": "2f4ecc8652868c6546b03ff29387b699357938907e9e643c3d6780f2afcb4c2d",
+    "file_set_sha256": "04552c393c94cdeb4171b7fcb85a59f5d598cc4d926f0366062321d7893e8965",
+    "canonical_sources": [
+      {
+        "bytes": 2202,
+        "name": "supabase/functions/dispatch-storage-cleanup/index.ts",
+        "sha256": "292ac7e5f911ca0743bb11c7945307f73a589f9dc6ac21384b3a279bce608206"
+      },
+      {
+        "bytes": 5119,
+        "name": "supabase/functions/dispatch-storage-cleanup/worker.ts",
+        "sha256": "96b255f0343344b0fc44a8a39a59edc7d5a43cc30e8b6404c7a58ee2ce46f82a"
+      },
+      {
+        "bytes": 7190,
+        "name": "supabase/functions/finalize-private-upload/inspect.ts",
+        "sha256": "db8b3b86ca52ee00ee5ec507d49dd473eb56b079134fb305a827a656ac36b9c1"
+      }
+    ],
+    "reviewed_import_relocation": {
+      "deployed_sha256": "e60a98962b10eaf7ad3ce3bf235576e0a15f05d6833bda862f107e8700ecf6cb",
+      "needle": "from \"../finalize-private-upload/inspect.ts\";",
+      "occurrences": 1,
+      "original_sha256": "96b255f0343344b0fc44a8a39a59edc7d5a43cc30e8b6404c7a58ee2ce46f82a",
+      "replacement": "from \"./inspect.ts\";",
+      "source": "supabase/functions/dispatch-storage-cleanup/worker.ts"
+    },
+    "SDK_bundle_sha256": "d9f371683cbc5a3396d5766fa2608e6a8333281f7b97da241d3a68b06a076be7",
+    "SDK_lock_sha256": "4dbd23326bd268b1d19357221d23785f0af8ff304271f96666771229ad586bb3",
+    "SDK_modules": 17,
+    "compiled_ESZip_sha256": "fb334f49dfc670d13a6ee13e967998700e078bbcf0bd4e1d0d3444ea60b0f0be",
+    "compiled_ESZip_bytes": 624666,
+    "verify_jwt": false,
+    "application_CRON_SECRET_gate_preserved": true
+  },
+  "correction": {
+    "issue": "The live entry hash alone omitted changes in imported worker.ts and the shared inspection helper. Actual compiled SDK execution also exposed StorageApiError.status being lost by the old statusCode-only adapter.",
+    "result": "Bind the complete five-file offline closure and map error.status with statusCode compatibility fallback. The successful compiled handler completes404 as gone and treats400 as permanent.",
+    "canonical_worker_changed": false,
+    "canonical_shared_helper_changed": false,
+    "canonical_entry_changed": true
+  },
+  "checks": {
+    "artifact_binding_regressions": 13,
+    "physical_fixture_guard_regressions": 7,
+    "worker_behavior_regressions": 17,
+    "compiled_Edge_handler_HTTP_checks": 17,
+    "compiled_check_names": [
+      "anonymous_denied_before_backend",
+      "wrong-cron_denied_before_backend",
+      "CORS",
+      "method_denied_before_backend",
+      "compiled_handler_retained",
+      "compiled_handler_booking_retained_armed_conflict",
+      "compiled_handler_day_recovery_hold_armed_conflict",
+      "compiled_handler_chat_image_armed_conflict",
+      "compiled_handler_lease-mismatch",
+      "compiled_handler_unsafe",
+      "compiled_handler_enqueue-error",
+      "compiled_handler_catalog",
+      "compiled_handler_delete",
+      "compiled_handler_gone",
+      "compiled_handler_permanent",
+      "alternate_cron_header",
+      "artifact_and_ESZip_unchanged"
+    ],
+    "networkless_build": true,
+    "runtime_network": "fresh_internal",
+    "published_host_ports": 0,
+    "cached_immutable_images_only": true,
+    "all_owned_fixture_cleanup_complete": true,
+    "stopped_fixtures": 3,
+    "successful_fixtures": 1,
+    "owned_containers_removed": 16,
+    "synthetic_credential_files_removed": 4
+  },
+  "actual_database_or_Storage_services_qualified_in_this_unit": false,
+  "private_original_bytes_used": false,
+  "hosted_calls": false,
+  "limits": [
+    "Compiled handler tests use an explicitly synthetic internal RPC/Storage HTTP responder. They do not replace actual database/Storage or hosted acceptance.",
+    "Two fixture attempts stopped at unavailable port publication on an internal Docker network. The successful fixture uses an internal Node client and no host ports.",
+    "A third partial run exposed the real SDK status-mapping defect; it is not counted as successful acceptance. All four fixtures are cleaned up.",
+    "Exact website product qualification remains inherited from the260-check3481-file immutable artifact. No website rebuild was performed."
+  ],
+  "reviewed_inputs_sha256": "1011893d6efd8ee102f05c3509f10204efebdc022868193b421ba1d2deb3850b",
+  "frozen_website_files": 3481,
+  "website_build_source": "cfab67c45f38774cf26f58714ac426f78e7bd097",
+  "six_migrations_unchanged": true,
+  "recovery_binding_unchanged": true,
+  "entry_only_parent_witness_explicitly_superseded": true,
+  "full_release_admission": false,
+  "execution_ready": false,
+  "backend_migrations_executed": false,
+  "QA_reactivated": false,
+  "source_published": false,
+  "Cloudflare_uploaded": false,
+  "Cloudflare_activated": false,
+  "hosted_business_changes": false,
+  "next": "B02f4c3b2 guarded233-to239 database owner/atomic ledger and pause/reopen qualification, then b3 complete ordered operator/journal and protected staging bindings. B02f4c3c controlled release/hosted acceptance follows. B02g follows; TREK v5.2.2 remains deferred."
+}

@@ -277,7 +277,7 @@ it('the older outcome generation cannot acknowledge a v3 original', async () => 
   await form.unit.save(data(precise()), [], f.selected());
   const e = (await journal()).entries[0];
   expect(() =>
-    checkedBookingUnitOriginalOutcome(parseBookingUnitRow(e.row), {
+    checkedBookingUnitOriginalOutcome(bookingUnitOriginal.parse(parseBookingUnitRow(e.row)), {
       ...(e.proof as object),
       format: 'family.booking-unit-outcome.v2',
     })

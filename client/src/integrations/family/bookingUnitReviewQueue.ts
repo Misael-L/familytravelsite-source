@@ -8,6 +8,7 @@ import {
   type OriginalCommandEntry,
 } from '../../db/originalCommandArchive';
 import type { captureWriteSession } from '../../sync/writeSession';
+import { bookingUnitGeneration } from './bookingUnitDispatch';
 import {
   bookingUnitFailure,
   bookingUnitReviewIntent,
@@ -15,8 +16,7 @@ import {
   bookingUnitReviewUrl,
   checkedBookingUnitReviewOutcome,
   type BookingUnitReviewIntent,
-} from './bookingUnitReviewContract';
-import { bookingUnitGeneration } from './bookingUnitVersions';
+} from './bookingUnitReviewDispatch';
 import { createRetainedPlannerRow, creationAffects } from './creationIntentQueue';
 import { packingDependencyHash } from './packingBagDependencyContract';
 type Owner = ReturnType<typeof captureWriteSession>;
@@ -48,7 +48,7 @@ export function parseBookingUnitReviewRow(row: QueuedMutation) {
   if (
     Object.keys(row).some((key) => !keys.has(key)) ||
     !['pending', 'failed', 'conflict'].includes(row.status) ||
-    ![BOOKING_UNIT_REVIEW_QUEUE_SCHEMA, 10, 12, 14, 16, 18].includes(row.schemaVersion ?? 0) ||
+    ![BOOKING_UNIT_REVIEW_QUEUE_SCHEMA, 10, 12, 14, 16, 18, 22].includes(row.schemaVersion ?? 0) ||
     row.retentionPolicy !== 'family-original-v1' ||
     row.method !== 'POST' ||
     !Number.isSafeInteger(row.tripId) ||
@@ -60,7 +60,11 @@ export function parseBookingUnitReviewRow(row: QueuedMutation) {
   )
     changed();
   const p = bookingUnitReviewIntent.parse(row.body);
-  if (row.schemaVersion !== BOOKING_UNIT_REVIEW_QUEUE_SCHEMA + 2 * (bookingUnitGeneration(p) - 1)) changed();
+  if (
+    row.schemaVersion !==
+    (bookingUnitGeneration(p) === 7 ? 22 : BOOKING_UNIT_REVIEW_QUEUE_SCHEMA + 2 * (bookingUnitGeneration(p) - 1))
+  )
+    changed();
   if (row.id !== p.command.operation_id || row.url !== bookingUnitReviewUrl(p.command.scope.trip_id) + '/commands')
     changed();
   bookingUnitReviewOriginalIdentity(row);
@@ -114,7 +118,8 @@ export async function retainBookingUnitReview(owner: Owner, original: BookingUni
         p,
         rows
       ),
-      schemaVersion: BOOKING_UNIT_REVIEW_QUEUE_SCHEMA + 2 * (bookingUnitGeneration(p) - 1),
+      schemaVersion:
+        bookingUnitGeneration(p) === 7 ? 22 : BOOKING_UNIT_REVIEW_QUEUE_SCHEMA + 2 * (bookingUnitGeneration(p) - 1),
     };
     await db.mutationQueue.add(row);
     owner.assertCurrent();

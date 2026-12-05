@@ -169,6 +169,22 @@ export function createFamilyFilePreviewPort(
           job.tripId = tripId;
           assertFile = file.assertCurrent;
           blob = await readObservedFile(repo, file, network, job.controller.signal);
+          assertCurrent();
+          // Permission and metadata may change while private bytes are in flight.
+          // Reobserve before creating a browser URL; a signed URL alone is not fresh authority.
+          const fresh = await repo.observeFile(key);
+          assertCurrent();
+          if (
+            fresh.row.id !== file.row.id ||
+            fresh.row.tripId !== file.row.tripId ||
+            fresh.row.storagePath !== file.row.storagePath ||
+            fresh.row.sizeBytes !== file.row.sizeBytes ||
+            fresh.row.mimeType !== file.row.mimeType ||
+            fresh.row.createdAt !== file.row.createdAt ||
+            fresh.row.uploadedBy !== file.row.uploadedBy
+          )
+            throw unavailable();
+          fresh.assertCurrent();
         }
         assertCurrent();
         assertFile();
@@ -201,7 +217,10 @@ export function createFamilyFilePreviewPort(
         leases.add(entry);
         return lease;
       } catch (error) {
-        if (!(error instanceof DOMException && error.name === 'AbortError')) retireObservedFilePool(observedPool);
+        if (!(error instanceof DOMException && error.name === 'AbortError')) {
+          retire(job.tripId ?? undefined);
+          retireObservedFilePool(observedPool);
+        }
         throw error;
       } finally {
         jobs.delete(job);

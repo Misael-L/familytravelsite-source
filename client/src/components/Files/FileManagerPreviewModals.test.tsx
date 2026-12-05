@@ -12,6 +12,10 @@ vi.mock('../../utils/fileDownload', () => ({
   downloadFile: (url: string, name: string) => downloadFile(url, name),
 }))
 
+vi.mock('./PdfDocumentPreview', () => ({
+  PdfDocumentPreview: ({ url, name }: { url: string; name: string }) => url ? <canvas data-url={url} aria-label={name} /> : null,
+}))
+
 import { PdfPreviewModal } from './FileManagerPdfPreviewModal'
 import { MarkdownPreviewModal } from './FileManagerMarkdownPreviewModal'
 
@@ -48,15 +52,15 @@ describe('PdfPreviewModal', () => {
 
     expect(container).toBeEmptyDOMElement()
     expect(screen.getByText('ticket.pdf')).toBeInTheDocument()
-    const object = baseElement.querySelector('object') as HTMLObjectElement
-    expect(object).toHaveAttribute('data', '/uploads/files/ticket.pdf?token=abc#view=FitH')
-    expect(object).toHaveAttribute('type', 'application/pdf')
+    const object = baseElement.querySelector('canvas') as HTMLCanvasElement
+    expect(object).toHaveAttribute('data-url', '/uploads/files/ticket.pdf?token=abc')
+    expect(object).toHaveAttribute('aria-label', 'ticket.pdf')
   })
 
   it('FE-W4FPM-002: leaves the viewer source unset while no signed url exists yet', () => {
     const { baseElement } = render(<PdfPreviewModal {...state({ previewFileUrl: null })} />)
 
-    expect(baseElement.querySelector('object')).not.toHaveAttribute('data')
+    expect(baseElement.querySelector('canvas')).toBeNull()
   })
 
   it('FE-W4FPM-003: the open-in-tab button uses the unsigned url', () => {
@@ -98,14 +102,6 @@ describe('PdfPreviewModal', () => {
     fireEvent.mouseDown(backdrop)
     fireEvent.click(backdrop)
     expect(setPreviewFile).toHaveBeenCalledWith(null)
-  })
-
-  it('FE-W4FPM-007: the no-plugin fallback also opens the file', () => {
-    render(<PdfPreviewModal {...state()} />)
-
-    fireEvent.click(screen.getByRole('button', { name: 'files.downloadPdf' }))
-
-    expect(openFile).toHaveBeenCalledWith('/uploads/files/ticket.pdf', 'ticket.pdf')
   })
 
   it('FE-W4FPM-014: the head band carries the name, open, download and close', () => {

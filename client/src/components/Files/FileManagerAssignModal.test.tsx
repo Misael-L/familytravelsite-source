@@ -37,6 +37,7 @@ const day = (overrides: Partial<Day> = {}) => ({ id: 100, day_number: 1, ...over
 
 function state(overrides: Partial<FileManagerState> = {}): FileManagerState {
   return {
+    can: () => true,
     files: [file()],
     assignFileId: 7,
     setAssignFileId,
@@ -427,5 +428,33 @@ describe('AssignModal split layout', () => {
     expect(baseElement.querySelector('.md\\:flex')).toBeNull()
     expect(screen.getByText('files.assignBooking')).toBeInTheDocument()
     expect(screen.queryByText('files.assignPlace')).not.toBeInTheDocument()
+  })
+})
+
+
+describe('current edit permission', () => {
+  it('disables attachment and description controls while the planner refreshes', () => {
+    render(<AssignModal {...state({ can: () => false, places: [place(1,'Museum')], reservations: [reservation(2,'Hotel','hotel')] })} />)
+    expect(screen.getByRole('button',{name:'Museum'})).toBeDisabled()
+    expect(screen.getByRole('button',{name:'Hotel'})).toBeDisabled()
+    expect(screen.getByRole('textbox')).toBeDisabled()
+    fireEvent.click(screen.getByRole('button',{name:'Museum'}))
+    expect(addLink).not.toHaveBeenCalled()
+    expect(removeLink).not.toHaveBeenCalled()
+  })
+  it('rechecks permission when a refresh pauses edits after the enabled render', () => {
+    let allowed=true
+    render(<AssignModal {...state({ can:()=>allowed, places:[place(1,'Museum')] })} />)
+    const target=screen.getByRole('button',{name:'Museum'})
+    expect(target).toBeEnabled()
+    allowed=false
+    fireEvent.click(target)
+    expect(addLink).not.toHaveBeenCalled()
+    expect(removeLink).not.toHaveBeenCalled()
+    expect(refreshFiles).not.toHaveBeenCalled()
+    const input=screen.getByRole('textbox')
+    fireEvent.change(input,{target:{value:'Retained note'}})
+    fireEvent.blur(input)
+    expect(handleAssign).not.toHaveBeenCalled()
   })
 })

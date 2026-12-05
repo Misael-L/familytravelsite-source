@@ -6,7 +6,7 @@ export function completeBookingProfileEnabled(
   site = globalThis.location?.origin
 ): boolean {
   return (
-    [policy.bookingCandidate, policy.bookingProduction, policy.lifecycleCandidate, policy.lifecycleProduction].includes(
+    [policy.bookingCandidate, policy.bookingProduction, policy.lifecycleCandidate, policy.lifecycleProduction, policy.filesCandidate, policy.filesProduction].includes(
       env[policy.field] as string
     ) && primaryCoreMode(env, site) === 'write'
   );

@@ -94,6 +94,7 @@ export function buildFileLinkLabels(
 ): FileLinkLabel[] {
   const linked = linkedFileTargets(file, places, reservations, transportTypes)
   const labels: FileLinkLabel[] = linked.places.map(place => ({ kind: t('files.sourcePlan'), name: place.name }))
+  for (const p of file.family_legacy_places ?? []) labels.push({ kind: t('files.sourcePlan'), name: p.name })
   for (const { reservation, transport } of linked.reservations) {
     const key = transport ? 'files.sourceTransport' : 'files.sourceBooking'
     labels.push({ kind: t(key), name: reservation.title || undefined })

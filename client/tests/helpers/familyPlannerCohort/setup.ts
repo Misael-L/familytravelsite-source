@@ -300,28 +300,7 @@ beforeEach(async () => {
   cohortState.malformed = false;
   cohortState.source = 'https://fixture.supabase.invalid';
   cohortState.privateKind = 'visit';
-  const app = createFamilyApplicationHandler(cohortState.repo);
-  cohortState.cohort = createFamilyPlannerCohort(cohortState.repo, {
-    source: () => cohortState.source,
-    reportError: errors,
-    application: async (request) => {
-      if (request.method === 'GET') {
-        if (request.pathname === '/tags') return cohortState.malformed ? { tags: 'bad shape' } : { tags: [] };
-        if (request.pathname === '/health') return { status: 'ok' };
-        if (/\/(packing|todo|budget)$/.test(request.pathname)) {
-          if (cohortState.readonlyFailure) throw new Error('Required tab read failed');
-          return { items: cohortState.extras[request.pathname.split('/').pop() ?? ''] ?? [] };
-        }
-        if (request.pathname.endsWith('/files') && attachedFiles.length) return app(request);
-        if (/\/(files|reservations|members)$/.test(request.pathname))
-          return {
-            [request.pathname.split('/').pop() ?? '']:
-              cohortState.extras[request.pathname.split('/').pop() ?? ''] ?? [],
-          };
-      }
-      return app(request);
-    },
-  });
+  cohortState.cohort = createTestPlannerCohort();
   const adapter = createFamilyAxiosAdapter(cohortState.cohort.handle);
   api.defaults.adapter = adapter;
   cohortState.client = axios.create({ adapter });
@@ -345,3 +324,30 @@ afterEach(async () => {
   await plannerCacheDb.snapshots.clear();
   vi.restoreAllMocks();
 });
+
+/** Reuse the actual reader, ancillary application and installed ports for protocol candidates. */
+export function createTestPlannerCohort(options: Partial<Parameters<typeof createFamilyPlannerCohort>[1]> = {}) {
+  const app = createFamilyApplicationHandler(cohortState.repo);
+  return createFamilyPlannerCohort(cohortState.repo, {
+    source: () => cohortState.source,
+    reportError: errors,
+    application: async (request) => {
+      if (request.method === 'GET') {
+        if (request.pathname === '/tags') return cohortState.malformed ? { tags: 'bad shape' } : { tags: [] };
+        if (request.pathname === '/health') return { status: 'ok' };
+        if (/\/(packing|todo|budget)$/.test(request.pathname)) {
+          if (cohortState.readonlyFailure) throw new Error('Required tab read failed');
+          return { items: cohortState.extras[request.pathname.split('/').pop() ?? ''] ?? [] };
+        }
+        if (request.pathname.endsWith('/files') && attachedFiles.length) return app(request);
+        if (/\/(files|reservations|members)$/.test(request.pathname))
+          return {
+            [request.pathname.split('/').pop() ?? '']:
+              cohortState.extras[request.pathname.split('/').pop() ?? ''] ?? [],
+          };
+      }
+      return app(request);
+    },
+    ...options,
+  });
+}

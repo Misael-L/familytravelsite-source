@@ -1,0 +1,201 @@
+{
+  "format": "family-b03d2b-files-partial-selection.v1",
+  "unit": "B03d2b",
+  "status": "locally_qualified_not_admitted",
+  "date": "2026-12-04",
+  "implementation_commit": "c8b465677640ab70b42e95c0700b8ee796a4293a",
+  "build_runtime_commit": "f8756c68e",
+  "candidate_schema": 248,
+  "browser_checks": 26,
+  "browser_profiles": [
+    "desktop",
+    "phone"
+  ],
+  "checks": [
+    {
+      "profile": "desktop",
+      "label": "ordinary password and TOTP startup"
+    },
+    {
+      "profile": "desktop",
+      "label": "three native originals finalized without replacing retained bytes"
+    },
+    {
+      "profile": "desktop",
+      "label": "native booking and day references on distinct originals"
+    },
+    {
+      "profile": "desktop",
+      "label": "native day deletion retains its original file link for Undo"
+    },
+    {
+      "profile": "desktop",
+      "label": "native Undo restores the same day and its file link"
+    },
+    {
+      "profile": "desktop",
+      "label": "Trash keeps both live booking references and unconsumed day Undo"
+    },
+    {
+      "profile": "desktop",
+      "label": "complete partial Empty Trash result names every selected original"
+    },
+    {
+      "profile": "desktop",
+      "label": "native Restore preserves the booking attachment"
+    },
+    {
+      "profile": "desktop",
+      "label": "independent exact original replay never reapplies a newly unblocked file"
+    },
+    {
+      "profile": "desktop",
+      "label": "a fresh explicit selection queues only the newly unblocked original"
+    },
+    {
+      "profile": "desktop",
+      "label": "cold partial-result recovery preserves every item without a second execute"
+    },
+    {
+      "profile": "desktop",
+      "label": "held Undo original remains in Trash with no purge admission"
+    },
+    {
+      "profile": "desktop",
+      "label": "partial result and Trash viewport fit"
+    },
+    {
+      "profile": "phone",
+      "label": "ordinary password and TOTP startup"
+    },
+    {
+      "profile": "phone",
+      "label": "three native originals finalized without replacing retained bytes"
+    },
+    {
+      "profile": "phone",
+      "label": "native booking and day references on distinct originals"
+    },
+    {
+      "profile": "phone",
+      "label": "native day deletion retains its original file link for Undo"
+    },
+    {
+      "profile": "phone",
+      "label": "native Undo restores the same day and its file link"
+    },
+    {
+      "profile": "phone",
+      "label": "Trash keeps both live booking references and unconsumed day Undo"
+    },
+    {
+      "profile": "phone",
+      "label": "complete partial Empty Trash result names every selected original"
+    },
+    {
+      "profile": "phone",
+      "label": "native Restore preserves the booking attachment"
+    },
+    {
+      "profile": "phone",
+      "label": "independent exact original replay never reapplies a newly unblocked file"
+    },
+    {
+      "profile": "phone",
+      "label": "a fresh explicit selection queues only the newly unblocked original"
+    },
+    {
+      "profile": "phone",
+      "label": "cold partial-result recovery preserves every item without a second execute"
+    },
+    {
+      "profile": "phone",
+      "label": "held Undo original remains in Trash with no purge admission"
+    },
+    {
+      "profile": "phone",
+      "label": "partial result and Trash viewport fit"
+    }
+  ],
+  "observed_website_service_responses": 867,
+  "expected_missing_upload_probes": 8,
+  "unexpected_http_errors": 0,
+  "default_App_bootstrap_exercised": true,
+  "actual_SQL_Auth_Storage_Edge": true,
+  "artifact_manifest_sha256": "137d2b6e89b7086e2796a2419265bc40c9c46192b742f0dd71096afac1e7f126",
+  "App_inputs_sha256": "017cbeba6e48223e02c27c1f810e577c079b2346a8e6019d0f34f03475066ec3",
+  "native_selection_complete_ordered_results": true,
+  "first_empty_trash": {
+    "confirmed": 1,
+    "unchanged": 2
+  },
+  "fresh_empty_trash": {
+    "confirmed": 2,
+    "unchanged": 1
+  },
+  "independent_exact_API_replays": 2,
+  "native_cold_recovery_without_second_execute": true,
+  "original_day_and_link_restored": true,
+  "booking_restore_preserves_attachment": true,
+  "originals_exact_bytes_verified": 6,
+  "pending_cleanup_jobs": 4,
+  "cleanup_attempts": 0,
+  "held_Undo_originals_without_jobs": 2,
+  "undo_confirmation_corrected_both_skins": true,
+  "standalone_warning_fallback_preserved": true,
+  "client_tests": 174,
+  "client_files": 7,
+  "client_skips": 0,
+  "typescript_passed": true,
+  "lint_errors": 0,
+  "lint_additional_warnings": 0,
+  "source_contracts": 66,
+  "cleanup": {
+    "format": "family-b03d2b-cleanup-audit.v1",
+    "complete": true,
+    "runs": [
+      "website-selections-diagnostic1",
+      "website-selections-diagnostic2",
+      "website-selections-diagnostic3",
+      "website-selections-diagnostic4",
+      "website-selections-final",
+      "website-selections-qualified",
+      "website-selections-qualified-final",
+      "website-selections-reviewed"
+    ],
+    "owned_containers_absent": 56,
+    "owned_networks_absent": 8,
+    "temporary_credentials_absent": true,
+    "source_marker_unchanged": true,
+    "source_schema": 187,
+    "qualified_runs": [
+      "website-selections-final"
+    ],
+    "hosted_changes": false
+  },
+  "reviewed_inputs_sha256": {
+    "client/src/components/Planner/DayReorderPopup.test.tsx": "108486e659ba84b5d93311ed22cf0f45627a5111dd10a4d3b4ccf38f6b0dab19",
+    "client/src/components/Planner/DayReorderPopup.tsx": "b78e10d11141d702bbca20f6eb63512afbdc8641f09b6272c883189541c76e17",
+    "client/src/integrations/family/translationLoaderFallback.test.tsx": "6bb696ff31aa3e5be1a7d70d7156ca54ff9358c9a18715a6249353248e020f6b",
+    "client/src/mobile/screens/trip/sheets/MTripSheets.tsx": "9f49a7c4d0a8ab675bbf10ddc8c50b8397fedb1500abc349235ea255f63da509",
+    "client/src/pages/tripPlanner/useDayDelete.ts": "a8ef70ce045b1fa431573c6ab4080309d260e6a70966180ea11d6a24c27800cf",
+    "client/src/utils/dayImpactLines.ts": "12abcd6ace4161844a4b6abd1f06c17232bd79d690056536a7375dba14b4d29d",
+    "client/tests/browser/files-website/run.mjs": "c1d21466b2d8e63aef6318f303aa66eabec1a110ea595a6d363c3637f65752a6",
+    "client/tests/browser/files-website/selections.mjs": "27d13028ac0b13b68e8e5d51c4ee52e170edbc01379b3f736361f99d89dadd6e",
+    "family-shared/src/i18n/en/dayplan.ts": "a6c050d0c15854760a581857f5b4326a1117f7f5678e51d6759218391e5e523c",
+    "shared/src/i18n/en/dayplan.ts": "36cfca7744003e77bc743f82724e14e6fc5c16e0eacf1399660561c32be5ec00",
+    "supabase/tests/file_website_candidate_http.py": "cc3bbb3fe591f2f093e7b667b8da032dc299813544d645fb19c3395c8cea265f"
+  },
+  "new_migrations": [],
+  "hosted_changes": false,
+  "execution_ready": false,
+  "not_qualified": [
+    "completed_or_expired_Undo_reclamation",
+    "scope_cancellation_and_retirement",
+    "phone_day_focus_label_after_Undo",
+    "document_previews_and_browser_original_export",
+    "prior_client_compatibility",
+    "separate_controlled_cleanup_uncertainty"
+  ],
+  "next_unit": "B03d2c"
+}

@@ -1,0 +1,191 @@
+{
+  "format": "family-b02g4b2-transport-controls.v1",
+  "date": "2026-12-04",
+  "unit": "B02g4b2",
+  "status": "locally_qualified_coherent_workspaces_and_visible_transport_controls_candidate",
+  "code_commit": "df4fc3725c53a1eb60809d294cfbc9845a2b0c6f",
+  "baseline_commit": "766cfe869a06c34dc98bbb73cc4828a2ff643997",
+  "qualified_scope": [
+    "Additive closed form/review workspace RPCs bind complete v7 context and revision to bounded, locked same-Family day and Person labels. Archived/unavailable Persons stay explicit; foreign names never appear. Existing commands/read functions and normalized tables stay unchanged.",
+    "Desktop and phone native transport wrappers expose allowed Direct/Propose choices, named traveler allocation, complete shared route/clocks/catalog fields and unambiguous proposal versus published results. Existing document/conversion paths remain separate.",
+    "The transport review host shows every proposed/current header, leg, endpoint, carrier, exact clock and named traveler before approval/rejection. Author withdrawal restores only the exact server-held original and never rewrites its old sign-in or resends it.",
+    "Invalid complete form or UTF-8 review note stays editable before original retention. Lost replies, frozen retry, offline edits and private-session retirement preserve original-operation behavior.",
+    "An optional candidate composition flag requires coherent transport, planner and allocation inputs. Normal startup and native/API admission stay closed; import/automated transit are refused pending their complete integration."
+  ],
+  "validation": {
+    "client_tests": 1085,
+    "client_test_files": 39,
+    "focused_controls_workspace_permissions_and_cohort_tests": 78,
+    "SQL_Auth_TOTP_REST_tests": 44,
+    "owned_local_HTTP_tests": 9,
+    "owned_HTTP_skipped": 0,
+    "browser_checks": 18,
+    "browser_profiles": [
+      "desktop",
+      "phone"
+    ],
+    "browser_RPC_and_Auth": "controlled synthetic service",
+    "browser_real_IndexedDB": true,
+    "real_local_Auth_TOTP_PostgREST": true,
+    "new_advisor_findings": 0,
+    "injected_migration_failure_rollback": true,
+    "read_only_rollback_preserves_v7": true,
+    "client_TypeScript": "passed_8192_MiB_heap",
+    "targeted_ESLint": "passed_zero_warnings_new_and_affected_family_code",
+    "legacy_wrapper_body_unchanged": true,
+    "git_diff_check": "passed",
+    "source_contract_checks": 66,
+    "physical_phone_or_official_app_acceptance": false,
+    "actual_production_acceptance": false,
+    "only_owned_resources_removed": true,
+    "private_runtime_credentials_removed": true,
+    "source_database_untouched": true,
+    "logs": {
+      "client-tests.json": {
+        "path": "/private/tmp/family-b02g4b2-transport-20261204/client-tests.json",
+        "bytes": 324337,
+        "sha256": "3d12c7f1892d4e222380d170d611b4a766d6ddb8245e8700361bd762d3e5b531"
+      },
+      "focused-final.json": {
+        "path": "/private/tmp/family-b02g4b2-transport-20261204/focused-final.json",
+        "bytes": 21654,
+        "sha256": "e672da1d306f1b21f6e49d52ef6c6f98da27e08a491f91b551da59c9243a3d42"
+      },
+      "test-selection.json": {
+        "path": "/private/tmp/family-b02g4b2-transport-20261204/test-selection.json",
+        "bytes": 4985,
+        "sha256": "959479ef38904f608ca9fe49a6841318ceb4915631a74357b1e51d20a154ab6f"
+      },
+      "sql-final/proof.json": {
+        "path": "/private/tmp/family-b02g4b2-transport-20261204/sql-final/proof.json",
+        "bytes": 512,
+        "sha256": "855254d2da8a858ac655b5db1e3ec61da2a3d3febc403ba18b51f845cee7098f"
+      },
+      "sql-final/services/cleanup-proof.json": {
+        "path": "/private/tmp/family-b02g4b2-transport-20261204/sql-final/services/cleanup-proof.json",
+        "bytes": 108,
+        "sha256": "5243b201679818bfb4717a7728db5202117584d2bb2c8ad63e3e2af8d62ff4f2"
+      },
+      "live-client-tests.json": {
+        "path": "/private/tmp/family-b02g4b2-transport-20261204/live-client-tests.json",
+        "bytes": 4529,
+        "sha256": "d6310933f0d094c27b28e366b56e870172f02ed4f13dfab7199f09895bab9004"
+      },
+      "live-proof.json": {
+        "path": "/private/tmp/family-b02g4b2-transport-20261204/live-proof.json",
+        "bytes": 201,
+        "sha256": "2fb5ce04ced68c8a8c3064ef22ea9c7f4ed39db6f78bf3550870b914d53912c2"
+      },
+      "live-services-final/cleanup-proof.json": {
+        "path": "/private/tmp/family-b02g4b2-transport-20261204/live-services-final/cleanup-proof.json",
+        "bytes": 108,
+        "sha256": "5243b201679818bfb4717a7728db5202117584d2bb2c8ad63e3e2af8d62ff4f2"
+      },
+      "browser-reviewed/proof.json": {
+        "path": "/private/tmp/family-b02g4b2-transport-20261204/browser-reviewed/proof.json",
+        "bytes": 1136,
+        "sha256": "cea9edaf3be0d28cc0ff98da9bab32561960a2846e5f90c96b582655a4743ef3"
+      },
+      "typescript-qualified.log": {
+        "path": "/private/tmp/family-b02g4b2-transport-20261204/typescript-qualified.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "lint-qualified.log": {
+        "path": "/private/tmp/family-b02g4b2-transport-20261204/lint-qualified.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "reviewed-application-files.json": {
+        "path": "/private/tmp/family-b02g4b2-transport-20261204/reviewed-application-files.json",
+        "bytes": 1888,
+        "sha256": "df25c089da9c166717c6c2987e9957794ab0215caf606e166e80aa520abe1a33"
+      },
+      "reviewed-application-sha256.json": {
+        "path": "/private/tmp/family-b02g4b2-transport-20261204/reviewed-application-sha256.json",
+        "bytes": 3928,
+        "sha256": "e5e273de24fc60d4391339cf685fceaf05adea400fb338545e83acd1ea6d2532"
+      },
+      "source-test-status.json": {
+        "path": "/private/tmp/family-b02g4b2-transport-20261204/source-test-status.json",
+        "bytes": 327,
+        "sha256": "06d254d35322a3dece1b4eb7dd8aa3d21dc0b6cd4b73990ac73a63e7f20d5c01"
+      },
+      "source-tests.log": {
+        "path": "/private/tmp/family-b02g4b2-transport-20261204/source-tests.log",
+        "bytes": 463,
+        "sha256": "848df50bc40cd75e3b9d19d27fbdd3e7cb305280afd3ef9079d55ff5b8e05c76"
+      },
+      "legacy-lint-baseline.json": {
+        "path": "/private/tmp/family-b02g4b2-transport-20261204/legacy-lint-baseline.json",
+        "bytes": 534,
+        "sha256": "0292632d7ebcf06448dc2ebefc220663bb21c101caa293a1a8c87be1a5d3a634"
+      },
+      "browser-reviewed/desktop-editor.png": {
+        "path": "/private/tmp/family-b02g4b2-transport-20261204/browser-reviewed/desktop-editor.png",
+        "bytes": 69968,
+        "sha256": "00bf3f49c4c15e24dd6602414141b0c08ad99c33941072deb2c7d3b0cbb251e9"
+      },
+      "browser-reviewed/phone-editor.png": {
+        "path": "/private/tmp/family-b02g4b2-transport-20261204/browser-reviewed/phone-editor.png",
+        "bytes": 122364,
+        "sha256": "cec0c39d8b65d48adbe02a3da9ed545de64273616d9d6ba7f03c1744d52a4c0b"
+      },
+      "browser-reviewed/desktop-review.png": {
+        "path": "/private/tmp/family-b02g4b2-transport-20261204/browser-reviewed/desktop-review.png",
+        "bytes": 99765,
+        "sha256": "49406170c7a5da7ef7a719bf70a27c42a6b8a27b39c4ae61963c461bd3d3801a"
+      },
+      "browser-reviewed/phone-review.png": {
+        "path": "/private/tmp/family-b02g4b2-transport-20261204/browser-reviewed/phone-review.png",
+        "bytes": 119637,
+        "sha256": "d8ef7f5fe034ac6b4bcde1e97831738f07b332c0670c8b23c2e5664888c78f05"
+      }
+    },
+    "legacy_wrapper_warnings": {
+      "existing": 17,
+      "in_changed_lines": 0,
+      "legacy_bodies_byte_identical": true
+    }
+  },
+  "database": {
+    "new_migration": "20261204174351_family_transport_workspace_reads.sql",
+    "migration_sha256": "8f6be6d6f220f6c9e9ff02cfbe0ee30cc914ddca664a29344f3fbf038293711d",
+    "local_candidate_schema": 242,
+    "production_schema": 240,
+    "new_tables": 0,
+    "existing_v7_commands_and_reads_unchanged": true,
+    "prior_closed241_migration_unchanged": true,
+    "default_API_roles_closed": true,
+    "hosted_migrations_applied": 0
+  },
+  "local_storage": {
+    "IndexedDB_schema": 15,
+    "new_migration": false,
+    "existing_transport_queue_stamp": 21,
+    "existing_review_queue_stamp": 22,
+    "historical_originals_unchanged": true
+  },
+  "admission_limits": {
+    "candidate_only": true,
+    "optional_cohort_flag_default": false,
+    "native_controls_required_by_default": true,
+    "full_native_import_binding_pending": true,
+    "automated_transit_pending": true,
+    "full_application_and_hosted_acceptance_pending": true
+  },
+  "production": {
+    "changed": false,
+    "Cloudflare_version": "1baab22c-54df-4b6c-9c7a-2d2caa45b54a",
+    "Supabase_schema": 240,
+    "public_source_tag": "source-20261204-cfab67c",
+    "hosted_calls": 0
+  },
+  "website_fixture_built_locally": true,
+  "production_website_rebuilt": false,
+  "source_published": false,
+  "execution_ready": false,
+  "full_import_qualified": false,
+  "handover": "docs/family-integration/transport-proposal-controls.md",
+  "next": "B02g4b3: complete v7 native import mapping, confirmation, original binding and terminal continuation. Then B02g4c/B02g5 and required companions. TREK v5.2.2 stays deferred."
+}

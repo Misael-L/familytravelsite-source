@@ -3,6 +3,26 @@ import { getSupabaseBrowserClient } from './client'
 
 export type PrivateUploadKind = 'trip_file' | 'person_avatar' | 'list_cover' | 'journey_image'
 
+/** Preserve the transport status without retaining response bodies or credentials. */
+export class PrivateUploadFinalizationError extends Error {
+  constructor(
+    readonly code: string,
+    readonly status: number | null
+  ) {
+    super(code)
+    this.name = 'PrivateUploadFinalizationError'
+  }
+}
+
+function functionsErrorStatus(error: unknown): number | null {
+  const context = error && typeof error === 'object' && 'context' in error ? error.context : null
+  const status =
+    context && typeof context === 'object' && 'status' in context ? context.status : null
+  return typeof status === 'number' && Number.isInteger(status) && status >= 400 && status <= 599
+    ? status
+    : null
+}
+
 /** Prefer the Edge Function's stable `error` code; never dump response bodies. */
 export async function readFunctionsErrorMessage(
   error: unknown,
@@ -62,13 +82,14 @@ export async function finalizePrivateUpload(body: {
         entry_id: body.entryId,
         expected_revision: body.expectedRevision,
         original_name: body.originalName,
-        filename: body.filename,
-      },
+        filename: body.filename
+      }
     })
   )
   if (error || data?.error) {
-    throw new Error(
-      await operationContext.perform(async () => readFunctionsErrorMessage(error, data))
+    throw new PrivateUploadFinalizationError(
+      await operationContext.perform(async () => readFunctionsErrorMessage(error, data)),
+      functionsErrorStatus(error)
     )
   }
   return (data?.result ?? data ?? {}) as Record<string, unknown>

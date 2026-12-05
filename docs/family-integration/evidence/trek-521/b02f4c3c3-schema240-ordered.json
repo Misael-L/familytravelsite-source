@@ -1,0 +1,63 @@
+{
+  "format": "family-release240-ordered-qualification.v1",
+  "date": "2026-12-04",
+  "unit": "B02f4c3c3",
+  "status": "local_handoffs_and_ordered_services_qualified_concrete_hosted_adapters_pending",
+  "code_commit": "b1756cbf4e187da6c7315e43d7606ee6405e1196",
+  "baseline_schema": 233,
+  "target_schema": 240,
+  "seven_migration_sources_unchanged": true,
+  "database_prefix_contracts": 15,
+  "handoff_contracts": 15,
+  "ordered_contracts": 14,
+  "service_gate_contracts": 14,
+  "total_contracts": 58,
+  "full_data_SQL_handoff_checks": 25,
+  "actual_owned_service_checks": 29,
+  "original_table_projections": 309,
+  "original_rows": 304710,
+  "sequences_preserved": true,
+  "max_handoffs": 2,
+  "original_deadlines_preserved": true,
+  "actual_handoff_commit_reply_dropped": true,
+  "actual_local_complete_cleanup_source_install_reply_dropped": true,
+  "uncertain_actions_never_replayed": true,
+  "positive_readback_is_inspection_only": true,
+  "third_handoff_refused_before_authenticated_request": true,
+  "actual_local_Auth_REST_Storage_SCRAM_TLS": true,
+  "private_file_bytes_and_full_object_metadata_preserved": true,
+  "all_five_steps_confirmed_in_exact_order": true,
+  "complete_frozen3481_file_manifest_and_cleanup_closure_rechecked": true,
+  "all_owned_RAM_services_and_TLS_credentials_removed": true,
+  "managed_privileges_grantor_provenance_and_external_metadata_modeled": true,
+  "first_service_attempt_refused_missing_preserved_archive_path_before_services_started": true,
+  "corrected_service_attempt_passed": true,
+  "previous_source_and_journals_unchanged": true,
+  "private_binding": {
+    "path": "/private/tmp/family-lifecycle240-ordered-packet-20261204/ordered-binding.json",
+    "bytes": 8195,
+    "sha256": "887a74a3bee4073631d432918c0c73548fb67cc299335c38dd1554b828a5a000"
+  },
+  "qualification": {
+    "handoff": {
+      "path": "/private/tmp/family-release240-handoff-20261204-a/proof.json",
+      "bytes": 5687,
+      "sha256": "00e915fc50fc8ef70c1c037a8c0993a1dbee9676d199026c961141bdb4cfb9ab"
+    },
+    "ordered": {
+      "path": "/private/tmp/family-release240-ordered-20261204-b/proof.json",
+      "bytes": 5648,
+      "sha256": "53163654666960bf364063d649153a40e000aaed0c4af78a0bf617b24579b9f4"
+    }
+  },
+  "hosted_changes": false,
+  "production_activated": false,
+  "new_inactive_upload": false,
+  "new_publication": false,
+  "website_rebuilt": false,
+  "actual_new_hosted_QA": false,
+  "production_execution_admission": false,
+  "execution_ready": false,
+  "next": "B02f4c3c4: qualify and bind concrete schema240 hosted/cleanup adapters and the paired website activation/QA owner. Refresh current authority, recovery and normal233 state before admitting any controlled execution. Keep the existing frozen3481 website files, published source-20261204-cfab67c and inactive Cloudflare1baab22c; never repeat publication/upload or execute the superseded239 launcher. Preserve settled journals and uncertain intents as inspection-only. No rollback to233 after lifecycle writes. B02g follows; TREK v5.2.2 remains deferred.",
+  "source_contracts": 66
+}

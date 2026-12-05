@@ -36,6 +36,7 @@ function NativeLabels() {
     <>
       <div data-testid="native-label">{t('common.save')}</div>
       <div data-testid="family-label">{t(familyKey)}</div>
+      <div data-testid="recovery-label">{t('dayplan.deleteDayRecoverableBody')}</div>
     </>
   );
 }
@@ -54,6 +55,7 @@ it('uses English Family labels when the active TREK language has no Family trans
   );
   expect(await screen.findByText('Daten, Titelbild und Notizen', {}, loaded)).toBeTruthy();
   expect(screen.getByTestId('native-label').textContent).toBe('Speichern');
+  expect(screen.getByTestId('recovery-label').textContent).toContain('can be restored with Undo');
 
   act(() => useSettingsStore.setState({ settings: { ...nativeSettings, language: 'he' } }));
   await waitFor(() => expect(screen.getByTestId('native-label').textContent).toBe('שמירה'), loaded);

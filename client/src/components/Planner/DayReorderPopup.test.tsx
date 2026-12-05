@@ -309,6 +309,13 @@ describe('DayReorderPopup', () => {
       expect(q.onConfirm).toHaveBeenCalledTimes(1)
     })
 
+    it('uses the active backend recovery explanation instead of the irreversible fallback', () => {
+      const body = 'Undo can restore this day while its calendar remains unchanged.'
+      render(<DayReorderPopup {...makeProps({ days: threeDays(), onDeleteDay: vi.fn(), deleteQuestion: question({ body }) })} />)
+      expect(screen.getByRole('region', { name: 'Delete Lyon?' })).toHaveAccessibleDescription(body)
+      expect(screen.queryByText('dayplan.deleteDayBody')).not.toBeInTheDocument()
+    })
+
     it('FE-PLANNER-DAYREORDER-024: Escape takes back only the question, not the dialog', async () => {
       const user = userEvent.setup()
       const q = question()

@@ -6,6 +6,8 @@ const files: TranslationStrings = {
   'files.subtitle': '{count} files for {trip}',
   'files.download': 'Download',
   'files.openError': 'Could not open file',
+  'files.previousPage': 'Previous page',
+  'files.nextPage': 'Next page',
   'files.downloadPdf': 'Download PDF',
   'files.count': '{count} files',
   'files.countSingular': '1 file',

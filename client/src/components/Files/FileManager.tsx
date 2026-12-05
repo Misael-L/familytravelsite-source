@@ -1,3 +1,4 @@
+import { FileSelectionResults } from './FileSelectionResults'
 import { useFileManager, type FileManagerProps } from './useFileManager'
 import { ImageLightbox } from './FileManagerImageLightbox'
 import { AssignModal } from './FileManagerAssignModal'
@@ -8,6 +9,7 @@ import { FileManagerToolbar } from './FileManagerToolbar'
 import { TrashView } from './FileManagerTrashView'
 import { FilesView } from './FileManagerFilesView'
 import DocSyncPanel from './docsync/DocSyncPanel'
+import { FileUploadRecovery } from './FileUploadRecovery'
 
 export default function FileManager(props: FileManagerProps) {
   const S = useFileManager(props)
@@ -20,7 +22,7 @@ export default function FileManager(props: FileManagerProps) {
       {/* Assign modal */}
       {assignFileId && <AssignModal {...S} />}
 
-      {/* Document preview modal (markdown is rendered inline; everything else PDF/object) */}
+      {/* Document preview modal (sanitized Markdown or bounded PDF pages) */}
       {previewFile && (isMarkdown(previewFile.mime_type, previewFile.original_name)
         ? <MarkdownPreviewModal {...S} />
         : <PdfPreviewModal {...S} />)}
@@ -39,6 +41,8 @@ export default function FileManager(props: FileManagerProps) {
       )}
 
       {/* Toolbar */}
+      <FileUploadRecovery tripId={props.tripId} canUpload={S.can('file_upload', S.trip)} />
+      <FileSelectionResults tripId={props.tripId} />
       <FileManagerToolbar {...S} />
 
       {showTrash ? <TrashView {...S} /> : <FilesView {...S} />}

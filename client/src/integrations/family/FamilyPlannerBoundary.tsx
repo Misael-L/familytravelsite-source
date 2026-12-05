@@ -41,6 +41,7 @@ function PlannerController({ owner, children }: PropsWithChildren<{ owner: Plann
       gov,
       supportsAction: plannerActionAvailable,
       manualTransport: () => owner.transportForms !== undefined,
+      transportProposals: () => owner.transportProposals !== undefined,
       isCurrent: () =>
         currentPlannerBoundaryOwner() === owner &&
         publication !== null &&

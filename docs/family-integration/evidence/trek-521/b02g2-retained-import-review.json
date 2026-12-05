@@ -1,0 +1,150 @@
+{
+  "format": "family-b02g2-retained-import-review.v1",
+  "date": "2026-12-04",
+  "unit": "B02g2",
+  "status": "locally_qualified_retention_native_save_pending",
+  "code_commit": "0fbebe0fccee76fd990e5398cf0b269ed8acc973",
+  "baseline_commit": "2af05b2838eae4bd09929a18828adf455b3ddfc5",
+  "local_model": {
+    "IndexedDB_schema": 15,
+    "additive_tables": [
+      "familyImportJobs",
+      "familyImportDocuments",
+      "familyImportItems"
+    ],
+    "document_identity": "Per-job ordinal and generated stable UUID, exact SHA-256, filename, MIME, last-modified and bytes; filenames are not keys.",
+    "item_identity": "Stable per-item UUID and document reference; original parser facts remain separate from the current reviewed draft.",
+    "review_decisions": "Revision-checked explicit reviewed/skipped decisions; file document IDs and cost/stay follow-up requests persist without executing commands.",
+    "owner": "Existing verified source-scoped database plus canonical actor/Family/person/Trip checks and captured repository/local session lifetime.",
+    "existing_rows": "All historical rows, legacy source files and existing stores are preserved; no filename-based automatic migration or guessing."
+  },
+  "qualified_scope": [
+    "New Family parse jobs retain all source documents atomically before starting extraction.",
+    "Completed parser results, warnings, document links and review decisions survive memory loss and database close/reopen; ready results are never replaced by reparsing.",
+    "Duplicate filenames and multiple items from one source keep separate correct identities. Preview-to-editor mapping uses file position and refuses an ambiguous filename fallback.",
+    "Concurrent stale review revisions, foreign document IDs, altered provenance, missing rows and changed file bytes are refused without deleting retained work.",
+    "Sign-out and cache eviction retain new tables; source/account/Trip changes and same-owner local session retirement fence delayed publication.",
+    "Versioned original-work v4 export preserves raw new records and exact binary documents, with automatic replay disabled. Existing v2/v3 exports remain unchanged when no new import work exists."
+  ],
+  "validation": {
+    "client_tests": 210,
+    "backend_tests": 33,
+    "focused_tests_total": 243,
+    "source_contract_checks": 66,
+    "client_TypeScript": "passed_with_8192_MiB_heap",
+    "backend_TypeScript": "passed",
+    "targeted_client_ESLint": "passed_zero_warnings",
+    "git_diff_check": "passed",
+    "fixtures": "Real source-scoped IndexedDB, source owner policy and repository; remote Trip permission read is a fixture. Real HTML parser and editor-hook integration, all declared offline upgrade paths, logout, cache eviction, export, concurrency and storage failure.",
+    "logs": {
+      "backend.log": {
+        "path": "/private/tmp/family-b02g2-import-20261204/backend.log",
+        "sha256": "6ee32fead8d038040f91a43d2aea18be3abd334fa181350f9ae876c535b91017",
+        "bytes": 289
+      },
+      "backend-typecheck.log": {
+        "path": "/private/tmp/family-b02g2-import-20261204/backend-typecheck.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "client-qualified.log": {
+        "path": "/private/tmp/family-b02g2-import-20261204/client-qualified.log",
+        "sha256": "cd71b80fff10159cb48d33c476f79d19ecd5927d2a79700fc4034a6c6d692595",
+        "bytes": 1086
+      },
+      "client-typecheck-final.log": {
+        "path": "/private/tmp/family-b02g2-import-20261204/client-typecheck-final.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "client-typecheck-status.json": {
+        "path": "/private/tmp/family-b02g2-import-20261204/client-typecheck-status.json",
+        "sha256": "e89df0eae5ec7db81135aed16463968955c578bcc4f2ec43172eff351f080c17",
+        "bytes": 17
+      },
+      "lint-final.log": {
+        "path": "/private/tmp/family-b02g2-import-20261204/lint-final.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "lint-job-fixture.log": {
+        "path": "/private/tmp/family-b02g2-import-20261204/lint-job-fixture.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "source-tests-status.json": {
+        "path": "/private/tmp/family-b02g2-import-20261204/source-tests-status.json",
+        "sha256": "08fc4954aed31e2e59ea7b3fdd98b1b1dcb252092bfe3ed1a3d2bbea1448225f",
+        "bytes": 120
+      },
+      "source_boundary-tests.log": {
+        "path": "/private/tmp/family-b02g2-import-20261204/source_boundary-tests.log",
+        "sha256": "888a0c0ed615e57d32cf72be501b0c355f33b8613c81dfdaa99db33d7959487e",
+        "bytes": 103
+      },
+      "website_source_review-tests.log": {
+        "path": "/private/tmp/family-b02g2-import-20261204/website_source_review-tests.log",
+        "sha256": "1b905f4c9d88c38538f9371236b954adc2f3c7023026af552ea27d9731a3a3d8",
+        "bytes": 111
+      },
+      "website_component_source-tests.log": {
+        "path": "/private/tmp/family-b02g2-import-20261204/website_component_source-tests.log",
+        "sha256": "62a589b6ace79b72415c709d4a725baf2e354c82cdcf4c75141bf33ce7ab1495",
+        "bytes": 127
+      },
+      "website_scoped_source-tests.log": {
+        "path": "/private/tmp/family-b02g2-import-20261204/website_scoped_source-tests.log",
+        "sha256": "91564e9cd0e0d32ec908f609c61f3d985b371aa004b3c20a3e5ca2ea5135fa9b",
+        "bytes": 122
+      },
+      "shared-runtime-prepare.log": {
+        "path": "/private/tmp/family-b02g2-import-20261204/shared-runtime-prepare.log",
+        "sha256": "0c9f6476195c6a3130094a5951959c00d9bc068985bc998f65175b53b947040c",
+        "bytes": 57
+      },
+      "family-shared-runtime-prepare.log": {
+        "path": "/private/tmp/family-b02g2-import-20261204/family-shared-runtime-prepare.log",
+        "sha256": "24c7dd929c71d060ef8fd9dd6c484c73dd3f257e633eef4c2a43915513bed9f6",
+        "bytes": 58
+      }
+    }
+  },
+  "runtime_contract_preparation": {
+    "method": "Existing pinned esbuild compiled shared and Family-compat source barrels into ignored local runtime packages for tests.",
+    "reason": "The borrowed local dependency cache lacks tsdown; stale runtime schemas initially refused the added fileIndex field.",
+    "canonical_package_build_qualified": false,
+    "fresh_complete_release_build_required": true
+  },
+  "diagnostics": {
+    "future_schema_fixtures": "Future-version refusal tests now derive current version + 1; the old literal v15 is now the declared supported schema.",
+    "Zustand_test_spy_isolation": "Reset captured original background actions between cases; state replacement had retained an earlier spy. Full 210-test selection then passed.",
+    "first_client_typecheck": "Caught an unknown row-array export type; tuple inference was corrected and the full check passed."
+  },
+  "not_qualified": [
+    "Native booking save/recovery from retained import decisions (B02g3).",
+    "Visible retained import review/resume UI and full desktop/phone hosted acceptance.",
+    "Automatic migration of historical filename-keyed import files.",
+    "File/cost companion writers gated by B02h/B03/B04; unconfigured AI/providers."
+  ],
+  "unchanged_gates": {
+    "Family_import_review": "disabled",
+    "health_bookingImport": false,
+    "health_aiParsing": false,
+    "automated_transport_writer": "unadmitted"
+  },
+  "production": {
+    "changed_this_batch": false,
+    "Cloudflare_version": "1baab22c-54df-4b6c-9c7a-2d2caa45b54a",
+    "Supabase_schema": 240,
+    "public_source_tag": "source-20261204-cfab67c",
+    "last_live_qualification": "B02f4c3c5; not repeated for this local batch."
+  },
+  "Supabase_migrations_added": 0,
+  "Edge_updates": 0,
+  "website_rebuilt": false,
+  "source_published": false,
+  "execution_ready": false,
+  "full_import_qualified": false,
+  "next": "B02g3: connect retained per-item decisions to qualified native complete-booking, transport and stay save/recovery. Preserve original operation ownership and explicitly resolve requested files/cost/stay follow-ups; B02h/B03/B04 dependencies remain unadmitted until qualified.",
+  "handover": "docs/family-integration/booking-import-retained-review.md"
+}

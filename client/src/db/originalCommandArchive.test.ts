@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
 import * as prior from '../../tests/fixtures/bookingCreationArchive-b40122d';
+import * as frozenV10 from '../../tests/fixtures/originalCommandArchive-2615fe4';
 import * as frozenV3 from '../../tests/fixtures/originalCommandArchive-55f306d';
 import * as frozenV2 from '../../tests/fixtures/originalCommandArchive-7c3c5fb';
 import * as frozenV4 from '../../tests/fixtures/originalCommandArchive-c70a66e';
@@ -249,4 +250,16 @@ it('preserves v10 lifecycle originals across every later legacy-domain merge wit
   }
   expect(originalCommandPending(meta)).toBe(true);
   expect(() => originalCommandMetadata(meta, 'booking_units', [entry('lifecycle')])).toThrow();
+});
+
+it('v11 governance keeps v10 domains exact and older readers hold it opaque', () => {
+  const old = originalCommandMetadata(undefined, 'booking_lifecycle', [entry('lifecycle')]);
+  expect(frozenV10.originalCommandDomains(old)).not.toBeNull();
+  const next = originalCommandMetadata(old, 'plan_governance', [entry('governance', 'pending')]);
+  expect(frozenV10.originalCommandDomains(next)).toBeNull();
+  expect(frozenV10.originalCommandPending(next)).toBe(true);
+  expect(originalCommandDomains(next)?.booking_lifecycle).toEqual(originalCommandDomains(old)?.booking_lifecycle);
+  const after = originalCommandMetadata(next, 'transport_route', [entry('route')]);
+  expect(originalCommandDomains(after)?.plan_governance).toEqual([entry('governance', 'pending')]);
+  expect(originalCommandDomains(after)?.booking_lifecycle).toEqual([entry('lifecycle')]);
 });

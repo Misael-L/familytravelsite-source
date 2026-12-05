@@ -440,7 +440,19 @@ try {
     };
     const reloadTrip = () => page.goto(f.logical_site + '/trips/' + actor.trip_id);
     try {
-      const facts = () => api(readName, { p_trip_id: actor.trip_id });
+      const facts = async () => {
+        const value = await api(readName, { p_trip_id: actor.trip_id });
+        if (!lifecycle) return value;
+        assert.equal(value.format, 'family.complete-planner-view.v8');
+        assert.equal(value.native_controls, true);
+        assert.equal(value.complete.format, 'family.complete-planner-view.v6');
+        assert.equal(value.revision, value.complete.revision);
+        assert.deepEqual(value.scope, value.complete.scope);
+        assert.deepEqual(value.lifecycle.map(x => x.reservation_id).sort(),
+          value.complete.transport.booking_view.bookings.map(x => x.record.id).sort());
+        assert.ok(value.lifecycle.every(x => x.trashed_at === null && x.trashed_by_person_id === null));
+        return value.complete;
+      };
       const recordOf = (v, id) => v.transport.booking_view.bookings.find((b) => b.record.id === id).record;
       const edit = async (name) => {
         const article = page.getByRole('article', { name, exact: true });
@@ -675,9 +687,9 @@ try {
       assert.equal(creates, 0);
       const archives = (await localWork(page))
         .map((d) => d.journal?.familyBookingCreationArchive)
-        .filter((a) => a?.format === (lifecycle ? 'family.original-command-archive.v10' : 'family.original-command-archive.v9'));
+        .filter((a) => a?.format === 'family.original-command-archive.v9');
       for (const a of archives) {
-        if (lifecycle) assert.deepEqual(a.booking_lifecycle, []);
+        assert.equal(Object.hasOwn(a, 'booking_lifecycle'), false);
         const retained = [...a.booking_units, ...a.booking_unit_reviews];
         assert.equal(new Set(retained.map((e) => e.row.body.command.scope.user_id)).size, 1);
       }
@@ -728,7 +740,7 @@ try {
       await expect.poll(async()=>(await api('get_family_booking_unit_review_view_v6',{p_trip_id:actor.trip_id})).proposals.length,{timeout:30000}).toBe(0);
       assert.equal(recordOf(await facts(),actor.review_id).type,'event');
       record(profile,'a later explicit native rejection uses a new reviewer original and does not execute the cancelled approval');
-      await oldProbe('archive-only '+(lifecycle?'v10':'v9')+' history', {warm:true,logout:true,terminal:true});
+      await oldProbe('archive-only v9 history', {warm:true,logout:true,terminal:true});
       assert.equal((await rows(page)).length,0);
       await bookings(page);
       record(profile,'candidate cold startup after old archive-only cache clear and real sign-out preserves terminal history');

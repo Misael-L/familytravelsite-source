@@ -1,13 +1,15 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { downloadFamilyOriginalWork } from './familyOriginalWorkExport';
-const io = vi.hoisted(() => ({ active: true, legacy: vi.fn(async () => {}), archive: vi.fn(async () => {}) }));
+import { downloadFamilyOriginalWork, prepareFamilyOriginalWorkExport } from './familyOriginalWorkExport';
+const io = vi.hoisted(() => ({ active: true, legacy: vi.fn(async () => {}), archive: vi.fn(async () => {}),
+  legacyPrepare: vi.fn(async () => 'legacy prepared'), archivePrepare: vi.fn(async () => 'complete prepared') }));
 vi.mock('./runtime', () => ({ isFamilyFrontendActive: () => io.active }));
-vi.mock('../../sync/retainedRecovery', () => ({ downloadRetainedWork: io.legacy }));
-vi.mock('../../sync/originalWorkExport', () => ({ downloadOriginalWork: io.archive }));
+vi.mock('../../sync/retainedRecovery', () => ({ downloadRetainedWork: io.legacy, prepareRetainedWorkExport: io.legacyPrepare }));
+vi.mock('../../sync/originalWorkExport', () => ({ downloadOriginalWork: io.archive, prepareOriginalWorkExport: io.archivePrepare }));
 afterEach(() => {
   vi.unstubAllEnvs();
   io.legacy.mockClear();
   io.archive.mockClear();
+  io.legacyPrepare.mockClear(); io.archivePrepare.mockClear();
 });
 describe('original-work export activation boundary', () => {
   it.each([
@@ -35,5 +37,8 @@ describe('original-work export activation boundary', () => {
     await downloadFamilyOriginalWork();
     expect(io.archive).toHaveBeenCalledTimes(c.archive ? 1 : 0);
     expect(io.legacy).toHaveBeenCalledTimes(c.archive ? 0 : 1);
+    expect(await prepareFamilyOriginalWorkExport()).toBe(c.archive ? 'complete prepared' : 'legacy prepared');
+    expect(io.archivePrepare).toHaveBeenCalledTimes(c.archive ? 1 : 0);
+    expect(io.legacyPrepare).toHaveBeenCalledTimes(c.archive ? 0 : 1);
   });
 });

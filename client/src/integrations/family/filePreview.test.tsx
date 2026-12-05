@@ -141,7 +141,7 @@ describe('Family file preview through actual repository membership and browser l
   it('uses the SDK signed URL intact, without native token acquisition or cookies', async () => {
     const f = await fixture(),
       lease = await f.port.acquire(`${f.native.url}?download=1`);
-    expect(f.readers.files.listTripFiles).toHaveBeenCalledTimes(2);
+    expect(f.readers.files.listTripFiles).toHaveBeenCalledTimes(3);
     expect(f.readers.files.signedTripFileUrl).toHaveBeenCalledExactlyOnceWith(record().storagePath, 120);
     expect(f.network).toHaveBeenCalledExactlyOnceWith(
       signed,
@@ -180,6 +180,31 @@ describe('Family file preview through actual repository membership and browser l
     });
     expect(f.network).toHaveBeenCalledTimes(1);
   });
+  it('refuses bytes received before membership was revoked instead of publishing a late preview', async () => {
+    const f = await fixture();
+    const prior = await f.port.acquire(f.url);
+    made.length = 0;
+    f.network.mockClear();
+    f.readers.files.listTripFiles
+      .mockResolvedValueOnce([record()])
+      .mockRejectedValueOnce(new FamilyApiError(403, 'denied', 'Denied'));
+    await expect(f.port.acquire(f.url)).rejects.toMatchObject({ status: 403 });
+    expect(f.network).toHaveBeenCalledOnce();
+    expect(made).toHaveLength(0);
+    expect(prior.current()).toBe(false);
+    expect(URL.revokeObjectURL).toHaveBeenCalledWith(prior.url);
+  });
+  it.each(['storagePath', 'sizeBytes', 'mimeType', 'createdAt', 'uploadedBy'] as const)(
+    'refuses an original whose %s changed during private byte delivery',
+    async (key) => {
+      const f = await fixture(),
+        changed = { ...record(), [key]: key === 'sizeBytes' ? 13 : 'changed' };
+      f.readers.files.listTripFiles.mockResolvedValueOnce([record()]).mockResolvedValueOnce([changed]);
+      await expect(f.port.acquire(f.url)).rejects.toBeDefined();
+      expect(f.network).toHaveBeenCalledOnce();
+      expect(made).toHaveLength(0);
+    }
+  );
   it.each([
     { kind: 'missing', status: 404, code: 'file_unavailable' },
     { kind: 'trash', status: 404, code: 'file_unavailable' },
@@ -207,48 +232,49 @@ describe('Family file preview through actual repository membership and browser l
     await expect(f.port.acquire(f.url)).rejects.toMatchObject({ status });
     expect(made).toHaveLength(0);
   });
-  it.each(['membership', 'signing', 'headers', 'body'])(
-    'refuses a %s response after original account retirement',
-    async (phase) => {
-      const f = await fixture(),
-        wait = held<void>(),
-        reached = vi.fn();
-      if (phase === 'membership')
-        f.readers.files.listTripFiles.mockImplementationOnce(async () => {
-          reached();
-          await wait.promise;
-          return [record()];
-        });
-      else if (phase === 'signing')
-        f.readers.files.signedTripFileUrl.mockImplementationOnce(async () => {
-          reached();
-          await wait.promise;
-          return signed;
-        });
-      else if (phase === 'headers')
-        f.network.mockImplementationOnce(async () => {
-          reached();
-          await wait.promise;
-          return f.response();
-        });
-      else {
-        const response = f.response();
-        vi.spyOn(response, 'blob').mockImplementationOnce(async () => {
-          reached();
-          await wait.promise;
-          return new NativeBlob(['late']) as unknown as Blob;
-        });
-        f.network.mockResolvedValueOnce(response);
-      }
-      const pending = f.port.acquire(f.url),
-        rejected = expect(pending).rejects.toBeDefined();
-      await waitFor(() => expect(reached).toHaveBeenCalledTimes(1));
-      f.retire('user');
-      wait.resolve();
-      await rejected;
-      expect(made).toHaveLength(0);
+  it.each(
+    ['membership', 'signing', 'headers', 'body'].flatMap((phase) =>
+      ['user', 'person', 'family', 'source', 'layer', 'trip', 'logout'].map((kind) => ({ phase, kind }))
+    )
+  )('refuses a $phase response after original $kind retirement', async ({ phase, kind }) => {
+    const f = await fixture(),
+      wait = held<void>(),
+      reached = vi.fn();
+    if (phase === 'membership')
+      f.readers.files.listTripFiles.mockImplementationOnce(async () => {
+        reached();
+        await wait.promise;
+        return [record()];
+      });
+    else if (phase === 'signing')
+      f.readers.files.signedTripFileUrl.mockImplementationOnce(async () => {
+        reached();
+        await wait.promise;
+        return signed;
+      });
+    else if (phase === 'headers')
+      f.network.mockImplementationOnce(async () => {
+        reached();
+        await wait.promise;
+        return f.response();
+      });
+    else {
+      const response = f.response();
+      vi.spyOn(response, 'blob').mockImplementationOnce(async () => {
+        reached();
+        await wait.promise;
+        return new NativeBlob(['late']) as unknown as Blob;
+      });
+      f.network.mockResolvedValueOnce(response);
     }
-  );
+    const pending = f.port.acquire(f.url),
+      rejected = expect(pending).rejects.toBeDefined();
+    await waitFor(() => expect(reached).toHaveBeenCalledTimes(1));
+    f.retire(kind);
+    wait.resolve();
+    await rejected;
+    expect(made).toHaveLength(0);
+  });
   it.each(['user', 'person', 'family', 'source', 'layer', 'trip', 'logout'])(
     'retires a lease when its %s changes',
     async (kind) => {

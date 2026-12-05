@@ -3,6 +3,7 @@ import { htmlToVisibleText, extractJsonLdBlocks } from './htmlText'
 import { parseEml } from './eml'
 import { itemsFromJsonLd } from './jsonLd'
 import type { FamilyImportItem, FamilyImportResult } from './types'
+import { importReviewWarnings } from './sourceValues'
 
 function extOf(name: string): string {
   const i = name.lastIndexOf('.')
@@ -72,11 +73,11 @@ async function extractOne(file: File): Promise<FamilyImportResult> {
 export async function extractBookingFiles(files: File[]): Promise<FamilyImportResult> {
   const items: FamilyImportItem[] = []
   const warnings: string[] = []
-  for (const file of files) {
+  for (const [fileIndex, file] of files.entries()) {
     try {
       const part = await extractOne(file)
-      items.push(...part.items)
-      warnings.push(...part.warnings)
+      items.push(...part.items.map(item => ({ ...item, sourceFileIndex: fileIndex })))
+      warnings.push(...part.warnings, ...part.items.flatMap(importReviewWarnings))
     } catch (err) {
       warnings.push(`${file.name}: ${err instanceof Error ? err.message : 'extraction failed'}`)
     }

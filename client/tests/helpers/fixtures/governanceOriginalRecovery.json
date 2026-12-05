@@ -1,0 +1,510 @@
+{
+  "context": {
+    "view": {
+      "draft": {
+        "record": {
+          "id": "f9d90f21-ea1a-461f-b247-bbb4791d8f9a",
+          "notes": null,
+          "title": null,
+          "trip_id": "0ffd64e9-5380-438e-b508-05f03d60592d",
+          "created_at": "2026-12-04T19:02:22.675935+00:00",
+          "updated_at": "2026-12-04T19:02:22.675935+00:00",
+          "owner_person_id": "963dff3f-7a23-4607-9b30-d2072554f02a"
+        },
+        "operations": [
+          {
+            "id": "5418c53c-ffb5-441e-9d18-694de5fcf2ce",
+            "op": "add",
+            "module": "trip_place",
+            "payload": {
+              "action": "create",
+              "domain": "location",
+              "changes": {
+                "label": "Reviewed private venue",
+                "source": {
+                  "kind": "manual"
+                }
+              },
+              "contract": "family.plan_change.v2",
+              "schema_version": 2,
+              "expected_revision": null
+            },
+            "draft_id": "f9d90f21-ea1a-461f-b247-bbb4791d8f9a",
+            "target_id": null,
+            "civil_date": null,
+            "created_at": "2026-12-04T19:02:22.675935+00:00",
+            "sort_order": 0,
+            "trip_day_id": null,
+            "target_table": "trip_plan_locations"
+          }
+        ]
+      },
+      "scope": {
+        "layer": "myDraft",
+        "trip_id": "0ffd64e9-5380-438e-b508-05f03d60592d",
+        "user_id": "5f6b4283-3893-4137-b791-97e64d448afd",
+        "version": 1,
+        "family_id": "24d918cd-1e2d-47eb-8b22-b297eeb7b9d6",
+        "person_id": "963dff3f-7a23-4607-9b30-d2072554f02a"
+      },
+      "version": 1,
+      "requests": [],
+      "permissions": {
+        "outcomes": {
+          "trip.decide": "deny",
+          "trip.archive": "deny",
+          "trip.propose": "direct",
+          "trip.files.trash": "deny",
+          "trip.costs.manage": "propose",
+          "trip.costs.settle": "deny",
+          "trip.cover.manage": "deny",
+          "trip.files.upload": "deny",
+          "trip.share.manage": "deny",
+          "trip.todos.manage": "deny",
+          "family.maps.manage": "deny",
+          "trip.metadata.edit": "deny",
+          "trip.places.manage": "propose",
+          "trip.files.metadata": "deny",
+          "trip.packing.manage": "deny",
+          "family.export.manage": "deny",
+          "trip.schedule.manage": "propose",
+          "family.journey.manage": "direct",
+          "family.members.manage": "deny",
+          "trip.travelers.manage": "deny",
+          "family.defaults.manage": "deny",
+          "family.features.manage": "deny",
+          "family.identity.manage": "deny",
+          "family.templates.manage": "deny",
+          "trip.reservations.manage": "propose",
+          "family.permissions.manage": "deny",
+          "trip.collaboration.manage": "deny",
+          "family.notifications.manage": "deny",
+          "family.place_categories.manage": "deny"
+        },
+        "can_draft": true,
+        "can_mutate": false
+      }
+    },
+    "scope": {
+      "layer": "myDraft",
+      "trip_id": "0ffd64e9-5380-438e-b508-05f03d60592d",
+      "user_id": "5f6b4283-3893-4137-b791-97e64d448afd",
+      "version": 2,
+      "family_id": "24d918cd-1e2d-47eb-8b22-b297eeb7b9d6",
+      "person_id": "963dff3f-7a23-4607-9b30-d2072554f02a",
+      "session_id": "f9feb133-6b58-4345-9952-8f6ab05f5e9b"
+    },
+    "format": "family.plan-governance-context.v2",
+    "trip_revision": 4,
+    "native_controls": false
+  },
+  "submit_command": {
+    "format": "family.plan-governance.v2",
+    "scope": {
+      "layer": "myDraft",
+      "trip_id": "d6235d7a-f93b-4a21-b463-7b4a88f9ea96",
+      "user_id": "5f6b4283-3893-4137-b791-97e64d448afd",
+      "version": 2,
+      "family_id": "24d918cd-1e2d-47eb-8b22-b297eeb7b9d6",
+      "person_id": "963dff3f-7a23-4607-9b30-d2072554f02a",
+      "session_id": "f9feb133-6b58-4345-9952-8f6ab05f5e9b"
+    },
+    "operation_id": "4a683154-af77-48ff-917d-264da896287a",
+    "action": "submit",
+    "target_id": "48c4e69d-6f6b-4e0b-b9cd-b022017a5340",
+    "observation": {
+      "record": {
+        "id": "48c4e69d-6f6b-4e0b-b9cd-b022017a5340",
+        "notes": null,
+        "title": null,
+        "trip_id": "d6235d7a-f93b-4a21-b463-7b4a88f9ea96",
+        "created_at": "2026-12-04T19:02:24.314842+00:00",
+        "updated_at": "2026-12-04T19:02:24.314842+00:00",
+        "owner_person_id": "963dff3f-7a23-4607-9b30-d2072554f02a"
+      },
+      "operations": [
+        {
+          "id": "a6e28aa6-c422-4065-b00d-e69544ca4249",
+          "op": "add",
+          "module": "trip_place",
+          "payload": {
+            "action": "create",
+            "domain": "location",
+            "changes": {
+              "label": "Reviewed private venue",
+              "source": {
+                "kind": "manual"
+              }
+            },
+            "contract": "family.plan_change.v2",
+            "schema_version": 2,
+            "expected_revision": null
+          },
+          "draft_id": "48c4e69d-6f6b-4e0b-b9cd-b022017a5340",
+          "target_id": null,
+          "civil_date": null,
+          "created_at": "2026-12-04T19:02:24.314842+00:00",
+          "sort_order": 0,
+          "trip_day_id": null,
+          "target_table": "trip_plan_locations"
+        }
+      ]
+    },
+    "parameters": {
+      "summary": "Whole typed proposal"
+    }
+  },
+  "submit_receipt": {
+    "action": "submit",
+    "result": {
+      "operation": {
+        "trip_id": "d6235d7a-f93b-4a21-b463-7b4a88f9ea96",
+        "op_count": 1,
+        "request_id": "5b729a8d-8ba5-43b4-9986-a9a0374dd91a"
+      },
+      "request_status": "submitted"
+    },
+    "trip_id": "d6235d7a-f93b-4a21-b463-7b4a88f9ea96",
+    "version": 1,
+    "target_id": "48c4e69d-6f6b-4e0b-b9cd-b022017a5340",
+    "operation_id": "4a683154-af77-48ff-917d-264da896287a"
+  },
+  "submit_outcome": {
+    "format": "family.plan-governance-outcome.v2",
+    "status": "committed",
+    "trip_id": "d6235d7a-f93b-4a21-b463-7b4a88f9ea96",
+    "operation_id": "4a683154-af77-48ff-917d-264da896287a",
+    "current_scope": {
+      "layer": "myDraft",
+      "trip_id": "d6235d7a-f93b-4a21-b463-7b4a88f9ea96",
+      "user_id": "5f6b4283-3893-4137-b791-97e64d448afd",
+      "version": 2,
+      "family_id": "24d918cd-1e2d-47eb-8b22-b297eeb7b9d6",
+      "person_id": "963dff3f-7a23-4607-9b30-d2072554f02a",
+      "session_id": "f9feb133-6b58-4345-9952-8f6ab05f5e9b"
+    },
+    "acknowledgement": {
+      "action": "submit",
+      "result": {
+        "operation": {
+          "trip_id": "d6235d7a-f93b-4a21-b463-7b4a88f9ea96",
+          "op_count": 1,
+          "request_id": "5b729a8d-8ba5-43b4-9986-a9a0374dd91a"
+        },
+        "request_status": "submitted"
+      },
+      "trip_id": "d6235d7a-f93b-4a21-b463-7b4a88f9ea96",
+      "version": 1,
+      "target_id": "48c4e69d-6f6b-4e0b-b9cd-b022017a5340",
+      "operation_id": "4a683154-af77-48ff-917d-264da896287a"
+    }
+  },
+  "review_command": {
+    "format": "family.plan-governance.v2",
+    "scope": {
+      "layer": "published",
+      "trip_id": "0d0a1887-b9fa-4fb3-8898-906a756ae530",
+      "user_id": "a07b46ec-e0c9-483b-b662-722ab2b6f6eb",
+      "version": 2,
+      "family_id": "24d918cd-1e2d-47eb-8b22-b297eeb7b9d6",
+      "person_id": "5479ba1c-ba39-4647-b758-8150fec7ba0b",
+      "session_id": "da5caf82-bbcc-47c5-b371-e7a3ff0a5c9d"
+    },
+    "operation_id": "489c147e-09d8-4530-991a-8778916289ea",
+    "action": "review_request",
+    "target_id": "5b9b7f02-2fa5-44e0-af91-3ce376e12f7b",
+    "observation": {
+      "record": {
+        "id": "5b9b7f02-2fa5-44e0-af91-3ce376e12f7b",
+        "status": "submitted",
+        "summary": "Whole typed proposal",
+        "trip_id": "0d0a1887-b9fa-4fb3-8898-906a756ae530",
+        "created_at": "2026-12-04T19:02:24.839823+00:00",
+        "updated_at": "2026-12-04T19:02:24.839823+00:00",
+        "resolved_at": null,
+        "submitted_at": "2026-12-04T19:02:24.847283+00:00",
+        "proposed_by_person_id": "963dff3f-7a23-4607-9b30-d2072554f02a",
+        "resolved_by_person_id": null
+      },
+      "operations": [
+        {
+          "id": "1919c293-5cde-4b5e-9514-b6c1119c3ccb",
+          "op": "add",
+          "module": "trip_place",
+          "status": "pending",
+          "payload": {
+            "action": "create",
+            "domain": "location",
+            "changes": {
+              "label": "Reviewed private venue",
+              "source": {
+                "kind": "manual"
+              }
+            },
+            "contract": "family.plan_change.v2",
+            "schema_version": 2,
+            "expected_revision": null
+          },
+          "hof_note": null,
+          "target_id": null,
+          "civil_date": null,
+          "created_at": "2026-12-04T19:02:24.839823+00:00",
+          "error_code": null,
+          "request_id": "5b9b7f02-2fa5-44e0-af91-3ce376e12f7b",
+          "sort_order": 0,
+          "resolved_at": null,
+          "trip_day_id": null,
+          "target_table": "trip_plan_locations",
+          "origin_draft_op_id": "85041409-03e7-4107-b75a-1560d4ef749d"
+        }
+      ]
+    },
+    "parameters": {
+      "accept": true
+    }
+  },
+  "review_receipt": {
+    "action": "review_request",
+    "result": {
+      "results": [
+        {
+          "op_id": "1919c293-5cde-4b5e-9514-b6c1119c3ccb",
+          "status": "applied",
+          "published_id": "b7726b64-8955-4675-b8c1-31c5003a7f89",
+          "published_revision": 1
+        }
+      ],
+      "request_id": "5b9b7f02-2fa5-44e0-af91-3ce376e12f7b"
+    },
+    "trip_id": "0d0a1887-b9fa-4fb3-8898-906a756ae530",
+    "version": 1,
+    "target_id": "5b9b7f02-2fa5-44e0-af91-3ce376e12f7b",
+    "operation_id": "489c147e-09d8-4530-991a-8778916289ea"
+  },
+  "review_outcome": {
+    "format": "family.plan-governance-outcome.v2",
+    "status": "committed",
+    "trip_id": "0d0a1887-b9fa-4fb3-8898-906a756ae530",
+    "operation_id": "489c147e-09d8-4530-991a-8778916289ea",
+    "current_scope": {
+      "layer": "published",
+      "trip_id": "0d0a1887-b9fa-4fb3-8898-906a756ae530",
+      "user_id": "a07b46ec-e0c9-483b-b662-722ab2b6f6eb",
+      "version": 2,
+      "family_id": "24d918cd-1e2d-47eb-8b22-b297eeb7b9d6",
+      "person_id": "5479ba1c-ba39-4647-b758-8150fec7ba0b",
+      "session_id": "da5caf82-bbcc-47c5-b371-e7a3ff0a5c9d"
+    },
+    "acknowledgement": {
+      "action": "review_request",
+      "result": {
+        "results": [
+          {
+            "op_id": "1919c293-5cde-4b5e-9514-b6c1119c3ccb",
+            "status": "applied",
+            "published_id": "b7726b64-8955-4675-b8c1-31c5003a7f89",
+            "published_revision": 1
+          }
+        ],
+        "request_id": "5b9b7f02-2fa5-44e0-af91-3ce376e12f7b"
+      },
+      "trip_id": "0d0a1887-b9fa-4fb3-8898-906a756ae530",
+      "version": 1,
+      "target_id": "5b9b7f02-2fa5-44e0-af91-3ce376e12f7b",
+      "operation_id": "489c147e-09d8-4530-991a-8778916289ea"
+    }
+  },
+  "unknown_outcome": {
+    "format": "family.plan-governance-outcome.v2",
+    "status": "unknown",
+    "trip_id": "4a028404-efd3-4123-9f4d-0c6611b1f8eb",
+    "operation_id": "692910eb-215f-4e96-97bb-a770ba19f143",
+    "current_scope": {
+      "layer": "myDraft",
+      "trip_id": "4a028404-efd3-4123-9f4d-0c6611b1f8eb",
+      "user_id": "5f6b4283-3893-4137-b791-97e64d448afd",
+      "version": 2,
+      "family_id": "24d918cd-1e2d-47eb-8b22-b297eeb7b9d6",
+      "person_id": "963dff3f-7a23-4607-9b30-d2072554f02a",
+      "session_id": "f9feb133-6b58-4345-9952-8f6ab05f5e9b"
+    },
+    "acknowledgement": null
+  },
+  "cancelled_command": {
+    "format": "family.plan-governance.v2",
+    "scope": {
+      "layer": "myDraft",
+      "trip_id": "4a028404-efd3-4123-9f4d-0c6611b1f8eb",
+      "user_id": "5f6b4283-3893-4137-b791-97e64d448afd",
+      "version": 2,
+      "family_id": "24d918cd-1e2d-47eb-8b22-b297eeb7b9d6",
+      "person_id": "963dff3f-7a23-4607-9b30-d2072554f02a",
+      "session_id": "f9feb133-6b58-4345-9952-8f6ab05f5e9b"
+    },
+    "operation_id": "692910eb-215f-4e96-97bb-a770ba19f143",
+    "action": "submit",
+    "target_id": "a180f4f4-fc33-41a3-9435-a116ad32fc3f",
+    "observation": {
+      "record": {
+        "id": "a180f4f4-fc33-41a3-9435-a116ad32fc3f",
+        "notes": null,
+        "title": null,
+        "trip_id": "4a028404-efd3-4123-9f4d-0c6611b1f8eb",
+        "created_at": "2026-12-04T19:02:25.317709+00:00",
+        "updated_at": "2026-12-04T19:02:25.317709+00:00",
+        "owner_person_id": "963dff3f-7a23-4607-9b30-d2072554f02a"
+      },
+      "operations": [
+        {
+          "id": "ba6fcac4-3306-4f62-9ecd-4018ffe49dcb",
+          "op": "add",
+          "module": "trip_place",
+          "payload": {
+            "action": "create",
+            "domain": "location",
+            "changes": {
+              "label": "Reviewed private venue",
+              "source": {
+                "kind": "manual"
+              }
+            },
+            "contract": "family.plan_change.v2",
+            "schema_version": 2,
+            "expected_revision": null
+          },
+          "draft_id": "a180f4f4-fc33-41a3-9435-a116ad32fc3f",
+          "target_id": null,
+          "civil_date": null,
+          "created_at": "2026-12-04T19:02:25.317709+00:00",
+          "sort_order": 0,
+          "trip_day_id": null,
+          "target_table": "trip_plan_locations"
+        }
+      ]
+    },
+    "parameters": {
+      "summary": "Whole typed proposal"
+    }
+  },
+  "cancelled_outcome": {
+    "format": "family.plan-governance-outcome.v2",
+    "status": "cancelled",
+    "trip_id": "4a028404-efd3-4123-9f4d-0c6611b1f8eb",
+    "operation_id": "692910eb-215f-4e96-97bb-a770ba19f143",
+    "current_scope": {
+      "layer": "myDraft",
+      "trip_id": "4a028404-efd3-4123-9f4d-0c6611b1f8eb",
+      "user_id": "5f6b4283-3893-4137-b791-97e64d448afd",
+      "version": 2,
+      "family_id": "24d918cd-1e2d-47eb-8b22-b297eeb7b9d6",
+      "person_id": "963dff3f-7a23-4607-9b30-d2072554f02a",
+      "session_id": "f9feb133-6b58-4345-9952-8f6ab05f5e9b"
+    },
+    "acknowledgement": null
+  },
+  "rejected_command": {
+    "format": "family.plan-governance.v2",
+    "scope": {
+      "layer": "published",
+      "trip_id": "39cbdfca-ac3c-4554-8560-13b37dd7799c",
+      "user_id": "a07b46ec-e0c9-483b-b662-722ab2b6f6eb",
+      "version": 2,
+      "family_id": "24d918cd-1e2d-47eb-8b22-b297eeb7b9d6",
+      "person_id": "5479ba1c-ba39-4647-b758-8150fec7ba0b",
+      "session_id": "da5caf82-bbcc-47c5-b371-e7a3ff0a5c9d"
+    },
+    "operation_id": "8d704489-8896-45d1-9fb4-f1fbfe8f5d0a",
+    "action": "review_op",
+    "target_id": "1c9f2d4c-b2f9-45b5-881f-33fa307f49e5",
+    "observation": {
+      "record": {
+        "id": "ce056e60-9fa8-4650-94f3-186514fd6982",
+        "status": "submitted",
+        "summary": "Whole typed proposal",
+        "trip_id": "39cbdfca-ac3c-4554-8560-13b37dd7799c",
+        "created_at": "2026-12-04T19:02:57.132524+00:00",
+        "updated_at": "2026-12-04T19:02:57.132524+00:00",
+        "resolved_at": null,
+        "submitted_at": "2026-12-04T19:02:57.140576+00:00",
+        "proposed_by_person_id": "963dff3f-7a23-4607-9b30-d2072554f02a",
+        "resolved_by_person_id": null
+      },
+      "operations": [
+        {
+          "id": "1c9f2d4c-b2f9-45b5-881f-33fa307f49e5",
+          "op": "add",
+          "module": "trip_place",
+          "status": "pending",
+          "payload": {
+            "action": "create",
+            "domain": "location",
+            "changes": {
+              "label": "Reviewed private venue",
+              "source": {
+                "kind": "manual"
+              }
+            },
+            "contract": "family.plan_change.v2",
+            "schema_version": 2,
+            "expected_revision": null
+          },
+          "hof_note": null,
+          "target_id": null,
+          "civil_date": null,
+          "created_at": "2026-12-04T19:02:57.132524+00:00",
+          "error_code": null,
+          "request_id": "ce056e60-9fa8-4650-94f3-186514fd6982",
+          "sort_order": 0,
+          "resolved_at": null,
+          "trip_day_id": null,
+          "target_table": "trip_plan_locations",
+          "origin_draft_op_id": "43c1835c-540f-44ca-a274-e1de169378f0"
+        }
+      ]
+    },
+    "parameters": {
+      "accept": false
+    }
+  },
+  "rejected_receipt": {
+    "action": "review_op",
+    "result": {
+      "op_id": "1c9f2d4c-b2f9-45b5-881f-33fa307f49e5",
+      "status": "rejected",
+      "published_id": null,
+      "published_revision": null
+    },
+    "trip_id": "39cbdfca-ac3c-4554-8560-13b37dd7799c",
+    "version": 1,
+    "target_id": "1c9f2d4c-b2f9-45b5-881f-33fa307f49e5",
+    "operation_id": "8d704489-8896-45d1-9fb4-f1fbfe8f5d0a"
+  },
+  "rejected_outcome": {
+    "format": "family.plan-governance-outcome.v2",
+    "status": "committed",
+    "trip_id": "39cbdfca-ac3c-4554-8560-13b37dd7799c",
+    "operation_id": "8d704489-8896-45d1-9fb4-f1fbfe8f5d0a",
+    "current_scope": {
+      "layer": "published",
+      "trip_id": "39cbdfca-ac3c-4554-8560-13b37dd7799c",
+      "user_id": "a07b46ec-e0c9-483b-b662-722ab2b6f6eb",
+      "version": 2,
+      "family_id": "24d918cd-1e2d-47eb-8b22-b297eeb7b9d6",
+      "person_id": "5479ba1c-ba39-4647-b758-8150fec7ba0b",
+      "session_id": "da5caf82-bbcc-47c5-b371-e7a3ff0a5c9d"
+    },
+    "acknowledgement": {
+      "action": "review_op",
+      "result": {
+        "op_id": "1c9f2d4c-b2f9-45b5-881f-33fa307f49e5",
+        "status": "rejected",
+        "published_id": null,
+        "published_revision": null
+      },
+      "trip_id": "39cbdfca-ac3c-4554-8560-13b37dd7799c",
+      "version": 1,
+      "target_id": "1c9f2d4c-b2f9-45b5-881f-33fa307f49e5",
+      "operation_id": "8d704489-8896-45d1-9fb4-f1fbfe8f5d0a"
+    }
+  }
+}

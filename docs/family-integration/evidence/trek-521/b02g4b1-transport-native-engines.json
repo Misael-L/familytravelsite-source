@@ -1,0 +1,132 @@
+{
+  "format": "family-b02g4b1-transport-native-engines.v1",
+  "date": "2026-12-04",
+  "unit": "B02g4b1",
+  "status": "locally_qualified_retained_transport_save_and_review_engines_candidate",
+  "code_commit": "457176d32e5ec7f259121723f696961cc0fcaaf3",
+  "baseline_commit": "de0f2e901ad32db8f6b3ccdc5cda256985c5ace0",
+  "qualified_scope": [
+    "Versioned booking and review dispatch add v7 without widening historical v1-v6 form grammars or transport-document v1 originals. Correct v7 RPCs are bound to private actor/source/Trip/session context.",
+    "Queue stamps21/22 preserve complete transport and review originals. Historical stamps, lifecycle stamp19 and generic legacy flushers remain unchanged. Existing archived original hashes, local transactions and cancellation guards remain authoritative.",
+    "Observed native save and review engines freeze the first complete original, join matching submissions, refuse edits after dispatch, recover lost replies, fence account/source/Trip/sign-in lifetime and refresh the current coherent Trip. Proposals never require a nonexistent published booking row.",
+    "Cold planner recovery recognizes v7 transport titles and reviewer originals. Earlier sign-ins may inspect/cancel, but cannot redispatch an unknown original. Review cancellation and proposal withdrawal remain separate durable decisions.",
+    "The review decision binds to the internally retained complete read and its author booking identity. Mutation of the returned display clone cannot replace the review hash or original author operation.",
+    "Large complete transport documents use their own bounded request envelope; ordinary requests retain their prior limit. An asynchronous context helper retains the existing normalized error boundary.",
+    "Legacy import bindings refuse v7 until the separate full native draft/confirmation/binding integration exists. New engines are not installed by application startup; native admission is required by default."
+  ],
+  "validation": {
+    "client_tests": 1046,
+    "client_test_files": 37,
+    "new_recovery_engine_cases": 30,
+    "owned_local_HTTP_tests": 7,
+    "owned_HTTP_skipped": 0,
+    "real_Auth_TOTP_PostgREST": true,
+    "HTTP_scenarios": [
+      "saves a complete Direct document and allocations with a single real command",
+      "updates the complete transport under its current observed context",
+      "recovers the actual committed result after a dropped reply and a closed form",
+      "proposes the complete document without publication, then approves it through the real review ledger",
+      "withdraws a real archived proposal without discarding its transport original",
+      "recovers a real completed review after losing its reply without reviewing twice",
+      "saves a large complete route through the same real retained handler path"
+    ],
+    "client_TypeScript": "passed_8192_MiB_heap",
+    "targeted_ESLint": "passed_zero_warnings",
+    "git_diff_check": "passed",
+    "new_browser_acceptance": false,
+    "physical_phone_or_official_app_acceptance": false,
+    "temporary_privileges_reclosed": true,
+    "private_runtime_credentials_removed": true,
+    "only_owned_resources_removed": true,
+    "source_database_untouched": true,
+    "new_hosted_advisor_scan": false,
+    "backend_advisors_inherited_from": "B02g4a",
+    "logs": {
+      "client-tests.json": {
+        "path": "/private/tmp/family-b02g4b1-transport-20261204/client-tests.json",
+        "bytes": 314160,
+        "sha256": "1bb3bb7b7047e3e7b49b1628e48afa08e18df566c01c83ba29c7b4f5f696417a"
+      },
+      "test-selection.json": {
+        "path": "/private/tmp/family-b02g4b1-transport-20261204/test-selection.json",
+        "bytes": 4727,
+        "sha256": "00ceddfd5d8ba94b7fa363c7c168fb7a8ba397e67b7fc15453fba6a68765fe51"
+      },
+      "focused-final.log": {
+        "path": "/private/tmp/family-b02g4b1-transport-20261204/focused-final.log",
+        "bytes": 363,
+        "sha256": "9642f541ac50fb3589df2cc740dbf4e9123fc6ccfd81deddab1c3635267c34fb"
+      },
+      "live-client-tests.json": {
+        "path": "/private/tmp/family-b02g4b1-transport-20261204/live-client-tests.json",
+        "bytes": 3686,
+        "sha256": "dd6276e6e81d96125b43cb95eed3577193b157b76b72e4907baaceca4b388220"
+      },
+      "live-proof.json": {
+        "path": "/private/tmp/family-b02g4b1-transport-20261204/live-proof.json",
+        "bytes": 201,
+        "sha256": "2fb5ce04ced68c8a8c3064ef22ea9c7f4ed39db6f78bf3550870b914d53912c2"
+      },
+      "live-services-d/cleanup-proof.json": {
+        "path": "/private/tmp/family-b02g4b1-transport-20261204/live-services-d/cleanup-proof.json",
+        "bytes": 108,
+        "sha256": "5243b201679818bfb4717a7728db5202117584d2bb2c8ad63e3e2af8d62ff4f2"
+      },
+      "typescript-qualified.log": {
+        "path": "/private/tmp/family-b02g4b1-transport-20261204/typescript-qualified.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "lint-qualified.log": {
+        "path": "/private/tmp/family-b02g4b1-transport-20261204/lint-qualified.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "reviewed-application-files.json": {
+        "path": "/private/tmp/family-b02g4b1-transport-20261204/reviewed-application-files.json",
+        "bytes": 1277,
+        "sha256": "dc96b9e9b70f59f460c6752e666114b7c8c58829f7b7aea3c00e12f0657f2462"
+      }
+    },
+    "source_contract_checks": 66
+  },
+  "local_storage": {
+    "new_Dexie_migration": false,
+    "IndexedDB_schema": 15,
+    "new_queue_stamps": {
+      "transport": 21,
+      "review": 22
+    },
+    "historical_stamps_unchanged": true,
+    "new_backend_migration": false
+  },
+  "admission_limits": {
+    "candidate_only": true,
+    "engines_installed_in_application": false,
+    "native_controls_required_by_default": true,
+    "bookingImport": false,
+    "aiParsing": false,
+    "complete_native_UI_pending": true,
+    "native_import_binding_pending": true,
+    "review_display_metadata_qualification_pending": true,
+    "full_application_and_hosted_acceptance_pending": true,
+    "local_tests_use_explicit_override": true,
+    "production_backend_RPCs_remain_closed": true
+  },
+  "production": {
+    "changed": false,
+    "Cloudflare_version": "1baab22c-54df-4b6c-9c7a-2d2caa45b54a",
+    "Supabase_schema": 240,
+    "public_source_tag": "source-20261204-cfab67c",
+    "hosted_calls": 0
+  },
+  "Supabase_migrations_added": 0,
+  "Supabase_migrations_applied_hosted": 0,
+  "Edge_updates": 0,
+  "website_rebuilt": false,
+  "source_published": false,
+  "execution_ready": false,
+  "full_import_qualified": false,
+  "handover": "docs/family-integration/transport-proposal-native-engines.md",
+  "next": "B02g4b2: qualify coherent review display metadata, visible desktop/phone transport publication and roster controls, and the complete review host. B02g4b3 then connects native import draft/confirmation/binding. B02g4c automation/general governance and B02g5 full retained/hosted acceptance remain required. TREK v5.2.2 stays deferred."
+}

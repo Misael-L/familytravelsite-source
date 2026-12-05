@@ -4,6 +4,7 @@ import type { PlannerBookingRequest, PlannerBookingSession } from '../../repo/pl
 import { useTripStore } from '../../store/tripStore';
 import { isEffectivelyOffline } from '../../sync/networkMode';
 import { captureWriteSession } from '../../sync/writeSession';
+import { retainImportedBookingUnit, type BookingImportSaveReference } from './bookingImportSaveBinding';
 import { bookingUnitFailure } from './bookingUnitContract';
 import { bookingUnitOriginalIdentity } from './bookingUnitProtocol';
 import { retainBookingUnit } from './bookingUnitQueue';
@@ -14,6 +15,7 @@ import {
   type BookingUnitAnyContext as BookingUnitContext,
   type BookingUnitOriginal as BookingUnitIntent,
 } from './bookingUnitVersions';
+import type { NativeImportRetention, NativeImportWriter } from './importNativeWriter';
 import { nativeBookingUnitFields, nativeBookingUnitPeople } from './nativeBookingUnit';
 import { nativeOrdinaryBookingFields } from './nativeOrdinaryBooking';
 import { nativeTimedBookingFields } from './nativeTimedBooking';
@@ -129,8 +131,12 @@ type BookingUnitLifetime = {
   disposed: () => boolean;
   source: () => string;
   auth?: typeof stayAuthIdentity;
+  importReview?: BookingImportSaveReference;
+  nativeImport?: NativeImportWriter;
 };
 function checkBookingUnitOpening(request: PlannerBookingRequest, lifetime: BookingUnitLifetime) {
+  if (lifetime.nativeImport && (lifetime.importReview || request.original))
+    bookingUnitFailure('Native import confirmation requires its own creation form.');
   if (lifetime.conversion && !request.original) bookingUnitFailure('A conversion requires a saved booking.');
   if (!lifetime.qualified) bookingUnitFailure('Booking traveler editing is not admitted in this planner session.');
 }
@@ -210,6 +216,36 @@ export async function captureBookingUnitForm(
   const owner = { ...base, assertCurrent: check };
   return { captured, origin, trip, ids, reservation, c, fence, owner, abort };
 }
+function newBookingUnitIntent(
+  c: BookingUnitContext,
+  origin: string,
+  reservation: string,
+  desired: { publication: 'direct' | 'propose'; booking: unknown; travelers: string[] }
+) {
+  return bookingUnitIntent.parse({
+    format:
+      c.format === 'family.booking-unit-context.v3'
+        ? 'family.booking-unit-intent.v3'
+        : c.format === 'family.booking-unit-context.v2'
+          ? 'family.booking-unit-intent.v2'
+          : 'family.booking-unit-intent.v1',
+    source_url: origin,
+    command: {
+      format:
+        c.format === 'family.booking-unit-context.v3'
+          ? 'family.booking-unit.v3'
+          : c.format === 'family.booking-unit-context.v2'
+            ? 'family.booking-unit.v2'
+            : 'family.booking-unit.v1',
+      operation_id: crypto.randomUUID(),
+      reservation_id: reservation,
+      scope: c.scope,
+      observation: c.observation,
+      action: c.action,
+      ...desired,
+    },
+  });
+}
 /** Opt-in complete form path. Published startup and old v1 originals retain their own protocols. */
 export async function openObservedBookingUnit(
   repo: FamilyFrontendRepository,
@@ -228,6 +264,9 @@ export async function openObservedBookingUnit(
     c.format === 'family.booking-unit-context.v6'
   )
     bookingUnitFailure('Use the qualified whole-unit hotel form for this booking context.');
+  const importReview = lifetime.importReview && structuredClone(lifetime.importReview);
+  const prepareNative = lifetime.nativeImport?.prepare;
+  let retainNative: NativeImportRetention | undefined;
   let intent: BookingUnitIntent | undefined, row: QueuedMutation | undefined;
   let flight: ReturnType<NonNullable<PlannerBookingSession['unit']>['save']> | undefined;
   const unit: NonNullable<PlannerBookingSession['unit']> = {
@@ -250,36 +289,29 @@ export async function openObservedBookingUnit(
           bookingUnitOriginalIdentity({ booking: intent.command.booking, travelers: intent.command.travelers })
       )
         bookingUnitFailure('Retry the original booking and travelers unchanged, or resolve that original first.');
-      intent ??= bookingUnitIntent.parse({
-        format:
-          c.format === 'family.booking-unit-context.v3'
-            ? 'family.booking-unit-intent.v3'
-            : c.format === 'family.booking-unit-context.v2'
-              ? 'family.booking-unit-intent.v2'
-              : 'family.booking-unit-intent.v1',
-        source_url: origin,
-        command: {
-          format:
-            c.format === 'family.booking-unit-context.v3'
-              ? 'family.booking-unit.v3'
-              : c.format === 'family.booking-unit-context.v2'
-                ? 'family.booking-unit.v2'
-                : 'family.booking-unit.v1',
-          publication: unit.publication,
-          operation_id: crypto.randomUUID(),
-          reservation_id: reservation,
-          scope: c.scope,
-          observation: c.observation,
-          action: c.action,
-          booking: fields,
-          travelers,
-        },
-      });
+      const desired = { publication: unit.publication, booking: fields, travelers };
+      const admission = !intent && prepareNative ? await prepareNative(c, desired) : undefined;
+      await fence();
+      if (!intent) retainNative = admission;
+      intent ??= newBookingUnitIntent(c, origin, reservation, desired);
+      if (
+        bookingUnitOriginalIdentity(desired) !==
+        bookingUnitOriginalIdentity({
+          publication: intent.command.publication,
+          booking: intent.command.booking,
+          travelers: intent.command.travelers,
+        })
+      )
+        throw new Error('The concurrent save differs from the frozen original. Recover that original.');
       if (flight !== undefined) return flight;
       const p = intent;
       const execute = async () => {
         await fence();
-        row ??= await retainBookingUnit(owner, p, ids.register('trip', trip));
+        row ??= retainNative
+          ? await retainNative(owner, p, ids.register('trip', trip))
+          : importReview
+            ? await retainImportedBookingUnit(repo, owner, p, ids.register('trip', trip), importReview)
+            : await retainBookingUnit(owner, p, ids.register('trip', trip));
         await fence();
         const recovery = await createBookingUnitRecovery(repo, row, {
           owner,

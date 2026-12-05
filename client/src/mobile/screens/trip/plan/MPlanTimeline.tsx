@@ -434,7 +434,7 @@ function EditHeader({ tl, planner, shell }: {
 
   return (
     <div className="flex flex-none items-center gap-2">
-      {renaming ? (
+      {renaming && tl.day ? (
         <input
           autoFocus
           value={draft}
@@ -459,14 +459,14 @@ function EditHeader({ tl, planner, shell }: {
               </span>
             ))}
           </span>
-          <button
+          {tl.day && <button
             type="button"
             aria-label={t('mobileTrip.renameDay')}
             onClick={() => { setDraft(tl.day?.title ?? ''); setRenaming(true) }}
             className={GLASS_ROUND}
           >
             <Pencil size={13} strokeWidth={2.2} />
-          </button>
+          </button>}
           <button
             type="button"
             aria-label={t('dayplan.reorderDays')}

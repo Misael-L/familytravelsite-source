@@ -1,0 +1,27 @@
+# Real-service Trip upload recovery — B03a2q
+
+B03a2q is locally qualified and B03a2 is complete as a closed upload/recovery candidate. Acceptance source: `46cf6002e5a07f01c51da89493eabefa735e6458`. Application source remains the previously reviewed B03a2i implementation (`3bbb1b3283fdb5ef6be4605513101daa5e121813`); all 23 recorded application/test/browser input hashes are unchanged. No application fix or PostgreSQL migration was needed in this acceptance batch. Production, hosted Supabase and Cloudflare remain unchanged. File admission stays closed until complete B03 and its cross-phase dependencies are qualified.
+
+## What passed
+
+The final owned run (`service-i`, after explicit-value assertion cleanup) passed **24 real-service assertions and 7 native recovery cases**, with zero failures or skips. It uses real PostgreSQL schema243, GoTrue password/TOTP AAL2 sessions, PostgREST, private Storage and the canonical finalizer compiled by the cached Edge Runtime. Its pinned offline Supabase SDK bundle is hash checked; compilation uses no remote dependency fetch. The database owner is not a superuser. Only schema/static catalogs are cloned from the marked retained schema187 source; no Family, Auth-user or media rows are copied.
+
+Service assertions cover explicit missing-object responses, private pending objects, stale AAL1 and foreign-family denial, actual upload/inspection/registration, same-path receipt reuse, one canonical file, overwrite refusal, matching downloaded bytes, rejected signature retention/privacy, and normalized booking-link preservation. The real Storage service accepts/registers/downloads exactly 50 MiB and rejects 50 MiB plus one byte without leaving an object. The isolated bucket/service limits match the schema's 50 MiB Trip-file contract; this does not re-audit hosted service configuration.
+
+Native acceptance uses the actual SDK, retained-upload port, source-owned Dexie tables, Files slice and complete cohort read against those services. It covers normal multipart upload, lost committed Storage/finalizer replies, local logout and a new real MFA sign-in, failed complete refresh with a durable registration receipt, server-side membership suspension despite cached browser permission, retired server sessions, and Trash recovery. A repeated finalizer does not resurrect a trashed row: its receipt remains registered until an explicit restore lets a fresh full read confirm it. No second upload occurs during recovery. Finalizer retries preserve the server UUID/path and original byte digest.
+
+These seven cases run in Vitest with Node File/FormData and the test IndexedDB implementation. They are real service and full-cohort acceptance, not new physical-phone/browser or exact deployable-artifact qualification. The prior 22 desktop/phone browser checks retain their recorded controlled-transport scope and unchanged application input hashes. The clone receives temporary execution of complete-planner v1 for this explicit candidate only. Normal application startup and hosted execution flags remain unchanged.
+
+## Fixture corrections and integrity
+
+Diagnostic attempts are retained as unpromoted local results. The final fixture sends large payloads in bounded TCP writes because macOS refused one 50 MiB send, and preserves PostgREST's Accept/profile headers so single-row responses keep their actual shape. An earlier membership test invalidated its own open-trip context; the final test instead holds the old permission result and proves the real server denies the suspended member. These are rehearsal corrections, not production changes.
+
+The final run removed only its nonce/image/mount-verified containers and network, released its RAM-backed database/media, and removed temporary credential files. Every diagnostic run records completed owned cleanup too. Retained source state and schema187 remain unchanged. No cleanup scheduler is enabled. New tests do not require a service-role key in the client; only owned synthetic session credentials are supplied through a private temporary fixture file.
+
+Client TypeScript, targeted lint with zero warnings, and all 66 source contracts pass. Final independent source validation checks exact retained blobs/modes, the unchanged 1,031 prior exclusions plus the one precisely reviewed private backend runner, unchanged migration/dependency/build/admission inputs, the frozen production artifact, and source scanning. The new client acceptance source remains retained. An old consumed release240 packet continues refusing the three newer closed pending migrations; a fresh release package is still required.
+
+Evidence: `docs/family-integration/evidence/trek-521/b03a2q-real-upload-services.json`. Private run and final-source validation: `/private/tmp/family-b03a2q-upload-20261204`. The new source/evidence checkpoint stays local. The earlier explicitly approved 417 MB B03a1 external checkpoint remains preserved; no additional external copy is implied.
+
+## Next
+
+Proceed to **B03b**: observed, idempotent desired-state metadata and attachment-link commands with durable operation outcomes and same-Trip reference checks. File Trash/bulk/retained-original cleanup remains B03c, and full release/artifact qualification remains B03d with B04/B02h companions. This acceptance does not qualify those remaining writers or large-original export/cleanup. TREK v5.2.2 remains deferred. No outside-chat user action is required for that local work.

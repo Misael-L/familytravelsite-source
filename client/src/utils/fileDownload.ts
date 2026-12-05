@@ -4,6 +4,7 @@ import { isIosStandalone } from './iosDevice'
 import { isNativeApp } from '../native/platform'
 import { fileNameFromUrl, openNativeFile, shareFile } from '../native/nativeFiles'
 import { reportNativeFailure } from '../native/reportFailure'
+import { acquireFilePreview, currentFilePreviewPort } from '../repo/filePreview'
 
 // MIME types safe to open inline (will not execute script in any browser).
 // Everything else (text/html, image/svg+xml, text/javascript, …) is forced to
@@ -70,6 +71,27 @@ async function getFileBlob(url: string): Promise<Blob> {
   return await resp.blob()
 }
 
+/** A Family handoff belongs to the checked provider until the browser accepts it. */
+async function withFileBlob(url: string, consume: (blob: Blob) => Promise<void>): Promise<void> {
+  const original = currentFilePreviewPort()
+  if (!original) {
+    const blob = await getFileBlob(url)
+    if (currentFilePreviewPort() !== original) throw new Error('The original file provider changed.')
+    return consume(blob)
+  }
+  const lease = await acquireFilePreview(url)
+  try {
+    const response = await fetch(lease.url, { credentials: 'omit', redirect: 'error' })
+    if (!response.ok) throw new Error('The original private file could not be read.')
+    const blob = await response.blob()
+    if (currentFilePreviewPort() !== original || !lease.current())
+      throw new Error('The original private file owner retired. Nothing was opened or downloaded.')
+    await consume(blob)
+  } finally {
+    lease.release()
+  }
+}
+
 /**
  * Triggers a browser download for an in-memory Blob (CSV export, generated
  * report, …). Use this instead of hand-rolling the anchor: Firefox ignores a
@@ -93,7 +115,10 @@ export function downloadBlob(blob: Blob, filename: string): void {
  * cache when the network is unavailable.
  */
 export async function downloadFile(url: string, filename?: string): Promise<void> {
-  const blob = await getFileBlob(url)
+  return withFileBlob(url, blob => downloadResolvedFile(url, blob, filename))
+}
+
+async function downloadResolvedFile(url: string, blob: Blob, filename?: string): Promise<void> {
   if (isNativeApp()) return shareFile(blob, filename ?? fileNameFromUrl(url))
   const blobUrl = URL.createObjectURL(blob)
   triggerAnchorDownload(blobUrl, filename)
@@ -117,7 +142,10 @@ export async function downloadFile(url: string, filename?: string): Promise<void
  * spurious in-page download is triggered.
  */
 export async function openFile(url: string, filename?: string): Promise<void> {
-  const blob = await getFileBlob(url)
+  return withFileBlob(url, blob => openResolvedFile(url, blob, filename))
+}
+
+async function openResolvedFile(url: string, blob: Blob, filename?: string): Promise<void> {
   // A blob tab has nowhere to open inside the app: the system's viewer shows it,
   // or the share sheet where the app has none.
   if (isNativeApp()) return openNativeFile(blob, filename ?? fileNameFromUrl(url))

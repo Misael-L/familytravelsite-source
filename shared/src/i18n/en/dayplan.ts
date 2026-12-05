@@ -110,6 +110,7 @@ const dayplan: TranslationStrings = {
   'dayplan.deleteDay': 'Delete day',
   'dayplan.deleteDayTitle': 'Delete {day}?',
   'dayplan.deleteDayBody': 'The day is removed from the trip. This cannot be undone.',
+  'dayplan.deleteDayRecoverableBody': 'This day can be restored with Undo while the calendar remains unchanged. Linked files and bookings are kept.',
   'dayplan.excludeFromRoute': 'Leave out of route',
   'dayplan.includeInRoute': 'Add back to route',
   'dayplan.offRoute': 'Off route',

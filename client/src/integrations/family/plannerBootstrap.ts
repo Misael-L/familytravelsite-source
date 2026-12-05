@@ -1,5 +1,6 @@
 import { bookingLifecycleProfileEnabled } from './bookingLifecycleProfile';
 import { completeBookingProfileEnabled } from './completeBookingProfile';
+import { completeFilesProfileEnabled } from './completeFilesProfile';
 import { completePlannerQualificationEnabled } from './completePlannerQualification';
 import { primaryCoreMode } from './corePrimaryProfile';
 import {
@@ -28,6 +29,7 @@ export function installFamilyPlanner(repo: FamilyFrontendRepository, application
   const complete = completePlannerQualificationEnabled();
   const bookings = completeBookingProfileEnabled();
   const lifecycle = bookingLifecycleProfileEnabled();
+  const files = completeFilesProfileEnabled();
   const recovery = packingRecoveryQualificationEnabled();
   const bags = packingBagQualificationEnabled() || recovery;
   const cohort = createFamilyPlannerCohort(repo, {
@@ -45,6 +47,9 @@ export function installFamilyPlanner(repo: FamilyFrontendRepository, application
     bookingLifecycle: lifecycle,
     bookingLifecycleControls: lifecycle,
     nativeLifecycle: lifecycle,
+    fileUploadRecovery: files,
+    fileCommands: files,
+    fileLifecycle: files,
     stayManagement: complete,
     transportForms: complete,
     bagManagement: bags,

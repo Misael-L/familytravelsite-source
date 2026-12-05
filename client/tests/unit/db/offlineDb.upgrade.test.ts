@@ -56,6 +56,8 @@ const HISTORY: Record<number, StoreSpec> = {
   12: { tourStationVisits: '[assignment_id+station_key], trip_id, assignment_id' },
   13: { tourDrafts: 'tripId' },
   14: { routeCache: 'key, savedAt' },
+  15: { familyImportJobs: 'id, tripId', familyImportDocuments: 'id, jobId, &[jobId+ordinal]', familyImportItems: 'id, jobId, &[jobId+ordinal]' },
+  16: { familyFileUploads: 'id, &requestId, tripId' },
 };
 
 const HISTORY_VERSIONS = Object.keys(HISTORY)
@@ -209,6 +211,14 @@ interface UpgradeCase {
  * 1 has no predecessor, so its case is a fresh install.
  */
 const UPGRADE_CASES: Record<number, UpgradeCase> = {
+  16: {
+    intent: 'adds retained upload originals without rewriting imports or caches',
+    check: async db => {
+      expect(await db.familyFileUploads.count()).toBe(0);
+      expect(await db.importFiles.get(['job-1', 'booking.pdf'])).toMatchObject({ createdAt: 9 });
+      expect(await db.tripFiles.get(71)).toMatchObject({ original_name: 'ticket.pdf' });
+    },
+  },
   1: {
     intent: 'a fresh install gets every table, empty',
     check: async (db) => {
@@ -343,6 +353,13 @@ const UPGRADE_CASES: Record<number, UpgradeCase> = {
         .put({ tripId: 3, draft: { payload: '{"name":"C"}', updated_at: '2026-10-22 09:01:00' } });
       expect(await db.tourDrafts.count()).toBe(2);
       expect((await db.tourDrafts.get(3))?.draft.payload).toBe('{"name":"C"}');
+    },
+  },
+  15: {
+    intent: 'adds retained import jobs, documents and item reviews without replacing historical files',
+    check: async db => {
+      expect(await db.importFiles.get(['job-1', 'booking.pdf'])).toMatchObject({ createdAt: 9 });
+      for (const name of ['familyImportJobs', 'familyImportDocuments', 'familyImportItems']) expect(await db.table(name).count()).toBe(0);
     },
   },
   14: {

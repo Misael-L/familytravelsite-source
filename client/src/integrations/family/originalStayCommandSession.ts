@@ -52,6 +52,7 @@ export type OriginalStayProtocol<P, A, V> = {
   queued: () => FamilyApiError;
   outcomeOffline: () => FamilyApiError;
   requireRefresh?: boolean;
+  readGuard?: (session: Parameters<typeof createOriginalStayReadGuard>[0], trip: Parameters<typeof createOriginalStayReadGuard>[1], expected: QueuedMutation | undefined, blocked: () => Error, acknowledgement: A) => ReturnType<typeof createOriginalStayReadGuard>;
   confirmCurrent?: (current: V, guard: PlannerReadGuard) => Promise<void>;
   prepareCurrent?: (current: V, guard: PlannerReadGuard) => Promise<OriginalStayPreparedRefresh>;
 };
@@ -170,11 +171,12 @@ export class OriginalStayCommandSession<P extends OriginalStayPacket, A extends 
             'Commit confirmed; the complete planner refresh is still required. The original command is retained.'
           );
         const expected = this.finished ? undefined : await this.exact();
-        lease = await createOriginalStayReadGuard(
+        lease = await (this.protocol.readGuard ?? createOriginalStayReadGuard)(
           this.owner,
           { uuid: trip, native: this.native, blockImports: true },
           expected,
-          () => this.changed()
+          () => this.changed(),
+          this.ack
         );
         if (this.protocol.prepareCurrent) {
           if (this.cold && this.openingTrip !== undefined && this.openingTrip !== this.native) throw this.changed();

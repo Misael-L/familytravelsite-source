@@ -1,4 +1,5 @@
 import type { FamilyImportItem } from './types'
+import { importDateTime } from './sourceValues'
 
 function asRecord(v: unknown): Record<string, unknown> | null {
   if (!v || typeof v !== 'object' || Array.isArray(v)) return null
@@ -23,11 +24,8 @@ function passStyle(pass: Record<string, unknown>): unknown {
 }
 
 function relevantDate(pass: Record<string, unknown>): string | null {
-  const raw = str(pass.relevantDate) ?? str(pass.expirationDate)
-  if (!raw) return null
-  const m = raw.match(/^(\d{4}-\d{2}-\d{2})(?:[T\s](\d{2}:\d{2}))?/)
-  if (!m) return null
-  return m[2] ? `${m[1]}T${m[2]}:00.000Z` : `${m[1]}T00:00:00.000Z`
+  // Expiration is pass validity, not the booked event/departure.
+  return importDateTime(pass.relevantDate)?.value ?? null
 }
 
 const LODGING_RE = /hotel|inn|resort|lodge|check[-\s]?in|accommodation/i
@@ -74,7 +72,7 @@ export function parsePassJson(pass: Record<string, unknown>, fileName: string): 
       url: null,
       venueName: org,
       sourceFileName: fileName,
-      needsReview: !when,
+      needsReview: true,
     }
   }
 
@@ -91,7 +89,7 @@ export function parsePassJson(pass: Record<string, unknown>, fileName: string): 
       url: null,
       venueName: org ?? title,
       sourceFileName: fileName,
-      needsReview: !when,
+      needsReview: true,
     }
   }
 
@@ -112,7 +110,7 @@ export function parsePassJson(pass: Record<string, unknown>, fileName: string): 
 
 export async function extractPkpass(buffer: ArrayBuffer, fileName: string): Promise<FamilyImportItem | null> {
   const JSZip = (await import('jszip')).default
-  const zip = await JSZip.loadAsync(buffer)
+  const zip = await JSZip.loadAsync(new Uint8Array(buffer))
   const file = zip.file('pass.json')
   if (!file) return null
   const raw = await file.async('string')

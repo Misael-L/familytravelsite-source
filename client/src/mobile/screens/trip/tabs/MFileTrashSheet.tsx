@@ -1,4 +1,6 @@
-import { useState } from 'react'
+import { FileSelectionResults } from '../../../../components/Files/FileSelectionResults'
+import { fileLifecyclePresentation,fileCleanupLabel } from '../../../../components/Files/fileLifecyclePresentation'
+import { useRef,useState } from 'react'
 import { Loader2, RotateCcw, Trash2 } from 'lucide-react'
 import MSheet from '../../../components/MSheet'
 import MConfirmSheet from '../../settings/MConfirmSheet'
@@ -24,12 +26,15 @@ interface MFileTrashSheetProps {
 export default function MFileTrashSheet({ planner, open, onClose }: MFileTrashSheetProps) {
   const { t, tripId, can, trip, toast, tripActions } = planner
   const { locale } = useTranslation()
-  const { files, loading, ...trash } = useFileTrash({ tripId, t, toast, onRestored: () => tripActions.loadFiles(tripId), open })
+  const { files, loading, error, ...trash } = useFileTrash({ tripId, t, toast, onRestored: () => tripActions.loadFiles(tripId), open })
   const [busyId, setBusyId] = useState<number | null>(null)
   const [emptying, setEmptying] = useState(false)
   const [confirmEmpty, setConfirmEmpty] = useState(false)
   const [confirmDeleteId, setConfirmDeleteId] = useState<number | null>(null)
 
+  const preparedDelete=useRef<(()=>Promise<void>)|null>(null),preparedEmpty=useRef<(()=>Promise<void>)|null>(null)
+  const requestDelete=async(id:number)=>{try{preparedDelete.current=await trash.preparePermanentDelete(id);setConfirmDeleteId(id);}catch{toast.error('Reload Trash before confirming this file.');}}
+  const requestEmpty=async()=>{try{preparedEmpty.current=await trash.prepareEmptyTrash();setConfirmEmpty(true);}catch{toast.error('Reload Trash before confirming this selection.');}}
   const canDelete = can('file_delete', trip)
 
   const restore = (id: number) => {
@@ -40,14 +45,18 @@ export default function MFileTrashSheet({ planner, open, onClose }: MFileTrashSh
   const permanentDelete = (id: number) => {
     setConfirmDeleteId(null)
     setBusyId(id)
-    void trash.permanentDelete(id).finally(() => setBusyId(null))
+    const run=preparedDelete.current;preparedDelete.current=null
+    if(!run){setBusyId(null);return}
+    void run().finally(() => setBusyId(null))
   }
 
   // Row actions stay disabled while this runs so a restore cannot race the empty.
   const emptyTrash = () => {
     setConfirmEmpty(false)
     setEmptying(true)
-    void trash.emptyTrash().finally(() => setEmptying(false))
+    const run=preparedEmpty.current;preparedEmpty.current=null
+    if(!run){setEmptying(false);return}
+    void run().finally(() => setEmptying(false))
   }
 
   return (
@@ -62,7 +71,7 @@ export default function MFileTrashSheet({ planner, open, onClose }: MFileTrashSh
             <div className="mt-3 flex justify-end">
               <button
                 type="button"
-                onClick={() => setConfirmEmpty(true)}
+                onClick={() => void requestEmpty()}
                 disabled={emptying}
                 className="font-geist text-[0.6875rem] font-bold text-[color:var(--m-st-danger)] disabled:opacity-50"
               >
@@ -71,11 +80,12 @@ export default function MFileTrashSheet({ planner, open, onClose }: MFileTrashSh
             </div>
           )}
 
+          <FileSelectionResults tripId={tripId} />
           {loading ? (
             <div className="flex justify-center py-10">
               <Loader2 size={20} className="animate-spin text-m-faint" />
             </div>
-          ) : files.length === 0 ? (
+          ) : error ? (<p role="alert">{error}</p>) : files.length === 0 ? (
             <div className="py-10 text-center font-geist text-[0.78125rem] text-m-faint">{t('files.trashEmpty')}</div>
           ) : (
             <div className="mt-3 flex flex-col gap-2">
@@ -93,6 +103,7 @@ export default function MFileTrashSheet({ planner, open, onClose }: MFileTrashSh
                     </span>
                     <div className="min-w-0 flex-1">
                       <div dir="auto" className="truncate text-[0.78125rem] font-semibold text-m-ink">{file.original_name}</div>
+                      {fileCleanupLabel(file)&&<p role="status" className="text-xs text-m-faint">{fileCleanupLabel(file)}</p>}
                       <div className="mt-[2px] font-geist text-[0.625rem] text-m-faint">
                         {[formatSize(file.file_size), formatFileDate(file.created_at, locale)].filter(Boolean).join(' · ')}
                       </div>
@@ -103,7 +114,7 @@ export default function MFileTrashSheet({ planner, open, onClose }: MFileTrashSh
                           type="button"
                           aria-label={t('files.restore')}
                           onClick={() => restore(file.id)}
-                          disabled={busy || emptying}
+                          disabled={busy || emptying || fileLifecyclePresentation(file)?.restore===false}
                           className="flex h-8 w-8 items-center justify-center rounded-full bg-[color:var(--m-ic)] text-m-muted disabled:opacity-50"
                         >
                           {busy ? <Loader2 size={13} className="animate-spin" /> : <RotateCcw size={13} strokeWidth={2} />}
@@ -111,8 +122,8 @@ export default function MFileTrashSheet({ planner, open, onClose }: MFileTrashSh
                         <button
                           type="button"
                           aria-label={t('common.delete')}
-                          onClick={() => setConfirmDeleteId(file.id)}
-                          disabled={busy || emptying}
+                          onClick={() => void requestDelete(file.id)}
+                          disabled={busy || emptying || fileLifecyclePresentation(file)?.purge===false}
                           className="flex h-8 w-8 items-center justify-center rounded-full bg-[color:var(--m-ic)] text-[color:var(--m-st-danger)] disabled:opacity-50"
                         >
                           <Trash2 size={13} strokeWidth={2} />
@@ -131,7 +142,7 @@ export default function MFileTrashSheet({ planner, open, onClose }: MFileTrashSh
         open={confirmEmpty}
         onClose={() => setConfirmEmpty(false)}
         title={t('files.emptyTrash')}
-        message={t('files.confirm.emptyTrash')}
+        message={trash.retained?`Request deletion for these ${files.length} files? Referenced files stay unchanged; originals remain until cleanup is confirmed.`:t('files.confirm.emptyTrash')}
         confirmLabel={t('files.emptyTrash')}
         cancelLabel={t('common.cancel')}
         danger
@@ -141,7 +152,7 @@ export default function MFileTrashSheet({ planner, open, onClose }: MFileTrashSh
         open={confirmDeleteId != null}
         onClose={() => setConfirmDeleteId(null)}
         title={t('common.delete')}
-        message={t('files.confirm.permanentDelete')}
+        message={trash.retained?'Request deletion? The original stays in Trash until cleanup is confirmed.':t('files.confirm.permanentDelete')}
         confirmLabel={t('common.delete')}
         cancelLabel={t('common.cancel')}
         danger

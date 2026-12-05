@@ -1,0 +1,323 @@
+{
+  "format": "family-booking-lifecycle-final-artifact-acceptance.v1",
+  "date": "2026-12-03",
+  "scope": "B02f4c2b2",
+  "status": "locally_exact_artifact_qualified_fresh_recovery_rollout_next",
+  "build_source_commit": "cfab67c45f38774cf26f58714ac426f78e7bd097",
+  "qualification_operator_source": {
+    "commit": "67738c7abe761bc053d81e8f0139d49bdd881ee1",
+    "tree": "efc78946573118d05b6b605f146bd77766c118b4"
+  },
+  "App_inputs_sha256": "a5b915e53cd0a233f69d3410b66149f7e3e66cca4d0443a334e13a31aacb047f",
+  "website": {
+    "root": "/private/tmp/family-booking-release-20261203-lifecycle-cfab67c45/candidate/build/client/dist",
+    "files": 3481,
+    "manifest_sha256": "4d39bc0c70b49dadd919b275e8231794bf7f9c3623a4871d04b92cb9cd4ee6ed",
+    "entry": {
+      "path": "/assets/index-CgcoAw4K.js",
+      "bytes": 1500390,
+      "sha256": "4f78856c61a68b9fac0c0f0624afb74af689ed3a8fbe7cc9f3a95f6e53721c8a"
+    },
+    "release_id": "family-2026.12.03.2-rc.1",
+    "writer_profile": "primary-complete-booking-lifecycle-production-v1"
+  },
+  "public_source": {
+    "root": "/private/tmp/family-lifecycle-final-candidate-source-cfab67c45-20261203/extract",
+    "retained_files": 19513,
+    "retained_manifest_sha256": "6c60fe9f085c44d81fff2277dea0fbc31f102455b249100ffb9365fb10cb2428",
+    "bytes_and_executable_modes_independently_verified": true
+  },
+  "source_sha256": {
+    "client/tests/browser/booking-compatibility/production233.mjs": "7123a93ae62b1fbf749f2f76d15f429c96bbf0d9fe1306eaa2bfc4e23f4fa830",
+    "client/tests/browser/booking-lifecycle-app/run.mjs": "f0c88b6f01528d310d1880f23634952a4544a3e0b3f5ffe044d0f97e1d6842a6",
+    "client/tests/browser/booking-production/run.mjs": "0428e12f33870fc6e4faee1a84868080ef7c83fc789aced589e60807903a8d2d",
+    "supabase/tests/booking_lifecycle_app.py": "42dcaad0f989d745995c0760a50e6f373362aaa98aea00b66deacea0df1ed2f3",
+    "supabase/tests/booking_lifecycle_baseline.py": "c8bc5e4356deccfdc7c78157c8cb6d2975d6065b29db309bb90e1d8e64e5d8ec",
+    "docs/family-integration/booking-lifecycle-final-artifact-acceptance.md": "171d04de9e004f9431b79612e443fbe00efd70ee80fe5b605ec826ef5a7d391a"
+  },
+  "private_binding_sha256": "32b5f43b88a938aa9321290e7386068af79851cdef8c0375cc17d337d2b8f2d2",
+  "private_proof_refs": {
+    "freeze": {
+      "path": "/private/tmp/family-booking-release-20261203-lifecycle-cfab67c45/build-proof.json",
+      "sha256": "6173ca1e0f24c204fe02d0fb8485fd8086f46992c7e7c9e770ec7cce87fbdcaf",
+      "bytes": 966
+    },
+    "native": {
+      "path": "/private/tmp/family-planner-worker-lifecycle-native-app-final233-20261203-b/proof.json",
+      "sha256": "0b665fece05cca6218784d242359a9365685fbf70918b42155f8516585c5647c",
+      "bytes": 22080
+    },
+    "native_browser": {
+      "path": "/private/tmp/family-planner-worker-lifecycle-native-app-final233-20261203-b/browser-proof.json",
+      "sha256": "eb5a7542834b8340e17f7bd39e4432d53ccd752578e7c52d3b4b3e0e0c8da9c2",
+      "bytes": 16680
+    },
+    "baseline": {
+      "path": "/private/tmp/family-booking-production-lifecycle-cfab67c45-20261203-c/proof.json",
+      "sha256": "5082534852901fcf34bcac6686282e72eb328fdd802febdfe6f923291bf44aa8",
+      "bytes": 1426746
+    },
+    "baseline_browser": {
+      "path": "/private/tmp/family-booking-production-lifecycle-cfab67c45-20261203-c/app-browser-proof.json",
+      "sha256": "e279ec449c93deca4284588024020712d22439406374419811305238906955d9",
+      "bytes": 1332155
+    },
+    "export_scope": {
+      "path": "/private/tmp/family-booking-production-lifecycle-cfab67c45-20261203-c/export-scope-audit.json",
+      "sha256": "545f18a00404b17b7de1a50f9255d0764eed9c26035d3458d341f055fed6618e",
+      "bytes": 213
+    },
+    "public_source": {
+      "path": "/private/tmp/family-lifecycle-final-candidate-source-cfab67c45-20261203/source-archive.json",
+      "sha256": "4afbb8e31bbf66a3b61ccc1e1ac8c95c80635a1dc21adf5b702ea42fe17377b2",
+      "bytes": 250561
+    },
+    "live_public_identity": {
+      "path": "/private/tmp/family-lifecycle-deployed233-browser-20261203.json",
+      "sha256": "c02fc883e2976b4b6b292009a8d22ad2110cc5dbfa9c53c81348485a0d197b54",
+      "bytes": 483
+    }
+  },
+  "qualification": {
+    "actual_browser_checks": 260,
+    "desktop_browser_checks": 130,
+    "phone_emulation_browser_checks": 130,
+    "native_lifecycle_worker_checks": 74,
+    "complete_booking_baseline_checks": 186,
+    "API_setup_checks_per_successful_fixture": 32,
+    "successful_local_fixtures": 2,
+    "total_created_local_fixtures_retired": 5,
+    "partial_failed_runs_not_acceptance": true,
+    "archive_regressions": 57,
+    "archive_regression_files": 3,
+    "source_checks": 56,
+    "source_artifact_scan": "artifact_scan_ok files=17334 reviewed_public_metadata=22",
+    "independent_public_source_file_verification": 19513,
+    "public_live_descriptor_checks": 2,
+    "public_live_Auth_used": false,
+    "pinned_immediate233_files": 3802,
+    "pinned_earlier210_files": 3799,
+    "baseline_actual_product_exports": 20,
+    "native_actual_product_exports": 4,
+    "baseline_actual_global_signouts": 22,
+    "native_actual_global_signouts": 6,
+    "baseline_controlled_faults": [
+      {
+        "profile": "desktop",
+        "kind": "real-booking-reply-lost"
+      },
+      {
+        "profile": "desktop",
+        "kind": "real-booking-reply-lost"
+      },
+      {
+        "profile": "desktop",
+        "kind": "real-review-reply-lost"
+      },
+      {
+        "profile": "desktop",
+        "kind": "blocked-before-save"
+      },
+      {
+        "profile": "desktop",
+        "kind": "real-cancellation-reply-lost"
+      },
+      {
+        "profile": "desktop",
+        "kind": "blocked-before-save"
+      },
+      {
+        "profile": "desktop",
+        "kind": "real-cancellation-reply-lost"
+      },
+      {
+        "profile": "desktop",
+        "kind": "blocked-before-review"
+      },
+      {
+        "profile": "desktop",
+        "kind": "real-cancellation-reply-lost"
+      },
+      {
+        "profile": "phone",
+        "kind": "real-booking-reply-lost"
+      },
+      {
+        "profile": "phone",
+        "kind": "real-booking-reply-lost"
+      },
+      {
+        "profile": "phone",
+        "kind": "real-review-reply-lost"
+      },
+      {
+        "profile": "phone",
+        "kind": "blocked-before-save"
+      },
+      {
+        "profile": "phone",
+        "kind": "real-cancellation-reply-lost"
+      },
+      {
+        "profile": "phone",
+        "kind": "blocked-before-save"
+      },
+      {
+        "profile": "phone",
+        "kind": "real-cancellation-reply-lost"
+      },
+      {
+        "profile": "phone",
+        "kind": "blocked-before-review"
+      },
+      {
+        "profile": "phone",
+        "kind": "real-cancellation-reply-lost"
+      }
+    ],
+    "native_controlled_faults": [
+      {
+        "kind": "committed-reply-dropped",
+        "path": "/rest/v1/rpc/save_family_booking_lifecycle_v2"
+      },
+      {
+        "kind": "precache-install-refusal",
+        "path": "/assets/index-Bkl11cxh.js"
+      },
+      {
+        "kind": "precache-install-refusal",
+        "path": "/assets/index-Bkl11cxh.js"
+      },
+      {
+        "kind": "precache-install-refusal",
+        "path": "/assets/index-Bkl11cxh.js"
+      },
+      {
+        "kind": "blocked-before-dispatch",
+        "path": "/rest/v1/rpc/save_family_booking_lifecycle_v2"
+      },
+      {
+        "kind": "committed-reply-dropped",
+        "path": "/rest/v1/rpc/review_family_booking_lifecycle_v2"
+      },
+      {
+        "kind": "precache-install-refusal",
+        "path": "/assets/index-Bkl11cxh.js"
+      },
+      {
+        "kind": "precache-install-refusal",
+        "path": "/assets/index-Bkl11cxh.js"
+      },
+      {
+        "kind": "committed-reply-dropped",
+        "path": "/rest/v1/rpc/save_family_booking_lifecycle_v2"
+      },
+      {
+        "kind": "precache-install-refusal",
+        "path": "/assets/index-Bkl11cxh.js"
+      },
+      {
+        "kind": "precache-install-refusal",
+        "path": "/assets/index-Bkl11cxh.js"
+      },
+      {
+        "kind": "precache-install-refusal",
+        "path": "/assets/index-Bkl11cxh.js"
+      },
+      {
+        "kind": "blocked-before-dispatch",
+        "path": "/rest/v1/rpc/save_family_booking_lifecycle_v2"
+      },
+      {
+        "kind": "committed-reply-dropped",
+        "path": "/rest/v1/rpc/review_family_booking_lifecycle_v2"
+      },
+      {
+        "kind": "precache-install-refusal",
+        "path": "/assets/index-Bkl11cxh.js"
+      },
+      {
+        "kind": "precache-install-refusal",
+        "path": "/assets/index-Bkl11cxh.js"
+      }
+    ],
+    "unchanged_function_bodies_and_ACLs": true,
+    "fixture_ledger_unchanged": 233,
+    "actual_local_Wrangler": true,
+    "Cloudflare_dry_run": true,
+    "targeted_lint_errors": 0,
+    "targeted_lint_warnings": 0,
+    "syntax": true,
+    "cached_tool_links_removed": 2,
+    "inherited_identical_App_input_client_tests": 613,
+    "inherited_client_TypeScript": true
+  },
+  "current_production_observation": {
+    "schema": 233,
+    "version": "4725b6ee-d540-4b42-8b7f-0190c5bf9358",
+    "source": "1e1c0d74547b324779b9433637965627bfe06658",
+    "public_descriptors_observed": true,
+    "version_id_from_retained_activation": true,
+    "fresh_version_catalog_readback_required_before_rollout": true
+  },
+  "pending_migrations": [
+    {
+      "path": "supabase/migrations/20261203054407_family_booking_lifecycle_foundation.sql",
+      "sha256": "baa385d3f1b61407d8b6b8c7bbc69650fcf60532523fd3d00e778435c873eb92",
+      "bytes": 26052,
+      "applied_to_hosted": false
+    },
+    {
+      "path": "supabase/migrations/20261203171201_family_booking_lifecycle_commands.sql",
+      "sha256": "88e873739c31a8a519c00603cda86e8703bd08a55395e2e6daf8facf753c0aac",
+      "bytes": 33806,
+      "applied_to_hosted": false
+    },
+    {
+      "path": "supabase/migrations/20261203180725_family_booking_lifecycle_integration.sql",
+      "sha256": "e05337edf941b438d8f03bbaa460e1966f8a0063de6139dc74b92c62e57fc1b8",
+      "bytes": 12813,
+      "applied_to_hosted": false
+    },
+    {
+      "path": "supabase/migrations/20261203185634_family_booking_lifecycle_api.sql",
+      "sha256": "5fae107269b4d3cdf34c1315cdd2ac2ba9e1326f6c9024c2730bcc3260c22454",
+      "bytes": 5219,
+      "applied_to_hosted": false
+    },
+    {
+      "path": "supabase/migrations/20261203204158_family_booking_lifecycle_storage_guard.sql",
+      "sha256": "571e1743efffa818a01d34652708c331454e0f67b3ff8c7051b3a2b519231d01",
+      "bytes": 5398,
+      "applied_to_hosted": false
+    },
+    {
+      "path": "supabase/migrations/20261203231751_family_booking_lifecycle_native.sql",
+      "sha256": "3d1919d9bf1d39137816d25c83f98239629d98681df5f77d275d6fbc399eee6b",
+      "bytes": 5268,
+      "applied_to_hosted": false
+    }
+  ],
+  "pending_Edge": [
+    {
+      "name": "dispatch-storage-cleanup",
+      "entry_sha256": "af72be27c97935099439b2735cc0b7eb0580b25bfc9c450eb769a8de0995aa64",
+      "deployed": false
+    }
+  ],
+  "exact_artifact_product_acceptance": true,
+  "full_release_admission": false,
+  "execution_ready": false,
+  "hosted_changes": false,
+  "source_published": false,
+  "Cloudflare_uploaded": false,
+  "Cloudflare_activated": false,
+  "limits": [
+    "Phone checks use touch emulation, not physical/official native clients.",
+    "External provider requests are blocked; private file bytes/signed URLs retain separate inherited qualification.",
+    "Native v1 export lacks an owner field; private DB owner preservation is checked separately. Pending native review has no separate -4 journal.",
+    "Live public descriptors match retained233 bytes; internal deployment ID is retained metadata and requires fresh readback at rollout.",
+    "Fresh recovery and ordered backend/Edge/website release plus hosted acceptance remain B02f4c3."
+  ],
+  "next": "B02f4c3 fresh recovery/capture, target/catalog/version readback and controlled ordered rollout; preserve lifecycle state and all guards after writes. B02g follows; TREK v5.2.2 deferred."
+}

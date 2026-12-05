@@ -10,11 +10,16 @@ import { useAuthStore } from '../../store/authStore'
 import { canManageDocSync } from './docsync/useDocSync'
 import { useDocSyncOffered } from './docsync/useDocSyncOffered'
 import { useFilePreview } from '../../hooks/useFilePreview'
-import { isMedia, isWalletPass } from './FileManager.helpers'
+import { isMarkdown, isMedia, isWalletPass } from './FileManager.helpers'
 import { openFile as openFileInTab } from '../../utils/fileDownload'
 import { useFileTrash } from './useFileTrash'
 import { DESKTOP_FILE_TRASH_TOAST_RULES, filesFromClipboard, trashFileWithToast, updateFileFields } from './fileActions'
 import { matchesFileFilter } from './fileListRules'
+
+function hasDocumentPreview(file: TripFile) {
+  return !isWalletPass(file.mime_type, file.original_name) &&
+    (file.mime_type === 'application/pdf' || isMarkdown(file.mime_type, file.original_name))
+}
 
 export interface FileManagerProps {
   files?: TripFile[]
@@ -51,13 +56,14 @@ export function useFileManager({ files = [], onUpload, onDelete, onUpdate, place
 
   // onUpdate doubles as the "files changed" signal towards the parent; the arguments carry no payload.
   const refreshFiles = useCallback(async () => {
-    if (onUpdate) void onUpdate(0, {} as any)
+    if (onUpdate) await onUpdate(0, {} as any)
   }, [onUpdate])
 
   const trash = useFileTrash({ tripId, t, toast, onRestored: refreshFiles })
   const { load: loadTrash } = trash
   const trashFiles = trash.files
   const loadingTrash = trash.loading
+  const trashError=trash.error
 
   const toggleTrash = useCallback(() => {
     if (!showTrash) loadTrash()
@@ -77,13 +83,19 @@ export function useFileManager({ files = [], onUpload, onDelete, onUpdate, place
   const handleRestore = trash.restore
 
   const handlePermanentDelete = async (fileId: number) => {
-    if (!confirm(t('files.confirm.permanentDelete'))) return
-    await trash.permanentDelete(fileId)
+    try {
+      const run=await trash.preparePermanentDelete(fileId)
+      if (!confirm(trash.retained?'Request deletion? The original stays in Trash until cleanup is confirmed.':t('files.confirm.permanentDelete'))) return
+      await run()
+    } catch(error) { toast.error(translateApiError(t,error,'files.toast.deleteError')) }
   }
 
   const handleEmptyTrash = async () => {
-    if (!confirm(t('files.confirm.emptyTrash'))) return
-    await trash.emptyTrash()
+    try {
+      const run=await trash.prepareEmptyTrash()
+      if (!confirm(trash.retained?`Request deletion for these ${trashFiles.length} files? Referenced files stay unchanged; originals stay in Trash until cleanup is confirmed.`:t('files.confirm.emptyTrash'))) return
+      await run()
+    } catch(error) { toast.error(translateApiError(t,error,'files.toast.deleteError')) }
   }
 
   const [previewFile, setPreviewFile] = useState(null)
@@ -150,10 +162,8 @@ export function useFileManager({ files = [], onUpload, onDelete, onUpdate, place
     if (isMedia(file.mime_type)) {
       const idx = mediaFiles.findIndex(f => f.id === file.id)
       setLightboxIndex(idx >= 0 ? idx : 0)
-    } else if (isWalletPass(file.mime_type, file.original_name)) {
-      // Download so the OS hands the pass to Apple Wallet (#1447) rather than
-      // forcing it into the in-app PDF preview.
-      openFileInTab(file.url, file.original_name).catch(() => {})
+    } else if (!hasDocumentPreview(file)) {
+      openFileInTab(file.url, file.original_name).catch(() => toast.error(t('files.openError')))
     } else {
       setPreviewFile(file)
     }
@@ -162,7 +172,7 @@ export function useFileManager({ files = [], onUpload, onDelete, onUpdate, place
   return {
     files, places, days, assignments, reservations, tripId, allowedFileTypes,
     uploading, filterType, setFilterType, lightboxIndex, setLightboxIndex,
-    showTrash, trashFiles, loadingTrash, toast, can, trip, t, locale, maxUploadMb,
+    showTrash, trashFiles, loadingTrash, trashError, reloadTrash:loadTrash, toast, can, trip, t, locale, maxUploadMb,
     toggleTrash, refreshFiles, handleStar, handleRestore, handlePermanentDelete, handleEmptyTrash,
     previewFile, setPreviewFile, previewFileUrl, assignFileId, setAssignFileId,
     getRootProps, getInputProps, isDragActive, handlePaste, filteredFiles, handleDelete,

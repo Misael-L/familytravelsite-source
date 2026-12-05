@@ -391,6 +391,18 @@ describe('P04ah actual background-to-review bridge', () => {
     start([item], [source]);
     expect(o.setShowTransportModal).not.toHaveBeenCalled();
   });
+  it('review uses the original document position when two files share a name', () => {
+    const second = new NodeFile(['second source'], source.name, { type: source.type }) as unknown as File;
+    const h = renderHook(() => useBookingEdits(options()));
+    act(() => { h.result.current.startImportReview([{ ...item, source: { ...item.source, fileIndex: 1 } }], [source, second]); });
+    expect(h.result.current.transportPrefill?._sourceFiles).toEqual([second]);
+  });
+  it.each([undefined, 8])('review refuses to guess a source for an ambiguous or invalid document position %s', (fileIndex) => {
+    const second = new NodeFile(['second source'], source.name, { type: source.type }) as unknown as File;
+    const h = renderHook(() => useBookingEdits(options()));
+    act(() => { h.result.current.startImportReview([{ ...item, source: { ...item.source, ...(fileIndex === undefined ? {} : { fileIndex }) } }], [source, second]); });
+    expect(h.result.current.transportPrefill?._sourceFiles).toBeUndefined();
+  });
   it('unsupported Family review keeps its task and original files gated', async () => {
     vi.spyOn(runtime, 'isFamilyFrontendActive').mockReturnValue(true);
     await saveImportFiles('original-job', [source]);

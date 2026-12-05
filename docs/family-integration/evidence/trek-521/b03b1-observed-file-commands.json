@@ -1,0 +1,90 @@
+{
+  "format": "family-b03b1-observed-file-commands.v1",
+  "unit": "B03b1",
+  "status": "locally_qualified_closed_foundation",
+  "implementation_commit": "9b2652739875e14882fca56ad3aab9856f63e3a2",
+  "database": {
+    "format": "family-trip-file-command-foundation.v1",
+    "passed": true,
+    "tests": 30,
+    "failures": 0,
+    "errors": 0,
+    "candidate_schema": 244,
+    "real_SQL_Auth_TOTP_PostgREST": true,
+    "managed_owner_not_superuser": true,
+    "default_API_roles_closed": true,
+    "new_advisor_warnings_or_errors": 0,
+    "reviewed_advisor_INFO": 0,
+    "injected_migration_failure_rollback": true,
+    "empty_rollback_qualified": true,
+    "rollback_after_decision_refused": true,
+    "migration_sha256": "989200fb6083b94c4c09e8936f1799ac2545bf830594ac34caadd1c59cd49226",
+    "hosted_changes": false,
+    "execution_ready": false
+  },
+  "client": {
+    "tests": 51,
+    "files": 3,
+    "failed": 0,
+    "skipped": 0,
+    "typescript": true,
+    "lint_warnings": 0,
+    "source_contracts": 66,
+    "new_browser_checks": 0,
+    "new_native_full_cohort_checks": 0
+  },
+  "source_sha256": {
+    "supabase/migrations/20261204220522_family_observed_trip_file_commands.sql": "989200fb6083b94c4c09e8936f1799ac2545bf830594ac34caadd1c59cd49226",
+    "supabase/rollback_family_observed_trip_file_commands.sql": "0bb49617869ea9855e20b7e2caceb91929c473e520762d2c93d839b9b564c3bb",
+    "supabase/tests/trip_file_commands.py": "6a518f3d56387a1703c0bd51259568f957b1aaf4b3946b744841e7fdcc59f11e",
+    "client/src/integrations/family/fileCommandContract.ts": "f56d91e3c8a767fdbbc85aab4ed3c051af3a3b8462b0db080bbd441170afee26",
+    "client/src/integrations/family/fileCommandRpc.ts": "a5983874b7d5cadd3f45ad4e8eca84bef29d074bbdca6b65b02990d840387d0f",
+    "client/src/integrations/family/fileCommandContract.test.ts": "7ba662b366504be0711d613df2c2e7fa4a16f643a9945e50f3f15f967a087248",
+    "client/tests/helpers/fixtures/fileCommandWire.json": "e5ba722b3d612e2d8e6f6d2129b8225860e09226a97f2a360404ecc9f3fc136e"
+  },
+  "source_scope": {
+    "prior_private_exclusions_unchanged": 1032,
+    "new_private_exclusions": 3,
+    "new_client_source_and_synthetic_wire_retained": true,
+    "independent_final_source_verification_required": true
+  },
+  "cleanup": {
+    "format": "family-b03b1-cleanup-audit.v1",
+    "complete": true,
+    "runs": [
+      "service-a",
+      "service-b",
+      "service-c",
+      "service-d"
+    ],
+    "owned_containers_absent": 12,
+    "owned_networks_absent": 4,
+    "temporary_credentials_absent": true,
+    "source_marker_unchanged": true,
+    "source_schema": 187,
+    "qualified_run": "service-d",
+    "hosted_changes": false
+  },
+  "business_model": {
+    "metadata": "public.trip_files",
+    "attachments": "public.trip_file_links",
+    "new_business_columns": 0,
+    "new_attachment_tables": 0,
+    "private_operational_registry": "family_auth.trip_file_command_decisions_v1",
+    "historical_file_identity_has_no_cascading_file_FK": true
+  },
+  "qualified_run": "service-d",
+  "diagnostic_runs_not_promoted": [
+    "service-a",
+    "service-b",
+    "service-c"
+  ],
+  "public_RPCs_default_closed": true,
+  "native_file_controls_enabled": false,
+  "hosted_changes": false,
+  "source_published": false,
+  "website_rebuilt": false,
+  "execution_ready": false,
+  "next_unit": "B03b2",
+  "stage": "/private/tmp/family-b03b-file-commands-20261204"
+}

@@ -254,7 +254,7 @@ export default function MTripSheets({ planner, shell }: MTripSheetsProps) {
         open={planner.deleteDayId != null}
         onClose={() => planner.setDeleteDayId(null)}
         title={planner.deleteDayTitle}
-        message={t('dayplan.deleteDayBody')}
+        message={planner.deleteDayQuestion?.body ?? t('dayplan.deleteDayBody')}
         confirmLabel={t('dayplan.deleteDay')}
         cancelLabel={t('common.cancel')}
         danger

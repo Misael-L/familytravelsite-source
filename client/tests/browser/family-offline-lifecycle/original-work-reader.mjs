@@ -6,13 +6,13 @@ import { createHash } from 'node:crypto';
 export function readOriginalWorkArchive(bytes) {
   assert.ok(bytes.length <= 32 * 1024 * 1024);
   const outer = JSON.parse(bytes.toString('utf8'));
-  assert.ok(['family.original-work.v2', 'family.original-work.v3'].includes(outer.format));
+  assert.ok(['family.original-work.v2', 'family.original-work.v3', 'family.original-work.v4', 'family.original-work.v5'].includes(outer.format));
   assert.equal(typeof outer.payload, 'string');
   assert.equal(createHash('sha256').update(outer.payload).digest('hex'), outer.sha256);
   const payload = JSON.parse(outer.payload),
     { root, nodes } = payload.graph;
   assert.equal(payload.automatic_replay, false);
-  if (outer.format === 'family.original-work.v3') {
+  if (outer.format !== 'family.original-work.v2') {
     const owner = payload.source_owner;
     assert.equal(owner.format, 'family.native-owner.v1');
     assert.equal(Object.keys(owner).length, 6);
@@ -109,5 +109,6 @@ export function readOriginalWorkArchive(bytes) {
   assert.equal(data.queue.length, payload.counts.queue);
   assert.equal(data.imports.length, payload.counts.imports);
   assert.ok(data.queue.length + data.imports.length <= 5000);
+  if (outer.format === 'family.original-work.v5') assert.equal(data.file_upload_originals.length, payload.counts.file_upload_originals);
   return { payload, data, sha256: outer.sha256 };
 }

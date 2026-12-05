@@ -5,17 +5,19 @@ import { captureReadSession } from '../../sync/readSession';
 import { captureWriteSession } from '../../sync/writeSession';
 import { bookingUnitContextRequest, bookingUnitFailure, boundBookingUnit } from './bookingUnitContract';
 import {
-  bookingUnitAnyContext as bookingUnitContext,
   bookingUnitGeneration,
   bookingUnitOriginal as bookingUnitIntent,
   checkedBookingUnitOriginalOutcome as checkedBookingUnitOutcome,
   checkedBookingUnitOriginalReceipt as checkedBookingUnitReceipt,
-} from './bookingUnitVersions';
+} from './bookingUnitDispatch';
+import { bookingUnitAnyContext } from './bookingUnitVersions';
 import { getSupabaseUrl } from './legacy/data/supabase/env';
 import { NOT_HANDLED } from './listHandler';
 import { locationRpc } from './planLocations';
 import { FamilyApiError, type FamilyFrontendRepository } from './repository';
 import type { FamilyRequest } from './transport';
+import { transportProposalContext } from './transportProposalContract';
+import { transportFormWorkspace } from './transportWorkspaceContract';
 import { visitCommandFailure } from './visitCommands';
 type HandlerOptions = { source?: () => string; rpc?: typeof locationRpc; auth?: typeof stayAuthIdentity };
 export async function captureBookingUnitRequest(
@@ -97,55 +99,80 @@ function bookingUnitRpc(p: { format: string }) {
   const version = 'v' + bookingUnitGeneration(p);
   return { save: 'save_family_booking_unit_' + version, outcome: 'get_family_booking_unit_outcome_' + version };
 }
+async function readBookingUnitContext(target: Awaited<ReturnType<typeof captureBookingUnitRequest>>, raw: unknown) {
+  const input = z
+    .union([
+      bookingUnitContextRequest,
+      bookingUnitContextRequest
+        .extend({
+          protocol: z.enum([
+            'family.booking-unit.v2',
+            'family.booking-unit.v3',
+            'family.booking-unit.v4',
+            'family.booking-unit.v5',
+            'family.booking-unit.v6',
+            'family.booking-unit.v7',
+          ]),
+        })
+        .strict(),
+    ])
+    .parse(raw);
+  const version = 'protocol' in input ? bookingUnitGeneration({ format: input.protocol }) : 1;
+  if (version === 6 && input.action !== 'update') bookingUnitFailure('Conversions require an existing booking.');
+  const c = (version === 7 ? transportProposalContext : bookingUnitAnyContext).parse(
+    await target.call(
+      `get_family_booking_unit_context_v${version}`,
+      {
+        p_trip_id: target.trip,
+        p_reservation_id: input.reservation_id,
+        p_action: input.action,
+      },
+      version > 1 ? 16777216 : 393216
+    )
+  );
+  target.checkScope(c.scope);
+  if (
+    c.format !== `family.booking-unit-context.v${version}` ||
+    c.action !== input.action ||
+    c.reservation_id !== input.reservation_id
+  )
+    bookingUnitFailure('The booking context belongs to another opening.');
+  return c;
+}
 export function createBookingUnitHandler(repo: FamilyFrontendRepository, options: HandlerOptions = {}) {
   return async (request: FamilyRequest) => {
-    const match = request.pathname.match(/^\/trips\/([^/]+)\/family\/booking-unit\/(context|commands|outcome|cancel)$/);
+    const match = request.pathname.match(
+      /^\/trips\/([^/]+)\/family\/booking-unit\/(workspace|context|commands|outcome|cancel)$/
+    );
     if (!match) return NOT_HANDLED;
     if (request.method !== 'POST' || request.query.size || request.headers?.['x-base-updated-at'])
       throw new FamilyApiError(400, 'booking_unit_request', 'Use the complete original booking request.');
     try {
-      boundBookingUnit(request.body, 262144);
+      boundBookingUnit(
+        request.body,
+        (request.body as { format?: unknown } | null)?.format === 'family.booking-unit-intent.v7' ? 819200 : 262144
+      );
       const action = match[2],
         target = await captureBookingUnitRequest(repo, request, match[1], action, options);
-      if (action === 'context') {
-        const input = z
-          .union([
-            bookingUnitContextRequest,
-            bookingUnitContextRequest
-              .extend({
-                protocol: z.enum([
-                  'family.booking-unit.v2',
-                  'family.booking-unit.v3',
-                  'family.booking-unit.v4',
-                  'family.booking-unit.v5',
-                  'family.booking-unit.v6',
-                ]),
-              })
-              .strict(),
-          ])
-          .parse(request.body);
-        const version = 'protocol' in input ? bookingUnitGeneration({ format: input.protocol }) : 1;
-        if (version === 6 && input.action !== 'update') bookingUnitFailure('Conversions require an existing booking.');
-        const c = bookingUnitContext.parse(
+      if (action === 'workspace') {
+        const input = bookingUnitContextRequest.parse(request.body);
+        const w = transportFormWorkspace.parse(
           await target.call(
-            `get_family_booking_unit_context_v${version}`,
+            'get_family_transport_form_workspace_v1',
             {
               p_trip_id: target.trip,
               p_reservation_id: input.reservation_id,
               p_action: input.action,
             },
-            version > 1 ? 16777216 : 393216
+            16777216
           )
         );
-        target.checkScope(c.scope);
-        if (
-          c.format !== `family.booking-unit-context.v${version}` ||
-          c.action !== input.action ||
-          c.reservation_id !== input.reservation_id
-        )
-          bookingUnitFailure('The booking context belongs to another opening.');
-        return c;
+        target.checkScope(w.scope);
+        if (w.context.reservation_id !== input.reservation_id || w.context.action !== input.action)
+          bookingUnitFailure('The transport workspace belongs to another opening.');
+        return w;
       }
+      if (action === 'context') return await readBookingUnitContext(target, request.body);
       const p = bookingUnitIntent.parse(request.body),
         c = p.command;
       if (p.source_url.replace(/\/$/, '') !== target.origin.replace(/\/$/, ''))

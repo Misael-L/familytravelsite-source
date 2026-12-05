@@ -41,6 +41,8 @@ import {
 } from './mutationQueueValues';
 // No generic replay/rebinding for session-bound stays or aggregate packing commands.
 const originalProtocols = [
+  /^\/trips\/[^/]+\/family\/file-selections(?:\/|$)/,
+  /^\/trips\/[^/]+\/family\/file-commands(?:\/|$)/,
   /^\/trips\/[^/]+\/family\/booking-create(?:\/|$)/,
   /^\/trips\/[^/]+\/family\/planner-create-command(?:\/|$)/,
   /^\/family\/collections(?:\/|$)/,

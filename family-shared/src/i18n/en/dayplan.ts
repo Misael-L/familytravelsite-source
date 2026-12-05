@@ -12,6 +12,7 @@ const dayplan: TranslationStrings = {
   "planner.saveDatesError": "Could not save trip dates. Try again.",
   "planner.tripStartDate": "Trip start date",
   'dayplan.icsTooltip': 'Export calendar (ICS)',
+  'dayplan.deleteDayRecoverableBody': 'This day can be restored with Undo while the calendar remains unchanged. Linked files and bookings are kept.',
   'dayplan.emptyDay': 'No places planned for this day',
   'dayplan.cannotReorderTransport': 'Bookings with a fixed time cannot be reordered',
   'dayplan.confirmRemoveTimeTitle': 'Remove time?',

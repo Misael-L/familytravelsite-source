@@ -1,3 +1,5 @@
+import { FAMILY_FILE_UPLOAD_STORE, type FamilyFileUploadRow } from './familyFileUploadRows';
+import { FAMILY_IMPORT_STORES, type FamilyImportJobRow, type FamilyImportDocumentRow, type FamilyImportItemRow } from './familyImportRows';
 import { BaseOfflineDb } from './baseOfflineDb';
 import { createTripCacheUpserts } from './createBulkUpsert';
 import { createOfflineDatabaseProxy } from './offlineDatabaseProxy';
@@ -15,6 +17,8 @@ import { isSupportedMutationFormat, MUTATION_SCHEMA_VERSION } from './queueForma
 import type { Ferrata, RoadtripPreferences, TourActivity, TourDraft, TourListItem, TourObstacleCheck, TourPackingLink, TourProvenance, TourVisit, TourWaypoint } from '@trek/shared';
 import Dexie, { type Table } from 'dexie';
 import type { Trip, Day, Place, PackingItem, TodoItem, BudgetItem, Reservation, TripFile, Accommodation, TripMember, Tag, Category } from '../types';
+
+const FAMILY_ORIGINAL_STORES = [...FAMILY_IMPORT_STORES, FAMILY_FILE_UPLOAD_STORE] as const;
 
 /** TripMember enriched with tripId so we can index by trip. */
 export interface CachedTripMember extends TripMember {
@@ -348,6 +352,10 @@ type OfflineRows = {
 };
 
 export class TrekOfflineDb extends BaseOfflineDb<OfflineRows> {
+  familyFileUploads!: Table<FamilyFileUploadRow, string>;
+  familyImportJobs!: Table<FamilyImportJobRow, string>;
+  familyImportDocuments!: Table<FamilyImportDocumentRow, string>;
+  familyImportItems!: Table<FamilyImportItemRow, string>;
   roadtripPreferences!: Table<{ tripId: number; preferences: RoadtripPreferences; revision?: number; editable?: boolean }, number>;
   areaPlaces!: Table<CachedAreaPlace, [string, number]>;
   tours!: Table<CachedTour, number>;
@@ -421,6 +429,15 @@ export class TrekOfflineDb extends BaseOfflineDb<OfflineRows> {
     // whole route shown opens drawn instead of re-routing every leg (#2794). Not per
     // trip: the same waypoints are the same road in any trip; `savedAt` to prune.
     this.version(14).stores({ routeCache: 'key, savedAt' });
+    // v15: retained Family imports use document identities, not filenames. Additive:
+    // historical importFiles and every existing original/cache row are preserved.
+    this.version(15).stores({
+      familyImportJobs: 'id, tripId',
+      familyImportDocuments: 'id, jobId, &[jobId+ordinal]',
+      familyImportItems: 'id, jobId, &[jobId+ordinal]',
+    });
+    // v16: write-once upload originals and outcomes survive cache eviction/logout.
+    this.version(16).stores({ familyFileUploads: 'id, &requestId, tripId' });
     declaredNativeVersion = Math.round(this.verno * 10);
   }
 }
@@ -508,7 +525,7 @@ async function maintainSourceOriginals(db: TrekOfflineDb, clearCaches: boolean):
   if (!binding || !db.isOpen()) throw new SourceOwnershipError();
   const connection = db.backendDB();
   return new Promise((resolve, reject) => {
-    const tx = connection.transaction(clearCaches ? Array.from(connection.objectStoreNames) : ['syncMeta', 'mutationQueue', 'importFiles'], 'readwrite');
+    const tx = connection.transaction(clearCaches ? Array.from(connection.objectStoreNames) : ['syncMeta', 'mutationQueue', 'importFiles', ...FAMILY_ORIGINAL_STORES], 'readwrite');
     let count = 0;
     tx.onabort = () => reject(new SourceOwnershipError());
     tx.onerror = () => reject(new SourceOwnershipError());
@@ -521,12 +538,16 @@ async function maintainSourceOriginals(db: TrekOfflineDb, clearCaches: boolean):
         count += keys.result.length;
         tx.objectStore('syncMeta').put({ tripId: SOURCE_PAUSE_KEY, lastSyncedAt: null, status: 'idle', tilesBbox: null, filesCachedCount: 0, sourcePaused: keys.result });
       };
+      for (const name of FAMILY_ORIGINAL_STORES) {
+        const retained = tx.objectStore(name).count();
+        retained.onsuccess = () => { count += retained.result; };
+      }
       const imports = tx.objectStore('importFiles').count();
       imports.onsuccess = () => { count += imports.result; };
       if (clearCaches) {
         for (const name of Array.from(connection.objectStoreNames)) {
           if (name === 'syncMeta') tx.objectStore(name).delete(IDBKeyRange.lowerBound(0, true));
-          else if (!['mutationQueue', 'importFiles'].includes(name)) tx.objectStore(name).clear();
+          else if (!['mutationQueue', 'importFiles', ...FAMILY_ORIGINAL_STORES].includes(name)) tx.objectStore(name).clear();
         }
       }
     };
@@ -535,9 +556,9 @@ async function maintainSourceOriginals(db: TrekOfflineDb, clearCaches: boolean):
 
 /** Pause before cache cleanup, so a later purge failure cannot silently resume originals. */
 async function pauseRetainedWork(db: TrekOfflineDb): Promise<number> {
-  return db.transaction('rw', db.mutationQueue, db.importFiles, db.syncMeta, async () => {
+  return db.transaction('rw', [db.mutationQueue, db.importFiles, db.syncMeta, ...FAMILY_ORIGINAL_STORES.map(name => db.table(name))], async () => {
     const rows = await db.mutationQueue.toArray();
-    const sources = protectsImportSources() ? await db.importFiles.count() : 0;
+    const sources = (protectsImportSources() ? await db.importFiles.count() : 0) + (await Promise.all(FAMILY_ORIGINAL_STORES.map(name => db.table(name).count()))).reduce((a, b) => a + b, 0);
     const archived = await db.syncMeta.get(PACKING_TERMINAL_ARCHIVE_KEY);
     const creationArchived = await db.syncMeta.get(CREATION_TERMINAL_ARCHIVE_KEY);
     const bookingArchived = await db.syncMeta.get(BOOKING_CREATION_ARCHIVE_KEY);
@@ -567,7 +588,7 @@ export async function deleteCurrentUserDb(): Promise<void> {
     await previous.transaction('rw', previous.tables, async () => {
       for (const table of previous.tables)
         if (keep && table.name === 'syncMeta') await previous.syncMeta.filter(row => row.tripId !== PACKING_TERMINAL_ARCHIVE_KEY && row.tripId !== CREATION_TERMINAL_ARCHIVE_KEY && row.tripId !== BOOKING_CREATION_ARCHIVE_KEY).delete();
-        else if (!keep || !['mutationQueue', 'importFiles'].includes(table.name)) await table.clear();
+        else if (!keep || !['mutationQueue', 'importFiles', ...FAMILY_ORIGINAL_STORES].includes(table.name)) await table.clear();
     });
   } finally { previous.close(); }
 }
@@ -836,7 +857,7 @@ export async function clearTripData(tripId: number, db = offlineDb): Promise<voi
 export async function clearAll(): Promise<void> {
   const db = currentOfflineDatabase();
   await db.transaction('rw', db.tables, async () => {
-    if ((await db.mutationQueue.toArray()).some(row => sourceDatabaseName(db.name) || isProtectedQueueWork(row)) || ((sourceDatabaseName(db.name) || protectsImportSources()) && await db.importFiles.count() > 0))
+    if ((await db.mutationQueue.toArray()).some(row => sourceDatabaseName(db.name) || isProtectedQueueWork(row)) || ((sourceDatabaseName(db.name) || protectsImportSources()) && await db.importFiles.count() > 0) || (await Promise.all(FAMILY_ORIGINAL_STORES.map(name => db.table(name).count()))).some(count => count > 0))
       throw new RetainedCommandError('Original Family work or imported sources are retained. Clear cache is unavailable until they are resolved.');
     for (const table of db.tables) {
       if (table.name === 'syncMeta') await db.syncMeta.filter(row => row.tripId !== PACKING_TERMINAL_ARCHIVE_KEY && row.tripId !== CREATION_TERMINAL_ARCHIVE_KEY && row.tripId !== BOOKING_CREATION_ARCHIVE_KEY && (!sourceDatabaseName(db.name) || row.tripId > 0)).delete();

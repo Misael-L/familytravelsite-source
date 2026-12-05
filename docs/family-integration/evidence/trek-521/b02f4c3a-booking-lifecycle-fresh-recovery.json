@@ -1,0 +1,80 @@
+{
+  "format": "family-booking-lifecycle-fresh-recovery.v1",
+  "unit": "B02f4c3a",
+  "status": "fresh_recovery_and_offline_DDL_rehearsal_qualified_not_deployed",
+  "local_date": "2026-12-03",
+  "production_baseline": {
+    "schema_migrations": 233,
+    "latest_migration": "20261203030744",
+    "Cloudflare_version": "4725b6ee-d540-4b42-8b7f-0190c5bf9358",
+    "release": "family-2026.12.03.1",
+    "owner_MFA_enabled": true,
+    "QA_banned": true,
+    "QA_sessions": 0,
+    "API_session_hook_present": true,
+    "storage_cleanup_cron_active": false,
+    "exports_cron_active": true
+  },
+  "backup": {
+    "verified_objects": 77040,
+    "recorded_media_bytes": 30091759257,
+    "database_dump_sha256": "c821b6f8efe71008c373f02541492dfdcd88f62a66374fa99ec144939c69abe3",
+    "object_manifest_sha256": "6e07975fc315c002b6378d874cd86458d8da67030ee4c5f6d5268049aca3bf8e",
+    "independent_generation": true,
+    "previous_generation_unchanged": true,
+    "originals_transformed": false,
+    "new_media_downloads": 0,
+    "readonly_shared_snapshot": true,
+    "catalog_unchanged": true,
+    "known_nonsecret_role_and_database_configuration_retained": true,
+    "CLI_credentials_saved": false
+  },
+  "recovery": {
+    "temporary_PostgreSQL_major": 17,
+    "network": false,
+    "published_ports": false,
+    "host_mounts": false,
+    "background_jobs": false,
+    "persistent_Docker_volume": false,
+    "all_original_projection_columns_and_multiplicity_preserved": true,
+    "table_projections": 310,
+    "rows": 304649,
+    "sequences_preserved": true,
+    "global_and_database_role_settings_identical": true,
+    "session_hook_recovered": true,
+    "source_membership_options_identical": true,
+    "source_membership_grantors_reproduced": false,
+    "ledger_migrations_fabricated": false,
+    "six_migration_apply_and_injected_failure_rollback_checks": true,
+    "reverse_empty_state_rollback_exact_catalog": true,
+    "temporary_fixture_removed": true
+  },
+  "checks": {
+    "backup_engine_and_adapter": 47,
+    "capture_guards": 9,
+    "source_regressions": 66,
+    "fresh_full_data_rehearsal_checks": 7
+  },
+  "correction": {
+    "first_capture_stopped": "Exported snapshot holder hit its180s idle timeout while pg_dump was still using it. No completed generation was admitted.",
+    "second_capture": "Separate fresh preflight/generation;250s holder idle timeout outlives unchanged240s capture bound and precedes300s CLI expiry. New regression qualifies the ordering."
+  },
+  "limits": [
+    "Cold logical database/Auth/Storage-metadata restore, not an end-to-end SaaS platform, Auth encryption-key, Edge-secret or private Storage reupload restoration.",
+    "Supabase managed membership grantors use a fresh local bootstrap model; role attributes, membership options and configurations are compared.",
+    "Reverse DDL rollback is qualified only while lifecycle tables have no business writes. After real writes retain lifecycle state, intents/receipts and read/Storage guards.",
+    "Native/browser qualification remains inherited from the exact immutable260-check website artifact. No application rebuild or new browser count in this unit."
+  ],
+  "exact_website_build_source": "cfab67c45f38774cf26f58714ac426f78e7bd097",
+  "exact_artifact_product_acceptance": true,
+  "full_release_admission": false,
+  "execution_ready": false,
+  "hosted_business_changes": false,
+  "operational_short_lived_readonly_CLI_credentials_issued": true,
+  "backend_migrations_executed": false,
+  "QA_reactivated": false,
+  "source_published": false,
+  "Cloudflare_uploaded": false,
+  "Cloudflare_activated": false,
+  "next": "B02f4c3b: new guarded ordered rollout/rollback operator and exact packet binding, then B02f4c3c controlled backend/Edge/website release and hosted acceptance. Never replay consumed233 executors. B02g follows; TREK v5.2.2 remains deferred."
+}

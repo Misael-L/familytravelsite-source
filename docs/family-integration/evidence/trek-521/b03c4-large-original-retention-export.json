@@ -1,0 +1,58 @@
+{
+  "format": "family-b03c4-large-original-export.v1",
+  "unit": "B03c4",
+  "date": "2026-12-04",
+  "status": "locally_qualified_not_admitted",
+  "implementation_commit": "46ee79a25f59c147b037bfb66f60a0fbe11f461a",
+  "baseline_commit": "b8810ef283db2cfc1a463d011a74f5506e301301",
+  "candidate_schema": 248,
+  "new_migrations": [],
+  "hosted_changes": false,
+  "execution_ready": false,
+  "next_unit": "B03d",
+  "client_tests": 166,
+  "client_files": 9,
+  "client_skips": 0,
+  "source_contracts": 66,
+  "typescript_passed": true,
+  "lint_errors": 0,
+  "lint_additional_warnings": 0,
+  "limits": {
+    "single_trip_file_bytes": 52428800,
+    "retained_upload_bytes": 268435456,
+    "retained_upload_rows": 64,
+    "export_binary_bytes": 285212672,
+    "manifest_bytes": 33554432,
+    "binary_read_bytes": 1048576,
+    "original_archive_rows": 1000
+  },
+  "qualified_scenarios": [
+    "50MiB original plus 1000 near-capacity v12 partial-result histories through eviction/logout/reopen",
+    "256MiB retained journal; next admission refused; six original digests verified after export",
+    "legacy import and inline-envelope capacity fallback",
+    "source/account/session change and read/download failures retain originals",
+    "future archives and unknown fields preserved without replay",
+    "constant-state cross-chunk credential checking",
+    "independent manifest, graph, raw-segment and exact end-of-file verification"
+  ],
+  "new_container": {
+    "format": "family.original-work.v6",
+    "filename": "family-original-work-v6.ftwork",
+    "automatic_replay": false,
+    "encrypted": false
+  },
+  "retention_released_by_export": false,
+  "reviewed_inputs_sha256": {
+    "client/src/integrations/family/originalWorkExport.test.ts": "98e6716bfb6028e32e53f1f2f16cdbab514252c04c38f8b1f82ce55d994f4660",
+    "client/src/integrations/family/originalWorkLarge.test.ts": "dc458c02593a6c8dbdf0275c0c4b00fef58a3db7e7a5ae179d0cee054ca12417",
+    "client/src/sync/originalWorkArchive.ts": "a3a82fd9701c8f2d2f9eae73a55bfa3dc710e4bf47f31886523cc9f5055dc272",
+    "client/src/sync/originalWorkBinary.ts": "3acfef6ccd9bf5820418f924f543fd5970606dddec658c110fd7c2f24fac82bb",
+    "client/src/sync/originalWorkExport.ts": "9cd065e6bf1bff14f5d0917a7a712b2f5eb8a33d49981a0329a47b5c59873907",
+    "client/src/sync/originalWorkPackage.ts": "9247bf32cc7af802ff2cbf960ce9c66e7d769b5309cc85c46978016e6faa6cdd",
+    "client/tests/helpers/readOriginalWorkPackage.ts": "f1940852d8b02632923339c9ab3e0e5b283d8979b316231407680e4e1e36afa3"
+  },
+  "default_native_entry_unchanged": true,
+  "new_API_roles_closed": true,
+  "private_exclusion_rows_unchanged": 1052,
+  "external_checkpoint_copy": false
+}

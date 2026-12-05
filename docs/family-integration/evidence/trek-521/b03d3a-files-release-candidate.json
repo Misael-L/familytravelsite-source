@@ -1,0 +1,70 @@
+{
+  "format": "family-b03d3a-files-release-candidate.v1",
+  "unit": "B03d3a",
+  "status": "locally_qualified_not_admitted",
+  "build_source_commit": "0fac1a574d8ed1972013e512fdc86507ead49f22",
+  "release_id": "family-2026.12.04.2-rc.1",
+  "writer_profile": "primary-complete-files-production-v1",
+  "artifact": {
+    "files": 3484,
+    "bytes": 221025521,
+    "manifest_sha256": "eb1e2dd1760f2db07ba2e3d2209fe743a7dec05fbd849a86227c5e7f7cc7f12e",
+    "built_asset_manifest_sha256": "4de2445955c96482ea98a8d046b0a28451d8b8ad5a0ed7973ae18312af245302",
+    "application_inputs_sha256": "da5d29f0deee5e3d6a778cfc941b18e5060dbfd9ce03a8d022cf3941c5057be0",
+    "headers_sha256": "a77d596fca9e75b33a6312248f139d5488c0b325bef468ccebbb383ca81cb2e8"
+  },
+  "checks": {
+    "Cloudflare_dry_run": true,
+    "artifact_scan": true,
+    "client_TypeScript": true,
+    "client_tests": 300,
+    "desktop_phone_product_checks": 128,
+    "lint_errors": 0,
+    "lint_warnings": 13,
+    "ordered_rollback_reapply_checks": 32,
+    "private_exclusions": 1057,
+    "retained_source_files": 19790,
+    "source_contracts": 66,
+    "website_source_scan": true
+  },
+  "database": {
+    "baseline": 240,
+    "target": 249,
+    "pending_migrations": 9,
+    "exact_production_baseline_functions": 1117,
+    "target_functions": 1185,
+    "phase_catalogs": 10,
+    "original_migrations_and_rollbacks_unchanged": true,
+    "pre_admission_empty_rollback_only": true
+  },
+  "source": {
+    "retained_files": 19790,
+    "private_exclusions": 1057,
+    "retained_manifest_sha256": "94613c89cd8de389e570a3017105f11f7e925b2f450100d3189d1e92cf3a8f71",
+    "all_retained_bytes_and_modes_verified": true,
+    "published": false
+  },
+  "cleanup": {
+    "recovery_admission": false,
+    "expiration_application_admission": false,
+    "hosted_cron_changed": false,
+    "legacy_worker_version": 4,
+    "new_canonical_worker_packaging_pending": true
+  },
+  "isolated_operator_check": true,
+  "all_owned_services_removed": true,
+  "protected_source_schema": 187,
+  "local_only": true,
+  "hosted_changes": false,
+  "production_activation": false,
+  "execution_ready": false,
+  "packet_sha256": "1f8546aec11fc35154b08146b697d49d6e7bc289e0c72dfa5beec2b5296d2afc",
+  "packet_manifest_sha256": "68eae99f34a084cf897dbd3e0c43f743079e1550428060ab8769df5c04957b18",
+  "next_unit": "B03d3b",
+  "limitations": [
+    "Fresh hosted authority/recovery/target/source/Access and exact inactive-version binding remain pending",
+    "No hosted database/Edge/operator admission or rollout is supplied by this local packet",
+    "Product fixture has synthetic Family rows; the production-catalog rehearsal is a separate owned database",
+    "The local checkpoint is not a new external database/Auth/media backup"
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "format": "family-b02g4c1-governance-originals.v1",
+  "date": "2026-12-04",
+  "unit": "B02g4c1",
+  "status": "locally_qualified_closed_governance_original_recovery_foundation",
+  "code_commit": "2615fe462bce02f102236ebb02e9340cd8e21fb4",
+  "baseline_commit": "5066a9366b810eec3a20a323ca8ca6df39617968",
+  "qualified_scope": [
+    "Private normalized terminal-original registry references the existing immutable v1 business receipt once. Immutable exact command/SHA, Trip/actor/Person identities, sign-in history, relational constraints and RLS deny-direct policy are enforced.",
+    "Current private AAL2 actor, Family, Person and membership fences; original-session execution; fresh-sign-in inspection/cancellation without rebinding the original. Same-command retry is idempotent and changed/historical originals refuse.",
+    "Complete observed typed location/visit governance only. Unknown cancellation is immutable, conflicts with v2 execution and rolls back any legacy v1 publication under the same identity. Complete bulk review remains atomic.",
+    "Existing v1 coordinator retains its exact queue row until checked complete planner hydration succeeds. Exclusive queue lock and exact acknowledgement/row inherited read guard allow only this confirmed original; ordinary refresh and changed work still refuse. Source-owned database/lease fences prevent follow-up in a retired session.",
+    "Standalone client v2 scope/intent/context/outcome contracts and sanitized real-SQL wire fixture are retained. No v2 queue stamp, cold-recovery engine, native installation or API admission yet."
+  ],
+  "architecture": {
+    "business_result_storage": "existing immutable v1 receipt only; new committed registry references it with a composite foreign key",
+    "historical_session": "original UUID intentionally has no FK to ephemeral Auth sessions",
+    "command_JSON": "immutable operation evidence; authoritative trip/proposal/plan entities remain normalized",
+    "lock_order": "recovery, Trip, Auth session/user, membership, Person",
+    "rollback": "pre-admission empty only; refuses every retained terminal original",
+    "index_strategy": "FK lookup indexes; no speculative partitioning or cache"
+  },
+  "validation": {
+    "client_tests": 1715,
+    "client_test_files": 55,
+    "client_skipped": 0,
+    "final_corrected_guard_tests": 22,
+    "original_contract_tests": 27,
+    "real_SQL_Auth_TOTP_PostgREST_tests": 18,
+    "SQL_skipped": 0,
+    "local_candidate_schema": 243,
+    "old_v1_function_definition_unchanged": true,
+    "default_API_roles_closed": true,
+    "new_advisor_warnings_or_errors": 0,
+    "reviewed_advisor_INFO": 2,
+    "injected_migration_failure_rollback": true,
+    "empty_rollback_passed": true,
+    "rollback_after_original_refused": true,
+    "client_TypeScript": "passed_8192_MiB_heap",
+    "targeted_ESLint": "passed_zero_warnings",
+    "source_contract_checks": 66,
+    "independent_source_verification": "required before preservation; recorded in local source-validation.json",
+    "browser_checks_this_unit": 0,
+    "hosted_acceptance": false,
+    "only_owned_services_removed": true,
+    "retained_source_database_untouched": true,
+    "logs": {
+      "client-tests.json": {
+        "path": "/private/tmp/family-b02g4c1-governance-20261204/client-tests.json",
+        "bytes": 529559,
+        "sha256": "255fdd37c3eb8e89fc7fd518b1e6f87a15a4813224c27c865efaa03276326988"
+      },
+      "test-selection.json": {
+        "path": "/private/tmp/family-b02g4c1-governance-20261204/test-selection.json",
+        "bytes": 6888,
+        "sha256": "8d4a772e497cb301e137ab5e0b7fbb9af582c8f197b03d98c331668ace44f809"
+      },
+      "guard-final.json": {
+        "path": "/private/tmp/family-b02g4c1-governance-20261204/guard-final.json",
+        "bytes": 6789,
+        "sha256": "7ceed3e1341d161a63c1bff13ee04a3228126fa4c87740a5c333d1b74b7e0fdf"
+      },
+      "sql-final/proof.json": {
+        "path": "/private/tmp/family-b02g4c1-governance-20261204/sql-final/proof.json",
+        "bytes": 597,
+        "sha256": "6c5a1c1be4e3ac9f3a8d738faea0d92ad8dc218057515a691cb0ab5329a47070"
+      },
+      "sql-final/services/cleanup-proof.json": {
+        "path": "/private/tmp/family-b02g4c1-governance-20261204/sql-final/services/cleanup-proof.json",
+        "bytes": 108,
+        "sha256": "5243b201679818bfb4717a7728db5202117584d2bb2c8ad63e3e2af8d62ff4f2"
+      },
+      "sql-final/reviewed-advisor-info.json": {
+        "path": "/private/tmp/family-b02g4c1-governance-20261204/sql-final/reviewed-advisor-info.json",
+        "bytes": 630,
+        "sha256": "db60e4c92484b3c94aecc9c8b0984adcf96a3d8a7fc217149ee35f293ff65f4d"
+      },
+      "sql-final/frozen-source-sha256.json": {
+        "path": "/private/tmp/family-b02g4c1-governance-20261204/sql-final/frozen-source-sha256.json",
+        "bytes": 660,
+        "sha256": "7becc1866280ad1395cbc4bbe5c82e345c54711ec9c1cececaf7c0758f29e1d2"
+      },
+      "code-review.json": {
+        "path": "/private/tmp/family-b02g4c1-governance-20261204/code-review.json",
+        "bytes": 1143,
+        "sha256": "42360be6b6fada8cdba372602021a9515fc8e80d4fb5af13b26ef516384f64ea"
+      },
+      "source-tests.json": {
+        "path": "/private/tmp/family-b02g4c1-governance-20261204/source-tests.json",
+        "bytes": 327,
+        "sha256": "57f204290a481a5c3c402a4862105fd13406cfdd17d56b7151c2841bde6f847b"
+      },
+      "source-tests.log": {
+        "path": "/private/tmp/family-b02g4c1-governance-20261204/source-tests.log",
+        "bytes": 463,
+        "sha256": "0c661233611188119b897bc151b029c779f74b8df91fe2449047504baf3a4d85"
+      },
+      "tsc-qualified.log": {
+        "path": "/private/tmp/family-b02g4c1-governance-20261204/tsc-qualified.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "lint-final.log": {
+        "path": "/private/tmp/family-b02g4c1-governance-20261204/lint-final.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "source_scope": {
+    "existing_private_exclusions": 1027,
+    "new_private_exclusions": 3,
+    "client_contracts_tests_fixture_and_refresh_fix_retained": true
+  },
+  "remaining": [
+    "B02g4c2: durable v2 queue/archive recovery and native governance integration, including reload, new sign-in, uncertain outcomes, explicit cancellation and whole-Trip publication handoff. Existing v1 originals must remain preserved without silent conversion.",
+    "B02g4c3: qualify remaining configured automation/capability contexts. No Family AI provider or automated transit writer is configured; keep those unavailable rather than claiming completion.",
+    "B02g5 and required B02h/B03/B04 companions: complete application/browser/hosted release qualification before import or governance admission."
+  ],
+  "handover": "docs/family-integration/governance-original-recovery.md",
+  "local_stage": "/private/tmp/family-b02g4c1-governance-20261204",
+  "source_published": false,
+  "hosted_changes": false,
+  "execution_ready": false,
+  "production_schema": 240,
+  "next_unit": "B02g4c2",
+  "TREK_522_deferred": true
+}

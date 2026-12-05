@@ -1,0 +1,71 @@
+{
+  "format": "family-b03a1-upload-attempt-recovery.v1",
+  "unit": "B03a1",
+  "status": "locally_qualified_contract_foundation",
+  "implementation_commit": "73575a00be7d7ddbd2924bf92da5811d456837c0",
+  "baseline_commit": "2fdc8d63a337a9230973e906da85674dcf1caf3d",
+  "handover": "docs/family-integration/trip-file-upload-attempt-recovery.md",
+  "reviewed_application_files": [
+    "family-backend/src/data/supabase/privateUploads.ts",
+    "family-backend/src/data/supabase/tripFileUploadAttempt.ts",
+    "family-backend/src/data/supabase/tripFileUploadAttempt.test.ts"
+  ],
+  "source_sha256": {
+    "family-backend/src/data/supabase/privateUploads.ts": "f41bc0003710780a4fb0bcd38358fd33ba6ef5b206f27e28ae194357c08bfbcc",
+    "family-backend/src/data/supabase/tripFileUploadAttempt.ts": "cfeef79c040b4c2e088582f121b12be413b94a6a1a12e92936cfb15308efadf3",
+    "family-backend/src/data/supabase/tripFileUploadAttempt.test.ts": "8a64251ca19f942053104f490f8197b25078c8463371e4a3b063eeb94a830756"
+  },
+  "qualification": {
+    "backend_tests": 557,
+    "backend_files": 60,
+    "new_closed_transport_cases": 50,
+    "client_tests": 652,
+    "client_files": 37,
+    "failed": 0,
+    "skipped": 0,
+    "typescript": [
+      "client",
+      "family-backend"
+    ],
+    "targeted_lint": true,
+    "source_contracts": 66,
+    "new_browser_checks": 0,
+    "new_live_service_checks": 0
+  },
+  "contract": {
+    "unit": "B03a1",
+    "original_bytes_normalized_once": true,
+    "source_actor_family_person_trip_binding": true,
+    "only_explicit_missing_404_allows_upload": true,
+    "no_overwrite_or_delete": true,
+    "no_database_or_edge_changes": true,
+    "no_automatic_retries": true,
+    "legacy_wrapper_and_admission_unchanged": true,
+    "persistence_and_native_controls_not_connected": true,
+    "blob_hash_is_local_integrity_not_remote_inspection": true,
+    "new_browser_or_real_service_qualification": false
+  },
+  "limitations": [
+    "Host durability and native recovery controls are not connected.",
+    "The legacy upload wrapper still generates a new path per call and remains gated.",
+    "Local SHA-256 validates retained bytes, not remote Storage contents.",
+    "No live Storage/Auth/Edge or complete workflow acceptance is claimed.",
+    "Standard transport only; no TUS byte-range resumption."
+  ],
+  "pending_migrations_unchanged": true,
+  "new_migrations": [],
+  "exclusions_unchanged": 1031,
+  "source_published": false,
+  "hosted_changes": false,
+  "execution_ready": false,
+  "next_unit": "B03a2",
+  "stage": "/private/tmp/family-b03a-upload-attempt-20261204",
+  "preservation": {
+    "local_checkpoint": true,
+    "external_copy": "pending_explicit_source_payload_consent",
+    "external_write_performed": false,
+    "blocked_by": "automatic_approval_review",
+    "reason": "Earlier approval covered database/Auth/media rather than source and test evidence.",
+    "local_next_unit_blocked": false
+  }
+}

@@ -8,7 +8,8 @@ export function reconcilePlannerResources<T extends Record<string, unknown[]>>(
   resources: T,
   state: ProjectedPlannerState,
   ids: FamilyIdentityRegistry,
-  retainedBookings: RetainedOrdinaryLinks = new Map()
+  retainedBookings: RetainedOrdinaryLinks = new Map(),
+  observedFileLocations: ReadonlyMap<number, ReadonlySet<number>> = new Map()
 ): T {
   const trip = ids.register('trip', state.trip_id),
     pool = new Set(state.locations.map((l) => ids.register('place', l.id))),
@@ -53,7 +54,10 @@ export function reconcilePlannerResources<T extends Record<string, unknown[]>>(
           throw invalid();
         if ('linked_place_ids' in row) {
           if (!Array.isArray(row.linked_place_ids)) throw invalid();
-          row.linked_place_ids = row.linked_place_ids.map((value) => place(value));
+          const observed = key === 'files' && typeof row.id === 'number' ? observedFileLocations.get(row.id) : undefined;
+          row.linked_place_ids = row.linked_place_ids.map((value) =>
+            observed?.has(value as number) ? value : place(value)
+          );
         }
         return row;
       }),

@@ -8,7 +8,7 @@ import {
   bookingUnitFailure,
   bookingUnitReviewOriginalIdentity,
   checkedBookingUnitReviewOutcome,
-} from './bookingUnitReviewContract';
+} from './bookingUnitReviewDispatch';
 import {
   bookingUnitReviewArchiveSnapshot,
   parseBookingUnitReviewRow,

@@ -2,7 +2,7 @@ import api from '../../api/client';
 import { MUTATION_SCHEMA_VERSION, type QueuedMutation } from '../../db/offlineDb';
 import { isEffectivelyOffline } from '../../sync/networkMode';
 import { acquireQueueLock } from '../../sync/queueLock';
-import { prepareRetainedWorkExport } from '../../sync/retainedRecovery';
+import { prepareFamilyOriginalWorkExport } from './familyOriginalWorkExport';
 import { downloadBlob } from '../../utils/fileDownload';
 import type { CreationOwner } from './creationIntentQueue';
 import type { CreationTerminalDecision } from './creationTerminalSettlement';
@@ -125,11 +125,15 @@ export function createPlannerTaskRecovery(
     async export(visible = () => true) {
       check();
       if (!visible()) throw changed();
-      const result = await prepareRetainedWorkExport();
-      result.assertCurrent();
-      check();
-      if (!visible()) throw changed();
-      downloadBlob(result.blob, result.filename);
+      const result = await prepareFamilyOriginalWorkExport();
+      try {
+        result.assertCurrent();
+        check();
+        if (!visible()) throw changed();
+        downloadBlob(result.blob, result.filename);
+      } finally {
+        if ('dispose' in result && typeof result.dispose === 'function') result.dispose();
+      }
     },
   };
 }

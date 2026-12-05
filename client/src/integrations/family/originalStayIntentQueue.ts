@@ -55,9 +55,9 @@ function validOriginalMetadata(row: QueuedMutation) {
 }
 
 /** Shared ownership mechanics, never a shared response dialect or permission to auto-replay. */
-export function createOriginalStayIntentQueue<P extends Intent>(parse: (raw: unknown) => P, url: (p: P) => string) {
+export function createOriginalStayIntentQueue<P extends Intent>(parse: (raw: unknown) => P, url: (p: P) => string, domain = 'stay') {
   const changed = (): never => {
-    throw new FamilyApiError(409, 'stay_queue_changed', 'The retained stay command changed. Nothing was removed.');
+    throw new FamilyApiError(409, 'stay_queue_changed', `The retained ${domain} command changed. Nothing was removed.`);
   };
   const matches = (row: QueuedMutation, p: P, native: number) =>
     validOriginalMetadata(row) &&
@@ -97,7 +97,7 @@ export function createOriginalStayIntentQueue<P extends Intent>(parse: (raw: unk
         url,
         changed,
         olderWork: () =>
-          new FamilyApiError(409, 'stay_older_work', 'Resolve the older Trip command before another stay edit.'),
+          new FamilyApiError(409, 'stay_older_work', `Resolve the older Trip command before another ${domain} edit.`),
       }
     );
   };
@@ -142,7 +142,7 @@ export function createOriginalStayIntentQueue<P extends Intent>(parse: (raw: unk
       if (!matches(row, p, native)) changed();
       const patch = {
         status: status === 409 ? ('conflict' as const) : ('failed' as const),
-        lastError: 'Original stay command refused; retained intact.',
+        lastError: `Original ${domain} command refused; retained intact.`,
       };
       await owner.db.mutationQueue.update(row.id, patch);
       owner.assertCurrent();

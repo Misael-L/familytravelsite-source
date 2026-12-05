@@ -134,11 +134,12 @@ export function useDayDelete(options: DayDeleteOptions): DayDelete {
   }, [deleteDayId, tripId, toast, t, onDeleted, pushUndo])
 
   const cancelDeleteDay = useCallback(() => setDeleteDayId(null), [])
+  const recoverableBody = currentPlannerCalendarPort() ? t('dayplan.deleteDayRecoverableBody') : undefined
   const deleteDayQuestion = useMemo<DayDeleteQuestion | null>(
     () => (target
-      ? { dayId: target.id, title: deleteDayTitle, lines: deleteDayLines, onCancel: cancelDeleteDay, onConfirm: () => { void confirmDeleteDay() } }
+      ? { dayId: target.id, title: deleteDayTitle, body: recoverableBody, lines: deleteDayLines, onCancel: cancelDeleteDay, onConfirm: () => { void confirmDeleteDay() } }
       : null),
-    [target, deleteDayTitle, deleteDayLines, cancelDeleteDay, confirmDeleteDay],
+    [target, deleteDayTitle, recoverableBody, deleteDayLines, cancelDeleteDay, confirmDeleteDay],
   )
 
   return { deleteDayId, setDeleteDayId, deleteDayTitle, deleteDayLines, deleteDayBlocked, handleDeleteDay, confirmDeleteDay, deleteDayQuestion }

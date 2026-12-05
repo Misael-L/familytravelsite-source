@@ -1,7 +1,9 @@
+import { pluginsApi } from '../api/client';
+import { invalidateOfflineSession } from '../db/offlineDb';
 // FE-STORE-PLUGIN-001 to 009
 import { http, HttpResponse } from 'msw';
 import { server } from '../../tests/helpers/msw/server';
-import { usePluginStore, clearAllPluginSessions, readPoiCategories } from './pluginStore';
+import { clearAllPluginSessions, readPoiCategories, usePluginStore } from './pluginStore';
 
 const initial = usePluginStore.getState();
 
@@ -20,8 +22,8 @@ describe('pluginStore', () => {
             { id: 'report', name: 'Report', type: 'page', icon: 'FileText' },
             { id: 'diary', name: 'Diary', type: 'trip-page', icon: 'Book' },
           ],
-        }),
-      ),
+        })
+      )
     );
 
     await usePluginStore.getState().loadPlugins();
@@ -61,8 +63,8 @@ describe('pluginStore', () => {
       http.get('/api/plugins', () =>
         HttpResponse.json({
           plugins: [{ id: 'active', name: 'Active', type: 'widget', icon: null }],
-        }),
-      ),
+        })
+      )
     );
 
     await usePluginStore.getState().loadPlugins();
@@ -86,11 +88,13 @@ describe('pluginStore', () => {
   });
 
   it('FE-STORE-PLUGIN-006: a sessionStorage failure during the purge still keeps the loaded plugins', async () => {
-    const key = vi.spyOn(Storage.prototype, 'key').mockImplementation(() => { throw new Error('storage disabled'); });
+    const key = vi.spyOn(Storage.prototype, 'key').mockImplementation(() => {
+      throw new Error('storage disabled');
+    });
     server.use(
       http.get('/api/plugins', () =>
-        HttpResponse.json({ plugins: [{ id: 'active', name: 'Active', type: 'widget', icon: null }] }),
-      ),
+        HttpResponse.json({ plugins: [{ id: 'active', name: 'Active', type: 'widget', icon: null }] })
+      )
     );
 
     await usePluginStore.getState().loadPlugins();
@@ -102,7 +106,13 @@ describe('pluginStore', () => {
 
   // Plugin POI categories (#1781) end up in the explore pill and their colour in
   // marker markup, so the store re-reads them against the shared schema.
-  const trailheads = { id: 'trailheads', label: 'Trailheads', labels: { de: 'Wanderparkplätze' }, icon: 'Signpost', color: '#2f855a' };
+  const trailheads = {
+    id: 'trailheads',
+    label: 'Trailheads',
+    labels: { de: 'Wanderparkplätze' },
+    icon: 'Signpost',
+    color: '#2f855a',
+  };
 
   it('FE-STORE-PLUGIN-007: carries the POI categories the feed sends and leaves the key off without them', async () => {
     server.use(
@@ -112,8 +122,8 @@ describe('pluginStore', () => {
             { id: 'trail-finder', name: 'Trail finder', type: 'integration', icon: null, poiCategories: [trailheads] },
             { id: 'flights', name: 'Flights', type: 'widget', icon: 'Plane' },
           ],
-        }),
-      ),
+        })
+      )
     );
 
     await usePluginStore.getState().loadPlugins();
@@ -129,7 +139,10 @@ describe('pluginStore', () => {
         HttpResponse.json({
           plugins: [
             {
-              id: 'trail-finder', name: 'Trail finder', type: 'integration', icon: null,
+              id: 'trail-finder',
+              name: 'Trail finder',
+              type: 'integration',
+              icon: null,
               poiCategories: [
                 { ...trailheads, id: 'bad-colour', color: 'red;background:url(https://x)' },
                 { ...trailheads, id: 'bad-icon', icon: 'Skull' },
@@ -140,8 +153,8 @@ describe('pluginStore', () => {
             },
             { id: 'broken', name: 'Broken', type: 'integration', icon: null, poiCategories: [{ id: 'x' }] },
           ],
-        }),
-      ),
+        })
+      )
     );
 
     await usePluginStore.getState().loadPlugins();
@@ -160,3 +173,60 @@ describe('pluginStore', () => {
     expect(readPoiCategories(undefined as unknown as string, [trailheads])).toEqual([]);
   });
 });
+
+function deferred<T>() {
+  let resolve!: (value: T) => void, reject!: (error: Error) => void;
+  const promise = new Promise<T>((ok, no) => {
+    resolve = ok;
+    reject = no;
+  });
+  return { promise, resolve, reject };
+}
+const plugin = (id: string) => ({ id, name: id, type: 'widget' as const, icon: null });
+it('sign-out clearing retires a delayed plugin feed before it can repopulate or purge a new session', async () => {
+  const pending = deferred<{ plugins: ReturnType<typeof plugin>[] }>();
+  vi.spyOn(pluginsApi, 'active').mockReturnValueOnce(pending.promise);
+  const load = usePluginStore.getState().loadPlugins();
+  clearAllPluginSessions();
+  sessionStorage.setItem('trek:plugin-session:9:new:plugin:filters', 'keep');
+  pending.resolve({ plugins: [plugin('old')] });
+  await load;
+  expect(usePluginStore.getState().plugins).toEqual([]);
+  expect(usePluginStore.getState().loaded).toBe(false);
+  expect(sessionStorage.getItem('trek:plugin-session:9:new:plugin:filters')).toBe('keep');
+});
+it('a private-session retirement clears an already loaded plugin and refuses a late replacement', async () => {
+  usePluginStore.setState({ plugins: [plugin('old')], loaded: true });
+  const pending = deferred<{ plugins: ReturnType<typeof plugin>[] }>();
+  vi.spyOn(pluginsApi, 'active').mockReturnValueOnce(pending.promise);
+  const load = usePluginStore.getState().loadPlugins();
+  invalidateOfflineSession();
+  expect(usePluginStore.getState().plugins).toEqual([]);
+  pending.resolve({ plugins: [plugin('late')] });
+  await load;
+  expect(usePluginStore.getState().plugins).toEqual([]);
+  expect(usePluginStore.getState().loaded).toBe(false);
+});
+it('a newer empty Family feed wins over an older delayed plugin response', async () => {
+  const pending = deferred<{ plugins: ReturnType<typeof plugin>[] }>();
+  vi.spyOn(pluginsApi, 'active').mockReturnValueOnce(pending.promise).mockResolvedValueOnce({ plugins: [] });
+  const old = usePluginStore.getState().loadPlugins();
+  await usePluginStore.getState().loadPlugins();
+  sessionStorage.setItem('trek:plugin-session:9:new:plugin:filters', 'keep');
+  pending.resolve({ plugins: [plugin('old')] });
+  await old;
+  expect(usePluginStore.getState().plugins).toEqual([]);
+  expect(usePluginStore.getState().loaded).toBe(true);
+  expect(sessionStorage.getItem('trek:plugin-session:9:new:plugin:filters')).toBe('keep');
+});
+it('a late failed request cannot mark a reset plugin feed loaded', async () => {
+  const pending = deferred<{ plugins: ReturnType<typeof plugin>[] }>();
+  vi.spyOn(pluginsApi, 'active').mockReturnValueOnce(pending.promise);
+  const load = usePluginStore.getState().loadPlugins();
+  clearAllPluginSessions();
+  pending.reject(new Error('Old request failed'));
+  await load;
+  expect(usePluginStore.getState().loaded).toBe(false);
+});
+
+afterEach(() => vi.restoreAllMocks());

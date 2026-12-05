@@ -69,8 +69,10 @@ export function createPlannerBookingUnitRecovery(
       return {
         domain: 'booking',
         name:
-          p.command.booking.title ??
-          (p.format === 'family.booking-unit-intent.v6' ? 'Original booking conversion' : 'Original booking save'),
+          p.format === 'family.booking-unit-intent.v7'
+            ? p.command.document.header.title
+            : (p.command.booking.title ??
+              (p.format === 'family.booking-unit-intent.v6' ? 'Original booking conversion' : 'Original booking save')),
         action: p.command.action,
         ...(pending.length
           ? { intent: 'cancel-command' as const }

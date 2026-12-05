@@ -7,9 +7,21 @@ import {
   checkedBookingUnitReviewOutcome,
   checkedBookingUnitReviewReceipt,
   type BookingUnitReviewIntent,
-} from './bookingUnitReviewContract';
+} from './bookingUnitReviewDispatch';
+import { transportProposalReviewView } from './transportProposalContract';
+import { transportReviewWorkspace } from './transportWorkspaceContract';
 const options = (p: BookingUnitReviewIntent) => ({ headers: { 'X-Idempotency-Key': p.command.operation_id } });
 export const familyBookingUnitReviewRepo = {
+  transportWorkspace: async (trip: string | number) => {
+    const raw = (await api.post(bookingUnitReviewUrl(trip) + '/workspace', {})).data;
+    boundBookingUnit(raw, 16777216);
+    return transportReviewWorkspace.parse(raw);
+  },
+  transportView: async (trip: string | number) => {
+    const raw = (await api.post(bookingUnitReviewUrl(trip) + '/view', { protocol: 'family.booking-unit.v7' })).data;
+    boundBookingUnit(raw, 16777216);
+    return transportProposalReviewView.parse(raw);
+  },
   view: async (trip: string | number, ordinary = false, timed = false, hotel = false, conversion = false) => {
     const version = conversion ? 6 : hotel ? 5 : timed ? 3 : ordinary ? 2 : 1;
     const raw = (

@@ -1,0 +1,130 @@
+{
+  "format": "family-b02g3d1-source-review.v1",
+  "date": "2026-12-04",
+  "unit": "B02g3d1",
+  "status": "locally_qualified_source_review_native_mapping_pending",
+  "code_commit": "88a016dd9004ba2256c1477d04b2fc67dc6973d3",
+  "baseline_commit": "71957a7a3ebc4b6e38ed4e52cb89cd4606039d6f",
+  "qualified_scope": [
+    "Private shared desktop/phone source-review component lists source-owned retained imports for the current Trip and opens exact retained items.",
+    "Each extracted leaf value has an explicit use/correct/leave-unset decision. Corrections and omissions require notes; missing or duplicate decisions refuse.",
+    "family.import-source-review.v1 receipts bind complete decisions to original fact identity and review revision. Notes, explicit file/cost/stay choices and original documents survive cold reopen and lossless non-replay export.",
+    "Current actor/source/Trip/session, compare-and-swap review revision, unknown-format refusal and bound-save edit refusal remain enforced. Closing a screen does not advance or skip an item.",
+    "Earlier reviewed corrections are preserved and shown separately. Ordinary review edits invalidate previous source confirmation. Storage failure does not partially commit a receipt or revision.",
+    "Native-details handoff refuses stale or absent confirmation; unretained UI changes disable handoff. The callback only receives an exact current reference and does not claim a booking save."
+  ],
+  "limits": {
+    "candidate_only": true,
+    "installed_in_application_startup": false,
+    "bookingImport": false,
+    "aiParsing": false,
+    "source_confirmation_is_not_native_payload_confirmation": true,
+    "native_source_mapping_and_draft_retention": "Pending B02g3d2",
+    "complete_native_UI_recovery_refresh_new_attempt": "Pending B02g3d3",
+    "parsing_restart": "Existing job/status parser lifecycle remains separate; this source component does not reparse retained ready results.",
+    "file_cost_companions": "Choices retained; whole-save guards remain unchanged. No silent omission or partial booking save.",
+    "full_import_qualified": false,
+    "execution_ready": false
+  },
+  "local_storage": {
+    "IndexedDB_schema": 15,
+    "new_tables": 0,
+    "additive_item_property": "sourceReview",
+    "schema_migration_required": false
+  },
+  "validation": {
+    "client_tests": 532,
+    "new_source_review_cases": 27,
+    "desktop_phone_local_browser_checks": 12,
+    "source_contract_checks": 66,
+    "client_TypeScript": "passed_8192_MiB_heap",
+    "targeted_ESLint": "passed_zero_warnings",
+    "git_diff_check": "passed",
+    "fixtures": "Real source-owned IndexedDB/repository, extraction, retention, source-review port/component and non-replay export. Existing ordinary/hotel/transport saves and recovery, native/manual transport and offline upgrade regressions included. Local Chromium fixture uses real source-owned browser IndexedDB and synthetic Trip/source facts; no App bootstrap, hosted API, Auth or Family data. Local Vite and Chromium were stopped.",
+    "logs": {
+      "final-tests.log": {
+        "path": "/private/tmp/family-b02g3d1-import-20261204/final-tests.log",
+        "bytes": 1914,
+        "sha256": "95c4a980e69bc0c4b89c40324b580c73794a2211fec5f31a9e760f440f4cea0b"
+      },
+      "client-typecheck-qualified.log": {
+        "path": "/private/tmp/family-b02g3d1-import-20261204/client-typecheck-qualified.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "client-typecheck-status.json": {
+        "path": "/private/tmp/family-b02g3d1-import-20261204/client-typecheck-status.json",
+        "bytes": 17,
+        "sha256": "e89df0eae5ec7db81135aed16463968955c578bcc4f2ec43172eff351f080c17"
+      },
+      "lint-qualified.log": {
+        "path": "/private/tmp/family-b02g3d1-import-20261204/lint-qualified.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "browser-checks.json": {
+        "path": "/private/tmp/family-b02g3d1-import-20261204/browser-checks.json",
+        "bytes": 706,
+        "sha256": "bcb0461676709471e8f47905d0531b4296f8bc858cddcd003412d317f66bb8a1"
+      },
+      "browser-checks.log": {
+        "path": "/private/tmp/family-b02g3d1-import-20261204/browser-checks.log",
+        "bytes": 28,
+        "sha256": "e88ae746782813b7e746ea4462acdeae4306097fae1b080109375b564e8bd800"
+      },
+      "browser-check.mjs": {
+        "path": "/private/tmp/family-b02g3d1-import-20261204/browser-check.mjs",
+        "bytes": 2929,
+        "sha256": "dfae24d2581d503ef5f679302547e2a143dbc8411353e78987f68edad48fd5db"
+      },
+      "desktop-source-review.png": {
+        "path": "/private/tmp/family-b02g3d1-import-20261204/desktop-source-review.png",
+        "bytes": 164624,
+        "sha256": "614e463058eabeefd24fdb684b42a56ac2c8ef49e56290cc17afbb00c3edeea6"
+      },
+      "phone-source-review.png": {
+        "path": "/private/tmp/family-b02g3d1-import-20261204/phone-source-review.png",
+        "bytes": 147754,
+        "sha256": "21197a38a1705514a0641d25460d89702f90b76b8e8d74440f0ceb5614935dbf"
+      },
+      "source-tests-status.json": {
+        "path": "/private/tmp/family-b02g3d1-import-20261204/source-tests-status.json",
+        "bytes": 279,
+        "sha256": "50fb1d2da0b0015d41beaf6b8aae5e7be579ca279dd3004ee1c8271c9119b11b"
+      },
+      "source_boundary-tests.log": {
+        "path": "/private/tmp/family-b02g3d1-import-20261204/source_boundary-tests.log",
+        "bytes": 103,
+        "sha256": "888a0c0ed615e57d32cf72be501b0c355f33b8613c81dfdaa99db33d7959487e"
+      },
+      "website_source_review-tests.log": {
+        "path": "/private/tmp/family-b02g3d1-import-20261204/website_source_review-tests.log",
+        "bytes": 111,
+        "sha256": "b75704c9399adf53d02d6ece12d16bb54e6e77de930faef0fb31d247f6cda810"
+      },
+      "website_component_source-tests.log": {
+        "path": "/private/tmp/family-b02g3d1-import-20261204/website_component_source-tests.log",
+        "bytes": 127,
+        "sha256": "25ee0723e732bf66b0749dc7c22f7879b74462a6d72c7e99456c87a5c36e408b"
+      },
+      "website_scoped_source-tests.log": {
+        "path": "/private/tmp/family-b02g3d1-import-20261204/website_scoped_source-tests.log",
+        "bytes": 122,
+        "sha256": "81a367e6ff56f3246d691c3f129fe02883327ac389ec6953f686aebd853121bc"
+      }
+    }
+  },
+  "production": {
+    "changed": false,
+    "Cloudflare_version": "1baab22c-54df-4b6c-9c7a-2d2caa45b54a",
+    "Supabase_schema": 240,
+    "public_source_tag": "source-20261204-cfab67c",
+    "hosted_calls": 0
+  },
+  "Supabase_migrations_added": 0,
+  "Edge_updates": 0,
+  "website_rebuilt": false,
+  "source_published": false,
+  "next": "B02g3d2: map retained source decisions into complete native drafts, preserve explicit corrections and omissions, and retain editable native draft state under current context/revision guards. B02g3d3 then connects the complete native review/resume UI, original-operation recovery, coherent planner refresh and explicit new attempt after terminal cancellation/rejection.",
+  "handover": "docs/family-integration/booking-import-source-review.md"
+}

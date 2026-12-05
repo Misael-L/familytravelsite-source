@@ -1,0 +1,99 @@
+{
+  "format": "family-b02g1-import-source-fidelity.v1",
+  "date": "2026-12-04",
+  "unit": "B02g1",
+  "status": "locally_qualified_import_admission_pending",
+  "code_commit": "4e0979cd4bdf994646af0c116e8de95001206333",
+  "baseline_commit": "8404d31570f0425bc3376e4a42d67ff4aca5f9a3",
+  "qualified_scope": [
+    "Strict source date/date-time validation retains date-only values, local clocks, midnight, seconds, fractions and explicit offsets without inventing UTC or arrival facts.",
+    "JSON-LD quoted amounts/currencies survive extraction and preview; missing currency is not defaulted to Trip currency.",
+    "Lodging address, check-in/check-out and confirmation survive preview. Pass expiration is never a booking start.",
+    "Asynchronous job setup and result publication are bound to repository actor/source context. Cold recovery tolerates progress updates while refusing a removed task."
+  ],
+  "validation": {
+    "backend_tests": 33,
+    "client_tests": 59,
+    "focused_tests_total": 92,
+    "source_contract_checks": 66,
+    "backend_TypeScript": "passed",
+    "client_TypeScript": "passed_with_8192_MiB_heap",
+    "targeted_client_ESLint": "passed",
+    "git_diff_check": "passed",
+    "fixtures": "Real HTML, EML, text and ZIP PKPASS; actual extractor-to-preview and asynchronous job polling; real repository source switch; existing IndexedDB/session and modal regressions.",
+    "logs": {
+      "backend-reviewed.log": {
+        "path": "/private/tmp/family-b02g1-import-20261204/backend-reviewed.log",
+        "sha256": "84e7983019c668f4606d740cbdcb64781692fb2a1decfb38e379d63f047024ca",
+        "bytes": 290
+      },
+      "backend-reviewed-typecheck.log": {
+        "path": "/private/tmp/family-b02g1-import-20261204/backend-reviewed-typecheck.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "client-accepted.log": {
+        "path": "/private/tmp/family-b02g1-import-20261204/client-accepted.log",
+        "sha256": "d7638130e560199dcfe14a1676f8168d475b0aa1ddd65ae1bab5e5b6fb445348",
+        "bytes": 575
+      },
+      "client-accepted-typecheck.log": {
+        "path": "/private/tmp/family-b02g1-import-20261204/client-accepted-typecheck.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "lint-accepted.log": {
+        "path": "/private/tmp/family-b02g1-import-20261204/lint-accepted.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "source_boundary-tests.log": {
+        "path": "/private/tmp/family-b02g1-import-20261204/source_boundary-tests.log",
+        "sha256": "888a0c0ed615e57d32cf72be501b0c355f33b8613c81dfdaa99db33d7959487e",
+        "bytes": 103
+      },
+      "website_source_review-tests.log": {
+        "path": "/private/tmp/family-b02g1-import-20261204/website_source_review-tests.log",
+        "sha256": "dfd01004e6c1c65605eae1e7d1852f7185e4c09ba3aa65c39f5ec87411836449",
+        "bytes": 111
+      },
+      "website_component_source-tests.log": {
+        "path": "/private/tmp/family-b02g1-import-20261204/website_component_source-tests.log",
+        "sha256": "fcb629e48214545bdceaed689cf092e1a5c6806431e8a69ae2640e346888f76f",
+        "bytes": 127
+      },
+      "website_scoped_source-tests.log": {
+        "path": "/private/tmp/family-b02g1-import-20261204/website_scoped_source-tests.log",
+        "sha256": "74996900df6083dd0507f34577631062f4d87743ba33952447859b68b6909ae7",
+        "bytes": 122
+      }
+    }
+  },
+  "diagnostics": {
+    "regressions_demonstrated_before_fix": true,
+    "cold_recovery_task_identity_regression_detected_and_fixed": true,
+    "client_default_heap_exhausted": "The first full client TypeScript run exceeded the default V8 heap. A bounded 8192 MiB rerun passed; no machine allocation was changed."
+  },
+  "unchanged_gates": {
+    "Family_import_review": "disabled",
+    "health_bookingImport": false,
+    "health_aiParsing": false,
+    "automated_transport_writer": "unadmitted",
+    "force_AI_provider": "unconfigured_unavailable"
+  },
+  "production": {
+    "changed_this_batch": false,
+    "Cloudflare_version": "1baab22c-54df-4b6c-9c7a-2d2caa45b54a",
+    "schema": 240,
+    "public_source_tag": "source-20261204-cfab67c",
+    "qualification": "Inherited B02f4c3c5 production evidence; no live acceptance repeated for this local batch."
+  },
+  "database_migrations_added": 0,
+  "Edge_updates": 0,
+  "website_rebuilt": false,
+  "source_published": false,
+  "execution_ready": false,
+  "full_import_qualified": false,
+  "next": "B02g2: retain source-document and per-item review intent under actor/source/Trip ownership; integrate qualified native save/recovery before enabling import. Account explicitly for file, cost and companion requests and B02h/B03/B04 dependencies.",
+  "handover": "docs/family-integration/booking-import-source-fidelity.md"
+}

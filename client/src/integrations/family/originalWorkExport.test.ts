@@ -242,10 +242,11 @@ describe('atomic account-owned original-work archive', () => {
   it('does not open or downgrade an unsupported future native schema to obtain an export', async () => {
     await seed();
     const current = currentOfflineDatabase(),
-      name = current.name;
+      name = current.name,
+      futureVersion = Math.round((current.verno + 1) * 10);
     current.close();
     const raw = await new Promise<IDBDatabase>((resolve, reject) => {
-      const request = indexedDB.open(name, 150);
+      const request = indexedDB.open(name, futureVersion);
       request.onupgradeneeded = () =>
         request.result
           .createObjectStore('unknownOriginals', { keyPath: 'id' })
@@ -255,7 +256,7 @@ describe('atomic account-owned original-work archive', () => {
     });
     try {
       await expect(downloadOriginalWork()).rejects.toThrow('Open the original account');
-      expect(raw.version).toBe(150);
+      expect(raw.version).toBe(futureVersion);
       const read = <T>(store: string, key: IDBValidKey) =>
         new Promise<T>((resolve, reject) => {
           const request = raw.transaction(store).objectStore(store).get(key);
@@ -364,7 +365,7 @@ describe('atomic account-owned original-work archive', () => {
       )
     ).rejects.toThrow('credentials');
   });
-  it('refuses oversized binary/row snapshots without truncation or a partial download', async () => {
+  it('keeps the inline binary bound and refuses oversized row snapshots without truncation', async () => {
     await seed();
     await offlineDb.importFiles.put({
       jobId: 'large',
@@ -372,7 +373,7 @@ describe('atomic account-owned original-work archive', () => {
       blob: new Blob([new Uint8Array(ORIGINAL_WORK_MAX_BINARY_BYTES + 1)]),
       createdAt: 1,
     });
-    await expect(downloadOriginalWork()).rejects.toThrow('bound');
+    await expect(encodeOriginalWork(await offlineDb.importFiles.toArray(), () => {})).rejects.toThrow('bound');
     expect(await offlineDb.importFiles.count()).toBe(3);
     await offlineDb.importFiles.clear();
     await offlineDb.mutationQueue.bulkPut(Array.from({ length: 5001 }, (_, i) => row('row-' + i)));

@@ -1,0 +1,215 @@
+{
+  "format": "family-b03d2a-files-attachments-preview.v1",
+  "unit": "B03d2a",
+  "status": "locally_qualified_not_admitted",
+  "date": "2026-12-04",
+  "implementation_commit": "01b8cf87b24eb3afc5f1c1eafb53c0b262cb2b79",
+  "build_runtime_commit": "3c5fedbef",
+  "candidate_schema": 248,
+  "browser_checks": 32,
+  "browser_profiles": [
+    "desktop",
+    "phone"
+  ],
+  "checks": [
+    {
+      "profile": "desktop",
+      "label": "ordinary password and TOTP startup"
+    },
+    {
+      "profile": "desktop",
+      "label": "complete empty active and Trash workspace"
+    },
+    {
+      "profile": "desktop",
+      "label": "native upload recovery and real Edge finalization"
+    },
+    {
+      "profile": "desktop",
+      "label": "observed native metadata command"
+    },
+    {
+      "profile": "desktop",
+      "label": "native star commits with a deliberately lost reply"
+    },
+    {
+      "profile": "desktop",
+      "label": "cold original outcome recovery without a second metadata execution"
+    },
+    {
+      "profile": "desktop",
+      "label": "native location attachment confirmed by SQL workspace"
+    },
+    {
+      "profile": "desktop",
+      "label": "native reservation attachment confirmed by SQL workspace"
+    },
+    {
+      "profile": "desktop",
+      "label": "native day attachment confirmed by SQL workspace"
+    },
+    {
+      "profile": "desktop",
+      "label": "cold reload retains and explicitly removes all three attachment kinds"
+    },
+    {
+      "profile": "desktop",
+      "label": "private raster preview and exact-byte native download without a metadata change"
+    },
+    {
+      "profile": "desktop",
+      "label": "closing the preview retires its browser URL"
+    },
+    {
+      "profile": "desktop",
+      "label": "native Trash retains the original"
+    },
+    {
+      "profile": "desktop",
+      "label": "native Restore with one complete workspace"
+    },
+    {
+      "profile": "desktop",
+      "label": "native Empty Trash reports queued deletion without removing bytes"
+    },
+    {
+      "profile": "desktop",
+      "label": "viewport fit"
+    },
+    {
+      "profile": "phone",
+      "label": "ordinary password and TOTP startup"
+    },
+    {
+      "profile": "phone",
+      "label": "complete empty active and Trash workspace"
+    },
+    {
+      "profile": "phone",
+      "label": "native upload recovery and real Edge finalization"
+    },
+    {
+      "profile": "phone",
+      "label": "observed native metadata command"
+    },
+    {
+      "profile": "phone",
+      "label": "native star commits with a deliberately lost reply"
+    },
+    {
+      "profile": "phone",
+      "label": "cold original outcome recovery without a second metadata execution"
+    },
+    {
+      "profile": "phone",
+      "label": "native location attachment confirmed by SQL workspace"
+    },
+    {
+      "profile": "phone",
+      "label": "native reservation attachment confirmed by SQL workspace"
+    },
+    {
+      "profile": "phone",
+      "label": "native day attachment confirmed by SQL workspace"
+    },
+    {
+      "profile": "phone",
+      "label": "cold reload retains and explicitly removes all three attachment kinds"
+    },
+    {
+      "profile": "phone",
+      "label": "private raster preview and exact-byte native download without a metadata change"
+    },
+    {
+      "profile": "phone",
+      "label": "closing the preview retires its browser URL"
+    },
+    {
+      "profile": "phone",
+      "label": "native Trash retains the original"
+    },
+    {
+      "profile": "phone",
+      "label": "native Restore with one complete workspace"
+    },
+    {
+      "profile": "phone",
+      "label": "native Empty Trash reports queued deletion without removing bytes"
+    },
+    {
+      "profile": "phone",
+      "label": "viewport fit"
+    }
+  ],
+  "service_responses": 899,
+  "expected_missing_upload_probes": 4,
+  "unexpected_http_errors": 0,
+  "default_App_bootstrap_exercised": true,
+  "actual_SQL_Auth_Storage_Edge": true,
+  "artifact_manifest_sha256": "3524b5f74d8852a595c059f63c92cd23dc347a8edcdceb85e2768993b72bb705",
+  "App_inputs_sha256": "29cb4f34aed9257aa4a92821a7618a2e6b7f9c29417a214dd45dca1fc06dedd6",
+  "browser_runner_sha256": "4a7d49b7520f5743d45a446d0570c227f13812298e2dd527aae2d7da7b6f6100",
+  "private_fixture_sha256": "6f4e0b612c1a048f9916ea4537cebfacb9f1da477a3e7c6bc999c8545f3bc2b4",
+  "native_location_booking_day_links": true,
+  "cold_reload_and_explicit_unlink": true,
+  "private_raster_preview": true,
+  "exact_byte_native_download": true,
+  "closed_preview_blob_revoked": true,
+  "signing_seconds": 120,
+  "queued_original_bytes_retained": true,
+  "client_tests": 246,
+  "client_files": 12,
+  "client_skips": 0,
+  "typescript_passed": true,
+  "lint_errors": 0,
+  "lint_additional_warnings": 0,
+  "source_contracts": 66,
+  "cleanup": {
+    "format": "family-b03d2a-cleanup-audit.v1",
+    "complete": true,
+    "runs": [
+      "website-attachments-diagnostic1",
+      "website-attachments-diagnostic2",
+      "website-attachments-diagnostic3",
+      "website-attachments-final-check",
+      "website-attachments-qualified"
+    ],
+    "owned_containers_absent": 35,
+    "owned_networks_absent": 5,
+    "temporary_credentials_absent": true,
+    "source_marker_unchanged": true,
+    "source_schema": 187,
+    "qualified_runs": [
+      "website-attachments-final-check"
+    ],
+    "hosted_changes": false
+  },
+  "reviewed_inputs_sha256": {
+    "client/src/components/Files/FamilyFileDayLinks.test.tsx": "5dc2b8d03b88303320bc7b6ccc46ef5a7d8bf0617ec3b8c4eb0b61791fdf89b6",
+    "client/src/components/Files/FamilyFileDayLinks.tsx": "be2568380e4a7dd58037bff1e039e3006e8bc37bff2cc3c8fa685bc7e26842ba",
+    "client/src/components/Files/FileManagerAssignModal.tsx": "d6e1df5231aa5f2a281c4ab430d3b7512cdb37810575beebd8dbc0e6847d3dcd",
+    "client/src/components/Files/useFileManager.refresh.test.tsx": "1711dd131ba263143f76c3f9e7ae76a28127a11d60f92e4519e943e552c7e1a7",
+    "client/src/components/Files/useFileManager.ts": "c9ccbfd9178457aa94edb41528e6d7fecf9f3e6b385931c8b937b55879ecc81f",
+    "client/src/integrations/family/fileCommandOriginal.ts": "d9ec32d03de428c9c2b891ffd36e1f294cb34345ea9722d178d009d5a79dbcc0",
+    "client/src/integrations/family/fileCommandPort.ts": "54eed54167f49f6352cd9ce8e3aee70c21d29ffc16aa406c155872cbbcd9eb62",
+    "client/src/integrations/family/fileCommandV2Contract.test.ts": "6da317a82af033d5a06b91df49869d83874dcee2557084a174e03bf57e5b2ed4",
+    "client/src/integrations/family/fileCommandView.ts": "1fdc761da6098a0c8153c277cea6f3f0570c29c924c329dc6149688c1aad41b8",
+    "client/src/integrations/family/fileWorkspaceView.ts": "9119d838af34b79964e9e85458ff0a7dd82107c2d6e1166c121f7bd71a304b5b",
+    "client/src/mobile/screens/trip/tabs/MFileLinkSheet.tsx": "fb928d511af03d765a7a54d5bb65bf56f88c381a21757f8987195d891b6dd452",
+    "client/src/repo/plannerFileCommandPort.ts": "06597e41148fd2a94c1c665ff7339b3760be6d3d677d32a45d2ab6c0a2c1329c",
+    "client/src/types.ts": "765ceede09233ab77d4baa4bf08050f10b6ebaeef6e712919f4794fae5f0eac6",
+    "client/tests/browser/files-website/run.mjs": "4a7d49b7520f5743d45a446d0570c227f13812298e2dd527aae2d7da7b6f6100",
+    "supabase/tests/file_website_candidate_http.py": "6f4e0b612c1a048f9916ea4537cebfacb9f1da477a3e7c6bc999c8545f3bc2b4"
+  },
+  "new_migrations": [],
+  "hosted_changes": false,
+  "execution_ready": false,
+  "remaining": [
+    "partial_selections_and_reference_Undo",
+    "scope_cancellation_and_retirement",
+    "document_previews_and_browser_original_export",
+    "prior_client_compatibility",
+    "separate_controlled_cleanup_uncertainty"
+  ],
+  "next_unit": "B03d2b"
+}

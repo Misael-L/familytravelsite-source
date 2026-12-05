@@ -6,7 +6,7 @@ import { resetOfflineTestDatabase } from '../../../tests/helpers/offlineDb';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '../../../tests/helpers/render';
 import { resetAllStores } from '../../../tests/helpers/store';
 import api from '../../api/client';
-import { offlineDb } from '../../db/offlineDb';
+import { currentOfflineDatabase, offlineDb } from '../../db/offlineDb';
 import { installPlannerGovernancePort } from '../../repo/plannerGovernancePort';
 import { useTripStore } from '../../store/tripStore';
 import { setAuthed } from '../../sync/authGate';
@@ -368,7 +368,7 @@ describe('P04t actual governance controls and original command coordinator', () 
   });
   it('local write-ahead persistence failure prevents the remote submit', async () => {
     await openProposal();
-    vi.spyOn(mutationQueue, 'enqueue').mockRejectedValueOnce(new Error('Disk unavailable'));
+    vi.spyOn(currentOfflineDatabase().mutationQueue, 'add').mockRejectedValueOnce(new Error('Disk unavailable'));
     confirm();
     await waitFor(() => expect(current.governanceError).toContain('Disk unavailable'));
     expect(sent()).toHaveLength(0);
@@ -392,10 +392,14 @@ describe('P04t actual governance controls and original command coordinator', () 
     failRefresh = true;
     confirm();
     await waitFor(() => expect(current.governanceError).toContain('committed'));
+    const retained = (await offlineDb.mutationQueue.toArray())[0];
+    expect(retained.body).toHaveProperty('operation_id', retained.id);
+    expect(retained.body).toHaveProperty('observation.operations.0.payload.schema_version', 2);
     failRefresh = false;
     confirm();
     await success();
     expect(state.requests).toHaveLength(1);
+    expect(await offlineDb.mutationQueue.count()).toBe(0);
     expect(sent()[0][1]).toEqual(sent()[1][1]);
   });
   it('an unrecognized payload remains available in the reader and native summary', async () => {

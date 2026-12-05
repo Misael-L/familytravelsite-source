@@ -1,9 +1,13 @@
 import type { FamilyImportItem } from './types'
+import { importDateTime } from './sourceValues'
 
 const CONFIRM_RE = /\b(?:confirmation(?:\s*(?:no\.?|num(?:ber)?|#|code))?|booking\s*(?:ref(?:erence)?|code)|(?:conf|pnr)[:\s#]+)[:\s#]*([A-Z0-9]{4,12})\b/i
-const ISO_DATE_RE = /\b(20\d{2}-\d{2}-\d{2})\b/g
-const CHECK_IN_RE = /check[-\s]?in[^0-9]{0,24}(20\d{2}-\d{2}-\d{2})/i
-const CHECK_OUT_RE = /check[-\s]?out[^0-9]{0,24}(20\d{2}-\d{2}-\d{2})/i
+// Match a complete ISO-like source value first; validation must not fall back to
+// a valid date prefix when a timestamp's clock or offset is invalid.
+const SOURCE_DATE = String.raw`(20\d{2}-\d{2}-\d{2}(?:[Tt ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:[Zz]|[+-]\d{2}:?\d{2})?)?)(?![\dA-Za-z:+-])`
+const ISO_DATE_RE = new RegExp(String.raw`\b${SOURCE_DATE}`, 'g')
+const CHECK_IN_RE = new RegExp(String.raw`check[-\s]?in[^0-9]{0,24}${SOURCE_DATE}`, 'i')
+const CHECK_OUT_RE = new RegExp(String.raw`check[-\s]?out[^0-9]{0,24}${SOURCE_DATE}`, 'i')
 
 function stemTitle(fileName: string): string {
   const base = fileName.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim()
@@ -42,19 +46,18 @@ export function extractFromPlainText(text: string, fileName: string): FamilyImpo
   const endCivil = checkOut ?? (isoDates.length > 1 ? isoDates[1] : null)
   const title = guessTitle(trimmed, fileName)
   const type = guessType(trimmed)
-  const needsReview = !confirm || !startCivil
 
   return [{
     kind: 'booking',
     type,
     title,
     confirmationCode: confirm,
-    startsAt: startCivil ? `${startCivil}T00:00:00.000Z` : null,
-    endsAt: endCivil ? `${endCivil}T00:00:00.000Z` : null,
+    startsAt: importDateTime(startCivil)?.value ?? null,
+    endsAt: importDateTime(endCivil)?.value ?? null,
     location: null,
     url: null,
     venueName: type === 'hotel' || type === 'restaurant' ? title : null,
     sourceFileName: fileName,
-    needsReview,
+    needsReview: true,
   }]
 }

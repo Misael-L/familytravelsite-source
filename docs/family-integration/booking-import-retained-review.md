@@ -1,0 +1,17 @@
+# B02g2 — retained booking import review
+
+Locally qualified on 2026-12-04; code commit `0fbebe0fccee76fd990e5398cf0b269ed8acc973`. This completes the retained document/review foundation. Family import UI, capability flags and automated writers remain disabled pending native save/recovery and full flow acceptance.
+
+The additive browser IndexedDB v15 schema separates jobs, documents and item reviews. Each source has a stable UUID, ordinal, digest and exact file metadata/bytes. Two documents named `booking.pdf` remain distinct. Each parsed item references its actual document and retains immutable parser facts separately from revision-checked reviewed text and explicit file, cost and stay follow-up requests. These rows are local work, not executable commands or Supabase authorization.
+
+Family jobs persist documents before parsing; storage failure aborts the entire local creation. A ready result survives database reopen without reparsing or replacing the original facts. Pending parses can resume from retained bytes. Captured source/actor/Trip and local-session lifetime checks prevent old asynchronous results publishing after a context change. Logout and cache eviction preserve the new records. Versioned original-work v4 export includes their raw rows and binary documents without granting replay. Existing v2/v3 exports are retained when no new import work exists.
+
+All historical IndexedDB stores and rows remain preserved. Historical filename-keyed import files are not automatically reinterpreted or converted: their ownership cannot be guessed. Preview-to-editor mapping uses source position when available and does not choose arbitrarily between same-named files. B02g3 must surface unresolved source/companion choices before enabling the Family flow.
+
+Validation passed: 210 client tests and 33 backend tests (243 focused total), both TypeScript checks, targeted lint with zero warnings, and 66 source-contract checks. Coverage includes all declared database upgrade paths, real source-scoped IndexedDB, extraction/review projection, reload, concurrent reviews, duplicate names, logout/cache retention, missing/corrupted inputs, storage failure and binary export. Remote permission reads were fixtures; no new hosted or physical-phone acceptance is claimed. [Evidence](evidence/trek-521/b02g2-retained-import-review.json) records scope, limitations and log hashes.
+
+Local shared runtime packages were prepared from source with the existing pinned esbuild because this borrowed dependency cache lacks tsdown. That is test preparation, not the canonical full release build. A fresh complete build remains required before rollout.
+
+No Supabase migration, Edge update, website build or deployment occurred. Production remains version `1baab22c-54df-4b6c-9c7a-2d2caa45b54a`, Supabase schema 240, source `source-20261204-cfab67c`.
+
+Next: B02g3: connect retained per-item decisions to qualified native complete-booking, transport and stay save/recovery. Preserve original operation ownership and explicitly resolve requested files/cost/stay follow-ups; B02h/B03/B04 dependencies remain unadmitted until qualified. Native save must bind the immutable original command and session, retain lost-reply recovery, and account for every requested follow-up. Full Family import must remain gated where dependencies are unfinished. Transport Propose/general governance follow later in B02g. TREK v5.2.2 remains deferred.

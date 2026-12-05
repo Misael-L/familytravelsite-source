@@ -9,6 +9,7 @@ import {
   type TransportType,
 } from '../supabase/tripReservations'
 import type { FamilyImportItem } from './types'
+import { importDateTime } from './sourceValues'
 
 function norm(s: string): string {
   return s.trim().toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, '').replace(/\s+/g, ' ')
@@ -30,16 +31,12 @@ export function matchTripPlaceId(
   return loose?.id ?? null
 }
 
-function civil(iso: string | null): string | null {
-  if (!iso) return null
-  const d = iso.slice(0, 10)
-  return /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : null
+function civil(value: string | null): string | null {
+  return importDateTime(value)?.date ?? null
 }
 
-function clock(iso: string | null): string | null {
-  if (!iso || !iso.includes('T')) return null
-  const t = iso.slice(11, 16)
-  return /^\d{2}:\d{2}$/.test(t) && t !== '00:00' ? t : null
+function clock(value: string | null): string | null {
+  return importDateTime(value)?.time ?? null
 }
 
 export function importItemToDraft(
@@ -54,6 +51,10 @@ export function importItemToDraft(
   const placeId = matchTripPlaceId(item.venueName, item.title, places)
   const metadata: Record<string, string> = {}
   if (item.location) metadata.location = item.location
+  if (item.price) {
+    metadata.price = item.price.amount
+    if (item.price.currency !== null) metadata.priceCurrency = item.price.currency
+  }
 
   let startTripDayId: string | null = null
   let endTripDayId: string | null = null
@@ -63,7 +64,7 @@ export function importItemToDraft(
     endTripDayId = ids.endTripDayId
   } else if (startCivil) {
     startTripDayId = days.find(d => d.civilDay === startCivil)?.id ?? null
-    endTripDayId = endCivil ? (days.find(d => d.civilDay === endCivil)?.id ?? null) : startTripDayId
+    endTripDayId = endCivil ? (days.find(d => d.civilDay === endCivil)?.id ?? null) : null
   }
 
   return {
@@ -111,7 +112,7 @@ export function importItemToTransportDraft(
     status: 'pending',
     title: item.title,
     startTripDayId: exactDayId(startCivil, days),
-    endTripDayId: exactDayId(endCivil, days) ?? exactDayId(startCivil, days),
+    endTripDayId: exactDayId(endCivil, days),
     confirmationCode: item.confirmationCode,
     notes: null,
     url: item.url,
@@ -125,7 +126,7 @@ export function importItemToTransportDraft(
       {
         name: toName,
         code: iataTo,
-        localDate: endCivil ?? startCivil,
+        localDate: endCivil,
         localTime: endTime,
       },
     ],

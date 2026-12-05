@@ -1,6 +1,6 @@
 import type { QueuedMutation } from '../../db/offlineDb';
-import type { BookingUnitReviewIntent } from './bookingUnitReviewContract';
-import { bookingUnitReviewOriginalIdentity, bookingUnitReviewUrl } from './bookingUnitReviewContract';
+import type { BookingUnitReviewIntent } from './bookingUnitReviewDispatch';
+import { bookingUnitReviewOriginalIdentity, bookingUnitReviewUrl } from './bookingUnitReviewDispatch';
 import { bookingUnitReviewArchiveSnapshot, parseBookingUnitReviewRow } from './bookingUnitReviewQueue';
 import { createBookingUnitReviewRecovery } from './bookingUnitReviewRecovery';
 import { creationAffects } from './creationIntentQueue';

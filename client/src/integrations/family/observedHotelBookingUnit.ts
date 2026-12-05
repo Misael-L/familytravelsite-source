@@ -1,16 +1,38 @@
 import type { QueuedMutation } from '../../db/offlineDb';
 import type { PlannerBookingRequest, PlannerBookingSession } from '../../repo/plannerBookingPort';
 import { useTripStore } from '../../store/tripStore';
+import { assertImportedHotelChoice, retainImportedBookingUnit } from './bookingImportSaveBinding';
 import { bookingUnitFailure } from './bookingUnitContract';
 import { bookingUnitOriginalIdentity } from './bookingUnitProtocol';
 import { retainBookingUnit } from './bookingUnitQueue';
 import { createBookingUnitRecovery } from './bookingUnitRecovery';
 import { prepareHotelBooking } from './hotelBookingDraft';
-import { hotelLocationIntent, type HotelLocationIntent } from './hotelLocationUnitContract';
+import { hotelLocationIntent, type HotelLocationContext, type HotelLocationIntent } from './hotelLocationUnitContract';
+import type { NativeImportRetention } from './importNativeWriter';
 import { nativeBookingUnitPeople } from './nativeBookingUnit';
 import { captureBookingUnitForm } from './observedBookingUnit';
 import type { FamilyFrontendRepository } from './repository';
 
+function newHotelOriginal(
+  c: HotelLocationContext,
+  origin: string,
+  reservation: string,
+  desired: ReturnType<typeof prepareHotelBooking> & { travelers: string[] }
+) {
+  return hotelLocationIntent.parse({
+    format: 'family.booking-unit-intent.v5',
+    source_url: origin,
+    command: {
+      format: 'family.booking-unit.v5',
+      operation_id: crypto.randomUUID(),
+      reservation_id: reservation,
+      scope: c.scope,
+      observation: c.observation,
+      action: c.action,
+      ...desired,
+    },
+  });
+}
 /** All hotel children share one retained original and one Direct/Propose result. */
 export async function openObservedHotelBookingUnit(
   repo: FamilyFrontendRepository,
@@ -27,6 +49,9 @@ export async function openObservedHotelBookingUnit(
   const { captured, origin, trip, ids, reservation, c, fence, owner, abort } = capturedSession;
   if (c.format !== 'family.booking-unit-context.v5')
     bookingUnitFailure('The hotel form requires its complete original context.');
+  const importReview = lifetime.importReview && structuredClone(lifetime.importReview);
+  const prepareNative = lifetime.nativeImport?.prepare;
+  let retainNative: NativeImportRetention | undefined;
   let original: HotelLocationIntent | undefined, row: QueuedMutation | undefined;
   let flight: ReturnType<NonNullable<PlannerBookingSession['unit']>['save']> | undefined;
   const unit: NonNullable<PlannerBookingSession['unit']> = {
@@ -39,6 +64,10 @@ export async function openObservedHotelBookingUnit(
       const prepared = prepareHotelBooking(c, captured, data, effects),
         travelers = nativeBookingUnitPeople(ids, selected, c.roster);
       const desired = { ...prepared, travelers };
+      if (importReview) {
+        await assertImportedHotelChoice(repo, trip, importReview, desired.hotel.kind);
+        await fence();
+      }
       if (
         original &&
         bookingUnitOriginalIdentity(desired) !==
@@ -53,24 +82,30 @@ export async function openObservedHotelBookingUnit(
         bookingUnitFailure(
           'Retry the original hotel booking and all companions unchanged, or resolve that original first.'
         );
-      original ??= hotelLocationIntent.parse({
-        format: 'family.booking-unit-intent.v5',
-        source_url: origin,
-        command: {
-          format: 'family.booking-unit.v5',
-          operation_id: crypto.randomUUID(),
-          reservation_id: reservation,
-          scope: c.scope,
-          observation: c.observation,
-          action: c.action,
-          ...desired,
-        },
-      });
+      const admission = !original && prepareNative ? await prepareNative(c, desired) : undefined;
+      await fence();
+      if (!original) retainNative = admission;
+      original ??= newHotelOriginal(c, origin, reservation, desired);
+      if (
+        bookingUnitOriginalIdentity(desired) !==
+        bookingUnitOriginalIdentity({
+          publication: original.command.publication,
+          booking: original.command.booking,
+          hotel: original.command.hotel,
+          location: original.command.location,
+          travelers: original.command.travelers,
+        })
+      )
+        throw new Error('The concurrent save differs from the frozen original. Recover that original.');
       if (flight !== undefined) return flight;
       const p = original;
       const execute = async () => {
         await fence();
-        row ??= await retainBookingUnit(owner, p, ids.register('trip', trip));
+        row ??= retainNative
+          ? await retainNative(owner, p, ids.register('trip', trip))
+          : importReview
+            ? await retainImportedBookingUnit(repo, owner, p, ids.register('trip', trip), importReview)
+            : await retainBookingUnit(owner, p, ids.register('trip', trip));
         await fence();
         const recovery = await createBookingUnitRecovery(repo, row, {
           owner,

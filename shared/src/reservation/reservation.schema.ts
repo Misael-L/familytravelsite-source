@@ -368,7 +368,7 @@ export const bookingImportPreviewItemSchema = z.object({
   needs_review: z.boolean().optional(),
   _venue: bookingImportVenueSchema.optional(),
   _accommodation: bookingImportAccommodationSchema.optional(),
-  source: z.object({ fileName: z.string(), index: z.number() }),
+  source: z.object({ fileName: z.string(), index: z.number(), fileIndex: z.number().int().nonnegative().optional() }),
 });
 export type BookingImportPreviewItem = z.infer<typeof bookingImportPreviewItemSchema>;
 

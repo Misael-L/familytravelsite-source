@@ -1,3 +1,5 @@
+import { currentPlannerFileLifecyclePort } from '../../repo/plannerFileLifecyclePort'
+import { currentPlannerFileUploadPort } from '../../repo/plannerFileUploadPort'
 import { currentPlannerReadPort } from '../../repo/plannerReadPort'
 import { captureTripAction, captureTripMutation } from '../tripActionScope'
 import { captureTripRead } from '../tripReadScope'
@@ -49,9 +51,12 @@ export const createFilesSlice = (set: SetState, get: GetState): FilesSlice => ({
   },
 
   addFile: async (tripId, formData) => {
+    const retained = currentPlannerFileUploadPort()
     const action = captureTripMutation(set, get)
     try {
       const data = await action.perform(() => fileRepo.upload(tripId, formData))
+      // The retained port publishes a complete guarded read; never prepend a duplicate.
+      if (retained) return data.file
       action.set(state => ({ files: [data.file, ...state.files] }))
       return data.file
     } catch (err: unknown) {
@@ -63,7 +68,7 @@ export const createFilesSlice = (set: SetState, get: GetState): FilesSlice => ({
     const action = captureTripMutation(set, get)
     try {
       await action.perform(() => fileRepo.delete(tripId, id))
-      action.set(state => ({ files: state.files.filter(f => f.id !== id) }))
+      if(!currentPlannerFileLifecyclePort()) action.set(state => ({ files: state.files.filter(f => f.id !== id) }))
     } catch (err: unknown) {
       throw new Error(getApiErrorMessage(err, 'Error deleting file'))
     }

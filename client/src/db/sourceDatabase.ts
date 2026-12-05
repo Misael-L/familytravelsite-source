@@ -151,7 +151,7 @@ export function sourceDatabaseMiddleware(name: string) {
         ...core,
         transaction(stores, mode, options) {
           if (!sourceDatabaseName(name)) {
-            if (policy && stores.some((store) => ['mutationQueue', 'importFiles'].includes(store)))
+            if (policy && stores.some((store) => ['mutationQueue', 'importFiles', 'familyImportJobs', 'familyImportDocuments', 'familyImportItems', 'familyFileUploads'].includes(store)))
               throw new SourceOwnershipError();
             return core.transaction(stores, mode, options);
           }

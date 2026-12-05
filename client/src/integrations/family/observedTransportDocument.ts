@@ -2,6 +2,9 @@ import type { QueuedMutation } from '../../db/offlineDb';
 import { useTripStore } from '../../store/tripStore';
 import { isEffectivelyOffline } from '../../sync/networkMode';
 import { captureWriteSession } from '../../sync/writeSession';
+import type { BookingImportSaveReference } from './bookingImportSaveBinding';
+import { assertImportedTransportChoice, retainImportedTransportDocument } from './bookingImportTransportBinding';
+import type { NativeImportRetention, NativeImportWriter } from './importNativeWriter';
 import { FamilyApiError, type FamilyFrontendRepository } from './repository';
 import { transportDocument, transportDocumentState } from './transportDocumentContract';
 import { transportDocumentIntent, type TransportDocumentIntent } from './transportDocumentOperations';
@@ -10,7 +13,13 @@ import { createTransportDocumentRecovery } from './transportDocumentRecovery';
 import { familyTransportDocumentRepo } from './transportDocumentTransport';
 
 type DocumentRequest = { tripId: number | string; reservationId?: number | string };
-type DocumentLifetime = { qualified?: boolean; disposed: () => boolean; source: () => string };
+type DocumentLifetime = {
+  qualified?: boolean;
+  disposed: () => boolean;
+  source: () => string;
+  importReview?: BookingImportSaveReference;
+  nativeImport?: NativeImportWriter;
+};
 async function captureDocumentSession(
   repo: FamilyFrontendRepository,
   request: DocumentRequest,
@@ -75,6 +84,12 @@ export async function openObservedTransportDocument(
     request,
     lifetime
   );
+  const importReview = lifetime.importReview && structuredClone(lifetime.importReview);
+  const prepareNative = lifetime.nativeImport?.prepare;
+  let retainNative: NativeImportRetention | undefined;
+  if (lifetime.nativeImport && (importReview || booking))
+    throw admissionFailure(409, 'Native import confirmation requires its own creation form.');
+  if (importReview && booking) throw admissionFailure(409, 'Retained imports create their own original transport.');
   await fence();
   const context = await familyTransportDocumentRepo.context(trip, booking);
   await fence();
@@ -97,6 +112,10 @@ export async function openObservedTransportDocument(
       const desired = transportDocument.parse(document);
       if (booking && desired.reservation_id !== booking)
         throw new FamilyApiError(409, 'transport_document_identity', 'The original transport identity changed.');
+      if (importReview) {
+        await assertImportedTransportChoice(repo, trip, importReview, desired);
+        await fence();
+      }
       if (
         intent &&
         transportDocumentOriginalIdentity(desired) !== transportDocumentOriginalIdentity(intent.command.document)
@@ -106,6 +125,9 @@ export async function openObservedTransportDocument(
           'transport_document_retry_changed',
           'Resolve the original transport save before changing it.'
         );
+      const admission = !intent && prepareNative ? await prepareNative(context, desired) : undefined;
+      await fence();
+      if (!intent) retainNative = admission;
       intent ??= transportDocumentIntent.parse({
         format: 'family.transport-document-intent.v1',
         source_url: source,
@@ -118,11 +140,17 @@ export async function openObservedTransportDocument(
           document: desired,
         },
       });
+      if (transportDocumentOriginalIdentity(desired) !== transportDocumentOriginalIdentity(intent.command.document))
+        throw new Error('The concurrent save differs from the frozen original. Recover that original.');
       if (inFlight !== undefined) return inFlight;
       const p = intent;
       const execute = async () => {
         await fence();
-        row ??= await retainTransportDocument(owner, p, ids.register('trip', trip));
+        row ??= retainNative
+          ? await retainNative(owner, p, ids.register('trip', trip))
+          : importReview
+            ? await retainImportedTransportDocument(repo, owner, p, ids.register('trip', trip), importReview)
+            : await retainTransportDocument(owner, p, ids.register('trip', trip));
         await fence();
         const recovery = await createTransportDocumentRecovery(repo, row, {
           owner,
@@ -149,25 +177,7 @@ export async function openObservedTransportDocument(
           );
         }
         await fence();
-        const saved = useTripStore
-          .getState()
-          .reservations.find((r) => r.id === ids.register('reservation', p.command.document.reservation_id));
-        if (!saved)
-          throw new FamilyApiError(
-            409,
-            'transport_document_refresh',
-            'The saved transport could not be refreshed. Retry the original save.'
-          );
-        const state = transportDocumentState.parse(
-          (saved as { family_transport_document?: unknown }).family_transport_document
-        );
-        if (state.trip_id !== trip || state.document.reservation_id !== p.command.document.reservation_id)
-          throw new FamilyApiError(
-            502,
-            'transport_document_refresh',
-            'The refreshed transport belongs to another Trip.'
-          );
-        return structuredClone(state);
+        return refreshedTransportState(ids, trip, p.command.document.reservation_id);
       };
       inFlight = execute();
       try {
@@ -177,4 +187,24 @@ export async function openObservedTransportDocument(
       }
     },
   };
+}
+
+function refreshedTransportState(
+  ids: Awaited<ReturnType<FamilyFrontendRepository['views']>>['ids'],
+  trip: string,
+  reservation: string
+) {
+  const saved = useTripStore.getState().reservations.find((r) => r.id === ids.register('reservation', reservation));
+  if (!saved)
+    throw new FamilyApiError(
+      409,
+      'transport_document_refresh',
+      'The saved transport could not be refreshed. Retry the original save.'
+    );
+  const state = transportDocumentState.parse(
+    (saved as { family_transport_document?: unknown }).family_transport_document
+  );
+  if (state.trip_id !== trip || state.document.reservation_id !== reservation)
+    throw new FamilyApiError(502, 'transport_document_refresh', 'The refreshed transport belongs to another Trip.');
+  return structuredClone(state);
 }

@@ -57,6 +57,7 @@ describe('useFileTrash', () => {
       await result.current.load();
     });
     expect(result.current.files).toEqual([]);
+    expect(result.current.error).toBe('Trash could not be loaded. Reconnect and retry.');
     expect(result.current.loading).toBe(false);
   });
 
@@ -155,4 +156,8 @@ describe('useFileTrash', () => {
     expect(result.current.files).toHaveLength(2);
     expect(toast.error).toHaveBeenCalledWith('files.toast.deleteError');
   });
+  it('ignores a manual load from the previous Trip and never shows its file names in the new one',async()=>{
+    let resolve:(value:{files:typeof TRASHED})=>void=()=>{};vi.mocked(filesApi.list).mockReturnValue(new Promise(r=>{resolve=r;}));const {result,rerender}=setup();let pending:Promise<void>|undefined;act(()=>{pending=result.current.load();});rerender({tripId:2});await act(async()=>{resolve({files:TRASHED});await pending;});expect(result.current.files).toEqual([]);expect(result.current.error).toBeNull();
+  });
+
 });

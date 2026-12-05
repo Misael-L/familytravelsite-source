@@ -12,8 +12,11 @@ export type FamilyImportItem = {
   location: string | null
   url: string | null
   venueName: string | null
+  sourceFileIndex?: number
   sourceFileName: string
   needsReview: boolean
+  /** Quoted document text; never default missing currency to the Trip currency. */
+  price?: { amount: string; currency: string | null }
   iataFrom?: string | null
   iataTo?: string | null
 }

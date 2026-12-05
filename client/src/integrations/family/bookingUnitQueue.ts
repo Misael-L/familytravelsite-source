@@ -8,6 +8,7 @@ import {
   type OriginalCommandEntry,
 } from '../../db/originalCommandArchive';
 import type { captureWriteSession } from '../../sync/writeSession';
+import { bookingUnitGeneration } from './bookingUnitDispatch';
 import {
   bookingUnitFailure,
   bookingUnitIntent,
@@ -16,7 +17,6 @@ import {
   checkedBookingUnitOutcome,
   type BookingUnitIntent,
 } from './bookingUnitProtocol';
-import { bookingUnitGeneration } from './bookingUnitVersions';
 import { createRetainedPlannerRow, creationAffects } from './creationIntentQueue';
 import { packingDependencyHash } from './packingBagDependencyContract';
 type Owner = ReturnType<typeof captureWriteSession>;
@@ -48,7 +48,7 @@ export function parseBookingUnitRow(row: QueuedMutation) {
   if (
     Object.keys(row).some((key) => !keys.has(key)) ||
     !['pending', 'failed', 'conflict'].includes(row.status) ||
-    ![BOOKING_UNIT_QUEUE_SCHEMA, 9, 11, 13, 15, 17].includes(row.schemaVersion ?? 0) ||
+    ![BOOKING_UNIT_QUEUE_SCHEMA, 9, 11, 13, 15, 17, 21].includes(row.schemaVersion ?? 0) ||
     row.retentionPolicy !== 'family-original-v1' ||
     row.method !== 'POST' ||
     !Number.isSafeInteger(row.tripId) ||
@@ -60,7 +60,11 @@ export function parseBookingUnitRow(row: QueuedMutation) {
   )
     changed();
   const p = bookingUnitIntent.parse(row.body);
-  if (row.schemaVersion !== BOOKING_UNIT_QUEUE_SCHEMA + 2 * (bookingUnitGeneration(p) - 1)) changed();
+  if (
+    row.schemaVersion !==
+    (bookingUnitGeneration(p) === 7 ? 21 : BOOKING_UNIT_QUEUE_SCHEMA + 2 * (bookingUnitGeneration(p) - 1))
+  )
+    changed();
   if (row.id !== p.command.operation_id || row.url !== bookingUnitUrl(p.command.scope.trip_id) + '/commands') changed();
   bookingUnitOriginalIdentity(row);
   return p;
@@ -113,7 +117,8 @@ export async function retainBookingUnit(owner: Owner, original: BookingUnitInten
         p,
         rows
       ),
-      schemaVersion: BOOKING_UNIT_QUEUE_SCHEMA + 2 * (bookingUnitGeneration(p) - 1),
+      schemaVersion:
+        bookingUnitGeneration(p) === 7 ? 21 : BOOKING_UNIT_QUEUE_SCHEMA + 2 * (bookingUnitGeneration(p) - 1),
     };
     await db.mutationQueue.add(row);
     owner.assertCurrent();

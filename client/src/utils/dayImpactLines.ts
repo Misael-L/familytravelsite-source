@@ -27,6 +27,8 @@ export interface ImpactLine {
  * its day list: which day, the title and the list, and the two ways out.
  */
 export interface DayDeleteQuestion {
+  /** The active backend's recovery promise; omitted for the standalone irreversible flow. */
+  body?: string
   dayId: number
   title: string
   lines: ImpactLine[]

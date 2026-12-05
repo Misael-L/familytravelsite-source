@@ -6,10 +6,11 @@ test('only the selected backend and its realtime origin enter the policy', () =>
   const policy = familySecurityHeadersForBackend('https://fixture-project.example.invalid')['Content-Security-Policy'];
   assert.match(
     policy,
-    /connect-src 'self' https:\/\/fixture-project\.example\.invalid wss:\/\/fixture-project\.example\.invalid /
+    /connect-src 'self' blob: https:\/\/fixture-project\.example\.invalid wss:\/\/fixture-project\.example\.invalid /
   );
   assert.doesNotMatch(policy, /\*\.supabase\.co|connect-src[^;]* https:;|\sws:\s|\swss:\s/);
   assert.doesNotMatch(policy, /'unsafe-eval'|'unsafe-inline'[^;]*;[^;]*script-src/);
+  assert.match(policy, /object-src 'none';/);
   assert.match(policy, /script-src 'self' 'wasm-unsafe-eval';/);
 });
 
@@ -41,7 +42,7 @@ test('global protection preserves the descriptor cache rule and device features'
     '/family-build.json\n  Cache-Control: no-store\n'
   );
   assert.match(file, /^\/\*\n/);
-  assert.match(file, /\/family-build\.json\n  Cache-Control: no-store\n$/);
+  assert.match(file, /\/family-build\.json\n {2}Cache-Control: no-store\n$/);
   assert.equal(headers['X-Frame-Options'], 'DENY');
   assert.equal(headers['X-Content-Type-Options'], 'nosniff');
   assert.equal(headers['Strict-Transport-Security'], 'max-age=31536000');

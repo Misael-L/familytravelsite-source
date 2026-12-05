@@ -408,10 +408,10 @@ describe('D16c durable native source ownership', () => {
     await expect(offlineDb.mutationQueue.delete(row.id)).rejects.toThrow();
   });
   it('refuses future source schemas without silently downgrading or changing unknown stores', async () => {
-    const name = await seed();
+    const name = await seed(), futureVersion = Math.round((offlineDb.verno + 1) * 10);
     detachOfflineDatabase();
     const db = await new Promise<IDBDatabase>((resolve, reject) => {
-      const q = indexedDB.open(name, 150);
+      const q = indexedDB.open(name, futureVersion);
       q.onupgradeneeded = () => q.result.createObjectStore('future').put({ exact: 'future' }, 'opaque');
       q.onsuccess = () => resolve(q.result);
       q.onerror = () => reject(q.error);

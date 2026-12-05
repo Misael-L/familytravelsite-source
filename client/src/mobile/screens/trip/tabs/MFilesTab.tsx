@@ -11,6 +11,7 @@ import type { MTabScreenProps } from './tabModel'
 import MFileMenuSheet from './MFileMenuSheet'
 import MFileLinkSheet from './MFileLinkSheet'
 import MFileTrashSheet from './MFileTrashSheet'
+import { FileUploadRecovery } from '../../../../components/Files/FileUploadRecovery'
 import MDocSyncSheet from './MDocSyncSheet'
 import { canManageDocSync } from '../../../../components/Files/docsync/useDocSync'
 import { filesFromClipboard } from '../../../../components/Files/fileActions'
@@ -157,6 +158,7 @@ export default function MFilesTab({ planner, shell }: MTabScreenProps) {
 
   const body = (
       <div onPaste={onPaste} tabIndex={-1} className="flex min-h-full flex-col">
+        <FileUploadRecovery tripId={planner.tripId} canUpload={planner.can('file_upload', planner.trip)} />
         <input ref={inputRef} type="file" multiple className="hidden" onChange={onPickFiles} />
 
         {uploading && (

@@ -1,0 +1,33 @@
+# B03c2 — reference-safe file cleanup and uncertain deletion recovery
+
+Locally qualified closed cleanup foundation. Production remains schema240 and its frozen Cloudflare artifact/source. Migration247, the updated Edge worker and recovery admission are not deployed or enabled. The website/client startup and native Files admission are unchanged. B03c remains in progress; next is B03c3.
+
+## Permanent original-path identity
+
+Migration `20261205001753_family_retained_file_cleanup_barriers.sql` adds a private append-only path ledger. A committed deletion authorization permanently records the original Storage path and its first cleanup job. Existing attempted Trip-file jobs are conservatively imported because the old failure helper could erase the armed flag. There is no duplicate file metadata or byte storage in the ledger. Its primary path key and indexed restricted job foreign key preserve original identity and deletion history.
+
+Claiming an unarmed job does not create a barrier. Restoring before deletion authorization or skipping a referenced original remains possible. Once armed, an original path cannot be reused for a new upload/registration, restored, rebound, or attached through legacy/direct links, day-history links, chat images or media assets. Current live references and retained day history are checked at authorization and completion. Orphan jobs cannot delete a registered file. Registered originals cannot be recreated by an upload after their Storage object disappears, even before arming. New media and upload permission checks share the Trip recovery lock; a concurrent media reference and deletion authorization yield one safe result.
+
+The migration extends the application-owned predicate already used by Supabase Storage policies. It does not require ownership of managed Storage tables or mutate Storage metadata/bytes with SQL. Lock order for the new worker wrappers is recovery lease, Trip, file, cleanup job. Legacy races may refuse transactionally; they do not authorize both restoration/reference insertion and deletion. PostgreSQL session permissions, current Family authority, immutable operation receipts and existing lifecycle contracts remain in effect.
+
+## Uncertain results are held
+
+Armed jobs retain their arm and original owner when the provider or completion reply is lost. Neither the legacy failure helper nor stale-job claiming may clear/reclaim them. Repeated authorization holds instead of issuing another delete. Ordinary due/retry selection excludes every armed job and every barred Trip-file path. Obsolete worker overloads without lease arguments are closed, including to service_role; rollback intentionally leaves them closed.
+
+The new worker first requires the exact v2 cleanup protocol with recovery explicitly admitted. Admission defaults closed through the recovery RPC grant. It uses a separate bounded recovery queue, preserving original worker tokens and spacing probes by five minutes. Present or unknown objects stay held, without another delete. Only a confirmed absent object can finish a lost-result job as `already_gone`, and SQL independently requires absent Storage registration, no retained references and the original lease. Actual deletion and completion remain separate steps; enqueued, claimed, held, retry and dead-letter states never claim reclaimed bytes.
+
+The pinned SDK loses the legacy JSON `statusCode` when Storage returns HTTP400 for a missing object. A bounded metadata probe therefore reads at most16KiB with a timeout, encoded original path and no redirects. Explicit object-not-found semantics are required; generic400/404, missing buckets, denied probes, malformed/oversized replies and service failures remain unknown. No dependency version changed. See [Supabase Storage error codes](https://supabase.com/docs/guides/storage/debugging/error-codes).
+
+Historical attempted jobs whose old code already cleared their arm remain held by the imported path barrier. They are not silently rearmed, deleted again or declared purged; inspecting and repairing those historical exceptions requires a separately reviewed forward repair. A present original after an uncertain attempt also stays held. Rollback succeeds only before any path history exists; it refuses after backfill/arming to prevent discarding that evidence.
+
+## Qualification
+
+36 real SQL/Auth/TOTP/Storage checks pass under a nonsuperuser managed owner, including original actor uploads followed by actor-authorized registration, legacy attempted history, pre-arm restoration/day Undo, booking/media/day holds, concurrent restore/reference races, lease fencing, false completion refusal, real Storage deletion, permanent path retirement, old overload closure and private/default-closed grants. Injected failure rollback, empty rollback/reapply and retained-history rollback refusal pass. Advisors add zero warnings/errors; one INFO unused index is the deliberate foreign-key index on the new ledger.
+
+12 additional checks run the actual networklessly compiled canonical Edge worker against owned real SQL/Auth/TOTP/Storage services. They cover cron authentication/default closure, real deletion, lost delete reply with confirmed-absence reconciliation and zero repeat deletes, a provider failure that leaves the original present, failed metadata probes, lost committed completion reply, preserved tombstones, retained references, and admission closure afterward. 52 worker/provider-response tests pass without skips. Targeted worker/probe TypeScript and lint pass with zero warnings. The Edge entry point is exercised by its actual compiled runtime. No new whole-website/native acceptance is claimed.
+
+All disposable services, networks and temporary credentials are removed. The protected source remains schema187. Prior six pending migration hashes and frozen production artifact remain unchanged. The consumed240 packet still refuses newer migrations. The source boundary retains the complete website/client: six exact new private backend files are classified and only the three changed cleanup files' prior private hashes are updated. Local source/export verification and preservation receipts bind the final commit. No hosted settings, migration, scheduler, Edge function, source publication or external-drive copy changed.
+
+## Next
+
+B03c3 connects complete native active/Trash views and retained individual/bounded partial-bulk originals, including metadata recovery after later Trash or purge. B03c4 covers large-original retention/export; B03d qualifies the full Files release and creates a superseding deployment packet. B04/B07 companion functionality remains separate. TREK v5.2.2 stays deferred. No outside-chat action is needed for the next local unit.

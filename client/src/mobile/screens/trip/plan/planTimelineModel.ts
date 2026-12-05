@@ -259,12 +259,13 @@ export function hotelLegsForDay(
 
 /** The day headline as city pills — a "Tokyo → Kyoto" title becomes two pills with an arrow. */
 export function cityPillsForDay(day: Day | undefined, t: TranslationFn): string[] {
+  if (!day) return []
   const title = day?.title?.trim()
   if (title) {
     const parts = title.split('→').map(p => p.trim()).filter(Boolean)
     if (parts.length > 0) return parts
   }
-  return [t('planner.dayN', { n: day?.day_number ?? 0 })]
+  return day.day_number != null && day.day_number > 0 ? [t('planner.dayN', { n: day.day_number })] : []
 }
 
 export interface UpNext {

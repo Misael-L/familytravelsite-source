@@ -1,15 +1,41 @@
 import api from '../../api/client';
 import { bookingUnitContextRequest, bookingUnitUrl, boundBookingUnit } from './bookingUnitContract';
 import {
-  bookingUnitAnyContext,
   bookingUnitOriginal as bookingUnitIntent,
   checkedBookingUnitOriginalOutcome as checkedBookingUnitOutcome,
   checkedBookingUnitOriginalReceipt as checkedBookingUnitReceipt,
   type BookingUnitOriginal as BookingUnitIntent,
-} from './bookingUnitVersions';
+} from './bookingUnitDispatch';
+import { bookingUnitAnyContext } from './bookingUnitVersions';
+import { transportProposalContext } from './transportProposalContract';
+import { transportFormWorkspace } from './transportWorkspaceContract';
 const path = (p: BookingUnitIntent) => bookingUnitUrl(p.command.scope.trip_id);
 const options = (p: BookingUnitIntent) => ({ headers: { 'X-Idempotency-Key': p.command.operation_id } });
 export const familyBookingUnitRepo = {
+  transportWorkspace: async (trip: string | number, reservation: string, action: 'create' | 'update') => {
+    const raw = (
+      await api.post(
+        bookingUnitUrl(trip) + '/workspace',
+        bookingUnitContextRequest.parse({ reservation_id: reservation, action })
+      )
+    ).data;
+    boundBookingUnit(raw, 16777216);
+    const w = transportFormWorkspace.parse(raw);
+    if (w.context.reservation_id !== reservation || w.context.action !== action)
+      throw new Error('Wrong complete transport opening');
+    return w;
+  },
+  transportContext: async (trip: string | number, reservation: string, action: 'create' | 'update') => {
+    const input = {
+      ...bookingUnitContextRequest.parse({ reservation_id: reservation, action }),
+      protocol: 'family.booking-unit.v7',
+    };
+    const raw = (await api.post(bookingUnitUrl(trip) + '/context', input)).data;
+    boundBookingUnit(raw, 16777216);
+    const c = transportProposalContext.parse(raw);
+    if (c.reservation_id !== reservation || c.action !== action) throw new Error('Wrong complete transport opening');
+    return c;
+  },
   context: async (
     trip: string | number,
     reservation: string,

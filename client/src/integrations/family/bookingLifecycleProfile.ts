@@ -7,7 +7,7 @@ export function bookingLifecycleProfileEnabled(
   site = globalThis.location?.origin
 ): boolean {
   return (
-    [policy.lifecycleCandidate, policy.lifecycleProduction].includes(env[policy.field] as string) &&
+    [policy.lifecycleCandidate, policy.lifecycleProduction, policy.filesCandidate, policy.filesProduction].includes(env[policy.field] as string) &&
     completeBookingProfileEnabled(env, site)
   );
 }

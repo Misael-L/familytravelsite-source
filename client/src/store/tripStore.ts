@@ -1,3 +1,4 @@
+import type { FileWorkspaceSnapshot } from '../integrations/family/fileWorkspaceView'
 import type { BookingLifecycleSnapshot } from '../integrations/family/bookingLifecycleReadContract'
 import { requestStaysRefresh } from './staysRefresh'
 import { captureTripMutation } from './tripActionScope'
@@ -83,6 +84,7 @@ export interface TripStoreState
   files: TripFile[]
   reservations: Reservation[]
   /** Checked Family lifecycle data is published with the complete Trip, never a legacy cache. */
+  familyFileWorkspace: FileWorkspaceSnapshot | null
   familyBookingLifecycle: BookingLifecycleSnapshot | null
   selectedDayId: number | null
   // Places filter (list + map markers). Lives here, not in the sidebar, so the
@@ -141,6 +143,7 @@ export const useTripStore = create<TripStoreState>((set, get) => ({
   files: [],
   reservations: [],
   familyBookingLifecycle: null,
+  familyFileWorkspace: null,
   selectedDayId: null,
   placesFilter: 'all',
   placesCategoryFilter: new Set<string>(),
@@ -177,6 +180,7 @@ export const useTripStore = create<TripStoreState>((set, get) => ({
       files: [],
       reservations: [],
       familyBookingLifecycle: null,
+  familyFileWorkspace: null,
       selectedDayId: null,
       placesFilter: 'all',
       placesCategoryFilter: new Set<string>(),

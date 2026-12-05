@@ -1,4 +1,4 @@
-import { useId } from 'react'
+import { useId, useState } from 'react'
 import { MapPin, Ticket, Check, Paperclip } from 'lucide-react'
 import type { Place, Reservation, Day, TripFile } from '../../types'
 import type { FileManagerState } from './useFileManager'
@@ -8,24 +8,31 @@ import { planFileLinkToggle, runFileLinkRecordStep, type FileLinkField } from '.
 import { DialogHeader, DialogShell, DialogTile, NEUTRAL_TINT } from '../shared/DialogShell'
 import { EditorField, INPUT } from '../shared/dialogParts'
 import { translateApiError } from '../../i18n'
+import { FamilyFileDayLinks } from './FamilyFileDayLinks'
 
 export function AssignModal(S: FileManagerState) {
   const { files, assignFileId, setAssignFileId, t, days, assignments, places, reservations, tripId, handleAssign, refreshFiles } = S
   const labelId = useId()
+  const [linkBusy, setLinkBusy] = useState(false)
+  const canEdit = S.can('file_edit', S.trip)
+  const selectedFile = files.find(f => f.id === assignFileId)
   const close = () => setAssignFileId(null)
   // The file's own column goes through handleAssign, which toasts a failure.
   const toggleLink = async (file: TripFile, field: FileLinkField, targetId: number) => {
-    const step = planFileLinkToggle(file, field, targetId)
-    if (step.kind === 'update') {
-      await handleAssign(file.id, step.data)
-      return
-    }
+    if (linkBusy || !S.can('file_edit', S.trip)) return
+    setLinkBusy(true)
     try {
-      await runFileLinkRecordStep(tripId, file.id, field, targetId, step.kind)
-      refreshFiles()
+      const step = planFileLinkToggle(file, field, targetId)
+      if (step.kind === 'update') await handleAssign(file.id, step.data)
+      else {
+        await runFileLinkRecordStep(tripId, file.id, field, targetId, step.kind)
+        await refreshFiles()
+      }
     } catch (err) {
       // Offline a link record cannot be removed, and the hint says so.
       S.toast.error(translateApiError(t, err, 'files.toast.assignError'))
+    } finally {
+      setLinkBusy(false)
     }
   }
   return (
@@ -48,7 +55,9 @@ export function AssignModal(S: FileManagerState) {
             type="text"
             placeholder={t('files.notePlaceholder')}
             defaultValue={files.find(f => f.id === assignFileId)?.description || ''}
+            disabled={linkBusy || !canEdit}
             onBlur={e => {
+              if (!S.can('file_edit', S.trip)) return
               const val = e.target.value.trim()
               const file = files.find(f => f.id === assignFileId)
               if (file && val !== (file.description || '')) {
@@ -59,6 +68,10 @@ export function AssignModal(S: FileManagerState) {
             className={INPUT}
           />
         </EditorField>
+        {selectedFile && <FamilyFileDayLinks
+          file={selectedFile} canEdit={() => S.can('file_edit', S.trip)} days={days} t={t} refresh={refreshFiles} disabled={linkBusy || !canEdit} onBusyChange={setLinkBusy}
+          onError={err => S.toast.error(translateApiError(t, err, 'files.toast.assignError'))}
+        />}
         <div className="rounded-[16px] bg-surface-secondary p-2">
           {(() => {
             const file = files.find(f => f.id === assignFileId)
@@ -77,7 +90,7 @@ export function AssignModal(S: FileManagerState) {
             const placeBtn = (p: Place, idx: number) => {
               const isLinked = file.place_id === p.id || (file.linked_place_ids || []).includes(p.id)
               return (
-                <button type="button" key={`${p.id}-${idx}`} onClick={() => toggleLink(file, 'place_id', p.id)} style={{
+                <button type="button" key={`${p.id}-${idx}`} disabled={linkBusy || !canEdit} onClick={() => toggleLink(file, 'place_id', p.id)} style={{
                   width: '100%', textAlign: 'start', paddingBlock: 6, paddingInlineEnd: 10, paddingInlineStart: 20, background: isLinked ? 'var(--bg-hover)' : 'none',
                   border: 'none', cursor: 'pointer', fontSize: 'calc(13px * var(--fs-scale-body, 1))', color: 'var(--text-primary)',
                   borderRadius: 8, fontFamily: 'inherit', fontWeight: isLinked ? 600 : 400,
@@ -130,7 +143,7 @@ export function AssignModal(S: FileManagerState) {
               const isLinked = file.reservation_id === r.id || (file.linked_reservation_ids || []).includes(r.id)
               const Icon = TRANSPORT_TYPES.has(r.type) ? transportIcon(r.type) : Ticket
               return (
-                <button type="button" key={r.id} onClick={() => toggleLink(file, 'reservation_id', r.id)} style={{
+                <button type="button" key={r.id} disabled={linkBusy || !canEdit} onClick={() => toggleLink(file, 'reservation_id', r.id)} style={{
                   width: '100%', textAlign: 'start', paddingBlock: 6, paddingInlineEnd: 10, paddingInlineStart: 20, background: isLinked ? 'var(--bg-hover)' : 'none',
                   border: 'none', cursor: 'pointer', fontSize: 'calc(13px * var(--fs-scale-body, 1))', color: 'var(--text-primary)',
                   borderRadius: 8, fontFamily: 'inherit', fontWeight: isLinked ? 600 : 400,

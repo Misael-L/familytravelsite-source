@@ -1,17 +1,19 @@
 import { z } from 'zod';
 import { bookingReviewWorkspaceView } from './bookingReviewWorkspaceContract';
 import { bookingUnitFailure, boundBookingUnit } from './bookingUnitContract';
+import { bookingUnitGeneration } from './bookingUnitDispatch';
 import { captureBookingUnitRequest } from './bookingUnitHandler';
 import {
   bookingUnitReviewIntent,
   bookingUnitReviewOriginalIdentity,
   checkedBookingUnitReviewOutcome,
   checkedBookingUnitReviewReceipt,
-} from './bookingUnitReviewContract';
-import { bookingUnitGeneration } from './bookingUnitVersions';
+} from './bookingUnitReviewDispatch';
 import { NOT_HANDLED } from './listHandler';
 import { FamilyApiError, type FamilyFrontendRepository } from './repository';
 import type { FamilyRequest } from './transport';
+import { transportProposalReviewView } from './transportProposalContract';
+import { transportReviewWorkspace } from './transportWorkspaceContract';
 import { visitCommandFailure } from './visitCommands';
 
 export function createBookingUnitReviewHandler(
@@ -20,7 +22,7 @@ export function createBookingUnitReviewHandler(
 ) {
   return async (request: FamilyRequest) => {
     const match = request.pathname.match(
-      /^\/trips\/([^/]+)\/family\/booking-unit-review\/(view|commands|outcome|cancel)$/
+      /^\/trips\/([^/]+)\/family\/booking-unit-review\/(workspace|view|commands|outcome|cancel)$/
     );
     if (!match) return NOT_HANDLED;
     if (request.method !== 'POST' || request.query.size || request.headers?.['x-base-updated-at'])
@@ -29,6 +31,14 @@ export function createBookingUnitReviewHandler(
       boundBookingUnit(request.body, 32768);
       const action = match[2],
         target = await captureBookingUnitRequest(repo, request, match[1], action, options);
+      if (action === 'workspace') {
+        z.object({}).strict().parse(request.body);
+        const w = transportReviewWorkspace.parse(
+          await target.call('get_family_transport_review_workspace_v1', { p_trip_id: target.trip }, 16777216)
+        );
+        target.checkScope(w.scope);
+        return w;
+      }
       if (action === 'view') {
         const parsed = z
           .union([
@@ -41,6 +51,7 @@ export function createBookingUnitReviewHandler(
                   'family.booking-unit.v4',
                   'family.booking-unit.v5',
                   'family.booking-unit.v6',
+                  'family.booking-unit.v7',
                 ]),
               })
               .strict(),
@@ -49,7 +60,7 @@ export function createBookingUnitReviewHandler(
         if (!parsed.success) bookingUnitFailure('Use the complete booking review read.');
         const input = parsed.data;
         const version = 'protocol' in input ? bookingUnitGeneration({ format: input.protocol }) : 1;
-        const view = bookingReviewWorkspaceView.parse(
+        const view = (version === 7 ? transportProposalReviewView : bookingReviewWorkspaceView).parse(
           await target.call(`get_family_booking_unit_review_view_v${version}`, { p_trip_id: target.trip }, 16777216)
         );
         if (view.format !== `family.booking-unit-review-view.v${version}`)
@@ -68,9 +79,11 @@ export function createBookingUnitReviewHandler(
         const o = checkedBookingUnitReviewOutcome(
           p,
           await target.call(
-            p.format === 'family.booking-unit-review-intent.v6'
-              ? 'get_family_booking_unit_review_outcome_v6'
-              : 'get_family_booking_unit_review_outcome_v2',
+            p.format === 'family.booking-unit-review-intent.v7'
+              ? 'get_family_booking_unit_review_outcome_v7'
+              : p.format === 'family.booking-unit-review-intent.v6'
+                ? 'get_family_booking_unit_review_outcome_v6'
+                : 'get_family_booking_unit_review_outcome_v2',
             { p_command: c, p_cancel: cancel }
           )
         );

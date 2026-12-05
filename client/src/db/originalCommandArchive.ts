@@ -18,7 +18,9 @@ export type OriginalCommandDomain =
   | 'stay_management'
   | 'booking_units'
   | 'booking_unit_reviews'
-  | 'booking_lifecycle';
+  | 'booking_lifecycle'
+  | 'plan_governance'
+  | 'file_selection';
 type Domains = Record<OriginalCommandDomain, OriginalCommandEntry[]>;
 const emptyDomains = (): Domains => ({
   booking_creation: [],
@@ -29,6 +31,8 @@ const emptyDomains = (): Domains => ({
   booking_units: [],
   booking_unit_reviews: [],
   booking_lifecycle: [],
+  plan_governance: [],
+  file_selection: [],
 });
 const object = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
 function validEntries(value: unknown, lifecycle = false): value is OriginalCommandEntry[] {
@@ -104,8 +108,19 @@ const bookingArchiveFields: readonly OriginalCommandDomain[] = [
 archiveFields.set('family.original-command-archive.v8', bookingArchiveFields);
 archiveFields.set('family.original-command-archive.v9', bookingArchiveFields);
 archiveFields.set('family.original-command-archive.v10', [...bookingArchiveFields, 'booking_lifecycle']);
+archiveFields.set('family.original-command-archive.v11', [
+  ...bookingArchiveFields,
+  'booking_lifecycle',
+  'plan_governance',
+]);
+archiveFields.set('family.original-command-archive.v12',[...bookingArchiveFields,'booking_lifecycle','plan_governance','file_selection']);
+function governanceDomains(domains:Domains){const {file_selection:_files,...legacy}=domains;return legacy;}
+function lifecycleDomains(domains: Domains) {
+  const { plan_governance: _governance, file_selection:_files, ...legacy } = domains;
+  return legacy;
+}
 function legacyDomains(domains: Domains) {
-  const { booking_lifecycle: _lifecycle, ...legacy } = domains;
+  const { booking_lifecycle: _lifecycle, plan_governance: _governance, file_selection:_files, ...legacy } = domains;
   return legacy;
 }
 function archiveDomains(a: Record<string, unknown>): Domains | null {
@@ -119,7 +134,11 @@ function archiveDomains(a: Record<string, unknown>): Domains | null {
     !fields ||
     Object.keys(a).sort().join(',') !== ['format', ...fields].sort().join(',') ||
     !fields.every((key) =>
-      validEntries(a[key], a.format === 'family.original-command-archive.v10' && key === 'booking_lifecycle')
+      validEntries(
+        a[key],
+        ['family.original-command-archive.v10', 'family.original-command-archive.v11','family.original-command-archive.v12'].includes(String(a.format)) &&
+          key === 'booking_lifecycle'
+      )
     )
   )
     return null;
@@ -250,13 +269,20 @@ export function originalCommandMetadata(
     domain === 'booking_lifecycle' ||
     prior === 'family.original-command-archive.v10' ||
     domains.booking_lifecycle.length > 0;
-  const archive = lifecycle
-    ? { format: 'family.original-command-archive.v10', ...domains }
-    : conversion
-      ? { format: 'family.original-command-archive.v9', ...legacyDomains(domains) }
-      : ordinaryArchiveRequired(domains, prior)
-        ? { format: 'family.original-command-archive.v8', ...legacyDomains(domains) }
-        : legacyArchive(domains, prior, domain, entries);
+  const governance =
+    domain === 'plan_governance' ||
+    prior === 'family.original-command-archive.v11' ||
+    domains.plan_governance.length > 0;
+  const files=domain==='file_selection'||prior==='family.original-command-archive.v12'||domains.file_selection.length>0;
+  const archive = files ? {format:'family.original-command-archive.v12',...domains}: governance
+    ? { format: 'family.original-command-archive.v11', ...governanceDomains(domains) }
+    : lifecycle
+      ? { format: 'family.original-command-archive.v10', ...lifecycleDomains(domains) }
+      : conversion
+        ? { format: 'family.original-command-archive.v9', ...legacyDomains(domains) }
+        : ordinaryArchiveRequired(domains, prior)
+          ? { format: 'family.original-command-archive.v8', ...legacyDomains(domains) }
+          : legacyArchive(domains, prior, domain, entries);
   const result: SyncMeta = {
     tripId: ORIGINAL_COMMAND_ARCHIVE_KEY,
     status: 'idle',

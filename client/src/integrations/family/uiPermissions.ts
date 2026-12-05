@@ -1,10 +1,11 @@
 import { isTransportReservationType } from '@trek/shared';
 import { create } from 'zustand';
 import { hasReadOnlySession } from '../../db/readOnlySession';
-import type { FamilyControllerValue } from './controllerContext';
 import { currentPlannerBookingPort } from '../../repo/plannerBookingPort';
+import type { FamilyControllerValue } from './controllerContext';
 import { writeModeForCapability } from './legacy/pages/familyTripWorkspace/workspaceGovernanceModel';
 import { isFamilyFrontendActive } from './runtime';
+const directOnlyActions = new Set(['todo_edit', 'packing_edit']);
 const capabilities: Record<string, string> = {
   day_edit: 'trip.schedule.manage',
   place_edit: 'trip.places.manage',
@@ -26,25 +27,35 @@ export type FamilyPermissionController = Pick<FamilyControllerValue, 'gov'> &
     isCurrent?: () => boolean;
     supportsAction?: (action: string) => boolean;
     manualTransport?: () => boolean;
+    transportProposals?: () => boolean;
   };
 export const useFamilyUiPermissions = create<{ controller: FamilyPermissionController | null }>(() => ({
   controller: null,
 }));
+function publishedDirect(gov: FamilyPermissionController['gov'], key: string) {
+  return gov.layer === 'published' && gov.actionOutcomes[key] === 'direct';
+}
 export function familyCanDo(action: string, controller: FamilyPermissionController | null) {
   if (hasReadOnlySession()) return false;
   if (!controller || controller.isCurrent?.() === false || controller.supportsAction?.(action) === false) return false;
   const key = capabilities[action];
   if (!key) return false;
   const gov = controller.gov;
-  if (action === 'reservation_edit' && gov.layer === 'published' &&
-      gov.actionOutcomes[key] === 'propose' && currentPlannerBookingPort()?.proposalMode === true) return true;
+  if (['file_upload', 'file_edit'].includes(action)) return publishedDirect(gov, key);
+  if (
+    action === 'reservation_edit' &&
+    gov.layer === 'published' &&
+    gov.actionOutcomes[key] === 'propose' &&
+    currentPlannerBookingPort()?.proposalMode === true
+  )
+    return true;
   if (action === 'trip_assign_dates')
     return (
       gov.layer === 'published' &&
       gov.actionOutcomes['trip.metadata.edit'] === 'direct' &&
       gov.actionOutcomes['trip.schedule.manage'] === 'direct'
     );
-  if (action === 'todo_edit' || action === 'packing_edit') return gov.actionOutcomes[key] === 'direct';
+  if (directOnlyActions.has(action)) return gov.actionOutcomes[key] === 'direct';
   const mode = writeModeForCapability({
     layer: gov.layer,
     outcome: gov.actionOutcomes[key] ?? 'deny',
@@ -58,22 +69,35 @@ export function familyCanDo(action: string, controller: FamilyPermissionControll
 export function transportPlannerActionsAvailable(): boolean {
   if (!isFamilyFrontendActive()) return true;
   const c = useFamilyUiPermissions.getState().controller;
-  return !hasReadOnlySession() && c?.isCurrent?.() === true && c.manualTransport?.() === true &&
-    c.gov.layer === 'published' && c.gov.actionOutcomes['trip.schedule.manage'] === 'direct' &&
-    c.gov.actionOutcomes['trip.reservations.manage'] === 'direct';
+  return (
+    !hasReadOnlySession() &&
+    c?.isCurrent?.() === true &&
+    c.manualTransport?.() === true &&
+    c.gov.layer === 'published' &&
+    (c.transportProposals?.() === true
+      ? ['direct', 'propose'].includes(c.gov.actionOutcomes['trip.reservations.manage'])
+      : c.gov.actionOutcomes['trip.schedule.manage'] === 'direct' &&
+        c.gov.actionOutcomes['trip.reservations.manage'] === 'direct')
+  );
 }
 export const automatedTransportActionsAvailable = () => !isFamilyFrontendActive();
 
 /** Complete proposal forms do not admit legacy inline status, title or delete mutations. */
 export function familyBookingProposalOnly(): boolean {
   const c = useFamilyUiPermissions.getState().controller;
-  return currentPlannerBookingPort()?.proposalMode === true && c?.gov.layer === 'published' &&
-    c.gov.actionOutcomes['trip.reservations.manage'] === 'propose';
+  return (
+    currentPlannerBookingPort()?.proposalMode === true &&
+    c?.gov.layer === 'published' &&
+    c.gov.actionOutcomes['trip.reservations.manage'] === 'propose'
+  );
 }
 
-export function familyReservationEditable(reservation: { type: string }): boolean {
-  return (
-    (!isTransportReservationType(reservation.type) || (reservation.type !== 'transit' && transportPlannerActionsAvailable())) &&
-    familyCanDo('reservation_edit', useFamilyUiPermissions.getState().controller)
-  );
+export function familyReservationEditable(reservation: { type: string; family_transport_document?: unknown }): boolean {
+  if (isTransportReservationType(reservation.type)) {
+    if (reservation.type === 'transit' || !transportPlannerActionsAvailable()) return false;
+    const c = useFamilyUiPermissions.getState().controller;
+    if (c?.transportProposals?.() === true && c.gov.actionOutcomes['trip.reservations.manage'] === 'propose')
+      return !!reservation.family_transport_document;
+  }
+  return familyCanDo('reservation_edit', useFamilyUiPermissions.getState().controller);
 }

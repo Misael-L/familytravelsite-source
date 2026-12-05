@@ -9,13 +9,24 @@ import { bookingReviewPerson } from './bookingReviewPresentation';
 import type { BookingReviewWorkspaceView } from './bookingReviewWorkspaceContract';
 import type { BookingReviewWorkspacePort, BookingReviewWorkspaceSession } from './bookingReviewWorkspacePort';
 import { FamilyPlannerTaskRecovery } from './FamilyPlannerTaskRecovery';
+import { FamilyTransportProposalReview } from './FamilyTransportProposalReview';
 import { useFamilyPlannerController } from './plannerControllerContext';
 export function FamilyBookingReviewEntry() {
   const controller = useFamilyPlannerController(),
     publication = controller?.publication,
     port = controller?.owner.bookingReview;
-  return port && publication?.current() && publication.layer === 'published' ? (
-    <FamilyBookingReview key={publication.trip} port={port} tripId={publication.trip} />
+  const transport = controller?.owner.transportProposals;
+  return publication?.current() && publication.layer === 'published' ? (
+    <>
+      {port && <FamilyBookingReview key={publication.trip} port={port} tripId={publication.trip} />}
+      {transport && (
+        <FamilyTransportProposalReview
+          key={'transport/' + publication.trip}
+          port={transport}
+          tripId={publication.trip}
+        />
+      )}
+    </>
   ) : null;
 }
 /** One dialog and one durable session for the shared desktop and phone entry. */

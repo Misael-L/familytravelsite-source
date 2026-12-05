@@ -1,0 +1,177 @@
+{
+  "format": "family-b02g4c3-automation-capabilities.v1",
+  "date": "2026-12-04",
+  "unit": "B02g4c3",
+  "status": "locally_qualified_remaining_automation_and_capability_contexts",
+  "code_commit": "ac7b39615cc488381fa7c3c575eed408196a4520",
+  "baseline_commit": "5cbcc18d869d1fc14720a879b9c88be0d85a5970",
+  "qualified_scope": [
+    "Configured Family parsing remains the local deterministic extractor with durable source-owned async jobs. Absent/no-ai modes remain accepted. Explicit fallback-on-empty/force-ai requests refuse rather than silently downgrading to local parsing. Unknown or duplicate modes refuse before source retention or job creation.",
+    "Client Family adapter discovery still declares bookingImport=false, aiParsing=false, images=false and no active plugin/place-detail/warning providers. Automated transit and plugin API/LLM service calls remain unconnected; no external provider is activated.",
+    "Plugin reads bind to the existing private read-session lifecycle and a request generation. Logout/private-session retirement clears the volatile feed and brokered sessions, and retires late successes/failures. A newer empty Family response wins; older responses cannot purge a successor session.",
+    "Current manual transport Direct/Propose, retained import confirmation/recovery and native governance candidates retain their previous qualifications. Generic legacy writers, AI/providers and automated transit remain unadmitted. Native default startup and public import admission are unchanged.",
+    "All configured B02g4 context candidates are locally qualified; complete requested import/release qualification remains B02g5 and depends on B02h with B03/B04 companions. B03 local file implementation is the next dependency, using existing B01/S06 preparation."
+  ],
+  "capability_inventory": [
+    {
+      "area": "local booking extraction",
+      "implementation": "bookingImportJobs + family-backend booking-import extractor",
+      "state": "configured internal deterministic no-ai path",
+      "native_admission": "held pending full B02g5/companions"
+    },
+    {
+      "area": "manual transport and Direct/Propose",
+      "implementation": "B02g4a/B02g4b candidate ports, coherent contexts, retained import binding",
+      "state": "previous local candidate qualification retained",
+      "native_admission": "unchanged; explicit optional candidate only"
+    },
+    {
+      "area": "general typed governance",
+      "implementation": "B02g4c1 closed SQL plus B02g4c2 native original recovery",
+      "state": "previous local candidate qualification retained",
+      "native_admission": "unchanged and held"
+    },
+    {
+      "area": "AI/fallback/image parsing",
+      "implementation": "client Family health/LLM declarations and extraction mode validation",
+      "state": "unconfigured; explicit requests refuse before parsing"
+    },
+    {
+      "area": "automated transit",
+      "implementation": "automatedTransportActionsAvailable and absent transit service routes",
+      "state": "unconfigured/unavailable; manual document paths remain separate"
+    },
+    {
+      "area": "plugin contributions",
+      "implementation": "empty Family discovery and lifecycle-bound plugin feed",
+      "state": "unconfigured; no provider is activated"
+    },
+    {
+      "area": "document/provider activation and newer upstream features",
+      "implementation": "B03/B04 and later upstream plan phases",
+      "state": "outside this qualification; no activation inferred"
+    }
+  ],
+  "validation": {
+    "client_tests": 2105,
+    "client_test_files": 72,
+    "client_skipped": 0,
+    "new_plugin_race_cases": 4,
+    "reproduced_plugin_failures_before_fix": 4,
+    "new_capability_mode_cases": 18,
+    "focused_parser_plugin_capability_tests": 37,
+    "client_TypeScript": "passed_8192_MiB_heap",
+    "strict_targeted_ESLint": "passed_zero_warnings",
+    "application_handler_lint": {
+      "no_new_diagnostics": true,
+      "baseline": 8,
+      "current": 8,
+      "baseline_complexity": [
+        22,
+        39
+      ],
+      "current_complexity": [
+        22,
+        38
+      ],
+      "exact_import_mode_patch_only": true
+    },
+    "application_handler_exact_patch": "one helper import and one extraction-mode validation call; all other handler bytes unchanged",
+    "source_contract_checks": 66,
+    "independent_source_verification": "recorded in local source-validation.json before preservation",
+    "new_SQL_migrations": 0,
+    "new_backend_files": 0,
+    "new_browser_checks": 0,
+    "new_real_service_checks": 0,
+    "new_advisor_scan": false,
+    "inherited_database_baseline": "unchanged closed241/242/243 and B02g4c1 proof",
+    "hosted_acceptance": false,
+    "physical_phone_or_official_app_acceptance": false,
+    "logs": {
+      "client-tests.json": {
+        "path": "/private/tmp/family-b02g4c3-automation-20261204/client-tests.json",
+        "bytes": 665691,
+        "sha256": "fe8b7ac10dcc5264034f50c5952401fc003a7bfd80a800b41d47a72fe9e9d1a4"
+      },
+      "test-selection.json": {
+        "path": "/private/tmp/family-b02g4c3-automation-20261204/test-selection.json",
+        "bytes": 8780,
+        "sha256": "c32ac5a524a988ee6cfd07c4cf35e19364637ab02579826b983e5483eb998135"
+      },
+      "first-tests.log": {
+        "path": "/private/tmp/family-b02g4c3-automation-20261204/first-tests.log",
+        "bytes": 483,
+        "sha256": "30af9ad2deb1aaa8755cf5e504bb83e06d60e0c81c80debe2c670ac7bedd75c2"
+      },
+      "plugin-before.log": {
+        "path": "/private/tmp/family-b02g4c3-automation-20261204/plugin-before.log",
+        "bytes": 4876,
+        "sha256": "dcc48856ad5f6f3b14bc09b720badd1336040a8ca318c070082016b8402612b7"
+      },
+      "tsc.log": {
+        "path": "/private/tmp/family-b02g4c3-automation-20261204/tsc.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "lint.log": {
+        "path": "/private/tmp/family-b02g4c3-automation-20261204/lint.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "application-lint-proof.json": {
+        "path": "/private/tmp/family-b02g4c3-automation-20261204/application-lint-proof.json",
+        "bytes": 199,
+        "sha256": "a42c50daff3c20ca07dee0cbfb46422eabde7ae494d970e35a509b98a9966e0e"
+      },
+      "application-lint-baseline.stdout.json": {
+        "path": "/private/tmp/family-b02g4c3-automation-20261204/application-lint-baseline.stdout.json",
+        "bytes": 46592,
+        "sha256": "1bf3d3d3ba114c05d08404ada7f0c0b348742d0a1b8b8ea141f481b15827d8f8"
+      },
+      "application-lint-current.stdout.json": {
+        "path": "/private/tmp/family-b02g4c3-automation-20261204/application-lint-current.stdout.json",
+        "bytes": 46560,
+        "sha256": "7f7cced1b43c30bde072da0cd19ea4b9913d48977f0cf5c6ed5d5ebd0e9d9b58"
+      },
+      "code-review.json": {
+        "path": "/private/tmp/family-b02g4c3-automation-20261204/code-review.json",
+        "bytes": 1635,
+        "sha256": "8d6dbcd6e9b2520e4269271597ece395694b3c3a0426c50711d9d9097a74b755"
+      },
+      "source-tests.json": {
+        "path": "/private/tmp/family-b02g4c3-automation-20261204/source-tests.json",
+        "bytes": 327,
+        "sha256": "57f204290a481a5c3c402a4862105fd13406cfdd17d56b7151c2841bde6f847b"
+      },
+      "source-tests.log": {
+        "path": "/private/tmp/family-b02g4c3-automation-20261204/source-tests.log",
+        "bytes": 463,
+        "sha256": "24e8d2bfb226dc747f5dce3305d7f79a95b6f76c5d8badced633da73a263d81f"
+      },
+      "reviewed-application-sha256.json": {
+        "path": "/private/tmp/family-b02g4c3-automation-20261204/reviewed-application-sha256.json",
+        "bytes": 605,
+        "sha256": "e587dd4bfbf5e273d640cb48767226bdea20878a9bb36437b5149bc72ece9449"
+      }
+    }
+  },
+  "source_scope": {
+    "previous_private_exclusions": 1031,
+    "new_private_exclusions": 0,
+    "all_five_reviewed_client_files_retained": true
+  },
+  "handover": "docs/family-integration/automation-capability-qualification.md",
+  "local_stage": "/private/tmp/family-b02g4c3-automation-20261204",
+  "source_published": false,
+  "hosted_changes": false,
+  "execution_ready": false,
+  "production_schema": 240,
+  "next_unit": "B03",
+  "release_prerequisites": [
+    "B03",
+    "B04",
+    "B02h",
+    "B02g5"
+  ],
+  "TREK_522_deferred": true
+}

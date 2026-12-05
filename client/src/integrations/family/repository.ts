@@ -598,6 +598,11 @@ export class FamilyFrontendRepository {
       String(trash)
     );
   }
+  rememberObservedFiles(trip: string, files: Array<{ id: string; tripId: string; storagePath: string }>) {
+    this.captureContext(trip, { revision: false }).assertCurrent();
+    if (files.some((f) => f.tripId !== trip)) throw new FamilyApiError(409, 'file_scope', 'File scope changed.');
+    for (const row of files) this.fileReferences.set(row.id, { tripId: trip, storagePath: row.storagePath });
+  }
   async observeFile(key: number | string) {
     const context = this.captureContext(),
       v = this.knownViews();

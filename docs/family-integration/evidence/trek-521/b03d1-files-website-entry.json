@@ -1,0 +1,158 @@
+{
+  "format": "family-b03d1-files-website.v1",
+  "unit": "B03d1",
+  "status": "locally_qualified_not_admitted",
+  "date": "2026-12-04",
+  "implementation_commit": "c75f31ac60e11f6e584de5ab6f8eb941a60a5f71",
+  "candidate_schema": 248,
+  "build_runtime_commit": "54dbcde966a4c7b9e60205a81291e39c6733bfc4",
+  "browser_checks": 20,
+  "browser_profiles": [
+    "desktop",
+    "phone"
+  ],
+  "checks": [
+    {
+      "profile": "desktop",
+      "label": "ordinary password and TOTP startup"
+    },
+    {
+      "profile": "desktop",
+      "label": "complete empty active and Trash workspace"
+    },
+    {
+      "profile": "desktop",
+      "label": "native upload recovery and real Edge finalization"
+    },
+    {
+      "profile": "desktop",
+      "label": "observed native metadata command"
+    },
+    {
+      "profile": "desktop",
+      "label": "native star commits with a deliberately lost reply"
+    },
+    {
+      "profile": "desktop",
+      "label": "cold original outcome recovery without a second metadata execution"
+    },
+    {
+      "profile": "desktop",
+      "label": "native Trash retains the original"
+    },
+    {
+      "profile": "desktop",
+      "label": "native Restore with one complete workspace"
+    },
+    {
+      "profile": "desktop",
+      "label": "native Empty Trash reports queued deletion without removing bytes"
+    },
+    {
+      "profile": "desktop",
+      "label": "viewport fit"
+    },
+    {
+      "profile": "phone",
+      "label": "ordinary password and TOTP startup"
+    },
+    {
+      "profile": "phone",
+      "label": "complete empty active and Trash workspace"
+    },
+    {
+      "profile": "phone",
+      "label": "native upload recovery and real Edge finalization"
+    },
+    {
+      "profile": "phone",
+      "label": "observed native metadata command"
+    },
+    {
+      "profile": "phone",
+      "label": "native star commits with a deliberately lost reply"
+    },
+    {
+      "profile": "phone",
+      "label": "cold original outcome recovery without a second metadata execution"
+    },
+    {
+      "profile": "phone",
+      "label": "native Trash retains the original"
+    },
+    {
+      "profile": "phone",
+      "label": "native Restore with one complete workspace"
+    },
+    {
+      "profile": "phone",
+      "label": "native Empty Trash reports queued deletion without removing bytes"
+    },
+    {
+      "profile": "phone",
+      "label": "viewport fit"
+    }
+  ],
+  "artifact_manifest_sha256": "087141a226a727ee7ed95774bbb44376ad5ec287d1368ec8ad60f36cd0e64b74",
+  "App_inputs_sha256": "cc05ef3977e643df618b917fb3617d1704949e4ba0dc8fc3db01e3340b3534e8",
+  "synthetic_publishable_key": true,
+  "default_App_bootstrap_exercised": true,
+  "actual_SQL_Auth_Storage_Edge": true,
+  "queued_original_bytes_retained": true,
+  "unexpected_http_errors": 0,
+  "client_tests": 409,
+  "client_files": 10,
+  "client_skips": 0,
+  "typescript_passed": true,
+  "lint_errors": 0,
+  "lint_additional_warnings": 0,
+  "source_contracts": 66,
+  "cleanup": {
+    "format": "family-b03d1-cleanup-audit.v1",
+    "complete": true,
+    "runs": [
+      "website-diagnostic-a",
+      "website-diagnostic-b",
+      "website-diagnostic-c",
+      "website-diagnostic-d",
+      "website-diagnostic-e",
+      "website-diagnostic-f",
+      "website-diagnostic-g",
+      "website-diagnostic-h",
+      "website-diagnostic-i",
+      "website-diagnostic-j",
+      "website-diagnostic-k",
+      "website-qualified"
+    ],
+    "owned_containers_absent": 84,
+    "owned_networks_absent": 12,
+    "temporary_credentials_absent": true,
+    "source_marker_unchanged": true,
+    "source_schema": 187,
+    "qualified_runs": [
+      "website-qualified"
+    ],
+    "hosted_changes": false
+  },
+  "reviewed_inputs_sha256": {
+    "client/corePrimaryProfiles.json": "c9fc5b5e032c62ca861f1de312b30ab52a547bb59ea4a5cb298d68d0f327aa7e",
+    "client/publicClientConfig.mjs": "d1054c9bc1f4e0ee9d9d7d26cb418f9a64568a740142c59a92c711bff8f6a5b7",
+    "client/src/integrations/family/bookingLifecycleProfile.ts": "3fb954db08ba1c1e3c0a4ef1f73c8516b72604f8fe2c0661214928397f2d053a",
+    "client/src/integrations/family/completeBookingProfile.ts": "43eee9463e5005a4bf44dc28264701955635e86a2e6c2e2367ecd8c05aabe2e0",
+    "client/src/integrations/family/completeFilesProfile.test.ts": "aa09467489fc4bbb6320eebeac5134325be75e9b5b88401d8d000149e0982d97",
+    "client/src/integrations/family/completeFilesProfile.ts": "191bf9dfcbeb4240e5dac24936e0a462a148428f68a6741096eba1aa490c76d3",
+    "client/src/integrations/family/completePlannerProfile.ts": "ddeb767232d5e03403723f83dc62f2ebcf965d42613c236114a8161b2ee24091",
+    "client/src/integrations/family/coreHttpsPlannerPackingBoundary.ts": "ed9341a6a3682a6207dbcf13caa7d54b369ccb54cda8da2dac69cbf52efda8a2",
+    "client/src/integrations/family/corePrimaryProfile.ts": "521ee2a462836faf2cc4d0b447ff8d1e50a23006640cdb6b1c0133ad28db5792",
+    "client/src/integrations/family/fileSdkBoundary.ts": "97c1f0a30ae60989c3779ad31ee77e9eddad4b06fbaf5c3c8c3802dc3143be4d",
+    "client/src/integrations/family/plannerBootstrap.ts": "4c22b3f0e56a3b67cadea94dd32b27b95917c8e52a5016eec114b563fee33884",
+    "client/src/mobile/screens/trip/tabs/MFilesTab.tsx": "871c162ac5f370f04fd9752761a27f2173aff4a259625484e08a358e95cf32fd",
+    "client/tests/browser/files-website/run.mjs": "b53b74e5692cace437c8b6dcb0b56eb441c00fc68d7afba3d0aeec5efd93b112",
+    "client/tests/unit/family/publicClientConfig.test.ts": "7d1364b60d609d9aeb024f00f985570df4acc47be6e7298911a7f532f8a62843",
+    "supabase/tests/file_website_candidate_http.py": "aacfa9690b58dca68958b892505fbc5bb34e118c3de7adbbae354a1ca7c91784"
+  },
+  "new_migrations": [],
+  "hosted_changes": false,
+  "execution_ready": false,
+  "next_unit": "B03d2"
+}

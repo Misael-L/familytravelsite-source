@@ -169,7 +169,7 @@ export function DayReorderPopup({ isOpen, days, t, locale, onReorder, onAddDay, 
               </span>
               <div className="min-w-0 flex-1">
                 <h3 id={titleId} className="m-0 font-bold leading-snug text-content" style={fs(15, 'subtitle')}>{asking.title}</h3>
-                <p id={bodyId} className="m-0 mt-0.5 text-content-muted" style={fs(12.5, 'body')}>{t('dayplan.deleteDayBody')}</p>
+                <p id={bodyId} className="m-0 mt-0.5 text-content-muted" style={fs(12.5, 'body')}>{asking.body ?? t('dayplan.deleteDayBody')}</p>
               </div>
             </div>
             <DayImpactList lines={asking.lines} label={asking.title} />

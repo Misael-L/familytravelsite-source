@@ -13,19 +13,22 @@ type Value =
   | ['bigint', string]
   | ['ref', number];
 type Entries = Array<[string, Value]>;
+export type OriginalBinarySink = {
+  maxBytes: number;
+  write: (blob: Blob) => Promise<{ segment: number; sha256: string }>;
+};
 type Node =
   | { kind: 'object'; prototype: 'object' | 'null'; entries: Entries }
   | { kind: 'array'; length: number; entries: Entries }
   | { kind: 'date'; milliseconds: Value }
-  | {
+  | ({
       kind: 'blob' | 'file' | 'array-buffer';
-      bytes: string;
       size: number;
       sha256: string;
       type?: string;
       name?: string;
       lastModified?: number;
-    };
+    } & ({ bytes: string } | { segment: number }));
 export class OriginalWorkExportError extends Error {
   constructor(
     message = 'This original work cannot be exported without losing data or exposing credentials. Nothing was removed.'
@@ -34,6 +37,9 @@ export class OriginalWorkExportError extends Error {
     this.name = 'OriginalWorkExportError';
   }
 }
+/** Only this failure permits a retry using the separate-binary preservation format. */
+export class OriginalWorkBoundError extends OriginalWorkExportError {}
+export class OriginalWorkBinaryBoundError extends OriginalWorkBoundError {}
 const secretKey =
   /^(authorization|cookie|setcookie|accesstoken|refreshtoken|apikey|servicerolekey|secretkey|password)$/i;
 const secretText =
@@ -71,7 +77,7 @@ function primitive(value: unknown, text: (value: string) => string): Value | nul
   return null;
 }
 /** Graph references preserve cycles, shared identity, undefined and sparse-array slots. */
-export async function encodeOriginalWork(value: unknown, assertCurrent: () => void) {
+export async function encodeOriginalWork(value: unknown, assertCurrent: () => void, sink?: OriginalBinarySink) {
   const nodes: Node[] = [],
     seen = new Map<object, number>();
   let binaryBytes = 0,
@@ -79,7 +85,7 @@ export async function encodeOriginalWork(value: unknown, assertCurrent: () => vo
   const budget = (bytes: number) => {
     estimatedBytes += bytes;
     if (estimatedBytes > ORIGINAL_WORK_MAX_BYTES)
-      throw new OriginalWorkExportError('The original-work export exceeds its bound. Nothing was removed.');
+      throw new OriginalWorkBoundError('The original-work export exceeds its bound. Nothing was removed.');
   };
   const text = (value: string) => {
     safeText(value);
@@ -91,9 +97,22 @@ export async function encodeOriginalWork(value: unknown, assertCurrent: () => vo
     const isBlob = value instanceof Blob;
     const size = isBlob ? value.size : (arrayBuffer ?? 0);
     binaryBytes += size;
-    if (binaryBytes > ORIGINAL_WORK_MAX_BINARY_BYTES)
-      throw new OriginalWorkExportError('The binary original-work export exceeds its bound. Nothing was removed.');
-    budget(Math.ceil(size / 3) * 4 + 200);
+    if (binaryBytes > (sink?.maxBytes ?? ORIGINAL_WORK_MAX_BINARY_BYTES))
+      throw new OriginalWorkBinaryBoundError('The binary original-work export exceeds its bound. Nothing was removed.');
+    budget(sink ? 200 : Math.ceil(size / 3) * 4 + 200);
+    const file = typeof File !== 'undefined' && value instanceof File ? value : null;
+    const metadata = {
+      kind: file ? 'file' as const : isBlob ? 'blob' as const : 'array-buffer' as const,
+      size,
+      ...(isBlob ? { type: text(value.type) } : {}),
+      ...(file ? { name: text(file.name), lastModified: file.lastModified } : {}),
+    };
+    if (sink) {
+      const blob = isBlob ? value : new Blob([ArrayBuffer.prototype.slice.call(value, 0)]);
+      const stored = await sink.write(blob);
+      assertCurrent();
+      return { ...metadata, ...stored };
+    }
     const bytes = new Uint8Array(isBlob ? await value.arrayBuffer() : ArrayBuffer.prototype.slice.call(value, 0));
     assertCurrent();
     safeText(new TextDecoder().decode(bytes));
@@ -104,14 +123,10 @@ export async function encodeOriginalWork(value: unknown, assertCurrent: () => vo
       b.toString(16).padStart(2, '0')
     ).join('');
     assertCurrent();
-    const file = typeof File !== 'undefined' && value instanceof File ? value : null;
     return {
-      kind: file ? 'file' : isBlob ? 'blob' : 'array-buffer',
+      ...metadata,
       bytes: encoded,
-      size,
       sha256,
-      ...(isBlob ? { type: text(value.type) } : {}),
-      ...(file ? { name: text(file.name), lastModified: file.lastModified } : {}),
     };
   }
   async function entries(value: object, depth: number): Promise<Node> {

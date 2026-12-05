@@ -1,0 +1,1376 @@
+{
+  "create_context": {
+    "days": [
+      {
+        "id": "e9323403-7c40-4ed3-bd6b-53e6ad3bf2ba",
+        "trip_id": "27117a15-6219-49fb-9ae2-9363f4b54839",
+        "civil_day": null,
+        "day_index": 1
+      },
+      {
+        "id": "3f51f39e-716c-46d7-999d-6b3b11f5a66a",
+        "trip_id": "27117a15-6219-49fb-9ae2-9363f4b54839",
+        "civil_day": null,
+        "day_index": 2
+      },
+      {
+        "id": "65a5fba8-d688-43b8-8250-aa16c30dae87",
+        "trip_id": "27117a15-6219-49fb-9ae2-9363f4b54839",
+        "civil_day": null,
+        "day_index": 3
+      }
+    ],
+    "scope": {
+      "layer": "published",
+      "trip_id": "27117a15-6219-49fb-9ae2-9363f4b54839",
+      "user_id": "028b585c-7770-4f0d-9426-d8eb44b932a6",
+      "version": 1,
+      "family_id": "f073d41c-b216-444d-b5c3-c4134b156251",
+      "person_id": "23772f5e-b26e-4c49-a401-3905e43bb781",
+      "session_id": "9a9cb8b3-2095-4c27-aad4-1c70adee04da"
+    },
+    "state": null,
+    "action": "create",
+    "format": "family.booking-unit-context.v7",
+    "roster": [
+      "1471176b-3153-4a4e-8d9f-b7fdce75c08b",
+      "23772f5e-b26e-4c49-a401-3905e43bb781"
+    ],
+    "admission": {
+      "direct": true,
+      "propose": true
+    },
+    "observation": {
+      "state_sha256": null,
+      "roster_sha256": "752ceade493687151ec4bc9038b42d5c4fe82f58222c6f202bcbd261c701d987",
+      "trip_revision": 4
+    },
+    "reservation_id": "1c489314-5b84-44ad-818f-88d7dbdbe5ae",
+    "native_controls": false
+  },
+  "create_command": {
+    "format": "family.booking-unit.v7",
+    "action": "create",
+    "publication": "direct",
+    "operation_id": "0f585aaa-f944-49b9-b10b-99f5725bfe06",
+    "reservation_id": "1c489314-5b84-44ad-818f-88d7dbdbe5ae",
+    "scope": {
+      "layer": "published",
+      "trip_id": "27117a15-6219-49fb-9ae2-9363f4b54839",
+      "user_id": "028b585c-7770-4f0d-9426-d8eb44b932a6",
+      "version": 1,
+      "family_id": "f073d41c-b216-444d-b5c3-c4134b156251",
+      "person_id": "23772f5e-b26e-4c49-a401-3905e43bb781",
+      "session_id": "9a9cb8b3-2095-4c27-aad4-1c70adee04da"
+    },
+    "observation": {
+      "state_sha256": null,
+      "roster_sha256": "752ceade493687151ec4bc9038b42d5c4fe82f58222c6f202bcbd261c701d987",
+      "trip_revision": 4
+    },
+    "document": {
+      "format": "family.transport-document.v1",
+      "reservation_id": "1c489314-5b84-44ad-818f-88d7dbdbe5ae",
+      "header": {
+        "type": "train",
+        "status": "confirmed",
+        "title": "Synthetic manual journey",
+        "notes": "Chosen notes",
+        "confirmation_code": "HEADER-REF",
+        "url": "https://example.invalid/ticket"
+      },
+      "route": {
+        "endpoints": [
+          {
+            "id": "a93c6a19-1df1-4436-98d4-a57230263aa1",
+            "sequence": 0,
+            "role": "from",
+            "name": "Synthetic stop 0",
+            "code": null,
+            "latitude": null,
+            "longitude": null,
+            "source": {
+              "kind": "manual"
+            }
+          },
+          {
+            "id": "98ba9c0a-55be-4c85-969a-fe9c4fa14e5e",
+            "sequence": 1,
+            "role": "to",
+            "name": "Synthetic stop 1",
+            "code": null,
+            "latitude": null,
+            "longitude": null,
+            "source": {
+              "kind": "manual"
+            }
+          }
+        ],
+        "legs": [
+          {
+            "id": "1d025c24-6663-4f3c-9e53-0de27cdc0d10",
+            "sequence": 0,
+            "from_endpoint_id": "a93c6a19-1df1-4436-98d4-a57230263aa1",
+            "to_endpoint_id": "98ba9c0a-55be-4c85-969a-fe9c4fa14e5e",
+            "carrier_name": "Chosen carrier",
+            "service_number": "S100",
+            "platform": "2",
+            "seat": "12A",
+            "carrier": {
+              "kind": "manual"
+            },
+            "confirmation_code": "LEG-REF"
+          }
+        ]
+      },
+      "schedule": {
+        "format": "family.transport-schedule.v1",
+        "legs": [
+          {
+            "leg_id": "1d025c24-6663-4f3c-9e53-0de27cdc0d10",
+            "departure": {
+              "date": {
+                "kind": "unspecified"
+              },
+              "local_time": null,
+              "time_zone": null,
+              "utc_offset_seconds": null
+            },
+            "arrival": {
+              "date": {
+                "kind": "unspecified"
+              },
+              "local_time": null,
+              "time_zone": null,
+              "utc_offset_seconds": null
+            }
+          }
+        ]
+      }
+    },
+    "travelers": [
+      "1471176b-3153-4a4e-8d9f-b7fdce75c08b"
+    ]
+  },
+  "receipt": {
+    "action": "create",
+    "format": "family.booking-unit-receipt.v1",
+    "status": "committed",
+    "changed": true,
+    "trip_id": "27117a15-6219-49fb-9ae2-9363f4b54839",
+    "operation_id": "0f585aaa-f944-49b9-b10b-99f5725bfe06",
+    "reservation_id": "1c489314-5b84-44ad-818f-88d7dbdbe5ae",
+    "read_current_required": true
+  },
+  "update_context": {
+    "days": [
+      {
+        "id": "e9323403-7c40-4ed3-bd6b-53e6ad3bf2ba",
+        "trip_id": "27117a15-6219-49fb-9ae2-9363f4b54839",
+        "civil_day": null,
+        "day_index": 1
+      },
+      {
+        "id": "3f51f39e-716c-46d7-999d-6b3b11f5a66a",
+        "trip_id": "27117a15-6219-49fb-9ae2-9363f4b54839",
+        "civil_day": null,
+        "day_index": 2
+      },
+      {
+        "id": "65a5fba8-d688-43b8-8250-aa16c30dae87",
+        "trip_id": "27117a15-6219-49fb-9ae2-9363f4b54839",
+        "civil_day": null,
+        "day_index": 3
+      }
+    ],
+    "scope": {
+      "layer": "published",
+      "trip_id": "27117a15-6219-49fb-9ae2-9363f4b54839",
+      "user_id": "028b585c-7770-4f0d-9426-d8eb44b932a6",
+      "version": 1,
+      "family_id": "f073d41c-b216-444d-b5c3-c4134b156251",
+      "person_id": "23772f5e-b26e-4c49-a401-3905e43bb781",
+      "session_id": "9a9cb8b3-2095-4c27-aad4-1c70adee04da"
+    },
+    "state": {
+      "document": {
+        "route": {
+          "legs": [
+            {
+              "id": "1d025c24-6663-4f3c-9e53-0de27cdc0d10",
+              "seat": "12A",
+              "carrier": {
+                "kind": "manual"
+              },
+              "platform": "2",
+              "sequence": 0,
+              "carrier_name": "Chosen carrier",
+              "service_number": "S100",
+              "to_endpoint_id": "98ba9c0a-55be-4c85-969a-fe9c4fa14e5e",
+              "from_endpoint_id": "a93c6a19-1df1-4436-98d4-a57230263aa1",
+              "confirmation_code": "LEG-REF"
+            }
+          ],
+          "endpoints": [
+            {
+              "id": "a93c6a19-1df1-4436-98d4-a57230263aa1",
+              "code": null,
+              "name": "Synthetic stop 0",
+              "role": "from",
+              "source": {
+                "kind": "manual"
+              },
+              "latitude": null,
+              "sequence": 0,
+              "longitude": null
+            },
+            {
+              "id": "98ba9c0a-55be-4c85-969a-fe9c4fa14e5e",
+              "code": null,
+              "name": "Synthetic stop 1",
+              "role": "to",
+              "source": {
+                "kind": "manual"
+              },
+              "latitude": null,
+              "sequence": 1,
+              "longitude": null
+            }
+          ]
+        },
+        "format": "family.transport-document.v1",
+        "header": {
+          "url": "https://example.invalid/ticket",
+          "type": "train",
+          "notes": "Chosen notes",
+          "title": "Synthetic manual journey",
+          "status": "confirmed",
+          "confirmation_code": "HEADER-REF"
+        },
+        "schedule": {
+          "legs": [
+            {
+              "leg_id": "1d025c24-6663-4f3c-9e53-0de27cdc0d10",
+              "arrival": {
+                "date": {
+                  "kind": "unspecified"
+                },
+                "time_zone": null,
+                "local_time": null,
+                "utc_offset_seconds": null
+              },
+              "departure": {
+                "date": {
+                  "kind": "unspecified"
+                },
+                "time_zone": null,
+                "local_time": null,
+                "utc_offset_seconds": null
+              }
+            }
+          ],
+          "format": "family.transport-schedule.v1"
+        },
+        "reservation_id": "1c489314-5b84-44ad-818f-88d7dbdbe5ae"
+      },
+      "travelers": [
+        "1471176b-3153-4a4e-8d9f-b7fdce75c08b"
+      ]
+    },
+    "action": "update",
+    "format": "family.booking-unit-context.v7",
+    "roster": [
+      "1471176b-3153-4a4e-8d9f-b7fdce75c08b",
+      "23772f5e-b26e-4c49-a401-3905e43bb781"
+    ],
+    "admission": {
+      "direct": true,
+      "propose": true
+    },
+    "observation": {
+      "state_sha256": "2982be84e2df03e8d945a3c320129b858a8481b896d480b84ee1c933d600192d",
+      "roster_sha256": "752ceade493687151ec4bc9038b42d5c4fe82f58222c6f202bcbd261c701d987",
+      "trip_revision": 5
+    },
+    "reservation_id": "1c489314-5b84-44ad-818f-88d7dbdbe5ae",
+    "native_controls": false
+  },
+  "outcome": {
+    "format": "family.booking-unit-outcome.v7",
+    "status": "committed",
+    "trip_id": "27117a15-6219-49fb-9ae2-9363f4b54839",
+    "operation_id": "0f585aaa-f944-49b9-b10b-99f5725bfe06",
+    "current_scope": {
+      "layer": "published",
+      "trip_id": "27117a15-6219-49fb-9ae2-9363f4b54839",
+      "user_id": "028b585c-7770-4f0d-9426-d8eb44b932a6",
+      "version": 1,
+      "family_id": "f073d41c-b216-444d-b5c3-c4134b156251",
+      "person_id": "23772f5e-b26e-4c49-a401-3905e43bb781",
+      "session_id": "9a9cb8b3-2095-4c27-aad4-1c70adee04da"
+    },
+    "reservation_id": "1c489314-5b84-44ad-818f-88d7dbdbe5ae",
+    "acknowledgement": {
+      "action": "create",
+      "format": "family.booking-unit-receipt.v1",
+      "status": "committed",
+      "changed": true,
+      "trip_id": "27117a15-6219-49fb-9ae2-9363f4b54839",
+      "operation_id": "0f585aaa-f944-49b9-b10b-99f5725bfe06",
+      "reservation_id": "1c489314-5b84-44ad-818f-88d7dbdbe5ae",
+      "read_current_required": true
+    }
+  },
+  "proposal_command": {
+    "format": "family.booking-unit.v7",
+    "action": "create",
+    "publication": "propose",
+    "operation_id": "13f3ac71-e41b-4f6f-addc-d877728d8f5e",
+    "reservation_id": "d4677846-9b0a-4f96-9f21-0f57623803fa",
+    "scope": {
+      "layer": "published",
+      "trip_id": "cfbb9749-2141-426b-9172-988f50c75c03",
+      "user_id": "0b6a6088-71de-4b4e-b0d8-c42493ee1f70",
+      "version": 1,
+      "family_id": "f073d41c-b216-444d-b5c3-c4134b156251",
+      "person_id": "1471176b-3153-4a4e-8d9f-b7fdce75c08b",
+      "session_id": "558e57b0-9858-4b0b-bb5e-c06f26c4f306"
+    },
+    "observation": {
+      "state_sha256": null,
+      "roster_sha256": "752ceade493687151ec4bc9038b42d5c4fe82f58222c6f202bcbd261c701d987",
+      "trip_revision": 4
+    },
+    "document": {
+      "format": "family.transport-document.v1",
+      "reservation_id": "d4677846-9b0a-4f96-9f21-0f57623803fa",
+      "header": {
+        "type": "train",
+        "status": "confirmed",
+        "title": "Synthetic manual journey",
+        "notes": "Chosen notes",
+        "confirmation_code": "HEADER-REF",
+        "url": "https://example.invalid/ticket"
+      },
+      "route": {
+        "endpoints": [
+          {
+            "id": "98aee6ba-2520-4690-a4e1-e96453f614b8",
+            "sequence": 0,
+            "role": "from",
+            "name": "Synthetic stop 0",
+            "code": null,
+            "latitude": null,
+            "longitude": null,
+            "source": {
+              "kind": "manual"
+            }
+          },
+          {
+            "id": "1c064502-bbf3-4ce3-aac2-5cd648d92590",
+            "sequence": 1,
+            "role": "to",
+            "name": "Synthetic stop 1",
+            "code": null,
+            "latitude": null,
+            "longitude": null,
+            "source": {
+              "kind": "manual"
+            }
+          }
+        ],
+        "legs": [
+          {
+            "id": "8b40ca08-c8a3-4dc5-8eed-ccec68511124",
+            "sequence": 0,
+            "from_endpoint_id": "98aee6ba-2520-4690-a4e1-e96453f614b8",
+            "to_endpoint_id": "1c064502-bbf3-4ce3-aac2-5cd648d92590",
+            "carrier_name": "Chosen carrier",
+            "service_number": "S100",
+            "platform": "2",
+            "seat": "12A",
+            "carrier": {
+              "kind": "manual"
+            },
+            "confirmation_code": "LEG-REF"
+          }
+        ]
+      },
+      "schedule": {
+        "format": "family.transport-schedule.v1",
+        "legs": [
+          {
+            "leg_id": "8b40ca08-c8a3-4dc5-8eed-ccec68511124",
+            "departure": {
+              "date": {
+                "kind": "unspecified"
+              },
+              "local_time": null,
+              "time_zone": null,
+              "utc_offset_seconds": null
+            },
+            "arrival": {
+              "date": {
+                "kind": "unspecified"
+              },
+              "local_time": null,
+              "time_zone": null,
+              "utc_offset_seconds": null
+            }
+          }
+        ]
+      }
+    },
+    "travelers": [
+      "1471176b-3153-4a4e-8d9f-b7fdce75c08b"
+    ]
+  },
+  "proposal_receipt": {
+    "action": "create",
+    "format": "family.booking-unit-receipt.v1",
+    "status": "proposed",
+    "changed": false,
+    "trip_id": "cfbb9749-2141-426b-9172-988f50c75c03",
+    "operation_id": "13f3ac71-e41b-4f6f-addc-d877728d8f5e",
+    "reservation_id": "d4677846-9b0a-4f96-9f21-0f57623803fa",
+    "read_current_required": true
+  },
+  "review_view": {
+    "scope": {
+      "layer": "published",
+      "trip_id": "cfbb9749-2141-426b-9172-988f50c75c03",
+      "user_id": "028b585c-7770-4f0d-9426-d8eb44b932a6",
+      "version": 1,
+      "family_id": "f073d41c-b216-444d-b5c3-c4134b156251",
+      "person_id": "23772f5e-b26e-4c49-a401-3905e43bb781",
+      "session_id": "9a9cb8b3-2095-4c27-aad4-1c70adee04da"
+    },
+    "format": "family.booking-unit-review-view.v7",
+    "current": [
+      {
+        "state": null,
+        "reservation_id": "d4677846-9b0a-4f96-9f21-0f57623803fa"
+      }
+    ],
+    "proposals": [
+      {
+        "id": "aec9680e-49c8-450b-adb7-152d56823a01",
+        "intent": {
+          "action": "create",
+          "document": {
+            "route": {
+              "legs": [
+                {
+                  "id": "8b40ca08-c8a3-4dc5-8eed-ccec68511124",
+                  "seat": "12A",
+                  "carrier": {
+                    "kind": "manual"
+                  },
+                  "platform": "2",
+                  "sequence": 0,
+                  "carrier_name": "Chosen carrier",
+                  "service_number": "S100",
+                  "to_endpoint_id": "1c064502-bbf3-4ce3-aac2-5cd648d92590",
+                  "from_endpoint_id": "98aee6ba-2520-4690-a4e1-e96453f614b8",
+                  "confirmation_code": "LEG-REF"
+                }
+              ],
+              "endpoints": [
+                {
+                  "id": "98aee6ba-2520-4690-a4e1-e96453f614b8",
+                  "code": null,
+                  "name": "Synthetic stop 0",
+                  "role": "from",
+                  "source": {
+                    "kind": "manual"
+                  },
+                  "latitude": null,
+                  "sequence": 0,
+                  "longitude": null
+                },
+                {
+                  "id": "1c064502-bbf3-4ce3-aac2-5cd648d92590",
+                  "code": null,
+                  "name": "Synthetic stop 1",
+                  "role": "to",
+                  "source": {
+                    "kind": "manual"
+                  },
+                  "latitude": null,
+                  "sequence": 1,
+                  "longitude": null
+                }
+              ]
+            },
+            "format": "family.transport-document.v1",
+            "header": {
+              "url": "https://example.invalid/ticket",
+              "type": "train",
+              "notes": "Chosen notes",
+              "title": "Synthetic manual journey",
+              "status": "confirmed",
+              "confirmation_code": "HEADER-REF"
+            },
+            "schedule": {
+              "legs": [
+                {
+                  "leg_id": "8b40ca08-c8a3-4dc5-8eed-ccec68511124",
+                  "arrival": {
+                    "date": {
+                      "kind": "unspecified"
+                    },
+                    "time_zone": null,
+                    "local_time": null,
+                    "utc_offset_seconds": null
+                  },
+                  "departure": {
+                    "date": {
+                      "kind": "unspecified"
+                    },
+                    "time_zone": null,
+                    "local_time": null,
+                    "utc_offset_seconds": null
+                  }
+                }
+              ],
+              "format": "family.transport-schedule.v1"
+            },
+            "reservation_id": "d4677846-9b0a-4f96-9f21-0f57623803fa"
+          },
+          "travelers": [
+            "1471176b-3153-4a4e-8d9f-b7fdce75c08b"
+          ],
+          "publication": "propose",
+          "reservation_id": "d4677846-9b0a-4f96-9f21-0f57623803fa"
+        },
+        "protocol": "family.booking-unit.v7",
+        "can_review": true,
+        "operation_id": "13f3ac71-e41b-4f6f-addc-d877728d8f5e",
+        "command_sha256": "e7e4d690148afbec9ba84f9f74ba39f5ea98e81f387ead28e7158b120bcc6e8d",
+        "author_person_id": "1471176b-3153-4a4e-8d9f-b7fdce75c08b"
+      }
+    ],
+    "native_controls": false
+  },
+  "review_command": {
+    "format": "family.booking-unit-review.v1",
+    "operation_id": "fbca6041-332f-4401-bc15-8fd106deb7ac",
+    "scope": {
+      "layer": "published",
+      "trip_id": "cfbb9749-2141-426b-9172-988f50c75c03",
+      "user_id": "028b585c-7770-4f0d-9426-d8eb44b932a6",
+      "version": 1,
+      "family_id": "f073d41c-b216-444d-b5c3-c4134b156251",
+      "person_id": "23772f5e-b26e-4c49-a401-3905e43bb781",
+      "session_id": "9a9cb8b3-2095-4c27-aad4-1c70adee04da"
+    },
+    "proposal_id": "aec9680e-49c8-450b-adb7-152d56823a01",
+    "command_sha256": "e7e4d690148afbec9ba84f9f74ba39f5ea98e81f387ead28e7158b120bcc6e8d",
+    "accept": true,
+    "note": "Whole synthetic transport review"
+  },
+  "review_receipt": {
+    "action": "create",
+    "format": "family.booking-unit-receipt.v1",
+    "status": "committed",
+    "changed": true,
+    "trip_id": "cfbb9749-2141-426b-9172-988f50c75c03",
+    "operation_id": "13f3ac71-e41b-4f6f-addc-d877728d8f5e",
+    "reservation_id": "d4677846-9b0a-4f96-9f21-0f57623803fa",
+    "read_current_required": true
+  },
+  "approved_outcome": {
+    "format": "family.booking-unit-outcome.v7",
+    "status": "committed",
+    "trip_id": "cfbb9749-2141-426b-9172-988f50c75c03",
+    "operation_id": "13f3ac71-e41b-4f6f-addc-d877728d8f5e",
+    "current_scope": {
+      "layer": "published",
+      "trip_id": "cfbb9749-2141-426b-9172-988f50c75c03",
+      "user_id": "0b6a6088-71de-4b4e-b0d8-c42493ee1f70",
+      "version": 1,
+      "family_id": "f073d41c-b216-444d-b5c3-c4134b156251",
+      "person_id": "1471176b-3153-4a4e-8d9f-b7fdce75c08b",
+      "session_id": "558e57b0-9858-4b0b-bb5e-c06f26c4f306"
+    },
+    "reservation_id": "d4677846-9b0a-4f96-9f21-0f57623803fa",
+    "acknowledgement": {
+      "action": "create",
+      "format": "family.booking-unit-receipt.v1",
+      "status": "committed",
+      "changed": true,
+      "trip_id": "cfbb9749-2141-426b-9172-988f50c75c03",
+      "operation_id": "13f3ac71-e41b-4f6f-addc-d877728d8f5e",
+      "reservation_id": "d4677846-9b0a-4f96-9f21-0f57623803fa",
+      "read_current_required": true
+    }
+  },
+  "rejected_outcome": {
+    "format": "family.booking-unit-outcome.v7",
+    "status": "rejected",
+    "trip_id": "c2b97938-ed52-44e6-bbed-01cd5755f5ea",
+    "operation_id": "c2449d01-e11c-4eff-bce4-63eb2e08b1d7",
+    "current_scope": {
+      "layer": "published",
+      "trip_id": "c2b97938-ed52-44e6-bbed-01cd5755f5ea",
+      "user_id": "0b6a6088-71de-4b4e-b0d8-c42493ee1f70",
+      "version": 1,
+      "family_id": "f073d41c-b216-444d-b5c3-c4134b156251",
+      "person_id": "1471176b-3153-4a4e-8d9f-b7fdce75c08b",
+      "session_id": "558e57b0-9858-4b0b-bb5e-c06f26c4f306"
+    },
+    "reservation_id": "db724bcb-9dd4-43b7-afe5-aa291eadbc1c",
+    "acknowledgement": {
+      "action": "create",
+      "format": "family.booking-unit-receipt.v1",
+      "status": "rejected",
+      "changed": false,
+      "trip_id": "c2b97938-ed52-44e6-bbed-01cd5755f5ea",
+      "operation_id": "c2449d01-e11c-4eff-bce4-63eb2e08b1d7",
+      "reservation_id": "db724bcb-9dd4-43b7-afe5-aa291eadbc1c",
+      "read_current_required": true
+    }
+  },
+  "rejected_original": {
+    "format": "family.booking-unit.v7",
+    "action": "create",
+    "publication": "propose",
+    "operation_id": "c2449d01-e11c-4eff-bce4-63eb2e08b1d7",
+    "reservation_id": "db724bcb-9dd4-43b7-afe5-aa291eadbc1c",
+    "scope": {
+      "layer": "published",
+      "trip_id": "c2b97938-ed52-44e6-bbed-01cd5755f5ea",
+      "user_id": "0b6a6088-71de-4b4e-b0d8-c42493ee1f70",
+      "version": 1,
+      "family_id": "f073d41c-b216-444d-b5c3-c4134b156251",
+      "person_id": "1471176b-3153-4a4e-8d9f-b7fdce75c08b",
+      "session_id": "558e57b0-9858-4b0b-bb5e-c06f26c4f306"
+    },
+    "observation": {
+      "state_sha256": null,
+      "roster_sha256": "752ceade493687151ec4bc9038b42d5c4fe82f58222c6f202bcbd261c701d987",
+      "trip_revision": 4
+    },
+    "document": {
+      "format": "family.transport-document.v1",
+      "reservation_id": "db724bcb-9dd4-43b7-afe5-aa291eadbc1c",
+      "header": {
+        "type": "train",
+        "status": "confirmed",
+        "title": "Synthetic manual journey",
+        "notes": "Chosen notes",
+        "confirmation_code": "HEADER-REF",
+        "url": "https://example.invalid/ticket"
+      },
+      "route": {
+        "endpoints": [
+          {
+            "id": "b1a1f01f-ca2d-41f0-a0ab-9e9d1efad9d2",
+            "sequence": 0,
+            "role": "from",
+            "name": "Synthetic stop 0",
+            "code": null,
+            "latitude": null,
+            "longitude": null,
+            "source": {
+              "kind": "manual"
+            }
+          },
+          {
+            "id": "b341c3a3-c823-4cbf-8c11-a1b8b337e0d2",
+            "sequence": 1,
+            "role": "to",
+            "name": "Synthetic stop 1",
+            "code": null,
+            "latitude": null,
+            "longitude": null,
+            "source": {
+              "kind": "manual"
+            }
+          }
+        ],
+        "legs": [
+          {
+            "id": "054a0e20-05b6-47db-aadf-d13bc92ae509",
+            "sequence": 0,
+            "from_endpoint_id": "b1a1f01f-ca2d-41f0-a0ab-9e9d1efad9d2",
+            "to_endpoint_id": "b341c3a3-c823-4cbf-8c11-a1b8b337e0d2",
+            "carrier_name": "Chosen carrier",
+            "service_number": "S100",
+            "platform": "2",
+            "seat": "12A",
+            "carrier": {
+              "kind": "manual"
+            },
+            "confirmation_code": "LEG-REF"
+          }
+        ]
+      },
+      "schedule": {
+        "format": "family.transport-schedule.v1",
+        "legs": [
+          {
+            "leg_id": "054a0e20-05b6-47db-aadf-d13bc92ae509",
+            "departure": {
+              "date": {
+                "kind": "unspecified"
+              },
+              "local_time": null,
+              "time_zone": null,
+              "utc_offset_seconds": null
+            },
+            "arrival": {
+              "date": {
+                "kind": "unspecified"
+              },
+              "local_time": null,
+              "time_zone": null,
+              "utc_offset_seconds": null
+            }
+          }
+        ]
+      }
+    },
+    "travelers": [
+      "1471176b-3153-4a4e-8d9f-b7fdce75c08b"
+    ]
+  },
+  "withdrawn_outcome": {
+    "format": "family.booking-unit-outcome.v7",
+    "status": "cancelled",
+    "trip_id": "bbbd02e9-d10f-43bd-9fec-9750dcc26856",
+    "operation_id": "aad861e0-1656-49f3-b0d2-4c06e828a7c5",
+    "current_scope": {
+      "layer": "published",
+      "trip_id": "bbbd02e9-d10f-43bd-9fec-9750dcc26856",
+      "user_id": "0b6a6088-71de-4b4e-b0d8-c42493ee1f70",
+      "version": 1,
+      "family_id": "f073d41c-b216-444d-b5c3-c4134b156251",
+      "person_id": "1471176b-3153-4a4e-8d9f-b7fdce75c08b",
+      "session_id": "558e57b0-9858-4b0b-bb5e-c06f26c4f306"
+    },
+    "reservation_id": "76313fab-c52a-4ab5-b3c0-0ab295669084",
+    "acknowledgement": {
+      "action": "create",
+      "format": "family.booking-unit-receipt.v1",
+      "status": "cancelled",
+      "changed": false,
+      "trip_id": "bbbd02e9-d10f-43bd-9fec-9750dcc26856",
+      "operation_id": "aad861e0-1656-49f3-b0d2-4c06e828a7c5",
+      "reservation_id": "76313fab-c52a-4ab5-b3c0-0ab295669084",
+      "read_current_required": true
+    }
+  },
+  "withdrawn_original": {
+    "format": "family.booking-unit.v7",
+    "action": "create",
+    "publication": "propose",
+    "operation_id": "aad861e0-1656-49f3-b0d2-4c06e828a7c5",
+    "reservation_id": "76313fab-c52a-4ab5-b3c0-0ab295669084",
+    "scope": {
+      "layer": "published",
+      "trip_id": "bbbd02e9-d10f-43bd-9fec-9750dcc26856",
+      "user_id": "0b6a6088-71de-4b4e-b0d8-c42493ee1f70",
+      "version": 1,
+      "family_id": "f073d41c-b216-444d-b5c3-c4134b156251",
+      "person_id": "1471176b-3153-4a4e-8d9f-b7fdce75c08b",
+      "session_id": "558e57b0-9858-4b0b-bb5e-c06f26c4f306"
+    },
+    "observation": {
+      "state_sha256": null,
+      "roster_sha256": "752ceade493687151ec4bc9038b42d5c4fe82f58222c6f202bcbd261c701d987",
+      "trip_revision": 4
+    },
+    "document": {
+      "format": "family.transport-document.v1",
+      "reservation_id": "76313fab-c52a-4ab5-b3c0-0ab295669084",
+      "header": {
+        "type": "train",
+        "status": "confirmed",
+        "title": "Synthetic manual journey",
+        "notes": "Chosen notes",
+        "confirmation_code": "HEADER-REF",
+        "url": "https://example.invalid/ticket"
+      },
+      "route": {
+        "endpoints": [
+          {
+            "id": "b10e3649-269a-4d0c-81d4-ed91591943e5",
+            "sequence": 0,
+            "role": "from",
+            "name": "Synthetic stop 0",
+            "code": null,
+            "latitude": null,
+            "longitude": null,
+            "source": {
+              "kind": "manual"
+            }
+          },
+          {
+            "id": "804770f5-6ea8-48d4-93e1-ac1c525f8212",
+            "sequence": 1,
+            "role": "to",
+            "name": "Synthetic stop 1",
+            "code": null,
+            "latitude": null,
+            "longitude": null,
+            "source": {
+              "kind": "manual"
+            }
+          }
+        ],
+        "legs": [
+          {
+            "id": "410eaf77-4ae4-497f-9b4a-d20384695774",
+            "sequence": 0,
+            "from_endpoint_id": "b10e3649-269a-4d0c-81d4-ed91591943e5",
+            "to_endpoint_id": "804770f5-6ea8-48d4-93e1-ac1c525f8212",
+            "carrier_name": "Chosen carrier",
+            "service_number": "S100",
+            "platform": "2",
+            "seat": "12A",
+            "carrier": {
+              "kind": "manual"
+            },
+            "confirmation_code": "LEG-REF"
+          }
+        ]
+      },
+      "schedule": {
+        "format": "family.transport-schedule.v1",
+        "legs": [
+          {
+            "leg_id": "410eaf77-4ae4-497f-9b4a-d20384695774",
+            "departure": {
+              "date": {
+                "kind": "unspecified"
+              },
+              "local_time": null,
+              "time_zone": null,
+              "utc_offset_seconds": null
+            },
+            "arrival": {
+              "date": {
+                "kind": "unspecified"
+              },
+              "local_time": null,
+              "time_zone": null,
+              "utc_offset_seconds": null
+            }
+          }
+        ]
+      }
+    },
+    "travelers": [
+      "1471176b-3153-4a4e-8d9f-b7fdce75c08b"
+    ]
+  },
+  "cancelled_outcome": {
+    "format": "family.booking-unit-outcome.v7",
+    "status": "cancelled",
+    "trip_id": "8471e0f3-343d-4733-a036-35abe325dc48",
+    "operation_id": "d263c74d-df52-4c72-a94b-7b61866af099",
+    "current_scope": {
+      "layer": "published",
+      "trip_id": "8471e0f3-343d-4733-a036-35abe325dc48",
+      "user_id": "028b585c-7770-4f0d-9426-d8eb44b932a6",
+      "version": 1,
+      "family_id": "f073d41c-b216-444d-b5c3-c4134b156251",
+      "person_id": "23772f5e-b26e-4c49-a401-3905e43bb781",
+      "session_id": "9a9cb8b3-2095-4c27-aad4-1c70adee04da"
+    },
+    "reservation_id": "a40d4a72-57db-411a-88cd-27ca1f52ff73",
+    "acknowledgement": null
+  },
+  "cancelled_original": {
+    "format": "family.booking-unit.v7",
+    "action": "create",
+    "publication": "direct",
+    "operation_id": "d263c74d-df52-4c72-a94b-7b61866af099",
+    "reservation_id": "a40d4a72-57db-411a-88cd-27ca1f52ff73",
+    "scope": {
+      "layer": "published",
+      "trip_id": "8471e0f3-343d-4733-a036-35abe325dc48",
+      "user_id": "028b585c-7770-4f0d-9426-d8eb44b932a6",
+      "version": 1,
+      "family_id": "f073d41c-b216-444d-b5c3-c4134b156251",
+      "person_id": "23772f5e-b26e-4c49-a401-3905e43bb781",
+      "session_id": "9a9cb8b3-2095-4c27-aad4-1c70adee04da"
+    },
+    "observation": {
+      "state_sha256": null,
+      "roster_sha256": "752ceade493687151ec4bc9038b42d5c4fe82f58222c6f202bcbd261c701d987",
+      "trip_revision": 4
+    },
+    "document": {
+      "format": "family.transport-document.v1",
+      "reservation_id": "a40d4a72-57db-411a-88cd-27ca1f52ff73",
+      "header": {
+        "type": "train",
+        "status": "confirmed",
+        "title": "Synthetic manual journey",
+        "notes": "Chosen notes",
+        "confirmation_code": "HEADER-REF",
+        "url": "https://example.invalid/ticket"
+      },
+      "route": {
+        "endpoints": [
+          {
+            "id": "eb3d60f9-a7b8-4c04-8065-ab7668f4c9fb",
+            "sequence": 0,
+            "role": "from",
+            "name": "Synthetic stop 0",
+            "code": null,
+            "latitude": null,
+            "longitude": null,
+            "source": {
+              "kind": "manual"
+            }
+          },
+          {
+            "id": "077b98e6-76a7-4264-a407-648b5bd837ba",
+            "sequence": 1,
+            "role": "to",
+            "name": "Synthetic stop 1",
+            "code": null,
+            "latitude": null,
+            "longitude": null,
+            "source": {
+              "kind": "manual"
+            }
+          }
+        ],
+        "legs": [
+          {
+            "id": "3677cca4-7fd5-4306-a38f-a71b074f420d",
+            "sequence": 0,
+            "from_endpoint_id": "eb3d60f9-a7b8-4c04-8065-ab7668f4c9fb",
+            "to_endpoint_id": "077b98e6-76a7-4264-a407-648b5bd837ba",
+            "carrier_name": "Chosen carrier",
+            "service_number": "S100",
+            "platform": "2",
+            "seat": "12A",
+            "carrier": {
+              "kind": "manual"
+            },
+            "confirmation_code": "LEG-REF"
+          }
+        ]
+      },
+      "schedule": {
+        "format": "family.transport-schedule.v1",
+        "legs": [
+          {
+            "leg_id": "3677cca4-7fd5-4306-a38f-a71b074f420d",
+            "departure": {
+              "date": {
+                "kind": "unspecified"
+              },
+              "local_time": null,
+              "time_zone": null,
+              "utc_offset_seconds": null
+            },
+            "arrival": {
+              "date": {
+                "kind": "unspecified"
+              },
+              "local_time": null,
+              "time_zone": null,
+              "utc_offset_seconds": null
+            }
+          }
+        ]
+      }
+    },
+    "travelers": [
+      "1471176b-3153-4a4e-8d9f-b7fdce75c08b"
+    ]
+  },
+  "update_command": {
+    "format": "family.booking-unit.v7",
+    "action": "update",
+    "publication": "direct",
+    "operation_id": "c402ea87-198f-44be-9622-35379e2ea48c",
+    "reservation_id": "5303dbed-c66e-4ee2-a3a3-dec4423a26ee",
+    "scope": {
+      "layer": "published",
+      "trip_id": "44dc5909-7925-42a8-95ad-65970f73e44d",
+      "user_id": "028b585c-7770-4f0d-9426-d8eb44b932a6",
+      "version": 1,
+      "family_id": "f073d41c-b216-444d-b5c3-c4134b156251",
+      "person_id": "23772f5e-b26e-4c49-a401-3905e43bb781",
+      "session_id": "9a9cb8b3-2095-4c27-aad4-1c70adee04da"
+    },
+    "observation": {
+      "state_sha256": "a5595a067703f1c4a50ddf2db0bc8b2f19b9e445cfa2c27a103658e1a0d10ddf",
+      "roster_sha256": "752ceade493687151ec4bc9038b42d5c4fe82f58222c6f202bcbd261c701d987",
+      "trip_revision": 5
+    },
+    "document": {
+      "route": {
+        "legs": [
+          {
+            "id": "e4869c31-cfb8-4b3e-8624-c96fff29302b",
+            "seat": "12A",
+            "carrier": {
+              "kind": "manual"
+            },
+            "platform": "2",
+            "sequence": 0,
+            "carrier_name": "Chosen carrier",
+            "service_number": "S100",
+            "to_endpoint_id": "40a0b18c-03aa-44ae-ba13-8b9338687bb2",
+            "from_endpoint_id": "3726bf26-6f2e-417a-93f8-ccb7a23d2fbf",
+            "confirmation_code": "LEG-REF"
+          }
+        ],
+        "endpoints": [
+          {
+            "id": "3726bf26-6f2e-417a-93f8-ccb7a23d2fbf",
+            "code": null,
+            "name": "Synthetic stop 0",
+            "role": "from",
+            "source": {
+              "kind": "manual"
+            },
+            "latitude": null,
+            "sequence": 0,
+            "longitude": null
+          },
+          {
+            "id": "40a0b18c-03aa-44ae-ba13-8b9338687bb2",
+            "code": null,
+            "name": "Synthetic stop 1",
+            "role": "to",
+            "source": {
+              "kind": "manual"
+            },
+            "latitude": null,
+            "sequence": 1,
+            "longitude": null
+          }
+        ]
+      },
+      "format": "family.transport-document.v1",
+      "header": {
+        "url": "https://example.invalid/ticket",
+        "type": "train",
+        "notes": "Complete edit",
+        "title": "Synthetic manual journey",
+        "status": "confirmed",
+        "confirmation_code": "HEADER-REF"
+      },
+      "schedule": {
+        "legs": [
+          {
+            "leg_id": "e4869c31-cfb8-4b3e-8624-c96fff29302b",
+            "arrival": {
+              "date": {
+                "kind": "unspecified"
+              },
+              "time_zone": null,
+              "local_time": null,
+              "utc_offset_seconds": null
+            },
+            "departure": {
+              "date": {
+                "kind": "unspecified"
+              },
+              "time_zone": null,
+              "local_time": null,
+              "utc_offset_seconds": null
+            }
+          }
+        ],
+        "format": "family.transport-schedule.v1"
+      },
+      "reservation_id": "5303dbed-c66e-4ee2-a3a3-dec4423a26ee"
+    },
+    "travelers": [
+      "1471176b-3153-4a4e-8d9f-b7fdce75c08b"
+    ]
+  },
+  "review_cancelled_outcome": {
+    "format": "family.booking-unit-review-outcome.v2",
+    "status": "cancelled",
+    "proposal_id": "b564891d-bd1d-40a2-abc7-9ca79fbbbf26",
+    "operation_id": "864be958-e2f9-4d15-9059-04e6814fc3d3",
+    "current_scope": {
+      "layer": "published",
+      "trip_id": "38753754-0a61-4d8d-971a-4c3fd9b1edf0",
+      "user_id": "028b585c-7770-4f0d-9426-d8eb44b932a6",
+      "version": 1,
+      "family_id": "f073d41c-b216-444d-b5c3-c4134b156251",
+      "person_id": "23772f5e-b26e-4c49-a401-3905e43bb781",
+      "session_id": "9a9cb8b3-2095-4c27-aad4-1c70adee04da"
+    },
+    "acknowledgement": null
+  },
+  "review_cancelled_command": {
+    "format": "family.booking-unit-review.v1",
+    "operation_id": "864be958-e2f9-4d15-9059-04e6814fc3d3",
+    "scope": {
+      "layer": "published",
+      "trip_id": "38753754-0a61-4d8d-971a-4c3fd9b1edf0",
+      "user_id": "028b585c-7770-4f0d-9426-d8eb44b932a6",
+      "version": 1,
+      "family_id": "f073d41c-b216-444d-b5c3-c4134b156251",
+      "person_id": "23772f5e-b26e-4c49-a401-3905e43bb781",
+      "session_id": "9a9cb8b3-2095-4c27-aad4-1c70adee04da"
+    },
+    "proposal_id": "b564891d-bd1d-40a2-abc7-9ca79fbbbf26",
+    "command_sha256": "6506f244a99d76a84b11fe1668e96cadebe993df830e4374ce02e3fdcf115f96",
+    "accept": true,
+    "note": "Whole synthetic transport review"
+  },
+  "review_cancelled_original": {
+    "format": "family.booking-unit.v7",
+    "action": "create",
+    "publication": "propose",
+    "operation_id": "73075c8d-75f9-4baa-888e-0ea3b866a537",
+    "reservation_id": "57772168-a275-4566-8a8c-0c7ed80593b7",
+    "scope": {
+      "layer": "published",
+      "trip_id": "38753754-0a61-4d8d-971a-4c3fd9b1edf0",
+      "user_id": "0b6a6088-71de-4b4e-b0d8-c42493ee1f70",
+      "version": 1,
+      "family_id": "f073d41c-b216-444d-b5c3-c4134b156251",
+      "person_id": "1471176b-3153-4a4e-8d9f-b7fdce75c08b",
+      "session_id": "4f9da58a-9dee-440f-ba54-76f8e3ad8cc3"
+    },
+    "observation": {
+      "state_sha256": null,
+      "roster_sha256": "752ceade493687151ec4bc9038b42d5c4fe82f58222c6f202bcbd261c701d987",
+      "trip_revision": 4
+    },
+    "document": {
+      "format": "family.transport-document.v1",
+      "reservation_id": "57772168-a275-4566-8a8c-0c7ed80593b7",
+      "header": {
+        "type": "train",
+        "status": "confirmed",
+        "title": "Synthetic manual journey",
+        "notes": "Chosen notes",
+        "confirmation_code": "HEADER-REF",
+        "url": "https://example.invalid/ticket"
+      },
+      "route": {
+        "endpoints": [
+          {
+            "id": "4ac99b8a-212c-4985-8734-5d69499e179e",
+            "sequence": 0,
+            "role": "from",
+            "name": "Synthetic stop 0",
+            "code": null,
+            "latitude": null,
+            "longitude": null,
+            "source": {
+              "kind": "manual"
+            }
+          },
+          {
+            "id": "125377c5-3d51-4e1d-9f4a-74a9ed70da02",
+            "sequence": 1,
+            "role": "to",
+            "name": "Synthetic stop 1",
+            "code": null,
+            "latitude": null,
+            "longitude": null,
+            "source": {
+              "kind": "manual"
+            }
+          }
+        ],
+        "legs": [
+          {
+            "id": "2d9bf9ff-36f3-4093-9aa6-a3cf50869a35",
+            "sequence": 0,
+            "from_endpoint_id": "4ac99b8a-212c-4985-8734-5d69499e179e",
+            "to_endpoint_id": "125377c5-3d51-4e1d-9f4a-74a9ed70da02",
+            "carrier_name": "Chosen carrier",
+            "service_number": "S100",
+            "platform": "2",
+            "seat": "12A",
+            "carrier": {
+              "kind": "manual"
+            },
+            "confirmation_code": "LEG-REF"
+          }
+        ]
+      },
+      "schedule": {
+        "format": "family.transport-schedule.v1",
+        "legs": [
+          {
+            "leg_id": "2d9bf9ff-36f3-4093-9aa6-a3cf50869a35",
+            "departure": {
+              "date": {
+                "kind": "unspecified"
+              },
+              "local_time": null,
+              "time_zone": null,
+              "utc_offset_seconds": null
+            },
+            "arrival": {
+              "date": {
+                "kind": "unspecified"
+              },
+              "local_time": null,
+              "time_zone": null,
+              "utc_offset_seconds": null
+            }
+          }
+        ]
+      }
+    },
+    "travelers": [
+      "1471176b-3153-4a4e-8d9f-b7fdce75c08b"
+    ]
+  },
+  "review_outcome": {
+    "format": "family.booking-unit-review-outcome.v2",
+    "status": "committed",
+    "proposal_id": "efae9957-4e4b-44ee-af0b-2c300ece4068",
+    "operation_id": "b9d36b01-398b-4281-8c21-d5d595dd5b8e",
+    "current_scope": {
+      "layer": "published",
+      "trip_id": "bcd3da11-89b2-4af6-874d-ccc8dbfb8ce6",
+      "user_id": "028b585c-7770-4f0d-9426-d8eb44b932a6",
+      "version": 1,
+      "family_id": "f073d41c-b216-444d-b5c3-c4134b156251",
+      "person_id": "23772f5e-b26e-4c49-a401-3905e43bb781",
+      "session_id": "9a9cb8b3-2095-4c27-aad4-1c70adee04da"
+    },
+    "acknowledgement": {
+      "action": "create",
+      "format": "family.booking-unit-receipt.v1",
+      "status": "committed",
+      "changed": true,
+      "trip_id": "bcd3da11-89b2-4af6-874d-ccc8dbfb8ce6",
+      "operation_id": "3b368b0d-3ddd-47ef-8e53-0f765687f041",
+      "reservation_id": "9186a4f2-4172-4cb7-9c01-2255ec642602",
+      "read_current_required": true
+    }
+  },
+  "review_recovery_command": {
+    "format": "family.booking-unit-review.v1",
+    "operation_id": "b9d36b01-398b-4281-8c21-d5d595dd5b8e",
+    "scope": {
+      "layer": "published",
+      "trip_id": "bcd3da11-89b2-4af6-874d-ccc8dbfb8ce6",
+      "user_id": "028b585c-7770-4f0d-9426-d8eb44b932a6",
+      "version": 1,
+      "family_id": "f073d41c-b216-444d-b5c3-c4134b156251",
+      "person_id": "23772f5e-b26e-4c49-a401-3905e43bb781",
+      "session_id": "9a9cb8b3-2095-4c27-aad4-1c70adee04da"
+    },
+    "proposal_id": "efae9957-4e4b-44ee-af0b-2c300ece4068",
+    "command_sha256": "87d4c4eb528ef9856f64a4fbe5a807b206989754f2c22782536b2457a8418469",
+    "accept": true,
+    "note": "Whole synthetic transport review"
+  },
+  "review_recovery_original": {
+    "format": "family.booking-unit.v7",
+    "action": "create",
+    "publication": "propose",
+    "operation_id": "3b368b0d-3ddd-47ef-8e53-0f765687f041",
+    "reservation_id": "9186a4f2-4172-4cb7-9c01-2255ec642602",
+    "scope": {
+      "layer": "published",
+      "trip_id": "bcd3da11-89b2-4af6-874d-ccc8dbfb8ce6",
+      "user_id": "0b6a6088-71de-4b4e-b0d8-c42493ee1f70",
+      "version": 1,
+      "family_id": "f073d41c-b216-444d-b5c3-c4134b156251",
+      "person_id": "1471176b-3153-4a4e-8d9f-b7fdce75c08b",
+      "session_id": "4f9da58a-9dee-440f-ba54-76f8e3ad8cc3"
+    },
+    "observation": {
+      "state_sha256": null,
+      "roster_sha256": "752ceade493687151ec4bc9038b42d5c4fe82f58222c6f202bcbd261c701d987",
+      "trip_revision": 4
+    },
+    "document": {
+      "format": "family.transport-document.v1",
+      "reservation_id": "9186a4f2-4172-4cb7-9c01-2255ec642602",
+      "header": {
+        "type": "train",
+        "status": "confirmed",
+        "title": "Synthetic manual journey",
+        "notes": "Chosen notes",
+        "confirmation_code": "HEADER-REF",
+        "url": "https://example.invalid/ticket"
+      },
+      "route": {
+        "endpoints": [
+          {
+            "id": "a8a791cb-9d16-466f-bf02-4f3df664e22a",
+            "sequence": 0,
+            "role": "from",
+            "name": "Synthetic stop 0",
+            "code": null,
+            "latitude": null,
+            "longitude": null,
+            "source": {
+              "kind": "manual"
+            }
+          },
+          {
+            "id": "8b8c8b00-d723-488c-877e-28dd5ccf9169",
+            "sequence": 1,
+            "role": "to",
+            "name": "Synthetic stop 1",
+            "code": null,
+            "latitude": null,
+            "longitude": null,
+            "source": {
+              "kind": "manual"
+            }
+          }
+        ],
+        "legs": [
+          {
+            "id": "087f70af-44e7-4c9f-9e1c-8685d4d8195a",
+            "sequence": 0,
+            "from_endpoint_id": "a8a791cb-9d16-466f-bf02-4f3df664e22a",
+            "to_endpoint_id": "8b8c8b00-d723-488c-877e-28dd5ccf9169",
+            "carrier_name": "Chosen carrier",
+            "service_number": "S100",
+            "platform": "2",
+            "seat": "12A",
+            "carrier": {
+              "kind": "manual"
+            },
+            "confirmation_code": "LEG-REF"
+          }
+        ]
+      },
+      "schedule": {
+        "format": "family.transport-schedule.v1",
+        "legs": [
+          {
+            "leg_id": "087f70af-44e7-4c9f-9e1c-8685d4d8195a",
+            "departure": {
+              "date": {
+                "kind": "unspecified"
+              },
+              "local_time": null,
+              "time_zone": null,
+              "utc_offset_seconds": null
+            },
+            "arrival": {
+              "date": {
+                "kind": "unspecified"
+              },
+              "local_time": null,
+              "time_zone": null,
+              "utc_offset_seconds": null
+            }
+          }
+        ]
+      }
+    },
+    "travelers": [
+      "1471176b-3153-4a4e-8d9f-b7fdce75c08b"
+    ]
+  }
+}

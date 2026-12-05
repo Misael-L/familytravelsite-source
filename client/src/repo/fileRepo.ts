@@ -1,3 +1,6 @@
+import { currentPlannerFileLifecyclePort } from './plannerFileLifecyclePort'
+import { currentPlannerFileCommandPort } from './plannerFileCommandPort'
+import { currentPlannerFileUploadPort } from './plannerFileUploadPort'
 import { guardPlannerReadOnly } from './plannerReadPort'
 import { refreshCanonical } from '../sync/canonicalCache'
 import { captureWriteSession } from '../sync/writeSession'
@@ -96,10 +99,14 @@ export const fileRepo = {
 
   /** The trip's trashed files. Only the server has them. */
   async listTrash(tripId: number | string): Promise<{ files?: TripFile[] }> {
+    const retained=currentPlannerFileLifecyclePort()
+    if(retained)return retained.listTrash(tripId)
     return filesApi.list(tripId, true)
   },
 
   async upload(tripId: number | string, formData: FormData): Promise<{ file: TripFile }> {
+    const retained = currentPlannerFileUploadPort()
+    if (retained) return retained.upload(tripId, formData)
     guardPlannerReadOnly()
     const session = captureWriteSession(), db = session.db
     if (isEffectivelyOffline()) throw new Error(NEEDS_CONNECTION.uploadKey)
@@ -109,6 +116,8 @@ export const fileRepo = {
   },
 
   async update(tripId: number | string, id: number, data: FileUpdateRequest): Promise<{ file: TripFile }> {
+    const retained = currentPlannerFileCommandPort()
+    if (retained) return retained.update(tripId, id, data)
     guardPlannerReadOnly()
     const session = captureWriteSession()
     if (!(await session.perform(() => mutationQueue.mustQueue('tripFiles', id)))) {
@@ -126,6 +135,8 @@ export const fileRepo = {
   },
 
   async toggleStar(tripId: number | string, id: number): Promise<{ file: TripFile }> {
+    const retained = currentPlannerFileCommandPort()
+    if (retained) return retained.star(tripId, id)
     guardPlannerReadOnly()
     const session = captureWriteSession()
     if (!(await session.perform(() => mutationQueue.mustQueue('tripFiles', id)))) {
@@ -141,6 +152,8 @@ export const fileRepo = {
 
   /** Moves a file to the trash. */
   async delete(tripId: number | string, id: number): Promise<void> {
+    const retained=currentPlannerFileLifecyclePort()
+    if(retained)return retained.change(tripId,[id],'trash')
     guardPlannerReadOnly()
     const session = captureWriteSession(), db = session.db
     if (!(await session.perform(() => mutationQueue.mustQueue('tripFiles', id)))) {
@@ -157,6 +170,8 @@ export const fileRepo = {
    * has one, is what the list gets until the server answers.
    */
   async restore(tripId: number | string, id: number, trashed?: TripFile): Promise<void> {
+    const retained=currentPlannerFileLifecyclePort()
+    if(retained)return retained.change(tripId,[id],'restore')
     guardPlannerReadOnly()
     const session = captureWriteSession(), db = session.db
     if (!(await session.perform(() => mutationQueue.mustQueue('tripFiles', id)))) {
@@ -169,6 +184,8 @@ export const fileRepo = {
   },
 
   async permanentDelete(tripId: number | string, id: number): Promise<void> {
+    const retained=currentPlannerFileLifecyclePort()
+    if(retained)return retained.change(tripId,[id],'purge')
     guardPlannerReadOnly()
     const session = captureWriteSession()
     if (!(await session.perform(() => mutationQueue.mustQueue('tripFiles', id)))) {
@@ -180,6 +197,8 @@ export const fileRepo = {
 
   /** Empties the trash. Offline it waits in the queue behind the files moved there before. */
   async emptyTrash(tripId: number | string): Promise<void> {
+    const retained=currentPlannerFileLifecyclePort()
+    if(retained)return retained.emptyTrash(tripId)
     guardPlannerReadOnly()
     const session = captureWriteSession()
     if (!isEffectivelyOffline()) {
@@ -197,6 +216,8 @@ export const fileRepo = {
 
   /** Links a file to one more place or booking, beside the one in its own column. */
   async addLink(tripId: number | string, id: number, link: FileLinkRequest): Promise<void> {
+    const retained = currentPlannerFileCommandPort()
+    if (retained) return retained.addLink(tripId, id, link)
     guardPlannerReadOnly()
     const session = captureWriteSession()
     if (!(await session.perform(() => mutationQueue.mustQueue('tripFiles', id)))) {
@@ -219,6 +240,8 @@ export const fileRepo = {
    * among them.
    */
   async removeLinkTo(tripId: number | string, id: number, matches: (link: FileLink) => boolean): Promise<void> {
+    const retained = currentPlannerFileCommandPort()
+    if (retained) return retained.removeLinkTo(tripId, id, matches)
     guardPlannerReadOnly()
     const session = captureWriteSession()
     if (isEffectivelyOffline()) throw new Error(NEEDS_CONNECTION.linkKey)

@@ -1,5 +1,10 @@
 import type { GovernanceCommand, GovernanceGroup, GovernanceView } from '../integrations/family/governanceContract';
-export type GovernanceRead = GovernanceView & { source_url: string };
+export type GovernanceRead = GovernanceView & {
+  source_url: string;
+  original_context?: ReturnType<
+    typeof import('../integrations/family/governanceOriginalContract').governanceOriginalContext.parse
+  >;
+};
 export type GovernanceIntent = {
   action: GovernanceCommand['action'];
   target: string;

@@ -1,3 +1,5 @@
+import { captureReadSession } from '../sync/readSession'
+import { onPrivateSessionEnd } from '../sync/privateSessionEvents'
 import { create } from 'zustand'
 import {
   PLUGIN_POI_MAX_CATEGORIES,
@@ -8,6 +10,12 @@ import {
 import { pluginsApi } from '../api/client'
 
 const PLUGIN_SESSION_NAMESPACE = 'trek:plugin-session:'
+let pluginGeneration = 0
+
+function resetPluginFeed() {
+  pluginGeneration++
+  usePluginStore.setState({ plugins: [], loaded: false })
+}
 
 /**
  * Purges state for plugins absent from a successful active-plugin response.
@@ -35,6 +43,7 @@ function clearInactivePluginSessions(activePluginIds: Set<string>) {
  * same reason the appearance snapshot and the user-scoped offline DB go.
  */
 export function clearAllPluginSessions() {
+  resetPluginFeed()
   const keysToRemove: string[] = []
   for (let i = 0; i < sessionStorage.length; i += 1) {
     const storageKey = sessionStorage.key(i)
@@ -120,17 +129,20 @@ export const usePluginStore = create<PluginState>((set, get) => ({
   loaded: false,
 
   loadPlugins: async () => {
+    const session = captureReadSession(), generation = ++pluginGeneration
+    const current = () => session.current() && generation === pluginGeneration
     try {
       const data = await pluginsApi.active()
+      if (!current()) return
       const plugins = ((data.plugins as ActivePlugin[]) || []).map(withPoiCategories)
       set({ plugins, loaded: true })
       // After the state is committed: a sessionStorage failure (Safari private
       // mode, quota) must not cost us the plugin list we just fetched.
       try {
-        clearInactivePluginSessions(new Set(plugins.map((plugin) => plugin.id)))
+        if (current()) clearInactivePluginSessions(new Set(plugins.map((plugin) => plugin.id)))
       } catch { /* leaving stale plugin state behind beats losing the nav entries */ }
     } catch {
-      set({ loaded: true })
+      if (current()) set({ loaded: true })
     }
   },
 
@@ -142,3 +154,6 @@ export const usePluginStore = create<PluginState>((set, get) => ({
   placeDetailWidgets: () => get().plugins.filter((p) => p.type === 'widget' && p.slot === 'place-detail'),
   routeProviders: () => get().plugins.filter((p) => !!p.routeProfiles?.length),
 }))
+
+// Retire both volatile capabilities and pending feed reads with their private owner.
+onPrivateSessionEnd(clearAllPluginSessions)

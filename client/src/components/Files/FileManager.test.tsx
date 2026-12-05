@@ -355,6 +355,18 @@ describe('FileManager', () => {
     expect(screen.getByText('A')).toBeInTheDocument();
   });
 
+  it.each([
+    ['notes.txt', 'text/plain'],
+    ['document.docx', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'],
+  ])('hands %s to the browser instead of forcing a PDF preview', async (name, mime) => {
+    const url = `/uploads/trips/1/${name}`;
+    render(<FileManager {...defaultProps} files={[buildFile({ original_name: name, mime_type: mime, url })]} />);
+    await userEvent.setup().click(screen.getByText(name));
+    await waitFor(() => expect(openFileInTab).toHaveBeenCalledWith(url, name));
+    expect(screen.getAllByText(name)).toHaveLength(1);
+    expect(document.querySelector('object[type="application/pdf"]')).toBeNull();
+  });
+
   it('FE-COMP-FILEMANAGER-016: multiple images in lightbox shows thumbnail strip', async () => {
     const files = [
       buildFile({ id: 1, mime_type: 'image/jpeg', original_name: 'photo1.jpg' }),

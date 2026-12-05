@@ -1,0 +1,19 @@
+# B02g3c — retained transport import save and recovery
+
+Locally qualified on 2026-12-04; code commit `c09eb6f7e36c9083578ac22373e2c27038e69e72`. Reviewed transport imports now have a private path into the complete normalized transport document save and original-operation recovery. Family import UI and health flags remain disabled until source confirmation, review/resume UI, governance and full acceptance are qualified.
+
+The exact route/schedule command and its import association commit together before dispatch. `family.import-transport-save.v1` is distinct from the ordinary/hotel booking-unit formats and uses the existing `family.import-review.v2` bound-item index. Missing, unknown, relabeled or mismatched bindings refuse without deleting originals. No IndexedDB or Supabase migration was needed; local schema remains 15.
+
+The complete document preserves endpoint/leg identities and order, catalog observations, confirmation/carrier details and independent date, local-clock, zone and offset intent. Civil dates, undated Trip-day references and unspecified dates stay distinct. Midnight, seconds and microseconds are not rounded or converted into invented arrival dates. Original parsed facts, source files and quoted amount/currency remain separate from reviewed native choices.
+
+Preflight validates the reviewed type and explicit follow-up choices before freezing an operation, allowing invalid editable choices to be corrected in the same form. The retention transaction checks again against the current review revision. Requested files, costs or stays block the whole save. Automated `transit` remains outside this manual document protocol. The manual application port's import/automation gate is unchanged.
+
+Lost replies, cold database reopen, competing forms, storage rollback, cancellation and failed confirmed refresh preserve the exact original. An open form rechecks its existing binding before retrying. A later sign-in can inspect or cancel an unknown earlier-sign-in original, not execute it. Bound reviews cannot be skipped, edited or silently unbound to start a second create. The lossless v4 recovery export includes the transport association, original command and source document with automatic replay disabled.
+
+This is a normalized-document integration, not the finished review screen. The private opener supplies retained reviewed facts and a blank native draft with the reviewed type and stable reservation identity. It does not map all source fields automatically or certify user confirmation. B02g3d must supply those choices and coherent planner refresh through the actual native review/resume UI before admission changes.
+
+Validation: 505 client tests, including 45 transport import cases; client TypeScript; targeted lint with zero warnings; all 66 source-contract checks. Tests use real source-owned IndexedDB/repository and actual extraction, review, observed document, adapter/handler, queue, archive and recovery. Context/RPC persistence, hydration and Web Locks are controlled fixtures. This does not claim new PostgreSQL, hosted, real-browser or physical-phone acceptance. [Evidence](evidence/trek-521/b02g3c-transport-import-save.json) records the scope and log hashes.
+
+No hosted change, backend/Edge update, website build or source publication occurred. Production remains Cloudflare `1baab22c-54df-4b6c-9c7a-2d2caa45b54a`, Supabase schema 240 and source `source-20261204-cfab67c`. Prior source/artifacts, recovery captures and consumed rollout journals stay preserved.
+
+Next: B02g3d: native retained review/resume UI, per-field source confirmation, coherent planner refresh and explicit new-attempt UX after terminal cancellation/rejection. File/cost follow-ups remain B02h/B03/B04 dependencies. Complete import acceptance and a fresh release build remain required before rollout. TREK v5.2.2 remains deferred.

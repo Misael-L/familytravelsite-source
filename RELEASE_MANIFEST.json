@@ -1,28 +1,28 @@
 {
-  "privateSourceCommit": "cfab67c45f38774cf26f58714ac426f78e7bd097",
-  "privateProductionCommit": "cfab67c45f38774cf26f58714ac426f78e7bd097",
-  "privateCommitSubject": "Bind reviewed lifecycle qualification sources and exact v10 baseline archives",
-  "publicSourceTag": "source-20261204-cfab67c",
+  "privateSourceCommit": "a7859fae23c98dfd87a5555ae0096055d0c68709",
+  "privateProductionCommit": "a7859fae23c98dfd87a5555ae0096055d0c68709",
+  "privateCommitSubject": "Require complete production home-screen assets in Files qualification",
+  "publicSourceTag": "source-20261204-a7859fa",
   "publicSourceRemote": "https://github.com/Misael-L/familytravelsite-source.git",
   "workersBuildUuid": null,
-  "workersVersionId": "1baab22c-54df-4b6c-9c7a-2d2caa45b54a",
+  "workersVersionId": "7652b6fa-75af-49a6-a21b-1386b68d0c4a",
   "node": "24",
   "buildCommand": "npm run build:web",
   "origin": "https://familytravelsite.lmisael0721.workers.dev",
   "license": "AGPL-3.0-only",
-  "createdAtUtc": "2026-12-04T06:17:13.843292+00:00",
+  "createdAtUtc": "2026-12-05T09:38:43.537146+00:00",
   "deploymentBinding": "caller-supplied-version",
   "sanitization": {
     "policy": "family.website-component.v1",
-    "privateCommit": "cfab67c45f38774cf26f58714ac426f78e7bd097",
+    "privateCommit": "a7859fae23c98dfd87a5555ae0096055d0c68709",
     "componentPolicyPath": "scripts/family/website-source-publication-policy.json",
-    "componentPolicySha256": "6fd3ea06c71384524f81c6eacc20483cc0413b7b80a06ba918fe01242084c937",
+    "componentPolicySha256": "1618ba5b5ec44bf3d718ca79ad471004098999ecdea38b353fe401197198b440",
     "requiredMapProfile": "maplibre-only-v1",
-    "trackedFiles": 20435,
-    "sourceFilesRetained": 19513,
+    "trackedFiles": 20859,
+    "sourceFilesRetained": 19792,
     "allRetainedBytesAndModesMatchGit": true,
-    "retainedManifestSha256": "6c60fe9f085c44d81fff2277dea0fbc31f102455b249100ffb9365fb10cb2428",
-    "exclusionsSha256": "40aa4973eda5c4de43d37741f3539516c7a6fb66eda79bcdac06fd251b24e4e7",
+    "retainedManifestSha256": "854802a7fe833c477356353ca61feac5900658341689e4e4b372c7d7340e004d",
+    "exclusionsSha256": "e8cb322d0c790adcc2670c2f22d56bfc7bdb5c34bad5b7a5400bce416b5ba739",
     "omissions": [
       {
         "path": ".cursor/plans/existing-family-backend-integration.plan.md",
@@ -1292,10 +1292,164 @@
         "reason": "separate_private_backend_component"
       },
       {
+        "path": "scripts/backend/backup_v1/family_backup.py",
+        "mode": "100644",
+        "bytes": 38369,
+        "sha256": "d41f21ad67e9e61c8d5c15b2e2e2b65375a1a92a98dada5ad5dc51c162dbf0bf",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/backup_v1/incremental_backup.py",
+        "mode": "100644",
+        "bytes": 14937,
+        "sha256": "9f47f4a1784b4a0b74115bb7d26444e6ad2a38f717faa2c87b10881063a113de",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/backup_v1/origin.json",
+        "mode": "100644",
+        "bytes": 697,
+        "sha256": "701ed015aac57f837d7655800a8ad03cd7334d4f97a0d74a7b347277053a4b12",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/backup_v1/supabase-ca.crt",
+        "mode": "100644",
+        "bytes": 1367,
+        "sha256": "700723581420dd1ac98fd7e9ac529f0ef210eadcaf87fc868a3ad7d114c2f3b7",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/backup_v1/test_cli_capture.py",
+        "mode": "100644",
+        "bytes": 3618,
+        "sha256": "6df386497a3839fffcd2b715c0cd01af9fa529c27455c79ff19f090cd6bab494",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/backup_v1/test_family_backup.py",
+        "mode": "100644",
+        "bytes": 22198,
+        "sha256": "4d1495ece13d771bdc7ef4d9554accc2abc2f2340bbc0dd430f15f51305772f2",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/backup_v1/test_incremental_backup.py",
+        "mode": "100644",
+        "bytes": 9762,
+        "sha256": "679495328d323e65d4961732b127a2c1c5e37f58a912e0c7877804dc57370d2e",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/batch_psql_channel.py",
+        "mode": "100644",
+        "bytes": 7308,
+        "sha256": "2c1488aa33c0590b28ba02a5c462c1e7b6683e6be6093289e35ef89fdcd008d0",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/batch_psql_channel.test.py",
+        "mode": "100644",
+        "bytes": 2263,
+        "sha256": "3fdf210bb9919b531f4267b49cc0ff31a0c6cb0ff5c3ad18c8653cb3f6bf4ee9",
+        "reason": "separate_private_backend_component"
+      },
+      {
         "path": "scripts/backend/build_edge_sdk.mjs",
         "mode": "100644",
         "bytes": 4836,
         "sha256": "67d04e3ccbbdbff7f8229b97958a99146bc73d04d73067a11b6efe462f535d29",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/cleanup240_transport.py",
+        "mode": "100644",
+        "bytes": 15632,
+        "sha256": "5e0f4019f37729e62a1486aa848a033b15b6c153f4610ee912e321cabce9668a",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/cleanup240_transport.test.py",
+        "mode": "100644",
+        "bytes": 14002,
+        "sha256": "3bc6134d12bfaba63f95e0ed7936ece9694a8a0bfae869c7e8aaab270f87581a",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/cleanup249_backend_fixture.ts",
+        "mode": "100644",
+        "bytes": 2659,
+        "sha256": "72337e85fe0bd632028d10d1a7804ad481b1f3d095083c99c3fb3d2c6354ebb9",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/cleanup249_edge_artifact.py",
+        "mode": "100644",
+        "bytes": 7561,
+        "sha256": "ae03795bcb23fa8603863ba6fa49d3a43b5b9818adf88a9f7613cfa545d04561",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/cleanup249_edge_artifact.test.py",
+        "mode": "100644",
+        "bytes": 5594,
+        "sha256": "7b29eb9b08b4f786ff92668af6707b1ac5ea2b8c8fc0c52f53924d96c4622547",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/cleanup249_edge_runtime.py",
+        "mode": "100644",
+        "bytes": 7204,
+        "sha256": "5dcf98246f7ed75f212f09be1661703cc6532cb3a091b43cc3f41996f6582483",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/cleanup_edge_artifact.py",
+        "mode": "100644",
+        "bytes": 12721,
+        "sha256": "3e206413d349233bdfa1ef752d18f1cf4fce8dfea41e937e2b383a137584a784",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/cleanup_edge_artifact.test.py",
+        "mode": "100644",
+        "bytes": 8303,
+        "sha256": "2c913d116edf5ada58b0c10c80951258c0cf7be73777b9d98a7e842b5f589ba1",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/cleanup_edge_backend_fixture.ts",
+        "mode": "100644",
+        "bytes": 2543,
+        "sha256": "d3befd69fcaca24ff7f76aecd8c5cb6edf5423b9763810cd4a8a8b73ca881ed3",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/cleanup_edge_runtime.py",
+        "mode": "100644",
+        "bytes": 15772,
+        "sha256": "3616ba144bcb63c857a12228719dbdddc2cf748422dbb7f46c1043de6350222e",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/cleanup_edge_runtime.test.py",
+        "mode": "100644",
+        "bytes": 4167,
+        "sha256": "21e6f3dc0392c029887c8aa2679f1f9c6d9ffe316713c665a38a688cdce9d4f9",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/cleanup_edge_transport.py",
+        "mode": "100644",
+        "bytes": 15632,
+        "sha256": "bc78313169f997b12255290e9f214b24167ca7e77e1dee6832404be5ce4fa447",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/cleanup_edge_transport.test.py",
+        "mode": "100644",
+        "bytes": 14004,
+        "sha256": "461f5211d61d619301ed832be2e70dc02bfd824a53d67615af5f8fb81b2beb3c",
         "reason": "separate_private_backend_component"
       },
       {
@@ -1380,6 +1534,20 @@
         "mode": "100644",
         "bytes": 15388,
         "sha256": "a93b437d7bf62fd38ba38c0c3a0aebad06b2ed0811668228ad977dc28c8b7f9c",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/lifecycle_backup_capture.py",
+        "mode": "100644",
+        "bytes": 17231,
+        "sha256": "43d731b911dd85d31a4d73d2c109014dc54ce9bb07f5b7381f274cbaff53e9f7",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/lifecycle_backup_capture.test.py",
+        "mode": "100644",
+        "bytes": 4264,
+        "sha256": "6f594e2ef4d46de356b54274d7dc882adfd409fd045751efdc9df77658badc05",
         "reason": "separate_private_backend_component"
       },
       {
@@ -1880,6 +2048,440 @@
         "reason": "separate_private_backend_component"
       },
       {
+        "path": "scripts/backend/release239-command-catalog.json",
+        "mode": "100644",
+        "bytes": 2459127,
+        "sha256": "38d22ab1ed1a7690f1ad4dd531639fec89f219cd3f1087a0ff10ca8837a538b9",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release239_actions.py",
+        "mode": "100644",
+        "bytes": 9594,
+        "sha256": "69470bb207da1578d58ea441221b8627087a6ee739d0459332bbfcf7f6e1afa3",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release239_actions.test.py",
+        "mode": "100644",
+        "bytes": 12392,
+        "sha256": "430a3c237609dff12d1be57f85542a38ae6fc723a703d536e0b4fc8171381246",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release239_catalog.py",
+        "mode": "100644",
+        "bytes": 5447,
+        "sha256": "f906a8791d26f4a251995144ef46e746c452355e4334950ab59ecf72504e2017",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release239_database.py",
+        "mode": "100644",
+        "bytes": 24110,
+        "sha256": "097f996322fbef182256cd3f4b7660eee86011dd19c35eb1d8f8e635d9e46f92",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release239_database.test.py",
+        "mode": "100644",
+        "bytes": 7381,
+        "sha256": "633d85f9057fc66c504b5b22e17bd2606ab16732350fb7232fd58c470ef04e33",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release239_handoff.py",
+        "mode": "100644",
+        "bytes": 18250,
+        "sha256": "29b91eed27950d5ea2b403936861d2c3bce4fba671c3638d2d823402b13646ce",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release239_handoff.test.py",
+        "mode": "100644",
+        "bytes": 9629,
+        "sha256": "173d2892f72ea4e0dc02bc7b0179fa0ff0b810e970e2d3ac6b15c7321238faaf",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release239_hosted_product.py",
+        "mode": "100644",
+        "bytes": 4145,
+        "sha256": "05657b1510077fad176c0d87cdd683946053f064d42d75650535e81e19aea036",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release239_hosted_product.test.py",
+        "mode": "100644",
+        "bytes": 3626,
+        "sha256": "5ea3ea4e42aea7bf63f9db6e768881536ce255b0e84a14901614cd35d1afb8aa",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release239_inspection.py",
+        "mode": "100644",
+        "bytes": 9691,
+        "sha256": "53009aac8af9346eb86be53e20fb7b027c04a6b21a6369f4106ca594f8cad32c",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release239_live_binding.py",
+        "mode": "100644",
+        "bytes": 15877,
+        "sha256": "862a84565c3123cae875b20e6a56ffdaaefe42f9b938283c44a71732601703d5",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release239_live_binding.test.py",
+        "mode": "100644",
+        "bytes": 12363,
+        "sha256": "790e34603cfc9e220f641a6443863aed8d92e1ce01a3acb8f535e9a43c5744b4",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release239_operational.py",
+        "mode": "100644",
+        "bytes": 25433,
+        "sha256": "1d5fc252e2b0a3df1bf4254f0a8cfa6d5e385b84bb5779b8752c54e2b9efe4bc",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release239_operational.test.py",
+        "mode": "100644",
+        "bytes": 7886,
+        "sha256": "3f84da9fc37ee1a3d66e98f166790d4bb695ee6f40eb2b9b6b52b2776775d915",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release239_ordered.py",
+        "mode": "100644",
+        "bytes": 12289,
+        "sha256": "82e835b19abf7d9dd94d395eb4dda1c150a8333613d842a97b2d080d3cf22d5e",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release239_ordered.test.py",
+        "mode": "100644",
+        "bytes": 11781,
+        "sha256": "72f9cc5d0b86d1464a1c42e2d136dcbbce8bed0e4190e9a5013f5394e01be55f",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release239_preparation.py",
+        "mode": "100644",
+        "bytes": 15351,
+        "sha256": "e81dac51bcc596ad788b4c8095a1106c38bb76e4f2be38d62eb696c434bbe8a6",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release239_preparation.test.py",
+        "mode": "100644",
+        "bytes": 6801,
+        "sha256": "751451c624e10714fcad79d09bfef67c92ee055e470eddbbf486c60f80d118f3",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release239_product_browser.mjs",
+        "mode": "100644",
+        "bytes": 28105,
+        "sha256": "d6798aaa1446b8a7380687153ecf0ee146f8cd18026efe5da01d4a66d8de3858",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release239_product_hooks.py",
+        "mode": "100644",
+        "bytes": 22480,
+        "sha256": "aab579828209e7d53f5c81f907abc13127021756336db95025bb360519550d3b",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release239_product_run.mjs",
+        "mode": "100644",
+        "bytes": 1472,
+        "sha256": "838e5bff3e30bbbe22d919e78d2f95d92c6efff0cceb6bb93591eb2e4a0caae6",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release239_product_scope.mjs",
+        "mode": "100644",
+        "bytes": 14155,
+        "sha256": "d5e4d56092b071d055a7329f36e5f8a82b505a316a47bf3ce6d0911ec45af46e",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release239_product_scope.test.mjs",
+        "mode": "100644",
+        "bytes": 4834,
+        "sha256": "a95094d1ecdee5a4c0dc0d6438b3b1f6d27c2f816ff4e041ca15fe8dcc00eb18",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release239_service_gates.py",
+        "mode": "100644",
+        "bytes": 5116,
+        "sha256": "a11e7dcfb58d6b89b8ac75a0338fa95be4a8eaeae67f59cecf4888de92baa0c3",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release239_service_gates.test.py",
+        "mode": "100644",
+        "bytes": 6393,
+        "sha256": "9412ad8404ea2616a7bf010c669a673faa429cc488fb0a2c11d0ea921a829775",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release239_storage_fence.py",
+        "mode": "100644",
+        "bytes": 2457,
+        "sha256": "0c545e5b27f6ad8a102e284b4fc029c62eccb478e0d7fdcd196d8be4ffece9ff",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release240-command-catalog.json",
+        "mode": "100644",
+        "bytes": 2815920,
+        "sha256": "f3d07349848f483b5e122de5a3382822f4a65319aecf062b98ab7a989a224477",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release240_actions.py",
+        "mode": "100644",
+        "bytes": 9594,
+        "sha256": "c3b4fe171eef7ebaf915b2097e869d0801b6b0a7e79ad5d086da19e5d1cf71e2",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release240_actions.test.py",
+        "mode": "100644",
+        "bytes": 12392,
+        "sha256": "eac89835eecc7b86251e996b65586c38f4d26b96eff4d0ccb45d39d1492d00fd",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release240_catalog.py",
+        "mode": "100644",
+        "bytes": 3231,
+        "sha256": "fb90a91f0b5b2b914e7f2b55401bdb8facfa0ddb8d63aa73c2cf713f7a40a06a",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release240_database.py",
+        "mode": "100644",
+        "bytes": 24110,
+        "sha256": "a97f65037b77140c4df9d1eb66bcf8406bff1dd5d7c020dcba974a24cbd3fdf4",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release240_database.test.py",
+        "mode": "100644",
+        "bytes": 9533,
+        "sha256": "1da14f4a65bcf3f37ca177a542e1e54e298ad0266b2623a27dd8c9ad1a5d9ef5",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release240_handoff.py",
+        "mode": "100644",
+        "bytes": 18250,
+        "sha256": "2d688059add78159988932dcaa692d5c1028acafae7c69a7ad27d5d4858dc4d2",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release240_handoff.test.py",
+        "mode": "100644",
+        "bytes": 9629,
+        "sha256": "6b5ab7512460aa127d7ea1b386c109e3a1a319f4ef8f563d29d7ad6901cf6c83",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release240_hosted_product.py",
+        "mode": "100644",
+        "bytes": 4143,
+        "sha256": "f0e40ff38c068480586f94a79715287e0b68e930784edb429989e33feb195255",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release240_hosted_product.test.py",
+        "mode": "100644",
+        "bytes": 3626,
+        "sha256": "05c8cbcef92259613fd5d9f41f068954fee61f5c158ce601bcddb18f90dfe519",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release240_independent_browser.mjs",
+        "mode": "100644",
+        "bytes": 28563,
+        "sha256": "51a4d87ab5179cef2d7211ce63a170a164d83e82e7f271bc33a6b53e862a0e06",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release240_independent_product.py",
+        "mode": "100644",
+        "bytes": 1608,
+        "sha256": "bbdf91f8769bb03076c47ececd441d4b4b8eb19ee9b7af5125eb7f26d0810094",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release240_independent_run.mjs",
+        "mode": "100644",
+        "bytes": 1479,
+        "sha256": "f80947219c88434d51f18963d55bca96f03a468b1e16061dca290d332039474e",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release240_independent_scope.mjs",
+        "mode": "100644",
+        "bytes": 1706,
+        "sha256": "119d498084e0aa13de3eeebcb6d941b0e41bc9f10d04d1f3284f5c91a85b4c9b",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release240_independent_scope.test.mjs",
+        "mode": "100644",
+        "bytes": 2624,
+        "sha256": "ec6740b1544f1e4b0725cab0f5ee0495f28fe4f86ca6e63d04d10ee31fa9baa2",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release240_inspection.py",
+        "mode": "100644",
+        "bytes": 9691,
+        "sha256": "14dfa9ddaa78cc64705605da7f50fe79a7e844ae3afdda256ce319e43d6c6f95",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release240_live_binding.py",
+        "mode": "100644",
+        "bytes": 17640,
+        "sha256": "096f92fc64d52b68d291addd5c37ad8239bcedede218ce3fb5dba7880e396972",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release240_live_binding.test.py",
+        "mode": "100644",
+        "bytes": 12361,
+        "sha256": "3dae94a72ed2d0db418b8281b8c599dc857a5d147262cae5d2c2adc904d3712e",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release240_operational.py",
+        "mode": "100644",
+        "bytes": 25448,
+        "sha256": "67f6a612a9c81d26d6a3d05833282a4d5fbfc1254ee5fef7648868c04a722982",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release240_operational.test.py",
+        "mode": "100644",
+        "bytes": 8680,
+        "sha256": "893b4e8f93312d9ba98f3fdc74597c4d912e1e8ce01f44393b5b1fe664686a04",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release240_ordered.py",
+        "mode": "100644",
+        "bytes": 12289,
+        "sha256": "e8fd3af0a2a6c2e2bdee9e091e9fceff70a59024cad636d1acd7f7251f0c06ed",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release240_ordered.test.py",
+        "mode": "100644",
+        "bytes": 11781,
+        "sha256": "ca4a81e255ed910b15f421895c246859a16e30d27da07231539f1b4c79ed1a4a",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release240_product_browser.mjs",
+        "mode": "100644",
+        "bytes": 28105,
+        "sha256": "5b1769b884fd5b6da8456e32c5c3f988fd3d9802659e82988e63fcd5ceb8da20",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release240_product_hooks.py",
+        "mode": "100644",
+        "bytes": 22480,
+        "sha256": "4c1fa7d2faf09cb1cb7ea794a4d7b664532aa1cbc805689b8694272eb8ca0c68",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release240_product_run.mjs",
+        "mode": "100644",
+        "bytes": 1472,
+        "sha256": "df5fd580f485b036d3f7c30902aa4365211ab6407f40dc1e4575d061011ea8de",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release240_product_scope.mjs",
+        "mode": "100644",
+        "bytes": 14155,
+        "sha256": "3d859cc780cd5c9e16dbabd5f2358a2175a0e07654c04f0b2497113f44496328",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release240_product_scope.test.mjs",
+        "mode": "100644",
+        "bytes": 4834,
+        "sha256": "0f21c91a714b3dc3bac2d4d37dbc0056b2aa095afaefc253d88131cd0db711ec",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release240_service_gates.py",
+        "mode": "100644",
+        "bytes": 5116,
+        "sha256": "d984e7453eba1229592b1805939382874e08751d82431ca22010d4f0c2e702ce",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release240_service_gates.test.py",
+        "mode": "100644",
+        "bytes": 6393,
+        "sha256": "5c18f9af9e085461517189f452c1f4317ce13cdcb7f972788a09399201cb3b38",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release240_storage_fence.py",
+        "mode": "100644",
+        "bytes": 2457,
+        "sha256": "b97066143a16ca537291c6955e003326b0994f3099c159685088c833f2eb8acf",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release249-command-catalog.json",
+        "mode": "100644",
+        "bytes": 3670155,
+        "sha256": "aba8e9ac2282a9176eb63396567851df209f09fc823cad055ae9a3d9f256184d",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release249_catalog.py",
+        "mode": "100644",
+        "bytes": 3973,
+        "sha256": "40245477db7cb5773514bef3baac008a2ddd90d01681ad2c9a3fbd4dae1fd019",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release249_database.py",
+        "mode": "100644",
+        "bytes": 26937,
+        "sha256": "6553945eebbd49806acf2bcb50461f20fd4a3f3a85c2348201794687b87cd3b2",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release249_database.test.py",
+        "mode": "100644",
+        "bytes": 11434,
+        "sha256": "a2e2c2be07da5b83e65839f405f5d21354395ba7163e2e16727faf34f7f30072",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "scripts/backend/release249_storage_fence.py",
+        "mode": "100644",
+        "bytes": 2457,
+        "sha256": "2f92d7d7e983073709f589db9c7d59b5703e1aec468fa72eaf5d098dee2e638f",
+        "reason": "separate_private_backend_component"
+      },
+      {
         "path": "scripts/backend/release_admission.py",
         "mode": "100644",
         "bytes": 12803,
@@ -2197,22 +2799,36 @@
       {
         "path": "supabase/functions/dispatch-storage-cleanup/index.ts",
         "mode": "100644",
-        "bytes": 2138,
-        "sha256": "af72be27c97935099439b2735cc0b7eb0580b25bfc9c450eb769a8de0995aa64",
+        "bytes": 2349,
+        "sha256": "f1fc5c8b6b3b26da30ae4d9f219b73a7dbc1f928dfeedf994b9d7b66009b0765",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/functions/dispatch-storage-cleanup/observe.test.ts",
+        "mode": "100644",
+        "bytes": 2878,
+        "sha256": "b3c7803dfd7043fcb5f9f720f2ce38e537ab517d5c477dc037fb47f86afca704",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/functions/dispatch-storage-cleanup/observe.ts",
+        "mode": "100644",
+        "bytes": 2302,
+        "sha256": "f63709f6a8ce26c43d0335efbb8e404a3d0a9c46dfc39220d6b429da7f685f24",
         "reason": "separate_private_backend_component"
       },
       {
         "path": "supabase/functions/dispatch-storage-cleanup/worker.test.ts",
         "mode": "100644",
-        "bytes": 8917,
-        "sha256": "c2e6bbf900f9192e3c968f290aefa7bda486bd8493708c51e2f55a491b1fd50f",
+        "bytes": 12816,
+        "sha256": "e8bf60e82529e81e3744a68f113e79b4c7852163c4fcdbb42e1e570606d71087",
         "reason": "separate_private_backend_component"
       },
       {
         "path": "supabase/functions/dispatch-storage-cleanup/worker.ts",
         "mode": "100644",
-        "bytes": 5119,
-        "sha256": "96b255f0343344b0fc44a8a39a59edc7d5a43cc30e8b6404c7a58ee2ce46f82a",
+        "bytes": 7372,
+        "sha256": "85b566962c1610ac812effd1342e58e9bc66ffa7a4dbbb6a02f87c40609b0065",
         "reason": "separate_private_backend_component"
       },
       {
@@ -4008,6 +4624,76 @@
         "reason": "separate_private_backend_component"
       },
       {
+        "path": "supabase/migrations/20261204090547_family_booking_lifecycle_readonly_visibility.sql",
+        "mode": "100644",
+        "bytes": 1625,
+        "sha256": "897c8b1718b12e3ad1e9cdf6bbddb1791b854ced0d5da9124e8b2503b722b37c",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/migrations/20261204164613_family_transport_proposal_units.sql",
+        "mode": "100644",
+        "bytes": 28170,
+        "sha256": "4892b2f7ec98f55245fa12183022276bc1c19d87ab65330b2a0c2f8a9ad6a35a",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/migrations/20261204174351_family_transport_workspace_reads.sql",
+        "mode": "100644",
+        "bytes": 5767,
+        "sha256": "8f6be6d6f220f6c9e9ff02cfbe0ee30cc914ddca664a29344f3fbf038293711d",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/migrations/20261204184742_family_governance_original_recovery.sql",
+        "mode": "100644",
+        "bytes": 15846,
+        "sha256": "da02137ddd26a9cd998652f5c2758bd1abb02bdb3ff3bb395abb06b705618f99",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/migrations/20261204220522_family_observed_trip_file_commands.sql",
+        "mode": "100644",
+        "bytes": 17603,
+        "sha256": "989200fb6083b94c4c09e8936f1799ac2545bf830594ac34caadd1c59cd49226",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/migrations/20261204224512_family_trip_file_saved_location_targets.sql",
+        "mode": "100644",
+        "bytes": 40626,
+        "sha256": "9893e79e68f4cd9095b090a1a76be489a1dfe68ffb39ed8e334cb87251b1b3d3",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/migrations/20261204233946_family_observed_file_lifecycle.sql",
+        "mode": "100644",
+        "bytes": 18831,
+        "sha256": "5616e898bd64ea66b41864e6e5f0334d15cdb6fddf305b7029e6cab3666b1f16",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/migrations/20261205001753_family_retained_file_cleanup_barriers.sql",
+        "mode": "100644",
+        "bytes": 22073,
+        "sha256": "343b5bd4081154e54e4b123ee3cd158b01117972f401124f14a3e8ce1d8c9a30",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/migrations/20261205004932_family_file_workspace_and_selection.sql",
+        "mode": "100644",
+        "bytes": 18536,
+        "sha256": "21a8056c79a96c6dec02a07a43c478af8c0719586ee02ee4896dcd0e7dd9b6ee",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/migrations/20261205071204_family_day_file_retention_completion.sql",
+        "mode": "100644",
+        "bytes": 22247,
+        "sha256": "78a10a8bc4b2bdf76eaec1d5833929a53c40ed22735d2096bcd27328d88ba421",
+        "reason": "separate_private_backend_component"
+      },
+      {
         "path": "supabase/rollback_family_booking_lifecycle_api.sql",
         "mode": "100644",
         "bytes": 2089,
@@ -4043,6 +4729,13 @@
         "reason": "separate_private_backend_component"
       },
       {
+        "path": "supabase/rollback_family_booking_lifecycle_readonly_visibility.sql",
+        "mode": "100644",
+        "bytes": 1299,
+        "sha256": "2addcf2ffeb8d45495160dded04db771a6dd25f9648bbfbbd67c754c53f7c018",
+        "reason": "separate_private_backend_component"
+      },
+      {
         "path": "supabase/rollback_family_booking_lifecycle_storage_guard.sql",
         "mode": "100644",
         "bytes": 3429,
@@ -4064,6 +4757,27 @@
         "reason": "separate_private_backend_component"
       },
       {
+        "path": "supabase/rollback_family_day_file_retention_completion.sql",
+        "mode": "100644",
+        "bytes": 13958,
+        "sha256": "fc2b9fc15ada7f60f53e7040cd7e001170d96ba339b51b823b90e2e0b715ef19",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/rollback_family_file_workspace_and_selection.sql",
+        "mode": "100644",
+        "bytes": 6138,
+        "sha256": "d9c17513640a3e83acc32aaa7f5f207ff88a084446952d7a391420dff3a82e2b",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/rollback_family_governance_original_recovery.sql",
+        "mode": "100644",
+        "bytes": 1012,
+        "sha256": "293eef7c65a0441a2cb12a034f681fbcb1e71fd635fca1913036615460dbe812",
+        "reason": "separate_private_backend_component"
+      },
+      {
         "path": "supabase/rollback_family_named_time_zone_catalog.sql",
         "mode": "100644",
         "bytes": 6064,
@@ -4071,10 +4785,52 @@
         "reason": "separate_private_backend_component"
       },
       {
+        "path": "supabase/rollback_family_observed_file_lifecycle.sql",
+        "mode": "100644",
+        "bytes": 1082,
+        "sha256": "c72afb480817eac78263ac75d74f412a8db7d03b1ac0e49b94e164e66342b8d2",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/rollback_family_observed_trip_file_commands.sql",
+        "mode": "100644",
+        "bytes": 976,
+        "sha256": "0bb49617869ea9855e20b7e2caceb91929c473e520762d2c93d839b9b564c3bb",
+        "reason": "separate_private_backend_component"
+      },
+      {
         "path": "supabase/rollback_family_planner_shared_read_guard.sql",
         "mode": "100644",
         "bytes": 5406,
         "sha256": "0462167f0e06f4027327791ce970275effe4f0f5e79e4e6a5f871a9c053dfab0",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/rollback_family_retained_file_cleanup_barriers.sql",
+        "mode": "100644",
+        "bytes": 9525,
+        "sha256": "bd74588a10e5c815f824e90e79e69069339f3b20b12e71b1c3dddf52bf0aab5e",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/rollback_family_transport_proposal_units.sql",
+        "mode": "100644",
+        "bytes": 3812,
+        "sha256": "6f73e3e0b0d0a56899b0cb829f13107716c480b0fc78ee7fe74db9ac2257faa2",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/rollback_family_transport_workspace_reads.sql",
+        "mode": "100644",
+        "bytes": 400,
+        "sha256": "7b6e9531d9b27c194c9a1c47d41651fdd4f4b29efd42816bed8afa15ca6f6635",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/rollback_family_trip_file_saved_location_targets.sql",
+        "mode": "100644",
+        "bytes": 21764,
+        "sha256": "0c38fba6faed7bfaea4646e7ef4a7df24aa9b689e839376d1559fdef877aa210",
         "reason": "separate_private_backend_component"
       },
       {
@@ -4299,6 +5055,13 @@
         "mode": "100644",
         "bytes": 16578,
         "sha256": "7a9b6fb91adf730f208afbde7c8bbe408b8b815a55caf0cc7c76600f14f324f7",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/booking_lifecycle_fresh_recovery.py",
+        "mode": "100644",
+        "bytes": 15120,
+        "sha256": "6cd0dec821c413ea7c897f4c4de599a16bb2df0d4f4512aeae942644cbc5a522",
         "reason": "separate_private_backend_component"
       },
       {
@@ -4719,6 +5482,83 @@
         "mode": "100644",
         "bytes": 4251,
         "sha256": "350f2ed6fa0b2a200d16d40a14e1c6976622ad370ae767dc4e6a0eaf364f8b6f",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/file_cleanup_barriers.py",
+        "mode": "100644",
+        "bytes": 19978,
+        "sha256": "542cf54bf0600cdbd7084ff50d0961e44d279caa615c01a5cd10daf8bbfae6c6",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/file_cleanup_worker_http.py",
+        "mode": "100644",
+        "bytes": 10876,
+        "sha256": "2650e6db84823610ba5598f3d8e15a58c4598e676ae5d7b4aa11c502d160a411",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/file_command_native_http.py",
+        "mode": "100644",
+        "bytes": 4195,
+        "sha256": "e26d87870c31a048480ead62aa33a283219a3cf421a2ae0d5ab03bbb8b107037",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/file_day_retention_cleanup.py",
+        "mode": "100644",
+        "bytes": 24626,
+        "sha256": "a04da5572545c640efd0946dd9c8a79a28bce3193c9b60c92b4f72853a3eeda4",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/file_lifecycle_native_http.py",
+        "mode": "100644",
+        "bytes": 7086,
+        "sha256": "b0f52037caaf4f10279ee288c45d551bf930323ac69aa0c5f1794a31fa3d6db7",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/file_release249_rehearsal.py",
+        "mode": "100644",
+        "bytes": 7580,
+        "sha256": "adb8bc8c4a761309bb5b85a7fa02238b1ae58ac4f6d21ca1055aa941978b1c21",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/file_upload_recovery_http.py",
+        "mode": "100644",
+        "bytes": 22448,
+        "sha256": "71faacf00ddbca573e6fc44c771ca981e5c1b6d0d23b03bc5c1c0c061c691d76",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/file_website_candidate_http.py",
+        "mode": "100644",
+        "bytes": 14098,
+        "sha256": "ccee10c48cdcb87b010346c7f23629cfe4c0bb528549ca6c9383c12876d9fca1",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/file_workspace_selection.py",
+        "mode": "100644",
+        "bytes": 16560,
+        "sha256": "73b74e54ba6d163e702ebf765e6ef739dc8b2a43ba5ce1d22e04157ac02d6889",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/governance_original_recovery.py",
+        "mode": "100644",
+        "bytes": 17314,
+        "sha256": "c1bda8dcc5f50139be5771933ea928a83ef8864079a940e990979e896bc446b2",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/governance_original_website.py",
+        "mode": "100644",
+        "bytes": 4624,
+        "sha256": "dcc02b46ab145cfa8abb991e650f6b8e018f0194cf7a8ef7194bd2635500df82",
         "reason": "separate_private_backend_component"
       },
       {
@@ -6017,6 +6857,146 @@
         "reason": "separate_private_backend_component"
       },
       {
+        "path": "supabase/tests/release239_action_qualification.py",
+        "mode": "100644",
+        "bytes": 13785,
+        "sha256": "1a973ead6a9f297e6f318f7ce72f69d90936ade40ccf0bec8a6bcfa70458b4f1",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/release239_cleanup_qualification.py",
+        "mode": "100644",
+        "bytes": 13109,
+        "sha256": "eb931b07e80c6827a46fc5c109cf0d3c6c134be160ab73f0700d6280fa21df8b",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/release239_database_qualification.py",
+        "mode": "100644",
+        "bytes": 11068,
+        "sha256": "e40905255156d1d141c03b9920f26871e0dca6c04d81a7a14125078ad4578b34",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/release239_handoff_qualification.py",
+        "mode": "100644",
+        "bytes": 14188,
+        "sha256": "71616c2c1b65f3fd1331c9936b8e4aaffde7e54158fa034329aae27a17583130",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/release239_live_binding_qualification.py",
+        "mode": "100644",
+        "bytes": 10759,
+        "sha256": "1c7dc26c6f8db9a150cbc77c3237b716c451aaefae5975dc874290c2b59ac4e9",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/release239_operational_qualification.py",
+        "mode": "100644",
+        "bytes": 14075,
+        "sha256": "d446aaa164d0beb603d0cd6fc7799f9da7796dd370903b6aa7e7a8296ff23848",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/release239_ordered_qualification.py",
+        "mode": "100644",
+        "bytes": 18431,
+        "sha256": "af0334827d05605915d37afd22e4a1a6f21d3e49a6298d82964a2f0ac7c59438",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/release239_product_browser_qualification.py",
+        "mode": "100644",
+        "bytes": 14500,
+        "sha256": "f58923904a4a2c09892e41648747af121e4ce8c1c44cfbc142cde77e0f0236b5",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/release239_product_hooks_qualification.py",
+        "mode": "100644",
+        "bytes": 16234,
+        "sha256": "d1cb78025625ff48529da070a4454c4e3da750d0e73e7788941c3f90e8efa083",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/release239_service_fixture.py",
+        "mode": "100644",
+        "bytes": 17120,
+        "sha256": "300c17abbba537caa4b656fe160bec5f5352267abb236259cc3e94fefc2ed06a",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/release239_service_qualification.py",
+        "mode": "100644",
+        "bytes": 15951,
+        "sha256": "2614b3453db210b507558815cfdf40a43554bb2cebad0e025309fd530abf0d5f",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/release240_database_qualification.py",
+        "mode": "100644",
+        "bytes": 11518,
+        "sha256": "a008659c6f04fa6d487c08a49ea7ecf590ace8518b6050e3249e4b53ebaf9331",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/release240_handoff_qualification.py",
+        "mode": "100644",
+        "bytes": 14879,
+        "sha256": "4ace8288ccb5a550f5b5417d665d14e5c31da92e9d0a4f7847a7c4945c424f8d",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/release240_independent_qualification.py",
+        "mode": "100644",
+        "bytes": 12661,
+        "sha256": "e65271342f74b5f4533738cd0f3eabe4a84ac280a504ef4f6164495da8d59c2a",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/release240_operational_qualification.py",
+        "mode": "100644",
+        "bytes": 15140,
+        "sha256": "901c407870e2f204e9cb690fd7a06caca4836982bb5bf0143bb94a0274ec49d9",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/release240_ordered_qualification.py",
+        "mode": "100644",
+        "bytes": 19523,
+        "sha256": "e105efbd4f660933706c3f82a687d484bb9aae123926b20c68b9b30e9ad788ee",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/release240_product_browser_qualification.py",
+        "mode": "100644",
+        "bytes": 12280,
+        "sha256": "d339a127f9d907034e6aa24fcc2ad6d194d46b606c903399fd9a5a3cbb3e5786",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/release240_product_hooks_qualification.py",
+        "mode": "100644",
+        "bytes": 16238,
+        "sha256": "61fc1abc6c67048b7e8aeb5e8721c86c89821f1057cdd506de16063191b56796",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/release240_service_fixture.py",
+        "mode": "100644",
+        "bytes": 17120,
+        "sha256": "539f169d0150db727d25983e6f8a2b66044ec7cfc4678a9e6efb367c5d271de7",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/release249_database_qualification.py",
+        "mode": "100644",
+        "bytes": 12341,
+        "sha256": "5ce16fc948c619d7ad2abeccde8e1f8a9e664de7889eccc205803892e8ec6e2a",
+        "reason": "separate_private_backend_component"
+      },
+      {
         "path": "supabase/tests/reservation_travelers.py",
         "mode": "100644",
         "bytes": 17638,
@@ -6206,6 +7186,13 @@
         "reason": "separate_private_backend_component"
       },
       {
+        "path": "supabase/tests/transport_proposal_units.py",
+        "mode": "100644",
+        "bytes": 24248,
+        "sha256": "5a1f215a4945ec50ea8de88842162bc6a249bb04ccae24d9f4a1b8ceac58f4a9",
+        "reason": "separate_private_backend_component"
+      },
+      {
         "path": "supabase/tests/transport_routes.py",
         "mode": "100644",
         "bytes": 17115,
@@ -6245,6 +7232,13 @@
         "mode": "100644",
         "bytes": 23456,
         "sha256": "79ad0195eed3b8696914bed26e88c86aeba50ed158cde7095d29458c1b588069",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/transport_workspace_reads.py",
+        "mode": "100644",
+        "bytes": 10106,
+        "sha256": "f7965b2f118f5993c9b657c3e6af62c6130546aac5f0f50874cb7202a2fcb7c5",
         "reason": "separate_private_backend_component"
       },
       {
@@ -6329,6 +7323,27 @@
         "mode": "100644",
         "bytes": 14504,
         "sha256": "e87f5b192a88778dbb0377054baeab9492099566a12c6ea632a4ca3423b1cf46",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/trip_file_commands.py",
+        "mode": "100644",
+        "bytes": 20878,
+        "sha256": "6a518f3d56387a1703c0bd51259568f957b1aaf4b3946b744841e7fdcc59f11e",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/trip_file_lifecycle.py",
+        "mode": "100644",
+        "bytes": 25873,
+        "sha256": "d45e2723aa469fbf8930769919880cef7835c37f6f84bfec2fe14401eb72c19b",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/trip_file_locations.py",
+        "mode": "100644",
+        "bytes": 27359,
+        "sha256": "91e0886ea4a6098bfa084f3a93d73719b23e3a194adaa963ed416d52de7370ba",
         "reason": "separate_private_backend_component"
       },
       {
@@ -6485,6 +7500,6 @@
   "sourceComponent": "website",
   "buildEnvironment": {
     "FAMILY_MAP_DISTRIBUTION": "maplibre-only-v1",
-    "FAMILY_SOURCE_COMMIT": "cfab67c45f38774cf26f58714ac426f78e7bd097"
+    "FAMILY_SOURCE_COMMIT": "a7859fae23c98dfd87a5555ae0096055d0c68709"
   }
 }

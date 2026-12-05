@@ -1,4 +1,5 @@
 import { readFileSync, writeFileSync } from 'node:fs';
+import { URL } from 'node:url';
 import { resolve } from 'node:path';
 
 // Keep the browser's outbound destinations explicit. The stock Node middleware
@@ -67,7 +68,8 @@ export function familySecurityHeadersForBackend(value) {
     'style-src': ["'self'", "'unsafe-inline'"],
     'img-src': ["'self'", 'data:', 'blob:', 'https:', 'trek-tile:'],
     'font-src': ["'self'", 'data:'],
-    'connect-src': ["'self'", backend.origin, socket.origin, ...MAP_AND_WEATHER],
+    // Private previews are checked local Blob leases, never arbitrary remote downloads.
+    'connect-src': ["'self'", 'blob:', backend.origin, socket.origin, ...MAP_AND_WEATHER],
     'worker-src': ["'self'", 'blob:'],
     'child-src': ["'self'", 'blob:'],
     'frame-src': ["'self'", 'blob:'],

@@ -1,0 +1,113 @@
+{
+  "format": "family-b02g3d2-native-draft.v1",
+  "date": "2026-12-04",
+  "unit": "B02g3d2",
+  "status": "locally_qualified_native_draft_mapping_and_retention_full_UI_pending",
+  "code_commit": "5b5b5c58b638a4db6d2181ba034419132010b3f1",
+  "baseline_commit": "e0f947148eccd19b60f559494f21769801ca2475",
+  "qualified_scope": [
+    "Explicit source decisions project into ordinary timing/venue/header, complete hotel form drafts and normalized transport form drafts. Corrections remain notes, not interpreted replacement values; deliberate omissions mask aliases.",
+    "Conflicting source aliases, earlier reviewed corrections, intermediate stop clocks, unavailable native mappings and unsupported precision remain explicit issues; no automatic winner or inferred arrival/zone/expense is chosen.",
+    "Independent dates, midnight, seconds, up-to-nine-digit source fractions and explicit offsets remain exact draft values. Native save validators remain stricter; no instant or zone is inferred. Hotel fractions are flagged, not rounded.",
+    "Source coordinates become decimal native text without scientific notation rounding or lost negative zero. No airport/place/stay/traveler matching is guessed.",
+    "Versioned family.import-native-draft.v1 records bind source review identity/revision, Trip/job/item, separate draft CAS revision, context identity, observed calendar, typed partial payload and projection provenance.",
+    "Job format v3 maintains exact independent draft-item and bound-original indexes. Missing draft/link or future formats refuse without reseeding, downgrade or deletion. v1/v2 reviews and existing original bindings remain supported.",
+    "Incomplete edits, allocated transport/hotel IDs, corrections, source documents and non-replay export survive cold reopen. Source decisions cannot overwrite or skip a retained native draft.",
+    "Native context/session changes preserve the old draft and require explicit revalidation. Current roster/location/visit/day choices are checked; changed hotel day observations need exact acknowledgement and clock day observations are not silently rewritten.",
+    "Older booking/transport save primitives refuse retained native drafts pending the complete confirmation writer. Saving a different item in a v3 job preserves the draft index."
+  ],
+  "local_storage": {
+    "IndexedDB_schema": 15,
+    "new_tables": 0,
+    "new_item_property": "nativeDraft",
+    "draft_format": "family.import-native-draft.v1",
+    "job_format_with_drafts": "family.import-review.v3",
+    "schema_migration_required": false
+  },
+  "admission_limits": {
+    "candidate_only": true,
+    "installed_in_application_startup": false,
+    "bookingImport": false,
+    "aiParsing": false,
+    "manual_transport_import_gate_unchanged": true,
+    "native_draft_is_not_a_command": true,
+    "executable": false,
+    "context_inputs": "Caller-supplied strict native create contexts and days. This data-only layer performs no new hosted context read and grants no authority; final editor/writer must freshly qualify its actual context and exact selected draft.",
+    "incomplete_values": "Partial clocks/coordinates and reversed hotel date ranges can be retained; storage acceptance does not make them valid for a native save.",
+    "final_source_resolution": "Projection issues/provenance remain retained. Final editor field choices, acknowledgements and complete command binding are pending B02g3d3.",
+    "source_re_review": "No automatic draft discard or source revision overwrite. Explicit return/re-review/new-attempt flow remains B02g3d3.",
+    "files_costs": "Requested choices remain in the source review; complete companions and full import admission remain gated."
+  },
+  "validation": {
+    "client_tests": 583,
+    "new_native_draft_cases": 51,
+    "source_contract_checks": 66,
+    "client_TypeScript": "passed_8192_MiB_heap",
+    "targeted_ESLint": "passed_zero_warnings",
+    "git_diff_check": "passed",
+    "fixtures": "Real source-owned IndexedDB/repository, extraction/retention, source receipts, typed mapping, atomic draft/index updates, original-work export and all three real queue binding functions. Native contexts, actor/Trip permission read and browser storage events are controlled fixtures. Source UI notice/freeze/resume branch is verified with Testing Library. Existing ordinary/hotel/transport save/recovery, source UI, native transport, offline upgrade and export regressions included.",
+    "new_hosted_SQL_or_browser_acceptance": false,
+    "logs": {
+      "qualified-tests.log": {
+        "path": "/private/tmp/family-b02g3d2-import-20261204/qualified-tests.log",
+        "bytes": 2170,
+        "sha256": "8b8c96054cbc4869cb3b04aa9ef5da8f2982902a2d562095ce88593d8b6f393f"
+      },
+      "client-typecheck-final.log": {
+        "path": "/private/tmp/family-b02g3d2-import-20261204/client-typecheck-final.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "client-typecheck-status.json": {
+        "path": "/private/tmp/family-b02g3d2-import-20261204/client-typecheck-status.json",
+        "bytes": 17,
+        "sha256": "e89df0eae5ec7db81135aed16463968955c578bcc4f2ec43172eff351f080c17"
+      },
+      "lint-final.log": {
+        "path": "/private/tmp/family-b02g3d2-import-20261204/lint-final.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source-tests-status.json": {
+        "path": "/private/tmp/family-b02g3d2-import-20261204/source-tests-status.json",
+        "bytes": 279,
+        "sha256": "50fb1d2da0b0015d41beaf6b8aae5e7be579ca279dd3004ee1c8271c9119b11b"
+      },
+      "source_boundary-tests.log": {
+        "path": "/private/tmp/family-b02g3d2-import-20261204/source_boundary-tests.log",
+        "bytes": 103,
+        "sha256": "888a0c0ed615e57d32cf72be501b0c355f33b8613c81dfdaa99db33d7959487e"
+      },
+      "website_source_review-tests.log": {
+        "path": "/private/tmp/family-b02g3d2-import-20261204/website_source_review-tests.log",
+        "bytes": 111,
+        "sha256": "d1261e5a5306894adcd56cb3f4a5b1d64decdffd8a9f08866eaf90fb445f0599"
+      },
+      "website_component_source-tests.log": {
+        "path": "/private/tmp/family-b02g3d2-import-20261204/website_component_source-tests.log",
+        "bytes": 127,
+        "sha256": "c21fcefa3b16b51c477ef747f5c8526cfe4100712cf7af0034f361ae67ffe133"
+      },
+      "website_scoped_source-tests.log": {
+        "path": "/private/tmp/family-b02g3d2-import-20261204/website_scoped_source-tests.log",
+        "bytes": 122,
+        "sha256": "b2febd6d51170e013908f680ce7a6b6c961ea0424fb04569e6b228b4bfe3fad3"
+      }
+    }
+  },
+  "production": {
+    "changed": false,
+    "Cloudflare_version": "1baab22c-54df-4b6c-9c7a-2d2caa45b54a",
+    "Supabase_schema": 240,
+    "public_source_tag": "source-20261204-cfab67c",
+    "hosted_calls": 0
+  },
+  "Supabase_migrations_added": 0,
+  "Edge_updates": 0,
+  "website_rebuilt": false,
+  "source_published": false,
+  "execution_ready": false,
+  "full_import_qualified": false,
+  "next": "B02g3d3: connect retained native drafts to the complete ordinary/hotel/transport editors, explicit final field confirmation and a save binding tied to the exact draft revision/payload; qualify original recovery, coherent planner refresh, explicit source re-review and new attempt after terminal cancellation/rejection. Keep import admission disabled until B02g4/B02g5 and requested companion dependencies are complete.",
+  "handover": "docs/family-integration/booking-import-native-draft.md"
+}

@@ -49,6 +49,7 @@ export default function MTransportFormSheet(props: MTransportFormSheetProps) {
   const p = props.planner
   if (binding.owned || isFamilyFrontendActive()) return p.showTransportModal ? <FamilyTransportEditor
     key={`${p.tripId}/${p.editingTransport?.id ?? 'new'}`} phone port={binding.owner?.transportForms}
+    proposalPort={binding.owner?.transportProposals} normalized={!!(p.editingTransport as { family_transport_document?: unknown } | null)?.family_transport_document}
     request={{ tripId: p.tripId, reservationId: p.editingTransport?.id, importing: !!p.transportPrefill,
       automated: !!p.transportModalAutomated || !!p.transitPrefill }} onClose={() => {
       p.setShowTransportModal(false); p.setEditingTransport(null); p.setTransportModalDayId(null);

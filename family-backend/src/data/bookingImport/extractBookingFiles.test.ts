@@ -59,8 +59,8 @@ describe('itemsFromJsonLd', () => {
       type: 'hotel',
       title: 'Hotel Lungarno',
       confirmationCode: 'HTL9981',
-      startsAt: '2026-09-04T00:00:00.000Z',
-      endsAt: '2026-09-07T00:00:00.000Z',
+      startsAt: '2026-09-04',
+      endsAt: '2026-09-07',
       venueName: 'Hotel Lungarno',
     })
     expect(items[0].location).toContain('Florence')
@@ -85,8 +85,8 @@ Check-out 2026-09-07
     const items = extractFromPlainText(text, 'confirm.txt')
     expect(items[0].confirmationCode).toBe('HTL9981')
     expect(items[0].type).toBe('hotel')
-    expect(items[0].startsAt).toBe('2026-09-04T00:00:00.000Z')
-    expect(items[0].endsAt).toBe('2026-09-07T00:00:00.000Z')
+    expect(items[0].startsAt).toBe('2026-09-04')
+    expect(items[0].endsAt).toBe('2026-09-07')
   })
 })
 

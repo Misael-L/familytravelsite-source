@@ -89,6 +89,10 @@ export interface TodoItem {
 }
 
 export interface TripFile {
+  /** Observed Family day links; standalone TREK does not expose this companion. */
+  family_linked_day_ids?: number[];
+  /** Historical catalog links; separate from saved planner locations. Display only. */
+  family_legacy_places?: { id: string; name: string }[];
   id: number
   trip_id: number
   place_id?: number | null

@@ -1,0 +1,117 @@
+{
+  "format": "family-b02g3c-transport-import-save.v1",
+  "date": "2026-12-04",
+  "unit": "B02g3c",
+  "status": "locally_qualified_transport_import_save_recovery_full_import_pending",
+  "code_commit": "c09eb6f7e36c9083578ac22373e2c27038e69e72",
+  "baseline_commit": "65d0810f460b9283828c92a005a46942c7cc554b",
+  "qualified_scope": [
+    "Private retained reviewed transport integration uses the existing complete normalized document command and its immutable original-operation recovery.",
+    "Queue original and import association commit in one source-owned IndexedDB transaction before dispatch. New family.import-transport-save.v1 bindings are distinct from ordinary/hotel booking-unit bindings.",
+    "Save preflight checks current review revision, complete transport type and follow-up choices before freezing an operation. The atomic binder repeats these checks; open forms recheck existing bindings before retries.",
+    "One stable reservation identity per open form and exact original route/schedule identities across retries, lost replies, cold reopen, competing forms, cancellation and failed refresh.",
+    "Current source, actor, Trip, published layer, local write lease and server session outcome fence the operation. Later sign-ins can inspect/cancel but cannot submit an unknown earlier-sign-in original.",
+    "Unknown, missing, relabeled or mismatched binding records refuse without deleting the original. Lossless v4 original-work export retains source documents, review, binding and command without automatic replay."
+  ],
+  "preserved_facts": [
+    "Native normalized route endpoint and leg IDs, order, source catalog IDs and observed digests.",
+    "Civil, observed Trip-day or unspecified date basis; local clocks including midnight, seconds and microseconds; named zones and explicit UTC offsets stay distinct.",
+    "Header and per-leg confirmation, carrier, service, platform, seat and optional text survive the exact command.",
+    "Parsed source facts, documents and exact quoted amount/currency stay retained separately from native choices. No inferred arrival, timezone, calendar date or expense is introduced."
+  ],
+  "admission_limits": {
+    "Family_import_UI": "disabled",
+    "health_bookingImport": false,
+    "health_aiParsing": false,
+    "private_integration_only": true,
+    "manual_native_port_import_gate_unchanged": true,
+    "requested_files_costs_stays": "Refuse whole save before transport protocol calls; retained choices and documents remain.",
+    "automated_transit": "Not admitted; requires explicit complete integration and governance.",
+    "native_source_prefill_confirmation": "Pending B02g3d. Private opener returns reviewed facts and a blank native draft with the reviewed type; caller must supply a complete explicit normalized document.",
+    "new_attempt_after_terminal_cancel_or_rejection": "No automatic unbinding or second create; explicit new-attempt UI pending."
+  },
+  "local_storage": {
+    "IndexedDB_schema": 15,
+    "new_tables": 0,
+    "transport_binding_format": "family.import-transport-save.v1",
+    "job_format_when_bound": "family.import-review.v2"
+  },
+  "validation": {
+    "client_tests": 505,
+    "transport_import_cases": 45,
+    "source_contract_checks": 66,
+    "client_TypeScript": "passed_with_8192_MiB_heap",
+    "targeted_client_ESLint": "passed_zero_warnings",
+    "git_diff_check": "passed",
+    "backend_checks": "Not repeated: no SQL, backend, Edge, shared-contract or dependency change.",
+    "fixtures": "Real source-owned IndexedDB/repository plus actual extraction, retained review, observed transport document, API adapter/handler, queue, original archive and recovery. Context/RPC persistence, hydration and Web Locks are controlled local fixtures. Existing ordinary/hotel imports, manual transport/document/forms/schedule, exports and offline upgrades are included.",
+    "logs": {
+      "final-tests.log": {
+        "path": "/private/tmp/family-b02g3c-import-20261204/final-tests.log",
+        "bytes": 1939,
+        "sha256": "c9d295685186e49db7e46c2cfdf0fe1b26619e8c5c4ff6f74196e3b968ff658a"
+      },
+      "client-typecheck-qualified.log": {
+        "path": "/private/tmp/family-b02g3c-import-20261204/client-typecheck-qualified.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "client-typecheck-status.json": {
+        "path": "/private/tmp/family-b02g3c-import-20261204/client-typecheck-status.json",
+        "bytes": 17,
+        "sha256": "e89df0eae5ec7db81135aed16463968955c578bcc4f2ec43172eff351f080c17"
+      },
+      "lint-qualified.log": {
+        "path": "/private/tmp/family-b02g3c-import-20261204/lint-qualified.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source-tests-status.json": {
+        "path": "/private/tmp/family-b02g3c-import-20261204/source-tests-status.json",
+        "bytes": 279,
+        "sha256": "50fb1d2da0b0015d41beaf6b8aae5e7be579ca279dd3004ee1c8271c9119b11b"
+      },
+      "source_boundary-tests.log": {
+        "path": "/private/tmp/family-b02g3c-import-20261204/source_boundary-tests.log",
+        "bytes": 103,
+        "sha256": "888a0c0ed615e57d32cf72be501b0c355f33b8613c81dfdaa99db33d7959487e"
+      },
+      "website_source_review-tests.log": {
+        "path": "/private/tmp/family-b02g3c-import-20261204/website_source_review-tests.log",
+        "bytes": 111,
+        "sha256": "6ff94f541feabb57bd92b9e40218ec031d7eaa2a2ba1fbf188f1cdc2001c6c39"
+      },
+      "website_component_source-tests.log": {
+        "path": "/private/tmp/family-b02g3c-import-20261204/website_component_source-tests.log",
+        "bytes": 127,
+        "sha256": "f3ef45f2bf524179c7f186a143fb7cbb77b6e00616541dadb6b9827b923c638b"
+      },
+      "website_scoped_source-tests.log": {
+        "path": "/private/tmp/family-b02g3c-import-20261204/website_scoped_source-tests.log",
+        "bytes": 122,
+        "sha256": "ab0c338d87ce71d96ff422d5047cf4b26c8d80cfd85c5b0335acfc2d22d78f50"
+      }
+    }
+  },
+  "remaining": [
+    "Native retained review/resume UI, source-field confirmation, coherent refresh and explicit new attempt after terminal cancellation/rejection.",
+    "Transport Propose, automation and general governance contexts.",
+    "File/cost companion qualification and complete desktop/phone/browser/hosted acceptance.",
+    "Fresh complete release build and full import acceptance before changing import gates or production."
+  ],
+  "production": {
+    "changed_this_batch": false,
+    "Cloudflare_version": "1baab22c-54df-4b6c-9c7a-2d2caa45b54a",
+    "Supabase_schema": 240,
+    "public_source_tag": "source-20261204-cfab67c",
+    "last_live_qualification": "B02f4c3c5; no new hosted calls or acceptance this batch."
+  },
+  "Supabase_migrations_added": 0,
+  "Edge_updates": 0,
+  "website_rebuilt": false,
+  "source_published": false,
+  "execution_ready": false,
+  "full_import_qualified": false,
+  "next": "B02g3d: native retained review/resume UI, per-field source confirmation, coherent planner refresh and explicit new-attempt UX after terminal cancellation/rejection. File/cost follow-ups remain B02h/B03/B04 dependencies.",
+  "handover": "docs/family-integration/booking-import-transport-save.md"
+}

@@ -1,0 +1,121 @@
+{
+  "format": "family-b02g4a-transport-proposals.v1",
+  "date": "2026-12-04",
+  "unit": "B02g4a",
+  "status": "locally_qualified_closed_transport_proposal_backend_and_contract_candidate",
+  "code_commit": "c9d2dab309efe6f284aed328c515d5d5481eefac",
+  "baseline_commit": "12dee77303eac9820f751111cbc56605c6de20ed",
+  "qualified_scope": [
+    "Complete transport create/update originals preserve header, normalized route, complete per-leg clocks and sorted Person allocations as one Direct/Propose unit. Existing ledger/review/cancellation tables are reused; no parallel proposal system or JSON route storage is introduced.",
+    "Current private session, Family/Person/Trip access and explicit requested publication authority precede submission replay. Current Direct authority precedes review replay; approval runs as the actual reviewer and does not impersonate the author.",
+    "Trip, complete transport state and roster observations fence submission and approval. Current Trip travelers and People stay locked through validation. Route/schedule/source catalog validators remain authoritative.",
+    "Proposals publish no booking children before approval. Rejection/withdrawal keep originals; resolved originals refuse resubmission and require outcome recovery instead of returning a stale proposed receipt.",
+    "Same-original lost-reply recovery, changed-original refusal, unknown cancellation and separate reviewer cancellation reuse established durable ledgers. A partial unique index plus root insert guard reserves v7 creation identities against duplicate operations and older writers. Transaction-private permits are cleared before commit.",
+    "Legacy review listing delegates through its preserved private implementation and excludes v7. Legacy dispatch refuses v7 while ordinary v1 review and manual transport v1 remain compatible.",
+    "All six new public v7 RPCs and new private helpers have no anon/authenticated/service_role execution. Temporary local test grants are revoked after actual Auth/TOTP/PostgREST acceptance.",
+    "Standalone strict client contracts preserve complete commands/contexts/review payloads and bind receipt/outcome identity, publication, action, actor and Trip. v7 is deliberately absent from the installed dispatch/review unions until native integration.",
+    "Rollback restores the exact prior root functions, trigger and command-size constraint before any v7 original is retained; it refuses after retained history rather than deleting originals."
+  ],
+  "architecture": {
+    "new_tables": 0,
+    "new_indexes": 1,
+    "new_public_RPCs": 6,
+    "protocol": "family.booking-unit.v7",
+    "review_command": "family.booking-unit-review.v1",
+    "review_outcome": "family.booking-unit-review-outcome.v2",
+    "original_transport_v1_preserved": true,
+    "new_IndexedDB_migration": false
+  },
+  "validation": {
+    "real_local_SQL_Auth_REST_tests": 33,
+    "HTTP_calls": 172,
+    "client_tests": 940,
+    "new_client_contract_cases": 34,
+    "client_test_files": 33,
+    "client_TypeScript": "passed",
+    "targeted_ESLint": "passed_zero_warnings",
+    "local_CLI_advisors": true,
+    "new_advisor_findings": 0,
+    "forced_migration_failure_rolls_back": true,
+    "prewrite_rollback_exact_prior_functions": true,
+    "retained_original_blocks_rollback": true,
+    "owned_fixture_cleanup_verified": true,
+    "new_browser_acceptance": false,
+    "hosted_calls": 0,
+    "logs": {
+      "proof.json": {
+        "path": "/private/tmp/family-b02g4a-transport-20261204/proof.json",
+        "bytes": 880,
+        "sha256": "a698eb62f01d716f3f2300675695ff2a6ef9793eb92ecd9cbc63f6095195cb37"
+      },
+      "sql-auth-tests.log": {
+        "path": "/private/tmp/family-b02g4a-transport-20261204/sql-auth-tests.log",
+        "bytes": 5729,
+        "sha256": "7c21a024ff6edb4e088b141cce174831744f35b69eaf51f2a421835674d08139"
+      },
+      "test-selection.json": {
+        "path": "/private/tmp/family-b02g4a-transport-20261204/test-selection.json",
+        "bytes": 4206,
+        "sha256": "35475e1c56674a23b57e63afabdd47339ed6ccda3dd20908c6f43ef774f4491e"
+      },
+      "client-tests.json": {
+        "path": "/private/tmp/family-b02g4a-transport-20261204/client-tests.json",
+        "bytes": 284247,
+        "sha256": "8085ce15a7511a712173fc81a35548d9f65f3552df9e61873219a3facef1023f"
+      },
+      "client-tests.log": {
+        "path": "/private/tmp/family-b02g4a-transport-20261204/client-tests.log",
+        "bytes": 87,
+        "sha256": "9634184e986f410c80640cd8beed6ae5c2f969926cc490baefa83b3c39550b0f"
+      },
+      "typescript-qualified.log": {
+        "path": "/private/tmp/family-b02g4a-transport-20261204/typescript-qualified.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "lint-qualified.log": {
+        "path": "/private/tmp/family-b02g4a-transport-20261204/lint-qualified.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "services-e/cleanup-proof.json": {
+        "path": "/private/tmp/family-b02g4a-transport-20261204/services-e/cleanup-proof.json",
+        "bytes": 108,
+        "sha256": "5243b201679818bfb4717a7728db5202117584d2bb2c8ad63e3e2af8d62ff4f2"
+      },
+      "advisor-delta.json": {
+        "path": "/private/tmp/family-b02g4a-transport-20261204/advisor-delta.json",
+        "bytes": 3,
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      }
+    }
+  },
+  "admission_limits": {
+    "candidate_only": true,
+    "new_RPCs_closed": true,
+    "installed_in_native_startup": false,
+    "installed_in_original_dispatch_union": false,
+    "bookingImport": false,
+    "aiParsing": false,
+    "manual_transport_gate_unchanged": true,
+    "full_application_shell_and_hosted_acceptance_pending": true,
+    "requested_file_cost_companions_still_unqualified": true
+  },
+  "production": {
+    "changed": false,
+    "Cloudflare_version": "1baab22c-54df-4b6c-9c7a-2d2caa45b54a",
+    "Supabase_schema": 240,
+    "public_source_tag": "source-20261204-cfab67c",
+    "hosted_calls": 0
+  },
+  "local_candidate_schema": 241,
+  "Supabase_migrations_added": 1,
+  "Supabase_migrations_applied_hosted": 0,
+  "Edge_updates": 0,
+  "website_rebuilt": false,
+  "source_published": false,
+  "execution_ready": false,
+  "full_import_qualified": false,
+  "next": "B02g4b: qualify native transport Direct/Propose selection, immutable v7 queues/archive recovery, import draft binding and the complete review host. Preserve older v1 originals and use their original recovery route. Then B02g4c automation/general governance and requested B02h/B03/B04 companions, followed by B02g5 complete retained desktop/phone and hosted release acceptance. TREK v5.2.2 remains deferred.",
+  "handover": "docs/family-integration/transport-proposal-foundation.md"
+}

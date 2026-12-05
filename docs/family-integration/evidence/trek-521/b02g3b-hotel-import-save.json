@@ -1,0 +1,123 @@
+{
+  "format": "family-b02g3b-hotel-import-save.v1",
+  "date": "2026-12-04",
+  "unit": "B02g3b",
+  "status": "locally_qualified_hotel_import_save_recovery_full_import_pending",
+  "code_commit": "5c9273bf9cf4a21e581789e33faa1358356138ac",
+  "baseline_commit": "8cb75ea6d0d53bca3e1320e7d9464c1b3d626fa4",
+  "qualified_scope": [
+    "Retained reviewed hotels open the existing complete hotel native form and use its v5 whole booking/stay/arrival/location command and recovery.",
+    "The exact queued hotel original and import association commit together before command dispatch. The existing v2 job bound-item index and source/actor/Trip/session ownership guards remain in force.",
+    "New hotel bindings use family.import-booking-save.v2 and only the complete v5 native protocol. Ordinary v1 import bindings remain unchanged; protocol relabeling refuses.",
+    "The explicit createStay review choice must match a new stay in the complete command. A false choice permits an independent hotel or an explicitly chosen existing-stay link without allocating another stay.",
+    "Stay-choice validation runs before operation freeze, so a rejected editable choice can be corrected in the same form; the atomic retention transaction repeats the check.",
+    "Complete publication choice requires the matching booking, stay and location permissions. Proposals preserve proposed status and do not imply published children.",
+    "Lost committed replies, cold database reopen, competing forms, lost withdrawal replies, later sign-in and interrupted confirmed refresh recover the original operation and all child identities."
+  ],
+  "preserved_facts": [
+    "Independent booking civil dates and confirmation code.",
+    "Civil stay spans or observed numbered Trip days without fabricated calendar dates.",
+    "Whole-second check-in/window/check-out guidance, explicit overnight window and named zone; fractional guidance refuses instead of rounding time(0).",
+    "Exact new location coordinate text, chosen location/stay/arrival IDs and explicit travelers.",
+    "Original source document, hotel address and quoted amount/currency remain retained even when no expense was requested."
+  ],
+  "admission_limits": {
+    "Family_import_UI": "disabled",
+    "health_bookingImport": false,
+    "health_aiParsing": false,
+    "private_integration_only": true,
+    "requested_files_costs": "Refuse the whole import before booking-protocol requests; retain original documents and requested choices.",
+    "transport_imports": "Not admitted by this booking/hotel path.",
+    "new_attempt_after_terminal_cancel_or_rejection": "No automatic unbinding or second create; explicit new-attempt UI remains unqualified."
+  },
+  "local_storage": {
+    "IndexedDB_schema": 15,
+    "new_tables": 0,
+    "hotel_binding_format": "family.import-booking-save.v2",
+    "ordinary_binding_format": "family.import-booking-save.v1",
+    "job_format_when_bound": "family.import-review.v2"
+  },
+  "validation": {
+    "client_tests": 303,
+    "hotel_import_cases": 21,
+    "source_contract_checks": 66,
+    "client_TypeScript": "passed_with_8192_MiB_heap",
+    "targeted_client_ESLint": "passed_zero_warnings",
+    "git_diff_check": "passed",
+    "backend_checks": "Not repeated: no SQL, backend, Edge, shared-contract or dependency changes.",
+    "fixtures": "Real source-scoped IndexedDB/repository and actual hotel/ordinary native forms, API adapter/handler, queue and recovery. Auth/context/RPC persistence, child publication, Trip hydration and Web Locks are controlled local fixtures. Existing hotel forms/manual, ordinary/timed saves, source/session retention, original export and offline upgrade regressions included.",
+    "logs": {
+      "final-tests.log": {
+        "path": "/private/tmp/family-b02g3b-import-20261204/final-tests.log",
+        "sha256": "b227bc5221970d7759297d0a3b65f0725afe3568e69594d115f292d101859580",
+        "bytes": 1745
+      },
+      "client-typecheck-final.log": {
+        "path": "/private/tmp/family-b02g3b-import-20261204/client-typecheck-final.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "client-typecheck-status.json": {
+        "path": "/private/tmp/family-b02g3b-import-20261204/client-typecheck-status.json",
+        "sha256": "e89df0eae5ec7db81135aed16463968955c578bcc4f2ec43172eff351f080c17",
+        "bytes": 17
+      },
+      "lint-qualified.log": {
+        "path": "/private/tmp/family-b02g3b-import-20261204/lint-qualified.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "source-tests-status.json": {
+        "path": "/private/tmp/family-b02g3b-import-20261204/source-tests-status.json",
+        "sha256": "08fc4954aed31e2e59ea7b3fdd98b1b1dcb252092bfe3ed1a3d2bbea1448225f",
+        "bytes": 120
+      },
+      "source_boundary-tests.log": {
+        "path": "/private/tmp/family-b02g3b-import-20261204/source_boundary-tests.log",
+        "sha256": "888a0c0ed615e57d32cf72be501b0c355f33b8613c81dfdaa99db33d7959487e",
+        "bytes": 103
+      },
+      "website_source_review-tests.log": {
+        "path": "/private/tmp/family-b02g3b-import-20261204/website_source_review-tests.log",
+        "sha256": "5aa7b5e7d531b5716aa5941cedb668aa99881af6426ade399ded582eaf5ecdb2",
+        "bytes": 111
+      },
+      "website_component_source-tests.log": {
+        "path": "/private/tmp/family-b02g3b-import-20261204/website_component_source-tests.log",
+        "sha256": "0c9c87400a09d985179675182b3f71476ba811f3bf297aefc1231b891b0d9714",
+        "bytes": 127
+      },
+      "website_scoped_source-tests.log": {
+        "path": "/private/tmp/family-b02g3b-import-20261204/website_scoped_source-tests.log",
+        "sha256": "d8c7d1bb66f33ebe38a4252178b0291377ba3f70ac6de7467c9db7d830ddd52d",
+        "bytes": 122
+      }
+    }
+  },
+  "diagnostics": {
+    "validation_order": "Review found that late new-stay validation could freeze an unqueued invalid original. Added preflight plus the atomic recheck and a same-form correction test.",
+    "initial_TypeScript": "Caught use of replaceAll in a test fixture against the ES2020 library target. Replaced with split/join; no compiler target change.",
+    "lint": "Extracted the existing confirmed-refresh helper to keep the integration function within its size limit. Final targeted lint has zero warnings."
+  },
+  "remaining": [
+    "Transport imported native save/recovery.",
+    "Visible retained review/resume UI, source-field confirmation, coherent refresh and explicit new attempt after terminal cancellation/rejection.",
+    "File/cost companion qualification and complete desktop/phone/browser/hosted acceptance.",
+    "Fresh complete release build before any import feature gates or production changes."
+  ],
+  "production": {
+    "changed_this_batch": false,
+    "Cloudflare_version": "1baab22c-54df-4b6c-9c7a-2d2caa45b54a",
+    "Supabase_schema": 240,
+    "public_source_tag": "source-20261204-cfab67c",
+    "last_live_qualification": "B02f4c3c5; no new hosted calls or acceptance in this batch."
+  },
+  "Supabase_migrations_added": 0,
+  "Edge_updates": 0,
+  "website_rebuilt": false,
+  "source_published": false,
+  "execution_ready": false,
+  "full_import_qualified": false,
+  "next": "B02g3c: connect retained transport import reviews to the qualified normalized transport document save and immutable original-operation recovery. B02g3d native review/resume UI, source confirmation and coherent refresh follow. File/cost follow-ups remain B02h/B03/B04 dependencies.",
+  "handover": "docs/family-integration/booking-import-hotel-save.md"
+}

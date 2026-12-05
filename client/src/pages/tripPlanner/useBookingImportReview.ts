@@ -30,8 +30,10 @@ function prefill(review: Review | null) {
   if (!review) return null;
   const item = review.items[0],
     draft = parsedItemToDraft(item);
-  const source = review.files.find((file) => file.name === item.source?.fileName);
-  if (source) draft._sourceFiles = [source];
+  const position = item.source?.fileIndex;
+  const matches = review.files.filter((file) => file.name === item.source?.fileName);
+  const source = position === undefined ? (matches.length === 1 ? matches[0] : undefined) : review.files[position];
+  if (source?.name === item.source?.fileName) draft._sourceFiles = [source];
   return draft;
 }
 function open(item: BookingImportPreviewItem, kind: Review['kind'], o: Options) {

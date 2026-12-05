@@ -1,0 +1,71 @@
+{
+  "format": "family-files249-live-mobile-followup.v1",
+  "production_activated": true,
+  "source_tag": "source-20261204-a7859fa",
+  "website_source": "a7859fae23c98dfd87a5555ae0096055d0c68709",
+  "cloudflare_version": "7652b6fa-75af-49a6-a21b-1386b68d0c4a",
+  "cloudflare_deployment": "3fbe33ee-c6e2-4071-b8d4-3fb8004bbcfb",
+  "percentage": 100,
+  "migrations_applied": 9,
+  "cleanup_worker_version": 5,
+  "schema": 249,
+  "original_execution_status": "five_sealed_outcomes_and_activation_committed_then_stopped_on_known_Cloudflare_added_metadata",
+  "activation_settled_read_only": true,
+  "release_or_activation_replayed": false,
+  "original_failure_receipts_preserved": true,
+  "desktop_actual_site_cases": 12,
+  "phone_full_acceptance": false,
+  "all_hosted_product_QA_accepted": false,
+  "phone_issue": "Mobile Upload opens the picker while direct permission is still loading; retained upload port rejects before finalization or Storage requests.",
+  "phone_picker_received_correct_original": true,
+  "local_fix": "Disable the native mobile Upload button until planner.canUploadFiles; retained permission/session/byte guards unchanged.",
+  "local_focused_tests": 190,
+  "local_lint_errors": 0,
+  "local_lint_warnings": 4,
+  "local_typecheck_pending": false,
+  "mobile_fix_deployed": false,
+  "cleanup_and_expiration_closed": true,
+  "closing_native": {
+    "schema": 249,
+    "latest_migration": "20261205071204",
+    "no_release_window": true,
+    "QA_banned": true,
+    "QA_sessions": 0,
+    "CLI_sessions": 0,
+    "exports_active": true,
+    "cleanup_active": false
+  },
+  "immutable_artifact": {
+    "files": 3807,
+    "bytes": 235441439,
+    "manifest_sha256": "d4434037db104a1a01e86755ce701d642c2bf9f7d60f2f64a9142dc9bd6b8f5e"
+  },
+  "private_evidence": {
+    "last_QA_proof": {
+      "path": "/private/tmp/family-files249-hosted-20261205-live-f/proof.json",
+      "bytes": 1188,
+      "sha256": "ec049cfb24b5d4ae1d81b3ac29bbec7fbcfea1aaa4a082bd9771fee9d4ded9b4"
+    },
+    "activation": {
+      "path": "/private/tmp/family-files249-hosted-20261205-live-f/activation-settlement.json",
+      "bytes": 635,
+      "sha256": "ce98a284a4d7ed58572554e552af2e95646235917cab298cae115f59b0a006d2"
+    },
+    "QA_retirement": {
+      "path": "/private/tmp/family-files249-hosted-20261205-live-f/QA/QA-retirement.json",
+      "bytes": 183,
+      "sha256": "e51e86d15a11f5d0495ae3407c3a2b301697d39512766d45224ccb2db9665a15"
+    },
+    "phone_exception": {
+      "path": "/private/tmp/family-files249-hosted-20261205-live-f/browser/phone-failure.json",
+      "bytes": 20358,
+      "sha256": "f5880fd10a56b138be84d678c56a23757a5f4097b5c8cd9fd36d2a1dfe45ee18"
+    },
+    "closing_native": {
+      "path": "/private/tmp/family-files249-hosted-packet-20261205-a/final-native-readonly.json",
+      "bytes": 322,
+      "sha256": "e4b9a51166dc109735c9d3372507c3a95222ca7719d29e7c66eb36a4d08f222d"
+    }
+  },
+  "local_client_typecheck_passed": true
+}

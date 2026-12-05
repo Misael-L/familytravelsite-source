@@ -1,0 +1,110 @@
+{
+  "format": "family-b03d3b-files-controls-and-staging.v1",
+  "unit": "B03d3b",
+  "status": "controls_and_complete_inactive_staging_qualified_recovery_pending",
+  "controls_source_commit": "b0bd9f3381a1979937258895f6eec7e8fa1873a4",
+  "website_source_commit": "a7859fae23c98dfd87a5555ae0096055d0c68709",
+  "catalog_sha256": "aba8e9ac2282a9176eb63396567851df209f09fc823cad055ae9a3d9f256184d",
+  "pending_migrations": [
+    {
+      "file": "20261204164613_family_transport_proposal_units.sql",
+      "rollback": "rollback_family_transport_proposal_units.sql",
+      "rollback_sha256": "6f73e3e0b0d0a56899b0cb829f13107716c480b0fc78ee7fe74db9ac2257faa2",
+      "sha256": "4892b2f7ec98f55245fa12183022276bc1c19d87ab65330b2a0c2f8a9ad6a35a"
+    },
+    {
+      "file": "20261204174351_family_transport_workspace_reads.sql",
+      "rollback": "rollback_family_transport_workspace_reads.sql",
+      "rollback_sha256": "7b6e9531d9b27c194c9a1c47d41651fdd4f4b29efd42816bed8afa15ca6f6635",
+      "sha256": "8f6be6d6f220f6c9e9ff02cfbe0ee30cc914ddca664a29344f3fbf038293711d"
+    },
+    {
+      "file": "20261204184742_family_governance_original_recovery.sql",
+      "rollback": "rollback_family_governance_original_recovery.sql",
+      "rollback_sha256": "293eef7c65a0441a2cb12a034f681fbcb1e71fd635fca1913036615460dbe812",
+      "sha256": "da02137ddd26a9cd998652f5c2758bd1abb02bdb3ff3bb395abb06b705618f99"
+    },
+    {
+      "file": "20261204220522_family_observed_trip_file_commands.sql",
+      "rollback": "rollback_family_observed_trip_file_commands.sql",
+      "rollback_sha256": "0bb49617869ea9855e20b7e2caceb91929c473e520762d2c93d839b9b564c3bb",
+      "sha256": "989200fb6083b94c4c09e8936f1799ac2545bf830594ac34caadd1c59cd49226"
+    },
+    {
+      "file": "20261204224512_family_trip_file_saved_location_targets.sql",
+      "rollback": "rollback_family_trip_file_saved_location_targets.sql",
+      "rollback_sha256": "0c38fba6faed7bfaea4646e7ef4a7df24aa9b689e839376d1559fdef877aa210",
+      "sha256": "9893e79e68f4cd9095b090a1a76be489a1dfe68ffb39ed8e334cb87251b1b3d3"
+    },
+    {
+      "file": "20261204233946_family_observed_file_lifecycle.sql",
+      "rollback": "rollback_family_observed_file_lifecycle.sql",
+      "rollback_sha256": "c72afb480817eac78263ac75d74f412a8db7d03b1ac0e49b94e164e66342b8d2",
+      "sha256": "5616e898bd64ea66b41864e6e5f0334d15cdb6fddf305b7029e6cab3666b1f16"
+    },
+    {
+      "file": "20261205001753_family_retained_file_cleanup_barriers.sql",
+      "rollback": "rollback_family_retained_file_cleanup_barriers.sql",
+      "rollback_sha256": "bd74588a10e5c815f824e90e79e69069339f3b20b12e71b1c3dddf52bf0aab5e",
+      "sha256": "343b5bd4081154e54e4b123ee3cd158b01117972f401124f14a3e8ce1d8c9a30"
+    },
+    {
+      "file": "20261205004932_family_file_workspace_and_selection.sql",
+      "rollback": "rollback_family_file_workspace_and_selection.sql",
+      "rollback_sha256": "d9c17513640a3e83acc32aaa7f5f207ff88a084446952d7a391420dff3a82e2b",
+      "sha256": "21a8056c79a96c6dec02a07a43c478af8c0719586ee02ee4896dcd0e7dd9b6ee"
+    },
+    {
+      "file": "20261205071204_family_day_file_retention_completion.sql",
+      "rollback": "rollback_family_day_file_retention_completion.sql",
+      "rollback_sha256": "fc2b9fc15ada7f60f53e7040cd7e001170d96ba339b51b823b90e2e0b715ef19",
+      "sha256": "78a10a8bc4b2bdf76eaec1d5833929a53c40ed22735d2096bcd27328d88ba421"
+    }
+  ],
+  "full_data_checks": 45,
+  "original_rows": 304710,
+  "original_projections": 309,
+  "strict_migration_rollback_checks": 32,
+  "controller_tests": 25,
+  "cleanup_package_tests": 10,
+  "compiled_cleanup_checks": 14,
+  "browser_checks": 128,
+  "PWA_manifest_assets_verified": true,
+  "source_contracts": 66,
+  "retained_source_files": 19792,
+  "private_source_exclusions": 1067,
+  "all_source_bytes_and_modes_verified": true,
+  "Cloudflare_version": "7652b6fa-75af-49a6-a21b-1386b68d0c4a",
+  "Cloudflare_inactive": true,
+  "production_Cloudflare_version": "1baab22c-54df-4b6c-9c7a-2d2caa45b54a",
+  "artifact": {
+    "application_inputs_sha256": "da5d29f0deee5e3d6a778cfc941b18e5060dbfd9ce03a8d022cf3941c5057be0",
+    "build_proof_sha256": "db67438c316aa5171744e5ab6f5f45de51df786f1c10f130b55eacce7ecd9a6c",
+    "built_asset_manifest_sha256": "f8402f2d44df166e771d489a0c9c6e72869d9dcf736e0db184c8ac746d5916d9",
+    "bytes": 235441439,
+    "files": 3807,
+    "headers_sha256": "a77d596fca9e75b33a6312248f139d5488c0b325bef468ccebbb383ca81cb2e8",
+    "manifest_sha256": "d4434037db104a1a01e86755ce701d642c2bf9f7d60f2f64a9142dc9bd6b8f5e",
+    "path": "/private/tmp/family-b03d-files-20261204/website-build-release249-complete-a7859fae2/dist",
+    "public_config_sha256": "844e27e3849b378cb496e55df7e5a56099f5cd002fe3a2b58c369c26789c8fcb"
+  },
+  "unpromotable_Cloudflare_versions": [
+    "ec7be236-f449-4fe0-a2bc-0152b98fb273"
+  ],
+  "source_tag": "source-20261204-a7859fa",
+  "source_published": false,
+  "production_schema": 240,
+  "candidate_schema": 249,
+  "Supabase_changed": false,
+  "production_activated": false,
+  "cleanup_recovery_admitted": false,
+  "expiration_admitted": false,
+  "production_execution_ready": false,
+  "complete_cleanup": true,
+  "remaining": [
+    "Fresh current240 recovery capture and restore verification",
+    "Bounded live operator/admission and uncertainty recovery binding",
+    "Exact source publication with current mirror-main lease",
+    "Coordinated database/Edge/website rollout and hosted product QA"
+  ]
+}

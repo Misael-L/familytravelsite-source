@@ -34,7 +34,7 @@
     "scripts/family/website-source-publication-policy.json",
     "scripts/family/website_component_source.py"
   ],
-  "exclusions_sha256": "e8cb322d0c790adcc2670c2f22d56bfc7bdb5c34bad5b7a5400bce416b5ba739",
+  "exclusions_sha256": "5821ed48047d31969cd33e7efe3e9f9e97b99ccd437202348171707f538b2c4c",
   "exclusions": [
     {
       "path": ".cursor/plans/existing-family-backend-integration.plan.md",
@@ -1388,6 +1388,13 @@
       "reason": "separate_private_backend_component"
     },
     {
+      "path": "scripts/backend/cleanup249-predecessor.json",
+      "mode": "100644",
+      "bytes": 709,
+      "sha256": "16592c55c34e612e6943f75d55364fa07b117ddd9042bc2d3cefc44e406e4813",
+      "reason": "separate_private_backend_component"
+    },
+    {
       "path": "scripts/backend/cleanup249_backend_fixture.ts",
       "mode": "100644",
       "bytes": 2659,
@@ -1413,6 +1420,20 @@
       "mode": "100644",
       "bytes": 7204,
       "sha256": "5dcf98246f7ed75f212f09be1661703cc6532cb3a091b43cc3f41996f6582483",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/cleanup249_transport.py",
+      "mode": "100644",
+      "bytes": 15846,
+      "sha256": "64c04e9fa021e63034aba830bd3461716415c362cd24fa627c5dacf2198290f9",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/cleanup249_transport.test.py",
+      "mode": "100644",
+      "bytes": 12785,
+      "sha256": "2193286ae0e2fc155176f2440e6401cc0df1dcf58333ff75d2002b50b857c068",
       "reason": "separate_private_backend_component"
     },
     {
@@ -1539,6 +1560,27 @@
       "mode": "100644",
       "bytes": 15737,
       "sha256": "77d67adfade2f5dafdbe566642535a06a996056abe2ec1e23b59249e3ca62b55",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/files249_backup_capture.py",
+      "mode": "100644",
+      "bytes": 20413,
+      "sha256": "ca1373d0c820d851b913cae1c6b8196cff9f2479967ab03f70dbbf8bffa722f2",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/files249_backup_capture.test.py",
+      "mode": "100644",
+      "bytes": 8798,
+      "sha256": "37f8ef8d356b0b02892390526be57b00e77a12bbe890425598b0029d5a3ba1fd",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/files249_recovery_preflight.py",
+      "mode": "100644",
+      "bytes": 5701,
+      "sha256": "9bf29a7cc8404d381c56c912fd49b1e5e5c26d9ee2ef9b4483d0492f98f400e9",
       "reason": "separate_private_backend_component"
     },
     {
@@ -2466,10 +2508,52 @@
       "reason": "separate_private_backend_component"
     },
     {
+      "path": "scripts/backend/release249_actions.py",
+      "mode": "100644",
+      "bytes": 15873,
+      "sha256": "5adab6c073d52ac244af84763700d38acbd4532b37edb193fa77ad9c7c7d2c83",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release249_actions.test.py",
+      "mode": "100644",
+      "bytes": 13591,
+      "sha256": "b4b2ad428f6f69c2a6d5480838de4a597056ca87a514e98c69632d3cad001a59",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release249_activation_readback.py",
+      "mode": "100644",
+      "bytes": 5397,
+      "sha256": "4a280c38967fc66d0fc9366f300927ab60287d6e8b8eb35c7f1cbdfcff0754ca",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release249_activation_readback.test.py",
+      "mode": "100644",
+      "bytes": 2442,
+      "sha256": "9fcf88f2971186fa23168db0ce1594b4028c0192f1e37fb0032edff9e39ca798",
+      "reason": "separate_private_backend_component"
+    },
+    {
       "path": "scripts/backend/release249_catalog.py",
       "mode": "100644",
       "bytes": 3973,
       "sha256": "40245477db7cb5773514bef3baac008a2ddd90d01681ad2c9a3fbd4dae1fd019",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release249_completion.py",
+      "mode": "100644",
+      "bytes": 16477,
+      "sha256": "35771acb21afd33bc1ad7d8e68c83ce1f5c79f0b660dc58982a199050b460fa9",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release249_completion.test.py",
+      "mode": "100644",
+      "bytes": 11713,
+      "sha256": "19ce3bb06214ac63cbf7768cf00fe863b85f3abadecef1cf8733f3f0d5124659",
       "reason": "separate_private_backend_component"
     },
     {
@@ -2484,6 +2568,265 @@
       "mode": "100644",
       "bytes": 11434,
       "sha256": "a2e2c2be07da5b83e65839f405f5d21354395ba7163e2e16727faf34f7f30072",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release249_files_browser.mjs",
+      "mode": "100644",
+      "bytes": 16149,
+      "sha256": "50b7bb33e2bc0fe30a0e540241f4f1e863289d8763365fa6b8fc9b896519491f",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release249_files_browser_diagnostic.mjs",
+      "mode": "100644",
+      "bytes": 19005,
+      "sha256": "8d1717bc3eaa9d6651624bdd46d3539635592759dd3309062039e9d5881b5e74",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release249_files_browser_exception.mjs",
+      "mode": "100644",
+      "bytes": 19518,
+      "sha256": "987e9fc8ac178ba5e755741fd3cc29342f59fae788aaa318cb43ad52073f362e",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release249_files_browser_final.mjs",
+      "mode": "100644",
+      "bytes": 17746,
+      "sha256": "bd77d10e395ed0bb23bd5d5e5d2ed0c5619b94f60d5f93032a23d29309d03f99",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release249_files_browser_ready.mjs",
+      "mode": "100644",
+      "bytes": 18558,
+      "sha256": "878bc19fdac26732fd1e2e58493a1693301381cafdc4badafe752c916575c632",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release249_files_browser_settled.mjs",
+      "mode": "100644",
+      "bytes": 17421,
+      "sha256": "43d1143f8ee6b9927a92995a4297cd20acf1988046bc6b38ce94ac76d9220c69",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release249_files_browser_settled.test.mjs",
+      "mode": "100644",
+      "bytes": 2376,
+      "sha256": "f426533d72d721653f929521a1c999ce5934fb1d9b4742776ad7ea66fa981374",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release249_files_independent.py",
+      "mode": "100644",
+      "bytes": 7714,
+      "sha256": "523729964b3d43c9bf4cdaf7393a2a612e7ef2e94cf23c800d432f18b8d037c4",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release249_files_independent_diagnostic.py",
+      "mode": "100644",
+      "bytes": 7807,
+      "sha256": "dbd048ac81c73a45d050c93323745db7304ba36ad3ecee8b6b4e111b550312c0",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release249_files_independent_exception.py",
+      "mode": "100644",
+      "bytes": 7805,
+      "sha256": "bfc4c8df1142288e12d4a4d79e36ee8dd2af3d1e25fb9fe1ffe04c4f5b2c6727",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release249_files_independent_final.py",
+      "mode": "100644",
+      "bytes": 7797,
+      "sha256": "fff1f30c74ed569f1d259927a8a6d15b28f111a36717e756dc61283790f27f18",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release249_files_independent_ready.py",
+      "mode": "100644",
+      "bytes": 7797,
+      "sha256": "f1f139fb102922d0d033115c5efba3cbbb0e28f2b23ff066c9784c37c5296a42",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release249_files_independent_settled.py",
+      "mode": "100644",
+      "bytes": 7801,
+      "sha256": "bf5a21d40deb9c465008945f5b2f790b6a97715056478ea8993b08319fa9e01d",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release249_files_product.py",
+      "mode": "100644",
+      "bytes": 11021,
+      "sha256": "f9136fe9784f75d701b5e47548489875240fb186d3d1ded08532ce3ff389bfa1",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release249_files_product.test.py",
+      "mode": "100644",
+      "bytes": 3324,
+      "sha256": "7e3a7f101786a51bd5fb6bad71ee5273106f51f33a675fb5eed8979caf657e14",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release249_files_read_scope.mjs",
+      "mode": "100644",
+      "bytes": 1002,
+      "sha256": "092685a7cbaec6e7c70f6a2d3eb8b7669d6c319bafd0fd63b776b1155e98a2e6",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release249_files_read_scope.test.mjs",
+      "mode": "100644",
+      "bytes": 2277,
+      "sha256": "496c80d8af9b53604bd58ea5d046b2db49bfa6d88e60f3fcae1c1e595a042334",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release249_files_scope.mjs",
+      "mode": "100644",
+      "bytes": 9899,
+      "sha256": "a9b94579e04782e7093b0c1084159b3bdcd8f9b8cc41a1e59b306b4c9dd609c3",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release249_files_scope.test.mjs",
+      "mode": "100644",
+      "bytes": 5736,
+      "sha256": "89f88c35aa8664504ac81518501f6f932aa29f15d999e82c860ab2049a953e66",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release249_hosted_product.py",
+      "mode": "100644",
+      "bytes": 5195,
+      "sha256": "db757a8178bfa126a4b7da0c7cb56e64338af2c259b683bb728e3436b7b6d0f5",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release249_hosted_product.test.py",
+      "mode": "100644",
+      "bytes": 2568,
+      "sha256": "2c1da3d9429b4a42c387c4fc7cc198b7bc9458374e532f0de35c647d854ffcd1",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release249_inspection.py",
+      "mode": "100644",
+      "bytes": 9605,
+      "sha256": "ca4fb2e3f04674ddd5428d33e2302de0c922aea8f19af12aa5011ba244339d40",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release249_inspection.test.py",
+      "mode": "100644",
+      "bytes": 4935,
+      "sha256": "276a62d42c12244ba8e54bea3d8e6225b3a6bdb44ab29ed5deff43c8084b9c8d",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release249_live_binding.py",
+      "mode": "100644",
+      "bytes": 20761,
+      "sha256": "e4c4cb8adabcf151e61fee20ed2ad075ac8755fab4f9ba52d6b1d104d293159c",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release249_live_binding.test.py",
+      "mode": "100644",
+      "bytes": 11432,
+      "sha256": "3191e2b50db4ac2cb0fa6de82d62788eb0b4c78c230ceffad6a3eae159a6066b",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release249_operational.py",
+      "mode": "100644",
+      "bytes": 14188,
+      "sha256": "84da381ce26251c3815b151865575c1bff179cc5a4212d99c74ddcea8dca7fbd",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release249_operational.test.py",
+      "mode": "100644",
+      "bytes": 6069,
+      "sha256": "52fcc3c5a7d4a28f91eba9a036f9ba28c00c53c09040d4dee3032710d55df5a5",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release249_operator_context.py",
+      "mode": "100644",
+      "bytes": 9386,
+      "sha256": "b5c78cccd5b06b458731fcff4de0dccac34cf0ffa9ef796a8994af425304fa4d",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release249_operator_context.test.py",
+      "mode": "100644",
+      "bytes": 2734,
+      "sha256": "bc7bf03d27afa54ecf07b8835ada2003fbc951b84bc63d5a007c03ac9c335cb7",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release249_product_hooks.py",
+      "mode": "100644",
+      "bytes": 22012,
+      "sha256": "e88063857f9b9cf3799772032a8f4e57de34229a20e3f95d0ecc4007503a138e",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release249_product_hooks.test.py",
+      "mode": "100644",
+      "bytes": 7445,
+      "sha256": "ffa4d31f9922fd0421b0cab2dc99a82c1ba9e0488f6db9f8f46adb5eea0b6cfc",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release249_publication.py",
+      "mode": "100644",
+      "bytes": 9494,
+      "sha256": "1d619818a0fc241090d19edcbae6dd1da860d3cdbbf14990ceb716ab83e067eb",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release249_publication.test.py",
+      "mode": "100644",
+      "bytes": 18162,
+      "sha256": "3438281692b9cb62d8960bf897245d955124a1ca4cec531288432405415c93c0",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release249_published_binding.py",
+      "mode": "100644",
+      "bytes": 11564,
+      "sha256": "aa254c55ccd11ba25cd674d6c6089886bae1afc9781fb8dd9c63464f7448c833",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release249_rollout.py",
+      "mode": "100644",
+      "bytes": 7519,
+      "sha256": "527d2abe9f6a040b30e54ed5ba59794a29493e75763160ff8584e408fef41b22",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release249_service_gates.py",
+      "mode": "100644",
+      "bytes": 5116,
+      "sha256": "f0927cbdfd00756a6c21d5b4f7bd8a5da9438e288b50308f7bcba89763413272",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/release249_service_gates.test.py",
+      "mode": "100644",
+      "bytes": 6470,
+      "sha256": "f5413701ebde585a8834da7c99046d720602ade99e44a13c27150e3024ac5f06",
       "reason": "separate_private_backend_component"
     },
     {
@@ -5560,6 +5903,20 @@
       "reason": "separate_private_backend_component"
     },
     {
+      "path": "supabase/tests/files249_current_data_qualification.py",
+      "mode": "100644",
+      "bytes": 12214,
+      "sha256": "3766deba9c16d8ce0dfc29feaea8b21e831f1b26f7fb14717c0dc93015f98a02",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/files249_recovery_qualification.py",
+      "mode": "100644",
+      "bytes": 16120,
+      "sha256": "30e98b53f06dc01cd7a0993034ca0d7d98863053afe7591e9aeef5eb967cc656",
+      "reason": "separate_private_backend_component"
+    },
+    {
       "path": "supabase/tests/governance_original_recovery.py",
       "mode": "100644",
       "bytes": 17314,
@@ -7002,10 +7359,66 @@
       "reason": "separate_private_backend_component"
     },
     {
+      "path": "supabase/tests/release249_actions_qualification.py",
+      "mode": "100644",
+      "bytes": 11890,
+      "sha256": "b3c7da1515265dbf074b77c90f88d28fe19068755804343397dc02f89bbc19f5",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/release249_completion_qualification.py",
+      "mode": "100644",
+      "bytes": 16931,
+      "sha256": "68749f1e1924bb08cacd4a7ecc2c5650f68ef95b064865f2f4d763c652e57ce1",
+      "reason": "separate_private_backend_component"
+    },
+    {
       "path": "supabase/tests/release249_database_qualification.py",
       "mode": "100644",
       "bytes": 12341,
       "sha256": "5ce16fc948c619d7ad2abeccde8e1f8a9e664de7889eccc205803892e8ec6e2a",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/release249_files_browser_qualification.py",
+      "mode": "100644",
+      "bytes": 10487,
+      "sha256": "b27a7ee41089bd2a151596114db67db6f9ae3ad04883181974194d8863994d77",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/release249_inspection_qualification.py",
+      "mode": "100644",
+      "bytes": 11886,
+      "sha256": "a0a6e92fbfe033e227524ed1b4824e7aa550dc417e3fbe28ed25a3fa2c71f056",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/release249_operational_qualification.py",
+      "mode": "100644",
+      "bytes": 9630,
+      "sha256": "9497eff5e90e951f7d54c3eef87ffffe40f57b321180bd435a99c63a51cc57fb",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/release249_operator_context_qualification.py",
+      "mode": "100644",
+      "bytes": 11602,
+      "sha256": "c10e2a7e299b8c181a90d685606a491c7f5a4b955a4f1be35ffabfa0cb42f72a",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/release249_product_hooks_qualification.py",
+      "mode": "100644",
+      "bytes": 13727,
+      "sha256": "aadf735c77f4340ce4d8a56cccf0dab03e055367378a0c6292c3d58ec7c0493f",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/release249_rollout_qualification.py",
+      "mode": "100644",
+      "bytes": 18986,
+      "sha256": "2c375a7f719b941cfff0a302c1677c4d5b1849997a752d31da48be85e86f0e53",
       "reason": "separate_private_backend_component"
     },
     {
@@ -8628,6 +9041,130 @@
         "scripts/backend/release249_database.test.py"
       ],
       "reason": "Review the two existing private controller/test hashes after correcting the new admitted-catalog SQL type-cast separator. No new omission or website/runtime source change. The consumed240 controllers and frozen Files website bytes remain unchanged."
+    },
+    {
+      "source_commit": "2273df53e",
+      "paths": [
+        "scripts/backend/release249_actions.py",
+        "scripts/backend/release249_actions.test.py",
+        "scripts/backend/cleanup249_transport.py",
+        "scripts/backend/cleanup249_transport.test.py",
+        "scripts/backend/cleanup249-predecessor.json",
+        "supabase/tests/release249_actions_qualification.py"
+      ],
+      "reason": "Qualify durable249 pause, explicit owner handoffs, atomic database receipt and the complete six-file cleanup installation using one-shot synced intents and inspection-only restart. These six private control/test/predecessor files add no website or product-source omission. The frozen a7859fa website component and all1078 earlier exclusions stay unchanged. No hosted execution or source publication is authorized."
+    },
+    {
+      "source_commit": "a41e19227d3c7369c79e5c08a068398b82e6551f",
+      "paths": [
+        "scripts/backend/release249_live_binding.py",
+        "scripts/backend/release249_live_binding.test.py"
+      ],
+      "reason": "Add two private Files249 GET-only live-readiness sources: bind exact qualified parents, fresh owner MFA/project/Cloudflare/Access/source-main lease and complete retained worker source. Preserve source bytes and executable modes with a separately bounded19793-file source inventory, including its empty .gitkeep. Unpublished readiness cannot act as an execution hook. All1084 earlier exclusions and frozen a7859fa website source stay unchanged. No source publication, credential issuance or hosted write is authorized."
+    },
+    {
+      "source_commit": "726d1447fd063a8e04e3ded28c3b7a8b0012cd5d",
+      "paths": [
+        "scripts/backend/release249_product_hooks.py",
+        "scripts/backend/release249_product_hooks.test.py",
+        "scripts/backend/release249_service_gates.py",
+        "scripts/backend/release249_service_gates.test.py",
+        "supabase/tests/release249_product_hooks_qualification.py"
+      ],
+      "reason": "Qualify the five private249 service gate, scoped canary and service acceptance/poststate sources with exact action-plan/baseline/source binding, fresh SQL maintenance guards, one-shot probe intents and in-process proofs. Local rehearsal uses synthetic actors/media and only schema/static metadata from the approved archive, with real local Auth/REST/Storage/TLS and the exact249 migration/worker package. No production coordinator, source push, hosted probe or reopen is admitted. Preserve all1086 prior exclusions and the frozen website component."
+    },
+    {
+      "source_commit": "f63d657bfcfd6c214d75db8389b1bfeedbcd0388",
+      "paths": [
+        "scripts/backend/release249_completion.py",
+        "scripts/backend/release249_completion.test.py",
+        "supabase/tests/release249_completion_qualification.py"
+      ],
+      "reason": "Qualify three private249 durable completion sources. The new journal seals/imports the completed prefix without replay, shortens the original deadline, persists acceptance/reopen intents and records only exact typed current service receipts. Loaded runs remain inspection-only; fresh SQL/Auth/Storage readback can settle a lost reopen reply without issuing it again. Publication/control-plane bindings are explicit fixture models until separately qualified. Preserve all1091 prior exclusions, historical controllers and frozen a7859fa website source; no hosted execution or publication occurs."
+    },
+    {
+      "source_commit": "b313ed83b1bba810883f8f92df9bdfe3cb8b8d88",
+      "paths": [
+        "scripts/backend/release249_publication.py",
+        "scripts/backend/release249_publication.test.py",
+        "scripts/backend/release249_published_binding.py"
+      ],
+      "reason": "Private Files249 prepared-offer atomic source publication, exact published-source/version/authority completion binding, and one-shot activation/uncertain-outcome inspection controls. Git and localhost TLS qualify publication and control-plane transport; service state remains explicitly modeled in these contracts. Keep all1094 previous private rows and the original frozen website/source offer unchanged. No hosted action is admitted by this scope review."
+    },
+    {
+      "source_commit": "e192d6082b4e40d04ccd5eb307da27a37bd58f82",
+      "paths": [
+        "scripts/backend/release249_rollout.py",
+        "supabase/tests/release249_rollout_qualification.py"
+      ],
+      "reason": "Private single-run249 owner and assembled qualification join the existing exact source/publication binding with real SQL/Auth/TOTP/REST/Storage, explicit writer handoffs, complete cleanup installation, durable completion and nonce-bound activation/readback. No credential lookup or implicit renewal/retry/adoption, no website rebuild/upload, and no production admission. Keep all1097 prior private rows and the frozen a7859fa website offer unchanged."
+    },
+    {
+      "source_commit": "4a69ef2e66ab854d2da84f5e33b76dee604e2fe7",
+      "paths": [
+        "scripts/backend/release249_operational.py",
+        "scripts/backend/release249_operational.test.py",
+        "supabase/tests/release249_operational_qualification.py"
+      ],
+      "reason": "Private fixed-QA249 operational adapter, offline admission contracts and actual-service qualification. This supersedes the old233 initial QA check and240-only retirement expectations without changing historical adapters. Exact current240 preflight uses direct catalog read before a maintenance namespace exists. Explicit writer and diagnostic credential requests never renew or adopt a stopped release; failed preparation and successful249 paths globally retire the same isolated synthetic QA account. No source publication, deployment or hosted changes are authorized by this scope review. Preserve all1099 prior exclusions and the original frozen website offer."
+    },
+    {
+      "source_commit": "e2ad7b3ce82de3882759cd0e390b7868d86f2af8",
+      "paths": [
+        "scripts/backend/release249_operational.py",
+        "scripts/backend/release249_operational.test.py",
+        "supabase/tests/release249_operational_qualification.py"
+      ],
+      "reason": "Private249 operator transport correction after a stopped hosted pause. Require the existing batch transport for SQL reads/writes, retain the same SQL bytes, deadlines, authority, finite handoffs and one-shot intents, and bind the new real-service qualification. The consumed production attempt and historical240 adapter remain closed and unchanged. No website source, artifact, SQL migration or cleanup package changes. Existing approval scope remains the same exact release; this review itself performs no hosted mutation. All other1099 exclusions remain unchanged."
+    },
+    {
+      "source_commit": "a54d7b1de73f2209aed4a9bc0902fc9338d13e70",
+      "paths": [
+        "docs/family-integration/evidence/trek-521/b03d3b-files-batch-transport-correction.json"
+      ],
+      "reason": "Retain this safe stopped-cutover metadata evidence, like the existing public delivery plan and handover. It contains hashes and operational references, not credentials or Family rows. Preserve all1102 private exclusions and the frozen already-published website source. The source boundary determines omissions; no arbitrary documentation exclusion is added. This review is not hosted product acceptance or permission to replay the consumed packet."
+    },
+    {
+      "source_commit": "8cc74226a1f21d8a175c87f200b30f700975c37e",
+      "paths": [
+        "scripts/backend/release249_files_scope.mjs",
+        "scripts/backend/release249_files_scope.test.mjs",
+        "scripts/backend/release249_files_browser.mjs",
+        "scripts/backend/release249_hosted_product.py",
+        "scripts/backend/release249_hosted_product.test.py",
+        "scripts/backend/release249_files_product.py",
+        "scripts/backend/release249_files_product.test.py",
+        "supabase/tests/release249_files_browser_qualification.py"
+      ],
+      "reason": "Private independent Files249 actual-site QA orchestration, full native249 preflight, closed request scope and owned real-service qualification. The exact frozen App passes22 desktop/phone cases including private finalization, lost-response outcome recovery, exact downloads and Trash/restore; global QA retirement and retired-token refusal are verified. Preserve all1102 earlier exclusions and the already-published frozen source. The19 negative/finite contracts reject prior240 receipts, changed scope/originals, unrelated mutations, purge/cancellation and consumed stages. Local qualification is not hosted acceptance. No migration, publication, build/upload or activation action is present in the product runner."
+    },
+    {
+      "source_commit": "5a38cb518542570c4f03a913e87f32bbaf874ebf",
+      "paths": [
+        "scripts/backend/release249_activation_readback.py",
+        "scripts/backend/release249_activation_readback.test.py",
+        "scripts/backend/release249_files_independent.py"
+      ],
+      "reason": "Read-only settlement of an actually activated249 deployment whose response includes the exact Cloudflare-added workers/triggered_by=deployment annotation. Preserve the consumed owner, strict validator, original five sealed outcomes and all prior qualified22-case UI/QA-lifetime source bytes. The independent entry changes only its preflight guards and adds no activation, migration, source or worker mutation route. Six metadata contracts reject wrong source/trigger/nonce/version/percentage/strategy and unknown annotations. Independent actual-site QA remains pending."
+    },
+    {
+      "source_commit": "71b2ac39e",
+      "paths": [
+        "scripts/backend/release249_files_browser_diagnostic.mjs",
+        "scripts/backend/release249_files_browser_exception.mjs",
+        "scripts/backend/release249_files_browser_final.mjs",
+        "scripts/backend/release249_files_browser_ready.mjs",
+        "scripts/backend/release249_files_browser_settled.mjs",
+        "scripts/backend/release249_files_browser_settled.test.mjs",
+        "scripts/backend/release249_files_independent_diagnostic.py",
+        "scripts/backend/release249_files_independent_exception.py",
+        "scripts/backend/release249_files_independent_final.py",
+        "scripts/backend/release249_files_independent_ready.py",
+        "scripts/backend/release249_files_independent_settled.py",
+        "scripts/backend/release249_files_read_scope.mjs",
+        "scripts/backend/release249_files_read_scope.test.mjs"
+      ],
+      "reason": "Private finite QA observers/entries preserve original22-case and all consumed source/owner bindings while diagnosing actual-site Trash acknowledgement, Restore navigation and early mobile upload permission. New scopes add only one read-only workspace endpoint for preflight-verified QA trips; writes stay on the newly created trip original, with global retirement. Public client permission-readiness fix, tests and safe evidence are retained. No release action or original mutation is replayed."
     }
   ]
 }

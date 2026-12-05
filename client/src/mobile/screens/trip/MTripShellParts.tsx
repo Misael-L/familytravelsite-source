@@ -1,4 +1,4 @@
-import { FolderSync, List, MoreHorizontal, Plus, Rows3 } from 'lucide-react';
+import { FolderSync, List, MoreHorizontal, Plus, Rows3, Upload } from 'lucide-react';
 import { useCallback, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { canManageDocSync } from '../../../components/Files/docsync/useDocSync';
 import { useDocSyncOffered } from '../../../components/Files/docsync/useDocSyncOffered';
@@ -70,17 +70,23 @@ export const ROW_AFTER_BACK = 'absolute start-[52px] end-2 justify-center';
 export const ROW_CENTRED = 'absolute inset-x-0 mx-auto w-fit';
 
 /** Primary header action (Add transport / New reservation / Add expense / Upload). */
-export function PrimaryPill({ label, onClick, icon }: { label: string; onClick: () => void; icon?: ReactNode }) {
+export function PrimaryPill({ label, onClick, icon, disabled = false }: { label: string; onClick: () => void; icon?: ReactNode; disabled?: boolean }) {
   return (
     <button
       type="button"
       onClick={onClick}
-      className="flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full bg-m-act px-[18px] text-[length:calc(13px*var(--fs-scale-body,1))] font-semibold text-m-actfg shadow-[0_10px_24px_-10px_rgba(0,0,0,.45)]"
+      disabled={disabled}
+      className="flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full bg-m-act px-[18px] text-[length:calc(13px*var(--fs-scale-body,1))] font-semibold text-m-actfg shadow-[0_10px_24px_-10px_rgba(0,0,0,.45)] disabled:cursor-not-allowed disabled:opacity-50"
     >
       {icon ?? <Plus size={14} strokeWidth={2.2} />}
       {label}
     </button>
   );
+}
+
+/** Do not open a picker before the current planner can accept its file. */
+export function FileUploadPrimaryPill({ planner, onClick }: { planner: Pick<TripPlanner, 't' | 'canUploadFiles'>; onClick: () => void }) {
+  return <PrimaryPill icon={<Upload size={13} strokeWidth={2.2} />} label={planner.t('common.upload')} disabled={!planner.canUploadFiles} onClick={onClick} />;
 }
 
 export function TransportPrimaryPill({ planner }: { planner: TripPlanner }) {

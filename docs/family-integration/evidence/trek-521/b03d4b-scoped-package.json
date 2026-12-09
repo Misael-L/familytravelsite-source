@@ -1,0 +1,101 @@
+{
+  "format": "family.scoped-cleanup251-verification-package.v1",
+  "unit": "B03d4b",
+  "status": "verification_package_qualified_locally",
+  "unit_complete": false,
+  "base_source": "b0ac85008e7a47c009a49276967dad891bbd4320",
+  "live_schema": 249,
+  "candidate_schema": 251,
+  "catalog_functions": [
+    1185,
+    1186,
+    1199
+  ],
+  "live_baseline_matches_sealed249": true,
+  "rollback_catalogs_exact": true,
+  "scope_tables_with_complete_constraints_RLS_triggers_permissions": 2,
+  "packaged_Edge_files": 7,
+  "reviewed_import_relocations": 3,
+  "SDK_version": "2.49.1",
+  "SDK_fully_offline": true,
+  "service_checks": 44,
+  "artifact_tests": 11,
+  "catalog_tests": 9,
+  "binding_tests": 8,
+  "unscoped_due_originals_preserved": 4,
+  "global_worker_version": 5,
+  "scoped_Edge_deployed": false,
+  "hosted_canary_qualified": false,
+  "global_cleanup_closed": true,
+  "retention_expiration_closed": true,
+  "hosted_changes": false,
+  "execution_ready": false,
+  "website_change_required": false,
+  "approval_is_not_the_blocker": true,
+  "new_advisor_security_or_integrity_findings": 0,
+  "reviewed_advisor_INFO": [
+    "unused_index:cleanup_scope_family_v1_idx",
+    "unused_index:cleanup_scope_actor_v1_idx"
+  ],
+  "local_fixture_correction": {
+    "production_repair": false,
+    "managed_preimages_matched_to_sealed249": 8,
+    "exact_owner_ACL_catalog_required": true,
+    "original_mismatch_preserved": "/private/tmp/family-cleanup251-package-20261205/catalog-a/baseline-diff.json"
+  },
+  "binding": {
+    "path": "/private/tmp/family-cleanup251-package-20261205/verification-package/binding.json",
+    "bytes": 5286,
+    "sha256": "bbd4e1474ed72921b176fd569b9f9735137daf5e1b66cb64cb8168543f1da991"
+  },
+  "binding_tree_sha256": "b1b2ea25793d672fd1279bd78020c51d4986311f62e6176a552822f80373d7bb",
+  "service_proof": {
+    "path": "/private/tmp/family-cleanup251-package-20261205/package-services-b/proof.json",
+    "bytes": 4892,
+    "sha256": "e372e1260070510f3f411e87f609da269b4877486926d99bdd85d1be72d96ad8"
+  },
+  "catalog_capture": {
+    "path": "/private/tmp/family-cleanup251-package-20261205/catalog-b/capture.json",
+    "bytes": 1886575,
+    "sha256": "e58a89727b2b8f612b8b669610379b84008644f2c0dbf6ba004a329dac8dfa4c"
+  },
+  "cleanup_audit": {
+    "path": "/private/tmp/family-cleanup251-package-20261205/cleanup-audit.json",
+    "bytes": 299,
+    "sha256": "b0d82aaa37f4b9c1677b3efd49e5ffcbac550f55308acd94c323d217d0f39ea9"
+  },
+  "test_logs": {
+    "artifact": {
+      "path": "/private/tmp/family-cleanup251-package-20261205/edge-package-tests.log",
+      "bytes": 110,
+      "sha256": "30bf7c08a298e950ffc4275716a7881c4ab31f21cb643735c63e150f05b74ca8"
+    },
+    "catalog": {
+      "path": "/private/tmp/family-cleanup251-package-20261205/catalog-tests.log",
+      "bytes": 107,
+      "sha256": "2624b9653e15c537de99ea605a073d140a4fd942e747a6b7a87cc2da4f4bdc43"
+    },
+    "binding": {
+      "path": "/private/tmp/family-cleanup251-package-20261205/binding-tests.log",
+      "bytes": 106,
+      "sha256": "944fc1a752fb9351804624bd8934d515bad71d8f30de573196e953e2794242a2"
+    },
+    "source_policy": {
+      "path": "/private/tmp/family-cleanup251-package-20261205/source-policy-tests.log",
+      "bytes": 161,
+      "sha256": "7364da83dec3892ab4eabe87b29531b8de84902911a8c06804729de5f739b4b9"
+    }
+  },
+  "frozen_source_sha256": {
+    "scripts/backend/cleanup251_edge_artifact.py": "c968d53e9faff67a00b33ffc440d7dda1cc772f90e09dcb675570313a1915cd3",
+    "scripts/backend/cleanup251_edge_artifact.test.py": "ab4547436883ce88e7772a2165a6557bf5c2d2c931d7b2a4e8ebe9fd13e5a82a",
+    "scripts/backend/cleanup251_catalog.py": "8ad27216ae226db54179ce58b542bbcae4e6899a91099900951677121a999db2",
+    "scripts/backend/cleanup251_catalog.test.py": "41cb41d0cd503769dd740b3a597a1d9131d0a426e0e42937e28d56c45ae2f787",
+    "scripts/backend/cleanup251-command-catalog.json": "2fe4b7b699124dcd5facb61b863d79ef81e9f4bbf72c390950af56521a10ca2a",
+    "scripts/backend/cleanup251_package.py": "6020c4ac2733258482b9077b09ed393a475ed1bbff34668276ff3c3b2705536a",
+    "scripts/backend/cleanup251_package.test.py": "21e048dad173eaea0d84e6e1dc771b039ff1a3c8c151480388091efc29e76d4f",
+    "supabase/tests/cleanup251_package_fixture.py": "6a3161305b91cd7ee9809bbcdc86cbf9774d3ed521a48e728356897212a879b5"
+  },
+  "next": "Prepare fresh recovery capture and bounded installation/canary/QA-retirement coordination for this exact250/251 and scoped Edge package. Refresh hosted authority/catalog/controls before any write. Keep global cleanup, recovery grant, cron and retention expiration closed; preserve the four existing eligible originals. Do not replay consumed249 or mobile rollout owners.",
+  "source_review_component_scoped_tests": 61
+}

@@ -1,0 +1,115 @@
+{
+  "checks": 42,
+  "format": "family.expense-snapshot256-sql.v1",
+  "passed": true,
+  "snapshot": {
+    "scope": {
+      "layer": "published",
+      "trip_id": "fc255000-0000-4000-8000-000000000010",
+      "user_id": "fc255000-0000-4000-8000-000000000002",
+      "version": 1,
+      "family_id": "61a20a03-91dd-4994-99f0-d317b121782b",
+      "person_id": "2561fb37-15c1-45c9-9931-207c84a0df08",
+      "session_id": "f776537f-d6d7-4b92-8a63-8d030a300981"
+    },
+    "counts": {
+      "items": 1,
+      "payers": 1,
+      "shares": 3,
+      "expenses": 2,
+      "item_participants": 2
+    },
+    "format": "family.expense-snapshot.v1",
+    "entries": [
+      {
+        "state": {
+          "id": "13bfad3e-5df4-4082-b49e-f5a9a5c31de1",
+          "name": "Normalized ticket refund",
+          "note": null,
+          "items": [
+            {
+              "id": "2e96c02c-2e6f-4e52-bfdc-101de0daf37f",
+              "name": "Refund item",
+              "person_ids": [
+                "03c96f51-fa8f-487f-b8ce-b3e19895e511",
+                "2561fb37-15c1-45c9-9931-207c84a0df08"
+              ],
+              "sort_order": 0,
+              "amount_minor": "-3"
+            }
+          ],
+          "payers": [],
+          "shares": [
+            {
+              "person_id": "03c96f51-fa8f-487f-b8ce-b3e19895e511",
+              "amount_minor": "-2",
+              "effective_minor": "-2"
+            },
+            {
+              "person_id": "2561fb37-15c1-45c9-9931-207c84a0df08",
+              "amount_minor": "-1",
+              "effective_minor": "-1"
+            }
+          ],
+          "trip_id": "fc255000-0000-4000-8000-000000000010",
+          "category": "food",
+          "sort_order": 0,
+          "split_mode": "ticket",
+          "total_minor": "-3",
+          "expense_date": null,
+          "currency_code": "USD",
+          "exchange_rate": "1.00000000",
+          "reservation_id": null,
+          "expense_revision": "6",
+          "allocation_version": 2,
+          "currency_minor_unit": 2,
+          "created_by_person_id": "2561fb37-15c1-45c9-9931-207c84a0df08"
+        },
+        "created_at": "2026-12-06T02:30:54.048447Z"
+      },
+      {
+        "state": {
+          "id": "b1c1a945-2857-42fc-aa22-56075a5095b1",
+          "name": "Exact large snapshot",
+          "note": null,
+          "items": [],
+          "payers": [
+            {
+              "person_id": "03c96f51-fa8f-487f-b8ce-b3e19895e511",
+              "amount_minor": "9007199254740993"
+            }
+          ],
+          "shares": [
+            {
+              "person_id": "03c96f51-fa8f-487f-b8ce-b3e19895e511",
+              "amount_minor": null,
+              "effective_minor": "9007199254740993"
+            }
+          ],
+          "trip_id": "fc255000-0000-4000-8000-000000000010",
+          "category": "food",
+          "sort_order": 0,
+          "split_mode": "equal",
+          "total_minor": "9007199254740993",
+          "expense_date": null,
+          "currency_code": "USD",
+          "exchange_rate": "1.00000000",
+          "reservation_id": null,
+          "expense_revision": "8",
+          "allocation_version": 2,
+          "currency_minor_unit": 2,
+          "created_by_person_id": "2561fb37-15c1-45c9-9931-207c84a0df08"
+        },
+        "created_at": "2026-12-06T02:30:54.048447Z"
+      }
+    ],
+    "complete": true,
+    "admission": {
+      "commands": false,
+      "native_controls": false
+    },
+    "trip_revision": 1,
+    "trip_currency_code": "USD",
+    "collection_revision": "14"
+  }
+}

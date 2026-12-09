@@ -56,8 +56,14 @@ const HISTORY: Record<number, StoreSpec> = {
   12: { tourStationVisits: '[assignment_id+station_key], trip_id, assignment_id' },
   13: { tourDrafts: 'tripId' },
   14: { routeCache: 'key, savedAt' },
-  15: { familyImportJobs: 'id, tripId', familyImportDocuments: 'id, jobId, &[jobId+ordinal]', familyImportItems: 'id, jobId, &[jobId+ordinal]' },
+  15: {
+    familyImportJobs: 'id, tripId',
+    familyImportDocuments: 'id, jobId, &[jobId+ordinal]',
+    familyImportItems: 'id, jobId, &[jobId+ordinal]',
+  },
   16: { familyFileUploads: 'id, &requestId, tripId' },
+  17: { familyExpenseUploads: 'id, &expenseId, tripId' },
+  18: { familyExpenseUploadWithdrawals: 'id, tripId' },
 };
 
 const HISTORY_VERSIONS = Object.keys(HISTORY)
@@ -139,6 +145,24 @@ function rowsAt(version: number): Record<string, Record<string, unknown>> {
     tourStationVisits: { assignment_id: 71, station_key: 'stop-01', status: 'visited', trip_id: 1 },
     tourDrafts: { tripId: 1, draft: { payload: '{"version":11}', updated_at: '2026-10-22 09:00:00' } },
     routeCache: { key: 'driving:km:11.5,48.1;11.6,48.2', route: { coordinates: [], legs: [] }, savedAt: 13 },
+    familyFileUploads: {
+      id: 'upload-16',
+      requestId: 'request-16',
+      tripId: 'trip-16',
+      original: { format: 'family.trip-file-upload.v99', blob: { size: 3 }, future: true },
+    },
+    familyExpenseUploadWithdrawals: {
+      id: 'withdrawal-18',
+      tripId: 'trip-18',
+      format: 'family.expense-upload-withdrawal.v99',
+      future: true,
+    },
+    familyExpenseUploads: {
+      id: 'selection-17',
+      expenseId: 'expense-17',
+      tripId: 'trip-17',
+      original: { format: 'family.expense-upload-selection.v99', future: true },
+    },
   };
   const tables = schemaAt(version);
   return Object.fromEntries(Object.entries(all).filter(([table]) => table in tables));
@@ -211,9 +235,25 @@ interface UpgradeCase {
  * 1 has no predecessor, so its case is a fresh install.
  */
 const UPGRADE_CASES: Record<number, UpgradeCase> = {
+  18: {
+    intent: 'adds local draft withdrawals without rewriting expense parents, bytes or journals',
+    check: async (db) => {
+      expect(await db.familyExpenseUploadWithdrawals.count()).toBe(0);
+      expect(await db.familyExpenseUploads.count()).toBe(1);
+      expect(await db.familyFileUploads.count()).toBe(1);
+    },
+  },
+  17: {
+    intent: 'adds expense upload selections while preserving all existing original stores',
+    check: async (db) => {
+      expect(await db.familyExpenseUploads.count()).toBe(0);
+      expect(await db.tripFiles.get(71)).toMatchObject({ original_name: 'ticket.pdf' });
+      expect(await db.familyFileUploads.count()).toBeGreaterThan(0);
+    },
+  },
   16: {
     intent: 'adds retained upload originals without rewriting imports or caches',
-    check: async db => {
+    check: async (db) => {
       expect(await db.familyFileUploads.count()).toBe(0);
       expect(await db.importFiles.get(['job-1', 'booking.pdf'])).toMatchObject({ createdAt: 9 });
       expect(await db.tripFiles.get(71)).toMatchObject({ original_name: 'ticket.pdf' });
@@ -357,9 +397,10 @@ const UPGRADE_CASES: Record<number, UpgradeCase> = {
   },
   15: {
     intent: 'adds retained import jobs, documents and item reviews without replacing historical files',
-    check: async db => {
+    check: async (db) => {
       expect(await db.importFiles.get(['job-1', 'booking.pdf'])).toMatchObject({ createdAt: 9 });
-      for (const name of ['familyImportJobs', 'familyImportDocuments', 'familyImportItems']) expect(await db.table(name).count()).toBe(0);
+      for (const name of ['familyImportJobs', 'familyImportDocuments', 'familyImportItems'])
+        expect(await db.table(name).count()).toBe(0);
     },
   },
   14: {

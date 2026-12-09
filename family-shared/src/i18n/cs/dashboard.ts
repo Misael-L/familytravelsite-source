@@ -1,6 +1,20 @@
 import type { TranslationStrings } from '../types';
 
 const dashboard: TranslationStrings = {
+  'dashboard.confirm.copy.removal.omits': 'Osobní přiřazení, účtenky, platby, silniční trasy, prohlídky a Deník.',
+  'dashboard.confirm.copy.removal.history':
+    'Dřívější odstranění výdajů a jejich posouzení se uchovávají jako neměnná historie zdroje. Neprovádějí se znovu.',
+  'dashboard.confirm.copy.planning.cancellation_pending': 'Zrušení čeká na potvrzení',
+  'dashboard.confirm.copy.planning.cancellation_pendingText':
+    'Zrušení není potvrzeno. Zkontrolujte uložený výsledek; tento požadavek nebude odeslán znovu.',
+  'dashboard.confirm.copy.planning.cancelled': 'Kopírování zastaveno',
+  'dashboard.confirm.copy.planning.cancelledText':
+    'Tento požadavek byl zrušen a nemůže vytvořit novou cestu. Jeho historie zůstává uložená.',
+  'dashboard.confirm.copy.planning.cancel': 'Zastavit uložené kopírování',
+  'dashboard.confirm.copy.planning.unknown':
+    'Potvrzený výsledek není k dispozici. Uložený požadavek zůstává beze změny.',
+  'dashboard.confirm.copy.planning.includes':
+    'Data a dny cesty, místa a rezervace, společné seznamy zavazadel, úkoly a nové odhady rozpočtu s uloženými počty osob a dnů.',
   'dashboard.title': 'Moje cesty',
   'dashboard.subtitle.loading': 'Načítání cest...',
   'dashboard.subtitle.trips': '{count} cest ({archived} archivováno)',

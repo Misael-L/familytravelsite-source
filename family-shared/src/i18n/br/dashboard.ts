@@ -1,6 +1,21 @@
 import type { TranslationStrings } from '../types';
 
 const dashboard: TranslationStrings = {
+  'dashboard.confirm.copy.removal.omits':
+    'Atribuições pessoais, recibos, pagamentos, rotas de viagem, passeios e Diário.',
+  'dashboard.confirm.copy.removal.history':
+    'As exclusões e revisões anteriores de despesas são mantidas como histórico de origem imutável. Elas não são executadas novamente.',
+  'dashboard.confirm.copy.planning.cancellation_pending': 'Cancelamento pendente',
+  'dashboard.confirm.copy.planning.cancellation_pendingText':
+    'O cancelamento não foi confirmado. Verifique o resultado salvo; esta solicitação não será reenviada.',
+  'dashboard.confirm.copy.planning.cancelled': 'Cópia interrompida',
+  'dashboard.confirm.copy.planning.cancelledText':
+    'Esta solicitação foi cancelada e não pode criar uma nova viagem. Seu histórico continua salvo.',
+  'dashboard.confirm.copy.planning.cancel': 'Interromper cópia salva',
+  'dashboard.confirm.copy.planning.unknown':
+    'Não há resultado confirmado disponível. Sua solicitação salva permanece intacta.',
+  'dashboard.confirm.copy.planning.includes':
+    'Datas e dias da viagem, lugares e reservas, listas de bagagem compartilhadas, tarefas e novas estimativas de orçamento com os números de pessoas e dias salvos.',
   'dashboard.title': 'Minhas viagens',
   'dashboard.subtitle.loading': 'Carregando viagens...',
   'dashboard.subtitle.trips': '{count} viagens ({archived} arquivadas)',

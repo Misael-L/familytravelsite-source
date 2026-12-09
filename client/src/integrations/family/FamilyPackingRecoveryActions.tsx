@@ -1,6 +1,14 @@
 import { useState } from 'react';
+import { useTranslation } from '../../i18n';
 import type { PlannerTaskRecovery, RetainedTask } from './plannerTaskRecovery';
-type Choice = { label: string; confirm: () => Promise<void> };
+import {
+  renderRecoveryMessage,
+  domainRecoveryMessage as text,
+  type DomainRecoveryPart,
+  type RecoveryText,
+  type RetainedRecoveryMessage,
+} from './retainedRecoveryMessages';
+type Choice = { label: RetainedRecoveryMessage; confirm: () => Promise<void> };
 /** Explicit decisions over the captured original. Dismissing a confirmation sends nothing. */
 export function FamilyPackingRecoveryActions({
   task,
@@ -23,8 +31,10 @@ export function FamilyPackingRecoveryActions({
   inspect: () => Promise<RetainedTask | null>;
   visible: () => boolean;
   reload: () => Promise<void>;
-  message: (text: string) => void;
+  message: (text: RecoveryText) => void;
 }) {
+  const { t } = useTranslation(),
+    key = (part: DomainRecoveryPart, params?: { name: string }) => renderRecoveryMessage(text(part, params), t);
   const [choice, setChoice] = useState<Choice | null>(null),
     [parents, setParents] = useState<Array<{ id: string; name: string }>>([]),
     [settled, setSettled] = useState<string[]>([]);
@@ -36,8 +46,8 @@ export function FamilyPackingRecoveryActions({
     setChoice({
       label:
         task.action.startsWith('bag-') && task.action !== 'bag-restore'
-          ? 'Cancel this saved bag change?'
-          : 'Cancel this saved restore attempt?',
+          ? text('cancelBagQuestion')
+          : text('cancelRestoreQuestion'),
       confirm: async () => {
         const result = await decision.cancel();
         if (!visible()) return;
@@ -48,17 +58,17 @@ export function FamilyPackingRecoveryActions({
         message(
           result === 'cancelled'
             ? bagChange
-              ? 'The saved bag change was cancelled. Its original is kept for export.'
-              : 'This saved restore was cancelled. Its original is kept for export.'
+              ? text('bagCancelled')
+              : text('restoreCancelled')
             : bagChange
-              ? 'The earlier bag change already committed. Refresh the Trip to see its current state.'
-              : 'The earlier restore already committed. Refresh the Trip to see its current state.'
+              ? text('bagCommitted')
+              : text('restoreCommitted')
         );
       },
     });
   };
   return (
-    <div className="flex flex-col gap-3" aria-label="Packing restore decisions">
+    <div className="flex min-w-0 flex-col gap-3 break-words" aria-label={key('packingTitle')}>
       {task?.parents && (
         <button
           className={button}
@@ -68,12 +78,12 @@ export function FamilyPackingRecoveryActions({
               const p = await task.parents!.list();
               if (visible()) {
                 setParents(p);
-                if (!p.length) message('No deleted parent bag needs restoring. The saved attempt is unchanged.');
+                if (!p.length) message(text('noParent'));
               }
             })
           }
         >
-          Find parent bag
+          {key('findParent')}
         </button>
       )}
       {parents.map((parent) => (
@@ -88,39 +98,36 @@ export function FamilyPackingRecoveryActions({
               if (!visible()) return;
               if (p.status === 'child-committed') {
                 await inspect();
-                message('The saved restore already committed.');
+                message(text('childCommitted'));
                 return;
               }
               setChoice({
-                label: 'Restore parent bag ' + parent.name + '?',
+                label: text('parentQuestion', { name: parent.name }),
                 confirm: async () => {
                   const status = await p.submit();
                   if (!visible()) return;
                   await inspect();
                   setParents([]);
-                  message(
-                    status === 'committed'
-                      ? 'Parent bag restored. The remaining saved restore is unchanged.'
-                      : 'The parent restore is unresolved; keep the original attempt.'
-                  );
+                  message(status === 'committed' ? text('parentRestored') : text('parentUnknown'));
                 },
               });
             })
           }
         >
-          Restore parent bag · {parent.name}
+          {key('parentRestore')} · <bdi>{parent.name}</bdi>
         </button>
       ))}
       {(task?.terminal?.operations ?? []).map((op) => (
         <button key={op.id} className={button} disabled={busy} onClick={() => void run(() => cancel(op.id))}>
-          Cancel saved{' '}
-          {op.action === 'bag-restore'
-            ? 'bag restore'
-            : op.action === 'category-restore-batch'
-              ? 'list restore'
-              : op.action.startsWith('bag-')
-                ? 'bag change'
-                : 'item restore'}
+          {key(
+            op.action === 'bag-restore'
+              ? 'cancelBagRestore'
+              : op.action === 'category-restore-batch'
+                ? 'cancelListRestore'
+                : op.action.startsWith('bag-')
+                  ? 'cancelBagChange'
+                  : 'cancelItemRestore'
+          )}
         </button>
       ))}
       {(recovery.replacements ? (candidates ?? []) : settled.map((id) => ({ id, action: 'restore' }))).map(
@@ -135,7 +142,7 @@ export function FamilyPackingRecoveryActions({
                 const p = await recovery.replacement(id, visible);
                 if (!visible()) return;
                 setChoice({
-                  label: 'Try a new restore using the current Trip?',
+                  label: text('newQuestion'),
                   confirm: async () => {
                     await p.submit();
                     if (!visible()) return;
@@ -147,22 +154,27 @@ export function FamilyPackingRecoveryActions({
               })
             }
           >
-            Prepare new restore
-            {recovery.replacements
-              ? ' · ' + (action === 'category-restore-batch' ? 'list' : action === 'bag-restore' ? 'bag' : 'item')
-              : ''}
+            {key(
+              recovery.replacements
+                ? action === 'category-restore-batch'
+                  ? 'prepareNewList'
+                  : action === 'bag-restore'
+                    ? 'prepareNewBag'
+                    : 'prepareNewItem'
+                : 'prepareNew'
+            )}
           </button>
         )
       )}
       {more && (
         <button className={button} disabled={busy} onClick={() => void run(more)}>
-          More saved restores
+          {key('more')}
         </button>
       )}
       {choice && (
-        <section role="alertdialog" aria-label={choice.label} className="flex flex-col gap-2">
-          <p>{choice.label}</p>
-          <p>The original saved attempt remains available for export.</p>
+        <section role="alertdialog" aria-label={renderRecoveryMessage(choice.label, t)} className="flex flex-col gap-2">
+          <p>{renderRecoveryMessage(choice.label, t)}</p>
+          <p>{key('exportHelp')}</p>
           <button
             className={button}
             disabled={busy}
@@ -174,15 +186,15 @@ export function FamilyPackingRecoveryActions({
               })
             }
           >
-            Confirm
+            {t('common.confirm')}
           </button>
           <button className={button} disabled={busy} onClick={() => setChoice(null)}>
-            Keep current attempt
+            {key('keep')}
           </button>
         </section>
       )}
       <button className={button} disabled={busy} onClick={() => void run(reload)}>
-        Refresh Trip
+        {key('refresh')}
       </button>
     </div>
   );

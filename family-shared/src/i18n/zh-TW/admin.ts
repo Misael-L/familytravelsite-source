@@ -662,5 +662,6 @@ const admin: TranslationStrings = {
   'admin.familyMaps.networkError': '無法连接家庭地图。請检查網路后重试。',
   'admin.familyMaps.missingCredential': '该地图仍需要家庭憑證，或請在清除金鑰前将其停用。',
   'admin.familyMaps.clearCredentialConfirm': '清除此金鑰并停用需要它的地图？',
+  'admin.familyExport.tooLarge': '此次匯出過大，無法產生。未刪除任何資料。',
 };
 export default admin;

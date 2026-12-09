@@ -11,6 +11,7 @@ const capabilities: Record<string, string> = {
   place_edit: 'trip.places.manage',
   reservation_edit: 'trip.reservations.manage',
   budget_edit: 'trip.costs.manage',
+  budget_create: 'trip.costs.manage',
   packing_edit: 'trip.packing.manage',
   todo_edit: 'trip.todos.manage',
   file_upload: 'trip.files.upload',
@@ -41,6 +42,8 @@ export function familyCanDo(action: string, controller: FamilyPermissionControll
   const key = capabilities[action];
   if (!key) return false;
   const gov = controller.gov;
+  if (action === 'budget_create')
+    return gov.layer === 'published' && ['direct', 'propose'].includes(gov.actionOutcomes[key]);
   if (['file_upload', 'file_edit'].includes(action)) return publishedDirect(gov, key);
   if (
     action === 'reservation_edit' &&

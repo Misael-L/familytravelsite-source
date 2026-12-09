@@ -1,5 +1,15 @@
+import { costsExpenseEditingQualified } from '../../integrations/family/costsExpenseEditingQualification';
+import { FamilyEditExpenseEntry } from '../../integrations/family/FamilyEditExpenseEntry';
+import { ExactExpenseReadOnly } from './ExactLinkedCosts'
+import { legacyBudgetItem, legacyBudgetItems } from '../../utils/exactBudget'
+import { FamilyCostsView } from './FamilyCostsView';
+import { FamilyFxExpenseReview } from '../../integrations/family/FamilyFxExpenseReview';
+import { FamilyFxBasis } from './FamilyFxBasis';
+import { expenseBundleRecoveryQualificationEnabled } from '../../integrations/family/expenseBundleRecovery'
+import { FamilyNewExpenseEntry } from '../../integrations/family/FamilyNewExpenseEntry'
+import { ExpenseSaveProblem } from './ExpenseSaveProblem'
 import { Fragment, useState, useMemo, useCallback, useId, type ReactNode } from 'react'
-import { ArrowDown, ArrowUp, BarChart3, Plus, Search, ArrowRight, ArrowLeftRight, Check, RotateCcw, Pencil, Trash2, AlertCircle, Download, StickyNote, ChevronDown, Receipt, Paperclip, ScanLine, Users } from 'lucide-react'
+import { ArrowDown, ArrowUp, BarChart3, Plus, Search, ArrowRight, ArrowLeftRight, Check, RotateCcw, Pencil, Trash2, AlertCircle, Download, ChevronDown, Receipt, Paperclip, ScanLine, Users } from 'lucide-react'
 import { useTripStore } from '../../store/tripStore'
 import { useCanDo } from '../../store/permissionsStore'
 import { useToast } from '../shared/Toast'
@@ -7,7 +17,6 @@ import { useTranslation } from '../../i18n'
 import { splitShareLabel } from './expenseFx'
 import { useIsMobile } from '../../hooks/useIsMobile'
 import { formatMoney, amountToInputString, currencyDecimals, currencyLocale, localizeAmountInput, zeroAmountInput } from '../../utils/formatters'
-import { openFile } from '../../utils/fileDownload'
 import CustomSelect from '../shared/CustomSelect'
 import { CustomDatePicker } from '../shared/CustomDateTimePicker'
 import { useReceiptScan } from './useReceiptScan'
@@ -29,7 +38,7 @@ import { ReceiptPreviewModal } from './ReceiptPreviewModal'
 import { useExpenseDeleteConfirm } from './useExpenseDeleteConfirm'
 import { FlowPills } from './FlowPills'
 import type { BudgetParticipantFinal, ReceiptLine } from '@trek/shared'
-import type { BudgetItem, BudgetItemReceipt } from '../../types'
+import type { LegacyBudgetItem as BudgetItem, BudgetItemReceipt } from '../../types'
 import type { TripMember } from './BudgetPanelMemberChips'
 import GuestBadge from '../shared/GuestBadge'
 import { NumericInput } from '../shared/NumericInput'
@@ -54,10 +63,16 @@ const round2 = (n: number) => Math.round(n * 100) / 100
 const FIELD_H = 40 // shared height for the amount / currency / day row in the modal
 const COSTS_VIEW_KEY = 'trek:costs-view'
 
-export default function CostsPanel({ tripId, tripMembers = [] }: CostsPanelProps) {
-  const { trip, budgetItems, deleteBudgetItem, loadBudgetItems, addBudgetItem, updateBudgetItem } = useTripStore()
+export default function CostsPanel(props: CostsPanelProps) {
+  const exact = useTripStore(s => s.familyCosts);
+  return exact ? <FamilyCostsView tripId={props.tripId} /> : <LegacyCostsPanel {...props} />;
+}
+function LegacyCostsPanel({ tripId, tripMembers = [] }: CostsPanelProps) {
+  const { trip, budgetItems: rawBudgetItems, deleteBudgetItem, loadBudgetItems, addBudgetItem, updateBudgetItem } = useTripStore()
+  const budgetItems = legacyBudgetItems(rawBudgetItems)
   const can = useCanDo()
   const canEdit = can('budget_edit', trip)
+  const canAddExpense = expenseBundleRecoveryQualificationEnabled() ? can('budget_create', trip) : canEdit
   const receiptScan = useReceiptScan(tripId, canEdit)
   const toast = useToast()
   const { t, locale } = useTranslation()
@@ -116,7 +131,7 @@ export default function CostsPanel({ tripId, tripMembers = [] }: CostsPanelProps
   const fmt0 = useCallback((v: number, c = base) => formatMoney(v, c, locale, { decimals: 0 }), [base, locale])
 
   // The bottom-nav "+" (?create=expense) and a link to one expense (?expense=<id>) open the expense modal.
-  useExpenseLinks(tripId, budgetItems, e => { setEditing(e); setModalOpen(true) }, { create: true })
+  useExpenseLinks(tripId, budgetItems, e => { setEditing(e ? legacyBudgetItem(e) : null); setModalOpen(true) }, { create: true })
 
   // ── derived expense maths (everything converted to the base currency) ────
   // Booked, not live: an expense entered in a foreign currency keeps the rate it was
@@ -170,7 +185,7 @@ export default function CostsPanel({ tripId, tripMembers = [] }: CostsPanelProps
   }
   const addFromTable = async (category: string, expenseDate: string | null) => {
     try {
-      return await addBudgetItem(tripId, { name: t('budget.newEntry'), category, total_price: 0, expense_date: expenseDate })
+      return legacyBudgetItem(await addBudgetItem(tripId, { name: t('budget.newEntry'), category, total_price: 0, expense_date: expenseDate }))
     } catch {
       toast.error(t('common.unknownError'))
       return null
@@ -200,7 +215,7 @@ export default function CostsPanel({ tripId, tripMembers = [] }: CostsPanelProps
 
   // Big money number with the design's muted symbol/decimals, locale-correct via Intl.
   const bigMoney = (amount: number, smallSize: number, mutedColor: string) => {
-    let parts: Intl.NumberFormatPart[] | null = null
+    let parts: Intl.NumberFormatPart[]
     try {
       const d = currencyDecimals(base)
       parts = new Intl.NumberFormat(currencyLocale(base), { style: 'currency', currency: base, minimumFractionDigits: d, maximumFractionDigits: d }).formatToParts(amount || 0)
@@ -228,10 +243,11 @@ export default function CostsPanel({ tripId, tripMembers = [] }: CostsPanelProps
 
   return (
     <div className="costs-root" style={{ minHeight: '100%', background: 'var(--c-bg)', padding: isMobile ? '6px 14px 28px' : '24px 28px 48px' }}>
+     <FamilyFxExpenseReview tripId={tripId} people={tripMembers} />
      {isMobile ? MobileBody() : (
      <div style={{ maxWidth: '100%', margin: '0 auto' }}>
       <CostsToolbar dateMeta={dateMeta} people={people} me={me} colorFor={colorFor}
-        canEdit={canEdit} canSettle={settlementKnown && (settlement?.flows || []).length > 0}
+        canEdit={canEdit} canAddExpense={canAddExpense} canSettle={settlementKnown && (settlement?.flows || []).length > 0}
         onSettleAll={settleAll} onAddExpense={() => { setEditing(null); setModalOpen(true) }}
         onScanReceipt={receiptScan.offered ? receiptScan.open : undefined}
         view={view} onView={setView}
@@ -284,7 +300,7 @@ export default function CostsPanel({ tripId, tripMembers = [] }: CostsPanelProps
               <CostsTable items={filtered} base={base} canEdit={canEdit}
                 baseTotal={baseTotal} toBase={booked} currencyOf={curOf} fmt={v => fmt(v)} personName={personName}
                 onUpdate={updateFromTable} onAdd={addFromTable}
-                onOpen={e => { setEditing(e); setModalOpen(true) }} onDelete={deleteConfirm.askById} />
+                onOpen={e => { setEditing(e ? legacyBudgetItem(e) : null); setModalOpen(true) }} onDelete={deleteConfirm.askById} />
             )
           ) : dayGroups.length === 0 ? (
             search ? (
@@ -407,7 +423,7 @@ export default function CostsPanel({ tripId, tripMembers = [] }: CostsPanelProps
   // Settle-up and Balances both come from the one settlement request, so they
   // share the notice that says the numbers are missing rather than zero.
   function loadFailed() {
-    return <div className="text-content-muted" style={{ textAlign: 'center', padding: '14px 8px', fontSize: 'calc(12.5px * var(--fs-scale-body, 1))' }}>{settlementError ? t('common.unknownError') : t('common.loading')}</div>
+    return <div className="text-content-muted" style={{ textAlign: 'center', padding: '14px 8px', fontSize: 'calc(12.5px * var(--fs-scale-body, 1))' }}>{settlementPlaceholder}</div>
   }
 
   // ── shared settle-flow list ──────────────────────────────────────────────
@@ -461,7 +477,7 @@ export default function CostsPanel({ tripId, tripMembers = [] }: CostsPanelProps
             <span>{t('costs.yourShare')} <b style={{ color: '#fff', fontWeight: 600, marginInlineStart: 4 }}>{fmt0(totals.myShare)}</b></span>
             <span>{t('costs.youPaid')} <b style={{ color: '#fff', fontWeight: 600, marginInlineStart: 4 }}>{fmt0(totals.myPaid)}</b></span>
           </div>
-          {canEdit && (
+          {canAddExpense && (
             <button type="button" onClick={() => { setEditing(null); setModalOpen(true) }} style={{ marginTop: 16, width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, background: 'rgba(255,255,255,0.14)', border: '1px solid rgba(255,255,255,0.16)', color: '#fff', padding: 13, borderRadius: 14, fontSize: 'calc(14px * var(--fs-scale-body, 1))', fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' }}>
               <Plus size={17} /> {t('costs.addExpense')}
             </button>
@@ -643,6 +659,7 @@ export default function CostsPanel({ tripId, tripMembers = [] }: CostsPanelProps
 
         {/* What it was. */}
         <div style={{ minWidth: 0 }}>
+          <FamilyFxBasis expense={e} />
           <div style={{ display: 'flex', alignItems: 'center', gap: 7, minWidth: 0 }}>
             <span className="text-content" style={{ fontSize: 'calc(15px * var(--fs-scale-subtitle, 1))', fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{e.name}</span>
             {unfinished && !isMobile && (
@@ -720,7 +737,7 @@ export default function CostsPanel({ tripId, tripMembers = [] }: CostsPanelProps
           </div>
         </div>
       </div>
-      {canEdit && RowActions({ onEdit: () => { setEditing(e); setModalOpen(true) }, onDelete: () => deleteConfirm.ask(e), deleteLabel: t('common.delete'), name: e.name })}
+      {canEdit && RowActions({ onEdit: () => { setEditing(e ? legacyBudgetItem(e) : null); setModalOpen(true) }, onDelete: () => deleteConfirm.ask(e), deleteLabel: t('common.delete'), name: e.name })}
       </div>
     )
   }
@@ -1097,7 +1114,13 @@ export interface ExpensePrefill {
   receiptFiles?: File[]
 }
 
-export function ExpenseModal({ tripId, base, people, me, editing, prefill, onClose, onSaved }: {
+export function ExpenseModal(props: import('../../mobile/screens/trip/sheets/MCostSheet').MCostSheetProps) {
+  if (props.editing?.family_exact) return costsExpenseEditingQualified() ? <FamilyEditExpenseEntry tripId={props.tripId} expenseId={props.editing.family_exact.state.id} onClose={props.onClose} onSaved={props.onSaved} /> : <ExactExpenseReadOnly onClose={props.onClose} />;
+  if (!props.editing && expenseBundleRecoveryQualificationEnabled()) return <FamilyNewExpenseEntry {...props} />
+  return <LegacyExpenseModal {...props} editing={props.editing ? legacyBudgetItem(props.editing) : null} />
+}
+
+function LegacyExpenseModal({ tripId, base, people, me, editing, prefill, onClose, onSaved }: {
   tripId: number; base: string; people: TripMember[]; me: number; editing: BudgetItem | null; prefill?: ExpensePrefill; onClose: () => void; onSaved: () => void
 }) {
   const { t, locale } = useTranslation()
@@ -1108,7 +1131,7 @@ export function ExpenseModal({ tripId, base, people, me, editing, prefill, onClo
     handleAddEmptyItem, handleCustomAmountChange, handleReceiptFileSelect, handleRemoveItem, handleRemovePendingReceipt,
     handleRemoveReceipt, handleToggleItemParticipant, handleUpdateItemName, handleUpdateItemPrice, isTicketMode,
     multiPayer, name, nameOf, note, onPayerAmountChange, onTotalChange, participants, payerAmounts, payerId, payerIds,
-    payersOk, pendingReceiptFiles, placeholderShares, previewReceipts: modalPreviewReceipts, receipts, save, saving,
+    payersOk, pendingReceiptFiles, placeholderShares, previewReceipts: modalPreviewReceipts, receipts, save, saving, saveProblem,
     setCat, setCurrency, setCustomAmounts, setDay, setName, setNote, setPayerId,
     setPreviewReceipts: setModalPreviewReceipts, setSplitMode, splitMode, splitShortfall, splitSum, sym, ticketInfo,
     ticketItems, toggleParticipant, togglePayer, total, totalNum, tripCur, uploadingReceipt, valid,
@@ -1479,6 +1502,7 @@ export function ExpenseModal({ tripId, base, people, me, editing, prefill, onClo
         )}
       >
         <div className={`${GROUP} flex flex-col gap-3`}>
+        <ExpenseSaveProblem stage={saveProblem} />
         <div className={isMobile ? 'flex flex-col gap-5' : 'grid grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1fr)] items-start gap-3'}>
           <EditorField label={t('costs.totalAmount')}>
             <div className="flex items-center rounded-[10px] border border-edge bg-surface-input px-3" style={{ height: FIELD_H, opacity: isTicketMode ? 0.6 : 1 }}>

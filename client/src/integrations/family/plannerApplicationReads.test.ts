@@ -269,7 +269,9 @@ describe('installed planner through actual application/Axios handlers', () => {
   it.each([null, { ...header, id: uuid(90) }, { ...header, family_id: uuid(91) }])(
     'a denied shared header stops every concurrent ancillary handler: %j', async bad => {
       const wait = deferred<Awaited<ReturnType<typeof familyReaders.trips.fetchTripById>>>();
-      const fetch = vi.spyOn(repo.readers.trips, 'fetchTripById').mockReturnValueOnce(wait.promise);
+      // Every membership read sees this denial, including handlers reaching the
+      // header after the shared flight settles. Do not fall through to an allowed default.
+      const fetch = vi.spyOn(repo.readers.trips, 'fetchTripById').mockReturnValue(wait.promise);
       const refused = Promise.all(['budget', 'files', 'members', 'packing'].map(suffix =>
         expect(handle(request(`/trips/${trip}/${suffix}`))).rejects.toMatchObject({
           status: 403, code: 'trip_scope_unavailable',

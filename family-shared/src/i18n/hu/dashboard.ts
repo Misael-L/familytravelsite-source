@@ -1,6 +1,21 @@
 import type { TranslationStrings } from '../types';
 
 const dashboard: TranslationStrings = {
+  'dashboard.confirm.copy.removal.omits':
+    'Személyes hozzárendelések, nyugták, kifizetések, autós útvonalak, túrák és Napló.',
+  'dashboard.confirm.copy.removal.history':
+    'A korábbi költségtörlések és felülvizsgálatok változatlan forráselőzményként maradnak meg. A rendszer nem hajtja végre őket újra.',
+  'dashboard.confirm.copy.planning.cancellation_pending': 'Törlés függőben',
+  'dashboard.confirm.copy.planning.cancellation_pendingText':
+    'A törlés még nincs megerősítve. Ellenőrizd a mentett eredményt; ezt a kérést nem küldjük el újra.',
+  'dashboard.confirm.copy.planning.cancelled': 'Másolás leállítva',
+  'dashboard.confirm.copy.planning.cancelledText':
+    'Ezt a kérést töröltük, és nem hozhat létre új utazást. Az előzményei megmaradnak.',
+  'dashboard.confirm.copy.planning.cancel': 'Mentett másolás leállítása',
+  'dashboard.confirm.copy.planning.unknown':
+    'Nincs megerősített eredmény. A mentett kérésed változatlanul megmarad.',
+  'dashboard.confirm.copy.planning.includes':
+    'Utazási dátumok és napok, helyek és foglalások, közös csomaglisták, feladatok és új költségbecslések a mentett létszámmal és napszámmal.',
   'dashboard.title': 'Utazásaim',
   'dashboard.subtitle.loading': 'Utazások betöltése...',
   'dashboard.subtitle.trips': '{count} utazás ({archived} archivált)',

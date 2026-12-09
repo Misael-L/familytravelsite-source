@@ -1,6 +1,21 @@
 import type { TranslationStrings } from '../types';
 
 const dashboard: TranslationStrings = {
+  'dashboard.confirm.copy.removal.omits':
+    'Persönliche Zuweisungen, Belege, Zahlungen, Reiserouten, Touren und Journal.',
+  'dashboard.confirm.copy.removal.history':
+    'Frühere Ausgabenlöschungen und Prüfungen bleiben als unveränderlicher Quellverlauf erhalten. Sie werden nicht erneut ausgeführt.',
+  'dashboard.confirm.copy.planning.cancellation_pending': 'Stornierung ausstehend',
+  'dashboard.confirm.copy.planning.cancellation_pendingText':
+    'Die Stornierung ist nicht bestätigt. Prüfe das gespeicherte Ergebnis; diese Anfrage wird nicht erneut gesendet.',
+  'dashboard.confirm.copy.planning.cancelled': 'Kopie gestoppt',
+  'dashboard.confirm.copy.planning.cancelledText':
+    'Diese Anfrage wurde storniert und kann keine neue Reise erstellen. Ihr Verlauf bleibt gespeichert.',
+  'dashboard.confirm.copy.planning.cancel': 'Gespeicherte Kopie stoppen',
+  'dashboard.confirm.copy.planning.unknown':
+    'Es liegt kein bestätigtes Ergebnis vor. Deine gespeicherte Anfrage bleibt unverändert.',
+  'dashboard.confirm.copy.planning.includes':
+    'Reisedaten und Tage, Orte und Buchungen, gemeinsame Packlisten, Aufgaben und neue Budgetschätzungen mit den gespeicherten Personen- und Tageszahlen.',
   'dashboard.title': 'Meine Reisen',
   'dashboard.subtitle.loading': 'Reisen werden geladen...',
   'dashboard.subtitle.trips': '{count} Reisen ({archived} archiviert)',

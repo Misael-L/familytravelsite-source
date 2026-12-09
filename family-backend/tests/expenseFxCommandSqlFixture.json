@@ -1,0 +1,2208 @@
+{
+  "format": "family.expense-fx270-sql-fixture.v1",
+  "synthetic_only": true,
+  "records": {
+    "create_ack": {
+      "format": "family.expense-fx-ack.v1",
+      "status": "committed",
+      "changed": true,
+      "trip_id": "fc255000-0000-4000-8000-000000000010",
+      "expense_id": "108210d8-520b-45c4-bf8d-60424c7095f6",
+      "fx_changed": true,
+      "proposal_id": null,
+      "publication": "direct",
+      "state_after": {
+        "fx": {
+          "rate": "1.25000000",
+          "format": "family.expense-fx-fact.v1",
+          "source": {
+            "minor_unit": 2,
+            "currency_code": "EUR"
+          },
+          "target": {
+            "minor_unit": 2,
+            "currency_code": "USD"
+          },
+          "trip_id": "fc255000-0000-4000-8000-000000000010",
+          "revision": "2",
+          "direction": "target_per_source",
+          "expense_id": "108210d8-520b-45c4-bf8d-60424c7095f6",
+          "provenance": {
+            "kind": "manual",
+            "effective_at": null
+          },
+          "recorded_at": "2026-12-06T22:54:58.143815Z",
+          "recorded_by_person_id": "199f0c86-7acb-485b-b829-269bbaf20c70"
+        },
+        "expense": {
+          "id": "108210d8-520b-45c4-bf8d-60424c7095f6",
+          "name": "Exact original",
+          "note": null,
+          "items": [],
+          "payers": [
+            {
+              "person_id": "155631b2-4490-4484-b817-faa9275c193c",
+              "amount_minor": "1001"
+            }
+          ],
+          "shares": [
+            {
+              "person_id": "155631b2-4490-4484-b817-faa9275c193c",
+              "amount_minor": null,
+              "effective_minor": "1001"
+            }
+          ],
+          "trip_id": "fc255000-0000-4000-8000-000000000010",
+          "category": "food",
+          "sort_order": 0,
+          "split_mode": "equal",
+          "total_minor": "1001",
+          "expense_date": null,
+          "currency_code": "EUR",
+          "exchange_rate": "1.25000000",
+          "reservation_id": null,
+          "expense_revision": "4",
+          "allocation_version": 2,
+          "currency_minor_unit": 2,
+          "created_by_person_id": "199f0c86-7acb-485b-b829-269bbaf20c70"
+        },
+        "receipts": [
+          {
+            "file_id": "95efd896-9173-42e5-8684-7a60c3e4e278",
+            "expense_id": "108210d8-520b-45c4-bf8d-60424c7095f6",
+            "attached_at": "2026-12-06T22:54:58.144402Z"
+          }
+        ]
+      },
+      "operation_id": "4b57adb1-93e1-4c1a-bce9-c696f867dac3",
+      "money_changed": true,
+      "context_sha256": "7bb6cbae3d639131b48f1ee151da7d285eee096127c65eba20780358ddfd9c5d",
+      "receipts_changed": true,
+      "trip_revision_after": 1,
+      "read_current_required": true,
+      "collection_revision_after": "6"
+    },
+    "reject_ack": {
+      "format": "family.expense-fx-review-ack.v1",
+      "result": {
+        "format": "family.expense-fx-ack.v1",
+        "status": "rejected",
+        "changed": false,
+        "trip_id": "fc255000-0000-4000-8000-000000000010",
+        "expense_id": "36423e16-b0e6-464e-9e65-a9fd328251a1",
+        "fx_changed": false,
+        "proposal_id": "2d0dab2e-8ac1-4433-b60d-e5fae6946644",
+        "publication": "propose",
+        "state_after": null,
+        "operation_id": "b9862789-6e63-42e4-9cda-36c378fd1d37",
+        "money_changed": false,
+        "context_sha256": "dc573278e8e1765e324bc58a8ba9d996649499aa6b3ff3a1fe7046040e6f3621",
+        "receipts_changed": false,
+        "trip_revision_after": null,
+        "read_current_required": true,
+        "collection_revision_after": null
+      },
+      "decision": "rejected",
+      "proposal_id": "2d0dab2e-8ac1-4433-b60d-e5fae6946644",
+      "operation_id": "09104c7f-f7f6-4307-90dc-d16353c4e570",
+      "read_current_required": true
+    },
+    "review_ack": {
+      "format": "family.expense-fx-review-ack.v1",
+      "result": {
+        "format": "family.expense-fx-ack.v1",
+        "status": "committed",
+        "changed": true,
+        "trip_id": "fc255000-0000-4000-8000-000000000010",
+        "expense_id": "87044e37-3399-42b2-8afe-f321a8006d5c",
+        "fx_changed": true,
+        "proposal_id": "41b8cbb1-5b18-423a-a7f4-1430e0be05a6",
+        "publication": "propose",
+        "state_after": {
+          "fx": {
+            "rate": "1.25000000",
+            "format": "family.expense-fx-fact.v1",
+            "source": {
+              "minor_unit": 2,
+              "currency_code": "EUR"
+            },
+            "target": {
+              "minor_unit": 2,
+              "currency_code": "USD"
+            },
+            "trip_id": "fc255000-0000-4000-8000-000000000010",
+            "revision": "2",
+            "direction": "target_per_source",
+            "expense_id": "87044e37-3399-42b2-8afe-f321a8006d5c",
+            "provenance": {
+              "kind": "manual",
+              "effective_at": null
+            },
+            "recorded_at": "2026-12-06T22:54:58.403105Z",
+            "recorded_by_person_id": "199f0c86-7acb-485b-b829-269bbaf20c70"
+          },
+          "expense": {
+            "id": "87044e37-3399-42b2-8afe-f321a8006d5c",
+            "name": "Exact original",
+            "note": null,
+            "items": [],
+            "payers": [
+              {
+                "person_id": "155631b2-4490-4484-b817-faa9275c193c",
+                "amount_minor": "1001"
+              }
+            ],
+            "shares": [
+              {
+                "person_id": "155631b2-4490-4484-b817-faa9275c193c",
+                "amount_minor": null,
+                "effective_minor": "1001"
+              }
+            ],
+            "trip_id": "fc255000-0000-4000-8000-000000000010",
+            "category": "food",
+            "sort_order": 0,
+            "split_mode": "equal",
+            "total_minor": "1001",
+            "expense_date": null,
+            "currency_code": "EUR",
+            "exchange_rate": "1.25000000",
+            "reservation_id": null,
+            "expense_revision": "3",
+            "allocation_version": 2,
+            "currency_minor_unit": 2,
+            "created_by_person_id": "155631b2-4490-4484-b817-faa9275c193c"
+          },
+          "receipts": []
+        },
+        "operation_id": "70d6945d-dc08-4469-9c6f-54a14cb7a9dd",
+        "money_changed": true,
+        "context_sha256": "e5a2155109558eae973feb413eedcd1996e645f04ea97d559a61f540dc1f48d8",
+        "receipts_changed": false,
+        "trip_revision_after": 1,
+        "read_current_required": true,
+        "collection_revision_after": "36"
+      },
+      "decision": "approved",
+      "proposal_id": "41b8cbb1-5b18-423a-a7f4-1430e0be05a6",
+      "operation_id": "fd86b747-211b-46c9-a210-f591f5242868",
+      "read_current_required": true
+    },
+    "replace_ack": {
+      "format": "family.expense-fx-ack.v1",
+      "status": "committed",
+      "changed": true,
+      "trip_id": "fc255000-0000-4000-8000-000000000010",
+      "expense_id": "108210d8-520b-45c4-bf8d-60424c7095f6",
+      "fx_changed": true,
+      "proposal_id": null,
+      "publication": "direct",
+      "state_after": {
+        "fx": {
+          "rate": "1.50000000",
+          "format": "family.expense-fx-fact.v1",
+          "source": {
+            "minor_unit": 2,
+            "currency_code": "EUR"
+          },
+          "target": {
+            "minor_unit": 2,
+            "currency_code": "USD"
+          },
+          "trip_id": "fc255000-0000-4000-8000-000000000010",
+          "revision": "5",
+          "direction": "target_per_source",
+          "expense_id": "108210d8-520b-45c4-bf8d-60424c7095f6",
+          "provenance": {
+            "kind": "manual",
+            "effective_at": null
+          },
+          "recorded_at": "2026-12-06T22:54:58.292881Z",
+          "recorded_by_person_id": "199f0c86-7acb-485b-b829-269bbaf20c70"
+        },
+        "expense": {
+          "id": "108210d8-520b-45c4-bf8d-60424c7095f6",
+          "name": "Exact original",
+          "note": null,
+          "items": [],
+          "payers": [
+            {
+              "person_id": "155631b2-4490-4484-b817-faa9275c193c",
+              "amount_minor": "1301"
+            }
+          ],
+          "shares": [
+            {
+              "person_id": "155631b2-4490-4484-b817-faa9275c193c",
+              "amount_minor": null,
+              "effective_minor": "1301"
+            }
+          ],
+          "trip_id": "fc255000-0000-4000-8000-000000000010",
+          "category": "food",
+          "sort_order": 0,
+          "split_mode": "equal",
+          "total_minor": "1301",
+          "expense_date": null,
+          "currency_code": "EUR",
+          "exchange_rate": "1.50000000",
+          "reservation_id": null,
+          "expense_revision": "21",
+          "allocation_version": 2,
+          "currency_minor_unit": 2,
+          "created_by_person_id": "199f0c86-7acb-485b-b829-269bbaf20c70"
+        },
+        "receipts": [
+          {
+            "file_id": "36cb05e7-970b-47d8-846c-84672f8ed297",
+            "expense_id": "108210d8-520b-45c4-bf8d-60424c7095f6",
+            "attached_at": "2026-12-06T22:54:58.293646Z"
+          }
+        ]
+      },
+      "operation_id": "9b141445-0cf7-4462-9871-a6dae377d14b",
+      "money_changed": true,
+      "context_sha256": "3b5ed62c3c6c552278fa693fd33ba58f5303a18d0b20f8c9fc06bdd656e715c5",
+      "receipts_changed": true,
+      "trip_revision_after": 1,
+      "read_current_required": true,
+      "collection_revision_after": "27"
+    },
+    "identity_ack": {
+      "format": "family.expense-fx-ack.v1",
+      "status": "committed",
+      "changed": true,
+      "trip_id": "fc255000-0000-4000-8000-000000000010",
+      "expense_id": "ff0edfd6-d201-447b-abe7-8470fa2dd4e5",
+      "fx_changed": true,
+      "proposal_id": null,
+      "publication": "direct",
+      "state_after": {
+        "fx": {
+          "rate": "1.00000000",
+          "format": "family.expense-fx-fact.v1",
+          "source": {
+            "minor_unit": 2,
+            "currency_code": "USD"
+          },
+          "target": {
+            "minor_unit": 2,
+            "currency_code": "USD"
+          },
+          "trip_id": "fc255000-0000-4000-8000-000000000010",
+          "revision": "2",
+          "direction": "target_per_source",
+          "expense_id": "ff0edfd6-d201-447b-abe7-8470fa2dd4e5",
+          "provenance": {
+            "kind": "identity"
+          },
+          "recorded_at": "2026-12-06T22:54:58.683198Z",
+          "recorded_by_person_id": "199f0c86-7acb-485b-b829-269bbaf20c70"
+        },
+        "expense": {
+          "id": "ff0edfd6-d201-447b-abe7-8470fa2dd4e5",
+          "name": "Exact original",
+          "note": null,
+          "items": [],
+          "payers": [
+            {
+              "person_id": "155631b2-4490-4484-b817-faa9275c193c",
+              "amount_minor": "-1001"
+            }
+          ],
+          "shares": [
+            {
+              "person_id": "155631b2-4490-4484-b817-faa9275c193c",
+              "amount_minor": null,
+              "effective_minor": "-1001"
+            }
+          ],
+          "trip_id": "fc255000-0000-4000-8000-000000000010",
+          "category": "food",
+          "sort_order": 0,
+          "split_mode": "equal",
+          "total_minor": "-1001",
+          "expense_date": null,
+          "currency_code": "USD",
+          "exchange_rate": "1.00000000",
+          "reservation_id": null,
+          "expense_revision": "3",
+          "allocation_version": 2,
+          "currency_minor_unit": 2,
+          "created_by_person_id": "199f0c86-7acb-485b-b829-269bbaf20c70"
+        },
+        "receipts": []
+      },
+      "operation_id": "20632f30-ec10-4fad-97d2-4a78a69f238b",
+      "money_changed": true,
+      "context_sha256": "073af4386ed28035c6e271eb5c0a4dd8d4c8525b589377e77e0da904f2be8e35",
+      "receipts_changed": false,
+      "trip_revision_after": 1,
+      "read_current_required": true,
+      "collection_revision_after": "46"
+    },
+    "preserve_ack": {
+      "format": "family.expense-fx-ack.v1",
+      "status": "committed",
+      "changed": true,
+      "trip_id": "fc255000-0000-4000-8000-000000000010",
+      "expense_id": "108210d8-520b-45c4-bf8d-60424c7095f6",
+      "fx_changed": false,
+      "proposal_id": null,
+      "publication": "direct",
+      "state_after": {
+        "fx": {
+          "rate": "1.25000000",
+          "format": "family.expense-fx-fact.v1",
+          "source": {
+            "minor_unit": 2,
+            "currency_code": "EUR"
+          },
+          "target": {
+            "minor_unit": 2,
+            "currency_code": "USD"
+          },
+          "trip_id": "fc255000-0000-4000-8000-000000000010",
+          "revision": "2",
+          "direction": "target_per_source",
+          "expense_id": "108210d8-520b-45c4-bf8d-60424c7095f6",
+          "provenance": {
+            "kind": "manual",
+            "effective_at": null
+          },
+          "recorded_at": "2026-12-06T22:54:58.143815Z",
+          "recorded_by_person_id": "199f0c86-7acb-485b-b829-269bbaf20c70"
+        },
+        "expense": {
+          "id": "108210d8-520b-45c4-bf8d-60424c7095f6",
+          "name": "Exact original",
+          "note": null,
+          "items": [],
+          "payers": [
+            {
+              "person_id": "155631b2-4490-4484-b817-faa9275c193c",
+              "amount_minor": "1201"
+            }
+          ],
+          "shares": [
+            {
+              "person_id": "155631b2-4490-4484-b817-faa9275c193c",
+              "amount_minor": null,
+              "effective_minor": "1201"
+            }
+          ],
+          "trip_id": "fc255000-0000-4000-8000-000000000010",
+          "category": "food",
+          "sort_order": 0,
+          "split_mode": "equal",
+          "total_minor": "1201",
+          "expense_date": null,
+          "currency_code": "EUR",
+          "exchange_rate": "1.25000000",
+          "reservation_id": null,
+          "expense_revision": "9",
+          "allocation_version": 2,
+          "currency_minor_unit": 2,
+          "created_by_person_id": "199f0c86-7acb-485b-b829-269bbaf20c70"
+        },
+        "receipts": [
+          {
+            "file_id": "95efd896-9173-42e5-8684-7a60c3e4e278",
+            "expense_id": "108210d8-520b-45c4-bf8d-60424c7095f6",
+            "attached_at": "2026-12-06T22:54:58.144402Z"
+          }
+        ]
+      },
+      "operation_id": "6f73ed6c-73fc-472d-883e-ec12c129210f",
+      "money_changed": true,
+      "context_sha256": "104a187703b45006558452cbf544a62cb2895dd86ad7e92bbf232088e28fdda0",
+      "receipts_changed": false,
+      "trip_revision_after": 1,
+      "read_current_required": true,
+      "collection_revision_after": "11"
+    },
+    "proposal_ack": {
+      "format": "family.expense-fx-ack.v1",
+      "status": "proposed",
+      "changed": false,
+      "trip_id": "fc255000-0000-4000-8000-000000000010",
+      "expense_id": "87044e37-3399-42b2-8afe-f321a8006d5c",
+      "fx_changed": false,
+      "proposal_id": "41b8cbb1-5b18-423a-a7f4-1430e0be05a6",
+      "publication": "propose",
+      "state_after": null,
+      "operation_id": "70d6945d-dc08-4469-9c6f-54a14cb7a9dd",
+      "money_changed": false,
+      "context_sha256": "e5a2155109558eae973feb413eedcd1996e645f04ea97d559a61f540dc1f48d8",
+      "receipts_changed": false,
+      "trip_revision_after": null,
+      "read_current_required": true,
+      "collection_revision_after": null
+    },
+    "provider_ack": {
+      "format": "family.expense-fx-ack.v1",
+      "status": "committed",
+      "changed": true,
+      "trip_id": "fc255000-0000-4000-8000-000000000010",
+      "expense_id": "108210d8-520b-45c4-bf8d-60424c7095f6",
+      "fx_changed": true,
+      "proposal_id": null,
+      "publication": "direct",
+      "state_after": {
+        "fx": {
+          "rate": "1.50000000",
+          "format": "family.expense-fx-fact.v1",
+          "source": {
+            "minor_unit": 2,
+            "currency_code": "EUR"
+          },
+          "target": {
+            "minor_unit": 2,
+            "currency_code": "USD"
+          },
+          "trip_id": "fc255000-0000-4000-8000-000000000010",
+          "revision": "9",
+          "direction": "target_per_source",
+          "expense_id": "108210d8-520b-45c4-bf8d-60424c7095f6",
+          "provenance": {
+            "kind": "provider",
+            "quote_id": "35367e90-f1a0-4522-acfa-6f280062d48e",
+            "quoted_at": "2020-01-01T00:00:00.000000Z",
+            "observed_at": "2026-12-06T22:54:58.322308Z",
+            "provider_key": "synthetic-provider",
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "provider_reference": null
+          },
+          "recorded_at": "2026-12-06T22:54:58.343081Z",
+          "recorded_by_person_id": "199f0c86-7acb-485b-b829-269bbaf20c70"
+        },
+        "expense": {
+          "id": "108210d8-520b-45c4-bf8d-60424c7095f6",
+          "name": "Exact original",
+          "note": null,
+          "items": [],
+          "payers": [
+            {
+              "person_id": "155631b2-4490-4484-b817-faa9275c193c",
+              "amount_minor": "1301"
+            }
+          ],
+          "shares": [
+            {
+              "person_id": "155631b2-4490-4484-b817-faa9275c193c",
+              "amount_minor": null,
+              "effective_minor": "1301"
+            }
+          ],
+          "trip_id": "fc255000-0000-4000-8000-000000000010",
+          "category": "food",
+          "sort_order": 0,
+          "split_mode": "equal",
+          "total_minor": "1301",
+          "expense_date": null,
+          "currency_code": "EUR",
+          "exchange_rate": "1.50000000",
+          "reservation_id": null,
+          "expense_revision": "21",
+          "allocation_version": 2,
+          "currency_minor_unit": 2,
+          "created_by_person_id": "199f0c86-7acb-485b-b829-269bbaf20c70"
+        },
+        "receipts": [
+          {
+            "file_id": "36cb05e7-970b-47d8-846c-84672f8ed297",
+            "expense_id": "108210d8-520b-45c4-bf8d-60424c7095f6",
+            "attached_at": "2026-12-06T22:54:58.293646Z"
+          }
+        ]
+      },
+      "operation_id": "fef86242-59fd-4f4c-9e1e-248aea11b83a",
+      "money_changed": false,
+      "context_sha256": "1f4cf25968062d813a7c91e05ffa3ba915df675c5dab9d167b3e630b7554ad26",
+      "receipts_changed": false,
+      "trip_revision_after": 1,
+      "read_current_required": true,
+      "collection_revision_after": "31"
+    },
+    "reject_parent": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "fc255000-0000-4000-8000-000000000010",
+        "user_id": "551486c4-7124-4a99-88b2-727b66f03a00",
+        "version": 1,
+        "family_id": "eb404f4c-7e6d-4fe4-a77a-f8053180c218",
+        "person_id": "155631b2-4490-4484-b817-faa9275c193c",
+        "session_id": "4fe2e26d-eca4-4706-a715-9720be2319e1"
+      },
+      "action": "create",
+      "format": "family.expense-fx-command.v1",
+      "context": {
+        "money": {
+          "scope": {
+            "layer": "published",
+            "trip_id": "fc255000-0000-4000-8000-000000000010",
+            "user_id": "551486c4-7124-4a99-88b2-727b66f03a00",
+            "version": 1,
+            "family_id": "eb404f4c-7e6d-4fe4-a77a-f8053180c218",
+            "person_id": "155631b2-4490-4484-b817-faa9275c193c",
+            "session_id": "4fe2e26d-eca4-4706-a715-9720be2319e1"
+          },
+          "state": null,
+          "format": "family.expense-command-context.v1",
+          "targets": {
+            "currency_code": "EUR",
+            "reservation_id": null
+          },
+          "admission": {
+            "dispatch": false,
+            "native_controls": false
+          },
+          "authority": {
+            "direct": false,
+            "propose": true
+          },
+          "expense_id": "36423e16-b0e6-464e-9e65-a9fd328251a1",
+          "observation": {
+            "trip_revision": 1,
+            "expense_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+            "pending_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "targets_sha256": "faa27db69ded7c1140ca473e0347b4eafbd8c46c84fc0a78b6200d9aaf0a09e5",
+            "expense_revision": null,
+            "currency_minor_unit": 2
+          }
+        },
+        "format": "family.expense-fx-context.v1",
+        "desired": {
+          "name": "Exact original",
+          "note": null,
+          "items": [],
+          "total": "10.01",
+          "format": "family.expense-aggregate.v1",
+          "payers": [
+            {
+              "amount": "10.01",
+              "person_id": "155631b2-4490-4484-b817-faa9275c193c"
+            }
+          ],
+          "shares": [
+            {
+              "amount": null,
+              "person_id": "155631b2-4490-4484-b817-faa9275c193c"
+            }
+          ],
+          "category": "food",
+          "split_mode": "equal",
+          "expense_date": null,
+          "currency_code": "EUR",
+          "exchange_rate": "1.25",
+          "reservation_id": null
+        },
+        "fx_state": null,
+        "receipts": [],
+        "admission": {
+          "commands": false,
+          "native_controls": false
+        },
+        "selection": {
+          "mode": "replace",
+          "rate": "1.25",
+          "format": "family.expense-fx-selection.v1",
+          "source": {
+            "minor_unit": 2,
+            "currency_code": "EUR"
+          },
+          "target": {
+            "minor_unit": 2,
+            "currency_code": "USD"
+          },
+          "provenance": {
+            "kind": "manual",
+            "effective_at": null
+          }
+        },
+        "fx_targets": {
+          "trip_target": {
+            "minor_unit": 2,
+            "currency_code": "USD"
+          },
+          "provider_quote": null,
+          "source_catalog": {
+            "minor_unit": 2,
+            "currency_code": "EUR"
+          }
+        },
+        "observation": {
+          "fx_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "targets_sha256": "de4938730e8e9e708a2997ce4de6ca894bb7b2af3018744210368e1c5d955b0a",
+          "receipts_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "receipt_files": [
+          {
+            "file_id": "36cb05e7-970b-47d8-846c-84672f8ed297",
+            "state_sha256": "ce2d984a598129fd1fd76d27069fdc30db465d3de61c53fc7b98698498e12d0f"
+          }
+        ]
+      },
+      "expense_id": "36423e16-b0e6-464e-9e65-a9fd328251a1",
+      "publication": "propose",
+      "operation_id": "b9862789-6e63-42e4-9cda-36c378fd1d37"
+    },
+    "reject_review": {
+      "note": null,
+      "scope": {
+        "layer": "published",
+        "trip_id": "fc255000-0000-4000-8000-000000000010",
+        "user_id": "fc255000-0000-4000-8000-000000000002",
+        "version": 1,
+        "family_id": "eb404f4c-7e6d-4fe4-a77a-f8053180c218",
+        "person_id": "199f0c86-7acb-485b-b829-269bbaf20c70",
+        "session_id": "f5b001d4-5449-458d-b068-85ba5a63b325"
+      },
+      "accept": false,
+      "format": "family.expense-fx-review.v1",
+      "proposal_id": "2d0dab2e-8ac1-4433-b60d-e5fae6946644",
+      "operation_id": "09104c7f-f7f6-4307-90dc-d16353c4e570",
+      "command_sha256": "6389e621b8282f6b1907b4abdebe3c23966afd1da1ea98d2cfc2908988c57bb9"
+    },
+    "cancel_command": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "fc255000-0000-4000-8000-000000000010",
+        "user_id": "fc255000-0000-4000-8000-000000000002",
+        "version": 1,
+        "family_id": "eb404f4c-7e6d-4fe4-a77a-f8053180c218",
+        "person_id": "199f0c86-7acb-485b-b829-269bbaf20c70",
+        "session_id": "f5b001d4-5449-458d-b068-85ba5a63b325"
+      },
+      "action": "create",
+      "format": "family.expense-fx-command.v1",
+      "context": {
+        "money": {
+          "scope": {
+            "layer": "published",
+            "trip_id": "fc255000-0000-4000-8000-000000000010",
+            "user_id": "fc255000-0000-4000-8000-000000000002",
+            "version": 1,
+            "family_id": "eb404f4c-7e6d-4fe4-a77a-f8053180c218",
+            "person_id": "199f0c86-7acb-485b-b829-269bbaf20c70",
+            "session_id": "f5b001d4-5449-458d-b068-85ba5a63b325"
+          },
+          "state": null,
+          "format": "family.expense-command-context.v1",
+          "targets": {
+            "currency_code": "EUR",
+            "reservation_id": null
+          },
+          "admission": {
+            "dispatch": false,
+            "native_controls": false
+          },
+          "authority": {
+            "direct": true,
+            "propose": true
+          },
+          "expense_id": "66b7d154-d619-4598-bcd3-e03511c784f4",
+          "observation": {
+            "trip_revision": 1,
+            "expense_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+            "pending_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "targets_sha256": "faa27db69ded7c1140ca473e0347b4eafbd8c46c84fc0a78b6200d9aaf0a09e5",
+            "expense_revision": null,
+            "currency_minor_unit": 2
+          }
+        },
+        "format": "family.expense-fx-context.v1",
+        "desired": {
+          "name": "Exact original",
+          "note": null,
+          "items": [],
+          "total": "10.01",
+          "format": "family.expense-aggregate.v1",
+          "payers": [
+            {
+              "amount": "10.01",
+              "person_id": "155631b2-4490-4484-b817-faa9275c193c"
+            }
+          ],
+          "shares": [
+            {
+              "amount": null,
+              "person_id": "155631b2-4490-4484-b817-faa9275c193c"
+            }
+          ],
+          "category": "food",
+          "split_mode": "equal",
+          "expense_date": null,
+          "currency_code": "EUR",
+          "exchange_rate": "1.25",
+          "reservation_id": null
+        },
+        "fx_state": null,
+        "receipts": [],
+        "admission": {
+          "commands": false,
+          "native_controls": false
+        },
+        "selection": {
+          "mode": "replace",
+          "rate": "1.25",
+          "format": "family.expense-fx-selection.v1",
+          "source": {
+            "minor_unit": 2,
+            "currency_code": "EUR"
+          },
+          "target": {
+            "minor_unit": 2,
+            "currency_code": "USD"
+          },
+          "provenance": {
+            "kind": "manual",
+            "effective_at": null
+          }
+        },
+        "fx_targets": {
+          "trip_target": {
+            "minor_unit": 2,
+            "currency_code": "USD"
+          },
+          "provider_quote": null,
+          "source_catalog": {
+            "minor_unit": 2,
+            "currency_code": "EUR"
+          }
+        },
+        "observation": {
+          "fx_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "targets_sha256": "de4938730e8e9e708a2997ce4de6ca894bb7b2af3018744210368e1c5d955b0a",
+          "receipts_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "receipt_files": []
+      },
+      "expense_id": "66b7d154-d619-4598-bcd3-e03511c784f4",
+      "publication": "direct",
+      "operation_id": "2764445d-f65d-442a-8299-0de0a560dca8"
+    },
+    "cancel_outcome": {
+      "format": "family.expense-fx-outcome.v1",
+      "status": "cancelled",
+      "expense_id": "66b7d154-d619-4598-bcd3-e03511c784f4",
+      "operation_id": "2764445d-f65d-442a-8299-0de0a560dca8",
+      "current_scope": {
+        "layer": "published",
+        "trip_id": "fc255000-0000-4000-8000-000000000010",
+        "user_id": "fc255000-0000-4000-8000-000000000002",
+        "version": 1,
+        "family_id": "eb404f4c-7e6d-4fe4-a77a-f8053180c218",
+        "person_id": "199f0c86-7acb-485b-b829-269bbaf20c70",
+        "session_id": "f5b001d4-5449-458d-b068-85ba5a63b325"
+      },
+      "acknowledgement": null
+    },
+    "create_command": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "fc255000-0000-4000-8000-000000000010",
+        "user_id": "fc255000-0000-4000-8000-000000000002",
+        "version": 1,
+        "family_id": "eb404f4c-7e6d-4fe4-a77a-f8053180c218",
+        "person_id": "199f0c86-7acb-485b-b829-269bbaf20c70",
+        "session_id": "f5b001d4-5449-458d-b068-85ba5a63b325"
+      },
+      "action": "create",
+      "format": "family.expense-fx-command.v1",
+      "context": {
+        "money": {
+          "scope": {
+            "layer": "published",
+            "trip_id": "fc255000-0000-4000-8000-000000000010",
+            "user_id": "fc255000-0000-4000-8000-000000000002",
+            "version": 1,
+            "family_id": "eb404f4c-7e6d-4fe4-a77a-f8053180c218",
+            "person_id": "199f0c86-7acb-485b-b829-269bbaf20c70",
+            "session_id": "f5b001d4-5449-458d-b068-85ba5a63b325"
+          },
+          "state": null,
+          "format": "family.expense-command-context.v1",
+          "targets": {
+            "currency_code": "EUR",
+            "reservation_id": null
+          },
+          "admission": {
+            "dispatch": false,
+            "native_controls": false
+          },
+          "authority": {
+            "direct": true,
+            "propose": true
+          },
+          "expense_id": "108210d8-520b-45c4-bf8d-60424c7095f6",
+          "observation": {
+            "trip_revision": 1,
+            "expense_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+            "pending_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "targets_sha256": "faa27db69ded7c1140ca473e0347b4eafbd8c46c84fc0a78b6200d9aaf0a09e5",
+            "expense_revision": null,
+            "currency_minor_unit": 2
+          }
+        },
+        "format": "family.expense-fx-context.v1",
+        "desired": {
+          "name": "Exact original",
+          "note": null,
+          "items": [],
+          "total": "10.01",
+          "format": "family.expense-aggregate.v1",
+          "payers": [
+            {
+              "amount": "10.01",
+              "person_id": "155631b2-4490-4484-b817-faa9275c193c"
+            }
+          ],
+          "shares": [
+            {
+              "amount": null,
+              "person_id": "155631b2-4490-4484-b817-faa9275c193c"
+            }
+          ],
+          "category": "food",
+          "split_mode": "equal",
+          "expense_date": null,
+          "currency_code": "EUR",
+          "exchange_rate": "1.25",
+          "reservation_id": null
+        },
+        "fx_state": null,
+        "receipts": [],
+        "admission": {
+          "commands": false,
+          "native_controls": false
+        },
+        "selection": {
+          "mode": "replace",
+          "rate": "1.25",
+          "format": "family.expense-fx-selection.v1",
+          "source": {
+            "minor_unit": 2,
+            "currency_code": "EUR"
+          },
+          "target": {
+            "minor_unit": 2,
+            "currency_code": "USD"
+          },
+          "provenance": {
+            "kind": "manual",
+            "effective_at": null
+          }
+        },
+        "fx_targets": {
+          "trip_target": {
+            "minor_unit": 2,
+            "currency_code": "USD"
+          },
+          "provider_quote": null,
+          "source_catalog": {
+            "minor_unit": 2,
+            "currency_code": "EUR"
+          }
+        },
+        "observation": {
+          "fx_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "targets_sha256": "de4938730e8e9e708a2997ce4de6ca894bb7b2af3018744210368e1c5d955b0a",
+          "receipts_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "receipt_files": [
+          {
+            "file_id": "95efd896-9173-42e5-8684-7a60c3e4e278",
+            "state_sha256": "4572a32792fbcff301a3cc20de4adc682f5338c5b688a46f2ab64980c7920cd0"
+          }
+        ]
+      },
+      "expense_id": "108210d8-520b-45c4-bf8d-60424c7095f6",
+      "publication": "direct",
+      "operation_id": "4b57adb1-93e1-4c1a-bce9-c696f867dac3"
+    },
+    "create_outcome": {
+      "format": "family.expense-fx-outcome.v1",
+      "status": "committed",
+      "expense_id": "108210d8-520b-45c4-bf8d-60424c7095f6",
+      "operation_id": "4b57adb1-93e1-4c1a-bce9-c696f867dac3",
+      "current_scope": {
+        "layer": "published",
+        "trip_id": "fc255000-0000-4000-8000-000000000010",
+        "user_id": "fc255000-0000-4000-8000-000000000002",
+        "version": 1,
+        "family_id": "eb404f4c-7e6d-4fe4-a77a-f8053180c218",
+        "person_id": "199f0c86-7acb-485b-b829-269bbaf20c70",
+        "session_id": "f5b001d4-5449-458d-b068-85ba5a63b325"
+      },
+      "acknowledgement": {
+        "format": "family.expense-fx-ack.v1",
+        "status": "committed",
+        "changed": true,
+        "trip_id": "fc255000-0000-4000-8000-000000000010",
+        "expense_id": "108210d8-520b-45c4-bf8d-60424c7095f6",
+        "fx_changed": true,
+        "proposal_id": null,
+        "publication": "direct",
+        "state_after": {
+          "fx": {
+            "rate": "1.25000000",
+            "format": "family.expense-fx-fact.v1",
+            "source": {
+              "minor_unit": 2,
+              "currency_code": "EUR"
+            },
+            "target": {
+              "minor_unit": 2,
+              "currency_code": "USD"
+            },
+            "trip_id": "fc255000-0000-4000-8000-000000000010",
+            "revision": "2",
+            "direction": "target_per_source",
+            "expense_id": "108210d8-520b-45c4-bf8d-60424c7095f6",
+            "provenance": {
+              "kind": "manual",
+              "effective_at": null
+            },
+            "recorded_at": "2026-12-06T22:54:58.143815Z",
+            "recorded_by_person_id": "199f0c86-7acb-485b-b829-269bbaf20c70"
+          },
+          "expense": {
+            "id": "108210d8-520b-45c4-bf8d-60424c7095f6",
+            "name": "Exact original",
+            "note": null,
+            "items": [],
+            "payers": [
+              {
+                "person_id": "155631b2-4490-4484-b817-faa9275c193c",
+                "amount_minor": "1001"
+              }
+            ],
+            "shares": [
+              {
+                "person_id": "155631b2-4490-4484-b817-faa9275c193c",
+                "amount_minor": null,
+                "effective_minor": "1001"
+              }
+            ],
+            "trip_id": "fc255000-0000-4000-8000-000000000010",
+            "category": "food",
+            "sort_order": 0,
+            "split_mode": "equal",
+            "total_minor": "1001",
+            "expense_date": null,
+            "currency_code": "EUR",
+            "exchange_rate": "1.25000000",
+            "reservation_id": null,
+            "expense_revision": "4",
+            "allocation_version": 2,
+            "currency_minor_unit": 2,
+            "created_by_person_id": "199f0c86-7acb-485b-b829-269bbaf20c70"
+          },
+          "receipts": [
+            {
+              "file_id": "95efd896-9173-42e5-8684-7a60c3e4e278",
+              "expense_id": "108210d8-520b-45c4-bf8d-60424c7095f6",
+              "attached_at": "2026-12-06T22:54:58.144402Z"
+            }
+          ]
+        },
+        "operation_id": "4b57adb1-93e1-4c1a-bce9-c696f867dac3",
+        "money_changed": true,
+        "context_sha256": "7bb6cbae3d639131b48f1ee151da7d285eee096127c65eba20780358ddfd9c5d",
+        "receipts_changed": true,
+        "trip_revision_after": 1,
+        "read_current_required": true,
+        "collection_revision_after": "6"
+      }
+    },
+    "review_command": {
+      "note": null,
+      "scope": {
+        "layer": "published",
+        "trip_id": "fc255000-0000-4000-8000-000000000010",
+        "user_id": "fc255000-0000-4000-8000-000000000002",
+        "version": 1,
+        "family_id": "eb404f4c-7e6d-4fe4-a77a-f8053180c218",
+        "person_id": "199f0c86-7acb-485b-b829-269bbaf20c70",
+        "session_id": "f5b001d4-5449-458d-b068-85ba5a63b325"
+      },
+      "accept": true,
+      "format": "family.expense-fx-review.v1",
+      "proposal_id": "41b8cbb1-5b18-423a-a7f4-1430e0be05a6",
+      "operation_id": "fd86b747-211b-46c9-a210-f591f5242868",
+      "command_sha256": "bd60415535dcc7a7ad62bba134bd76e274a9bf1f9496731d82d1b44e171c49f9"
+    },
+    "review_outcome": {
+      "format": "family.expense-fx-review-outcome.v1",
+      "status": "committed",
+      "proposal_id": "41b8cbb1-5b18-423a-a7f4-1430e0be05a6",
+      "operation_id": "fd86b747-211b-46c9-a210-f591f5242868",
+      "current_scope": {
+        "layer": "published",
+        "trip_id": "fc255000-0000-4000-8000-000000000010",
+        "user_id": "fc255000-0000-4000-8000-000000000002",
+        "version": 1,
+        "family_id": "eb404f4c-7e6d-4fe4-a77a-f8053180c218",
+        "person_id": "199f0c86-7acb-485b-b829-269bbaf20c70",
+        "session_id": "f5b001d4-5449-458d-b068-85ba5a63b325"
+      },
+      "acknowledgement": {
+        "format": "family.expense-fx-review-ack.v1",
+        "result": {
+          "format": "family.expense-fx-ack.v1",
+          "status": "committed",
+          "changed": true,
+          "trip_id": "fc255000-0000-4000-8000-000000000010",
+          "expense_id": "87044e37-3399-42b2-8afe-f321a8006d5c",
+          "fx_changed": true,
+          "proposal_id": "41b8cbb1-5b18-423a-a7f4-1430e0be05a6",
+          "publication": "propose",
+          "state_after": {
+            "fx": {
+              "rate": "1.25000000",
+              "format": "family.expense-fx-fact.v1",
+              "source": {
+                "minor_unit": 2,
+                "currency_code": "EUR"
+              },
+              "target": {
+                "minor_unit": 2,
+                "currency_code": "USD"
+              },
+              "trip_id": "fc255000-0000-4000-8000-000000000010",
+              "revision": "2",
+              "direction": "target_per_source",
+              "expense_id": "87044e37-3399-42b2-8afe-f321a8006d5c",
+              "provenance": {
+                "kind": "manual",
+                "effective_at": null
+              },
+              "recorded_at": "2026-12-06T22:54:58.403105Z",
+              "recorded_by_person_id": "199f0c86-7acb-485b-b829-269bbaf20c70"
+            },
+            "expense": {
+              "id": "87044e37-3399-42b2-8afe-f321a8006d5c",
+              "name": "Exact original",
+              "note": null,
+              "items": [],
+              "payers": [
+                {
+                  "person_id": "155631b2-4490-4484-b817-faa9275c193c",
+                  "amount_minor": "1001"
+                }
+              ],
+              "shares": [
+                {
+                  "person_id": "155631b2-4490-4484-b817-faa9275c193c",
+                  "amount_minor": null,
+                  "effective_minor": "1001"
+                }
+              ],
+              "trip_id": "fc255000-0000-4000-8000-000000000010",
+              "category": "food",
+              "sort_order": 0,
+              "split_mode": "equal",
+              "total_minor": "1001",
+              "expense_date": null,
+              "currency_code": "EUR",
+              "exchange_rate": "1.25000000",
+              "reservation_id": null,
+              "expense_revision": "3",
+              "allocation_version": 2,
+              "currency_minor_unit": 2,
+              "created_by_person_id": "155631b2-4490-4484-b817-faa9275c193c"
+            },
+            "receipts": []
+          },
+          "operation_id": "70d6945d-dc08-4469-9c6f-54a14cb7a9dd",
+          "money_changed": true,
+          "context_sha256": "e5a2155109558eae973feb413eedcd1996e645f04ea97d559a61f540dc1f48d8",
+          "receipts_changed": false,
+          "trip_revision_after": 1,
+          "read_current_required": true,
+          "collection_revision_after": "36"
+        },
+        "decision": "approved",
+        "proposal_id": "41b8cbb1-5b18-423a-a7f4-1430e0be05a6",
+        "operation_id": "fd86b747-211b-46c9-a210-f591f5242868",
+        "read_current_required": true
+      }
+    },
+    "recovery_parent": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "fc255000-0000-4000-8000-000000000010",
+        "user_id": "551486c4-7124-4a99-88b2-727b66f03a00",
+        "version": 1,
+        "family_id": "eb404f4c-7e6d-4fe4-a77a-f8053180c218",
+        "person_id": "155631b2-4490-4484-b817-faa9275c193c",
+        "session_id": "311d789c-2e36-4c90-89ff-cb894208276d"
+      },
+      "action": "create",
+      "format": "family.expense-fx-command.v1",
+      "context": {
+        "money": {
+          "scope": {
+            "layer": "published",
+            "trip_id": "fc255000-0000-4000-8000-000000000010",
+            "user_id": "551486c4-7124-4a99-88b2-727b66f03a00",
+            "version": 1,
+            "family_id": "eb404f4c-7e6d-4fe4-a77a-f8053180c218",
+            "person_id": "155631b2-4490-4484-b817-faa9275c193c",
+            "session_id": "311d789c-2e36-4c90-89ff-cb894208276d"
+          },
+          "state": null,
+          "format": "family.expense-command-context.v1",
+          "targets": {
+            "currency_code": "EUR",
+            "reservation_id": null
+          },
+          "admission": {
+            "dispatch": false,
+            "native_controls": false
+          },
+          "authority": {
+            "direct": false,
+            "propose": true
+          },
+          "expense_id": "b43f1c33-1613-47c9-bf76-2a1417c59bbc",
+          "observation": {
+            "trip_revision": 1,
+            "expense_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+            "pending_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "targets_sha256": "faa27db69ded7c1140ca473e0347b4eafbd8c46c84fc0a78b6200d9aaf0a09e5",
+            "expense_revision": null,
+            "currency_minor_unit": 2
+          }
+        },
+        "format": "family.expense-fx-context.v1",
+        "desired": {
+          "name": "Exact original",
+          "note": null,
+          "items": [],
+          "total": "10.01",
+          "format": "family.expense-aggregate.v1",
+          "payers": [
+            {
+              "amount": "10.01",
+              "person_id": "155631b2-4490-4484-b817-faa9275c193c"
+            }
+          ],
+          "shares": [
+            {
+              "amount": null,
+              "person_id": "155631b2-4490-4484-b817-faa9275c193c"
+            }
+          ],
+          "category": "food",
+          "split_mode": "equal",
+          "expense_date": null,
+          "currency_code": "EUR",
+          "exchange_rate": "1.25",
+          "reservation_id": null
+        },
+        "fx_state": null,
+        "receipts": [],
+        "admission": {
+          "commands": false,
+          "native_controls": false
+        },
+        "selection": {
+          "mode": "replace",
+          "rate": "1.25",
+          "format": "family.expense-fx-selection.v1",
+          "source": {
+            "minor_unit": 2,
+            "currency_code": "EUR"
+          },
+          "target": {
+            "minor_unit": 2,
+            "currency_code": "USD"
+          },
+          "provenance": {
+            "kind": "manual",
+            "effective_at": null
+          }
+        },
+        "fx_targets": {
+          "trip_target": {
+            "minor_unit": 2,
+            "currency_code": "USD"
+          },
+          "provider_quote": null,
+          "source_catalog": {
+            "minor_unit": 2,
+            "currency_code": "EUR"
+          }
+        },
+        "observation": {
+          "fx_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "targets_sha256": "de4938730e8e9e708a2997ce4de6ca894bb7b2af3018744210368e1c5d955b0a",
+          "receipts_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "receipt_files": [
+          {
+            "file_id": "36cb05e7-970b-47d8-846c-84672f8ed297",
+            "state_sha256": "ce2d984a598129fd1fd76d27069fdc30db465d3de61c53fc7b98698498e12d0f"
+          }
+        ]
+      },
+      "expense_id": "b43f1c33-1613-47c9-bf76-2a1417c59bbc",
+      "publication": "propose",
+      "operation_id": "72f9cff1-1612-43db-a609-305b2ea36af5"
+    },
+    "replace_command": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "fc255000-0000-4000-8000-000000000010",
+        "user_id": "fc255000-0000-4000-8000-000000000002",
+        "version": 1,
+        "family_id": "eb404f4c-7e6d-4fe4-a77a-f8053180c218",
+        "person_id": "199f0c86-7acb-485b-b829-269bbaf20c70",
+        "session_id": "f5b001d4-5449-458d-b068-85ba5a63b325"
+      },
+      "action": "replace",
+      "format": "family.expense-fx-command.v1",
+      "context": {
+        "money": {
+          "scope": {
+            "layer": "published",
+            "trip_id": "fc255000-0000-4000-8000-000000000010",
+            "user_id": "fc255000-0000-4000-8000-000000000002",
+            "version": 1,
+            "family_id": "eb404f4c-7e6d-4fe4-a77a-f8053180c218",
+            "person_id": "199f0c86-7acb-485b-b829-269bbaf20c70",
+            "session_id": "f5b001d4-5449-458d-b068-85ba5a63b325"
+          },
+          "state": {
+            "id": "108210d8-520b-45c4-bf8d-60424c7095f6",
+            "name": "Exact original",
+            "note": null,
+            "items": [],
+            "payers": [
+              {
+                "person_id": "155631b2-4490-4484-b817-faa9275c193c",
+                "amount_minor": "1301"
+              }
+            ],
+            "shares": [
+              {
+                "person_id": "155631b2-4490-4484-b817-faa9275c193c",
+                "amount_minor": null,
+                "effective_minor": "1301"
+              }
+            ],
+            "trip_id": "fc255000-0000-4000-8000-000000000010",
+            "category": "food",
+            "sort_order": 0,
+            "split_mode": "equal",
+            "total_minor": "1301",
+            "expense_date": null,
+            "currency_code": "EUR",
+            "exchange_rate": "1.25000000",
+            "reservation_id": null,
+            "expense_revision": "14",
+            "allocation_version": 2,
+            "currency_minor_unit": 2,
+            "created_by_person_id": "199f0c86-7acb-485b-b829-269bbaf20c70"
+          },
+          "format": "family.expense-command-context.v1",
+          "targets": {
+            "currency_code": "EUR",
+            "reservation_id": null
+          },
+          "admission": {
+            "dispatch": false,
+            "native_controls": false
+          },
+          "authority": {
+            "direct": true,
+            "propose": true
+          },
+          "expense_id": "108210d8-520b-45c4-bf8d-60424c7095f6",
+          "observation": {
+            "trip_revision": 1,
+            "expense_sha256": "937b18a3edaf6a98ce93bdb17a871fd8b2d10f44c7ff309d4281d46c316cf04d",
+            "pending_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "targets_sha256": "faa27db69ded7c1140ca473e0347b4eafbd8c46c84fc0a78b6200d9aaf0a09e5",
+            "expense_revision": "14",
+            "currency_minor_unit": 2
+          }
+        },
+        "format": "family.expense-fx-context.v1",
+        "desired": {
+          "name": "Exact original",
+          "note": null,
+          "items": [],
+          "total": "13.01",
+          "format": "family.expense-aggregate.v1",
+          "payers": [
+            {
+              "amount": "13.01",
+              "person_id": "155631b2-4490-4484-b817-faa9275c193c"
+            }
+          ],
+          "shares": [
+            {
+              "amount": null,
+              "person_id": "155631b2-4490-4484-b817-faa9275c193c"
+            }
+          ],
+          "category": "food",
+          "split_mode": "equal",
+          "expense_date": null,
+          "currency_code": "EUR",
+          "exchange_rate": "1.5",
+          "reservation_id": null
+        },
+        "fx_state": {
+          "rate": "1.25000000",
+          "format": "family.expense-fx-fact.v1",
+          "source": {
+            "minor_unit": 2,
+            "currency_code": "EUR"
+          },
+          "target": {
+            "minor_unit": 2,
+            "currency_code": "USD"
+          },
+          "trip_id": "fc255000-0000-4000-8000-000000000010",
+          "revision": "2",
+          "direction": "target_per_source",
+          "expense_id": "108210d8-520b-45c4-bf8d-60424c7095f6",
+          "provenance": {
+            "kind": "manual",
+            "effective_at": null
+          },
+          "recorded_at": "2026-12-06T22:54:58.143815Z",
+          "recorded_by_person_id": "199f0c86-7acb-485b-b829-269bbaf20c70"
+        },
+        "receipts": [
+          {
+            "file_id": "95efd896-9173-42e5-8684-7a60c3e4e278",
+            "expense_id": "108210d8-520b-45c4-bf8d-60424c7095f6",
+            "attached_at": "2026-12-06T22:54:58.144402Z"
+          }
+        ],
+        "admission": {
+          "commands": false,
+          "native_controls": false
+        },
+        "selection": {
+          "mode": "replace",
+          "rate": "1.5",
+          "format": "family.expense-fx-selection.v1",
+          "source": {
+            "minor_unit": 2,
+            "currency_code": "EUR"
+          },
+          "target": {
+            "minor_unit": 2,
+            "currency_code": "USD"
+          },
+          "provenance": {
+            "kind": "manual",
+            "effective_at": null
+          }
+        },
+        "fx_targets": {
+          "trip_target": {
+            "minor_unit": 2,
+            "currency_code": "USD"
+          },
+          "provider_quote": null,
+          "source_catalog": {
+            "minor_unit": 2,
+            "currency_code": "EUR"
+          }
+        },
+        "observation": {
+          "fx_sha256": "d0a95692d8614c6446b3429caa3c45fea3a426b96a1d987a2d72a01002c1e9a1",
+          "targets_sha256": "de4938730e8e9e708a2997ce4de6ca894bb7b2af3018744210368e1c5d955b0a",
+          "receipts_sha256": "820d58060f328e13afb21b50313cdd0a77bd706c7c6279a0006ce1f739fe9cf8"
+        },
+        "receipt_files": [
+          {
+            "file_id": "36cb05e7-970b-47d8-846c-84672f8ed297",
+            "state_sha256": "68ab762fa8cdf55e0701b644676f11ef443c4a54c08317f941b7a971907c81e5"
+          }
+        ]
+      },
+      "expense_id": "108210d8-520b-45c4-bf8d-60424c7095f6",
+      "publication": "direct",
+      "operation_id": "9b141445-0cf7-4462-9871-a6dae377d14b"
+    },
+    "unknown_outcome": {
+      "format": "family.expense-fx-outcome.v1",
+      "status": "unknown",
+      "expense_id": "66b7d154-d619-4598-bcd3-e03511c784f4",
+      "operation_id": "2764445d-f65d-442a-8299-0de0a560dca8",
+      "current_scope": {
+        "layer": "published",
+        "trip_id": "fc255000-0000-4000-8000-000000000010",
+        "user_id": "fc255000-0000-4000-8000-000000000002",
+        "version": 1,
+        "family_id": "eb404f4c-7e6d-4fe4-a77a-f8053180c218",
+        "person_id": "199f0c86-7acb-485b-b829-269bbaf20c70",
+        "session_id": "f5b001d4-5449-458d-b068-85ba5a63b325"
+      },
+      "acknowledgement": null
+    },
+    "cancelled_review": {
+      "note": null,
+      "scope": {
+        "layer": "published",
+        "trip_id": "fc255000-0000-4000-8000-000000000010",
+        "user_id": "fc255000-0000-4000-8000-000000000002",
+        "version": 1,
+        "family_id": "eb404f4c-7e6d-4fe4-a77a-f8053180c218",
+        "person_id": "199f0c86-7acb-485b-b829-269bbaf20c70",
+        "session_id": "f5b001d4-5449-458d-b068-85ba5a63b325"
+      },
+      "accept": true,
+      "format": "family.expense-fx-review.v1",
+      "proposal_id": "2990c525-c67f-4f37-987c-7ce54b031c4d",
+      "operation_id": "4454b8e1-06a4-4f23-8407-db612e40a6bf",
+      "command_sha256": "1039a67de5659fd272c704a3f91d35a06fa52cf8800640f7ffa809538ed6dcfd"
+    },
+    "identity_command": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "fc255000-0000-4000-8000-000000000010",
+        "user_id": "fc255000-0000-4000-8000-000000000002",
+        "version": 1,
+        "family_id": "eb404f4c-7e6d-4fe4-a77a-f8053180c218",
+        "person_id": "199f0c86-7acb-485b-b829-269bbaf20c70",
+        "session_id": "f5b001d4-5449-458d-b068-85ba5a63b325"
+      },
+      "action": "create",
+      "format": "family.expense-fx-command.v1",
+      "context": {
+        "money": {
+          "scope": {
+            "layer": "published",
+            "trip_id": "fc255000-0000-4000-8000-000000000010",
+            "user_id": "fc255000-0000-4000-8000-000000000002",
+            "version": 1,
+            "family_id": "eb404f4c-7e6d-4fe4-a77a-f8053180c218",
+            "person_id": "199f0c86-7acb-485b-b829-269bbaf20c70",
+            "session_id": "f5b001d4-5449-458d-b068-85ba5a63b325"
+          },
+          "state": null,
+          "format": "family.expense-command-context.v1",
+          "targets": {
+            "currency_code": "USD",
+            "reservation_id": null
+          },
+          "admission": {
+            "dispatch": false,
+            "native_controls": false
+          },
+          "authority": {
+            "direct": true,
+            "propose": true
+          },
+          "expense_id": "ff0edfd6-d201-447b-abe7-8470fa2dd4e5",
+          "observation": {
+            "trip_revision": 1,
+            "expense_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+            "pending_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "targets_sha256": "5f38137e60848d56f6eeeaed2d261b0c8e2b72a75baa81eba2854a0c685232e3",
+            "expense_revision": null,
+            "currency_minor_unit": 2
+          }
+        },
+        "format": "family.expense-fx-context.v1",
+        "desired": {
+          "name": "Exact original",
+          "note": null,
+          "items": [],
+          "total": "-10.01",
+          "format": "family.expense-aggregate.v1",
+          "payers": [
+            {
+              "amount": "-10.01",
+              "person_id": "155631b2-4490-4484-b817-faa9275c193c"
+            }
+          ],
+          "shares": [
+            {
+              "amount": null,
+              "person_id": "155631b2-4490-4484-b817-faa9275c193c"
+            }
+          ],
+          "category": "food",
+          "split_mode": "equal",
+          "expense_date": null,
+          "currency_code": "USD",
+          "exchange_rate": "1",
+          "reservation_id": null
+        },
+        "fx_state": null,
+        "receipts": [],
+        "admission": {
+          "commands": false,
+          "native_controls": false
+        },
+        "selection": {
+          "mode": "replace",
+          "rate": "1",
+          "format": "family.expense-fx-selection.v1",
+          "source": {
+            "minor_unit": 2,
+            "currency_code": "USD"
+          },
+          "target": {
+            "minor_unit": 2,
+            "currency_code": "USD"
+          },
+          "provenance": {
+            "kind": "identity"
+          }
+        },
+        "fx_targets": {
+          "trip_target": {
+            "minor_unit": 2,
+            "currency_code": "USD"
+          },
+          "provider_quote": null,
+          "source_catalog": {
+            "minor_unit": 2,
+            "currency_code": "USD"
+          }
+        },
+        "observation": {
+          "fx_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "targets_sha256": "a9711a5a50c8d820c2313ecce809d142100ac5b3c87e2f6976be8ea6d6a64e4e",
+          "receipts_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "receipt_files": []
+      },
+      "expense_id": "ff0edfd6-d201-447b-abe7-8470fa2dd4e5",
+      "publication": "direct",
+      "operation_id": "20632f30-ec10-4fad-97d2-4a78a69f238b"
+    },
+    "preserve_command": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "fc255000-0000-4000-8000-000000000010",
+        "user_id": "fc255000-0000-4000-8000-000000000002",
+        "version": 1,
+        "family_id": "eb404f4c-7e6d-4fe4-a77a-f8053180c218",
+        "person_id": "199f0c86-7acb-485b-b829-269bbaf20c70",
+        "session_id": "f5b001d4-5449-458d-b068-85ba5a63b325"
+      },
+      "action": "replace",
+      "format": "family.expense-fx-command.v1",
+      "context": {
+        "money": {
+          "scope": {
+            "layer": "published",
+            "trip_id": "fc255000-0000-4000-8000-000000000010",
+            "user_id": "fc255000-0000-4000-8000-000000000002",
+            "version": 1,
+            "family_id": "eb404f4c-7e6d-4fe4-a77a-f8053180c218",
+            "person_id": "199f0c86-7acb-485b-b829-269bbaf20c70",
+            "session_id": "f5b001d4-5449-458d-b068-85ba5a63b325"
+          },
+          "state": {
+            "id": "108210d8-520b-45c4-bf8d-60424c7095f6",
+            "name": "Exact original",
+            "note": null,
+            "items": [],
+            "payers": [
+              {
+                "person_id": "155631b2-4490-4484-b817-faa9275c193c",
+                "amount_minor": "1001"
+              }
+            ],
+            "shares": [
+              {
+                "person_id": "155631b2-4490-4484-b817-faa9275c193c",
+                "amount_minor": null,
+                "effective_minor": "1001"
+              }
+            ],
+            "trip_id": "fc255000-0000-4000-8000-000000000010",
+            "category": "food",
+            "sort_order": 0,
+            "split_mode": "equal",
+            "total_minor": "1001",
+            "expense_date": null,
+            "currency_code": "EUR",
+            "exchange_rate": "1.25000000",
+            "reservation_id": null,
+            "expense_revision": "4",
+            "allocation_version": 2,
+            "currency_minor_unit": 2,
+            "created_by_person_id": "199f0c86-7acb-485b-b829-269bbaf20c70"
+          },
+          "format": "family.expense-command-context.v1",
+          "targets": {
+            "currency_code": "EUR",
+            "reservation_id": null
+          },
+          "admission": {
+            "dispatch": false,
+            "native_controls": false
+          },
+          "authority": {
+            "direct": true,
+            "propose": true
+          },
+          "expense_id": "108210d8-520b-45c4-bf8d-60424c7095f6",
+          "observation": {
+            "trip_revision": 1,
+            "expense_sha256": "ceb88e1a007040a2a75ad12e40da07b1d43286c4b9ef120fb7977883fe6c1ad0",
+            "pending_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "targets_sha256": "faa27db69ded7c1140ca473e0347b4eafbd8c46c84fc0a78b6200d9aaf0a09e5",
+            "expense_revision": "4",
+            "currency_minor_unit": 2
+          }
+        },
+        "format": "family.expense-fx-context.v1",
+        "desired": {
+          "name": "Exact original",
+          "note": null,
+          "items": [],
+          "total": "12.01",
+          "format": "family.expense-aggregate.v1",
+          "payers": [
+            {
+              "amount": "12.01",
+              "person_id": "155631b2-4490-4484-b817-faa9275c193c"
+            }
+          ],
+          "shares": [
+            {
+              "amount": null,
+              "person_id": "155631b2-4490-4484-b817-faa9275c193c"
+            }
+          ],
+          "category": "food",
+          "split_mode": "equal",
+          "expense_date": null,
+          "currency_code": "EUR",
+          "exchange_rate": "1.25",
+          "reservation_id": null
+        },
+        "fx_state": {
+          "rate": "1.25000000",
+          "format": "family.expense-fx-fact.v1",
+          "source": {
+            "minor_unit": 2,
+            "currency_code": "EUR"
+          },
+          "target": {
+            "minor_unit": 2,
+            "currency_code": "USD"
+          },
+          "trip_id": "fc255000-0000-4000-8000-000000000010",
+          "revision": "2",
+          "direction": "target_per_source",
+          "expense_id": "108210d8-520b-45c4-bf8d-60424c7095f6",
+          "provenance": {
+            "kind": "manual",
+            "effective_at": null
+          },
+          "recorded_at": "2026-12-06T22:54:58.143815Z",
+          "recorded_by_person_id": "199f0c86-7acb-485b-b829-269bbaf20c70"
+        },
+        "receipts": [
+          {
+            "file_id": "95efd896-9173-42e5-8684-7a60c3e4e278",
+            "expense_id": "108210d8-520b-45c4-bf8d-60424c7095f6",
+            "attached_at": "2026-12-06T22:54:58.144402Z"
+          }
+        ],
+        "admission": {
+          "commands": false,
+          "native_controls": false
+        },
+        "selection": {
+          "mode": "preserve",
+          "format": "family.expense-fx-selection.v1"
+        },
+        "fx_targets": {
+          "trip_target": {
+            "minor_unit": 2,
+            "currency_code": "USD"
+          },
+          "provider_quote": null,
+          "source_catalog": {
+            "minor_unit": 2,
+            "currency_code": "EUR"
+          }
+        },
+        "observation": {
+          "fx_sha256": "d0a95692d8614c6446b3429caa3c45fea3a426b96a1d987a2d72a01002c1e9a1",
+          "targets_sha256": "de4938730e8e9e708a2997ce4de6ca894bb7b2af3018744210368e1c5d955b0a",
+          "receipts_sha256": "820d58060f328e13afb21b50313cdd0a77bd706c7c6279a0006ce1f739fe9cf8"
+        },
+        "receipt_files": [
+          {
+            "file_id": "95efd896-9173-42e5-8684-7a60c3e4e278",
+            "state_sha256": "4572a32792fbcff301a3cc20de4adc682f5338c5b688a46f2ab64980c7920cd0"
+          }
+        ]
+      },
+      "expense_id": "108210d8-520b-45c4-bf8d-60424c7095f6",
+      "publication": "direct",
+      "operation_id": "6f73ed6c-73fc-472d-883e-ec12c129210f"
+    },
+    "proposal_command": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "fc255000-0000-4000-8000-000000000010",
+        "user_id": "551486c4-7124-4a99-88b2-727b66f03a00",
+        "version": 1,
+        "family_id": "eb404f4c-7e6d-4fe4-a77a-f8053180c218",
+        "person_id": "155631b2-4490-4484-b817-faa9275c193c",
+        "session_id": "4fe2e26d-eca4-4706-a715-9720be2319e1"
+      },
+      "action": "create",
+      "format": "family.expense-fx-command.v1",
+      "context": {
+        "money": {
+          "scope": {
+            "layer": "published",
+            "trip_id": "fc255000-0000-4000-8000-000000000010",
+            "user_id": "551486c4-7124-4a99-88b2-727b66f03a00",
+            "version": 1,
+            "family_id": "eb404f4c-7e6d-4fe4-a77a-f8053180c218",
+            "person_id": "155631b2-4490-4484-b817-faa9275c193c",
+            "session_id": "4fe2e26d-eca4-4706-a715-9720be2319e1"
+          },
+          "state": null,
+          "format": "family.expense-command-context.v1",
+          "targets": {
+            "currency_code": "EUR",
+            "reservation_id": null
+          },
+          "admission": {
+            "dispatch": false,
+            "native_controls": false
+          },
+          "authority": {
+            "direct": false,
+            "propose": true
+          },
+          "expense_id": "87044e37-3399-42b2-8afe-f321a8006d5c",
+          "observation": {
+            "trip_revision": 1,
+            "expense_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+            "pending_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "targets_sha256": "faa27db69ded7c1140ca473e0347b4eafbd8c46c84fc0a78b6200d9aaf0a09e5",
+            "expense_revision": null,
+            "currency_minor_unit": 2
+          }
+        },
+        "format": "family.expense-fx-context.v1",
+        "desired": {
+          "name": "Exact original",
+          "note": null,
+          "items": [],
+          "total": "10.01",
+          "format": "family.expense-aggregate.v1",
+          "payers": [
+            {
+              "amount": "10.01",
+              "person_id": "155631b2-4490-4484-b817-faa9275c193c"
+            }
+          ],
+          "shares": [
+            {
+              "amount": null,
+              "person_id": "155631b2-4490-4484-b817-faa9275c193c"
+            }
+          ],
+          "category": "food",
+          "split_mode": "equal",
+          "expense_date": null,
+          "currency_code": "EUR",
+          "exchange_rate": "1.25",
+          "reservation_id": null
+        },
+        "fx_state": null,
+        "receipts": [],
+        "admission": {
+          "commands": false,
+          "native_controls": false
+        },
+        "selection": {
+          "mode": "replace",
+          "rate": "1.25",
+          "format": "family.expense-fx-selection.v1",
+          "source": {
+            "minor_unit": 2,
+            "currency_code": "EUR"
+          },
+          "target": {
+            "minor_unit": 2,
+            "currency_code": "USD"
+          },
+          "provenance": {
+            "kind": "manual",
+            "effective_at": null
+          }
+        },
+        "fx_targets": {
+          "trip_target": {
+            "minor_unit": 2,
+            "currency_code": "USD"
+          },
+          "provider_quote": null,
+          "source_catalog": {
+            "minor_unit": 2,
+            "currency_code": "EUR"
+          }
+        },
+        "observation": {
+          "fx_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "targets_sha256": "de4938730e8e9e708a2997ce4de6ca894bb7b2af3018744210368e1c5d955b0a",
+          "receipts_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "receipt_files": []
+      },
+      "expense_id": "87044e37-3399-42b2-8afe-f321a8006d5c",
+      "publication": "propose",
+      "operation_id": "70d6945d-dc08-4469-9c6f-54a14cb7a9dd"
+    },
+    "provider_command": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "fc255000-0000-4000-8000-000000000010",
+        "user_id": "fc255000-0000-4000-8000-000000000002",
+        "version": 1,
+        "family_id": "eb404f4c-7e6d-4fe4-a77a-f8053180c218",
+        "person_id": "199f0c86-7acb-485b-b829-269bbaf20c70",
+        "session_id": "f5b001d4-5449-458d-b068-85ba5a63b325"
+      },
+      "action": "replace",
+      "format": "family.expense-fx-command.v1",
+      "context": {
+        "money": {
+          "scope": {
+            "layer": "published",
+            "trip_id": "fc255000-0000-4000-8000-000000000010",
+            "user_id": "fc255000-0000-4000-8000-000000000002",
+            "version": 1,
+            "family_id": "eb404f4c-7e6d-4fe4-a77a-f8053180c218",
+            "person_id": "199f0c86-7acb-485b-b829-269bbaf20c70",
+            "session_id": "f5b001d4-5449-458d-b068-85ba5a63b325"
+          },
+          "state": {
+            "id": "108210d8-520b-45c4-bf8d-60424c7095f6",
+            "name": "Exact original",
+            "note": null,
+            "items": [],
+            "payers": [
+              {
+                "person_id": "155631b2-4490-4484-b817-faa9275c193c",
+                "amount_minor": "1301"
+              }
+            ],
+            "shares": [
+              {
+                "person_id": "155631b2-4490-4484-b817-faa9275c193c",
+                "amount_minor": null,
+                "effective_minor": "1301"
+              }
+            ],
+            "trip_id": "fc255000-0000-4000-8000-000000000010",
+            "category": "food",
+            "sort_order": 0,
+            "split_mode": "equal",
+            "total_minor": "1301",
+            "expense_date": null,
+            "currency_code": "EUR",
+            "exchange_rate": "1.50000000",
+            "reservation_id": null,
+            "expense_revision": "21",
+            "allocation_version": 2,
+            "currency_minor_unit": 2,
+            "created_by_person_id": "199f0c86-7acb-485b-b829-269bbaf20c70"
+          },
+          "format": "family.expense-command-context.v1",
+          "targets": {
+            "currency_code": "EUR",
+            "reservation_id": null
+          },
+          "admission": {
+            "dispatch": false,
+            "native_controls": false
+          },
+          "authority": {
+            "direct": true,
+            "propose": true
+          },
+          "expense_id": "108210d8-520b-45c4-bf8d-60424c7095f6",
+          "observation": {
+            "trip_revision": 1,
+            "expense_sha256": "402cb1e7cbbbd9c3cd671f83e58379ada03671c5034bd3f43d472aab04cf912e",
+            "pending_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "targets_sha256": "faa27db69ded7c1140ca473e0347b4eafbd8c46c84fc0a78b6200d9aaf0a09e5",
+            "expense_revision": "21",
+            "currency_minor_unit": 2
+          }
+        },
+        "format": "family.expense-fx-context.v1",
+        "desired": {
+          "name": "Exact original",
+          "note": null,
+          "items": [],
+          "total": "13.01",
+          "format": "family.expense-aggregate.v1",
+          "payers": [
+            {
+              "amount": "13.01",
+              "person_id": "155631b2-4490-4484-b817-faa9275c193c"
+            }
+          ],
+          "shares": [
+            {
+              "amount": null,
+              "person_id": "155631b2-4490-4484-b817-faa9275c193c"
+            }
+          ],
+          "category": "food",
+          "split_mode": "equal",
+          "expense_date": null,
+          "currency_code": "EUR",
+          "exchange_rate": "1.5",
+          "reservation_id": null
+        },
+        "fx_state": {
+          "rate": "1.50000000",
+          "format": "family.expense-fx-fact.v1",
+          "source": {
+            "minor_unit": 2,
+            "currency_code": "EUR"
+          },
+          "target": {
+            "minor_unit": 2,
+            "currency_code": "USD"
+          },
+          "trip_id": "fc255000-0000-4000-8000-000000000010",
+          "revision": "7",
+          "direction": "target_per_source",
+          "expense_id": "108210d8-520b-45c4-bf8d-60424c7095f6",
+          "provenance": {
+            "kind": "manual",
+            "effective_at": null
+          },
+          "recorded_at": "2026-12-06T22:54:58.309124Z",
+          "recorded_by_person_id": "199f0c86-7acb-485b-b829-269bbaf20c70"
+        },
+        "receipts": [
+          {
+            "file_id": "36cb05e7-970b-47d8-846c-84672f8ed297",
+            "expense_id": "108210d8-520b-45c4-bf8d-60424c7095f6",
+            "attached_at": "2026-12-06T22:54:58.293646Z"
+          }
+        ],
+        "admission": {
+          "commands": false,
+          "native_controls": false
+        },
+        "selection": {
+          "mode": "replace",
+          "rate": "1.5",
+          "format": "family.expense-fx-selection.v1",
+          "source": {
+            "minor_unit": 2,
+            "currency_code": "EUR"
+          },
+          "target": {
+            "minor_unit": 2,
+            "currency_code": "USD"
+          },
+          "provenance": {
+            "kind": "provider",
+            "quote_id": "35367e90-f1a0-4522-acfa-6f280062d48e"
+          }
+        },
+        "fx_targets": {
+          "trip_target": {
+            "minor_unit": 2,
+            "currency_code": "USD"
+          },
+          "provider_quote": {
+            "rate": "1.50000000",
+            "source": {
+              "minor_unit": 2,
+              "currency_code": "EUR"
+            },
+            "target": {
+              "minor_unit": 2,
+              "currency_code": "USD"
+            },
+            "quote_id": "35367e90-f1a0-4522-acfa-6f280062d48e",
+            "quoted_at": "2020-01-01T00:00:00.000000Z",
+            "observed_at": "2026-12-06T22:54:58.322308Z",
+            "provider_key": "synthetic-provider",
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "provider_reference": null
+          },
+          "source_catalog": {
+            "minor_unit": 2,
+            "currency_code": "EUR"
+          }
+        },
+        "observation": {
+          "fx_sha256": "d62c7a7924cf0d240060b6314f035433faaada44b73ed9d9882491dc6e0e297d",
+          "targets_sha256": "25b45a101481ca518639eb7c9eea54262d0b3e847bb95e9fd8cdb8b7c310e8c8",
+          "receipts_sha256": "523d8a707d561791b2cfa6cacb7ec32cc4064f2092f5ae548b37bcc4ebe751e8"
+        },
+        "receipt_files": [
+          {
+            "file_id": "36cb05e7-970b-47d8-846c-84672f8ed297",
+            "state_sha256": "68ab762fa8cdf55e0701b644676f11ef443c4a54c08317f941b7a971907c81e5"
+          }
+        ]
+      },
+      "expense_id": "108210d8-520b-45c4-bf8d-60424c7095f6",
+      "publication": "direct",
+      "operation_id": "fef86242-59fd-4f4c-9e1e-248aea11b83a"
+    },
+    "superseded_review": {
+      "note": null,
+      "scope": {
+        "layer": "published",
+        "trip_id": "fc255000-0000-4000-8000-000000000010",
+        "user_id": "fc255000-0000-4000-8000-000000000002",
+        "version": 1,
+        "family_id": "eb404f4c-7e6d-4fe4-a77a-f8053180c218",
+        "person_id": "199f0c86-7acb-485b-b829-269bbaf20c70",
+        "session_id": "f5b001d4-5449-458d-b068-85ba5a63b325"
+      },
+      "accept": false,
+      "format": "family.expense-fx-review.v1",
+      "proposal_id": "2990c525-c67f-4f37-987c-7ce54b031c4d",
+      "operation_id": "60812724-4327-4247-9824-7e9b4173cb7d",
+      "command_sha256": "1039a67de5659fd272c704a3f91d35a06fa52cf8800640f7ffa809538ed6dcfd"
+    },
+    "approved_author_outcome": {
+      "format": "family.expense-fx-outcome.v1",
+      "status": "committed",
+      "expense_id": "87044e37-3399-42b2-8afe-f321a8006d5c",
+      "operation_id": "70d6945d-dc08-4469-9c6f-54a14cb7a9dd",
+      "current_scope": {
+        "layer": "published",
+        "trip_id": "fc255000-0000-4000-8000-000000000010",
+        "user_id": "551486c4-7124-4a99-88b2-727b66f03a00",
+        "version": 1,
+        "family_id": "eb404f4c-7e6d-4fe4-a77a-f8053180c218",
+        "person_id": "155631b2-4490-4484-b817-faa9275c193c",
+        "session_id": "311d789c-2e36-4c90-89ff-cb894208276d"
+      },
+      "acknowledgement": {
+        "format": "family.expense-fx-ack.v1",
+        "status": "committed",
+        "changed": true,
+        "trip_id": "fc255000-0000-4000-8000-000000000010",
+        "expense_id": "87044e37-3399-42b2-8afe-f321a8006d5c",
+        "fx_changed": true,
+        "proposal_id": "41b8cbb1-5b18-423a-a7f4-1430e0be05a6",
+        "publication": "propose",
+        "state_after": {
+          "fx": {
+            "rate": "1.25000000",
+            "format": "family.expense-fx-fact.v1",
+            "source": {
+              "minor_unit": 2,
+              "currency_code": "EUR"
+            },
+            "target": {
+              "minor_unit": 2,
+              "currency_code": "USD"
+            },
+            "trip_id": "fc255000-0000-4000-8000-000000000010",
+            "revision": "2",
+            "direction": "target_per_source",
+            "expense_id": "87044e37-3399-42b2-8afe-f321a8006d5c",
+            "provenance": {
+              "kind": "manual",
+              "effective_at": null
+            },
+            "recorded_at": "2026-12-06T22:54:58.403105Z",
+            "recorded_by_person_id": "199f0c86-7acb-485b-b829-269bbaf20c70"
+          },
+          "expense": {
+            "id": "87044e37-3399-42b2-8afe-f321a8006d5c",
+            "name": "Exact original",
+            "note": null,
+            "items": [],
+            "payers": [
+              {
+                "person_id": "155631b2-4490-4484-b817-faa9275c193c",
+                "amount_minor": "1001"
+              }
+            ],
+            "shares": [
+              {
+                "person_id": "155631b2-4490-4484-b817-faa9275c193c",
+                "amount_minor": null,
+                "effective_minor": "1001"
+              }
+            ],
+            "trip_id": "fc255000-0000-4000-8000-000000000010",
+            "category": "food",
+            "sort_order": 0,
+            "split_mode": "equal",
+            "total_minor": "1001",
+            "expense_date": null,
+            "currency_code": "EUR",
+            "exchange_rate": "1.25000000",
+            "reservation_id": null,
+            "expense_revision": "3",
+            "allocation_version": 2,
+            "currency_minor_unit": 2,
+            "created_by_person_id": "155631b2-4490-4484-b817-faa9275c193c"
+          },
+          "receipts": []
+        },
+        "operation_id": "70d6945d-dc08-4469-9c6f-54a14cb7a9dd",
+        "money_changed": true,
+        "context_sha256": "e5a2155109558eae973feb413eedcd1996e645f04ea97d559a61f540dc1f48d8",
+        "receipts_changed": false,
+        "trip_revision_after": 1,
+        "read_current_required": true,
+        "collection_revision_after": "36"
+      }
+    },
+    "cancelled_review_outcome": {
+      "format": "family.expense-fx-review-outcome.v1",
+      "status": "cancelled",
+      "proposal_id": "2990c525-c67f-4f37-987c-7ce54b031c4d",
+      "operation_id": "4454b8e1-06a4-4f23-8407-db612e40a6bf",
+      "current_scope": {
+        "layer": "published",
+        "trip_id": "fc255000-0000-4000-8000-000000000010",
+        "user_id": "fc255000-0000-4000-8000-000000000002",
+        "version": 1,
+        "family_id": "eb404f4c-7e6d-4fe4-a77a-f8053180c218",
+        "person_id": "199f0c86-7acb-485b-b829-269bbaf20c70",
+        "session_id": "f5b001d4-5449-458d-b068-85ba5a63b325"
+      },
+      "acknowledgement": null
+    },
+    "superseded_review_outcome": {
+      "format": "family.expense-fx-review-outcome.v1",
+      "status": "superseded",
+      "proposal_id": "2990c525-c67f-4f37-987c-7ce54b031c4d",
+      "operation_id": "60812724-4327-4247-9824-7e9b4173cb7d",
+      "current_scope": {
+        "layer": "published",
+        "trip_id": "fc255000-0000-4000-8000-000000000010",
+        "user_id": "fc255000-0000-4000-8000-000000000002",
+        "version": 1,
+        "family_id": "eb404f4c-7e6d-4fe4-a77a-f8053180c218",
+        "person_id": "199f0c86-7acb-485b-b829-269bbaf20c70",
+        "session_id": "f5b001d4-5449-458d-b068-85ba5a63b325"
+      },
+      "acknowledgement": null
+    }
+  }
+}

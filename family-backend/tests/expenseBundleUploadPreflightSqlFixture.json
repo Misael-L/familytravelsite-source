@@ -1,0 +1,114 @@
+{
+  "checks": 33,
+  "format": "family.bundle-upload-preflight265-sql.v1",
+  "labels": [
+    "banned-user-refused",
+    "cost-proposal-authority-does-not-imply-files-authority",
+    "costs-and-metadata-do-not-imply-upload-authority",
+    "current-MFA-required",
+    "delegated-author-can-preflight-proposed-new-expense",
+    "existing-expense-cannot-be-a-new-upload-workflow",
+    "expired-current-session-refused",
+    "fresh-preflight-binds-current-successor-session",
+    "invalid-publication-refused",
+    "missing-prospective-expense-refused",
+    "missing-publication-refused",
+    "new-preflight-functions-closed-anon",
+    "new-preflight-functions-closed-authenticated",
+    "new-preflight-functions-closed-service_role",
+    "noncanonical-currency-refused",
+    "older-money-admission-cannot-open-bundle-upload",
+    "other-family-cannot-preflight",
+    "other-trip-expense-cannot-be-a-prospective-identity",
+    "preflight-binds-money-and-booking-targets",
+    "preflight-binds-prospective-expense-and-publication",
+    "preflight-checks-three-independent-authorities",
+    "preflight-creates-no-financial-original-or-file-hold",
+    "preflight-derives-full-current-scope",
+    "preflight-does-not-mutate-business-or-install-state",
+    "preflight-does-not-return-paths-files-tokens-or-extra-data",
+    "preflight-has-canonical-prospective-money-observation",
+    "preflight-has-own-versioned-domain",
+    "preflight-keeps-all-bundle-admission-closed",
+    "preflight-retains-and-uploads-no-files",
+    "proposer-cannot-preflight-direct-publication",
+    "test-opens-only-the-older-money-context",
+    "unavailable-booking-refused",
+    "uncatalogued-currency-refused"
+  ],
+  "passed": true,
+  "fixtures": {
+    "upload_preflight": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "fc255000-0000-4000-8000-000000000010",
+        "user_id": "fc255000-0000-4000-8000-000000000002",
+        "version": 1,
+        "family_id": "590342bc-d1ed-4f34-b1d6-68db5b678881",
+        "person_id": "c8557239-0833-4283-87ae-bb64c2c1f020",
+        "session_id": "4e6f6eb6-9bbf-4c61-b495-c9fe1c6ff029"
+      },
+      "format": "family.expense-bundle-upload-preflight.v1",
+      "targets": {
+        "currency_code": "USD",
+        "reservation_id": null
+      },
+      "admission": {
+        "uploads": false,
+        "commands": false,
+        "native_controls": false
+      },
+      "authority": {
+        "costs": true,
+        "upload": true,
+        "files_metadata": true
+      },
+      "expense_id": "3cc1131c-7a92-4da9-a4e4-4b473f8cf044",
+      "observation": {
+        "trip_revision": 1,
+        "expense_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "pending_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "targets_sha256": "5f38137e60848d56f6eeeaed2d261b0c8e2b72a75baa81eba2854a0c685232e3",
+        "expense_revision": null,
+        "currency_minor_unit": 2
+      },
+      "publication": "direct"
+    },
+    "upload_preflight_propose": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "fc255000-0000-4000-8000-000000000010",
+        "user_id": "851c52cf-e478-4a32-93ff-c83a7dd0780d",
+        "version": 1,
+        "family_id": "590342bc-d1ed-4f34-b1d6-68db5b678881",
+        "person_id": "c89c2532-e05c-4293-a916-ccac835d4929",
+        "session_id": "393ce7c1-6640-42a1-8afc-9d2bf54770ee"
+      },
+      "format": "family.expense-bundle-upload-preflight.v1",
+      "targets": {
+        "currency_code": "USD",
+        "reservation_id": null
+      },
+      "admission": {
+        "uploads": false,
+        "commands": false,
+        "native_controls": false
+      },
+      "authority": {
+        "costs": true,
+        "upload": true,
+        "files_metadata": true
+      },
+      "expense_id": "1c44ef2e-e1df-40f9-899f-f88c03f20dd2",
+      "observation": {
+        "trip_revision": 1,
+        "expense_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "pending_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "targets_sha256": "5f38137e60848d56f6eeeaed2d261b0c8e2b72a75baa81eba2854a0c685232e3",
+        "expense_revision": null,
+        "currency_minor_unit": 2
+      },
+      "publication": "propose"
+    }
+  }
+}

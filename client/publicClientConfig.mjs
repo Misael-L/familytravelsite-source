@@ -80,6 +80,8 @@ function approvedWriterProfile(value, pair) {
       primaryPolicy.lifecycleProduction,
       primaryPolicy.filesCandidate,
       primaryPolicy.filesProduction,
+      primaryPolicy.costsCandidate,
+      primaryPolicy.costsProduction,
     ].includes(value)
   ) {
     if (pair.policy !== 'family-primary' || pair.originSha256 !== primaryPolicy.originSha256) refuse();

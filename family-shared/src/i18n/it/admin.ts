@@ -727,5 +727,6 @@ const admin: TranslationStrings = {
   'admin.familyMaps.missingCredential':
     'Questa mappa richiede ancora la credenziale della famiglia, oppure disattivala prima di cancellare la chiave.',
   'admin.familyMaps.clearCredentialConfirm': 'Cancellare questa chiave e disattivare le mappe che la richiedono?',
+  'admin.familyExport.tooLarge': 'Questa esportazione è troppo grande. Nessun dato è stato rimosso.',
 };
 export default admin;

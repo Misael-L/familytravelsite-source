@@ -1,12 +1,13 @@
 import type { BudgetParticipantFinal, BudgetUnconverted, CostCategory } from '@trek/shared';
 import { readDateFormat } from '../../hooks/useDateFormat';
 import { convertBooked, convertedLine, inDisplayCurrency, tripAmountOf } from '../../hooks/useExchangeRates';
-import type { BudgetItem } from '../../types';
+import type { LegacyBudgetItem as BudgetItem } from '../../types';
 import { formatDisplayDate } from '../../utils/dateFormat';
 import { currencyDecimals } from '../../utils/formatters';
 import { currenciesWith, SYMBOLS } from './BudgetPanel.constants';
 import { paidByUser, readUserNote, settlementDate, splitEqualShares } from './CostsPanel.helpers';
 import { catMeta, COST_CATEGORY_LIST } from './costsCategories';
+import { familyFxBooked, familyFxLine, familyFxTripAmount } from './familyFx';
 
 /**
  * Costs view-model: the ledger maths both Costs surfaces run on, the desktop
@@ -37,6 +38,7 @@ export function currencyOf(e: BudgetItem, ctx: CostsCtx): string {
  * as typed when it was entered in the display currency (#2965).
  */
 export function booked(amount: number, e: BudgetItem, ctx: CostsCtx): number {
+  if (e.family_fx) return familyFxBooked(amount, e, ctx);
   if (inDisplayCurrency(e.currency, ctx.tripCurrency, ctx.displayCurrency)) return amount;
   return convertBooked(amount, e.currency, e.exchange_rate, ctx.tripCurrency, ctx.convert);
 }
@@ -47,6 +49,7 @@ export function booked(amount: number, e: BudgetItem, ctx: CostsCtx): number {
  * value printed beside it.
  */
 export function lineOf(amount: number, e: BudgetItem, ctx: CostsCtx, shown: number) {
+  if (e.family_fx) return familyFxLine(amount, e, ctx, shown);
   return convertedLine(amount, e.currency, e.exchange_rate, ctx.tripCurrency, ctx.displayCurrency, shown);
 }
 
@@ -415,7 +418,9 @@ export function buildCostsCsv(items: BudgetItem[], opts: CsvBuildOptions): { fil
   for (const e of sorted) {
     const cur = opts.currencyOf ? opts.currencyOf(e) : currencyOf(e, opts.ctx);
     const note = readUserNote(e);
-    const inTrip = tripAmountOf(e.total_price || 0, e.currency, e.exchange_rate, trip, opts.ctx.convert);
+    const inTrip = e.family_fx
+      ? familyFxTripAmount(e.total_price || 0, e, opts.ctx)
+      : tripAmountOf(e.total_price || 0, e.currency, e.exchange_rate, trip, opts.ctx.convert);
     rows.push(
       [
         esc(fmtDate(e.expense_date || '')),

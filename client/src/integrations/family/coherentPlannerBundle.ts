@@ -1,8 +1,17 @@
 import { createNativeStayReader } from './bookingStayRead';
-import { coherentStayQualificationEnabled, nativeStayCommandQualificationEnabled } from './coherentStayQualification';
+import {
+  coherentStayQualificationEnabled,
+  nativeStayCommandQualificationEnabled,
+} from './coherentStayQualification';
 import { createCoherentTripCapture } from './coherentTripCapture';
-import { completeTripHeader, readCompleteTripCompanions } from './completeTripCompanions';
+import {
+  completeTripHeader,
+  readCompleteTripCompanions,
+  readExactTripAncillary,
+} from './completeTripCompanions';
 import { projectCompleteTrip } from './completeTripProjection';
+import { createFamilyExpenseDisplayReader } from './expenseRead';
+import { expenseReadQualificationEnabled } from './expenseReadQualification';
 import { getSupabaseBrowserClient } from './legacy/data/supabase/client';
 import { observeNativeStays } from './nativeStayObservation';
 import { nativeStayReadiness } from './nativeStayReadiness';
@@ -20,7 +29,7 @@ export async function withdrawCoherentPlannerBundle(bundle: object) {
   await withdrawals.get(bundle)?.();
 }
 
-/** Actual Family loaders, one canonical core flight, one v4 generation. No native markup or write admission. */
+/** Actual Family loaders, one canonical core flight, one versioned generation. No native markup or write admission. */
 export function createCoherentPlannerBundle(
   repo: FamilyFrontendRepository,
   disposed: () => boolean,
@@ -29,17 +38,27 @@ export function createCoherentPlannerBundle(
   const nativeArrivals = nativeStayCommandQualificationEnabled(),
     capture = createCoherentTripCapture(repo, {
       source,
+      ...(expenseReadQualificationEnabled()
+        ? { expenseRead: createFamilyExpenseDisplayReader(repo, { source }) }
+        : {}),
       ...(nativeArrivals ? { nativeRead: createNativeStayReader(repo, { source }) } : {}),
     }),
     tasks = createPlannerTaskReader(repo, disposed, source),
-    packing = createPlannerPackingReader(repo, disposed, source, undefined, createPackingCategoryV2Transport());
+    packing = createPlannerPackingReader(
+      repo,
+      disposed,
+      source,
+      undefined,
+      createPackingCategoryV2Transport()
+    );
   return async (selector: number | string, signal?: AbortSignal, inherited?: PlannerReadGuard) => {
     const captured = await capture(
       selector,
       async (core, fence, guard) => {
         const check = async () => {
           await fence();
-          if (disposed()) throw new FamilyApiError(409, 'coherent_bundle_disposed', 'The planner read ended.');
+          if (disposed())
+            throw new FamilyApiError(409, 'coherent_bundle_disposed', 'The planner read ended.');
         };
         const ids = (await repo.views()).ids;
         const ready = nativeStayReadiness(core, ids, { nativeArrivals });
@@ -56,21 +75,35 @@ export function createCoherentPlannerBundle(
           repo.readers.trips.fetchTripById(core.trip_id),
           tasks.read(core.trip_id, signal, guard),
           packing.read(core.trip_id, signal, guard),
-          readCompleteTripCompanions(core.trip_id, core.family_id, check),
+          (expenseReadQualificationEnabled() ? readExactTripAncillary : readCompleteTripCompanions)(
+            core.trip_id,
+            core.family_id,
+            check
+          ),
         ]);
         await check();
         await todo.fence();
         await bag.fence();
         if (!rawHeader)
-          throw new FamilyApiError(403, 'coherent_header_missing', 'The original Trip header is unavailable.');
+          throw new FamilyApiError(
+            403,
+            'coherent_header_missing',
+            'The original Trip header is unavailable.'
+          );
         const header = completeTripHeader.parse(
           Object.fromEntries(
-            Object.keys(completeTripHeader.shape).map((k) => [k, (rawHeader as unknown as Record<string, unknown>)[k]])
+            Object.keys(completeTripHeader.shape).map((k) => [
+              k,
+              (rawHeader as unknown as Record<string, unknown>)[k],
+            ])
           )
         );
-        if (bag.categoryPacket?.version !== 2) throw new Error('A coupled packing category v2 packet is required.');
+        if (bag.categoryPacket?.version !== 2)
+          throw new Error('A coupled packing category v2 packet is required.');
         const media = [
-          ...new Set(core.planner.state.locations.flatMap((l) => (l.cover_media_id ? [l.cover_media_id] : []))),
+          ...new Set(
+            core.planner.state.locations.flatMap((l) => (l.cover_media_id ? [l.cover_media_id] : []))
+          ),
         ];
         const rows = media.length
           ? await getSupabaseBrowserClient().rpc('catalog_media_variants_for_assets', {
@@ -116,7 +149,10 @@ export function createCoherentPlannerBundle(
       const result = {
         ...projected.bundle,
         familyPackingProjection: projected.packing,
-        familyStayProjection: { accommodations: projected.accommodations, generation: captured.envelope.generation },
+        familyStayProjection: {
+          accommodations: projected.accommodations,
+          generation: captured.envelope.generation,
+        },
       };
       withdrawals.set(result, () => withdrawCompleteTripGeneration(plannerCacheDb, captured.envelope));
       return result;

@@ -1,5 +1,5 @@
 import type { TripFileListItem } from '@trek/shared';
-import type { Assignment, BudgetItem, Day, Place, Reservation } from '../../types';
+import type { Assignment, LegacyBudgetItem as BudgetItem, Day, Place, Reservation } from '../../types';
 import type { FamilyIdentityRegistry } from './identity';
 import type { FamilyDayNote } from './legacy/data/supabase/dayNotes';
 import type { FamilyScheduleItem } from './legacy/data/supabase/scheduleItems';

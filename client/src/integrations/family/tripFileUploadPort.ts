@@ -7,6 +7,7 @@ import { isEffectivelyOffline } from '../../sync/networkMode';
 import { acquireQueueLock } from '../../sync/queueLock';
 import { captureReadSession } from '../../sync/readSession';
 import { captureWriteSession } from '../../sync/writeSession';
+import { parseExpenseUploadSelectionRow } from './expenseUploadSelectionContract';
 import { FamilyApiError, type FamilyFrontendRepository } from './repository';
 import { openTripFileUploadStore } from './tripFileUploadStore';
 
@@ -99,6 +100,7 @@ export class RetainedTripFileUploadPort implements PlannerFileUploadPort {
     }
   }
   private async finish(c: Awaited<ReturnType<RetainedTripFileUploadPort['capture']>>, row: FamilyFileUploadRow) {
+    await c.store.assertIndependent(row.id);
     let result = row.result;
     if (row.state === 'retained') {
       if (c.layer !== 'published' || !this.options.allowed())
@@ -107,7 +109,11 @@ export class RetainedTripFileUploadPort implements PlannerFileUploadPort {
         failure('This Trip does not permit a direct upload.');
       c.check();
       result = await withFamilyOperationContext({ assertCurrent: c.check }, () =>
-        resumeTripFileUpload(c.store.owner, row.original)
+        resumeTripFileUpload(c.store.owner, row.original, async () => {
+          c.check();
+          await c.store.assertIndependent(row.id);
+          c.check();
+        })
       );
       c.check();
       await c.store.registered(row.id, row.originalKey, result);
@@ -143,9 +149,11 @@ export class RetainedTripFileUploadPort implements PlannerFileUploadPort {
   async list(trip: number | string) {
     const c = await this.capture(trip),
       rows = await c.store.list();
+    const parents = (await c.local.db.familyExpenseUploads.toArray()).map(parseExpenseUploadSelectionRow);
+    const owned = new Set(parents.flatMap((p) => p.original.uploads.map((ref) => ref.id)));
     c.check();
     return rows
-      .filter((row) => row.state !== 'confirmed')
+      .filter((row) => row.state !== 'confirmed' && !owned.has(row.id))
       .map((row) => ({
         id: row.id,
         name: row.original.originalName,

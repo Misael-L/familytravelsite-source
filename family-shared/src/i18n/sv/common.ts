@@ -1,6 +1,120 @@
 import type { TranslationStrings } from '../types';
 
 const common: TranslationStrings = {
+  'family.recovery.domain.expenseReview': 'Granskning av utgiftsförslag',
+  'family.recovery.domain.fx': 'Utgift i annan valuta',
+  'family.recovery.domain.fxReview': 'Granskning av utgift i annan valuta',
+  'family.recovery.domain.receiptReview': 'Granskning av kvittoförslag',
+  'family.recovery.domain.bundle': 'Utgift med kvitton',
+  'family.recovery.domain.bundleReview': 'Granskning av utgift med kvitton',
+  'family.recovery.domain.nameSubject': 'Ursprunglig begäran · {subject}',
+  'family.recovery.domain.checkSubject': 'Kontrollera ursprungligt resultat: {subject}',
+  'family.recovery.domain.retrySubject': 'Försök ursprunglig begäran igen: {subject}',
+  'family.recovery.domain.retryCancelSubject': 'Försök ursprunglig avbrytning igen: {subject}',
+  'family.recovery.domain.cancelSubject': 'Avbryt ursprunglig begäran: {subject}…',
+  'family.recovery.domain.decisionSubject': 'Beslut om ursprunglig begäran: {subject}',
+  'family.recovery.domain.confirmedSubject': 'Resultat bekräftat: {subject}. Läser in aktuell resa…',
+  'family.recovery.domain.cancelledSubject': 'Ursprunglig begäran avbruten: {subject}. Läser in aktuell resa…',
+  'family.recovery.domain.reviewCancelled':
+    'Ditt granskningsförsök avbröts. Förslaget finns kvar. Läser in aktuell resa…',
+  'family.recovery.domain.reviewApproved': 'Förslagsgranskning bekräftad (godkänd): {subject}. Läser in aktuell resa…',
+  'family.recovery.domain.reviewRejected': 'Förslagsgranskning bekräftad (avslagen): {subject}. Läser in aktuell resa…',
+  'family.recovery.domain.oldSession':
+    'Den här inloggningen kan kontrollera eller avbryta den ursprungliga begäran. Att skicka igen kräver den ursprungliga inloggningen och tillåtna skrivningar.',
+  'family.recovery.domain.expenseReviewHelp':
+    'Om granskningen redan är klar gäller beslutet. Annars avbryts bara ditt granskningsförsök; förslaget finns kvar.',
+  'family.recovery.domain.expenseChangeHelp':
+    'Avbryt den här utgiftsändringen eller dra tillbaka dess väntande förslag? En slutförd utgift förblir sparad. Originalet bevaras för export.',
+  'family.recovery.domain.reviewHelp':
+    'Avbryt ditt granskningsförsök? Ett slutfört beslut gäller fortfarande och författarens förslag förblir oberoende.',
+  'family.recovery.domain.fxChangeHelp':
+    'Avbryt den här utgiftsändringen i annan valuta eller dra tillbaka dess väntande förslag? En slutförd utgift och dess kvitton förblir sparade.',
+  'family.recovery.domain.bundleChangeHelp':
+    'Avbryt den här ändringen av utgift och kvitton eller dra tillbaka dess väntande förslag? En slutförd utgift och dess kvitton förblir sparade.',
+  'family.recovery.domain.receiptChangeHelp':
+    'Avbryt den här kvittoändringen eller dra tillbaka dess väntande förslag? En slutförd bilaga förblir sparad.',
+  'family.recovery.domain.paymentCancelHelp':
+    'Avbryt den här begäran? En slutförd betalning, ett förslag eller ett beslut förblir sparat. Att dra tillbaka ett sparat förslag är en separat åtgärd.',
+  'family.recovery.domain.paymentProposed':
+    'Förslag sparat för granskning: {subject}. Aktuella saldon har uppdaterats.',
+  'family.recovery.domain.paymentSuperseded':
+    'Den här begäran avgjorde inte förslaget. Aktuella saldon har uppdaterats.',
+  'family.recovery.domain.paymentApproved': 'Förslag godkänt: {subject}. Aktuella saldon har uppdaterats.',
+  'family.recovery.domain.paymentRejected': 'Förslag avslaget: {subject}. Aktuella saldon har uppdaterats.',
+  'family.recovery.domain.paymentWithdrawn': 'Förslag tillbakadraget: {subject}. Aktuella saldon har uppdaterats.',
+  'family.recovery.domain.paymentCancelled':
+    'Ursprunglig begäran avbruten: {subject}. Aktuella saldon har uppdaterats.',
+  'family.recovery.domain.paymentConfirmed': 'Resultat bekräftat: {subject}. Aktuella saldon har uppdaterats.',
+  'family.recovery.domain.packingTitle': 'Beslut om packningsåterställning',
+  'family.recovery.domain.cancelBagQuestion': 'Avbryt den här sparade väskändringen?',
+  'family.recovery.domain.cancelRestoreQuestion': 'Avbryt det här sparade återställningsförsöket?',
+  'family.recovery.domain.bagCancelled': 'Den sparade väskändringen avbröts. Originalet bevaras för export.',
+  'family.recovery.domain.restoreCancelled': 'Den här sparade återställningen avbröts. Originalet bevaras för export.',
+  'family.recovery.domain.bagCommitted':
+    'Den tidigare väskändringen har redan genomförts. Uppdatera resan för att se aktuell status.',
+  'family.recovery.domain.restoreCommitted':
+    'Den tidigare återställningen har redan genomförts. Uppdatera resan för att se aktuell status.',
+  'family.recovery.domain.findParent': 'Hitta överordnad väska',
+  'family.recovery.domain.noParent':
+    'Ingen raderad överordnad väska behöver återställas. Det sparade försöket är oförändrat.',
+  'family.recovery.domain.parentQuestion': 'Återställ överordnad väska {name}?',
+  'family.recovery.domain.parentRestore': 'Återställ överordnad väska',
+  'family.recovery.domain.childCommitted': 'Den sparade återställningen har redan genomförts.',
+  'family.recovery.domain.parentRestored':
+    'Överordnad väska återställd. Återstående sparad återställning är oförändrad.',
+  'family.recovery.domain.parentUnknown': 'Den överordnade återställningen är olöst; behåll det ursprungliga försöket.',
+  'family.recovery.domain.cancelBagRestore': 'Avbryt sparad väskåterställning',
+  'family.recovery.domain.cancelListRestore': 'Avbryt sparad liståterställning',
+  'family.recovery.domain.cancelBagChange': 'Avbryt sparad väskändring',
+  'family.recovery.domain.cancelItemRestore': 'Avbryt sparad artikelåterställning',
+  'family.recovery.domain.newQuestion': 'Försök en ny återställning med den aktuella resan?',
+  'family.recovery.domain.prepareNew': 'Förbered ny återställning',
+  'family.recovery.domain.prepareNewList': 'Förbered ny återställning · lista',
+  'family.recovery.domain.prepareNewBag': 'Förbered ny återställning · väska',
+  'family.recovery.domain.prepareNewItem': 'Förbered ny återställning · artikel',
+  'family.recovery.domain.more': 'Fler sparade återställningar',
+  'family.recovery.domain.exportHelp': 'Det ursprungliga sparade försöket finns kvar för export.',
+  'family.recovery.domain.keep': 'Behåll aktuellt försök',
+  'family.recovery.domain.refresh': 'Uppdatera resa',
+
+  'family.recovery.title': 'Återställ sparat arbete',
+  'family.recovery.original': 'Ursprungligt sparat arbete',
+  'family.recovery.check': 'Kontrollera ursprunglig sparning',
+  'family.recovery.retry': 'Försök ursprunglig sparning igen',
+  'family.recovery.retryCancel': 'Försök ursprunglig avbrytning igen',
+  'family.recovery.inspect': 'Granska bevarat arbete',
+  'family.recovery.notRetryable':
+    'Det här arbetet kan inte försökas igen här. Exportera det eller öppna Offline-inställningarna; inget har tagits bort.',
+  'family.recovery.unknownSave':
+    'Den ursprungliga sparningen är fortfarande olöst och bevarad utan ändringar. Ett nytt försök skickar samma ursprungliga kommando.',
+  'family.recovery.unknownCancel':
+    'Avbrytningen är olöst. Originalet är bevarat; ett nytt försök upprepar samma avbrytning.',
+  'family.recovery.actionFailed':
+    'Den här återställningsåtgärden kunde inte bekräftas. Granska eller exportera det sparade originalet innan du försöker igen.',
+  'family.recovery.proposed': 'Förslaget är sparat för granskning. Läser in aktuell resa…',
+  'family.recovery.rejected': 'Förslaget avslogs. Läser in aktuell resa…',
+  'family.recovery.superseded': 'Det här granskningsförsöket avgjorde inte förslaget. Läser in aktuell status…',
+  'family.recovery.committed': 'Den ursprungliga sparningen är bekräftad. Läser in aktuell resa…',
+  'family.recovery.cancelBooking':
+    'Den ursprungliga bokningssparningen avbröts och arkiverades. Läser in aktuell resa…',
+  'family.recovery.cancelPlanner':
+    'Den ursprungliga sparningen av platsen eller besöket avbröts och arkiverades. Läser in aktuell resa…',
+  'family.recovery.cancelRestore': 'Den ursprungliga återställningen avbröts och arkiverades. Läser in aktuell resa…',
+  'family.recovery.cancelStay': 'Den ursprungliga boendeändringen avbröts. Läser in aktuell resa…',
+  'family.recovery.cancelPacking': 'Den sparade väskändringen avbröts och arkiverades. Läser in aktuell resa…',
+  'family.recovery.draftCancelled': 'Utkastet avbröts lokalt. Dess ursprungliga kvitton är bevarade.',
+  'family.recovery.bookingDecision': 'Beslut om ursprunglig bokningssparning',
+  'family.recovery.plannerDecision': 'Beslut om ursprunglig platssparning',
+  'family.recovery.cancelBookingSave': 'Avbryt ursprunglig bokningssparning…',
+  'family.recovery.cancelPlannerSave': 'Avbryt ursprunglig sparning i planeraren…',
+  'family.recovery.bookingCancelHelp':
+    'Avbryt den här ursprungliga bokningssparningen? Om den redan har sparats förblir den sparad. Originalet bevaras för export. En korrigerad sparning måste startas separat efter att resan har uppdaterats.',
+  'family.recovery.plannerCancelHelp':
+    'Avbryt den här ursprungliga sparningen av en plats eller ett besök? Om den redan har sparats förblir den sparad. Originalet bevaras för export. En korrigerad sparning måste startas separat efter att resan har uppdaterats.',
+  'family.recovery.confirmTitle': 'Bekräfta avbrytning av ursprunglig sparning',
+  'family.recovery.keep': 'Behåll ursprunglig sparning',
+  'family.recovery.confirm': 'Bekräfta avbrytning',
+
   'common.datepicker.prevMonth': 'Föregående månad',
   'common.datepicker.nextMonth': 'Nästa månad',
   'common.datepicker.prevYear': 'Föregående år',

@@ -1,0 +1,199 @@
+{
+  "format": "family.b04e-planning-aware-expense-removal-journal23.v1",
+  "complete": true,
+  "checkpoint_complete_locally": true,
+  "unit": "B04e",
+  "unit_complete": false,
+  "substep": "durable_planning_aware_removal_review_journal_and_explicit_local_recovery",
+  "completion_scope": "local_archive_journal_explicit_runner_and_qualifications_only",
+  "source_basis": "02c51aa93e2f14aed1017d84f1be12ea45a19935",
+  "qualified_source_commit": "f7da6dad57e4378acb8be96e4118cabc1c970c39",
+  "source_sha256": {
+    "client/scripts/check-removal-journal-browser.mjs": "922800c33cb025032ec55f4b9bb6781741046e465d1bae07a9592d1b46a36d2d",
+    "client/src/db/originalCommandArchive.ts": "44984d311eb2a0dd398728cee2590bb1431300dcfb36342d9125cb37186fd9ba",
+    "client/src/db/originalCommandArchivePlanningDelete.test.ts": "d0df9eec9c0218dc5d67a950ba5fed384d28b392340e189eb1b6b1e78b6b85fc",
+    "client/src/integrations/family/expensePlanningDeleteJournal.live.test.ts": "b134e5b4f1f1573b9df4cc745fbcfdf5bfac7f6a5579a83201c1e1eb5f9d3c27",
+    "client/src/integrations/family/expensePlanningDeleteJournal.test.ts": "b30be87ab58a4f47ae8f958a32f03f13919937ef1c40967157b480dafe51b308",
+    "client/src/integrations/family/expensePlanningDeleteJournal.ts": "a702b6c72b4eb314ec1bab48f3bc90a16ac3f52e184b494781aad9abcb690e19",
+    "client/src/integrations/family/expensePlanningDeleteOriginal.ts": "87a53428503e3ea9ab055af9ec0b28aa77251b2d323e5e202a47f9d2eb4e11a0",
+    "client/src/integrations/family/expensePlanningDeleteRecovery.ts": "cea4017bc6b6cce6f76f27e4374e959c7f04344ef6d1b87612755da28a59b422",
+    "client/src/sync/mutationQueue.ts": "2422bc7eaa680f4ba5814b1a48cb3edc8ad83dce4cfb143f534d4238a862d908",
+    "client/tests/browser/removal-journal.html": "48efb5cacaa366ca3389b15c327c067b7a3e3aadf6f208a47808db719ae4536b",
+    "client/tests/browser/removal-journal.ts": "15034635ef6a9b07c4f451cf9a8a12ea225368cd3613c00c418ce99222b4d5f3",
+    "client/tests/fixtures/originalCommandArchive-02c51aa.ts": "59f202fbaf4f3123c9faca94d5d07988b7890f791466fd3bc0d2f5bcbfae27ff",
+    "supabase/tests/expense_planning_delete_journal296_qualification.py": "4567737730e42cb96763805eaa3a9b2378398d2a5ad43ead5d72745fc75982c6"
+  },
+  "predecessor_checkpoint": "docs/family-integration/evidence/trek-521/b04e-planning-aware-expense-removal-client296.json",
+  "validation": {
+    "local_target_schema": 296,
+    "recorded_hosted_schema": 252,
+    "hosted_state_newly_inspected": false,
+    "pending_financial_migrations": 44,
+    "new_migrations": 0,
+    "all_296_migrations_unchanged": true,
+    "physical_IndexedDB_version": 18,
+    "queue_schema_version": 2,
+    "archive_format": 23,
+    "managed_export_cap_bytes": 8388608,
+    "archive_entry_limit": 1000,
+    "archive_byte_limit": 25165824,
+    "durable_client_journal_recovery_and_archive_qualified": true,
+    "qualification_scope": "local_explicit_runner_with_separately_supplied_typed_client_and_required_host_fences",
+    "authenticated_repository_workspace_integration_complete": false,
+    "immutable_originals_and_lossless_queue_hashes": true,
+    "source_account_Family_Person_Trip_and_session_fences": true,
+    "successor_inspection_without_resubmission": true,
+    "attempt_and_cancellation_markers_persist_before_IO": true,
+    "terminal_proof_and_queue_retirement_atomic": true,
+    "snapshot_compare_and_swap": true,
+    "no_automatic_resend_rebase_or_optimistic_cache_mutation": true,
+    "older_archive_writer_refuses_v23": true,
+    "old_archive_domains_preserved": true,
+    "generic_queue_holds_unknown_v2_URLs_without_retention_marker": true,
+    "corrupt_or_orphaned_history_preserved_without_repair": true,
+    "quota_failure_and_full_capacity_refuse_without_eviction": true,
+    "original_work_graph_export_preserves_v23": true,
+    "managed_export13_and_copy_history_complete": false,
+    "regression_suites": 14,
+    "regression_tests": 519,
+    "new_archive_and_journal_tests_included_in_regressions": 94,
+    "real_Chrome_IndexedDB_Web_Locks_browser_cases": 15,
+    "browser_transport_modeled": true,
+    "browser_cases_are_not_whole_App_acceptance": true,
+    "actual_SDK_Auth_TOTP_and_PostgREST_live_test_cases": 1,
+    "service_integrity_checks": 11,
+    "actual_database_deletion_effects": 2,
+    "actual_server_cancellations": 2,
+    "actual_independent_review_resolutions": 1,
+    "actual_stale_save_rejected_PT409": true,
+    "wide_money_and_newer_planning_counts_preserved": true,
+    "original_Storage_bytes_retained": true,
+    "business_routines_owners_and_ACLs_unchanged": true,
+    "business_function_patches": 0,
+    "temporary_application_grants": 0,
+    "full_client_TypeScript_passed": true,
+    "TypeScript_heap_MiB": 8192,
+    "formatting_passed": true,
+    "targeted_lint_errors": 0,
+    "targeted_lint_warnings": 94,
+    "carryover_verified": true,
+    "source_component_regressions": 27,
+    "prior_private_exclusions_preserved": 1373,
+    "new_private_exclusions": 1,
+    "total_private_exclusions": 1374,
+    "complete_client_source_retained_in_website_component": true,
+    "source_scope_review_refreshed": false,
+    "nonce_owned_services_retired": true,
+    "retained_Docker_resources_preserved": true,
+    "private_live_credentials_removed": true,
+    "whole_App_rebuilt_or_requalified_this_checkpoint": false,
+    "previous_whole_App_profile": "costs294-v1",
+    "previous_64_case_App_subset_not_added": true,
+    "normal_financial_admission": false,
+    "native_controls": false,
+    "full_planning_aware_removal_complete": false,
+    "full_B04e_complete": false
+  },
+  "service_checks": [
+    "exact296_static_only_no_source_Auth_or_Families",
+    "synthetic_actual_Auth_private_Storage_and_planned_FX_expenses",
+    "actual_SDK_Auth_cold_journal_recovery_and_stale_refusal",
+    "exactly_two_real_deletion_effects",
+    "two_durable_server_cancellations_and_one_proposal",
+    "one_independent_review_resolution",
+    "cancelled_and_stale_expenses_survive_with_wide_money",
+    "stale_original_does_not_rebase_or_overwrite_new_counts",
+    "original_Storage_bytes_retained",
+    "routine_bodies_owners_and_ACLs_unchanged",
+    "all_source_and_migration_bytes_unchanged"
+  ],
+  "browser_checks": [
+    {
+      "case": "direct-committed-reload",
+      "passed": true
+    },
+    {
+      "case": "direct-lost-and-reloaded",
+      "passed": true
+    },
+    {
+      "case": "propose-committed-reload",
+      "passed": true
+    },
+    {
+      "case": "propose-lost-and-reloaded",
+      "passed": true
+    },
+    {
+      "case": "review-committed-reload",
+      "passed": true
+    },
+    {
+      "case": "review-lost-and-reloaded",
+      "passed": true
+    },
+    {
+      "case": "unknown",
+      "passed": true
+    },
+    {
+      "case": "stop",
+      "passed": true
+    },
+    {
+      "case": "offline-withdraw",
+      "passed": true
+    },
+    {
+      "case": "no-lock",
+      "passed": true
+    },
+    {
+      "case": "successor",
+      "passed": true
+    },
+    {
+      "case": "capacity",
+      "passed": true
+    },
+    {
+      "case": "source-account",
+      "passed": true
+    },
+    {
+      "case": "export",
+      "passed": true
+    },
+    {
+      "case": "two-tabs-real-Web-Locks-and-IndexedDB",
+      "passed": true
+    }
+  ],
+  "private_qualification": {
+    "stage": "/private/tmp/family-planning-delete-journal296-6087ca81817f519b",
+    "proof_sha256": "7869728142ce4ee62b5fab548bbfea6ccb658e868a39b0ba73e69d54fa4a067d",
+    "browser_stage": "/private/tmp/removal-journal-browser-verified",
+    "browser_proof_sha256": "5bb5878eab63cbbf4fb7a3778ba7b1cb96aedaa5a2966fb001b2e06db9e95d53",
+    "checkpoint": "/Users/Misael/.codex/worktrees/family-site-worker-b-20261118/FamilyTravelSite-trek-5.1.4/fx-export-preservation-ax843i65/expense-removal-journal23-imshcgen",
+    "manifest_sha256": "6f41016d1fde3e1252fb090c4cd9206f8723d96090a50b5b775c0811eee63509",
+    "failed_and_superseded_outputs_preserved": true,
+    "superseded_counts_not_added": true,
+    "initial_4GiB_TypeScript_OOM_not_counted_as_passed": true,
+    "external_backup_drive_written": false
+  },
+  "backend_carryover": {
+    "imported_files": 120,
+    "audited_revisions": 21,
+    "original_baselines": 99,
+    "local_patches": 21,
+    "additions": 106,
+    "unchanged": true
+  },
+  "next_work": "Qualify managed database export schema13 and copy/history preservation for planning-aware removal before opening website controls. Integrate the explicit journal runner into the authenticated repository workspace with current Trip mapping, scope/header/admission and settled file/reference checks, then qualify review/removal and remaining Costs decisions against the exact compiled whole App and real local services on desktop/phone, including competing tabs, cold recovery and history/capacity boundaries under the unchanged 8-MiB managed artifact cap. Preserve old originals and v1 planning refusals; never automatically resend, rebuild or rebase attempted v2 work. Refresh current source-scope review and prepare the paired rollout after acceptance. Local schema296 remains unchanged; normal/native financial admission remains disabled. Historical costs294-v1 App checks do not qualify archive23 or this checkpoint. TREK v5.2.2 remains deferred.",
+  "normal_financial_admission": false,
+  "native_controls": false,
+  "execution_ready": false,
+  "source_published": false,
+  "production_changed": false,
+  "hosted_settings_changed": false
+}

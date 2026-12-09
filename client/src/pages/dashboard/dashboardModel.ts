@@ -13,7 +13,9 @@ import { sortTripsByRelevance } from '../../utils/heroTrip'
 // endpoints (it already carries the computed day_count/place_count/is_owner/
 // owner_username/shared_count fields). Kept as a named alias so the existing
 // imports stay stable.
-export type DashboardTrip = Trip & {
+// Family has no Nest creator; presentation must not invent an owner ID.
+export type DashboardTrip = Omit<Trip, 'user_id'> & {
+  user_id?: number
   created_by_person_id?: string | null
   traveler_count?: number
   hub_members?: { id: number; personId: string; displayName: string; avatarUrl: string | null }[]

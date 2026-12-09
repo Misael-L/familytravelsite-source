@@ -19,7 +19,15 @@ export type PlannerPublication = {
   layer: 'published' | 'myDraft';
   current: () => boolean;
 };
-const coreFields = ['trip', 'places', 'days', 'assignments', 'dayNotes', 'familyBookingLifecycle'] as const;
+const coreFields = [
+  'trip',
+  'places',
+  'days',
+  'assignments',
+  'dayNotes',
+  'familyBookingLifecycle',
+  'familyCosts',
+] as const;
 /** A publication is issued only by a checked cohort commit, never by legacy core reads. */
 export class PlannerBoundaryOwner {
   private publication: PlannerPublication | null = null;
@@ -39,6 +47,8 @@ export class PlannerBoundaryOwner {
       transportProposals?: import('./transportProposalPort').TransportProposalPort;
       bookingReview?: import('./bookingReviewWorkspacePort').BookingReviewWorkspacePort;
       bookingLifecycle?: import('./bookingLifecycleWorkspacePort').BookingLifecycleWorkspacePort;
+      paymentWorkspace?: import('./plannerPaymentWorkspacePort').PlannerPaymentWorkspacePort;
+      expenseWorkspace?: import('./plannerExpenseWorkspacePort').PlannerExpenseWorkspacePort;
     } = {}
   ) {}
   get stayWorkspace() {
@@ -55,6 +65,12 @@ export class PlannerBoundaryOwner {
   }
   get bookingLifecycle() {
     return this.services.bookingLifecycle;
+  }
+  get paymentWorkspace() {
+    return this.services.paymentWorkspace;
+  }
+  get expenseWorkspace() {
+    return this.services.expenseWorkspace;
   }
 
   private notify = () => {

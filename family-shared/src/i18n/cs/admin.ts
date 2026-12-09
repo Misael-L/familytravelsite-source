@@ -709,5 +709,6 @@ const admin: TranslationStrings = {
   'admin.familyMaps.missingCredential':
     'Tato mapa stále potřebuje rodinné údaje, nebo ji před vymazáním klíče vypněte.',
   'admin.familyMaps.clearCredentialConfirm': 'Vymazat tento klíč a vypnout mapy, které ho potřebují?',
+  'admin.familyExport.tooLarge': 'Tento export je příliš velký. Žádná data nebyla odstraněna.',
 };
 export default admin;

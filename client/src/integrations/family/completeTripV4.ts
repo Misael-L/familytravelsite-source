@@ -57,7 +57,8 @@ const schema = completeTripEnvelopeBase
   .strict();
 export type CompleteTripV4Data = z.infer<typeof dataSchema>;
 export type CompleteTripV4 = z.infer<typeof schema>;
-export type StoredCompleteTrip = CompleteTripEnvelope | CompleteTripV4;
+export type StoredCompleteTrip =
+  CompleteTripEnvelope | CompleteTripV4 | import('./completeTripV5').CompleteTripV5;
 export type CompleteTripV4Expected = {
   source: string;
   scope: PlannerScope;
@@ -91,7 +92,8 @@ async function checkedData(raw: unknown, scope: PlannerScope) {
   else checkedBookingStayView(data.core, scope);
   const derived = deriveCompleteTripV4(data);
   const validated = await checkedCompleteTripData(derived, scope, 'family.offline-trip.v3');
-  if (canonicalTripJson(validated) !== canonicalTripJson(derived)) throw new Error('Lossy complete Trip v4 projection');
+  if (canonicalTripJson(validated) !== canonicalTripJson(derived))
+    throw new Error('Lossy complete Trip v4 projection');
   return { data, derived: validated };
 }
 function bindings(data: CompleteTripV4Data, derived: CompleteTripData) {
@@ -105,7 +107,10 @@ function revisions(data: CompleteTripV4Data, derived: CompleteTripData) {
   const old = completeTripRevisionVector(derived, 'family.offline-trip.v3');
   return {
     version: 4,
-    consistency: { core: 'single-MVCC-published-planner-booking-stay', ancillary: 'independent-validated-reads' },
+    consistency: {
+      core: 'single-MVCC-published-planner-booking-stay',
+      ancillary: 'independent-validated-reads',
+    },
     core: {
       trip: data.core.trip_revision,
       stays: data.core.stays.map((s) => [s.stay.id, s.stay.revision]),
@@ -128,16 +133,24 @@ function revisions(data: CompleteTripV4Data, derived: CompleteTripData) {
 }
 function bound(raw: unknown) {
   const json = typeof raw === 'string' ? raw : canonicalTripJson(raw);
-  if (new TextEncoder().encode(json).byteLength > COMPLETE_TRIP_LIMIT) throw new Error('Oversized complete Trip v4');
+  if (new TextEncoder().encode(json).byteLength > COMPLETE_TRIP_LIMIT)
+    throw new Error('Oversized complete Trip v4');
   return JSON.parse(json) as unknown;
 }
-function checkOwnership(e: CompleteTripV4, x: CompleteTripV4Expected) {
+function checkOwnership(
+  e: Pick<
+    CompleteTripV4,
+    'source' | 'scope' | 'ownership' | 'capturedAt' | 'verifiedAt' | 'expiresAt' | 'access'
+  >,
+  x: CompleteTripV4Expected
+) {
   const s = x.scope;
   if (
     !Number.isFinite(x.now) ||
     s.layer !== 'published' ||
     e.source !== x.source ||
-    e.ownership.key !== JSON.stringify([1, x.source, s.user_id, s.family_id, s.person_id, s.trip_id, s.layer]) ||
+    e.ownership.key !==
+      JSON.stringify([1, x.source, s.user_id, s.family_id, s.person_id, s.trip_id, s.layer]) ||
     e.ownership.ownerKey !== JSON.stringify([1, x.source, s.user_id, s.family_id, s.person_id]) ||
     canonicalTripJson(e.scope) !== canonicalTripJson(s) ||
     canonicalTripJson(e.ownership) !== canonicalTripJson(x.ownership) ||
@@ -178,9 +191,15 @@ export async function serializeCompleteTripV4(c: CompleteTripV4Capture): Promise
     manifests: await completeTripManifests(data),
     media: completeTripMediaManifest(derived),
   };
-  return parseCompleteTripV4({ ...body, digest: (await hashCompleteTrip(body)).sha256 }, { ...c, now: c.verifiedAt });
+  return parseCompleteTripV4(
+    { ...body, digest: (await hashCompleteTrip(body)).sha256 },
+    { ...c, now: c.verifiedAt }
+  );
 }
-export async function parseCompleteTripV4(raw: unknown, expected: CompleteTripV4Expected): Promise<CompleteTripV4> {
+export async function parseCompleteTripV4(
+  raw: unknown,
+  expected: CompleteTripV4Expected
+): Promise<CompleteTripV4> {
   const input = bound(raw),
     e = schema.parse(input);
   if (canonicalTripJson(e) !== canonicalTripJson(input)) throw new Error('Lossy complete Trip v4 envelope');
@@ -194,6 +213,16 @@ export async function parseCompleteTripV4(raw: unknown, expected: CompleteTripV4
     [e.manifests, await completeTripManifests(data)],
     [e.media, completeTripMediaManifest(derived)],
   ])
-    if (canonicalTripJson(actual) !== canonicalTripJson(wanted)) throw new Error('Invalid complete Trip v4 manifest');
+    if (canonicalTripJson(actual) !== canonicalTripJson(wanted))
+      throw new Error('Invalid complete Trip v4 manifest');
   return e;
 }
+
+export {
+  bound as boundCompleteTrip,
+  checkOwnership as checkCoherentTripOwnership,
+  checkedData as checkedCoherentTripData,
+  bindings as coherentTripBindings,
+  dataSchema as coherentTripDataSchema,
+  revisions as coherentTripRevisions,
+};

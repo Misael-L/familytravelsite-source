@@ -259,7 +259,7 @@ export default function BookingDetailDialog(p: BookingDetailDialogProps) {
           <Section label={t('reservations.costsLabel')}>
             <div className="flex flex-col gap-1.5">
               {p.linkedCosts.map(item => (
-                <button key={item.id} type="button" disabled={!p.onEditExpense} onClick={() => p.onEditExpense?.(item)}
+                <button key={item.id} type="button" disabled={!p.onEditExpense || !!item.family_exact} onClick={() => { if (!item.family_exact) p.onEditExpense?.(item) }}
                   className={`${BOX} flex items-center gap-2.5 px-3.5 py-2.5 text-start enabled:hover:bg-surface-hover`} style={fs(13, 'body')}>
                   <Wallet size={14} strokeWidth={2} className="flex-none text-content-faint" />
                   <span className="min-w-0 flex-1 truncate font-medium text-content">{item.name}</span>

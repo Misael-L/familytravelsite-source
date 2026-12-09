@@ -1,0 +1,33 @@
+{
+  "format": "family.complete-planner259-source-scope-review.v1",
+  "source_commit": "250cd68b7d592e6356e24750ed1c2ebbdc425a6b",
+  "publication_authorized_by_this_receipt": false,
+  "backend_licence_grant_inferred": false,
+  "added_exact_exclusions": [
+    {
+      "path": "scripts/backend/expense_planner259_browser.mjs",
+      "mode": "100644",
+      "bytes": 16784,
+      "sha256": "04831100999ecd542362f94ae47b56399424c2cea772fe37e64bddba363c481c",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_planner259_qualification.py",
+      "mode": "100644",
+      "bytes": 6979,
+      "sha256": "374fd1735bb6eb2da3ca9d1d3ab8072bb2cb529d14c66d13def820f1f369f51b",
+      "reason": "separate_private_backend_component"
+    }
+  ],
+  "changed_exclusions": [],
+  "removed_exclusions": [],
+  "actual_browser_entry_retained": true,
+  "all_required_website_client_SDK_and_build_roots_retained": true,
+  "default_retention_and_required_roots_unchanged": true,
+  "qualified_sources_match": true,
+  "qualification_proof_sha256": "4a5f64cb166c49482150263bea7260e3402f7797b05618ef288ce682498e96fc",
+  "review_receipt_sha256": "8c6eec1f1fbb340be55ab61613114b0b4756729f6ca0c480daea870f542fb877",
+  "policy_exclusions_sha256": "eb2b5a04e3583d585389e180d79ed080062899eea762f2af77be01e739ac1fc5",
+  "clean_operator_origin_check": "passed:472 imported files,186 immutable migrations,73 forward migrations,15 patches",
+  "no_hosted_or_publication_actions": true
+}

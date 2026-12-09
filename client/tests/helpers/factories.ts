@@ -13,7 +13,7 @@ import type {
   DayNote,
   PackingItem,
   TodoItem,
-  BudgetItem,
+  LegacyBudgetItem as BudgetItem,
   Reservation,
   TripFile,
   Tag,

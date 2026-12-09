@@ -1,0 +1,120 @@
+{
+  "format": "family.receipt-app267-evidence.v1",
+  "complete": true,
+  "source_basis": "b46bc5a678f0d0bd7695013f45eed7f7c0d8306d",
+  "implementation_commit": "d30c2c0bfc918abc1dc95926673ef7a1459e540f",
+  "unit": "B04c2c3c2b",
+  "unit_complete": false,
+  "local_target_schema": 267,
+  "local_database_version": 18,
+  "pending_financial_migrations": 15,
+  "validation": {
+    "SQL_checks": 297,
+    "rollout_SQL_checks": 47,
+    "prior_money_SQL_checks": 87,
+    "receipt_SQL_checks": 56,
+    "preflight_SQL_checks": 33,
+    "bundle_transaction_SQL_checks": 74,
+    "original_projections": 321,
+    "original_rows": 306109,
+    "original_columns_and_multiplicity_preserved": true,
+    "exact_unused_rollback": true,
+    "used_changed_later_and_dependent_rollback_refused": true,
+    "all_original_routine_owners_and_ACLs_preserved": true,
+    "client_tests": 407,
+    "client_test_files": 13,
+    "client_TypeScript": true,
+    "SDK_TypeScript": true,
+    "lint_errors": 0,
+    "lint_warnings": 26,
+    "source_tests": 74,
+    "carryover_additions": 66,
+    "service_checks": 13,
+    "enabled_App_browser_checks": 16,
+    "disabled_App_browser_checks": 8,
+    "profiles": [
+      "desktop Chromium",
+      "phone-emulated Chromium"
+    ],
+    "frozen_source_files": 21315,
+    "generated_JS_syntax_checks": 413,
+    "built_asset_files": 3811,
+    "MapLibre_only": true,
+    "Cloudflare_dry_run": true,
+    "raw_backend_responses_unchanged": true,
+    "new_private_upload_and_finalizer": true,
+    "exact_amounts_and_single_receipts_verified": true,
+    "cold_lost_reply_recovers_without_resend": true,
+    "rollout_disabled_before_retention_upload_or_write": true,
+    "anonymous_private_media_refused": true,
+    "synthetic_sessions_zero": true,
+    "named_fixture_grants_restored": true,
+    "owned_services_and_browsers_retired": true,
+    "exact_artifact_anonymous_startup_checks": 14
+  },
+  "receipts": {
+    "database": {
+      "path": "/private/tmp/family-receipt-rollout267-601442e42b0cd55d8a54/proof.json",
+      "sha256": "f698f7756e9e4634869aac76d112295d69f7aee5527905aa84ff0c9f897a9e30"
+    },
+    "services_and_product": {
+      "path": "/private/tmp/family-receipt-app267-93a3f895e5a7a8146156/proof.json",
+      "sha256": "02017ab19d3f4a9e621664d169d6008173ac457f4f6a0f5d891f24469cb692fd"
+    },
+    "enabled_browser": {
+      "path": "/private/tmp/family-receipt-app267-93a3f895e5a7a8146156/browser-enabled/proof.json",
+      "sha256": "485683e54bda12a1910fd5c04cd92c7a5f8423490737b129facb8041a4b2f83c"
+    },
+    "disabled_browser": {
+      "path": "/private/tmp/family-receipt-app267-93a3f895e5a7a8146156/browser-disabled/proof.json",
+      "sha256": "fd85795587c90f015c0437ca52c2bd07be5944c4ce43a59f39e942d1a571c50e"
+    },
+    "build": {
+      "path": "/private/tmp/family-receipt-app267-build-1470131a5bbf44b8/proof.json",
+      "sha256": "1570150a5b0d4114a517d68c7da67607dc55537bb50867d1f39a92c88a36e2a9"
+    },
+    "artifact_manifest": {
+      "path": "/private/tmp/family-receipt-app267-build-1470131a5bbf44b8/artifact-manifest.json",
+      "sha256": "5b1a54c10ef0c2551706ecd5c858908be018ee31c51d2689e42674bc0b32bad3"
+    },
+    "anonymous_startup": {
+      "path": "/private/tmp/family-receipt-app267-build-1470131a5bbf44b8/browser/proof.json",
+      "sha256": "b0a4594915ee6a05b46cc0211883c3621d2e63a6a6eea39f22f3d22975add240"
+    },
+    "anonymous_startup_operator": {
+      "path": "/private/tmp/family-receipt-app-integration267-1ecdc262f2f4b37f/operators/anonymous-startup.mjs",
+      "sha256": "ae5473f216f6f37c5c1fb1beab667f203c7b4018cf82c89ea1739629ac091aa4"
+    }
+  },
+  "source_scope_review": {
+    "path": "/private/tmp/family-receipt-app-integration267-1ecdc262f2f4b37f/source-scope-review.json",
+    "sha256": "2e5df2a1d8245db84248dfc8c3c0dc5d639b000335d308f95c3a725990fdf781",
+    "policy": "scripts/family/website-source-publication-policy.json",
+    "policy_sha256": "ac49822806ba362ed339dedde700011bfa0bc0174fdd5dfa8b513afee09b03c6",
+    "private_exclusions": 1281,
+    "new_private_paths": 8,
+    "updated_private_paths": 1,
+    "removed_paths": 0,
+    "required_website_SDK_and_build_source_retained": true
+  },
+  "combined_product_artifact_qualified_locally": true,
+  "normal_form_success_qualified": true,
+  "unbound_new_upload_success_qualified": true,
+  "normal_financial_admission": false,
+  "execution_ready": false,
+  "source_published": false,
+  "production_changed": false,
+  "production_status_newly_inspected": false,
+  "next_work": "Continue B04c2c3c2b with interrupted new-upload registration and competing-tab recovery in the exact compiled App, including inspection after rollout disable, before closing compound-flow acceptance. Then proceed to B04d payments and B04e ordinary Costs/edit admission and paired rollout. TREK v5.2.2 remains deferred.",
+  "date": "2026-12-05",
+  "checkpoint_complete_locally": true,
+  "physical_phone_or_WebKit_qualified": false,
+  "service_worker_qualified": false,
+  "browser_process_restart_qualified": false,
+  "anonymous_artifact_startup_passed": true,
+  "source_fixture_followup": {
+    "path": "client/src/integrations/family/localFinancialAppProfile.test.ts",
+    "change": "Only replace a rejected synthetic provider-shaped URL with reserved backend.invalid; no runtime file changes.",
+    "product_runtime_unchanged": true
+  }
+}

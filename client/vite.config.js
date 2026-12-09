@@ -6,12 +6,13 @@ import { defineConfig, loadEnv } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import { withoutRuntimeFonts } from './bookFontPrecache.js';
 import { familyBuildDescriptor } from './buildDescriptorPlugin.mjs';
-import { ICON_CHUNK } from './iconChunk.js';
-import { familyPublicClientConfig } from './publicClientConfig.mjs';
-import { familySecurityHeaders } from './familySecurityHeaders.mjs';
+import primaryPolicy from './corePrimaryProfiles.json' with { type: 'json' };
 import { familyLegalAssets } from './familyLegalAssets.mjs';
 import { familyMapDistribution } from './familyMapDistribution.mjs';
-import primaryPolicy from './corePrimaryProfiles.json' with { type: 'json' };
+import { familyRuntimeInventory } from './familyRuntimeInventory.mjs';
+import { familySecurityHeaders } from './familySecurityHeaders.mjs';
+import { ICON_CHUNK } from './iconChunk.js';
+import { familyPublicClientConfig } from './publicClientConfig.mjs';
 import { plyrSpriteAlias, rtlTextAlias } from './rtlTextAlias.js';
 import {
   deviceRecoveryQualified,
@@ -104,6 +105,7 @@ export default defineConfig(({ mode }) => ({
     __FAMILY_MEXICO_PREVIEW_TRIP__: JSON.stringify(mexicoPreviewTrip(mode)),
   },
   plugins: [
+    familyRuntimeInventory(),
     react(),
     familyMapDistribution(),
     familyBuildDescriptor(UI_VERSION, process.env.FAMILY_RELEASE_BUILD === '1'),
@@ -162,7 +164,12 @@ export default defineConfig(({ mode }) => ({
         // comment is the only record of what the install actually costs. Anything
         // matching the globs below is fetched at service-worker install by every
         // user, whether or not they ever reach the code.
-        globPatterns: ['**/*.{js,css,html,svg,png,woff,woff2,ttf}', 'assets/libheif-*.wasm', 'legal/*.{txt,md}', 'third-party-licenses.md'],
+        globPatterns: [
+          '**/*.{js,css,html,svg,png,woff,woff2,ttf}',
+          'assets/libheif-*.wasm',
+          'legal/*.{txt,md}',
+          'third-party-licenses.md',
+        ],
         // Except most of the book's typefaces: of thirty four families only the
         // latin files of the seven the book first shipped with are installed,
         // the rest wait in the book-fonts rule below for a book that uses them

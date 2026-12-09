@@ -4,7 +4,7 @@ import { render, screen, fireEvent, within, waitFor } from '../../../tests/helpe
 import userEvent from '@testing-library/user-event'
 import { resetAllStores } from '../../../tests/helpers/store'
 import { buildBudgetItem } from '../../../tests/helpers/factories'
-import type { BudgetItem } from '../../types'
+import type { LegacyBudgetItem as BudgetItem } from '../../types'
 import CostsTable, { CostsTableSummary, type CostsTableProps } from './CostsTable'
 
 const fmt = (v: number) => `${v.toFixed(2)} EUR`

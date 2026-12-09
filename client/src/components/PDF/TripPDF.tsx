@@ -288,7 +288,7 @@ export async function downloadTripPDF({ trip, days, places, assignments: allStor
     tripCurrency: tripCur,
   })
   const allCostEntries: MoneyEntry[] = costs.total
-  const needsFx = allCostEntries.some(e => e.amount !== 0 && e.currency.toUpperCase() !== tripCur)
+  const needsFx = allCostEntries.some(e => typeof e.amount === 'number' && e.amount !== 0 && e.currency.toUpperCase() !== tripCur)
   const fxRates = needsFx ? await action.perform(() => fetchExchangeRates(tripCur)) : null
   const markdown = createPdfMarkdown()
   const totalCostLabel = formatMoneySum(allCostEntries, tripCur, loc || 'en', fxRates)

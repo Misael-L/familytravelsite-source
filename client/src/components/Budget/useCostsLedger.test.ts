@@ -1,5 +1,6 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
+import fxWire from '../../../../family-backend/tests/expenseFxPublicationSqlFixture.json';
 
 import { buildBudgetItem, buildTrip } from '../../../tests/helpers/factories';
 import { resetAllStores, seedStore } from '../../../tests/helpers/store';
@@ -9,7 +10,7 @@ import { clearAll, offlineDb } from '../../db/offlineDb';
 import { useAuthStore } from '../../store/authStore';
 import { useSettingsStore } from '../../store/settingsStore';
 import { setForcedOffline } from '../../sync/networkMode';
-import type { BudgetItem, Trip } from '../../types';
+import type { LegacyBudgetItem as BudgetItem, Trip } from '../../types';
 import { downloadBlob } from '../../utils/fileDownload';
 import { localToday } from '../Planner/today';
 import type { CostsSettlementResponse } from './costsModel';
@@ -189,6 +190,53 @@ describe('useCostsLedger: loading', () => {
     act(() => last?.onHealed());
     await waitFor(() => expect(settlementMock()).toHaveBeenCalledTimes(2));
   });
+});
+
+it('never heals a retained Family FX fact through the legacy scalar-rate writer', async () => {
+  const item = paidByBob();
+  item.family_fx = {
+    ...fxWire.records.direct_save_ack.state_after.fx,
+    source: { currency_code: 'USD', minor_unit: 2 },
+    target: { currency_code: 'EUR', minor_unit: 2 },
+  } as never;
+  const { result } = setup({ items: [item] });
+  expect(result.current.settlement).toBeNull();
+  expect(result.current.settlementError).toBe(true);
+  expect(settlementMock()).not.toHaveBeenCalled();
+  expect(vi.mocked(useFreezeMissingRates).mock.lastCall?.[0].canEdit).toBe(false);
+  await act(async () => {
+    await result.current.settleFlow(1, 2, 10);
+    await result.current.undoSettlement(30);
+    await result.current.settleAll();
+  });
+  expect(createMock()).not.toHaveBeenCalled();
+  expect(deleteMock()).not.toHaveBeenCalled();
+});
+
+it.each([false, true])('hides loaded and late predecessor balances when exact FX appears: %s', async (late) => {
+  let resolve!: (value: CostsSettlementResponse) => void;
+  if (late)
+    settlementMock().mockReturnValueOnce(
+      new Promise((done) => {
+        resolve = done;
+      })
+    );
+  const { result, rerender } = setup({ items: [paidByBob()] });
+  await waitFor(() => expect(settlementMock()).toHaveBeenCalledTimes(1));
+  if (!late) await waitFor(() => expect(result.current.settlement).toEqual(SETTLEMENT));
+  const item = paidByBob();
+  item.family_fx = {
+    ...fxWire.records.direct_save_ack.state_after.fx,
+    source: { currency_code: 'USD', minor_unit: 2 },
+    target: { currency_code: 'EUR', minor_unit: 2 },
+  } as never;
+  rerender({ tripId: 7, items: [item] });
+  if (late) await act(async () => resolve(SETTLEMENT));
+  expect(result.current.settlement).toBeNull();
+  expect(result.current.settlementError).toBe(true);
+  expect(result.current.flows).toEqual([]);
+  expect(settlementMock()).toHaveBeenCalledTimes(1);
+  expect(result.current.totals.totalSpend).toBeGreaterThan(0);
 });
 
 describe('useCostsLedger: totals and filters', () => {

@@ -67,5 +67,82 @@
       "sha256": "e4b9a51166dc109735c9d3372507c3a95222ca7719d29e7c66eb36a4d08f222d"
     }
   },
-  "local_client_typecheck_passed": true
+  "local_client_typecheck_passed": true,
+  "local_mobile_candidate": {
+    "format": "family-files249-mobile-ready-candidate.v1",
+    "locally_qualified": true,
+    "production_execution_ready": false,
+    "source_commit": "7d16dcb31ec858705f9cd1d9452bd47c11afc9df",
+    "release_id": "family-2026.12.04.3-rc.1",
+    "writer_profile": "primary-complete-files-production-v1",
+    "schema": 249,
+    "source_tag": "source-20261204-7d16dcb",
+    "artifact": "/private/tmp/family-b03d-files-20261204/website-build-mobile-7d16dcb31/dist",
+    "artifact_manifest_sha256": "43d3fde3126d1679c5e91bea9d4f357090383100ea87c0d6bfb96bcffcf1dfc1",
+    "API_admission_unchanged": true,
+    "new_migrations": 0,
+    "Edge_changes": 0,
+    "local_browser_cases": 20,
+    "focused_tests": 190,
+    "governance_read_delay_ms": 1500,
+    "client_typescript": true,
+    "lint_errors": 0,
+    "lint_warnings": 4,
+    "PWA_manifest_assets_verified": true,
+    "hosted_changes": false,
+    "source_published": false,
+    "Cloudflare_uploaded": false,
+    "production_activated": false,
+    "prior_live_release_remains_7652": true,
+    "QA_globally_retired": true,
+    "cleanup_complete": true,
+    "originals_untouched": true,
+    "refs": {
+      "source_archive": {
+        "path": "/private/tmp/family-files249-mobile-20261205/source-build/source-archive.json",
+        "bytes": 303863,
+        "sha256": "4004bb791d4dd877eb5ff88ee2eb08aad14f4143230c513cb4704ff25c2d2033"
+      },
+      "build_log": {
+        "path": "/private/tmp/family-files249-mobile-20261205/source-build.log",
+        "bytes": 201218,
+        "sha256": "5180c8f63f643b8278592b88aba5a7ff8b18ca7d465da0a7b939012069950bdd"
+      },
+      "artifact": {
+        "path": "/private/tmp/family-b03d-files-20261204/website-build-mobile-7d16dcb31/build-proof.json",
+        "bytes": 1504,
+        "sha256": "be00e3f1024c766070afee29520b37d99934db2b302a0e2a430f5932f1267332"
+      },
+      "browser": {
+        "path": "/private/tmp/family-b03d-files-20261204/website-mobile-readiness-7d16dcb31/browser-proof.json",
+        "bytes": 83338,
+        "sha256": "42407f6487b38c6ae70cf5a7ab24e0d48c98123464a3d6b6305412c31105a2f8"
+      },
+      "services": {
+        "path": "/private/tmp/family-b03d-files-20261204/website-mobile-readiness-7d16dcb31/proof.json",
+        "bytes": 90468,
+        "sha256": "f0dd0db67bd8ddfe10f42f87de82777f03e8fea6324044a3ebfe9f998ffbd1b4"
+      },
+      "cleanup": {
+        "path": "/private/tmp/family-files249-mobile-20261205/cleanup-audit.json",
+        "bytes": 266,
+        "sha256": "f9c68f393a07ee3ffff10c8aab79873a2427411a9cd0e33cb9e2d6c1dc5bc404"
+      },
+      "driver": {
+        "path": "/private/tmp/family-files249-mobile-20261205/qualify-mobile.py",
+        "bytes": 14243,
+        "sha256": "ae6bfc4cb197b73062026615c225c3d6e7954445640eeef0f7421f27b4c1c859"
+      },
+      "browser_driver": {
+        "path": "/private/tmp/family-files249-mobile-20261205/run-mobile.mjs",
+        "bytes": 36814,
+        "sha256": "046342a8fdaa4945422237074bd738aa94b2a2458bb89659e2f63d7b9c942fd1"
+      }
+    },
+    "source_sha256": {
+      "client/src/mobile/screens/trip/MTripShell.tsx": "42b41069d6a73f0a9d856f89125cd73abceaac704a3c6c050d6bb07a168226cc",
+      "client/src/mobile/screens/trip/MTripShellParts.tsx": "c0831b7a6c9b2cc9aeb959c3158df61939aa2c9a1fd484a0794683b2713e1126",
+      "client/src/mobile/screens/trip/MTripFileUploadAction.test.tsx": "1e9065da6cace334d6e3c9b5da30c8a4fa21a73f05fdff14d8ce8e8f2a200630"
+    }
+  }
 }

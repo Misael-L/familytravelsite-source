@@ -1,0 +1,82 @@
+{
+  "format": "family.cleanup251-fresh-recovery-qualification.v1",
+  "unit": "B03d4b",
+  "unit_complete": false,
+  "status": "fresh249_recovery_and_unused_rollbacks_qualified",
+  "capture_source_commit": "e2f459b11e52332c9ee183a20d00a72e163493be",
+  "live_schema": 249,
+  "candidate_schema": 251,
+  "verified_originals": 77051,
+  "verified_original_bytes": 30091759863,
+  "reused_verified_originals": 77042,
+  "new_or_changed_originals": 9,
+  "previous_generation_preserved": true,
+  "earlier_markers_preserved": 25,
+  "full_column_projections": 319,
+  "original_rows": 305983,
+  "duplicate_multiplicity_preserved": true,
+  "sequences_and_role_settings_preserved": true,
+  "baseline_functions": 1185,
+  "after250_functions": 1186,
+  "after251_functions": 1199,
+  "full_data_apply_and_unused_rollback_checks": 4,
+  "exact_scoped_table_descriptors": true,
+  "new_recovery_guard_tests": 13,
+  "source_policy_tests": 27,
+  "owned_restore_container_removed": true,
+  "protected_source187_unchanged": true,
+  "PostgreSQL_major": 17,
+  "offline_no_network_or_background_jobs": true,
+  "source_membership_grantors_not_reproduced": true,
+  "full_managed_platform_restore_qualified": false,
+  "owner_MFA_verified": true,
+  "preview_Access_verified": true,
+  "current_website_unchanged": true,
+  "global_worker_version": 5,
+  "QA_disabled": true,
+  "QA_sessions": 0,
+  "CLI_connections": 0,
+  "cleanup_cron_active": false,
+  "exports_cron_active": true,
+  "pending_or_armed_cleanup_jobs": 0,
+  "hosted_business_changes": false,
+  "hosted_schema_changes": false,
+  "scoped_Edge_deployed": false,
+  "hosted_canary_qualified": false,
+  "execution_ready": false,
+  "expiration_admitted": false,
+  "recovery_binding": {
+    "path": "/private/tmp/family-cleanup251-recovery-20261205-b/recovery-binding.json",
+    "bytes": 3218,
+    "sha256": "cc1bf9995ec973d69143c5234e9832c7ee268d6aa4fb8e1d2cbbd699ec509d4a"
+  },
+  "capture": {
+    "path": "/private/tmp/family-cleanup251-recovery-20261205-b/capture-proof.json",
+    "bytes": 3890,
+    "sha256": "9c5297f56577bef7c7aac504e1d49f88d6464d40dd3b4baae74e1c2f84268787"
+  },
+  "restore": {
+    "path": "/private/tmp/family-cleanup251-recovery-20261205-b/restore-1f3bdcaaa5e10aa9/proof.json",
+    "bytes": 4222,
+    "sha256": "763ab6754d6abd0b215b3e04a806eb885c8c20747f2200c4804566d20e401a31"
+  },
+  "audit": {
+    "path": "/private/tmp/family-cleanup251-recovery-20261205-b/independent-audit.json",
+    "bytes": 209,
+    "sha256": "9e3a95bafefe91117a8c55da3111230b0a344b0d51cf44d30b0ea25d65f12e9c"
+  },
+  "test_logs": {
+    "guards": {
+      "path": "/private/tmp/family-cleanup251-package-20261205/recovery-tests-b.log",
+      "bytes": 112,
+      "sha256": "f7ef62b89c07294fb81f3de84a8d64dcf570e527c2ad37e15d1e715a3519a23e"
+    },
+    "source_policy": {
+      "path": "/private/tmp/family-cleanup251-package-20261205/recovery-source-policy-tests.log",
+      "bytes": 127,
+      "sha256": "33d3e9ed94d43fa761789c310df23cac880776b75da0ca077e13c9f68956c901"
+    }
+  },
+  "stopped_preflight_preserved": "/private/tmp/family-cleanup251-package-20261205/recovery-capture-a.log",
+  "next": "Qualify the bounded250/251 installation and new scoped Edge readback/canary/QA-retirement coordinator using the fresh249 recovery. Refresh hosted authority/catalog/controls before any write, admit only new synthetic originals after scope preparation, and preserve the four pre-existing eligible originals. Global cleanup/recovery, cleanup cron and retention expiration remain closed; consumed249/mobile owners must not be replayed."
+}

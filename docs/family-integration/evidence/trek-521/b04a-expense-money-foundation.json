@@ -1,0 +1,114 @@
+{
+  "format": "family-b04a-expense-money-foundation.v1",
+  "date": "2026-12-05",
+  "unit": "B04a",
+  "status": "locally_qualified_closed",
+  "complete": true,
+  "execution_ready": false,
+  "production_changed": false,
+  "production_schema": 252,
+  "local_target_schema": 253,
+  "website_changed": false,
+  "full_costs_flow_qualified": false,
+  "managed_platform_restore_qualified": false,
+  "migration": "20261205233847_family_expense_money_foundation.sql",
+  "reference_source": "scripts/backend/expense-money-iso4217.json",
+  "current_catalog_codes_qualified": 30,
+  "reference_codes": 165,
+  "source_sha256": {
+    "scripts/backend/backup_v1/family_backup.py": "d41f21ad67e9e61c8d5c15b2e2e2b65375a1a92a98dada5ad5dc51c162dbf0bf",
+    "scripts/backend/backup_v1/incremental_backup.py": "9f47f4a1784b4a0b74115bb7d26444e6ad2a38f717faa2c87b10881063a113de",
+    "scripts/backend/backup_v1/origin.json": "701ed015aac57f837d7655800a8ad03cd7334d4f97a0d74a7b347277053a4b12",
+    "scripts/backend/backup_v1/supabase-ca.crt": "700723581420dd1ac98fd7e9ac529f0ef210eadcaf87fc868a3ad7d114c2f3b7",
+    "scripts/backend/backup_v1/test_cli_capture.py": "6df386497a3839fffcd2b715c0cd01af9fa529c27455c79ff19f090cd6bab494",
+    "scripts/backend/backup_v1/test_family_backup.py": "4d1495ece13d771bdc7ef4d9554accc2abc2f2340bbc0dd430f15f51305772f2",
+    "scripts/backend/backup_v1/test_incremental_backup.py": "679495328d323e65d4961732b127a2c1c5e37f58a912e0c7877804dc57370d2e",
+    "scripts/backend/files249_backup_capture.py": "ca1373d0c820d851b913cae1c6b8196cff9f2479967ab03f70dbbf8bffa722f2",
+    "scripts/backend/files249_recovery_preflight.py": "9bf29a7cc8404d381c56c912fd49b1e5e5c26d9ee2ef9b4483d0492f98f400e9",
+    "scripts/backend/psql_channel.py": "1154755d80c591710c714e04c1db7001397ceabbef9961d0cdd02e59bb32ec3c",
+    "scripts/backend/release231_runtime.py": "63628b12e7c0d5796ad00a88e42d49e191aa9bec3027197986a06c73f1a4c4bd",
+    "scripts/backend/release249-command-catalog.json": "aba8e9ac2282a9176eb63396567851df209f09fc823cad055ae9a3d9f256184d",
+    "scripts/backend/release249_catalog.py": "40245477db7cb5773514bef3baac008a2ddd90d01681ad2c9a3fbd4dae1fd019",
+    "scripts/family/recovery_target.py": "aa61b5bfe56833792355e78e6c7500fbd0d894d79330fb16f25fc0f3e041af0b",
+    "supabase/tests/files249_recovery_qualification.py": "30e98b53f06dc01cd7a0993034ca0d7d98863053afe7591e9aeef5eb967cc656",
+    "supabase/tests/release231_SQL_workload_fixture.py": "8aa583ce2a69139b24adb75c054f645af0fa4fb315e827b6f13378fb0de3462a",
+    "scripts/backend/cleanup252_recovery.py": "5cab0db6ee1a3c744a2f98f11193e7bdfb926d6815062ac122af363ee8efba49",
+    "scripts/backend/cleanup252_candidate.py": "94ed7b1b3e449813479fde96c5a138c68307c4ee3d0dbd9d36adaa0168cb5d47",
+    "scripts/backend/cleanup252_catalog.py": "d8dabbe4072450065f4f788778419aff132ef6a0225891c75d68f54d863f126b",
+    "scripts/backend/cleanup252-catalog.json": "ec0995b1e63a47bf7061d66f4b2a206215e4943f43eb009b89dfc3192c9b987d",
+    "supabase/migrations/20261205212728_family_normal_cleanup_policy.sql": "2a34cfc10f516250eb93d505cc1645c2f3e3ad3d92d8062e7c920fab5af3c81c",
+    "supabase/rollback_family_normal_cleanup_policy.sql": "b18cd6e4cb16564205e6f6a75453925211ed6a51662c3c81a1de7674366d25ce",
+    "supabase/tests/expense_money253_recovery_qualification.py": "3a897a5b97fecda642bd2141512706238e04505cb3660e8b5f78f3afa5ffbd07",
+    "supabase/tests/expense_money253.sql": "98a9af26b6ea81db888d0cf99eaa87f6f8abbc61726a6a483e784515c6a64cd6",
+    "supabase/migrations/20261205233847_family_expense_money_foundation.sql": "dd4d5d938a46a7f778d80abaa34d255b6bf764b14ba105a1dc2b75379eb52246",
+    "supabase/rollback_family_expense_money_foundation.sql": "9177bc5e2a4a7b8cb5bba035ac3ec92885b4ee56444a61d27991423ed126970e",
+    "scripts/backend/expense-money-iso4217.json": "98826534140c9e6ccb8fb9958cb658cbbe3b5d22ab6c3147fd6daec061b5efe2",
+    "scripts/family/recovery_migration.py": "e7aed8de2d6c40000db9a59d13df737bd5e96deca21558c7317e9dacba7b3dd8",
+    "supabase/tests/cleanup252_recovery_qualification.py": "f0a73377955c63a37fc20ffc6a9b1af2913951e465771e05ef4d6237e526e69a"
+  },
+  "private_proof_sha256": "c27158edbe522d6350aba6408c37e3ef0a039c20b81a8130819e6b74ba5fe21e",
+  "qualification": {
+    "cold251": {
+      "projections": 321,
+      "rows": 306109,
+      "all_original_columns_and_duplicate_multiplicity_preserved": true,
+      "ledger251_preserved": true,
+      "sequences_preserved": true
+    },
+    "baseline252": {
+      "original_projections": 321,
+      "original_rows": 306109,
+      "original_columns_and_duplicate_multiplicity_preserved": true,
+      "sequences_and_roles_preserved": true,
+      "schema": 252
+    },
+    "applied253": {
+      "original_projections": 321,
+      "original_rows": 306109,
+      "original_columns_and_duplicate_multiplicity_preserved": true,
+      "sequences_and_roles_preserved": true,
+      "schema": 253
+    },
+    "unused_rollback": {
+      "original_projections": 321,
+      "original_rows": 306109,
+      "original_columns_and_duplicate_multiplicity_preserved": true,
+      "sequences_and_roles_preserved": true,
+      "schema": 252
+    },
+    "money_behavior": {
+      "passed": true,
+      "behavior_groups": 7
+    },
+    "money_cases": {
+      "round_trips": 45,
+      "signed_allocation_properties": 1152,
+      "invalid_inputs": 33,
+      "closed_helper_calls": 9,
+      "precision_mutations": 6
+    },
+    "injected_failure_atomic": true,
+    "rollback_after_admission_refused": true,
+    "dependent_rollback_atomic": true,
+    "unused_rollback_exact": true,
+    "predecessor_functions_preserved": 1212,
+    "cleanup_complete": true,
+    "hosted_calls": false,
+    "source_membership_grantors_not_reproduced": true,
+    "baseline252_normal_policy": "disabled; activation/scheduler not replayed"
+  },
+  "client_baseline": {
+    "files": 3,
+    "passed": 18,
+    "failed": 0,
+    "skipped": 0
+  },
+  "next_unit": "B04b",
+  "source_policy_tests": {
+    "component": 27,
+    "scoped": 22,
+    "passed": 49,
+    "failed": 0
+  },
+  "source_export_scan_receipt": "External local delivery pointer records the exact post-commit export scan; no source was published."
+}

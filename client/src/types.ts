@@ -1,3 +1,17 @@
+import type { BudgetItem as TrekBudgetItem } from '@trek/shared';
+import type { ExpenseFxFact } from '@family/backend/lib/costs/expenseFxFact';
+/** Native presentation only; canonical persisted financial data remains in the v3 snapshot. */
+export type LegacyBudgetItem = TrekBudgetItem & { family_fx?: ExpenseFxFact; family_exact?: never };
+/** Read-only exact row. Its decimal strings cannot enter legacy numeric writers. */
+export type ExactBudgetItem = Omit<TrekBudgetItem, 'total_price' | 'exchange_rate' | 'members' | 'payers'> & {
+  family_exact: import('@family/backend/lib/costs/expenseFxSnapshot').ExpenseFxSnapshot['entries'][number];
+  family_fx: ExpenseFxFact;
+  total_price: string;
+  exchange_rate: string;
+  members: Array<Omit<NonNullable<TrekBudgetItem['members']>[number], 'amount'> & { amount: string | null }>;
+  payers: Array<Omit<NonNullable<TrekBudgetItem['payers']>[number], 'amount'> & { amount: string }>;
+};
+export type BudgetItem = LegacyBudgetItem | ExactBudgetItem;
 // Shared types for the TREK travel planner.
 //
 // Domain entity/response types are now sourced from @trek/shared — the single
@@ -21,7 +35,6 @@ import type {
   PackingItem,
   PackingBag,
   PackingBagMember,
-  BudgetItem,
   BudgetItemMember,
   BudgetItemReceipt,
   Reservation,
@@ -48,7 +61,6 @@ export type {
   PackingItem,
   PackingBag,
   PackingBagMember,
-  BudgetItem,
   BudgetItemMember,
   BudgetItemReceipt,
   Reservation,

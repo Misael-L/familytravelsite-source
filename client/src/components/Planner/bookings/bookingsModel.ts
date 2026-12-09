@@ -1,3 +1,4 @@
+import { sumDecimalAmounts } from '../../../utils/exactBudget'
 import {
   Plane, Hotel, Utensils, Train, Car, Ship, Bus, Sailboat, CableCar, Bike, CarTaxiFront, Route, Ticket, FileText,
   TramFront, Users, ParkingSquare, type LucideIcon,
@@ -350,14 +351,22 @@ export function groupReservations(sorted: Reservation[], { by, days, tripStart, 
   return groups.sort((a, b) => rank(a) - rank(b))
 }
 
-export interface CostTotal { currency: string; amount: number }
+export interface CostTotal { currency: string; amount: number | string }
 
 /** Linked expenses summed per currency. Money in two currencies is never added up. */
-export function costsFor(reservationId: number, items: { reservation_id?: number | null; total_price: number; currency?: string | null }[], tripCurrency: string): CostTotal[] {
+export function costsFor(reservationId: number, items: { reservation_id?: number | null; total_price: number | string; currency?: string | null }[], tripCurrency: string): CostTotal[] {
+  const linked=items.filter(it=>it.reservation_id===reservationId);
+  if(linked.some(it=>typeof it.total_price==='string')) {
+    if(linked.some(it=>typeof it.total_price!=='string'))throw Error('Mixed exact/numeric booking money');
+    const sums=new Map<string,string>();
+    for(const it of linked){const cur=(it.currency||tripCurrency||'EUR').toUpperCase();sums.set(cur,sumDecimalAmounts([sums.get(cur)??'0',it.total_price as string]));}
+    return [...sums].map(([currency,amount])=>({currency,amount}));
+  }
   const sums = new Map<string, number>()
   for (const it of items) {
     if (it.reservation_id !== reservationId) continue
     const cur = (it.currency || tripCurrency || 'EUR').toUpperCase()
+    if(typeof it.total_price!=='number') throw Error('Invalid numeric booking money');
     sums.set(cur, Math.round(((sums.get(cur) ?? 0) + it.total_price) * 100) / 100)
   }
   return [...sums.entries()].map(([currency, amount]) => ({ currency, amount }))

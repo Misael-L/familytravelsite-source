@@ -15,7 +15,7 @@ import { usePermissionsStore } from '../../store/permissionsStore';
 import { clearExchangeRateCache } from '../../hooks/useExchangeRates';
 import { resetAllStores, seedStore } from '../../../tests/helpers/store';
 import { buildUser, buildTrip, buildBudgetItem, buildSettings } from '../../../tests/helpers/factories';
-import type { BudgetItem } from '../../types';
+import type { LegacyBudgetItem as BudgetItem } from '../../types';
 import CostsPanel, { ExpenseModal } from './CostsPanel';
 import { splitEqualShares, calculateTicketShares, type TicketItem } from './CostsPanel.helpers';
 import { resetFreezeAttempts } from './useFreezeMissingRates';
@@ -261,7 +261,9 @@ describe('CostsPanel — expense modal', () => {
     const submits = screen.getAllByRole('button', { name: 'Add expense' });
     await user.click(submits[submits.length - 1]);
 
-    await waitFor(() => expect(addToast).toHaveBeenCalledWith('Unknown error', 'error', undefined));
+    await waitFor(() => expect(addToast).toHaveBeenCalledWith(expect.stringContaining('We could not confirm whether this expense was saved.'), 'error', undefined));
+    expect(screen.getByRole('alert')).toHaveTextContent('Any uploaded receipts have been kept.');
+    expect(submits[submits.length - 1]).toBeDisabled();
     expect(screen.getByPlaceholderText('e.g. Dinner, souvenirs, gas…')).toBeInTheDocument();
     delete window.__addToast;
   });

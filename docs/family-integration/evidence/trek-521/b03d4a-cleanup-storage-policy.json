@@ -1,0 +1,60 @@
+{
+  "format": "family.cleanup-storage-policy-candidate.v1",
+  "unit": "B03d4a",
+  "complete": true,
+  "status": "qualified_locally",
+  "base_source": "931d51fc0eec666c0e580d6d84d8a1ee7a7d1baf",
+  "migration": "20261205172051_family_cleanup_storage_policy_guard.sql",
+  "live_schema": 249,
+  "candidate_schema": 250,
+  "hosted_changes": false,
+  "cleanup_admission_enabled": false,
+  "expiration_admitted": false,
+  "execution_ready": false,
+  "worker_source_unchanged": true,
+  "checks": 42,
+  "reference_barrier_regressions": 35,
+  "worker_and_observer_tests": 52,
+  "source_policy_tests": 27,
+  "local_advisor_new_findings": 0,
+  "versioned_Storage_deletion_qualified": false,
+  "policy_metadata_simulated_with_older_local_provider": true,
+  "private_proof": {
+    "path": "/private/tmp/family-b03d4-cleanup-policy-20261205/qualified-g/proof.json",
+    "bytes": 3947,
+    "sha256": "9fe4a7a744cb017dcbbe30ae4047abb3f571a912e87c806c325b771b74f5bcbd"
+  },
+  "live_readonly": {
+    "path": "/private/tmp/family-b03d4-cleanup-policy-20261205/live-readonly.json",
+    "bytes": 2278,
+    "sha256": "ad4f688298824cd19a4e0a1c015a973e5dd5990e6707a8ed0a4b460246f23f4c"
+  },
+  "cleanup_audit": {
+    "path": "/private/tmp/family-b03d4-cleanup-policy-20261205/cleanup-audit.json",
+    "bytes": 311,
+    "sha256": "01bd04b5c41aea67a8b07ebe4e00d688b8bfe5b8f35030c43ad70b77ecefb3ed"
+  },
+  "source_policy_test_log": {
+    "path": "/private/tmp/family-b03d4-cleanup-policy-20261205/source-policy-tests.log",
+    "bytes": 127,
+    "sha256": "9adc950e258002924516a0935add5b7b6a3bf5decf643f94fac8902c1be3e640"
+  },
+  "frozen_source_sha256": {
+    "supabase/migrations/20261205172051_family_cleanup_storage_policy_guard.sql": "1c3118f7b9002c0da9210004bacfd9662db4f013151880d319346f7d75d2dd31",
+    "supabase/rollback_family_cleanup_storage_policy_guard.sql": "f39c9b4529ec203e5983ff0d0af6fdd0f0063a2780a605d50469a102b837d599",
+    "supabase/tests/file_cleanup_storage_policy.py": "9f812fdda2ca9c536f05985626659c21415c05e7cca87a394760f54a5b1f037b",
+    "supabase/tests/file_day_retention_cleanup.py": "a04da5572545c640efd0946dd9c8a79a28bce3193c9b60c92b4f72853a3eeda4",
+    "supabase/functions/dispatch-storage-cleanup/index.ts": "f1fc5c8b6b3b26da30ae4d9f219b73a7dbc1f928dfeedf994b9d7b66009b0765",
+    "supabase/functions/dispatch-storage-cleanup/worker.ts": "85b566962c1610ac812effd1342e58e9bc66ffa7a4dbbb6a02f87c40609b0065",
+    "supabase/functions/dispatch-storage-cleanup/observe.ts": "f63709f6a8ce26c43d0335efbb8e404a3d0a9c46dfc39220d6b429da7f685f24"
+  },
+  "earlier_fixture_attempts_preserved": true,
+  "prior_full_local_run_preserved": "/private/tmp/family-b03d4-cleanup-policy-20261205/qualified-f/proof.json",
+  "live_release": {
+    "Cloudflare_version": "ba5c7ff6-f8fc-4c84-80db-bc089252b814",
+    "source_tag": "source-20261204-7d16dcb",
+    "schema": 249,
+    "cleanup_worker_version": 5
+  },
+  "next": "Bind the current hosted predecessor and qualified SQL to the controlled cleanup canary/recovery procedure; keep cron and expiration closed until separately admitted."
+}

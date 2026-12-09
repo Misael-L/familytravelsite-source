@@ -42,6 +42,11 @@ const attemptKeys = [
 const fail = () => {
   throw new Error('trip_file_upload_original_invalid')
 }
+export class TripFileUploadRequestFenceError extends Error {
+  constructor(readonly cause: unknown) {
+    super('trip_file_upload_request_fence_changed')
+  }
+}
 const sameKeys = (value: object, keys: readonly string[]) =>
   Object.keys(value).length === keys.length &&
   keys.every((key) => Object.prototype.hasOwnProperty.call(value, key))
@@ -165,12 +170,33 @@ export async function checkTripFileUploadAttempt(
  */
 export async function resumeTripFileUpload(
   owner: TripFileUploadOwner,
-  value: TripFileUploadAttempt
+  value: TripFileUploadAttempt,
+  requestFence?: () => Promise<void>
 ): Promise<{ fileId: string; storagePath: string }> {
   const operation = captureFamilyOperation()
+  if (requestFence !== undefined && typeof requestFence !== 'function') fail()
+  const fence = async () => {
+    if (!requestFence) return
+    try {
+      await operation.perform(requestFence)
+    } catch (error) {
+      // A failed host check is never the finalizer's object_missing response.
+      throw new TripFileUploadRequestFenceError(error)
+    }
+  }
+  // A compound host can recheck its exact source/sign-in and retained selection
+  // around each individual network request, including unsuccessful replies.
+  const request = async <T>(send: () => PromiseLike<T> | T): Promise<T> => {
+    if (requestFence) await fence()
+    try {
+      return await operation.perform(send)
+    } finally {
+      if (requestFence) await fence()
+    }
+  }
   const original = await operation.perform(() => checkTripFileUploadAttempt(owner, value))
   const finalize = () =>
-    operation.perform(() =>
+    request(() =>
       finalizePrivateUpload({
         kind: 'trip_file',
         path: original.storagePath,
@@ -188,9 +214,8 @@ export async function resumeTripFileUpload(
       error.status !== 404
     )
       throw error
-    const sb = getSupabaseBrowserClient()
-    const { error: uploadError } = await operation.perform(() =>
-      sb.storage.from(TRIP_FILES_BUCKET).upload(original.storagePath, original.blob, {
+    const { error: uploadError } = await request(() =>
+      getSupabaseBrowserClient().storage.from(TRIP_FILES_BUCKET).upload(original.storagePath, original.blob, {
         contentType: original.mimeType,
         upsert: false
       })

@@ -7,7 +7,7 @@ export type OriginalCommandEntry = {
   id: string;
   row: QueuedMutation;
   row_sha256: string;
-  state: 'pending' | 'committed' | 'cancelled';
+  state: 'pending' | 'committed' | 'cancelled' | 'proposed' | 'rejected' | 'superseded';
   proof: unknown;
 };
 export type OriginalCommandDomain =
@@ -20,7 +20,28 @@ export type OriginalCommandDomain =
   | 'booking_unit_reviews'
   | 'booking_lifecycle'
   | 'plan_governance'
-  | 'file_selection';
+  | 'file_selection'
+  | 'expense_commands'
+  | 'expense_reviews'
+  | 'receipt_commands'
+  | 'receipt_reviews'
+  | 'expense_bundles'
+  | 'expense_bundle_reviews'
+  | 'expense_fx_commands'
+  | 'expense_fx_reviews'
+  | 'expense_fx_deletions'
+  | 'expense_fx_delete_reviews'
+  | 'planning_governance'
+  | 'expense_planning_commands'
+  | 'expense_planning_deletions'
+  | 'expense_planning_delete_reviews'
+  | 'removal_copies'
+  | 'trip_planning_copies'
+  | 'trip_fx_copies'
+  | 'payment_commands'
+  | 'settlement_batches'
+  | 'payment_governance'
+  | 'settlement_governance';
 type Domains = Record<OriginalCommandDomain, OriginalCommandEntry[]>;
 const emptyDomains = (): Domains => ({
   booking_creation: [],
@@ -33,9 +54,122 @@ const emptyDomains = (): Domains => ({
   booking_lifecycle: [],
   plan_governance: [],
   file_selection: [],
+  expense_commands: [],
+  expense_reviews: [],
+  receipt_commands: [],
+  receipt_reviews: [],
+  expense_bundles: [],
+  expense_bundle_reviews: [],
+  expense_fx_commands: [],
+  expense_fx_reviews: [],
+  expense_fx_deletions: [],
+  expense_fx_delete_reviews: [],
+  planning_governance: [],
+  expense_planning_commands: [],
+  expense_planning_deletions: [],
+  expense_planning_delete_reviews: [],
+  removal_copies: [],
+  trip_planning_copies: [],
+  trip_fx_copies: [],
+  payment_commands: [],
+  settlement_batches: [],
+  payment_governance: [],
+  settlement_governance: [],
 });
 const object = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
-function validEntries(value: unknown, lifecycle = false): value is OriginalCommandEntry[] {
+function pendingProof(
+  proof: unknown,
+  lifecycle: boolean,
+  expense: boolean,
+  receipt: boolean | 'bundle' | 'fx' | 'fx-delete',
+  copy:
+    | boolean
+    | 'planning'
+    | 'counts'
+    | 'planning-governance'
+    | 'planning-delete'
+    | 'planning-delete-review'
+    | 'removal' = false
+) {
+  if (proof === null) return true;
+  if (copy === 'removal')
+    return (
+      object(proof) &&
+      Object.keys(proof).join(',') === 'format' &&
+      ['family.trip-planning-copy-attempt.v2', 'family.trip-planning-copy-cancellation-pending.v2'].includes(
+        String(proof.format)
+      )
+    );
+  if (copy === 'planning-delete' || copy === 'planning-delete-review')
+    return (
+      object(proof) &&
+      Object.keys(proof).join(',') === 'format' &&
+      ['family.expense-planning-delete-attempt.v2', 'family.expense-planning-delete-cancellation-pending.v2'].includes(
+        String(proof.format)
+      )
+    );
+  if (copy === 'planning-governance')
+    return (
+      object(proof) &&
+      Object.keys(proof).join(',') === 'format' &&
+      ['family.planning-governance-attempt.v1', 'family.planning-governance-cancellation-pending.v1'].includes(
+        String(proof.format)
+      )
+    );
+  if (copy === 'counts')
+    return (
+      object(proof) &&
+      Object.keys(proof).join(',') === 'format' &&
+      ['family.expense-planning-attempt.v1', 'family.expense-planning-cancellation-pending.v1'].includes(
+        String(proof.format)
+      )
+    );
+  if (copy === 'planning')
+    return (
+      object(proof) &&
+      Object.keys(proof).join(',') === 'format' &&
+      ['family.trip-planning-copy-attempt.v1', 'family.trip-planning-copy-cancellation-pending.v1'].includes(
+        String(proof.format)
+      )
+    );
+  if (copy)
+    return (
+      object(proof) && Object.keys(proof).join(',') === 'format' && proof.format === 'family.trip-fx-copy-attempt.v1'
+    );
+  return (
+    object(proof) &&
+    Object.keys(proof).sort().join(',') === 'format,previous_outcome' &&
+    object(proof.previous_outcome) &&
+    ((lifecycle && proof.format === 'family.booking-lifecycle-cancellation.v1') ||
+      (expense &&
+        proof.format ===
+          (receipt === 'fx'
+            ? 'family.expense-fx-cancellation.v1'
+            : receipt === 'fx-delete'
+              ? 'family.expense-fx-delete-cancellation.v1'
+              : receipt === 'bundle'
+                ? 'family.expense-bundle-cancellation.v1'
+                : receipt
+                  ? 'family.receipt-cancellation.v1'
+                  : 'family.expense-cancellation.v1')))
+  );
+}
+function validEntries(
+  value: unknown,
+  lifecycle = false,
+  expense = false,
+  review = false,
+  receipt: boolean | 'bundle' | 'fx' | 'fx-delete' = false,
+  copy:
+    | boolean
+    | 'planning'
+    | 'counts'
+    | 'planning-governance'
+    | 'planning-delete'
+    | 'planning-delete-review'
+    | 'removal' = false,
+  payment: false | 'direct' | 'governance' = false
+): value is OriginalCommandEntry[] {
   return (
     Array.isArray(value) &&
     value.length <= ORIGINAL_COMMAND_ARCHIVE_MAX_ROWS &&
@@ -49,14 +183,26 @@ function validEntries(value: unknown, lifecycle = false): value is OriginalComma
         /^[a-f0-9]{64}$/.test(e.row_sha256) &&
         object(e.row) &&
         e.row.id === e.id &&
-        ['pending', 'committed', 'cancelled'].includes(String(e.state)) &&
+        (copy === 'planning-delete'
+          ? ['pending', 'committed', 'cancelled', 'proposed']
+          : copy === 'planning-delete-review'
+            ? ['pending', 'committed', 'cancelled']
+            : copy === 'planning-governance'
+              ? ['pending', 'committed', 'cancelled', 'proposed', 'superseded']
+              : payment
+                ? payment === 'governance'
+                  ? ['pending', 'committed', 'cancelled', 'proposed', 'superseded']
+                  : ['pending', 'committed', 'cancelled']
+                : review
+                  ? ['pending', 'committed', 'cancelled', 'superseded']
+                  : expense
+                    ? ['pending', 'committed', 'cancelled', 'proposed', 'rejected']
+                    : ['pending', 'committed', 'cancelled']
+        ).includes(String(e.state)) &&
         (e.state === 'pending'
-          ? e.proof === null ||
-            (lifecycle &&
-              object(e.proof) &&
-              Object.keys(e.proof).sort().join(',') === 'format,previous_outcome' &&
-              e.proof.format === 'family.booking-lifecycle-cancellation.v1' &&
-              object(e.proof.previous_outcome))
+          ? review || payment
+            ? e.proof === null
+            : pendingProof(e.proof, lifecycle, expense, receipt, copy)
           : object(e.proof))
     )
   );
@@ -113,15 +259,194 @@ archiveFields.set('family.original-command-archive.v11', [
   'booking_lifecycle',
   'plan_governance',
 ]);
-archiveFields.set('family.original-command-archive.v12',[...bookingArchiveFields,'booking_lifecycle','plan_governance','file_selection']);
-function governanceDomains(domains:Domains){const {file_selection:_files,...legacy}=domains;return legacy;}
+archiveFields.set('family.original-command-archive.v12', [
+  ...bookingArchiveFields,
+  'booking_lifecycle',
+  'plan_governance',
+  'file_selection',
+]);
+const expenseArchiveFields: readonly OriginalCommandDomain[] = [
+  ...bookingArchiveFields,
+  'booking_lifecycle',
+  'plan_governance',
+  'file_selection',
+  'expense_commands',
+];
+archiveFields.set('family.original-command-archive.v13', expenseArchiveFields);
+archiveFields.set('family.original-command-archive.v14', [...expenseArchiveFields, 'expense_reviews']);
+archiveFields.set('family.original-command-archive.v15', [
+  ...expenseArchiveFields,
+  'expense_reviews',
+  'receipt_commands',
+  'receipt_reviews',
+]);
+archiveFields.set('family.original-command-archive.v16', [
+  ...archiveFields.get('family.original-command-archive.v15')!,
+  'expense_bundles',
+  'expense_bundle_reviews',
+]);
+const fxDomains = [
+  'expense_fx_commands',
+  'expense_fx_reviews',
+  'expense_fx_deletions',
+  'expense_fx_delete_reviews',
+] as const;
+archiveFields.set('family.original-command-archive.v17', [
+  ...archiveFields.get('family.original-command-archive.v16')!,
+  ...fxDomains,
+]);
+archiveFields.set('family.original-command-archive.v18', [
+  ...archiveFields.get('family.original-command-archive.v17')!,
+  'trip_fx_copies',
+]);
+export const paymentArchiveDomains = [
+  'payment_commands',
+  'settlement_batches',
+  'payment_governance',
+  'settlement_governance',
+] as const;
+archiveFields.set('family.original-command-archive.v19', [
+  ...archiveFields.get('family.original-command-archive.v18')!,
+  ...paymentArchiveDomains,
+]);
+archiveFields.set('family.original-command-archive.v20', [
+  ...archiveFields.get('family.original-command-archive.v19')!,
+  'trip_planning_copies',
+]);
+archiveFields.set('family.original-command-archive.v21', [
+  ...archiveFields.get('family.original-command-archive.v20')!,
+  'expense_planning_commands',
+]);
+archiveFields.set('family.original-command-archive.v22', [
+  ...archiveFields.get('family.original-command-archive.v21')!,
+  'planning_governance',
+]);
+export const expensePlanningDeleteArchiveDomains = [
+  'expense_planning_deletions',
+  'expense_planning_delete_reviews',
+] as const;
+archiveFields.set('family.original-command-archive.v23', [
+  ...archiveFields.get('family.original-command-archive.v22')!,
+  ...expensePlanningDeleteArchiveDomains,
+]);
+function requiredArchiveFields(format: string) {
+  const fields = archiveFields.get(format);
+  if (!fields) throw new Error('Original command archive predecessor is unavailable.');
+  return fields;
+}
+archiveFields.set('family.original-command-archive.v24', [
+  ...requiredArchiveFields('family.original-command-archive.v23'),
+  'removal_copies',
+]);
+function withoutPayments<T extends Partial<Domains>>(domains: T) {
+  const {
+    removal_copies: _removalCopies,
+    expense_planning_deletions: _planningDeletes,
+    expense_planning_delete_reviews: _planningDeleteReviews,
+    planning_governance: _planningGovernance,
+    expense_planning_commands: _planningCommands,
+    trip_planning_copies: _planningCopies,
+    payment_commands: _payments,
+    settlement_batches: _batches,
+    payment_governance: _paymentGovernance,
+    settlement_governance: _settlementGovernance,
+    ...older
+  } = domains;
+  return older;
+}
+function withoutCopies<T extends Partial<Domains>>(domains: T) {
+  const { trip_fx_copies: _copies, ...older } = domains;
+  return withoutPayments(older);
+}
+function withoutFx<T extends Partial<Domains>>(domains: T) {
+  const {
+    trip_fx_copies: _copies,
+    expense_fx_commands: _commands,
+    expense_fx_reviews: _reviews,
+    expense_fx_deletions: _deletions,
+    expense_fx_delete_reviews: _deleteReviews,
+    ...legacy
+  } = domains;
+  return withoutPayments(legacy);
+}
+function receiptDomains(domains: Domains) {
+  const { expense_bundles: _bundles, expense_bundle_reviews: _bundleReviews, ...legacy } = domains;
+  return withoutFx(legacy);
+}
+function expenseReviewDomains(domains: Domains) {
+  const {
+    expense_bundles: _bundles,
+    expense_bundle_reviews: _bundleReviews,
+    receipt_commands: _receipts,
+    receipt_reviews: _receiptReviews,
+    ...legacy
+  } = domains;
+  return withoutFx(legacy);
+}
+function expenseDomains(domains: Domains) {
+  const {
+    expense_bundles: _bundles,
+    expense_bundle_reviews: _bundleReviews,
+    receipt_commands: _receipts,
+    receipt_reviews: _receiptReviews,
+    expense_reviews: _reviews,
+    ...legacy
+  } = domains;
+  return withoutFx(legacy);
+}
+function fileDomains(domains: Domains) {
+  const {
+    expense_bundles: _bundles,
+    expense_bundle_reviews: _bundleReviews,
+    receipt_commands: _receipts,
+    receipt_reviews: _receiptReviews,
+    expense_reviews: _reviews,
+    expense_commands: _expenses,
+    ...legacy
+  } = domains;
+  return withoutFx(legacy);
+}
+function governanceDomains(domains: Domains) {
+  const {
+    expense_bundles: _bundles,
+    expense_bundle_reviews: _bundleReviews,
+    receipt_commands: _receipts,
+    receipt_reviews: _receiptReviews,
+    expense_reviews: _reviews,
+    file_selection: _files,
+    expense_commands: _expenses,
+    ...legacy
+  } = domains;
+  return withoutFx(legacy);
+}
 function lifecycleDomains(domains: Domains) {
-  const { plan_governance: _governance, file_selection:_files, ...legacy } = domains;
-  return legacy;
+  const {
+    expense_bundles: _bundles,
+    expense_bundle_reviews: _bundleReviews,
+    receipt_commands: _receipts,
+    receipt_reviews: _receiptReviews,
+    plan_governance: _governance,
+    file_selection: _files,
+    expense_commands: _expenses,
+    expense_reviews: _reviews,
+    ...legacy
+  } = domains;
+  return withoutFx(legacy);
 }
 function legacyDomains(domains: Domains) {
-  const { booking_lifecycle: _lifecycle, plan_governance: _governance, file_selection:_files, ...legacy } = domains;
-  return legacy;
+  const {
+    expense_bundles: _bundles,
+    expense_bundle_reviews: _bundleReviews,
+    receipt_commands: _receipts,
+    receipt_reviews: _receiptReviews,
+    booking_lifecycle: _lifecycle,
+    plan_governance: _governance,
+    file_selection: _files,
+    expense_commands: _expenses,
+    expense_reviews: _reviews,
+    ...legacy
+  } = domains;
+  return withoutFx(legacy);
 }
 function archiveDomains(a: Record<string, unknown>): Domains | null {
   if (a.format === 'family.booking-creation-archive.v1') {
@@ -136,8 +461,62 @@ function archiveDomains(a: Record<string, unknown>): Domains | null {
     !fields.every((key) =>
       validEntries(
         a[key],
-        ['family.original-command-archive.v10', 'family.original-command-archive.v11','family.original-command-archive.v12'].includes(String(a.format)) &&
-          key === 'booking_lifecycle'
+        [
+          'family.original-command-archive.v10',
+          'family.original-command-archive.v11',
+          'family.original-command-archive.v12',
+          'family.original-command-archive.v13',
+          'family.original-command-archive.v14',
+          'family.original-command-archive.v15',
+          'family.original-command-archive.v16',
+          'family.original-command-archive.v17',
+          'family.original-command-archive.v18',
+          'family.original-command-archive.v19',
+          'family.original-command-archive.v20',
+          'family.original-command-archive.v21',
+          'family.original-command-archive.v22',
+          'family.original-command-archive.v23',
+          'family.original-command-archive.v24',
+        ].includes(String(a.format)) && key === 'booking_lifecycle',
+        [
+          'expense_commands',
+          'receipt_commands',
+          'expense_bundles',
+          'expense_fx_commands',
+          'expense_fx_deletions',
+        ].includes(key),
+        [
+          'expense_reviews',
+          'receipt_reviews',
+          'expense_bundle_reviews',
+          'expense_fx_reviews',
+          'expense_fx_delete_reviews',
+        ].includes(key),
+        key === 'expense_fx_commands'
+          ? 'fx'
+          : key === 'expense_fx_deletions'
+            ? 'fx-delete'
+            : key === 'expense_bundles'
+              ? 'bundle'
+              : key === 'receipt_commands',
+        key === 'removal_copies'
+          ? 'removal'
+          : key === 'expense_planning_deletions'
+            ? 'planning-delete'
+            : key === 'expense_planning_delete_reviews'
+              ? 'planning-delete-review'
+              : key === 'planning_governance'
+                ? 'planning-governance'
+                : key === 'expense_planning_commands'
+                  ? 'counts'
+                  : key === 'trip_planning_copies'
+                    ? 'planning'
+                    : key === 'trip_fx_copies',
+        paymentArchiveDomains.includes(key as (typeof paymentArchiveDomains)[number])
+          ? key === 'payment_governance' || key === 'settlement_governance'
+            ? 'governance'
+            : 'direct'
+          : false
       )
     )
   )
@@ -252,6 +631,21 @@ function legacyArchive(
                   transport_route: domains.transport_route,
                 };
 }
+function expenseReviewArchiveRequired(domain: OriginalCommandDomain, prior: unknown, domains: Domains) {
+  return (
+    domain === 'expense_reviews' ||
+    prior === 'family.original-command-archive.v14' ||
+    domains.expense_reviews.length > 0
+  );
+}
+function receiptArchiveRequired(domain: OriginalCommandDomain, prior: unknown, domains: Domains) {
+  return (
+    ['receipt_commands', 'receipt_reviews'].includes(domain) ||
+    prior === 'family.original-command-archive.v15' ||
+    domains.receipt_commands.length > 0 ||
+    domains.receipt_reviews.length > 0
+  );
+}
 /** Merge one domain without normalizing or rewriting another protocol's original. */
 export function originalCommandMetadata(
   meta: unknown,
@@ -273,16 +667,91 @@ export function originalCommandMetadata(
     domain === 'plan_governance' ||
     prior === 'family.original-command-archive.v11' ||
     domains.plan_governance.length > 0;
-  const files=domain==='file_selection'||prior==='family.original-command-archive.v12'||domains.file_selection.length>0;
-  const archive = files ? {format:'family.original-command-archive.v12',...domains}: governance
-    ? { format: 'family.original-command-archive.v11', ...governanceDomains(domains) }
-    : lifecycle
-      ? { format: 'family.original-command-archive.v10', ...lifecycleDomains(domains) }
-      : conversion
-        ? { format: 'family.original-command-archive.v9', ...legacyDomains(domains) }
-        : ordinaryArchiveRequired(domains, prior)
-          ? { format: 'family.original-command-archive.v8', ...legacyDomains(domains) }
-          : legacyArchive(domains, prior, domain, entries);
+  const files =
+    domain === 'file_selection' || prior === 'family.original-command-archive.v12' || domains.file_selection.length > 0;
+  const expenses =
+    domain === 'expense_commands' ||
+    prior === 'family.original-command-archive.v13' ||
+    domains.expense_commands.length > 0;
+  const reviews = expenseReviewArchiveRequired(domain, prior, domains);
+  const receipts = receiptArchiveRequired(domain, prior, domains);
+  const bundles =
+    ['expense_bundles', 'expense_bundle_reviews'].includes(domain) ||
+    prior === 'family.original-command-archive.v16' ||
+    domains.expense_bundles.length > 0 ||
+    domains.expense_bundle_reviews.length > 0;
+  const fx =
+    fxDomains.includes(domain as (typeof fxDomains)[number]) ||
+    prior === 'family.original-command-archive.v17' ||
+    fxDomains.some((d) => domains[d].length > 0);
+  const copies =
+    domain === 'trip_fx_copies' || prior === 'family.original-command-archive.v18' || domains.trip_fx_copies.length > 0;
+  const payments =
+    paymentArchiveDomains.includes(domain as (typeof paymentArchiveDomains)[number]) ||
+    prior === 'family.original-command-archive.v19' ||
+    paymentArchiveDomains.some((d) => domains[d].length > 0);
+  const planningCopies =
+    domain === 'trip_planning_copies' ||
+    prior === 'family.original-command-archive.v20' ||
+    domains.trip_planning_copies.length > 0;
+  const planningCommands =
+    domain === 'expense_planning_commands' ||
+    prior === 'family.original-command-archive.v21' ||
+    domains.expense_planning_commands.length > 0;
+  const planningGovernance =
+    domain === 'planning_governance' ||
+    prior === 'family.original-command-archive.v22' ||
+    domains.planning_governance.length > 0;
+  const planningDeletes =
+    expensePlanningDeleteArchiveDomains.includes(domain as (typeof expensePlanningDeleteArchiveDomains)[number]) ||
+    prior === 'family.original-command-archive.v23' ||
+    expensePlanningDeleteArchiveDomains.some((d) => domains[d].length > 0);
+  const removalCopies =
+    domain === 'removal_copies' || prior === 'family.original-command-archive.v24' || domains.removal_copies.length > 0;
+  const { removal_copies: _removalCopies, ...preRemovalCopies } = domains;
+  const {
+    expense_planning_deletions: _deletions,
+    expense_planning_delete_reviews: _deleteReviews,
+    ...preDeletes
+  } = preRemovalCopies;
+  const { planning_governance: _planningGovernance, ...preGovernance } = preDeletes;
+  const { expense_planning_commands: _planningCommands, ...preCounts } = preGovernance;
+  const { trip_planning_copies: _planningCopies, ...prePlanning } = preCounts;
+  const archive = removalCopies
+    ? { format: 'family.original-command-archive.v24', ...domains }
+    : planningDeletes
+      ? { format: 'family.original-command-archive.v23', ...preRemovalCopies }
+      : planningGovernance
+        ? { format: 'family.original-command-archive.v22', ...preDeletes }
+        : planningCommands
+          ? { format: 'family.original-command-archive.v21', ...preGovernance }
+          : planningCopies
+            ? { format: 'family.original-command-archive.v20', ...preCounts }
+            : payments
+              ? { format: 'family.original-command-archive.v19', ...prePlanning }
+              : copies
+                ? { format: 'family.original-command-archive.v18', ...withoutPayments(domains) }
+                : fx
+                  ? { format: 'family.original-command-archive.v17', ...withoutCopies(domains) }
+                  : bundles
+                    ? { format: 'family.original-command-archive.v16', ...withoutFx(domains) }
+                    : receipts
+                      ? { format: 'family.original-command-archive.v15', ...receiptDomains(domains) }
+                      : reviews
+                        ? { format: 'family.original-command-archive.v14', ...expenseReviewDomains(domains) }
+                        : expenses
+                          ? { format: 'family.original-command-archive.v13', ...expenseDomains(domains) }
+                          : files
+                            ? { format: 'family.original-command-archive.v12', ...fileDomains(domains) }
+                            : governance
+                              ? { format: 'family.original-command-archive.v11', ...governanceDomains(domains) }
+                              : lifecycle
+                                ? { format: 'family.original-command-archive.v10', ...lifecycleDomains(domains) }
+                                : conversion
+                                  ? { format: 'family.original-command-archive.v9', ...legacyDomains(domains) }
+                                  : ordinaryArchiveRequired(domains, prior)
+                                    ? { format: 'family.original-command-archive.v8', ...legacyDomains(domains) }
+                                    : legacyArchive(domains, prior, domain, entries);
   const result: SyncMeta = {
     tripId: ORIGINAL_COMMAND_ARCHIVE_KEY,
     status: 'idle',

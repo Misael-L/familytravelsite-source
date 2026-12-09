@@ -48,12 +48,13 @@ interface TripFormModalProps {
   // Create returns the new trip (so we can attach members / upload the cover);
   // update resolves without a payload.
   onSave: (data: TripCreateRequest & { date_shift_mode?: DateShiftMode }) => Promise<{ trip?: Trip } | void> | void
-  trip: Trip | null
+  // Family has no legacy creator; editing never derives authority from this ID.
+  trip: (Omit<Trip, 'user_id'> & { user_id?: number }) | null
   onCoverUpdate?: (tripId: number, coverUrl: string | null) => void
 }
 
 type TripFormFields = { title: string; description: string; start_date: string; end_date: string; currency: string; reminder_days: number; day_count: number | '' }
-function tripPayload(formData: TripFormFields, trip: Trip | null, t: (key: string) => string): { payload?: TripPayload; error?: string } {
+function tripPayload(formData: TripFormFields, trip: TripFormModalProps['trip'], t: (key: string) => string): { payload?: TripPayload; error?: string } {
   const isEditing = !!trip
   const formError = tripFormError({ title: formData.title, startDate: formData.start_date, endDate: formData.end_date }, trip, t)
   if (formError) return { error: formError }

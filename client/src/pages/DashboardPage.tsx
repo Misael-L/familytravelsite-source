@@ -4,6 +4,7 @@ import Navbar from '../components/Layout/Navbar'
 import DemoWelcome from '../components/Demo/DemoWelcome'
 import TripFormModal from '../components/Trips/TripFormModal'
 import ConfirmDialog from '../components/shared/ConfirmDialog'
+import { FamilyRetainedTripCopyDialog } from '../integrations/family/FamilyRetainedTripCopyDialog'
 import CopyTripDialog from '../components/shared/CopyTripDialog'
 import CustomSelect from '../components/shared/CustomSelect'
 import PlaceAvatar from '../components/shared/PlaceAvatar'
@@ -254,7 +255,7 @@ function DashboardPageDesktop(): React.ReactElement {
     loadError, retryLoad, refreshQuietly,
     tripFilter, setTripFilter, viewMode, toggleViewMode,
     showForm, setShowForm, editingTrip, setEditingTrip,
-    deleteTrip, setDeleteTrip, copyTrip, setCopyTrip, familyCopy, copyBusy, copyRetry, applyCoverUpdate,
+    deleteTrip, setDeleteTrip, copyTrip, setCopyTrip, familyCopy, retainedCopy, acceptRetainedCopy, copyBusy, copyRetry, applyCoverUpdate,
     handleCreate, handleUpdate, confirmDelete, handleArchive, handleUnarchive, confirmCopy,
     search,
   } = useDashboard()
@@ -370,7 +371,7 @@ function DashboardPageDesktop(): React.ReactElement {
           danger
         />
       )}
-      {copyTrip && (
+      {copyTrip && (retainedCopy ? <FamilyRetainedTripCopyDialog tripId={copyTrip.id} tripTitle={copyTrip.title} onClose={() => setCopyTrip(null)} onCopied={acceptRetainedCopy}/> :
         <CopyTripDialog
           isOpen={!!copyTrip}
           tripTitle={copyTrip.title}

@@ -16,7 +16,7 @@ import type { BudgetParticipantFinal, ReceiptRead } from '@trek/shared'
 import { amountToInputString, currencyDecimals } from '../../utils/formatters'
 import { localIsoDate } from '../../utils/localDate'
 import type { ExpensePrefill } from './CostsPanel'
-import type { BudgetItem } from '../../types'
+import type { LegacyBudgetItem as BudgetItem } from '../../types'
 import type { CostsSettlement as Settlement } from './costsModel'
 import type { useTranslation } from '../../i18n'
 
@@ -321,11 +321,11 @@ export function receiptToPrefill(receipt: ReceiptRead, photos: File[]): ExpenseP
  * starts from its own seed.
  */
 export function expenseEditorFor(
-  booking: { editing: BudgetItem | null; prefill?: ExpensePrefill } | null,
+  booking: { editing: import('../../types').BudgetItem | null; prefill?: ExpensePrefill } | null,
   closeBooking: () => void,
   receipt: ExpensePrefill | null,
   closeReceipt: () => void,
-): { key: string; editing: BudgetItem | null; prefill?: ExpensePrefill; close: () => void } | null {
+): { key: string; editing: import('../../types').BudgetItem | null; prefill?: ExpensePrefill; close: () => void } | null {
   if (booking) return { key: 'booking', editing: booking.editing, prefill: booking.prefill, close: closeBooking }
   if (receipt) return { key: 'receipt', editing: null, prefill: receipt, close: closeReceipt }
   return null

@@ -1,0 +1,155 @@
+{
+  "format": "family.expense-review-recovery-qualification.v1",
+  "unit": "B04b3c3b",
+  "unit_complete": false,
+  "parent": "B04b3c3",
+  "parent_complete": false,
+  "client_date": "2026-12-05",
+  "source_basis": "2ca4b3acb224cf99d116f4e13730f394753ea864",
+  "local_stage": "/private/tmp/family-expense-review257-5_u0cr9j",
+  "production_schema": 252,
+  "local_schema": 257,
+  "new_migrations": 0,
+  "SQL_behavior_changed": false,
+  "backend_SDK_changed": false,
+  "hosted_operations": 0,
+  "source_published": false,
+  "execution_ready": false,
+  "normal_application_installs_recovery_UI": false,
+  "actual_complete_cohort_publication_qualified": false,
+  "normal_native_financial_editor_installed": false,
+  "durable_reviewer_runtime_implemented": true,
+  "real_GoTrue_qualified": false,
+  "real_PostgREST_qualified": false,
+  "real_browser_qualified": false,
+  "transport_environment": "actual SDK and website adapter with modeled browser RPC/Auth responses",
+  "storage_environment": "Dexie with fake IndexedDB; real transactions and reopen within that environment",
+  "lock_environment": "synthetic Web Locks",
+  "publication_environment": "host-required complete-publication callback, modeled in tests",
+  "validation": {
+    "website_tests": 787,
+    "website_test_files": 29,
+    "new_review_runtime_tests": 42,
+    "new_authenticated_adapter_tests": 4,
+    "client_typecheck": "passed (8 GiB Node heap)",
+    "scoped_lint_errors": 0,
+    "scoped_lint_warnings": 0,
+    "source_publication_tests": 49,
+    "carryover": "passed; 120 files,20 patches,55 additions"
+  },
+  "properties": [
+    "v14 review-only journal domain and superseded state; v13 executable predecessor preserved frozen and opaque",
+    "independent reviewer/author business originals and exact terminal receipt identity",
+    "native/current proposal admission rechecked before review; stale approval refuses and rejection preserves business original",
+    "retention before first authenticated request with no generic replay after reopen",
+    "explicit unknown retry under original sign-in; successor inspection/cancellation without rewriting original scope",
+    "durable cancellation before request, no business approval/rejection/withdrawal implied; lost replies remain recoverable",
+    "terminal committed/cancelled/superseded outcomes cannot regress or change receipt",
+    "complete current snapshot and staged guarded publication precede atomic journal/queue retirement",
+    "exclusive queue ownership spans publication and proof persistence; changed rows/journals/errors preserve original",
+    "review-specific read guard preserves other protocol dialects and blocks unrelated pending work",
+    "actual authenticated workspace exposes retained review actions; captured detail and separate complete publisher required",
+    "generic retained-work export and cache clear preserve review journal originals",
+    "normal startup/UI and hosted grants remain closed"
+  ],
+  "limitations": [
+    "B04b3c3b and its parent remain in progress",
+    "workspace still requires selected Trip; normal startup discovery/cold recovery and typed native financial UI remain",
+    "actual complete cohort publication still needs integration; callbacks here are modeled",
+    "dedicated expense-command recovery file remains command-only; complete financial/reviewer managed export is B04b3c3c",
+    "owned GoTrue/PostgREST and real-browser/cross-tab acceptance remain B04b3c3d",
+    "B04c-e editor/receipts/FX/settlements/paired release remain",
+    "TREK v5.2.2 deferred"
+  ],
+  "frozen_predecessor": {
+    "commit": "2ca4b3acb224cf99d116f4e13730f394753ea864",
+    "path": "client/src/db/originalCommandArchive.ts",
+    "sha256": "d6e6ecc39e50c4897eed404b153ce11d39b1b0fc0deb69b7186600879f796b3e",
+    "fixture": "client/tests/fixtures/originalCommandArchive-2ca4b3a.ts",
+    "transformation": "header and type-import path only; executable parser byte comparison passed"
+  },
+  "source_files": [
+    {
+      "path": "client/src/db/originalCommandArchive.ts",
+      "bytes": 15021,
+      "sha256": "6be4c13dcfa62226715efc94ccd08f56d23f199b50d901d8febe91828fb2943e"
+    },
+    {
+      "path": "client/src/integrations/family/plannerReadGuard.ts",
+      "bytes": 15619,
+      "sha256": "f1f183c724285f038f7613a0ac67b18a11cd67c2cbc850ab7e7ec8304dd3247c"
+    },
+    {
+      "path": "client/src/integrations/family/authenticatedExpenseWorkspace.ts",
+      "bytes": 10679,
+      "sha256": "9985b77bbe2c70ab5a7655418ed72cfe8dc8a584dec3ab576f400fe2dd54911b"
+    },
+    {
+      "path": "client/src/integrations/family/authenticatedExpenseWorkspace.test.ts",
+      "bytes": 19594,
+      "sha256": "63601bef1a19c1ac729f6a6e8f93f078aaa001e5715818836b1e1b51e5c35a2b"
+    },
+    {
+      "path": "client/src/integrations/family/expenseReviewOriginal.ts",
+      "bytes": 1479,
+      "sha256": "eaa1ecb5311281a097a8348dfe5d60c9f88635bc2094f38b552863d795884b8f"
+    },
+    {
+      "path": "client/src/integrations/family/expenseReviewArchive.ts",
+      "bytes": 5842,
+      "sha256": "20973c043b10a6ae877b26f4bb2ba56d409185e7f4ca07a0b37f8d974d8f29cd"
+    },
+    {
+      "path": "client/src/integrations/family/expenseReviewSession.ts",
+      "bytes": 15331,
+      "sha256": "95e198740a19ad23479aada16063fbd088bafaed14a30103decec32cf29b3b05"
+    },
+    {
+      "path": "client/src/integrations/family/expenseReviewSession.test.ts",
+      "bytes": 25120,
+      "sha256": "c1b1b80756074eccb521ec549dd1d40409e5770cc9f524da4358bc8fba9f3f35"
+    },
+    {
+      "path": "client/src/sync/mutationQueue.ts",
+      "bytes": 49842,
+      "sha256": "09a35fbbbb011af5ff38ad9ba2b77496ccce3f9d64072628721d875df73c527d"
+    },
+    {
+      "path": "client/tests/fixtures/originalCommandArchive-2ca4b3a.ts",
+      "bytes": 13929,
+      "sha256": "f0259464805f19aac99f0faffa1c8cbc03d5f4a8428e5e18affb9ef27b29477e"
+    }
+  ],
+  "check_artifacts": {
+    "website-tests.json": {
+      "path": "/private/tmp/family-expense-review257-5_u0cr9j/website-tests.json",
+      "sha256": "008f2f610ec8a3ee19c311098ac6fa1fb6825edf1b0b3cf175724481515acf8b"
+    },
+    "website-tests.log": {
+      "path": "/private/tmp/family-expense-review257-5_u0cr9j/website-tests.log",
+      "sha256": "b1d36a83624a693bf501a402959e0eb0e7969867cf09dc9d841359579c60646c"
+    },
+    "client-typecheck.log": {
+      "path": "/private/tmp/family-expense-review257-5_u0cr9j/client-typecheck.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "scoped-lint.log": {
+      "path": "/private/tmp/family-expense-review257-5_u0cr9j/scoped-lint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "carryover.log": {
+      "path": "/private/tmp/family-expense-review257-5_u0cr9j/carryover.log",
+      "sha256": "15aa971c157fa0a6ba722ee06b5b6e63d8ae46c6c6661cd09860e13cb75d63ba"
+    },
+    "component-source-tests.log": {
+      "path": "/private/tmp/family-expense-review257-5_u0cr9j/component-source-tests.log",
+      "sha256": "20e246b10260e358a3b8bb83063be2f7a5f86a943c10836a59b434f3170f3dd6"
+    },
+    "scoped-source-tests.log": {
+      "path": "/private/tmp/family-expense-review257-5_u0cr9j/scoped-source-tests.log",
+      "sha256": "da87fbda582e773e4a7c6a075e223da4a372f74a150d453f641dd4c510b38f78"
+    }
+  },
+  "next_unit": "B04b3c3b",
+  "next_work": "Actual complete planner publication, typed native controls and normal startup discovery/cold recovery"
+}

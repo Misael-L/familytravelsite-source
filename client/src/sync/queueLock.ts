@@ -18,7 +18,21 @@ export async function acquireQueueLock(
   required = false,
   signal?: AbortSignal
 ): Promise<(() => void) | null> {
-  const current = () => session.current() && !isEffectivelyOffline() && !signal?.aborted;
+  return acquireOriginalLock(session, mode, required, signal, true);
+}
+/** Exclusive own-device changes only. Callers must have no network dispatch path.
+ * The lock name remains shared with all online writers and financial recovery. */
+export function acquireLocalOriginalLock(session: Session, signal?: AbortSignal) {
+  return acquireOriginalLock(session, 'exclusive', true, signal, false);
+}
+async function acquireOriginalLock(
+  session: Session,
+  mode: LockMode,
+  required: boolean,
+  signal: AbortSignal | undefined,
+  online: boolean
+): Promise<(() => void) | null> {
+  const current = () => session.current() && (!online || !isEffectivelyOffline()) && !signal?.aborted;
   const fallback = async () => {
     if (!current()) return null;
     const rows = await session.db.mutationQueue.toArray();

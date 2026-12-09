@@ -731,5 +731,6 @@ const admin: TranslationStrings = {
   'admin.familyMaps.missingCredential':
     'Ennek a térképnek még családi hitelesítő adat kell, vagy kapcsold ki a kulcs törlése előtt.',
   'admin.familyMaps.clearCredentialConfirm': 'Törlöd ezt a kulcsot, és kikapcsolod a térképeket, amelyeknek kell?',
+  'admin.familyExport.tooLarge': 'Az export túl nagy az előkészítéshez. Nem töröltünk adatokat.',
 };
 export default admin;

@@ -1,4 +1,6 @@
+import { EXPENSE_UPLOAD_WITHDRAWAL_STORE, type ExpenseUploadWithdrawalRow } from './expenseUploadWithdrawalRows';
 import { FAMILY_FILE_UPLOAD_STORE, type FamilyFileUploadRow } from './familyFileUploadRows';
+import { EXPENSE_UPLOAD_SELECTION_STORE, type ExpenseUploadSelectionRow } from './expenseUploadSelectionRows';
 import { FAMILY_IMPORT_STORES, type FamilyImportJobRow, type FamilyImportDocumentRow, type FamilyImportItemRow } from './familyImportRows';
 import { BaseOfflineDb } from './baseOfflineDb';
 import { createTripCacheUpserts } from './createBulkUpsert';
@@ -16,9 +18,9 @@ import { isRetainedCommand, isProtectedQueueWork, protectsImportSources, Retaine
 import { isSupportedMutationFormat, MUTATION_SCHEMA_VERSION } from './queueFormat';
 import type { Ferrata, RoadtripPreferences, TourActivity, TourDraft, TourListItem, TourObstacleCheck, TourPackingLink, TourProvenance, TourVisit, TourWaypoint } from '@trek/shared';
 import Dexie, { type Table } from 'dexie';
-import type { Trip, Day, Place, PackingItem, TodoItem, BudgetItem, Reservation, TripFile, Accommodation, TripMember, Tag, Category } from '../types';
+import type { Trip, Day, Place, PackingItem, TodoItem, LegacyBudgetItem as BudgetItem, Reservation, TripFile, Accommodation, TripMember, Tag, Category } from '../types';
 
-const FAMILY_ORIGINAL_STORES = [...FAMILY_IMPORT_STORES, FAMILY_FILE_UPLOAD_STORE] as const;
+const FAMILY_ORIGINAL_STORES = [...FAMILY_IMPORT_STORES, FAMILY_FILE_UPLOAD_STORE, EXPENSE_UPLOAD_SELECTION_STORE, EXPENSE_UPLOAD_WITHDRAWAL_STORE] as const;
 
 /** TripMember enriched with tripId so we can index by trip. */
 export interface CachedTripMember extends TripMember {
@@ -353,6 +355,8 @@ type OfflineRows = {
 
 export class TrekOfflineDb extends BaseOfflineDb<OfflineRows> {
   familyFileUploads!: Table<FamilyFileUploadRow, string>;
+  familyExpenseUploads!: Table<ExpenseUploadSelectionRow, string>;
+  familyExpenseUploadWithdrawals!: Table<ExpenseUploadWithdrawalRow, string>;
   familyImportJobs!: Table<FamilyImportJobRow, string>;
   familyImportDocuments!: Table<FamilyImportDocumentRow, string>;
   familyImportItems!: Table<FamilyImportItemRow, string>;
@@ -438,6 +442,8 @@ export class TrekOfflineDb extends BaseOfflineDb<OfflineRows> {
     });
     // v16: write-once upload originals and outcomes survive cache eviction/logout.
     this.version(16).stores({ familyFileUploads: 'id, &requestId, tripId' });
+    this.version(17).stores({ familyExpenseUploads: 'id, &expenseId, tripId' });
+    this.version(18).stores({ familyExpenseUploadWithdrawals: 'id, tripId' });
     declaredNativeVersion = Math.round(this.verno * 10);
   }
 }

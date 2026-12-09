@@ -1,0 +1,72 @@
+{
+  "format": "family.expense-fx-observations269-evidence.v1",
+  "complete": true,
+  "source_basis": "d87f84546b980b85097871a28286f647e7bdd5ff",
+  "implementation_commit": "34b0ac2ec1688f9e1ba61e0d50e9c14264158000",
+  "unit": "B04c3",
+  "unit_complete": false,
+  "foundation_complete_locally": true,
+  "read_and_input_contracts_complete_locally": true,
+  "full_B04_complete": false,
+  "full_B04c_complete": false,
+  "local_target_schema": 269,
+  "local_database_version": 18,
+  "pending_financial_migrations": 17,
+  "validation": {
+    "SQL_checks": 308,
+    "FX_SQL_checks": 58,
+    "financial_SQL_checks": 87,
+    "receipt_SQL_checks": 56,
+    "preflight_SQL_checks": 33,
+    "bundle_transaction_SQL_checks": 74,
+    "SDK_tests": 358,
+    "SDK_test_files": 9,
+    "FX_contract_cases": 69,
+    "SDK_cases_against_actual_SQL": 69,
+    "actual_synthetic_PostgreSQL_descriptors": true,
+    "SDK_TypeScript": true,
+    "client_TypeScript": true,
+    "source_tests": 74,
+    "lint_errors": 0,
+    "lint_warnings": 6,
+    "runtime_lint_warnings": 0,
+    "original_projections": 321,
+    "original_rows": 306109,
+    "exact_unused_rollback": true,
+    "injected_failure_atomic": true,
+    "changed_used_later_dependent_and_trigger_rollback_refused": true,
+    "local_catalog_advisors": {
+      "new_definers": 0,
+      "unindexed_foreign_keys": 0
+    },
+    "owned_RAM_fixture_retired": true
+  },
+  "concurrent_cohort_lock": {
+    "actual_FX_trigger_wait_observed": true,
+    "same_root_Trip_row_lock_as_snapshot": true,
+    "actual_snapshot_function_used_as_holder": false,
+    "both_transactions_rolled_back": true
+  },
+  "actual_SQL_SDK_receipt": {
+    "path": "/private/tmp/family-expense-fx269-6d62c91d2e5adc183d1a/actual-SQL-SDK-verified.log",
+    "sha256": "e9084877c83e277b63a539c05bda049e29b7bfe04ef01dabbf807c80f8812eab"
+  },
+  "SQL_receipt": "/private/tmp/family-expense-fx269-6d62c91d2e5adc183d1a/proof.json",
+  "SQL_receipt_sha256": "2c7a746d6f25bf17fa8c1d35648b21ac8ba9ba2f1dc68e1d78d485150b346c56",
+  "source_scope_review": {
+    "path": "/private/tmp/family-expense-fx269-6d62c91d2e5adc183d1a/source-scope-review.json",
+    "sha256": "674cfa0092ca7384c24b90334bd818cf7bf30130477863156bc1a3adf46b121f",
+    "private_exclusions": 1292
+  },
+  "normal_financial_admission": false,
+  "new_FX_API_or_provider_intake": false,
+  "compiled_App_artifact_qualified_this_checkpoint": false,
+  "execution_ready": false,
+  "source_published": false,
+  "production_changed": false,
+  "production_status_newly_inspected": false,
+  "next_unit": "B04c3",
+  "next_work": "Continue B04c3 with observed FX command/review/outcome generations and atomic expense/FX/receipt publication; then durable client/App integration, copy/export and reference-race acceptance before B04d payments and B04e admission. TREK v5.2.2 remains deferred.",
+  "date": "2026-12-05",
+  "live_Auth_Storage_or_browser_qualified_this_checkpoint": false
+}

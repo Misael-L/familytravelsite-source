@@ -1,3 +1,4 @@
+import { ExactLinkedCosts } from '../../../../components/Budget/ExactLinkedCosts'
 import { BookingCompanionUnavailable } from '../../../../repo/plannerBookingPort';
 import { useBookingCompanionGuard } from '../../../../integrations/family/bookingFormScope';
 import { useState } from 'react'
@@ -35,7 +36,11 @@ interface MLinkedCostsProps {
  * trip's unlinked expenses to link one from. Same logic as the desktop block,
  * through useExpenseLinks.
  */
-export default function MLinkedCosts({ reservationId = null, placeId = null, hintKey, createDisabled, onCreate, onEdit }: MLinkedCostsProps) {
+export default function MLinkedCosts(props: Parameters<typeof LegacyMLinkedCosts>[0]) {
+ const exact=useTripStore(s=>s.familyCosts);
+ return exact?<ExactLinkedCosts reservationId={props.reservationId} placeId={props.placeId}/>:<LegacyMLinkedCosts {...props}/>;
+}
+function LegacyMLinkedCosts({ reservationId = null, placeId = null, hintKey, createDisabled, onCreate, onEdit }: MLinkedCostsProps) {
   const bookingGuard = useBookingCompanionGuard()
   const { t, locale } = useTranslation()
   const toast = useToast()

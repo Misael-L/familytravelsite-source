@@ -1,0 +1,78 @@
+{
+  "format": "family.expense-bundle-submission-qualification.v1",
+  "unit": "B04c2c3c2b",
+  "unit_complete": false,
+  "checkpoint_complete_locally": true,
+  "source_basis": "9b86272d0e215438b7c125d813cce1051d778acd",
+  "local_target_schema": 264,
+  "source_manifest": "/private/tmp/family-expense-bundle-submission264-2d7b237f81c7988d/current-source-manifest.json",
+  "source_manifest_sha256": "f709ca9d5ee15d9ec26abd94fe52abddf8a54bf519236351a0a6fe61c11610a4",
+  "source_reconciliation": "/private/tmp/family-expense-bundle-submission264-2d7b237f81c7988d/source-reconciliation.json",
+  "source_reconciliation_sha256": "ea669d0fdf8e85143f0b7b4f05b9bbe1ed22b255e7a3c386933b97447c67189f",
+  "validation": {
+    "client_files": 101,
+    "client_tests": 3239,
+    "new_bundle_submission_tests": 35,
+    "final_focus_tests": 35,
+    "client_TypeScript": true,
+    "client_TypeScript_heap_MiB": 8192,
+    "lint_errors": 0,
+    "new_file_lint_warnings": 0,
+    "shared_file_lint_warnings": 3,
+    "carryover_additions": 63,
+    "SDK_changed": false,
+    "SQL_changed": false,
+    "unknown_uploads_block_financial_retention": true,
+    "complete_receipt_generation_checked": true,
+    "upload_store_part_of_commit_guard": true,
+    "startup_recovery_does_not_dispatch_on_inspection": true
+  },
+  "fixture_sha256": "196b332ddfd4b834fc37c69c1baf38d0455297a258a74d454230973fc73792f8",
+  "normal_financial_admission": false,
+  "new_SQL_migrations": 0,
+  "SQL_replayed_this_checkpoint": false,
+  "real_GoTrue_auth": false,
+  "real_PostgREST_qualified": false,
+  "real_Storage_HTTP": false,
+  "real_browser_restart_qualified": false,
+  "combined_product_artifact_qualified": false,
+  "production_changed": false,
+  "production_status_newly_inspected": false,
+  "source_published": false,
+  "execution_ready": false,
+  "limitations": [
+    "The actual command state-machine, journal and planner wiring run against modeled IndexedDB/Web Locks/Auth/RPC/current-publication fixtures, using the unchanged schema264 SQL wire. This is not actual GoTrue/PostgREST/Storage HTTP or full App browser qualification.",
+    "This checkpoint submits registered-file commands only. Unresolved uploads block before financial retention and at publication. Positive bundle-specific pre-upload admission and durable ownership of the complete selected upload workflow remain unfinished.",
+    "The exact bundle is preserved before requests; unknown/late replies are inspected, never blindly replayed. Explicit same-sign-in retry rechecks observations. Current v2 financial/receipt and Files/Trip publication is required before archiving.",
+    "Versioned managed backend export and the exact combined product artifact remain unfinished. Ordinary Costs admission, hosted migrations and the paired production rollout remain B04e.",
+    "SQL, SDK, hosted permissions, Auth, Storage settings and production are unchanged; twelve financial migrations253-264 remain uninstalled. TREK v5.2.2 remains deferred."
+  ],
+  "verification_logs": {
+    "client-regression-qualified.log": {
+      "path": "/private/tmp/family-expense-bundle-submission264-2d7b237f81c7988d/client-regression-qualified.log",
+      "sha256": "67d84e4f029c6b011e64697db2a9b346b2f3347dc7ec0b5e66de114660e07c86"
+    },
+    "submission-final-tests.log": {
+      "path": "/private/tmp/family-expense-bundle-submission264-2d7b237f81c7988d/submission-final-tests.log",
+      "sha256": "401b18f19bfbb748734975f153bac47f73b3a94da16124bfec2bbfb8d932c395"
+    },
+    "client-types-complete.log": {
+      "path": "/private/tmp/family-expense-bundle-submission264-2d7b237f81c7988d/client-types-complete.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lint-qualified.json": {
+      "path": "/private/tmp/family-expense-bundle-submission264-2d7b237f81c7988d/lint-qualified.json",
+      "sha256": "235278ea583dacb9a189af8481e151769a2f08f1ff10deb0afdd129d8450547a"
+    },
+    "test-lint-final.json": {
+      "path": "/private/tmp/family-expense-bundle-submission264-2d7b237f81c7988d/test-lint-final.json",
+      "sha256": "0fa68d6d62ad38a984aae8f45773aeaa28095a193a325bd4437dcf62231d772b"
+    },
+    "carryover.log": {
+      "path": "/private/tmp/family-expense-bundle-submission264-2d7b237f81c7988d/carryover.log",
+      "sha256": "35c0f124db3b249c5a90da1a680a4f592982ffa0ca0a1bd8c914e3c4d3b286e4"
+    }
+  },
+  "qualification_receipt": "/private/tmp/family-expense-bundle-submission264-2d7b237f81c7988d/proof.json",
+  "qualification_receipt_sha256": "5464d1d51df0cbee96b6b71036a1027f65bca1ce202cf00c1b03ac69e8167f5b"
+}

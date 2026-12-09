@@ -1,3 +1,6 @@
+import { convertExpenseFxMinor } from '@family/backend/lib/costs/expenseFxFact'
+import { minorToDecimal } from '@family/backend/lib/costs/exactMoney'
+import { isExactBudgetItem, sumDecimalAmounts } from '../../utils/exactBudget'
 import type { AssignmentsMap, BudgetItem, Day, Reservation } from '../../types'
 import type { MoneyEntry } from '../../utils/formatters'
 import { bookedInTrip, inDisplayCurrency } from '../../hooks/useExchangeRates'
@@ -86,6 +89,16 @@ export function planCosts({ days, assignments, reservations, budgetItems, costsE
   }
 
   for (const item of budgetItems) {
+    if (isExactBudgetItem(item)) {
+      const {state,fx}=item.family_exact;
+      if (displayCurrency?.toUpperCase()===state.currency_code || !fx.target || fx.target.currency_code!==trip) {
+        add(dayOfExpense(item),{amount:item.total_price,currency:state.currency_code});
+      } else {
+        const converted=convertExpenseFxMinor(state.total_minor,fx);
+        add(dayOfExpense(item),{amount:minorToDecimal(converted.amount_minor,converted.minor_unit),currency:converted.currency_code});
+      }
+      continue;
+    }
     const amount = item.total_price || 0
     if (amount === 0) continue
     if (displayCurrency && inDisplayCurrency(item.currency, trip, displayCurrency)) {
@@ -107,8 +120,14 @@ export function planCosts({ days, assignments, reservations, budgetItems, costsE
  * being skipped by the formatter that only prints what is above zero.
  */
 function netByCurrency(entries: MoneyEntry[]): MoneyEntry[] {
+  if (entries.some(e=>typeof e.amount==='string')) {
+    if (entries.some(e=>typeof e.amount!=='string')) throw Error('Mixed exact/numeric plan money');
+    const sums=new Map<string,string>();
+    for(const e of entries)sums.set(e.currency,sumDecimalAmounts([sums.get(e.currency)??'0',e.amount as string]));
+    return [...sums].map(([currency,amount])=>({currency,amount}));
+  }
   const sums = new Map<string, number>()
-  for (const e of entries) sums.set(e.currency, (sums.get(e.currency) || 0) + e.amount)
+  for (const e of entries) {if(typeof e.amount!=='number') throw Error('Invalid numeric plan money');sums.set(e.currency, (sums.get(e.currency) || 0) + e.amount);}
   return [...sums].map(([currency, amount]) => ({ currency, amount }))
 }
 

@@ -1,3 +1,4 @@
+import type { ExpenseSnapshot } from '@family/backend/lib/costs/expenseSnapshot';
 import { stayAuthIdentity } from '@family/backend/supabase/stayRpc';
 import { useTripStore } from '../../store/tripStore';
 import { isEffectivelyOffline } from '../../sync/networkMode';
@@ -6,6 +7,8 @@ import type { BookingStayView } from './bookingStayContract';
 import { createBookingStayReader, createNativeStayReader } from './bookingStayRead';
 import { coherentStayQualificationEnabled } from './coherentStayQualification';
 import { serializeCompleteTripV4, type CompleteTripV4, type CompleteTripV4Data } from './completeTripV4';
+import { serializeCompleteTripV5, type CompleteTripV5 } from './completeTripV5';
+import { expenseReadQualificationEnabled } from './expenseReadQualification';
 import { getSupabaseUrl } from './legacy/data/supabase/env';
 import { checkedNativeStayView } from './nativeStayReadContract';
 import { guardedPlannerCache, plannerCacheDb } from './plannerCache';
@@ -14,7 +17,16 @@ import { guardedPlannerRead, type PlannerReadGuard } from './plannerReadGuard';
 import { FamilyApiError, type FamilyFrontendRepository } from './repository';
 import { stayJson } from './stayContract';
 type Ancillary = Omit<CompleteTripV4Data, 'core' | 'native_stay_format'>;
-type Loader = (core: BookingStayView, fence: () => Promise<void>, guard: PlannerReadGuard) => Promise<Ancillary>;
+type Loader = (
+  core: BookingStayView,
+  fence: () => Promise<void>,
+  guard: PlannerReadGuard
+) => Promise<
+  | Ancillary
+  | (Omit<Ancillary, 'companions'> & {
+      companions: Omit<Ancillary['companions'], 'expenses' | 'shares' | 'payers'>;
+    })
+>;
 /** Explicit producer for one canonical core plus independently validated ancillary modules. Does not install native ports. */
 export function createCoherentTripCapture(
   repo: FamilyFrontendRepository,
@@ -24,6 +36,10 @@ export function createCoherentTripCapture(
     read?: ReturnType<typeof createBookingStayReader>;
     nativeRead?: ReturnType<typeof createNativeStayReader>;
     auth?: typeof stayAuthIdentity;
+    expenseRead?: (
+      trip: string,
+      signal?: AbortSignal
+    ) => Promise<{ snapshot: ExpenseSnapshot; fence: () => Promise<void> }>;
   } = {}
 ) {
   if (options.read && options.nativeRead) throw new Error('Select exactly one coherent core dialect.');
@@ -31,7 +47,12 @@ export function createCoherentTripCapture(
     now = options.now ?? Date.now,
     read = options.read ?? createBookingStayReader(repo),
     auth = options.auth ?? stayAuthIdentity;
-  return async (selector: number | string, load: Loader, signal?: AbortSignal, inherited?: PlannerReadGuard) => {
+  return async (
+    selector: number | string,
+    load: Loader,
+    signal?: AbortSignal,
+    inherited?: PlannerReadGuard
+  ) => {
     if (!coherentStayQualificationEnabled())
       throw new Error('Coherent capture requires the explicit local qualification build.');
     const readSession = captureReadSession(),
@@ -69,7 +90,8 @@ export function createCoherentTripCapture(
       check();
       const currentAuth = await auth();
       check();
-      if (stayJson(currentAuth) !== stayJson(opening) || currentAuth.user_id !== session.userId) throw blocked();
+      if (stayJson(currentAuth) !== stayJson(opening) || currentAuth.user_id !== session.userId)
+        throw blocked();
       const current = await repo.session();
       check();
       if (
@@ -96,34 +118,53 @@ export function createCoherentTripCapture(
           layer: 'published' as const,
         };
         const lease = await guardedPlannerCache(guard, origin, scope, { now, blocked, fence: local });
-        let committed: CompleteTripV4 | undefined;
+        let committed: CompleteTripV4 | CompleteTripV5 | undefined;
         try {
           const native = options.nativeRead
             ? checkedNativeStayView(await options.nativeRead(trip, signal), scope)
             : null;
           const core = structuredClone(native ? native.core : await read(trip, signal));
           await fence();
-          const ancillary = await load(structuredClone(core), fence, guard);
-          await fence();
-          if ('core' in ancillary || 'native_stay_format' in ancillary)
+          if (options.expenseRead && !expenseReadQualificationEnabled()) throw blocked();
+          const financial = options.expenseRead ? await options.expenseRead(trip, signal) : null;
+          const verify = async () => {
+            await fence();
+            if (financial) {
+              await financial.fence();
+              if (financial.snapshot.scope.session_id !== opening.session_id) throw blocked();
+            }
+          };
+          await verify();
+          const ancillary = await load(structuredClone(core), verify, guard);
+          await verify();
+          if ('core' in ancillary || 'native_stay_format' in ancillary || 'expenses' in ancillary)
             throw new Error('Ancillary reads cannot replace the canonical core.');
-          const envelope = await serializeCompleteTripV4({
+          const serialize = financial ? serializeCompleteTripV5 : serializeCompleteTripV4;
+          const envelope = await serialize({
             source: origin,
             scope,
             ownership: lease.completeOwnership(),
             capturedAt,
             verifiedAt: now(),
-            data: { ...ancillary, core, ...(native ? { native_stay_format: native.format } : {}) },
+            data: {
+              ...ancillary,
+              core,
+              ...(financial ? { expenses: financial.snapshot } : {}),
+              ...(native ? { native_stay_format: native.format } : {}),
+            },
           });
-          await fence();
+          await verify();
           await lease.commitComplete(envelope);
           committed = envelope;
-          await fence();
-          return { envelope, fence, originalIntentFence };
+          await verify();
+          return { envelope, fence: verify, originalIntentFence };
         } catch (error) {
           if (committed) await withdrawCompleteTripGeneration(plannerCacheDb, committed);
           const e = error as { status?: number; code?: string };
-          if (!committed && (e?.status === 401 || e?.status === 403 || ['42501', 'PGRST301'].includes(e?.code ?? '')))
+          if (
+            !committed &&
+            (e?.status === 401 || e?.status === 403 || ['42501', 'PGRST301'].includes(e?.code ?? ''))
+          )
             await lease.evict();
           throw error;
         }

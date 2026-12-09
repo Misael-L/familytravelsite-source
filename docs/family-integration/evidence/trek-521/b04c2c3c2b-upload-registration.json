@@ -1,0 +1,105 @@
+{
+  "format": "family.expense-upload-registration-qualification.v1",
+  "unit": "B04c2c3c2b",
+  "unit_complete": false,
+  "checkpoint_complete_locally": true,
+  "source_basis": "db0743d88537c583464edfc0af2ba0c6fc51859a",
+  "local_target_schema": 265,
+  "local_database_version": 17,
+  "production_schema_recorded": 252,
+  "source_manifest": "/private/tmp/family-expense-upload-registration265-89a64e28c4deac85/source-manifest.json",
+  "source_manifest_sha256": "6512d14336f7db7567e5224781f1a74a4d4bdc6221432e49ab51db12540fc9ca",
+  "validation": {
+    "client_files": 112,
+    "client_tests": 3460,
+    "SDK_files": 20,
+    "SDK_tests": 496,
+    "new_registration_tests": 28,
+    "new_authenticated_registration_tests": 2,
+    "new_SDK_request_fence_tests": 10,
+    "client_TypeScript": true,
+    "SDK_TypeScript": true,
+    "client_TypeScript_heap_MiB": 8192,
+    "scoped_source_tests": 22,
+    "component_source_tests": 27,
+    "lint_errors": 0,
+    "shared_file_lint_warnings": 1,
+    "new_file_lint_warnings": 0,
+    "carryover_additions": 65,
+    "SQL_changed": false,
+    "shared_SDK_changed": true,
+    "new_SQL_checks": 0,
+    "registration_results_retained_before_next_file": true,
+    "lost_replies_and_local_write_failure_keep_originals": true,
+    "partial_cold_successor_recovery": true,
+    "source_account_session_Trip_and_client_fences": true,
+    "each_network_request_fenced_before_and_after": true,
+    "host_fence_error_cannot_authorize_upload": true,
+    "upsert_false": true,
+    "financial_original_prepared": false,
+    "current_file_publication_required": true
+  },
+  "verification_logs": {
+    "client-tests-qualified.log": {
+      "path": "/private/tmp/family-expense-upload-registration265-89a64e28c4deac85/client-tests-qualified.log",
+      "sha256": "7556eca43b142c6ae870e1186ec9daedf05e502ae0feed5a9d3d4ddedc87fc93"
+    },
+    "SDK-tests-qualified.log": {
+      "path": "/private/tmp/family-expense-upload-registration265-89a64e28c4deac85/SDK-tests-qualified.log",
+      "sha256": "4f79dcae057e34a7be240468710e4cf306e05ef1ebd755092385cbe74541591f"
+    },
+    "client-types.log": {
+      "path": "/private/tmp/family-expense-upload-registration265-89a64e28c4deac85/client-types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "SDK-types.log": {
+      "path": "/private/tmp/family-expense-upload-registration265-89a64e28c4deac85/SDK-types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lint.json": {
+      "path": "/private/tmp/family-expense-upload-registration265-89a64e28c4deac85/lint.json",
+      "sha256": "a8fa5c95386902975e15706a75bfb208d2209eb469502188c92ab96946c7fc60"
+    },
+    "carryover.log": {
+      "path": "/private/tmp/family-expense-upload-registration265-89a64e28c4deac85/carryover.log",
+      "sha256": "50e99277b253ad74c4ad5a0ce863b7f89f0fdb63bc2f7763d70795e507a7c5ff"
+    },
+    "scoped-source.log": {
+      "path": "/private/tmp/family-expense-upload-registration265-89a64e28c4deac85/scoped-source.log",
+      "sha256": "b693739bc04c2c9c9834815f25a5fcac5a9b1fcc6f6c38fd3db0733c5ea6f24d"
+    },
+    "component-source.log": {
+      "path": "/private/tmp/family-expense-upload-registration265-89a64e28c4deac85/component-source.log",
+      "sha256": "737003aaac8e3592ed84c2a3ecd5464170a950408e3a07722e3af79f576ee3a8"
+    },
+    "SQL-source-reconciliation.json": {
+      "path": "/private/tmp/family-expense-upload-registration265-89a64e28c4deac85/SQL-source-reconciliation.json",
+      "sha256": "93763eaed5c7a34046eee1765ada72eed5b1abdc13ac49a4147ee5b7b2a8ea8c"
+    }
+  },
+  "new_SQL_migrations": 0,
+  "thirteen_financial_migrations_uninstalled": true,
+  "new_application_grants": false,
+  "normal_financial_admission": false,
+  "real_GoTrue_auth": false,
+  "real_PostgREST_qualified": false,
+  "real_Storage_HTTP": false,
+  "real_browser_restart_qualified": false,
+  "combined_product_artifact_qualified": false,
+  "production_changed": false,
+  "production_status_newly_inspected": false,
+  "source_published": false,
+  "execution_ready": false,
+  "limitations": [
+    "Explicit registration is locally integrated through the authenticated bundle workspace. Progress is historical and requires a current Files read. Files stay registered rather than confirmed; no expense command, complete publication, deletion or cleanup is performed.",
+    "Host cases use modeled Auth/preflight/IndexedDB/Web Locks and actual upload algorithms with closed transports. Shared SDK cases use the actual SDK against closed HTTP fixtures. Actual GoTrue/PostgREST/Storage and full App browser acceptance remain unfinished.",
+    "A successor may explicitly register the original retained byte paths under fresh current admission; the stored selection/session remains exact. This never dispatches an existing financial original under a new sign-in.",
+    "Only an actual finalizer object_missing/404 permits a write-once upload. Before/after request fences are distinct from server replies, including guard errors with matching object_missing codes. Lost replies and failed local writes require explicit finalizer-first recovery, never automatic resend or replacement paths.",
+    "Whole-selection startup/selected UI, exactly-once financial handoff, scoped current-publication exemption, terminal parent resolution, managed exports and full artifact acceptance remain unfinished. B04e still owns ordinary Costs admission and paired rollout.",
+    "The optional SDK guard preserves the two-argument default and original formats. Prior source/test addition bindings are retained in carryover history. PostgreSQL and Edge source is unchanged; SQL-source reconciliation explicitly identifies the changed carryover metadata instead of claiming its old complete source manifest unchanged.",
+    "The initial client type check hit the default4GiB heap limit. Both TypeScript checks pass on the final code, with the established8GiB client heap. Earlier pre-fix test runs remain unpromoted; qualification binds the corrected guard-error handling.",
+    "No hosted permission, Auth/Storage setting, QA, source publication or deployment changed. Actual native admission remains closed. TREK v5.2.2 remains deferred."
+  ],
+  "qualification_receipt": "/private/tmp/family-expense-upload-registration265-89a64e28c4deac85/proof.json",
+  "qualification_receipt_sha256": "9c2aeab7f4a84443c016e520c4a91a312f279e5d0aab958dc376d1e61ade5ed9"
+}

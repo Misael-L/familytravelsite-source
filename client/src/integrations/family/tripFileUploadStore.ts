@@ -6,98 +6,26 @@ import {
 } from '@family/backend/supabase/tripFileUploadAttempt';
 import type { FamilyFileUploadRow } from '../../db/familyFileUploadRows';
 import { offlineSourceOwner } from '../../db/offlineDb';
-import type { SourceDatabaseOwner } from '../../db/sourceDatabase';
 import { captureReadSession } from '../../sync/readSession';
 import { captureWriteSession } from '../../sync/writeSession';
+import { parseExpenseUploadSelectionRow } from './expenseUploadSelectionContract';
+import { hasPendingExpenseUploadSelection, withdrawnExpenseUploadIds } from './expenseUploadSelectionState';
 import { FamilyApiError, type FamilyFrontendRepository } from './repository';
+import {
+  FILE_UPLOAD_MAX_ORIGINALS,
+  FILE_UPLOAD_MAX_RETAINED_BYTES,
+  checkedUploadRow,
+  descriptor,
+  originalKey,
+} from './tripFileUploadRowContract';
 
-export const FILE_UPLOAD_MAX_ORIGINALS = 64;
-export const FILE_UPLOAD_MAX_RETAINED_BYTES = 256 * 1024 * 1024;
+export { FILE_UPLOAD_MAX_ORIGINALS, FILE_UPLOAD_MAX_RETAINED_BYTES } from './tripFileUploadRowContract';
 const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/;
-const keys = [
-  'format',
-  'id',
-  'requestId',
-  'owner',
-  'tripId',
-  'createdAt',
-  'original',
-  'originalKey',
-  'state',
-  'result',
-];
 const fail = (message = 'The retained upload is unsupported or changed. Its original was preserved.'): never => {
   throw new FamilyApiError(409, 'file_upload_recovery', message);
 };
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
-/** Fixed order binds metadata as well as bytes. Blob content is checked separately. */
-function descriptor(original: TripFileUploadAttempt) {
-  return JSON.stringify([
-    original.format,
-    original.id,
-    original.owner.source,
-    original.owner.userId,
-    original.owner.familyId,
-    original.owner.personId,
-    original.owner.tripId,
-    original.storagePath,
-    original.originalName,
-    original.mimeType,
-    original.sizeBytes,
-    original.sha256,
-  ]);
-}
-async function originalKey(original: TripFileUploadAttempt) {
-  return Array.from(
-    new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(descriptor(original)))),
-    (b) => b.toString(16).padStart(2, '0')
-  ).join('');
-}
-
-function checkedUploadRow(row: FamilyFileUploadRow, sourceOwner: SourceDatabaseOwner, owner: TripFileUploadOwner) {
-  if (
-    !row ||
-    Object.keys(row).length !== keys.length ||
-    keys.some((key) => !Object.prototype.hasOwnProperty.call(row, key)) ||
-    row.format !== 'family.retained-trip-file.v1' ||
-    !same(row.owner, sourceOwner) ||
-    ![row.id, row.requestId, row.tripId].every((value) => typeof value === 'string' && uuid.test(value)) ||
-    !Number.isSafeInteger(row.createdAt) ||
-    row.createdAt < 1 ||
-    !/^[a-f0-9]{64}$/.test(row.originalKey) ||
-    !['retained', 'registered', 'confirmed'].includes(row.state)
-  )
-    fail();
-  checkedUploadPayload(row, owner);
-  if (row.state === 'retained') {
-    if (row.result !== null) fail();
-  } else if (
-    !row.result ||
-    Object.keys(row.result).length !== 2 ||
-    !uuid.test(row.result.fileId) ||
-    row.result.storagePath !== row.original.storagePath
-  )
-    fail();
-  return row;
-}
-function checkedUploadPayload(row: FamilyFileUploadRow, owner: TripFileUploadOwner) {
-  const original = row.original;
-  if (
-    !original ||
-    original.format !== 'family.trip-file-upload.v1' ||
-    row.id !== original.id ||
-    row.tripId !== original.owner?.tripId ||
-    !same(original.owner, { ...owner, tripId: row.tripId }) ||
-    !(original.blob instanceof Blob) ||
-    original.blob.size !== original.sizeBytes ||
-    original.blob.type !== original.mimeType ||
-    !Number.isSafeInteger(original.sizeBytes) ||
-    original.sizeBytes < 1
-  )
-    fail();
-}
-
-/** No replay, deletion or remote write. All asynchronous checks occur outside short IDB transactions. */
+/** No replay, deletion or remote write. Blob checks occur outside short IDB transactions. */
 export async function openTripFileUploadStore(repo: FamilyFrontendRepository, tripId: string) {
   const local = captureReadSession(),
     context = repo.captureContext(tripId, { revision: false });
@@ -140,7 +68,21 @@ export async function openTripFileUploadStore(repo: FamilyFrontendRepository, tr
     check();
     return row;
   };
+  const inactive = () => withdrawnExpenseUploadIds(db, tripId, repo.knownViews()?.ids.register('trip', tripId) ?? 0);
+  const active = async (id: string) => {
+    check();
+    if ((await inactive()).has(id)) fail('This receipt selection was cancelled. Its originals are preserved.');
+    check();
+  };
   return {
+    inactive,
+    assertActive: active,
+    assertIndependent: async (id: string) => {
+      await active(id);
+      const parents = (await db.familyExpenseUploads.toArray()).map(parseExpenseUploadSelectionRow);
+      if (parents.some((p) => p.original.uploads.some((ref) => ref.id === id)))
+        fail('Recover the whole expense receipt selection. Its originals are preserved.');
+    },
     owner,
     check,
     read,
@@ -150,13 +92,64 @@ export async function openTripFileUploadStore(repo: FamilyFrontendRepository, tr
       check();
       return original;
     },
+    /** Prepare metadata only. The compound selection store commits this row and
+     * its parent together before any result is available for a network send. */
+    prepareRow: async (requestId: string, value: TripFileUploadAttempt): Promise<FamilyFileUploadRow> => {
+      write();
+      if (!uuid.test(requestId)) fail();
+      const original = await checkTripFileUploadAttempt(owner, value),
+        key = await originalKey(original);
+      write();
+      return {
+        format: 'family.retained-trip-file.v1',
+        id: original.id,
+        requestId,
+        owner: sourceOwner,
+        tripId,
+        createdAt: Date.now(),
+        original,
+        originalKey: key,
+        state: 'retained',
+        result: null,
+      };
+    },
+    assertBatchAdmission: (
+      rows: FamilyFileUploadRow[],
+      added: FamilyFileUploadRow[],
+      inactiveIds: ReadonlySet<string> = new Set()
+    ) => {
+      write();
+      for (const row of [...rows, ...added]) checked(row);
+      if (!added.length || added.some((r) => r.tripId !== tripId || r.state !== 'retained')) fail();
+      if (rows.some((row) => row.tripId === tripId && row.state !== 'confirmed' && !inactiveIds.has(row.id)))
+        fail('Resolve the retained upload before starting another selection for this Trip.');
+      const all = [...rows, ...added];
+      if (new Set(all.map((r) => r.id)).size !== all.length || new Set(all.map((r) => r.requestId)).size !== all.length)
+        fail();
+      if (
+        all.length > FILE_UPLOAD_MAX_ORIGINALS ||
+        all.reduce((sum, r) => sum + r.original.sizeBytes, 0) > FILE_UPLOAD_MAX_RETAINED_BYTES
+      )
+        fail('Retained uploads have reached this device’s bound. Nothing was uploaded or removed.');
+    },
     assertSettled: async () => {
       check();
-      const rows = await table.toArray();
+      if (await hasPendingExpenseUploadSelection(db, tripId, repo.knownViews()?.ids.register('trip', tripId) ?? 0))
+        throw new FamilyApiError(
+          409,
+          'expense_upload_pending',
+          'Resolve the retained expense receipt selection first.'
+        );
+      const inactiveIds = await inactive(),
+        rows = await table.toArray();
       for (const row of rows) {
         checked(row);
-        if (row.tripId === tripId && row.state !== 'confirmed')
-          throw new FamilyApiError(409, 'file_upload_pending', 'Resolve the retained upload before editing file metadata.');
+        if (row.tripId === tripId && row.state !== 'confirmed' && !inactiveIds.has(row.id))
+          throw new FamilyApiError(
+            409,
+            'file_upload_pending',
+            'Resolve the retained upload before editing file metadata.'
+          );
       }
       check();
     },
@@ -174,45 +167,51 @@ export async function openTripFileUploadStore(repo: FamilyFrontendRepository, tr
       const original = await checkTripFileUploadAttempt(owner, value),
         key = await originalKey(original);
       write();
-      const result = await db.transaction('rw', table, async () => {
-        write();
-        const rows = await table.toArray();
-        for (const row of rows) checked(row); // Unknown generations forbid admission, never cleanup.
-        const previous = rows.find((row) => row.requestId === requestId);
-        if (previous) {
+      const result = await db.transaction(
+        'rw',
+        [table, db.familyExpenseUploads, db.familyExpenseUploadWithdrawals, db.mutationQueue, db.syncMeta],
+        async () => {
+          write();
+          const inactiveIds = await inactive(),
+            rows = await table.toArray();
+          for (const row of rows) checked(row); // Unknown generations forbid admission, never cleanup.
+          const previous = rows.find((row) => row.requestId === requestId);
+          if (previous) {
+            if (inactiveIds.has(previous.id)) fail();
+            if (
+              previous.tripId !== tripId ||
+              previous.originalKey !== key ||
+              descriptor(previous.original) !== descriptor(original)
+            )
+              fail();
+            return previous.id;
+          }
+          if (rows.some((row) => row.tripId === tripId && row.state !== 'confirmed' && !inactiveIds.has(row.id)))
+            fail('Resolve the retained upload before starting another file for this Trip.');
           if (
-            previous.tripId !== tripId ||
-            previous.originalKey !== key ||
-            descriptor(previous.original) !== descriptor(original)
+            rows.length >= FILE_UPLOAD_MAX_ORIGINALS ||
+            rows.reduce((sum, row) => sum + row.original.blob.size, original.blob.size) > FILE_UPLOAD_MAX_RETAINED_BYTES
           )
-            fail();
-          return previous.id;
+            fail('Retained uploads have reached this device’s bound. Nothing was uploaded or removed.');
+          await table.add({
+            format: 'family.retained-trip-file.v1',
+            id: original.id,
+            requestId,
+            owner: sourceOwner,
+            tripId,
+            createdAt: Date.now(),
+            original,
+            originalKey: key,
+            state: 'retained',
+            result: null,
+          });
+          write();
+          return original.id;
         }
-        if (rows.some((row) => row.tripId === tripId && row.state !== 'confirmed'))
-          fail('Resolve the retained upload before starting another file for this Trip.');
-        if (
-          rows.length >= FILE_UPLOAD_MAX_ORIGINALS ||
-          rows.reduce((sum, row) => sum + row.original.blob.size, original.blob.size) > FILE_UPLOAD_MAX_RETAINED_BYTES
-        )
-          fail('Retained uploads have reached this device’s bound. Nothing was uploaded or removed.');
-        await table.add({
-          format: 'family.retained-trip-file.v1',
-          id: original.id,
-          requestId,
-          owner: sourceOwner,
-          tripId,
-          createdAt: Date.now(),
-          original,
-          originalKey: key,
-          state: 'retained',
-          result: null,
-        });
-        write();
-        return original.id;
-      });
+      );
       return read(result); // Durable read-back and byte hash before any caller may send it.
     },
-    ...outcomeMethods({ db, table, read, write, checked }),
+    ...outcomeMethods({ db, table, read, write, checked, active }),
   };
 }
 type OutcomeContext = {
@@ -221,11 +220,13 @@ type OutcomeContext = {
   read: (id: string) => Promise<FamilyFileUploadRow>;
   write: () => void;
   checked: (row: FamilyFileUploadRow) => FamilyFileUploadRow;
+  active: (id: string) => Promise<void>;
 };
-function outcomeMethods({ db, table, read, write, checked }: OutcomeContext) {
+function outcomeMethods({ db, table, read, write, checked, active }: OutcomeContext) {
   return {
     registered: async (id: string, key: string, result: NonNullable<FamilyFileUploadRow['result']>) => {
       write();
+      await active(id);
       const before = await read(id);
       if (
         before.originalKey !== key ||
@@ -237,33 +238,44 @@ function outcomeMethods({ db, table, read, write, checked }: OutcomeContext) {
         fail();
       const captured = { fileId: result.fileId, storagePath: result.storagePath };
       write();
-      await db.transaction('rw', table, async () => {
-        write();
-        const current = checked(await table.get(id));
-        if (!same(current, before)) fail();
-        if (current.state !== 'retained') {
-          if (!same(current.result, captured)) fail();
-          return;
+      await db.transaction(
+        'rw',
+        [table, db.familyExpenseUploads, db.familyExpenseUploadWithdrawals, db.mutationQueue, db.syncMeta],
+        async () => {
+          write();
+          await active(id);
+          const current = checked(await table.get(id));
+          if (!same(current, before)) fail();
+          if (current.state !== 'retained') {
+            if (!same(current.result, captured)) fail();
+            return;
+          }
+          await table.put({ ...current, state: 'registered', result: captured });
+          write();
         }
-        await table.put({ ...current, state: 'registered', result: captured });
-        write();
-      });
+      );
       return read(id);
     },
     confirmed: async (id: string, key: string) => {
       write();
+      await active(id);
       const before = await read(id);
       if (before.originalKey !== key || before.state === 'retained') fail();
       write();
-      await db.transaction('rw', table, async () => {
-        write();
-        const current = checked(await table.get(id));
-        if (current.state === 'confirmed' && same({ ...current, state: before.state }, before)) return;
-        if (!same(current, before)) fail();
-        if (current.state === 'confirmed') return;
-        await table.put({ ...current, state: 'confirmed' });
-        write();
-      });
+      await db.transaction(
+        'rw',
+        [table, db.familyExpenseUploads, db.familyExpenseUploadWithdrawals, db.mutationQueue, db.syncMeta],
+        async () => {
+          write();
+          await active(id);
+          const current = checked(await table.get(id));
+          if (current.state === 'confirmed' && same({ ...current, state: before.state }, before)) return;
+          if (!same(current, before)) fail();
+          if (current.state === 'confirmed') return;
+          await table.put({ ...current, state: 'confirmed' });
+          write();
+        }
+      );
       return read(id);
     },
   };

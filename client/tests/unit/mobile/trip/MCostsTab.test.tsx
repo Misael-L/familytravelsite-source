@@ -1,3 +1,4 @@
+import fxWire from '../../../../../family-backend/tests/expenseFxPublicationSqlFixture.json'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { http, HttpResponse } from 'msw'
 import MCostsTab from '../../../../src/mobile/screens/trip/tabs/MCostsTab'
@@ -10,7 +11,7 @@ import { clearExchangeRateCache } from '../../../../src/hooks/useExchangeRates'
 import { useAuthStore } from '../../../../src/store/authStore'
 import { useSettingsStore } from '../../../../src/store/settingsStore'
 import { useTripStore } from '../../../../src/store/tripStore'
-import type { BudgetItem, Day, Trip } from '../../../../src/types'
+import type { LegacyBudgetItem as BudgetItem, Day, Trip } from '../../../../src/types'
 import { buildTrip, buildUser } from '../../../helpers/factories'
 import { buildPlanner, buildShell } from '../../../helpers/mobileTrip'
 import { resetAllStores, seedStore } from '../../../helpers/store'
@@ -167,6 +168,15 @@ describe('MCostsTab', () => {
     vi.restoreAllMocks()
   })
 
+  it('shows the same recorded Family FX target and rate basis on phone', async () => {
+    const item = { ...RAMEN, name: 'Family FX dinner', currency: 'EUR', total_price: 10.01, exchange_rate: 1.25, members: [], payers: [], family_fx: fxWire.records.direct_save_ack.state_after.fx as never };
+    render(<MCostsTab planner={planner({ budgetItems: [item] })} shell={buildShell()} />);
+    await screen.findByLabelText('Exchange rate basis');
+    expect(screen.getByLabelText('Exchange rate basis')).toHaveTextContent('1 EUR = 1.25000000 USD');
+    expect(screen.getByLabelText('Exchange rate basis')).toHaveTextContent('Manual rate');
+    expect(within(cardOf('Family FX dinner')).getByText('$12.51')).toBeInTheDocument();
+  });
+
   it('FE-MOB-COSTT-001: loads the items and the settlement for the display currency', async () => {
     const { planner: p } = await renderTab()
     expect(p.tripActions.loadBudgetItems).toHaveBeenCalledWith(7)
@@ -247,7 +257,7 @@ describe('MCostsTab', () => {
     serveSettlement(null, true)
     render(<MCostsTab planner={planner()} shell={buildShell()} />)
     await waitFor(() => expect(settlementBases).toEqual(['USD']))
-    await screen.findByText('costs.settlementUnavailable')
+    await screen.findAllByText('costs.settlementUnavailable')
     expect(screen.queryByText('costs.everyoneSquare')).not.toBeInTheDocument()
     const settle = up(screen.getByText('costs.settleUp'), 3)
     expect(within(settle).queryAllByText('$0.00')).toHaveLength(0)
@@ -670,7 +680,7 @@ describe('MCostsTab', () => {
     render(<MCostsTab planner={planner()} shell={buildShell()} />)
 
     const card = up(await screen.findByText('costs.finalBudget'), 1)
-    await waitFor(() => expect(within(card).getByText('common.unknownError')).toBeInTheDocument())
+    await waitFor(() => expect(within(card).getByText('costs.settlementUnavailable')).toBeInTheDocument())
     expect(within(card).queryByText('$0.00')).not.toBeInTheDocument()
     expect(within(card).queryByRole('button')).not.toBeInTheDocument()
     expect(screen.queryByText('costs.everyoneSquare')).not.toBeInTheDocument()

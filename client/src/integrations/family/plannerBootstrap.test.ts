@@ -8,13 +8,49 @@ const cohort = vi.hoisted(() => ({
   install: vi.fn(),
   dispose: vi.fn(),
   release: vi.fn(),
+  expense: false,
+  complete: false,
+  files: false,
+  receipt: false,
+  bundle: false,
+  fx: false,
+  payments: false,
+  paymentControls: false,
+  paymentGovernance: false,
   mode: undefined as 'write' | 'read' | 'blocked' | undefined,
-  options: [] as Array<{ bookingCreation?: boolean | 'native' }>,
+  options: [] as Array<{
+    bookingCreation?: boolean | 'native';
+    expenseCommands?: boolean;
+    receiptCommands?: boolean;
+    expenseBundles?: boolean;
+    expenseFx?: boolean;
+    payments?: boolean;
+    paymentControls?: boolean;
+    paymentGovernance?: boolean;
+  }>,
 }));
-vi.mock('./plannerCohort', () => ({ createFamilyPlannerCohort: (_repo: unknown, options: { bookingCreation?: boolean | 'native' }) => {
-  cohort.options.push(options); return cohort;
-} }));
+vi.mock('./plannerCohort', () => ({
+  createFamilyPlannerCohort: (_repo: unknown, options: { bookingCreation?: boolean | 'native' }) => {
+    cohort.options.push(options);
+    return cohort;
+  },
+}));
+vi.mock('./expenseReadQualification', () => ({
+  expenseReadQualificationEnabled: () => false,
+  expenseCommandQualificationEnabled: () => cohort.expense,
+  receiptRecoveryQualificationEnabled: () => false,
+}));
 vi.mock('./corePrimaryProfile', () => ({ primaryCoreMode: () => cohort.mode }));
+vi.mock('./completePlannerQualification', () => ({ completePlannerQualificationEnabled: () => cohort.complete }));
+vi.mock('./completeFilesProfile', () => ({ completeFilesProfileEnabled: () => cohort.files }));
+vi.mock('./receiptRecoverySession', () => ({ receiptRecoveryQualificationEnabled: () => cohort.receipt }));
+vi.mock('./expenseFxQualification', () => ({ expenseFxRecoveryQualificationEnabled: () => cohort.fx }));
+vi.mock('./settlementRead', () => ({ settlementReadQualificationEnabled: () => cohort.payments }));
+vi.mock('./costsPaymentControlsQualification', () => ({ costsPaymentControlsQualified: () => cohort.paymentControls }));
+vi.mock('./costsPaymentGovernanceQualification', () => ({
+  costsPaymentGovernanceQualified: () => cohort.paymentGovernance,
+}));
+vi.mock('./expenseBundleRecovery', () => ({ expenseBundleRecoveryQualificationEnabled: () => cohort.bundle }));
 const repository = {} as FamilyFrontendRepository;
 const request = (pathname: string): FamilyRequest => ({
   method: 'GET',
@@ -22,15 +58,32 @@ const request = (pathname: string): FamilyRequest => ({
   query: new URLSearchParams(),
   body: undefined,
 });
-afterEach(() => { vi.resetAllMocks(); cohort.mode = undefined; cohort.options.length = 0; });
+afterEach(() => {
+  vi.resetAllMocks();
+  cohort.mode = undefined;
+  cohort.expense = false;
+  cohort.complete = false;
+  cohort.files = false;
+  cohort.receipt = false;
+  cohort.bundle = false;
+  cohort.fx = false;
+  cohort.payments = false;
+  cohort.paymentControls = false;
+  cohort.paymentGovernance = false;
+  cohort.options.length = 0;
+});
 
 describe('ordinary Family planner composition', () => {
-  it.each(['write', 'read', 'blocked', undefined] as const)('only the bound primary writer selects native booking admission: %s', (mode) => {
-    cohort.mode = mode; cohort.install.mockReturnValue(cohort.release);
-    const binding = installFamilyPlanner(repository, vi.fn());
-    expect(cohort.options[0].bookingCreation).toBe(mode === 'write' ? 'native' : false);
-    binding.dispose();
-  });
+  it.each(['write', 'read', 'blocked', undefined] as const)(
+    'only the bound primary writer selects native booking admission: %s',
+    (mode) => {
+      cohort.mode = mode;
+      cohort.install.mockReturnValue(cohort.release);
+      const binding = installFamilyPlanner(repository, vi.fn());
+      expect(cohort.options[0].bookingCreation).toBe(mode === 'write' ? 'native' : false);
+      binding.dispose();
+    }
+  );
   it('keeps auth/public/account startup outside the private planner session', async () => {
     const app = vi.fn().mockResolvedValue({ account: true });
     cohort.install.mockReturnValue(cohort.release);
@@ -151,3 +204,116 @@ describe('ordinary Family planner composition', () => {
     expect(cohort.release).not.toHaveBeenCalled();
   });
 });
+
+it.each([false, true])(
+  'ordinary startup binds expense recovery only to the explicit qualification result: %s',
+  (enabled) => {
+    cohort.complete = true;
+    cohort.expense = enabled;
+    cohort.install.mockReturnValue(cohort.release);
+    const binding = installFamilyPlanner(repository, vi.fn());
+    expect(cohort.options[0].expenseCommands).toBe(enabled);
+    binding.dispose();
+  }
+);
+
+it.each([
+  { complete: false, files: false, expense: true, receipt: true, bundle: true, expected: [false, false, false] },
+  { complete: false, files: true, expense: true, receipt: true, bundle: true, expected: [false, false, false] },
+  { complete: true, files: false, expense: true, receipt: true, bundle: true, expected: [true, false, false] },
+  { complete: true, files: true, expense: false, receipt: true, bundle: true, expected: [false, false, false] },
+  { complete: true, files: true, expense: true, receipt: false, bundle: true, expected: [true, false, false] },
+  { complete: true, files: true, expense: true, receipt: true, bundle: false, expected: [true, true, false] },
+  { complete: true, files: true, expense: true, receipt: true, bundle: true, expected: [true, true, true] },
+])('partial financial profiles preserve ordinary auth startup: %j', async (config) => {
+  Object.assign(cohort, config);
+  cohort.install.mockReturnValue(cohort.release);
+  const app = vi.fn().mockResolvedValue({ sign_in: true }),
+    binding = installFamilyPlanner(repository, app),
+    options = cohort.options[0];
+  expect([options.expenseCommands, options.receiptCommands, options.expenseBundles]).toEqual(config.expected);
+  await expect(binding.handle(request('/auth/app-config'))).resolves.toEqual({ sign_in: true });
+  expect(cohort.handle).not.toHaveBeenCalled();
+  binding.dispose();
+});
+
+it('selects the FX reader and form only after every complete receipt/bundle prerequisite', () => {
+  for (const key of ['complete', 'expense', 'files', 'receipt', 'bundle', 'fx'] as const) {
+    for (const flag of ['complete', 'expense', 'files', 'receipt', 'bundle', 'fx'] as const) cohort[flag] = true;
+    cohort[key] = false;
+    cohort.install.mockReturnValue(cohort.release);
+    const binding = installFamilyPlanner(repository, vi.fn());
+    expect(cohort.options[cohort.options.length - 1]?.expenseFx).toBe(false);
+    binding.dispose();
+  }
+  for (const key of ['complete', 'expense', 'files', 'receipt', 'bundle', 'fx'] as const) cohort[key] = true;
+  const binding = installFamilyPlanner(repository, vi.fn());
+  expect(cohort.options[cohort.options.length - 1]?.expenseFx).toBe(true);
+  binding.dispose();
+});
+
+it.each([
+  [false, true, true, false],
+  [true, false, true, false],
+  [true, true, false, false],
+  [true, true, true, true],
+])(
+  'complete Costs read composition requires planner=%s files=%s qualification=%s',
+  (complete, files, qualified, expected) => {
+    cohort.complete = complete;
+    cohort.files = files;
+    cohort.payments = qualified;
+    cohort.expense = false;
+    cohort.install.mockReturnValue(cohort.release);
+    const binding = installFamilyPlanner(repository, vi.fn());
+    expect(cohort.options[cohort.options.length - 1]?.payments).toBe(expected);
+    expect(cohort.options[cohort.options.length - 1]?.expenseCommands).toBe(false);
+    binding.dispose();
+  }
+);
+
+it.each([
+  [false, false],
+  [true, false],
+  [false, true],
+  [true, true],
+])('startup attaches independently qualified payment authoring=%s governance=%s', (direct, governance) => {
+  Object.assign(cohort, {
+    complete: true,
+    files: true,
+    expense: true,
+    payments: true,
+    paymentControls: direct,
+    paymentGovernance: governance,
+  });
+  cohort.install.mockReturnValue(cohort.release);
+  const binding = installFamilyPlanner(repository, vi.fn());
+  expect(cohort.options[cohort.options.length - 1]).toMatchObject({
+    payments: true,
+    paymentControls: direct,
+    paymentGovernance: governance,
+  });
+  binding.dispose();
+});
+it.each(['complete', 'files', 'expense', 'payments'] as const)(
+  'partial %s profile never attaches payment authoring or governance',
+  (missing) => {
+    Object.assign(cohort, {
+      complete: true,
+      files: true,
+      expense: true,
+      payments: true,
+      paymentControls: true,
+      paymentGovernance: true,
+    });
+    cohort[missing] = false;
+    cohort.install.mockReturnValue(cohort.release);
+    const app = vi.fn(),
+      binding = installFamilyPlanner(repository, app);
+    expect(cohort.options[cohort.options.length - 1]).toMatchObject({
+      paymentControls: false,
+      paymentGovernance: false,
+    });
+    binding.dispose();
+  }
+);

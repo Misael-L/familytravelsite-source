@@ -1,3 +1,4 @@
+import { localFinancialAppProfileEnabled } from './localFinancialAppProfile';
 import Dexie from 'dexie';
 import { detachOfflineDatabase } from '../../db/offlineDb';
 import {
@@ -25,6 +26,7 @@ export function acceptNativeSourceOwner(owner: SourceDatabaseOwner, actor: Grant
 export function installFamilyNativeSourceOwnership() {
   // Explicit bounded aliases qualify ownership only; the cold-read gate remains literal loopback.
   if (
+    !localFinancialAppProfileEnabled() &&
     !coreHttpsTaskProfileEnabled() &&
     !coreHttpsPlannerPackingProfileEnabled() &&
     (import.meta.env.VITE_FAMILY_OFFLINE_READ_QUALIFICATION !== 'local-v1' ||

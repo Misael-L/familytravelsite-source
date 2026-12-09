@@ -1,0 +1,61 @@
+{
+  "format": "family.cleanup251-followup-preparation.v1",
+  "complete": true,
+  "unit": "B03d4b",
+  "unit_complete": false,
+  "schema": 251,
+  "scoped_Edge_version": 1,
+  "global_worker_version": 5,
+  "first_hosted_checks": 10,
+  "first_hosted_scopes_closed": true,
+  "first_hosted_complete": false,
+  "provider_real_service_checks": 19,
+  "unsafe_cancellations_refused": 5,
+  "replay_refused": true,
+  "boundary_tests": 27,
+  "older_originals_preserved": 4,
+  "qualification": {
+    "service": {
+      "path": "/private/tmp/family-cleanup251-operations-20261205/qualified-c/proof.json",
+      "bytes": 2016,
+      "sha256": "055d01fc2fe82c3225a425e48d597bcfab5a0c7236c34457a408c642c4f2ff34"
+    },
+    "provider": {
+      "path": "/private/tmp/family-cleanup251-operations-20261205/provider-c/proof.json",
+      "bytes": 2470,
+      "sha256": "f31b5231654740e40dc746aefcb3baf53b412212921f62e3aafa6aa94711ac6d"
+    },
+    "atomic": {
+      "path": "/private/tmp/family-cleanup251-recovery-20261205-b/atomic-cold-b/proof.json",
+      "bytes": 1258,
+      "sha256": "4f4026d8033e2ce52c8b37542face145f719859e92c253ae38d96d12925d1511"
+    },
+    "unit": {
+      "path": "/private/tmp/family-cleanup251-operations-20261205/unit-proof-v2.json",
+      "bytes": 1376,
+      "sha256": "b64f1e266cddf76c3461a72a4b78ca01b6ee57dbb13719f351109b3e30610616"
+    },
+    "recovery": {
+      "path": "/private/tmp/family-cleanup251-recovery-20261205-b/recovery-binding.json",
+      "bytes": 3218,
+      "sha256": "cc1bf9995ec973d69143c5234e9832c7ee268d6aa4fb8e1d2cbbd699ec509d4a"
+    }
+  },
+  "source_sha256": {
+    "scripts/backend/cleanup251_operations.py": "6c8cc2f94762b4edceaa60c079c1fa7e06c17d3adccac418e219126a334d8a7d",
+    "scripts/backend/cleanup251_canary.py": "fe0a8708c522039e155414c59b6682dca55eb6c2de02c6ae0a23da72522dda75",
+    "scripts/backend/cleanup251_hosted_io.py": "09cdbd488fb3fc7d5f6934c4f1485c833f3fb67e74d6aacee7019e91a4e8801d",
+    "scripts/backend/cleanup251_transport.py": "284c0e8780e77b8e7a0cfaac9834ad7e62cdb955c142f20eed325cdddc17f228",
+    "scripts/backend/cleanup251_controller.py": "f45f94a5e11328162caf76e8829cda047d97bff604ce8279459856c47b07f92d",
+    "scripts/backend/cleanup251_operations.test.py": "964acd9e4c67f35502bf295f9e75e8ec5763f2034d550ce3d1861f9b683d8e3f",
+    "supabase/tests/cleanup251_operations_qualification.py": "f2fc40e779b5b39097d1423fb42e96e5ba4cdeadbd02c71a6ee095dd0bd536ed",
+    "supabase/tests/cleanup251_atomic_qualification.py": "39d4d9878f16ca153c7a958aca950605f21fdbe08be032c5a504bea850560206",
+    "scripts/backend/cleanup251_followup.py": "1f90f6a79736f49cfc8970dc69a2ffbc7563ae5aaac891766e22accc3a04d05d",
+    "scripts/backend/cleanup251_followup_controller.py": "7f6a4c2ce63bdc3e04180a864709d78b8f7199b7693cb14eea8a4bf7e7e92b28",
+    "supabase/tests/cleanup251_provider_observation.py": "52ce616de062f36bba2405466b52bc7c483a7bd93afedf1ba860b12028f08b6a"
+  },
+  "website_changed": false,
+  "global_cleanup_enabled": false,
+  "expiration_admitted": false,
+  "next": "Preserve consumed hosted stage and exact corrected source checkpoint; cancel only unattempted synthetic recovery registration, then fresh canary using already-installed251/scoped1."
+}

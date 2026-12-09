@@ -725,5 +725,6 @@ const admin: TranslationStrings = {
   'admin.familyMaps.missingCredential':
     'Diese Karte benötigt noch ihre Familieneinzugangsdaten, oder deaktiviere sie, bevor du den Schlüssel löschst.',
   'admin.familyMaps.clearCredentialConfirm': 'Diesen Schlüssel löschen und Karten deaktivieren, die ihn benötigen?',
+  'admin.familyExport.tooLarge': 'Dieser Export ist zu groß. Es wurden keine Daten entfernt.',
 };
 export default admin;

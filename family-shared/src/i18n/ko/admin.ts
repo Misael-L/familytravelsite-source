@@ -686,5 +686,6 @@ const admin: TranslationStrings = {
   'admin.familyMaps.networkError': '가족 지도에 연결하지 못했습니다. 연결을 확인한 뒤 다시 시도하세요.',
   'admin.familyMaps.missingCredential': '그 지도에는 아직 가족 자격 증명이 필요합니다. 키를 지우기 전에 끄세요.',
   'admin.familyMaps.clearCredentialConfirm': '이 키를 지우고 필요한 지도를 끌까요?',
+  'admin.familyExport.tooLarge': '내보내기 데이터가 너무 커서 준비할 수 없습니다. 삭제된 데이터는 없습니다.',
 };
 export default admin;

@@ -1,3 +1,4 @@
+import type { FamilyCostsPublication } from '../integrations/family/settlementPublication'
 import type { FileWorkspaceSnapshot } from '../integrations/family/fileWorkspaceView'
 import type { BookingLifecycleSnapshot } from '../integrations/family/bookingLifecycleReadContract'
 import { requestStaysRefresh } from './staysRefresh'
@@ -84,6 +85,7 @@ export interface TripStoreState
   files: TripFile[]
   reservations: Reservation[]
   /** Checked Family lifecycle data is published with the complete Trip, never a legacy cache. */
+  familyCosts: FamilyCostsPublication | null
   familyFileWorkspace: FileWorkspaceSnapshot | null
   familyBookingLifecycle: BookingLifecycleSnapshot | null
   selectedDayId: number | null
@@ -143,6 +145,7 @@ export const useTripStore = create<TripStoreState>((set, get) => ({
   files: [],
   reservations: [],
   familyBookingLifecycle: null,
+  familyCosts: null,
   familyFileWorkspace: null,
   selectedDayId: null,
   placesFilter: 'all',
@@ -180,6 +183,7 @@ export const useTripStore = create<TripStoreState>((set, get) => ({
       files: [],
       reservations: [],
       familyBookingLifecycle: null,
+  familyCosts: null,
   familyFileWorkspace: null,
       selectedDayId: null,
       placesFilter: 'all',

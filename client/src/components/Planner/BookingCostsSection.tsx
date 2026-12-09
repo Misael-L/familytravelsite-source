@@ -1,3 +1,4 @@
+import { ExactLinkedCosts } from '../Budget/ExactLinkedCosts'
 import type { ReactNode } from 'react'
 import { Plus, Pencil, Trash2, Link2Off } from 'lucide-react'
 import { useTripStore } from '../../store/tripStore'
@@ -26,7 +27,11 @@ import type { BudgetItem } from '../../types'
  * Exactly one of reservationId / placeId is set — they are the two sides of the
  * same link, and the block behaves identically on both.
  */
-export function BookingCostsSection({ reservationId, placeId = null, hintKey = 'reservations.createExpenseHint', pendingExpense, onCreate, onEdit, onRemove, labelClassName, customTooltips = false, whiteButtons = false }: {
+export function BookingCostsSection(props: Parameters<typeof LegacyBookingCostsSection>[0]) {
+ const exact=useTripStore(s=>s.familyCosts);
+ return exact?<ExactLinkedCosts reservationId={props.reservationId} placeId={props.placeId}/>:<LegacyBookingCostsSection {...props}/>;
+}
+function LegacyBookingCostsSection({ reservationId, placeId = null, hintKey = 'reservations.createExpenseHint', pendingExpense, onCreate, onEdit, onRemove, labelClassName, customTooltips = false, whiteButtons = false }: {
   reservationId: number | null
   /** Set instead of reservationId when the block sits in the place form (#1298). */
   placeId?: number | null

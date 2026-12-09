@@ -1,4 +1,23 @@
 import { useCallback, useLayoutEffect, useRef } from 'react';
+import {
+  downloadFamilyExportArtifact,
+  familyFxExportRequestEnabled,
+  requestFamilyFxExport,
+} from '../../../familyFxExport';
+import {
+  downloadFamilyBookingLifecycleExport,
+  downloadFamilyRemovalCopyCancellationExport,
+  downloadFamilyRemovalCopyExport,
+  downloadFamilyRemovalExport,
+  familyBookingLifecycleExportRequestEnabled,
+  familyRemovalCopyCancellationExportRequestEnabled,
+  familyRemovalCopyExportRequestEnabled,
+  familyRemovalExportRequestEnabled,
+  requestFamilyBookingLifecycleExport,
+  requestFamilyRemovalCopyCancellationExport,
+  requestFamilyRemovalCopyExport,
+  requestFamilyRemovalExport,
+} from '../../../familyRemovalExport';
 import { useToast } from '../../components/shared/Toast';
 import {
   getFamilyExportDownload,
@@ -8,7 +27,6 @@ import {
   type FamilyExportJobs,
 } from '../../data/supabase/familyExport';
 import { useTranslation } from '../../i18n';
-import { downloadFile } from '../../utils/fileDownload';
 import { useFamilySettingsState } from './useFamilySettingsScope';
 
 export function useFamilyExport() {
@@ -84,7 +102,21 @@ export function useFamilyExport() {
   const requestExport = useCallback(
     () =>
       runAction(null, 'admin.familyExport.requestError', async (familyId, current) => {
-        await requestFamilyExport(familyId);
+        if (latest.current?.snapshot.jobs.some((job) => isActiveExportJob(job.status))) return;
+        try {
+          if (familyBookingLifecycleExportRequestEnabled())
+            await requestFamilyBookingLifecycleExport(familyId, current);
+          else if (familyRemovalCopyCancellationExportRequestEnabled())
+            await requestFamilyRemovalCopyCancellationExport(familyId, current);
+          else if (familyRemovalCopyExportRequestEnabled()) await requestFamilyRemovalCopyExport(familyId, current);
+          else if (familyRemovalExportRequestEnabled()) await requestFamilyRemovalExport(familyId, current);
+          else if (familyFxExportRequestEnabled()) await requestFamilyFxExport(familyId, current);
+          else await requestFamilyExport(familyId);
+        } catch (error) {
+          // A lost reply may already have queued the one active managed job.
+          if (current()) await reload();
+          throw error;
+        }
         if (!current()) return;
         toast.success(t('admin.familyExport.requested'));
         await reload();
@@ -95,8 +127,47 @@ export function useFamilyExport() {
   const downloadExport = useCallback(
     (jobId: string) =>
       runAction(jobId, 'admin.familyExport.downloadError', async (familyId, current) => {
+        const job = latest.current?.snapshot.jobs.find((job) => job.id === jobId);
+        if (!job || !current()) return;
+        const descriptor = JSON.stringify([
+          job.schemaVersion,
+          job.sha256,
+          job.byteSize,
+          job.requestedByPersonId,
+          job.rowCounts,
+        ]);
+        const sameArtifact = () => {
+          const latestJob = latest.current?.snapshot.jobs.find((row) => row.id === jobId);
+          return (
+            current() &&
+            !!latestJob &&
+            JSON.stringify([
+              latestJob.schemaVersion,
+              latestJob.sha256,
+              latestJob.byteSize,
+              latestJob.requestedByPersonId,
+              latestJob.rowCounts,
+            ]) === descriptor
+          );
+        };
+        if (job.schemaVersion === 17) {
+          await downloadFamilyBookingLifecycleExport(familyId, job, sameArtifact);
+          return;
+        }
+        if (job.schemaVersion === 16) {
+          await downloadFamilyRemovalCopyCancellationExport(familyId, job, sameArtifact);
+          return;
+        }
+        if (job.schemaVersion === 15) {
+          await downloadFamilyRemovalCopyExport(familyId, job, sameArtifact);
+          return;
+        }
+        if (job.schemaVersion === 14) {
+          await downloadFamilyRemovalExport(familyId, job, sameArtifact);
+          return;
+        }
         const artifact = await getFamilyExportDownload(familyId, jobId);
-        await downloadFile(artifact.signedUrl, artifact.filename, current);
+        await downloadFamilyExportArtifact(artifact, job, sameArtifact);
       }),
     [runAction]
   );
@@ -107,6 +178,13 @@ export function useFamilyExport() {
     loading,
     error,
     busy: saving,
+    active,
+    fx:
+      familyBookingLifecycleExportRequestEnabled() ||
+      familyFxExportRequestEnabled() ||
+      familyRemovalExportRequestEnabled() ||
+      familyRemovalCopyExportRequestEnabled() ||
+      familyRemovalCopyCancellationExportRequestEnabled(),
     requestExport,
     downloadExport,
   };

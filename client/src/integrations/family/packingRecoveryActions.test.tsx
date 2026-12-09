@@ -1,3 +1,4 @@
+import {activateFamilyFrontend} from './runtime';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '../../../tests/helpers/render';
 import { resetAllStores } from '../../../tests/helpers/store';
@@ -42,6 +43,7 @@ beforeEach(() => {
 });
 afterEach(() => cleanup());
 async function mount() {
+  activateFamilyFrontend();
   render(<FamilyPlannerTaskRecovery problem={{ current: () => current, retry: reload }} recovery={recovery} />);
   await screen.findByRole('button', { name: 'Cancel saved item restore' });
 }

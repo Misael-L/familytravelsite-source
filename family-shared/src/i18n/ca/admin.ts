@@ -638,5 +638,6 @@ const admin: TranslationStrings = {
   'admin.familyMaps.missingCredential':
     "Aquest mapa encara necessita la credencial de la família, o desactiva'l abans d'esborrar la clau.",
   'admin.familyMaps.clearCredentialConfirm': 'Esborrar aquesta clau i desactivar els mapes que la necessiten?',
+  'admin.familyExport.tooLarge': 'Aquesta exportació és massa gran per preparar-la. No s’ha eliminat cap dada.',
 };
 export default admin;

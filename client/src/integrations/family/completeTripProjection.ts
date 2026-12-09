@@ -1,7 +1,9 @@
 import { checkedNativeStayCore } from './bookingStayContract';
 import type { CompleteTripCompanions } from './completeTripCompanions';
 import { deriveCompleteTripV4, type StoredCompleteTrip } from './completeTripV4';
+import { deriveCompleteTripV5 } from './completeTripV5';
 import { FamilyApiError } from './errors';
+import { projectExactExpenses } from './exactExpenseProjection';
 import { FamilyIdentityRegistry } from './identity';
 import type { CostCategory, FamilyTripExpense } from './legacy/data/supabase/tripExpenses';
 import { nativeStayReadiness } from './nativeStayReadiness';
@@ -54,7 +56,11 @@ function projectNativeArrivals(
   state: ProjectedPlannerState,
   ids: FamilyIdentityRegistry
 ) {
-  if (envelope.format !== 'family.offline-trip.v4' || !envelope.data.native_stay_format) return;
+  if (
+    (envelope.format !== 'family.offline-trip.v4' && envelope.format !== 'family.offline-trip.v5') ||
+    !envelope.data.native_stay_format
+  )
+    return;
   checkedNativeStayCore(envelope.data.core, envelope.scope);
   const owned = new Map<string, string>();
   for (const visit of envelope.data.core.planner.state.visits)
@@ -72,7 +78,12 @@ export async function projectCompleteTrip(
   display?: PublicVariantResolver
 ) {
   const { scope } = envelope,
-    data = envelope.format === 'family.offline-trip.v4' ? deriveCompleteTripV4(envelope.data) : envelope.data,
+    data =
+      envelope.format === 'family.offline-trip.v5'
+        ? deriveCompleteTripV5(envelope.data)
+        : envelope.format === 'family.offline-trip.v4'
+          ? deriveCompleteTripV4(envelope.data)
+          : envelope.data,
     c = data.companions,
     ids = new FamilyIdentityRegistry(scope.user_id),
     views = new FamilyViews(ids);
@@ -99,10 +110,15 @@ export async function projectCompleteTrip(
     names = new Map(roster.map((r) => [r.personId, r.displayName]));
   const related = reconcilePlannerResources(
     {
-      todoItems: data.tasks.tasks.map((r) => projectTask(r, data.tasks.scope, data.tasks.collection_revision, ids)),
+      todoItems: data.tasks.tasks.map((r) =>
+        projectTask(r, data.tasks.scope, data.tasks.collection_revision, ids)
+      ),
       packingItems: packing.items,
       reservations: data.booking.bookings.map((r) => projectBooking(r, data.booking, views)),
-      budgetItems: expenseRows(c).map((r) => views.expense(r, names)),
+      budgetItems:
+        envelope.format === 'family.offline-trip.v5'
+          ? projectExactExpenses(envelope.data.expenses, views, names)
+          : expenseRows(c).map((r) => views.expense(r, names)),
       files: c.files.map((r) =>
         views.file({
           id: r.id,
@@ -154,8 +170,10 @@ export async function projectCompleteTrip(
     if (ids.register(binding.kind as import('./identity').IdentityKind, binding.uuid) !== binding.key)
       throw new Error('The saved identity map changed.');
   const stayReadiness =
-    envelope.format === 'family.offline-trip.v4'
-      ? nativeStayReadiness(envelope.data.core, ids, { nativeArrivals: envelope.data.native_stay_format !== undefined })
+    envelope.format === 'family.offline-trip.v4' || envelope.format === 'family.offline-trip.v5'
+      ? nativeStayReadiness(envelope.data.core, ids, {
+          nativeArrivals: envelope.data.native_stay_format !== undefined,
+        })
       : null;
   if (stayReadiness?.status === 'unsupported')
     throw Object.assign(
@@ -178,6 +196,9 @@ export async function projectCompleteTrip(
       ...related,
       files,
       familyTaskSnapshot: data.tasks,
+      ...(envelope.format === 'family.offline-trip.v5'
+        ? { familyExpenseSnapshot: envelope.data.expenses }
+        : {}),
       familyPackingSnapshot: data.packing,
       ...(data.packing_categories_v2 || data.packing_categories
         ? { familyPackingCategorySnapshot: data.packing_categories_v2 ?? data.packing_categories }

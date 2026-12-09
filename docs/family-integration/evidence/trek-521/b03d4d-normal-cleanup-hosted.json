@@ -1,0 +1,163 @@
+{
+  "format": "family.normal252-hosted-acceptance.v1",
+  "unit": "B03d4d",
+  "unit_complete": true,
+  "complete": true,
+  "live_schema": 252,
+  "migration": "20261205212728_family_normal_cleanup_policy.sql",
+  "catalog_functions": 1212,
+  "new_private_relations": 4,
+  "normal_function_id": "f4d82e4d-2898-410c-be9c-e57c3a4bde6a",
+  "normal_function_version": 1,
+  "normal_file_set_sha256": "e509eaf853e5e209c70d1ea27aded9162c92eaadb69198b9b27844710f0470c7",
+  "normal_exact_source_files": 7,
+  "direct_and_independent_readback_match": true,
+  "native_hosted_checks": 13,
+  "native_checks": [
+    "actual_QA_Auth_and_MFA",
+    "actual_native_undated_proposal",
+    "actual_private_upload_and_native_finalizer",
+    "exact_uploaded_original",
+    "native_Trash_preserves_original",
+    "native_Restore_recovers_original",
+    "lost_native_reply_recovers_original_outcome",
+    "original_native_receipt_retry_is_identical",
+    "new_native_purge_is_immediate",
+    "post_delete_retry_returns_original_receipt",
+    "completed_original_is_not_claimed_again",
+    "Restore_before_arm_prevents_delete",
+    "new_Trash_and_purge_use_a_new_original"
+  ],
+  "new_browser_checks": 0,
+  "existing_mobile_Files_website_unchanged": true,
+  "explicit_purge_minimum_age_seconds": 0,
+  "automatic_Trash_minimum_age_seconds": 2592000,
+  "prospective_rule_count": 2,
+  "cohort_first_enable_preserved": true,
+  "normal_scheduler_active": true,
+  "normal_scheduler_interval_minutes": 15,
+  "normal_cron_credential_in_vault": true,
+  "exact_scheduled_command_dispatch_HTTP_status": 200,
+  "manual_scheduled_command_dispatch": true,
+  "actual_cron_tick_observed": false,
+  "older_real_Trash_originals_preserved": 4,
+  "older_original_bytes_preserved": 6467166,
+  "current_unsettled_jobs": 0,
+  "QA_disabled": true,
+  "QA_sessions": 0,
+  "global_cleanup_worker_version_unchanged": 5,
+  "scoped_cleanup_worker_version_unchanged": 1,
+  "old_global_cleanup_cron_off": true,
+  "old_global_recovery_closed": true,
+  "broader_media_cleanup_closed": true,
+  "day_Undo_expiration_closed": true,
+  "critical_issues": 0,
+  "critical_security_performance_health_coverage_complete": true,
+  "noncritical_advisories_claimed_resolved": false,
+  "source_and_Cloudflare_unchanged": true,
+  "Cloudflare_version": "ba5c7ff6-f8fc-4c84-80db-bc089252b814",
+  "website_source": "source-20261204-7d16dcb",
+  "new_source_publication_required": false,
+  "local_real_service_checks": 37,
+  "local_full_data_policy_checks": 7,
+  "controller_tests": 6,
+  "activation_tests": 6,
+  "scheduler_tests": 3,
+  "full_data_recovery_projections": 321,
+  "full_data_recovery_rows": 306109,
+  "stopped_scheduler_attempt_preserved": true,
+  "scheduler_stop_SQLSTATE": "2201B",
+  "scheduler_validation_fixed_in_separate_owner": true,
+  "managed_corrected_scheduler_rollback_qualified": true,
+  "unused_schema_rollback_no_longer_permitted": true,
+  "all_execution_owners_consumed": true,
+  "execution_ready": false,
+  "evidence": {
+    "installation": {
+      "path": "/private/tmp/family-normal252-controlled-20261205-a/migration252-accepted.json",
+      "bytes": 138,
+      "sha256": "d3fbceb16567e996e1ae0ca0ef5435b74d87c2bedf621b047194b6d6635b2532"
+    },
+    "edge_direct": {
+      "path": "/private/tmp/family-normal252-controlled-20261205-a/edge-accepted.json",
+      "bytes": 378,
+      "sha256": "9358267882d916c3de6a638780ff8703cfca13986377a12bba3d14e7a0c82766"
+    },
+    "edge_independent": {
+      "path": "/private/tmp/family-normal252-controlled-20261205-a/independent-mcp-edge-verified.json",
+      "bytes": 378,
+      "sha256": "9358267882d916c3de6a638780ff8703cfca13986377a12bba3d14e7a0c82766"
+    },
+    "closed_probes": {
+      "path": "/private/tmp/family-normal252-controlled-20261205-a/closed-probes-accepted.json",
+      "bytes": 150,
+      "sha256": "6e684a796bf3a7972aeb87b9ff85965184a579320e7746b06af003261808bf44"
+    },
+    "rules": {
+      "path": "/private/tmp/family-normal252-activation-20261205-a/rules-accepted.json",
+      "bytes": 588,
+      "sha256": "68a0adae0f68c7bd17a18171554ffe8a4eb42384b0d84c50e566426ee19c4bbb"
+    },
+    "native_QA": {
+      "path": "/private/tmp/family-normal252-activation-20261205-a/native-QA-proof.json",
+      "bytes": 741,
+      "sha256": "100f20fee6a9b8103dc404a8c35659c14711a0edcccaa4aa6ce8ebda46c2e76d"
+    },
+    "retirement": {
+      "path": "/private/tmp/family-normal252-activation-20261205-a/QA/QA-retirement.json",
+      "bytes": 151,
+      "sha256": "2e597c6b48f262dcd8bf1826cc99473f6e4ccd76acd1c345767d5833d4fb4eb2"
+    },
+    "scheduler_rollback": {
+      "path": "/private/tmp/family-normal252-scheduler-20261205-a/prepared.json",
+      "bytes": 2330,
+      "sha256": "ea8db951de61846d9d9376bcb7c7f449a413fab7932cf94ba664af46a1627725"
+    },
+    "scheduler": {
+      "path": "/private/tmp/family-normal252-scheduler-20261205-a/scheduler-accepted.json",
+      "bytes": 130,
+      "sha256": "d811abd72c3178b8e1b6e780f4aab3506de40dc5b600744d3e6e2a1036a8606f"
+    },
+    "dispatch": {
+      "path": "/private/tmp/family-normal252-scheduler-20261205-a/dispatch-accepted.json",
+      "bytes": 246,
+      "sha256": "ad621768dc71ae184e1b1274b70d24e385becf4f881cf183a0e4828db2b21e37"
+    },
+    "dispatch_response": {
+      "path": "/private/tmp/family-normal252-scheduler-20261205-a/dispatch-response.json",
+      "bytes": 168,
+      "sha256": "6238fac1b1129086c217253572d84d64c27e16563aa677a26ef1e8a8609bca09"
+    },
+    "final_readback": {
+      "path": "/private/tmp/family-normal252-scheduler-20261205-a/final-readback/proof.json",
+      "bytes": 1564,
+      "sha256": "3901fca7b29777323fecc957f715f0137b37896490173cb9c866b48b0641d6cc"
+    },
+    "independent_native": {
+      "path": "/private/tmp/family-normal252-scheduler-20261205-a/final-readback/independent-native.json",
+      "bytes": 366,
+      "sha256": "dc7dfe1187ab84c19f10e3cf6cd4b5eca457fcca5b1e1367747dad8321f0a99e"
+    },
+    "critical_checks": {
+      "path": "/private/tmp/family-normal252-scheduler-20261205-a/final-readback/critical-issues.json",
+      "bytes": 236,
+      "sha256": "9d3c60e5c80dab3609d93766d135a530c4f7265911ac702b67d3f31fa2a4cfef"
+    },
+    "worker_versions": {
+      "path": "/private/tmp/family-normal252-scheduler-20261205-a/final-readback/worker-metadata.json",
+      "bytes": 515,
+      "sha256": "874272cb4932bfc0ebcb79dc41dbd2a121bc1261814246e86cb196dc368b880b"
+    },
+    "normal_state_supplement": {
+      "path": "/private/tmp/family-normal252-scheduler-20261205-a/final-readback/normal-state-private.json",
+      "bytes": 13775,
+      "sha256": "fa3a1853984eef9e229d6553817a7a3726f3eb7ce87d44d74feaf5c87d78fa59"
+    },
+    "policy_SQL_qualification": {
+      "path": "/private/tmp/family-normal252-recovery-20261205-a/activation-144b3461fc3bebd4/proof.json",
+      "bytes": 870,
+      "sha256": "92a5c6fd8d18c6022e4f7fd674ac807b7a76b195956db4452fbdddca5dda7890"
+    }
+  },
+  "remaining": "None for the prospective Trip Files cleanup unit. Keep unrelated media and active day-Undo expiration closed. Continue with baseline expense/currency/receipt workflows in B04; TREK v5.2.2 remains deferred."
+}

@@ -1,4 +1,3 @@
-import { createFileCommandReader } from './fileCommandView';
 import {
   budgetItemSchema,
   categorySchema,
@@ -16,6 +15,13 @@ import { createCoherentPlannerBundle } from './coherentPlannerBundle';
 import { coherentStayQualificationEnabled } from './coherentStayQualification';
 import { bookingTravelerPresentation } from './completePlannerProjection';
 import { createCompletePlannerReader } from './completePlannerRead';
+import { projectExactExpenses } from './exactExpenseProjection';
+import { projectExpenseFxExpenses } from './expenseFxPublication';
+import { expenseFxRecoveryQualificationEnabled } from './expenseFxQualification';
+import { createFamilyExpenseFxReader } from './expenseFxRead';
+import { createFamilyExpenseDisplayReader } from './expenseRead';
+import { expenseCommandQualificationEnabled } from './expenseReadQualification';
+import { createFileCommandReader } from './fileCommandView';
 import { retainedOrdinaryBookingLinks } from './ordinaryBookingRelations';
 import { createPackingCategoryTransport } from './packingCategoryTransport';
 import { createPackingCategoryV2Transport } from './packingCategoryV2Transport';
@@ -27,7 +33,13 @@ import { createPlannerPackingReader } from './plannerPacking';
 import { guardedPlannerRead, type PlannerReadGuard } from './plannerReadGuard';
 import { createPlannerTaskReader } from './plannerTasks';
 import type { createPlannerViewReader } from './plannerView';
+import { projectReceiptExpenses } from './receiptCurrentPublication';
+import { createFamilyReceiptExpenseReader } from './receiptRead';
+import { receiptRecoveryQualificationEnabled } from './receiptRecoverySession';
 import { FamilyApiError, type FamilyFrontendRepository } from './repository';
+import { projectSettlementExpenses } from './settlementProjection';
+import { prepareFamilyCosts } from './settlementPublication';
+import { createFamilySettlementReader, settlementReadQualificationEnabled } from './settlementRead';
 import type { FamilyHandler } from './transport';
 
 type StayProjection = Pick<
@@ -35,6 +47,11 @@ type StayProjection = Pick<
   'accommodations' | 'generation' | 'familyLodgings' | 'unplacedStayIds'
 >;
 type BundleOptions = {
+  expenseBundles?: boolean;
+  expenseFx?: boolean;
+  payments?: boolean;
+  expenseCommands?: boolean;
+  receiptCommands?: boolean;
   fileCommands?: boolean;
   fileLifecycle?: boolean;
   source: () => string;
@@ -119,15 +136,62 @@ export function createPlannerBundle(
 ) {
   const options = typeof sourceOrOptions === 'function' ? { source: sourceOrOptions } : sourceOrOptions;
   const source = options.source;
+  if (!options.payments && options.expenseCommands && !expenseCommandQualificationEnabled())
+    throw new FamilyApiError(503, 'expense_recovery_unqualified', 'Expense recovery is not qualified for this source.');
+  if (
+    !options.payments &&
+    options.receiptCommands &&
+    (!options.expenseCommands ||
+      !options.completePlanner ||
+      !options.fileCommands ||
+      !receiptRecoveryQualificationEnabled())
+  )
+    throw new FamilyApiError(
+      503,
+      'receipt_bundle_unqualified',
+      'Receipts require the qualified complete financial and Files read.'
+    );
+  if (
+    !options.payments &&
+    options.expenseFx &&
+    (!options.receiptCommands ||
+      !options.expenseBundles ||
+      !options.completePlanner ||
+      !options.fileCommands ||
+      !expenseFxRecoveryQualificationEnabled())
+  )
+    throw new FamilyApiError(
+      503,
+      'expense_fx_bundle_unqualified',
+      'FX requires the qualified complete financial and Files read.'
+    );
+  if (options.payments && (!options.completePlanner || !options.fileCommands || !settlementReadQualificationEnabled()))
+    throw new FamilyApiError(
+      503,
+      'settlement_read_unqualified',
+      'Complete financial reads are not qualified for this source.'
+    );
+  const expenseReader = options.payments
+    ? createFamilySettlementReader(repo, { source })
+    : options.expenseFx
+      ? createFamilyExpenseFxReader(repo, { source })
+      : options.receiptCommands
+        ? createFamilyReceiptExpenseReader(repo, { source })
+        : options.expenseCommands
+          ? createFamilyExpenseDisplayReader(repo, { source })
+          : null;
   const complete = qualifiedCompleteReader(repo, disposed, options);
-  const filesReader = options.fileCommands ? createFileCommandReader(repo, { source, disposed, lifecycle:options.fileLifecycle }) : null;
+  const filesReader = options.fileCommands
+    ? createFileCommandReader(repo, { source, disposed, lifecycle: options.fileLifecycle })
+    : null;
   const coherent =
     !complete && coherentStayQualificationEnabled() ? createCoherentPlannerBundle(repo, disposed, source) : null;
   const bookings = createPlannerBookingReader(repo, disposed, source, options.completeTransport === true);
   const tasks = createPlannerTaskReader(repo, disposed, source);
   const packingReader = bundlePackingReader(repo, disposed, options);
   return async (value: number | string, signal?: AbortSignal, inherited?: PlannerReadGuard) => {
-    if (coherent) return {...await coherent(value, signal, inherited),familyFileWorkspace:null};
+    if (coherent)
+      return { ...(await coherent(value, signal, inherited)), familyFileWorkspace: null, familyCosts: null };
     const privateSession = captureReadSession();
     requireBundleConnection();
     const session = await repo.session(),
@@ -137,7 +201,12 @@ export function createPlannerBundle(
       origin = source();
     return guardedPlannerRead(
       privateSession,
-      { uuid: trip, native: ids.register('trip', trip) },
+      {
+        uuid: trip,
+        native: ids.register('trip', trip),
+        blockUploads: options.expenseBundles === true || options.payments === true,
+        blockImports: options.payments === true,
+      },
       () => new FamilyApiError(409, 'planner_local_work', 'Trip refresh is held to preserve local work.'),
       async (guard) => {
         const revision = watchBundleRevision(repo, trip);
@@ -145,46 +214,51 @@ export function createPlannerBundle(
         const viewTask = combined?.then((value) => value.planner) ?? reader.read(trip, layer, signal, guard);
         try {
           const get = bundleGet(app, trip, signal);
+          const financialTask = expenseReader ? expenseReader(trip, signal) : Promise.resolve(null);
           const observedFiles = readBundleFiles(filesReader, trip, () => get('files'));
-          const [view, header, packing, todo, budget, reservations, files, members, categories, tags] =
+          const [view, header, packing, todo, budget, reservations, files, members, categories, tags, financial] =
             await Promise.all([
               viewTask,
               repo.tripHeader(trip),
               packingReader.read(trip, signal, guard),
               tasks.read(trip, signal, guard),
-              get('budget'),
+              expenseReader ? Promise.resolve(null) : get('budget'),
               combined?.then((value) => value.booking) ?? bookings.read(trip, signal),
               observedFiles.files,
               get('members'),
               repo.categories(),
               app({ method: 'GET', pathname: '/tags', query: new URLSearchParams(), body: undefined, signal }),
+              financialTask,
             ]);
-          const fence = async () => {
-            await checkBundleContext(
-              repo,
-              { session, trip, ids, layer, origin },
-              {
-                disposed,
-                source,
-                invalidated: revision.invalidated,
-                signal,
-              }
-            );
-            await observedFiles.fence();
-            await todo.fence();
-            await packing.fence();
-            await reservations.fence();
-            await guard.check();
-          };
+          const fence = combineBundleFences(
+            () =>
+              checkBundleContext(
+                repo,
+                { session, trip, ids, layer, origin },
+                { disposed, source, invalidated: revision.invalidated, signal }
+              ),
+            [
+              () => financial?.fence() ?? Promise.resolve(),
+              observedFiles.fence,
+              todo.fence,
+              packing.fence,
+              reservations.fence,
+              () => guard.check(),
+            ]
+          );
           await fence();
-          assertBundleHeader(header,trip,session.familyId);
+          assertBundleHeader(header, trip, session.familyId);
+          assertFinancialBundleRead(financial, view.state.trip_revision, header.currency);
           assertBookingCalendar(reservations.packet, view.state);
-          const [fileLocations, current] = await Promise.all([observedFiles.locations(view.state.trip_revision), combined]);
+          const [fileLocations, current] = await Promise.all([
+            observedFiles.locations(view.state.trip_revision),
+            combined,
+          ]);
           const related = reconcilePlannerResources(
             {
               packingItems: packing.items,
               todoItems: todo.items, // Already checked and projected from the canonical task packet.
-              budgetItems: resource(budget, 'items', budgetItemSchema.passthrough()),
+              budgetItems: financialBudgetRows(budget, financial, await repo.views(), fileRows(files)),
               ...bookingMemberResources(reservations, members, current?.lifecycle),
               files: fileRows(files),
               categories: resource(categories, 'categories', categorySchema) as Category[],
@@ -196,6 +270,11 @@ export function createPlannerBundle(
             fileLocations
           );
           const result = checkedBundleResult({
+            ...(financial ? { familyExpenseSnapshot: financial.snapshot } : {}),
+            familyCosts:
+              financial && 'settlement' in financial
+                ? prepareFamilyCosts(financial.settlement, await repo.views(), related.members)
+                : null,
             familyStayProjection: current?.stays as StayProjection | undefined,
             familyFileWorkspace: await observedFiles.workspace(),
             ...resourceSnapshots(todo, packing),
@@ -230,22 +309,68 @@ export function createPlannerBundle(
     );
   };
 }
+type FinancialRead =
+  | Awaited<ReturnType<ReturnType<typeof createFamilySettlementReader>>>
+  | Awaited<ReturnType<ReturnType<typeof createFamilyExpenseFxReader>>>
+  | Awaited<ReturnType<ReturnType<typeof createFamilyExpenseDisplayReader>>>
+  | Awaited<ReturnType<ReturnType<typeof createFamilyReceiptExpenseReader>>>;
+function combineBundleFences(owner: () => Promise<void>, fences: Array<() => Promise<void>>) {
+  return async () => {
+    await owner();
+    for (const fence of fences) await fence();
+  };
+}
+function assertFinancialBundleRead(financial: FinancialRead | null, revision: number, currency: string) {
+  if (
+    financial &&
+    (financial.snapshot.trip_revision !== revision || (financial.snapshot.trip_currency_code ?? 'USD') !== currency)
+  )
+    throw new FamilyApiError(409, 'planner_bundle_changed', 'The complete planner and expenses changed between reads.');
+}
+function financialBudgetRows(
+  budget: unknown,
+  financial: FinancialRead | null,
+  views: Awaited<ReturnType<FamilyFrontendRepository['views']>>,
+  files: ReturnType<typeof fileRows>
+) {
+  if (financial && 'settlement' in financial) return projectSettlementExpenses(financial.snapshot, views, files);
+  if (financial?.snapshot.format === 'family.expense-snapshot.v3')
+    return projectExpenseFxExpenses(financial.snapshot, views, files);
+  if (financial?.snapshot.format === 'family.expense-snapshot.v2')
+    return projectReceiptExpenses(financial.snapshot, views, files);
+  return financial
+    ? projectExactExpenses(financial.snapshot, views)
+    : resource(budget, 'items', budgetItemSchema.passthrough());
+}
 function watchBundleRevision(repo: FamilyFrontendRepository, trip: string) {
   let invalidated = false;
-  const unsubscribe = repo.subscribe(id => { if (id === trip) invalidated = true; });
+  const unsubscribe = repo.subscribe((id) => {
+    if (id === trip) invalidated = true;
+  });
   return { invalidated: () => invalidated, unsubscribe };
 }
-function readBundleFiles(reader: ReturnType<typeof createFileCommandReader> | null, trip: string, fallback: () => Promise<unknown>) {
-  if (!reader) return { files: fallback(), fence: async () => {}, workspace:async()=>null, locations: async (_revision: number) => undefined };
+function readBundleFiles(
+  reader: ReturnType<typeof createFileCommandReader> | null,
+  trip: string,
+  fallback: () => Promise<unknown>
+) {
+  if (!reader)
+    return {
+      files: fallback(),
+      fence: async () => {},
+      workspace: async () => null,
+      locations: async (_revision: number) => undefined,
+    };
   const observed = reader(trip);
   return {
-    files: observed.then(v => ({files: v.files})),
-    workspace:async()=>(await observed).workspace??null,
+    files: observed.then((v) => ({ files: v.files })),
+    workspace: async () => (await observed).workspace ?? null,
     fence: async () => (await observed).fence(),
     locations: async (revision: number) => {
       const result = await observed;
-      if (result.view.trip_revision !== revision) throw new FamilyApiError(409, 'planner_bundle_changed', 'File and planner observations changed.');
-      return new Map(result.files.map(f => [f.id, new Set(f.linked_place_ids ?? [])]));
+      if (result.view.trip_revision !== revision)
+        throw new FamilyApiError(409, 'planner_bundle_changed', 'File and planner observations changed.');
+      return new Map(result.files.map((f) => [f.id, new Set(f.linked_place_ids ?? [])]));
     },
   };
 }
@@ -383,6 +508,11 @@ function resourceSnapshots(
   };
 }
 
-function assertBundleHeader<T extends {id:string;family_id:string}>(header:T|null|undefined,trip:string,family:string):asserts header is T{
- if(!header||header.id!==trip||header.family_id!==family)throw new FamilyApiError(403,'planner_bundle_scope','Trip header scope is unavailable.');
+function assertBundleHeader<T extends { id: string; family_id: string }>(
+  header: T | null | undefined,
+  trip: string,
+  family: string
+): asserts header is T {
+  if (!header || header.id !== trip || header.family_id !== family)
+    throw new FamilyApiError(403, 'planner_bundle_scope', 'Trip header scope is unavailable.');
 }

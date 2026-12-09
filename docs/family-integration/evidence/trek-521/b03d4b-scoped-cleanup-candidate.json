@@ -1,0 +1,75 @@
+{
+  "format": "family.scoped-cleanup251-candidate.v1",
+  "unit": "B03d4b",
+  "status": "scoped_candidate_qualified_locally",
+  "unit_complete": false,
+  "base_source": "a116cf5de7b7e598e3614096adffe059cbddb8af",
+  "live_schema": 249,
+  "candidate_schema": 251,
+  "pending_migrations": [
+    "20261205172051_family_cleanup_storage_policy_guard.sql",
+    "20261205175621_family_scoped_cleanup_canary.sql"
+  ],
+  "new_Edge_function": "dispatch-scoped-storage-cleanup",
+  "global_worker_version": 5,
+  "global_worker_source_unchanged": true,
+  "service_checks": 44,
+  "worker_tests": 75,
+  "new_scoped_worker_tests": 23,
+  "shared_worker_observer_tests": 52,
+  "adapter_typescript": true,
+  "source_policy_tests": 27,
+  "unscoped_due_originals_preserved": 4,
+  "unscoped_claim_and_recovery_preserved": true,
+  "close_arm_race_passed": true,
+  "Undo_and_unarmed_Restore_preserved": true,
+  "lease_duration_does_not_expire_Undo": true,
+  "global_cleanup_closed": true,
+  "retention_expiration_closed": true,
+  "hosted_changes": false,
+  "execution_ready": false,
+  "new_advisor_security_or_integrity_findings": 0,
+  "reviewed_advisor_INFO": [
+    "unused_index:cleanup_scope_family_v1_idx",
+    "unused_index:cleanup_scope_actor_v1_idx"
+  ],
+  "private_proof": {
+    "path": "/private/tmp/family-cleanup251-scoped-20261205/qualified-c/proof.json",
+    "bytes": 3996,
+    "sha256": "adc32ad73d4b2cc2be6d85c17f7ca88119bf1d1a893452487973141b00ff4d50"
+  },
+  "cleanup_audit": {
+    "path": "/private/tmp/family-cleanup251-scoped-20261205/cleanup-audit.json",
+    "bytes": 311,
+    "sha256": "9b2643abcbd455266f7e0466223c39888f228191b701244db103a75bc50b66c1"
+  },
+  "unit_test_log": {
+    "path": "/private/tmp/family-cleanup251-scoped-20261205/unit-tests.log",
+    "bytes": 11833,
+    "sha256": "f23b80488038283c5cf06cf50107aa97ba3dc0849ef99f5c93849728e347d214"
+  },
+  "types_log": {
+    "path": "/private/tmp/family-cleanup251-scoped-20261205/types.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "source_policy_test_log": {
+    "path": "/private/tmp/family-cleanup251-scoped-20261205/source-policy-tests.log",
+    "bytes": 127,
+    "sha256": "ff96261dfa6b6d3108884fb728b4072e820f3566e15ea8dd14245105ea379ae1"
+  },
+  "frozen_source_sha256": {
+    "supabase/migrations/20261205175621_family_scoped_cleanup_canary.sql": "70c636927c02e04bae7835facd1345d4a9fab214d90f2f484a71dce02c5d5496",
+    "supabase/rollback_family_scoped_cleanup_canary.sql": "ee6e011cd1a8f818f6615bcdf02a5ec3667c353391ad1446096cd24c8d8f744f",
+    "supabase/tests/file_scoped_cleanup.py": "da03380d36a41d943e82713f14fb37ff13ab434f5b52b76dda01507bcdd581d1",
+    "supabase/functions/dispatch-scoped-storage-cleanup/index.ts": "56550551365617e8136c2b8483e3c1d0a6444a72bb4a22e1a02463f7a0ef071a",
+    "supabase/functions/dispatch-scoped-storage-cleanup/scoped.ts": "cccb3ab717b4cf0ca9fab5e65272c22d5a8b4d9943a43c84ea801ba2e7430506",
+    "supabase/functions/dispatch-scoped-storage-cleanup/scoped.test.ts": "5feb43026a7123eddd3db28883da138dfe6fc422c10b693e460e09fe25a84953",
+    "supabase/functions/dispatch-storage-cleanup/worker.ts": "85b566962c1610ac812effd1342e58e9bc66ffa7a4dbbb6a02f87c40609b0065",
+    "supabase/functions/dispatch-storage-cleanup/observe.ts": "f63709f6a8ce26c43d0335efbb8e404a3d0a9c46dfc39220d6b429da7f685f24",
+    "supabase/functions/finalize-private-upload/inspect.ts": "db8b3b86ca52ee00ee5ec507d49dd473eb56b079134fb305a827a656ac36b9c1"
+  },
+  "first_successful_service_run_preserved": "/private/tmp/family-cleanup251-scoped-20261205/qualified-a/proof.json",
+  "concurrency_instrumentation_failure_preserved": "/private/tmp/family-cleanup251-scoped-20261205/qualified-b/failure-private.log",
+  "next": "Bind both pending migrations and guarded rollbacks, the expected1199-function/owner/ACL catalog, and the exact scoped Edge package to the current hosted predecessor; qualify the controlled hosted canary and retirement without enabling global cleanup or expiration."
+}

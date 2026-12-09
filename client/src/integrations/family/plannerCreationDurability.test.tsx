@@ -1,3 +1,4 @@
+import {activateFamilyFrontend} from './runtime';
 // organize-imports-ignore
 // sort-imports-ignore
 import '../../../tests/helpers/familyPlannerCohort/state';
@@ -110,17 +111,18 @@ describe('native creation produces durable originals, rather than seeded test qu
       name === 'create_family_native_plan_v1' ? Promise.resolve(fakeCreation(args)) : raw(name, args)
     );
     const r = recovery();
+    activateFamilyFrontend();
     render(
       <FamilyPlannerTaskRecovery
         problem={{ current: () => true, retry: async () => load() }}
         recovery={{ ...r, export: async () => {} }}
       />
     );
-    fireEvent.click(await screen.findByRole('button', { name: 'Check retained planner save' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Check original save' }));
     await screen.findByText(/original save is still unresolved/);
     expect(JSON.stringify((await rows())[0])).toBe(original);
     expect(cohortState.creationRows).toHaveLength(0);
-    fireEvent.click(screen.getByRole('button', { name: 'Retry original planner save' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Retry original save' }));
     await waitFor(async () => expect(await rows()).toEqual([]));
     expect(cohortState.creationRows).toHaveLength(1);
     const sent = db.rpc.mock.calls.filter(([n]) => n === 'create_family_native_plan_v1').slice(-1)[0]?.[1];

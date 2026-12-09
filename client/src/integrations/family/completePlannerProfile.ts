@@ -15,6 +15,8 @@ export function completePlannerProfileEnabled(
       policy.lifecycleProduction,
       policy.filesCandidate,
       policy.filesProduction,
+      policy.costsCandidate,
+      policy.costsProduction,
     ].includes(env[policy.field] as string) && primaryCoreMode(env, site) === 'write'
   );
 }

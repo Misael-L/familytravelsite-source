@@ -1,0 +1,45 @@
+{
+  "format": "family.cleanup250-hosted-predecessor-readiness.v1",
+  "unit": "B03d4b",
+  "read_only_binding_complete": true,
+  "unit_complete": false,
+  "prior_approved_rollout_completed": true,
+  "Cloudflare_version": "ba5c7ff6-f8fc-4c84-80db-bc089252b814",
+  "percentage": 100,
+  "source_main": "d0e15cea242f029ab0c156878b7add2070f84efe",
+  "source_tag": "source-20261204-7d16dcb",
+  "live_schema": 249,
+  "new_guard_deployed": false,
+  "new_guard_migration": "20261205172051_family_cleanup_storage_policy_guard.sql",
+  "cleanup_worker_version": 5,
+  "owner_MFA_verified": true,
+  "preview_Access_verified": true,
+  "cleanup_recovery_closed": true,
+  "retention_expiration_closed": true,
+  "cleanup_cron_active": false,
+  "exports_cron_active": true,
+  "pending_or_armed_queue_jobs": 0,
+  "enqueue_eligible_existing_trip_files": 4,
+  "global_dispatch_permitted": false,
+  "scoped_canary_required": true,
+  "reader_tests": 14,
+  "hosted_writes": 0,
+  "execution_ready": false,
+  "approval_is_not_the_blocker": true,
+  "readiness": {
+    "path": "/private/tmp/family-cleanup250-hosted-20261205/qualified-a/readiness.json",
+    "bytes": 2034,
+    "sha256": "3bfe6ae03744756ab8db23e5f4857336810d9e1268c3ace43f2c9267b431d192"
+  },
+  "database_observation": {
+    "bytes": 1971,
+    "path": "/private/tmp/family-cleanup250-hosted-20261205-a/database-readonly.json",
+    "sha256": "796cc61658ae096dbe988dbb0da4a19b5b90c4985bdde4834dbf232dd9cab962"
+  },
+  "reader_test_log": {
+    "path": "/private/tmp/family-cleanup250-hosted-20261205-a/reader-tests.log",
+    "bytes": 113,
+    "sha256": "62e6bd3a77554540929dd26eab6204ab86056dc07bacce00a71e4482e9f4bcb8"
+  },
+  "next": "Qualify explicit job/path isolation for synthetic canary and recovery before any dispatch; existing eligible originals remain untouched. Independently validate the full catalog before a separate schema250 installation."
+}

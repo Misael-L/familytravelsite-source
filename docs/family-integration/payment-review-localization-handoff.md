@@ -1,0 +1,21 @@
+# Payment and settlement proposal review — B04e
+
+Payment and settlement proposal review now uses localized list choices, details, decision notes, review/confirmation controls, loading states, errors, known results and private-view retirement messages. All 48 new keys, including complete numbered-row templates, exist in all 23 Family locales. Every one of the 5,087 previous translation values is preserved. Language changes during or after a decision relabel the result without another request. Unknown list hints use a generic localized proposal label; backend diagnostics are not displayed as product messages.
+
+The saved payment snapshot is labelled **Saved payment when loaded**. It is a captured observation, not a fresh post-decision read. Exact source amounts, calculated converted totals and rates use explicit left-to-right isolation. Transfer endpoints and their arrow are grouped in source-to-recipient order, including Arabic/Latin names. The existing exact minor-unit calculations are unchanged, including one-cent and beyond-safe-integer amounts. Legacy unknown conversions remain unknown; no source currency or rate is invented. Civil dates use the existing time-zone-independent date helper.
+
+The decision flow is preserved: choosing Review checks the current proposal and captures the original decision; a separate confirmation sends it once. Authors cannot approve/reject their own proposal and can withdraw it. Lost or unknown replies remain held in existing Trip recovery. Cancelled and superseded results are not called approved. Private-session end retires the view, while its own publication pause does not discard an in-flight decision. No transport, journal, command payload, permission, source-actor or publication behavior changed.
+
+## Verification
+
+- 909 distinct client tests across 33 files pass. The 822-test carry-forward selection, 84-test payment entry/session/workspace selection and final 39-test component selection overlap; repeated runs are not added to the distinct total. The final component selection includes the three added mixed-direction cases and exact expected cent/wide amount assertions.
+- 42 real-Chrome desktop/phone cases pass, covering payment/settlement approval, rejection, withdrawal, unknown/lost replies, cancelled/superseded results, publication pause, private end, in-flight language changes, and Spanish/Arabic layouts. The browser checks viewport bounds, exact direction isolation and single dispatch; screenshots were visually reviewed.
+- Client TypeScript with an 8-GiB heap, the Family shared build, 74 source-preservation checks, backend carryover verification, formatting and targeted lint pass. Targeted lint reports zero errors and eleven advisory warnings, mainly existing non-null assertions, component complexity and the isolated fixture’s intentional pause hook. The Vite probe config is type-checked/transformed; it is not in the client ESLint coverage.
+
+The browser uses real rendering, source-owned IndexedDB and strict SDK parsers with synthetic SQL-derived cohorts and modeled host ports. It does not qualify actual Auth/RPC, a durable business host, the compiled whole App, competing tabs or hosted services. Local Supabase services were not started. The browser contexts and dedicated loopback server were closed after verification. A cold Vite navigation timeout was corrected in the probe; it is not counted as a product defect or service acceptance.
+
+## Delivery status
+
+This completes local payment/settlement review localization and direction correction. It does not complete B04e. All 293 existing migrations, backend/carryover source, physical IndexedDB18, queue2 and archive22 remain unchanged. Direct payment/expense forms and the remaining recovery wording still need their own pass. The recorded hosted baseline remains schema252 with 41 financial migrations pending; it was not newly queried.
+
+Continue with the remaining direct financial-form/recovery wording, then the exact compiled whole-App desktop/phone, real-service/tab, cold/interrupted recovery and history/capacity acceptance under the existing 8-MiB managed artifact cap. Paired rollout follows acceptance. No release profile, normal/native financial admission, publication policy, hosted Supabase setting or Cloudflare version changed. No source was published. TREK v5.2.2 remains deferred.

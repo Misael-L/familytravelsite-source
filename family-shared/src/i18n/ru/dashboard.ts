@@ -1,6 +1,20 @@
 import type { TranslationStrings } from '../types';
 
 const dashboard: TranslationStrings = {
+  'dashboard.confirm.copy.removal.omits': 'Личные назначения, чеки, платежи, автомобильные маршруты, туры и Дневник.',
+  'dashboard.confirm.copy.removal.history':
+    'Предыдущие удаления расходов и их проверки сохраняются как неизменяемая история источника. Они не выполняются повторно.',
+  'dashboard.confirm.copy.planning.cancellation_pending': 'Отмена ожидает подтверждения',
+  'dashboard.confirm.copy.planning.cancellation_pendingText':
+    'Отмена не подтверждена. Проверьте сохранённый результат; этот запрос не будет отправлен повторно.',
+  'dashboard.confirm.copy.planning.cancelled': 'Копирование остановлено',
+  'dashboard.confirm.copy.planning.cancelledText':
+    'Этот запрос отменён и не может создать новую поездку. Его история сохранена.',
+  'dashboard.confirm.copy.planning.cancel': 'Остановить сохранённое копирование',
+  'dashboard.confirm.copy.planning.unknown':
+    'Подтверждённого результата нет. Сохранённый запрос остаётся без изменений.',
+  'dashboard.confirm.copy.planning.includes':
+    'Даты и дни поездки, места и бронирования, общие списки вещей, задачи и новые оценки бюджета с сохранённым числом людей и дней.',
   'dashboard.title': 'Мои поездки',
   'dashboard.subtitle.loading': 'Загрузка поездок...',
   'dashboard.subtitle.trips': '{count} поездок ({archived} в архиве)',

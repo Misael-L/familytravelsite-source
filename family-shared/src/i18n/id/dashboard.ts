@@ -1,6 +1,21 @@
 import type { TranslationStrings } from '../types';
 
 const dashboard: TranslationStrings = {
+  'dashboard.confirm.copy.removal.omits':
+    'Penugasan pribadi, tanda terima, pembayaran, rute perjalanan darat, tur, dan Jurnal.',
+  'dashboard.confirm.copy.removal.history':
+    'Penghapusan dan peninjauan pengeluaran sebelumnya disimpan sebagai riwayat sumber yang tetap. Tindakan tersebut tidak dijalankan kembali.',
+  'dashboard.confirm.copy.planning.cancellation_pending': 'Pembatalan tertunda',
+  'dashboard.confirm.copy.planning.cancellation_pendingText':
+    'Pembatalan belum dikonfirmasi. Periksa hasil tersimpan; permintaan ini tidak akan dikirim ulang.',
+  'dashboard.confirm.copy.planning.cancelled': 'Penyalinan dihentikan',
+  'dashboard.confirm.copy.planning.cancelledText':
+    'Permintaan ini dibatalkan dan tidak dapat membuat perjalanan baru. Riwayatnya tetap tersimpan.',
+  'dashboard.confirm.copy.planning.cancel': 'Hentikan salinan tersimpan',
+  'dashboard.confirm.copy.planning.unknown':
+    'Belum ada hasil yang dikonfirmasi. Permintaan tersimpan Anda tetap utuh.',
+  'dashboard.confirm.copy.planning.includes':
+    'Tanggal dan hari perjalanan, tempat dan pemesanan, daftar barang bersama, tugas, serta perkiraan anggaran baru dengan jumlah orang/hari yang tersimpan.',
   'dashboard.title': 'Perjalananku',
   'dashboard.subtitle.loading': 'Memuat perjalanan...',
   'dashboard.subtitle.trips': '{count} perjalanan ({archived} diarsipkan)',

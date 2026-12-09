@@ -727,5 +727,6 @@ const admin: TranslationStrings = {
   'admin.familyMaps.missingCredential':
     'Bu harita hâlâ aile kimlik bilgisine ihtiyaç duyuyor; anahtarı silmeden önce kapatın.',
   'admin.familyMaps.clearCredentialConfirm': 'Bu anahtar silinsin ve ona ihtiyaç duyan haritalar kapatılsın mı?',
+  'admin.familyExport.tooLarge': 'Bu dışa aktarma hazırlanamayacak kadar büyük. Hiçbir veri kaldırılmadı.',
 };
 export default admin;

@@ -1,6 +1,17 @@
 import type { TranslationStrings } from '../types';
 
 const dashboard: TranslationStrings = {
+  'dashboard.confirm.copy.removal.omits': '개인 배정, 영수증, 결제, 자동차 여행 경로, 투어 및 저널.',
+  'dashboard.confirm.copy.removal.history':
+    '이전 경비 삭제와 검토는 변경되지 않는 원본 기록으로 보존됩니다. 해당 작업은 다시 실행되지 않습니다.',
+  'dashboard.confirm.copy.planning.cancellation_pending': '취소 확인 대기',
+  'dashboard.confirm.copy.planning.cancellation_pendingText':
+    '취소가 확인되지 않았습니다. 저장된 결과를 확인하세요. 이 요청은 다시 전송되지 않습니다.',
+  'dashboard.confirm.copy.planning.cancelled': '복사 중지됨',
+  'dashboard.confirm.copy.planning.cancelledText': '이 요청은 취소되어 새 여행을 만들 수 없습니다. 기록은 저장된 상태로 유지됩니다.',
+  'dashboard.confirm.copy.planning.cancel': '저장된 복사 중지',
+  'dashboard.confirm.copy.planning.unknown': '확인된 결과가 없습니다. 저장된 요청은 그대로 유지됩니다.',
+  'dashboard.confirm.copy.planning.includes': '여행 날짜와 일수, 장소와 예약, 공유 짐 목록, 할 일 및 저장된 인원과 일수를 사용한 새 예산 추정치.',
   'dashboard.title': '내 여행',
   'dashboard.subtitle.loading': '여행 불러오는 중...',
   'dashboard.subtitle.trips': '{count}개 여행 ({archived}개 보관됨)',

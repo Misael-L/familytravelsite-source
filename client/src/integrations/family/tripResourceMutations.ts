@@ -1,3 +1,4 @@
+import { expenseReadQualificationEnabled } from './expenseReadQualification';
 import { FamilyApiError } from './errors';
 import type { IdentityKind } from './identity';
 import type * as changesBackend from './legacy/data/supabase/tripChangeRequests';
@@ -37,6 +38,7 @@ export type TripResourceMutationOperations = Readonly<{
   ) => Promise<never>;
   metadata: (value: unknown) => Record<string, string>;
   transportLegDrafts: typeof import('./transportDraft').transportLegDrafts;
+  expenseOriginal?: (s:TripResourceMutationState, route:RegExpMatchArray)=>Promise<unknown>;
   expenseDraft: typeof import('./expenseDraft').expenseDraft;
   expenseRates: typeof import('./expenseDraft').expenseRates;
   object: (value: unknown) => Record<string, unknown>;
@@ -359,6 +361,11 @@ async function saveExpense(
 ) {
   const { repo, tripId, m, b, c, views, id } = s;
   const { expenses, changes, staged, expenseDraft, expenseRates } = o;
+  if ('family_expense_original' in b || expenseReadQualificationEnabled()) {
+    if (!o.expenseOriginal) throw new FamilyApiError(503,'expense_commands_unqualified','Expense commands require the qualified original-intent runtime.');
+    return o.expenseOriginal(s,expenseRoute);
+  }
+
   const expenseId = expenseRoute[1] ? id('expense', expenseRoute[1]) : null;
   const existing = expenseId ? (await expenses.listTripExpenses(tripId)).find((e) => e.id === expenseId) : null;
   if (expenseId && !existing) throw new FamilyApiError(404, 'expense_unavailable', 'Expense unavailable.');

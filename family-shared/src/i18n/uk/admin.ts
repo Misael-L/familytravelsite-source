@@ -720,5 +720,6 @@ const admin: TranslationStrings = {
   'admin.familyMaps.missingCredential':
     'Цій мапі все ще потрібні сімейні облікові дані, або вимкніть її перед очищенням ключа.',
   'admin.familyMaps.clearCredentialConfirm': 'Очистити цей ключ і вимкнути мапи, яким він потрібен?',
+  'admin.familyExport.tooLarge': 'Експорт завеликий для підготовки. Жодних даних не видалено.',
 };
 export default admin;

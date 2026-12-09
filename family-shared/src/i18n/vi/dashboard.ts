@@ -1,6 +1,21 @@
 import type { TranslationStrings } from '../types';
 
 const dashboard: TranslationStrings = {
+  'dashboard.confirm.copy.removal.omits':
+    'Phân công cá nhân, biên lai, thanh toán, lộ trình đường bộ, chuyến tham quan và Nhật ký.',
+  'dashboard.confirm.copy.removal.history':
+    'Các lần xóa và xét duyệt chi phí trước đây được giữ lại dưới dạng lịch sử nguồn bất biến. Chúng không được thực hiện lại.',
+  'dashboard.confirm.copy.planning.cancellation_pending': 'Đang chờ hủy',
+  'dashboard.confirm.copy.planning.cancellation_pendingText':
+    'Việc hủy chưa được xác nhận. Hãy kiểm tra kết quả đã lưu; yêu cầu này sẽ không được gửi lại.',
+  'dashboard.confirm.copy.planning.cancelled': 'Đã dừng sao chép',
+  'dashboard.confirm.copy.planning.cancelledText':
+    'Yêu cầu này đã bị hủy và không thể tạo chuyến đi mới. Lịch sử vẫn được lưu.',
+  'dashboard.confirm.copy.planning.cancel': 'Dừng bản sao đã lưu',
+  'dashboard.confirm.copy.planning.unknown':
+    'Chưa có kết quả được xác nhận. Yêu cầu đã lưu của bạn vẫn nguyên vẹn.',
+  'dashboard.confirm.copy.planning.includes':
+    'Ngày và số ngày của chuyến đi, địa điểm và đặt chỗ, danh sách hành lý chung, công việc và ước tính ngân sách mới với số người/số ngày đã lưu.',
   'dashboard.title': 'Chuyến đi',
   'dashboard.subtitle.loading': 'Đang tải chuyến đi...',
   'dashboard.subtitle.trips': '{count} chuyến đi ({archived} đã lưu trữ)',

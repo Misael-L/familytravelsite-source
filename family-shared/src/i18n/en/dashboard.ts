@@ -1,6 +1,21 @@
 import type { TranslationStrings } from '../types';
 
 const dashboard: TranslationStrings = {
+  'dashboard.confirm.copy.removal.omits':
+    'Personal assignments, receipts, payments, road trip routes, tours and Journal.',
+  'dashboard.confirm.copy.removal.history':
+    'Earlier expense removals and reviews are kept as frozen source history. They are not performed again.',
+  'dashboard.confirm.copy.planning.cancellation_pending': 'Cancellation pending',
+  'dashboard.confirm.copy.planning.cancellation_pendingText':
+    'Cancellation is not confirmed. Check the saved result; this request will not be resent.',
+  'dashboard.confirm.copy.planning.cancelled': 'Copy stopped',
+  'dashboard.confirm.copy.planning.cancelledText':
+    'This request was cancelled and cannot create a new trip. Its history remains saved.',
+  'dashboard.confirm.copy.planning.cancel': 'Stop saved copy',
+  'dashboard.confirm.copy.planning.unknown':
+    'No confirmed result is available. Your saved request remains intact.',
+  'dashboard.confirm.copy.planning.includes':
+    'Trip dates and days, places and bookings, shared packing, tasks and new budget estimates with the saved Persons/Days counts.',
   'dashboard.title': 'My Trips',
   'dashboard.subtitle.loading': 'Loading trips...',
   'dashboard.subtitle.trips': '{count} trips ({archived} archived)',

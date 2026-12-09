@@ -1,0 +1,94 @@
+{
+  "format": "family.expense-fx268-sql-fixture.v1",
+  "synthetic_only": true,
+  "records": {
+    "legacy": {
+      "rate": "1.25000000",
+      "format": "family.expense-fx-fact.v1",
+      "source": {
+        "minor_unit": 2,
+        "currency_code": "EUR"
+      },
+      "target": null,
+      "trip_id": "fc255000-0000-4000-8000-000000000010",
+      "revision": "1",
+      "direction": null,
+      "expense_id": "70a6cd0a-7606-49bb-8195-50977659ddec",
+      "provenance": {
+        "kind": "legacy_unknown"
+      },
+      "recorded_at": "2026-12-06T21:24:16.827169Z",
+      "recorded_by_person_id": null
+    },
+    "manual": {
+      "rate": "1.25000000",
+      "format": "family.expense-fx-fact.v1",
+      "source": {
+        "minor_unit": 2,
+        "currency_code": "EUR"
+      },
+      "target": {
+        "minor_unit": 2,
+        "currency_code": "USD"
+      },
+      "trip_id": "fc255000-0000-4000-8000-000000000010",
+      "revision": "2",
+      "direction": "target_per_source",
+      "expense_id": "70a6cd0a-7606-49bb-8195-50977659ddec",
+      "provenance": {
+        "kind": "manual",
+        "effective_at": null
+      },
+      "recorded_at": "2026-12-06T21:24:16.837507Z",
+      "recorded_by_person_id": "37a6abcf-8b4c-4fcc-8ec5-636b48b6f8cf"
+    },
+    "identity": {
+      "rate": "1.00000000",
+      "format": "family.expense-fx-fact.v1",
+      "source": {
+        "minor_unit": 2,
+        "currency_code": "USD"
+      },
+      "target": {
+        "minor_unit": 2,
+        "currency_code": "USD"
+      },
+      "trip_id": "fc255000-0000-4000-8000-000000000010",
+      "revision": "2",
+      "direction": "target_per_source",
+      "expense_id": "1496a716-3f5f-4469-916a-01761685f856",
+      "provenance": {
+        "kind": "identity"
+      },
+      "recorded_at": "2026-12-06T21:24:16.855543Z",
+      "recorded_by_person_id": "37a6abcf-8b4c-4fcc-8ec5-636b48b6f8cf"
+    },
+    "provider": {
+      "rate": "1.25000000",
+      "format": "family.expense-fx-fact.v1",
+      "source": {
+        "minor_unit": 2,
+        "currency_code": "EUR"
+      },
+      "target": {
+        "minor_unit": 2,
+        "currency_code": "USD"
+      },
+      "trip_id": "fc255000-0000-4000-8000-000000000010",
+      "revision": "4",
+      "direction": "target_per_source",
+      "expense_id": "70a6cd0a-7606-49bb-8195-50977659ddec",
+      "provenance": {
+        "kind": "provider",
+        "quote_id": "694ef7e6-e237-4b10-8ccf-faa96e1cbf60",
+        "quoted_at": "2020-01-01T00:00:00.000000Z",
+        "observed_at": "2026-12-06T21:24:16.842504Z",
+        "provider_key": "synthetic-provider",
+        "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "provider_reference": null
+      },
+      "recorded_at": "2026-12-06T21:24:16.842941Z",
+      "recorded_by_person_id": "37a6abcf-8b4c-4fcc-8ec5-636b48b6f8cf"
+    }
+  }
+}

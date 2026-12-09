@@ -1,0 +1,1808 @@
+{
+  "format": "family.planning-copy-context290-fixture.v1",
+  "complete": true,
+  "synthetic_only": true,
+  "source_migration_sha256": "18947c78aa1a733bc9549c1fa665c88ec6217735ee354313cbe3d7b9246fa92c",
+  "records": {
+    "empty": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "74dbfdec-c19b-4446-9bd5-e8c2c856fd1d",
+        "user_id": "4b56d017-fe3e-4709-9816-621e28d1ad7d",
+        "version": 1,
+        "family_id": "4964a4e4-602a-4945-bce6-4b9dde284fdc",
+        "person_id": "852d8225-ea49-43b8-8bc8-c9a245becb8d",
+        "session_id": "aa499e2e-09e8-43b0-bf65-24fafcf8b1c5"
+      },
+      "format": "family.trip-planning-copy-context.v1",
+      "policy": {
+        "fx": "historical_origin_only",
+        "money": "fresh_unallocated",
+        "history": "source_lineage_without_replay",
+        "planning": "independent_destination_clock",
+        "receipts": "excluded"
+      },
+      "complete": true,
+      "planning": [],
+      "admission": {
+        "commands": false,
+        "native_controls": false
+      },
+      "financial": {
+        "scope": {
+          "layer": "published",
+          "trip_id": "74dbfdec-c19b-4446-9bd5-e8c2c856fd1d",
+          "user_id": "4b56d017-fe3e-4709-9816-621e28d1ad7d",
+          "version": 1,
+          "family_id": "4964a4e4-602a-4945-bce6-4b9dde284fdc",
+          "person_id": "852d8225-ea49-43b8-8bc8-c9a245becb8d",
+          "session_id": "aa499e2e-09e8-43b0-bf65-24fafcf8b1c5"
+        },
+        "counts": {
+          "items": 0,
+          "payers": 0,
+          "shares": 0,
+          "expenses": 0,
+          "fx_facts": 0,
+          "receipts": 0,
+          "item_participants": 0
+        },
+        "format": "family.expense-snapshot.v3",
+        "entries": [],
+        "complete": true,
+        "receipts": [],
+        "admission": {
+          "commands": false,
+          "native_controls": false
+        },
+        "trip_revision": 4,
+        "trip_currency_code": "USD",
+        "collection_revision": "0"
+      },
+      "observation": {
+        "trip_sha256": "5559a0e3e08449fe64b6e4ea27d4b0267fb7f4339ad4f8698cdba3f006875f5c",
+        "source_sha256": "ae31a65fb26dc259794ea85f8cb3b84e8183de546b660044ce4c5cd9fdb2698e",
+        "trip_revision": 4,
+        "planning_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "financial_sha256": "07b4b396b381b5bdff5db2babdfb25079462978ce96f5ef2f22e703f3312e6e3",
+        "currencies_sha256": "63bf3338ff62d6a8f3423cc029e93c24ade0d95d72635b00a44de563f8b10809",
+        "planning_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "direct_history_sha256": "db4ea41be36b28ae5ffbe305164766ef5b82ae0d84e5d462c97c56d455390c51",
+        "governance_history_sha256": "663dc16224d6e07f10dbff8e0953988d1c10b9acae041303ecf1b79357f66420",
+        "expense_collection_revision": "0"
+      }
+    },
+    "initial": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "1009b093-7ce7-4e19-8d94-0f77d198b12c",
+        "user_id": "4b56d017-fe3e-4709-9816-621e28d1ad7d",
+        "version": 1,
+        "family_id": "4964a4e4-602a-4945-bce6-4b9dde284fdc",
+        "person_id": "852d8225-ea49-43b8-8bc8-c9a245becb8d",
+        "session_id": "aa499e2e-09e8-43b0-bf65-24fafcf8b1c5"
+      },
+      "format": "family.trip-planning-copy-context.v1",
+      "policy": {
+        "fx": "historical_origin_only",
+        "money": "fresh_unallocated",
+        "history": "source_lineage_without_replay",
+        "planning": "independent_destination_clock",
+        "receipts": "excluded"
+      },
+      "complete": true,
+      "planning": [
+        {
+          "format": "family.expense-planning-state.v1",
+          "desired": {
+            "format": "family.expense-planning-desired.v1",
+            "day_count": null,
+            "person_count": null
+          },
+          "expense_id": "f393d3d2-1620-410c-ba09-49d3aca5dd15",
+          "planning_revision": "0"
+        }
+      ],
+      "admission": {
+        "commands": false,
+        "native_controls": false
+      },
+      "financial": {
+        "scope": {
+          "layer": "published",
+          "trip_id": "1009b093-7ce7-4e19-8d94-0f77d198b12c",
+          "user_id": "4b56d017-fe3e-4709-9816-621e28d1ad7d",
+          "version": 1,
+          "family_id": "4964a4e4-602a-4945-bce6-4b9dde284fdc",
+          "person_id": "852d8225-ea49-43b8-8bc8-c9a245becb8d",
+          "session_id": "aa499e2e-09e8-43b0-bf65-24fafcf8b1c5"
+        },
+        "counts": {
+          "items": 0,
+          "payers": 1,
+          "shares": 1,
+          "expenses": 1,
+          "fx_facts": 1,
+          "receipts": 0,
+          "item_participants": 0
+        },
+        "format": "family.expense-snapshot.v3",
+        "entries": [
+          {
+            "fx": {
+              "rate": "1.00000000",
+              "format": "family.expense-fx-fact.v1",
+              "source": {
+                "minor_unit": 2,
+                "currency_code": "USD"
+              },
+              "target": null,
+              "trip_id": "1009b093-7ce7-4e19-8d94-0f77d198b12c",
+              "revision": "1",
+              "direction": null,
+              "expense_id": "f393d3d2-1620-410c-ba09-49d3aca5dd15",
+              "provenance": {
+                "kind": "legacy_unknown"
+              },
+              "recorded_at": "2026-12-07T22:43:35.837546Z",
+              "recorded_by_person_id": null
+            },
+            "state": {
+              "id": "f393d3d2-1620-410c-ba09-49d3aca5dd15",
+              "name": "Synthetic exact observed source",
+              "note": null,
+              "items": [],
+              "payers": [
+                {
+                  "person_id": "852d8225-ea49-43b8-8bc8-c9a245becb8d",
+                  "amount_minor": "9007199254740993"
+                }
+              ],
+              "shares": [
+                {
+                  "person_id": "c801ea4d-23d5-497e-a830-975b6ac0660c",
+                  "amount_minor": null,
+                  "effective_minor": "9007199254740993"
+                }
+              ],
+              "trip_id": "1009b093-7ce7-4e19-8d94-0f77d198b12c",
+              "category": "food",
+              "sort_order": 0,
+              "split_mode": "equal",
+              "total_minor": "9007199254740993",
+              "expense_date": null,
+              "currency_code": "USD",
+              "exchange_rate": "1.00000000",
+              "reservation_id": null,
+              "expense_revision": "3",
+              "allocation_version": 2,
+              "currency_minor_unit": 2,
+              "created_by_person_id": "852d8225-ea49-43b8-8bc8-c9a245becb8d"
+            },
+            "created_at": "2026-12-07T22:43:35.824292Z"
+          }
+        ],
+        "complete": true,
+        "receipts": [],
+        "admission": {
+          "commands": false,
+          "native_controls": false
+        },
+        "trip_revision": 5,
+        "trip_currency_code": "USD",
+        "collection_revision": "4"
+      },
+      "observation": {
+        "trip_sha256": "b48840a3f69b64b7fb4eac960070770a28e8508997d36efe95e1da5f79332225",
+        "source_sha256": "9d8af8038f801318495dc3ee1e9304a4068ab768372c21cb6d64ac5f0331d420",
+        "trip_revision": 5,
+        "planning_sha256": "9a368eb75a8e3ac86af202409923d42c5e504934417ec0725bb366c0d8d85840",
+        "financial_sha256": "3313c72fe42740467745ad67bbc1421d3f291c5d5c5f090092dda12be0c00f21",
+        "currencies_sha256": "63bf3338ff62d6a8f3423cc029e93c24ade0d95d72635b00a44de563f8b10809",
+        "planning_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "direct_history_sha256": "db4ea41be36b28ae5ffbe305164766ef5b82ae0d84e5d462c97c56d455390c51",
+        "governance_history_sha256": "663dc16224d6e07f10dbff8e0953988d1c10b9acae041303ecf1b79357f66420",
+        "expense_collection_revision": "4"
+      }
+    },
+    "author_context": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "1009b093-7ce7-4e19-8d94-0f77d198b12c",
+        "user_id": "5a2ec7c5-6246-4112-b7f9-5a909bc60f45",
+        "version": 1,
+        "family_id": "4964a4e4-602a-4945-bce6-4b9dde284fdc",
+        "person_id": "c801ea4d-23d5-497e-a830-975b6ac0660c",
+        "session_id": "7a19cb83-e1e9-435d-9b88-d710b0de600e"
+      },
+      "format": "family.trip-planning-copy-context.v1",
+      "policy": {
+        "fx": "historical_origin_only",
+        "money": "fresh_unallocated",
+        "history": "source_lineage_without_replay",
+        "planning": "independent_destination_clock",
+        "receipts": "excluded"
+      },
+      "complete": true,
+      "planning": [
+        {
+          "format": "family.expense-planning-state.v1",
+          "desired": {
+            "format": "family.expense-planning-desired.v1",
+            "day_count": null,
+            "person_count": null
+          },
+          "expense_id": "f393d3d2-1620-410c-ba09-49d3aca5dd15",
+          "planning_revision": "0"
+        }
+      ],
+      "admission": {
+        "commands": false,
+        "native_controls": false
+      },
+      "financial": {
+        "scope": {
+          "layer": "published",
+          "trip_id": "1009b093-7ce7-4e19-8d94-0f77d198b12c",
+          "user_id": "5a2ec7c5-6246-4112-b7f9-5a909bc60f45",
+          "version": 1,
+          "family_id": "4964a4e4-602a-4945-bce6-4b9dde284fdc",
+          "person_id": "c801ea4d-23d5-497e-a830-975b6ac0660c",
+          "session_id": "7a19cb83-e1e9-435d-9b88-d710b0de600e"
+        },
+        "counts": {
+          "items": 0,
+          "payers": 1,
+          "shares": 1,
+          "expenses": 1,
+          "fx_facts": 1,
+          "receipts": 0,
+          "item_participants": 0
+        },
+        "format": "family.expense-snapshot.v3",
+        "entries": [
+          {
+            "fx": {
+              "rate": "1.00000000",
+              "format": "family.expense-fx-fact.v1",
+              "source": {
+                "minor_unit": 2,
+                "currency_code": "USD"
+              },
+              "target": null,
+              "trip_id": "1009b093-7ce7-4e19-8d94-0f77d198b12c",
+              "revision": "1",
+              "direction": null,
+              "expense_id": "f393d3d2-1620-410c-ba09-49d3aca5dd15",
+              "provenance": {
+                "kind": "legacy_unknown"
+              },
+              "recorded_at": "2026-12-07T22:43:35.837546Z",
+              "recorded_by_person_id": null
+            },
+            "state": {
+              "id": "f393d3d2-1620-410c-ba09-49d3aca5dd15",
+              "name": "Synthetic exact observed source",
+              "note": null,
+              "items": [],
+              "payers": [
+                {
+                  "person_id": "852d8225-ea49-43b8-8bc8-c9a245becb8d",
+                  "amount_minor": "9007199254740993"
+                }
+              ],
+              "shares": [
+                {
+                  "person_id": "c801ea4d-23d5-497e-a830-975b6ac0660c",
+                  "amount_minor": null,
+                  "effective_minor": "9007199254740993"
+                }
+              ],
+              "trip_id": "1009b093-7ce7-4e19-8d94-0f77d198b12c",
+              "category": "food",
+              "sort_order": 0,
+              "split_mode": "equal",
+              "total_minor": "9007199254740993",
+              "expense_date": null,
+              "currency_code": "USD",
+              "exchange_rate": "1.00000000",
+              "reservation_id": null,
+              "expense_revision": "3",
+              "allocation_version": 2,
+              "currency_minor_unit": 2,
+              "created_by_person_id": "852d8225-ea49-43b8-8bc8-c9a245becb8d"
+            },
+            "created_at": "2026-12-07T22:43:35.824292Z"
+          }
+        ],
+        "complete": true,
+        "receipts": [],
+        "admission": {
+          "commands": false,
+          "native_controls": false
+        },
+        "trip_revision": 5,
+        "trip_currency_code": "USD",
+        "collection_revision": "4"
+      },
+      "observation": {
+        "trip_sha256": "b48840a3f69b64b7fb4eac960070770a28e8508997d36efe95e1da5f79332225",
+        "source_sha256": "7513d0c1e167811c5361e0788158bcfef8ccef8df4c29e851fe2c0e26ffbc81d",
+        "trip_revision": 5,
+        "planning_sha256": "9a368eb75a8e3ac86af202409923d42c5e504934417ec0725bb366c0d8d85840",
+        "financial_sha256": "a782499c23e10f6e14dc3ed70bcef11ba3a00b49215ea307021c55c61ab57098",
+        "currencies_sha256": "63bf3338ff62d6a8f3423cc029e93c24ade0d95d72635b00a44de563f8b10809",
+        "planning_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "direct_history_sha256": "db4ea41be36b28ae5ffbe305164766ef5b82ae0d84e5d462c97c56d455390c51",
+        "governance_history_sha256": "663dc16224d6e07f10dbff8e0953988d1c10b9acae041303ecf1b79357f66420",
+        "expense_collection_revision": "4"
+      }
+    },
+    "counts": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "1009b093-7ce7-4e19-8d94-0f77d198b12c",
+        "user_id": "4b56d017-fe3e-4709-9816-621e28d1ad7d",
+        "version": 1,
+        "family_id": "4964a4e4-602a-4945-bce6-4b9dde284fdc",
+        "person_id": "852d8225-ea49-43b8-8bc8-c9a245becb8d",
+        "session_id": "aa499e2e-09e8-43b0-bf65-24fafcf8b1c5"
+      },
+      "format": "family.trip-planning-copy-context.v1",
+      "policy": {
+        "fx": "historical_origin_only",
+        "money": "fresh_unallocated",
+        "history": "source_lineage_without_replay",
+        "planning": "independent_destination_clock",
+        "receipts": "excluded"
+      },
+      "complete": true,
+      "planning": [
+        {
+          "format": "family.expense-planning-state.v1",
+          "desired": {
+            "format": "family.expense-planning-desired.v1",
+            "day_count": 3,
+            "person_count": 2
+          },
+          "expense_id": "f393d3d2-1620-410c-ba09-49d3aca5dd15",
+          "planning_revision": "1"
+        }
+      ],
+      "admission": {
+        "commands": false,
+        "native_controls": false
+      },
+      "financial": {
+        "scope": {
+          "layer": "published",
+          "trip_id": "1009b093-7ce7-4e19-8d94-0f77d198b12c",
+          "user_id": "4b56d017-fe3e-4709-9816-621e28d1ad7d",
+          "version": 1,
+          "family_id": "4964a4e4-602a-4945-bce6-4b9dde284fdc",
+          "person_id": "852d8225-ea49-43b8-8bc8-c9a245becb8d",
+          "session_id": "aa499e2e-09e8-43b0-bf65-24fafcf8b1c5"
+        },
+        "counts": {
+          "items": 0,
+          "payers": 1,
+          "shares": 1,
+          "expenses": 1,
+          "fx_facts": 1,
+          "receipts": 0,
+          "item_participants": 0
+        },
+        "format": "family.expense-snapshot.v3",
+        "entries": [
+          {
+            "fx": {
+              "rate": "1.00000000",
+              "format": "family.expense-fx-fact.v1",
+              "source": {
+                "minor_unit": 2,
+                "currency_code": "USD"
+              },
+              "target": null,
+              "trip_id": "1009b093-7ce7-4e19-8d94-0f77d198b12c",
+              "revision": "1",
+              "direction": null,
+              "expense_id": "f393d3d2-1620-410c-ba09-49d3aca5dd15",
+              "provenance": {
+                "kind": "legacy_unknown"
+              },
+              "recorded_at": "2026-12-07T22:43:35.837546Z",
+              "recorded_by_person_id": null
+            },
+            "state": {
+              "id": "f393d3d2-1620-410c-ba09-49d3aca5dd15",
+              "name": "Synthetic exact observed source",
+              "note": null,
+              "items": [],
+              "payers": [
+                {
+                  "person_id": "852d8225-ea49-43b8-8bc8-c9a245becb8d",
+                  "amount_minor": "9007199254740993"
+                }
+              ],
+              "shares": [
+                {
+                  "person_id": "c801ea4d-23d5-497e-a830-975b6ac0660c",
+                  "amount_minor": null,
+                  "effective_minor": "9007199254740993"
+                }
+              ],
+              "trip_id": "1009b093-7ce7-4e19-8d94-0f77d198b12c",
+              "category": "food",
+              "sort_order": 0,
+              "split_mode": "equal",
+              "total_minor": "9007199254740993",
+              "expense_date": null,
+              "currency_code": "USD",
+              "exchange_rate": "1.00000000",
+              "reservation_id": null,
+              "expense_revision": "3",
+              "allocation_version": 2,
+              "currency_minor_unit": 2,
+              "created_by_person_id": "852d8225-ea49-43b8-8bc8-c9a245becb8d"
+            },
+            "created_at": "2026-12-07T22:43:35.824292Z"
+          }
+        ],
+        "complete": true,
+        "receipts": [],
+        "admission": {
+          "commands": false,
+          "native_controls": false
+        },
+        "trip_revision": 6,
+        "trip_currency_code": "USD",
+        "collection_revision": "4"
+      },
+      "observation": {
+        "trip_sha256": "1a38ba9a6371a0b3160d438473e8b143213cfb59d8db36cbef4852bdf9ba4ffe",
+        "source_sha256": "55d9a929fcdf0a9a30a54fc31c94b1ba691bf30bef2526e662515eaa0b0642e5",
+        "trip_revision": 6,
+        "planning_sha256": "47077ecb0ec8806e2f51d69a91ed85e934478448075024a6e756aee6c37c549e",
+        "financial_sha256": "2a4bce8a966d1741737abb9b0904025c010745269670c5fc4adf9ae415f87898",
+        "currencies_sha256": "63bf3338ff62d6a8f3423cc029e93c24ade0d95d72635b00a44de563f8b10809",
+        "planning_rows_sha256": "12d0ba37cc832493e4237bb135b8426942c2da8bc151c6fda94bf4b0dedb5be2",
+        "direct_history_sha256": "d30a31c1107274d776ff2c77e8c46174ce544e89e0eeae42c027de496445b4c4",
+        "governance_history_sha256": "663dc16224d6e07f10dbff8e0953988d1c10b9acae041303ecf1b79357f66420",
+        "expense_collection_revision": "4"
+      }
+    },
+    "cleared": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "1009b093-7ce7-4e19-8d94-0f77d198b12c",
+        "user_id": "4b56d017-fe3e-4709-9816-621e28d1ad7d",
+        "version": 1,
+        "family_id": "4964a4e4-602a-4945-bce6-4b9dde284fdc",
+        "person_id": "852d8225-ea49-43b8-8bc8-c9a245becb8d",
+        "session_id": "aa499e2e-09e8-43b0-bf65-24fafcf8b1c5"
+      },
+      "format": "family.trip-planning-copy-context.v1",
+      "policy": {
+        "fx": "historical_origin_only",
+        "money": "fresh_unallocated",
+        "history": "source_lineage_without_replay",
+        "planning": "independent_destination_clock",
+        "receipts": "excluded"
+      },
+      "complete": true,
+      "planning": [
+        {
+          "format": "family.expense-planning-state.v1",
+          "desired": {
+            "format": "family.expense-planning-desired.v1",
+            "day_count": null,
+            "person_count": null
+          },
+          "expense_id": "f393d3d2-1620-410c-ba09-49d3aca5dd15",
+          "planning_revision": "2"
+        }
+      ],
+      "admission": {
+        "commands": false,
+        "native_controls": false
+      },
+      "financial": {
+        "scope": {
+          "layer": "published",
+          "trip_id": "1009b093-7ce7-4e19-8d94-0f77d198b12c",
+          "user_id": "4b56d017-fe3e-4709-9816-621e28d1ad7d",
+          "version": 1,
+          "family_id": "4964a4e4-602a-4945-bce6-4b9dde284fdc",
+          "person_id": "852d8225-ea49-43b8-8bc8-c9a245becb8d",
+          "session_id": "aa499e2e-09e8-43b0-bf65-24fafcf8b1c5"
+        },
+        "counts": {
+          "items": 0,
+          "payers": 1,
+          "shares": 1,
+          "expenses": 1,
+          "fx_facts": 1,
+          "receipts": 0,
+          "item_participants": 0
+        },
+        "format": "family.expense-snapshot.v3",
+        "entries": [
+          {
+            "fx": {
+              "rate": "1.00000000",
+              "format": "family.expense-fx-fact.v1",
+              "source": {
+                "minor_unit": 2,
+                "currency_code": "USD"
+              },
+              "target": null,
+              "trip_id": "1009b093-7ce7-4e19-8d94-0f77d198b12c",
+              "revision": "1",
+              "direction": null,
+              "expense_id": "f393d3d2-1620-410c-ba09-49d3aca5dd15",
+              "provenance": {
+                "kind": "legacy_unknown"
+              },
+              "recorded_at": "2026-12-07T22:43:35.837546Z",
+              "recorded_by_person_id": null
+            },
+            "state": {
+              "id": "f393d3d2-1620-410c-ba09-49d3aca5dd15",
+              "name": "Synthetic exact observed source",
+              "note": null,
+              "items": [],
+              "payers": [
+                {
+                  "person_id": "852d8225-ea49-43b8-8bc8-c9a245becb8d",
+                  "amount_minor": "9007199254740993"
+                }
+              ],
+              "shares": [
+                {
+                  "person_id": "c801ea4d-23d5-497e-a830-975b6ac0660c",
+                  "amount_minor": null,
+                  "effective_minor": "9007199254740993"
+                }
+              ],
+              "trip_id": "1009b093-7ce7-4e19-8d94-0f77d198b12c",
+              "category": "food",
+              "sort_order": 0,
+              "split_mode": "equal",
+              "total_minor": "9007199254740993",
+              "expense_date": null,
+              "currency_code": "USD",
+              "exchange_rate": "1.00000000",
+              "reservation_id": null,
+              "expense_revision": "3",
+              "allocation_version": 2,
+              "currency_minor_unit": 2,
+              "created_by_person_id": "852d8225-ea49-43b8-8bc8-c9a245becb8d"
+            },
+            "created_at": "2026-12-07T22:43:35.824292Z"
+          }
+        ],
+        "complete": true,
+        "receipts": [],
+        "admission": {
+          "commands": false,
+          "native_controls": false
+        },
+        "trip_revision": 7,
+        "trip_currency_code": "USD",
+        "collection_revision": "4"
+      },
+      "observation": {
+        "trip_sha256": "bf8154ab0a4ac6c72822ffd567a931bc9bdb486e2e80b6afc45c55efa989b3cb",
+        "source_sha256": "b21b073a23a8e5ac783c437682e4c995fa8969ff2d9cd75daf1fb9f083f375fb",
+        "trip_revision": 7,
+        "planning_sha256": "aa751c28cb5691b6285f419052a50da1251bb1754e7ea8db2e804932a5e97805",
+        "financial_sha256": "fa98f1e1e3a1b33317affb2c2f9874561c041f0f3a34cc71023f4ee91ad61ef4",
+        "currencies_sha256": "63bf3338ff62d6a8f3423cc029e93c24ade0d95d72635b00a44de563f8b10809",
+        "planning_rows_sha256": "ef88e705578e33a248ef883b3011dbcd4afb32a1eb73ff991c40f69eb94bce79",
+        "direct_history_sha256": "64899a3a26610e605755b343123673bf82c6922cfb1093ed2ff410517c96d6f4",
+        "governance_history_sha256": "663dc16224d6e07f10dbff8e0953988d1c10b9acae041303ecf1b79357f66420",
+        "expense_collection_revision": "4"
+      }
+    },
+    "noop": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "1009b093-7ce7-4e19-8d94-0f77d198b12c",
+        "user_id": "4b56d017-fe3e-4709-9816-621e28d1ad7d",
+        "version": 1,
+        "family_id": "4964a4e4-602a-4945-bce6-4b9dde284fdc",
+        "person_id": "852d8225-ea49-43b8-8bc8-c9a245becb8d",
+        "session_id": "aa499e2e-09e8-43b0-bf65-24fafcf8b1c5"
+      },
+      "format": "family.trip-planning-copy-context.v1",
+      "policy": {
+        "fx": "historical_origin_only",
+        "money": "fresh_unallocated",
+        "history": "source_lineage_without_replay",
+        "planning": "independent_destination_clock",
+        "receipts": "excluded"
+      },
+      "complete": true,
+      "planning": [
+        {
+          "format": "family.expense-planning-state.v1",
+          "desired": {
+            "format": "family.expense-planning-desired.v1",
+            "day_count": null,
+            "person_count": null
+          },
+          "expense_id": "f393d3d2-1620-410c-ba09-49d3aca5dd15",
+          "planning_revision": "2"
+        }
+      ],
+      "admission": {
+        "commands": false,
+        "native_controls": false
+      },
+      "financial": {
+        "scope": {
+          "layer": "published",
+          "trip_id": "1009b093-7ce7-4e19-8d94-0f77d198b12c",
+          "user_id": "4b56d017-fe3e-4709-9816-621e28d1ad7d",
+          "version": 1,
+          "family_id": "4964a4e4-602a-4945-bce6-4b9dde284fdc",
+          "person_id": "852d8225-ea49-43b8-8bc8-c9a245becb8d",
+          "session_id": "aa499e2e-09e8-43b0-bf65-24fafcf8b1c5"
+        },
+        "counts": {
+          "items": 0,
+          "payers": 1,
+          "shares": 1,
+          "expenses": 1,
+          "fx_facts": 1,
+          "receipts": 0,
+          "item_participants": 0
+        },
+        "format": "family.expense-snapshot.v3",
+        "entries": [
+          {
+            "fx": {
+              "rate": "1.00000000",
+              "format": "family.expense-fx-fact.v1",
+              "source": {
+                "minor_unit": 2,
+                "currency_code": "USD"
+              },
+              "target": null,
+              "trip_id": "1009b093-7ce7-4e19-8d94-0f77d198b12c",
+              "revision": "1",
+              "direction": null,
+              "expense_id": "f393d3d2-1620-410c-ba09-49d3aca5dd15",
+              "provenance": {
+                "kind": "legacy_unknown"
+              },
+              "recorded_at": "2026-12-07T22:43:35.837546Z",
+              "recorded_by_person_id": null
+            },
+            "state": {
+              "id": "f393d3d2-1620-410c-ba09-49d3aca5dd15",
+              "name": "Synthetic exact observed source",
+              "note": null,
+              "items": [],
+              "payers": [
+                {
+                  "person_id": "852d8225-ea49-43b8-8bc8-c9a245becb8d",
+                  "amount_minor": "9007199254740993"
+                }
+              ],
+              "shares": [
+                {
+                  "person_id": "c801ea4d-23d5-497e-a830-975b6ac0660c",
+                  "amount_minor": null,
+                  "effective_minor": "9007199254740993"
+                }
+              ],
+              "trip_id": "1009b093-7ce7-4e19-8d94-0f77d198b12c",
+              "category": "food",
+              "sort_order": 0,
+              "split_mode": "equal",
+              "total_minor": "9007199254740993",
+              "expense_date": null,
+              "currency_code": "USD",
+              "exchange_rate": "1.00000000",
+              "reservation_id": null,
+              "expense_revision": "3",
+              "allocation_version": 2,
+              "currency_minor_unit": 2,
+              "created_by_person_id": "852d8225-ea49-43b8-8bc8-c9a245becb8d"
+            },
+            "created_at": "2026-12-07T22:43:35.824292Z"
+          }
+        ],
+        "complete": true,
+        "receipts": [],
+        "admission": {
+          "commands": false,
+          "native_controls": false
+        },
+        "trip_revision": 7,
+        "trip_currency_code": "USD",
+        "collection_revision": "4"
+      },
+      "observation": {
+        "trip_sha256": "bf8154ab0a4ac6c72822ffd567a931bc9bdb486e2e80b6afc45c55efa989b3cb",
+        "source_sha256": "8b495b9c3b529b30023946efe7565eda9b85dc63d45e378fcceafc0445b5a453",
+        "trip_revision": 7,
+        "planning_sha256": "aa751c28cb5691b6285f419052a50da1251bb1754e7ea8db2e804932a5e97805",
+        "financial_sha256": "fa98f1e1e3a1b33317affb2c2f9874561c041f0f3a34cc71023f4ee91ad61ef4",
+        "currencies_sha256": "63bf3338ff62d6a8f3423cc029e93c24ade0d95d72635b00a44de563f8b10809",
+        "planning_rows_sha256": "ef88e705578e33a248ef883b3011dbcd4afb32a1eb73ff991c40f69eb94bce79",
+        "direct_history_sha256": "f991ddbbc2998a566c1e118e3d9a99a6a6bffb68a09cf8b926376cdf076a5a6b",
+        "governance_history_sha256": "663dc16224d6e07f10dbff8e0953988d1c10b9acae041303ecf1b79357f66420",
+        "expense_collection_revision": "4"
+      }
+    },
+    "pending": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "1009b093-7ce7-4e19-8d94-0f77d198b12c",
+        "user_id": "4b56d017-fe3e-4709-9816-621e28d1ad7d",
+        "version": 1,
+        "family_id": "4964a4e4-602a-4945-bce6-4b9dde284fdc",
+        "person_id": "852d8225-ea49-43b8-8bc8-c9a245becb8d",
+        "session_id": "aa499e2e-09e8-43b0-bf65-24fafcf8b1c5"
+      },
+      "format": "family.trip-planning-copy-context.v1",
+      "policy": {
+        "fx": "historical_origin_only",
+        "money": "fresh_unallocated",
+        "history": "source_lineage_without_replay",
+        "planning": "independent_destination_clock",
+        "receipts": "excluded"
+      },
+      "complete": true,
+      "planning": [
+        {
+          "format": "family.expense-planning-state.v1",
+          "desired": {
+            "format": "family.expense-planning-desired.v1",
+            "day_count": null,
+            "person_count": null
+          },
+          "expense_id": "f393d3d2-1620-410c-ba09-49d3aca5dd15",
+          "planning_revision": "2"
+        }
+      ],
+      "admission": {
+        "commands": false,
+        "native_controls": false
+      },
+      "financial": {
+        "scope": {
+          "layer": "published",
+          "trip_id": "1009b093-7ce7-4e19-8d94-0f77d198b12c",
+          "user_id": "4b56d017-fe3e-4709-9816-621e28d1ad7d",
+          "version": 1,
+          "family_id": "4964a4e4-602a-4945-bce6-4b9dde284fdc",
+          "person_id": "852d8225-ea49-43b8-8bc8-c9a245becb8d",
+          "session_id": "aa499e2e-09e8-43b0-bf65-24fafcf8b1c5"
+        },
+        "counts": {
+          "items": 0,
+          "payers": 1,
+          "shares": 1,
+          "expenses": 1,
+          "fx_facts": 1,
+          "receipts": 0,
+          "item_participants": 0
+        },
+        "format": "family.expense-snapshot.v3",
+        "entries": [
+          {
+            "fx": {
+              "rate": "1.00000000",
+              "format": "family.expense-fx-fact.v1",
+              "source": {
+                "minor_unit": 2,
+                "currency_code": "USD"
+              },
+              "target": null,
+              "trip_id": "1009b093-7ce7-4e19-8d94-0f77d198b12c",
+              "revision": "1",
+              "direction": null,
+              "expense_id": "f393d3d2-1620-410c-ba09-49d3aca5dd15",
+              "provenance": {
+                "kind": "legacy_unknown"
+              },
+              "recorded_at": "2026-12-07T22:43:35.837546Z",
+              "recorded_by_person_id": null
+            },
+            "state": {
+              "id": "f393d3d2-1620-410c-ba09-49d3aca5dd15",
+              "name": "Synthetic exact observed source",
+              "note": null,
+              "items": [],
+              "payers": [
+                {
+                  "person_id": "852d8225-ea49-43b8-8bc8-c9a245becb8d",
+                  "amount_minor": "9007199254740993"
+                }
+              ],
+              "shares": [
+                {
+                  "person_id": "c801ea4d-23d5-497e-a830-975b6ac0660c",
+                  "amount_minor": null,
+                  "effective_minor": "9007199254740993"
+                }
+              ],
+              "trip_id": "1009b093-7ce7-4e19-8d94-0f77d198b12c",
+              "category": "food",
+              "sort_order": 0,
+              "split_mode": "equal",
+              "total_minor": "9007199254740993",
+              "expense_date": null,
+              "currency_code": "USD",
+              "exchange_rate": "1.00000000",
+              "reservation_id": null,
+              "expense_revision": "3",
+              "allocation_version": 2,
+              "currency_minor_unit": 2,
+              "created_by_person_id": "852d8225-ea49-43b8-8bc8-c9a245becb8d"
+            },
+            "created_at": "2026-12-07T22:43:35.824292Z"
+          }
+        ],
+        "complete": true,
+        "receipts": [],
+        "admission": {
+          "commands": false,
+          "native_controls": false
+        },
+        "trip_revision": 7,
+        "trip_currency_code": "USD",
+        "collection_revision": "4"
+      },
+      "observation": {
+        "trip_sha256": "bf8154ab0a4ac6c72822ffd567a931bc9bdb486e2e80b6afc45c55efa989b3cb",
+        "source_sha256": "df613c359e6375591b53e3f2f81bad48ab65e0517c7caf3d2df2ceef5013134c",
+        "trip_revision": 7,
+        "planning_sha256": "aa751c28cb5691b6285f419052a50da1251bb1754e7ea8db2e804932a5e97805",
+        "financial_sha256": "fa98f1e1e3a1b33317affb2c2f9874561c041f0f3a34cc71023f4ee91ad61ef4",
+        "currencies_sha256": "63bf3338ff62d6a8f3423cc029e93c24ade0d95d72635b00a44de563f8b10809",
+        "planning_rows_sha256": "ef88e705578e33a248ef883b3011dbcd4afb32a1eb73ff991c40f69eb94bce79",
+        "direct_history_sha256": "f991ddbbc2998a566c1e118e3d9a99a6a6bffb68a09cf8b926376cdf076a5a6b",
+        "governance_history_sha256": "f59cd83a73b57f1c2589717f7c5f28df98ed214ca34e6793b1325b8c095f6a17",
+        "expense_collection_revision": "4"
+      }
+    },
+    "rejected": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "1009b093-7ce7-4e19-8d94-0f77d198b12c",
+        "user_id": "4b56d017-fe3e-4709-9816-621e28d1ad7d",
+        "version": 1,
+        "family_id": "4964a4e4-602a-4945-bce6-4b9dde284fdc",
+        "person_id": "852d8225-ea49-43b8-8bc8-c9a245becb8d",
+        "session_id": "aa499e2e-09e8-43b0-bf65-24fafcf8b1c5"
+      },
+      "format": "family.trip-planning-copy-context.v1",
+      "policy": {
+        "fx": "historical_origin_only",
+        "money": "fresh_unallocated",
+        "history": "source_lineage_without_replay",
+        "planning": "independent_destination_clock",
+        "receipts": "excluded"
+      },
+      "complete": true,
+      "planning": [
+        {
+          "format": "family.expense-planning-state.v1",
+          "desired": {
+            "format": "family.expense-planning-desired.v1",
+            "day_count": null,
+            "person_count": null
+          },
+          "expense_id": "f393d3d2-1620-410c-ba09-49d3aca5dd15",
+          "planning_revision": "2"
+        }
+      ],
+      "admission": {
+        "commands": false,
+        "native_controls": false
+      },
+      "financial": {
+        "scope": {
+          "layer": "published",
+          "trip_id": "1009b093-7ce7-4e19-8d94-0f77d198b12c",
+          "user_id": "4b56d017-fe3e-4709-9816-621e28d1ad7d",
+          "version": 1,
+          "family_id": "4964a4e4-602a-4945-bce6-4b9dde284fdc",
+          "person_id": "852d8225-ea49-43b8-8bc8-c9a245becb8d",
+          "session_id": "aa499e2e-09e8-43b0-bf65-24fafcf8b1c5"
+        },
+        "counts": {
+          "items": 0,
+          "payers": 1,
+          "shares": 1,
+          "expenses": 1,
+          "fx_facts": 1,
+          "receipts": 0,
+          "item_participants": 0
+        },
+        "format": "family.expense-snapshot.v3",
+        "entries": [
+          {
+            "fx": {
+              "rate": "1.00000000",
+              "format": "family.expense-fx-fact.v1",
+              "source": {
+                "minor_unit": 2,
+                "currency_code": "USD"
+              },
+              "target": null,
+              "trip_id": "1009b093-7ce7-4e19-8d94-0f77d198b12c",
+              "revision": "1",
+              "direction": null,
+              "expense_id": "f393d3d2-1620-410c-ba09-49d3aca5dd15",
+              "provenance": {
+                "kind": "legacy_unknown"
+              },
+              "recorded_at": "2026-12-07T22:43:35.837546Z",
+              "recorded_by_person_id": null
+            },
+            "state": {
+              "id": "f393d3d2-1620-410c-ba09-49d3aca5dd15",
+              "name": "Synthetic exact observed source",
+              "note": null,
+              "items": [],
+              "payers": [
+                {
+                  "person_id": "852d8225-ea49-43b8-8bc8-c9a245becb8d",
+                  "amount_minor": "9007199254740993"
+                }
+              ],
+              "shares": [
+                {
+                  "person_id": "c801ea4d-23d5-497e-a830-975b6ac0660c",
+                  "amount_minor": null,
+                  "effective_minor": "9007199254740993"
+                }
+              ],
+              "trip_id": "1009b093-7ce7-4e19-8d94-0f77d198b12c",
+              "category": "food",
+              "sort_order": 0,
+              "split_mode": "equal",
+              "total_minor": "9007199254740993",
+              "expense_date": null,
+              "currency_code": "USD",
+              "exchange_rate": "1.00000000",
+              "reservation_id": null,
+              "expense_revision": "3",
+              "allocation_version": 2,
+              "currency_minor_unit": 2,
+              "created_by_person_id": "852d8225-ea49-43b8-8bc8-c9a245becb8d"
+            },
+            "created_at": "2026-12-07T22:43:35.824292Z"
+          }
+        ],
+        "complete": true,
+        "receipts": [],
+        "admission": {
+          "commands": false,
+          "native_controls": false
+        },
+        "trip_revision": 7,
+        "trip_currency_code": "USD",
+        "collection_revision": "4"
+      },
+      "observation": {
+        "trip_sha256": "bf8154ab0a4ac6c72822ffd567a931bc9bdb486e2e80b6afc45c55efa989b3cb",
+        "source_sha256": "5c6c2bd7b30ff72d999180bbbd041cebbf71896fb78ca1087d5243e57c71f092",
+        "trip_revision": 7,
+        "planning_sha256": "aa751c28cb5691b6285f419052a50da1251bb1754e7ea8db2e804932a5e97805",
+        "financial_sha256": "fa98f1e1e3a1b33317affb2c2f9874561c041f0f3a34cc71023f4ee91ad61ef4",
+        "currencies_sha256": "63bf3338ff62d6a8f3423cc029e93c24ade0d95d72635b00a44de563f8b10809",
+        "planning_rows_sha256": "ef88e705578e33a248ef883b3011dbcd4afb32a1eb73ff991c40f69eb94bce79",
+        "direct_history_sha256": "f991ddbbc2998a566c1e118e3d9a99a6a6bffb68a09cf8b926376cdf076a5a6b",
+        "governance_history_sha256": "2bf73f428027d143efeb823486455d92771e3d6fa60a31576131cdaf54c8fe3f",
+        "expense_collection_revision": "4"
+      }
+    },
+    "cancelled": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "1009b093-7ce7-4e19-8d94-0f77d198b12c",
+        "user_id": "4b56d017-fe3e-4709-9816-621e28d1ad7d",
+        "version": 1,
+        "family_id": "4964a4e4-602a-4945-bce6-4b9dde284fdc",
+        "person_id": "852d8225-ea49-43b8-8bc8-c9a245becb8d",
+        "session_id": "aa499e2e-09e8-43b0-bf65-24fafcf8b1c5"
+      },
+      "format": "family.trip-planning-copy-context.v1",
+      "policy": {
+        "fx": "historical_origin_only",
+        "money": "fresh_unallocated",
+        "history": "source_lineage_without_replay",
+        "planning": "independent_destination_clock",
+        "receipts": "excluded"
+      },
+      "complete": true,
+      "planning": [
+        {
+          "format": "family.expense-planning-state.v1",
+          "desired": {
+            "format": "family.expense-planning-desired.v1",
+            "day_count": null,
+            "person_count": null
+          },
+          "expense_id": "f393d3d2-1620-410c-ba09-49d3aca5dd15",
+          "planning_revision": "2"
+        }
+      ],
+      "admission": {
+        "commands": false,
+        "native_controls": false
+      },
+      "financial": {
+        "scope": {
+          "layer": "published",
+          "trip_id": "1009b093-7ce7-4e19-8d94-0f77d198b12c",
+          "user_id": "4b56d017-fe3e-4709-9816-621e28d1ad7d",
+          "version": 1,
+          "family_id": "4964a4e4-602a-4945-bce6-4b9dde284fdc",
+          "person_id": "852d8225-ea49-43b8-8bc8-c9a245becb8d",
+          "session_id": "aa499e2e-09e8-43b0-bf65-24fafcf8b1c5"
+        },
+        "counts": {
+          "items": 0,
+          "payers": 1,
+          "shares": 1,
+          "expenses": 1,
+          "fx_facts": 1,
+          "receipts": 0,
+          "item_participants": 0
+        },
+        "format": "family.expense-snapshot.v3",
+        "entries": [
+          {
+            "fx": {
+              "rate": "1.00000000",
+              "format": "family.expense-fx-fact.v1",
+              "source": {
+                "minor_unit": 2,
+                "currency_code": "USD"
+              },
+              "target": null,
+              "trip_id": "1009b093-7ce7-4e19-8d94-0f77d198b12c",
+              "revision": "1",
+              "direction": null,
+              "expense_id": "f393d3d2-1620-410c-ba09-49d3aca5dd15",
+              "provenance": {
+                "kind": "legacy_unknown"
+              },
+              "recorded_at": "2026-12-07T22:43:35.837546Z",
+              "recorded_by_person_id": null
+            },
+            "state": {
+              "id": "f393d3d2-1620-410c-ba09-49d3aca5dd15",
+              "name": "Synthetic exact observed source",
+              "note": null,
+              "items": [],
+              "payers": [
+                {
+                  "person_id": "852d8225-ea49-43b8-8bc8-c9a245becb8d",
+                  "amount_minor": "9007199254740993"
+                }
+              ],
+              "shares": [
+                {
+                  "person_id": "c801ea4d-23d5-497e-a830-975b6ac0660c",
+                  "amount_minor": null,
+                  "effective_minor": "9007199254740993"
+                }
+              ],
+              "trip_id": "1009b093-7ce7-4e19-8d94-0f77d198b12c",
+              "category": "food",
+              "sort_order": 0,
+              "split_mode": "equal",
+              "total_minor": "9007199254740993",
+              "expense_date": null,
+              "currency_code": "USD",
+              "exchange_rate": "1.00000000",
+              "reservation_id": null,
+              "expense_revision": "3",
+              "allocation_version": 2,
+              "currency_minor_unit": 2,
+              "created_by_person_id": "852d8225-ea49-43b8-8bc8-c9a245becb8d"
+            },
+            "created_at": "2026-12-07T22:43:35.824292Z"
+          }
+        ],
+        "complete": true,
+        "receipts": [],
+        "admission": {
+          "commands": false,
+          "native_controls": false
+        },
+        "trip_revision": 7,
+        "trip_currency_code": "USD",
+        "collection_revision": "4"
+      },
+      "observation": {
+        "trip_sha256": "bf8154ab0a4ac6c72822ffd567a931bc9bdb486e2e80b6afc45c55efa989b3cb",
+        "source_sha256": "1a9db54c249678d3cee759b7db16c847e02ccbf29de20e69f87ccf6ddbb9a260",
+        "trip_revision": 7,
+        "planning_sha256": "aa751c28cb5691b6285f419052a50da1251bb1754e7ea8db2e804932a5e97805",
+        "financial_sha256": "fa98f1e1e3a1b33317affb2c2f9874561c041f0f3a34cc71023f4ee91ad61ef4",
+        "currencies_sha256": "63bf3338ff62d6a8f3423cc029e93c24ade0d95d72635b00a44de563f8b10809",
+        "planning_rows_sha256": "ef88e705578e33a248ef883b3011dbcd4afb32a1eb73ff991c40f69eb94bce79",
+        "direct_history_sha256": "fb2baddddef2db5561797129c751a95ed7674c34b1715eedd07b515308a767f3",
+        "governance_history_sha256": "2bf73f428027d143efeb823486455d92771e3d6fa60a31576131cdaf54c8fe3f",
+        "expense_collection_revision": "4"
+      }
+    },
+    "before_currency": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "1009b093-7ce7-4e19-8d94-0f77d198b12c",
+        "user_id": "4b56d017-fe3e-4709-9816-621e28d1ad7d",
+        "version": 1,
+        "family_id": "4964a4e4-602a-4945-bce6-4b9dde284fdc",
+        "person_id": "852d8225-ea49-43b8-8bc8-c9a245becb8d",
+        "session_id": "aa499e2e-09e8-43b0-bf65-24fafcf8b1c5"
+      },
+      "format": "family.trip-planning-copy-context.v1",
+      "policy": {
+        "fx": "historical_origin_only",
+        "money": "fresh_unallocated",
+        "history": "source_lineage_without_replay",
+        "planning": "independent_destination_clock",
+        "receipts": "excluded"
+      },
+      "complete": true,
+      "planning": [
+        {
+          "format": "family.expense-planning-state.v1",
+          "desired": {
+            "format": "family.expense-planning-desired.v1",
+            "day_count": 5,
+            "person_count": 4
+          },
+          "expense_id": "f393d3d2-1620-410c-ba09-49d3aca5dd15",
+          "planning_revision": "3"
+        }
+      ],
+      "admission": {
+        "commands": false,
+        "native_controls": false
+      },
+      "financial": {
+        "scope": {
+          "layer": "published",
+          "trip_id": "1009b093-7ce7-4e19-8d94-0f77d198b12c",
+          "user_id": "4b56d017-fe3e-4709-9816-621e28d1ad7d",
+          "version": 1,
+          "family_id": "4964a4e4-602a-4945-bce6-4b9dde284fdc",
+          "person_id": "852d8225-ea49-43b8-8bc8-c9a245becb8d",
+          "session_id": "aa499e2e-09e8-43b0-bf65-24fafcf8b1c5"
+        },
+        "counts": {
+          "items": 0,
+          "payers": 1,
+          "shares": 1,
+          "expenses": 1,
+          "fx_facts": 1,
+          "receipts": 0,
+          "item_participants": 0
+        },
+        "format": "family.expense-snapshot.v3",
+        "entries": [
+          {
+            "fx": {
+              "rate": "1.00000000",
+              "format": "family.expense-fx-fact.v1",
+              "source": {
+                "minor_unit": 2,
+                "currency_code": "USD"
+              },
+              "target": null,
+              "trip_id": "1009b093-7ce7-4e19-8d94-0f77d198b12c",
+              "revision": "1",
+              "direction": null,
+              "expense_id": "f393d3d2-1620-410c-ba09-49d3aca5dd15",
+              "provenance": {
+                "kind": "legacy_unknown"
+              },
+              "recorded_at": "2026-12-07T22:43:35.837546Z",
+              "recorded_by_person_id": null
+            },
+            "state": {
+              "id": "f393d3d2-1620-410c-ba09-49d3aca5dd15",
+              "name": "Synthetic exact observed source",
+              "note": null,
+              "items": [],
+              "payers": [
+                {
+                  "person_id": "852d8225-ea49-43b8-8bc8-c9a245becb8d",
+                  "amount_minor": "9007199254740993"
+                }
+              ],
+              "shares": [
+                {
+                  "person_id": "c801ea4d-23d5-497e-a830-975b6ac0660c",
+                  "amount_minor": null,
+                  "effective_minor": "9007199254740993"
+                }
+              ],
+              "trip_id": "1009b093-7ce7-4e19-8d94-0f77d198b12c",
+              "category": "food",
+              "sort_order": 0,
+              "split_mode": "equal",
+              "total_minor": "9007199254740993",
+              "expense_date": null,
+              "currency_code": "USD",
+              "exchange_rate": "1.00000000",
+              "reservation_id": null,
+              "expense_revision": "3",
+              "allocation_version": 2,
+              "currency_minor_unit": 2,
+              "created_by_person_id": "852d8225-ea49-43b8-8bc8-c9a245becb8d"
+            },
+            "created_at": "2026-12-07T22:43:35.824292Z"
+          }
+        ],
+        "complete": true,
+        "receipts": [],
+        "admission": {
+          "commands": false,
+          "native_controls": false
+        },
+        "trip_revision": 8,
+        "trip_currency_code": "USD",
+        "collection_revision": "4"
+      },
+      "observation": {
+        "trip_sha256": "088256ddbbd9ab79eca5b9f903086369344d9d50453e6aeeb1498481284866bb",
+        "source_sha256": "dffd9bdeddcf35b2ed2d3a10413447f1788b730c5f98285a86b5d9c3ae532e3c",
+        "trip_revision": 8,
+        "planning_sha256": "7dd25df4eb8490b976016806728463d9e3c8348c9e5e4d794dd2978da1612716",
+        "financial_sha256": "8ed4dbd09d0e8d55d7d0ff61f8e36ba0eb9c7b11c89e061c656b0ec0e0b13a0e",
+        "currencies_sha256": "63bf3338ff62d6a8f3423cc029e93c24ade0d95d72635b00a44de563f8b10809",
+        "planning_rows_sha256": "5efca3bb597c92d10876f54e312ed1efcca969be846c952300d755e8e437f8c7",
+        "direct_history_sha256": "e40aa7deef63875dbcd048ac7c386a5768fb451524a67e5919c73bfa17ab8680",
+        "governance_history_sha256": "2bf73f428027d143efeb823486455d92771e3d6fa60a31576131cdaf54c8fe3f",
+        "expense_collection_revision": "4"
+      }
+    },
+    "currency_changed": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "1009b093-7ce7-4e19-8d94-0f77d198b12c",
+        "user_id": "4b56d017-fe3e-4709-9816-621e28d1ad7d",
+        "version": 1,
+        "family_id": "4964a4e4-602a-4945-bce6-4b9dde284fdc",
+        "person_id": "852d8225-ea49-43b8-8bc8-c9a245becb8d",
+        "session_id": "aa499e2e-09e8-43b0-bf65-24fafcf8b1c5"
+      },
+      "format": "family.trip-planning-copy-context.v1",
+      "policy": {
+        "fx": "historical_origin_only",
+        "money": "fresh_unallocated",
+        "history": "source_lineage_without_replay",
+        "planning": "independent_destination_clock",
+        "receipts": "excluded"
+      },
+      "complete": true,
+      "planning": [
+        {
+          "format": "family.expense-planning-state.v1",
+          "desired": {
+            "format": "family.expense-planning-desired.v1",
+            "day_count": 5,
+            "person_count": 4
+          },
+          "expense_id": "f393d3d2-1620-410c-ba09-49d3aca5dd15",
+          "planning_revision": "3"
+        }
+      ],
+      "admission": {
+        "commands": false,
+        "native_controls": false
+      },
+      "financial": {
+        "scope": {
+          "layer": "published",
+          "trip_id": "1009b093-7ce7-4e19-8d94-0f77d198b12c",
+          "user_id": "4b56d017-fe3e-4709-9816-621e28d1ad7d",
+          "version": 1,
+          "family_id": "4964a4e4-602a-4945-bce6-4b9dde284fdc",
+          "person_id": "852d8225-ea49-43b8-8bc8-c9a245becb8d",
+          "session_id": "aa499e2e-09e8-43b0-bf65-24fafcf8b1c5"
+        },
+        "counts": {
+          "items": 0,
+          "payers": 1,
+          "shares": 1,
+          "expenses": 1,
+          "fx_facts": 1,
+          "receipts": 0,
+          "item_participants": 0
+        },
+        "format": "family.expense-snapshot.v3",
+        "entries": [
+          {
+            "fx": {
+              "rate": "1.00000000",
+              "format": "family.expense-fx-fact.v1",
+              "source": {
+                "minor_unit": 2,
+                "currency_code": "USD"
+              },
+              "target": null,
+              "trip_id": "1009b093-7ce7-4e19-8d94-0f77d198b12c",
+              "revision": "1",
+              "direction": null,
+              "expense_id": "f393d3d2-1620-410c-ba09-49d3aca5dd15",
+              "provenance": {
+                "kind": "legacy_unknown"
+              },
+              "recorded_at": "2026-12-07T22:43:35.837546Z",
+              "recorded_by_person_id": null
+            },
+            "state": {
+              "id": "f393d3d2-1620-410c-ba09-49d3aca5dd15",
+              "name": "Synthetic exact observed source",
+              "note": null,
+              "items": [],
+              "payers": [
+                {
+                  "person_id": "852d8225-ea49-43b8-8bc8-c9a245becb8d",
+                  "amount_minor": "9007199254740993"
+                }
+              ],
+              "shares": [
+                {
+                  "person_id": "c801ea4d-23d5-497e-a830-975b6ac0660c",
+                  "amount_minor": null,
+                  "effective_minor": "9007199254740993"
+                }
+              ],
+              "trip_id": "1009b093-7ce7-4e19-8d94-0f77d198b12c",
+              "category": "food",
+              "sort_order": 0,
+              "split_mode": "equal",
+              "total_minor": "9007199254740993",
+              "expense_date": null,
+              "currency_code": "USD",
+              "exchange_rate": "1.00000000",
+              "reservation_id": null,
+              "expense_revision": "3",
+              "allocation_version": 2,
+              "currency_minor_unit": 2,
+              "created_by_person_id": "852d8225-ea49-43b8-8bc8-c9a245becb8d"
+            },
+            "created_at": "2026-12-07T22:43:35.824292Z"
+          }
+        ],
+        "complete": true,
+        "receipts": [],
+        "admission": {
+          "commands": false,
+          "native_controls": false
+        },
+        "trip_revision": 8,
+        "trip_currency_code": "USD",
+        "collection_revision": "4"
+      },
+      "observation": {
+        "trip_sha256": "088256ddbbd9ab79eca5b9f903086369344d9d50453e6aeeb1498481284866bb",
+        "source_sha256": "c5ac4c04a235076329f3753206340b5b6f5936639780fb9daeffe10a4b911e65",
+        "trip_revision": 8,
+        "planning_sha256": "7dd25df4eb8490b976016806728463d9e3c8348c9e5e4d794dd2978da1612716",
+        "financial_sha256": "8ed4dbd09d0e8d55d7d0ff61f8e36ba0eb9c7b11c89e061c656b0ec0e0b13a0e",
+        "currencies_sha256": "05c84b5983ccc51946c94204f93ff997ee48f8d162115092abdfd39f9db6ba5d",
+        "planning_rows_sha256": "5efca3bb597c92d10876f54e312ed1efcca969be846c952300d755e8e437f8c7",
+        "direct_history_sha256": "e40aa7deef63875dbcd048ac7c386a5768fb451524a67e5919c73bfa17ab8680",
+        "governance_history_sha256": "2bf73f428027d143efeb823486455d92771e3d6fa60a31576131cdaf54c8fe3f",
+        "expense_collection_revision": "4"
+      }
+    },
+    "after_race": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "1009b093-7ce7-4e19-8d94-0f77d198b12c",
+        "user_id": "4b56d017-fe3e-4709-9816-621e28d1ad7d",
+        "version": 1,
+        "family_id": "4964a4e4-602a-4945-bce6-4b9dde284fdc",
+        "person_id": "852d8225-ea49-43b8-8bc8-c9a245becb8d",
+        "session_id": "aa499e2e-09e8-43b0-bf65-24fafcf8b1c5"
+      },
+      "format": "family.trip-planning-copy-context.v1",
+      "policy": {
+        "fx": "historical_origin_only",
+        "money": "fresh_unallocated",
+        "history": "source_lineage_without_replay",
+        "planning": "independent_destination_clock",
+        "receipts": "excluded"
+      },
+      "complete": true,
+      "planning": [
+        {
+          "format": "family.expense-planning-state.v1",
+          "desired": {
+            "format": "family.expense-planning-desired.v1",
+            "day_count": 11,
+            "person_count": 7
+          },
+          "expense_id": "f393d3d2-1620-410c-ba09-49d3aca5dd15",
+          "planning_revision": "4"
+        }
+      ],
+      "admission": {
+        "commands": false,
+        "native_controls": false
+      },
+      "financial": {
+        "scope": {
+          "layer": "published",
+          "trip_id": "1009b093-7ce7-4e19-8d94-0f77d198b12c",
+          "user_id": "4b56d017-fe3e-4709-9816-621e28d1ad7d",
+          "version": 1,
+          "family_id": "4964a4e4-602a-4945-bce6-4b9dde284fdc",
+          "person_id": "852d8225-ea49-43b8-8bc8-c9a245becb8d",
+          "session_id": "aa499e2e-09e8-43b0-bf65-24fafcf8b1c5"
+        },
+        "counts": {
+          "items": 0,
+          "payers": 1,
+          "shares": 1,
+          "expenses": 1,
+          "fx_facts": 1,
+          "receipts": 0,
+          "item_participants": 0
+        },
+        "format": "family.expense-snapshot.v3",
+        "entries": [
+          {
+            "fx": {
+              "rate": "1.00000000",
+              "format": "family.expense-fx-fact.v1",
+              "source": {
+                "minor_unit": 2,
+                "currency_code": "USD"
+              },
+              "target": null,
+              "trip_id": "1009b093-7ce7-4e19-8d94-0f77d198b12c",
+              "revision": "1",
+              "direction": null,
+              "expense_id": "f393d3d2-1620-410c-ba09-49d3aca5dd15",
+              "provenance": {
+                "kind": "legacy_unknown"
+              },
+              "recorded_at": "2026-12-07T22:43:35.837546Z",
+              "recorded_by_person_id": null
+            },
+            "state": {
+              "id": "f393d3d2-1620-410c-ba09-49d3aca5dd15",
+              "name": "Synthetic exact observed source",
+              "note": null,
+              "items": [],
+              "payers": [
+                {
+                  "person_id": "852d8225-ea49-43b8-8bc8-c9a245becb8d",
+                  "amount_minor": "9007199254740993"
+                }
+              ],
+              "shares": [
+                {
+                  "person_id": "c801ea4d-23d5-497e-a830-975b6ac0660c",
+                  "amount_minor": null,
+                  "effective_minor": "9007199254740993"
+                }
+              ],
+              "trip_id": "1009b093-7ce7-4e19-8d94-0f77d198b12c",
+              "category": "food",
+              "sort_order": 0,
+              "split_mode": "equal",
+              "total_minor": "9007199254740993",
+              "expense_date": null,
+              "currency_code": "USD",
+              "exchange_rate": "1.00000000",
+              "reservation_id": null,
+              "expense_revision": "3",
+              "allocation_version": 2,
+              "currency_minor_unit": 2,
+              "created_by_person_id": "852d8225-ea49-43b8-8bc8-c9a245becb8d"
+            },
+            "created_at": "2026-12-07T22:43:35.824292Z"
+          }
+        ],
+        "complete": true,
+        "receipts": [],
+        "admission": {
+          "commands": false,
+          "native_controls": false
+        },
+        "trip_revision": 9,
+        "trip_currency_code": "USD",
+        "collection_revision": "4"
+      },
+      "observation": {
+        "trip_sha256": "6b2862281648e5ce3762c34b6d86b54e74902f599de10ddbd13c7304b170aed5",
+        "source_sha256": "b5709cddc98d5bb95990259a18d5b815ca4db642af6e6323471e98e89327468e",
+        "trip_revision": 9,
+        "planning_sha256": "19c399b70926025b1799c0dcf39727a53cf7ff297592f6148db8086561499576",
+        "financial_sha256": "1e51d6314a093356c5a1b6948af7b2f18536125b0a714f29752831e219dab243",
+        "currencies_sha256": "63bf3338ff62d6a8f3423cc029e93c24ade0d95d72635b00a44de563f8b10809",
+        "planning_rows_sha256": "ee709c442c29ebf0cfddb0373044033f6986bf78e17217be123a38bbcaf73e3c",
+        "direct_history_sha256": "943d76b144ac013b618e5d9fd497914521213b699959d944f9645377ffdbdb64",
+        "governance_history_sha256": "2bf73f428027d143efeb823486455d92771e3d6fa60a31576131cdaf54c8fe3f",
+        "expense_collection_revision": "4"
+      }
+    },
+    "race_read": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "1009b093-7ce7-4e19-8d94-0f77d198b12c",
+        "user_id": "4b56d017-fe3e-4709-9816-621e28d1ad7d",
+        "version": 1,
+        "family_id": "4964a4e4-602a-4945-bce6-4b9dde284fdc",
+        "person_id": "852d8225-ea49-43b8-8bc8-c9a245becb8d",
+        "session_id": "aa499e2e-09e8-43b0-bf65-24fafcf8b1c5"
+      },
+      "format": "family.trip-planning-copy-context.v1",
+      "policy": {
+        "fx": "historical_origin_only",
+        "money": "fresh_unallocated",
+        "history": "source_lineage_without_replay",
+        "planning": "independent_destination_clock",
+        "receipts": "excluded"
+      },
+      "complete": true,
+      "planning": [
+        {
+          "format": "family.expense-planning-state.v1",
+          "desired": {
+            "format": "family.expense-planning-desired.v1",
+            "day_count": 5,
+            "person_count": 4
+          },
+          "expense_id": "f393d3d2-1620-410c-ba09-49d3aca5dd15",
+          "planning_revision": "3"
+        }
+      ],
+      "admission": {
+        "commands": false,
+        "native_controls": false
+      },
+      "financial": {
+        "scope": {
+          "layer": "published",
+          "trip_id": "1009b093-7ce7-4e19-8d94-0f77d198b12c",
+          "user_id": "4b56d017-fe3e-4709-9816-621e28d1ad7d",
+          "version": 1,
+          "family_id": "4964a4e4-602a-4945-bce6-4b9dde284fdc",
+          "person_id": "852d8225-ea49-43b8-8bc8-c9a245becb8d",
+          "session_id": "aa499e2e-09e8-43b0-bf65-24fafcf8b1c5"
+        },
+        "counts": {
+          "items": 0,
+          "payers": 1,
+          "shares": 1,
+          "expenses": 1,
+          "fx_facts": 1,
+          "receipts": 0,
+          "item_participants": 0
+        },
+        "format": "family.expense-snapshot.v3",
+        "entries": [
+          {
+            "fx": {
+              "rate": "1.00000000",
+              "format": "family.expense-fx-fact.v1",
+              "source": {
+                "minor_unit": 2,
+                "currency_code": "USD"
+              },
+              "target": null,
+              "trip_id": "1009b093-7ce7-4e19-8d94-0f77d198b12c",
+              "revision": "1",
+              "direction": null,
+              "expense_id": "f393d3d2-1620-410c-ba09-49d3aca5dd15",
+              "provenance": {
+                "kind": "legacy_unknown"
+              },
+              "recorded_at": "2026-12-07T22:43:35.837546Z",
+              "recorded_by_person_id": null
+            },
+            "state": {
+              "id": "f393d3d2-1620-410c-ba09-49d3aca5dd15",
+              "name": "Synthetic exact observed source",
+              "note": null,
+              "items": [],
+              "payers": [
+                {
+                  "person_id": "852d8225-ea49-43b8-8bc8-c9a245becb8d",
+                  "amount_minor": "9007199254740993"
+                }
+              ],
+              "shares": [
+                {
+                  "person_id": "c801ea4d-23d5-497e-a830-975b6ac0660c",
+                  "amount_minor": null,
+                  "effective_minor": "9007199254740993"
+                }
+              ],
+              "trip_id": "1009b093-7ce7-4e19-8d94-0f77d198b12c",
+              "category": "food",
+              "sort_order": 0,
+              "split_mode": "equal",
+              "total_minor": "9007199254740993",
+              "expense_date": null,
+              "currency_code": "USD",
+              "exchange_rate": "1.00000000",
+              "reservation_id": null,
+              "expense_revision": "3",
+              "allocation_version": 2,
+              "currency_minor_unit": 2,
+              "created_by_person_id": "852d8225-ea49-43b8-8bc8-c9a245becb8d"
+            },
+            "created_at": "2026-12-07T22:43:35.824292Z"
+          }
+        ],
+        "complete": true,
+        "receipts": [],
+        "admission": {
+          "commands": false,
+          "native_controls": false
+        },
+        "trip_revision": 8,
+        "trip_currency_code": "USD",
+        "collection_revision": "4"
+      },
+      "observation": {
+        "trip_sha256": "088256ddbbd9ab79eca5b9f903086369344d9d50453e6aeeb1498481284866bb",
+        "source_sha256": "dffd9bdeddcf35b2ed2d3a10413447f1788b730c5f98285a86b5d9c3ae532e3c",
+        "trip_revision": 8,
+        "planning_sha256": "7dd25df4eb8490b976016806728463d9e3c8348c9e5e4d794dd2978da1612716",
+        "financial_sha256": "8ed4dbd09d0e8d55d7d0ff61f8e36ba0eb9c7b11c89e061c656b0ec0e0b13a0e",
+        "currencies_sha256": "63bf3338ff62d6a8f3423cc029e93c24ade0d95d72635b00a44de563f8b10809",
+        "planning_rows_sha256": "5efca3bb597c92d10876f54e312ed1efcca969be846c952300d755e8e437f8c7",
+        "direct_history_sha256": "e40aa7deef63875dbcd048ac7c386a5768fb451524a67e5919c73bfa17ab8680",
+        "governance_history_sha256": "2bf73f428027d143efeb823486455d92771e3d6fa60a31576131cdaf54c8fe3f",
+        "expense_collection_revision": "4"
+      }
+    },
+    "deleted": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "1009b093-7ce7-4e19-8d94-0f77d198b12c",
+        "user_id": "4b56d017-fe3e-4709-9816-621e28d1ad7d",
+        "version": 1,
+        "family_id": "4964a4e4-602a-4945-bce6-4b9dde284fdc",
+        "person_id": "852d8225-ea49-43b8-8bc8-c9a245becb8d",
+        "session_id": "aa499e2e-09e8-43b0-bf65-24fafcf8b1c5"
+      },
+      "format": "family.trip-planning-copy-context.v1",
+      "policy": {
+        "fx": "historical_origin_only",
+        "money": "fresh_unallocated",
+        "history": "source_lineage_without_replay",
+        "planning": "independent_destination_clock",
+        "receipts": "excluded"
+      },
+      "complete": true,
+      "planning": [],
+      "admission": {
+        "commands": false,
+        "native_controls": false
+      },
+      "financial": {
+        "scope": {
+          "layer": "published",
+          "trip_id": "1009b093-7ce7-4e19-8d94-0f77d198b12c",
+          "user_id": "4b56d017-fe3e-4709-9816-621e28d1ad7d",
+          "version": 1,
+          "family_id": "4964a4e4-602a-4945-bce6-4b9dde284fdc",
+          "person_id": "852d8225-ea49-43b8-8bc8-c9a245becb8d",
+          "session_id": "aa499e2e-09e8-43b0-bf65-24fafcf8b1c5"
+        },
+        "counts": {
+          "items": 0,
+          "payers": 0,
+          "shares": 0,
+          "expenses": 0,
+          "fx_facts": 0,
+          "receipts": 0,
+          "item_participants": 0
+        },
+        "format": "family.expense-snapshot.v3",
+        "entries": [],
+        "complete": true,
+        "receipts": [],
+        "admission": {
+          "commands": false,
+          "native_controls": false
+        },
+        "trip_revision": 10,
+        "trip_currency_code": "USD",
+        "collection_revision": "6"
+      },
+      "observation": {
+        "trip_sha256": "6c4eaf0933369821b76da07c03251426ab99f9bb10dc19cfded78ea39eaeba89",
+        "source_sha256": "ffc606face13bd3739e2fa9a6de2dc39ed681aee685d98f1f87c16a9218c63fc",
+        "trip_revision": 10,
+        "planning_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "financial_sha256": "399b605b6d632bfd04435d30e10f12d330e75cd509895f3fe605610ce329f71f",
+        "currencies_sha256": "63bf3338ff62d6a8f3423cc029e93c24ade0d95d72635b00a44de563f8b10809",
+        "planning_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "direct_history_sha256": "943d76b144ac013b618e5d9fd497914521213b699959d944f9645377ffdbdb64",
+        "governance_history_sha256": "2bf73f428027d143efeb823486455d92771e3d6fa60a31576131cdaf54c8fe3f",
+        "expense_collection_revision": "6"
+      }
+    },
+    "successor": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "1009b093-7ce7-4e19-8d94-0f77d198b12c",
+        "user_id": "4b56d017-fe3e-4709-9816-621e28d1ad7d",
+        "version": 1,
+        "family_id": "4964a4e4-602a-4945-bce6-4b9dde284fdc",
+        "person_id": "852d8225-ea49-43b8-8bc8-c9a245becb8d",
+        "session_id": "bf639750-9379-4a8f-bb8a-ab737b25adc8"
+      },
+      "format": "family.trip-planning-copy-context.v1",
+      "policy": {
+        "fx": "historical_origin_only",
+        "money": "fresh_unallocated",
+        "history": "source_lineage_without_replay",
+        "planning": "independent_destination_clock",
+        "receipts": "excluded"
+      },
+      "complete": true,
+      "planning": [],
+      "admission": {
+        "commands": false,
+        "native_controls": false
+      },
+      "financial": {
+        "scope": {
+          "layer": "published",
+          "trip_id": "1009b093-7ce7-4e19-8d94-0f77d198b12c",
+          "user_id": "4b56d017-fe3e-4709-9816-621e28d1ad7d",
+          "version": 1,
+          "family_id": "4964a4e4-602a-4945-bce6-4b9dde284fdc",
+          "person_id": "852d8225-ea49-43b8-8bc8-c9a245becb8d",
+          "session_id": "bf639750-9379-4a8f-bb8a-ab737b25adc8"
+        },
+        "counts": {
+          "items": 0,
+          "payers": 0,
+          "shares": 0,
+          "expenses": 0,
+          "fx_facts": 0,
+          "receipts": 0,
+          "item_participants": 0
+        },
+        "format": "family.expense-snapshot.v3",
+        "entries": [],
+        "complete": true,
+        "receipts": [],
+        "admission": {
+          "commands": false,
+          "native_controls": false
+        },
+        "trip_revision": 12,
+        "trip_currency_code": "USD",
+        "collection_revision": "6"
+      },
+      "observation": {
+        "trip_sha256": "adeef0f45270925ca2ecda525e25e4c7b7b3dd45cbc96596bc2f06090fa656e4",
+        "source_sha256": "e8a121fd570d8ac54945c65435d6c02981346142099c916722e743ea30f86755",
+        "trip_revision": 12,
+        "planning_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "financial_sha256": "08c50632d13d5a742ddef521e954a07944654f246b496bb037176e7feba93100",
+        "currencies_sha256": "63bf3338ff62d6a8f3423cc029e93c24ade0d95d72635b00a44de563f8b10809",
+        "planning_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "direct_history_sha256": "943d76b144ac013b618e5d9fd497914521213b699959d944f9645377ffdbdb64",
+        "governance_history_sha256": "2bf73f428027d143efeb823486455d92771e3d6fa60a31576131cdaf54c8fe3f",
+        "expense_collection_revision": "6"
+      }
+    }
+  }
+}

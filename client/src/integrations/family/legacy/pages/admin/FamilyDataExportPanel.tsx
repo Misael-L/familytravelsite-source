@@ -4,6 +4,9 @@ import type { FamilyExportJobStatus } from '../../data/supabase/familyExport';
 import { useTranslation } from '../../i18n';
 import { useFamilyExport } from './useFamilyExport';
 
+const fxIncludes = 'Includes saved conversion rates, their provenance, and your financial history.';
+const activeMessage = 'An export is being prepared. Wait for it to finish before requesting another.';
+
 const STATUS_KEY: Record<FamilyExportJobStatus, string> = {
   queued: 'admin.familyExport.status.queued',
   processing: 'admin.familyExport.status.processing',
@@ -21,7 +24,7 @@ function formatExpiry(value: string | null, locale: string): string {
 
 export default function FamilyDataExportPanel(): React.ReactElement {
   const { t, locale } = useTranslation();
-  const { snapshot, canManage, loading, error, busy, requestExport, downloadExport } = useFamilyExport();
+  const { snapshot, canManage, loading, error, busy, active, fx, requestExport, downloadExport } = useFamilyExport();
 
   if (loading) {
     return <p className="text-body text-content-muted">{t('common.loading')}</p>;
@@ -43,6 +46,7 @@ export default function FamilyDataExportPanel(): React.ReactElement {
 
       <div className="space-y-2 rounded-xl border border-edge bg-surface-card px-4 py-3 text-body text-content-muted">
         <p>{t('admin.familyExport.includes')}</p>
+        {fx && <p>{fxIncludes}</p>}
         <p>{t('admin.familyExport.excludes')}</p>
         <p>{t('admin.familyExport.retention')}</p>
       </div>
@@ -51,7 +55,7 @@ export default function FamilyDataExportPanel(): React.ReactElement {
         <button
           type="button"
           className="rounded-lg bg-inverse px-4 py-2 text-body font-semibold text-inverse-text disabled:opacity-50"
-          disabled={busy}
+          disabled={busy || active}
           onClick={() => {
             void requestExport();
           }}
@@ -60,6 +64,7 @@ export default function FamilyDataExportPanel(): React.ReactElement {
         </button>
       )}
 
+      {canManage && active && <p role="status">{activeMessage}</p>}
       <div className="divide-y divide-edge rounded-xl border border-edge bg-surface-card">
         {(snapshot?.jobs ?? []).length === 0 ? (
           <p className="px-4 py-3 text-body text-content-muted">{t('admin.familyExport.empty')}</p>
@@ -68,10 +73,21 @@ export default function FamilyDataExportPanel(): React.ReactElement {
             <div key={job.id} className="flex items-start justify-between gap-4 px-4 py-3">
               <div>
                 <p className="text-body font-medium text-content">{t(STATUS_KEY[job.status])}</p>
+                {job.schemaVersion >= 5 && job.schemaVersion <= 17 && (
+                  <p className="text-caption text-content-muted">{fxIncludes}</p>
+                )}
                 <p className="text-caption text-content-faint">
                   {t('admin.familyExport.expires')}: {formatExpiry(job.expiresAt, locale)}
                 </p>
-                {job.errorCode && <p className="mt-1 text-caption text-danger">{job.errorCode}</p>}
+                {job.errorCode && (
+                  <p className="mt-1 text-caption text-danger">
+                    {t(
+                      job.errorCode === 'artifact_too_large'
+                        ? 'admin.familyExport.tooLarge'
+                        : 'admin.familyExport.requestError'
+                    )}
+                  </p>
+                )}
               </div>
               {canManage && job.status === 'completed' && (
                 <button

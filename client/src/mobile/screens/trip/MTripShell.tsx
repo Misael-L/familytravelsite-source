@@ -1,3 +1,5 @@
+import { useTripStore } from '../../../store/tripStore'
+import { expenseBundleRecoveryQualificationEnabled } from '../../../integrations/family/expenseBundleRecovery'
 import { useEffect, useLayoutEffect, useRef, useState, type ComponentType } from 'react'
 import { findFocusDayId, findTodayDayId } from '../../../components/Planner/today'
 import { takeResumeDay } from '../../../utils/resumeRoute'
@@ -222,6 +224,7 @@ export default function MTripShell({
 }: MTripShellProps) {
   const planner = useTripPlanner()
   const { t, language, tripId, days, trip, navigate, packingItems, todoItems, isLoading } = planner
+  const exactCostsRead = useTripStore(s => !!s.familyCosts)
 
   // Per-day colours from the dayTintProvider plugin hook — the mobile counterpart
   // of the desktop day-card wash, carried on the day chips. Empty without a plugin.
@@ -776,8 +779,8 @@ export default function MTripShell({
           </HeaderActions>
         )}
 
-        {trTab === 'finanzplan' && (
-          <HeaderActions phone={ROW_CENTRED} primary={<PrimaryPill label={t('costs.addExpense')} onClick={() => setAddExpenseSignal(s => s + 1)} />}>
+        {trTab === 'finanzplan' && !exactCostsRead && (
+          <HeaderActions phone={ROW_CENTRED} primary={(!expenseBundleRecoveryQualificationEnabled() || planner.can('budget_create', trip)) ? <PrimaryPill label={t('costs.addExpense')} onClick={() => setAddExpenseSignal(s => s + 1)} /> : undefined}>
             <MReceiptScanButton tripId={tripId} canEdit={planner.can('budget_edit', trip)} />
             <MIconBtn ariaLabel={t('budget.exportCsv')} onClick={() => setExportCostsCsvSignal(s => s + 1)} size={40} className="text-m-muted backdrop-blur-[24px] backdrop-saturate-[1.7]">
               <FileDown size={15} strokeWidth={2} />

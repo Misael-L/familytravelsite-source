@@ -725,5 +725,6 @@ const admin: TranslationStrings = {
   'admin.familyMaps.missingCredential':
     'Peta itu masih memerlukan kredensial keluarga, atau nonaktifkan sebelum menghapus kunci.',
   'admin.familyMaps.clearCredentialConfirm': 'Hapus kunci ini dan nonaktifkan peta yang membutuhkannya?',
+  'admin.familyExport.tooLarge': 'Ekspor ini terlalu besar untuk disiapkan. Tidak ada data yang dihapus.',
 };
 export default admin;

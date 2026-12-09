@@ -1,6 +1,116 @@
 import type { TranslationStrings } from '../types';
 
 const common: TranslationStrings = {
+  'family.recovery.domain.expenseReview': 'Xét duyệt đề xuất chi phí',
+  'family.recovery.domain.fx': 'Chi phí bằng đồng tiền khác',
+  'family.recovery.domain.fxReview': 'Xét duyệt chi phí bằng đồng tiền khác',
+  'family.recovery.domain.receiptReview': 'Xét duyệt đề xuất biên lai',
+  'family.recovery.domain.bundle': 'Chi phí có biên lai',
+  'family.recovery.domain.bundleReview': 'Xét duyệt chi phí có biên lai',
+  'family.recovery.domain.nameSubject': 'Yêu cầu gốc · {subject}',
+  'family.recovery.domain.checkSubject': 'Kiểm tra kết quả gốc: {subject}',
+  'family.recovery.domain.retrySubject': 'Thử lại yêu cầu gốc: {subject}',
+  'family.recovery.domain.retryCancelSubject': 'Thử lại lần hủy gốc: {subject}',
+  'family.recovery.domain.cancelSubject': 'Hủy yêu cầu gốc: {subject}…',
+  'family.recovery.domain.decisionSubject': 'Quyết định về yêu cầu gốc: {subject}',
+  'family.recovery.domain.confirmedSubject': 'Kết quả đã xác nhận: {subject}. Đang tải chuyến đi hiện tại…',
+  'family.recovery.domain.cancelledSubject': 'Yêu cầu gốc đã hủy: {subject}. Đang tải chuyến đi hiện tại…',
+  'family.recovery.domain.reviewCancelled':
+    'Lần xét duyệt của bạn đã bị hủy. Đề xuất vẫn có sẵn. Đang tải chuyến đi hiện tại…',
+  'family.recovery.domain.reviewApproved':
+    'Xét duyệt đề xuất đã xác nhận (chấp thuận): {subject}. Đang tải chuyến đi hiện tại…',
+  'family.recovery.domain.reviewRejected':
+    'Xét duyệt đề xuất đã xác nhận (từ chối): {subject}. Đang tải chuyến đi hiện tại…',
+  'family.recovery.domain.oldSession':
+    'Phiên đăng nhập này có thể kiểm tra hoặc hủy yêu cầu gốc. Gửi lại yêu cầu cần phiên đăng nhập gốc và quyền ghi đã bật.',
+  'family.recovery.domain.expenseReviewHelp':
+    'Nếu lần xét duyệt này đã hoàn tất, quyết định vẫn được giữ. Nếu không, chỉ lần xét duyệt của bạn bị hủy; đề xuất vẫn có sẵn.',
+  'family.recovery.domain.expenseChangeHelp':
+    'Hủy thay đổi chi phí này hoặc rút đề xuất đang chờ? Chi phí đã hoàn tất vẫn được lưu. Bản gốc được giữ để xuất.',
+  'family.recovery.domain.reviewHelp':
+    'Hủy lần xét duyệt của bạn? Quyết định đã hoàn tất vẫn được giữ và đề xuất của tác giả vẫn độc lập.',
+  'family.recovery.domain.fxChangeHelp':
+    'Hủy thay đổi chi phí ngoại tệ này hoặc rút đề xuất đang chờ? Chi phí đã hoàn tất và các biên lai vẫn được lưu.',
+  'family.recovery.domain.bundleChangeHelp':
+    'Hủy thay đổi chi phí và biên lai này hoặc rút đề xuất đang chờ? Chi phí đã hoàn tất và các biên lai vẫn được lưu.',
+  'family.recovery.domain.receiptChangeHelp':
+    'Hủy thay đổi biên lai này hoặc rút đề xuất đang chờ? Tệp đính kèm đã hoàn tất vẫn được lưu.',
+  'family.recovery.domain.paymentCancelHelp':
+    'Hủy yêu cầu này? Khoản thanh toán, đề xuất hoặc quyết định đã hoàn tất vẫn được lưu. Rút một đề xuất đã lưu là thao tác riêng.',
+  'family.recovery.domain.paymentProposed': 'Đề xuất đã lưu để xét duyệt: {subject}. Số dư hiện tại đã được làm mới.',
+  'family.recovery.domain.paymentSuperseded': 'Yêu cầu này không quyết định đề xuất. Số dư hiện tại đã được làm mới.',
+  'family.recovery.domain.paymentApproved': 'Đề xuất đã chấp thuận: {subject}. Số dư hiện tại đã được làm mới.',
+  'family.recovery.domain.paymentRejected': 'Đề xuất đã từ chối: {subject}. Số dư hiện tại đã được làm mới.',
+  'family.recovery.domain.paymentWithdrawn': 'Đề xuất đã rút: {subject}. Số dư hiện tại đã được làm mới.',
+  'family.recovery.domain.paymentCancelled': 'Yêu cầu gốc đã hủy: {subject}. Số dư hiện tại đã được làm mới.',
+  'family.recovery.domain.paymentConfirmed': 'Kết quả đã xác nhận: {subject}. Số dư hiện tại đã được làm mới.',
+  'family.recovery.domain.packingTitle': 'Quyết định khôi phục hành lý',
+  'family.recovery.domain.cancelBagQuestion': 'Hủy thay đổi túi đã lưu này?',
+  'family.recovery.domain.cancelRestoreQuestion': 'Hủy lần khôi phục đã lưu này?',
+  'family.recovery.domain.bagCancelled': 'Thay đổi túi đã lưu đã bị hủy. Bản gốc được giữ để xuất.',
+  'family.recovery.domain.restoreCancelled': 'Lần khôi phục đã lưu này đã bị hủy. Bản gốc được giữ để xuất.',
+  'family.recovery.domain.bagCommitted':
+    'Thay đổi túi trước đó đã được áp dụng. Làm mới chuyến đi để xem trạng thái hiện tại.',
+  'family.recovery.domain.restoreCommitted':
+    'Lần khôi phục trước đó đã được áp dụng. Làm mới chuyến đi để xem trạng thái hiện tại.',
+  'family.recovery.domain.findParent': 'Tìm túi cha',
+  'family.recovery.domain.noParent': 'Không có túi cha đã xóa nào cần khôi phục. Lần thử đã lưu không thay đổi.',
+  'family.recovery.domain.parentQuestion': 'Khôi phục túi cha {name}?',
+  'family.recovery.domain.parentRestore': 'Khôi phục túi cha',
+  'family.recovery.domain.childCommitted': 'Lần khôi phục đã lưu đã được áp dụng.',
+  'family.recovery.domain.parentRestored': 'Túi cha đã được khôi phục. Lần khôi phục đã lưu còn lại không thay đổi.',
+  'family.recovery.domain.parentUnknown': 'Khôi phục túi cha chưa được giải quyết; giữ lần thử gốc.',
+  'family.recovery.domain.cancelBagRestore': 'Hủy khôi phục túi đã lưu',
+  'family.recovery.domain.cancelListRestore': 'Hủy khôi phục danh sách đã lưu',
+  'family.recovery.domain.cancelBagChange': 'Hủy thay đổi túi đã lưu',
+  'family.recovery.domain.cancelItemRestore': 'Hủy khôi phục mục đã lưu',
+  'family.recovery.domain.newQuestion': 'Thử khôi phục mới bằng chuyến đi hiện tại?',
+  'family.recovery.domain.prepareNew': 'Chuẩn bị khôi phục mới',
+  'family.recovery.domain.prepareNewList': 'Chuẩn bị khôi phục mới · danh sách',
+  'family.recovery.domain.prepareNewBag': 'Chuẩn bị khôi phục mới · túi',
+  'family.recovery.domain.prepareNewItem': 'Chuẩn bị khôi phục mới · mục',
+  'family.recovery.domain.more': 'Thêm các lần khôi phục đã lưu',
+  'family.recovery.domain.exportHelp': 'Lần thử gốc đã lưu vẫn có sẵn để xuất.',
+  'family.recovery.domain.keep': 'Giữ lần thử hiện tại',
+  'family.recovery.domain.refresh': 'Làm mới chuyến đi',
+
+  'family.recovery.title': 'Khôi phục công việc đã lưu',
+  'family.recovery.original': 'Công việc gốc đã lưu',
+  'family.recovery.check': 'Kiểm tra lần lưu gốc',
+  'family.recovery.retry': 'Thử lại lần lưu gốc',
+  'family.recovery.retryCancel': 'Thử lại lần hủy gốc',
+  'family.recovery.inspect': 'Kiểm tra công việc được giữ lại',
+  'family.recovery.notRetryable':
+    'Không thể thử lại công việc này tại đây. Hãy xuất hoặc mở cài đặt Ngoại tuyến; không có gì bị xóa.',
+  'family.recovery.unknownSave':
+    'Lần lưu gốc vẫn chưa được giải quyết và được giữ nguyên. Thử lại sẽ gửi cùng lệnh gốc đó.',
+  'family.recovery.unknownCancel':
+    'Lần hủy chưa được giải quyết. Bản gốc vẫn được giữ; thử lại sẽ lặp lại cùng lần hủy đó.',
+  'family.recovery.actionFailed':
+    'Không thể xác nhận thao tác khôi phục này. Hãy kiểm tra hoặc xuất bản gốc đã lưu trước khi thử lại.',
+  'family.recovery.proposed': 'Đề xuất đã được lưu để xét duyệt. Đang tải chuyến đi hiện tại…',
+  'family.recovery.rejected': 'Đề xuất đã bị từ chối. Đang tải chuyến đi hiện tại…',
+  'family.recovery.superseded': 'Lần xét duyệt này không quyết định đề xuất. Đang tải trạng thái hiện tại…',
+  'family.recovery.committed': 'Lần lưu gốc đã được xác nhận. Đang tải chuyến đi hiện tại…',
+  'family.recovery.cancelBooking': 'Lần lưu đặt chỗ gốc đã bị hủy và lưu trữ. Đang tải chuyến đi hiện tại…',
+  'family.recovery.cancelPlanner':
+    'Lần lưu địa điểm hoặc lượt ghé thăm gốc đã bị hủy và lưu trữ. Đang tải chuyến đi hiện tại…',
+  'family.recovery.cancelRestore': 'Lần khôi phục gốc đã bị hủy và lưu trữ. Đang tải chuyến đi hiện tại…',
+  'family.recovery.cancelStay': 'Thay đổi lưu trú gốc đã bị hủy. Đang tải chuyến đi hiện tại…',
+  'family.recovery.cancelPacking': 'Thay đổi túi đã lưu đã bị hủy và lưu trữ. Đang tải chuyến đi hiện tại…',
+  'family.recovery.draftCancelled': 'Bản nháp đã bị hủy cục bộ. Các biên lai gốc vẫn được giữ.',
+  'family.recovery.bookingDecision': 'Quyết định về lần lưu đặt chỗ gốc',
+  'family.recovery.plannerDecision': 'Quyết định về lần lưu địa điểm gốc',
+  'family.recovery.cancelBookingSave': 'Hủy lần lưu đặt chỗ gốc…',
+  'family.recovery.cancelPlannerSave': 'Hủy lần lưu trình lập kế hoạch gốc…',
+  'family.recovery.bookingCancelHelp':
+    'Hủy lần lưu đặt chỗ gốc này? Nếu đã được lưu, nó vẫn được giữ. Bản gốc sẽ được giữ để xuất. Phải bắt đầu lần lưu đã sửa riêng sau khi làm mới chuyến đi.',
+  'family.recovery.plannerCancelHelp':
+    'Hủy lần lưu địa điểm hoặc lượt ghé thăm gốc này? Nếu đã được lưu, nó vẫn được giữ. Bản gốc sẽ được giữ để xuất. Phải bắt đầu lần lưu đã sửa riêng sau khi làm mới chuyến đi.',
+  'family.recovery.confirmTitle': 'Xác nhận hủy lần lưu gốc',
+  'family.recovery.keep': 'Giữ lần lưu gốc',
+  'family.recovery.confirm': 'Xác nhận hủy',
+
   'common.datepicker.prevMonth': 'Tháng trước',
   'common.datepicker.nextMonth': 'Tháng sau',
   'common.datepicker.prevYear': 'Năm trước',

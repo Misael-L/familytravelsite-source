@@ -1,0 +1,226 @@
+{
+  "format": "family.b04e-shared305-preview.v1",
+  "complete": true,
+  "completion_scope": "28 selected exact-artifact core financial checks across two runs, plus independent cleanup; ordinary production profile and full B04e release remain pending",
+  "unit_complete": false,
+  "recorded_at": "2026-12-09T10:16:48.248391+00:00",
+  "source_commit": "5d6e3e0c12433d2cba4a7ba8bcf80dbff0926553",
+  "scope_review_source_commit": "7d434920babaad7f422e1f4d7e5ab926c7bfc425",
+  "migration": "supabase/migrations/20261209085918_family_financial_file_shared_reads.sql",
+  "migration_sha256": "80b3d1588980b81033285039c90f75dfe63b4589eb7ce4d1eded96802ab7fe55",
+  "hosted_schema": 305,
+  "model": {
+    "schema": 305,
+    "ddl_sha256": "5dee1dad906d36e197eb529dc93cd3b81b0f6219aa03bea7c3b6c43ad645136f",
+    "ledger_sha256": "b86e77f96892b86ed4862606ed6132af360f6aded3235e10c1a860b633ce468a",
+    "functions_sha256": "84e4f1d3126e98993cfcc605653ee402f2356c5e584654a2c9eb1d13229ecd26"
+  },
+  "native_SQL_sha256": "944c1d8cf93c7bb4c5c712bf35e3381511a56bb5f7991fe9b49b4db29e0ac2a2",
+  "hosted_seconds": 8.142297457903624,
+  "independent_native_and_MCP_readback": true,
+  "no_automatic_retry": true,
+  "never_replay_migrations": "253\u2013305",
+  "changed_readers": 12,
+  "new_tables": 0,
+  "new_functions": 0,
+  "existing_API_permissions_preserved": true,
+  "exclusive_writer_and_recovery_definitions_preserved": true,
+  "read_once_installation_bookkeeping_unchanged": true,
+  "application_timeouts_unchanged": true,
+  "local_real_Auth_REST_checks": 36,
+  "local_original_data_checks": 5,
+  "local_native_command_checks": 11,
+  "supervisor_cleanup_checks": 7,
+  "original_projections": 427,
+  "original_rows": 307842,
+  "original_data_roles_settings_sequences_and_unused_return_preserved": true,
+  "used_lock_only_return_preserves_committed_booking_and_expense": true,
+  "original_data_restore_scope": "offline database/Auth/Storage metadata; no complete managed-platform restore claim",
+  "fresh_backup": {
+    "destination": "/Volumes/FamilyTravel Backup/pre-files249-cutover-20261204/recovery-bfffee4b9858f23fcc656bc0f308c62f",
+    "previous": "/Volumes/FamilyTravel Backup/pre-files249-cutover-20261204/recovery-7995631496da370bca7cde8db0ec93b9",
+    "objects": 77064,
+    "media_bytes": 30093067544,
+    "previous_preserved": true,
+    "archive_decoded_and_media_hash_verified": true,
+    "full_cold_restore_of_this_generation_qualified": false
+  },
+  "capture_followup": {
+    "first_capture_deadline": true,
+    "diagnostic_retry_deadline_cleanup_stalled": true,
+    "only_verified_capture_processes_retired": true,
+    "no_hosted_capture_sessions_remained": true,
+    "successful_capture_uses_synchronous_step_timeouts_and_owned_group_supervisor": true,
+    "snapshot_only_idle_allowance_ms": 650000,
+    "global_and_application_limits_changed": false,
+    "credential_expiry_changed": false,
+    "supervisor_seconds": 484.6826948749367
+  },
+  "critical_issues": 0,
+  "critical_coverage": "security/performance/health complete; baseline warnings remain",
+  "dispatcher_version": 3,
+  "Edge_changed": false,
+  "normal_website_version": "ba5c7ff6-f8fc-4c84-80db-bc089252b814",
+  "normal_website_changed": false,
+  "preview_version": "86e60aa5-dbb9-4188-bcb7-55fd4fa1f6f7",
+  "preview_build": "family-2026.12.09.304-rc.2",
+  "frontend_source": "7a00ea28c6556f6f38622812d9cc9ced1462e1dc",
+  "compiled_frontend_changed": false,
+  "new_source_published": false,
+  "product_acceptance": false,
+  "normal_financial_admission": false,
+  "preview_QA_in_progress": false,
+  "preview_retirement_required": false,
+  "prepared_checkpoint": "/Users/Misael/.codex/worktrees/family-site-worker-b-20261118/FamilyTravelSite-trek-5.1.4/fx-export-preservation-ax843i65/shared305-execution-e2c050fc4956fb29",
+  "evidence": [
+    {
+      "path": "/private/tmp/family-shared305-rollout-3e37f75dcf292378/database-result.json",
+      "sha256": "0020f39b7c1c2858d69b8961d2ecaaf22020ed66893894c59de66fbe1773e25c"
+    },
+    {
+      "path": "/private/tmp/family-shared305-rollout-3e37f75dcf292378/post-database-mcp-verified.json",
+      "sha256": "97028db1cfb6f182c8e8a7989b315487c9619454bff57e9e3908c3293934ac6d"
+    },
+    {
+      "path": "/private/tmp/family-shared305-rollout-3e37f75dcf292378/active-capture-binding.json",
+      "sha256": "94e340beadb10ef61c8552aa77c13edd016ed8f0cc6809ea0b02cd326a95cced"
+    },
+    {
+      "path": "/private/tmp/family-shared305-rollout-3e37f75dcf292378/execution-plan.json",
+      "sha256": "caeaabd28c7c24aaa30c04a13c8035fd50e96ecfa502e74f3c5b14a0178f1408"
+    },
+    {
+      "path": "/private/tmp/family-shared305-rollout-3e37f75dcf292378/capture-supervised-b9b80a310ecfc831/fresh-capture-proof.json",
+      "sha256": "520eb375900e168d661a63b6b6aedf7cc969896ad47fad5083e8b5655e8b515d"
+    },
+    {
+      "path": "/private/tmp/family-shared305-rollout-3e37f75dcf292378/capture-supervised-b9b80a310ecfc831/supervisor-result.json",
+      "sha256": "a3d49711661f80099e7e432a67bde114f5ffa318445b6c7133ddc4efb5be70fe"
+    },
+    {
+      "path": "/private/tmp/family-shared305-rollout-3e37f75dcf292378/capture-supervised-b9b80a310ecfc831/supervisor-test-proof.json",
+      "sha256": "54df5fdaa02347944ac3da7c0bb38bd06111d1181debe5da4107efc94d5c3990"
+    },
+    {
+      "path": "/private/tmp/family-shared305-native-08942f63ab44d256/proof.json",
+      "sha256": "77e271a7e80dfff436472fa3a09877fffd78919191adf84c1f2b6e9a81676626"
+    },
+    {
+      "path": "/private/tmp/family-financial-shared305-e5ca576a8691e3ec/shared-read305-proof.json",
+      "sha256": "fe94a141325a8e52a630a40a5b386231d9b542df2d62f681a5d8d334334739c6"
+    },
+    {
+      "path": "/private/tmp/family-shared305-originals-712a917de2f3725f/proof.json",
+      "sha256": "141a5f6d2eb4a563e3ed668c4d08b1015cda516b8e3ba1710de0bc36e651eeee"
+    }
+  ],
+  "next_work": "Prepare a separately tested normal-production Costs profile, preserving backend/site, local, preview and native boundaries. Complete the remaining release-scope acceptance matrix beyond these28 core checks, bind the actual source/build, and then perform the paired corresponding-source/Cloudflare rollout. Do not deploy the preview-origin-only candidate as the production profile. Do not replay253\u2013305. TREK v5.2.2 remains deferred.",
+  "backend_receipt": "docs/family-integration/evidence/trek-521/b04e-shared305-backend.json",
+  "protected_core_flow_qualified": true,
+  "protected_core_flow_checks": 28,
+  "desktop_checks": 14,
+  "phone_checks": 14,
+  "selected_checks": {
+    "desktop": [
+      "actual_preview_password_and_MFA_sign_in",
+      "compact_new_trip_with_cover_picker_occasion_and_currency_renders",
+      "three_day_undated_trip_and_selected_currency_saved",
+      "foreign_currency_expense_and_private_PDF_receipt_saved",
+      "cold_reload_preserves_exact_expense_original",
+      "existing_expense_editor_saves_and_reads_back",
+      "planning_counts_saved_through_qualified_command",
+      "lost_acknowledgement_recovers_original_without_resending_or_duplication",
+      "expense_removal_preserves_confirmed_original_and_server_history",
+      "scheduled_dispatcher_completes_export_format17",
+      "private_export_download_matches_recorded_digest_and_QA_family",
+      "prior_booking_originals_and_redacted_shared_references_preserved",
+      "exact_export17_request_once_without_legacy_fallback",
+      "independent_HTTP_reads_of_observed_assets_match_qualified_bytes"
+    ],
+    "phone": [
+      "actual_preview_password_and_MFA_sign_in",
+      "compact_new_trip_with_cover_picker_occasion_and_currency_renders",
+      "three_day_undated_trip_and_selected_currency_saved",
+      "foreign_currency_expense_and_private_PDF_receipt_saved",
+      "cold_reload_preserves_exact_expense_original",
+      "existing_expense_editor_saves_and_reads_back",
+      "planning_counts_saved_through_qualified_command",
+      "lost_acknowledgement_recovers_original_without_resending_or_duplication",
+      "expense_removal_preserves_confirmed_original_and_server_history",
+      "scheduled_dispatcher_completes_export_format17",
+      "private_export_download_matches_recorded_digest_and_QA_family",
+      "prior_booking_originals_and_redacted_shared_references_preserved",
+      "exact_export17_request_once_without_legacy_fallback",
+      "independent_HTTP_reads_of_observed_assets_match_qualified_bytes"
+    ]
+  },
+  "desktop_source_run_overall_complete": false,
+  "desktop_source_run_scope": "Desktop completed all14; the following phone navigation failed on an early Escape/dock assumption. This failed run is preserved and not relabeled as wholly successful.",
+  "phone_source_run_overall_complete": true,
+  "phone_navigation": "Wait for the actual visible Costs button after capability loading; no More/Escape assumption and no product code change.",
+  "phone_edit_and_refresh_confirmed": true,
+  "page_errors": 0,
+  "statement_timeout_errors": 0,
+  "expected_HTTP_failures": "One object_missing404 finalizer probe per profile, before the qualified private upload; no unexpected HTTP failures.",
+  "exact_managed_export17_and_private_download_qualified_both_profiles": true,
+  "QA_disabled": true,
+  "QA_sessions": 0,
+  "financial_flags_disabled": 6,
+  "QA_overrides": 0,
+  "active_exports": 0,
+  "owned_capture_backends": 0,
+  "temporary_Access_active": false,
+  "owned_Access_pairs_absent": 6,
+  "full_B04e_complete": false,
+  "current_costs_cohort_preview_origin_only": true,
+  "preview_evidence": [
+    {
+      "path": "/private/tmp/family-shared305-rollout-3e37f75dcf292378/preview-qa305-95ea66fc571a00c9/browser-f1b7dec85ca13203/financial-browser-proof.json",
+      "sha256": "f8156f1acba9d320b4cd56630f8f45aa3c1c43c7327fc5b517a1ccf56fc1cf78"
+    },
+    {
+      "path": "/private/tmp/family-shared305-rollout-3e37f75dcf292378/preview-qa305-95ea66fc571a00c9/owner-closeout.json",
+      "sha256": "68627ae743ae69e0e269e0a3a0fddf2c93404f4544408da0dfdb005cc99a53e4"
+    },
+    {
+      "path": "/private/tmp/family-shared305-rollout-3e37f75dcf292378/preview-qa305-95ea66fc571a00c9/QA-retirement.json",
+      "sha256": "82984da4b0b25a92ecdb03c6b0897556a0a15eec2ae869dd7618a8ee4fb9ced6"
+    },
+    {
+      "path": "/private/tmp/family-shared305-rollout-3e37f75dcf292378/preview-qa305-95ea66fc571a00c9/feature-flags-restored.json",
+      "sha256": "b1ac54a409198c5abafd531651bd205fed6890d6e46729098f29729bea0e4ff4"
+    },
+    {
+      "path": "/private/tmp/family-shared305-rollout-3e37f75dcf292378/preview-qa305-95ea66fc571a00c9/preview-deployed.json",
+      "sha256": "f798cc6f6a6c06a6d7fcafe75679508407d5b028f11ad2367121ad5bb62ca08c"
+    },
+    {
+      "path": "/private/tmp/family-shared305-rollout-3e37f75dcf292378/preview-phone305-5116eb08b34b309c/browser-dc015f9071bfbe68/financial-browser-proof.json",
+      "sha256": "acb4ba2fe77234501f1b620c4b9fa32ae2131e1fa264d5cdcbcb165476a9947f"
+    },
+    {
+      "path": "/private/tmp/family-shared305-rollout-3e37f75dcf292378/preview-phone305-5116eb08b34b309c/owner-closeout.json",
+      "sha256": "8523253c20f061c0c7ce5e15552522f877e764461d704efcd6d21539c763c25d"
+    },
+    {
+      "path": "/private/tmp/family-shared305-rollout-3e37f75dcf292378/preview-phone305-5116eb08b34b309c/QA-retirement.json",
+      "sha256": "82984da4b0b25a92ecdb03c6b0897556a0a15eec2ae869dd7618a8ee4fb9ced6"
+    },
+    {
+      "path": "/private/tmp/family-shared305-rollout-3e37f75dcf292378/preview-phone305-5116eb08b34b309c/feature-flags-restored.json",
+      "sha256": "908acd25958fce5f89562c86c01220af16c02e6974800cd17912c9a45c5fbeff"
+    },
+    {
+      "path": "/private/tmp/family-shared305-rollout-3e37f75dcf292378/preview-phone305-5116eb08b34b309c/preview-deployed.json",
+      "sha256": "f798cc6f6a6c06a6d7fcafe75679508407d5b028f11ad2367121ad5bb62ca08c"
+    },
+    {
+      "path": "/private/tmp/family-shared305-rollout-3e37f75dcf292378/independent-database-closeout.json",
+      "sha256": "5d4b9ebd80b9d02be2608fa306b47bd521fd56948e52aa9b98d6d04b3c4d71cf"
+    },
+    {
+      "path": "/private/tmp/family-shared305-rollout-3e37f75dcf292378/independent-access-closeout.json",
+      "sha256": "c6bdc9f2861e262c44aff513928d36efed66757aa2f94d0c2c402521bcc9eb43"
+    }
+  ]
+}

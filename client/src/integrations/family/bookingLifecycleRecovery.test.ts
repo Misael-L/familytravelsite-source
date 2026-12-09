@@ -1,3 +1,4 @@
+import {recoveryEnglish} from '../../../tests/helpers/recoveryText';
 import 'fake-indexeddb/auto';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import {
@@ -366,7 +367,7 @@ it('cold recovery identifies an unexecuted review as superseded without claiming
     task = await cold.inspect();
   if (!task) throw new Error('Expected review recovery controls');
   expect(await task.check()).toBe('committed');
-  expect(task.settlementMessage?.('committed')).toContain('This review did not run');
+  expect(recoveryEnglish(task.settlementMessage?.('committed'))).toContain('This review did not run');
   expect(dispatches()).toEqual([]);
   expect((await archive()).entries[0].proof).toMatchObject({ status: 'superseded', acknowledgement: null });
 });

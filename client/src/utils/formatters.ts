@@ -1,3 +1,4 @@
+import { sumDecimalAmounts } from './exactBudget'
 import type { Day } from '../types'
 
 // Collapses verbose Nominatim display_name strings (e.g. "Place, 1, Road, Neighbourhood,
@@ -156,12 +157,13 @@ export function formatPriceText(
  * ja-JP JPY → "￥1,235"). Falls back to a "<number> CODE" suffix for unknown codes.
  */
 export function formatMoney(
-  value: number,
+  value: number | string,
   currency: string,
   locale: string,
   opts?: { decimals?: number },
 ): string {
   const cur = (currency || 'EUR').toUpperCase()
+  if (typeof value === 'string') return formatExactMoney(value, cur, opts?.decimals ?? currencyDecimals(cur))
   const decimals = opts?.decimals ?? currencyDecimals(cur)
   // Format in the currency's home convention, not the app language, so the symbol
   // position and separators are always correct for that currency. `locale` stays
@@ -176,6 +178,20 @@ export function formatMoney(
     }).format(value || 0)
   } catch {
     return `${(value || 0).toLocaleString(locale || fmtLocale, { minimumFractionDigits: decimals, maximumFractionDigits: decimals })} ${cur}`
+  }
+}
+
+/** Group the integer with Intl BigInt; substitute exact fractional digits without passing money to Number. */
+function formatExactMoney(value: string, currency: string, minimum: number): string {
+  if (!/^-?\d+(?:\.\d+)?$/.test(value) || value.length > 120) throw Error('Invalid exact money display');
+  const negative = value.startsWith('-'), [whole, fraction = ''] = (negative ? value.slice(1) : value).split('.');
+  const decimals = Math.max(minimum, fraction.length), integer = BigInt(whole), loc = currencyLocale(currency);
+  try {
+    const fmt = new Intl.NumberFormat(loc, {style:'currency',currency,minimumFractionDigits:decimals,maximumFractionDigits:decimals});
+    const digits = new Intl.NumberFormat(loc,{useGrouping:false}).format(BigInt('1'+fraction.padEnd(decimals,'0'))).slice(1);
+    return fmt.formatToParts(negative ? (integer === 0n ? -0 : -integer) : integer).map(p=>p.type==='fraction'?digits:p.value).join('');
+  } catch {
+    return (negative?'-':'')+whole+(decimals?'.'+fraction.padEnd(decimals,'0'):'')+' '+currency;
   }
 }
 
@@ -278,7 +294,7 @@ export function resolveDayId(days: Day[], value: string | null | undefined): Day
   return best
 }
 
-export type MoneyEntry = { amount: number; currency: string }
+export type MoneyEntry = { amount: number | string; currency: string }
 
 /**
  * Formats a sum of amounts that may span several currencies. Callers must resolve
@@ -299,9 +315,17 @@ export function formatMoneySum(
   opts?: { decimals?: number },
 ): string | null {
   const baseCur = (base || 'EUR').toUpperCase()
+  if (entries.some(e=>typeof e.amount==='string')) {
+    if (entries.some(e=>typeof e.amount!=='string')) throw Error('Mixed exact and numeric money requires a checked projection');
+    const groups = new Map<string,string[]>();
+    for(const entry of entries) {const cur=entry.currency.toUpperCase();groups.set(cur,[...(groups.get(cur)??[]),entry.amount as string]);}
+    const keys=[...groups.keys()].sort((a,b)=>a===baseCur?-1:b===baseCur?1:a.localeCompare(b));
+    const parts=keys.map(cur=>({cur,amount:sumDecimalAmounts(groups.get(cur)!)})).filter(e=>!/^[-]?0(?:\.0+)?$/.test(e.amount));
+    return parts.length?parts.map(e=>formatMoney(e.amount,e.cur,locale,opts)).join(' + '):null;
+  }
   const groups = new Map<string, number>()
   for (const e of entries) {
-    if (!Number.isFinite(e.amount) || e.amount <= 0) continue
+    if (typeof e.amount !== 'number' || !Number.isFinite(e.amount) || e.amount <= 0) continue
     const cur = (e.currency || baseCur).toUpperCase()
     groups.set(cur, (groups.get(cur) || 0) + e.amount)
   }

@@ -1,3 +1,4 @@
+import { legacyBudgetItems } from '../../utils/exactBudget';
 import { liveQuery } from 'dexie';
 import { useCallback, useEffect, useEffectEvent, useMemo, useState } from 'react';
 
@@ -60,7 +61,7 @@ interface Toaster {
 export function useCostsLedger({
   tripId,
   trip,
-  budgetItems,
+  budgetItems: rawBudgetItems,
   actions,
   canEdit,
   t,
@@ -80,6 +81,7 @@ export function useCostsLedger({
   skipUnfinishedShares?: boolean;
   csvCurrencyAsStored?: boolean;
 }) {
+  const budgetItems=legacyBudgetItems(rawBudgetItems);
   const { loadBudgetItems, deleteBudgetItem } = actions;
   const { locale } = useTranslation();
   const me = useAuthStore((s) => s.user?.id ?? -1);
@@ -97,23 +99,30 @@ export function useCostsLedger({
     [me, tripCurrency, base, convert]
   );
 
-  const [settlement, setSettlement] = useState<CostsSettlementResponse | null>(null);
+  // The predecessor settlement API divides its scalar rate. Versioned Family
+  // FX facts record source-to-target multiplication and require the B04d reader.
+  const hasFamilyFx = budgetItems.some((item) => item.family_fx);
+  const [loadedSettlement, setSettlement] = useState<CostsSettlementResponse | null>(null);
+  const settlement = hasFamilyFx ? null : loadedSettlement;
   // A failed settlement read leaves `settlement` null, which the views would
   // otherwise present as "everyone is square", a balance claim we cannot make.
-  const [settlementError, setSettlementError] = useState(false);
+  const [settlementFailed, setSettlementError] = useState(false);
+  const settlementError = hasFamilyFx || settlementFailed;
 
   // The browser's own figure for the display currency goes along, for the server to
   // answer in it when it cannot fetch a quote itself.
   const readSettlement = useCallback(
     () =>
-      budgetRepo
-        .settlement(tripId, base, base !== tripCurrency ? displayPerTrip : null)
-        .then((s) => {
-          setSettlement(s);
-          setSettlementError(false);
-        })
-        .catch(() => setSettlementError(true)),
-    [tripId, base, tripCurrency, displayPerTrip]
+      hasFamilyFx
+        ? Promise.resolve()
+        : budgetRepo
+            .settlement(tripId, base, base !== tripCurrency ? displayPerTrip : null)
+            .then((s) => {
+              setSettlement(s);
+              setSettlementError(false);
+            })
+            .catch(() => setSettlementError(true)),
+    [tripId, base, tripCurrency, displayPerTrip, hasFamilyFx]
   );
   const loadSettlement = useCallback(() => {
     void readSettlement();
@@ -167,7 +176,7 @@ export function useCostsLedger({
   useFreezeMissingRates({
     tripId,
     tripCurrency,
-    canEdit,
+    canEdit: canEdit && !hasFamilyFx,
     unconverted: settlement?.unconverted,
     onHealed: loadSettlement,
   });
@@ -226,6 +235,7 @@ export function useCostsLedger({
   // Deleting the recorded transfer brings the suggested flow back, so it reads
   // as "undo" rather than delete.
   const undoSettlement = async (id: number) => {
+    if (hasFamilyFx) return toast.error(t('costs.settlementUnavailable'));
     try {
       afterSettlementWrite(await budgetRepo.deleteSettlement(tripId, id));
     } catch {
@@ -236,6 +246,7 @@ export function useCostsLedger({
   // A quick settle is dated on the viewer's own day, as the payment dialog dates
   // it, so it is not left to the server's UTC clock (#2604).
   const settleFlow = async (fromId: number, toId: number, amount: number) => {
+    if (hasFamilyFx) return toast.error(t('costs.settlementUnavailable'));
     try {
       const result = await budgetRepo.createSettlement(
         tripId,

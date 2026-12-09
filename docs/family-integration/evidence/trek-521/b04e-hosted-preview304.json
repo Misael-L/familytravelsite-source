@@ -1,0 +1,92 @@
+{
+  "format": "family.b04e-hosted-preview304.v1",
+  "recorded_at": "2026-12-09T08:59:07.704126+00:00",
+  "unit_complete": false,
+  "hosted_schema": 304,
+  "migration_file": "supabase/migrations/20261209064322_family_booking_lifecycle_exports.sql",
+  "model": {
+    "schema": 304,
+    "ddl_sha256": "5dee1dad906d36e197eb529dc93cd3b81b0f6219aa03bea7c3b6c43ad645136f",
+    "ledger_sha256": "a0167efa12ca44078236f496946a00373fd6e125ae1f1ea27bd1b5e153db481b",
+    "functions_sha256": "d893a6d5a5f966a99b7d1ae184519168c49b881bf6e305ffdcfc3373cfcd5f2b"
+  },
+  "native_SQL_sha256": "4d60370d3ce1bc1ebf8614a69efc8c35102dce436e0e150649114e1806271099",
+  "hosted_elapsed_seconds": 9.72557695908472,
+  "no_replay": true,
+  "independent_native_and_MCP_readback": true,
+  "critical_issues": 0,
+  "advisor_coverage": "complete; baseline warnings remain",
+  "dispatcher_version": 3,
+  "Edge_changed": false,
+  "reviewed_website_source": "7a00ea28c6556f6f38622812d9cc9ced1462e1dc",
+  "preview_build": "family-2026.12.09.304-rc.2",
+  "preview_version": "86e60aa5-dbb9-4188-bcb7-55fd4fa1f6f7",
+  "asset_manifest_sha256": "fde429800eec89871d83f77e7c6f57a96aafcdccae6286d149db8bf737ac14f1",
+  "normal_website_version": "ba5c7ff6-f8fc-4c84-80db-bc089252b814",
+  "normal_website_changed": false,
+  "new_source_published": false,
+  "full_product_acceptance": false,
+  "normal_financial_admission": false,
+  "desktop_selected_checks": 14,
+  "desktop_scope": "MFA, compact undated/currency New Trip, EUR expense/private PDF, cold reload, edit, planning, lost acknowledgement recovery without resend, removal history, scheduled format17 export, private digest/size download, own booking originals/redacted references, exact request/no downgrade, observed asset identity",
+  "phone_selected_checks": 5,
+  "phone_scope": "MFA, compact New Trip, undated save, EUR/PDF, cold reload",
+  "phone_edit_committed": true,
+  "phone_edit_refresh_confirmed": false,
+  "phone_failure": "Background settlement/Files and other reads timed out with57014; original retained. Read serialization is being reproduced locally; no production website promotion.",
+  "attempts_preserved": [
+    "initial data-plane descriptor mismatch before QA",
+    "closed QA-operation allowlist rejected a changed cosmetic MFA name; exact approved operation restored",
+    "desktop14 pass then phone harness sought Costs in More after it moved into dock",
+    "phone5 pass then committed edit/refresh timeout"
+  ],
+  "QA_disabled": true,
+  "QA_sessions": 0,
+  "financial_flags_disabled": 6,
+  "temporary_overrides": 0,
+  "active_export_jobs": 0,
+  "temporary_Access_pairs_retired": 4,
+  "owner_policy_preserved": true,
+  "anonymous_preview_denied": true,
+  "backup": {
+    "destination": "/Volumes/FamilyTravel Backup/pre-files249-cutover-20261204/recovery-7995631496da370bca7cde8db0ec93b9",
+    "previous": "/Volumes/FamilyTravel Backup/pre-files249-cutover-20261204/recovery-045107f4c2d235dfa07af5cdd2611df8",
+    "objects": 77061,
+    "media_bytes": 30091763063,
+    "previous_preserved": true
+  },
+  "original_data_restore": {
+    "projections": 427,
+    "rows": 307842,
+    "roundtrip_passed": true,
+    "scope": "offline database/Auth/Storage metadata; not full managed-platform recovery"
+  },
+  "evidence": [
+    {
+      "path": "/private/tmp/family-booking304-rollout-329e91e11598af4b/fresh-capture-proof.json",
+      "sha256": "d1090461bd3bb12eb6e69d89890a1749181cf652108bba3a86201c6135e39c81"
+    },
+    {
+      "path": "/private/tmp/family-booking304-rollout-329e91e11598af4b/database-result.json",
+      "sha256": "4c3289d43f3e938e8ab9a9e226acacc7db349d4696269e4558a57ce62668c204"
+    },
+    {
+      "path": "/private/tmp/family-booking304-rollout-329e91e11598af4b/post-database-mcp-verified.json",
+      "sha256": "c03e0e6d7b77cb7e5a3a441e0b5bf1829244c6fe86a2f1f8eaec8d012d74fa36"
+    },
+    {
+      "path": "/private/tmp/family-booking304-rollout-329e91e11598af4b/independent-access-closeout.json",
+      "sha256": "687d9d8fdd6538ecf90e484348ba83bd9ed090e3d691c13ed306fc4492691ab8"
+    },
+    {
+      "path": "/private/tmp/family-booking304-fresh-restore-bde9e7e7c00d124f/proof.json",
+      "sha256": "0efabdfe5c98e895be120960b3511c1b9ee7d2e4269ff6852c80f7d2ce9259a4"
+    },
+    {
+      "path": "/private/tmp/family-booking304-native-qualification-04f8e6efa6e63b49/proof.json",
+      "sha256": "96f43bb2e3e2a0ce1d16e9e7ca9e9abb7bc785c532d1d8a2b74c1d5e2fa286c0"
+    }
+  ],
+  "execution_checkpoint": "/Users/Misael/.codex/worktrees/family-site-worker-b-20261118/FamilyTravelSite-trek-5.1.4/fx-export-preservation-ax843i65/booking304-execution-f898afa439c5f0d6",
+  "next_work": "Qualify and resolve concurrent read serialization locally, retaining original-session checks and exclusive writer/recovery locks; verify corrected backend and exact preview phone flow before normal production Costs admission. Never replay migrations253\u2013304. TREK v5.2.2 remains deferred."
+}

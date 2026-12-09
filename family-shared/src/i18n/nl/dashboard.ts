@@ -1,6 +1,21 @@
 import type { TranslationStrings } from '../types';
 
 const dashboard: TranslationStrings = {
+  'dashboard.confirm.copy.removal.omits':
+    'Persoonlijke toewijzingen, bonnen, betalingen, autoroutes, tours en Dagboek.',
+  'dashboard.confirm.copy.removal.history':
+    'Eerdere verwijderingen en beoordelingen van uitgaven blijven bewaard als onveranderlijke bronhistorie. Ze worden niet opnieuw uitgevoerd.',
+  'dashboard.confirm.copy.planning.cancellation_pending': 'Annulering in behandeling',
+  'dashboard.confirm.copy.planning.cancellation_pendingText':
+    'De annulering is niet bevestigd. Controleer het opgeslagen resultaat; dit verzoek wordt niet opnieuw verstuurd.',
+  'dashboard.confirm.copy.planning.cancelled': 'Kopie gestopt',
+  'dashboard.confirm.copy.planning.cancelledText':
+    'Dit verzoek is geannuleerd en kan geen nieuwe reis maken. De geschiedenis blijft bewaard.',
+  'dashboard.confirm.copy.planning.cancel': 'Opgeslagen kopie stoppen',
+  'dashboard.confirm.copy.planning.unknown':
+    'Er is geen bevestigd resultaat beschikbaar. Je opgeslagen verzoek blijft intact.',
+  'dashboard.confirm.copy.planning.includes':
+    'Reisdatums en dagen, plaatsen en boekingen, gedeelde paklijsten, taken en nieuwe budgetramingen met de opgeslagen aantallen personen en dagen.',
   'dashboard.title': 'Mijn reizen',
   'dashboard.subtitle.loading': 'Reizen laden...',
   'dashboard.subtitle.trips': '{count} reizen ({archived} gearchiveerd)',

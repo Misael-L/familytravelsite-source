@@ -1,0 +1,316 @@
+{
+  "format": "family.settlements-whole-app302-receipt.v1",
+  "source_basis": "20659696966f6b14f9eec7ce4f7d218f75fea3bf",
+  "qualified_source_commit": "2afb9c26e582fc13473a6d6f3222104d6ef633fc",
+  "validation": {
+    "local_target_schema": 302,
+    "recorded_hosted_schema": 252,
+    "hosted_state_newly_inspected": false,
+    "pending_financial_migrations": 50,
+    "new_migrations": 0,
+    "all302_migration_bytes_unchanged": true,
+    "archive_format": 24,
+    "physical_IndexedDB_version": 18,
+    "queue_schema_version": 2,
+    "managed_export_cap_bytes": 8388608,
+    "whole_App_profile": "costs302-v1",
+    "preceding_App_profiles_and_harnesses_unchanged": true,
+    "application_implementation_changed": false,
+    "compiled_MapLibre_App": true,
+    "immutable_asset_manifest_sha256": "62d3f8f43ee14d893e8eeda755f38d18ede2284ba888eea06b6b0a1a3b31e150",
+    "generated_JS_chunks": 422,
+    "Cloudflare_dry_run_no_upload": true,
+    "desktop_and_phone": true,
+    "browser_cases": 50,
+    "actual_service_checks": 16,
+    "actual_UI_dispatches": 60,
+    "unique_UI_originals": 58,
+    "original_counts": {
+      "payment_operations_v1": 12,
+      "payment_governance_operations_v1": 24,
+      "settlement_governance_operations_v1": 12,
+      "payment_batches_v1": 10
+    },
+    "synthetic_Families": 1,
+    "synthetic_accounts": 6,
+    "three_person_trips": 2,
+    "original_expenses": 4,
+    "payment_proposal_edits_and_Undo_compiled_App_qualified": true,
+    "proposed_correction_preserves_payment_ID_recorded_FX_until_independent_decision": true,
+    "proposed_Undo_withdrawal_and_rejection_preserve_live_payment": true,
+    "proposed_Undo_approval_removes_payment_without_replay": true,
+    "settlement_quick_all_compiled_App_qualified": true,
+    "full_settlement_uses_two_exact_transfers": true,
+    "settlement_author_withdrawal_independent_approval_and_rejection": true,
+    "actual_authenticated_reviewer_scope_verified": true,
+    "lost_author_review_and_direct_settlement_replies_recover_without_resend": true,
+    "unseen_full_batch_inspection_does_not_dispatch": true,
+    "explicit_retry_preserves_exact_two_transfer_original": true,
+    "competing_batch_waits_for_original_lock": true,
+    "stale_full_batch_refused_HTTP409_without_extra_transfer": true,
+    "refused_batch_explicitly_cancelled_without_retry": true,
+    "batch_payment_IDs_retained_after_Undo_without_resurrection": true,
+    "committed_batches": 10,
+    "cancelled_batches": 2,
+    "immutable_batch_items": 14,
+    "batch_payment_IDs_no_longer_live": 10,
+    "final_live_transfers": 4,
+    "final_settlement_flows": 0,
+    "wide_expenses_planning_basis_and_original_private_receipts_preserved": true,
+    "canonical_undated_days_unchanged": true,
+    "all_four_protocol_originals_match_exact_UI_JSON": true,
+    "routine_definitions_owners_and_ACLs_unchanged": true,
+    "temporary_application_grants": 0,
+    "business_function_patches": 0,
+    "synthetic_Auth_sessions_globally_retired": true,
+    "owned_browser_and_services_retired": true,
+    "protected_Docker_resources_preserved": true,
+    "website_regressions": 202,
+    "website_suites": 6,
+    "JavaScript_and_Python_syntax": true,
+    "formatting": true,
+    "source_component_tests": 27,
+    "preceding1443_exclusions_unchanged": true,
+    "new_private_paths": 1,
+    "total_private_exclusions": 1444,
+    "backend_carryover_unchanged": true,
+    "normal_financial_admission": false,
+    "native_controls": false,
+    "service_workers_qualified": false,
+    "remaining_expense_planning_copy_compiled_App_qualified": false,
+    "full_mixed_financial_history_acceptance": false,
+    "full_source_distribution_review_complete": false,
+    "full_B04e_complete": false,
+    "full_B04_complete": false
+  },
+  "source_sha256": {
+    "client/scripts/check-settlements-app302-browser.mjs": "75782b1aec015ddfef131f9bf540eed097b79ba1bb4a91593d4f5d070d804a67",
+    "supabase/tests/settlements_app302_qualification.py": "04f1c7479080d867b152da4bebc3dfac03c0375fddc3e614eec1feac255c1f01"
+  },
+  "service_checks": [
+    "exact302_without_original_Family_Auth_or_media",
+    "six_real_Auth_actors_two_three_person_trips_and_four_exact_expenses",
+    "exact_MapLibre_App_assets_and_Cloudflare_dry_run_no_upload",
+    "actual_desktop_phone_UI_Auth_REST_IndexedDB_and_Web_Locks",
+    "all_four_protocols_have_one_exact_original_per_UI_operation_and_only_two_explicit_retries",
+    "proposed_payment_edits_and_Undo_have_independent_terminal_decisions",
+    "settlement_proposals_have_independent_approval_rejection_and_withdrawal",
+    "ten_committed_batches_two_cancelled_and_fourteen_immutable_items",
+    "batch_payment_identity_survives_Undo_without_resurrection",
+    "four_final_live_transfers_have_exact_amounts_and_no_stale_batch_effect",
+    "four_original_expenses_and_planning_basis_unchanged",
+    "canonical_undated_days_unchanged",
+    "original_private_receipt_bytes_preserved",
+    "all_synthetic_Auth_sessions_globally_retired",
+    "all_routine_definitions_owners_and_ACLs_unchanged",
+    "all_frozen_source_and302_migrations_unchanged"
+  ],
+  "browser_checks": [
+    {
+      "profile": "desktop",
+      "name": "real_password_TOTP_and_three_person_exact_Costs"
+    },
+    {
+      "profile": "desktop",
+      "name": "one_real_foreign_payment_for_proposed_changes"
+    },
+    {
+      "profile": "desktop",
+      "name": "withdrawn_correction_preserves_original_payment_identity"
+    },
+    {
+      "profile": "desktop",
+      "name": "independent_rejection_preserves_money_and_FX"
+    },
+    {
+      "profile": "desktop",
+      "name": "lost_correction_author_reply_recovers_proposal_without_effect"
+    },
+    {
+      "profile": "desktop",
+      "name": "approved_correction_keeps_ID_and_recorded_FX"
+    },
+    {
+      "profile": "desktop",
+      "name": "proposed_Undo_withdraw_retains_live_payment"
+    },
+    {
+      "profile": "desktop",
+      "name": "proposed_Undo_reject_retains_live_payment"
+    },
+    {
+      "profile": "desktop",
+      "name": "lost_proposed_Undo_approval_recovers_without_resend"
+    },
+    {
+      "profile": "desktop",
+      "name": "two_exact_debtor_flows_remain_after_proposed_Undo"
+    },
+    {
+      "profile": "desktop",
+      "name": "lost_settlement_author_reply_preserves_pending_two_transfer_proposal"
+    },
+    {
+      "profile": "desktop",
+      "name": "settlement_author_withdrawal_does_not_record_transfers"
+    },
+    {
+      "profile": "desktop",
+      "name": "independent_quick_settlement_rejection_has_no_transfer"
+    },
+    {
+      "profile": "desktop",
+      "name": "two_transfer_review_does_not_dispatch_before_confirmation"
+    },
+    {
+      "profile": "desktop",
+      "name": "lost_full_settlement_approval_recovers_both_transfers_once"
+    },
+    {
+      "profile": "desktop",
+      "name": "approved_full_settlement_clears_both_flows"
+    },
+    {
+      "profile": "desktop",
+      "name": "Undo_of_governed_batch_payments_restores_two_flows"
+    },
+    {
+      "profile": "desktop",
+      "name": "lost_direct_quick_reply_recovers_one_exact_transfer"
+    },
+    {
+      "profile": "desktop",
+      "name": "unseen_full_batch_inspection_does_not_dispatch"
+    },
+    {
+      "profile": "desktop",
+      "name": "explicit_retry_preserves_exact_two_transfer_original"
+    },
+    {
+      "profile": "desktop",
+      "name": "competing_full_batch_waits_without_dispatch"
+    },
+    {
+      "profile": "desktop",
+      "name": "stale_full_batch_is_atomically_refused_after_quick_commit"
+    },
+    {
+      "profile": "desktop",
+      "name": "explicit_cancellation_retires_stale_batch_without_retry"
+    },
+    {
+      "profile": "desktop",
+      "name": "final_full_settlement_clears_remaining_flow_without_replay"
+    },
+    {
+      "profile": "desktop",
+      "name": "all_payment_and_settlement_reviews_use_independent_Auth_scope"
+    },
+    {
+      "profile": "phone",
+      "name": "real_password_TOTP_and_three_person_exact_Costs"
+    },
+    {
+      "profile": "phone",
+      "name": "one_real_foreign_payment_for_proposed_changes"
+    },
+    {
+      "profile": "phone",
+      "name": "withdrawn_correction_preserves_original_payment_identity"
+    },
+    {
+      "profile": "phone",
+      "name": "independent_rejection_preserves_money_and_FX"
+    },
+    {
+      "profile": "phone",
+      "name": "lost_correction_author_reply_recovers_proposal_without_effect"
+    },
+    {
+      "profile": "phone",
+      "name": "approved_correction_keeps_ID_and_recorded_FX"
+    },
+    {
+      "profile": "phone",
+      "name": "proposed_Undo_withdraw_retains_live_payment"
+    },
+    {
+      "profile": "phone",
+      "name": "proposed_Undo_reject_retains_live_payment"
+    },
+    {
+      "profile": "phone",
+      "name": "lost_proposed_Undo_approval_recovers_without_resend"
+    },
+    {
+      "profile": "phone",
+      "name": "two_exact_debtor_flows_remain_after_proposed_Undo"
+    },
+    {
+      "profile": "phone",
+      "name": "lost_settlement_author_reply_preserves_pending_two_transfer_proposal"
+    },
+    {
+      "profile": "phone",
+      "name": "settlement_author_withdrawal_does_not_record_transfers"
+    },
+    {
+      "profile": "phone",
+      "name": "independent_quick_settlement_rejection_has_no_transfer"
+    },
+    {
+      "profile": "phone",
+      "name": "two_transfer_review_does_not_dispatch_before_confirmation"
+    },
+    {
+      "profile": "phone",
+      "name": "lost_full_settlement_approval_recovers_both_transfers_once"
+    },
+    {
+      "profile": "phone",
+      "name": "approved_full_settlement_clears_both_flows"
+    },
+    {
+      "profile": "phone",
+      "name": "Undo_of_governed_batch_payments_restores_two_flows"
+    },
+    {
+      "profile": "phone",
+      "name": "lost_direct_quick_reply_recovers_one_exact_transfer"
+    },
+    {
+      "profile": "phone",
+      "name": "unseen_full_batch_inspection_does_not_dispatch"
+    },
+    {
+      "profile": "phone",
+      "name": "explicit_retry_preserves_exact_two_transfer_original"
+    },
+    {
+      "profile": "phone",
+      "name": "competing_full_batch_waits_without_dispatch"
+    },
+    {
+      "profile": "phone",
+      "name": "stale_full_batch_is_atomically_refused_after_quick_commit"
+    },
+    {
+      "profile": "phone",
+      "name": "explicit_cancellation_retires_stale_batch_without_retry"
+    },
+    {
+      "profile": "phone",
+      "name": "final_full_settlement_clears_remaining_flow_without_replay"
+    },
+    {
+      "profile": "phone",
+      "name": "all_payment_and_settlement_reviews_use_independent_Auth_scope"
+    }
+  ],
+  "service_proof_sha256": "57e6c10623ebdcffd957b84b4a1ac4804e05a0e16e1f91ea763e4862758c88c4",
+  "build_proof_sha256": "287242d79fbdb7ec19ad94e761821e512bff60e10748b5a60f6adb5f48692b4b",
+  "checkpoint_manifest_sha256": "5089b449f83375586450ebce313cba434961ac6f035b5cbee27cb84bc293e950",
+  "source_published": false,
+  "production_changed": false,
+  "next_work": "Continue the remaining exact compiled-App schema302 expense and planning/copy decisions and original recovery, then combine their resulting financial history with the qualified payment/settlement flows and bounded exports. Preserve the selected schema301 and schema302 App receipts and exact assets without summing overlapping browser counts or declaring full Costs from selected checks. Refresh full source/distribution review and paired database/website rollback/rollout acceptance before ordinary financial admission. All 302 migrations are unchanged; local 302 remains 50 ahead of last recorded hosted 252, not newly inspected. Archive 24, IndexedDB 18, queue 2 and the managed 8 MiB cap are unchanged. Ordinary/native admission stays off and TREK v5.2.2 remains deferred."
+}

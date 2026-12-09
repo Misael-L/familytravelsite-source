@@ -30,6 +30,19 @@ class ReplaySourceTests(unittest.TestCase):
             with self.subTest(name=name), self.assertRaises(ValueError):
                 self.call('begin;\ncommit;', name=name)
 
+    def test_exact_legacy_inline_commit_keeps_original_ledger_bytes(self):
+        root = Path(__file__).resolve().parents[2]
+        path = root / 'supabase/migrations/20261205004932_family_file_workspace_and_selection.sql'
+        body = path.read_bytes()
+        inner, ledger = module.migration_parts(path.name, body, hashlib.sha256(body).hexdigest())
+        self.assertTrue(inner.rstrip().endswith("notify pgrst,'reload schema';"))
+        self.assertNotIn('commit;', inner.lower())
+        self.assertIn(module.literal(body.decode()), ledger)
+        for name, candidate in [(path.name, body.replace(b'reload schema', b'changed schema')),
+                                ('20261205004933_other.sql', body)]:
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                module.migration_parts(name, candidate, hashlib.sha256(candidate).hexdigest())
+
     def test_all_exact_pending_files_have_supported_transaction_boundaries(self):
         root = Path(__file__).resolve().parents[2]
         catalog_spec = importlib.util.spec_from_file_location('migration_catalog', root / 'scripts/backend/migration_catalog.py')

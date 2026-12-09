@@ -1,6 +1,117 @@
 import type { TranslationStrings } from '../types';
 
 const common: TranslationStrings = {
+  'family.recovery.domain.expenseReview': 'Expense proposal review',
+  'family.recovery.domain.fx': 'Expense in another currency',
+  'family.recovery.domain.fxReview': 'Review of an expense in another currency',
+  'family.recovery.domain.receiptReview': 'Receipt proposal review',
+  'family.recovery.domain.bundle': 'Expense with receipts',
+  'family.recovery.domain.bundleReview': 'Review of an expense with receipts',
+  'family.recovery.domain.nameSubject': 'Original request · {subject}',
+  'family.recovery.domain.checkSubject': 'Check original result: {subject}',
+  'family.recovery.domain.retrySubject': 'Retry original request: {subject}',
+  'family.recovery.domain.retryCancelSubject': 'Retry original cancellation: {subject}',
+  'family.recovery.domain.cancelSubject': 'Cancel original request: {subject}…',
+  'family.recovery.domain.decisionSubject': 'Original request decision: {subject}',
+  'family.recovery.domain.confirmedSubject': 'Result confirmed: {subject}. Loading the current Trip…',
+  'family.recovery.domain.cancelledSubject': 'Original request cancelled: {subject}. Loading the current Trip…',
+  'family.recovery.domain.reviewCancelled':
+    'Your review attempt was cancelled. The proposal remains available. Loading the current Trip…',
+  'family.recovery.domain.reviewApproved': 'Proposal review confirmed (approved): {subject}. Loading the current Trip…',
+  'family.recovery.domain.reviewRejected': 'Proposal review confirmed (rejected): {subject}. Loading the current Trip…',
+  'family.recovery.domain.oldSession':
+    'This sign-in can check or cancel the original request. Resubmitting it requires its original sign-in and qualified writes.',
+  'family.recovery.domain.expenseReviewHelp':
+    'If this review already completed, its decision stays in place. Otherwise this cancels only your review attempt; the proposal remains available.',
+  'family.recovery.domain.expenseChangeHelp':
+    'Cancel this expense change or withdraw its pending proposal? A completed expense stays saved. Its original is kept for export.',
+  'family.recovery.domain.reviewHelp':
+    'Cancel your review attempt? A completed decision stays in place, and the author’s proposal remains independent.',
+  'family.recovery.domain.fxChangeHelp':
+    'Cancel this foreign-currency expense change or withdraw its pending proposal? A completed expense and its receipts stay saved.',
+  'family.recovery.domain.bundleChangeHelp':
+    'Cancel this expense and receipt change or withdraw its pending proposal? A completed expense and its receipts stay saved.',
+  'family.recovery.domain.receiptChangeHelp':
+    'Cancel this receipt change or withdraw its pending proposal? A completed attachment stays saved.',
+  'family.recovery.domain.paymentCancelHelp':
+    'Cancel this request? A completed payment, proposal or decision stays saved. Withdrawing a saved proposal is a separate action.',
+  'family.recovery.domain.paymentProposed':
+    'Proposal saved for review: {subject}. Current balances have been refreshed.',
+  'family.recovery.domain.paymentSuperseded':
+    'This request did not decide the proposal. Current balances have been refreshed.',
+  'family.recovery.domain.paymentApproved': 'Proposal approved: {subject}. Current balances have been refreshed.',
+  'family.recovery.domain.paymentRejected': 'Proposal rejected: {subject}. Current balances have been refreshed.',
+  'family.recovery.domain.paymentWithdrawn': 'Proposal withdrawn: {subject}. Current balances have been refreshed.',
+  'family.recovery.domain.paymentCancelled':
+    'Original request cancelled: {subject}. Current balances have been refreshed.',
+  'family.recovery.domain.paymentConfirmed': 'Result confirmed: {subject}. Current balances have been refreshed.',
+  'family.recovery.domain.packingTitle': 'Packing restore decisions',
+  'family.recovery.domain.cancelBagQuestion': 'Cancel this saved bag change?',
+  'family.recovery.domain.cancelRestoreQuestion': 'Cancel this saved restore attempt?',
+  'family.recovery.domain.bagCancelled': 'The saved bag change was cancelled. Its original is kept for export.',
+  'family.recovery.domain.restoreCancelled': 'This saved restore was cancelled. Its original is kept for export.',
+  'family.recovery.domain.bagCommitted':
+    'The earlier bag change already committed. Refresh the Trip to see its current state.',
+  'family.recovery.domain.restoreCommitted':
+    'The earlier restore already committed. Refresh the Trip to see its current state.',
+  'family.recovery.domain.findParent': 'Find parent bag',
+  'family.recovery.domain.noParent': 'No deleted parent bag needs restoring. The saved attempt is unchanged.',
+  'family.recovery.domain.parentQuestion': 'Restore parent bag {name}?',
+  'family.recovery.domain.parentRestore': 'Restore parent bag',
+  'family.recovery.domain.childCommitted': 'The saved restore already committed.',
+  'family.recovery.domain.parentRestored': 'Parent bag restored. The remaining saved restore is unchanged.',
+  'family.recovery.domain.parentUnknown': 'The parent restore is unresolved; keep the original attempt.',
+  'family.recovery.domain.cancelBagRestore': 'Cancel saved bag restore',
+  'family.recovery.domain.cancelListRestore': 'Cancel saved list restore',
+  'family.recovery.domain.cancelBagChange': 'Cancel saved bag change',
+  'family.recovery.domain.cancelItemRestore': 'Cancel saved item restore',
+  'family.recovery.domain.newQuestion': 'Try a new restore using the current Trip?',
+  'family.recovery.domain.prepareNew': 'Prepare new restore',
+  'family.recovery.domain.prepareNewList': 'Prepare new restore · list',
+  'family.recovery.domain.prepareNewBag': 'Prepare new restore · bag',
+  'family.recovery.domain.prepareNewItem': 'Prepare new restore · item',
+  'family.recovery.domain.more': 'More saved restores',
+  'family.recovery.domain.exportHelp': 'The original saved attempt remains available for export.',
+  'family.recovery.domain.keep': 'Keep current attempt',
+  'family.recovery.domain.refresh': 'Refresh Trip',
+
+  'family.recovery.title': 'Saved work recovery',
+  'family.recovery.original': 'Original saved work',
+  'family.recovery.check': 'Check original save',
+  'family.recovery.retry': 'Retry original save',
+  'family.recovery.retryCancel': 'Retry original cancellation',
+  'family.recovery.inspect': 'Inspect retained work',
+  'family.recovery.notRetryable':
+    'This work cannot be retried here. Export it or open Offline settings; nothing was removed.',
+  'family.recovery.unknownSave':
+    'The original save is still unresolved. It has been retained unchanged. Retry sends that same original command.',
+  'family.recovery.unknownCancel':
+    'The cancellation is unresolved. The original remains retained; retry repeats the same cancellation.',
+  'family.recovery.actionFailed':
+    'This recovery action could not be confirmed. Inspect or export the saved original before trying again.',
+  'family.recovery.proposed': 'The proposal is saved for review. Loading the current Trip…',
+  'family.recovery.rejected': 'The proposal was rejected. Loading the current Trip…',
+  'family.recovery.superseded': 'This review attempt did not decide the proposal. Loading its current state…',
+  'family.recovery.committed': 'The original save is confirmed. Loading the current Trip…',
+  'family.recovery.cancelBooking': 'The original booking save was cancelled and archived. Loading the current Trip…',
+  'family.recovery.cancelPlanner':
+    'The original place or visit save was cancelled and archived. Loading the current Trip…',
+  'family.recovery.cancelRestore': 'The original restore was cancelled and archived. Loading the current Trip…',
+  'family.recovery.cancelStay': 'The original stay change was cancelled. Loading the current Trip…',
+  'family.recovery.cancelPacking': 'The saved bag change was cancelled and archived. Loading the current Trip…',
+  'family.recovery.draftCancelled': 'The draft was cancelled locally. Its original receipts remain preserved.',
+  'family.recovery.bookingDecision': 'Original booking save decision',
+  'family.recovery.plannerDecision': 'Original place save decision',
+  'family.recovery.cancelBookingSave': 'Cancel original booking save…',
+  'family.recovery.cancelPlannerSave': 'Cancel original planner save…',
+  'family.recovery.bookingCancelHelp':
+    'Cancel this original booking save? If it already saved, it will stay saved. Its original will be kept for export. A corrected save must be started separately after the Trip refreshes.',
+  'family.recovery.plannerCancelHelp':
+    'Cancel this original place or visit save? If it already saved, it will stay saved. Its original will be kept for export. A corrected save must be started separately after the Trip refreshes.',
+  'family.recovery.confirmTitle': 'Confirm cancellation of original save',
+  'family.recovery.keep': 'Keep original save',
+  'family.recovery.confirm': 'Confirm cancellation',
+
   'common.save': 'Save',
   'common.showMore': 'Show more',
   'common.showLess': 'Show less',

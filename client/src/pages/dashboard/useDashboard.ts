@@ -9,6 +9,8 @@ import { useAuthStore } from '../../store/authStore'
 import { useTranslation } from '../../i18n'
 import { useToast } from '../../components/shared/Toast'
 import { captureFamilyActor } from '../../integrations/family/actorContext'
+import { expenseFxRecoveryQualificationEnabled } from '../../integrations/family/expenseFxQualification'
+import type { FamilyFrontendRepository } from '../../integrations/family/repository'
 import { isFamilyFrontendActive } from '../../integrations/family/runtime'
 import { getApiErrorMessage } from '../../types'
 import { localIsoToday } from './dashboardModel'
@@ -31,6 +33,10 @@ import {
  * DashboardPage component is a pure wiring container that renders what this
  * returns. Behaviour is identical to the previous in-component logic.
  */
+function dashboardError(message: string, cause: unknown) {
+  return Object.assign(new Error(message), { cause })
+}
+
 export function useDashboard({ loadHeroBundle = true }: { loadHeroBundle?: boolean } = {}) {
   const [trips, setTrips] = useState<DashboardTrip[]>([])
   const [archivedTrips, setArchivedTrips] = useState<DashboardTrip[]>([])
@@ -49,6 +55,7 @@ export function useDashboard({ loadHeroBundle = true }: { loadHeroBundle?: boole
     inFlight: boolean
   } | null>(null)
   const familyCopy = isFamilyFrontendActive()
+  const retainedCopy = familyCopy && expenseFxRecoveryQualificationEnabled()
   const setCopyTrip = (trip: DashboardTrip | null) => {
     if (copyAttempt.current?.inFlight) return
     copyAttempt.current = null
@@ -190,7 +197,7 @@ export function useDashboard({ loadHeroBundle = true }: { loadHeroBundle?: boole
       loadSideData()
       return data
     } catch (err: unknown) {
-      throw new Error(getApiErrorMessage(err, t('dashboard.toast.createError')))
+      throw dashboardError(getApiErrorMessage(err, t('dashboard.toast.createError')), err)
     }
   }
 
@@ -202,7 +209,7 @@ export function useDashboard({ loadHeroBundle = true }: { loadHeroBundle?: boole
       toast.success(t('dashboard.toast.updated'))
       loadSideData()
     } catch (err: unknown) {
-      throw new Error(getApiErrorMessage(err, t('dashboard.toast.updateError')))
+      throw dashboardError(getApiErrorMessage(err, t('dashboard.toast.updateError')), err)
     }
   }
 
@@ -249,7 +256,12 @@ export function useDashboard({ loadHeroBundle = true }: { loadHeroBundle?: boole
     }
   }
 
+  const acceptRetainedCopy = (result: Awaited<ReturnType<FamilyFrontendRepository['listTrips']>>) => {
+    setTrips(sortTrips(result.trips)); toast.success(t('dashboard.toast.copied')); setCopyTrip(null); loadSideData()
+  }
+
   const confirmCopy = async () => {
+    if (retainedCopy) return // The retained dialog owns this flow; never fall back to the predecessor writer.
     if (!copyTrip || copyAttempt.current?.inFlight) return
     if (isEffectivelyOffline()) {
       toast.error(t('common.needsConnection'))
@@ -313,7 +325,7 @@ export function useDashboard({ loadHeroBundle = true }: { loadHeroBundle?: boole
     // ui state
     tripFilter, setTripFilter, viewMode, toggleViewMode,
     showForm, setShowForm, editingTrip, setEditingTrip,
-    deleteTrip, setDeleteTrip, copyTrip, setCopyTrip, familyCopy, copyBusy, copyRetry, applyCoverUpdate,
+    deleteTrip, setDeleteTrip, copyTrip, setCopyTrip, familyCopy, retainedCopy, acceptRetainedCopy, copyBusy, copyRetry, applyCoverUpdate,
     search,
     // actions
     handleCreate, handleUpdate, confirmDelete, handleArchive, handleUnarchive, confirmCopy,

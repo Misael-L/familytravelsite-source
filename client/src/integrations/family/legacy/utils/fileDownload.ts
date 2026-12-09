@@ -92,9 +92,16 @@ async function getFileBlob(url: string): Promise<Blob> {
  * cache when the network is unavailable. A scoped caller can also refuse
  * delivery after the file has been read.
  */
-export async function downloadFile(url: string, filename?: string, canDeliver?: () => boolean): Promise<void> {
+export async function downloadFile(
+  url: string,
+  filename?: string,
+  canDeliver?: () => boolean,
+  verify?: (blob: Blob) => Promise<void>
+): Promise<void> {
   if (canDeliver && !canDeliver()) return;
   const blob = await getFileBlob(url);
+  if (canDeliver && !canDeliver()) return;
+  if (verify) await verify(blob);
   if (canDeliver && !canDeliver()) return;
   const blobUrl = URL.createObjectURL(blob);
   triggerAnchorDownload(blobUrl, filename);

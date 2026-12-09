@@ -1,3 +1,4 @@
+import {activateFamilyFrontend} from './runtime';
 import 'fake-indexeddb/auto';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { buildTrip } from '../../../tests/helpers/factories';
@@ -359,6 +360,7 @@ it('actual recovery controls inspect and recover a cold lost reply', async () =>
   await expect((await engine(row)).retry()).rejects.toThrow();
   useTripStore.setState({ trip: null });
   const retry = vi.fn(async () => {});
+  activateFamilyFrontend();
   render(
     <FamilyPlannerTaskRecovery
       problem={{ current: () => !disposed, retry }}

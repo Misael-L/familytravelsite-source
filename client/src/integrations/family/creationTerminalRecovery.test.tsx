@@ -1,3 +1,4 @@
+import {activateFamilyFrontend} from './runtime';
 // organize-imports-ignore
 // sort-imports-ignore
 import '../../../tests/helpers/familyPlannerCohort/state';
@@ -99,6 +100,7 @@ async function pending(committed = false) {
 }
 function show(r = recovery()) {
   const retry = vi.fn(async () => {});
+  activateFamilyFrontend();
   const view = render(
     <FamilyPlannerTaskRecovery recovery={{ ...r, export: async () => {} }} problem={{ current: () => true, retry }} />
   );
@@ -136,7 +138,7 @@ describe('native Family creation cancellation recovery cutover', () => {
   it('the ordinary Check stays read-only and never arms cancellation', async () => {
     const p = await pending();
     show();
-    fireEvent.click(await screen.findByRole('button', { name: 'Check retained planner save' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Check original save' }));
     await screen.findByText(/original save is still unresolved/);
     expect(await rows()).toEqual([p.row]);
     expect(await journal()).toBeUndefined();
@@ -172,7 +174,7 @@ describe('native Family creation cancellation recovery cutover', () => {
     expect(required(await journal()).entries[0].state).toBe('pending');
     v.unmount();
     const fresh = show(recovery());
-    fireEvent.click(await screen.findByRole('button', { name: 'Check retained planner save' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Check original save' }));
     await waitFor(() => expect(fresh.retry).toHaveBeenCalledTimes(1));
     expect(await rows()).toEqual([]);
     expect(p.calls.filter((c) => c.name === 'cancel_family_native_plan_v1')).toHaveLength(1);

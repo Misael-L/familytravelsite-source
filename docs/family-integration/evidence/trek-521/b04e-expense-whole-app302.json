@@ -1,0 +1,200 @@
+{
+  "format": "family.expense-whole-app302-receipt.v1",
+  "source_basis": "1e2753ee1cd6097d106cf0bc2c362296892d041d",
+  "qualified_source_commit": "b7e98b5c26ee854b42edb957c3f3e41618b3c2b2",
+  "validation": {
+    "local_target_schema": 302,
+    "recorded_hosted_schema": 252,
+    "hosted_state_newly_inspected": false,
+    "pending_financial_migrations": 50,
+    "new_migrations": 0,
+    "all302_migration_bytes_unchanged": true,
+    "archive_format": 24,
+    "physical_IndexedDB_version": 18,
+    "queue_schema_version": 2,
+    "managed_export_cap_bytes": 8388608,
+    "whole_App_profile": "costs302-copy-v2",
+    "prior_profile_files_unchanged": true,
+    "application_code_changed": true,
+    "permission_denial_message_fixed": true,
+    "client_TypeScript": true,
+    "targeted_lint": true,
+    "targeted_lint_errors": 0,
+    "targeted_lint_warnings": 5,
+    "backend_and_SDK_unchanged": true,
+    "compiled_MapLibre_App": true,
+    "immutable_asset_manifest_sha256": "ab0398af2d1bb5968cc04b162dc8568ec72d55a856c3ce548f146dab936b2186",
+    "generated_JS_chunks": 420,
+    "Cloudflare_dry_run_no_upload": true,
+    "browser_cases": 26,
+    "actual_service_checks": 18,
+    "actual_UI_dispatches": 36,
+    "unique_UI_originals": 34,
+    "separate_real_Auth_TOTP_accounts": 8,
+    "Direct_edit_and_conversion_replacement": true,
+    "independent_approval_rejection": true,
+    "expense_ids_and_receipts_preserved": true,
+    "saved_planning_counts_preserved": true,
+    "planning_revisions_advance_only_for_explicit_counts_commands": true,
+    "final_planning_revision": 3,
+    "explicit_UI_count_commands": 4,
+    "wide_exact_money": true,
+    "lost_edit_and_approval_cold_recovery": true,
+    "exact_unknown_retry_only": true,
+    "stale_approval_refused_original_retained": true,
+    "stopping_review_does_not_decide_proposal": true,
+    "competing_review_superseded_without_winning_ack": true,
+    "all_created_server_proposals_resolved": true,
+    "all_mutation_queues_empty": true,
+    "ordinary_author_withdrawal_UI_complete": false,
+    "ordinary_author_journal_reconciliation_complete": false,
+    "website_regressions": 206,
+    "website_suites": 6,
+    "source_component_tests": 27,
+    "private_source_exclusions": 1448,
+    "normal_financial_admission": false,
+    "native_financial_admission": false,
+    "execution_ready": false,
+    "source_published": false,
+    "production_changed": false,
+    "full_B04e_complete": false
+  },
+  "source_sha256": {
+    "client/scripts/check-expense-app302-browser.mjs": "0dc5eb8b9a60b70459320ec46dc1bb05d4a426baca72e077e84311954db2989a",
+    "client/src/integrations/family/FamilyEditExpenseEntry.tsx": "224ede0a5a341304b2cbcf39dbb03cfe8dc611708ca81cc91963a26c2e6671bf",
+    "client/src/integrations/family/FamilyEditExpenseForm.test.tsx": "35de93ee40be2626743e59bb99e2773c4f1debfb68e851dd6edc184c7b495368",
+    "supabase/tests/expense_app302_qualification.py": "eea6386cfa24e3452f78c4a623bf02d333a70a7737f6f442fdc495d86405c220"
+  },
+  "service_checks": [
+    "exact302_without_original_Family_Auth_or_media",
+    "eight_real_Auth_actors_two_four_person_trips_and_two_exact_expenses",
+    "exact_MapLibre_App_assets_and_Cloudflare_dry_run_no_upload",
+    "actual_desktop_phone_UI_Auth_REST_IndexedDB_and_Web_Locks",
+    "every_applied_or_cancelled_UI_command_matches_exact_retained_JSON_and_losing_reviews_have_no_write",
+    "two_losing_reviews_preserve_their_own_original_without_borrowing_winning_acknowledgement",
+    "two_independent_approvals_six_rejections",
+    "two_stale_approval_attempts_cancelled_without_deciding_proposal",
+    "all_eight_created_proposals_resolved",
+    "expense_edits_preserve_counts_and_only_explicit_counts_commands_advance_revision",
+    "exactly_four_explicit_UI_count_commands_plus_two_initial_seeds",
+    "wide_final_money_and_FX_exact",
+    "same_expense_ids_private_receipt_links_and_no_payments",
+    "canonical_undated_days_unchanged",
+    "original_private_receipt_bytes_preserved",
+    "all_synthetic_Auth_sessions_globally_retired",
+    "all_routine_definitions_owners_and_ACLs_unchanged",
+    "all_frozen_source_and302_migrations_unchanged"
+  ],
+  "browser_checks": [
+    {
+      "profile": "desktop",
+      "name": "three_real_password_TOTP_sessions"
+    },
+    {
+      "profile": "desktop",
+      "name": "limited_receipt_editor_denied_clearly_without_mutation"
+    },
+    {
+      "profile": "desktop",
+      "name": "direct_note_edit_preserves_counts_receipts_and_exact_FX"
+    },
+    {
+      "profile": "desktop",
+      "name": "explicit_conversion_replacement_preserves_counts_and_receipt"
+    },
+    {
+      "profile": "desktop",
+      "name": "cold_lost_committed_edit_recovers_exact_original_without_resend"
+    },
+    {
+      "profile": "desktop",
+      "name": "unseen_edit_cold_inspection_and_explicit_retry_use_same_JSON_and_operation"
+    },
+    {
+      "profile": "desktop",
+      "name": "rejected_edit_preserves_live_money_counts_and_receipt"
+    },
+    {
+      "profile": "desktop",
+      "name": "cold_lost_independent_approval_preserves_counts_and_does_not_reapply"
+    },
+    {
+      "profile": "desktop",
+      "name": "only_explicit_count_changes_advance_count_revision_and_stale_the_prior_Trip"
+    },
+    {
+      "profile": "desktop",
+      "name": "stale_approval_is_refused_and_original_retained"
+    },
+    {
+      "profile": "desktop",
+      "name": "stopping_stale_review_does_not_resolve_author_proposal"
+    },
+    {
+      "profile": "desktop",
+      "name": "competing_approval_has_own_superseded_original_and_no_borrowed_ack"
+    },
+    {
+      "profile": "desktop",
+      "name": "all_pending_originals_terminal_after_cold_reload"
+    },
+    {
+      "profile": "phone",
+      "name": "three_real_password_TOTP_sessions"
+    },
+    {
+      "profile": "phone",
+      "name": "limited_receipt_editor_denied_clearly_without_mutation"
+    },
+    {
+      "profile": "phone",
+      "name": "direct_note_edit_preserves_counts_receipts_and_exact_FX"
+    },
+    {
+      "profile": "phone",
+      "name": "explicit_conversion_replacement_preserves_counts_and_receipt"
+    },
+    {
+      "profile": "phone",
+      "name": "cold_lost_committed_edit_recovers_exact_original_without_resend"
+    },
+    {
+      "profile": "phone",
+      "name": "unseen_edit_cold_inspection_and_explicit_retry_use_same_JSON_and_operation"
+    },
+    {
+      "profile": "phone",
+      "name": "rejected_edit_preserves_live_money_counts_and_receipt"
+    },
+    {
+      "profile": "phone",
+      "name": "cold_lost_independent_approval_preserves_counts_and_does_not_reapply"
+    },
+    {
+      "profile": "phone",
+      "name": "only_explicit_count_changes_advance_count_revision_and_stale_the_prior_Trip"
+    },
+    {
+      "profile": "phone",
+      "name": "stale_approval_is_refused_and_original_retained"
+    },
+    {
+      "profile": "phone",
+      "name": "stopping_stale_review_does_not_resolve_author_proposal"
+    },
+    {
+      "profile": "phone",
+      "name": "competing_approval_has_own_superseded_original_and_no_borrowed_ack"
+    },
+    {
+      "profile": "phone",
+      "name": "all_pending_originals_terminal_after_cold_reload"
+    }
+  ],
+  "service_proof_sha256": "c6891b160a3137d5ce086a13e39c75b1b7565b63a932f56f389377066a385bec",
+  "build_proof_sha256": "4cdbd1698edf4aa22118d076b0a9859cb91938f605c1963801a191676de49ced",
+  "checkpoint_manifest_sha256": "14584801362b55f3516108d64b6c1e90f6cf6173b1bc13ec52ee8b1a7eaa0ae4",
+  "source_published": false,
+  "production_changed": false,
+  "next_work": "Finish ordinary FX expense proposal author status reconciliation and explicit withdrawal, including retained originals across reload and independently resolved proposals; these remain absent from the normal review surface. Then qualify integrated mixed financial history and bounded exports. Preserve the exact schema302 payment, settlement, copy, planning and expense receipts without adding overlapping test counts. Full source/distribution review and paired database/website rollback and rollout acceptance still precede ordinary financial admission. Local302 remains 50 migrations ahead of last recorded hosted252, not freshly inspected. Archive24/IndexedDB18/queue2/managed8MiB and ordinary/native admission remain unchanged. TREK v5.2.2 stays deferred."
+}

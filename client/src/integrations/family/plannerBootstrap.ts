@@ -3,6 +3,11 @@ import { completeBookingProfileEnabled } from './completeBookingProfile';
 import { completeFilesProfileEnabled } from './completeFilesProfile';
 import { completePlannerQualificationEnabled } from './completePlannerQualification';
 import { primaryCoreMode } from './corePrimaryProfile';
+import { costsPaymentControlsQualified } from './costsPaymentControlsQualification';
+import { costsPaymentGovernanceQualified } from './costsPaymentGovernanceQualification';
+import { expenseBundleRecoveryQualificationEnabled } from './expenseBundleRecovery';
+import { expenseFxRecoveryQualificationEnabled } from './expenseFxQualification';
+import { expenseCommandQualificationEnabled } from './expenseReadQualification';
 import {
   packingAggregateQualificationEnabled,
   packingBagQualificationEnabled,
@@ -11,7 +16,9 @@ import {
   packingRecoveryQualificationEnabled,
 } from './offlineTripQualification';
 import { createFamilyPlannerCohort } from './plannerCohort';
+import { receiptRecoveryQualificationEnabled } from './receiptRecoverySession';
 import { FamilyApiError, type FamilyFrontendRepository } from './repository';
+import { settlementReadQualificationEnabled } from './settlementRead';
 import type { FamilyHandler } from './transport';
 
 /** Only Trip-scoped planner contracts enter the private read/session boundary.
@@ -30,10 +37,22 @@ export function installFamilyPlanner(repo: FamilyFrontendRepository, application
   const bookings = completeBookingProfileEnabled();
   const lifecycle = bookingLifecycleProfileEnabled();
   const files = completeFilesProfileEnabled();
+  const expenses = complete && expenseCommandQualificationEnabled();
+  const receipts = expenses && files && receiptRecoveryQualificationEnabled();
+  const bundles = receipts && expenseBundleRecoveryQualificationEnabled();
+  const fx = bundles && expenseFxRecoveryQualificationEnabled();
+  const payments = complete && files && settlementReadQualificationEnabled();
   const recovery = packingRecoveryQualificationEnabled();
   const bags = packingBagQualificationEnabled() || recovery;
   const cohort = createFamilyPlannerCohort(repo, {
     completePlanner: complete,
+    expenseCommands: expenses,
+    receiptCommands: receipts,
+    expenseBundles: bundles,
+    expenseFx: fx,
+    payments,
+    paymentControls: payments && expenses && costsPaymentControlsQualified(),
+    paymentGovernance: payments && expenses && costsPaymentGovernanceQualified(),
     bookingAllocations: bookings,
     bookingUnits: bookings,
     nativeBookingControls: bookings,

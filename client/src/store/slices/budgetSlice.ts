@@ -1,3 +1,4 @@
+import { legacyBudgetItem, legacyBudgetItems } from '../../utils/exactBudget'
 import { currentPlannerReadPort, type PlannerReadPort } from '../../repo/plannerReadPort'
 import { captureTripAction, captureTripMutation } from '../tripActionScope'
 import { captureTripRead } from '../tripReadScope'
@@ -45,6 +46,12 @@ function openTripCurrency(get: GetState, tripId: number | string): string | null
   return trip && String(trip.id) === String(tripId) ? trip.currency : null
 }
 
+function captureLegacyBudgetMutation(set: SetState, get: GetState) {
+  if (get().familyCosts) throw Error('Costs are currently read only.');
+  legacyBudgetItems(get().budgetItems);
+  return captureTripMutation(set,get);
+}
+
 export const createBudgetSlice = (set: SetState, get: GetState): BudgetSlice => ({
   loadBudgetItems: async (tripId) => {
     const planner = currentPlannerReadPort()
@@ -61,7 +68,7 @@ export const createBudgetSlice = (set: SetState, get: GetState): BudgetSlice => 
   },
 
   addBudgetItem: async (tripId, data) => {
-    const action = captureTripMutation(set, get)
+    const action = captureLegacyBudgetMutation(set, get)
     try {
       // A foreign currency goes out with the rate the browser holds for it, so the server
       // can freeze one even when its own fetch fails.
@@ -76,7 +83,7 @@ export const createBudgetSlice = (set: SetState, get: GetState): BudgetSlice => 
   },
 
   updateBudgetItem: async (tripId, id, data) => {
-    const action = captureTripMutation(set, get)
+    const action = captureLegacyBudgetMutation(set, get)
     try {
       const result = await action.perform(() => budgetRepo.update(tripId, id, withFallbackFx(data, openTripCurrency(action.get, tripId))))
       action.set(state => ({
@@ -94,7 +101,7 @@ export const createBudgetSlice = (set: SetState, get: GetState): BudgetSlice => 
   },
 
   deleteBudgetItem: async (tripId, id) => {
-    const action = captureTripMutation(set, get)
+    const action = captureLegacyBudgetMutation(set, get)
     const prev = action.get().budgetItems
     action.set(state => ({ budgetItems: state.budgetItems.filter(item => item.id !== id) }))
     try {
@@ -106,18 +113,18 @@ export const createBudgetSlice = (set: SetState, get: GetState): BudgetSlice => 
   },
 
   setBudgetItemMembers: async (tripId, itemId, userIds) => {
-    const action = captureTripMutation(set, get)
+    const action = captureLegacyBudgetMutation(set, get)
     const result = await action.perform(() => budgetRepo.setMembers(tripId, itemId, userIds));
     action.set(state => ({
       budgetItems: state.budgetItems.map(item =>
-        item.id === itemId ? { ...item, members: result.members, persons: result.item.persons } : item
+        item.id === itemId ? { ...legacyBudgetItem(item), members: result.members, persons: result.item.persons } : item
       )
     }));
     return result;
   },
 
   toggleBudgetMemberPaid: async (tripId, itemId, userId, paid) => {
-    const action = captureTripMutation(set, get)
+    const action = captureLegacyBudgetMutation(set, get)
     await action.perform(() => budgetRepo.togglePaid(tripId, itemId, userId, paid));
     action.set(state => ({
       budgetItems: state.budgetItems.map(item =>
@@ -132,7 +139,7 @@ export const createBudgetSlice = (set: SetState, get: GetState): BudgetSlice => 
   },
 
   reorderBudgetItems: async (tripId, orderedIds) => {
-    const action = captureTripMutation(set, get)
+    const action = captureLegacyBudgetMutation(set, get)
     // Optimistic: reorder locally
     action.set(state => {
       const byId = new Map(state.budgetItems.map(i => [i.id, i]))
@@ -161,7 +168,7 @@ export const createBudgetSlice = (set: SetState, get: GetState): BudgetSlice => 
   },
 
   reorderBudgetCategories: async (tripId, orderedCategories) => {
-    const action = captureTripMutation(set, get)
+    const action = captureLegacyBudgetMutation(set, get)
     // Optimistic: reorder items by new category order (Map preserves insertion order for numeric keys)
     action.set(state => ({ budgetItems: orderBudgetByCategories(state.budgetItems, orderedCategories) }))
     try {
@@ -181,7 +188,7 @@ export const createBudgetSlice = (set: SetState, get: GetState): BudgetSlice => 
   // Freezes a rate onto the rows the settlement could not count (see useFreezeMissingRates).
   // Not optimistic: nothing changes locally until the server says which rows it froze.
   freezeMissingRates: async (tripId, fallback) => {
-    const action = captureTripMutation(set, get)
+    const action = captureLegacyBudgetMutation(set, get)
     const result = await action.perform(() => budgetRepo.freezeRates(tripId, fallback ? { fallback_fx: fallback } : {}))
     if (result.items.length > 0) {
       const healed = new Map(result.items.map(item => [item.id, item]))

@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest'
 import { amountInCurrency, amountPattern, calculateTicketShares, clampAmountDecimals, expenseEditorFor, newExpenseSeed, receiptToPrefill, finalBudgetFor, finalBudgetSources, formerParticipantRows, groupCostEntries, hasTicketSplit, knownPersonNames, paidByUser, payerSum, payersBalanced, readTicketItems, readUserNote, rebalancePayers, settlementDate, splitCents, splitEqualShares, writeTicketItems, type TicketItem } from './CostsPanel.helpers'
-import type { BudgetItem } from '../../types'
+import type { LegacyBudgetItem as BudgetItem } from '../../types'
 import type { CostsSettlement } from './costsModel'
 
 describe('splitCents', () => {

@@ -1,4 +1,5 @@
-import { useEffect, useEffectEvent, useMemo, useState } from 'react';
+import { legacyBudgetItem } from '../../utils/exactBudget';
+import { useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
 
 import { useTranslation } from '../../i18n';
 import { useTripStore } from '../../store/tripStore';
@@ -27,7 +28,7 @@ import {
 } from './CostsPanel.helpers';
 import { catMeta } from './costsCategories';
 import { useExpenseFx } from './expenseFx';
-import { saveWithReceipts } from './receiptUploads';
+import { ReceiptSaveUnconfirmed, saveWithReceipts } from './receiptUploads';
 
 export type ExpenseSplitMode = 'equally' | 'custom' | 'ticket';
 
@@ -41,18 +42,18 @@ let ticketItemSeq = 0;
  * through the trip store. Both surfaces lay it out their own way.
  *
  * Where the two save differently today, the surface says which way:
- * `oneSaveAtATime` (phone) ignores a save while one is out; `keepSavingOnSuccess`
- * (phone) leaves the form busy after a save that went through, as the sheet closes.
+ * Both surfaces send at most one request from a mounted form. An unconfirmed
+ * upload/save holds the form for inspection; `keepSavingOnSuccess` (phone) leaves
+ * a confirmed form busy while the sheet closes.
  */
 export function useExpenseForm({
   tripId,
   base,
   people,
   me,
-  editing,
+  editing: rawEditing,
   prefill,
   onSaved,
-  oneSaveAtATime = false,
   keepSavingOnSuccess = false,
 }: {
   tripId: number;
@@ -65,6 +66,7 @@ export function useExpenseForm({
   oneSaveAtATime?: boolean;
   keepSavingOnSuccess?: boolean;
 }) {
+  const editing=rawEditing?legacyBudgetItem(rawEditing):null;
   const { t } = useTranslation();
   const toast = useToast();
   const addBudgetItem = useTripStore((s) => s.addBudgetItem);
@@ -170,6 +172,8 @@ export function useExpenseForm({
   };
 
   const [saving, setSaving] = useState(false);
+  const saveStatus = useRef<'idle' | 'sending' | 'unconfirmed' | 'done'>('idle');
+  const [saveProblem, setSaveProblem] = useState<'upload' | 'save' | null>(null);
 
   const isTicketMode = splitMode === 'ticket';
   const ticketInfo = useMemo(() => calculateTicketShares(ticketItems), [ticketItems]);
@@ -219,6 +223,7 @@ export function useExpenseForm({
   const payersOk = !multiPayer || (payerIds.size > 0 && payersBalanced(payerAmounts, payerIds, totalNum));
   // A negative total is a valid entry (a refund, #2176); only zero has nothing to say.
   const valid =
+    saveProblem === null &&
     name.trim().length > 0 &&
     payersOk &&
     (isTicketMode
@@ -349,13 +354,14 @@ export function useExpenseForm({
   };
 
   const save = async () => {
-    if (!valid || (oneSaveAtATime && saving)) return;
+    if (!valid || saveStatus.current !== 'idle') return;
     // A receipt is a file upload, which cannot wait in the offline queue. The
     // expense itself can, so the user is asked to save it without the new ones.
     if (pendingReceiptFiles.length > 0 && isEffectivelyOffline()) {
       toast.error(t('costs.receiptsNeedConnection'));
       return;
     }
+    saveStatus.current = 'sending';
     setSaving(true);
     // A picked payer always goes out, even when nobody shares the expense: the
     // server re-derives total_price from the payer sum (CostsPanel.helpers), so
@@ -404,17 +410,21 @@ export function useExpenseForm({
           ? updateBudgetItem(tripId, editing.id, { ...data, receipt_file_ids: [...receipts.map((r) => r.id), ...ids] })
           : addBudgetItem(tripId, { ...data, receipt_file_ids: ids })
       );
-      // Only cleared once the save went through, so a retry after a failure
-      // does not upload a second copy of every file.
+      // A confirmed result ends this form intent before any close callback.
+      saveStatus.current = 'done';
       setPendingReceiptFiles([]);
       onSaved();
     } catch (err) {
-      // A receipt the rollback could not remove is still on the trip, and the
-      // user is the only one who can clear it out of the Files tab.
-      const stuck = (err as { stuckReceiptIds?: number[] })?.stuckReceiptIds;
-      toast.error(stuck?.length ? t('costs.receiptLeftBehind', { count: stuck.length }) : t('common.unknownError'));
+      if (err instanceof ReceiptSaveUnconfirmed) {
+        saveStatus.current = 'unconfirmed';
+        setSaveProblem(err.stage);
+        toast.error(t(err.stage === 'upload' ? 'costs.receiptUploadUnconfirmed' : 'costs.saveUnconfirmed'));
+      } else {
+        toast.error(t('common.unknownError'));
+      }
       if (keepSavingOnSuccess) setSaving(false);
     } finally {
+      if (saveStatus.current === 'sending') saveStatus.current = 'idle';
       setUploadingReceipt(false);
       if (!keepSavingOnSuccess) setSaving(false);
     }
@@ -479,6 +489,7 @@ export function useExpenseForm({
     setPreviewReceipts,
     valid,
     saving,
+    saveProblem,
     save,
   };
 }

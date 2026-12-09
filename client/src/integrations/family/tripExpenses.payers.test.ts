@@ -9,7 +9,7 @@ function done(data: unknown = { id: 'exp-1' }) {
   });
 }
 
-vi.mock('./legacy/data/supabase/client', () => ({
+vi.mock('@family/backend/supabase/client', () => ({
   getSupabaseBrowserClient: () => ({
     from(table: string) {
       return {
@@ -24,6 +24,8 @@ vi.mock('./legacy/data/supabase/client', () => ({
   }),
 }));
 
+import * as canonical from '@family/backend/supabase/tripExpenses';
+import * as website from './legacy/data/supabase/tripExpenses';
 import { upsertTripExpense, type TripExpenseDraft } from './legacy/data/supabase/tripExpenses';
 
 const base = {
@@ -41,6 +43,12 @@ const base = {
 describe('trip expense payers', () => {
   beforeEach(() => {
     inserts.length = 0;
+  });
+
+  it('uses the same read, legacy write and exact command SDK as Family backend callers', () => {
+    expect(website.listTripExpenses).toBe(canonical.listTripExpenses);
+    expect(website.upsertTripExpense).toBe(canonical.upsertTripExpense);
+    expect(website.createExpenseCommandClient).toBe(canonical.createExpenseCommandClient);
   });
 
   it('rejects a non-finite or negative contribution', async () => {

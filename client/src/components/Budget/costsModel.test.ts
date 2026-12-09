@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { buildBudgetItem } from '../../../tests/helpers/factories';
-import type { BudgetItem } from '../../types';
+import type { LegacyBudgetItem as BudgetItem } from '../../types';
 import {
   buildCostsCsv,
   computeTotals,

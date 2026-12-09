@@ -15,6 +15,7 @@ import { TranslationProvider } from '../../i18n/TranslationContext';
 import { useAuthStore } from '../../store/authStore';
 import { tripsApi } from '../../api/client';
 import * as familyRuntime from '../../integrations/family/runtime';
+import * as fxQualification from '../../integrations/family/expenseFxQualification';
 import { useDashboard } from './useDashboard';
 import type { DashboardTrip, HeroBundle } from './dashboardModel';
 
@@ -657,4 +658,10 @@ describe('useDashboard: recovery ownership', () => {
       expect(list).toHaveBeenCalledTimes(1);
     } finally { list.mockRestore(); }
   });
+});
+
+it('the qualified retained dialog owns copying and never falls back to the predecessor writer',async()=>{
+ const family=vi.spyOn(familyRuntime,'isFamilyFrontendActive').mockReturnValue(true),qualified=vi.spyOn(fxQualification,'expenseFxRecoveryQualificationEnabled').mockReturnValue(true),copy=vi.spyOn(tripsApi,'copy');
+ try{tripsHandler([PARIS]);const{result}=await mountLoaded();act(()=>result.current.setCopyTrip(PARIS));expect(result.current.retainedCopy).toBe(true);await act(async()=>{await result.current.confirmCopy();});expect(copy).not.toHaveBeenCalled();expect(result.current.copyTrip?.id).toBe(PARIS.id);}
+ finally{copy.mockRestore();qualified.mockRestore();family.mockRestore();}
 });

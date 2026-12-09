@@ -336,8 +336,11 @@ describe('CostsPanel — settle up', () => {
     render(<CostsPanel tripId={1} tripMembers={tripMembers} />);
 
     await screen.findByText('Balances');
-    // Settle up, Balances and Final budget all hang off the one failed request.
-    await waitFor(() => expect(screen.getAllByText('Unknown error')).toHaveLength(3));
+    // The two summary cards and all three settlement panels explain the same unavailable data.
+    await waitFor(() => {
+      for (const name of ['You owe', "You're owed", 'Settle up', 'Balances', 'Final budget'])
+        expect(screen.getByRole('region', { name })).toHaveTextContent('Settlement data unavailable');
+    });
     expect(screen.queryByText("Everyone's square")).toBeNull();
     expect(screen.queryAllByText("You're all settled up")).toHaveLength(0);
     expect(screen.getByRole('region', { name: 'You owe' })).not.toHaveTextContent('$0.00');

@@ -1,5 +1,12 @@
 # S07 runtime and publication review
 
+Current financial HTTPS checkpoint: [schema303 financial preview candidate](financial-https-candidate-handoff.md). The exact source/site-bound build passes owned TLS desktop/phone product checks, requester-private exports and original receipt recovery. Hosted acceptance and fresh recovery remain pending; the synthetic-key local artifact is non-executable for rollout. Existing dependency pins and scoped advisory dispositions are unchanged.
+
+
+Current financial-input checkpoint: [schema 303 source/distribution and paired inputs](financial-release-inputs-handoff.md). Three controlled canonical builds agree, the consumed dependency files match locked offline archives, and both guarded unused database reverse cycles pass. The source-bound distribution scan passes without new allowances. Four npm advisory matches are scoped to modes/options not used by this deployment; no patched-package or zero-advisory claim is made. The public fixture build keeps financial admission closed. Hosted financial-profile acceptance, fresh recovery and ordered rollout remain pending.
+
+Earlier checkpoints follow.
+
 Current checkpoint: [S07d2c3c3a](terrain-resource-qualification.md) repairs always-reachable terrain attribution and the existing tour map's native offline resource path. Four new regressions reproduce the gaps; 607 focused tests, 17 legal tests, 22 real terrain-hook browser checks and all 58 earlier renderer checks pass. A fresh compiled sign-in check reports no CSP/page errors. Application globe/terrain controls and the distributable provider/style decision remain before publication/hosted/recovery gates. Production and Supabase are unchanged.
 
 [S07d1](website-source-review-policy.md) delivers the reproducible private review policy/preparer, exact exclusions and byte-identical full/reduced canonical builds. Its source/copy and publisher results remain recorded separately. Publication eligibility stays explicitly false and the private-backend guard stays active. The component/excerpt and publisher decision remains S07d3.
@@ -60,3 +67,5 @@ Current results, exact worktree source hashes, advisory records, raw-result hash
 - Verify the hosted Edge dependency bundle, retain the hosted Auth/operator inventory gate and complete S08 recovery/staging before proposing any production activation.
 
 The local commands, hashes and scope limitations are recorded in `evidence/trek-521/s07-runtime-review.json`. Detailed browser provenance and immutable source-boundary inventories are adjacent. They contain no package-cache paths, credentials, tokens, user records or uploaded media.
+
+The original-data financial rehearsal is now qualified by `b04e-originals-rehearsal303.json` at source `13696edbc384f28a150db714fe4ec05a393c4639`. It found and corrected the pending 277 precondition: the hosted workspace grant already exists. A private typed origin relation preserves that grant during reversal. Only the existing private SQL, two qualification files and six origin records changed; the 1,458 omission paths remain exact. The revised 51-pair package and rebuilt actual-key artifact are sealed together. All 61 focused real-service, 27 source-component and 420 generated-JavaScript checks pass, with a bound distribution scan and Cloudflare dry run. Earlier packages stay unpromoted. Publication and actual protected-preview product acceptance remain pending.

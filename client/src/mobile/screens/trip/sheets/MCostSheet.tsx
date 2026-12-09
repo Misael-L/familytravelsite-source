@@ -1,3 +1,9 @@
+import { costsExpenseEditingQualified } from '../../../../integrations/family/costsExpenseEditingQualification';
+import { FamilyEditExpenseEntry } from '../../../../integrations/family/FamilyEditExpenseEntry';
+import { ExactExpenseReadOnly } from '../../../../components/Budget/ExactLinkedCosts'
+import { expenseBundleRecoveryQualificationEnabled } from '../../../../integrations/family/expenseBundleRecovery'
+import { FamilyNewExpenseEntry } from '../../../../integrations/family/FamilyNewExpenseEntry'
+import { ExpenseSaveProblem } from '../../../../components/Budget/ExpenseSaveProblem'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Check, ChevronDown, Plus, Trash2, Wallet, Receipt, Paperclip } from 'lucide-react'
 import MSheet from '../../../components/MSheet'
@@ -52,7 +58,13 @@ const SPLIT_MODES = [
  * multi-currency with live conversion, single/multi payer, and the Equally /
  * Custom / Ticket splits.
  */
-export default function MCostSheet({ tripId, base, people, me, editing, prefill, onClose, onSaved }: MCostSheetProps) {
+export default function MCostSheet(props: MCostSheetProps) {
+  if (props.editing?.family_exact) return costsExpenseEditingQualified() ? <FamilyEditExpenseEntry tripId={props.tripId} expenseId={props.editing.family_exact.state.id} onClose={props.onClose} onSaved={props.onSaved} /> : <ExactExpenseReadOnly onClose={props.onClose} />;
+  if (!props.editing && expenseBundleRecoveryQualificationEnabled()) return <FamilyNewExpenseEntry {...props} />
+  return <LegacyMCostSheet {...props} />
+}
+
+function LegacyMCostSheet({ tripId, base, people, me, editing, prefill, onClose, onSaved }: MCostSheetProps) {
   const { t, locale } = useTranslation()
   const toast = useToast()
   const { deleteBudgetItem } = useTripStore()
@@ -66,7 +78,7 @@ export default function MCostSheet({ tripId, base, people, me, editing, prefill,
     ticketInfo, handleAddEmptyItem, handleUpdateItemName, handleUpdateItemPrice, handleRemoveItem, handleToggleItemParticipant,
     customAmounts, handleCustomAmountChange, splitSum, customBalanced, each, equalShares, placeholderShares,
     receipts, pendingReceiptFiles, uploadingReceipt, handleReceiptFileSelect, handleRemoveReceipt, handleRemovePendingReceipt,
-    previewReceipts, setPreviewReceipts, valid, saving, save,
+    previewReceipts, setPreviewReceipts, valid, saving, save, saveProblem,
   } = useExpenseForm({ tripId, base, people, me, editing, prefill, onSaved, oneSaveAtATime: true, keepSavingOnSuccess: true })
 
   // Internal open flag so the exit animation still plays even though the parent
@@ -83,7 +95,7 @@ export default function MCostSheet({ tripId, base, people, me, editing, prefill,
   const [deleteArmed, setDeleteArmed] = useState(false)
 
   const handleDelete = async () => {
-    if (!editing) return
+    if (!editing || saving || saveProblem) return
     if (!deleteArmed) {
       setDeleteArmed(true)
       toast.warning(t('mobileTrip.tapAgainToDelete'))
@@ -523,10 +535,11 @@ export default function MCostSheet({ tripId, base, people, me, editing, prefill,
             ))}
           </div>
         )}
+        <ExpenseSaveProblem stage={saveProblem} />
       </FormSheetBody>
 
       <FormSheetFooter
-        onDelete={editing ? handleDelete : undefined}
+        onDelete={editing && !saving && !saveProblem ? handleDelete : undefined}
         deleteLabel={t('common.delete')}
         deleteArmed={deleteArmed}
         onCancel={requestClose}

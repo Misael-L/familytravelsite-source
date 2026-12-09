@@ -1,6 +1,15 @@
 import type { TranslationStrings } from '../types';
 
 const dashboard: TranslationStrings = {
+  'dashboard.confirm.copy.removal.omits': '个人分配、收据、付款、公路旅行路线、导览和日记。',
+  'dashboard.confirm.copy.removal.history': '此前的费用删除和审核会作为不可变的来源历史保留，不会再次执行。',
+  'dashboard.confirm.copy.planning.cancellation_pending': '取消待确认',
+  'dashboard.confirm.copy.planning.cancellation_pendingText': '取消尚未确认。请检查已保存的结果；此请求不会重新发送。',
+  'dashboard.confirm.copy.planning.cancelled': '复制已停止',
+  'dashboard.confirm.copy.planning.cancelledText': '此请求已取消，无法创建新行程。历史记录仍会保留。',
+  'dashboard.confirm.copy.planning.cancel': '停止已保存的复制',
+  'dashboard.confirm.copy.planning.unknown': '暂无已确认的结果。已保存的请求保持不变。',
+  'dashboard.confirm.copy.planning.includes': '行程日期与天数、地点与预订、共享行李清单、任务，以及使用已保存人数和天数的新预算估算。',
   'dashboard.title': '我的旅行',
   'dashboard.subtitle.loading': '加载旅行中...',
   'dashboard.subtitle.trips': '{count} 次旅行（{archived} 已归档）',

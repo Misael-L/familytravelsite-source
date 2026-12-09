@@ -4,6 +4,7 @@ import type { PlannerFileLifecyclePort } from '../../repo/plannerFileLifecyclePo
 import { useTripStore } from '../../store/tripStore';
 import { captureWriteSession } from '../../sync/writeSession';
 import { fileFailure } from './fileCommandOriginal';
+import { requireFileReceiptActions } from './fileReceiptRetention';
 import { bindFileSelectionReceipt, fileSelectionReceipt, prepareFileSelection } from './fileSelectionContract';
 import { fileSelectionOriginal, fileSelectionQueue } from './fileSelectionOriginal';
 import { FileSelectionSession, type FileSelectionEnvironment } from './fileSelectionSession';
@@ -15,6 +16,7 @@ export class RetainedFileLifecyclePort implements PlannerFileLifecyclePort {
   constructor(
     private repo: FamilyFrontendRepository,
     private env: FileSelectionEnvironment & {
+      receiptRetention?: boolean;
       allowed: () => boolean;
       refresh: (trip: string) => Promise<void>;
       block: (trip: string) => Promise<void>;
@@ -166,6 +168,11 @@ export class RetainedFileLifecyclePort implements PlannerFileLifecyclePort {
       scope.session_id !== auth.session_id
     )
       throw fileFailure();
+    const preflight = receiptSelectionPreflight(contexts, action, auth, {
+      enabled: () => this.env.receiptRetention === true,
+      check: stillOriginal,
+    });
+    await preflight();
     const original = fileSelectionOriginal.parse({
       format: 'family.trip-file-selection-intent.v1',
       source_url: source,
@@ -181,6 +188,8 @@ export class RetainedFileLifecyclePort implements PlannerFileLifecyclePort {
           const store = await openTripFileUploadStore(this.repo, trip);
           stillOriginal();
           await store.assertSettled();
+          stillOriginal();
+          await preflight();
           stillOriginal();
         },
       },
@@ -226,4 +235,25 @@ export class RetainedFileLifecyclePort implements PlannerFileLifecyclePort {
       return promise;
     };
   }
+}
+
+function receiptSelectionPreflight(
+  contexts: Parameters<typeof requireFileReceiptActions>[0],
+  action: 'trash' | 'restore' | 'purge',
+  auth: Awaited<ReturnType<typeof stayAuthIdentity>>,
+  controls: { enabled: () => boolean; check: () => void }
+) {
+  const checkAuth = async () => {
+    const current = await stayAuthIdentity();
+    controls.check();
+    if (current.user_id !== auth.user_id || current.session_id !== auth.session_id) throw fileFailure();
+  };
+  return async () => {
+    if (!controls.enabled()) return;
+    try {
+      await requireFileReceiptActions(contexts, action, controls.check);
+    } finally {
+      await checkAuth();
+    }
+  };
 }

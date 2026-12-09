@@ -1,0 +1,97 @@
+{
+  "format": "family.expense-upload-selection-qualification.v1",
+  "unit": "B04c2c3c2b",
+  "unit_complete": false,
+  "checkpoint_complete_locally": true,
+  "source_basis": "926a44b2c717d90ba003f86f22238edddbb86323",
+  "local_target_schema": 265,
+  "local_database_version": 17,
+  "production_schema_recorded": 252,
+  "source_manifest": "/private/tmp/family-expense-upload-selection265-b512c6ed028e2217fd/source-manifest.json",
+  "source_manifest_sha256": "c5eda5b5e50dd2077d659c8aa08396f6c8b8af4b4ef836fdd1c0940cb1f8f687",
+  "validation": {
+    "client_files": 111,
+    "client_tests": 3430,
+    "new_selection_tests": 30,
+    "new_authenticated_selection_tests": 2,
+    "final_focus_tests": 118,
+    "client_TypeScript": true,
+    "client_TypeScript_heap_MiB": 8192,
+    "local_database_version": 17,
+    "database_upgrade_tests": 27,
+    "scoped_source_tests": 22,
+    "component_source_tests": 27,
+    "lint_errors": 0,
+    "shared_file_lint_warnings": 3,
+    "new_file_lint_warnings": 0,
+    "carryover_additions": 65,
+    "SQL_changed": false,
+    "shared_SDK_changed": false,
+    "new_SQL_checks": 0,
+    "new_SDK_checks": 0,
+    "atomic_parent_and_upload_rows": true,
+    "all_byte_hashes_read_back": true,
+    "competing_tabs_do_not_interleave": true,
+    "logout_and_successor_inspection_preserve_originals": true,
+    "opaque_unknown_generation_export": true,
+    "pending_selection_blocks_other_financial_commands_and_publication": true
+  },
+  "verification_logs": {
+    "client-tests-qualified.log": {
+      "path": "/private/tmp/family-expense-upload-selection265-b512c6ed028e2217fd/client-tests-qualified.log",
+      "sha256": "67f9ec5e27ec98bb9b5f10b8a3be225c50d4c6dc20c2b714dd3503ee3ca51893"
+    },
+    "client-focus.log": {
+      "path": "/private/tmp/family-expense-upload-selection265-b512c6ed028e2217fd/client-focus.log",
+      "sha256": "4bdd403d8440ed499c4e103283c3904441d33e560ab2664fbf9362c0c634a87f"
+    },
+    "client-types.log": {
+      "path": "/private/tmp/family-expense-upload-selection265-b512c6ed028e2217fd/client-types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lint.json": {
+      "path": "/private/tmp/family-expense-upload-selection265-b512c6ed028e2217fd/lint.json",
+      "sha256": "e581d8e78b4500f6983079b89a574a41e5ec7d1f603979ef07a001da0d076000"
+    },
+    "carryover.log": {
+      "path": "/private/tmp/family-expense-upload-selection265-b512c6ed028e2217fd/carryover.log",
+      "sha256": "50e99277b253ad74c4ad5a0ce863b7f89f0fdb63bc2f7763d70795e507a7c5ff"
+    },
+    "scoped-source.log": {
+      "path": "/private/tmp/family-expense-upload-selection265-b512c6ed028e2217fd/scoped-source.log",
+      "sha256": "31e07321ad515169fc1c9a3c4687e6b24c4f25a759fffb6456ef8c69d5a3808a"
+    },
+    "component-source.log": {
+      "path": "/private/tmp/family-expense-upload-selection265-b512c6ed028e2217fd/component-source.log",
+      "sha256": "e3980003952112e3252a6d953739c7e4659d4756310cb801f375e62c07534af0"
+    },
+    "backend-equivalence.json": {
+      "path": "/private/tmp/family-expense-upload-selection265-b512c6ed028e2217fd/backend-equivalence.json",
+      "sha256": "446898976d709da0365e94f840ed2dced5ae77cfc50b618e07ead29ca28b48b7"
+    }
+  },
+  "new_SQL_migrations": 0,
+  "thirteen_financial_migrations_uninstalled": true,
+  "new_application_grants": false,
+  "normal_financial_admission": false,
+  "real_GoTrue_auth": false,
+  "real_PostgREST_qualified": false,
+  "real_Storage_HTTP": false,
+  "real_browser_restart_qualified": false,
+  "combined_product_artifact_qualified": false,
+  "production_changed": false,
+  "production_status_newly_inspected": false,
+  "source_published": false,
+  "execution_ready": false,
+  "limitations": [
+    "This is atomic local persistence of a selected expense form and references to independently retained file bytes, with inspection/export preservation. It does not prepare/send a financial original or send/register a Storage upload.",
+    "Actual store/transaction and authenticated workspace code run against modeled IndexedDB, preflight/Auth and Web Locks. Actual GoTrue/PostgREST/Storage, App browser restart/two-tab and combined release artifact acceptance remain unfinished.",
+    "The original source/account/session and exact selected money fields are preserved; successor inspection never grants original dispatch authority. Actual schema265 preflight flags remain closed.",
+    "Explicit upload registration/reconciliation, ordinary whole-selection startup, financial handoff and terminal selection resolution remain unfinished. Pending selections conservatively block independent financial changes and settled publication until that handoff is qualified.",
+    "Inline preservation exports containing selections declare family.original-work.v7; larger exports use the unchanged opaque v6 binary container. No restore or automatic replay is introduced.",
+    "Database upgrades preserve historical/unknown originals. The first broad run found a stale native schema14 expectation in a compatibility test; it now expects17 while legacy remains4. All111files/3430cases pass in the final frozen runtime selection.",
+    "Shared SDK and PostgreSQL source match the qualified schema265 predecessor exactly; its300SQL/432SDKchecks are referenced through backend-equivalence.json, not claimed as rerun. No hosted permission, Auth/Storage, QA, source publication or deployment changed. TREK v5.2.2 stays deferred."
+  ],
+  "qualification_receipt": "/private/tmp/family-expense-upload-selection265-b512c6ed028e2217fd/proof.json",
+  "qualification_receipt_sha256": "281e60bf69920ba9cb1f1891015b5f959423621c6f101b81c0698a69244016ad"
+}

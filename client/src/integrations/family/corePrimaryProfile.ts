@@ -12,8 +12,15 @@ const productionSiteProfiles = [
   policy.lifecycleProduction,
   policy.filesCandidate,
   policy.filesProduction,
+  policy.costsProduction,
 ];
-const primaryProfiles = [...productionSiteProfiles, policy.preview, policy.fallback, policy.mexicoPreview];
+const primaryProfiles = [
+  ...productionSiteProfiles,
+  policy.costsCandidate,
+  policy.preview,
+  policy.fallback,
+  policy.mexicoPreview,
+];
 
 export function isPrimaryMexicoPreviewBuild(env: Record<string, unknown> = import.meta.env): boolean {
   return env[policy.field] === policy.mexicoPreview;

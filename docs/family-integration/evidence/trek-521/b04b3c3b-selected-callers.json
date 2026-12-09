@@ -1,0 +1,96 @@
+{
+  "format": "family-expense-selected-trip-callers.v1",
+  "unit": "B04b3c3b",
+  "unit_complete": true,
+  "parent": "B04b3c3",
+  "parent_complete": false,
+  "status": "local_authenticated_selected_callers_and_startup_wiring_complete",
+  "source_basis": "1e57c333003dd27f5aebcb461d63aafa275c2b96",
+  "local_stage": "/var/folders/4_/v0flvr610_l6vcgjb9qjk8_w0000gr/T/family-expense-controls257-8824zdk3",
+  "production_schema": 252,
+  "local_target_schema": 257,
+  "production_changed": false,
+  "new_migrations": 0,
+  "SQL_behavior_changed": false,
+  "execution_ready": false,
+  "normal_native_UI_installed": false,
+  "normal_financial_admission": false,
+  "local_typed_caller_wiring": true,
+  "local_complete_publication_qualified": true,
+  "real_GoTrue_auth": false,
+  "real_PostgREST_qualified": false,
+  "real_browser_cross_tab_qualified": false,
+  "full_expense_flow_qualified": false,
+  "evidence": "docs/family-integration/evidence/trek-521/b04b3c3b-selected-callers.json",
+  "handover": "docs/family-integration/expense-selected-trip-handoff.md",
+  "validation": {
+    "website_tests": 1177,
+    "website_test_files": 42,
+    "new_selected_trip_runtime_React_tests": 27,
+    "new_complete_cohort_installation_tests": 4,
+    "new_hook_lifetime_tests": 10,
+    "client_typecheck": "passed (8 GiB Node heap)",
+    "scoped_lint_errors": 0,
+    "scoped_lint_warnings": 0,
+    "source_publication_tests": 49,
+    "carryover": "passed; 120 files,20 patches,55 additions",
+    "final_focused_tests": 73
+  },
+  "next_unit": "B04b3c3c",
+  "next_work": "Complete the managed Family financial export and readers, preserving normalized exact amounts, items/participants, historical currency exponents and authorized command/proposal/review/copy provenance",
+  "qualification_scope": "Local typed caller/startup wiring; modeled browser RPC/Auth and complete module reads, not hosted authorization or real browser acceptance",
+  "new_runtime_and_hook_tests": 41,
+  "actual_complete_cohort_installation": true,
+  "actual_React_caller_runtime_publisher": true,
+  "original_retired_only_after_complete_publication": true,
+  "existing_qualification_markers_unchanged": true,
+  "unresolved_originals_use_shared_recovery": true,
+  "client_source_files": [
+    {
+      "path": "client/src/integrations/family/expenseBundleRead.test.ts",
+      "bytes": 7518,
+      "sha256": "c9512de9ac763ac139906ee1a479bd986f8b11fe0169cf5100e4b65eda405e5f"
+    },
+    {
+      "path": "client/src/integrations/family/expensePlannerRecovery.test.tsx",
+      "bytes": 37979,
+      "sha256": "11456d899508e4b9f0eda5504b56e39cab3cc32a265fb06e40b89e293ec34bee"
+    },
+    {
+      "path": "client/src/integrations/family/plannerBoundaryOwner.ts",
+      "bytes": 4653,
+      "sha256": "a610a23c4aa09894707aa5c29c99baca00367af5c2b2127c4caba1cd13c897fa"
+    },
+    {
+      "path": "client/src/integrations/family/plannerCohort.ts",
+      "bytes": 37774,
+      "sha256": "58750cf8b9ec8d53dac757be4e743da3cd1ef0d859ce3b849d510d3488fb8f86"
+    },
+    {
+      "path": "client/src/integrations/family/plannerCohortReads.ts",
+      "bytes": 26525,
+      "sha256": "0fe584e5b5120f86b26f6e49649bd75704073af627b1e9c3283807d95585c894"
+    },
+    {
+      "path": "client/src/integrations/family/plannerExpenseWorkspacePort.ts",
+      "bytes": 7308,
+      "sha256": "ca1a9234aa29e4fbb24df2fa70b198073407b8a7f320a0cc720f6b8e5857cd9d"
+    },
+    {
+      "path": "client/src/integrations/family/usePlannerExpenseWorkspace.test.tsx",
+      "bytes": 4319,
+      "sha256": "b2cea604695898b563fe3a68b2b036ffa4eaaac7d9c8d1d92451581aff1dc8bb"
+    },
+    {
+      "path": "client/src/integrations/family/usePlannerExpenseWorkspace.ts",
+      "bytes": 1979,
+      "sha256": "e499f0570c443d67dd95e8df01a8f542a360db4a0c8cb59751ee3735aed10e6b"
+    }
+  ],
+  "protected_backend_SQL_unchanged": true,
+  "model_limits": [
+    "Real GoTrue/PostgREST authorization remains B04b3c3d",
+    "Real browser/cross-tab and the combined service/profile candidate remain B04b3c3d",
+    "Complete expense editor, receipts/FX, payments and paired rollout remain B04c\u2013e"
+  ]
+}

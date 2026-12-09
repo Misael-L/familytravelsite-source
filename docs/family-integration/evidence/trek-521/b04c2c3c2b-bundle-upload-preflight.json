@@ -1,0 +1,108 @@
+{
+  "format": "family.expense-bundle-upload-preflight-host-qualification.v1",
+  "unit": "B04c2c3c2b",
+  "unit_complete": false,
+  "checkpoint_complete_locally": true,
+  "source_basis": "deec9dd62ecf1a071baf251b910a700555655e2d",
+  "local_target_schema": 265,
+  "production_schema_recorded": 252,
+  "source_manifest": "/private/tmp/family-bundle-preflight265-8b7a832c5bf6181becdf/source-manifest.json",
+  "source_manifest_sha256": "29efd3902566af9e0c24590aab35aa714d6c3edabc32a0d4eaa398b442f36e0e",
+  "SQL_receipt": "/private/tmp/family-bundle-preflight265-8b7a832c5bf6181becdf/proof.json",
+  "SQL_receipt_sha256": "856e2898617113eba1431dd6546a4927a6eb4cca54a96ccea64622e821a29372",
+  "SQL_fixture_sha256": "5535ff2d447a8a59c8bd3a3796dcda9133f2077249e2b6e9c5b7f71fad3dce28",
+  "validation": {
+    "SQL_checks_total": 300,
+    "new_SQL_checks": 33,
+    "existing_SQL_checks": 267,
+    "SDK_files": 18,
+    "SDK_tests": 432,
+    "new_SDK_tests": 51,
+    "client_files": 101,
+    "client_tests": 3251,
+    "new_client_tests": 12,
+    "final_focus_tests": 145,
+    "client_TypeScript": true,
+    "SDK_TypeScript": true,
+    "client_TypeScript_heap_MiB": 8192,
+    "lint_errors": 0,
+    "shared_file_lint_warnings": 2,
+    "carryover_files": 120,
+    "carryover_additions": 65,
+    "scoped_source_tests": 22,
+    "component_source_tests": 27,
+    "original_data_projections": 321,
+    "original_rows": 306109,
+    "original_full_columns_and_duplicate_multiplicity_preserved": true,
+    "roles_sequences_configurations_and_backup_preserved": true,
+    "closed_rollback_exact": true,
+    "injected_failure_atomic": true,
+    "granted_altered_dependent_and_later_rollback_refused": true,
+    "temporary_RAM_database_removed": true,
+    "no_business_tables_added": true,
+    "new_functions": 2,
+    "preflight_requires_Costs_Files_metadata_and_direct_upload": true,
+    "all_bundle_admission_flags_closed": true
+  },
+  "verification_logs": {
+    "client-tests-bounded.log": {
+      "path": "/private/tmp/family-bundle-preflight265-8b7a832c5bf6181becdf/client-tests-bounded.log",
+      "sha256": "fc1f7cf8c5bde9ebcd7acddd47e065eb5e5d7285bbdfbb1e35f421d2b6938db6"
+    },
+    "client-focus.log": {
+      "path": "/private/tmp/family-bundle-preflight265-8b7a832c5bf6181becdf/client-focus.log",
+      "sha256": "d12851d5b41a1a5349f611bcc2917af154d1d49ee41b25c5f0977c4fcdad3ba0"
+    },
+    "SDK-tests.log": {
+      "path": "/private/tmp/family-bundle-preflight265-8b7a832c5bf6181becdf/SDK-tests.log",
+      "sha256": "df065e407cf2c85d251cf3b74e763c0acb54d202c0b5a0c16b2466962bbccf40"
+    },
+    "client-types.log": {
+      "path": "/private/tmp/family-bundle-preflight265-8b7a832c5bf6181becdf/client-types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "SDK-types.log": {
+      "path": "/private/tmp/family-bundle-preflight265-8b7a832c5bf6181becdf/SDK-types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lint.json": {
+      "path": "/private/tmp/family-bundle-preflight265-8b7a832c5bf6181becdf/lint.json",
+      "sha256": "206aab36db7281e2d394089efd14a830514b86e39e4491f32a6f159c64394666"
+    },
+    "carryover.log": {
+      "path": "/private/tmp/family-bundle-preflight265-8b7a832c5bf6181becdf/carryover.log",
+      "sha256": "50e99277b253ad74c4ad5a0ce863b7f89f0fdb63bc2f7763d70795e507a7c5ff"
+    },
+    "scoped-source-tests.log": {
+      "path": "/private/tmp/family-bundle-preflight265-8b7a832c5bf6181becdf/scoped-source-tests.log",
+      "sha256": "6bd58e0874678ad98a6b7f16397fee5fceff5b786cde182cbd683d96310400b6"
+    },
+    "component-source-tests.log": {
+      "path": "/private/tmp/family-bundle-preflight265-8b7a832c5bf6181becdf/component-source-tests.log",
+      "sha256": "a7a574b156a9fcddf6ef9cf4bc223ed98947966ee82a8fa38d79fe57de414c2c"
+    }
+  },
+  "normal_financial_admission": false,
+  "new_SQL_migrations": 1,
+  "thirteen_financial_migrations_uninstalled": true,
+  "new_application_grants": false,
+  "real_GoTrue_auth": false,
+  "real_PostgREST_qualified": false,
+  "real_Storage_HTTP": false,
+  "real_browser_restart_qualified": false,
+  "combined_product_artifact_qualified": false,
+  "production_changed": false,
+  "production_status_newly_inspected": false,
+  "source_published": false,
+  "execution_ready": false,
+  "limitations": [
+    "The preflight is read-only and no application role can execute either new routine. Current Costs publication, Files metadata and direct upload authority are distinct requirements; every upload/command/native admission flag remains false.",
+    "SQL uses modeled Auth/Storage metadata inside the owned offline RAM database; SDK and planner tests model Auth/RPC/IndexedDB/Web Locks. Actual GoTrue/PostgREST/Storage and full App browser flow are not qualified.",
+    "Durable parent ownership of selected upload byte originals and registration recovery remain unfinished. This read neither retains nor uploads a file, and its observations cannot replace registration or financial authorization.",
+    "Versioned managed backend exports, cold/new-session/two-tab product acceptance and the combined release artifact remain unfinished. B04c2c3c2b remains in progress; B04e still owns normal Costs admission and paired rollout.",
+    "The first SQL run passed SQL/rollback but rejected final qualification because a test source changed. The frozen-source rerun passed. The first broad client run exposed a one-shot negative membership fixture falling through to an allowed default. The test now denies every membership read; the bounded full rerun and 145-test final focus passed.",
+    "No hosted migration, permission, Auth/Storage setting, QA account, source publication or website deployment changed. Financial migrations253-265 remain uninstalled. TREK v5.2.2 remains deferred."
+  ],
+  "qualification_receipt": "/private/tmp/family-bundle-preflight265-8b7a832c5bf6181becdf/preflight-host-proof.json",
+  "qualification_receipt_sha256": "dd6efeed2ab1775dd0774187397882e7996fa8def7f14750dd68e2cc5d4e6d90"
+}

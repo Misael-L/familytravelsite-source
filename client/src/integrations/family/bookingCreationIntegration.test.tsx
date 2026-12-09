@@ -1,3 +1,4 @@
+import {activateFamilyFrontend} from './runtime';
 import 'fake-indexeddb/auto';
 import { useState } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -42,7 +43,10 @@ const boundary = vi.hoisted(() => ({ rpc: vi.fn(), source: 'https://fixture.supa
 vi.mock('./legacy/data/supabase/client', () => ({ getSupabaseBrowserClient: () => boundary }));
 vi.mock('@family/backend/supabase/client', () => ({ getSupabaseBrowserClient: () => boundary }));
 vi.mock('./legacy/data/supabase/env', () => ({ getSupabaseUrl: () => boundary.source }));
-vi.mock('../../i18n', () => ({ useTranslation: () => ({ t: (k: string) => k, locale: 'en' }), translateApiError: (_t: unknown, e: Error) => e.message }));
+vi.mock('../../i18n', async () => {
+ const {default:common}=await import('../../../../family-shared/src/i18n/en/common');
+ return {useTranslation:()=>({t:(key:string)=>key.startsWith('family.recovery.')?common[key]??key:key,locale:'en'}),translateApiError:(_t:unknown,error:Error)=>error.message};
+});
 vi.mock('../../components/shared/Toast', () => ({ useToast: () => toast }));
 vi.mock('react-router', async (original) => ({ ...(await original<typeof import('react-router')>()), useParams: () => ({ id: String(tripKey) }) }));
 function required<T>(value: T | null | undefined): T { if (value === null || value === undefined) throw new Error('Missing fixture value'); return value; }
@@ -378,6 +382,7 @@ function Phone() {
 }
 describe('actual shared desktop/phone create callbacks', () => {
   it.each(['desktop', 'phone'] as const)('%s uses the observed creator and canonical refresh', async (shell) => {
+    activateFamilyFrontend();
     render(shell === 'desktop' ? <Desktop /> : <Phone />);
     await waitFor(() => expect(calls('get_family_booking_creation_context_v1')).toHaveLength(1));
     fireEvent.change(screen.getByPlaceholderText('reservations.titlePlaceholder'), { target: { value: 'New untimed booking' } });
@@ -395,6 +400,7 @@ describe('ordinary Trip recovery of original booking creation', () => {
   const inspect = async () => required(await recovery().inspect());
   const show = () => {
     const retry = vi.fn(async () => {});
+    activateFamilyFrontend();
     const view = render(<FamilyPlannerTaskRecovery recovery={recovery()} problem={{ current: () => true, retry }} />);
     return { ...view, refresh: retry };
   };
@@ -404,9 +410,9 @@ describe('ordinary Trip recovery of original booking creation', () => {
   };
   it('discovers without executing, then checks a lost commit and requests a current Trip read', async () => {
     const row = await pending(true), before = boundary.rpc.mock.calls.length, view = show();
-    await screen.findByRole('button', { name: 'Check retained booking save' });
+    await screen.findByRole('button', { name: 'Check original save' });
     expect(boundary.rpc.mock.calls).toHaveLength(before); expect(await rows()).toEqual([row]);
-    fireEvent.click(screen.getByRole('button', { name: 'Check retained booking save' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Check original save' }));
     await waitFor(() => expect(view.refresh).toHaveBeenCalledOnce());
     expect(createCalls()).toHaveLength(1); expect(await rows()).toEqual([]);
     expect((await journal())[0]).toMatchObject({ state: 'committed', row });
@@ -515,9 +521,9 @@ describe('ordinary Trip recovery of original booking creation', () => {
   });
   it('unmount aborts a recovery waiting for the queue lock', async () => {
     const row = await pending(), view = show();
-    await screen.findByRole('button', { name: 'Retry original booking save' });
+    await screen.findByRole('button', { name: 'Retry original save' });
     const unlock = required(await acquireQueueLock(captureWriteSession(), 'exclusive', true));
-    fireEvent.click(screen.getByRole('button', { name: 'Retry original booking save' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Retry original save' }));
     view.unmount(); unlock();
     await new Promise((resolve) => setTimeout(resolve, 10));
     expect(createCalls()).toHaveLength(0); expect(await rows()).toEqual([row]);

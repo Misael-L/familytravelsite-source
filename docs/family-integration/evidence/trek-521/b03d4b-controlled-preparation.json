@@ -1,0 +1,67 @@
+{
+  "format": "family.cleanup251-controlled-preparation.v1",
+  "unit": "B03d4b",
+  "unit_complete": false,
+  "live_schema": 249,
+  "target_schema": 251,
+  "local_service_checks": 19,
+  "full_data_atomic_stages": 4,
+  "original_rows_preserved": 305983,
+  "wrong_operator_refused": true,
+  "injected_atomic_failure_rolled_back": true,
+  "guard_tests": 19,
+  "unrelated_originals_preserved": 4,
+  "worker_DELETE_requests": 1,
+  "completed_arm_evidence_preserved": true,
+  "canary_new_files": 4,
+  "canary_new_scopes": 2,
+  "canary_new_trips": 1,
+  "Auth_reactivation_required": false,
+  "existing_authentication_digest_matched_read_only": true,
+  "secret_saved_or_printed": false,
+  "website_change_required": false,
+  "global_worker_source_unchanged": true,
+  "global_cleanup_enabled": false,
+  "expiration_admitted": false,
+  "hosted_business_changes": false,
+  "execution_ready": false,
+  "qualification_refs": {
+    "service": {
+      "path": "/private/tmp/family-cleanup251-operations-20261205/qualified-c/proof.json",
+      "bytes": 2016,
+      "sha256": "055d01fc2fe82c3225a425e48d597bcfab5a0c7236c34457a408c642c4f2ff34"
+    },
+    "atomic": {
+      "path": "/private/tmp/family-cleanup251-recovery-20261205-b/atomic-cold-b/proof.json",
+      "bytes": 1258,
+      "sha256": "4f4026d8033e2ce52c8b37542face145f719859e92c253ae38d96d12925d1511"
+    },
+    "unit": {
+      "path": "/private/tmp/family-cleanup251-operations-20261205/unit-proof.json",
+      "bytes": 1091,
+      "sha256": "3c23914bbbb8a4a5989272943b96ac5500d0b262f3dfe5c6e251c531b05224c5"
+    },
+    "recovery": {
+      "path": "/private/tmp/family-cleanup251-recovery-20261205-b/recovery-binding.json",
+      "bytes": 3218,
+      "sha256": "cc1bf9995ec973d69143c5234e9832c7ee268d6aa4fb8e1d2cbbd699ec509d4a"
+    }
+  },
+  "source_sha256": {
+    "scripts/backend/cleanup251_operations.py": "6c8cc2f94762b4edceaa60c079c1fa7e06c17d3adccac418e219126a334d8a7d",
+    "scripts/backend/cleanup251_canary.py": "fe0a8708c522039e155414c59b6682dca55eb6c2de02c6ae0a23da72522dda75",
+    "scripts/backend/cleanup251_hosted_io.py": "df368c9615c3895808f84edbb76da7ce78a3aadcadd1b910004678b932e44ffa",
+    "scripts/backend/cleanup251_transport.py": "284c0e8780e77b8e7a0cfaac9834ad7e62cdb955c142f20eed325cdddc17f228",
+    "scripts/backend/cleanup251_controller.py": "6688515d22680399048a5515e76c1167a0d93706a003f93a492bcb05e37db8b6",
+    "scripts/backend/cleanup251_operations.test.py": "d658645ba6ebb6b2f12b0c4bc20972c363be76cc65c10d52032544a9ba2bb363",
+    "supabase/tests/cleanup251_operations_qualification.py": "f2fc40e779b5b39097d1423fb42e96e5ba4cdeadbd02c71a6ee095dd0bd536ed",
+    "supabase/tests/cleanup251_atomic_qualification.py": "39d4d9878f16ca153c7a958aca950605f21fdbe08be032c5a504bea850560206"
+  },
+  "next": "Prepare the current hosted binding, then apply250/251 and install/read back the separate seven-file scoped function before the bounded hosted canary. Keep the existing four originals, Auth retirement, global cleanup/recovery/cron, expiration and website unchanged. Never replay a consumed/uncertain intent.",
+  "independent_cleanup_audit": {
+    "path": "/private/tmp/family-cleanup251-operations-20261205/local-cleanup-audit.json",
+    "bytes": 193,
+    "sha256": "739488a31f1ed7633668058e053bfe8b1f57a7dcd8c4a6cb2486cceba42df1b7"
+  },
+  "source_policy_tests": 27
+}

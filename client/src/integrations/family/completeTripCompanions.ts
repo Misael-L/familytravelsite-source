@@ -135,9 +135,20 @@ const rowKey = (schema: z.ZodType, keys: string[]) => (raw: unknown) => {
   return JSON.stringify(keys.map((key) => row[key]));
 };
 /** Fresh exact-count queries under the existing SDK/RLS. No service key, signed URLs or native projections. */
-export async function readCompleteTripCompanions(trip: string, family: string, fence: () => Promise<void>) {
+export async function readCompleteTripCompanions(
+  trip: string,
+  family: string,
+  fence: () => Promise<void>,
+  financial: 'legacy' | 'snapshot' = 'legacy'
+) {
   const sb = getSupabaseBrowserClient();
-  const read = async (table: string, columns: string, schema: z.ZodType, filter: [string, string], keys = ['id']) =>
+  const read = async (
+    table: string,
+    columns: string,
+    schema: z.ZodType,
+    filter: [string, string],
+    keys = ['id']
+  ) =>
     readCountedRows(
       (from, to) => {
         let query = sb
@@ -153,21 +164,29 @@ export async function readCompleteTripCompanions(trip: string, family: string, f
       fence
     );
   const [expenses, files, links, members, categories] = await Promise.all([
-    read(
-      'trip_expenses',
-      'id,trip_id,name,category,total_amount,currency_code,exchange_rate,expense_date,note,ticket_lines,reservation_id,sort_order,created_at',
-      expense,
-      ['trip_id', trip]
-    ),
+    financial === 'snapshot'
+      ? Promise.resolve([])
+      : read(
+          'trip_expenses',
+          'id,trip_id,name,category,total_amount,currency_code,exchange_rate,expense_date,note,ticket_lines,reservation_id,sort_order,created_at',
+          expense,
+          ['trip_id', trip]
+        ),
     read(
       'trip_files',
       'id,trip_id,storage_path,original_name,mime_type,size_bytes,uploaded_by,starred,description,deleted_at,created_at',
       file,
       ['trip_id', trip]
     ),
-    read('trip_file_links', 'id,trip_id,file_id,place_id,reservation_id,trip_day_id', link, ['trip_id', trip]),
+    read('trip_file_links', 'id,trip_id,file_id,place_id,reservation_id,trip_day_id', link, [
+      'trip_id',
+      trip,
+    ]),
     read('trip_travelers', 'person_id,people(display_name,color)', member, ['trip_id', trip], ['person_id']),
-    read('family_place_categories', 'id,family_id,name,color_hex,icon_key,sort_order', category, ['family_id', family]),
+    read('family_place_categories', 'id,family_id,name,color_hex,icon_key,sort_order', category, [
+      'family_id',
+      family,
+    ]),
   ]);
   const [shares, payers] = await Promise.all(
     ['trip_expense_shares', 'trip_expense_payers'].map(async (table) => {
@@ -205,4 +224,14 @@ export async function readCompleteTripCompanions(trip: string, family: string, f
     categories,
     tags: [],
   });
+}
+
+export async function readExactTripAncillary(trip: string, family: string, fence: () => Promise<void>) {
+  const {
+    expenses: _e,
+    shares: _s,
+    payers: _p,
+    ...ancillary
+  } = await readCompleteTripCompanions(trip, family, fence, 'snapshot');
+  return ancillary;
 }

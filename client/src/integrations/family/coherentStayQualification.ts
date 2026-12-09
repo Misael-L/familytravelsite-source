@@ -1,9 +1,10 @@
+import { expenseReadQualificationEnabled } from './expenseReadQualification';
 import { getSupabaseUrl } from './legacy/data/supabase/env';
 /** Local canonical133 cache rehearsal only. Never a hosted/default/native activation switch. */
 export const coherentStayQualificationEnabled = () =>
   (import.meta.env.VITE_FAMILY_STAY_READ_QUALIFICATION === 'local-v4' &&
     ['http://127.0.0.1:56471', 'http://127.0.0.1:56571', 'http://127.0.0.1:56671'].includes(getSupabaseUrl())) ||
-  nativeStayCommandQualificationEnabled();
+  nativeStayCommandQualificationEnabled() || expenseReadQualificationEnabled();
 
 /** Existing-stay writer rehearsal only; create/delete/compound commands remain unavailable. */
 export const nativeStayWriteQualificationEnabled = () =>

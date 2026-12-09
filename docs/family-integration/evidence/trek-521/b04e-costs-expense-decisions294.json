@@ -1,0 +1,427 @@
+{
+  "format": "family.b04e-costs-expense-decisions294.v1",
+  "complete": true,
+  "checkpoint_complete_locally": true,
+  "unit": "B04e",
+  "unit_complete": false,
+  "completion_scope": "selected_compiled_App_expense_changes_and_independent_decisions_with_unplanned_removal",
+  "source_basis": "707fdab7d2c3983ba88002ff7aabc4d38b472a78",
+  "qualified_source_commit": "06f460801dacf8564fa80305f1dc17be60280e13",
+  "code_commits": [
+    "b8a81cb21b29e205627c51269cedfa0bc1c17238",
+    "06f460801dacf8564fa80305f1dc17be60280e13"
+  ],
+  "source_sha256": {
+    "supabase/migrations/20261208062428_family_expense_delete_planning_dependency.sql": "2497c18aeaa18d3c87b00a9f855d924369acc6ba84b87bf7258c0e9c1e04b3c3",
+    "supabase/rollback_family_expense_delete_planning_dependency.sql": "9476ed25d58c36598475b5ed73ef90ca06646c68fb1ce01460b2c03653c1880b",
+    "supabase/tests/expense_delete_planning294_qualification.py": "7aaf59eb99097789bdb667beedd569b7e60ce616a16ac40d062d13a422d8da52",
+    "client/src/integrations/family/localCostsAppProfile.json": "4daee30e9801d0b51055e64cc12947528b17b05af7cf000f458685c4b886f171",
+    "client/src/integrations/family/localFinancialAppProfile.test.ts": "1dd84edd4fe4da517a9904eb5edd00b8a26957a90d684a5152627f172f2c6c7c",
+    "scripts/family/website-source-publication-policy.json": "e963bf826dc4c3e74d2ebf965e38f8934aaae3f2847c601e0cace384f38ee216"
+  },
+  "validation": {
+    "local_target_schema": 294,
+    "recorded_hosted_schema": 252,
+    "hosted_state_newly_inspected": false,
+    "pending_financial_migrations": 42,
+    "new_migrations": 1,
+    "prior_293_migrations_unchanged": true,
+    "prior_293_migration_digest": "106db534a9a5ab1f49dca8a208acff8f77b6ced9e8d1264171a68f379cfdac81",
+    "private_preflight_functions_changed_by_migration": 1,
+    "new_public_RPCs": 0,
+    "permission_changes": 0,
+    "application_tables_changed": 0,
+    "exact_planning_FK_shape_qualified": true,
+    "unknown_FKs_still_refused": true,
+    "saved_planning_record_or_cleared_clock_still_protected": true,
+    "planning_aware_expense_removal_complete": false,
+    "planning_aware_removal_required_before_rollout": true,
+    "forward_and_reverse_failure_atomicity_passed": true,
+    "unused_reverse_restores_exact293": true,
+    "used_reverse_preserves_committed_originals_and_outcomes": true,
+    "same_retained_original_recovers_after_upgrade": true,
+    "database_real_service_checks": 27,
+    "database_advisors_multiset_unchanged": true,
+    "physical_IndexedDB_version": 18,
+    "queue_schema_version": 2,
+    "archive_format": 22,
+    "strict_complete_Costs_loopback_profile": true,
+    "normal_native_financial_admission": false,
+    "client_regression_tests": 256,
+    "client_regression_files": 9,
+    "client_TypeScript_passed": true,
+    "targeted_lint_errors": 0,
+    "targeted_formatting_passed": true,
+    "source_carryover_and_scan_tests": 134,
+    "publication_component_tests": 27,
+    "imported_backend_carryover_verified": true,
+    "prior_private_exclusions_preserved": 1360,
+    "new_private_backend_exclusions": 3,
+    "website_source_scope_review_refreshed": false,
+    "compiled_whole_App_build_passed": true,
+    "frozen_Git_source_blobs_verified": 21884,
+    "generated_JS_chunks_checked": 417,
+    "Cloudflare_dry_run_passed": true,
+    "Chrome_desktop_phone_cases": 64,
+    "case_count_not_distinct_business_flow_count": true,
+    "overlapping_runs_not_additive": true,
+    "actual_UI_Auth_password_and_TOTP": true,
+    "actual_SDK_PostgREST_Storage_and_Edge": true,
+    "synthetic_Family_Auth_and_media_only": true,
+    "temporary_application_grants": 0,
+    "business_function_patches_after_migration": 0,
+    "post_migration_function_bodies_owners_and_ACLs_unchanged": true,
+    "expense_edit_keeps_identity_recorded_FX_and_receipt": true,
+    "explicit_conversion_replacement_passed": true,
+    "expense_edit_and_final_removal_survive_cold_reload": true,
+    "cold_reload_does_not_repeat_edit": true,
+    "proposals_do_not_apply_before_approval": true,
+    "independent_reviewer_actual_UI_Auth": true,
+    "reviewer_command_scopes_match_other_user": 8,
+    "direct_and_proposed_unplanned_expense_removal": true,
+    "rejected_removal_preserves_original": true,
+    "approved_removal_clears_expense_and_receipt_links": true,
+    "original_receipt_file_remains_active_in_admitted_workspace": true,
+    "rendered_empty_Costs_ready_after_final_removal_and_cold_reload": true,
+    "separate_initial_empty_Costs_probe_cases": 12,
+    "separate_empty_probe_not_added_to_64": true,
+    "captured_FX_saves_each_have_one_retained_intent": true,
+    "nonce_owned_fixture_and_browsers_retired": true,
+    "retained_Docker_resources_preserved": true,
+    "managed_export_cap_bytes": 8388608,
+    "history_capacity_boundaries_qualified_this_checkpoint": false,
+    "real_competing_tabs_qualified_this_checkpoint": false,
+    "full_complete_Costs_whole_App_qualified": false,
+    "hosted_services_qualified_this_checkpoint": false,
+    "full_B04e_complete": false
+  },
+  "migration": {
+    "path": "supabase/migrations/20261208062428_family_expense_delete_planning_dependency.sql",
+    "rollback": "supabase/rollback_family_expense_delete_planning_dependency.sql",
+    "qualification": "supabase/tests/expense_delete_planning294_qualification.py",
+    "predecessor_function_sha256": "b079441d2a3219a5e24d4aa48e7c776891f64b2238c71b609eaddc594ee6346e",
+    "installed_function_sha256": "925469d4530b21d1f8219050bb5c007ef24b4ec528658b7324deaced305477c6",
+    "private_owner_and_ACL_unchanged": true
+  },
+  "artifact": {
+    "version": "family-2026.12.07.294-rc.1",
+    "source_commit": "06f460801dacf8564fa80305f1dc17be60280e13",
+    "asset_manifest_sha256": "b6e4513671f6cd263fb0ba23d10014b7a53285643f554bec34a0cdc286572ce9",
+    "artifact_files": 3819,
+    "build_proof_sha256": "7fe36a1af72f629ea6380569dcdb160dc16b21bf613f1ba751e7f842652f34d5",
+    "service_proof_sha256": "5b49872895424adb4b060de6455a4ebfe5f7323118b7dbed693e4715e8697f67",
+    "browser_proof_sha256": "b708c1eb4e4c82c65764c4092283e06ef35a9dda367afbdaa7da6dcff3e7e6f0",
+    "database_proof_sha256": "f065b41295ee49c5adb0f21fda6222aa6ca7da1d46934d8f91855eec6d7c91dc",
+    "executed_browser_script_sha256": "3e622e901c902b045d8366952255cc324c83555c89692a7e797f55169c42fe83",
+    "local_only": true,
+    "execution_ready": false
+  },
+  "checks": [
+    {
+      "profile": "desktop",
+      "name": "actual_UI_password_and_TOTP"
+    },
+    {
+      "profile": "desktop",
+      "name": "actual_App_FX_Costs_entry"
+    },
+    {
+      "profile": "desktop",
+      "name": "new_expense_has_exact_source_target_and_manual_rate"
+    },
+    {
+      "profile": "desktop",
+      "name": "new_expense_only_uses_versioned_FX_command"
+    },
+    {
+      "profile": "desktop",
+      "name": "cold_reload_preserves_original_amount_and_rate"
+    },
+    {
+      "profile": "desktop",
+      "name": "original_FX_selection_retained_before_actual_upload"
+    },
+    {
+      "profile": "desktop",
+      "name": "discarded_real_commit_retains_pending_original"
+    },
+    {
+      "profile": "desktop",
+      "name": "cold_inspection_does_not_repeat_financial_save"
+    },
+    {
+      "profile": "desktop",
+      "name": "recovered_snapshot_keeps_FX_and_receipt_link"
+    },
+    {
+      "profile": "desktop",
+      "name": "normal_App_startup_attaches_direct_and_governance_payment_workspaces"
+    },
+    {
+      "profile": "desktop",
+      "name": "actual_UI_records_exact_payment"
+    },
+    {
+      "profile": "desktop",
+      "name": "payment_id_and_amount_survive_cold_reload"
+    },
+    {
+      "profile": "desktop",
+      "name": "payment_edit_preserves_identity_and_updates_exact_minor_units"
+    },
+    {
+      "profile": "desktop",
+      "name": "undo_removes_payment_preserving_expenses_and_receipt"
+    },
+    {
+      "profile": "desktop",
+      "name": "proposed_payment_does_not_change_saved_payments"
+    },
+    {
+      "profile": "desktop",
+      "name": "actual_UI_withdraws_original_payment_proposal_without_transfer"
+    },
+    {
+      "profile": "desktop",
+      "name": "closing_payment_decision_releases_expense_controls"
+    },
+    {
+      "profile": "desktop",
+      "name": "expense_edit_preserves_identity_recorded_FX_and_receipt"
+    },
+    {
+      "profile": "desktop",
+      "name": "edited_expense_cold_reload_has_same_identity_and_no_repeated_save"
+    },
+    {
+      "profile": "desktop",
+      "name": "explicit_conversion_replacement_keeps_source_amount_and_receipt"
+    },
+    {
+      "profile": "desktop",
+      "name": "expense_change_proposal_does_not_apply_before_review"
+    },
+    {
+      "profile": "desktop",
+      "name": "author_inspects_proposed_values_without_applying_change"
+    },
+    {
+      "profile": "desktop",
+      "name": "independent_expense_reviewer_uses_actual_UI_password_and_TOTP"
+    },
+    {
+      "profile": "desktop",
+      "name": "second_user_approval_applies_exact_change_and_retains_receipt"
+    },
+    {
+      "profile": "desktop",
+      "name": "second_user_rejection_preserves_saved_expense_and_FX"
+    },
+    {
+      "profile": "desktop",
+      "name": "direct_expense_removal_preserves_other_expense_and_receipt"
+    },
+    {
+      "profile": "desktop",
+      "name": "proposed_removal_retains_expense_and_receipt_until_decision"
+    },
+    {
+      "profile": "desktop",
+      "name": "rejected_removal_keeps_original_expense_and_receipt"
+    },
+    {
+      "profile": "desktop",
+      "name": "approved_removal_clears_expense_and_receipt_links"
+    },
+    {
+      "profile": "desktop",
+      "name": "expense_removal_preserves_original_receipt_file"
+    },
+    {
+      "profile": "desktop",
+      "name": "empty_Costs_after_removal_survives_cold_reload"
+    },
+    {
+      "profile": "desktop",
+      "name": "no_uncaught_App_errors"
+    },
+    {
+      "profile": "phone",
+      "name": "actual_UI_password_and_TOTP"
+    },
+    {
+      "profile": "phone",
+      "name": "actual_App_FX_Costs_entry"
+    },
+    {
+      "profile": "phone",
+      "name": "new_expense_has_exact_source_target_and_manual_rate"
+    },
+    {
+      "profile": "phone",
+      "name": "new_expense_only_uses_versioned_FX_command"
+    },
+    {
+      "profile": "phone",
+      "name": "cold_reload_preserves_original_amount_and_rate"
+    },
+    {
+      "profile": "phone",
+      "name": "original_FX_selection_retained_before_actual_upload"
+    },
+    {
+      "profile": "phone",
+      "name": "discarded_real_commit_retains_pending_original"
+    },
+    {
+      "profile": "phone",
+      "name": "cold_inspection_does_not_repeat_financial_save"
+    },
+    {
+      "profile": "phone",
+      "name": "recovered_snapshot_keeps_FX_and_receipt_link"
+    },
+    {
+      "profile": "phone",
+      "name": "normal_App_startup_attaches_direct_and_governance_payment_workspaces"
+    },
+    {
+      "profile": "phone",
+      "name": "actual_UI_records_exact_payment"
+    },
+    {
+      "profile": "phone",
+      "name": "payment_id_and_amount_survive_cold_reload"
+    },
+    {
+      "profile": "phone",
+      "name": "payment_edit_preserves_identity_and_updates_exact_minor_units"
+    },
+    {
+      "profile": "phone",
+      "name": "undo_removes_payment_preserving_expenses_and_receipt"
+    },
+    {
+      "profile": "phone",
+      "name": "proposed_payment_does_not_change_saved_payments"
+    },
+    {
+      "profile": "phone",
+      "name": "actual_UI_withdraws_original_payment_proposal_without_transfer"
+    },
+    {
+      "profile": "phone",
+      "name": "closing_payment_decision_releases_expense_controls"
+    },
+    {
+      "profile": "phone",
+      "name": "expense_edit_preserves_identity_recorded_FX_and_receipt"
+    },
+    {
+      "profile": "phone",
+      "name": "edited_expense_cold_reload_has_same_identity_and_no_repeated_save"
+    },
+    {
+      "profile": "phone",
+      "name": "explicit_conversion_replacement_keeps_source_amount_and_receipt"
+    },
+    {
+      "profile": "phone",
+      "name": "expense_change_proposal_does_not_apply_before_review"
+    },
+    {
+      "profile": "phone",
+      "name": "author_inspects_proposed_values_without_applying_change"
+    },
+    {
+      "profile": "phone",
+      "name": "independent_expense_reviewer_uses_actual_UI_password_and_TOTP"
+    },
+    {
+      "profile": "phone",
+      "name": "second_user_approval_applies_exact_change_and_retains_receipt"
+    },
+    {
+      "profile": "phone",
+      "name": "second_user_rejection_preserves_saved_expense_and_FX"
+    },
+    {
+      "profile": "phone",
+      "name": "direct_expense_removal_preserves_other_expense_and_receipt"
+    },
+    {
+      "profile": "phone",
+      "name": "proposed_removal_retains_expense_and_receipt_until_decision"
+    },
+    {
+      "profile": "phone",
+      "name": "rejected_removal_keeps_original_expense_and_receipt"
+    },
+    {
+      "profile": "phone",
+      "name": "approved_removal_clears_expense_and_receipt_links"
+    },
+    {
+      "profile": "phone",
+      "name": "expense_removal_preserves_original_receipt_file"
+    },
+    {
+      "profile": "phone",
+      "name": "empty_Costs_after_removal_survives_cold_reload"
+    },
+    {
+      "profile": "phone",
+      "name": "no_uncaught_App_errors"
+    }
+  ],
+  "database_checks": [
+    "failed_forward_is_atomic",
+    "forward_refuses_authority_or_FK_drift_without_partial_changes",
+    "exactly_one_private_preflight_changes",
+    "advisors_multiset_unchanged",
+    "failed_reverse_is_atomic",
+    "reverse_refuses_authority_drift",
+    "unused_reverse_restores_exact293_catalog_and_ledger",
+    "predecessor_reproduced_False",
+    "same_retained_original_commits_False",
+    "used_reverse_preserves_known_outcome_False",
+    "predecessor_reproduced_True",
+    "same_retained_original_commits_True",
+    "used_reverse_preserves_known_outcome_True",
+    "unknown_empty_reference_stays_closed",
+    "changed_planning_FK_stays_closed_at_execution",
+    "planning_record_and_clock_retained_False",
+    "protected_original_can_be_cancelled_False",
+    "planning_record_and_clock_retained_True",
+    "protected_original_can_be_cancelled_True",
+    "proposal_does_not_delete_before_review_False",
+    "independent_removal_decision_False",
+    "original_receipt_bytes_retained_False",
+    "proposal_does_not_delete_before_review_True",
+    "independent_removal_decision_True",
+    "original_receipt_bytes_retained_True",
+    "qualified_catalog_stable",
+    "source_bytes_current"
+  ],
+  "private_preservation": "/Users/Misael/.codex/worktrees/family-site-worker-b-20261118/FamilyTravelSite-trek-5.1.4/fx-export-preservation-ax843i65/costs-expense293-jw9zv7ed",
+  "test_corrections": [
+    "Existing expense direct-cost review policy retained; second-user decisions still exercised.",
+    "Waited for asynchronous proposal details.",
+    "Final receipt metadata checked through admitted Files workspace; unadmitted recovery reader left closed.",
+    "Fixed metadata context.file_id assertion before rerun; interrupted own fixture cleaned up; fixed ports checked available before restart."
+  ],
+  "rendered_empty_state_assertion": "Search expenses and No expenses saved are visible after final removal and cold reload; reload notice is absent.",
+  "empty_render_probe": "Earlier screenshots preceded settled rendering. A separate 12-case initial-empty desktop/phone probe also passed, overlaps the 64 cases and is not additive; no application change was needed.",
+  "failed_attempts_preserved_separately": true,
+  "previous_34_case_subset_overlaps_not_additive": true,
+  "website_source_scope_review_pending_from_predecessor": true,
+  "predecessor_checkpoint": "docs/family-integration/evidence/trek-521/b04e-costs-whole-app-startup293.json",
+  "handoff": "docs/family-integration/costs-expense-decisions-handoff.md",
+  "hosted_changes": false,
+  "execution_ready": false,
+  "source_published": false,
+  "production_changed": false,
+  "production_status_newly_inspected": false,
+  "next_unit": "B04e",
+  "next_work": "First add a versioned planning-aware expense-removal original that captures counts and their retained revision clock, carries them through review/recovery/export and preserves older unplanned v1 originals; current v1 safely refuses any saved planning record, including cleared counts. Then continue compiled-App payment/settlement recovery and peer decisions, planning/count/proposal/copy flows, competing-tab and interrupted recovery, and history/capacity boundaries under the existing 8-MiB managed export cap. Refresh website source-scope review and prepare the paired database/website rollout only after complete qualification. Normal/native financial admission remains disabled. Local target 294, IndexedDB 18, queue 2 and archive 22; hosted 252 is recorded history only. TREK v5.2.2 stays deferred."
+}

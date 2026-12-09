@@ -2,29 +2,52 @@ import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { useNetworkMode } from '../../hooks/useNetworkMode';
 import { useTranslation } from '../../i18n';
 import { FamilyCreationRecoveryActions } from './FamilyCreationRecoveryActions';
+import { FamilyExpenseUploadDraftRecovery } from './FamilyExpenseUploadDraftRecovery';
 import { FamilyPackingRecoveryActions } from './FamilyPackingRecoveryActions';
 import type { PlannerReadProblem } from './plannerBoundaryOwner';
-import type { PackingReplacementPage, PlannerTaskRecovery, RetainedTask } from './plannerTaskRecovery';
+import type { RetainedExpenseUploadDraft } from './plannerExpenseUploadDraftRecovery';
+import type {
+  PackingReplacementPage,
+  PlannerRecoveryResult,
+  PlannerTaskRecovery,
+  RetainedTask,
+} from './plannerTaskRecovery';
+import {
+  recoveryMessage,
+  renderRecoveryMessage,
+  toRecoveryMessage,
+  type RetainedRecoveryMessage,
+} from './retainedRecoveryMessages';
 
-function settlementMessage(task: RetainedTask, result: 'committed' | 'cancelled') {
-  if (task.settlementMessage) return task.settlementMessage(result);
-  if (result === 'committed') return `The original ${task.domain} save is confirmed. Loading the current Trip…`;
-  if (task.domain === 'booking')
-    return 'The original booking save was cancelled and archived. Loading the current Trip…';
-  if (task.domain === 'planner')
-    return 'The original place or visit save was cancelled and archived. Loading the current Trip…';
-  if (task.intent !== 'cancel-command')
-    return 'The original restore was cancelled and archived. Loading the current Trip…';
-  return task.domain === 'stay'
-    ? 'The original stay change was cancelled. Loading the current Trip…'
-    : 'The saved bag change was cancelled and archived. Loading the current Trip…';
+function settlementMessage(
+  task: RetainedTask,
+  result: Exclude<PlannerRecoveryResult, 'unknown'>
+): RetainedRecoveryMessage {
+  if (task.resultMessage) return toRecoveryMessage(task.resultMessage(result));
+  if (result === 'proposed') return recoveryMessage('proposed');
+  if (result === 'rejected') return recoveryMessage('rejected');
+  if (result === 'superseded') return recoveryMessage('superseded');
+  if (task.settlementMessage) return toRecoveryMessage(task.settlementMessage(result));
+  if (result === 'committed') return recoveryMessage('committed');
+  if (task.domain === 'booking') return recoveryMessage('cancelBooking');
+  if (task.domain === 'planner') return recoveryMessage('cancelPlanner');
+  if (task.intent !== 'cancel-command') return recoveryMessage('cancelRestore');
+  return recoveryMessage(task.domain === 'stay' ? 'cancelStay' : 'cancelPacking');
 }
 
-function recoveryLabels(task: RetainedTask | null, domain: string) {
+function recoveryDomain(task: RetainedTask | null, draft: RetainedExpenseUploadDraft | null, replacement: boolean) {
+  return task?.domain ?? (draft ? 'expense draft' : replacement ? 'packing' : 'task');
+}
+
+function recoveryLabels(
+  task: RetainedTask | null,
+  key: (part: string) => string,
+  t: Parameters<typeof renderRecoveryMessage>[1]
+) {
   const cancellation = task?.intent === 'cancel-restore' || task?.intent === 'cancel-command';
   return {
-    check: task?.checkLabel ?? `Check retained ${domain} save`,
-    retry: task?.retryLabel ?? (cancellation ? 'Retry original cancellation' : `Retry original ${domain} save`),
+    check: task?.checkLabel ? renderRecoveryMessage(task.checkLabel, t) : key('check'),
+    retry: task?.retryLabel ? renderRecoveryMessage(task.retryLabel, t) : key(cancellation ? 'retryCancel' : 'retry'),
   };
 }
 
@@ -37,12 +60,14 @@ export function FamilyPlannerTaskRecovery({
   recovery: PlannerTaskRecovery;
 }) {
   const { t } = useTranslation(),
+    key = (part: string) => t('family.recovery.' + part),
     { offline } = useNetworkMode(),
     [task, setTask] = useState<RetainedTask | null>(null),
+    [draft, setDraft] = useState<RetainedExpenseUploadDraft | null>(null),
     [replacementPage, setReplacementPage] = useState<PackingReplacementPage | null>(null),
     [busy, setBusy] = useState(false),
     [inspection, setInspection] = useState(0),
-    [message, setMessage] = useState(''),
+    [message, setMessage] = useState<RetainedRecoveryMessage | null>(null),
     live = useRef(false),
     flight = useRef(false),
     generation = useRef(0),
@@ -51,12 +76,12 @@ export function FamilyPlannerTaskRecovery({
     if (flight.current || !live.current || !problem.current()) return;
     flight.current = true;
     setBusy(true);
-    setMessage('');
+    setMessage(null);
     try {
       await work();
-    } catch (e) {
+    } catch {
       if (live.current && problem.current()) {
-        setMessage(e instanceof Error ? e.message : t('common.error'));
+        setMessage(recoveryMessage('actionFailed'));
         try {
           await inspect();
         } catch {
@@ -68,26 +93,28 @@ export function FamilyPlannerTaskRecovery({
       if (live.current && problem.current()) setBusy(false);
     }
   };
-  const inspect = async () => {
+  const inspect = async (settled = false) => {
     const token = ++generation.current;
     inspectionAbort.current?.abort();
     const abort = new AbortController();
     inspectionAbort.current = abort;
-    const result = await recovery.inspect(
-      () => live.current && generation.current === token && problem.current(),
-      abort.signal
-    );
-    const page = recovery.replacements
-      ? await recovery.replacements(() => live.current && generation.current === token && problem.current())
-      : null;
+    const visible = () => live.current && generation.current === token && problem.current();
+    const selected = (await recovery.expenseUploads?.inspect(visible, abort.signal)) ?? null;
+    const result = selected
+      ? null
+      : await recovery.inspect(() => live.current && generation.current === token && problem.current(), abort.signal);
+    const page =
+      !selected && recovery.replacements
+        ? await recovery.replacements(() => live.current && generation.current === token && problem.current())
+        : null;
     if (live.current && generation.current === token && problem.current()) {
       setReplacementPage(page);
       setTask(result);
+      setDraft(selected);
       setInspection((n) => n + 1);
-      if (!result && !recovery.replacement)
-        setMessage('This work cannot be retried here. Export it or open Offline settings; nothing was removed.');
+      if (!settled && !result && !selected && !recovery.replacement) setMessage(recoveryMessage('notRetryable'));
     }
-    return result;
+    return result ?? selected;
   };
   const inspectOnMount = useEffectEvent(() => {
     void run(inspect);
@@ -104,22 +131,24 @@ export function FamilyPlannerTaskRecovery({
       retire();
     };
   }, [recovery]);
-  const domain = task?.domain ?? (recovery.replacement ? 'packing' : 'task');
+  const domain = recoveryDomain(task, draft, !!recovery.replacement);
   const unavailable = busy || offline;
-  const labels = recoveryLabels(task, domain);
-  const settle = async (result: 'unknown' | 'committed' | 'cancelled') => {
+  const labels = recoveryLabels(task, key, t);
+  const settle = async (result: PlannerRecoveryResult) => {
     if (!task) return;
     if (!live.current || !problem.current()) return;
     if (result === 'unknown') {
       setMessage(
-        task.intent === 'cancel-restore' || task.intent === 'cancel-command'
-          ? 'The cancellation is unresolved. The original remains retained; retry repeats the same cancellation.'
-          : 'The original save is still unresolved. It has been retained unchanged. Retry sends that same original command.'
+        task.unresolvedMessage
+          ? toRecoveryMessage(task.unresolvedMessage)
+          : recoveryMessage(
+              task.intent === 'cancel-restore' || task.intent === 'cancel-command' ? 'unknownCancel' : 'unknownSave'
+            )
       );
       return;
     }
     setMessage(settlementMessage(task, result));
-    const remaining = await inspect();
+    const remaining = await inspect(true);
     if (remaining) return;
     await problem.retry(); // Fresh, guarded canonical read; never publish the historical acknowledgement.
   };
@@ -129,8 +158,12 @@ export function FamilyPlannerTaskRecovery({
   };
   const button = 'rounded-lg border border-edge px-3 py-2 text-content disabled:opacity-50';
   return (
-    <section className="flex flex-col gap-3" aria-label={`Retained ${domain} recovery`} aria-busy={busy}>
-      {task && <p>{task.name || `Original ${domain} ${task.action}`}</p>}
+    <section className="flex min-w-0 flex-col gap-3 break-words" aria-label={key('title')} aria-busy={busy}>
+      {task && (
+        <p>
+          <bdi>{task.name ? renderRecoveryMessage(task.name, t) : key('original')}</bdi>
+        </p>
+      )}
       <div className="flex flex-wrap gap-2">
         {task && (
           <>
@@ -142,18 +175,25 @@ export function FamilyPlannerTaskRecovery({
             >
               {labels.check}
             </button>
-            <button
-              type="button"
-              className={button}
-              disabled={unavailable}
-              onClick={() => void run(() => confirm(true))}
-            >
-              {labels.retry}
-            </button>
+            {labels.retry !== labels.check && (
+              <button
+                type="button"
+                className={button}
+                disabled={unavailable}
+                onClick={() => void run(() => confirm(true))}
+              >
+                {labels.retry}
+              </button>
+            )}
           </>
         )}
-        <button type="button" className={button} disabled={unavailable} onClick={() => void run(inspect)}>
-          Inspect retained work
+        <button
+          type="button"
+          className={button}
+          disabled={busy || (!draft && offline)}
+          onClick={() => void run(inspect)}
+        >
+          {key('inspect')}
         </button>
         <button
           type="button"
@@ -167,6 +207,24 @@ export function FamilyPlannerTaskRecovery({
           {t('settings.tabs.offline')}
         </a>
       </div>
+      {draft && (
+        <FamilyExpenseUploadDraftRecovery
+          key={inspection}
+          draft={draft}
+          busy={busy}
+          run={run}
+          continued={async () => {
+            const remaining = await inspect(true);
+            if (!remaining && live.current && problem.current()) await problem.retry();
+          }}
+          withdrawn={async () => {
+            if (!live.current || !problem.current()) return;
+            setDraft(null);
+            setMessage(recoveryMessage('draftCancelled'));
+            await problem.retry();
+          }}
+        />
+      )}
       {task?.creation && (
         <FamilyCreationRecoveryActions key={inspection} task={task} busy={unavailable} run={run} settled={settle} />
       )}
@@ -196,15 +254,18 @@ export function FamilyPlannerTaskRecovery({
           recovery={recovery}
           busy={unavailable}
           run={run}
-          inspect={inspect}
+          inspect={async () => {
+            const found = await inspect();
+            return found && 'action' in found ? found : null;
+          }}
           visible={() => live.current && problem.current()}
           reload={async () => {
             await problem.retry();
           }}
-          message={setMessage}
+          message={(text) => setMessage(toRecoveryMessage(text))}
         />
       )}
-      {message && <p role="status">{message}</p>}
+      {message && <p role="status">{renderRecoveryMessage(message, t)}</p>}
     </section>
   );
 }

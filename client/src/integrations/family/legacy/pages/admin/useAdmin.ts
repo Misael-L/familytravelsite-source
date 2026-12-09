@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useAdminTabNavigation } from '../../../adminTabNavigation';
 import { adminApi, authApi } from '../../api/client';
 import { useToast } from '../../components/shared/Toast';
 import { isSupabaseDataPlane } from '../../data/supabase/auth';
@@ -40,14 +41,14 @@ export function useAdmin() {
   const mcpEnabled = useAddonStore((s) => s.isEnabled('mcp'));
   const devMode = useAuthStore((s) => s.devMode);
 
-  const [activeTab, setActiveTab] = useState<string>('users');
+  const supabasePlane = isSupabaseDataPlane();
+  const [activeTab, setActiveTab] = useAdminTabNavigation({ supabasePlane, mcpEnabled, devMode });
   const [users, setUsers] = useState<AdminUser[]>([]);
   const [familyMembers, setFamilyMembers] = useState<FamilyAdminMember[]>([]);
   const [pendingRequests, setPendingRequests] = useState<FamilyAccessRequest[]>([]);
   const [rosterScope, setRosterScope] = useState<number | null>(null);
   const rosterRead = useRef(0);
   const [requestRoles, setRequestRoles] = useState<Record<string, FamilyRole>>({});
-  const supabasePlane = isSupabaseDataPlane();
   const [stats, setStats] = useState<AdminStats | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [editingUser, setEditingUser] = useState<AdminUser | null>(null);

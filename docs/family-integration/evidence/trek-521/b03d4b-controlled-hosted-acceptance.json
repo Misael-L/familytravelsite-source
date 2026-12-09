@@ -1,0 +1,106 @@
+{
+  "format": "family.cleanup251-controlled-hosted-acceptance.v1",
+  "complete": true,
+  "unit": "B03d4b",
+  "unit_complete": true,
+  "operator_commit": "ec22641e0ba9b36239f5ec52cace060c6f478c83",
+  "schema": 251,
+  "migrations": [
+    "20261205172051",
+    "20261205175621"
+  ],
+  "complete_function_catalog": 1199,
+  "exact_scoped_tables": 2,
+  "scoped_Edge_version": 1,
+  "scoped_files": 7,
+  "scoped_file_set_sha256": "f583e91cafb89eed8be0b615a726ef17ab9487a7c3badf4423788ddd226a6dab",
+  "global_worker_version": 5,
+  "qualification": {
+    "service": {
+      "path": "/private/tmp/family-cleanup251-operations-20261205/qualified-c/proof.json",
+      "bytes": 2016,
+      "sha256": "055d01fc2fe82c3225a425e48d597bcfab5a0c7236c34457a408c642c4f2ff34"
+    },
+    "provider": {
+      "path": "/private/tmp/family-cleanup251-operations-20261205/provider-c/proof.json",
+      "bytes": 2470,
+      "sha256": "f31b5231654740e40dc746aefcb3baf53b412212921f62e3aafa6aa94711ac6d"
+    },
+    "atomic": {
+      "path": "/private/tmp/family-cleanup251-recovery-20261205-b/atomic-cold-b/proof.json",
+      "bytes": 1258,
+      "sha256": "4f4026d8033e2ce52c8b37542face145f719859e92c253ae38d96d12925d1511"
+    },
+    "unit": {
+      "path": "/private/tmp/family-cleanup251-operations-20261205/unit-proof-v2.json",
+      "bytes": 1376,
+      "sha256": "b64f1e266cddf76c3461a72a4b78ca01b6ee57dbb13719f351109b3e30610616"
+    },
+    "recovery": {
+      "path": "/private/tmp/family-cleanup251-recovery-20261205-b/recovery-binding.json",
+      "bytes": 3218,
+      "sha256": "cc1bf9995ec973d69143c5234e9832c7ee268d6aa4fb8e1d2cbbd699ec509d4a"
+    }
+  },
+  "first_canary": {
+    "complete": false,
+    "passed_checks": 10,
+    "scopes_closed": true,
+    "consumed_evidence_preserved": true,
+    "unattempted_original_restored_without_arm_or_attempt": true
+  },
+  "fresh_canary_checks": 19,
+  "fresh_identities": true,
+  "closed_scopes": 4,
+  "admitted_original_jobs": 8,
+  "unsettled_jobs": 0,
+  "completed_arm_markers_retained": 3,
+  "older_originals_and_graphs_preserved": 4,
+  "QA_reactivated": false,
+  "QA_disabled": true,
+  "QA_sessions": 0,
+  "global_cleanup_enabled": false,
+  "expiration_admitted": false,
+  "website_changed": false,
+  "website_version": "ba5c7ff6-f8fc-4c84-80db-bc089252b814",
+  "website_source": "source-20261204-7d16dcb",
+  "proofs": {
+    "first_canary": {
+      "path": "/private/tmp/family-cleanup251-controlled-20261205-a/canary-proof.json",
+      "bytes": 297,
+      "sha256": "4a4fe58d87ac71fd0ff0d2a19c0f0c15b738db4b92b54e4d24db37a6fcdebc2c"
+    },
+    "retirement": {
+      "path": "/private/tmp/family-cleanup251-controlled-20261205-a-retirement/proof.json",
+      "bytes": 3398,
+      "sha256": "fa9eef7352e23b8e31ab9e4ffe076fe7d6ccb051cead30d5646e23bf29889426"
+    },
+    "fresh_preparation": {
+      "path": "/private/tmp/family-cleanup251-controlled-20261205-b/prepared.json",
+      "bytes": 5577,
+      "sha256": "0f9f598d3bd674b698ea3db6532935ceb80dce785707cfde26af419331039390"
+    },
+    "hosted_canary": {
+      "path": "/private/tmp/family-cleanup251-controlled-20261205-b/canary-proof.json",
+      "bytes": 1573,
+      "sha256": "e920f769a04b73164bbc9afb4d3a7c70c1602c19484f9c5679ada6da512b66e9"
+    },
+    "independent": {
+      "path": "/private/tmp/family-cleanup251-operations-20261205/independent-final-state.json",
+      "bytes": 464,
+      "sha256": "77f176286ced0949c52389a180848176dab2e3ad51ed3073523bf9c70467277d"
+    },
+    "functions_and_advisory_coverage": {
+      "path": "/private/tmp/family-cleanup251-operations-20261205/independent-functions-and-advisories.json",
+      "bytes": 1072,
+      "sha256": "5f386d9f28bb2891386989ea07eef89541df92d5b88495ba5912b609afa697d0"
+    },
+    "checkpoint": {
+      "path": "/Volumes/FamilyTravel Backup/pre-files249-cutover-20261204/recovery-a8efb7acbce56b1cea7ed32735ad350e/recovery-operator/cleanup251-stopped-canary-followup/receipt.json",
+      "bytes": 16429,
+      "sha256": "8f46b76c91e10cd52d4fd8da8677e0ad8b954e54e6c96f2a9fb7371119686dfa"
+    }
+  },
+  "advisory_status": "Security/performance/health coverage complete; existing SECURITY DEFINER execution and RLS performance warnings remain recorded. This operator introduces no schema/ACL change or security-clean claim.",
+  "next": "Prepare the normal cleanup and retained-original policy decision separately. Keep global cleanup, recovery, cron and expiration closed until that work is qualified; do not replay either canary or installation."
+}

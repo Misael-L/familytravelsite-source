@@ -23,7 +23,7 @@ import {
   type CostsSettlementFlow,
 } from '../../../../src/components/Budget/costsModel';
 import { buildBudgetItem } from '../../../helpers/factories';
-import type { BudgetItem } from '../../../../src/types';
+import type { LegacyBudgetItem as BudgetItem } from '../../../../src/types';
 
 // FE-MOB-CMOD-001 to FE-MOB-CMOD-027
 

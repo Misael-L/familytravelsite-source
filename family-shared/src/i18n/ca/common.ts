@@ -1,6 +1,123 @@
 import type { TranslationStrings } from '../types';
 
 const common: TranslationStrings = {
+  'family.recovery.domain.expenseReview': 'Revisió de proposta de despesa',
+  'family.recovery.domain.fx': 'Despesa en una altra moneda',
+  'family.recovery.domain.fxReview': 'Revisió de despesa en una altra moneda',
+  'family.recovery.domain.receiptReview': 'Revisió de proposta de rebut',
+  'family.recovery.domain.bundle': 'Despesa amb rebuts',
+  'family.recovery.domain.bundleReview': 'Revisió de despesa amb rebuts',
+  'family.recovery.domain.nameSubject': 'Sol·licitud original · {subject}',
+  'family.recovery.domain.checkSubject': 'Comprova el resultat original: {subject}',
+  'family.recovery.domain.retrySubject': 'Reintenta la sol·licitud original: {subject}',
+  'family.recovery.domain.retryCancelSubject': 'Reintenta la cancel·lació original: {subject}',
+  'family.recovery.domain.cancelSubject': 'Cancel·la la sol·licitud original: {subject}…',
+  'family.recovery.domain.decisionSubject': 'Decisió sobre la sol·licitud original: {subject}',
+  'family.recovery.domain.confirmedSubject': 'Resultat confirmat: {subject}. Carregant el viatge actual…',
+  'family.recovery.domain.cancelledSubject': 'Sol·licitud original cancel·lada: {subject}. Carregant el viatge actual…',
+  'family.recovery.domain.reviewCancelled':
+    'S’ha cancel·lat el teu intent de revisió. La proposta continua disponible. Carregant el viatge actual…',
+  'family.recovery.domain.reviewApproved':
+    'Revisió de proposta confirmada (aprovada): {subject}. Carregant el viatge actual…',
+  'family.recovery.domain.reviewRejected':
+    'Revisió de proposta confirmada (rebutjada): {subject}. Carregant el viatge actual…',
+  'family.recovery.domain.oldSession':
+    'Aquesta sessió pot comprovar o cancel·lar la sol·licitud original. Per tornar-la a enviar cal la sessió original i escriptures habilitades.',
+  'family.recovery.domain.expenseReviewHelp':
+    'Si aquesta revisió ja ha finalitzat, la decisió es manté. En cas contrari, només es cancel·la el teu intent de revisió; la proposta continua disponible.',
+  'family.recovery.domain.expenseChangeHelp':
+    'Vols cancel·lar aquest canvi de despesa o retirar-ne la proposta pendent? Una despesa completada continua desada. L’original es conserva per exportar-lo.',
+  'family.recovery.domain.reviewHelp':
+    'Vols cancel·lar el teu intent de revisió? Una decisió completada es manté i la proposta de l’autor continua independent.',
+  'family.recovery.domain.fxChangeHelp':
+    'Vols cancel·lar aquest canvi de despesa en una altra moneda o retirar-ne la proposta pendent? Una despesa completada i els rebuts continuen desats.',
+  'family.recovery.domain.bundleChangeHelp':
+    'Vols cancel·lar aquest canvi de despesa i rebuts o retirar-ne la proposta pendent? Una despesa completada i els rebuts continuen desats.',
+  'family.recovery.domain.receiptChangeHelp':
+    'Vols cancel·lar aquest canvi de rebut o retirar-ne la proposta pendent? Un adjunt completat continua desat.',
+  'family.recovery.domain.paymentCancelHelp':
+    'Vols cancel·lar aquesta sol·licitud? Un pagament, proposta o decisió completats continuen desats. Retirar una proposta desada és una acció separada.',
+  'family.recovery.domain.paymentProposed':
+    'Proposta desada per revisar-la: {subject}. Els saldos actuals s’han actualitzat.',
+  'family.recovery.domain.paymentSuperseded':
+    'Aquesta sol·licitud no ha decidit la proposta. Els saldos actuals s’han actualitzat.',
+  'family.recovery.domain.paymentApproved': 'Proposta aprovada: {subject}. Els saldos actuals s’han actualitzat.',
+  'family.recovery.domain.paymentRejected': 'Proposta rebutjada: {subject}. Els saldos actuals s’han actualitzat.',
+  'family.recovery.domain.paymentWithdrawn': 'Proposta retirada: {subject}. Els saldos actuals s’han actualitzat.',
+  'family.recovery.domain.paymentCancelled':
+    'Sol·licitud original cancel·lada: {subject}. Els saldos actuals s’han actualitzat.',
+  'family.recovery.domain.paymentConfirmed': 'Resultat confirmat: {subject}. Els saldos actuals s’han actualitzat.',
+  'family.recovery.domain.packingTitle': 'Decisions de restauració d’equipatge',
+  'family.recovery.domain.cancelBagQuestion': 'Vols cancel·lar aquest canvi de bossa desat?',
+  'family.recovery.domain.cancelRestoreQuestion': 'Vols cancel·lar aquest intent de restauració desat?',
+  'family.recovery.domain.bagCancelled':
+    'S’ha cancel·lat el canvi de bossa desat. L’original es conserva per exportar-lo.',
+  'family.recovery.domain.restoreCancelled':
+    'S’ha cancel·lat aquesta restauració desada. L’original es conserva per exportar-lo.',
+  'family.recovery.domain.bagCommitted':
+    'El canvi anterior de bossa ja s’ha confirmat. Actualitza el viatge per veure’n l’estat actual.',
+  'family.recovery.domain.restoreCommitted':
+    'La restauració anterior ja s’ha confirmat. Actualitza el viatge per veure’n l’estat actual.',
+  'family.recovery.domain.findParent': 'Cerca la bossa principal',
+  'family.recovery.domain.noParent': 'No hi ha cap bossa principal eliminada per restaurar. L’intent desat no canvia.',
+  'family.recovery.domain.parentQuestion': 'Vols restaurar la bossa principal {name}?',
+  'family.recovery.domain.parentRestore': 'Restaura la bossa principal',
+  'family.recovery.domain.childCommitted': 'La restauració desada ja s’ha confirmat.',
+  'family.recovery.domain.parentRestored': 'Bossa principal restaurada. La restauració desada restant no canvia.',
+  'family.recovery.domain.parentUnknown':
+    'La restauració de la bossa principal no s’ha resolt; conserva l’intent original.',
+  'family.recovery.domain.cancelBagRestore': 'Cancel·la la restauració desada de bossa',
+  'family.recovery.domain.cancelListRestore': 'Cancel·la la restauració desada de llista',
+  'family.recovery.domain.cancelBagChange': 'Cancel·la el canvi desat de bossa',
+  'family.recovery.domain.cancelItemRestore': 'Cancel·la la restauració desada d’article',
+  'family.recovery.domain.newQuestion': 'Vols provar una restauració nova amb el viatge actual?',
+  'family.recovery.domain.prepareNew': 'Prepara una restauració nova',
+  'family.recovery.domain.prepareNewList': 'Prepara una restauració nova · llista',
+  'family.recovery.domain.prepareNewBag': 'Prepara una restauració nova · bossa',
+  'family.recovery.domain.prepareNewItem': 'Prepara una restauració nova · article',
+  'family.recovery.domain.more': 'Més restauracions desades',
+  'family.recovery.domain.exportHelp': 'L’intent original desat continua disponible per exportar-lo.',
+  'family.recovery.domain.keep': 'Conserva l’intent actual',
+  'family.recovery.domain.refresh': 'Actualitza el viatge',
+
+  'family.recovery.title': 'Recuperació del treball desat',
+  'family.recovery.original': 'Treball original desat',
+  'family.recovery.check': 'Comprova el desament original',
+  'family.recovery.retry': 'Reintenta el desament original',
+  'family.recovery.retryCancel': 'Reintenta la cancel·lació original',
+  'family.recovery.inspect': 'Inspecciona el treball conservat',
+  'family.recovery.notRetryable':
+    'Aquest treball no es pot reintentar aquí. Exporta’l o obre els ajustos Sense connexió; no s’ha eliminat res.',
+  'family.recovery.unknownSave':
+    'El desament original encara no s’ha resolt i es conserva sense canvis. Reintentar envia la mateixa ordre original.',
+  'family.recovery.unknownCancel':
+    'La cancel·lació no s’ha resolt. L’original es conserva; reintentar repeteix la mateixa cancel·lació.',
+  'family.recovery.actionFailed':
+    'No s’ha pogut confirmar aquesta acció de recuperació. Inspecciona o exporta l’original desat abans de tornar-ho a provar.',
+  'family.recovery.proposed': 'La proposta s’ha desat per revisar-la. Carregant el viatge actual…',
+  'family.recovery.rejected': 'S’ha rebutjat la proposta. Carregant el viatge actual…',
+  'family.recovery.superseded': 'Aquest intent de revisió no ha decidit la proposta. Carregant-ne l’estat actual…',
+  'family.recovery.committed': 'El desament original està confirmat. Carregant el viatge actual…',
+  'family.recovery.cancelBooking':
+    'El desament original de la reserva s’ha cancel·lat i arxivat. Carregant el viatge actual…',
+  'family.recovery.cancelPlanner':
+    'El desament original del lloc o la visita s’ha cancel·lat i arxivat. Carregant el viatge actual…',
+  'family.recovery.cancelRestore': 'La restauració original s’ha cancel·lat i arxivat. Carregant el viatge actual…',
+  'family.recovery.cancelStay': 'S’ha cancel·lat el canvi original de l’allotjament. Carregant el viatge actual…',
+  'family.recovery.cancelPacking': 'El canvi de bossa desat s’ha cancel·lat i arxivat. Carregant el viatge actual…',
+  'family.recovery.draftCancelled': 'L’esborrany s’ha cancel·lat localment. Els rebuts originals es conserven.',
+  'family.recovery.bookingDecision': 'Decisió sobre el desament original de la reserva',
+  'family.recovery.plannerDecision': 'Decisió sobre el desament original del lloc',
+  'family.recovery.cancelBookingSave': 'Cancel·la el desament original de la reserva…',
+  'family.recovery.cancelPlannerSave': 'Cancel·la el desament original del planificador…',
+  'family.recovery.bookingCancelHelp':
+    'Vols cancel·lar aquest desament original de reserva? Si ja s’ha desat, continuarà desat. L’original es conservarà per exportar-lo. Cal iniciar un desament corregit per separat després d’actualitzar el viatge.',
+  'family.recovery.plannerCancelHelp':
+    'Vols cancel·lar aquest desament original de lloc o visita? Si ja s’ha desat, continuarà desat. L’original es conservarà per exportar-lo. Cal iniciar un desament corregit per separat després d’actualitzar el viatge.',
+  'family.recovery.confirmTitle': 'Confirma la cancel·lació del desament original',
+  'family.recovery.keep': 'Conserva el desament original',
+  'family.recovery.confirm': 'Confirma la cancel·lació',
+
   'common.save': 'Desar',
   'common.showMore': 'Veure més',
   'common.showLess': 'Veure menys',

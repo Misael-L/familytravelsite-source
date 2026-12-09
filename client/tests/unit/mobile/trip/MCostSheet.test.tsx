@@ -554,15 +554,21 @@ describe('MCostSheet', () => {
     await waitFor(() => expect(screen.getByRole('button', { name: 'Delete' }).className).not.toContain('--m-st-danger'))
   })
 
-  it('FE-MOB-COSTSH-027: a failing save reports the error and lets the user retry', async () => {
+  it('FE-MOB-COSTSH-027: an unconfirmed save holds the form without replay', async () => {
     addBudgetItem.mockRejectedValueOnce(new Error('offline'))
     const { onSaved } = renderSheet()
     fillBasics('Dinner', '20')
     fireEvent.click(submit())
 
-    await waitFor(() => expect(addToast).toHaveBeenCalledWith('Unknown error', 'error', undefined))
+    const problem = await screen.findByRole('alert')
+    expect(problem.textContent).toMatch(/confirm|saved|save/i)
+    expect(addToast).toHaveBeenCalledWith(problem.textContent, 'error', undefined)
     expect(onSaved).not.toHaveBeenCalled()
-    await waitFor(() => expect(submit()).toBeEnabled())
+    expect(submit()).toBeDisabled()
+    fireEvent.click(submit())
+    expect(addBudgetItem).toHaveBeenCalledTimes(1)
+    expect(nameField()).toHaveValue('Dinner')
+    expect(totalField()).toHaveValue('20')
   })
 
   it('FE-MOB-COSTSH-028: cancel reports the close only after the exit animation', () => {

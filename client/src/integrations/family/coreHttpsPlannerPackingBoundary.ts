@@ -1,14 +1,15 @@
 import { FAMILY_AVATAR_BUCKET, SIGNED_URL_EXPIRES_SEC } from '@family/backend/supabase/personAvatars';
 import { TRIP_COVER_PATH, TRIP_COVER_SIGN_SECONDS } from '@family/backend/supabase/tripCovers';
 import { allowsCompleteBookingRpc, isCompleteBookingRequest } from './bookingBoundary';
-import { allowsCompleteFilesPost, allowsCompleteFilesRpc } from './fileSdkBoundary';
 import { completePlannerProfileEnabled } from './completePlannerProfile';
 import {
   coreHttpsCombinedProfileEnabled,
   coreHttpsPlannerPackingProfileEnabled,
 } from './coreHttpsPlannerPackingProfile';
 import { primaryCoreMode, type PrimaryCoreMode } from './corePrimaryProfile';
+import { allowsCompleteCostsPost, allowsCompleteCostsRpc } from './costsSdkBoundary';
 import { FamilyApiError } from './errors';
+import { allowsCompleteFilesPost, allowsCompleteFilesRpc } from './fileSdkBoundary';
 import { hostedRoadtripToursTripId, isHostedMexicoPreview, routePlanningPreviewTripId } from './routePlanningPreview';
 import type { FamilyRequest } from './transport';
 
@@ -158,8 +159,7 @@ export function assertCoreHttpsPlannerPackingRequest(request: Pick<FamilyRequest
   if (primary === 'blocked') refused(true, primary);
   if (!coreHttpsPlannerPackingProfileEnabled() || ['GET', 'HEAD'].includes(request.method)) return;
   const taskEnabled = coreHttpsCombinedProfileEnabled();
-  if (isCompleteBookingRequest(request.method, request.pathname) || allowsNativeBooking(request, primary))
-    return;
+  if (isCompleteBookingRequest(request.method, request.pathname) || allowsNativeBooking(request, primary)) return;
   if (
     (primary === 'write' || primary === 'read') &&
     request.method === 'POST' &&
@@ -258,6 +258,7 @@ function allowsRpc(
 ) {
   const name = pathname.match(/^\/rest\/v1\/rpc\/([a-z0-9_]+)$/)?.[1];
   return (
+    allowsCompleteCostsRpc(name, body) ??
     allowsCompleteFilesRpc(name, body) ??
     allowsCompleteBookingRpc(name, body) ??
     allowsCompletePlannerCandidateRpc(name, body) ??
@@ -433,7 +434,8 @@ function allowsTripCoverSigning(url: URL, body?: BodyInit | null): boolean {
 }
 
 function allowsNonRpcPost(url: URL, primary: PrimaryCoreMode, body?: BodyInit | null, headers?: HeadersInit): boolean {
-  if (primary === 'write' && allowsCompleteFilesPost(url, body, headers)) return true;
+  if (primary === 'write' && (allowsCompleteCostsPost(url, body) || allowsCompleteFilesPost(url, body, headers)))
+    return true;
   if (authWriteAllowed(url, primary, body) || allowsMexicoMediaSigning(url)) return true;
   // Cover search carries its query in the request body.
   if (url.pathname === '/functions/v1/search-unsplash')
@@ -465,7 +467,8 @@ function assertSdkRequest(
     return;
   }
   if (method === 'PUT' && allowsRecoveredPasswordUpdate(url, primary, body)) return;
-  if (!readMethod && (method !== 'POST' || !allowsNonRpcPost(url, primary, body, headers))) refused(taskEnabled, primary);
+  if (!readMethod && (method !== 'POST' || !allowsNonRpcPost(url, primary, body, headers)))
+    refused(taskEnabled, primary);
 }
 export function coreHttpsPlannerPackingFetch(next: typeof fetch): typeof fetch {
   return (input, init) => {
@@ -473,7 +476,10 @@ export function coreHttpsPlannerPackingFetch(next: typeof fetch): typeof fetch {
     if (primary || coreHttpsPlannerPackingProfileEnabled()) {
       const url = new URL(input instanceof Request ? input.url : String(input), window.location.origin);
       const method = (init?.method ?? (input instanceof Request ? input.method : 'GET')).toUpperCase();
-      assertSdkRequest(url, method, primary !== undefined || coreHttpsCombinedProfileEnabled(), primary, { body: init?.body, headers: init?.headers ?? (input instanceof Request ? input.headers : undefined) });
+      assertSdkRequest(url, method, primary !== undefined || coreHttpsCombinedProfileEnabled(), primary, {
+        body: init?.body,
+        headers: init?.headers ?? (input instanceof Request ? input.headers : undefined),
+      });
     }
     return next(input, init);
   };

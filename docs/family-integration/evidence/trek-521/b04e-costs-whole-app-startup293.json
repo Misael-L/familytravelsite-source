@@ -1,0 +1,232 @@
+{
+  "format": "family.b04e-costs-whole-app-startup293.v1",
+  "complete": true,
+  "checkpoint_complete_locally": true,
+  "unit": "B04e",
+  "unit_complete": false,
+  "completion_scope": "selected_real_service_compiled_App_expense_receipt_and_payment_flows",
+  "source_basis": "0c6da6855b3c24f5d848861aea265edcb9d8e631",
+  "qualified_source_commit": "36d235bd9226f50bb5c90fec70eb49c39b2adb77",
+  "source_sha256": {
+    "client/src/integrations/family/localCostsAppProfile.json": "5036b72e25844eb435b0c6bb9c2078183139da0afd4019be86acb3996a94c5e6",
+    "client/src/integrations/family/localFinancialAppProfile.ts": "425cc6a92e4027fbc8692c3ea5e97fbe327c13fb93e3a6453f0cc9686f890d29",
+    "client/src/integrations/family/localFinancialAppProfile.test.ts": "bcef2447ccb628d197f423adcb8724ae7e8d95f6a161a582eaa11f46aa5ee386",
+    "client/src/integrations/family/plannerBootstrap.ts": "f5b722c1d1222892226e4ea3d56777f77dbc28befebb77f7f13aa5b261f09473",
+    "client/src/integrations/family/plannerBootstrap.test.ts": "64feb422a437b624beda6ab06abe81af2d47ce7e0e63ccedd9c2a524955524d5"
+  },
+  "validation": {
+    "local_target_schema": 293,
+    "recorded_hosted_schema": 252,
+    "hosted_state_newly_inspected": false,
+    "pending_financial_migrations": 41,
+    "new_migrations": 0,
+    "physical_IndexedDB_version": 18,
+    "queue_schema_version": 2,
+    "archive_format": 22,
+    "prior_293_migrations_unchanged": true,
+    "backend_and_carryover_unchanged": true,
+    "hosted_native_release_profiles_and_publication_policy_unchanged": true,
+    "strict_complete_Costs_loopback_profile": true,
+    "normal_native_financial_admission": false,
+    "payment_startup_regressions_reproduced": 8,
+    "client_regression_tests": 254,
+    "client_regression_files": 9,
+    "overlapping_runs_not_additive": true,
+    "compiled_whole_App_build_passed": true,
+    "all_frozen_Git_source_blobs_verified": 21879,
+    "generated_JS_chunks_checked": 417,
+    "Cloudflare_dry_run_passed": true,
+    "selected_whole_App_desktop_phone_flows_passed": true,
+    "Chrome_desktop_phone_cases": 34,
+    "case_count_not_distinct_business_flow_count": true,
+    "actual_UI_GoTrue_password_and_TOTP": true,
+    "actual_SDK_PostgREST_Storage_and_Edge": true,
+    "synthetic_Family_Auth_and_media_only": true,
+    "temporary_application_grants": 0,
+    "business_function_patches": 0,
+    "function_bodies_owners_and_ACLs_unchanged": true,
+    "source_owned_IndexedDB_retention_and_cold_reload": true,
+    "lost_committed_FX_response_inspected_without_resending": true,
+    "exact_payment_create_edit_undo_and_cold_reload": true,
+    "payment_proposal_and_withdrawal_without_transfer": true,
+    "client_TypeScript_passed": true,
+    "client_TypeScript_heap_limit_MiB": 8192,
+    "targeted_formatting_passed": true,
+    "targeted_lint_errors": 0,
+    "retained_Docker_resources_preserved": true,
+    "nonce_owned_fixture_and_browser_retired": true,
+    "managed_artifact_cap_bytes": 8388608,
+    "history_capacity_boundaries_qualified_this_checkpoint": false,
+    "real_competing_tabs_qualified_this_checkpoint": false,
+    "full_complete_Costs_whole_App_qualified": false,
+    "hosted_services_qualified_this_checkpoint": false,
+    "website_source_scope_review_refreshed": false,
+    "full_B04e_complete": false
+  },
+  "artifact": {
+    "version": "family-2026.12.07.293-rc.3",
+    "source_commit": "36d235bd9226f50bb5c90fec70eb49c39b2adb77",
+    "asset_manifest_sha256": "d997accbbd96cedd88f272a095f1ff7b25d67fdfd2e0b3d74081df37945fffe7",
+    "artifact_files": 3819,
+    "build_proof_sha256": "efcbb9c82d9ab78960a32b54d33f6cbb2d9479fc5949cf784fb7c44829dbb5fb",
+    "service_proof_sha256": "aff23681b49b00bcec6a665fda11dee96e96dc9b6efb812e7ff77a1fbef1f650",
+    "browser_proof_sha256": "b3dbf0ef4b27b2433658ecbc7f2da502438a9f038bfd524c0e8049b9723e7544",
+    "executed_browser_script_sha256": "181ffdbeac3ef92f36472c234eec7bf455abf187c6827530e2f2f6ba425a26f4",
+    "local_only": true,
+    "execution_ready": false
+  },
+  "checks": [
+    {
+      "profile": "desktop",
+      "name": "actual_UI_password_and_TOTP"
+    },
+    {
+      "profile": "desktop",
+      "name": "actual_App_FX_Costs_entry"
+    },
+    {
+      "profile": "desktop",
+      "name": "new_expense_has_exact_source_target_and_manual_rate"
+    },
+    {
+      "profile": "desktop",
+      "name": "new_expense_only_uses_versioned_FX_command"
+    },
+    {
+      "profile": "desktop",
+      "name": "cold_reload_preserves_original_amount_and_rate"
+    },
+    {
+      "profile": "desktop",
+      "name": "original_FX_selection_retained_before_actual_upload"
+    },
+    {
+      "profile": "desktop",
+      "name": "discarded_real_commit_retains_pending_original"
+    },
+    {
+      "profile": "desktop",
+      "name": "cold_inspection_does_not_repeat_financial_save"
+    },
+    {
+      "profile": "desktop",
+      "name": "recovered_snapshot_keeps_FX_and_receipt_link"
+    },
+    {
+      "profile": "desktop",
+      "name": "normal_App_startup_attaches_direct_and_governance_payment_workspaces"
+    },
+    {
+      "profile": "desktop",
+      "name": "actual_UI_records_exact_payment"
+    },
+    {
+      "profile": "desktop",
+      "name": "payment_id_and_amount_survive_cold_reload"
+    },
+    {
+      "profile": "desktop",
+      "name": "payment_edit_preserves_identity_and_updates_exact_minor_units"
+    },
+    {
+      "profile": "desktop",
+      "name": "undo_removes_payment_preserving_expenses_and_receipt"
+    },
+    {
+      "profile": "desktop",
+      "name": "proposed_payment_does_not_change_saved_payments"
+    },
+    {
+      "profile": "desktop",
+      "name": "actual_UI_withdraws_original_payment_proposal_without_transfer"
+    },
+    {
+      "profile": "desktop",
+      "name": "no_uncaught_App_errors"
+    },
+    {
+      "profile": "phone",
+      "name": "actual_UI_password_and_TOTP"
+    },
+    {
+      "profile": "phone",
+      "name": "actual_App_FX_Costs_entry"
+    },
+    {
+      "profile": "phone",
+      "name": "new_expense_has_exact_source_target_and_manual_rate"
+    },
+    {
+      "profile": "phone",
+      "name": "new_expense_only_uses_versioned_FX_command"
+    },
+    {
+      "profile": "phone",
+      "name": "cold_reload_preserves_original_amount_and_rate"
+    },
+    {
+      "profile": "phone",
+      "name": "original_FX_selection_retained_before_actual_upload"
+    },
+    {
+      "profile": "phone",
+      "name": "discarded_real_commit_retains_pending_original"
+    },
+    {
+      "profile": "phone",
+      "name": "cold_inspection_does_not_repeat_financial_save"
+    },
+    {
+      "profile": "phone",
+      "name": "recovered_snapshot_keeps_FX_and_receipt_link"
+    },
+    {
+      "profile": "phone",
+      "name": "normal_App_startup_attaches_direct_and_governance_payment_workspaces"
+    },
+    {
+      "profile": "phone",
+      "name": "actual_UI_records_exact_payment"
+    },
+    {
+      "profile": "phone",
+      "name": "payment_id_and_amount_survive_cold_reload"
+    },
+    {
+      "profile": "phone",
+      "name": "payment_edit_preserves_identity_and_updates_exact_minor_units"
+    },
+    {
+      "profile": "phone",
+      "name": "undo_removes_payment_preserving_expenses_and_receipt"
+    },
+    {
+      "profile": "phone",
+      "name": "proposed_payment_does_not_change_saved_payments"
+    },
+    {
+      "profile": "phone",
+      "name": "actual_UI_withdraws_original_payment_proposal_without_transfer"
+    },
+    {
+      "profile": "phone",
+      "name": "no_uncaught_App_errors"
+    }
+  ],
+  "private_preservation": "/Users/Misael/.codex/worktrees/family-site-worker-b-20261118/FamilyTravelSite-trek-5.1.4/fx-export-preservation-ax843i65/costs293-whole-app-sibcqamf",
+  "initial_20_case_run_is_overlapping_pre_fix_evidence_not_additive": true,
+  "publication_checks": {
+    "full_private_archive_refused_by_host_identifier_scan": true,
+    "website_component_scope_review_pending": true,
+    "no_publication_attempted": true
+  },
+  "predecessor_checkpoint": "docs/family-integration/evidence/trek-521/b04e-financial-packing-recovery-localization.json",
+  "handoff": "docs/family-integration/costs-whole-app-startup-handoff.md",
+  "hosted_changes": false,
+  "execution_ready": false,
+  "source_published": false,
+  "production_changed": false,
+  "production_status_newly_inspected": false,
+  "next_unit": "B04e",
+  "next_work": "Continue B04e against the compiled whole App and real local services: remaining expense edit/removal and proposal decisions, payment/settlement recovery and decisions, planning/count/proposal/copy flows, real competing tabs, and history/capacity boundaries under the existing 8-MiB managed artifact cap. Then refresh the website source-scope review and prepare the paired database/website rollout. Current desktop/phone qualification covers expense/FX/receipt recovery and payment create/edit/undo/propose/withdraw only. Normal/native financial admission remains disabled. Local schema293, IndexedDB18, queue2 and archive22 remain unchanged. TREK v5.2.2 stays deferred."
+}

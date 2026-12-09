@@ -3,7 +3,7 @@
   "component": "website",
   "default_action": "retain_exact_git_blob_and_executable_bit",
   "required_map_profile": "maplibre-only-v1",
-  "scope_review_source_commit": "56c61bd1880ef2d9cb27e4f2d80efa0c434d497c",
+  "scope_review_source_commit": "728df2c0ae9e99dde918f34e2237820d88291da1",
   "scope_decision": "Retain the complete website/client/API/build source. Exclude only this exact reviewed private backend and operational-plan set. No backend licence grant or production activation is inferred.",
   "mandatory_prefixes": [
     "client/",
@@ -34,7 +34,7 @@
     "scripts/family/website-source-publication-policy.json",
     "scripts/family/website_component_source.py"
   ],
-  "exclusions_sha256": "5821ed48047d31969cd33e7efe3e9f9e97b99ccd437202348171707f538b2c4c",
+  "exclusions_sha256": "5a270dec22e45c2f4b5078b4861d94ab17a5f29cc37ec855cfee059fe95af084",
   "exclusions": [
     {
       "path": ".cursor/plans/existing-family-backend-integration.plan.md",
@@ -165,8 +165,8 @@
     {
       "path": "docs/backend-origin/local-patches.json",
       "mode": "100644",
-      "bytes": 6447,
-      "sha256": "0b406e36b8b17b8116d755592400ad78e4962f24282fa4560292eba89d164dad",
+      "bytes": 10488,
+      "sha256": "e4047b773eb011dcceb0b9342bef72271ca96df52f8bf5983fd064efb9d5bb74",
       "reason": "separate_private_backend_component"
     },
     {
@@ -186,22 +186,22 @@
     {
       "path": "docs/backend-origin/patches/export-attempt-fence-guards-test-ts.patch",
       "mode": "100644",
-      "bytes": 1913,
-      "sha256": "e45f995c204b32878ea1000de8d566e4e07298582ec329fa38d5bc1d5b6a2156",
+      "bytes": 3158,
+      "sha256": "40cc709ee28d5cb926f0e1d5ff220a2a915abb31ac9ed995347e097e01e8be81",
       "reason": "separate_private_backend_component"
     },
     {
       "path": "docs/backend-origin/patches/export-attempt-fence-guards-ts.patch",
       "mode": "100644",
-      "bytes": 1022,
-      "sha256": "63b246a715382b13eeee62d63a58653561d948d4b209fe7fa82f626e8d3e3682",
+      "bytes": 2094,
+      "sha256": "fb55e846669aa1cb7102605e48eacea2cb61723553ea5c6d0befc14015502ec6",
       "reason": "separate_private_backend_component"
     },
     {
       "path": "docs/backend-origin/patches/export-attempt-fence-index-ts.patch",
       "mode": "100644",
-      "bytes": 6008,
-      "sha256": "c9c3841989800daf815c5a69e71458aa1a2ef1c24a1e6a9fdebd97d8a6af821b",
+      "bytes": 6053,
+      "sha256": "586e864da570d7a7d06d8148a6cea99d64de1ab2666e8fc5d6243c612ebda225",
       "reason": "separate_private_backend_component"
     },
     {
@@ -244,6 +244,41 @@
       "mode": "100644",
       "bytes": 8493,
       "sha256": "0979a13a26f7910c3dd1c4df5b2aec2890b99d3a9a4443b542d593d2da97318c",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "docs/backend-origin/patches/storage-cleanup-README-md.patch",
+      "mode": "100644",
+      "bytes": 3441,
+      "sha256": "e2a2167307f1968c3e401c223a7f566bcb6966b5a58a819b24299393e2468cd5",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "docs/backend-origin/patches/storage-cleanup-config.patch",
+      "mode": "100644",
+      "bytes": 365,
+      "sha256": "7682a7c0897e25be73c692dfd3c133369878a5feb1a6784c866a5c1906476147",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "docs/backend-origin/patches/storage-cleanup-index-ts.patch",
+      "mode": "100644",
+      "bytes": 3651,
+      "sha256": "13bcd449eae512f9b4db96c5b261454e004ae50e49cfad48d10b96543b7e8e3a",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "docs/backend-origin/patches/storage-cleanup-worker-test-ts.patch",
+      "mode": "100644",
+      "bytes": 17610,
+      "sha256": "6d65b9f60c0d8ecf18b60973fb35ce41d13e801613b2b05c71a62bb0acd883e3",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "docs/backend-origin/patches/storage-cleanup-worker-ts.patch",
+      "mode": "100644",
+      "bytes": 10217,
+      "sha256": "2e92c2abfb01522c55e1f7263857d0afdaa24128924d02cceba642c8e66ae3ad",
       "reason": "separate_private_backend_component"
     },
     {
@@ -314,6 +349,195 @@
       "mode": "100644",
       "bytes": 2244,
       "sha256": "20e7882bdafdb4e1a97f199fa3d5bf75b39f172ee926241d0dbba9bf32b45edb",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "docs/backend-origin/release257-migrations.json",
+      "mode": "100644",
+      "bytes": 8533,
+      "sha256": "ab8fcc160cbe0d6e2d07fb2dd6bc0621b559113f6e7fe937076a445d74066cbb",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "docs/backend-origin/release259-migrations.json",
+      "mode": "100644",
+      "bytes": 639,
+      "sha256": "01869a7ef93fb32bcf4ec2a02d4c73f9bb02a16ff8fa48ce41194d3e599b4656",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "docs/backend-origin/release260-migrations.json",
+      "mode": "100644",
+      "bytes": 528,
+      "sha256": "aa719a190d47a7f14c8fdf8709698092b26c3b8a72260fe1cd320c1e50ba0de3",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "docs/backend-origin/release261-migrations.json",
+      "mode": "100644",
+      "bytes": 553,
+      "sha256": "e140b3933bd2c24703bc2c0bbfabe11b68dc22afe0e79d3018e8e71618f6018c",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "docs/backend-origin/release262-migrations.json",
+      "mode": "100644",
+      "bytes": 584,
+      "sha256": "ce8ca44a06f2bd26cab8f231857a6dc243f49cfaeda5d9c6af887d8f5fa6477b",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "docs/backend-origin/release263-migrations.json",
+      "mode": "100644",
+      "bytes": 640,
+      "sha256": "03058d0d2f12665434268ecabe63487090eb8054e0312a137931bf14fc8f4d6a",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "docs/backend-origin/release264-migrations.json",
+      "mode": "100644",
+      "bytes": 639,
+      "sha256": "f6ef2d23039b5c7eb853739b05e404bf1a6a4b649f1ff5f60273f9f32ab4a742",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "docs/backend-origin/release265-migrations.json",
+      "mode": "100644",
+      "bytes": 545,
+      "sha256": "b2efea07a2418a69a52a813539077293f1a2c1907c5e8017d296a791de8e949a",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "docs/backend-origin/release266-migrations.json",
+      "mode": "100644",
+      "bytes": 519,
+      "sha256": "47c7333a62857a6b5964bd0d1428b675ad6aad6e2ed4802f3ed24dabf24b9acf",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "docs/backend-origin/release267-migrations.json",
+      "mode": "100644",
+      "bytes": 540,
+      "sha256": "8bb610eb2d1f094ac9b2b56823dc12eb7c7a1bb8d9debc2a39d4b2d21ca3c5ff",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "docs/backend-origin/release268-migrations.json",
+      "mode": "100644",
+      "bytes": 629,
+      "sha256": "db2243f10399873a4563e5be991542cf3125bdf342c08f6fbd94665975bb81ec",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "docs/backend-origin/release269-migrations.json",
+      "mode": "100644",
+      "bytes": 542,
+      "sha256": "dd8844b3b94fec3121d138f6cde2bd9c3b1aa173cbe222bf589a7815020c1aea",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "docs/backend-origin/release270-migrations.json",
+      "mode": "100644",
+      "bytes": 616,
+      "sha256": "70d180decbed77dcf3874d79f894a1d91a72bee5e1b20f427c9459401c978c60",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "docs/backend-origin/release271-migrations.json",
+      "mode": "100644",
+      "bytes": 529,
+      "sha256": "65e5d687c968186cdae43fb826bfa2cef7b5c566aaf0567363a1e4f515f8e5d2",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "docs/backend-origin/release272-migrations.json",
+      "mode": "100644",
+      "bytes": 596,
+      "sha256": "0655c5aa34d4104cfdd87a76949ae79cabe3313cd0befc75bb1df8139dcac072",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "docs/backend-origin/release273-migrations.json",
+      "mode": "100644",
+      "bytes": 552,
+      "sha256": "6c8abc30f1cbc6f037f91925f58966f902ecc245f2d3bd3843ca8d17dea67c8a",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "docs/backend-origin/release274-migrations.json",
+      "mode": "100644",
+      "bytes": 585,
+      "sha256": "74b108770e5b9122d65d328b9334d4db24ae48e1bceed55bfe8ad13425ec2c50",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "docs/backend-origin/release275-migrations.json",
+      "mode": "100644",
+      "bytes": 532,
+      "sha256": "2f19ac689c7dd9344b06f905ed5201c72ac1ce4927de7caeab175fbd39d35b65",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "docs/backend-origin/release297-migrations.json",
+      "mode": "100644",
+      "bytes": 7949,
+      "sha256": "2852dbf0b58e9a7d6aaf453c7da647e7a626a8f7af010a89b3a3e4cc51a0ff98",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "docs/backend-origin/release298-migrations.json",
+      "mode": "100644",
+      "bytes": 8349,
+      "sha256": "996ac8e21e4c6db497e4dbaa6996fa17ceae7296da314c26134e3814b0634a83",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "docs/backend-origin/release299-migrations.json",
+      "mode": "100644",
+      "bytes": 8776,
+      "sha256": "6cb8cd70ad4866e99aff3d0711156066939651872c12020c7811d15d0fae330c",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "docs/backend-origin/release300-migrations.json",
+      "mode": "100644",
+      "bytes": 9132,
+      "sha256": "e924489919bc377e45c90c4cea9c15648fbf50c3b2b8e14f4522969004a5c295",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "docs/backend-origin/release301-migrations.json",
+      "mode": "100644",
+      "bytes": 9470,
+      "sha256": "6f39b497341af721490ce8c49ea6fa2e9db7655d99fc3d68ce7981ab0df00908",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "docs/backend-origin/release302-migrations.json",
+      "mode": "100644",
+      "bytes": 9842,
+      "sha256": "6de7e76ed46fd39df6aba94e441e482901c6687c004d26c3aec411fd53df0205",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "docs/backend-origin/release303-migrations.json",
+      "mode": "100644",
+      "bytes": 430,
+      "sha256": "f6ca14398a18434a69691ea3b223bca904165b1f12a1f2ac488c82268d4c7f4c",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "docs/backend-origin/release304-migrations.json",
+      "mode": "100644",
+      "bytes": 536,
+      "sha256": "5a0c6cd07cc27ebd58878dbfc15a2c692c064fd12bb9a7c2db72a9793ac2bdf6",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "docs/backend-origin/release305-migrations.json",
+      "mode": "100644",
+      "bytes": 535,
+      "sha256": "c06ed8f223fc9eb222f5e7ccfe057cb6d11ab6daa4ea5d4cda59aa76d37f8f78",
       "reason": "separate_private_backend_component"
     },
     {
@@ -1367,10 +1591,80 @@
       "reason": "separate_private_backend_component"
     },
     {
+      "path": "scripts/backend/build_author_app303.py",
+      "mode": "100644",
+      "bytes": 7766,
+      "sha256": "4a0673af4f610937980d27629b6b551e22561d80f214a39a3cb298cca86528bc",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/build_copy_app302.py",
+      "mode": "100644",
+      "bytes": 7632,
+      "sha256": "6b9349af467dc977f1232cf1c14619d4cd0e2e37589acf011cff5c5f1cc76dcc",
+      "reason": "separate_private_backend_component"
+    },
+    {
       "path": "scripts/backend/build_edge_sdk.mjs",
       "mode": "100644",
       "bytes": 4836,
       "sha256": "67d04e3ccbbdbff7f8229b97958a99146bc73d04d73067a11b6efe462f535d29",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/build_fx_copy_app275.py",
+      "mode": "100644",
+      "bytes": 7369,
+      "sha256": "2e1280e4475babcc04b8b6958a74c6e92567da3ad14a5f1ad2165338c46e4b9a",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/build_history_app303.py",
+      "mode": "100644",
+      "bytes": 7861,
+      "sha256": "761af978a2ec81db8fb0d5ddaa5f4ebb5c3a11b2b022be25fb26538317518e12",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/build_https_costs303.py",
+      "mode": "100644",
+      "bytes": 8073,
+      "sha256": "24be3268ab4941867bfbf978900a726b87fb6037e2359c6714a93c21c643cb82",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/build_https_costs305.py",
+      "mode": "100644",
+      "bytes": 8314,
+      "sha256": "92095c10d7d6e9993070f990dff43d21709da5b3d8d9d20c7c8032ff229140ff",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/build_payments_app302.py",
+      "mode": "100644",
+      "bytes": 7607,
+      "sha256": "84988d25b6088b51a7d0dff84c214195ff3a60d0702a9e4672da34d33de21eb8",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/build_receipt_app267.py",
+      "mode": "100644",
+      "bytes": 7061,
+      "sha256": "3b9e960548136a28e0d8e673c9c869bbf5e2dcb915d442b5776e2ef39a824e95",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/build_removal_app301.py",
+      "mode": "100644",
+      "bytes": 7586,
+      "sha256": "c0b33dc09202c057bc8103eccaefede8f4a621fa0120fef57c7f1bb54178c035",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/bundle_services266_browser.mjs",
+      "mode": "100644",
+      "bytes": 28347,
+      "sha256": "0812916e30385c2747e7552f2bbe9da6b5b82ee6b112add4998dbadb6c0627d0",
       "reason": "separate_private_backend_component"
     },
     {
@@ -1434,6 +1728,258 @@
       "mode": "100644",
       "bytes": 12785,
       "sha256": "2193286ae0e2fc155176f2440e6401cc0df1dcf58333ff75d2002b50b857c068",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/cleanup250_readiness.py",
+      "mode": "100644",
+      "bytes": 8098,
+      "sha256": "e4666650f85a2f5cc59a9da76fe39dcbd43ad7db4c927d1e1a3dcd99dd8b03b2",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/cleanup250_readiness.test.py",
+      "mode": "100644",
+      "bytes": 7238,
+      "sha256": "9a9402507409b5f8a417cd67dbdd68191071740e9ada23c7fde64be2a53a8e4f",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/cleanup251-command-catalog.json",
+      "mode": "100644",
+      "bytes": 1139666,
+      "sha256": "2fe4b7b699124dcd5facb61b863d79ef81e9f4bbf72c390950af56521a10ca2a",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/cleanup251_canary.py",
+      "mode": "100644",
+      "bytes": 5416,
+      "sha256": "fe0a8708c522039e155414c59b6682dca55eb6c2de02c6ae0a23da72522dda75",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/cleanup251_catalog.py",
+      "mode": "100644",
+      "bytes": 7153,
+      "sha256": "8ad27216ae226db54179ce58b542bbcae4e6899a91099900951677121a999db2",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/cleanup251_catalog.test.py",
+      "mode": "100644",
+      "bytes": 5136,
+      "sha256": "41cb41d0cd503769dd740b3a597a1d9131d0a426e0e42937e28d56c45ae2f787",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/cleanup251_controller.py",
+      "mode": "100644",
+      "bytes": 16283,
+      "sha256": "f45f94a5e11328162caf76e8829cda047d97bff604ce8279459856c47b07f92d",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/cleanup251_edge_artifact.py",
+      "mode": "100644",
+      "bytes": 9899,
+      "sha256": "c968d53e9faff67a00b33ffc440d7dda1cc772f90e09dcb675570313a1915cd3",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/cleanup251_edge_artifact.test.py",
+      "mode": "100644",
+      "bytes": 6368,
+      "sha256": "ab4547436883ce88e7772a2165a6557bf5c2d2c931d7b2a4e8ebe9fd13e5a82a",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/cleanup251_followup.py",
+      "mode": "100644",
+      "bytes": 3634,
+      "sha256": "1f90f6a79736f49cfc8970dc69a2ffbc7563ae5aaac891766e22accc3a04d05d",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/cleanup251_followup_controller.py",
+      "mode": "100644",
+      "bytes": 8696,
+      "sha256": "7f6a4c2ce63bdc3e04180a864709d78b8f7199b7693cb14eea8a4bf7e7e92b28",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/cleanup251_hosted_io.py",
+      "mode": "100644",
+      "bytes": 14963,
+      "sha256": "09cdbd488fb3fc7d5f6934c4f1485c833f3fb67e74d6aacee7019e91a4e8801d",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/cleanup251_operations.py",
+      "mode": "100644",
+      "bytes": 11718,
+      "sha256": "6c8cc2f94762b4edceaa60c079c1fa7e06c17d3adccac418e219126a334d8a7d",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/cleanup251_operations.test.py",
+      "mode": "100644",
+      "bytes": 11437,
+      "sha256": "964acd9e4c67f35502bf295f9e75e8ec5763f2034d550ce3d1861f9b683d8e3f",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/cleanup251_package.py",
+      "mode": "100644",
+      "bytes": 8215,
+      "sha256": "6020c4ac2733258482b9077b09ed393a475ed1bbff34668276ff3c3b2705536a",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/cleanup251_package.test.py",
+      "mode": "100644",
+      "bytes": 5420,
+      "sha256": "21e048dad173eaea0d84e6e1dc771b039ff1a3c8c151480388091efc29e76d4f",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/cleanup251_policy.py",
+      "mode": "100644",
+      "bytes": 11585,
+      "sha256": "7e7e4cdca819cd7ec674724aa1c652a0135f629c72c1237166c6eb245e011ab6",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/cleanup251_policy.test.py",
+      "mode": "100644",
+      "bytes": 4389,
+      "sha256": "a184dd71f60104f57774f7946613f0b59c8a85f95ac819dae65d034da7154eb9",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/cleanup251_recovery.py",
+      "mode": "100644",
+      "bytes": 14363,
+      "sha256": "66f6bb0f7d541fb6a312a4c90f6e9dc2e6558f51c101b68f6cd39a1a3cbe140c",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/cleanup251_recovery.test.py",
+      "mode": "100644",
+      "bytes": 6969,
+      "sha256": "a61764a5261dff02b156e17638b6d69f884caaaf879412ebed1ece0cc9679f3b",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/cleanup251_transport.py",
+      "mode": "100644",
+      "bytes": 10767,
+      "sha256": "284c0e8780e77b8e7a0cfaac9834ad7e62cdb955c142f20eed325cdddc17f228",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/cleanup252-catalog.json",
+      "mode": "100644",
+      "bytes": 396271,
+      "sha256": "ec0995b1e63a47bf7061d66f4b2a206215e4943f43eb009b89dfc3192c9b987d",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/cleanup252_activation.py",
+      "mode": "100644",
+      "bytes": 27023,
+      "sha256": "2ebe3284f6c5e0bce750e10400331e0bb4c825cab59dad4e57d25bc384a19267",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/cleanup252_activation.test.py",
+      "mode": "100644",
+      "bytes": 2757,
+      "sha256": "0495a4ca957ab9cbe831af26ef76ad8a84a0dba09aa0339c6e604e23e4d0db30",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/cleanup252_candidate.py",
+      "mode": "100644",
+      "bytes": 6825,
+      "sha256": "94ed7b1b3e449813479fde96c5a138c68307c4ee3d0dbd9d36adaa0168cb5d47",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/cleanup252_candidate.test.py",
+      "mode": "100644",
+      "bytes": 4387,
+      "sha256": "e30582c4155dde62e5dda5416998c012b87d20398934df0e3df0b54e9032f7ed",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/cleanup252_catalog.py",
+      "mode": "100644",
+      "bytes": 3282,
+      "sha256": "d8dabbe4072450065f4f788778419aff132ef6a0225891c75d68f54d863f126b",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/cleanup252_controller.py",
+      "mode": "100644",
+      "bytes": 12120,
+      "sha256": "9450438210ca5953a258325897234e8e87fc19442ca9b660ab8b14e81a7f4815",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/cleanup252_controller.test.py",
+      "mode": "100644",
+      "bytes": 2060,
+      "sha256": "03a5676186835d158a152e2b52e5b0d15c1ffe159d64c4a1e7741e04e17adaf7",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/cleanup252_installed.py",
+      "mode": "100644",
+      "bytes": 2450,
+      "sha256": "c19f24b4abed9ea45c4b28123c66ef45b9793dbc27a0797bd41b7a1723222052",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/cleanup252_operations.py",
+      "mode": "100644",
+      "bytes": 4871,
+      "sha256": "8c47a02fef369025d5601f5445d5549665da9ee0c2c6fe764e372a11b8093fd6",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/cleanup252_recovery.py",
+      "mode": "100644",
+      "bytes": 12525,
+      "sha256": "5cab0db6ee1a3c744a2f98f11193e7bdfb926d6815062ac122af363ee8efba49",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/cleanup252_recovery_inputs.test.py",
+      "mode": "100644",
+      "bytes": 3242,
+      "sha256": "94382a33c9d93fc37b5551fc2ff05380070a055f83cc37485891e3c5e66a5a4e",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/cleanup252_scheduler.py",
+      "mode": "100644",
+      "bytes": 7621,
+      "sha256": "beef8db98638846bf658b40cae379b68cf35a8a40985f821090dbd84a332a9ca",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/cleanup252_scheduler.test.py",
+      "mode": "100644",
+      "bytes": 1308,
+      "sha256": "d36b2c32912d02888656e8d5560b6654fbf7d33746bd5fe0bc43f519625968b0",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/cleanup252_transport.py",
+      "mode": "100644",
+      "bytes": 10763,
+      "sha256": "b3fec1fe264b06af76dab378c9c1e0038da6b85810204cbbe55ba851a050d996",
       "reason": "separate_private_backend_component"
     },
     {
@@ -1556,6 +2102,34 @@
       "reason": "separate_private_backend_component"
     },
     {
+      "path": "scripts/backend/expense-money-iso4217.json",
+      "mode": "100644",
+      "bytes": 2676,
+      "sha256": "98826534140c9e6ccb8fb9958cb658cbbe3b5d22ab6c3147fd6daec061b5efe2",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/expense_planner259_browser.mjs",
+      "mode": "100644",
+      "bytes": 16784,
+      "sha256": "04831100999ecd542362f94ae47b56399424c2cea772fe37e64bddba363c481c",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/expense_services258_browser.mjs",
+      "mode": "100644",
+      "bytes": 12350,
+      "sha256": "1e9a09f5f7219f36669b9e4e4ea31f044bf4feee76a9eff31ee8d78ce46d2609",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/export_collector302.test.py",
+      "mode": "100644",
+      "bytes": 3223,
+      "sha256": "51734dd347a0bfdb1977a7418c90fc67922aa4009df8830e42f8586e227b5b80",
+      "reason": "separate_private_backend_component"
+    },
+    {
       "path": "scripts/backend/file_http.py",
       "mode": "100644",
       "bytes": 15737,
@@ -1574,6 +2148,55 @@
       "mode": "100644",
       "bytes": 8798,
       "sha256": "37f8ef8d356b0b02892390526be57b00e77a12bbe890425598b0029d5a3ba1fd",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/files249_mobile_browser.mjs",
+      "mode": "100644",
+      "bytes": 19181,
+      "sha256": "ab5440a60440d1d310c6ff3259f36dbd1f10fdf171e6ca6ee82c03480bf179b4",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/files249_mobile_browser_settled.mjs",
+      "mode": "100644",
+      "bytes": 19644,
+      "sha256": "d1f8c2c112507b40c4cf95941212870aa32e09cb106238e0814101856d661893",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/files249_mobile_qa.py",
+      "mode": "100644",
+      "bytes": 7176,
+      "sha256": "60d6392c4f44908f8e9eda1cf36e2cf9b2666f6fd0ac51bd9ef39ace1ccc948f",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/files249_mobile_qa.test.py",
+      "mode": "100644",
+      "bytes": 2036,
+      "sha256": "e79af8fd8e0649b50a9de98d61ba0eb061d4880cb3ff3a43f1283bd600c4b4bf",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/files249_mobile_qa_settled.py",
+      "mode": "100644",
+      "bytes": 7184,
+      "sha256": "07af0c6a63da14f77b343d5c9c6502a843445614159fd6c7551be8f9cabfa50c",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/files249_mobile_website.py",
+      "mode": "100644",
+      "bytes": 21958,
+      "sha256": "1f589f4daf4c44a8572d6ba5d9d500968bbb8d8ee080c645a470361afad14197",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/files249_mobile_website.test.py",
+      "mode": "100644",
+      "bytes": 4226,
+      "sha256": "635fd424b3ebe40a3740040c75bf1874bfeec1c324bf5a1e09f882b1aa97f84f",
       "reason": "separate_private_backend_component"
     },
     {
@@ -1665,6 +2288,27 @@
       "mode": "100644",
       "bytes": 9867,
       "sha256": "c13bcc6505d523e0cd1c862bb5dfe91a67ef62160590dd131acabc2f144c0974",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/receipt_app267_browser.mjs",
+      "mode": "100644",
+      "bytes": 15199,
+      "sha256": "9ae5eeaf20818cacaeecab614d2d4f689b1e86fa74a5a9b19794dcaaeaa013f9",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/receipt_interruptions267_browser.mjs",
+      "mode": "100644",
+      "bytes": 17225,
+      "sha256": "b777a77a66f2f6a99fadea64da25159ad277776c930eeb3d31cdeea1b47b6e35",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/receipt_planner262_browser.mjs",
+      "mode": "100644",
+      "bytes": 17622,
+      "sha256": "78f4dc5d9f170ba185fdd40a2fa928a9ee6f867f6655ac659932022acc6b9b6d",
       "reason": "separate_private_backend_component"
     },
     {
@@ -2944,15 +3588,15 @@
     {
       "path": "scripts/family/check-backend-import.py",
       "mode": "100644",
-      "bytes": 4901,
-      "sha256": "bc8229a3d516c888fb9e863acee9f21d1aed0dae2c1ff70619adab26bcc3a00c",
+      "bytes": 4944,
+      "sha256": "f3ad098ed32b858c99ee21a54da5d7e5f5667857d78f70fb4aa931e46fc69ee1",
       "reason": "separate_private_backend_component"
     },
     {
       "path": "scripts/family/check-backend-import.test.py",
       "mode": "100644",
-      "bytes": 3053,
-      "sha256": "6d4e44daf06a9e9727b60bd12bf5b7e178386ce97a62c55b0cc415b37cfe7536",
+      "bytes": 3836,
+      "sha256": "1e151750137fa56763dce3800e990a15afcc8c79433c125f4ce859dc35b0c6ed",
       "reason": "separate_private_backend_component"
     },
     {
@@ -3028,8 +3672,8 @@
     {
       "path": "supabase/config.toml",
       "mode": "100644",
-      "bytes": 1352,
-      "sha256": "b547cfb7ef4184e34fd812d41c60eacdf10983c879516ae737b26b918fc2ccd1",
+      "bytes": 1480,
+      "sha256": "47cef21f770bd831e1d3f334b0266606df543e7c39755031886abe142ca8b94f",
       "reason": "separate_private_backend_component"
     },
     {
@@ -3098,22 +3742,50 @@
     {
       "path": "supabase/functions/dispatch-family-exports/guards.test.ts",
       "mode": "100644",
-      "bytes": 2523,
-      "sha256": "26153d1f13f460f27be2beea9fb391babc52acb9af3b6b493b868ff876c8e542",
+      "bytes": 3582,
+      "sha256": "e22fc43f7d9fda9c617e982816791ac08529abb616162e4345c3e6bd695f9830",
       "reason": "separate_private_backend_component"
     },
     {
       "path": "supabase/functions/dispatch-family-exports/guards.ts",
       "mode": "100644",
-      "bytes": 1821,
-      "sha256": "f4fe4e808eaef0063f254c617f4776bfd86ab9ae4314a0c643e79b1ad727b1ce",
+      "bytes": 2306,
+      "sha256": "62ad0bf8e6e0743f9c7f75c4c1753adc467508fbaee81a8e20c224eb82250af3",
       "reason": "separate_private_backend_component"
     },
     {
       "path": "supabase/functions/dispatch-family-exports/index.ts",
       "mode": "100644",
-      "bytes": 4727,
-      "sha256": "9f5fe7a76280dc4e3ff57d919c98dd7b85be688572620d27d62efe741aa7d352",
+      "bytes": 4679,
+      "sha256": "d4a2799d7c417bb8cb244ca7953554414e2ec7d9f2e156a8694e147d741e9245",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/functions/dispatch-normal-storage-cleanup/README.md",
+      "mode": "100644",
+      "bytes": 1957,
+      "sha256": "66a61a7306807047cb4daffff31db4cbc349e4d4693a74b97e4e598491eabd3e",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/functions/dispatch-normal-storage-cleanup/index.ts",
+      "mode": "100644",
+      "bytes": 1652,
+      "sha256": "fa373ba938b13bc0cd1db09d226096527024a002962af8b2a21a4db13b6524a7",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/functions/dispatch-normal-storage-cleanup/normal.test.ts",
+      "mode": "100644",
+      "bytes": 4626,
+      "sha256": "9a1ca381c79a7faf54415701ca1184fbe49e7db9b8095e9ef19ebfb8b3685d06",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/functions/dispatch-normal-storage-cleanup/normal.ts",
+      "mode": "100644",
+      "bytes": 3237,
+      "sha256": "808c3489357b2a904bef8fdabceaf3f5a6165d2d6320117d90f2ecf495b1bfc0",
       "reason": "separate_private_backend_component"
     },
     {
@@ -3145,10 +3817,38 @@
       "reason": "separate_private_backend_component"
     },
     {
+      "path": "supabase/functions/dispatch-scoped-storage-cleanup/README.md",
+      "mode": "100644",
+      "bytes": 2560,
+      "sha256": "87a5f846a3713ed70797bdab279933ccc27c639b78624dd397b9bd647bad54e5",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/functions/dispatch-scoped-storage-cleanup/index.ts",
+      "mode": "100644",
+      "bytes": 2611,
+      "sha256": "56550551365617e8136c2b8483e3c1d0a6444a72bb4a22e1a02463f7a0ef071a",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/functions/dispatch-scoped-storage-cleanup/scoped.test.ts",
+      "mode": "100644",
+      "bytes": 6369,
+      "sha256": "5feb43026a7123eddd3db28883da138dfe6fc422c10b693e460e09fe25a84953",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/functions/dispatch-scoped-storage-cleanup/scoped.ts",
+      "mode": "100644",
+      "bytes": 4197,
+      "sha256": "cccb3ab717b4cf0ca9fab5e65272c22d5a8b4d9943a43c84ea801ba2e7430506",
+      "reason": "separate_private_backend_component"
+    },
+    {
       "path": "supabase/functions/dispatch-storage-cleanup/README.md",
       "mode": "100644",
-      "bytes": 2504,
-      "sha256": "c3878d86bde0a6706436e1f533745d98cf67eeeea5dbf29db6a27eba70821794",
+      "bytes": 3466,
+      "sha256": "4b56e63cbfd993f3f8334aebd90547753bc1d3e45c88e15432b8e8e6778e1789",
       "reason": "separate_private_backend_component"
     },
     {
@@ -5049,6 +5749,398 @@
       "reason": "separate_private_backend_component"
     },
     {
+      "path": "supabase/migrations/20261205172051_family_cleanup_storage_policy_guard.sql",
+      "mode": "100644",
+      "bytes": 5062,
+      "sha256": "1c3118f7b9002c0da9210004bacfd9662db4f013151880d319346f7d75d2dd31",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261205175621_family_scoped_cleanup_canary.sql",
+      "mode": "100644",
+      "bytes": 15420,
+      "sha256": "70c636927c02e04bae7835facd1345d4a9fab214d90f2f484a71dce02c5d5496",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261205212728_family_normal_cleanup_policy.sql",
+      "mode": "100644",
+      "bytes": 27228,
+      "sha256": "2a34cfc10f516250eb93d505cc1645c2f3e3ad3d92d8062e7c920fab5af3c81c",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261205233847_family_expense_money_foundation.sql",
+      "mode": "100644",
+      "bytes": 10057,
+      "sha256": "dd4d5d938a46a7f778d80abaa34d255b6bf764b14ba105a1dc2b75379eb52246",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261205235701_family_exact_expense_aggregates.sql",
+      "mode": "100644",
+      "bytes": 36342,
+      "sha256": "7d82f56723ebc94f56a8342f317ae9feb8159b3e80625686957d21e083388a35",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261206003735_family_observed_expense_commands.sql",
+      "mode": "100644",
+      "bytes": 50606,
+      "sha256": "30865e36f845992134b47c4818d25696be98a5f9d3e01f66867772759877691a",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261206015249_family_coherent_expense_snapshot.sql",
+      "mode": "100644",
+      "bytes": 8639,
+      "sha256": "9e38b1f8a0684e9f317087f316b147f39c385dc63dc8b945a9322873f325fa52",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261206034516_family_expense_caller_contracts.sql",
+      "mode": "100644",
+      "bytes": 19105,
+      "sha256": "3e6be40fe080cf9c961db46c1a1e77e5f034fa504cf6b6e51552ecd786b9647f",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261206063632_family_exact_financial_exports.sql",
+      "mode": "100644",
+      "bytes": 15555,
+      "sha256": "105719303c10c0a69734df998d4868d08a3444c15f8fdef4240ba2489f4c4eb6",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261206074143_family_deferred_expense_integrity.sql",
+      "mode": "100644",
+      "bytes": 4074,
+      "sha256": "3f7e83fb1a698dfecb1f9849b04f1d4928697ff80f94b46f40ce4c8ef1ecefb4",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261206082155_family_expense_receipt_foundation.sql",
+      "mode": "100644",
+      "bytes": 11687,
+      "sha256": "7ad37a1fcf6125fd4287e8f5bb4ac1269102362cda40264705d7072298f86c94",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261206084337_family_receipt_expense_snapshot.sql",
+      "mode": "100644",
+      "bytes": 5086,
+      "sha256": "765a75041aeabf2f192abb0614bc0fee088277ab091a73d1683a22fffffbc5b7",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261206091314_family_observed_receipt_commands.sql",
+      "mode": "100644",
+      "bytes": 38862,
+      "sha256": "8c2dbafae57b9545d4e7173d68806a2eb16744cbafe98f6bd516d30e5741699c",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261206111745_family_receipt_portability.sql",
+      "mode": "100644",
+      "bytes": 10042,
+      "sha256": "c4190cc6d4adbe95b33995600eab861fbf14018cc04ca2bc5585e9ce7bf98f7f",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261206124037_family_compound_expense_receipts.sql",
+      "mode": "100644",
+      "bytes": 30966,
+      "sha256": "d550fabbbf4ad16540300d45d16c9bab717771cbcebd63431db66b39577fe516",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261206141116_family_bundle_upload_preflight.sql",
+      "mode": "100644",
+      "bytes": 3791,
+      "sha256": "beadf567395a6faeaaaf5a7d0619705db2b97f7e402cece24611d52fce27e560",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261206181727_family_bundle_exports.sql",
+      "mode": "100644",
+      "bytes": 7667,
+      "sha256": "927c4a0edad2c383fc4073abc89ef2032a0f5d275216af028f1652a570985e8d",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261206194923_family_receipt_bundle_rollout.sql",
+      "mode": "100644",
+      "bytes": 11574,
+      "sha256": "6816991bb5f87e14795151572c327dc2a6164c749e5a9ecf135866abd0bab4e4",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261206211325_family_expense_fx_facts.sql",
+      "mode": "100644",
+      "bytes": 20603,
+      "sha256": "0578ffeef69a059ad88f61663c2eedba009fce8114590fd7ce4936ebedc22449",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261206214123_family_expense_fx_observations.sql",
+      "mode": "100644",
+      "bytes": 18136,
+      "sha256": "cae7804898a2ff13d97ab10eb1944b0b7ca795aaa5bf5f15d98cd370ccde63da",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261206221719_family_observed_fx_commands.sql",
+      "mode": "100644",
+      "bytes": 43994,
+      "sha256": "8f56e2c0fd4398d1450854848eb58341553e862ae660b05f5f9856be344e41a6",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261206230147_family_observed_fx_deletion.sql",
+      "mode": "100644",
+      "bytes": 41477,
+      "sha256": "9f835a66fdecdeb5b0bb9dcee787707e1d95801ab62afd19b8ce964ef542e398",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261206232633_family_fx_copy_provenance.sql",
+      "mode": "100644",
+      "bytes": 17782,
+      "sha256": "92fac03eaa8efdec5aceddb4c76a865cf479101e6f9a6f26eead2557d85ba577",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261206235018_family_fx_managed_export.sql",
+      "mode": "100644",
+      "bytes": 13599,
+      "sha256": "4024f71351c2718f494992f5c43eb6b16919c15c6965ae4255002b84961ff50a",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261207002901_family_fx_api_boundary.sql",
+      "mode": "100644",
+      "bytes": 13813,
+      "sha256": "70132cb946b0457ec4ad79ade3d3b9f7292db041cc6c8e9dc2b5a75820aee543",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261207063457_family_scoped_fx_copy_boundary.sql",
+      "mode": "100644",
+      "bytes": 4710,
+      "sha256": "ef517413002fe6df6c83d53e69542e832b52acab601f70f9a4e1bad1f36ea5b9",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261207095033_family_fx_cancellation_constraint_boundary.sql",
+      "mode": "100644",
+      "bytes": 2572,
+      "sha256": "be02e69891270cbce95485b40fe68ad5b48068186fcc7faae6ae6290e3145abf",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261207110338_family_qualified_expense_files_read_admission.sql",
+      "mode": "100644",
+      "bytes": 6242,
+      "sha256": "95d7765bbf57e8cdd0f172bf2862030934fe94f9d0adf93ea98b070f704eb535",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261207113346_family_settlement_history_references.sql",
+      "mode": "100644",
+      "bytes": 5598,
+      "sha256": "eb0d1d1714834c5daaeb664250d501f928c6f48d49685e4446bdb00c600480c7",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261207115316_family_exact_payment_snapshot.sql",
+      "mode": "100644",
+      "bytes": 25345,
+      "sha256": "4d61c50bfa87667baf48a2c39ac1d5dec869c14883593f7acdd1f071860b8683",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261207122732_family_lossless_payment_exports.sql",
+      "mode": "100644",
+      "bytes": 11592,
+      "sha256": "3919038def1866f409730b2d31bb13e661fae6bba96987ad2ff21b55c259ebaa",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261207125517_family_retained_individual_payments.sql",
+      "mode": "100644",
+      "bytes": 35939,
+      "sha256": "2bb1dcd765208d2141060e14ad45f47f45da80247bf93e07515f756890e14352",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261207134238_family_observed_settlement_batches.sql",
+      "mode": "100644",
+      "bytes": 46305,
+      "sha256": "b81f650e9b1fa5ef06acad4d38c579032dfe1b1cc223338aee9492c8f2294a50",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261207142001_family_payment_proposal_governance.sql",
+      "mode": "100644",
+      "bytes": 47169,
+      "sha256": "21acc644662fa2018dae7a590d3921f89bb5d55af3b77f4d5541cbaa7358fca3",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261207144622_family_settlement_proposal_governance.sql",
+      "mode": "100644",
+      "bytes": 48837,
+      "sha256": "5bbdcaa36f6d68e69a547e598c7a0eb961818e2db40e9c8527b6266d7b6f1b81",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261207201731_family_expense_planning_basis.sql",
+      "mode": "100644",
+      "bytes": 13753,
+      "sha256": "892516a261c0d3fd145cae77db0741616b503ce9b78d18c91d5f35a1c5ad3970",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261207205712_family_expense_planning_context.sql",
+      "mode": "100644",
+      "bytes": 7094,
+      "sha256": "a377bd06685116fb585df4b8f4bfec22fde7aa9cf3bca9a7678a47cb37a9c6a8",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261207211106_family_observed_expense_planning_commands.sql",
+      "mode": "100644",
+      "bytes": 29322,
+      "sha256": "68a56927ea7f31a39b16ebd3dfaad49c2d5fa411e57341412c2401f54ac85888",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261207213745_family_expense_planning_governance.sql",
+      "mode": "100644",
+      "bytes": 42765,
+      "sha256": "11c2cb4733b4bf0de7ca01096101a6990360a773894f76b2fe84b0b1a624012c",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261207221226_family_expense_planning_exports.sql",
+      "mode": "100644",
+      "bytes": 17459,
+      "sha256": "cdf15ba3dc6c44ff71bee76cf8e400b72298efb0cb6b099287c024beb76956f2",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261207223146_family_planning_copy_observation.sql",
+      "mode": "100644",
+      "bytes": 11059,
+      "sha256": "18947c78aa1a733bc9549c1fa665c88ec6217735ee354313cbe3d7b9246fa92c",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261207225135_family_planning_trip_copy.sql",
+      "mode": "100644",
+      "bytes": 37192,
+      "sha256": "3197cd3853647242905b666b57755b6bffcf36739857f9cb42850074c41a9511",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261207233454_family_planning_copy_exports.sql",
+      "mode": "100644",
+      "bytes": 19924,
+      "sha256": "0f2f821324de4f668b8b0cb28beec84ddd1adbc1380b540f1e0f6b53f925289b",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261207235644_family_planning_copy_cancellation.sql",
+      "mode": "100644",
+      "bytes": 21103,
+      "sha256": "a3426f288a8480a751d4e9dc30a3ade22d8c654f8645d82761b7d2ee32080052",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261208062428_family_expense_delete_planning_dependency.sql",
+      "mode": "100644",
+      "bytes": 8549,
+      "sha256": "2497c18aeaa18d3c87b00a9f855d924369acc6ba84b87bf7258c0e9c1e04b3c3",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261208071035_family_planning_aware_expense_delete_context.sql",
+      "mode": "100644",
+      "bytes": 8696,
+      "sha256": "da81c8ba9eff31294b145955e5f9b4d06ebd126166185cfb80fd1e0f212a0271",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261208074721_family_planning_aware_expense_removal_commands.sql",
+      "mode": "100644",
+      "bytes": 59518,
+      "sha256": "0322aa5a4e991c22b4fa9fd2b052826f8aa3528a314f608dd05a7b4a5105ba5f",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261208093853_family_planning_removal_exports.sql",
+      "mode": "100644",
+      "bytes": 21905,
+      "sha256": "d213de939bbb2aeba572ed55336d0ee8b6044684d9f4917be077ef271070bd1a",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261208110217_family_removal_copy_observation.sql",
+      "mode": "100644",
+      "bytes": 11422,
+      "sha256": "fd95c9e2131572a44af26e4d6b6ee4f7859015f87aeeb928aea43229b9ebf7ec",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261208112419_family_removal_copy_capture.sql",
+      "mode": "100644",
+      "bytes": 60024,
+      "sha256": "4a4cdd0d51ad64cf41c8fecbda32dbdf77ca824edf36a9a9f2288bafb3337f00",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261208115911_family_removal_copy_exports.sql",
+      "mode": "100644",
+      "bytes": 21791,
+      "sha256": "7008799e5d21a825c33a1958dbf7f0a5cced5bd36c5e4088e5fbbfada0527f66",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261208123652_family_removal_copy_cancellation.sql",
+      "mode": "100644",
+      "bytes": 23966,
+      "sha256": "4c18778678a67b1ce9d9f6afcb1deeab3f3db12aaf36150dda72146478d55bc6",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261208163536_family_export_collector_memory.sql",
+      "mode": "100644",
+      "bytes": 55817,
+      "sha256": "0d53e96fac932344c8d0ec9c5bb7a877cb930be73fe72284fe9cd1ef06c44460",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261208201509_family_expense_author_original.sql",
+      "mode": "100644",
+      "bytes": 7137,
+      "sha256": "9beb0d86ddac2778ba4b3c52ff5cd8886b63cbb656067ff61dfff17f133a6b3b",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261209064322_family_booking_lifecycle_exports.sql",
+      "mode": "100644",
+      "bytes": 16804,
+      "sha256": "f85129cd2dbaf5c4e944b1ceaf86c1f4f47eee6d782a0c717dbb87fc394af04e",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261209085918_family_financial_file_shared_reads.sql",
+      "mode": "100644",
+      "bytes": 10478,
+      "sha256": "80b3d1588980b81033285039c90f75dfe63b4589eb7ce4d1eded96802ab7fe55",
+      "reason": "separate_private_backend_component"
+    },
+    {
       "path": "supabase/rollback_family_booking_lifecycle_api.sql",
       "mode": "100644",
       "bytes": 2089,
@@ -5060,6 +6152,13 @@
       "mode": "100644",
       "bytes": 1705,
       "sha256": "888efb4c336fb14029c853bc796c38e5ee959f2fc772af6e404b2ac68e507544",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_booking_lifecycle_exports.sql",
+      "mode": "100644",
+      "bytes": 2748,
+      "sha256": "6f55e30a9d8805d1d75b66955cd78e4407889b8495fc0119f3898fe0365177dc",
       "reason": "separate_private_backend_component"
     },
     {
@@ -5098,10 +6197,45 @@
       "reason": "separate_private_backend_component"
     },
     {
+      "path": "supabase/rollback_family_bundle_exports.sql",
+      "mode": "100644",
+      "bytes": 2288,
+      "sha256": "86cda56cb5adf876cdb4fb2508170e15e6ac56b424a1003680d372e76a107694",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_bundle_upload_preflight.sql",
+      "mode": "100644",
+      "bytes": 2082,
+      "sha256": "390f6fb853f59ca2e5eae907db95003451f921ffef34ddc1c6d4c24220383fd3",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_cleanup_storage_policy_guard.sql",
+      "mode": "100644",
+      "bytes": 4094,
+      "sha256": "f39c9b4529ec203e5983ff0d0af6fdd0f0063a2780a605d50469a102b837d599",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_coherent_expense_snapshot.sql",
+      "mode": "100644",
+      "bytes": 1793,
+      "sha256": "0d0cec74901bbdb82684930ac891a4abc33321a98bbf60b7f8f99156c335a617",
+      "reason": "separate_private_backend_component"
+    },
+    {
       "path": "supabase/rollback_family_complete_booking_native_admission.sql",
       "mode": "100644",
       "bytes": 1092,
       "sha256": "07228ccf742e91c635eaeef2147431251180a5e96e50280ecd0fd9767467c0a5",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_compound_expense_receipts.sql",
+      "mode": "100644",
+      "bytes": 3091,
+      "sha256": "d67cca61c3536350a3098e9d135d8516ada43e476f7f07ad0ced50bed8680725",
       "reason": "separate_private_backend_component"
     },
     {
@@ -5119,10 +6253,157 @@
       "reason": "separate_private_backend_component"
     },
     {
+      "path": "supabase/rollback_family_deferred_expense_integrity.sql",
+      "mode": "100644",
+      "bytes": 1139,
+      "sha256": "ae011a4e146047b5f099bee65956b330c7e94ad6f3c83e18a12ade3fb68d2377",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_exact_expense_aggregates.sql",
+      "mode": "100644",
+      "bytes": 4853,
+      "sha256": "595a0937eaee8fd6655c8452cdb551fc7715d93eaaf9e583e80b3092f949e2e0",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_exact_financial_exports.sql",
+      "mode": "100644",
+      "bytes": 1715,
+      "sha256": "48a0312c70a613e299cecc8dd6b0f9cc2f8983239d052913dd13638cf2108b98",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_exact_payment_snapshot.sql",
+      "mode": "100644",
+      "bytes": 5940,
+      "sha256": "1a9213e3c3fccc2e862ef16d6a7e8ffafbba3b783bb2a87b444900d76040b6cf",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_expense_author_original.sql",
+      "mode": "100644",
+      "bytes": 9164,
+      "sha256": "bdc9379fb87bd5b1b61a6a99085596e1aeffae1089ac7eb5206979b76d68f63e",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_expense_caller_contracts.sql",
+      "mode": "100644",
+      "bytes": 3260,
+      "sha256": "a1c7fda7181f149256d692a1d52769ae40f578e18aed0e2962fc3b3faffb3214",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_expense_delete_planning_dependency.sql",
+      "mode": "100644",
+      "bytes": 6460,
+      "sha256": "9476ed25d58c36598475b5ed73ef90ca06646c68fb1ce01460b2c03653c1880b",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_expense_fx_facts.sql",
+      "mode": "100644",
+      "bytes": 4034,
+      "sha256": "5b9c6c4be1c7b8606a2c3d1a3d20db79ac21fdb4f60feaff2eaa4bff12555a50",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_expense_fx_observations.sql",
+      "mode": "100644",
+      "bytes": 2772,
+      "sha256": "c74bf8f100cadedb6d5a9898ae90a9eae7c6e9bc87aec5e178f02eb9aa95eae5",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_expense_money_foundation.sql",
+      "mode": "100644",
+      "bytes": 1284,
+      "sha256": "9177bc5e2a4a7b8cb5bba035ac3ec92885b4ee56444a61d27991423ed126970e",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_expense_planning_basis.sql",
+      "mode": "100644",
+      "bytes": 3196,
+      "sha256": "70a8a278354791998f0a69cd752a09aa44a42d8f9c37aef474b51ba48631f67b",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_expense_planning_context.sql",
+      "mode": "100644",
+      "bytes": 2707,
+      "sha256": "037c409354a03d0c5d1dadc9585bfa1355e2a61d211a9785d0b2787e7fffff93",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_expense_planning_exports.sql",
+      "mode": "100644",
+      "bytes": 3282,
+      "sha256": "98efefd13b859c2ee96a30412ab78ed65d68c6ea80e9e077cc384024cad4a3e0",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_expense_planning_governance.sql",
+      "mode": "100644",
+      "bytes": 4178,
+      "sha256": "800d534a661202a8f167def1dcc547a5a48e8685db5f87d5e3a637e9adf0fac2",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_expense_receipt_foundation.sql",
+      "mode": "100644",
+      "bytes": 2622,
+      "sha256": "45161808d9516cacce52604ee1a4db5f84f828ca5981ec9db64360cf6f2e4365",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_export_collector_memory.sql",
+      "mode": "100644",
+      "bytes": 3471,
+      "sha256": "975e57ca65473fd2ac3530465fd627d3caf74d6c64aad3678b1b0b8b9ea6dbf2",
+      "reason": "separate_private_backend_component"
+    },
+    {
       "path": "supabase/rollback_family_file_workspace_and_selection.sql",
       "mode": "100644",
       "bytes": 6138,
       "sha256": "d9c17513640a3e83acc32aaa7f5f207ff88a084446952d7a391420dff3a82e2b",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_financial_file_shared_reads.sql",
+      "mode": "100644",
+      "bytes": 10630,
+      "sha256": "87a6b8886d9eb5cce96c567ef900ab5269802b9fbe3a746ea9a7abaf7383f52a",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_fx_api_boundary.sql",
+      "mode": "100644",
+      "bytes": 3337,
+      "sha256": "f19fb5587746b1ad8dcde84b695bb34a26ae3f3b75376012bccbea624dd0aa37",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_fx_cancellation_constraint_boundary.sql",
+      "mode": "100644",
+      "bytes": 2573,
+      "sha256": "67338b80f1ed414f63ba5b6fe9b61fec9128defe6ec7016047d6095ff8bbfeea",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_fx_copy_provenance.sql",
+      "mode": "100644",
+      "bytes": 3432,
+      "sha256": "ed9369fa592d6ac662e5bac96b312655d382d8d48d62da34bcca2c2a2c879078",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_fx_managed_export.sql",
+      "mode": "100644",
+      "bytes": 2257,
+      "sha256": "666de7a1f0a0ed49d9e47e3980a370a911243b22b8dadcea8d8e26a510167d4a",
       "reason": "separate_private_backend_component"
     },
     {
@@ -5133,10 +6414,38 @@
       "reason": "separate_private_backend_component"
     },
     {
+      "path": "supabase/rollback_family_lossless_payment_exports.sql",
+      "mode": "100644",
+      "bytes": 2539,
+      "sha256": "f7808e8bc404c9034f6685bd93adc28a992e6939808936a4d25fe89935647012",
+      "reason": "separate_private_backend_component"
+    },
+    {
       "path": "supabase/rollback_family_named_time_zone_catalog.sql",
       "mode": "100644",
       "bytes": 6064,
       "sha256": "021f299725d490e5a2322144c010b4a21ebdd68d79ac6ff1a226b23c796a13cf",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_normal_cleanup_policy.sql",
+      "mode": "100644",
+      "bytes": 2951,
+      "sha256": "b18cd6e4cb16564205e6f6a75453925211ed6a51662c3c81a1de7674366d25ce",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_observed_expense_commands.sql",
+      "mode": "100644",
+      "bytes": 3658,
+      "sha256": "673971ce41d4e7e55cd46e2a6b16789ed01d0c902b75a216345d48f1c8778832",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_observed_expense_planning_commands.sql",
+      "mode": "100644",
+      "bytes": 4863,
+      "sha256": "0341b9f7377050e98dbf9e13415edfd55bcb796ac3c8ed871102517d945e47a7",
       "reason": "separate_private_backend_component"
     },
     {
@@ -5147,10 +6456,45 @@
       "reason": "separate_private_backend_component"
     },
     {
+      "path": "supabase/rollback_family_observed_fx_commands.sql",
+      "mode": "100644",
+      "bytes": 3876,
+      "sha256": "6a93ccd19c919bd95f8e1892c859f6933872e5b0dfe466fe17506f011488a738",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_observed_fx_deletion.sql",
+      "mode": "100644",
+      "bytes": 4075,
+      "sha256": "44fc46ea7febfe6043b3dff776f14b8399e35f32557bdcd06baba8d2eb1e67e6",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_observed_receipt_commands.sql",
+      "mode": "100644",
+      "bytes": 2920,
+      "sha256": "b4b84f6a67d0805ff8242183b9383025e70e7c214f72a0117d4fbedf289a33c9",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_observed_settlement_batches.sql",
+      "mode": "100644",
+      "bytes": 3490,
+      "sha256": "9e3fa72efb2460a364a0121400a64086968806ecd78519a406c6373ded86decf",
+      "reason": "separate_private_backend_component"
+    },
+    {
       "path": "supabase/rollback_family_observed_trip_file_commands.sql",
       "mode": "100644",
       "bytes": 976,
       "sha256": "0bb49617869ea9855e20b7e2caceb91929c473e520762d2c93d839b9b564c3bb",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_payment_proposal_governance.sql",
+      "mode": "100644",
+      "bytes": 3928,
+      "sha256": "d4c4014ad79bdab2d0fbfe478f6b9bdb23906d4612535a9ac9d93fafe7f20d67",
       "reason": "separate_private_backend_component"
     },
     {
@@ -5161,10 +6505,150 @@
       "reason": "separate_private_backend_component"
     },
     {
+      "path": "supabase/rollback_family_planning_aware_expense_delete_context.sql",
+      "mode": "100644",
+      "bytes": 2750,
+      "sha256": "89bc0ea4b95044206654537d3e53995783b75a302baef702977d0f29a1655c1b",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_planning_aware_expense_removal_commands.sql",
+      "mode": "100644",
+      "bytes": 5305,
+      "sha256": "843991711b1217aeac5755ccb1cecc27e4da1a5d40e9108396900c78a7edbd76",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_planning_copy_cancellation.sql",
+      "mode": "100644",
+      "bytes": 4896,
+      "sha256": "97e3173a154d95a4f4613d5d76a51c657f56f69e53b79ec331fe94aa0994b4e1",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_planning_copy_exports.sql",
+      "mode": "100644",
+      "bytes": 5190,
+      "sha256": "5febc95d916fd32ee51da107f8fd92d3a3b7bd04ddf013f4e98014e5be79d9c1",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_planning_copy_observation.sql",
+      "mode": "100644",
+      "bytes": 2905,
+      "sha256": "b330a2277f1cf0b990816505835a354dad4770c1a0d90249e7ed663b72390f31",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_planning_removal_exports.sql",
+      "mode": "100644",
+      "bytes": 4832,
+      "sha256": "3257b1b0852f2edb19180cf54d9d85a3856c9ddc86b16cf0163318cb1e98be17",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_planning_trip_copy.sql",
+      "mode": "100644",
+      "bytes": 6260,
+      "sha256": "9a25e22093f1e764be9430de769392f71b0aab1d5d7f391296581246dae3531b",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_qualified_expense_files_read_admission.sql",
+      "mode": "100644",
+      "bytes": 4973,
+      "sha256": "c2ad5e9b9a96cee48025c0fb61a6478a169bd0bb5ac6cbc4c6c57dc986ae2ed8",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_receipt_bundle_rollout.sql",
+      "mode": "100644",
+      "bytes": 3715,
+      "sha256": "453ada6a00b946d66384b35ff03d37a097ddfe2c3b003e0439942d6bbb19eb8e",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_receipt_expense_snapshot.sql",
+      "mode": "100644",
+      "bytes": 2087,
+      "sha256": "68542d1017efd00d63029901fed5dc012ccc1a9ded4abc13b82b7634a546436b",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_receipt_portability.sql",
+      "mode": "100644",
+      "bytes": 2426,
+      "sha256": "ea00fce8dbb7fbd3676f73e3603e88c3490441d465ac8ae1fb0398057ce5947d",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_removal_copy_cancellation.sql",
+      "mode": "100644",
+      "bytes": 4994,
+      "sha256": "1cd8a21a98295c9d2fd98bf7ddb1eb8cbc297c7178f88a7f7bf3bbaf2d152a7a",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_removal_copy_capture.sql",
+      "mode": "100644",
+      "bytes": 9084,
+      "sha256": "706cd09204e59d349e61a13f1c09de41f83a2cab1e0665210ca045413f7a6028",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_removal_copy_exports.sql",
+      "mode": "100644",
+      "bytes": 4193,
+      "sha256": "efc5cffe3729ef6b35bf1e0e49e159fb3016e28cbfe1ae27d554644462808c3a",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_removal_copy_observation.sql",
+      "mode": "100644",
+      "bytes": 3839,
+      "sha256": "1fb77322f4b90ae3687994c12c3d51b07003ddc24a015583f2fd5211081649ba",
+      "reason": "separate_private_backend_component"
+    },
+    {
       "path": "supabase/rollback_family_retained_file_cleanup_barriers.sql",
       "mode": "100644",
       "bytes": 9525,
       "sha256": "bd74588a10e5c815f824e90e79e69069339f3b20b12e71b1c3dddf52bf0aab5e",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_retained_individual_payments.sql",
+      "mode": "100644",
+      "bytes": 3269,
+      "sha256": "bfe6f9350019d6d88fc4e805d578b287f0a69fd15af60d03a11ed13b7114dda9",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_scoped_cleanup_canary.sql",
+      "mode": "100644",
+      "bytes": 1281,
+      "sha256": "ee6e011cd1a8f818f6615bcdf02a5ec3667c353391ad1446096cd24c8d8f744f",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_scoped_fx_copy_boundary.sql",
+      "mode": "100644",
+      "bytes": 2381,
+      "sha256": "17099e64445776bfe3cf800ae83483c854604711e85daa25c1c6df9f5972c9ce",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_settlement_history_references.sql",
+      "mode": "100644",
+      "bytes": 4418,
+      "sha256": "a68e903b664ce6e35b97bf45a0b16617c8dba7f94d451d148b410f2080d5da9e",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_settlement_proposal_governance.sql",
+      "mode": "100644",
+      "bytes": 4008,
+      "sha256": "7c97f63f865e77a0654532002696003128ff8ed06a7160447d87b2a8c11266d5",
       "reason": "separate_private_backend_component"
     },
     {
@@ -5399,6 +6883,13 @@
       "reason": "separate_private_backend_component"
     },
     {
+      "path": "supabase/tests/booking_lifecycle_exports304_qualification.py",
+      "mode": "100644",
+      "bytes": 20491,
+      "sha256": "bb7ba63712cfa28a0b2982ec7b1d160ce1d7b8d1abf945c04667a7966b7df679",
+      "reason": "separate_private_backend_component"
+    },
+    {
       "path": "supabase/tests/booking_lifecycle_foundation.sql",
       "mode": "100644",
       "bytes": 21088,
@@ -5553,10 +7044,108 @@
       "reason": "separate_private_backend_component"
     },
     {
+      "path": "supabase/tests/bundle_exports266.sql",
+      "mode": "100644",
+      "bytes": 11356,
+      "sha256": "8ffd2adfb305c5dd59db674308acbfa7e7d274fe306740abf27afe51f588bc96",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/bundle_exports266_qualification.py",
+      "mode": "100644",
+      "bytes": 9573,
+      "sha256": "2ea49ee4df6311054d029358bfc40687b5187c239a6807b8dcd8fc76153e4c76",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/bundle_services266_qualification.py",
+      "mode": "100644",
+      "bytes": 13986,
+      "sha256": "63f2fa85644af510584ef9bb4cb22f66e1e36cd96a5f7941b34f9e23fd590962",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/bundle_upload_preflight265.sql",
+      "mode": "100644",
+      "bytes": 9288,
+      "sha256": "fc7f832e65209395f3ba9651444a9c1393981b105201b99cdc2104573ad07074",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/bundle_upload_preflight265_qualification.py",
+      "mode": "100644",
+      "bytes": 8842,
+      "sha256": "235737f4aa9209b83cad038643e1c1040e0ff413ce957ae620ba788119bb749c",
+      "reason": "separate_private_backend_component"
+    },
+    {
       "path": "supabase/tests/category_model_prototype.sql",
       "mode": "100644",
       "bytes": 11406,
       "sha256": "4f543926a000a0538ac9aee774bd9a8b86ada2f4b07e4ea064d525827aca2ba4",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/cleanup251_atomic_qualification.py",
+      "mode": "100644",
+      "bytes": 3732,
+      "sha256": "39d4d9878f16ca153c7a958aca950605f21fdbe08be032c5a504bea850560206",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/cleanup251_operations_qualification.py",
+      "mode": "100644",
+      "bytes": 6565,
+      "sha256": "f2fc40e779b5b39097d1423fb42e96e5ba4cdeadbd02c71a6ee095dd0bd536ed",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/cleanup251_package_fixture.py",
+      "mode": "100644",
+      "bytes": 10262,
+      "sha256": "6a3161305b91cd7ee9809bbcdc86cbf9774d3ed521a48e728356897212a879b5",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/cleanup251_policy_qualification.py",
+      "mode": "100644",
+      "bytes": 7521,
+      "sha256": "f43c62cca875e29f6b61ebf6123f8270348cc5ab3941e8ca388ad62fd96e1647",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/cleanup251_provider_observation.py",
+      "mode": "100644",
+      "bytes": 10396,
+      "sha256": "52ce616de062f36bba2405466b52bc7c483a7bd93afedf1ba860b12028f08b6a",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/cleanup251_recovery_qualification.py",
+      "mode": "100644",
+      "bytes": 11312,
+      "sha256": "80b3b44ff08b7ee78fd56c3ce26d96a7a2dd7a9cc493b5362e29737d2002615b",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/cleanup252_activation_qualification.py",
+      "mode": "100644",
+      "bytes": 4528,
+      "sha256": "f3c4bf460d9f226e086d880a3889b331ee1468a591e36d18665d36eb4f169d46",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/cleanup252_normal_qualification.py",
+      "mode": "100644",
+      "bytes": 18491,
+      "sha256": "1f3fdc7544049a79ba0b38a39b1fb31f6dd97ea386ea082cdee03cefc7a5c4a0",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/cleanup252_recovery_qualification.py",
+      "mode": "100644",
+      "bytes": 15234,
+      "sha256": "f0a73377955c63a37fc20ffc6a9b1af2913951e465771e05ef4d6237e526e69a",
       "reason": "separate_private_backend_component"
     },
     {
@@ -5756,6 +7345,13 @@
       "reason": "separate_private_backend_component"
     },
     {
+      "path": "supabase/tests/copy_app302_qualification.py",
+      "mode": "100644",
+      "bytes": 13316,
+      "sha256": "ac6e28b398b6bcf4ba0a122da162c7e75147d938c033020a9eabf16d3a8b9ccb",
+      "reason": "separate_private_backend_component"
+    },
+    {
       "path": "supabase/tests/core_session_boundary.py",
       "mode": "100644",
       "bytes": 23376,
@@ -5774,6 +7370,426 @@
       "mode": "100644",
       "bytes": 14612,
       "sha256": "b8c36f2c1bcc06e6547865859d09ce3274544e6741356a2def0589b29406a1ce",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_aggregate254.sql",
+      "mode": "100644",
+      "bytes": 19636,
+      "sha256": "5fd2e83ab2da236da537b4655c47101528b40150e620417c5a0012540ca8d46f",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_aggregate254_legacy_oracle.json",
+      "mode": "100644",
+      "bytes": 45605,
+      "sha256": "ef81fe8c039d604d06db3addba49c81fd622c4bc278320aa4e013c65d6619256",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_aggregate254_recovery_qualification.py",
+      "mode": "100644",
+      "bytes": 12705,
+      "sha256": "9e0bff1e93e67f45bdcb97e9a6c236bdd9d0e18938ebe5eea0f7e6feb5f3668e",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_app302_qualification.py",
+      "mode": "100644",
+      "bytes": 13933,
+      "sha256": "eea6386cfa24e3452f78c4a623bf02d333a70a7737f6f442fdc495d86405c220",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_author303_qualification.py",
+      "mode": "100644",
+      "bytes": 21951,
+      "sha256": "436a008268f7fe131746ade5c23f239c1d34a1ad87be3983cfec659a30a3c73c",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_author_app303_qualification.py",
+      "mode": "100644",
+      "bytes": 13189,
+      "sha256": "3abe4bd579d0b6a0392774d787b17448ae28acef6fe6a2781c0aced91fd733f3",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_bundle264.sql",
+      "mode": "100644",
+      "bytes": 22092,
+      "sha256": "178ac63ca10f30c97d54b8dbe0ebc92eaaf6656c311047e125a464451ec3317e",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_bundle264_qualification.py",
+      "mode": "100644",
+      "bytes": 10199,
+      "sha256": "5e400a1123a73068d6fe17afe4ec3de4b7655f350f721b9da98a0423b1e959f5",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_callers257.sql",
+      "mode": "100644",
+      "bytes": 12428,
+      "sha256": "e3d6ac27d8811dbc35400e56887d81eb71492f362635aeb35828f122cb8f0aea",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_callers257_recovery_qualification.py",
+      "mode": "100644",
+      "bytes": 9961,
+      "sha256": "48aaf32b5c433c10c307812255a86e01a1992cfefa01a29c97e30dd382783be1",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_commands255.sql",
+      "mode": "100644",
+      "bytes": 37732,
+      "sha256": "14acb32f9e33fd4be8e9a12c79cbf291ab270c900e9043a38514c14d43000dd7",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_commands255_recovery_qualification.py",
+      "mode": "100644",
+      "bytes": 14202,
+      "sha256": "ff9299dbca9c455256221ce3f8437bb40477bb2a2ee477e8a0a8fe396ca7d068",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_delete_planning294_qualification.py",
+      "mode": "100644",
+      "bytes": 18889,
+      "sha256": "7aaf59eb99097789bdb667beedd569b7e60ce616a16ac40d062d13a422d8da52",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_files_admission277_qualification.py",
+      "mode": "100644",
+      "bytes": 16799,
+      "sha256": "dbc7f2a882346b9fc5ab0f6c64b49a8598392de8fead9353d2704a04c879ed48",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_files_app277_qualification.py",
+      "mode": "100644",
+      "bytes": 12813,
+      "sha256": "0c0071a5327cb76a052062bc3c77b0b0900e72c7bd007cec576b07bbde9aa8cf",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_fx268.sql",
+      "mode": "100644",
+      "bytes": 12172,
+      "sha256": "3b126218ade691f4037351259cf04df027d49b97f469fadb1859001f8b4c2ed3",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_fx268_qualification.py",
+      "mode": "100644",
+      "bytes": 10097,
+      "sha256": "47c089c82c7469ff4da77425c65097440647ba0d1d19e1457932a867a9670426",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_fx269.sql",
+      "mode": "100644",
+      "bytes": 12397,
+      "sha256": "6a1abfe0985627d602ab0ab8ad1fd04c061532464fc713b381183d72762a5c85",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_fx269_qualification.py",
+      "mode": "100644",
+      "bytes": 12598,
+      "sha256": "3e21dfb5205c3cbeb5ce34a8d0b0a12d714a7c6a6d7c8549690b69f61d60c26f",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_fx270.sql",
+      "mode": "100644",
+      "bytes": 21950,
+      "sha256": "4f7c739d207819c3f1ac1daaeb42c2aba8948f3188d6ed52426ee2c05c9dafc7",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_fx270_qualification.py",
+      "mode": "100644",
+      "bytes": 10613,
+      "sha256": "3179ef6a9b5e7c8dafdf1b82eb857abf9c62506a49f1d11348cbfdd09775c273",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_fx271.sql",
+      "mode": "100644",
+      "bytes": 15793,
+      "sha256": "637b7d32a9034a163afa684abec4aec5e3fcc86930b0b64774e91fa7ca928863",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_fx271_qualification.py",
+      "mode": "100644",
+      "bytes": 11548,
+      "sha256": "eda29990a58ff918914942126db5ac955012cd1af5e005ce4996636f7d6a233f",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_fx272.sql",
+      "mode": "100644",
+      "bytes": 11934,
+      "sha256": "2c6d25636f910444d371d088766116cb6b341289157ac02ef910b30e49a75e5d",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_fx272_qualification.py",
+      "mode": "100644",
+      "bytes": 12349,
+      "sha256": "6984329a100332ca1cf7177d5b88693cc21f971e94ce2629b43e90eb6aa0f665",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_fx273.sql",
+      "mode": "100644",
+      "bytes": 13420,
+      "sha256": "d6f55bf4451c3ad73d12bbb8c4eab144a33117eda0552a15c5d8ef5b83a873cc",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_fx273_qualification.py",
+      "mode": "100644",
+      "bytes": 14200,
+      "sha256": "ab924bc494067e0108f57e8ae1fe06f6cd0e7f4e1ace946dbfa12e11b1e4e696",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_fx274.sql",
+      "mode": "100644",
+      "bytes": 13480,
+      "sha256": "c879893e76c4de25a5a2aef9bff7011adb5ce4c9c9083c68073993bb4e875736",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_fx274_qualification.py",
+      "mode": "100644",
+      "bytes": 14685,
+      "sha256": "b6451194b6aac476ac57070de0b8b1b2ef68d3487866e7f43b9959e374a4737d",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_fx_review274.sql",
+      "mode": "100644",
+      "bytes": 7566,
+      "sha256": "34d1de04485d3e7077ac80861407afde3359fa43a5af2ac5bd65df82e091f23e",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_fx_review274_qualification.py",
+      "mode": "100644",
+      "bytes": 4829,
+      "sha256": "424f691ee660fc1937980e91a5dcbf1d66f1b6bc498377e14cd2625532e5dfa2",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_fx_review_services275_qualification.py",
+      "mode": "100644",
+      "bytes": 25415,
+      "sha256": "0580556a1cb3ea14b52ac4d55bd5af0647f91ba87123122173e15df20e1bb81d",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_fx_session274.sql",
+      "mode": "100644",
+      "bytes": 10402,
+      "sha256": "66c64024572c5751d4ee3ab29c9bb8976287afe43ff5f6d75491fb2d7ae1c575",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_fx_session274_qualification.py",
+      "mode": "100644",
+      "bytes": 5294,
+      "sha256": "08ec5eec6c44b42def58076484a5550e59e677a789e0db6c4a5dc57afe9dbf3a",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_money253.sql",
+      "mode": "100644",
+      "bytes": 10729,
+      "sha256": "98a9af26b6ea81db888d0cf99eaa87f6f8abbc61726a6a483e784515c6a64cd6",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_money253_recovery_qualification.py",
+      "mode": "100644",
+      "bytes": 13623,
+      "sha256": "3a897a5b97fecda642bd2141512706238e04505cb3660e8b5f78f3afa5ffbd07",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_planner259_qualification.py",
+      "mode": "100644",
+      "bytes": 6979,
+      "sha256": "374fd1735bb6eb2da3ca9d1d3ab8072bb2cb529d14c66d13def820f1f369f51b",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_planning285_qualification.py",
+      "mode": "100644",
+      "bytes": 14964,
+      "sha256": "0b8e7ad9e87db39989c167c18db4a0a7020651b6cdc9291f3cb8c5978a0a22f2",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_planning_commands287_qualification.py",
+      "mode": "100644",
+      "bytes": 21393,
+      "sha256": "0bc3ab4b9f513d6fdda1480f9b0772058b8a498e6f65c01dcd714da400c2de1a",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_planning_context286_qualification.py",
+      "mode": "100644",
+      "bytes": 14573,
+      "sha256": "78d7fc7adadebeb298d8ff7ac6d98e2f947ec55f0ffe18f8dd6d2a40ce877ace",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_planning_delete_client296_qualification.py",
+      "mode": "100644",
+      "bytes": 8439,
+      "sha256": "259b5bb39e5edb5e0476972fb41bf7f561f3d15f680e85c0981660b5b2d49237",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_planning_delete_client_sdk.mjs",
+      "mode": "100644",
+      "bytes": 13670,
+      "sha256": "95056e9687684f27d997ae10a04ccfbe4cbf245bc73d6ea907cded53e5deb41e",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_planning_delete_commands296_qualification.py",
+      "mode": "100644",
+      "bytes": 27141,
+      "sha256": "d6e4969c22a8edbf41f4861e256fa7d1d4ccfef348cd99ae47d94a402a1bb8be",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_planning_delete_commands_sdk.mjs",
+      "mode": "100644",
+      "bytes": 3038,
+      "sha256": "c54620de4d0e11c715a00deef7662013081eb8f5eb7c7823556b8c134473a3dd",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_planning_delete_context295_qualification.py",
+      "mode": "100644",
+      "bytes": 19827,
+      "sha256": "2d771505a89ce2704dd46f1ad1894529253771fdf854185d957f5d09c6e4b3d4",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_planning_delete_context_sdk.mjs",
+      "mode": "100644",
+      "bytes": 4131,
+      "sha256": "3b574be35cd7b068d134bb3c0369367c9718e2f50733a5022dd5f7b40c47f7e9",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_planning_delete_journal296_qualification.py",
+      "mode": "100644",
+      "bytes": 8880,
+      "sha256": "4567737730e42cb96763805eaa3a9b2378398d2a5ad43ead5d72745fc75982c6",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_planning_delete_workspace301_qualification.py",
+      "mode": "100644",
+      "bytes": 9398,
+      "sha256": "b33a3338baa4decedafa565768abc06a8c355621a5b2ad0e32089c7333a4f710",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_planning_exports289_qualification.py",
+      "mode": "100644",
+      "bytes": 18645,
+      "sha256": "e8747c03c808180eff96c29d40014526f215e0d06e0b1e84ed13ca3ba0ca2b12",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_planning_governance288_qualification.py",
+      "mode": "100644",
+      "bytes": 27459,
+      "sha256": "3f049abb6c1a57de1048a81f907341a201a7e8f8e3bfaf013cc52d6e50d05978",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_planning_journal_qualification.py",
+      "mode": "100644",
+      "bytes": 5296,
+      "sha256": "6b320a633c96fed4ea0fe91e8efd94021c287403ecbf40981253feaf663c4b49",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_receipts260.sql",
+      "mode": "100644",
+      "bytes": 10691,
+      "sha256": "8b5a5016202bbbd1bc5b95792053af48b4b4d1e34387c08a09bff405b052fa97",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_receipts260_recovery_qualification.py",
+      "mode": "100644",
+      "bytes": 12590,
+      "sha256": "cb41bdcd4b75f8a336f177235662818c69a57b3d1d81e3ba35ab4b5357533b51",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_removal_exports297_qualification.py",
+      "mode": "100644",
+      "bytes": 26674,
+      "sha256": "8a5463e333d3fad96ae7f7f6df292c7e0dc15f6096448b1ba9dec577a72e0f4b",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_removal_reader297_qualification.py",
+      "mode": "100644",
+      "bytes": 9784,
+      "sha256": "15b3a8e18d4f750e2ad48bb44532dd82a3db113e227ac79adfb9752a0ceeee3f",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_sdk_wire255.py",
+      "mode": "100644",
+      "bytes": 6747,
+      "sha256": "78456674901a62c8c7550ae57529a01153a06e6dbc4d7da7e40a4aa2283635d9",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_services258_qualification.py",
+      "mode": "100644",
+      "bytes": 32121,
+      "sha256": "99f407311e2aad4aae98f97f65a52598acfcd73b1924fce45b220532edf3cb8e",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_snapshot256.sql",
+      "mode": "100644",
+      "bytes": 14363,
+      "sha256": "776f3e4896706a813f6ae4529ef052ec2a78c8e8adca84907610d5da282763cb",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_snapshot256_recovery_qualification.py",
+      "mode": "100644",
+      "bytes": 11304,
+      "sha256": "480ebf4e761b5b456d25006d16b40a30bc359336669f82753838249944aae4ee",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/export_collector302_qualification.py",
+      "mode": "100644",
+      "bytes": 18254,
+      "sha256": "deae435a9cfac7e525b362f24956403f6df97d9dfab0aab9e6f9a789d899b58e",
       "reason": "separate_private_backend_component"
     },
     {
@@ -5847,6 +7863,13 @@
       "reason": "separate_private_backend_component"
     },
     {
+      "path": "supabase/tests/file_cleanup_storage_policy.py",
+      "mode": "100644",
+      "bytes": 15337,
+      "sha256": "9f812fdda2ca9c536f05985626659c21415c05e7cca87a394760f54a5b1f037b",
+      "reason": "separate_private_backend_component"
+    },
+    {
       "path": "supabase/tests/file_cleanup_worker_http.py",
       "mode": "100644",
       "bytes": 10876,
@@ -5882,6 +7905,13 @@
       "reason": "separate_private_backend_component"
     },
     {
+      "path": "supabase/tests/file_scoped_cleanup.py",
+      "mode": "100644",
+      "bytes": 20658,
+      "sha256": "da03380d36a41d943e82713f14fb37ff13ab434f5b52b76dda01507bcdd581d1",
+      "reason": "separate_private_backend_component"
+    },
+    {
       "path": "supabase/tests/file_upload_recovery_http.py",
       "mode": "100644",
       "bytes": 22448,
@@ -5914,6 +7944,69 @@
       "mode": "100644",
       "bytes": 16120,
       "sha256": "30e98b53f06dc01cd7a0993034ca0d7d98863053afe7591e9aeef5eb967cc656",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/financial_capacity301_qualification.py",
+      "mode": "100644",
+      "bytes": 15692,
+      "sha256": "107c178029ba7a643700e76324a6036757483e4456457eb5226b6b44f691ca7f",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/financial_export258.sql",
+      "mode": "100644",
+      "bytes": 11677,
+      "sha256": "e2e5f02e55e5b99c385c1187f2dbb7f7fb4f082d5669d484b5f96fdaed958ffe",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/financial_export258_recovery_qualification.py",
+      "mode": "100644",
+      "bytes": 9805,
+      "sha256": "540afedcec23306a900e021b464fa21038a63c8ec4e0cec9d5f2c8022707cf21",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/financial_file_shared_reads305_qualification.py",
+      "mode": "100644",
+      "bytes": 18392,
+      "sha256": "171a0ce8e49c432c803813095a819434fd779ff9ef68ef488d19cab7299c2866",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/financial_history_app303_qualification.py",
+      "mode": "100644",
+      "bytes": 16177,
+      "sha256": "215f753e1f25f8c9c44aef6aa30d517f081eea58c02108f020c38d76d1f1f6cf",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/fixtures/export_builder301.sql",
+      "mode": "100644",
+      "bytes": 50874,
+      "sha256": "6e3465e8f5f5c095cc9f8be129f8315d4c83625716b4729a0fe5f593a06c1a0d",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/fx_forms_site275_qualification.py",
+      "mode": "100644",
+      "bytes": 7018,
+      "sha256": "0b7cf9e17d51fa03146dbafd437ae5056abaa0f8f1771f0369385e8a0d9e9b99",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/fx_receipt_successor_site276_qualification.py",
+      "mode": "100644",
+      "bytes": 7505,
+      "sha256": "d52439cddb1254d3a76c99472bf4f72ec07ada4a4e3310734ac3de6ad90e92c9",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/fx_review_site276_qualification.py",
+      "mode": "100644",
+      "bytes": 9582,
+      "sha256": "a0947b20cc035403e6035542e0a6db6f2deb87b49b76549f170d35f46ffa0877",
       "reason": "separate_private_backend_component"
     },
     {
@@ -5973,6 +8066,20 @@
       "reason": "separate_private_backend_component"
     },
     {
+      "path": "supabase/tests/https_costs303_qualification.py",
+      "mode": "100644",
+      "bytes": 18676,
+      "sha256": "eb4da3db75372f86d7a22bee1504fedcd194d92b41233fd501dfbf5f2690fd07",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/https_costs305_qualification.py",
+      "mode": "100644",
+      "bytes": 21742,
+      "sha256": "75ecd37f4aa25e9371fa96d6bdf4c1403136db1b6d078eb0cf9fd9f9d05fd15c",
+      "reason": "separate_private_backend_component"
+    },
+    {
       "path": "supabase/tests/journey_aggregate_recovery.py",
       "mode": "100644",
       "bytes": 16486,
@@ -5984,6 +8091,13 @@
       "mode": "100644",
       "bytes": 20414,
       "sha256": "1684f015ccdf4367a22dd7feb6f928887e866f1a13f1f4fe9e476a13a66b7c97",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/large_field301_qualification.py",
+      "mode": "100644",
+      "bytes": 11992,
+      "sha256": "e62eef519091982dafd88222482e0d166cd02b01e566ca82d9bbd8182dbdfe32",
       "reason": "separate_private_backend_component"
     },
     {
@@ -6484,6 +8598,41 @@
       "reason": "separate_private_backend_component"
     },
     {
+      "path": "supabase/tests/payment_commands281_qualification.py",
+      "mode": "100644",
+      "bytes": 25326,
+      "sha256": "990a60b921bdb7144687d001664767ef6f12593b9cbb7f92b31ba8c9f55107d9",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/payment_exports280_qualification.py",
+      "mode": "100644",
+      "bytes": 17960,
+      "sha256": "dc3c0ba39df5b67d58fd90b6086651804e4d1c65ea28c4b1130dac97a3106f82",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/payment_governance283_qualification.py",
+      "mode": "100644",
+      "bytes": 28567,
+      "sha256": "4025e646936ecb452bc3969295607e74e6fb247898bbb4b0025bd97aa6d52b1d",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/payment_snapshot279_qualification.py",
+      "mode": "100644",
+      "bytes": 24191,
+      "sha256": "dfad16abd193b8d1537b0f4bd278900e623d5c6c72833eab64827928776baf79",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/payments_app302_qualification.py",
+      "mode": "100644",
+      "bytes": 11438,
+      "sha256": "93e4ace6e43a6b86a22526819151d3aba39e03bf908c7fb265f00c3c8d1db570",
+      "reason": "separate_private_backend_component"
+    },
+    {
       "path": "supabase/tests/phase1b_permission_matrix.sql",
       "mode": "100644",
       "bytes": 1314,
@@ -6708,6 +8857,69 @@
       "reason": "separate_private_backend_component"
     },
     {
+      "path": "supabase/tests/planning_app302_qualification.py",
+      "mode": "100644",
+      "bytes": 13307,
+      "sha256": "b4c8d7bccb9f2bd2a91375017318231daac2e88d13795ee097bed45aecebddcb",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/planning_copy_cancellation293_qualification.py",
+      "mode": "100644",
+      "bytes": 25667,
+      "sha256": "4382e15f20a1ab8600c3bb0dae2ae11edddfc3cff023c6900c74c069fdfd254c",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/planning_copy_context290_qualification.py",
+      "mode": "100644",
+      "bytes": 19329,
+      "sha256": "eb927f7efbda31cb52c2df67fce57f9542efb80f192112d2042579249a43642f",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/planning_copy_exports292_qualification.py",
+      "mode": "100644",
+      "bytes": 19158,
+      "sha256": "80cd74276a8cbdd1713a0b1b11abec98d93fd33c922d26ea47223fe2ac1eac90",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/planning_copy_journal_qualification.py",
+      "mode": "100644",
+      "bytes": 4912,
+      "sha256": "69ba2f35f22af0f32372aa582ce21df50d493f8ca99677082c850e13af23a877",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/planning_governance_journal_qualification.py",
+      "mode": "100644",
+      "bytes": 6344,
+      "sha256": "1858f6f1abb52c204e08448e611f817fb68f3484787e7e5758d77ae7a33d11ea",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/planning_governance_ui_qualification.py",
+      "mode": "100644",
+      "bytes": 6328,
+      "sha256": "38193e6b550d180addffd5a709db0281d793b16bc4136e953a58904578f301b9",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/planning_removal_ui301_qualification.py",
+      "mode": "100644",
+      "bytes": 10925,
+      "sha256": "acfb03ac70abab19f708dc4792f2af50776f6717e261d1c80eed7372cd9f0742",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/planning_trip_copy291_qualification.py",
+      "mode": "100644",
+      "bytes": 24651,
+      "sha256": "e8fdec460aed8635e28c290d02689ebccf22919809343094fcb19015051894c5",
+      "reason": "separate_private_backend_component"
+    },
+    {
       "path": "supabase/tests/prepare_application_entry.py",
       "mode": "100644",
       "bytes": 3013,
@@ -6803,6 +9015,76 @@
       "mode": "100644",
       "bytes": 6641,
       "sha256": "47517385a0e7d4262f363b611c0ffd7b13908b6a8429bd0fd9c9275cd7527079",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/receipt_app267_qualification.py",
+      "mode": "100644",
+      "bytes": 15369,
+      "sha256": "1f43ff96d35248c313d8b7e3dc9b5de79302142e665d01e08a6669e76805c91d",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/receipt_commands262.sql",
+      "mode": "100644",
+      "bytes": 17921,
+      "sha256": "18f01c967e375ef44ac2f1486eff4fbf9a8f332a4e9f22dfc684fe15804f42ce",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/receipt_commands262_qualification.py",
+      "mode": "100644",
+      "bytes": 10853,
+      "sha256": "10ecafc0b78dc4718819e548060cc41cae9d76beb1e2514cff3dc477b3e93953",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/receipt_expense_snapshot261.sql",
+      "mode": "100644",
+      "bytes": 11782,
+      "sha256": "e38b7b916172c7e35afa32d3b8b8514fc5225873c1d73b586eb94d6be5b22ec0",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/receipt_expense_snapshot261_qualification.py",
+      "mode": "100644",
+      "bytes": 13900,
+      "sha256": "738180d2ff3811f6aa3d17906da4ede9a0ff27fba6d1642210db6b24b00c224d",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/receipt_planner262_qualification.py",
+      "mode": "100644",
+      "bytes": 11259,
+      "sha256": "ceaa8b6ff82de0eb7ede12ce747121a369fe03febe12531cbab0150e8fd89ba1",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/receipt_portability263.sql",
+      "mode": "100644",
+      "bytes": 13958,
+      "sha256": "3ee4b79f8fbac00556b7450d4007de3499c63f53a842c7c09a316a4f755ad78c",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/receipt_portability263_qualification.py",
+      "mode": "100644",
+      "bytes": 9943,
+      "sha256": "e02751573bdb43a8ae0f9e2364de66c3d138f7c48d11a79e928b6a51d5a3395f",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/receipt_rollout267.sql",
+      "mode": "100644",
+      "bytes": 10261,
+      "sha256": "97e40e5835646684d1b4c1c985626ac5b91e72e91fcdfe1ee7d2ccbc819a3ed0",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/receipt_rollout267_qualification.py",
+      "mode": "100644",
+      "bytes": 9372,
+      "sha256": "71aeec4a30a3daffdee0f7a3f07ce6f3cfc5437555bdddedeb5fd75e008284cd",
       "reason": "separate_private_backend_component"
     },
     {
@@ -7422,6 +9704,62 @@
       "reason": "separate_private_backend_component"
     },
     {
+      "path": "supabase/tests/removal_app301_qualification.py",
+      "mode": "100644",
+      "bytes": 10587,
+      "sha256": "d029c9556f9ee6f268cde448fb6e5069d2f438471a919683ecc69a519ee5d39f",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/removal_complete_planner301_qualification.py",
+      "mode": "100644",
+      "bytes": 11808,
+      "sha256": "6dfa89fc619cb86ac8aa60147a3c3f68ed5860e2c89d48f676835d6ac1d63bcb",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/removal_copy_cancellation301_qualification.py",
+      "mode": "100644",
+      "bytes": 27977,
+      "sha256": "1b193464f3d092377a984463aa336cd488e1ee92066d459ba0bab5e7cc1172d8",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/removal_copy_capture299_qualification.py",
+      "mode": "100644",
+      "bytes": 25802,
+      "sha256": "346e97befb018a34318749a4b562515fd07eedfa83f11a8043be60b2f9779238",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/removal_copy_context298_qualification.py",
+      "mode": "100644",
+      "bytes": 21436,
+      "sha256": "d2e368abb9e176d732fb163609d5cf3d0c250ee5ec9748706008e18b01f331a0",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/removal_copy_exports300_qualification.py",
+      "mode": "100644",
+      "bytes": 25835,
+      "sha256": "6d716b239e0a5f21afca43d347e09139c876938d0108ed7a76f18ba4a0fdf721",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/removal_copy_journal301_qualification.py",
+      "mode": "100644",
+      "bytes": 9102,
+      "sha256": "77081da873f3cf0ea3078323184471324de23d6b82db337b94fb726b70af0106",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/removal_copy_reader300_qualification.py",
+      "mode": "100644",
+      "bytes": 15302,
+      "sha256": "b2e263231e9d1141f4e016a89c5373d900a60066d2d6557182772a8f61ec4160",
+      "reason": "separate_private_backend_component"
+    },
+    {
       "path": "supabase/tests/reservation_travelers.py",
       "mode": "100644",
       "bytes": 17638,
@@ -7433,6 +9771,34 @@
       "mode": "100644",
       "bytes": 20736,
       "sha256": "bbeacb0ac921437347c863a69a3a26515284d92391b6bbef9d085afbcc53154d",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/settlement_batches282_qualification.py",
+      "mode": "100644",
+      "bytes": 28460,
+      "sha256": "62cd779ae32d1aeb8c63a2255243dc83c509743ab6f62626f91673021762f8a4",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/settlement_governance284_qualification.py",
+      "mode": "100644",
+      "bytes": 32083,
+      "sha256": "4625128a356da4ff152de005e5bbc06b33e9be5ae9346f8f737d7a62b167ed51",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/settlement_history278_qualification.py",
+      "mode": "100644",
+      "bytes": 14022,
+      "sha256": "bc8f241ed85ffaa210c14c25263208ce5e71807e0a25d99e2aa425158eae8892",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/settlements_app302_qualification.py",
+      "mode": "100644",
+      "bytes": 13159,
+      "sha256": "04f1c7479080d867b152da4bebc3dfac03c0375fddc3e614eec1feac255c1f01",
       "reason": "separate_private_backend_component"
     },
     {
@@ -7769,6 +10135,34 @@
       "mode": "100644",
       "bytes": 27359,
       "sha256": "91e0886ea4a6098bfa084f3a93d73719b23e3a194adaa963ed416d52de7370ba",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/trip_fx_copy_retry274_qualification.py",
+      "mode": "100644",
+      "bytes": 13909,
+      "sha256": "de2fdf1473d542155244483955f6129be72c51da97fce59c58a26a5f9768f9b9",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/trip_fx_copy_scope275_qualification.py",
+      "mode": "100644",
+      "bytes": 20830,
+      "sha256": "1842453f958dbd5b5d1b324a5d6be73b2a47b5a5864f5579c7cf2524be5ddaef",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/trip_fx_copy_services275_qualification.py",
+      "mode": "100644",
+      "bytes": 25938,
+      "sha256": "11f5f3f6f9ee6b69a1dc5ceced430dfaf7e174dcf89484f6aa6486447d28f18f",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/trip_fx_copy_site275_qualification.py",
+      "mode": "100644",
+      "bytes": 6862,
+      "sha256": "3fedee22dce518e41a75792306e84f3ac901592d723ef013ab8e44cd3865f034",
       "reason": "separate_private_backend_component"
     },
     {
@@ -9165,6 +11559,827 @@
         "scripts/backend/release249_files_read_scope.test.mjs"
       ],
       "reason": "Private finite QA observers/entries preserve original22-case and all consumed source/owner bindings while diagnosing actual-site Trash acknowledgement, Restore navigation and early mobile upload permission. New scopes add only one read-only workspace endpoint for preflight-verified QA trips; writes stay on the newly created trip original, with global retirement. Public client permission-readiness fix, tests and safe evidence are retained. No release action or original mutation is replayed."
+    },
+    {
+      "source_commit": "e2536d5ff0e06b74a64d6087bfa3d8d9b0fa9202",
+      "paths": [
+        "scripts/backend/files249_mobile_website.py",
+        "scripts/backend/files249_mobile_website.test.py",
+        "scripts/backend/files249_mobile_browser.mjs",
+        "scripts/backend/files249_mobile_qa.py",
+        "scripts/backend/files249_mobile_qa.test.py"
+      ],
+      "reason": "Private finite website-only producer and scoped QA for already-qualified mobile readiness source7d16dcb31. Preserve consumed249 rollout and all historical bindings. No SQL migration or Edge writer. Exact public source bytes/modes, atomic main/new-tag leases, one-shot upload/activation and read-only uncertain-outcome inspection remain explicit. The actual client correction, tests and corresponding-source build remain retained."
+    },
+    {
+      "source_commit": "2218e9fdd",
+      "paths": [
+        "scripts/backend/files249_mobile_website.py",
+        "scripts/backend/files249_mobile_website.test.py",
+        "scripts/backend/files249_mobile_qa.py"
+      ],
+      "reason": "Tighten preparation to the supported120second bound after its initial local constructor refusal. Inspect the exact completed2218 staging operator hash without replaying its upload or rewriting preflight/intent. New future source/activation actions and QA v2 bind revised source bytes; historical staging/QA bindings remain unchanged."
+    },
+    {
+      "source_commit": "67b1537d0",
+      "paths": [
+        "scripts/backend/files249_mobile_browser_settled.mjs",
+        "scripts/backend/files249_mobile_qa_settled.py"
+      ],
+      "reason": "Preserve the partial live QA attempt and require its browser original queue acknowledgement plus removal of the recovery control before opening the preview. Preview visibility, raster dimensions, exact-byte download and all mutation scopes remain unchanged. Additional DOM diagnostics only; no website, backend, source publication or activation mutation."
+    },
+    {
+      "source_commit": "931d51fc0eec666c0e580d6d84d8a1ee7a7d1baf",
+      "paths": [
+        "supabase/migrations/20261205172051_family_cleanup_storage_policy_guard.sql",
+        "supabase/rollback_family_cleanup_storage_policy_guard.sql",
+        "supabase/tests/file_cleanup_storage_policy.py",
+        "supabase/functions/dispatch-storage-cleanup/README.md"
+      ],
+      "reason": "Backend-only Storage cleanup policy refusal and guarded rollback, with synthetic SQL/Auth/Storage/compiled-worker qualification. Existing deployed worker and website bytes remain unchanged; no new provider or retention admission."
+    },
+    {
+      "source_commit": "84b68bec510effe4e907c2357c59179828ff83ea",
+      "paths": [
+        "scripts/backend/cleanup250_readiness.py",
+        "scripts/backend/cleanup250_readiness.test.py"
+      ],
+      "reason": "GET-only cleanup250 predecessor and due-original readiness inspection, independent of consumed release249 execution admission. No SQL writer, publication, activation, worker dispatch, QA reactivation, grant or migration command."
+    },
+    {
+      "source_commit": "a116cf5de7b7e598e3614096adffe059cbddb8af",
+      "paths": [
+        "supabase/config.toml",
+        "supabase/migrations/20261205175621_family_scoped_cleanup_canary.sql",
+        "supabase/rollback_family_scoped_cleanup_canary.sql",
+        "supabase/tests/file_scoped_cleanup.py",
+        "supabase/functions/dispatch-scoped-storage-cleanup/README.md",
+        "supabase/functions/dispatch-scoped-storage-cleanup/index.ts",
+        "supabase/functions/dispatch-scoped-storage-cleanup/scoped.test.ts",
+        "supabase/functions/dispatch-scoped-storage-cleanup/scoped.ts"
+      ],
+      "reason": "Separate backend-only bounded cleanup scope, service RPCs and secret-authenticated scoped Edge entrypoint with synthetic local SQL/Auth/Storage qualification. Existing global worker, its admission and the website/client interfaces remain unchanged."
+    },
+    {
+      "source_commit": "b0ac85008e7a47c009a49276967dad891bbd4320",
+      "paths": [
+        "scripts/backend/cleanup251_edge_artifact.py",
+        "scripts/backend/cleanup251_edge_artifact.test.py",
+        "scripts/backend/cleanup251_catalog.py",
+        "scripts/backend/cleanup251_catalog.test.py",
+        "scripts/backend/cleanup251-command-catalog.json",
+        "scripts/backend/cleanup251_package.py",
+        "scripts/backend/cleanup251_package.test.py",
+        "supabase/tests/cleanup251_package_fixture.py"
+      ],
+      "reason": "Separate private backend exact catalog/owner/ACL and scoped-table acceptance, seven-file offline Edge packaging, synthetic real-service fixture and non-executable verification binding. No website/client interface or installed global worker source changes."
+    },
+    {
+      "source_commit": "533ef46dd70201783235289d6029cc1b760186f0",
+      "paths": [
+        "scripts/backend/cleanup251_recovery.py",
+        "scripts/backend/cleanup251_recovery.test.py",
+        "supabase/tests/cleanup251_recovery_qualification.py"
+      ],
+      "reason": "Separate current249 read-only recovery capture and offline full-data restore/250-251 rollback verifier. Historical schema240 captures and consumed rollout owners remain unchanged; no website/client or production mutation entrypoint."
+    },
+    {
+      "source_commit": "f6941a94e4e161db317ac38f0cb2492bdeb9a4a4",
+      "paths": [
+        "scripts/backend/cleanup251_operations.py",
+        "scripts/backend/cleanup251_canary.py",
+        "scripts/backend/cleanup251_hosted_io.py",
+        "scripts/backend/cleanup251_transport.py",
+        "scripts/backend/cleanup251_controller.py",
+        "scripts/backend/cleanup251_operations.test.py",
+        "supabase/tests/cleanup251_operations_qualification.py",
+        "supabase/tests/cleanup251_atomic_qualification.py"
+      ],
+      "reason": "Separate backend-only atomic migration/history owner, bounded private synthetic canary, exact seven-file Edge transport and current operator qualification. No client/website interface changes or global cleanup/expiration admission."
+    },
+    {
+      "source_commit": "1fdf2ef556c65f0d80ceefa7d502d92a81b8a6c4",
+      "paths": [
+        "scripts/backend/cleanup251_controller.py",
+        "scripts/backend/cleanup251_hosted_io.py",
+        "scripts/backend/cleanup251_operations.test.py",
+        "scripts/backend/cleanup251_followup.py",
+        "scripts/backend/cleanup251_followup_controller.py",
+        "supabase/tests/cleanup251_provider_observation.py"
+      ],
+      "reason": "Private operator metadata observation, exact never-attempted synthetic cancellation and fresh-identity canary qualification. Retain installed251/scoped1 and all original consumed receipts; no website or global cleanup/expiration changes."
+    },
+    {
+      "source_commit": "a71f1cb2c8f5e915cd19fa7b5fe652ecf15926f5",
+      "paths": [
+        "scripts/backend/cleanup251_policy.py",
+        "scripts/backend/cleanup251_policy.test.py",
+        "supabase/tests/cleanup251_policy_qualification.py"
+      ],
+      "reason": "Private read-only251 normal-cleanup inventory and prospective retention simulation, exact global-worker source verification and nonce-owned enqueue differential test. All local enqueue changes roll back; no worker DELETE, hosted writer, policy activation or website change."
+    },
+    {
+      "source_commit": "a1125018c1b59d1401dccda9271b0f26d062e42e",
+      "paths": [
+        "scripts/backend/cleanup252-catalog.json",
+        "scripts/backend/cleanup252_candidate.py",
+        "scripts/backend/cleanup252_candidate.test.py",
+        "scripts/backend/cleanup252_catalog.py",
+        "scripts/backend/cleanup252_installed.py",
+        "scripts/backend/cleanup252_recovery.py",
+        "scripts/backend/cleanup252_transport.py",
+        "supabase/config.toml",
+        "supabase/functions/dispatch-normal-storage-cleanup/README.md",
+        "supabase/functions/dispatch-normal-storage-cleanup/index.ts",
+        "supabase/functions/dispatch-normal-storage-cleanup/normal.test.ts",
+        "supabase/functions/dispatch-normal-storage-cleanup/normal.ts",
+        "supabase/migrations/20261205212728_family_normal_cleanup_policy.sql",
+        "supabase/rollback_family_normal_cleanup_policy.sql",
+        "supabase/tests/cleanup252_normal_qualification.py",
+        "supabase/tests/cleanup252_recovery_qualification.py"
+      ],
+      "reason": "Private backend-only prospective normal cleanup migration, explicit native-purge provenance, per-rule v3 worker/lease recovery, exact schema and seven-file producer/readback, owned real-service qualification and separate fresh251 recovery/rehearsal owners. No client/website interface changes; all production admission remains closed until separately verified."
+    },
+    {
+      "source_commit": "d49b86c1cfbeea5ebe4241d367c6f72854d9fd44",
+      "paths": [
+        "scripts/backend/cleanup252_operations.py",
+        "supabase/tests/cleanup252_recovery_qualification.py"
+      ],
+      "reason": "Exact pure SQL normal252 installation and unused rollback recipes, including original single-array SQL receipts and full predecessor/target catalog checks. Offline fresh251 rehearsal binds these exact recipes and refuses the wrong operator. No policy or scheduler admission, credential capability, or frontend change."
+    },
+    {
+      "source_commit": "fdd100eac5ff1d10fd1d9b0b3121127ca479f66d",
+      "paths": [
+        "scripts/backend/cleanup252_catalog.py",
+        "scripts/backend/cleanup252-catalog.json",
+        "scripts/backend/cleanup252_recovery_inputs.test.py",
+        "supabase/tests/cleanup252_recovery_qualification.py",
+        "supabase/tests/cleanup252_normal_qualification.py"
+      ],
+      "reason": "Private normal252 catalog assertion syntax and canonical pg_catalog descriptor context, independently diagnosed on the fresh full-data restore. Validate the original capture source against its unchanged archived Git bytes and bind corrected rehearsal sources separately. Explicit expected SQLSTATE checks and malformed recovery-input tests prevent unrelated errors from qualifying a fault case. No migration or worker runtime bytes changed."
+    },
+    {
+      "source_commit": "996ff9e607aa6900ea2e43a043907cb0d785d8d8",
+      "paths": [
+        "scripts/backend/cleanup252_controller.py",
+        "scripts/backend/cleanup252_controller.test.py"
+      ],
+      "reason": "Private finite closed normal252 SQL/Edge installation owner and no-replay/precondition tests. Exact qualified recipes and worker package are unchanged; rules and scheduling remain unadmitted. No client or website changes."
+    },
+    {
+      "source_commit": "e863a3623424746e22662cb91be4ce77a90e930c",
+      "paths": [
+        "scripts/backend/cleanup252_activation.py",
+        "scripts/backend/cleanup252_activation.test.py",
+        "supabase/tests/cleanup252_activation_qualification.py"
+      ],
+      "reason": "Private normal252 prospective activation, original native purge/Restore/outcome QA and mandatory fixed-account retirement, separate Vault-backed scheduler and original pg_net dispatch. Seven actual full-data rule/guard cases and six upload/protocol/refusal tests; Vault must additionally pass a hosted rollback-only probe before admission. No new website or client code."
+    },
+    {
+      "source_commit": "1c3c37232c58cb9c30e6584549a3cb0f4386b777",
+      "paths": [
+        "scripts/backend/cleanup252_scheduler.py",
+        "scripts/backend/cleanup252_scheduler.test.py"
+      ],
+      "reason": "Separate normal252 scheduler follow-up after a rollback-only SQLSTATE2201B failure. Preserve the consumed rule/native QA source; replace only the unsupported PostgreSQL regex bound with an equivalent character regex and explicit length cap. Require the exact managed Vault/cron transaction to pass rollback before a fresh one-shot admission. No frontend change."
+    },
+    {
+      "source_commit": "53125dc022cddeac183ed291e6bbddbeb7dccbd4",
+      "paths": [
+        "scripts/backend/expense-money-iso4217.json",
+        "supabase/migrations/20261205233847_family_expense_money_foundation.sql",
+        "supabase/rollback_family_expense_money_foundation.sql",
+        "supabase/tests/expense_money253.sql",
+        "supabase/tests/expense_money253_recovery_qualification.py"
+      ],
+      "reason": "B04a closed exact-money foundation and offline full-data rehearsal. Extend the private Family database component with currency metadata, guarded catalog curation and invoker-only exact amount/allocation helpers. No website execution admission or frontend code changes; preserve consumed cleanup owners."
+    },
+    {
+      "source_commit": "b7ad2c5dd1c72b2c7ecebc3fae2f7f12c2712965",
+      "paths": [
+        "supabase/migrations/20261205235701_family_exact_expense_aggregates.sql",
+        "supabase/rollback_family_exact_expense_aggregates.sql",
+        "supabase/tests/expense_aggregate254.sql",
+        "supabase/tests/expense_aggregate254_legacy_oracle.json",
+        "supabase/tests/expense_aggregate254_recovery_qualification.py"
+      ],
+      "reason": "B04b1 closed canonical expense aggregate model, owner-only atomic persistence/coherent state primitives and isolated PostgreSQL recovery/legacy-oracle tests. Preserve all existing money values and consumed release owners; keep application writes closed until observed receipts, current Auth/governance and read/SDK integration are qualified. No frontend source or hosted admission change."
+    },
+    {
+      "source_commit": "2678b9e788d6e5a830574750a8a1e015d894ff1a",
+      "paths": [
+        "supabase/migrations/20261206003735_family_observed_expense_commands.sql",
+        "supabase/rollback_family_observed_expense_commands.sql",
+        "supabase/tests/expense_commands255.sql",
+        "supabase/tests/expense_commands255_recovery_qualification.py"
+      ],
+      "reason": "B04b2 closed governed expense command, proposal/review and immutable original-operation recovery model, independent expense revision, and isolated PostgreSQL qualification. Existing routines and consumed release owners remain unchanged; no public API, UI admission or hosted change."
+    },
+    {
+      "source_commit": "bacf3b754b2c92b1d9ce3b78237fa771792e584b",
+      "paths": [
+        "supabase/tests/expense_sdk_wire255.py"
+      ],
+      "reason": "B04b3a owned offline schema255-to-TypeScript SDK wire qualification. Replays sealed predecessors, uses only rolled-back synthetic Auth/expense records, preserves all original data, and never admits a hosted or application writer."
+    },
+    {
+      "source_commit": "774d73e3689ce0a25d4170877b13a569a168159d",
+      "paths": [
+        "supabase/migrations/20261206015249_family_coherent_expense_snapshot.sql",
+        "supabase/rollback_family_coherent_expense_snapshot.sql",
+        "supabase/tests/expense_snapshot256.sql",
+        "supabase/tests/expense_snapshot256_recovery_qualification.py"
+      ],
+      "reason": "B04b3b1 closed schema256 coherent expense collection snapshot and monotonic membership/component clock, with isolated original-data preservation, complete-limit, Auth and rollback qualification. No grants, default transport, existing routine replacement or hosted change."
+    },
+    {
+      "source_commit": "dba2da718881fc9cf45f9a1e22e9f6aa0e9c4ed4",
+      "paths": [
+        "docs/backend-origin/local-patches.json",
+        "docs/backend-origin/patches/storage-cleanup-README-md.patch",
+        "docs/backend-origin/patches/storage-cleanup-config.patch",
+        "docs/backend-origin/patches/storage-cleanup-index-ts.patch",
+        "docs/backend-origin/patches/storage-cleanup-worker-test-ts.patch",
+        "docs/backend-origin/patches/storage-cleanup-worker-ts.patch",
+        "docs/backend-origin/release257-migrations.json",
+        "scripts/family/check-backend-import.py",
+        "scripts/family/check-backend-import.test.py",
+        "supabase/migrations/20261206034516_family_expense_caller_contracts.sql",
+        "supabase/rollback_family_expense_caller_contracts.sql",
+        "supabase/tests/expense_callers257.sql",
+        "supabase/tests/expense_callers257_recovery_qualification.py"
+      ],
+      "reason": "B04b3c2 closed exact expense copy/proposal/reviewer caller reconciliation and offline original-data/rollback qualification. Add exact reversible provenance for existing Storage worker/config changes and prior migration inventory. No hosted execution, new API grants or default expense transport."
+    },
+    {
+      "source_commit": "0115d5e143a3c019005b063f516c71ec42772f42",
+      "paths": [
+        "docs/backend-origin/release260-migrations.json",
+        "supabase/migrations/20261206082155_family_expense_receipt_foundation.sql",
+        "supabase/rollback_family_expense_receipt_foundation.sql",
+        "supabase/tests/expense_receipts260.sql",
+        "supabase/tests/expense_receipts260_recovery_qualification.py"
+      ],
+      "reason": "B04c1 locally qualified closed receipt association/retention migration, unused rollback and offline full-data/concurrent SQL qualification. Exact private backend operational files only; application SDK and all required website source remain retained. No hosted execution or publication authorization."
+    },
+    {
+      "source_commit": "65c5d9bef0e08317202b94254183fb190a0361a7",
+      "paths": [
+        "docs/backend-origin/release261-migrations.json",
+        "supabase/migrations/20261206084337_family_receipt_expense_snapshot.sql",
+        "supabase/rollback_family_receipt_expense_snapshot.sql",
+        "supabase/tests/receipt_expense_snapshot261.sql",
+        "supabase/tests/receipt_expense_snapshot261_qualification.py"
+      ],
+      "reason": "B04c2a qualified complete receipt-aware read: exact private migration, rollback and offline original-data/locking qualification. All website/SDK implementation and tests remain retained, including the new v2 parser and owner-fenced reader. No application grant, ordinary UI admission or publication authorization."
+    },
+    {
+      "source_commit": "2d96ff53576053607da042c5caff7eb34bb06385",
+      "paths": [
+        "docs/backend-origin/release262-migrations.json",
+        "supabase/migrations/20261206091314_family_observed_receipt_commands.sql",
+        "supabase/rollback_family_observed_receipt_commands.sql",
+        "supabase/tests/receipt_commands262.sql",
+        "supabase/tests/receipt_commands262_qualification.py"
+      ],
+      "reason": "Exact private receipt-only journal, pending-file retention, rollback and offline qualification additions. Required family-backend SDK implementation/tests and website interfaces remain retained. This source-scope review authorizes no publication, hosted mutation or ordinary financial admission."
+    },
+    {
+      "source_commit": "08097a641ed2394d15bd536385f03aebf78e7079",
+      "paths": [
+        "scripts/backend/receipt_planner262_browser.mjs",
+        "supabase/tests/receipt_planner262_qualification.py"
+      ],
+      "reason": "Exact private local schema262/GoTrue/PostgREST/Storage and owned browser qualification runners. Required family-backend implementation/tests, planner interfaces and browser helpers remain retained. This local source-scope review authorizes no publication, hosted changes or ordinary financial admission."
+    },
+    {
+      "source_commit": "4f542933591a21846dda911cc37978e76d12d5e8",
+      "paths": [
+        "docs/backend-origin/release263-migrations.json",
+        "supabase/migrations/20261206111745_family_receipt_portability.sql",
+        "supabase/rollback_family_receipt_portability.sql",
+        "supabase/tests/receipt_portability263.sql",
+        "supabase/tests/receipt_portability263_qualification.py"
+      ],
+      "reason": "Exact private schema263 receipt-aware copy/export/retention migration, immutable origin receipt, guarded rollback and owned offline SQL qualification. Required client/SDK interfaces remain retained. This local source-scope review authorizes no publication, hosted changes or ordinary financial admission."
+    },
+    {
+      "source_commit": "4da73a74c3862cf93ff455fa4c2823bb59769332",
+      "paths": [
+        "docs/backend-origin/release266-migrations.json",
+        "supabase/migrations/20261206181727_family_bundle_exports.sql",
+        "supabase/rollback_family_bundle_exports.sql",
+        "supabase/tests/bundle_exports266.sql",
+        "supabase/tests/bundle_exports266_qualification.py"
+      ],
+      "reason": "Exact private schema266 managed-export migration, origin receipt, unused rollback and owned offline SQL qualification. Complete family-backend SDK implementation/tests/fixtures and website/API/build material remain retained. No publication, hosted changes or normal financial admission."
+    },
+    {
+      "source_commit": "aafcbf038b1b524eaeeba47ad739aa38db3b1f23",
+      "paths": [
+        "scripts/backend/bundle_services266_browser.mjs",
+        "supabase/tests/bundle_services266_qualification.py"
+      ],
+      "reason": "Exact isolated schema266 local-service/browser qualification coordinator and operator runner. Complete client helpers, canonical SDK, API and build source remain retained. Private synthetic service logs/credentials are not source files. No hosted change, publication or normal admission."
+    },
+    {
+      "source_commit": "75ded2307079c1945bdb7c1e8226c76b6601de41",
+      "paths": [
+        "scripts/backend/bundle_services266_browser.mjs"
+      ],
+      "reason": "Updated exact private local service/browser operator: journal transfer and actual recovery-screen binary download qualification. Complete client/runtime/bootstrap/tests/SDK/API/build source stays retained. No publication, hosted change or admission expansion."
+    },
+    {
+      "source_commit": "d30c2c0bfc918abc1dc95926673ef7a1459e540f",
+      "paths": [
+        "supabase/migrations/20261206194923_family_receipt_bundle_rollout.sql",
+        "supabase/rollback_family_receipt_bundle_rollout.sql",
+        "supabase/tests/receipt_rollout267.sql",
+        "supabase/tests/receipt_rollout267_qualification.py",
+        "supabase/tests/receipt_app267_qualification.py",
+        "docs/backend-origin/release267-migrations.json",
+        "scripts/backend/build_receipt_app267.py",
+        "scripts/backend/receipt_app267_browser.mjs",
+        "supabase/tests/bundle_services266_qualification.py"
+      ],
+      "reason": "Exact private receipt rollout/unused rollback, DB checks and synthetic local App operator review. Complete website/runtime/SDK/API and standard build inputs stay retained. No hosted changes or publication."
+    },
+    {
+      "source_commit": "ccecee3421953af0eb684e1cc700cbecd273dd80",
+      "paths": [
+        "scripts/backend/receipt_interruptions267_browser.mjs",
+        "scripts/backend/receipt_app267_browser.mjs",
+        "supabase/tests/receipt_app267_qualification.py"
+      ],
+      "reason": "Exact local interruption browser and fixed-sequence owned rollout operator. Complete client/runtime/SDK/API/build source, including the retained-draft startup fix and regression, remains retained. No source publication or hosted setting changed."
+    },
+    {
+      "source_commit": "c66221938a1e4c20da6cfe0cbb7ad0b61d0518a1",
+      "paths": [
+        "supabase/migrations/20261206211325_family_expense_fx_facts.sql",
+        "supabase/rollback_family_expense_fx_facts.sql",
+        "supabase/tests/expense_fx268.sql",
+        "supabase/tests/expense_fx268_qualification.py",
+        "docs/backend-origin/release268-migrations.json"
+      ],
+      "reason": "Closed normalized FX schema, rollback and owned offline SQL rehearsal are a separate private backend component. Complete SDK/runtime, synthetic contract tests, interfaces, source manifest and build material remain retained. No publication or hosted change."
+    },
+    {
+      "source_commit": "34b0ac2ec1688f9e1ba61e0d50e9c14264158000",
+      "paths": [
+        "supabase/migrations/20261206214123_family_expense_fx_observations.sql",
+        "supabase/rollback_family_expense_fx_observations.sql",
+        "supabase/tests/expense_fx269.sql",
+        "supabase/tests/expense_fx269_qualification.py",
+        "docs/backend-origin/release269-migrations.json"
+      ],
+      "reason": "Closed FX-aware SQL read/input generation, exact rollback, real row-lock test and owned offline rehearsal are a separate private backend component. Complete SDK readers/parsers, immutable input, synthetic SQL contract fixtures, interfaces and build source remain retained. No publication or hosted change."
+    },
+    {
+      "source_commit": "a633438f17583d1f72d78938e4ea51162d711b73",
+      "paths": [
+        "supabase/migrations/20261206221719_family_observed_fx_commands.sql",
+        "supabase/rollback_family_observed_fx_commands.sql",
+        "supabase/tests/expense_fx270.sql",
+        "supabase/tests/expense_fx270_qualification.py",
+        "docs/backend-origin/release270-migrations.json"
+      ],
+      "reason": "Private atomic FX create/replace, immutable operation/review recovery, exact rollback and owned offline SQL rehearsal are separate backend source. Complete SDK originals/codecs, synthetic SQL fixtures, tests and build source remain retained. No publication or hosted change."
+    },
+    {
+      "source_commit": "a92fadfce76aabd9fcb67cfdca22ffd2711cb35d",
+      "paths": [
+        "supabase/migrations/20261206230147_family_observed_fx_deletion.sql",
+        "supabase/rollback_family_observed_fx_deletion.sql",
+        "supabase/tests/expense_fx271.sql",
+        "supabase/tests/expense_fx271_qualification.py",
+        "docs/backend-origin/release271-migrations.json"
+      ],
+      "reason": "Private FX deletion and tx-bound immutable effects, direct/review recovery, exact rollback and owned offline SQL rehearsal are separate backend source. Complete SDK originals/codecs, synthetic SQL fixtures, tests and build source remain retained. No publication or hosted change."
+    },
+    {
+      "source_commit": "e7a2d5ff694ba91b735e7fff7ad8b465728fc8c7",
+      "paths": [
+        "supabase/migrations/20261206232633_family_fx_copy_provenance.sql",
+        "supabase/rollback_family_fx_copy_provenance.sql",
+        "supabase/tests/expense_fx272.sql",
+        "supabase/tests/expense_fx272_qualification.py",
+        "docs/backend-origin/release272-migrations.json"
+      ],
+      "reason": "Private versioned FX-aware copying, immutable source/template provenance, exact rollback and owned offline SQL rehearsal are separate backend source. Complete SDK originals/codecs, synthetic SQL fixtures, tests and build source remain retained. No publication or hosted change."
+    },
+    {
+      "source_commit": "071cfe83f3fe880e5a6be8e205526f29039dab78",
+      "paths": [
+        "supabase/migrations/20261206235018_family_fx_managed_export.sql",
+        "supabase/rollback_family_fx_managed_export.sql",
+        "supabase/tests/expense_fx273.sql",
+        "supabase/tests/expense_fx273_qualification.py",
+        "docs/backend-origin/release273-migrations.json"
+      ],
+      "reason": "Private managed FX export serializer, request version, retained-job rollback and owned offline SQL rehearsal are separate backend source. Full exact SDK reader, copy parser, synthetic SQL fixtures, tests and build source remain retained. Existing exclusions unchanged. No publication or hosted change."
+    },
+    {
+      "source_commit": "c40d177cc52dd57791df1966d2885fc47e569de5",
+      "paths": [
+        "supabase/migrations/20261207002901_family_fx_api_boundary.sql",
+        "supabase/rollback_family_fx_api_boundary.sql",
+        "supabase/tests/expense_fx274.sql",
+        "supabase/tests/expense_fx274_qualification.py",
+        "docs/backend-origin/release274-migrations.json"
+      ],
+      "reason": "Private authenticated FX API wrappers, closed preview rollout, guarded unused rollback and owned-role SQL rehearsal are separate backend source. Full SDK API/client source, synthetic fixtures, tests and build source remain retained. Existing exclusions unchanged. No publication or hosted change."
+    },
+    {
+      "source_commit": "6b986d5d3f65240c18173463319505f0912fd04a",
+      "paths": [
+        "supabase/tests/expense_fx_review274.sql",
+        "supabase/tests/expense_fx_review274_qualification.py"
+      ],
+      "reason": "Owned offline schema274 review/journal SQL rehearsal is separate private backend source. Complete SDK reviewer codecs, authenticated port, durable client journal, synthetic fixtures, compatibility tests and build source remain retained. Existing exclusions unchanged. No publication or hosted change."
+    },
+    {
+      "source_commit": "1d4393e714f9742bf05c09062f5946c6e062c1bd",
+      "paths": [
+        "supabase/tests/expense_fx_session274.sql",
+        "supabase/tests/expense_fx_session274_qualification.py"
+      ],
+      "reason": "Owned offline schema274 FX host runtime and v3-cohort SQL rehearsal is separate private backend source. Complete SDK reviewer codecs, authenticated port, durable client journal, synthetic fixtures, compatibility tests and build source remain retained. Existing exclusions unchanged. No publication or hosted change."
+    },
+    {
+      "source_commit": "cab59104d808c5e3c4b2e69444966c2def262aac",
+      "paths": [
+        "supabase/migrations/20261207134238_family_observed_settlement_batches.sql",
+        "supabase/rollback_family_observed_settlement_batches.sql",
+        "supabase/tests/settlement_batches282_qualification.py"
+      ],
+      "reason": "Private observed quick/all settlement math, immutable batch history, current authenticated wrappers, versioned export closure, guarded unused rollback and owned real-service qualification are separate backend source. Full SDK math/client/export readers, synthetic fixtures, tests, handoff and website integration remain retained. All1351 predecessor exclusions and exact prior migration bytes remain preserved. No publication or hosted change."
+    },
+    {
+      "source_commit": "6a86c922f4dfa28704c7a277d174aa7101963707",
+      "paths": [
+        "supabase/migrations/20261207142001_family_payment_proposal_governance.sql",
+        "supabase/rollback_family_payment_proposal_governance.sql",
+        "supabase/tests/payment_governance283_qualification.py"
+      ],
+      "reason": "Private individual payment governance tables, exact current-session wrappers, independent decision/effect constraints, guarded unused reverse and owned real-service qualification are separate backend source. Retain full SDK business/receipt/client/export code, synthetic fixtures, tests, handoff and website integration. All1354 previous exclusions and282 migration bytes remain unchanged. No publication or hosted change."
+    },
+    {
+      "source_commit": "679b65a688a4cc1ee757ddcb7d74c8d7f0a3657c",
+      "paths": [
+        "supabase/migrations/20261207144622_family_settlement_proposal_governance.sql",
+        "supabase/rollback_family_settlement_proposal_governance.sql",
+        "supabase/tests/settlement_governance284_qualification.py"
+      ],
+      "reason": "Private quick/all settlement proposal journal, independent review/terminal execution constraints, guarded unused rollback, explicit preservation and owned real-service qualification are separate backend source. Retain complete SDK/client/export readers, synthetic fixtures, tests, handoff and website integration. Preserve all1357 earlier exclusions and283 migration bytes. No publication or hosted change."
+    },
+    {
+      "source_commit": "b8a81cb21b29e205627c51269cedfa0bc1c17238",
+      "paths": [
+        "supabase/migrations/20261208062428_family_expense_delete_planning_dependency.sql",
+        "supabase/rollback_family_expense_delete_planning_dependency.sql",
+        "supabase/tests/expense_delete_planning294_qualification.py"
+      ],
+      "reason": "Private schema294 expense-deletion dependency preflight, exact rollback and owned real-service qualification are separate backend source. Retain the complete website profile and client tests. Preserve all1360 earlier exclusions and293 migration bytes. Full current publication review remains pending."
+    },
+    {
+      "source_commit": "8e714084c6de11934995dc6ec4e0a80acec2aa6f",
+      "paths": [
+        "supabase/migrations/20261208071035_family_planning_aware_expense_delete_context.sql",
+        "supabase/rollback_family_planning_aware_expense_delete_context.sql",
+        "supabase/tests/expense_planning_delete_context295_qualification.py",
+        "supabase/tests/expense_planning_delete_context_sdk.mjs"
+      ],
+      "reason": "Private schema295 planning-aware removal observation, guarded unused rollback and real-service/SDK qualification are separate backend source. Preserve counts, retained clock, recorder/time provenance and full-row witnesses. Keep the typed contract, SDK adapter, synthetic fixtures, tests and handoff in the website component. Preserve all1363 earlier exclusions and294 migration bytes. Full current publication review remains pending; no source push or hosted change."
+    },
+    {
+      "source_commit": "c0feb5279f16f38a32330200c1910e8f307dc4dd",
+      "paths": [
+        "supabase/migrations/20261208074721_family_planning_aware_expense_removal_commands.sql",
+        "supabase/rollback_family_planning_aware_expense_removal_commands.sql",
+        "supabase/tests/expense_planning_delete_commands296_qualification.py",
+        "supabase/tests/expense_planning_delete_commands_sdk.mjs"
+      ],
+      "reason": "Private schema296 planning-aware removal originals/outcomes/effects, independent review, terminal SQL recovery, receipt retention, portability barriers, guarded unused rollback and synthetic real-service/SDK qualification are separate backend source. Preserve all1367 previous exclusions and295 migration bytes. Existing website read/preparation contracts, SDK adapter, tests and handoffs stay included. This checkpoint does not implement the typed command adapter or refresh full current publication review. No source push or hosted change."
+    },
+    {
+      "source_commit": "e927fbfdb51f28079268bb6be253d2ac2a9c4cbb",
+      "paths": [
+        "supabase/tests/expense_planning_delete_client296_qualification.py",
+        "supabase/tests/expense_planning_delete_client_sdk.mjs"
+      ],
+      "reason": "Private schema296 synthetic service/bootstrap and actual-SDK client qualification are separate backend operational source. Keep all five typed contract/adapter/fixture/test files and the carryover manifest in the complete website component. Preserve all1371 earlier exclusions and all296 migration bytes. No native/App admission, source publication or hosted change; full current source-scope review remains pending."
+    },
+    {
+      "source_commit": "f7da6dad57e4378acb8be96e4118cabc1c970c39",
+      "paths": [
+        "supabase/tests/expense_planning_delete_journal296_qualification.py"
+      ],
+      "reason": "Private schema296 synthetic service/bootstrap and journal qualification is separate backend operational source. Preserve all1373 earlier exclusions, all296 migration bytes and unchanged carryover. Keep all new client journal/archive/browser/test/fixture files in the complete website component. No source publication, App/native admission or hosted change; full current source-scope review remains pending."
+    },
+    {
+      "source_commit": "8f31569fed906a8d6937dae2b1ee68e8040c0d11",
+      "paths": [
+        "docs/backend-origin/release297-migrations.json",
+        "supabase/migrations/20261208093853_family_planning_removal_exports.sql",
+        "supabase/rollback_family_planning_removal_exports.sql",
+        "supabase/tests/expense_removal_exports297_qualification.py",
+        "supabase/functions/dispatch-family-exports/guards.test.ts",
+        "supabase/functions/dispatch-family-exports/guards.ts",
+        "supabase/functions/dispatch-family-exports/index.ts"
+      ],
+      "reviewed_revisions": [
+        {
+          "path": "supabase/functions/dispatch-family-exports/guards.test.ts",
+          "previous_sha256": "26153d1f13f460f27be2beea9fb391babc52acb9af3b6b493b868ff876c8e542",
+          "sha256": "e22fc43f7d9fda9c617e982816791ac08529abb616162e4345c3e6bd695f9830"
+        },
+        {
+          "path": "supabase/functions/dispatch-family-exports/guards.ts",
+          "previous_sha256": "f4fe4e808eaef0063f254c617f4776bfd86ab9ae4314a0c643e79b1ad727b1ce",
+          "sha256": "62ad0bf8e6e0743f9c7f75c4c1753adc467508fbaee81a8e20c224eb82250af3"
+        },
+        {
+          "path": "supabase/functions/dispatch-family-exports/index.ts",
+          "previous_sha256": "9f5fe7a76280dc4e3ff57d919c98dd7b85be688572620d27d62efe741aa7d352",
+          "sha256": "d4a2799d7c417bb8cb244ca7953554414e2ec7d9f2e156a8694e147d741e9245"
+        }
+      ],
+      "reason": "Private schema297 export14 migration, guarded reverse, immutable successor inventory and synthetic local service qualification remain separate backend operational source. Retain all1374 earlier exclusion paths; update only the three reviewed worker preimages, preserve the other1371 entries byte-identically and add four private paths. Keep both replay helper/test sources and all website build material in the complete website component. Earlier296 migrations and all backend carryover remain unchanged. No source publication or hosted change; full current source-scope review remains pending."
+    },
+    {
+      "source_commit": "da2dfbd0032bcd323d4c040bed1a6e73ef88ae46",
+      "paths": [
+        "supabase/migrations/20261207201731_family_expense_planning_basis.sql",
+        "supabase/migrations/20261207205712_family_expense_planning_context.sql",
+        "supabase/migrations/20261207211106_family_observed_expense_planning_commands.sql",
+        "supabase/migrations/20261207213745_family_expense_planning_governance.sql",
+        "supabase/migrations/20261207221226_family_expense_planning_exports.sql",
+        "supabase/migrations/20261207223146_family_planning_copy_observation.sql",
+        "supabase/migrations/20261207225135_family_planning_trip_copy.sql",
+        "supabase/migrations/20261207233454_family_planning_copy_exports.sql",
+        "supabase/migrations/20261207235644_family_planning_copy_cancellation.sql",
+        "supabase/rollback_family_expense_planning_basis.sql",
+        "supabase/rollback_family_expense_planning_context.sql",
+        "supabase/rollback_family_expense_planning_exports.sql",
+        "supabase/rollback_family_expense_planning_governance.sql",
+        "supabase/rollback_family_observed_expense_planning_commands.sql",
+        "supabase/rollback_family_planning_copy_cancellation.sql",
+        "supabase/rollback_family_planning_copy_exports.sql",
+        "supabase/rollback_family_planning_copy_observation.sql",
+        "supabase/rollback_family_planning_trip_copy.sql",
+        "supabase/tests/expense_planning285_qualification.py",
+        "supabase/tests/expense_planning_commands287_qualification.py",
+        "supabase/tests/expense_planning_context286_qualification.py",
+        "supabase/tests/expense_planning_exports289_qualification.py",
+        "supabase/tests/expense_planning_governance288_qualification.py",
+        "supabase/tests/expense_planning_journal_qualification.py",
+        "supabase/tests/expense_removal_reader297_qualification.py",
+        "supabase/tests/planning_copy_cancellation293_qualification.py",
+        "supabase/tests/planning_copy_context290_qualification.py",
+        "supabase/tests/planning_copy_exports292_qualification.py",
+        "supabase/tests/planning_copy_journal_qualification.py",
+        "supabase/tests/planning_governance_journal_qualification.py",
+        "supabase/tests/planning_governance_ui_qualification.py",
+        "supabase/tests/planning_trip_copy291_qualification.py"
+      ],
+      "previously_unlisted_existing_paths": [
+        "supabase/migrations/20261207201731_family_expense_planning_basis.sql",
+        "supabase/migrations/20261207205712_family_expense_planning_context.sql",
+        "supabase/migrations/20261207211106_family_observed_expense_planning_commands.sql",
+        "supabase/migrations/20261207213745_family_expense_planning_governance.sql",
+        "supabase/migrations/20261207221226_family_expense_planning_exports.sql",
+        "supabase/migrations/20261207223146_family_planning_copy_observation.sql",
+        "supabase/migrations/20261207225135_family_planning_trip_copy.sql",
+        "supabase/migrations/20261207233454_family_planning_copy_exports.sql",
+        "supabase/migrations/20261207235644_family_planning_copy_cancellation.sql",
+        "supabase/rollback_family_expense_planning_basis.sql",
+        "supabase/rollback_family_expense_planning_context.sql",
+        "supabase/rollback_family_expense_planning_exports.sql",
+        "supabase/rollback_family_expense_planning_governance.sql",
+        "supabase/rollback_family_observed_expense_planning_commands.sql",
+        "supabase/rollback_family_planning_copy_cancellation.sql",
+        "supabase/rollback_family_planning_copy_exports.sql",
+        "supabase/rollback_family_planning_copy_observation.sql",
+        "supabase/rollback_family_planning_trip_copy.sql",
+        "supabase/tests/expense_planning285_qualification.py",
+        "supabase/tests/expense_planning_commands287_qualification.py",
+        "supabase/tests/expense_planning_context286_qualification.py",
+        "supabase/tests/expense_planning_exports289_qualification.py",
+        "supabase/tests/expense_planning_governance288_qualification.py",
+        "supabase/tests/expense_planning_journal_qualification.py",
+        "supabase/tests/planning_copy_cancellation293_qualification.py",
+        "supabase/tests/planning_copy_context290_qualification.py",
+        "supabase/tests/planning_copy_exports292_qualification.py",
+        "supabase/tests/planning_copy_journal_qualification.py",
+        "supabase/tests/planning_governance_journal_qualification.py",
+        "supabase/tests/planning_governance_ui_qualification.py",
+        "supabase/tests/planning_trip_copy291_qualification.py"
+      ],
+      "new_private_qualifier": "supabase/tests/expense_removal_reader297_qualification.py",
+      "reason": "Current exact technical inventory caught31 already committed private backend migration, rollback and synthetic qualification paths absent from the previous exclusion list. Backfill those reviewed canonical private backend paths and the one new synthetic Auth/Edge/Storage qualifier; preserve all1378 previous entries exactly. Complete reader, SDK transport, website integration and golden/unit/browser/live fixtures remain retained website component source. No publication, backend licence grant or production admission. Full current distribution/source-scope review remains pending."
+    },
+    {
+      "source_commit": "0f0b375e1de1c4b603888d92fa2339a1c34662b5",
+      "paths": [
+        "docs/backend-origin/release298-migrations.json",
+        "supabase/migrations/20261208110217_family_removal_copy_observation.sql",
+        "supabase/rollback_family_removal_copy_observation.sql",
+        "supabase/tests/removal_copy_context298_qualification.py"
+      ],
+      "reason": "Add only the four exact private schema298 backend migration, guarded reverse, successor inventory and synthetic local service qualifier paths. Preserve all1410 prior exclusion entries exactly. Retain the complete versioned reader/SDK transport and golden/unit/live test sources in the website component. No publication or execution admission; full current source/distribution review remains pending."
+    },
+    {
+      "source_commit": "efc65b8b72c624e270b47a417e4fa9a240189868",
+      "paths": [
+        "docs/backend-origin/release299-migrations.json",
+        "supabase/migrations/20261208112419_family_removal_copy_capture.sql",
+        "supabase/rollback_family_removal_copy_capture.sql",
+        "supabase/tests/removal_copy_capture299_qualification.py"
+      ],
+      "reason": "Add only four exact private schema299 migration, unused reverse, successor inventory and synthetic local Auth/Edge/Storage qualification files. All1414 preceding exclusions remain exact. Retain complete copy original/ack/recovery SDK contracts and golden/unit/live sources in the website component. No publication, new backend licence grant or normal/native admission. Full current distribution/source review remains pending."
+    },
+    {
+      "source_commit": "5af1c5cb483cfb6867553f92e60ee9bfc37cac43",
+      "paths": [
+        "docs/backend-origin/release300-migrations.json",
+        "supabase/migrations/20261208115911_family_removal_copy_exports.sql",
+        "supabase/rollback_family_removal_copy_exports.sql",
+        "supabase/tests/removal_copy_exports300_qualification.py"
+      ],
+      "reason": "Add four exact private schema300 migration, unused reverse, successor replay inventory and owned synthetic export qualification paths. Preserve all1418 preceding exclusions unchanged. Website and typed SDK/reader/test/build sources remain retained; full current source/distribution review and production admission remain pending."
+    },
+    {
+      "source_commit": "c9474b711594914793928207952ae6c977a013e4",
+      "paths": [
+        "supabase/tests/removal_copy_reader300_qualification.py"
+      ],
+      "reason": "Add only the exact private synthetic schema300 reader/SDK qualification driver. All1422 preceding exclusions remain exact. Retain complete shared business validators, export15 reader/transport, admin-hook integration, actual synthetic fixtures and unit/live sources in the website component. No publication or ordinary/native admission; full current source/distribution review remains pending."
+    },
+    {
+      "source_commit": "18052ea271d90ee699db222a46b91bb6563bcee0",
+      "paths": [
+        "docs/backend-origin/release301-migrations.json",
+        "supabase/migrations/20261208123652_family_removal_copy_cancellation.sql",
+        "supabase/rollback_family_removal_copy_cancellation.sql",
+        "supabase/tests/removal_copy_cancellation301_qualification.py"
+      ],
+      "reason": "Add only four exact private schema301 migration/reverse/replay-inventory/owned qualification paths. Preserve all1423 previous exclusions exactly. Retain complete v2 cancellation protocol/adapter, export16 reader and website request/download/hook, actual synthetic fixture and unit/live source. No publication or ordinary/native admission; full current source/distribution review remains pending."
+    },
+    {
+      "source_commit": "f62fc3be0c8564bdeaf2132d8c8e2f337faca33e",
+      "paths": [
+        "supabase/tests/removal_copy_journal301_qualification.py"
+      ],
+      "reason": "Add only the exact owned schema301 durable-copy service qualification driver. Preserve all1427 preceding omissions exactly. Complete website v2 original/journal/recovery, archive24 and queue hold, predecessor fixture and unit/actual-SDK test source remain retained. No publication or production/native admission; full current source/distribution review remains pending."
+    },
+    {
+      "source_commit": "72155f9c70653d07b5ea68d6bc2ea5101018413f",
+      "paths": [
+        "supabase/tests/expense_planning_delete_workspace301_qualification.py"
+      ],
+      "reason": "Add only the exact owned schema301 authenticated removal/review workspace qualification driver. Preserve all1428 preceding omissions exactly. Retain complete website workspace, owner/lifetime integration, v2 current-data validation, terminal-proof read guard, synthetic helper and unit/actual-SDK source. No source publication or production/native admission; full current source/distribution review remains pending."
+    },
+    {
+      "source_commit": "51adff6ba7fde38192fed22b01aa9f8568754557",
+      "paths": [
+        "supabase/tests/planning_removal_ui301_qualification.py"
+      ],
+      "reason": "Add only the exact owned schema301 qualification driver for the v2 Costs/removal/review controls and cold recovery. Preserve all1429 preceding omissions exactly. Retain every UI, adapter, display helper, test and renderer fixture. No ordinary/native admission or publication; full current source/distribution review and complete planner/App acceptance remain pending."
+    },
+    {
+      "source_commit": "5ba753ace501c87a50eec492d640529daefdc73a",
+      "paths": [
+        "supabase/tests/removal_complete_planner301_qualification.py"
+      ],
+      "reason": "Add only the owned schema301 actual-complete-planner qualification driver. Preserve all1430 preceding omissions exactly. Retain the complete SDK/cohort acceptance test and typed transport/planner harness. The actual loader and publisher are exercised, without a replacement publication callback, business patches, temporary grants, hosted writes or ordinary/native admission. Browser/full-App qualification remains separate."
+    },
+    {
+      "source_commit": "6696971fbcb1af9bd0faf152e2ab118e5380bbd2",
+      "paths": [
+        "scripts/backend/build_removal_app301.py",
+        "supabase/tests/removal_app301_qualification.py"
+      ],
+      "reason": "Only the frozen local build driver and owned disposable schema301 service driver are added to the private boundary. Preserve all1431 prior omissions exactly. Retain the complete browser runner/helper, new profile and profile source/tests in the website component; hosted, ordinary and native financial admission remain disabled."
+    },
+    {
+      "source_commit": "818e8fd7ecb9b6d0d9523b20127a5bd0d7627a04",
+      "paths": [
+        "supabase/tests/financial_capacity301_qualification.py"
+      ],
+      "reason": "Add only the owned local financial capacity driver; preserve all 1433 preceding omissions exactly. Retain the real SDK near-cap stream test and exact UTF-8 reader boundary regressions. No application routines, migrations, grants, limits, ordinary/native admission or compiled App assets change."
+    },
+    {
+      "source_commit": "ed329e89ada60505305fc09e9bd53065f1ba09df",
+      "paths": [
+        "docs/backend-origin/release302-migrations.json",
+        "scripts/backend/export_collector302.test.py",
+        "supabase/migrations/20261208163536_family_export_collector_memory.sql",
+        "supabase/rollback_family_export_collector_memory.sql",
+        "supabase/tests/export_collector302_qualification.py",
+        "supabase/tests/fixtures/export_builder301.sql",
+        "supabase/tests/large_field301_qualification.py"
+      ],
+      "reason": "Preserve every preceding omission exactly; add only the private exporter migration, guarded reverse, installation recipe, sealed old SQL definition and owned local diagnostic/compatibility drivers. Retain the real SDK large-field regression in the complete website source. The unchanged website-facing export format, cap and authority do not admit ordinary/native financial writes or complete distribution review."
+    },
+    {
+      "source_commit": "552850c505b01ff305abcb45ffefb91e224cdbd3",
+      "paths": [
+        "scripts/backend/build_payments_app302.py",
+        "supabase/tests/payments_app302_qualification.py"
+      ],
+      "reason": "Preserve all 1441 preceding omissions exactly; add only the private frozen schema302 build and synthetic service drivers. Retain the complete local profile, boundary tests, real desktop/phone browser flow and exact-asset helper in the website source. No backend routine, migration, grant or ordinary/native admission changes."
+    },
+    {
+      "source_commit": "2afb9c26e582fc13473a6d6f3222104d6ef633fc",
+      "paths": [
+        "supabase/tests/settlements_app302_qualification.py"
+      ],
+      "reason": "Preserve all 1443 preceding omissions exactly; add only the private owned schema302 settlement service driver. Retain the full exact-App browser flow in the website source. No application implementation, backend routine, migration, grant, profile, cap or ordinary/native admission changes."
+    },
+    {
+      "source_commit": "329cb153dd644460d7020603998621a245f5baf9",
+      "paths": [
+        "scripts/backend/build_copy_app302.py",
+        "supabase/tests/copy_app302_qualification.py"
+      ],
+      "reason": "Preserve all 1444 preceding omissions exactly. Add only the private frozen copy builder and owned real-service driver; retain runtime, tests, all locales and the complete App browser check. No database, hosted or ordinary/native admission changes."
+    },
+    {
+      "source_commit": "6bdd714d7e3333b2ab8c57da28cc1fd69aab4d22",
+      "paths": [
+        "supabase/tests/planning_app302_qualification.py"
+      ],
+      "reason": "Preserve all 1446 preceding omissions exactly. Add only the private owned planning App service driver; retain the complete real browser check. Retain the complete blocked-planner check/stop connector, typed messages, translations and tests. Backend, schema, profile files, permissions, caps and ordinary/native admission are unchanged."
+    },
+    {
+      "source_commit": "b7e98b5c26ee854b42edb957c3f3e41618b3c2b2",
+      "paths": [
+        "supabase/tests/expense_app302_qualification.py"
+      ],
+      "reason": "Preserve all 1447 preceding omissions exactly; add only the private owned expense App service driver. Retain the full browser verification script. Retain the permission-message fix and its refusal regressions. No permissions, schema, backend, SDK or existing build-profile changes."
+    },
+    {
+      "source_commit": "5d83b0327978284ce87dd5d60b892e638484cc2f",
+      "paths": [
+        "supabase/migrations/20261208201509_family_expense_author_original.sql",
+        "supabase/rollback_family_expense_author_original.sql",
+        "supabase/tests/expense_author303_qualification.py"
+      ],
+      "reason": "Retain the complete typed author readers, their RPC adapters and tests as website source. Add only the new canonical private SQL migration, guarded reverse and real-service driver. Preserve all 1448 earlier exclusions exactly. No imported backend files, package pins, existing profiles, frontend controls or financial admission flags change."
+    },
+    {
+      "source_commit": "0ab9b82901261e1fb5523441f0db57eae19f0b09",
+      "paths": [
+        "scripts/backend/build_author_app303.py",
+        "supabase/tests/expense_author_app303_qualification.py"
+      ],
+      "reason": "Preserve every preceding omission exactly; add only the private owned local service/build drivers. Retain all author controls,23 locales, regression tests, complete browser verifier and schema303 profile/helper. No backend, schema, prior App profiles or financial serializer changes."
+    },
+    {
+      "source_commit": "87e4778da1d300324621832fcc100127ffe091e6",
+      "paths": [
+        "scripts/backend/build_history_app303.py",
+        "supabase/tests/financial_history_app303_qualification.py"
+      ],
+      "reason": "Preserve all preceding omissions exactly; add only the private combined-history service and build drivers. Retain the complete browser verifier, profile, helper, export UI/hook/tests and23 localized size messages. The selected admin tab now survives remounts through a validated URL choice. No backend, migration or serializer changes."
+    },
+    {
+      "source_commit": "1c84cba2c42d0e7f879bbdeeac0fa9c515b3e2cb",
+      "paths": [
+        "docs/backend-origin/release303-migrations.json"
+      ],
+      "reason": "Add only the exact private installation-origin recipe for unchanged schema303. Preserve all 1455 prior omissions and retain canonical runtime-inventory plugin, tests, config and all website interfaces. This inventory does not enable deployment or alter existing component rights."
+    },
+    {
+      "source_commit": "5d6e3e0c12433d2cba4a7ba8bcf80dbff0926553",
+      "paths": [
+        "docs/backend-origin/release305-migrations.json",
+        "supabase/migrations/20261209085918_family_financial_file_shared_reads.sql",
+        "supabase/rollback_family_financial_file_shared_reads.sql",
+        "supabase/tests/financial_file_shared_reads305_qualification.py",
+        "supabase/tests/booking_lifecycle_exports304_qualification.py"
+      ],
+      "previous_exact_exclusions": [
+        {
+          "path": "supabase/tests/booking_lifecycle_exports304_qualification.py",
+          "mode": "100644",
+          "bytes": 20453,
+          "sha256": "dc7c7e1ece62225d1a0f030612de482522ca3a72364f5d1bb4ef7a36092de473",
+          "reason": "separate_private_backend_component"
+        }
+      ],
+      "reason": "Add only the exact private concurrent financial/Files snapshot migration305, rollback, inventory and genuine-service qualifier; refresh the existing304 qualifier prefix without altering pinned history. Retain all website/API/build source and the previously reviewed private scope. No new permissions, rights grant or publication is implied."
+    },
+    {
+      "source_commit": "fafa9cc8aa9d7925c9ad8f7ae30894a4fb7a4919",
+      "paths": [
+        "scripts/backend/build_https_costs305.py",
+        "supabase/tests/https_costs305_qualification.py"
+      ],
+      "previous_exact_exclusions": [],
+      "reason": "Add only the exact private schema305 production Costs frozen build and synthetic real-service qualification drivers. Preserve all prior exclusions exactly. Retain the complete production profile, boundary regressions, shared closed-contract browser matrix and TLS transport in the website component. No hosted changes, publication or financial rollout admission is implied."
     }
   ]
 }

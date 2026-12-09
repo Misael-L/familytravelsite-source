@@ -1,0 +1,427 @@
+{
+  "format": "family.receipt-planner-recovery-evidence.v1",
+  "unit": "B04c2c2",
+  "unit_complete_locally": true,
+  "parent_B04c2c_complete": false,
+  "full_B04_complete": false,
+  "execution_ready": false,
+  "new_application_grants": false,
+  "normal_financial_admission": false,
+  "production_changed": false,
+  "source_basis": "09b5ddcee0ee63844aeacd2df37f16dce280781b",
+  "local_stage": "/private/tmp/family-receipt-planner262-dc90385fe7eae87c868d",
+  "qualification_receipt": "/private/tmp/family-receipt-planner262-dc90385fe7eae87c868d/proof.json",
+  "qualification_receipt_sha256": "6c8c571a4bb33fb0cfd4e36c0839c81109f59b3bbaa24e054c4cc8e23ef431ca",
+  "browser_receipt": "/private/tmp/family-receipt-planner262-dc90385fe7eae87c868d/browser/proof.json",
+  "browser_receipt_sha256": "55d6a542eb667aec73d3e83f1c90430b06825ff9d514088c492fcfb9e5988f4f",
+  "qualification_source_files": 1396,
+  "qualification_source_unchanged": true,
+  "validation": {
+    "client_regression_tests": 695,
+    "SDK_transport_tests": 105,
+    "local_tests_total": 800,
+    "receipt_workspace_cases": 23,
+    "source_boundary_tests": 49,
+    "desktop_phone_browser_checks": 76,
+    "client_TypeScript": "passed",
+    "backend_TypeScript": "passed",
+    "targeted_lint": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "source_carryover": "passed: 120 files, 21 audited committed revisions, 21 verified local patches and 59 recorded additions",
+    "actual_browser_cold_recovery": true,
+    "real_GoTrue_PostgREST_Storage": true
+  },
+  "source_sha256": {
+    "client/src/integrations/family/authenticatedExpenseWorkspace.ts": "6b55d02f7eafa55eb047a42201086b7bc931f509618aa2eb7af538af9f84beac",
+    "client/src/integrations/family/authenticatedReceiptWorkspace.ts": "d4a5431b4195ac385161da7de809ddc341bc051ae7deb09b743bce0f83b0026f",
+    "client/src/integrations/family/expenseCommandSession.test.ts": "cbc91cf0efe5700fe7ce3f7b6cdd50786685fadbd3b6cff4201c1e835546c288",
+    "client/src/integrations/family/expenseCommandSession.ts": "4258a986df4d13ce44f5924d367d676f4512d139ec74a639050373244b2b4a6e",
+    "client/src/integrations/family/expenseReviewSession.test.ts": "401ed98d824d659df8bc45f1eeb1ee9b57563394eb335418cc75d9426feeb686",
+    "client/src/integrations/family/expenseReviewSession.ts": "ed25fd63e8b7664d33bc23b279e311616581f24a398c68adf8590c3a031b002e",
+    "client/src/integrations/family/plannerBootstrap.ts": "3ede146feb3e6e04ff07baffa12f3629c92aba8ff233fa58451cacfadfe9e272",
+    "client/src/integrations/family/plannerCohort.ts": "c009e29db3747900eb2faabe911632c20008b2d3220c3fee0b00a3fe86a6f74d",
+    "client/src/integrations/family/plannerCohortBundle.ts": "0d964db84d53f4216cb0b5d8ec43d5e825e5366d3c26b5bddd3648fad9d81591",
+    "client/src/integrations/family/plannerCohortReads.ts": "319425183e087bf413543e1061a9190d35b6e9cf3abfbfa45cc28fa1e980abaa",
+    "client/src/integrations/family/plannerCommandRecovery.ts": "5248c678764899a3e8c3097b3f59d51719ffae028b429d9fab8de005cd076ef0",
+    "client/src/integrations/family/plannerExpenseRecovery.ts": "89ceba2703441d9c78ed8fea93aabf215328f695f81fbca13d097146d247c14c",
+    "client/src/integrations/family/plannerExpenseWorkspacePort.ts": "5f1672e195083dea4963231519ef62e244ea24e901b04489af0be5debff2f457",
+    "client/src/integrations/family/plannerReadGuard.ts": "8a33a8c62b604228de7195bfb5d9bab10b69b4d2a14e8619ba9e91d3bf4ddd71",
+    "client/src/integrations/family/plannerReceiptRecovery.ts": "8af91696837b59d639e5c5c4e2723cb3081bbcf29606c94776154e2805428764",
+    "client/src/integrations/family/receiptCommandSession.ts": "dff3cf5f8e7aed6a143d1062c1afad5d59c390d8c9012216f2b4b135558ed555",
+    "client/src/integrations/family/receiptCurrentPublication.ts": "88b4857bdfef2f885a937ef849c5340baa0d0cedc2c9fc53a8bd07e71754e959",
+    "client/src/integrations/family/receiptRead.ts": "8cc44f11ce1de22b6ee488e5e7e7f7faa434cf356463b9ed3330414b11074d68",
+    "client/src/integrations/family/receiptWorkspace.test.ts": "0e6c8a383d83409fd8019fa8d226580194f0eaf9d313bd24cf340735000144fc",
+    "client/tests/helpers/familyExpensePlannerBrowser.ts": "81262ed849120d09fa8ee2b42ac003f831a25c83b5523e46121d52c2d1bb644c",
+    "client/tests/helpers/familyReceiptPlannerBrowser.ts": "b848126b6740803382d2bad32afb3f3844bffcb54ca1bbb5ead7f28982b401ed",
+    "family-backend/src/data/supabase/receiptRpc.ts": "ed1aa7e387cd57c316cf47c88e7b43a5946ccd889ab989729957958f9463db9a",
+    "family-backend/src/lib/costs/receiptCommands.ts": "535f0dd45a0f7611d9fc47a697ac03e3007fdc89aa6f74c72e1ca01a400ba4f7",
+    "family-backend/tests/receiptProposalList.test.ts": "6e8fa5b78b9b6f02dbdc5175e7c588a7ab4f6c6a90d15e82cfa8a3bb70c39263",
+    "family-backend/tests/receiptRpc.test.ts": "41e98005cf3b09cceb5dafc171781f4a82473741d5d4e95d4063cca1c9a3d6ac",
+    "scripts/backend/receipt_planner262_browser.mjs": "78f4dc5d9f170ba185fdd40a2fa928a9ee6f867f6655ac659932022acc6b9b6d",
+    "supabase/tests/receipt_planner262_qualification.py": "ceaa8b6ff82de0eb7ede12ce747121a369fe03febe12531cbab0150e8fd89ba1"
+  },
+  "check_log_sha256": {
+    "receipt262-backend-focused.log": "4a51797d6d520d5533aa8488a6b663c8331394a20010c742fafd7f182c5ac68e",
+    "receipt262-backend-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "receipt262-carryover.log": "a9a34eeb5c9bd2d294b53cc0955ae0f22032a49453f0be5ecbc21ab2335511f2",
+    "receipt262-client-regression-final.log": "beabe7faf94fc9f35b6dde6aaa6952b969150ae5b1c7f77041fea3e72a5a0ffc",
+    "receipt262-client-types.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "receipt262-component-source-tests.log": "37d132cb98ff7bc4b637f9919f5014203161077ccca86e4af3dd4fad47ab6d24",
+    "receipt262-final-port-tests.log": "5c76550a1514bf7a999c45b9ff17b6f605562c6f20940663247c728d44e3a4be",
+    "receipt262-lint-final.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "receipt262-scoped-source-tests.log": "856dd4e791a5cf12cd7781e1b2b2368d584a5f7f961625c8a297747b33e96bdc"
+  },
+  "service_checks": [
+    "schema262_non_superuser_and_no_original_auth_records",
+    "desktop_synthetic_private_Storage_upload",
+    "desktop_anonymous_private_receipt_bytes_refused",
+    "phone_synthetic_private_Storage_upload",
+    "phone_anonymous_private_receipt_bytes_refused",
+    "actual_complete_receipt_planner_browser_scenarios",
+    "desktop_phone_real_IndexedDB_Web_Locks_and_v2_publication",
+    "all_synthetic_Auth_sessions_globally_signed_out",
+    "all_routine_definitions_owners_and_fixture_grants_restored"
+  ],
+  "browser_checks": [
+    {
+      "profile": "desktop",
+      "name": "complete v8 and receipt-v2 cohort loads three days"
+    },
+    {
+      "profile": "desktop",
+      "name": "actual selected receipt workspace keeps native admission closed"
+    },
+    {
+      "profile": "desktop",
+      "name": "closed receipt submit refuses before dispatch"
+    },
+    {
+      "profile": "desktop",
+      "name": "closed submit creates no fabricated queue row"
+    },
+    {
+      "profile": "desktop",
+      "name": "original retained before actual attachment commit"
+    },
+    {
+      "profile": "desktop",
+      "name": "cold ordinary startup discovers receipt original"
+    },
+    {
+      "profile": "desktop",
+      "name": "failed complete publication keeps receipt original and readiness held"
+    },
+    {
+      "profile": "desktop",
+      "name": "actual receipt acceptance reconciles through complete current publication"
+    },
+    {
+      "profile": "desktop",
+      "name": "receipt metadata reaches the native expense projection"
+    },
+    {
+      "profile": "desktop",
+      "name": "receipt recovery never repeats the original save"
+    },
+    {
+      "profile": "desktop",
+      "name": "real Web Locks hold the competing receipt inspection"
+    },
+    {
+      "profile": "desktop",
+      "name": "both tabs reconcile the same original proof"
+    },
+    {
+      "profile": "desktop",
+      "name": "both complete projections remove the detached receipt"
+    },
+    {
+      "profile": "desktop",
+      "name": "one immutable archived receipt per operation"
+    },
+    {
+      "profile": "desktop",
+      "name": "unknown original remains queued without save replay"
+    },
+    {
+      "profile": "desktop",
+      "name": "explicit cancellation finishes a still-unreceived original"
+    },
+    {
+      "profile": "desktop",
+      "name": "cancelled original proof remains preserved"
+    },
+    {
+      "profile": "desktop",
+      "name": "proposal recovery does not publish an attachment"
+    },
+    {
+      "profile": "desktop",
+      "name": "pending withdrawal cannot publish a ready planner"
+    },
+    {
+      "profile": "desktop",
+      "name": "explicit author withdrawal restores a complete current Trip"
+    },
+    {
+      "profile": "desktop",
+      "name": "independent reviewer original recovers approval"
+    },
+    {
+      "profile": "desktop",
+      "name": "review recovery never repeats the reviewer decision"
+    },
+    {
+      "profile": "desktop",
+      "name": "rejected proposal preserves the already published attachment"
+    },
+    {
+      "profile": "desktop",
+      "name": "unknown reviewer original remains independent"
+    },
+    {
+      "profile": "desktop",
+      "name": "review cancellation settles only reviewer attempt"
+    },
+    {
+      "profile": "desktop",
+      "name": "review cancellation leaves author proposal available"
+    },
+    {
+      "profile": "desktop",
+      "name": "fresh explicit rejection resolves the preserved author proposal"
+    },
+    {
+      "profile": "desktop",
+      "name": "source drift refuses the in-flight receipt result"
+    },
+    {
+      "profile": "desktop",
+      "name": "source original settles only after returning to its context"
+    },
+    {
+      "profile": "desktop",
+      "name": "private-session drift refuses the in-flight receipt result"
+    },
+    {
+      "profile": "desktop",
+      "name": "private-session original settles only after returning to its context"
+    },
+    {
+      "profile": "desktop",
+      "name": "trip drift refuses the in-flight receipt result"
+    },
+    {
+      "profile": "desktop",
+      "name": "trip original settles only after returning to its context"
+    },
+    {
+      "profile": "desktop",
+      "name": "changed real Auth session refuses old live recovery owner"
+    },
+    {
+      "profile": "desktop",
+      "name": "successor sign-in inspects the retained original without dispatch"
+    },
+    {
+      "profile": "desktop",
+      "name": "another actual account cannot settle the original"
+    },
+    {
+      "profile": "desktop",
+      "name": "returning owner retains and settles the correct original"
+    },
+    {
+      "profile": "desktop",
+      "name": "final native state and separate receipt journals are complete"
+    },
+    {
+      "profile": "phone",
+      "name": "complete v8 and receipt-v2 cohort loads three days"
+    },
+    {
+      "profile": "phone",
+      "name": "actual selected receipt workspace keeps native admission closed"
+    },
+    {
+      "profile": "phone",
+      "name": "closed receipt submit refuses before dispatch"
+    },
+    {
+      "profile": "phone",
+      "name": "closed submit creates no fabricated queue row"
+    },
+    {
+      "profile": "phone",
+      "name": "original retained before actual attachment commit"
+    },
+    {
+      "profile": "phone",
+      "name": "cold ordinary startup discovers receipt original"
+    },
+    {
+      "profile": "phone",
+      "name": "failed complete publication keeps receipt original and readiness held"
+    },
+    {
+      "profile": "phone",
+      "name": "actual receipt acceptance reconciles through complete current publication"
+    },
+    {
+      "profile": "phone",
+      "name": "receipt metadata reaches the native expense projection"
+    },
+    {
+      "profile": "phone",
+      "name": "receipt recovery never repeats the original save"
+    },
+    {
+      "profile": "phone",
+      "name": "real Web Locks hold the competing receipt inspection"
+    },
+    {
+      "profile": "phone",
+      "name": "both tabs reconcile the same original proof"
+    },
+    {
+      "profile": "phone",
+      "name": "both complete projections remove the detached receipt"
+    },
+    {
+      "profile": "phone",
+      "name": "one immutable archived receipt per operation"
+    },
+    {
+      "profile": "phone",
+      "name": "unknown original remains queued without save replay"
+    },
+    {
+      "profile": "phone",
+      "name": "explicit cancellation finishes a still-unreceived original"
+    },
+    {
+      "profile": "phone",
+      "name": "cancelled original proof remains preserved"
+    },
+    {
+      "profile": "phone",
+      "name": "proposal recovery does not publish an attachment"
+    },
+    {
+      "profile": "phone",
+      "name": "pending withdrawal cannot publish a ready planner"
+    },
+    {
+      "profile": "phone",
+      "name": "explicit author withdrawal restores a complete current Trip"
+    },
+    {
+      "profile": "phone",
+      "name": "independent reviewer original recovers approval"
+    },
+    {
+      "profile": "phone",
+      "name": "review recovery never repeats the reviewer decision"
+    },
+    {
+      "profile": "phone",
+      "name": "rejected proposal preserves the already published attachment"
+    },
+    {
+      "profile": "phone",
+      "name": "unknown reviewer original remains independent"
+    },
+    {
+      "profile": "phone",
+      "name": "review cancellation settles only reviewer attempt"
+    },
+    {
+      "profile": "phone",
+      "name": "review cancellation leaves author proposal available"
+    },
+    {
+      "profile": "phone",
+      "name": "fresh explicit rejection resolves the preserved author proposal"
+    },
+    {
+      "profile": "phone",
+      "name": "source drift refuses the in-flight receipt result"
+    },
+    {
+      "profile": "phone",
+      "name": "source original settles only after returning to its context"
+    },
+    {
+      "profile": "phone",
+      "name": "private-session drift refuses the in-flight receipt result"
+    },
+    {
+      "profile": "phone",
+      "name": "private-session original settles only after returning to its context"
+    },
+    {
+      "profile": "phone",
+      "name": "trip drift refuses the in-flight receipt result"
+    },
+    {
+      "profile": "phone",
+      "name": "trip original settles only after returning to its context"
+    },
+    {
+      "profile": "phone",
+      "name": "changed real Auth session refuses old live recovery owner"
+    },
+    {
+      "profile": "phone",
+      "name": "successor sign-in inspects the retained original without dispatch"
+    },
+    {
+      "profile": "phone",
+      "name": "another actual account cannot settle the original"
+    },
+    {
+      "profile": "phone",
+      "name": "returning owner retains and settles the correct original"
+    },
+    {
+      "profile": "phone",
+      "name": "final native state and separate receipt journals are complete"
+    }
+  ],
+  "failed_attempts": [
+    {
+      "stage": "/private/tmp/family-receipt-planner262-6256c11290b098ac",
+      "complete": false,
+      "cleanup_complete": true,
+      "promoted": false
+    },
+    {
+      "stage": "/private/tmp/family-receipt-planner262-cae7723eb15de338c3f8",
+      "complete": false,
+      "cleanup_complete": true,
+      "promoted": false
+    },
+    {
+      "stage": "/private/tmp/family-receipt-planner262-1084e85e870711f2edda",
+      "complete": false,
+      "cleanup_complete": true,
+      "promoted": false
+    },
+    {
+      "stage": "/private/tmp/family-receipt-planner262-36046c6f49dd934fa9aa",
+      "complete": false,
+      "cleanup_complete": true,
+      "promoted": false
+    }
+  ],
+  "limits": [
+    "Local synthetic schema262, GoTrue/TOTP, PostgREST and private Storage; no original Family/Auth/media records copied or hosted calls.",
+    "Actual composed planner/startup modules, private database and complete publisher run in Chromium desktop/phone with real IndexedDB/Web Locks; the normal App UI is not mounted.",
+    "Native dispatch admission remains false. Explicit fixture seeds retain originals before real raw RPC commits to model lost replies; admitted dispatch is exercised separately in modeled runtime tests. No API response or function body override.",
+    "All 17 temporary named local API grants are restored; catalog, routine definitions and owners match baseline. Both synthetic users globally signed out with zero sessions; owned services/browser removed.",
+    "No new migration, hosted grant, deployment or source publication. Recorded production remains schema252/Cloudflare ba5c7ff6; migrations253-262 remain uninstalled. Production not freshly inspected.",
+    "Saved offline receipt cohorts, copy/export, file-lifecycle context, compound upload/save, FX, payments and ordinary Costs acceptance remain unfinished. B04c2c3 is next; B04e precedes normal product admission."
+  ]
+}

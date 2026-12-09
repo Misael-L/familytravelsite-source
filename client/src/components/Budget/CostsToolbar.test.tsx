@@ -83,6 +83,15 @@ describe('CostsToolbar', () => {
     expect(screen.queryByRole('button', { name: 'Scan receipt' })).toBeNull()
   })
 
+  it('offers qualified creation without exposing settlement or scanning', () => {
+    const { onAddExpense, onSettleAll } = setup({ canEdit: false, canAddExpense: true, onScanReceipt: vi.fn() })
+    fireEvent.click(screen.getByRole('button', { name: 'Add expense' }))
+    expect(onAddExpense).toHaveBeenCalledTimes(1)
+    expect(onSettleAll).not.toHaveBeenCalled()
+    expect(screen.queryByRole('button', { name: 'Settle up' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Scan receipt' })).toBeNull()
+  })
+
   describe('search and filters', () => {
     function filters(over: Partial<CostsFilterProps> = {}): CostsFilterProps {
       return {

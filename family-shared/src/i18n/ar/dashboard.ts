@@ -1,6 +1,20 @@
 import type { TranslationStrings } from '../types';
 
 const dashboard: TranslationStrings = {
+  'dashboard.confirm.copy.removal.omits':
+    'التكليفات الشخصية والإيصالات والمدفوعات ومسارات الرحلات البرية والجولات واليوميات.',
+  'dashboard.confirm.copy.removal.history':
+    'تُحفظ عمليات حذف المصروفات ومراجعاتها السابقة كسجل مصدر ثابت، ولا تُنفّذ مرة أخرى.',
+  'dashboard.confirm.copy.planning.cancellation_pending': 'الإلغاء قيد الانتظار',
+  'dashboard.confirm.copy.planning.cancellation_pendingText':
+    'لم يتم تأكيد الإلغاء. تحقّق من النتيجة المحفوظة؛ لن يُعاد إرسال هذا الطلب.',
+  'dashboard.confirm.copy.planning.cancelled': 'تم إيقاف النسخ',
+  'dashboard.confirm.copy.planning.cancelledText':
+    'تم إلغاء هذا الطلب ولا يمكنه إنشاء رحلة جديدة. يبقى سجله محفوظًا.',
+  'dashboard.confirm.copy.planning.cancel': 'إيقاف النسخ المحفوظ',
+  'dashboard.confirm.copy.planning.unknown': 'لا تتوفر نتيجة مؤكدة. يبقى طلبك المحفوظ دون تغيير.',
+  'dashboard.confirm.copy.planning.includes':
+    'تواريخ الرحلة وأيامها والأماكن والحجوزات وقوائم الأمتعة المشتركة والمهام وتقديرات ميزانية جديدة بأعداد الأشخاص والأيام المحفوظة.',
   'dashboard.title': 'رحلاتي',
   'dashboard.subtitle.loading': 'جارٍ تحميل الرحلات...',
   'dashboard.subtitle.trips': '{count} رحلة ({archived} مؤرشفة)',

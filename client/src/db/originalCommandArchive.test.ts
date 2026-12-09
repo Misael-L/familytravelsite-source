@@ -15,7 +15,8 @@ import {
   originalCommandPending,
   type OriginalCommandEntry,
 } from './originalCommandArchive';
-const entry = (id: string, state: OriginalCommandEntry['state'] = 'committed'): OriginalCommandEntry => ({
+type LegacyEntry = Omit<OriginalCommandEntry, 'state'> & { state: 'pending' | 'committed' | 'cancelled' };
+const entry = (id: string, state: LegacyEntry['state'] = 'committed'): LegacyEntry => ({
   id,
   row: { id, body: { preserved: undefined, zero: -0 } } as QueuedMutation,
   row_sha256: 'a'.repeat(64),
@@ -80,7 +81,9 @@ it('refuses malformed or excessive entries before merging another protocol', () 
     )
   ).toThrow();
   const meta = originalCommandMetadata(undefined, 'transport_route', [entry('route')]);
-  (meta.familyBookingCreationArchive as { transport_route: unknown[] }).transport_route[0] = { unexpected: true };
+  (meta.familyBookingCreationArchive as { transport_route: unknown[] }).transport_route[0] = {
+    unexpected: true,
+  };
   expect(originalCommandPending(meta)).toBe(true);
   expect(() => originalCommandMetadata(meta, 'booking_creation', [])).toThrow();
 });
@@ -120,7 +123,9 @@ it('keeps complete document originals opaque to the exact prior v2 interpreter',
 it('does not downgrade a v3 journal while settling another protocol', () => {
   const meta = originalCommandMetadata(undefined, 'transport_document', []);
   const next = originalCommandMetadata(meta, 'booking_creation', [entry('booking')]);
-  expect((next.familyBookingCreationArchive as { format: string }).format).toBe('family.original-command-archive.v3');
+  expect((next.familyBookingCreationArchive as { format: string }).format).toBe(
+    'family.original-command-archive.v3'
+  );
   expect(originalCommandDomains(next)?.booking_creation).toEqual([entry('booking')]);
 });
 it('counts and blocks complete pending originals across all domains', () => {
@@ -149,7 +154,9 @@ it('keeps conversion originals opaque to the exact prior v3 interpreter', () => 
 it('never downgrades a v4 journal while settling another domain', () => {
   const before = originalCommandMetadata(undefined, 'transport_conversion', [entry('conversion', 'pending')]);
   const after = originalCommandMetadata(before, 'transport_document', [entry('document')]);
-  expect((after.familyBookingCreationArchive as { format: string }).format).toBe('family.original-command-archive.v4');
+  expect((after.familyBookingCreationArchive as { format: string }).format).toBe(
+    'family.original-command-archive.v4'
+  );
   expect(originalCommandDomains(after)?.transport_conversion).toEqual([entry('conversion', 'pending')]);
   expect(originalCommandPending(after)).toBe(true);
   expect(originalCommandCount(after)).toBe(2);
@@ -167,7 +174,12 @@ it('keeps stay originals opaque to the exact prior v4 interpreter and preserves 
 });
 it('preserves all five older domains while the frozen v5 interpreter holds new booking originals opaque', () => {
   let before = originalCommandMetadata(undefined, 'booking_creation', [entry('booking')]);
-  for (const domain of ['transport_route', 'transport_document', 'transport_conversion', 'stay_management'] as const)
+  for (const domain of [
+    'transport_route',
+    'transport_document',
+    'transport_conversion',
+    'stay_management',
+  ] as const)
     before = originalCommandMetadata(before, domain, [entry(domain)]);
   const after = originalCommandMetadata(before, 'booking_units', [entry('unit')]);
   expect(frozenV5.originalCommandDomains(before)).not.toBeNull();
@@ -184,7 +196,8 @@ it('preserves all five older domains while the frozen v5 interpreter holds new b
     expect(originalCommandDomains(after)[domain]).toEqual(originalCommandDomains(before)[domain]);
   expect(originalCommandDomains(after).booking_units).toEqual([entry('unit')]);
   expect(
-    (originalCommandMetadata(after, 'transport_route', []).familyBookingCreationArchive as { format: string }).format
+    (originalCommandMetadata(after, 'transport_route', []).familyBookingCreationArchive as { format: string })
+      .format
   ).toBe('family.original-command-archive.v6');
 });
 it('does not upgrade a legacy v5 journal when no booking unit has been stored', () => {
@@ -220,7 +233,8 @@ it('preserves all six earlier domains while frozen v6 holds booking review origi
     expect(originalCommandDomains(next)[domain]).toEqual(originalCommandDomains(old)[domain]);
   expect(originalCommandDomains(next).booking_unit_reviews).toEqual([entry('review', 'pending')]);
   expect(
-    (originalCommandMetadata(next, 'booking_units', []).familyBookingCreationArchive as { format: string }).format
+    (originalCommandMetadata(next, 'booking_units', []).familyBookingCreationArchive as { format: string })
+      .format
   ).toBe('family.original-command-archive.v7');
 });
 it('keeps v6 writer bytes unchanged until a booking review domain is stored', () => {
@@ -258,7 +272,9 @@ it('v11 governance keeps v10 domains exact and older readers hold it opaque', ()
   const next = originalCommandMetadata(old, 'plan_governance', [entry('governance', 'pending')]);
   expect(frozenV10.originalCommandDomains(next)).toBeNull();
   expect(frozenV10.originalCommandPending(next)).toBe(true);
-  expect(originalCommandDomains(next)?.booking_lifecycle).toEqual(originalCommandDomains(old)?.booking_lifecycle);
+  expect(originalCommandDomains(next)?.booking_lifecycle).toEqual(
+    originalCommandDomains(old)?.booking_lifecycle
+  );
   const after = originalCommandMetadata(next, 'transport_route', [entry('route')]);
   expect(originalCommandDomains(after)?.plan_governance).toEqual([entry('governance', 'pending')]);
   expect(originalCommandDomains(after)?.booking_lifecycle).toEqual([entry('lifecycle')]);

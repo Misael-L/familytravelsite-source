@@ -35,6 +35,8 @@ interface CostsToolbarProps {
   me: number
   colorFor: (userId: number) => string
   canEdit: boolean
+  /** New expense entry can be qualified independently of editing and settlement. */
+  canAddExpense?: boolean
   /** Whether there is any suggested transfer left to settle. */
   canSettle: boolean
   onSettleAll: () => void
@@ -57,7 +59,7 @@ const BAR_BTN = 'relative grid h-9 w-9 flex-none place-items-center rounded-[10p
  * Bookings, Lists and Files open with: the tab's name and what the numbers
  * cover, then how to narrow the ledger and the actions on the right.
  */
-export default function CostsToolbar({ dateMeta, people, me, colorFor, canEdit, canSettle, onSettleAll, onAddExpense, onScanReceipt, filters, view, onView }: CostsToolbarProps) {
+export default function CostsToolbar({ dateMeta, people, me, colorFor, canEdit, canAddExpense = canEdit, canSettle, onSettleAll, onAddExpense, onScanReceipt, filters, view, onView }: CostsToolbarProps) {
   const { t } = useTranslation()
   const searchRef = useRef<HTMLInputElement>(null)
   const chip = 'inline-flex items-center whitespace-nowrap rounded-full bg-surface-card px-3 py-1.5 font-medium text-content-muted shadow-sm'
@@ -137,25 +139,25 @@ export default function CostsToolbar({ dateMeta, people, me, colorFor, canEdit, 
         </div>
       )}
 
-      {canEdit && (
+      {(canEdit || canAddExpense) && (
         <>
           {filters && <span className="mx-0.5 h-[22px] w-px flex-none bg-edge-faint" />}
           <div className="flex shrink-0 flex-wrap gap-1.5" style={{ fontSize: BODY_SIZE }}>
-            <button type="button" onClick={onSettleAll} disabled={!canSettle}
+            {canEdit && <button type="button" onClick={onSettleAll} disabled={!canSettle}
               className={`${button} bg-surface-card text-content disabled:cursor-default disabled:opacity-40`}>
               <Check size={14} strokeWidth={2.5} />
               {t('costs.settleUp')}
-            </button>
-            {onScanReceipt && (
+            </button>}
+            {canEdit && onScanReceipt && (
               <button type="button" onClick={onScanReceipt} className={`${button} bg-surface-card text-content`}>
                 <ScanLine size={14} strokeWidth={2.5} />
                 {t('costs.scan.button')}
               </button>
             )}
-            <button type="button" onClick={onAddExpense} className={`${button} bg-accent text-accent-text`}>
+            {canAddExpense && <button type="button" onClick={onAddExpense} className={`${button} bg-accent text-accent-text`}>
               <Plus size={14} strokeWidth={2.5} />
               {t('costs.addExpense')}
-            </button>
+            </button>}
           </div>
         </>
       )}

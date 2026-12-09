@@ -1,3 +1,5 @@
+import {recoveryEnglish} from '../../../tests/helpers/recoveryText';
+import {activateFamilyFrontend} from './runtime';
 import 'fake-indexeddb/auto';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import packets from '../../../tests/helpers/fixtures/bookingUnitReviews.json';
@@ -344,7 +346,7 @@ it('journal-only cancellation is discoverable while a complete planner load is h
   expect(task.intent).toBe('cancel-command');
   expect(await task.retry()).toBe('cancelled');
   expect(reviewSaves).toBe(0);
-  expect(task.settlementMessage('cancelled')).toContain('This attempt did not decide the proposal');
+  expect(recoveryEnglish(task.settlementMessage('cancelled'))).toContain('This attempt did not decide the proposal');
 });
 it('confirmation separates review-attempt cancellation from deciding the Family proposal', async () => {
   await retained();
@@ -353,6 +355,7 @@ it('confirmation separates review-attempt cancellation from deciding the Family 
     run = async (work: () => Promise<unknown>) => {
       await work();
     };
+  activateFamilyFrontend();
   render(<FamilyCreationRecoveryActions task={task} busy={false} run={run} settled={settled} />);
   fireEvent.click(screen.getByRole('button', { name: 'Cancel original booking review…' }));
   await waitFor(() => expect(screen.getByText(/proposal remains pending for a fresh review/)).toBeVisible());

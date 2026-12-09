@@ -1,0 +1,142 @@
+{
+  "format": "family.expense-recovery-journal-qualification.v1",
+  "unit": "B04b3c3a",
+  "parent": "B04b3c3",
+  "parent_complete": false,
+  "client_date": "2026-12-05",
+  "source_basis": "210a71423350febf919b91730c0b8ab913ba4f75",
+  "local_stage": "/private/tmp/family-expense-recovery257-0d1422f2086a1968",
+  "production_schema": 252,
+  "local_schema": 257,
+  "new_migrations": 0,
+  "SQL_behavior_changed": false,
+  "hosted_operations": 0,
+  "source_published": false,
+  "normal_application_installs_recovery_UI": false,
+  "transport_defaults": null,
+  "real_GoTrue_qualified": false,
+  "real_PostgREST_qualified": false,
+  "real_browser_cross_tab_qualified": false,
+  "storage_environment": "Dexie with fake IndexedDB; actual close/reopen/transaction/export/restore within that environment",
+  "lock_environment": "synthetic Web Locks",
+  "execution_ready": false,
+  "validation": {
+    "website_tests": 701,
+    "website_test_files": 26,
+    "new_expense_recovery_tests": 39,
+    "new_expense_session_tests": 7,
+    "focused_journal_expense_tests": 127,
+    "client_typecheck": "passed (8 GiB Node heap)",
+    "source_publication_tests": 49,
+    "carryover": "passed; 120 files,20 patches,52 additions",
+    "scoped_lint_errors": 0,
+    "scoped_lint_warnings": 0
+  },
+  "properties": [
+    "v13 journal preserves predecessor domains without downgrade and is opaque to the frozen v12 reader",
+    "atomic exact original/proof preservation plus live queue retirement",
+    "proposed/committed/rejected/cancelled outcomes remain distinct; proposals alone do not block subsequent expense submissions",
+    "durable explicit cancellation before request, with prior proposal acceptance and no automatic cancellation/save replay",
+    "cold-runtime and successor-session outcome recovery retain original session identities",
+    "terminal receipts cannot regress, change proposal identity or be overwritten by older imports",
+    "complete snapshot/current owner and exact queue/journal guards before publication and retirement",
+    "explicit bounded lossless preservation export/restore, including undefined, negative zero and exact monetary strings",
+    "cross-domain operation reservations, malformed/foreign/credential-shaped/corrupt files, private-session drift and transaction failures refuse without data loss",
+    "restore adds no executable queue rows or native financial cache rows and grants no authority",
+    "normal source admission and authenticated/native UI remain closed"
+  ],
+  "limitations": [
+    "B04b3c3 parent remains incomplete",
+    "normal startup discovery UI and actual authenticated command/reviewer/native integration remain B04b3c3b",
+    "complete managed Family financial exports/readers remain B04b3c3c",
+    "real GoTrue/PostgREST, real browser/cross-tab and complete candidate acceptance remain B04b3c3d",
+    "dedicated expense recovery import requires the same native Trip mapping and does not remap IDs",
+    "journal proofs are historical preservation facts, not current server state or permission",
+    "B04c-e receipts, FX, settlements, full financial product and paired release remain",
+    "TREK v5.2.2 deferred"
+  ],
+  "frozen_predecessor": {
+    "commit": "210a71423350febf919b91730c0b8ab913ba4f75",
+    "path": "client/src/db/originalCommandArchive.ts",
+    "sha256": "4352df7b8e890b22a724f96d182dbabc4fdc792858d0e4512c9f6c9118b05b26",
+    "fixture": "client/tests/fixtures/originalCommandArchive-210a714.ts",
+    "transformation": "header and relative type-import path only; executable parser unchanged"
+  },
+  "source_files": [
+    {
+      "path": "client/src/db/originalCommandArchive.ts",
+      "bytes": 13799,
+      "sha256": "d6e6ecc39e50c4897eed404b153ce11d39b1b0fc0deb69b7186600879f796b3e"
+    },
+    {
+      "path": "client/src/db/originalCommandArchive.test.ts",
+      "bytes": 14841,
+      "sha256": "ab9b79ad86e5a8b6558d104139d9ca17082949c4905e3a7220912c96f49d4690"
+    },
+    {
+      "path": "client/src/integrations/family/expenseCommandArchive.ts",
+      "bytes": 7060,
+      "sha256": "892171ec393953782ddcca410489211e9d507a85d7fd00e809d8ae24fd5931a1"
+    },
+    {
+      "path": "client/src/integrations/family/expenseCommandOriginal.ts",
+      "bytes": 2532,
+      "sha256": "75282581fe6b1358298bf291d02a6c32e77beda5e329f6b0c2471616705ca614"
+    },
+    {
+      "path": "client/src/integrations/family/expenseCommandSession.ts",
+      "bytes": 16433,
+      "sha256": "bb5d5d49cce40ddf41a3efec2d5731b1042221a2f8319b8649a81c8ccdedb14c"
+    },
+    {
+      "path": "client/src/integrations/family/expenseCommandSession.test.ts",
+      "bytes": 32442,
+      "sha256": "8d7aabaf57d2d4a7a9bb769306145384bf0200f54e2aa087eafbb7f681d99057"
+    },
+    {
+      "path": "client/src/integrations/family/expenseRecovery.ts",
+      "bytes": 8458,
+      "sha256": "5c1dc4f38694d212f150982f8bd09657f4f13a9f7234983be9281d7e902e34c4"
+    },
+    {
+      "path": "client/src/integrations/family/expenseRecovery.test.ts",
+      "bytes": 22813,
+      "sha256": "544aa56832047e6efc54eca320c8ab8a510386081b2b0f18a0881bb960d3da0d"
+    },
+    {
+      "path": "client/src/integrations/family/plannerReadGuard.ts",
+      "bytes": 13555,
+      "sha256": "eda4a4281525d6a88d0a4eda2a5c874d9a2897f93379deacfcac072098e6c721"
+    },
+    {
+      "path": "client/tests/fixtures/originalCommandArchive-210a714.ts",
+      "bytes": 12659,
+      "sha256": "227cc17f1b795a955b33ddec4f5d2f7090bb4aee674250eacfce76e71761bf82"
+    }
+  ],
+  "test_logs": {
+    "client_typecheck": {
+      "exit_code": 0,
+      "log": "/private/tmp/family-expense-recovery257-0d1422f2086a1968/client_typecheck.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "website_tests": {
+      "exit_code": 0,
+      "log": "/private/tmp/family-expense-recovery257-0d1422f2086a1968/website_tests.log",
+      "sha256": "283205698ec7ff0c3cc9736c1cec6725a8d887545e59e5a508c548060945e145"
+    },
+    "scoped_lint": {
+      "path": "/private/tmp/family-expense-recovery257-0d1422f2086a1968/scoped-lint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "carryover": {
+      "path": "/private/tmp/family-expense-recovery257-0d1422f2086a1968/carryover.log",
+      "sha256": "0e3a45bc6cc76adcd9f46c94bb952008304a1311a37d7ae5517b4d3bf6a818b7"
+    },
+    "website_report": {
+      "path": "/private/tmp/family-expense-recovery257-0d1422f2086a1968/website-tests.json",
+      "sha256": "aa2f75e77bc2e5d2a321482341a88948ef3da98a54d86c6af9b487687a423fe5"
+    }
+  },
+  "next_unit": "B04b3c3b"
+}

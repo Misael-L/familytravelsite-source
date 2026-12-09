@@ -1,0 +1,148 @@
+{
+  "format": "family.expense-authenticated-transport-qualification.v1",
+  "unit": "B04b3c3b",
+  "unit_complete": false,
+  "parent": "B04b3c3",
+  "parent_complete": false,
+  "client_date": "2026-12-05",
+  "source_basis": "bf3bd7cf62502644f67a943eaccf2152acbcb135",
+  "local_stage": "/private/tmp/family-expense-auth257-hz1zzm7j",
+  "production_schema": 252,
+  "local_schema": 257,
+  "new_migrations": 0,
+  "SQL_behavior_changed": false,
+  "hosted_operations": 0,
+  "source_published": false,
+  "execution_ready": false,
+  "normal_application_installs_transport_or_recovery_UI": false,
+  "durable_reviewer_runtime_installed": false,
+  "normal_native_financial_editor_installed": false,
+  "real_GoTrue_qualified": false,
+  "real_PostgREST_qualified": false,
+  "real_browser_qualified": false,
+  "RPC_transport_implementation": "actual browser Supabase SDK wrappers; RPC/Auth responses modeled in tests",
+  "storage_environment": "Dexie with fake IndexedDB; real transactions within that environment",
+  "lock_environment": "synthetic Web Locks",
+  "publication_environment": "host-required callback, modeled complete publication in adapter tests",
+  "validation": {
+    "website_tests": 719,
+    "website_test_files": 27,
+    "backend_tests": 106,
+    "backend_test_files": 6,
+    "new_transport_reviewer_workspace_tests": 60,
+    "client_typecheck": "passed (8 GiB Node heap)",
+    "backend_typecheck": "passed",
+    "source_publication_tests": 49,
+    "carryover": "passed; 120 files,20 patches,55 additions",
+    "scoped_lint_errors": 0,
+    "scoped_lint_warnings": 0
+  },
+  "properties": [
+    "all seven schema257 public wrappers and schema256 snapshot use checked cloned request fields",
+    "stable source/browser client/current Auth and host owner fences cover successful and failed requests",
+    "predecessor saves/reviews refuse; current successor sign-in can inspect original outcomes",
+    "exact expense/reviewer identities and author business originals stay distinct",
+    "reviewer approval refuses changed current financial state; rejection preserves its original business proposal",
+    "website native adapter prepares only its captured actual observations and refuses operation original replacement",
+    "closed dispatch/native admission prevents retention or save",
+    "prepared originals survive offline submission and lost save responses without automatic replay",
+    "complete publication precedes journal preservation and queue retirement",
+    "website reviewer interface exposes no unjournaled review dispatch or cancellation",
+    "no SQL or deployment changes; no numeric/raw-table writer fallback"
+  ],
+  "limitations": [
+    "B04b3c3b remains in progress: durable reviewer originals and cancellation journal remain",
+    "normal startup discovery/cold recovery and typed native exact financial controls remain",
+    "actual cohort complete-publication integration remains; test publication callback is modeled",
+    "workspace requires already selected Trip and explicit local expense qualification markers",
+    "Supabase SQL session/MFA/Family authority not established by modeled browser replies",
+    "full Family financial exports/readers remain B04b3c3c; owned services/browser acceptance remains B04b3c3d",
+    "B04c-e financial editor/receipts/FX/settlements/paired rollout remain",
+    "TREK v5.2.2 deferred"
+  ],
+  "source_files": [
+    {
+      "path": "client/src/integrations/family/authenticatedExpenseWorkspace.ts",
+      "bytes": 7785,
+      "sha256": "3768aa16cdadc1cdb46a92c002fe0065531aa0e8347e9d857c76c26b0735539f"
+    },
+    {
+      "path": "client/src/integrations/family/authenticatedExpenseWorkspace.test.ts",
+      "bytes": 14216,
+      "sha256": "81facade3796f6d44b09e248ec57f0fafdebaf714971d0d8d88151ae4c0b58ce"
+    },
+    {
+      "path": "family-backend/src/data/supabase/expenseRpc.ts",
+      "bytes": 5878,
+      "sha256": "adff97d81538e1d14c942ab0bf6356eb665d578ae4c93d51c3e58f043ca31204"
+    },
+    {
+      "path": "family-backend/src/data/supabase/expenseReviewRpc.ts",
+      "bytes": 771,
+      "sha256": "7c3675be755999e532457a8e25d7ef5c040b538012f120a54fbc4fec2b2079bc"
+    },
+    {
+      "path": "family-backend/src/lib/costs/expenseReviewClient.ts",
+      "bytes": 6708,
+      "sha256": "db670d2904c7f6de72505ffa44f2a0b30beacdbda44c61a5840996c8c5c20493"
+    },
+    {
+      "path": "family-backend/tests/expenseRpc.test.ts",
+      "bytes": 8003,
+      "sha256": "267aaf0992e9fcc29720c1c2d3159a37d9fd69677367b9ddcaa66e24dc4268ae"
+    },
+    {
+      "path": "family-backend/tests/expenseReviewClient.test.ts",
+      "bytes": 7093,
+      "sha256": "f834fed8a65e927c711e1df275aeabafd4ce12d7ae56b3add3433923c308d2cc"
+    }
+  ],
+  "check_artifacts": {
+    "website-tests-final.json": {
+      "path": "/private/tmp/family-expense-auth257-hz1zzm7j/website-tests-final.json",
+      "sha256": "93976cbd01e5f7a8ff027b4d197c14b44712eb81af684856b51cc011dac3d732"
+    },
+    "website-tests-final.log": {
+      "path": "/private/tmp/family-expense-auth257-hz1zzm7j/website-tests-final.log",
+      "sha256": "2dfe41f495c11b24af6675fdf44a7672892d6da7bcb558e613598262faa80761"
+    },
+    "sdk-regression.json": {
+      "path": "/private/tmp/family-expense-auth257-hz1zzm7j/sdk-regression.json",
+      "sha256": "7256576b14c87b7a2373b83cfab4f340883269580f637ce2cab3e09663ff5271"
+    },
+    "sdk-regression.log": {
+      "path": "/private/tmp/family-expense-auth257-hz1zzm7j/sdk-regression.log",
+      "sha256": "22f451049a2527a585b3d91c66b50752b22a4851fc5b4d87a78cdc093472f2ce"
+    },
+    "workspace-tests.json": {
+      "path": "/private/tmp/family-expense-auth257-hz1zzm7j/workspace-tests.json",
+      "sha256": "6a1d0111981bd291b103fe806eda5c907632f2c177016e54c4697c4f4b987374"
+    },
+    "client-typecheck.log": {
+      "path": "/private/tmp/family-expense-auth257-hz1zzm7j/client-typecheck.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "backend-typecheck.log": {
+      "path": "/private/tmp/family-expense-auth257-hz1zzm7j/backend-typecheck.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "scoped-lint.log": {
+      "path": "/private/tmp/family-expense-auth257-hz1zzm7j/scoped-lint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "carryover.log": {
+      "path": "/private/tmp/family-expense-auth257-hz1zzm7j/carryover.log",
+      "sha256": "15aa971c157fa0a6ba722ee06b5b6e63d8ae46c6c6661cd09860e13cb75d63ba"
+    },
+    "component-source-tests.log": {
+      "path": "/private/tmp/family-expense-auth257-hz1zzm7j/component-source-tests.log",
+      "sha256": "0471db166df85c16216998e388e1e3cb8c850f994c0da1d1c5c1d0f5cefe0b24"
+    },
+    "scoped-source-tests.log": {
+      "path": "/private/tmp/family-expense-auth257-hz1zzm7j/scoped-source-tests.log",
+      "sha256": "3a9629669338669dd7af394a7a5d4a83f56d544a5581e304bc47eea3ff583fa9"
+    }
+  },
+  "next_unit": "B04b3c3b",
+  "next_work": "Durable reviewer originals/cancellation and actual native/startup complete-publication integration"
+}

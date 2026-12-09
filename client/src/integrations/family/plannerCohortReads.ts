@@ -1,9 +1,29 @@
-import { assertFileCurrentPublication,checkedCurrentFileRead,currentFileScope,currentFileRevision,isCurrentFileRead,type CurrentFileRead } from './fileCurrentPublication';
+import { parseExpenseFxSnapshot, type ExpenseFxSnapshot } from '@family/backend/lib/costs/expenseFxSnapshot';
+import {
+  parseExpenseReceiptSnapshot,
+  type ExpenseReceiptSnapshot,
+} from '@family/backend/lib/costs/expenseReceiptSnapshot';
+import { parseExpenseSnapshot, type ExpenseSnapshot } from '@family/backend/lib/costs/expenseSnapshot';
+import { parseSettlementSnapshot, type SettlementSnapshot } from '@family/backend/lib/costs/settlementSnapshot';
 import type { PlannerStayRead } from '../../repo/plannerReadPort';
 import { useTripStore, type TripStoreState } from '../../store/tripStore';
 import { captureReadSession, type ReadSession } from '../../sync/readSession';
 import { withdrawCoherentPlannerBundle } from './coherentPlannerBundle';
 import { nativeStayCommandQualificationEnabled } from './coherentStayQualification';
+import { costsPaymentControlsQualified } from './costsPaymentControlsQualification';
+import { costsPaymentGovernanceQualified } from './costsPaymentGovernanceQualification';
+import { assertExpenseCurrentPublication } from './expenseCurrentPublication';
+import { assertExpenseFxCurrentPublication, expenseFxReceipts } from './expenseFxPublication';
+import { expenseFxRecoveryQualificationEnabled } from './expenseFxQualification';
+import { expenseCommandQualificationEnabled } from './expenseReadQualification';
+import {
+  assertFileCurrentPublication,
+  checkedCurrentFileRead,
+  currentFileRevision,
+  currentFileScope,
+  isCurrentFileRead,
+  type CurrentFileRead,
+} from './fileCurrentPublication';
 import { checkedNativeStayView, type NativeStayView } from './nativeStayReadContract';
 import type { OriginalStayPreparedRefresh } from './originalStayCommandSession';
 import type { PlannerBoundaryOwner, PlannerReadProblem } from './plannerBoundaryOwner';
@@ -11,7 +31,11 @@ import type { createPlannerBundle } from './plannerCohortBundle';
 import { createPlannerCommandRecovery } from './plannerCommandRecovery';
 import { guardedPlannerRead, type PlannerReadGuard } from './plannerReadGuard';
 import type { createPlannerViewReader } from './plannerView';
+import { assertReceiptCurrentPublication } from './receiptCurrentPublication';
+import { receiptRecoveryQualificationEnabled } from './receiptRecoverySession';
 import { FamilyApiError, type FamilyFrontendRepository } from './repository';
+import { assertExactExpenseCurrentPublication, assertSettlementCurrentPublication } from './settlementPublication';
+import { settlementReadQualificationEnabled } from './settlementRead';
 
 type Bundle = ReturnType<typeof createPlannerBundle>;
 type FullFlight = {
@@ -30,6 +54,7 @@ const bundleFields = [
   'reservations',
   'familyBookingLifecycle',
   'familyFileWorkspace',
+  'familyCosts',
   'files',
   'tags',
   'categories',
@@ -49,6 +74,11 @@ export class PlannerCohortReads {
       coherentStays?: boolean;
       bookingLifecycle?: boolean;
       governanceOriginals?: boolean;
+      expenseCommands?: boolean;
+      receiptCommands?: boolean;
+      expenseBundles?: boolean;
+      expenseFx?: boolean;
+      payments?: boolean;
       fileCommands?: boolean;
       fileLifecycle?: boolean;
       disposed: () => boolean;
@@ -131,11 +161,27 @@ export class PlannerCohortReads {
         source: this.environment.source,
         bookingLifecycle: this.environment.bookingLifecycle,
         governanceOriginals: this.environment.governanceOriginals,
+        expenseCommands: this.environment.expenseCommands,
+        receiptCommands: this.environment.receiptCommands,
+        expenseBundles: this.environment.expenseBundles,
+        expenseFx: this.environment.expenseFx,
+        payments: this.environment.payments,
+        preparePlanningRemoval: (current, _outcome, guard) =>
+          this.prepareOriginalRecovery(owner, problem, current, guard),
+        prepareFinancialPayment: (current, _outcome, guard) =>
+          this.prepareOriginalRecovery(owner, problem, current, guard),
+        prepareFinancialFx: (current, _outcome, guard) => this.prepareOriginalRecovery(owner, problem, current, guard),
+        prepareFinancialFxCurrent: (current, guard) => this.prepareOriginalRecovery(owner, problem, current, guard),
+        prepareFinancialReceipt: (current, guard) => this.prepareOriginalRecovery(owner, problem, current, guard),
+        prepareExpense: (current, _outcome, guard) => this.prepareOriginalRecovery(owner, problem, current, guard),
+        prepareExpenseReview: (current, _outcome, guard) =>
+          this.prepareOriginalRecovery(owner, problem, current, guard),
         fileCommands: this.environment.fileCommands,
-        fileLifecycle:this.environment.fileLifecycle,
-        prepareFileRecovery:(current,guard)=>this.prepareOriginalRecovery(owner,problem,current,guard),
-        prepareSelection:(current,guard)=>this.prepareOriginalRecovery(owner,problem,current,guard),
-        onFileCancelled: () => useTripStore.getState().trip === null ? this.load(owner.trip) : this.hydrate(owner.trip),
+        fileLifecycle: this.environment.fileLifecycle,
+        prepareFileRecovery: (current, guard) => this.prepareOriginalRecovery(owner, problem, current, guard),
+        prepareSelection: (current, guard) => this.prepareOriginalRecovery(owner, problem, current, guard),
+        onFileCancelled: () =>
+          useTripStore.getState().trip === null ? this.load(owner.trip) : this.hydrate(owner.trip),
         current: () => owner.current() && this.environment.boundary.getProblem() === problem,
         prepareCurrent: (current, guard) => this.prepareOriginalRecovery(owner, problem, current, guard),
         prepareFiles: (current, guard) => this.prepareOriginalRecovery(owner, problem, current, guard),
@@ -211,7 +257,12 @@ export class PlannerCohortReads {
     await fence();
     return guardedPlannerRead(
       owner,
-      { uuid: trip, native: ids.register('trip', trip) },
+      {
+        uuid: trip,
+        native: ids.register('trip', trip),
+        blockUploads: this.environment.expenseBundles === true || this.environment.payments === true,
+        blockImports: this.environment.payments === true,
+      },
       () => this.blocked(),
       async (guard) => {
         const result = await work(guard, check, () =>
@@ -242,6 +293,56 @@ export class PlannerCohortReads {
   hydrate(value: number | string) {
     return this.full(value, false);
   }
+  /** One selected-Trip original owns the ready publication until its checked replacement or recovery handoff. */
+  beginExpenseCommand(value: number | string) {
+    const boundary = this.environment.boundary,
+      ready = boundary.get(),
+      owner = this.owner(value, this.epoch),
+      before = useTripStore.getState();
+    if (
+      !this.environment.expenseCommands ||
+      !expenseCommandQualificationEnabled() ||
+      !ready ||
+      ready.trip !== owner.trip ||
+      ready.layer !== 'published' ||
+      boundary.getProblem() ||
+      this.fullFlight?.current() ||
+      !this.visible(value)
+    )
+      throw this.blocked();
+    const check = () => {
+      if (!owner.current() || boundary.getProblem() || !this.visible(value)) throw this.blocked();
+    };
+    boundary.pause();
+    return {
+      beforeRetain: async () => {
+        check();
+        if (!ready.current()) throw this.blocked();
+        this.unchanged(before, bundleFields);
+      },
+      prepareCurrent: (
+        current: ExpenseSnapshot | ExpenseReceiptSnapshot | ExpenseFxSnapshot | SettlementSnapshot,
+        guard: PlannerReadGuard
+      ) => {
+        check();
+        return this.prepareOriginalRecovery(owner, null, current, guard);
+      },
+      hold: () => {
+        if (!owner.current() || !this.visible(value)) return;
+        boundary.pause();
+        this.report(owner, this.blocked(), () => this.hydrate(owner.trip), false);
+      },
+    };
+  }
+  beginPaymentCommand(value: number | string, mode: 'direct' | 'governance' = 'direct') {
+    if (
+      !this.environment.payments ||
+      !settlementReadQualificationEnabled() ||
+      (mode === 'direct' ? !costsPaymentControlsQualified() : !costsPaymentGovernanceQualified())
+    )
+      throw this.blocked();
+    return this.beginExpenseCommand(value);
+  }
   /** Confirmed governance only: the caller owns an exact retained-row guard and queue lock. */
   hydrateGovernance(value: number | string, guard: PlannerReadGuard) {
     const ids = this.repo.knownViews()?.ids;
@@ -251,16 +352,23 @@ export class PlannerCohortReads {
     return this.full(value, false, { guard });
   }
   hydrateFileCommand(current: CurrentFileRead, guard: PlannerReadGuard) {
-    if (!this.environment.fileCommands || !this.visible(currentFileScope(current).trip_id)) return Promise.reject(this.blocked());
+    if (!this.environment.fileCommands || !this.visible(currentFileScope(current).trip_id))
+      return Promise.reject(this.blocked());
     const ids = this.repo.knownViews()?.ids;
     if (!ids) return Promise.reject(this.blocked());
-    const trip=currentFileScope(current).trip_id;
-    guard.assertTrip({ uuid: trip, native: ids.register('trip',trip) });
+    const trip = currentFileScope(current).trip_id;
+    guard.assertTrip({ uuid: trip, native: ids.register('trip', trip) });
     return this.full(trip, false, { guard, revision: currentFileRevision(current), file: current });
   }
   private assertFilePublication(current: CurrentFileRead, bundle: Awaited<ReturnType<Bundle>>) {
-    const ids=this.repo.knownViews()?.ids;if(!ids)throw this.blocked();
-    assertFileCurrentPublication(current,bundle.familyFileWorkspace,{files:bundle.files,ids,revision:bundle.trip.family_calendar.trip_revision,blocked:()=>this.blocked()});
+    const ids = this.repo.knownViews()?.ids;
+    if (!ids) throw this.blocked();
+    assertFileCurrentPublication(current, bundle.familyFileWorkspace, {
+      files: bundle.files,
+      ids,
+      revision: bundle.trip.family_calendar.trip_revision,
+      blocked: () => this.blocked(),
+    });
   }
   /** Original-command completion only. Cold recovery remains held until its publication handoff is qualified. */
   hydrateNativeStay(current: NativeStayView, guard: PlannerReadGuard) {
@@ -299,7 +407,8 @@ export class PlannerCohortReads {
     loading: boolean,
     original?: { guard: PlannerReadGuard; revision?: number; file?: CurrentFileRead }
   ): Promise<void> {
-    const prior = this.fullFlight, originalRead = this.blockingOriginal(prior, value, loading);
+    const prior = this.fullFlight,
+      originalRead = this.blockingOriginal(prior, value, loading);
     if (originalRead) {
       // Trash and native file refreshes may arrive while the original's checked
       // publication is finishing. Share that read; never supersede its lease or
@@ -341,7 +450,8 @@ export class PlannerCohortReads {
             result = bundle;
             if (
               original?.revision !== undefined &&
-              ((!original.file && !bundle.familyStayProjection) || bundle.trip.family_calendar.trip_revision < original.revision)
+              ((!original.file && !bundle.familyStayProjection) ||
+                bundle.trip.family_calendar.trip_revision < original.revision)
             )
               throw this.blocked();
             if (original?.file) this.assertFilePublication(original.file, bundle);
@@ -405,16 +515,55 @@ export class PlannerCohortReads {
   }
   private async prepareOriginalRecovery(
     owner: ReturnType<PlannerCohortReads['owner']>,
-    problem: PlannerReadProblem,
-    current: NativeStayView | CurrentFileRead,
+    problem: PlannerReadProblem | null,
+    current:
+      | NativeStayView
+      | CurrentFileRead
+      | ExpenseSnapshot
+      | ExpenseReceiptSnapshot
+      | ExpenseFxSnapshot
+      | SettlementSnapshot,
     guard: PlannerReadGuard
   ): Promise<OriginalStayPreparedRefresh> {
     const before = useTripStore.getState();
-    const file = isCurrentFileRead(current);
-    const trip = file ? currentFileScope(current).trip_id : current.core.trip_id;
+    const settlement =
+      'format' in current && current.format === 'family.settlement-snapshot.v1'
+        ? parseSettlementSnapshot(current)
+        : null;
+    const financial =
+      'format' in current &&
+      ['family.expense-snapshot.v1', 'family.expense-snapshot.v2', 'family.expense-snapshot.v3'].includes(
+        current.format
+      );
+    const receipt = financial && (current as ExpenseReceiptSnapshot).format === 'family.expense-snapshot.v2';
+    const fx = financial && (current as ExpenseFxSnapshot).format === 'family.expense-snapshot.v3';
+    const expense = settlement
+      ? settlement.expenses
+      : fx
+        ? parseExpenseFxSnapshot(current)
+        : receipt
+          ? parseExpenseReceiptSnapshot(current)
+          : financial
+            ? parseExpenseSnapshot(current)
+            : null;
+    const file = !expense && isCurrentFileRead(current);
+    const trip = expense
+      ? expense.scope.trip_id
+      : file
+        ? currentFileScope(current as CurrentFileRead).trip_id
+        : (current as NativeStayView).core.trip_id;
     const check = () => {
       if (
-        (file ? !this.environment.fileCommands : !nativeStayCommandQualificationEnabled() || !this.environment.coherentStays) ||
+        (settlement
+          ? !this.environment.payments || !settlementReadQualificationEnabled()
+          : expense
+            ? !this.environment.expenseCommands ||
+              !expenseCommandQualificationEnabled() ||
+              (receipt && (!this.environment.receiptCommands || !receiptRecoveryQualificationEnabled())) ||
+              (fx && (!this.environment.expenseFx || !expenseFxRecoveryQualificationEnabled()))
+            : file
+              ? !this.environment.fileCommands
+              : !nativeStayCommandQualificationEnabled() || !this.environment.coherentStays) ||
         !owner.current() ||
         this.environment.boundary.getProblem() !== problem ||
         trip !== owner.trip ||
@@ -432,9 +581,13 @@ export class PlannerCohortReads {
       person_id: session.personId,
       user_id: session.userId,
     };
-    const revision = file
-      ? currentFileRevision(checkedCurrentFileRead(current,expected))
-      : checkedNativeStayView(current, expected).core.trip_revision;
+    if (expense && Object.entries(expected).some(([k, value]) => expense.scope[k as 'trip_id'] !== value))
+      throw this.blocked();
+    const revision = expense
+      ? expense.trip_revision
+      : file
+        ? currentFileRevision(checkedCurrentFileRead(current as CurrentFileRead, expected))
+        : checkedNativeStayView(current as NativeStayView, expected).core.trip_revision;
     let result: Awaited<ReturnType<Bundle>> | undefined;
     let settled = false;
     const flight: FullFlight = {
@@ -467,9 +620,38 @@ export class PlannerCohortReads {
           result = bundle;
           check();
           readCheck();
-          if ((!file && !bundle.familyStayProjection) || bundle.trip.family_calendar.trip_revision < revision)
+          if (
+            (!expense && !file && !bundle.familyStayProjection) ||
+            bundle.trip.family_calendar.trip_revision < revision
+          )
             throw this.blocked();
-          if (file) this.assertFilePublication(current, bundle);
+          if (file) this.assertFilePublication(current as CurrentFileRead, bundle);
+          if (settlement) {
+            const views = await this.repo.views();
+            assertSettlementCurrentPublication(settlement, bundle, views);
+            if (before.familyCosts) assertSettlementCurrentPublication(before.familyCosts.snapshot, bundle, views);
+          }
+          const exactExpense = !!expense && !settlement && this.environment.payments;
+          if (exactExpense) {
+            if (!settlementReadQualificationEnabled()) throw this.blocked();
+            const views = await this.repo.views();
+            assertExactExpenseCurrentPublication(expense!, bundle, views);
+            if (before.familyCosts) assertSettlementCurrentPublication(before.familyCosts.snapshot, bundle, views);
+          }
+          if (expense?.format === 'family.expense-snapshot.v3') {
+            if (!settlement && !exactExpense)
+              assertExpenseFxCurrentPublication(expense, bundle, await this.repo.views());
+            // Receipt lifecycle binding uses this temporary view only after full
+            // v3 money/receipts/FX publication has been checked above.
+            guard.confirmExpenseUploadFiles(
+              bundle.familyFileWorkspace?.view,
+              expenseFxReceipts(parseExpenseFxSnapshot(bundle.familyExpenseSnapshot))
+            );
+          } else if (expense?.format === 'family.expense-snapshot.v2') {
+            if (!exactExpense) assertReceiptCurrentPublication(expense, bundle, await this.repo.views());
+            guard.confirmExpenseUploadFiles(bundle.familyFileWorkspace?.view, bundle.familyExpenseSnapshot);
+          } else if (expense && !exactExpense)
+            assertExpenseCurrentPublication(expense, bundle, await this.repo.views());
           this.unchanged(before, bundleFields);
           return () => {
             check();
@@ -492,7 +674,7 @@ export class PlannerCohortReads {
           settled = true;
           release();
           if (owner.current() && this.environment.boundary.getProblem() === problem) {
-            this.epoch++; // Retire old inspectors/retry callbacks only once publication and acknowledgement both succeeded.
+            if (problem) this.epoch++; // Retire recovery inspectors only after publication and acknowledgement succeeded.
             this.environment.boundary.setProblem(null);
           }
         },
@@ -562,16 +744,24 @@ function publishBundle(b: Awaited<ReturnType<Bundle>>) {
   const {
       days,
       places,
+      familyExpenseSnapshot: _expenses,
+      familyCosts = null,
       familyStayProjection: _stays,
       familyTaskSnapshot: _taskSnapshot,
       familyPackingSnapshot: _packingSnapshot,
       familyPackingCategorySnapshot: _packingCategories,
       familyPackingProjection: _packingProjection,
       ...other
-    } = b,
+    } = b as typeof b & {
+      familyExpenseSnapshot?:
+        | import('@family/backend/lib/costs/expenseSnapshot').ExpenseSnapshot
+        | ExpenseReceiptSnapshot
+        | ExpenseFxSnapshot;
+    },
     selected = useTripStore.getState().selectedDayId;
   useTripStore.setState({
     ...other,
+    familyCosts,
     ...plannerStoreFields(places, days),
     selectedDayId: days.some((d) => d.id === selected) ? selected : null,
     isLoading: false,

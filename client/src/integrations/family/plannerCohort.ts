@@ -1,5 +1,3 @@
-import { installPlannerFileLifecyclePort } from '../../repo/plannerFileLifecyclePort';
-import { RetainedFileLifecyclePort } from './fileSelectionPort';
 import api from '../../api/client';
 import { installPlannerAssignmentPort } from '../../repo/plannerAssignmentPort';
 import { installPlannerBookingPort } from '../../repo/plannerBookingPort';
@@ -8,7 +6,7 @@ import { installPlannerCreationPort } from '../../repo/plannerCreationPort';
 import { installPlannerDayNotePort } from '../../repo/plannerDayNotePort';
 import { installPlannerEditorPort, type PlannerEditorRequest } from '../../repo/plannerEditorPort';
 import { installPlannerFileCommandPort } from '../../repo/plannerFileCommandPort';
-import { RetainedFileCommandPort } from './fileCommandPort';
+import { installPlannerFileLifecyclePort } from '../../repo/plannerFileLifecyclePort';
 import { installPlannerFileUploadPort } from '../../repo/plannerFileUploadPort';
 import { installPlannerGovernancePort } from '../../repo/plannerGovernancePort';
 import { installPlannerPackingPort } from '../../repo/plannerPackingPort';
@@ -28,6 +26,8 @@ import {
   nativeStayControlsQualificationEnabled,
   nativeStayWriteQualificationEnabled,
 } from './coherentStayQualification';
+import { RetainedFileCommandPort } from './fileCommandPort';
+import { RetainedFileLifecyclePort } from './fileSelectionPort';
 import { createGovernanceOriginalHandler } from './governanceOriginalHandler';
 import { GovernanceOriginalPort } from './governanceOriginalPort';
 import { getSupabaseUrl } from './legacy/data/supabase/env';
@@ -60,7 +60,9 @@ import { PlannerCohortPacking } from './plannerCohortPacking';
 import { PlannerCohortReads } from './plannerCohortReads';
 import { PlannerCohortTasks } from './plannerCohortTasks';
 import { PlannerDayNotes } from './plannerDayNotes';
+import { createPlannerExpenseWorkspacePort } from './plannerExpenseWorkspacePort';
 import { createPlannerPackingHandler, createPlannerPackingReader } from './plannerPacking';
+import { createPlannerPaymentWorkspacePort } from './plannerPaymentWorkspacePort';
 import { createPlannerTaskHandler, createPlannerTaskReader } from './plannerTasks';
 import { createPlannerViewReader } from './plannerView';
 import { FamilyApiError, type FamilyFrontendRepository } from './repository';
@@ -73,6 +75,15 @@ import { RetainedTripFileUploadPort } from './tripFileUploadPort';
 import { familyCanDo, useFamilyUiPermissions } from './uiPermissions';
 
 type Options = Parameters<typeof createPlannerViewReader>[1] & {
+  /** Explicit local financial recovery qualification; no hosted/native editor admission. */
+  expenseCommands?: boolean;
+  receiptCommands?: boolean;
+  expenseBundles?: boolean;
+  expenseFx?: boolean;
+  payments?: boolean;
+  /** Explicit local payment form candidate; not inferred from complete read admission. */
+  paymentControls?: boolean;
+  paymentGovernance?: boolean;
   /** Explicit local Files qualification only; default startup stays closed. */
   fileUploadRecovery?: boolean;
   /** Explicit complete Files candidate; normal startup remains closed. */
@@ -131,6 +142,11 @@ type Options = Parameters<typeof createPlannerViewReader>[1] & {
 function plannerBundleOptions(options: Options, source: () => string) {
   return {
     source,
+    expenseCommands: options.expenseCommands,
+    receiptCommands: options.receiptCommands,
+    expenseBundles: options.expenseBundles,
+    expenseFx: options.expenseFx,
+    payments: options.payments,
     categoryMetadata: options.categoryMetadata,
     categoryIdentity: options.categoryIdentity,
     bagManagement: options.bagManagement,
@@ -255,7 +271,6 @@ function bookingIntegration(options: Options) {
   };
 }
 /** Native planner composition: the same ports and handler serve explicit fixtures and normal bootstrap. */
-// eslint-disable-next-line max-lines-per-function -- One cohort owns installation and teardown of all planner ports.
 export function createFamilyPlannerCohort(repo: FamilyFrontendRepository, options: Options) {
   let installed = false,
     disposed = false;
@@ -329,7 +344,35 @@ export function createFamilyPlannerCohort(repo: FamilyFrontendRepository, option
     source,
     disposed: () => disposed,
   });
+  const expenseWorkspace = cohortExpenses(repo, options, {
+    source,
+    disposed: () => disposed,
+    reads: () => reads,
+    boundary: () => boundary,
+  });
+  if (
+    (options.paymentControls || options.paymentGovernance) &&
+    (!options.payments || !options.completePlanner || !options.expenseCommands)
+  )
+    throw new FamilyApiError(
+      409,
+      'payment_read_required',
+      'Payment controls require the complete qualified financial read.'
+    );
+  const paymentWorkspace =
+    options.paymentControls || options.paymentGovernance
+      ? createPlannerPaymentWorkspacePort(repo, {
+          authoring: options.paymentControls === true,
+          governance: options.paymentGovernance === true,
+          source,
+          disposed: () => disposed,
+          reads: () => reads,
+          boundary: () => boundary,
+        })
+      : undefined;
   const boundary = new PlannerBoundaryOwner(repo, governance, {
+    paymentWorkspace,
+    expenseWorkspace,
     stayWorkspace: options.stayManagement ? stayWorkspace : undefined,
     transportForms: options.transportForms ? transportForms : undefined,
     transportProposals,
@@ -354,16 +397,30 @@ export function createFamilyPlannerCohort(repo: FamilyFrontendRepository, option
     revalidate: (trip) => (boundary.get() ? Promise.resolve() : refreshPlanner(trip)),
   });
   assertFileLifecycleConfiguration(options);
-  if (options.fileCommands && !options.completePlanner) throw new FamilyApiError(409, 'file_complete_read_required', 'File editing requires the complete planner read.');
-  const fileCommands = options.fileCommands ? new RetainedFileCommandPort(repo, {
-    source, disposed: () => disposed,
-    allowed: () => familyCanDo('file_edit', useFamilyUiPermissions.getState().controller),
-    confirmCurrent: (context, guard) => reads.hydrateFileCommand(context, guard),
-    fileLifecycle:options.fileLifecycle,
-    confirmRecovery:(context,guard)=>reads.hydrateFileCommand(context,guard),
-    block: (trip) => reads.hydrate(trip),
-  }) : undefined;
-  const fileLifecycle=options.fileLifecycle?new RetainedFileLifecyclePort(repo,{source,disposed:()=>disposed,allowed:()=>familyCanDo('file_delete',useFamilyUiPermissions.getState().controller),refresh:trip=>reads.hydrate(trip),block:trip=>reads.hydrate(trip),confirmCurrent:(current,guard)=>reads.hydrateFileCommand(current,guard)}):undefined;
+  if (options.fileCommands && !options.completePlanner)
+    throw new FamilyApiError(409, 'file_complete_read_required', 'File editing requires the complete planner read.');
+  const fileCommands = options.fileCommands
+    ? new RetainedFileCommandPort(repo, {
+        source,
+        disposed: () => disposed,
+        allowed: () => familyCanDo('file_edit', useFamilyUiPermissions.getState().controller),
+        confirmCurrent: (context, guard) => reads.hydrateFileCommand(context, guard),
+        fileLifecycle: options.fileLifecycle,
+        confirmRecovery: (context, guard) => reads.hydrateFileCommand(context, guard),
+        block: (trip) => reads.hydrate(trip),
+      })
+    : undefined;
+  const fileLifecycle = options.fileLifecycle
+    ? new RetainedFileLifecyclePort(repo, {
+        source,
+        receiptRetention: options.receiptCommands,
+        disposed: () => disposed,
+        allowed: () => familyCanDo('file_delete', useFamilyUiPermissions.getState().controller),
+        refresh: (trip) => reads.hydrate(trip),
+        block: (trip) => reads.hydrate(trip),
+        confirmCurrent: (current, guard) => reads.hydrateFileCommand(current, guard),
+      })
+    : undefined;
   const bundle = createPlannerBundle(repo, reader, app, () => disposed, plannerBundleOptions(options, source));
   const fileUploads = options.fileUploadRecovery
     ? new RetainedTripFileUploadPort(repo, {
@@ -378,6 +435,11 @@ export function createFamilyPlannerCohort(repo: FamilyFrontendRepository, option
     coherentStays,
     bookingLifecycle: options.bookingLifecycle,
     governanceOriginals: options.governanceOriginals,
+    expenseCommands: options.expenseCommands,
+    receiptCommands: options.receiptCommands,
+    expenseBundles: options.expenseBundles,
+    expenseFx: options.expenseFx,
+    payments: options.payments,
     fileCommands: options.fileCommands,
     fileLifecycle: options.fileLifecycle,
     disposed: () => disposed,
@@ -402,6 +464,8 @@ export function createFamilyPlannerCohort(repo: FamilyFrontendRepository, option
       assignments.reset();
       calendar.reset();
       dayNotes.reset();
+      expenseWorkspace?.reset();
+      paymentWorkspace?.reset();
     },
   });
   function loadTrip(value: number | string) {
@@ -453,7 +517,7 @@ export function createFamilyPlannerCohort(repo: FamilyFrontendRepository, option
       releaseNotes = installPlannerDayNotePort(dayNotes);
       if (fileUploads) releaseFiles = installPlannerFileUploadPort(fileUploads);
       if (fileCommands) releaseFileCommands = installPlannerFileCommandPort(fileCommands);
-      if(fileLifecycle)releaseFileLifecycle=installPlannerFileLifecyclePort(fileLifecycle);
+      if (fileLifecycle) releaseFileLifecycle = installPlannerFileLifecyclePort(fileLifecycle);
     } catch (error) {
       releaseFileLifecycle();
       releaseFileCommands();
@@ -469,7 +533,7 @@ export function createFamilyPlannerCohort(repo: FamilyFrontendRepository, option
       () => disposed,
       () => {
         releaseFileLifecycle();
-      releaseFileCommands();
+        releaseFileCommands();
         fileCommands?.reset();
         releaseFiles();
         fileUploads?.reset();
@@ -488,6 +552,8 @@ export function createFamilyPlannerCohort(repo: FamilyFrontendRepository, option
       bookingLifecycle.reset();
       transportForms.reset();
       transportProposals?.reset();
+      expenseWorkspace?.reset();
+      paymentWorkspace?.reset();
       finish();
     };
   }
@@ -502,6 +568,8 @@ export function createFamilyPlannerCohort(repo: FamilyFrontendRepository, option
       bookingLifecycle.reset();
       transportForms.reset();
       transportProposals?.reset();
+      expenseWorkspace?.reset();
+      paymentWorkspace?.reset();
       reads.cancel();
       reader.dispose();
     },
@@ -509,6 +577,7 @@ export function createFamilyPlannerCohort(repo: FamilyFrontendRepository, option
     fileUploads,
     fileCommands,
     fileLifecycle,
+    expenseWorkspace,
     tasks: taskWrites,
     packingWrites,
     packingCategoriesV2,
@@ -691,6 +760,22 @@ function installCohortPorts({
     undoRead();
     reader.dispose();
   };
+}
+
+function cohortExpenses(
+  repo: FamilyFrontendRepository,
+  options: Options,
+  env: Omit<Parameters<typeof createPlannerExpenseWorkspacePort>[1], 'qualified'>
+) {
+  return options.expenseCommands && options.completePlanner
+    ? createPlannerExpenseWorkspacePort(repo, {
+        ...env,
+        receiptCommands: options.receiptCommands,
+        expenseBundles: options.expenseBundles,
+        expenseFx: options.expenseFx,
+        qualified: true,
+      })
+    : undefined;
 }
 
 function installCohortReads(
@@ -938,6 +1023,11 @@ function withStayWriter(
   };
 }
 
-function assertFileLifecycleConfiguration(options:Options){
- if(options.fileLifecycle&&(!options.fileCommands||!options.completePlanner))throw new FamilyApiError(409,'file_lifecycle_complete_read','File Trash requires complete file metadata and planner reads.');
+function assertFileLifecycleConfiguration(options: Options) {
+  if (options.fileLifecycle && (!options.fileCommands || !options.completePlanner))
+    throw new FamilyApiError(
+      409,
+      'file_lifecycle_complete_read',
+      'File Trash requires complete file metadata and planner reads.'
+    );
 }

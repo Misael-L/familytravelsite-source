@@ -1,3 +1,4 @@
+import {activateFamilyFrontend} from './runtime';
 import 'fake-indexeddb/auto';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { canonicalPackingScope, packingFixtureId as id } from '../../../tests/helpers/familyPacking';
@@ -383,17 +384,18 @@ describe('owned cold-entry packing recovery without publishing a blocked snapsho
   });
   it('the recovery surface offers explicit actions and fresh read only after confirmation', async () => {
     const retry = vi.fn().mockResolvedValue(undefined);
+    activateFamilyFrontend();
     render(
       <FamilyPlannerTaskRecovery
         problem={{ trip: scope.trip_id, current: () => current, message: 'Held', retry }}
         recovery={recovery}
       />
     );
-    const button = await screen.findByRole('button', { name: 'Check retained packing save' });
+    const button = await screen.findByRole('button', { name: 'Check original save' });
     fireEvent.click(button);
     await screen.findByText(/original save is still unresolved/);
     expect(retry).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByRole('button', { name: 'Retry original packing save' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Retry original save' }));
     await waitFor(() => expect(retry).toHaveBeenCalledTimes(1));
     expect(receipts.size).toBe(1);
   });
@@ -404,13 +406,14 @@ describe('owned cold-entry packing recovery without publishing a blocked snapsho
     });
     afterExecute.run = () => wait;
     const retry = vi.fn();
+    activateFamilyFrontend();
     const view = render(
       <FamilyPlannerTaskRecovery
         problem={{ trip: scope.trip_id, current: () => current, message: 'Held', retry }}
         recovery={recovery}
       />
     );
-    fireEvent.click(await screen.findByRole('button', { name: 'Retry original packing save' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Retry original save' }));
     await waitFor(() => expect(receipts.size).toBe(1));
     view.unmount();
     resume();

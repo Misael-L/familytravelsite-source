@@ -54,9 +54,10 @@ describe('qualified Family database creation boundary', () => {
       createdAt: 1,
     });
     const name = currentOfflineDatabase().name;
+    const futureVersion = (currentOfflineDatabase().verno + 1) * 10;
     await reopenAnonymous();
     await new Promise<void>((resolve, reject) => {
-      const request = indexedDB.open(name, 150);
+      const request = indexedDB.open(name, futureVersion);
       request.onupgradeneeded = () =>
         request.result
           .createObjectStore('futureOpaque', { keyPath: 'id' })
@@ -214,6 +215,6 @@ describe('qualified Family database creation boundary', () => {
     const user = next();
     setForcedOffline(true);
     await reopenForUser(user);
-    expect(currentOfflineDatabase().verno).toBe(14);
+    expect(currentOfflineDatabase().verno).toBe(18);
   });
 });

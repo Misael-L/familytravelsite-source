@@ -1,0 +1,46 @@
+{
+  "format": "family.financial-export258-exclusion-review.v1",
+  "source_commit": "a5143f4f19ed4de1045cda2cdeac74f361963a86",
+  "publication_authorized_by_this_receipt": false,
+  "backend_licence_grant_inferred": false,
+  "added_exact_exclusions": [
+    {
+      "path": "supabase/migrations/20261206063632_family_exact_financial_exports.sql",
+      "mode": "100644",
+      "bytes": 15555,
+      "sha256": "105719303c10c0a69734df998d4868d08a3444c15f8fdef4240ba2489f4c4eb6",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_exact_financial_exports.sql",
+      "mode": "100644",
+      "bytes": 1715,
+      "sha256": "48a0312c70a613e299cecc8dd6b0f9cc2f8983239d052913dd13638cf2108b98",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/financial_export258.sql",
+      "mode": "100644",
+      "bytes": 11677,
+      "sha256": "e2e5f02e55e5b99c385c1187f2dbb7f7fb4f082d5669d484b5f96fdaed958ffe",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/financial_export258_recovery_qualification.py",
+      "mode": "100644",
+      "bytes": 9805,
+      "sha256": "540afedcec23306a900e021b464fa21038a63c8ec4e0cec9d5f2c8022707cf21",
+      "reason": "separate_private_backend_component"
+    }
+  ],
+  "changed_exclusions": [],
+  "removed_exclusions": [],
+  "matches_qualified_financial_backend_scope": true,
+  "required_website_client_SDK_and_build_roots_retained": true,
+  "default_retention_and_required_roots_unchanged": true,
+  "reviewed_manifest_sha256": "f7e2ba62aa9099c90d67ae3c63d2fc05b97dbd60fb5664e58813338def21a3b5",
+  "source_review_receipt_sha256": "e2635e44b789b2f6be0f759f32e93ab411b55742fdd44e0e58372225701ead0b",
+  "qualification_proof_sha256": "90674712e66db2d49251fa68c6fe7d155cc558b21b48619ce99658bba41b3087",
+  "policy_exclusions_sha256": "1f024dd764cda4927bdc2119e15e2de9df2819cba34a11c996383c6bdbbac9eb",
+  "no_hosted_or_publication_actions": true
+}

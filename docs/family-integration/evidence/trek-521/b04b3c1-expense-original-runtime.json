@@ -1,0 +1,129 @@
+{
+  "format": "family.expense-original-runtime-qualification.v1",
+  "unit": "B04b3c1",
+  "parent": "B04b3c",
+  "parent_complete": false,
+  "client_date": "2026-12-05",
+  "source_basis": "61e799657e7f5d82579161561844769a9b93bf94",
+  "local_stage": "/private/tmp/family-expense-runtime256-b0kl_0jj",
+  "production_schema": 252,
+  "local_schema": 256,
+  "new_migrations": 0,
+  "SQL_behavior_changed": false,
+  "hosted_operations": 0,
+  "source_published": false,
+  "normal_application_installs_runtime": false,
+  "normal_native_UI_installed": false,
+  "transport_default": null,
+  "real_GoTrue_qualified": false,
+  "real_PostgREST_qualified": false,
+  "modeled_transports": true,
+  "modeled_admission_only": true,
+  "validation": {
+    "website_tests": 530,
+    "website_test_files": 14,
+    "new_expense_tests": 58,
+    "client_typecheck": "passed (8 GiB Node heap)",
+    "source_publication_tests": 49,
+    "carryover": "passed;120 files,20 patches,51 additions",
+    "scoped_lint_errors": 0,
+    "scoped_lint_warnings": 11,
+    "lint_warning_scope": "existing mutationQueue.ts complexity/style warnings; no new-module warnings"
+  },
+  "properties": [
+    "exact original and receipt facts deeply frozen; no float conversion or rebase",
+    "separate explicit submit/retry/inspect/cancel; an existing Submit only checks outcome",
+    "SDK operation owner inherited before asynchronous dispatch; success/error fences",
+    "successor session can inspect/cancel but never replay predecessor",
+    "direct/proposed/committed/rejected/cancelled outcomes stay distinct",
+    "actual IndexedDB retain/reopen and generic mutation flush exclusion",
+    "malformed/stuck expense protocol rows held without normalization/replay",
+    "complete original available to generic retained export",
+    "Trip/expense revision and current scope checked before complete publication",
+    "exact row/metadata/cross-tab/import/archive guards before acknowledgement",
+    "unknown and failed publication remain retained",
+    "accepted proposal remains retained pending final outcome",
+    "actual typed resource adapter never falls back to numeric/staged writers in exact qualification",
+    "exclusive queue lease spans asynchronous publication and repeated confirmed refresh; requires connection"
+  ],
+  "limitations": [
+    "B04b3c remains in progress",
+    "normal application/native hook and default authenticated RPC not installed",
+    "no reviewer/archive or copy/booking/proposal SQL qualification by this unit",
+    "proposed originals still occupy active queue until journal integration",
+    "real Auth/HTTP, full financial display/editor/receipts/FX/settlement and paired release remain",
+    "inherited config-origin provenance mismatch unchanged; guard must be reconciled before release",
+    "TREK v5.2.2 deferred"
+  ],
+  "source_files": [
+    {
+      "path": "client/src/integrations/family/expenseCommandOriginal.ts",
+      "bytes": 1895,
+      "sha256": "55031c44f6ccf8520ad6385d5672b3a2a5c8a6e57ad24164cfcd5c8399491240"
+    },
+    {
+      "path": "client/src/integrations/family/expenseCommandSession.test.ts",
+      "bytes": 27592,
+      "sha256": "d7114f10401c471533f295fabe83140a6ccaa825a449deed2143441d43b802a7"
+    },
+    {
+      "path": "client/src/integrations/family/expenseCommandSession.ts",
+      "bytes": 14669,
+      "sha256": "5b222973b82a1a413ec729c306472a7c74fb32f017ab2a4971cb3f848b87d3f1"
+    },
+    {
+      "path": "client/src/integrations/family/expenseOriginalMutation.ts",
+      "bytes": 1832,
+      "sha256": "111ff4251c058f28176b70e74b8edf30bb8d9aeef5f381366c35619fbc2b290a"
+    },
+    {
+      "path": "client/src/integrations/family/expenseReadQualification.ts",
+      "bytes": 607,
+      "sha256": "d9f4ad0042b38074b996a8684ac15723415c60a5e0979fc5116b9428136ddda2"
+    },
+    {
+      "path": "client/src/integrations/family/plannerReadGuard.ts",
+      "bytes": 12084,
+      "sha256": "f31a8ff63c7302738c1a9b0ebc13c77b12f81437a1ce94532be4b96a2037439f"
+    },
+    {
+      "path": "client/src/integrations/family/tripResourceMutations.ts",
+      "bytes": 16916,
+      "sha256": "cfe1c2844adaab33ee11fd3b3b6e7bf167c6efb515c97b23117e303176a5dcaf"
+    },
+    {
+      "path": "client/src/sync/mutationQueue.ts",
+      "bytes": 49788,
+      "sha256": "e95f3db77721df3bdabcd687053d304d8d8b599710c0108342f3c821f342934e"
+    }
+  ],
+  "test_logs": {
+    "website_tests": {
+      "path": "/private/tmp/family-expense-runtime256-b0kl_0jj/website_tests.log",
+      "sha256": "46e20cb5078f40e543ba535ed0ed168dbe290b56f420b21e4272eaa1da812c31"
+    },
+    "client_typecheck": {
+      "path": "/private/tmp/family-expense-runtime256-b0kl_0jj/client_typecheck.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "scoped_lint": {
+      "path": "/private/tmp/family-expense-runtime256-b0kl_0jj/scoped_lint.log",
+      "sha256": "0b49965eeb8b82fc5ffd37a76512d1c745951efbbfa6a8737e4640077159e721"
+    },
+    "carryover": {
+      "path": "/private/tmp/family-expense-runtime256-b0kl_0jj/carryover.log",
+      "sha256": "7d397020cebfa60ca6bbe919447bdb2c08b539cef68ed94617f72530e7156ce0"
+    },
+    "component_source_tests": {
+      "path": "/private/tmp/family-expense-runtime256-b0kl_0jj/component_source_tests.log",
+      "sha256": "2cbaf9e47cc4e70d684371c38904c933bfd74a27507990e5512f3e50dcd523a6"
+    },
+    "scoped_source_tests": {
+      "path": "/private/tmp/family-expense-runtime256-b0kl_0jj/scoped_source_tests.log",
+      "sha256": "1fcc51453e621f361e6994e2b852c129117c6985c481af7a95532c05dc2bd900"
+    }
+  },
+  "next_unit": "B04b3c2",
+  "storage_environment": "Dexie with fake-indexeddb",
+  "lock_environment": "synthetic Web Locks; real-browser qualification pending"
+}

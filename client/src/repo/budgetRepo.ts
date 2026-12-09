@@ -16,7 +16,7 @@ import { replaceTripRows } from '../db/offlineDb'
 import { mutationQueue, generateUUID, nextTempId } from '../sync/mutationQueue'
 import { isEffectivelyOffline } from '../sync/networkMode'
 import type { BudgetItemPayer } from '@trek/shared'
-import type { BudgetItem, BudgetItemMember } from '../types'
+import type { BudgetItem, LegacyBudgetItem, BudgetItemMember } from '../types'
 
 type SettlementResponse = Awaited<ReturnType<typeof budgetApi.settlement>>
 
@@ -70,7 +70,7 @@ function totalFrom(body: ItemBody, payers: BudgetItemPayer[] | undefined, fallba
  * The expense an offline write leaves on screen until the queue replays it and
  * the server's own row replaces it. Request-only fields stay out of the row.
  */
-function localItem(itemId: number, tripId: number, body: ItemBody, before: BudgetItem | undefined, people: People): BudgetItem {
+function localItem(itemId: number, tripId: number, body: ItemBody, before: LegacyBudgetItem | undefined, people: People): LegacyBudgetItem {
   const { fallback_fx: _fx, member_ids: _ids, members: _members, payers: _payers, receipt_file_ids: receiptIds, ...fields } = body
   const payers = body.payers ? payersFrom(itemId, body.payers, people) : undefined
   const members = membersFrom(itemId, body, before?.members ?? [], people)
@@ -85,7 +85,7 @@ function localItem(itemId: number, tripId: number, body: ItemBody, before: Budge
     ...(payers ? { payers } : {}),
     ...(members ? { members, persons: members.length || null } : {}),
     ...(receiptIds ? { receipts: (before?.receipts ?? []).filter(r => receiptIds.includes(r.id)) } : {}),
-  } as BudgetItem
+  } as LegacyBudgetItem
 }
 
 function itemUrl(tripId: number | string, id: number, suffix = ''): string {
@@ -144,11 +144,11 @@ export const budgetRepo = {
     )
   },
 
-  async create(tripId: number | string, data: BudgetCreateItemRequest): Promise<{ item: BudgetItem }> {
+  async create(tripId: number | string, data: BudgetCreateItemRequest): Promise<{ item: LegacyBudgetItem }> {
     guardPlannerReadOnly()
     const session = captureWriteSession(), db = session.db
     if (!isEffectivelyOffline()) {
-      const result: { item: BudgetItem } = await session.perform(() => budgetApi.create(tripId, data))
+      const result: { item: LegacyBudgetItem } = await session.perform(() => budgetApi.create(tripId, data))
       await db.budgetItems.put(result.item)
       return result
     }
@@ -170,11 +170,11 @@ export const budgetRepo = {
     return { item }
   },
 
-  async update(tripId: number | string, id: number, data: BudgetUpdateItemRequest): Promise<{ item: BudgetItem }> {
+  async update(tripId: number | string, id: number, data: BudgetUpdateItemRequest): Promise<{ item: LegacyBudgetItem }> {
     guardPlannerReadOnly()
     const session = captureWriteSession(), db = session.db
     if (!(await session.perform(() => mutationQueue.mustQueue('budgetItems', id)))) {
-      const result: { item: BudgetItem } = await session.perform(() => budgetApi.update(tripId, id, data))
+      const result: { item: LegacyBudgetItem } = await session.perform(() => budgetApi.update(tripId, id, data))
       await db.budgetItems.put(result.item)
       return result
     }
@@ -197,11 +197,11 @@ export const budgetRepo = {
     await session.perform(() => enqueueItemWrite(tripId, id, 'DELETE', '', undefined))
   },
 
-  async setMembers(tripId: number | string, id: number, userIds: number[]): Promise<{ members: BudgetItemMember[]; item: BudgetItem }> {
+  async setMembers(tripId: number | string, id: number, userIds: number[]): Promise<{ members: BudgetItemMember[]; item: LegacyBudgetItem }> {
     guardPlannerReadOnly()
     const session = captureWriteSession(), db = session.db
     if (!(await session.perform(() => mutationQueue.mustQueue('budgetItems', id)))) {
-      const result: { members: BudgetItemMember[]; item: BudgetItem } = await session.perform(() => budgetApi.setMembers(tripId, id, userIds))
+      const result: { members: BudgetItemMember[]; item: LegacyBudgetItem } = await session.perform(() => budgetApi.setMembers(tripId, id, userIds))
       const cached = await db.budgetItems.get(id)
       if (cached) await db.budgetItems.put({ ...cached, ...result.item, members: result.members })
       return result

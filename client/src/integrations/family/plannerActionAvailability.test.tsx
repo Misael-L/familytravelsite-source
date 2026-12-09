@@ -17,6 +17,9 @@ import {
   type FamilyPermissionController,
 } from './uiPermissions';
 
+const receiptQualification = vi.hoisted(() => ({ enabled: false }));
+vi.mock('./expenseBundleRecovery', () => ({ expenseBundleRecoveryQualificationEnabled: () => receiptQualification.enabled }));
+
 vi.mock('./runtime', () => ({ isFamilyFrontendActive: () => true }));
 
 const actions = [
@@ -26,6 +29,7 @@ const actions = [
   ['packing_edit', 'trip.packing.manage', false],
   ['todo_edit', 'trip.todos.manage', false],
   ['budget_edit', 'trip.costs.manage', false],
+  ['budget_create', 'trip.costs.manage', false],
   ['file_upload', 'trip.files.upload', false],
   ['file_edit', 'trip.files.metadata', false],
   ['file_delete', 'trip.files.trash', false],
@@ -72,6 +76,7 @@ function controller(
 }
 beforeEach(() => {
   resetAllStores();
+  receiptQualification.enabled = false;
 });
 afterEach(() => {
   cleanup();
@@ -91,9 +96,19 @@ describe('planner action availability intersects existing Family authorization',
     const checked = controller(layer, outcome, owner),
       ordinary = { ...checked, supportsAction: undefined };
     const authorized = familyCanDo(action, ordinary);
-    if (layer === 'published') expect(authorized).toBe(outcome === 'direct');
+    if (layer === 'published') expect(authorized).toBe(action === 'budget_create' ? outcome !== 'deny' : outcome === 'direct');
     expect(familyCanDo(action, checked)).toBe(available && authorized);
     expect(checked.gov.actionOutcomes).toEqual(ordinary.gov.actionOutcomes);
+  });
+  it.each(['direct', 'propose', 'deny'] as const)('qualified expense creation respects current published %s authority only', (outcome) => {
+    receiptQualification.enabled = true;
+    expect(plannerActionAvailable('budget_create')).toBe(true);
+    const c = controller('published', outcome, false);
+    expect(familyCanDo('budget_create', c)).toBe(outcome !== 'deny');
+    expect(familyCanDo('budget_edit', c)).toBe(false);
+    expect(familyCanDo('budget_create', controller('myDraft', outcome, false))).toBe(false);
+    c.isCurrent = () => false;
+    expect(familyCanDo('budget_create', c)).toBe(false);
   });
   it.each(['future_writer', 'constructor', '__proto__'])('unknown action %s fails closed', (action) => {
     expect(plannerActionAvailable(action)).toBe(false);

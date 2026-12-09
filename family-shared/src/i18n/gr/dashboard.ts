@@ -1,6 +1,21 @@
 import type { TranslationStrings } from '../types';
 
 const dashboard: TranslationStrings = {
+  'dashboard.confirm.copy.removal.omits':
+    'Προσωπικές αναθέσεις, αποδείξεις, πληρωμές, οδικές διαδρομές, περιηγήσεις και Ημερολόγιο.',
+  'dashboard.confirm.copy.removal.history':
+    'Οι προηγούμενες διαγραφές εξόδων και αξιολογήσεις διατηρούνται ως αμετάβλητο ιστορικό προέλευσης. Δεν εκτελούνται ξανά.',
+  'dashboard.confirm.copy.planning.cancellation_pending': 'Αναμονή ακύρωσης',
+  'dashboard.confirm.copy.planning.cancellation_pendingText':
+    'Η ακύρωση δεν έχει επιβεβαιωθεί. Ελέγξτε το αποθηκευμένο αποτέλεσμα· αυτό το αίτημα δεν θα σταλεί ξανά.',
+  'dashboard.confirm.copy.planning.cancelled': 'Η αντιγραφή σταμάτησε',
+  'dashboard.confirm.copy.planning.cancelledText':
+    'Αυτό το αίτημα ακυρώθηκε και δεν μπορεί να δημιουργήσει νέο ταξίδι. Το ιστορικό του παραμένει αποθηκευμένο.',
+  'dashboard.confirm.copy.planning.cancel': 'Διακοπή αποθηκευμένης αντιγραφής',
+  'dashboard.confirm.copy.planning.unknown':
+    'Δεν υπάρχει επιβεβαιωμένο αποτέλεσμα. Το αποθηκευμένο αίτημά σας παραμένει άθικτο.',
+  'dashboard.confirm.copy.planning.includes':
+    'Ημερομηνίες και ημέρες ταξιδιού, μέρη και κρατήσεις, κοινές λίστες αποσκευών, εργασίες και νέες εκτιμήσεις προϋπολογισμού με τους αποθηκευμένους αριθμούς ατόμων και ημερών.',
   'dashboard.title': 'Τα Ταξίδια μου',
   'dashboard.subtitle.loading': 'Φόρτωση των ταξιδιών...',
   'dashboard.subtitle.trips': '{count} ταξίδια ({archived} αρχειοθετημένα)',

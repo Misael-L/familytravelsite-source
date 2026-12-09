@@ -2,10 +2,9 @@ import api from '../../api/client';
 import { MUTATION_SCHEMA_VERSION, type QueuedMutation } from '../../db/offlineDb';
 import { isEffectivelyOffline } from '../../sync/networkMode';
 import { acquireQueueLock } from '../../sync/queueLock';
-import { prepareFamilyOriginalWorkExport } from './familyOriginalWorkExport';
 import { downloadBlob } from '../../utils/fileDownload';
 import type { CreationOwner } from './creationIntentQueue';
-import type { CreationTerminalDecision } from './creationTerminalSettlement';
+import { prepareFamilyOriginalWorkExport } from './familyOriginalWorkExport';
 import type { PackingBagDependency } from './packingBagDependency';
 import type { PackingTerminalControls } from './packingTerminalSettlement';
 import { locationRpc } from './planLocations';
@@ -15,35 +14,50 @@ import {
   capturePlannerSessionContext,
 } from './plannerSessionContext';
 import { FamilyApiError, type FamilyFrontendRepository } from './repository';
+import type { RecoveryText } from './retainedRecoveryMessages';
 import { taskEnvelope, type TaskEnvelope } from './taskCommandHandler';
 import { acknowledgeTaskIntent, parkTaskRefusal, taskIntentUrl, taskJson } from './taskIntentQueue';
 import { checkTaskAcknowledgement, createTaskTransport, type TaskRpc } from './taskTransport';
 
+export type PlannerRecoveryResult = 'unknown' | 'committed' | 'cancelled' | 'proposed' | 'rejected' | 'superseded';
+export type PlannerRecoveryDecision = {
+  original: QueuedMutation;
+  check: () => Promise<PlannerRecoveryResult>;
+  cancel: () => Promise<Exclude<PlannerRecoveryResult, 'unknown'>>;
+};
 export type RetainedTask = {
-  checkLabel?: string;
-  retryLabel?: string;
-  settlementMessage?: (result: 'committed' | 'cancelled') => string;
-  domain?: 'task' | 'packing' | 'stay' | 'planner' | 'booking';
+  checkLabel?: RecoveryText;
+  resultMessage?: (result: Exclude<PlannerRecoveryResult, 'unknown'>) => RecoveryText;
+  retryLabel?: RecoveryText;
+  unresolvedMessage?: RecoveryText;
+  settlementMessage?: (result: 'committed' | 'cancelled') => RecoveryText;
+  domain?: 'task' | 'packing' | 'stay' | 'planner' | 'booking' | 'expense' | 'payment';
   intent?: 'cancel-restore' | 'cancel-command';
   terminal?: PackingTerminalControls;
   creation?: {
     operation_id: string;
-    prepare: () => Promise<CreationTerminalDecision>;
-    label?: string;
-    description?: string;
-    ariaLabel?: string;
+    prepare: () => Promise<PlannerRecoveryDecision>;
+    label?: RecoveryText;
+    description?: RecoveryText;
+    ariaLabel?: RecoveryText;
   };
   parents?: {
     list: () => ReturnType<PackingBagDependency['candidates']>;
     prepare: (id: string) => ReturnType<PackingBagDependency['prepare']>;
   };
-  name: string;
+  name: RecoveryText;
   action: string;
-  check: () => Promise<'committed' | 'unknown' | 'cancelled'>;
-  retry: () => Promise<'committed' | 'unknown' | 'cancelled'>;
+  check: () => Promise<PlannerRecoveryResult>;
+  retry: () => Promise<PlannerRecoveryResult>;
 };
-export type PackingReplacementPage = { items: Array<{ id: string; action: string }>; next_offset: number | null };
+export type PackingReplacementPage = {
+  items: Array<{ id: string; action: string }>;
+  next_offset: number | null;
+};
 export type PlannerTaskRecovery = {
+  expenseUploads?: ReturnType<
+    typeof import('./plannerExpenseUploadDraftRecovery').createPlannerExpenseUploadDraftRecovery
+  >;
   replacements?: (visible?: () => boolean, offset?: number) => Promise<PackingReplacementPage>;
   replacement?: (id: string, visible?: () => boolean) => ReturnType<PackingTerminalControls['replacement']>;
 

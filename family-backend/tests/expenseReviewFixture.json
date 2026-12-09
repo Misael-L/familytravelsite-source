@@ -1,0 +1,169 @@
+{
+  "list": {
+    "scope": {
+      "layer": "published",
+      "trip_id": "fc255000-0000-4000-8000-000000000010",
+      "user_id": "fc255000-0000-4000-8000-000000000002",
+      "version": 1,
+      "family_id": "e76e7c38-2988-46df-b873-660b5e66d7a1",
+      "person_id": "78696175-acd5-49fe-b58f-c5da01b95247",
+      "session_id": "5a84c2a2-3fed-4f4e-8bf6-c3d428d7fde0"
+    },
+    "format": "family.expense-proposals.v1",
+    "proposals": [
+      {
+        "id": "6e8253eb-950c-4af1-8163-3459593f2c60",
+        "action": "create",
+        "can_review": true,
+        "expense_id": "72193d11-fabb-4f31-91f2-ab8258042c77",
+        "command_sha256": "59409f8b75c2c23139874f6147da5e52219cb00a79cf7c3ffe5496d56b27690b",
+        "author_person_id": "fcef2067-425c-4f7d-86ed-168f12f8052a"
+      }
+    ],
+    "native_controls": false
+  },
+  "checks": 23,
+  "detail": {
+    "scope": {
+      "layer": "published",
+      "trip_id": "fc255000-0000-4000-8000-000000000010",
+      "user_id": "fc255000-0000-4000-8000-000000000002",
+      "version": 1,
+      "family_id": "e76e7c38-2988-46df-b873-660b5e66d7a1",
+      "person_id": "78696175-acd5-49fe-b58f-c5da01b95247",
+      "session_id": "5a84c2a2-3fed-4f4e-8bf6-c3d428d7fde0"
+    },
+    "format": "family.expense-proposal.v1",
+    "original": {
+      "action": "create",
+      "format": "family.expense-command.v1",
+      "desired": {
+        "name": "Exact original",
+        "note": null,
+        "items": [],
+        "total": "10.01",
+        "format": "family.expense-aggregate.v1",
+        "payers": [
+          {
+            "amount": "10.01",
+            "person_id": "fcef2067-425c-4f7d-86ed-168f12f8052a"
+          }
+        ],
+        "shares": [
+          {
+            "amount": null,
+            "person_id": "fcef2067-425c-4f7d-86ed-168f12f8052a"
+          }
+        ],
+        "category": "food",
+        "split_mode": "equal",
+        "expense_date": null,
+        "currency_code": "USD",
+        "exchange_rate": "1",
+        "reservation_id": null
+      },
+      "targets": {
+        "currency_code": "USD",
+        "reservation_id": null
+      },
+      "expense_id": "72193d11-fabb-4f31-91f2-ab8258042c77",
+      "observation": {
+        "trip_revision": 1,
+        "expense_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "pending_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "targets_sha256": "5f38137e60848d56f6eeeaed2d261b0c8e2b72a75baa81eba2854a0c685232e3",
+        "expense_revision": null,
+        "currency_minor_unit": 2
+      },
+      "publication": "propose",
+      "operation_id": "f3148a0d-8c34-4802-a825-82c4c2e6c44d"
+    },
+    "can_review": true,
+    "resolution": null,
+    "proposal_id": "6e8253eb-950c-4af1-8163-3459593f2c60",
+    "current_state": null,
+    "command_sha256": "59409f8b75c2c23139874f6147da5e52219cb00a79cf7c3ffe5496d56b27690b",
+    "native_controls": false,
+    "author_person_id": "fcef2067-425c-4f7d-86ed-168f12f8052a"
+  },
+  "format": "family.expense-callers257-sql.v1",
+  "passed": true,
+  "review": {
+    "note": null,
+    "scope": {
+      "layer": "published",
+      "trip_id": "fc255000-0000-4000-8000-000000000010",
+      "user_id": "fc255000-0000-4000-8000-000000000002",
+      "version": 1,
+      "family_id": "e76e7c38-2988-46df-b873-660b5e66d7a1",
+      "person_id": "78696175-acd5-49fe-b58f-c5da01b95247",
+      "session_id": "5a84c2a2-3fed-4f4e-8bf6-c3d428d7fde0"
+    },
+    "accept": true,
+    "format": "family.expense-review.v1",
+    "proposal_id": "6e8253eb-950c-4af1-8163-3459593f2c60",
+    "operation_id": "882e1185-38d3-4c5b-8983-4573d6bd3f6a",
+    "command_sha256": "59409f8b75c2c23139874f6147da5e52219cb00a79cf7c3ffe5496d56b27690b"
+  },
+  "outcome": {
+    "format": "family.expense-review-outcome.v1",
+    "status": "committed",
+    "proposal_id": "6e8253eb-950c-4af1-8163-3459593f2c60",
+    "operation_id": "882e1185-38d3-4c5b-8983-4573d6bd3f6a",
+    "current_scope": {
+      "layer": "published",
+      "trip_id": "fc255000-0000-4000-8000-000000000010",
+      "user_id": "fc255000-0000-4000-8000-000000000002",
+      "version": 1,
+      "family_id": "e76e7c38-2988-46df-b873-660b5e66d7a1",
+      "person_id": "78696175-acd5-49fe-b58f-c5da01b95247",
+      "session_id": "5a84c2a2-3fed-4f4e-8bf6-c3d428d7fde0"
+    },
+    "acknowledgement": {
+      "format": "family.expense-review-receipt.v1",
+      "result": {
+        "action": "create",
+        "format": "family.expense-receipt.v1",
+        "status": "committed",
+        "changed": true,
+        "trip_id": "fc255000-0000-4000-8000-000000000010",
+        "expense_id": "72193d11-fabb-4f31-91f2-ab8258042c77",
+        "proposal_id": "6e8253eb-950c-4af1-8163-3459593f2c60",
+        "operation_id": "f3148a0d-8c34-4802-a825-82c4c2e6c44d",
+        "trip_revision_after": 1,
+        "expense_sha256_after": "5aa7d9f3be58a6bda3deef8fa23f5825c47f3730875d088db21836050aa12f07",
+        "trip_revision_before": 1,
+        "read_current_required": true,
+        "expense_revision_after": "3",
+        "expense_revision_before": null
+      },
+      "decision": "approved",
+      "proposal_id": "6e8253eb-950c-4af1-8163-3459593f2c60",
+      "operation_id": "882e1185-38d3-4c5b-8983-4573d6bd3f6a",
+      "read_current_required": true
+    }
+  },
+  "receipt": {
+    "format": "family.expense-review-receipt.v1",
+    "result": {
+      "action": "create",
+      "format": "family.expense-receipt.v1",
+      "status": "committed",
+      "changed": true,
+      "trip_id": "fc255000-0000-4000-8000-000000000010",
+      "expense_id": "72193d11-fabb-4f31-91f2-ab8258042c77",
+      "proposal_id": "6e8253eb-950c-4af1-8163-3459593f2c60",
+      "operation_id": "f3148a0d-8c34-4802-a825-82c4c2e6c44d",
+      "trip_revision_after": 1,
+      "expense_sha256_after": "5aa7d9f3be58a6bda3deef8fa23f5825c47f3730875d088db21836050aa12f07",
+      "trip_revision_before": 1,
+      "read_current_required": true,
+      "expense_revision_after": "3",
+      "expense_revision_before": null
+    },
+    "decision": "approved",
+    "proposal_id": "6e8253eb-950c-4af1-8163-3459593f2c60",
+    "operation_id": "882e1185-38d3-4c5b-8983-4573d6bd3f6a",
+    "read_current_required": true
+  }
+}

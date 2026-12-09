@@ -1,0 +1,86 @@
+{
+  "format": "family.cleanup251-normal-policy-preparation.v1",
+  "unit": "B03d4c",
+  "unit_complete": true,
+  "complete": true,
+  "current_schema": 251,
+  "qualified_functions": 1199,
+  "global_worker_version": 5,
+  "global_sources": 6,
+  "scoped_worker_version": 1,
+  "current_enqueue_Trash_candidates": 4,
+  "current_Trash_bytes": 6467166,
+  "current_orphan_candidates": 0,
+  "current_unreferenced_media_candidates": 0,
+  "existing_original_graphs_preserved": 4,
+  "proposed_auto_eligible_originals": 0,
+  "policy_mode": "prospective_automatic_Trash_with_separate_explicit_purge_rule",
+  "policy_installed": false,
+  "manual_purge_admission_implemented": false,
+  "normal_writer_qualified": false,
+  "hosted_writes": 0,
+  "global_cleanup_enabled": false,
+  "expiration_admitted": false,
+  "QA_disabled": true,
+  "QA_sessions": 0,
+  "website_changed": false,
+  "boundary_tests": 10,
+  "real_service_checks": 9,
+  "real_service_originals": 8,
+  "real_service_enqueues_rolled_back": 6,
+  "real_service_categories": 3,
+  "provider_DELETE_calls": 0,
+  "Edge_worker_started": false,
+  "sources": {
+    "scripts/backend/cleanup251_policy.py": "7e7e4cdca819cd7ec674724aa1c652a0135f629c72c1237166c6eb245e011ab6",
+    "scripts/backend/cleanup251_policy.test.py": "a184dd71f60104f57774f7946613f0b59c8a85f95ac819dae65d034da7154eb9",
+    "supabase/tests/cleanup251_policy_qualification.py": "f43c62cca875e29f6b61ebf6123f8270348cc5ab3941e8ca388ad62fd96e1647"
+  },
+  "evidence": {
+    "read_only_inspection": {
+      "path": "/private/tmp/family-cleanup251-policy-20261205/live-b/proof.json",
+      "bytes": 1508,
+      "sha256": "690157277c605e3dfebff3cb3029877a6f336206ccf5d28fac2a72bfa2a0300d"
+    },
+    "real_services": {
+      "path": "/private/tmp/family-cleanup251-policy-20261205/qualification-b/proof.json",
+      "bytes": 1211,
+      "sha256": "e0d4e7593b884a04d1651fe723273b9ef444587a4360911cd95eb6166b02f992"
+    },
+    "global_readback": {
+      "path": "/private/tmp/family-cleanup251-policy-20261205/a/global-worker-private.json",
+      "bytes": 635993,
+      "sha256": "f81bd070d3512009a8bbd953a50d15b841ce87e7784a0d213e7d638407c980b3"
+    },
+    "guard_tests": {
+      "path": "/private/tmp/family-cleanup251-policy-20261205/unit-tests.log",
+      "bytes": 109,
+      "sha256": "1a902fd4c537c33c9c15041b84a9ad5661cfe31a3f4d21f81c9f7ae7a631eec6"
+    },
+    "independent_postflight": {
+      "path": "/private/tmp/family-cleanup251-policy-20261205/independent-postflight.json",
+      "bytes": 382,
+      "sha256": "6af3363400f7e6d41d26acfb45d345042cc298e73f639a9e716b49bd3c6ef576"
+    },
+    "owned_resource_cleanup": {
+      "path": "/private/tmp/family-cleanup251-policy-20261205/cleanup-audit.json",
+      "bytes": 191,
+      "sha256": "55ca569020d9212a508632e4e80f6deb9f6d1163f75339c3a4a112984dac16a2"
+    },
+    "source_component_tests": {
+      "path": "/private/tmp/family-cleanup251-policy-20261205/source-component-tests.log",
+      "bytes": 127,
+      "sha256": "2f655a1c150beadd685b69eb94cd423394ec64b1a15d9e009b87e5c5034b6869"
+    },
+    "source_scoped_tests": {
+      "path": "/private/tmp/family-cleanup251-policy-20261205/source-scoped-tests.log",
+      "bytes": 122,
+      "sha256": "b29b809c0129a19389e63bebd9815b94ce1cc96ba0e6a0ef851c2f89ea2b37d0"
+    }
+  },
+  "initial_local_stop": "The synthetic trashed Trip initially omitted its required actor; the fixture was corrected. Original failed evidence is preserved and its resources removed.",
+  "next": "Implement and qualify the paired per-rule normal cleanup policy/worker. Preserve existing Trash, support new authorized explicit purge separately, retain active Undo and leave broader media cleanup closed. No old canary, deletion or installation may be replayed.",
+  "protected_source187_unchanged": true,
+  "owned_containers_removed": 8,
+  "source_scope_tests": 49
+}

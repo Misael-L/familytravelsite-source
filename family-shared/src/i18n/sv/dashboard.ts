@@ -1,6 +1,21 @@
 import type { TranslationStrings } from '../types';
 
 const dashboard: TranslationStrings = {
+  'dashboard.confirm.copy.removal.omits':
+    'Personliga tilldelningar, kvitton, betalningar, bilrutter, turer och Dagbok.',
+  'dashboard.confirm.copy.removal.history':
+    'Tidigare borttagningar och granskningar av utgifter sparas som oföränderlig källhistorik. De utförs inte igen.',
+  'dashboard.confirm.copy.planning.cancellation_pending': 'Avbokning väntar',
+  'dashboard.confirm.copy.planning.cancellation_pendingText':
+    'Avbokningen är inte bekräftad. Kontrollera det sparade resultatet; denna begäran skickas inte igen.',
+  'dashboard.confirm.copy.planning.cancelled': 'Kopieringen stoppad',
+  'dashboard.confirm.copy.planning.cancelledText':
+    'Denna begäran har avbrutits och kan inte skapa en ny resa. Historiken finns kvar.',
+  'dashboard.confirm.copy.planning.cancel': 'Stoppa sparad kopiering',
+  'dashboard.confirm.copy.planning.unknown':
+    'Inget bekräftat resultat finns tillgängligt. Din sparade begäran är oförändrad.',
+  'dashboard.confirm.copy.planning.includes':
+    'Resedatum och dagar, platser och bokningar, gemensamma packlistor, uppgifter och nya budgetuppskattningar med sparat antal personer och dagar.',
   'dashboard.title': 'Mina resor',
   'dashboard.subtitle.loading': 'Laddar resor...',
   'dashboard.subtitle.trips': '{count} resor ({archived} arkiverad)',

@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import type { CreationTerminalDecision } from './creationTerminalSettlement';
-import type { RetainedTask } from './plannerTaskRecovery';
+import { useTranslation } from '../../i18n';
+import type { PlannerRecoveryDecision, PlannerRecoveryResult, RetainedTask } from './plannerTaskRecovery';
+import { renderRecoveryMessage } from './retainedRecoveryMessages';
 
 /** Only an explicit second confirmation can arm cancellation. Dismissal is entirely local. */
 export function FamilyCreationRecoveryActions({
@@ -12,17 +13,23 @@ export function FamilyCreationRecoveryActions({
   task: RetainedTask;
   busy: boolean;
   run: (work: () => Promise<unknown>) => Promise<void>;
-  settled: (result: 'committed' | 'cancelled') => Promise<void>;
+  settled: (result: Exclude<PlannerRecoveryResult, 'unknown'>) => Promise<void>;
 }) {
-  const [decision, setDecision] = useState<CreationTerminalDecision | null>(null);
+  const { t } = useTranslation(),
+    key = (part: string) => t('family.recovery.' + part);
+  const [decision, setDecision] = useState<PlannerRecoveryDecision | null>(null);
   const button = 'rounded-lg border border-edge px-3 py-2 text-content disabled:opacity-50';
   const controls = task.creation;
   if (!controls) return null;
   const booking = task.domain === 'booking';
   return (
     <div
-      className="flex flex-col gap-3"
-      aria-label={controls.ariaLabel ?? (booking ? 'Original booking save decision' : 'Original place save decision')}
+      className="flex min-w-0 flex-col gap-3 break-words"
+      aria-label={
+        controls.ariaLabel
+          ? renderRecoveryMessage(controls.ariaLabel, t)
+          : key(booking ? 'bookingDecision' : 'plannerDecision')
+      }
     >
       {!decision ? (
         <button
@@ -36,17 +43,20 @@ export function FamilyCreationRecoveryActions({
             })
           }
         >
-          {controls.label ?? (booking ? 'Cancel original booking save…' : 'Cancel original planner save…')}
+          {controls.label
+            ? renderRecoveryMessage(controls.label, t)
+            : key(booking ? 'cancelBookingSave' : 'cancelPlannerSave')}
         </button>
       ) : (
-        <div className="flex flex-col gap-2" role="group" aria-label="Confirm cancellation of original save">
+        <div className="flex flex-col gap-2" role="group" aria-label={key('confirmTitle')}>
           <p>
-            {controls.description ??
-              `Cancel this original ${booking ? 'booking' : 'place or visit'} save? If it already saved, it will stay saved. Its original will be kept for export. A corrected save must be started separately after the Trip refreshes.`}
+            {controls.description
+              ? renderRecoveryMessage(controls.description, t)
+              : key(booking ? 'bookingCancelHelp' : 'plannerCancelHelp')}
           </p>
           <div className="flex flex-wrap gap-2">
             <button type="button" className={button} disabled={busy} onClick={() => setDecision(null)}>
-              Keep original save
+              {key('keep')}
             </button>
             <button
               type="button"
@@ -59,7 +69,7 @@ export function FamilyCreationRecoveryActions({
                 })
               }
             >
-              Confirm cancellation
+              {key('confirm')}
             </button>
           </div>
         </div>

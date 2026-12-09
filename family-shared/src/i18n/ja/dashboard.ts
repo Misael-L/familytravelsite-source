@@ -1,6 +1,18 @@
 import type { TranslationStrings } from '../types';
 
 const dashboard: TranslationStrings = {
+  'dashboard.confirm.copy.removal.omits':
+    '個人への割り当て、領収書、支払い、ロードトリップのルート、ツアー、ジャーナル。',
+  'dashboard.confirm.copy.removal.history':
+    '過去の経費削除とレビューは、変更されない元の履歴として保持されます。これらの操作が再実行されることはありません。',
+  'dashboard.confirm.copy.planning.cancellation_pending': 'キャンセル確認待ち',
+  'dashboard.confirm.copy.planning.cancellation_pendingText':
+    'キャンセルはまだ確認されていません。保存済みの結果を確認してください。このリクエストは再送信されません。',
+  'dashboard.confirm.copy.planning.cancelled': 'コピー停止済み',
+  'dashboard.confirm.copy.planning.cancelledText': 'このリクエストはキャンセルされ、新しい旅行を作成できません。履歴は保存されます。',
+  'dashboard.confirm.copy.planning.cancel': '保存済みコピーを停止',
+  'dashboard.confirm.copy.planning.unknown': '確認済みの結果はありません。保存済みのリクエストはそのまま保持されます。',
+  'dashboard.confirm.copy.planning.includes': '旅行の日付と日数、場所と予約、共有の持ち物リスト、タスク、および保存済みの人数と日数を使った新しい予算見積もり。',
   'dashboard.title': 'マイ旅行',
   'dashboard.subtitle.loading': '旅行を読み込み中...',
   'dashboard.subtitle.trips': '{count}件の旅行（{archived}件アーカイブ）',

@@ -1,3 +1,5 @@
+import { expenseReadQualificationEnabled } from './expenseReadQualification';
+import { deriveCompleteTripV5 } from './completeTripV5';
 import { liveQuery } from 'dexie';
 import { currentOfflineDatabase } from '../../db/offlineDb';
 import { onPrivateSessionEnd } from '../../db/privateSessionEvents';
@@ -9,7 +11,7 @@ import { isEffectivelyOffline, onNetworkModeChange } from '../../sync/networkMod
 import { onFamilyActorChange } from './actorEvents';
 import { coherentStayQualificationEnabled } from './coherentStayQualification';
 import { projectCompleteTrip } from './completeTripProjection';
-import { openCoherentTripRead, openCompleteTripRead } from './completeTripRead';
+import { openExactExpenseTripRead, openCoherentTripRead, openCompleteTripRead } from './completeTripRead';
 import type { CompleteTripData } from './completeTripSnapshot';
 import { deriveCompleteTripV4 } from './completeTripV4';
 import { FamilyApiError } from './errors';
@@ -20,23 +22,30 @@ import { createPublicVariantImages } from './publicVariantImages';
 import { createSavedPackingReader } from './savedPackingReader';
 import { installSavedPrivateFiles } from './savedPrivateFiles';
 import type { FamilyRequest } from './transport';
-type SavedTripLease = Awaited<ReturnType<typeof openCompleteTripRead> | ReturnType<typeof openCoherentTripRead>>;
+type SavedTripLease = Awaited<
+  ReturnType<typeof openCompleteTripRead> | ReturnType<typeof openCoherentTripRead> | ReturnType<typeof openExactExpenseTripRead>
+>;
 
 let active: OfflineTripSession | null = null;
 export type OfflineTripSession = Awaited<ReturnType<typeof createOfflineTripSession>>;
 export const currentOfflineTripSession = () => active;
 export async function createOfflineTripSession(trip: string, ended: () => void) {
   if (!offlineTripQualificationEnabled()) throw new Error('Cold Trip reading is disabled outside local qualification.');
-  const lease = await (coherentStayQualificationEnabled() ? openCoherentTripRead(trip) : openCompleteTripRead(trip));
+  const lease = await (expenseReadQualificationEnabled()
+    ? openExactExpenseTripRead(trip)
+    : coherentStayQualificationEnabled() ? openCoherentTripRead(trip) : openCompleteTripRead(trip));
   let savedData: CompleteTripData;
   let pendingImages: ReturnType<typeof createPublicVariantImages> | undefined;
   let projection: Awaited<ReturnType<typeof projectCompleteTrip>>;
   let nativeTrip: number;
   try {
     const { envelope } = lease;
-    savedData = envelope.format === 'family.offline-trip.v4' ? deriveCompleteTripV4(envelope.data) : envelope.data;
+    savedData = envelope.format === 'family.offline-trip.v5'
+      ? deriveCompleteTripV5(envelope.data)
+      : envelope.format === 'family.offline-trip.v4' ? deriveCompleteTripV4(envelope.data) : envelope.data;
     pendingImages =
-      envelope.format === 'family.offline-trip.v4' && !v4PublicImageSource(envelope.source)
+      envelope.format === 'family.offline-trip.v5' ||
+      (envelope.format === 'family.offline-trip.v4' && !v4PublicImageSource(envelope.source))
         ? { resolve: async () => null, dispose: () => {}, current: lease.current }
         : createPublicVariantImages({ envelope, check: lease.check, current: lease.current });
     projection = await projectCompleteTrip(envelope, lease.check, pendingImages.resolve);
@@ -248,6 +257,7 @@ function createSavedTripHandler(
 
 function savedBundleFields(bundle: Awaited<ReturnType<typeof projectCompleteTrip>>['bundle']) {
   const {
+    familyExpenseSnapshot: _expenses,
     familyTaskSnapshot: _tasks,
     familyPackingSnapshot: _packing,
     familyPackingCategorySnapshot: _categories,
@@ -257,11 +267,12 @@ function savedBundleFields(bundle: Awaited<ReturnType<typeof projectCompleteTrip
 }
 
 function installFiles(lease: SavedTripLease) {
-  return lease.envelope.format === 'family.offline-trip.v4' && !v4PrivateFileSource(lease.envelope.source)
+  return lease.envelope.format === 'family.offline-trip.v5' ||
+    (lease.envelope.format === 'family.offline-trip.v4' && !v4PrivateFileSource(lease.envelope.source))
     ? installSavedFilePreview({
         acquire: async () => {
           lease.check();
-          throw new Error('V4 saved file preparation is not connected. Reconnect before opening this file.');
+          throw new Error('This saved format does not admit file preparation. Reconnect before opening this file.');
         },
         dispose: () => {},
       })

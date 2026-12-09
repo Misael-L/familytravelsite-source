@@ -1,5 +1,6 @@
 import { TRIP_FILE_ACCEPT, TRIP_FILE_MAX_BYTES } from '@family/backend/supabase/tripFiles';
 import { completeFilesProfileEnabled } from './completeFilesProfile';
+import { receiptRecoveryQualificationEnabled } from './expenseReadQualification';
 
 const uuid = '[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}';
 const uploadPath = new RegExp(`^${uuid}/${uuid}/${uuid}_[A-Za-z0-9._-]{1,80}$`);
@@ -35,17 +36,26 @@ const outcomes = new Set([
 
 /** Protocol adapters validate originals. This boundary restricts SDK route and argument dialects. */
 export function allowsCompleteFilesRpc(name: string | undefined, body?: BodyInit | null): boolean | undefined {
-  if (!completeFilesProfileEnabled() || !name) return undefined;
+  const receiptRetention = name === 'get_family_trip_file_retention_v1';
+  if (receiptRetention && !receiptRecoveryQualificationEnabled()) return false;
+  if ((!completeFilesProfileEnabled() && !receiptRetention) || !name) return undefined;
   const lifecycle = name === 'get_family_trip_files_lifecycle_view_v1';
-  if (!lifecycle && ![contexts, views, commands, outcomes].some((set) => set.has(name))) return undefined;
+  if (!receiptRetention && !lifecycle && ![contexts, views, commands, outcomes].some((set) => set.has(name)))
+    return undefined;
+  return allowsFilesRpcArguments(name, body);
+}
+
+function allowsFilesRpcArguments(name: string, body: BodyInit | null | undefined): boolean {
   if (typeof body !== 'string') return false;
   try {
     const p: unknown = JSON.parse(body);
     if (!plain(p)) return false;
     const keys = Object.keys(p).sort().join(',');
-    if (contexts.has(name)) return keys === 'p_file_id,p_trip_id' && isId(p.p_trip_id) && isId(p.p_file_id);
+    if (name === 'get_family_trip_file_retention_v1' || contexts.has(name))
+      return keys === 'p_file_id,p_trip_id' && isId(p.p_trip_id) && isId(p.p_file_id);
     if (views.has(name)) return keys === 'p_trip_id' && isId(p.p_trip_id);
-    if (lifecycle) return keys === 'p_trash,p_trip_id' && isId(p.p_trip_id) && typeof p.p_trash === 'boolean';
+    if (name === 'get_family_trip_files_lifecycle_view_v1')
+      return keys === 'p_trash,p_trip_id' && isId(p.p_trip_id) && typeof p.p_trash === 'boolean';
     if (commands.has(name)) return keys === 'p_command' && plain(p.p_command);
     return keys === 'p_cancel,p_command' && plain(p.p_command) && typeof p.p_cancel === 'boolean';
   } catch {

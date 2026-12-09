@@ -1,3 +1,8 @@
+import fxWire from '../../../../family-backend/tests/settlementBatchesSqlFixture.json'
+import { parseSettlementSnapshot } from '@family/backend/lib/costs/settlementSnapshot'
+import { FamilyIdentityRegistry } from '../../integrations/family/identity'
+import { FamilyViews } from '../../integrations/family/views'
+import { projectSettlementExpenses } from '../../integrations/family/settlementProjection'
 // FE-COMP-TRIPPDF-001 to FE-COMP-TRIPPDF-010
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { http, HttpResponse } from 'msw'
@@ -1422,3 +1427,14 @@ describe('downloadTripPDF — transport notes', () => {
     localStorage.removeItem('trek_pdf_page_break_per_day')
   })
 })
+
+it.each(['wide_minor','three_decimal','unknown_legacy_FX'] as const)('PDF preserves complete %s amounts without fetching replacement FX', async sample => {
+ let rates=0;server.use(http.get('https://api.frankfurter.dev/v2/rates',()=>{rates++;return HttpResponse.json([])}));
+ const snapshot=parseSettlementSnapshot(fxWire.cohorts[sample].snapshot),views=new FamilyViews(new FamilyIdentityRegistry(snapshot.scope.family_id));
+ const rows=projectSettlementExpenses(snapshot.expenses,views,[]);
+ await downloadTripPDF({...minimalArgs,trip:{...minimalArgs.trip,currency:snapshot.currency?.currency_code??'USD'},budgetItems:rows,costsEnabled:true});
+ const html=requireFixtureValue(getIframe()).srcdoc;
+ const expected={wide_minor:'$90,071,992,547,409.93',three_decimal:'$1.25',unknown_legacy_FX:'1,00\u00a0€'};
+ expect(html.replace(/&nbsp;/g,'\u00a0')).toContain(expected[sample]);
+ expect(rates).toBe(0);
+});

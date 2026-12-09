@@ -697,5 +697,6 @@ const admin: TranslationStrings = {
   'admin.familyMaps.missingCredential':
     'ما زالت هذه الخريطة تحتاج إلى بيانات اعتماد العائلة، أو عطّلها قبل مسح المفتاح.',
   'admin.familyMaps.clearCredentialConfirm': 'مسح هذا المفتاح وتعطيل الخرائط التي تحتاجه؟',
+  'admin.familyExport.tooLarge': 'هذا التصدير أكبر من أن يتم إعداده. لم تُحذف أي بيانات.',
 };
 export default admin;

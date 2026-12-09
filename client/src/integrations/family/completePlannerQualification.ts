@@ -1,3 +1,4 @@
+import { localFinancialAppProfileEnabled } from './localFinancialAppProfile';
 import { completePlannerProfileEnabled } from './completePlannerProfile';
 import { getSupabaseUrl } from './legacy/data/supabase/env';
 /** Owned loopback or the separately bound primary candidate; never a default profile change. */
@@ -5,7 +6,7 @@ export function completePlannerQualificationEnabled(
   env: Record<string, unknown> = import.meta.env,
   site = globalThis.location?.origin
 ) {
-  if (completePlannerProfileEnabled(env, site)) return true;
+  if (localFinancialAppProfileEnabled(env, site) || completePlannerProfileEnabled(env, site)) return true;
   if (
     env.VITE_FAMILY_COMPLETE_PLANNER_QUALIFICATION !== 'local-complete-v1' ||
     env.VITE_DATA_PLANE !== 'supabase' ||

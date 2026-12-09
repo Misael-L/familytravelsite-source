@@ -1,0 +1,175 @@
+{
+  "format": "family.expense-readers-offline-v5-qualification.v1",
+  "unit": "B04b3b2",
+  "client_date": "2026-12-05",
+  "source_basis": "f9d170cae6ef01c447264626786ec3cd97276427",
+  "local_stage": "/private/tmp/family-expense-readers256-4f3k3yfg",
+  "production_schema": 252,
+  "local_schema": 256,
+  "new_migrations": 0,
+  "hosted_operations": 0,
+  "schema256_sql_proof_unchanged": true,
+  "closed_snapshot_grants": true,
+  "read_selection": {
+    "flag": "VITE_FAMILY_EXPENSE_READ_QUALIFICATION",
+    "value": "local-v5",
+    "origin": "http://127.0.0.1:58071",
+    "hosted_default_enabled": false,
+    "RPC": "get_family_expense_snapshot_v1",
+    "transport_fixture_only": true
+  },
+  "validation": {
+    "website_tests": 447,
+    "website_test_files": 11,
+    "client_typecheck": "passed with 8 GiB Node heap",
+    "scoped_lint_errors": 0,
+    "scoped_lint_warnings": 5,
+    "source_publication_tests": 49,
+    "carryover": {
+      "files": 120,
+      "local_patches": 20,
+      "additions": 51
+    }
+  },
+  "accepted_properties": [
+    "actual repository snapshot RPC; no legacy/empty fallback",
+    "non-financial ancillary path never requests financial tables",
+    "current-only in-flight coalescing; success and error owner/Auth session fences",
+    "one canonical snapshot in v5; no duplicate persisted financial arrays",
+    "exact bigint strings and six-digit instants retain normalized items/participants",
+    "core/snapshot Trip revision, scope, currency and capture session bound",
+    "actual IndexedDB close/reopen and cold read/session projection",
+    "old readers reject v5; legacy versions unchanged",
+    "queue, freshness and immutable owner/head fences",
+    "failed captures preserve previous generation",
+    "refund paid flags use signed exact effective shares",
+    "sub-hundredth/unsafe numeric/rate/allocator projections refuse rather than round",
+    "private snapshot metadata stripped from generic UI store",
+    "actual UI reader preflights unsupported display before replacing previous usable saved head"
+  ],
+  "limits": [
+    "real GoTrue/PostgREST and browser product acceptance remain unqualified",
+    "writes, native controls, file/public-image preparation not admitted by v5",
+    "full expense display/editor, FX, receipts and settlement remain B04c-e",
+    "inherited config-origin provenance must be reconciled before paired release",
+    "TREK v5.2.2 deferred"
+  ],
+  "source_files": [
+    {
+      "path": "client/src/integrations/family/coherentPlannerBundle.ts",
+      "bytes": 6664,
+      "sha256": "2be8c7d1a69927d607b4d622f54ecaa6b645e9e32bd521d34892fdd4ce74453e"
+    },
+    {
+      "path": "client/src/integrations/family/coherentStayQualification.ts",
+      "bytes": 1482,
+      "sha256": "a724ce76352038b0f2c2e6737c608181e9ea2ee1db5ca453f0ed1fc576b042e0"
+    },
+    {
+      "path": "client/src/integrations/family/coherentTripCapture.test.ts",
+      "bytes": 30771,
+      "sha256": "097db5f025a48345122c53c179786e4bdaa48afacae5b3100276057214243e1f"
+    },
+    {
+      "path": "client/src/integrations/family/coherentTripCapture.ts",
+      "bytes": 7415,
+      "sha256": "153980f6058fafc73f14b3acfc3c249faa76806c834340115333985589f65859"
+    },
+    {
+      "path": "client/src/integrations/family/completeTripCompanions.ts",
+      "bytes": 7668,
+      "sha256": "f8727111d5874dfa9e0c6fac064c2821a7a6e28a0e85a0a7e01983bab74d8e87"
+    },
+    {
+      "path": "client/src/integrations/family/completeTripMedia.ts",
+      "bytes": 924,
+      "sha256": "a7165f55107de60d93f0103395631f63fdce3d47bfbd39c02a568e539c4c1f28"
+    },
+    {
+      "path": "client/src/integrations/family/completeTripProjection.ts",
+      "bytes": 8532,
+      "sha256": "8b225905788ec55842354863d3ec8a1333edbc2426a82c340b87c04ee573f7cb"
+    },
+    {
+      "path": "client/src/integrations/family/completeTripRead.ts",
+      "bytes": 6638,
+      "sha256": "5d0b17b450aa945909921e07b8a9ad4e10c0699afef735a0ecbbdfd8c15245a6"
+    },
+    {
+      "path": "client/src/integrations/family/completeTripV4.ts",
+      "bytes": 8457,
+      "sha256": "31f693c9912670841cc6e8a39f38eeaad79e3966055edece4a63083f598be4aa"
+    },
+    {
+      "path": "client/src/integrations/family/completeTripV5.test.ts",
+      "bytes": 6831,
+      "sha256": "ea202e8c69dce85a8b72c6d85eb6b6c5a0aaa2787c10909f1a453c1d031ec6cd"
+    },
+    {
+      "path": "client/src/integrations/family/completeTripV5.ts",
+      "bytes": 5676,
+      "sha256": "5ec449f7bb249730641f544741fb461028102fd004355d979b34c0f345c6b7b4"
+    },
+    {
+      "path": "client/src/integrations/family/exactExpenseProjection.ts",
+      "bytes": 5849,
+      "sha256": "686d043ba9958b66a8fb6e968ff9dfc98053e9663b948c7e43090229c4fb2fb8"
+    },
+    {
+      "path": "client/src/integrations/family/expenseRead.ts",
+      "bytes": 4916,
+      "sha256": "1e1d88e2e55da9801b78aa7b56aeb0ddde69802944970ac4dcd955f5cf5c95ed"
+    },
+    {
+      "path": "client/src/integrations/family/expenseReadQualification.ts",
+      "bytes": 337,
+      "sha256": "8cc35e599586f4d0f5a39b0c789fc5b367881b0e57ecec0f176604ac4fc367b6"
+    },
+    {
+      "path": "client/src/integrations/family/offlineTripSession.ts",
+      "bytes": 12039,
+      "sha256": "f1c4f30222df2bb533f2990a17fb4d9e9fb45a1034526325c0d8c97866aab431"
+    },
+    {
+      "path": "client/src/integrations/family/plannerCohortReads.ts",
+      "bytes": 23930,
+      "sha256": "ef699c9d00e97f5e6f2263b8d7a4bfd3770bdb44a33262563c2f491e9cb8d2ca"
+    },
+    {
+      "path": "client/src/integrations/family/repository.ts",
+      "bytes": 27084,
+      "sha256": "99a30dfd36b33e9173a49f478aeb1ea95a967b4927e3612928fb6d3f3afc84a6"
+    },
+    {
+      "path": "client/tests/helpers/familyCompleteTripV5.ts",
+      "bytes": 1236,
+      "sha256": "08a719bbfc904104d30c7834a2ffe73d65e38e009ec527d3a52b4287fea1c392"
+    }
+  ],
+  "test_logs": {
+    "website_tests": {
+      "path": "/private/tmp/family-expense-readers256-4f3k3yfg/website_tests.log",
+      "sha256": "8c52ead2c5144b14696e184e6f7119d697f89ab63d5ad9685afd7cf53e7eff42"
+    },
+    "client_typecheck": {
+      "path": "/private/tmp/family-expense-readers256-4f3k3yfg/client_typecheck.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "scoped_lint": {
+      "path": "/private/tmp/family-expense-readers256-4f3k3yfg/scoped_lint.log",
+      "sha256": "38914d19beb8bcf7f64ed5c863a0a72f43fee4633e95262445fdd038520c2aa5"
+    },
+    "component_source_tests": {
+      "path": "/private/tmp/family-expense-readers256-4f3k3yfg/component_source_tests.log",
+      "sha256": "3f5f17aaa6679b9262b3614de0afe91d257db1a5781d413c035aee2d7624ae83"
+    },
+    "scoped_source_tests": {
+      "path": "/private/tmp/family-expense-readers256-4f3k3yfg/scoped_source_tests.log",
+      "sha256": "ae410afa8b55fb0d7994794cb384dcb24c84bd268416f2cfd8827fbc716539a1"
+    },
+    "scoped_lint_latest_delta": {
+      "path": "/private/tmp/family-expense-readers256-4f3k3yfg/scoped_lint_latest_delta.log",
+      "sha256": "dc6f5a5620aedf642782c05d0feb1af3b7087418592c14125d538af242f7b7eb"
+    }
+  }
+}

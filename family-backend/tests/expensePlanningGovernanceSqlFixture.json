@@ -1,0 +1,2104 @@
+{
+  "format": "family.planning-governance288-fixture.v1",
+  "complete": true,
+  "synthetic_only": true,
+  "source_migration_sha256": "11c2cb4733b4bf0de7ca01096101a6990360a773894f76b2fe84b0b1a624012c",
+  "records": {
+    "proposal_context": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+        "user_id": "ed6506b8-8a5c-42e5-be36-91918eb6415a",
+        "version": 1,
+        "family_id": "8d8d69c5-0260-43f2-bc25-916448d9f197",
+        "person_id": "b7526d76-b588-4df4-b3f1-7ba8dd315777",
+        "session_id": "f92a16b2-e66a-4b6b-9b8c-cbb5a5b7e99e"
+      },
+      "format": "family.expense-planning-proposal-context.v1",
+      "business": {
+        "format": "family.expense-planning-business.v1",
+        "desired": {
+          "format": "family.expense-planning-desired.v1",
+          "day_count": 3,
+          "person_count": 2
+        },
+        "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+        "planning": {
+          "format": "family.expense-planning-state.v1",
+          "desired": {
+            "format": "family.expense-planning-desired.v1",
+            "day_count": null,
+            "person_count": null
+          },
+          "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+          "planning_revision": "0"
+        },
+        "financial": {
+          "state": {
+            "id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+            "name": "Exact planning governance basis",
+            "note": null,
+            "items": [],
+            "payers": [],
+            "shares": [],
+            "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+            "category": "food",
+            "sort_order": 0,
+            "split_mode": "unallocated",
+            "total_minor": "9007199254740993",
+            "expense_date": null,
+            "currency_code": "USD",
+            "exchange_rate": "1.00000000",
+            "reservation_id": null,
+            "expense_revision": "1",
+            "allocation_version": 2,
+            "currency_minor_unit": 2,
+            "created_by_person_id": "44ee2cae-3690-4829-8019-436d926b5434"
+          },
+          "targets": {
+            "currency_code": "USD",
+            "reservation_id": null
+          },
+          "observation": {
+            "trip_revision": 6,
+            "expense_sha256": "77b3a7d2929117b4476a23b90715c7089f97359be014028bccf2494b78294b2d",
+            "pending_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "targets_sha256": "5f38137e60848d56f6eeeaed2d261b0c8e2b72a75baa81eba2854a0c685232e3",
+            "expense_revision": "1",
+            "currency_minor_unit": 2
+          }
+        },
+        "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+        "observation": {
+          "fx_sha256": "fe2584544c66578d949f95c14da3a34954fcca396cde61bbde8d8b642b11db2c",
+          "planning_sha256": "76b239cf5327522c1ebd0d98019b5b96563dce8d20839f6ece95c87712e72627",
+          "receipts_sha256": "85057a1a7bb39ae75a4221ebbd039c53591b8cb261996864f0e6e3b3747d1a36",
+          "expense_row_sha256": "bcc0e49a306c04ee4cc24e0b2858767c5c65e81538de45520e72dd21c54759fb",
+          "expense_collection_revision": "2"
+        }
+      },
+      "admission": {
+        "commands": true,
+        "native_controls": false
+      }
+    },
+    "proposal_original": {
+      "format": "family.expense-planning-governance-original.v1",
+      "source_url": "https://fixture.invalid",
+      "command": {
+        "format": "family.expense-planning-governance-command.v1",
+        "operation_id": "9ab9cad3-7aa7-48d1-a8da-0e5d105173eb",
+        "scope": {
+          "layer": "published",
+          "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+          "user_id": "ed6506b8-8a5c-42e5-be36-91918eb6415a",
+          "version": 1,
+          "family_id": "8d8d69c5-0260-43f2-bc25-916448d9f197",
+          "person_id": "b7526d76-b588-4df4-b3f1-7ba8dd315777",
+          "session_id": "f92a16b2-e66a-4b6b-9b8c-cbb5a5b7e99e"
+        },
+        "kind": "propose",
+        "context": {
+          "scope": {
+            "layer": "published",
+            "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+            "user_id": "ed6506b8-8a5c-42e5-be36-91918eb6415a",
+            "version": 1,
+            "family_id": "8d8d69c5-0260-43f2-bc25-916448d9f197",
+            "person_id": "b7526d76-b588-4df4-b3f1-7ba8dd315777",
+            "session_id": "f92a16b2-e66a-4b6b-9b8c-cbb5a5b7e99e"
+          },
+          "format": "family.expense-planning-proposal-context.v1",
+          "business": {
+            "format": "family.expense-planning-business.v1",
+            "desired": {
+              "format": "family.expense-planning-desired.v1",
+              "day_count": 3,
+              "person_count": 2
+            },
+            "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+            "planning": {
+              "format": "family.expense-planning-state.v1",
+              "desired": {
+                "format": "family.expense-planning-desired.v1",
+                "day_count": null,
+                "person_count": null
+              },
+              "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+              "planning_revision": "0"
+            },
+            "financial": {
+              "state": {
+                "id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+                "name": "Exact planning governance basis",
+                "note": null,
+                "items": [],
+                "payers": [],
+                "shares": [],
+                "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+                "category": "food",
+                "sort_order": 0,
+                "split_mode": "unallocated",
+                "total_minor": "9007199254740993",
+                "expense_date": null,
+                "currency_code": "USD",
+                "exchange_rate": "1.00000000",
+                "reservation_id": null,
+                "expense_revision": "1",
+                "allocation_version": 2,
+                "currency_minor_unit": 2,
+                "created_by_person_id": "44ee2cae-3690-4829-8019-436d926b5434"
+              },
+              "targets": {
+                "currency_code": "USD",
+                "reservation_id": null
+              },
+              "observation": {
+                "trip_revision": 6,
+                "expense_sha256": "77b3a7d2929117b4476a23b90715c7089f97359be014028bccf2494b78294b2d",
+                "pending_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "targets_sha256": "5f38137e60848d56f6eeeaed2d261b0c8e2b72a75baa81eba2854a0c685232e3",
+                "expense_revision": "1",
+                "currency_minor_unit": 2
+              }
+            },
+            "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+            "observation": {
+              "fx_sha256": "fe2584544c66578d949f95c14da3a34954fcca396cde61bbde8d8b642b11db2c",
+              "planning_sha256": "76b239cf5327522c1ebd0d98019b5b96563dce8d20839f6ece95c87712e72627",
+              "receipts_sha256": "85057a1a7bb39ae75a4221ebbd039c53591b8cb261996864f0e6e3b3747d1a36",
+              "expense_row_sha256": "bcc0e49a306c04ee4cc24e0b2858767c5c65e81538de45520e72dd21c54759fb",
+              "expense_collection_revision": "2"
+            }
+          },
+          "admission": {
+            "commands": true,
+            "native_controls": false
+          }
+        }
+      },
+      "proposal": null
+    },
+    "proposal_ack": {
+      "kind": "propose",
+      "format": "family.expense-planning-governance-ack.v1",
+      "result": null,
+      "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+      "decision": "proposed",
+      "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+      "proposal_id": "85f41a33-ec08-4f1d-94d4-e98bb82197cd",
+      "operation_id": "9ab9cad3-7aa7-48d1-a8da-0e5d105173eb",
+      "read_current_required": true
+    },
+    "review_proposal": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+        "user_id": "47650e30-42f4-44e4-aa73-b7a8f8019e5b",
+        "version": 1,
+        "family_id": "8d8d69c5-0260-43f2-bc25-916448d9f197",
+        "person_id": "44ee2cae-3690-4829-8019-436d926b5434",
+        "session_id": "605ea41c-7144-4023-a577-c5b20146c76e"
+      },
+      "format": "family.expense-planning-proposal.v1",
+      "admission": {
+        "commands": false,
+        "native_controls": false
+      },
+      "can_review": true,
+      "resolution": null,
+      "proposal_id": "85f41a33-ec08-4f1d-94d4-e98bb82197cd",
+      "command_sha256": "98c1656e77119176da355a9634900fe1e6e6f4754f9908915a7e19c910b87e73",
+      "resolution_note": null,
+      "author_person_id": "b7526d76-b588-4df4-b3f1-7ba8dd315777",
+      "current_planning": {
+        "format": "family.expense-planning-state.v1",
+        "desired": {
+          "format": "family.expense-planning-desired.v1",
+          "day_count": null,
+          "person_count": null
+        },
+        "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+        "planning_revision": "0"
+      },
+      "original_business": {
+        "format": "family.expense-planning-business.v1",
+        "desired": {
+          "format": "family.expense-planning-desired.v1",
+          "day_count": 3,
+          "person_count": 2
+        },
+        "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+        "planning": {
+          "format": "family.expense-planning-state.v1",
+          "desired": {
+            "format": "family.expense-planning-desired.v1",
+            "day_count": null,
+            "person_count": null
+          },
+          "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+          "planning_revision": "0"
+        },
+        "financial": {
+          "state": {
+            "id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+            "name": "Exact planning governance basis",
+            "note": null,
+            "items": [],
+            "payers": [],
+            "shares": [],
+            "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+            "category": "food",
+            "sort_order": 0,
+            "split_mode": "unallocated",
+            "total_minor": "9007199254740993",
+            "expense_date": null,
+            "currency_code": "USD",
+            "exchange_rate": "1.00000000",
+            "reservation_id": null,
+            "expense_revision": "1",
+            "allocation_version": 2,
+            "currency_minor_unit": 2,
+            "created_by_person_id": "44ee2cae-3690-4829-8019-436d926b5434"
+          },
+          "targets": {
+            "currency_code": "USD",
+            "reservation_id": null
+          },
+          "observation": {
+            "trip_revision": 6,
+            "expense_sha256": "77b3a7d2929117b4476a23b90715c7089f97359be014028bccf2494b78294b2d",
+            "pending_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "targets_sha256": "5f38137e60848d56f6eeeaed2d261b0c8e2b72a75baa81eba2854a0c685232e3",
+            "expense_revision": "1",
+            "currency_minor_unit": 2
+          }
+        },
+        "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+        "observation": {
+          "fx_sha256": "fe2584544c66578d949f95c14da3a34954fcca396cde61bbde8d8b642b11db2c",
+          "planning_sha256": "76b239cf5327522c1ebd0d98019b5b96563dce8d20839f6ece95c87712e72627",
+          "receipts_sha256": "85057a1a7bb39ae75a4221ebbd039c53591b8cb261996864f0e6e3b3747d1a36",
+          "expense_row_sha256": "bcc0e49a306c04ee4cc24e0b2858767c5c65e81538de45520e72dd21c54759fb",
+          "expense_collection_revision": "2"
+        }
+      },
+      "resolved_by_person_id": null
+    },
+    "pending_owner_list": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+        "user_id": "47650e30-42f4-44e4-aa73-b7a8f8019e5b",
+        "version": 1,
+        "family_id": "8d8d69c5-0260-43f2-bc25-916448d9f197",
+        "person_id": "44ee2cae-3690-4829-8019-436d926b5434",
+        "session_id": "605ea41c-7144-4023-a577-c5b20146c76e"
+      },
+      "format": "family.expense-planning-proposals.v1",
+      "pending": [
+        {
+          "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+          "proposal_id": "85f41a33-ec08-4f1d-94d4-e98bb82197cd",
+          "command_sha256": "98c1656e77119176da355a9634900fe1e6e6f4754f9908915a7e19c910b87e73",
+          "author_person_id": "b7526d76-b588-4df4-b3f1-7ba8dd315777"
+        },
+        {
+          "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+          "proposal_id": "e2778738-c4fb-4c1c-bd7f-253486d3c7ae",
+          "command_sha256": "5acb7d24b9b4cc41aebc8a7be4ca3f099c4e0e245be8ce3db83560c44abb3b1e",
+          "author_person_id": "17af36cd-6321-4edd-84b5-d45682cf88d6"
+        }
+      ],
+      "complete": true
+    },
+    "pending_author_list": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+        "user_id": "ed6506b8-8a5c-42e5-be36-91918eb6415a",
+        "version": 1,
+        "family_id": "8d8d69c5-0260-43f2-bc25-916448d9f197",
+        "person_id": "b7526d76-b588-4df4-b3f1-7ba8dd315777",
+        "session_id": "f92a16b2-e66a-4b6b-9b8c-cbb5a5b7e99e"
+      },
+      "format": "family.expense-planning-proposals.v1",
+      "pending": [
+        {
+          "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+          "proposal_id": "85f41a33-ec08-4f1d-94d4-e98bb82197cd",
+          "command_sha256": "98c1656e77119176da355a9634900fe1e6e6f4754f9908915a7e19c910b87e73",
+          "author_person_id": "b7526d76-b588-4df4-b3f1-7ba8dd315777"
+        }
+      ],
+      "complete": true
+    },
+    "review_original": {
+      "format": "family.expense-planning-governance-original.v1",
+      "source_url": "https://fixture.invalid",
+      "command": {
+        "format": "family.expense-planning-governance-command.v1",
+        "operation_id": "8895040d-443b-41bc-a1eb-a46126abf386",
+        "scope": {
+          "layer": "published",
+          "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+          "user_id": "47650e30-42f4-44e4-aa73-b7a8f8019e5b",
+          "version": 1,
+          "family_id": "8d8d69c5-0260-43f2-bc25-916448d9f197",
+          "person_id": "44ee2cae-3690-4829-8019-436d926b5434",
+          "session_id": "605ea41c-7144-4023-a577-c5b20146c76e"
+        },
+        "kind": "review",
+        "proposal_id": "85f41a33-ec08-4f1d-94d4-e98bb82197cd",
+        "command_sha256": "98c1656e77119176da355a9634900fe1e6e6f4754f9908915a7e19c910b87e73",
+        "accept": true,
+        "note": "Reviewed exact planning"
+      },
+      "proposal": {
+        "scope": {
+          "layer": "published",
+          "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+          "user_id": "47650e30-42f4-44e4-aa73-b7a8f8019e5b",
+          "version": 1,
+          "family_id": "8d8d69c5-0260-43f2-bc25-916448d9f197",
+          "person_id": "44ee2cae-3690-4829-8019-436d926b5434",
+          "session_id": "605ea41c-7144-4023-a577-c5b20146c76e"
+        },
+        "format": "family.expense-planning-proposal.v1",
+        "admission": {
+          "commands": false,
+          "native_controls": false
+        },
+        "can_review": true,
+        "resolution": null,
+        "proposal_id": "85f41a33-ec08-4f1d-94d4-e98bb82197cd",
+        "command_sha256": "98c1656e77119176da355a9634900fe1e6e6f4754f9908915a7e19c910b87e73",
+        "resolution_note": null,
+        "author_person_id": "b7526d76-b588-4df4-b3f1-7ba8dd315777",
+        "current_planning": {
+          "format": "family.expense-planning-state.v1",
+          "desired": {
+            "format": "family.expense-planning-desired.v1",
+            "day_count": null,
+            "person_count": null
+          },
+          "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+          "planning_revision": "0"
+        },
+        "original_business": {
+          "format": "family.expense-planning-business.v1",
+          "desired": {
+            "format": "family.expense-planning-desired.v1",
+            "day_count": 3,
+            "person_count": 2
+          },
+          "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+          "planning": {
+            "format": "family.expense-planning-state.v1",
+            "desired": {
+              "format": "family.expense-planning-desired.v1",
+              "day_count": null,
+              "person_count": null
+            },
+            "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+            "planning_revision": "0"
+          },
+          "financial": {
+            "state": {
+              "id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+              "name": "Exact planning governance basis",
+              "note": null,
+              "items": [],
+              "payers": [],
+              "shares": [],
+              "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+              "category": "food",
+              "sort_order": 0,
+              "split_mode": "unallocated",
+              "total_minor": "9007199254740993",
+              "expense_date": null,
+              "currency_code": "USD",
+              "exchange_rate": "1.00000000",
+              "reservation_id": null,
+              "expense_revision": "1",
+              "allocation_version": 2,
+              "currency_minor_unit": 2,
+              "created_by_person_id": "44ee2cae-3690-4829-8019-436d926b5434"
+            },
+            "targets": {
+              "currency_code": "USD",
+              "reservation_id": null
+            },
+            "observation": {
+              "trip_revision": 6,
+              "expense_sha256": "77b3a7d2929117b4476a23b90715c7089f97359be014028bccf2494b78294b2d",
+              "pending_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "targets_sha256": "5f38137e60848d56f6eeeaed2d261b0c8e2b72a75baa81eba2854a0c685232e3",
+              "expense_revision": "1",
+              "currency_minor_unit": 2
+            }
+          },
+          "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+          "observation": {
+            "fx_sha256": "fe2584544c66578d949f95c14da3a34954fcca396cde61bbde8d8b642b11db2c",
+            "planning_sha256": "76b239cf5327522c1ebd0d98019b5b96563dce8d20839f6ece95c87712e72627",
+            "receipts_sha256": "85057a1a7bb39ae75a4221ebbd039c53591b8cb261996864f0e6e3b3747d1a36",
+            "expense_row_sha256": "bcc0e49a306c04ee4cc24e0b2858767c5c65e81538de45520e72dd21c54759fb",
+            "expense_collection_revision": "2"
+          }
+        },
+        "resolved_by_person_id": null
+      }
+    },
+    "review_ack": {
+      "kind": "review",
+      "format": "family.expense-planning-governance-ack.v1",
+      "result": {
+        "format": "family.expense-planning-governance-effect.v1",
+        "changed": true,
+        "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+        "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+        "state_after": {
+          "format": "family.expense-planning-state.v1",
+          "desired": {
+            "format": "family.expense-planning-desired.v1",
+            "day_count": 3,
+            "person_count": 2
+          },
+          "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+          "planning_revision": "1"
+        },
+        "operation_id": "8895040d-443b-41bc-a1eb-a46126abf386",
+        "state_before": {
+          "format": "family.expense-planning-state.v1",
+          "desired": {
+            "format": "family.expense-planning-desired.v1",
+            "day_count": null,
+            "person_count": null
+          },
+          "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+          "planning_revision": "0"
+        },
+        "business_sha256": "176d3f230319de842fd6b12c373a5cec10b370ec15ce9c3e0ef66ae1355a0ae5",
+        "trip_revision_after": 7,
+        "read_current_required": true
+      },
+      "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+      "decision": "approved",
+      "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+      "proposal_id": "85f41a33-ec08-4f1d-94d4-e98bb82197cd",
+      "operation_id": "8895040d-443b-41bc-a1eb-a46126abf386",
+      "read_current_required": true
+    },
+    "approved_detail": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+        "user_id": "47650e30-42f4-44e4-aa73-b7a8f8019e5b",
+        "version": 1,
+        "family_id": "8d8d69c5-0260-43f2-bc25-916448d9f197",
+        "person_id": "44ee2cae-3690-4829-8019-436d926b5434",
+        "session_id": "605ea41c-7144-4023-a577-c5b20146c76e"
+      },
+      "format": "family.expense-planning-proposal.v1",
+      "admission": {
+        "commands": false,
+        "native_controls": false
+      },
+      "can_review": false,
+      "resolution": "approved",
+      "proposal_id": "85f41a33-ec08-4f1d-94d4-e98bb82197cd",
+      "command_sha256": "98c1656e77119176da355a9634900fe1e6e6f4754f9908915a7e19c910b87e73",
+      "resolution_note": "Reviewed exact planning",
+      "author_person_id": "b7526d76-b588-4df4-b3f1-7ba8dd315777",
+      "current_planning": {
+        "format": "family.expense-planning-state.v1",
+        "desired": {
+          "format": "family.expense-planning-desired.v1",
+          "day_count": 3,
+          "person_count": 2
+        },
+        "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+        "planning_revision": "1"
+      },
+      "original_business": {
+        "format": "family.expense-planning-business.v1",
+        "desired": {
+          "format": "family.expense-planning-desired.v1",
+          "day_count": 3,
+          "person_count": 2
+        },
+        "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+        "planning": {
+          "format": "family.expense-planning-state.v1",
+          "desired": {
+            "format": "family.expense-planning-desired.v1",
+            "day_count": null,
+            "person_count": null
+          },
+          "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+          "planning_revision": "0"
+        },
+        "financial": {
+          "state": {
+            "id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+            "name": "Exact planning governance basis",
+            "note": null,
+            "items": [],
+            "payers": [],
+            "shares": [],
+            "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+            "category": "food",
+            "sort_order": 0,
+            "split_mode": "unallocated",
+            "total_minor": "9007199254740993",
+            "expense_date": null,
+            "currency_code": "USD",
+            "exchange_rate": "1.00000000",
+            "reservation_id": null,
+            "expense_revision": "1",
+            "allocation_version": 2,
+            "currency_minor_unit": 2,
+            "created_by_person_id": "44ee2cae-3690-4829-8019-436d926b5434"
+          },
+          "targets": {
+            "currency_code": "USD",
+            "reservation_id": null
+          },
+          "observation": {
+            "trip_revision": 6,
+            "expense_sha256": "77b3a7d2929117b4476a23b90715c7089f97359be014028bccf2494b78294b2d",
+            "pending_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "targets_sha256": "5f38137e60848d56f6eeeaed2d261b0c8e2b72a75baa81eba2854a0c685232e3",
+            "expense_revision": "1",
+            "currency_minor_unit": 2
+          }
+        },
+        "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+        "observation": {
+          "fx_sha256": "fe2584544c66578d949f95c14da3a34954fcca396cde61bbde8d8b642b11db2c",
+          "planning_sha256": "76b239cf5327522c1ebd0d98019b5b96563dce8d20839f6ece95c87712e72627",
+          "receipts_sha256": "85057a1a7bb39ae75a4221ebbd039c53591b8cb261996864f0e6e3b3747d1a36",
+          "expense_row_sha256": "bcc0e49a306c04ee4cc24e0b2858767c5c65e81538de45520e72dd21c54759fb",
+          "expense_collection_revision": "2"
+        }
+      },
+      "resolved_by_person_id": "44ee2cae-3690-4829-8019-436d926b5434"
+    },
+    "reject_original": {
+      "format": "family.expense-planning-governance-original.v1",
+      "source_url": "https://fixture.invalid",
+      "command": {
+        "format": "family.expense-planning-governance-command.v1",
+        "operation_id": "42bc46cb-8fa3-468f-b38e-0be099c99111",
+        "scope": {
+          "layer": "published",
+          "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+          "user_id": "47650e30-42f4-44e4-aa73-b7a8f8019e5b",
+          "version": 1,
+          "family_id": "8d8d69c5-0260-43f2-bc25-916448d9f197",
+          "person_id": "44ee2cae-3690-4829-8019-436d926b5434",
+          "session_id": "605ea41c-7144-4023-a577-c5b20146c76e"
+        },
+        "kind": "review",
+        "proposal_id": "e2778738-c4fb-4c1c-bd7f-253486d3c7ae",
+        "command_sha256": "5acb7d24b9b4cc41aebc8a7be4ca3f099c4e0e245be8ce3db83560c44abb3b1e",
+        "accept": false,
+        "note": "Stale proposal rejected"
+      },
+      "proposal": {
+        "scope": {
+          "layer": "published",
+          "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+          "user_id": "47650e30-42f4-44e4-aa73-b7a8f8019e5b",
+          "version": 1,
+          "family_id": "8d8d69c5-0260-43f2-bc25-916448d9f197",
+          "person_id": "44ee2cae-3690-4829-8019-436d926b5434",
+          "session_id": "605ea41c-7144-4023-a577-c5b20146c76e"
+        },
+        "format": "family.expense-planning-proposal.v1",
+        "admission": {
+          "commands": false,
+          "native_controls": false
+        },
+        "can_review": true,
+        "resolution": null,
+        "proposal_id": "e2778738-c4fb-4c1c-bd7f-253486d3c7ae",
+        "command_sha256": "5acb7d24b9b4cc41aebc8a7be4ca3f099c4e0e245be8ce3db83560c44abb3b1e",
+        "resolution_note": null,
+        "author_person_id": "17af36cd-6321-4edd-84b5-d45682cf88d6",
+        "current_planning": {
+          "format": "family.expense-planning-state.v1",
+          "desired": {
+            "format": "family.expense-planning-desired.v1",
+            "day_count": null,
+            "person_count": null
+          },
+          "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+          "planning_revision": "0"
+        },
+        "original_business": {
+          "format": "family.expense-planning-business.v1",
+          "desired": {
+            "format": "family.expense-planning-desired.v1",
+            "day_count": 6,
+            "person_count": 4
+          },
+          "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+          "planning": {
+            "format": "family.expense-planning-state.v1",
+            "desired": {
+              "format": "family.expense-planning-desired.v1",
+              "day_count": null,
+              "person_count": null
+            },
+            "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+            "planning_revision": "0"
+          },
+          "financial": {
+            "state": {
+              "id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+              "name": "Exact planning governance basis",
+              "note": null,
+              "items": [],
+              "payers": [],
+              "shares": [],
+              "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+              "category": "food",
+              "sort_order": 0,
+              "split_mode": "unallocated",
+              "total_minor": "9007199254740993",
+              "expense_date": null,
+              "currency_code": "USD",
+              "exchange_rate": "1.00000000",
+              "reservation_id": null,
+              "expense_revision": "1",
+              "allocation_version": 2,
+              "currency_minor_unit": 2,
+              "created_by_person_id": "44ee2cae-3690-4829-8019-436d926b5434"
+            },
+            "targets": {
+              "currency_code": "USD",
+              "reservation_id": null
+            },
+            "observation": {
+              "trip_revision": 6,
+              "expense_sha256": "77b3a7d2929117b4476a23b90715c7089f97359be014028bccf2494b78294b2d",
+              "pending_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "targets_sha256": "5f38137e60848d56f6eeeaed2d261b0c8e2b72a75baa81eba2854a0c685232e3",
+              "expense_revision": "1",
+              "currency_minor_unit": 2
+            }
+          },
+          "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+          "observation": {
+            "fx_sha256": "fe2584544c66578d949f95c14da3a34954fcca396cde61bbde8d8b642b11db2c",
+            "planning_sha256": "76b239cf5327522c1ebd0d98019b5b96563dce8d20839f6ece95c87712e72627",
+            "receipts_sha256": "85057a1a7bb39ae75a4221ebbd039c53591b8cb261996864f0e6e3b3747d1a36",
+            "expense_row_sha256": "bcc0e49a306c04ee4cc24e0b2858767c5c65e81538de45520e72dd21c54759fb",
+            "expense_collection_revision": "2"
+          }
+        },
+        "resolved_by_person_id": null
+      }
+    },
+    "reject_ack": {
+      "kind": "review",
+      "format": "family.expense-planning-governance-ack.v1",
+      "result": null,
+      "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+      "decision": "rejected",
+      "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+      "proposal_id": "e2778738-c4fb-4c1c-bd7f-253486d3c7ae",
+      "operation_id": "42bc46cb-8fa3-468f-b38e-0be099c99111",
+      "read_current_required": true
+    },
+    "rejected_detail": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+        "user_id": "47650e30-42f4-44e4-aa73-b7a8f8019e5b",
+        "version": 1,
+        "family_id": "8d8d69c5-0260-43f2-bc25-916448d9f197",
+        "person_id": "44ee2cae-3690-4829-8019-436d926b5434",
+        "session_id": "605ea41c-7144-4023-a577-c5b20146c76e"
+      },
+      "format": "family.expense-planning-proposal.v1",
+      "admission": {
+        "commands": false,
+        "native_controls": false
+      },
+      "can_review": false,
+      "resolution": "rejected",
+      "proposal_id": "e2778738-c4fb-4c1c-bd7f-253486d3c7ae",
+      "command_sha256": "5acb7d24b9b4cc41aebc8a7be4ca3f099c4e0e245be8ce3db83560c44abb3b1e",
+      "resolution_note": "Stale proposal rejected",
+      "author_person_id": "17af36cd-6321-4edd-84b5-d45682cf88d6",
+      "current_planning": {
+        "format": "family.expense-planning-state.v1",
+        "desired": {
+          "format": "family.expense-planning-desired.v1",
+          "day_count": 3,
+          "person_count": 2
+        },
+        "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+        "planning_revision": "1"
+      },
+      "original_business": {
+        "format": "family.expense-planning-business.v1",
+        "desired": {
+          "format": "family.expense-planning-desired.v1",
+          "day_count": 6,
+          "person_count": 4
+        },
+        "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+        "planning": {
+          "format": "family.expense-planning-state.v1",
+          "desired": {
+            "format": "family.expense-planning-desired.v1",
+            "day_count": null,
+            "person_count": null
+          },
+          "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+          "planning_revision": "0"
+        },
+        "financial": {
+          "state": {
+            "id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+            "name": "Exact planning governance basis",
+            "note": null,
+            "items": [],
+            "payers": [],
+            "shares": [],
+            "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+            "category": "food",
+            "sort_order": 0,
+            "split_mode": "unallocated",
+            "total_minor": "9007199254740993",
+            "expense_date": null,
+            "currency_code": "USD",
+            "exchange_rate": "1.00000000",
+            "reservation_id": null,
+            "expense_revision": "1",
+            "allocation_version": 2,
+            "currency_minor_unit": 2,
+            "created_by_person_id": "44ee2cae-3690-4829-8019-436d926b5434"
+          },
+          "targets": {
+            "currency_code": "USD",
+            "reservation_id": null
+          },
+          "observation": {
+            "trip_revision": 6,
+            "expense_sha256": "77b3a7d2929117b4476a23b90715c7089f97359be014028bccf2494b78294b2d",
+            "pending_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "targets_sha256": "5f38137e60848d56f6eeeaed2d261b0c8e2b72a75baa81eba2854a0c685232e3",
+            "expense_revision": "1",
+            "currency_minor_unit": 2
+          }
+        },
+        "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+        "observation": {
+          "fx_sha256": "fe2584544c66578d949f95c14da3a34954fcca396cde61bbde8d8b642b11db2c",
+          "planning_sha256": "76b239cf5327522c1ebd0d98019b5b96563dce8d20839f6ece95c87712e72627",
+          "receipts_sha256": "85057a1a7bb39ae75a4221ebbd039c53591b8cb261996864f0e6e3b3747d1a36",
+          "expense_row_sha256": "bcc0e49a306c04ee4cc24e0b2858767c5c65e81538de45520e72dd21c54759fb",
+          "expense_collection_revision": "2"
+        }
+      },
+      "resolved_by_person_id": "44ee2cae-3690-4829-8019-436d926b5434"
+    },
+    "withdraw_original": {
+      "format": "family.expense-planning-governance-original.v1",
+      "source_url": "https://fixture.invalid",
+      "command": {
+        "format": "family.expense-planning-governance-command.v1",
+        "operation_id": "b5ba5b18-3964-4803-bb54-aacaad4a5244",
+        "scope": {
+          "layer": "published",
+          "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+          "user_id": "ed6506b8-8a5c-42e5-be36-91918eb6415a",
+          "version": 1,
+          "family_id": "8d8d69c5-0260-43f2-bc25-916448d9f197",
+          "person_id": "b7526d76-b588-4df4-b3f1-7ba8dd315777",
+          "session_id": "f92a16b2-e66a-4b6b-9b8c-cbb5a5b7e99e"
+        },
+        "kind": "withdraw",
+        "proposal_id": "198e3035-a21b-4d2c-9a36-71aadf505b26",
+        "command_sha256": "1572a5e6ff3411a3b5a9278e7875f956656fb58b18a80cd0fa79cfb22ed44526"
+      },
+      "proposal": {
+        "scope": {
+          "layer": "published",
+          "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+          "user_id": "ed6506b8-8a5c-42e5-be36-91918eb6415a",
+          "version": 1,
+          "family_id": "8d8d69c5-0260-43f2-bc25-916448d9f197",
+          "person_id": "b7526d76-b588-4df4-b3f1-7ba8dd315777",
+          "session_id": "f92a16b2-e66a-4b6b-9b8c-cbb5a5b7e99e"
+        },
+        "format": "family.expense-planning-proposal.v1",
+        "admission": {
+          "commands": false,
+          "native_controls": false
+        },
+        "can_review": false,
+        "resolution": null,
+        "proposal_id": "198e3035-a21b-4d2c-9a36-71aadf505b26",
+        "command_sha256": "1572a5e6ff3411a3b5a9278e7875f956656fb58b18a80cd0fa79cfb22ed44526",
+        "resolution_note": null,
+        "author_person_id": "b7526d76-b588-4df4-b3f1-7ba8dd315777",
+        "current_planning": {
+          "format": "family.expense-planning-state.v1",
+          "desired": {
+            "format": "family.expense-planning-desired.v1",
+            "day_count": 3,
+            "person_count": 2
+          },
+          "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+          "planning_revision": "1"
+        },
+        "original_business": {
+          "format": "family.expense-planning-business.v1",
+          "desired": {
+            "format": "family.expense-planning-desired.v1",
+            "day_count": 3,
+            "person_count": 6
+          },
+          "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+          "planning": {
+            "format": "family.expense-planning-state.v1",
+            "desired": {
+              "format": "family.expense-planning-desired.v1",
+              "day_count": 3,
+              "person_count": 2
+            },
+            "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+            "planning_revision": "1"
+          },
+          "financial": {
+            "state": {
+              "id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+              "name": "Exact planning governance basis",
+              "note": null,
+              "items": [],
+              "payers": [],
+              "shares": [],
+              "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+              "category": "food",
+              "sort_order": 0,
+              "split_mode": "unallocated",
+              "total_minor": "9007199254740993",
+              "expense_date": null,
+              "currency_code": "USD",
+              "exchange_rate": "1.00000000",
+              "reservation_id": null,
+              "expense_revision": "1",
+              "allocation_version": 2,
+              "currency_minor_unit": 2,
+              "created_by_person_id": "44ee2cae-3690-4829-8019-436d926b5434"
+            },
+            "targets": {
+              "currency_code": "USD",
+              "reservation_id": null
+            },
+            "observation": {
+              "trip_revision": 7,
+              "expense_sha256": "77b3a7d2929117b4476a23b90715c7089f97359be014028bccf2494b78294b2d",
+              "pending_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "targets_sha256": "5f38137e60848d56f6eeeaed2d261b0c8e2b72a75baa81eba2854a0c685232e3",
+              "expense_revision": "1",
+              "currency_minor_unit": 2
+            }
+          },
+          "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+          "observation": {
+            "fx_sha256": "fe2584544c66578d949f95c14da3a34954fcca396cde61bbde8d8b642b11db2c",
+            "planning_sha256": "d11949f78d14ac5f74b71b5ebe5fa160409d827c449ff9c14fda4ebba1d55698",
+            "receipts_sha256": "85057a1a7bb39ae75a4221ebbd039c53591b8cb261996864f0e6e3b3747d1a36",
+            "expense_row_sha256": "bcc0e49a306c04ee4cc24e0b2858767c5c65e81538de45520e72dd21c54759fb",
+            "expense_collection_revision": "2"
+          }
+        },
+        "resolved_by_person_id": null
+      }
+    },
+    "withdraw_ack": {
+      "kind": "withdraw",
+      "format": "family.expense-planning-governance-ack.v1",
+      "result": null,
+      "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+      "decision": "withdrawn",
+      "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+      "proposal_id": "198e3035-a21b-4d2c-9a36-71aadf505b26",
+      "operation_id": "b5ba5b18-3964-4803-bb54-aacaad4a5244",
+      "read_current_required": true
+    },
+    "withdrawn_detail": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+        "user_id": "ed6506b8-8a5c-42e5-be36-91918eb6415a",
+        "version": 1,
+        "family_id": "8d8d69c5-0260-43f2-bc25-916448d9f197",
+        "person_id": "b7526d76-b588-4df4-b3f1-7ba8dd315777",
+        "session_id": "f92a16b2-e66a-4b6b-9b8c-cbb5a5b7e99e"
+      },
+      "format": "family.expense-planning-proposal.v1",
+      "admission": {
+        "commands": false,
+        "native_controls": false
+      },
+      "can_review": false,
+      "resolution": "withdrawn",
+      "proposal_id": "198e3035-a21b-4d2c-9a36-71aadf505b26",
+      "command_sha256": "1572a5e6ff3411a3b5a9278e7875f956656fb58b18a80cd0fa79cfb22ed44526",
+      "resolution_note": null,
+      "author_person_id": "b7526d76-b588-4df4-b3f1-7ba8dd315777",
+      "current_planning": {
+        "format": "family.expense-planning-state.v1",
+        "desired": {
+          "format": "family.expense-planning-desired.v1",
+          "day_count": 3,
+          "person_count": 2
+        },
+        "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+        "planning_revision": "1"
+      },
+      "original_business": {
+        "format": "family.expense-planning-business.v1",
+        "desired": {
+          "format": "family.expense-planning-desired.v1",
+          "day_count": 3,
+          "person_count": 6
+        },
+        "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+        "planning": {
+          "format": "family.expense-planning-state.v1",
+          "desired": {
+            "format": "family.expense-planning-desired.v1",
+            "day_count": 3,
+            "person_count": 2
+          },
+          "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+          "planning_revision": "1"
+        },
+        "financial": {
+          "state": {
+            "id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+            "name": "Exact planning governance basis",
+            "note": null,
+            "items": [],
+            "payers": [],
+            "shares": [],
+            "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+            "category": "food",
+            "sort_order": 0,
+            "split_mode": "unallocated",
+            "total_minor": "9007199254740993",
+            "expense_date": null,
+            "currency_code": "USD",
+            "exchange_rate": "1.00000000",
+            "reservation_id": null,
+            "expense_revision": "1",
+            "allocation_version": 2,
+            "currency_minor_unit": 2,
+            "created_by_person_id": "44ee2cae-3690-4829-8019-436d926b5434"
+          },
+          "targets": {
+            "currency_code": "USD",
+            "reservation_id": null
+          },
+          "observation": {
+            "trip_revision": 7,
+            "expense_sha256": "77b3a7d2929117b4476a23b90715c7089f97359be014028bccf2494b78294b2d",
+            "pending_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "targets_sha256": "5f38137e60848d56f6eeeaed2d261b0c8e2b72a75baa81eba2854a0c685232e3",
+            "expense_revision": "1",
+            "currency_minor_unit": 2
+          }
+        },
+        "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+        "observation": {
+          "fx_sha256": "fe2584544c66578d949f95c14da3a34954fcca396cde61bbde8d8b642b11db2c",
+          "planning_sha256": "d11949f78d14ac5f74b71b5ebe5fa160409d827c449ff9c14fda4ebba1d55698",
+          "receipts_sha256": "85057a1a7bb39ae75a4221ebbd039c53591b8cb261996864f0e6e3b3747d1a36",
+          "expense_row_sha256": "bcc0e49a306c04ee4cc24e0b2858767c5c65e81538de45520e72dd21c54759fb",
+          "expense_collection_revision": "2"
+        }
+      },
+      "resolved_by_person_id": "b7526d76-b588-4df4-b3f1-7ba8dd315777"
+    },
+    "noop_original": {
+      "format": "family.expense-planning-governance-original.v1",
+      "source_url": "https://fixture.invalid",
+      "command": {
+        "format": "family.expense-planning-governance-command.v1",
+        "operation_id": "76204ec6-84c5-4cb1-985d-5c0417e33942",
+        "scope": {
+          "layer": "published",
+          "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+          "user_id": "3c097fdf-c20f-4f94-a2a4-184dc0b6a8e4",
+          "version": 1,
+          "family_id": "8d8d69c5-0260-43f2-bc25-916448d9f197",
+          "person_id": "33b4fe89-0884-44aa-90bf-326a57da2391",
+          "session_id": "d5a58192-8cef-4e5c-800b-ec7aebbc1406"
+        },
+        "kind": "review",
+        "proposal_id": "eef29a1f-2d4c-42ce-8f5e-b90fb1f2c8a8",
+        "command_sha256": "0b7f473999cb732b75b208ffbbe80f1749e9b4b6bd27f6846bdf0a67c8040636",
+        "accept": true,
+        "note": "Independent no-op approval"
+      },
+      "proposal": {
+        "scope": {
+          "layer": "published",
+          "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+          "user_id": "3c097fdf-c20f-4f94-a2a4-184dc0b6a8e4",
+          "version": 1,
+          "family_id": "8d8d69c5-0260-43f2-bc25-916448d9f197",
+          "person_id": "33b4fe89-0884-44aa-90bf-326a57da2391",
+          "session_id": "d5a58192-8cef-4e5c-800b-ec7aebbc1406"
+        },
+        "format": "family.expense-planning-proposal.v1",
+        "admission": {
+          "commands": false,
+          "native_controls": false
+        },
+        "can_review": true,
+        "resolution": null,
+        "proposal_id": "eef29a1f-2d4c-42ce-8f5e-b90fb1f2c8a8",
+        "command_sha256": "0b7f473999cb732b75b208ffbbe80f1749e9b4b6bd27f6846bdf0a67c8040636",
+        "resolution_note": null,
+        "author_person_id": "44ee2cae-3690-4829-8019-436d926b5434",
+        "current_planning": {
+          "format": "family.expense-planning-state.v1",
+          "desired": {
+            "format": "family.expense-planning-desired.v1",
+            "day_count": 3,
+            "person_count": 2
+          },
+          "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+          "planning_revision": "1"
+        },
+        "original_business": {
+          "format": "family.expense-planning-business.v1",
+          "desired": {
+            "format": "family.expense-planning-desired.v1",
+            "day_count": 3,
+            "person_count": 2
+          },
+          "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+          "planning": {
+            "format": "family.expense-planning-state.v1",
+            "desired": {
+              "format": "family.expense-planning-desired.v1",
+              "day_count": 3,
+              "person_count": 2
+            },
+            "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+            "planning_revision": "1"
+          },
+          "financial": {
+            "state": {
+              "id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+              "name": "Exact planning governance basis",
+              "note": null,
+              "items": [],
+              "payers": [],
+              "shares": [],
+              "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+              "category": "food",
+              "sort_order": 0,
+              "split_mode": "unallocated",
+              "total_minor": "9007199254740993",
+              "expense_date": null,
+              "currency_code": "USD",
+              "exchange_rate": "1.00000000",
+              "reservation_id": null,
+              "expense_revision": "1",
+              "allocation_version": 2,
+              "currency_minor_unit": 2,
+              "created_by_person_id": "44ee2cae-3690-4829-8019-436d926b5434"
+            },
+            "targets": {
+              "currency_code": "USD",
+              "reservation_id": null
+            },
+            "observation": {
+              "trip_revision": 7,
+              "expense_sha256": "77b3a7d2929117b4476a23b90715c7089f97359be014028bccf2494b78294b2d",
+              "pending_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "targets_sha256": "5f38137e60848d56f6eeeaed2d261b0c8e2b72a75baa81eba2854a0c685232e3",
+              "expense_revision": "1",
+              "currency_minor_unit": 2
+            }
+          },
+          "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+          "observation": {
+            "fx_sha256": "fe2584544c66578d949f95c14da3a34954fcca396cde61bbde8d8b642b11db2c",
+            "planning_sha256": "d11949f78d14ac5f74b71b5ebe5fa160409d827c449ff9c14fda4ebba1d55698",
+            "receipts_sha256": "85057a1a7bb39ae75a4221ebbd039c53591b8cb261996864f0e6e3b3747d1a36",
+            "expense_row_sha256": "bcc0e49a306c04ee4cc24e0b2858767c5c65e81538de45520e72dd21c54759fb",
+            "expense_collection_revision": "2"
+          }
+        },
+        "resolved_by_person_id": null
+      }
+    },
+    "noop_ack": {
+      "kind": "review",
+      "format": "family.expense-planning-governance-ack.v1",
+      "result": {
+        "format": "family.expense-planning-governance-effect.v1",
+        "changed": false,
+        "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+        "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+        "state_after": {
+          "format": "family.expense-planning-state.v1",
+          "desired": {
+            "format": "family.expense-planning-desired.v1",
+            "day_count": 3,
+            "person_count": 2
+          },
+          "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+          "planning_revision": "1"
+        },
+        "operation_id": "76204ec6-84c5-4cb1-985d-5c0417e33942",
+        "state_before": {
+          "format": "family.expense-planning-state.v1",
+          "desired": {
+            "format": "family.expense-planning-desired.v1",
+            "day_count": 3,
+            "person_count": 2
+          },
+          "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+          "planning_revision": "1"
+        },
+        "business_sha256": "0f30d9ae4a8ab4b5c3a782d83b76a702ab6cddf9a6b319b6607b54592882d71d",
+        "trip_revision_after": 7,
+        "read_current_required": true
+      },
+      "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+      "decision": "approved",
+      "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+      "proposal_id": "eef29a1f-2d4c-42ce-8f5e-b90fb1f2c8a8",
+      "operation_id": "76204ec6-84c5-4cb1-985d-5c0417e33942",
+      "read_current_required": true
+    },
+    "cancel_original": {
+      "format": "family.expense-planning-governance-original.v1",
+      "source_url": "https://fixture.invalid",
+      "command": {
+        "format": "family.expense-planning-governance-command.v1",
+        "operation_id": "530d2295-9bf9-475c-aadd-8f4499bb64bc",
+        "scope": {
+          "layer": "published",
+          "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+          "user_id": "ed6506b8-8a5c-42e5-be36-91918eb6415a",
+          "version": 1,
+          "family_id": "8d8d69c5-0260-43f2-bc25-916448d9f197",
+          "person_id": "b7526d76-b588-4df4-b3f1-7ba8dd315777",
+          "session_id": "f92a16b2-e66a-4b6b-9b8c-cbb5a5b7e99e"
+        },
+        "kind": "propose",
+        "context": {
+          "scope": {
+            "layer": "published",
+            "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+            "user_id": "ed6506b8-8a5c-42e5-be36-91918eb6415a",
+            "version": 1,
+            "family_id": "8d8d69c5-0260-43f2-bc25-916448d9f197",
+            "person_id": "b7526d76-b588-4df4-b3f1-7ba8dd315777",
+            "session_id": "f92a16b2-e66a-4b6b-9b8c-cbb5a5b7e99e"
+          },
+          "format": "family.expense-planning-proposal-context.v1",
+          "business": {
+            "format": "family.expense-planning-business.v1",
+            "desired": {
+              "format": "family.expense-planning-desired.v1",
+              "day_count": 9,
+              "person_count": 9
+            },
+            "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+            "planning": {
+              "format": "family.expense-planning-state.v1",
+              "desired": {
+                "format": "family.expense-planning-desired.v1",
+                "day_count": 3,
+                "person_count": 2
+              },
+              "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+              "planning_revision": "1"
+            },
+            "financial": {
+              "state": {
+                "id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+                "name": "Exact planning governance basis",
+                "note": null,
+                "items": [],
+                "payers": [],
+                "shares": [],
+                "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+                "category": "food",
+                "sort_order": 0,
+                "split_mode": "unallocated",
+                "total_minor": "9007199254740993",
+                "expense_date": null,
+                "currency_code": "USD",
+                "exchange_rate": "1.00000000",
+                "reservation_id": null,
+                "expense_revision": "1",
+                "allocation_version": 2,
+                "currency_minor_unit": 2,
+                "created_by_person_id": "44ee2cae-3690-4829-8019-436d926b5434"
+              },
+              "targets": {
+                "currency_code": "USD",
+                "reservation_id": null
+              },
+              "observation": {
+                "trip_revision": 7,
+                "expense_sha256": "77b3a7d2929117b4476a23b90715c7089f97359be014028bccf2494b78294b2d",
+                "pending_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "targets_sha256": "5f38137e60848d56f6eeeaed2d261b0c8e2b72a75baa81eba2854a0c685232e3",
+                "expense_revision": "1",
+                "currency_minor_unit": 2
+              }
+            },
+            "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+            "observation": {
+              "fx_sha256": "fe2584544c66578d949f95c14da3a34954fcca396cde61bbde8d8b642b11db2c",
+              "planning_sha256": "d11949f78d14ac5f74b71b5ebe5fa160409d827c449ff9c14fda4ebba1d55698",
+              "receipts_sha256": "85057a1a7bb39ae75a4221ebbd039c53591b8cb261996864f0e6e3b3747d1a36",
+              "expense_row_sha256": "bcc0e49a306c04ee4cc24e0b2858767c5c65e81538de45520e72dd21c54759fb",
+              "expense_collection_revision": "2"
+            }
+          },
+          "admission": {
+            "commands": true,
+            "native_controls": false
+          }
+        }
+      },
+      "proposal": null
+    },
+    "cancel_outcome": {
+      "kind": "propose",
+      "format": "family.expense-planning-governance-outcome.v1",
+      "status": "cancelled",
+      "operation_id": "530d2295-9bf9-475c-aadd-8f4499bb64bc",
+      "current_scope": {
+        "layer": "published",
+        "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+        "user_id": "ed6506b8-8a5c-42e5-be36-91918eb6415a",
+        "version": 1,
+        "family_id": "8d8d69c5-0260-43f2-bc25-916448d9f197",
+        "person_id": "b7526d76-b588-4df4-b3f1-7ba8dd315777",
+        "session_id": "f92a16b2-e66a-4b6b-9b8c-cbb5a5b7e99e"
+      },
+      "acknowledgement": null
+    },
+    "fault_original": {
+      "format": "family.expense-planning-governance-original.v1",
+      "source_url": "https://fixture.invalid",
+      "command": {
+        "format": "family.expense-planning-governance-command.v1",
+        "operation_id": "3dc501d0-934f-489f-9a3d-eed0e965919e",
+        "scope": {
+          "layer": "published",
+          "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+          "user_id": "47650e30-42f4-44e4-aa73-b7a8f8019e5b",
+          "version": 1,
+          "family_id": "8d8d69c5-0260-43f2-bc25-916448d9f197",
+          "person_id": "44ee2cae-3690-4829-8019-436d926b5434",
+          "session_id": "605ea41c-7144-4023-a577-c5b20146c76e"
+        },
+        "kind": "review",
+        "proposal_id": "3981643e-78c0-426e-a88a-766db72cf20f",
+        "command_sha256": "626cc884e84cfd9ad32489f7c5c7db412587a50ff84860d8d626d976380e5b47",
+        "accept": true,
+        "note": "Reviewed exact planning"
+      },
+      "proposal": {
+        "scope": {
+          "layer": "published",
+          "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+          "user_id": "47650e30-42f4-44e4-aa73-b7a8f8019e5b",
+          "version": 1,
+          "family_id": "8d8d69c5-0260-43f2-bc25-916448d9f197",
+          "person_id": "44ee2cae-3690-4829-8019-436d926b5434",
+          "session_id": "605ea41c-7144-4023-a577-c5b20146c76e"
+        },
+        "format": "family.expense-planning-proposal.v1",
+        "admission": {
+          "commands": false,
+          "native_controls": false
+        },
+        "can_review": true,
+        "resolution": null,
+        "proposal_id": "3981643e-78c0-426e-a88a-766db72cf20f",
+        "command_sha256": "626cc884e84cfd9ad32489f7c5c7db412587a50ff84860d8d626d976380e5b47",
+        "resolution_note": null,
+        "author_person_id": "b7526d76-b588-4df4-b3f1-7ba8dd315777",
+        "current_planning": {
+          "format": "family.expense-planning-state.v1",
+          "desired": {
+            "format": "family.expense-planning-desired.v1",
+            "day_count": 3,
+            "person_count": 2
+          },
+          "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+          "planning_revision": "3"
+        },
+        "original_business": {
+          "format": "family.expense-planning-business.v1",
+          "desired": {
+            "format": "family.expense-planning-desired.v1",
+            "day_count": 7,
+            "person_count": 5
+          },
+          "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+          "planning": {
+            "format": "family.expense-planning-state.v1",
+            "desired": {
+              "format": "family.expense-planning-desired.v1",
+              "day_count": 3,
+              "person_count": 2
+            },
+            "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+            "planning_revision": "3"
+          },
+          "financial": {
+            "state": {
+              "id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+              "name": "Exact planning governance basis",
+              "note": null,
+              "items": [],
+              "payers": [],
+              "shares": [],
+              "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+              "category": "food",
+              "sort_order": 0,
+              "split_mode": "unallocated",
+              "total_minor": "9007199254740993",
+              "expense_date": null,
+              "currency_code": "USD",
+              "exchange_rate": "1.00000000",
+              "reservation_id": null,
+              "expense_revision": "3",
+              "allocation_version": 2,
+              "currency_minor_unit": 2,
+              "created_by_person_id": "44ee2cae-3690-4829-8019-436d926b5434"
+            },
+            "targets": {
+              "currency_code": "USD",
+              "reservation_id": null
+            },
+            "observation": {
+              "trip_revision": 9,
+              "expense_sha256": "c50230634e44521bd6a68d60c4bfed515cf343e596b83bc5ca681615e8912e36",
+              "pending_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "targets_sha256": "5f38137e60848d56f6eeeaed2d261b0c8e2b72a75baa81eba2854a0c685232e3",
+              "expense_revision": "3",
+              "currency_minor_unit": 2
+            }
+          },
+          "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+          "observation": {
+            "fx_sha256": "fe2584544c66578d949f95c14da3a34954fcca396cde61bbde8d8b642b11db2c",
+            "planning_sha256": "34e583755cc9ce160ae04054445b72e1e0d83ababf527f838c1f5b2d73866b82",
+            "receipts_sha256": "1216282f900a9603f71a27a61639da6b177c48bbb065abf6a22af3c70db5b9e4",
+            "expense_row_sha256": "98a10eb0f3925b4c92e20895923b22b7ed3986629129b66919129861991674ef",
+            "expense_collection_revision": "4"
+          }
+        },
+        "resolved_by_person_id": null
+      }
+    },
+    "fault_ack": {
+      "kind": "review",
+      "format": "family.expense-planning-governance-ack.v1",
+      "result": {
+        "format": "family.expense-planning-governance-effect.v1",
+        "changed": true,
+        "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+        "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+        "state_after": {
+          "format": "family.expense-planning-state.v1",
+          "desired": {
+            "format": "family.expense-planning-desired.v1",
+            "day_count": 7,
+            "person_count": 5
+          },
+          "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+          "planning_revision": "4"
+        },
+        "operation_id": "3dc501d0-934f-489f-9a3d-eed0e965919e",
+        "state_before": {
+          "format": "family.expense-planning-state.v1",
+          "desired": {
+            "format": "family.expense-planning-desired.v1",
+            "day_count": 3,
+            "person_count": 2
+          },
+          "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+          "planning_revision": "3"
+        },
+        "business_sha256": "9ba16d504918cc69e9f6fc9c3b469bcbd8c2705b7ba9bd86a3ddbd37490c49f6",
+        "trip_revision_after": 10,
+        "read_current_required": true
+      },
+      "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+      "decision": "approved",
+      "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+      "proposal_id": "3981643e-78c0-426e-a88a-766db72cf20f",
+      "operation_id": "3dc501d0-934f-489f-9a3d-eed0e965919e",
+      "read_current_required": true
+    },
+    "race_original": {
+      "format": "family.expense-planning-governance-original.v1",
+      "source_url": "https://fixture.invalid",
+      "command": {
+        "format": "family.expense-planning-governance-command.v1",
+        "operation_id": "877b040c-fda5-47f9-922e-89853d812947",
+        "scope": {
+          "layer": "published",
+          "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+          "user_id": "3c097fdf-c20f-4f94-a2a4-184dc0b6a8e4",
+          "version": 1,
+          "family_id": "8d8d69c5-0260-43f2-bc25-916448d9f197",
+          "person_id": "33b4fe89-0884-44aa-90bf-326a57da2391",
+          "session_id": "d5a58192-8cef-4e5c-800b-ec7aebbc1406"
+        },
+        "kind": "review",
+        "proposal_id": "a1a523ca-839c-4da1-84dc-51867ad3c883",
+        "command_sha256": "445d844c7cca71e108aa38dc1e182d6166a919e256f17971887580b5d8258a6e",
+        "accept": false,
+        "note": "Other reviewer rejection"
+      },
+      "proposal": {
+        "scope": {
+          "layer": "published",
+          "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+          "user_id": "3c097fdf-c20f-4f94-a2a4-184dc0b6a8e4",
+          "version": 1,
+          "family_id": "8d8d69c5-0260-43f2-bc25-916448d9f197",
+          "person_id": "33b4fe89-0884-44aa-90bf-326a57da2391",
+          "session_id": "d5a58192-8cef-4e5c-800b-ec7aebbc1406"
+        },
+        "format": "family.expense-planning-proposal.v1",
+        "admission": {
+          "commands": false,
+          "native_controls": false
+        },
+        "can_review": true,
+        "resolution": null,
+        "proposal_id": "a1a523ca-839c-4da1-84dc-51867ad3c883",
+        "command_sha256": "445d844c7cca71e108aa38dc1e182d6166a919e256f17971887580b5d8258a6e",
+        "resolution_note": null,
+        "author_person_id": "b7526d76-b588-4df4-b3f1-7ba8dd315777",
+        "current_planning": {
+          "format": "family.expense-planning-state.v1",
+          "desired": {
+            "format": "family.expense-planning-desired.v1",
+            "day_count": 7,
+            "person_count": 5
+          },
+          "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+          "planning_revision": "4"
+        },
+        "original_business": {
+          "format": "family.expense-planning-business.v1",
+          "desired": {
+            "format": "family.expense-planning-desired.v1",
+            "day_count": 4,
+            "person_count": 3
+          },
+          "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+          "planning": {
+            "format": "family.expense-planning-state.v1",
+            "desired": {
+              "format": "family.expense-planning-desired.v1",
+              "day_count": 7,
+              "person_count": 5
+            },
+            "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+            "planning_revision": "4"
+          },
+          "financial": {
+            "state": {
+              "id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+              "name": "Exact planning governance basis",
+              "note": null,
+              "items": [],
+              "payers": [],
+              "shares": [],
+              "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+              "category": "food",
+              "sort_order": 0,
+              "split_mode": "unallocated",
+              "total_minor": "9007199254740993",
+              "expense_date": null,
+              "currency_code": "USD",
+              "exchange_rate": "1.00000000",
+              "reservation_id": null,
+              "expense_revision": "3",
+              "allocation_version": 2,
+              "currency_minor_unit": 2,
+              "created_by_person_id": "44ee2cae-3690-4829-8019-436d926b5434"
+            },
+            "targets": {
+              "currency_code": "USD",
+              "reservation_id": null
+            },
+            "observation": {
+              "trip_revision": 10,
+              "expense_sha256": "c50230634e44521bd6a68d60c4bfed515cf343e596b83bc5ca681615e8912e36",
+              "pending_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "targets_sha256": "5f38137e60848d56f6eeeaed2d261b0c8e2b72a75baa81eba2854a0c685232e3",
+              "expense_revision": "3",
+              "currency_minor_unit": 2
+            }
+          },
+          "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+          "observation": {
+            "fx_sha256": "fe2584544c66578d949f95c14da3a34954fcca396cde61bbde8d8b642b11db2c",
+            "planning_sha256": "f4a8af0848532c9c7aa60e3f38e1db27ffa7418a53359ea9c3b9ba433fb44a9a",
+            "receipts_sha256": "1216282f900a9603f71a27a61639da6b177c48bbb065abf6a22af3c70db5b9e4",
+            "expense_row_sha256": "98a10eb0f3925b4c92e20895923b22b7ed3986629129b66919129861991674ef",
+            "expense_collection_revision": "4"
+          }
+        },
+        "resolved_by_person_id": null
+      }
+    },
+    "race_ack": {
+      "kind": "review",
+      "format": "family.expense-planning-governance-ack.v1",
+      "result": null,
+      "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+      "decision": "rejected",
+      "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+      "proposal_id": "a1a523ca-839c-4da1-84dc-51867ad3c883",
+      "operation_id": "877b040c-fda5-47f9-922e-89853d812947",
+      "read_current_required": true
+    },
+    "superseded_original": {
+      "format": "family.expense-planning-governance-original.v1",
+      "source_url": "https://fixture.invalid",
+      "command": {
+        "format": "family.expense-planning-governance-command.v1",
+        "operation_id": "21767d5e-beed-4d7a-a2e7-71cc4c3f481e",
+        "scope": {
+          "layer": "published",
+          "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+          "user_id": "47650e30-42f4-44e4-aa73-b7a8f8019e5b",
+          "version": 1,
+          "family_id": "8d8d69c5-0260-43f2-bc25-916448d9f197",
+          "person_id": "44ee2cae-3690-4829-8019-436d926b5434",
+          "session_id": "605ea41c-7144-4023-a577-c5b20146c76e"
+        },
+        "kind": "review",
+        "proposal_id": "a1a523ca-839c-4da1-84dc-51867ad3c883",
+        "command_sha256": "445d844c7cca71e108aa38dc1e182d6166a919e256f17971887580b5d8258a6e",
+        "accept": true,
+        "note": "Reviewed exact planning"
+      },
+      "proposal": {
+        "scope": {
+          "layer": "published",
+          "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+          "user_id": "47650e30-42f4-44e4-aa73-b7a8f8019e5b",
+          "version": 1,
+          "family_id": "8d8d69c5-0260-43f2-bc25-916448d9f197",
+          "person_id": "44ee2cae-3690-4829-8019-436d926b5434",
+          "session_id": "605ea41c-7144-4023-a577-c5b20146c76e"
+        },
+        "format": "family.expense-planning-proposal.v1",
+        "admission": {
+          "commands": false,
+          "native_controls": false
+        },
+        "can_review": true,
+        "resolution": null,
+        "proposal_id": "a1a523ca-839c-4da1-84dc-51867ad3c883",
+        "command_sha256": "445d844c7cca71e108aa38dc1e182d6166a919e256f17971887580b5d8258a6e",
+        "resolution_note": null,
+        "author_person_id": "b7526d76-b588-4df4-b3f1-7ba8dd315777",
+        "current_planning": {
+          "format": "family.expense-planning-state.v1",
+          "desired": {
+            "format": "family.expense-planning-desired.v1",
+            "day_count": 7,
+            "person_count": 5
+          },
+          "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+          "planning_revision": "4"
+        },
+        "original_business": {
+          "format": "family.expense-planning-business.v1",
+          "desired": {
+            "format": "family.expense-planning-desired.v1",
+            "day_count": 4,
+            "person_count": 3
+          },
+          "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+          "planning": {
+            "format": "family.expense-planning-state.v1",
+            "desired": {
+              "format": "family.expense-planning-desired.v1",
+              "day_count": 7,
+              "person_count": 5
+            },
+            "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+            "planning_revision": "4"
+          },
+          "financial": {
+            "state": {
+              "id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+              "name": "Exact planning governance basis",
+              "note": null,
+              "items": [],
+              "payers": [],
+              "shares": [],
+              "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+              "category": "food",
+              "sort_order": 0,
+              "split_mode": "unallocated",
+              "total_minor": "9007199254740993",
+              "expense_date": null,
+              "currency_code": "USD",
+              "exchange_rate": "1.00000000",
+              "reservation_id": null,
+              "expense_revision": "3",
+              "allocation_version": 2,
+              "currency_minor_unit": 2,
+              "created_by_person_id": "44ee2cae-3690-4829-8019-436d926b5434"
+            },
+            "targets": {
+              "currency_code": "USD",
+              "reservation_id": null
+            },
+            "observation": {
+              "trip_revision": 10,
+              "expense_sha256": "c50230634e44521bd6a68d60c4bfed515cf343e596b83bc5ca681615e8912e36",
+              "pending_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "targets_sha256": "5f38137e60848d56f6eeeaed2d261b0c8e2b72a75baa81eba2854a0c685232e3",
+              "expense_revision": "3",
+              "currency_minor_unit": 2
+            }
+          },
+          "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+          "observation": {
+            "fx_sha256": "fe2584544c66578d949f95c14da3a34954fcca396cde61bbde8d8b642b11db2c",
+            "planning_sha256": "f4a8af0848532c9c7aa60e3f38e1db27ffa7418a53359ea9c3b9ba433fb44a9a",
+            "receipts_sha256": "1216282f900a9603f71a27a61639da6b177c48bbb065abf6a22af3c70db5b9e4",
+            "expense_row_sha256": "98a10eb0f3925b4c92e20895923b22b7ed3986629129b66919129861991674ef",
+            "expense_collection_revision": "4"
+          }
+        },
+        "resolved_by_person_id": null
+      }
+    },
+    "superseded_outcome": {
+      "kind": "review",
+      "format": "family.expense-planning-governance-outcome.v1",
+      "status": "superseded",
+      "operation_id": "21767d5e-beed-4d7a-a2e7-71cc4c3f481e",
+      "current_scope": {
+        "layer": "published",
+        "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+        "user_id": "47650e30-42f4-44e4-aa73-b7a8f8019e5b",
+        "version": 1,
+        "family_id": "8d8d69c5-0260-43f2-bc25-916448d9f197",
+        "person_id": "44ee2cae-3690-4829-8019-436d926b5434",
+        "session_id": "605ea41c-7144-4023-a577-c5b20146c76e"
+      },
+      "acknowledgement": null
+    },
+    "submit_race_original": {
+      "format": "family.expense-planning-governance-original.v1",
+      "source_url": "https://fixture.invalid",
+      "command": {
+        "format": "family.expense-planning-governance-command.v1",
+        "operation_id": "1e8f615d-42ae-44eb-a4b0-a432e0973fd1",
+        "scope": {
+          "layer": "published",
+          "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+          "user_id": "ed6506b8-8a5c-42e5-be36-91918eb6415a",
+          "version": 1,
+          "family_id": "8d8d69c5-0260-43f2-bc25-916448d9f197",
+          "person_id": "b7526d76-b588-4df4-b3f1-7ba8dd315777",
+          "session_id": "f92a16b2-e66a-4b6b-9b8c-cbb5a5b7e99e"
+        },
+        "kind": "propose",
+        "context": {
+          "scope": {
+            "layer": "published",
+            "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+            "user_id": "ed6506b8-8a5c-42e5-be36-91918eb6415a",
+            "version": 1,
+            "family_id": "8d8d69c5-0260-43f2-bc25-916448d9f197",
+            "person_id": "b7526d76-b588-4df4-b3f1-7ba8dd315777",
+            "session_id": "f92a16b2-e66a-4b6b-9b8c-cbb5a5b7e99e"
+          },
+          "format": "family.expense-planning-proposal-context.v1",
+          "business": {
+            "format": "family.expense-planning-business.v1",
+            "desired": {
+              "format": "family.expense-planning-desired.v1",
+              "day_count": 2,
+              "person_count": 11
+            },
+            "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+            "planning": {
+              "format": "family.expense-planning-state.v1",
+              "desired": {
+                "format": "family.expense-planning-desired.v1",
+                "day_count": 7,
+                "person_count": 5
+              },
+              "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+              "planning_revision": "4"
+            },
+            "financial": {
+              "state": {
+                "id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+                "name": "Exact planning governance basis",
+                "note": null,
+                "items": [],
+                "payers": [],
+                "shares": [],
+                "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+                "category": "food",
+                "sort_order": 0,
+                "split_mode": "unallocated",
+                "total_minor": "9007199254740993",
+                "expense_date": null,
+                "currency_code": "USD",
+                "exchange_rate": "1.00000000",
+                "reservation_id": null,
+                "expense_revision": "3",
+                "allocation_version": 2,
+                "currency_minor_unit": 2,
+                "created_by_person_id": "44ee2cae-3690-4829-8019-436d926b5434"
+              },
+              "targets": {
+                "currency_code": "USD",
+                "reservation_id": null
+              },
+              "observation": {
+                "trip_revision": 10,
+                "expense_sha256": "c50230634e44521bd6a68d60c4bfed515cf343e596b83bc5ca681615e8912e36",
+                "pending_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                "targets_sha256": "5f38137e60848d56f6eeeaed2d261b0c8e2b72a75baa81eba2854a0c685232e3",
+                "expense_revision": "3",
+                "currency_minor_unit": 2
+              }
+            },
+            "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+            "observation": {
+              "fx_sha256": "fe2584544c66578d949f95c14da3a34954fcca396cde61bbde8d8b642b11db2c",
+              "planning_sha256": "f4a8af0848532c9c7aa60e3f38e1db27ffa7418a53359ea9c3b9ba433fb44a9a",
+              "receipts_sha256": "1216282f900a9603f71a27a61639da6b177c48bbb065abf6a22af3c70db5b9e4",
+              "expense_row_sha256": "98a10eb0f3925b4c92e20895923b22b7ed3986629129b66919129861991674ef",
+              "expense_collection_revision": "4"
+            }
+          },
+          "admission": {
+            "commands": true,
+            "native_controls": false
+          }
+        }
+      },
+      "proposal": null
+    },
+    "submit_race_outcome": {
+      "kind": "propose",
+      "format": "family.expense-planning-governance-outcome.v1",
+      "status": "proposed",
+      "operation_id": "1e8f615d-42ae-44eb-a4b0-a432e0973fd1",
+      "current_scope": {
+        "layer": "published",
+        "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+        "user_id": "ed6506b8-8a5c-42e5-be36-91918eb6415a",
+        "version": 1,
+        "family_id": "8d8d69c5-0260-43f2-bc25-916448d9f197",
+        "person_id": "b7526d76-b588-4df4-b3f1-7ba8dd315777",
+        "session_id": "f92a16b2-e66a-4b6b-9b8c-cbb5a5b7e99e"
+      },
+      "acknowledgement": {
+        "kind": "propose",
+        "format": "family.expense-planning-governance-ack.v1",
+        "result": null,
+        "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+        "decision": "proposed",
+        "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+        "proposal_id": "d90463c5-3274-4e5d-89b2-e056938e1002",
+        "operation_id": "1e8f615d-42ae-44eb-a4b0-a432e0973fd1",
+        "read_current_required": true
+      }
+    },
+    "deleted_pending_detail": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "bfb86f00-a877-4e5e-9790-96668f9c905c",
+        "user_id": "47650e30-42f4-44e4-aa73-b7a8f8019e5b",
+        "version": 1,
+        "family_id": "8d8d69c5-0260-43f2-bc25-916448d9f197",
+        "person_id": "44ee2cae-3690-4829-8019-436d926b5434",
+        "session_id": "605ea41c-7144-4023-a577-c5b20146c76e"
+      },
+      "format": "family.expense-planning-proposal.v1",
+      "admission": {
+        "commands": false,
+        "native_controls": false
+      },
+      "can_review": true,
+      "resolution": null,
+      "proposal_id": "a8069684-eb8e-47e0-8130-4ef118d2fc3c",
+      "command_sha256": "d4cc1515be263791333eafd70c03f71e5de7b1eb867ce93b4b03e1564d311985",
+      "resolution_note": null,
+      "author_person_id": "b7526d76-b588-4df4-b3f1-7ba8dd315777",
+      "current_planning": null,
+      "original_business": {
+        "format": "family.expense-planning-business.v1",
+        "desired": {
+          "format": "family.expense-planning-desired.v1",
+          "day_count": 6,
+          "person_count": 6
+        },
+        "trip_id": "bfb86f00-a877-4e5e-9790-96668f9c905c",
+        "planning": {
+          "format": "family.expense-planning-state.v1",
+          "desired": {
+            "format": "family.expense-planning-desired.v1",
+            "day_count": null,
+            "person_count": null
+          },
+          "expense_id": "d734cc41-b2d0-4fbc-94eb-17b30dd83bf0",
+          "planning_revision": "0"
+        },
+        "financial": {
+          "state": {
+            "id": "d734cc41-b2d0-4fbc-94eb-17b30dd83bf0",
+            "name": "Exact planning governance basis",
+            "note": null,
+            "items": [],
+            "payers": [],
+            "shares": [],
+            "trip_id": "bfb86f00-a877-4e5e-9790-96668f9c905c",
+            "category": "food",
+            "sort_order": 0,
+            "split_mode": "unallocated",
+            "total_minor": "9007199254740993",
+            "expense_date": null,
+            "currency_code": "USD",
+            "exchange_rate": "1.00000000",
+            "reservation_id": null,
+            "expense_revision": "1",
+            "allocation_version": 2,
+            "currency_minor_unit": 2,
+            "created_by_person_id": "44ee2cae-3690-4829-8019-436d926b5434"
+          },
+          "targets": {
+            "currency_code": "USD",
+            "reservation_id": null
+          },
+          "observation": {
+            "trip_revision": 6,
+            "expense_sha256": "632121f9d90b55af5f94484f7b9c7b6dd6bb29b2af13d000bf4f31a4565e27bc",
+            "pending_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "targets_sha256": "5f38137e60848d56f6eeeaed2d261b0c8e2b72a75baa81eba2854a0c685232e3",
+            "expense_revision": "1",
+            "currency_minor_unit": 2
+          }
+        },
+        "expense_id": "d734cc41-b2d0-4fbc-94eb-17b30dd83bf0",
+        "observation": {
+          "fx_sha256": "d8a1eb6ffe2aa0e454e852f0f68c40c65a58c7886d05f74528626121a892543a",
+          "planning_sha256": "5b2e3d10220871b615d89b5e550615194a6b8987367d778e0821ea45d34565ab",
+          "receipts_sha256": "3ef7416e7f93b6adf65f7b49f2b35987528fa9827a42b2d795c838ece70d2575",
+          "expense_row_sha256": "4d1e2bd2b86f417fa2436f5a2c8d4f42b5ef089ee5e37a4344871b56dd4b7617",
+          "expense_collection_revision": "2"
+        }
+      },
+      "resolved_by_person_id": null
+    },
+    "deleted_reject_original": {
+      "format": "family.expense-planning-governance-original.v1",
+      "source_url": "https://fixture.invalid",
+      "command": {
+        "format": "family.expense-planning-governance-command.v1",
+        "operation_id": "80f6fbcf-7fc4-458a-9a5b-eba7962ae16a",
+        "scope": {
+          "layer": "published",
+          "trip_id": "bfb86f00-a877-4e5e-9790-96668f9c905c",
+          "user_id": "47650e30-42f4-44e4-aa73-b7a8f8019e5b",
+          "version": 1,
+          "family_id": "8d8d69c5-0260-43f2-bc25-916448d9f197",
+          "person_id": "44ee2cae-3690-4829-8019-436d926b5434",
+          "session_id": "605ea41c-7144-4023-a577-c5b20146c76e"
+        },
+        "kind": "review",
+        "proposal_id": "a8069684-eb8e-47e0-8130-4ef118d2fc3c",
+        "command_sha256": "d4cc1515be263791333eafd70c03f71e5de7b1eb867ce93b4b03e1564d311985",
+        "accept": false,
+        "note": "Expense deleted"
+      },
+      "proposal": {
+        "scope": {
+          "layer": "published",
+          "trip_id": "bfb86f00-a877-4e5e-9790-96668f9c905c",
+          "user_id": "47650e30-42f4-44e4-aa73-b7a8f8019e5b",
+          "version": 1,
+          "family_id": "8d8d69c5-0260-43f2-bc25-916448d9f197",
+          "person_id": "44ee2cae-3690-4829-8019-436d926b5434",
+          "session_id": "605ea41c-7144-4023-a577-c5b20146c76e"
+        },
+        "format": "family.expense-planning-proposal.v1",
+        "admission": {
+          "commands": false,
+          "native_controls": false
+        },
+        "can_review": true,
+        "resolution": null,
+        "proposal_id": "a8069684-eb8e-47e0-8130-4ef118d2fc3c",
+        "command_sha256": "d4cc1515be263791333eafd70c03f71e5de7b1eb867ce93b4b03e1564d311985",
+        "resolution_note": null,
+        "author_person_id": "b7526d76-b588-4df4-b3f1-7ba8dd315777",
+        "current_planning": null,
+        "original_business": {
+          "format": "family.expense-planning-business.v1",
+          "desired": {
+            "format": "family.expense-planning-desired.v1",
+            "day_count": 6,
+            "person_count": 6
+          },
+          "trip_id": "bfb86f00-a877-4e5e-9790-96668f9c905c",
+          "planning": {
+            "format": "family.expense-planning-state.v1",
+            "desired": {
+              "format": "family.expense-planning-desired.v1",
+              "day_count": null,
+              "person_count": null
+            },
+            "expense_id": "d734cc41-b2d0-4fbc-94eb-17b30dd83bf0",
+            "planning_revision": "0"
+          },
+          "financial": {
+            "state": {
+              "id": "d734cc41-b2d0-4fbc-94eb-17b30dd83bf0",
+              "name": "Exact planning governance basis",
+              "note": null,
+              "items": [],
+              "payers": [],
+              "shares": [],
+              "trip_id": "bfb86f00-a877-4e5e-9790-96668f9c905c",
+              "category": "food",
+              "sort_order": 0,
+              "split_mode": "unallocated",
+              "total_minor": "9007199254740993",
+              "expense_date": null,
+              "currency_code": "USD",
+              "exchange_rate": "1.00000000",
+              "reservation_id": null,
+              "expense_revision": "1",
+              "allocation_version": 2,
+              "currency_minor_unit": 2,
+              "created_by_person_id": "44ee2cae-3690-4829-8019-436d926b5434"
+            },
+            "targets": {
+              "currency_code": "USD",
+              "reservation_id": null
+            },
+            "observation": {
+              "trip_revision": 6,
+              "expense_sha256": "632121f9d90b55af5f94484f7b9c7b6dd6bb29b2af13d000bf4f31a4565e27bc",
+              "pending_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "targets_sha256": "5f38137e60848d56f6eeeaed2d261b0c8e2b72a75baa81eba2854a0c685232e3",
+              "expense_revision": "1",
+              "currency_minor_unit": 2
+            }
+          },
+          "expense_id": "d734cc41-b2d0-4fbc-94eb-17b30dd83bf0",
+          "observation": {
+            "fx_sha256": "d8a1eb6ffe2aa0e454e852f0f68c40c65a58c7886d05f74528626121a892543a",
+            "planning_sha256": "5b2e3d10220871b615d89b5e550615194a6b8987367d778e0821ea45d34565ab",
+            "receipts_sha256": "3ef7416e7f93b6adf65f7b49f2b35987528fa9827a42b2d795c838ece70d2575",
+            "expense_row_sha256": "4d1e2bd2b86f417fa2436f5a2c8d4f42b5ef089ee5e37a4344871b56dd4b7617",
+            "expense_collection_revision": "2"
+          }
+        },
+        "resolved_by_person_id": null
+      }
+    },
+    "deleted_reject_ack": {
+      "kind": "review",
+      "format": "family.expense-planning-governance-ack.v1",
+      "result": null,
+      "trip_id": "bfb86f00-a877-4e5e-9790-96668f9c905c",
+      "decision": "rejected",
+      "expense_id": "d734cc41-b2d0-4fbc-94eb-17b30dd83bf0",
+      "proposal_id": "a8069684-eb8e-47e0-8130-4ef118d2fc3c",
+      "operation_id": "80f6fbcf-7fc4-458a-9a5b-eba7962ae16a",
+      "read_current_required": true
+    },
+    "successor_outcome": {
+      "kind": "review",
+      "format": "family.expense-planning-governance-outcome.v1",
+      "status": "committed",
+      "operation_id": "8895040d-443b-41bc-a1eb-a46126abf386",
+      "current_scope": {
+        "layer": "published",
+        "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+        "user_id": "47650e30-42f4-44e4-aa73-b7a8f8019e5b",
+        "version": 1,
+        "family_id": "8d8d69c5-0260-43f2-bc25-916448d9f197",
+        "person_id": "44ee2cae-3690-4829-8019-436d926b5434",
+        "session_id": "5774f07b-a0df-4efd-9f9c-5eb36f3c26e9"
+      },
+      "acknowledgement": {
+        "kind": "review",
+        "format": "family.expense-planning-governance-ack.v1",
+        "result": {
+          "format": "family.expense-planning-governance-effect.v1",
+          "changed": true,
+          "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+          "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+          "state_after": {
+            "format": "family.expense-planning-state.v1",
+            "desired": {
+              "format": "family.expense-planning-desired.v1",
+              "day_count": 3,
+              "person_count": 2
+            },
+            "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+            "planning_revision": "1"
+          },
+          "operation_id": "8895040d-443b-41bc-a1eb-a46126abf386",
+          "state_before": {
+            "format": "family.expense-planning-state.v1",
+            "desired": {
+              "format": "family.expense-planning-desired.v1",
+              "day_count": null,
+              "person_count": null
+            },
+            "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+            "planning_revision": "0"
+          },
+          "business_sha256": "176d3f230319de842fd6b12c373a5cec10b370ec15ce9c3e0ef66ae1355a0ae5",
+          "trip_revision_after": 7,
+          "read_current_required": true
+        },
+        "trip_id": "8f14cac0-b87b-4c28-9214-8a5afd11672d",
+        "decision": "approved",
+        "expense_id": "d3db4a4f-90ff-4424-87f5-5023a5c5b47b",
+        "proposal_id": "85f41a33-ec08-4f1d-94d4-e98bb82197cd",
+        "operation_id": "8895040d-443b-41bc-a1eb-a46126abf386",
+        "read_current_required": true
+      }
+    }
+  }
+}

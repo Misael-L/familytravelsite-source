@@ -1,0 +1,131 @@
+{
+  "format": "family.normal252-qualified-recovery.v1",
+  "unit": "B03d4d",
+  "unit_complete": false,
+  "complete": true,
+  "status": "recovery_qualified_hosted_rollout_pending",
+  "baseline_schema": 251,
+  "candidate_schema": 252,
+  "backup_verified_objects": 77056,
+  "backup_recorded_media_bytes": 30091760138,
+  "database_dump_sha256": "66741be809d4290c315c8ba4324f020d6189e51ddb69325ee641ae57075b3413",
+  "cold_restore_projections": 321,
+  "cold_restore_rows": 306109,
+  "original_data_and_duplicate_multiplicity_preserved": true,
+  "sequences_preserved": true,
+  "role_and_database_settings_preserved": true,
+  "original_functions_owners_and_ACLs_restored": true,
+  "wrong_operator_refused": true,
+  "wrong_operator_SQLSTATE": "42501",
+  "injected_failure_atomic": true,
+  "injected_failure_SQLSTATE": "22012",
+  "unused_rollback_exact": true,
+  "real_service_checks": 37,
+  "recovery_input_tests": 5,
+  "model_package_tests": 10,
+  "worker_tests": 13,
+  "source_scope_tests": 49,
+  "catalog_functions": 1212,
+  "new_private_relations": 4,
+  "canonical_catalog_sha256": "ec0995b1e63a47bf7061d66f4b2a206215e4943f43eb009b89dfc3192c9b987d",
+  "normal_file_set_sha256": "e509eaf853e5e209c70d1ea27aded9162c92eaadb69198b9b27844710f0470c7",
+  "normal_eszip_sha256": "4de55103223b63e83f77e2b8312d4b5a656583c749b1e4557af6ce149b19bf6c",
+  "initial_rehearsals_preserved": true,
+  "canonical_descriptor_diagnostic_functions_changed": 0,
+  "canonical_descriptor_diagnostic_private_tables_changed": 0,
+  "canonical_descriptor_fix": "One external trigger table name now explicitly qualifies public under pg_catalog search_path.",
+  "capture_source_archive_verified_without_execution": true,
+  "captured_source_commit": "fdd100eac5ff1d10fd1d9b0b3121127ca479f66d",
+  "backup_source_and_new_rehearsal_source_bound_separately": true,
+  "managed_platform_restore_qualified": false,
+  "production_changes": 0,
+  "normal_function_deployed": false,
+  "normal_policy_admitted": false,
+  "normal_scheduler_admitted": false,
+  "old_global_recovery_closed": true,
+  "expiration_admitted": false,
+  "QA_disabled": true,
+  "QA_sessions": 0,
+  "Cloudflare_changed": false,
+  "execution_ready": false,
+  "evidence": {
+    "capture": {
+      "path": "/private/tmp/family-normal252-recovery-20261205-a/capture-proof.json",
+      "bytes": 3795,
+      "sha256": "10d2c5242f4639c33297fe415b4a165a18cd97a668068cb946c10d95361a17e6"
+    },
+    "cold_rehearsal": {
+      "path": "/private/tmp/family-normal252-recovery-20261205-a/restore-5a3d7d39184e6d12/proof.json",
+      "bytes": 4365,
+      "sha256": "c979591bb2b0d62a51c0642165bebc97532c68c3d1dc107cd7dbbbabb964c2cc"
+    },
+    "diagnostic": {
+      "path": "/private/tmp/family-normal252-recovery-20261205-a/diagnostic-0ddb734e1cb1598f/proof.json",
+      "bytes": 1200,
+      "sha256": "9f93a32ccc34a7ede295729fa6730693f93f6ef256f438c37d8f460ec0621513"
+    },
+    "real_services": {
+      "path": "/private/tmp/family-normal252-20261205/qualified-e/proof.json",
+      "bytes": 3079,
+      "sha256": "e0ba7edb2a7de4ba4a3fe85eeed4f7b69fbd647223989a9b6a9e3528ff6266b1"
+    },
+    "real_service_cleanup": {
+      "path": "/private/tmp/family-normal252-20261205/qualified-e/services/cleanup-proof.json",
+      "bytes": 108,
+      "sha256": "5243b201679818bfb4717a7728db5202117584d2bb2c8ad63e3e2af8d62ff4f2"
+    },
+    "capture_intent": {
+      "path": "/private/tmp/family-normal252-recovery-20261205-a/capture-intent.json",
+      "bytes": 4718,
+      "sha256": "5e3450cfe11fa721f4143618629d991bdca8cc921b18437eaf63885177cf5ce5"
+    },
+    "backup_complete": {
+      "path": "/Volumes/FamilyTravel Backup/pre-files249-cutover-20261204/recovery-d8ec906c052229f57cd5610c11a9de6a/COMPLETE.json",
+      "bytes": 567,
+      "sha256": "6f46322f9da2ab2c974bc9e554abd6b4f183401a9ba43b42bc21ded9c4796b00"
+    },
+    "backup_verification": {
+      "path": "/Volumes/FamilyTravel Backup/pre-files249-cutover-20261204/recovery-d8ec906c052229f57cd5610c11a9de6a/verification.json",
+      "bytes": 97,
+      "sha256": "dec784778f92efbd36482dd1fdcb3ee9ca729d06fb270dc3556aebcca5c3b6bd"
+    },
+    "backup_operator": {
+      "path": "/Volumes/FamilyTravel Backup/pre-files249-cutover-20261204/recovery-d8ec906c052229f57cd5610c11a9de6a/recovery-operator/receipt.json",
+      "bytes": 4198,
+      "sha256": "718bea28d8b22f7bb20855a88b2df25ef90e7bf5477e5dac25bb85df5b9193da"
+    },
+    "independent_native": {
+      "path": "/private/tmp/family-normal252-recovery-20261205-a/independent-postcapture-native.json",
+      "bytes": 406,
+      "sha256": "5f7c0636b32172bdad8adb4d1ec89a90613957495f687c1503df5cdfe7813c5e"
+    },
+    "independent_edge": {
+      "path": "/private/tmp/family-normal252-recovery-20261205-a/independent-edge-observation.json",
+      "bytes": 411,
+      "sha256": "97660037f9faa3e08f79f998fe81058f0b1ed8f0305378d69859a403f9faa618"
+    },
+    "input_tests": {
+      "path": "/private/tmp/family-normal252-recovery-input-tests-final.log",
+      "bytes": 103,
+      "sha256": "d1aaab86fa02d87997171aeb3220b40f5e28046ec4d1674848f9ec5f589f297c"
+    },
+    "package_tests": {
+      "path": "/private/tmp/family-normal252-candidate-tests-final-recovery.log",
+      "bytes": 109,
+      "sha256": "cada3762e25245d62177780da594f7c6a5f57865e078cd34beaa94c028e6dc07"
+    },
+    "resource_audit": {
+      "path": "/private/tmp/family-normal252-recovery-20261205-a/resource-audit.json",
+      "bytes": 236,
+      "sha256": "c03423b1c1bc829415763865da535675141b052c8d0f4cb4e316dfa8ecf896c2"
+    },
+    "source_scope_tests": {
+      "path": "/private/tmp/family-normal252-source-contracts-final.log",
+      "bytes": 249,
+      "sha256": "d323224e508337d1a3d7473b6da66b499bcc9729eb2b5448b95ac0fbe49e1cbc"
+    }
+  },
+  "next": "Qualify the finite paired252 installation, exact initial normal Edge readback, prospective rule admission and normal scheduler, then verify native hosted purge/Restore/retry and QA retirement. Preserve older originals and keep global cleanup, broader media and Undo expiration closed.",
+  "owned_recovery_containers_removed": 11,
+  "owned_recovery_networks_removed": 1
+}

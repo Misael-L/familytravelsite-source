@@ -1,3 +1,4 @@
+import { isExactBudgetItem, legacyBudgetItem, legacyBudgetItems } from '../../utils/exactBudget'
 import { requestStaysRefresh } from '../staysRefresh'
 import type { StoreApi } from 'zustand'
 import type { TrekWsTripEventName } from '@trek/shared'
@@ -62,12 +63,12 @@ const putTodoItem: DexieWriter = async payload => {
   await offlineDb.todoItems.put(payload.item as TodoItem)
 }
 const putBudgetItem: DexieWriter = async payload => {
-  await offlineDb.budgetItems.put(payload.item as BudgetItem)
+  await offlineDb.budgetItems.put(legacyBudgetItem(payload.item as BudgetItem))
 }
 // Partial update — read the canonical item from the updated Zustand state.
 const putCanonicalBudgetItem: DexieWriter = async (payload, state) => {
   const item = state.budgetItems.find(i => i.id === (payload.itemId as number))
-  if (item) await offlineDb.budgetItems.put(item)
+  if (item) await offlineDb.budgetItems.put(legacyBudgetItem(item))
 }
 const putReservation: DexieWriter = async (payload, state) => {
   // The same empty ping the appliers above handle; without this the write
@@ -218,7 +219,7 @@ export const DEXIE_WRITERS: Partial<Record<TrekWsTripEventName, DexieWriter>> = 
   'budget:members-updated': putCanonicalBudgetItem,
   'budget:member-paid-updated': putCanonicalBudgetItem,
   'budget:reordered': async (_payload, state) => {
-    await offlineDb.budgetItems.bulkPut(state.budgetItems)
+    await offlineDb.budgetItems.bulkPut(legacyBudgetItems(state.budgetItems))
   },
 
   // ── Reservations ─────────────────────────────────────────────────────────
@@ -255,7 +256,7 @@ export const DEXIE_WRITERS: Partial<Record<TrekWsTripEventName, DexieWriter>> = 
       .filter(key => state.assignments[key].some(a => names(a.participants, id)))
       .map(Number)
     await Promise.all([
-      offlineDb.budgetItems.bulkPut(state.budgetItems.filter(i => names(i.members, id))),
+      offlineDb.budgetItems.bulkPut(legacyBudgetItems(state.budgetItems.filter(i => !i.family_exact && names(i.members, id)))),
       offlineDb.reservations.bulkPut(state.reservations.filter(r => names(r.travelers, id))),
       offlineDb.packingItems.bulkPut(state.packingItems.filter(i => names(i.recipients, id) || names(i.contributors, id))),
       ...dayIds.map(dayId => _writeDayToDb(dayId, state)),
@@ -541,7 +542,7 @@ export const STATE_APPLIERS: Partial<Record<TrekWsTripEventName, StateApplier>> 
   }),
   'budget:members-updated': (payload, state) => ({
     budgetItems: state.budgetItems.map(i =>
-      i.id === payload.itemId ? { ...i, members: payload.members as BudgetItemMember[], persons: payload.persons as number } : i
+      i.id === payload.itemId && !isExactBudgetItem(i) ? { ...legacyBudgetItem(i), members: payload.members as BudgetItemMember[], persons: payload.persons as number } : i
     ),
   }),
   'budget:member-paid-updated': (payload, state) => ({
@@ -647,6 +648,7 @@ export const STATE_APPLIERS: Partial<Record<TrekWsTripEventName, StateApplier>> 
     const { id, username } = member
     return {
       budgetItems: patchRows(state.budgetItems, item => {
+        if(isExactBudgetItem(item)) return item
         const members = withName(item.members, id, username)
         return members === item.members ? item : { ...item, members }
       }),
@@ -742,6 +744,12 @@ const STAY_REFRESH_EVENTS = new Set<string>([
  */
 export function handleRemoteEvent(set: SetState, get: GetState, event: WebSocketEvent): void {
   const { type, ...payload } = event
+  if (get().familyCosts && type.startsWith('budget:')) {
+    const trip=get().trip?.id;
+    if(trip) void get().loadBudgetItems(trip).catch(()=>undefined);
+    return;
+  }
+
 
   // Snapshot before set(): the trip:updated case below replaces state.trip, so a
   // date-change check made after it would compare the new trip against itself.

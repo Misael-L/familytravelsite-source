@@ -884,5 +884,6 @@ const admin: TranslationStrings = {
   'admin.familyMaps.missingCredential':
     'That map still needs its family credential, or disable it before clearing the key.',
   'admin.familyMaps.clearCredentialConfirm': 'Clear this key and disable maps that require it?',
+  'admin.familyExport.tooLarge': 'This export is too large to prepare. No data was removed.',
 };
 export default admin;

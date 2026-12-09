@@ -1,0 +1,60 @@
+{
+  "format": "family.expense-planning285-sql.v1",
+  "complete": true,
+  "states": {
+    "initial": {
+      "format": "family.expense-planning-state.v1",
+      "desired": {
+        "format": "family.expense-planning-desired.v1",
+        "day_count": null,
+        "person_count": null
+      },
+      "expense_id": "d688c857-a575-4ce3-94f0-3342d526eb61",
+      "planning_revision": "0"
+    },
+    "first": {
+      "format": "family.expense-planning-state.v1",
+      "desired": {
+        "format": "family.expense-planning-desired.v1",
+        "day_count": 3,
+        "person_count": 2
+      },
+      "expense_id": "d688c857-a575-4ce3-94f0-3342d526eb61",
+      "planning_revision": "1"
+    },
+    "after_ABA": {
+      "format": "family.expense-planning-state.v1",
+      "desired": {
+        "format": "family.expense-planning-desired.v1",
+        "day_count": 3,
+        "person_count": 2
+      },
+      "expense_id": "d688c857-a575-4ce3-94f0-3342d526eb61",
+      "planning_revision": "3"
+    },
+    "cleared": {
+      "format": "family.expense-planning-state.v1",
+      "desired": {
+        "format": "family.expense-planning-desired.v1",
+        "day_count": null,
+        "person_count": null
+      },
+      "expense_id": "d688c857-a575-4ce3-94f0-3342d526eb61",
+      "planning_revision": "4"
+    },
+    "maximum": {
+      "format": "family.expense-planning-state.v1",
+      "desired": {
+        "format": "family.expense-planning-desired.v1",
+        "day_count": 2147483647,
+        "person_count": 2147483647
+      },
+      "expense_id": "d688c857-a575-4ce3-94f0-3342d526eb61",
+      "planning_revision": "5"
+    }
+  },
+  "synthetic_only": true,
+  "checks_count": 40,
+  "schema": 285,
+  "source_migration_sha256": "892516a261c0d3fd145cae77db0741616b503ce9b78d18c91d5f35a1c5ad3970"
+}

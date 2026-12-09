@@ -1,3 +1,6 @@
+import { expenseReadQualificationEnabled } from './expenseReadQualification';
+import { createFamilyExpenseReader } from './expenseRead';
+import { projectExactExpenses } from './exactExpenseProjection';
 import { FamilyApiError } from './errors';
 import { FamilyIdentityRegistry } from './identity';
 import * as capabilities from './legacy/data/supabase/capabilities';
@@ -101,6 +104,7 @@ function staleContext() {
 
 /** The only owner of canonical records used by the copied frontend and preserved map. */
 export class FamilyFrontendRepository {
+  private exactExpenseRead: ReturnType<typeof createFamilyExpenseReader> | undefined;
   private sessionTask: Promise<FamilySession> | null = null;
   private scope: string | null = null;
   private generation = 0;
@@ -571,6 +575,19 @@ export class FamilyFrontendRepository {
     const context = await this.tripContext(value),
       { tripId } = context;
     context.assertCurrent();
+    if (expenseReadQualificationEnabled()) {
+      this.exactExpenseRead ??= createFamilyExpenseReader(this);
+      const financial = await this.exactExpenseRead(tripId);
+      try {
+        const travelers = await this.readers.listTripTravelers(tripId);
+        await financial.fence();
+        const names = new Map(travelers.map((t) => [t.personId, t.displayName]));
+        const items = projectExactExpenses(financial.snapshot, await this.views(), names);
+        return { items, familyExpenseSnapshot: financial.snapshot };
+      } finally {
+        await financial.fence();
+      }
+    }
     return this.resource(tripId, 'expenses', async () => {
       const [rows, v, travelers] = await Promise.all([
         this.readers.expenses.listTripExpenses(tripId),

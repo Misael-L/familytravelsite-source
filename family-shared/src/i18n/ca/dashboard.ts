@@ -1,6 +1,21 @@
 import type { TranslationStrings } from '../types';
 
 const dashboard: TranslationStrings = {
+  'dashboard.confirm.copy.removal.omits':
+    'Assignacions personals, rebuts, pagaments, rutes per carretera, excursions i Diari.',
+  'dashboard.confirm.copy.removal.history':
+    'Les eliminacions i revisions anteriors de despeses es conserven com a historial d’origen immutable. No es tornen a executar.',
+  'dashboard.confirm.copy.planning.cancellation_pending': 'Cancel·lació pendent',
+  'dashboard.confirm.copy.planning.cancellation_pendingText':
+    'La cancel·lació no està confirmada. Consulta el resultat desat; aquesta sol·licitud no es tornarà a enviar.',
+  'dashboard.confirm.copy.planning.cancelled': 'Còpia aturada',
+  'dashboard.confirm.copy.planning.cancelledText':
+    'Aquesta sol·licitud s’ha cancel·lat i no pot crear un viatge nou. El seu historial continua desat.',
+  'dashboard.confirm.copy.planning.cancel': 'Atura la còpia desada',
+  'dashboard.confirm.copy.planning.unknown':
+    'No hi ha cap resultat confirmat disponible. La sol·licitud desada continua intacta.',
+  'dashboard.confirm.copy.planning.includes':
+    'Dates i dies del viatge, llocs i reserves, equipatge compartit, tasques i noves estimacions de pressupost amb els nombres de persones i dies desats.',
   'dashboard.title': 'Els meus viatges',
   'dashboard.subtitle.loading': 'Carregant viatges...',
   'dashboard.subtitle.trips': '{count} viatges ({archived} arxivats)',

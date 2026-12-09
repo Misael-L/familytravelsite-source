@@ -5,14 +5,15 @@ import { buildBudgetItem, buildTrip } from '../../../tests/helpers/factories';
 import { resetAllStores } from '../../../tests/helpers/store';
 import { clearExchangeRateCache } from '../../hooks/useExchangeRates';
 import { useTripStore, type TripStoreState } from '../../store/tripStore';
-import type { BudgetItem } from '../../types';
+import type { LegacyBudgetItem as BudgetItem } from '../../types';
 import { localToday } from '../Planner/today';
 import type { TripMember } from './BudgetPanelMemberChips';
 import type { ExpensePrefill } from './CostsPanel';
-import { saveWithReceipts } from './receiptUploads';
+import { ReceiptSaveUnconfirmed, saveWithReceipts } from './receiptUploads';
 import { useExpenseForm } from './useExpenseForm';
 
-vi.mock('./receiptUploads', () => ({
+vi.mock('./receiptUploads', async (original) => ({
+  ...(await original<typeof import('./receiptUploads')>()),
   saveWithReceipts: vi.fn(
     async (_tripId: number, _files: File[], _id: number | null, save: (ids: number[]) => unknown) => ({
       result: await save([]),
@@ -96,7 +97,7 @@ beforeEach(() => {
   } as unknown as Partial<TripStoreState>);
   addToast = vi.fn();
   (window as unknown as { __addToast: unknown }).__addToast = addToast;
-  vi.mocked(saveWithReceipts).mockClear();
+  vi.mocked(saveWithReceipts).mockReset().mockImplementation(async (_tripId, _files, _id, write) => ({ result: await write([]), stuckIds: [] }));
 });
 
 afterEach(() => {
@@ -488,16 +489,50 @@ describe('useExpenseForm: saving', () => {
     });
   });
 
-  it('FE-BUDGET-EXPFORM-018: a failed save says why; a receipt it could not take back is counted', async () => {
+  it('FE-BUDGET-EXPFORM-018: an unconfirmed save holds the form and preserves picked files', async () => {
     const { result, onSaved } = setup();
     fill(result, 'Dinner', '40');
     vi.mocked(saveWithReceipts).mockRejectedValueOnce(new Error('offline'));
     await save(result);
-    vi.mocked(saveWithReceipts).mockRejectedValueOnce(Object.assign(new Error('x'), { stuckReceiptIds: [5, 6] }));
+    const photo = new File(['bill'], 'bill.jpg', { type: 'image/jpeg' });
+    act(() => result.current.handleReceiptFileSelect([photo]));
+    vi.mocked(saveWithReceipts).mockRejectedValueOnce(new ReceiptSaveUnconfirmed('save', [5, 6], new Error('lost reply')));
     await save(result);
-    expect(errorToasts()).toEqual(['common.unknownError', 'costs.receiptLeftBehind']);
+    expect(errorToasts()).toEqual(['common.unknownError', 'costs.saveUnconfirmed']);
+    expect(result.current.saveProblem).toBe('save');
+    expect(result.current.valid).toBe(false);
+    expect(result.current.pendingReceiptFiles).toEqual([photo]);
+    const staleSave = result.current.save;
+    await act(async () => { await staleSave(); await result.current.save(); });
+    expect(saveWithReceipts).toHaveBeenCalledTimes(2);
     expect(onSaved).not.toHaveBeenCalled();
     expect(result.current.saving).toBe(false);
+  });
+
+  it('an unknown upload holds the form even when a picked receipt is removed', async () => {
+    const { result } = setup();
+    fill(result, 'Dinner', '40');
+    const photo = new File(['bill'], 'bill.jpg', { type: 'image/jpeg' });
+    act(() => result.current.handleReceiptFileSelect([photo]));
+    vi.mocked(saveWithReceipts).mockRejectedValueOnce(new ReceiptSaveUnconfirmed('upload', [], new Error('lost')));
+    await save(result);
+    expect(result.current.saveProblem).toBe('upload');
+    act(() => result.current.handleRemovePendingReceipt(0));
+    expect(result.current.valid).toBe(false);
+    await save(result);
+    expect(saveWithReceipts).toHaveBeenCalledTimes(1);
+    expect(addBudgetItem).not.toHaveBeenCalled();
+  });
+
+  it('a confirmed save cannot be submitted again when its close callback fails', async () => {
+    const onSaved = vi.fn(() => { throw new Error('close failed'); });
+    const { result } = renderHook(() => useExpenseForm({ tripId: 7, base: 'EUR', people: PEOPLE, me: 1, editing: null, onSaved }));
+    fill(result, 'Dinner', '40');
+    await save(result);
+    await save(result);
+    expect(addBudgetItem).toHaveBeenCalledTimes(1);
+    expect(onSaved).toHaveBeenCalledTimes(1);
+    expect(result.current.saveProblem).toBeNull();
   });
 
   it('FE-BUDGET-EXPFORM-019: the phone stays busy after a save that went through and frees itself after a failure', async () => {
@@ -511,7 +546,7 @@ describe('useExpenseForm: saving', () => {
     expect(result.current.saving).toBe(true);
   });
 
-  it('FE-BUDGET-EXPFORM-020: a save while one is out is dropped on the phone and sent again on the desktop; an invalid one never', async () => {
+  it('FE-BUDGET-EXPFORM-020: both shells refuse another save while one is out, including before rerender', async () => {
     const pending = (() => new Promise(() => {})) as unknown as typeof saveWithReceipts;
     vi.mocked(saveWithReceipts)
       .mockImplementationOnce(pending)
@@ -535,11 +570,11 @@ describe('useExpenseForm: saving', () => {
     act(() => {
       void desktop.result.current.save();
     });
-    expect(saveWithReceipts).toHaveBeenCalledTimes(3);
+    expect(saveWithReceipts).toHaveBeenCalledTimes(2);
 
     const invalid = setup();
     await save(invalid.result);
-    expect(saveWithReceipts).toHaveBeenCalledTimes(3);
+    expect(saveWithReceipts).toHaveBeenCalledTimes(2);
   });
 
   it('FE-BUDGET-EXPFORM-021: the phone sends everyone a ticket line names too, so the shares add up to the total (#1382)', async () => {

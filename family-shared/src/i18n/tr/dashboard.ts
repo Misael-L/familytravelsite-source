@@ -1,6 +1,21 @@
 import type { TranslationStrings } from '../types';
 
 const dashboard: TranslationStrings = {
+  'dashboard.confirm.copy.removal.omits':
+    'Kişisel atamalar, makbuzlar, ödemeler, yol gezisi rotaları, turlar ve Günlük.',
+  'dashboard.confirm.copy.removal.history':
+    'Önceki gider silme ve inceleme işlemleri, değiştirilemeyen kaynak geçmişi olarak saklanır. Yeniden gerçekleştirilmezler.',
+  'dashboard.confirm.copy.planning.cancellation_pending': 'İptal bekleniyor',
+  'dashboard.confirm.copy.planning.cancellation_pendingText':
+    'İptal onaylanmadı. Kaydedilen sonucu kontrol edin; bu istek yeniden gönderilmeyecek.',
+  'dashboard.confirm.copy.planning.cancelled': 'Kopyalama durduruldu',
+  'dashboard.confirm.copy.planning.cancelledText':
+    'Bu istek iptal edildi ve yeni bir seyahat oluşturamaz. Geçmişi kayıtlı kalır.',
+  'dashboard.confirm.copy.planning.cancel': 'Kayıtlı kopyalamayı durdur',
+  'dashboard.confirm.copy.planning.unknown':
+    'Onaylanmış bir sonuç yok. Kayıtlı isteğiniz olduğu gibi korunuyor.',
+  'dashboard.confirm.copy.planning.includes':
+    'Seyahat tarihleri ve günleri, yerler ve rezervasyonlar, ortak eşya listeleri, görevler ve kayıtlı kişi/gün sayılarıyla yeni bütçe tahminleri.',
   'dashboard.title': 'Seyahatlerim',
   'dashboard.subtitle.loading': 'Seyahatler yükleniyor...',
   'dashboard.subtitle.trips': '{count} seyahat ({archived} arşivde)',

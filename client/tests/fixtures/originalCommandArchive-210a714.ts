@@ -1,0 +1,311 @@
+// Frozen v12 recovery-journal reader from 210a71423350febf919b91730c0b8ab913ba4f75. Only the type-import path changes.
+import type { QueuedMutation, SyncMeta } from '../../src/db/offlineDb';
+/** Reuse the established preservation key so older clients retain unknown v2 journals. */
+export const ORIGINAL_COMMAND_ARCHIVE_KEY = -4;
+export const ORIGINAL_COMMAND_ARCHIVE_MAX_ROWS = 1000;
+export const ORIGINAL_COMMAND_ARCHIVE_MAX_BYTES = 24 * 1024 * 1024;
+export type OriginalCommandEntry = {
+  id: string;
+  row: QueuedMutation;
+  row_sha256: string;
+  state: 'pending' | 'committed' | 'cancelled';
+  proof: unknown;
+};
+export type OriginalCommandDomain =
+  | 'booking_creation'
+  | 'transport_route'
+  | 'transport_document'
+  | 'transport_conversion'
+  | 'stay_management'
+  | 'booking_units'
+  | 'booking_unit_reviews'
+  | 'booking_lifecycle'
+  | 'plan_governance'
+  | 'file_selection';
+type Domains = Record<OriginalCommandDomain, OriginalCommandEntry[]>;
+const emptyDomains = (): Domains => ({
+  booking_creation: [],
+  transport_route: [],
+  transport_document: [],
+  transport_conversion: [],
+  stay_management: [],
+  booking_units: [],
+  booking_unit_reviews: [],
+  booking_lifecycle: [],
+  plan_governance: [],
+  file_selection: [],
+});
+const object = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
+function validEntries(value: unknown, lifecycle = false): value is OriginalCommandEntry[] {
+  return (
+    Array.isArray(value) &&
+    value.length <= ORIGINAL_COMMAND_ARCHIVE_MAX_ROWS &&
+    Object.keys(value).length === value.length &&
+    value.every(
+      (e: unknown) =>
+        object(e) &&
+        Object.keys(e).sort().join(',') === 'id,proof,row,row_sha256,state' &&
+        typeof e.id === 'string' &&
+        typeof e.row_sha256 === 'string' &&
+        /^[a-f0-9]{64}$/.test(e.row_sha256) &&
+        object(e.row) &&
+        e.row.id === e.id &&
+        ['pending', 'committed', 'cancelled'].includes(String(e.state)) &&
+        (e.state === 'pending'
+          ? e.proof === null ||
+            (lifecycle &&
+              object(e.proof) &&
+              Object.keys(e.proof).sort().join(',') === 'format,previous_outcome' &&
+              e.proof.format === 'family.booking-lifecycle-cancellation.v1' &&
+              object(e.proof.previous_outcome))
+          : object(e.proof))
+    )
+  );
+}
+const archiveFields = new Map<string, readonly OriginalCommandDomain[]>([
+  ['family.original-command-archive.v2', ['booking_creation', 'transport_route']],
+  ['family.original-command-archive.v3', ['booking_creation', 'transport_route', 'transport_document']],
+  [
+    'family.original-command-archive.v4',
+    ['booking_creation', 'transport_route', 'transport_document', 'transport_conversion'],
+  ],
+  [
+    'family.original-command-archive.v5',
+    ['booking_creation', 'transport_route', 'transport_document', 'transport_conversion', 'stay_management'],
+  ],
+  [
+    'family.original-command-archive.v6',
+    [
+      'booking_creation',
+      'transport_route',
+      'transport_document',
+      'transport_conversion',
+      'stay_management',
+      'booking_units',
+    ],
+  ],
+  [
+    'family.original-command-archive.v7',
+    [
+      'booking_creation',
+      'transport_route',
+      'transport_document',
+      'transport_conversion',
+      'stay_management',
+      'booking_units',
+      'booking_unit_reviews',
+    ],
+  ],
+]);
+const bookingArchiveFields: readonly OriginalCommandDomain[] = [
+  'booking_creation',
+  'transport_route',
+  'transport_document',
+  'transport_conversion',
+  'stay_management',
+  'booking_units',
+  'booking_unit_reviews',
+];
+archiveFields.set('family.original-command-archive.v8', bookingArchiveFields);
+archiveFields.set('family.original-command-archive.v9', bookingArchiveFields);
+archiveFields.set('family.original-command-archive.v10', [...bookingArchiveFields, 'booking_lifecycle']);
+archiveFields.set('family.original-command-archive.v11', [
+  ...bookingArchiveFields,
+  'booking_lifecycle',
+  'plan_governance',
+]);
+archiveFields.set('family.original-command-archive.v12',[...bookingArchiveFields,'booking_lifecycle','plan_governance','file_selection']);
+function governanceDomains(domains:Domains){const {file_selection:_files,...legacy}=domains;return legacy;}
+function lifecycleDomains(domains: Domains) {
+  const { plan_governance: _governance, file_selection:_files, ...legacy } = domains;
+  return legacy;
+}
+function legacyDomains(domains: Domains) {
+  const { booking_lifecycle: _lifecycle, plan_governance: _governance, file_selection:_files, ...legacy } = domains;
+  return legacy;
+}
+function archiveDomains(a: Record<string, unknown>): Domains | null {
+  if (a.format === 'family.booking-creation-archive.v1') {
+    return Object.keys(a).sort().join(',') === 'entries,format' && validEntries(a.entries)
+      ? { ...emptyDomains(), booking_creation: a.entries }
+      : null;
+  }
+  const fields = archiveFields.get(typeof a.format === 'string' ? a.format : '');
+  if (
+    !fields ||
+    Object.keys(a).sort().join(',') !== ['format', ...fields].sort().join(',') ||
+    !fields.every((key) =>
+      validEntries(
+        a[key],
+        ['family.original-command-archive.v10', 'family.original-command-archive.v11','family.original-command-archive.v12'].includes(String(a.format)) &&
+          key === 'booking_lifecycle'
+      )
+    )
+  )
+    return null;
+  const result = emptyDomains();
+  for (const key of fields) result[key] = a[key] as OriginalCommandEntry[];
+  return result;
+}
+/** Each protocol additionally verifies its own body, terminal proof and lossless row hash. */
+export function originalCommandDomains(meta: unknown): Domains | null {
+  if (meta === undefined) return emptyDomains();
+  if (!metadataHeader(meta)) return null;
+  const a = meta.familyBookingCreationArchive;
+  if (!object(a)) return null;
+  const result = archiveDomains(a);
+  if (!result) return null;
+  const rows = Object.values(result).flat();
+  if (rows.length > ORIGINAL_COMMAND_ARCHIVE_MAX_ROWS || new Set(rows.map((e) => e.id)).size !== rows.length)
+    return null;
+  try {
+    if (new TextEncoder().encode(JSON.stringify(meta)).length > ORIGINAL_COMMAND_ARCHIVE_MAX_BYTES) return null;
+  } catch {
+    return null;
+  }
+  return result;
+}
+export function originalCommandPending(meta: unknown): boolean {
+  const domains = originalCommandDomains(meta);
+  return domains === null || Object.values(domains).some((entries) => entries.some((e) => e.state === 'pending'));
+}
+export function originalCommandBlocks(meta: unknown, operation: string): boolean {
+  const domains = originalCommandDomains(meta);
+  return (
+    domains === null ||
+    Object.values(domains).some((entries) => entries.some((e) => e.state === 'pending' || e.id === operation))
+  );
+}
+export function originalCommandCount(meta: unknown, rows: readonly QueuedMutation[] = []): number {
+  const domains = originalCommandDomains(meta);
+  return domains === null
+    ? 1
+    : Object.values(domains)
+        .flat()
+        .filter((e) => !rows.some((r) => r.id === e.id)).length;
+}
+function priorArchiveFormat(meta: unknown) {
+  return object(meta) && object(meta.familyBookingCreationArchive)
+    ? meta.familyBookingCreationArchive.format
+    : undefined;
+}
+function ordinaryArchiveRequired(domains: Domains, prior: unknown) {
+  return (
+    prior === 'family.original-command-archive.v8' ||
+    [...domains.booking_units, ...domains.booking_unit_reviews].some((e) => (e.row.schemaVersion ?? 0) >= 9)
+  );
+}
+function legacyArchive(
+  domains: Domains,
+  prior: unknown,
+  domain: OriginalCommandDomain,
+  entries: OriginalCommandEntry[]
+) {
+  return domain === 'booking_unit_reviews' ||
+    domains.booking_unit_reviews.length > 0 ||
+    prior === 'family.original-command-archive.v7'
+    ? { format: 'family.original-command-archive.v7', ...legacyDomains(domains) }
+    : domain === 'booking_units' || domains.booking_units.length > 0 || prior === 'family.original-command-archive.v6'
+      ? {
+          format: 'family.original-command-archive.v6',
+          booking_creation: domains.booking_creation,
+          transport_route: domains.transport_route,
+          transport_document: domains.transport_document,
+          transport_conversion: domains.transport_conversion,
+          stay_management: domains.stay_management,
+          booking_units: domains.booking_units,
+        }
+      : domain === 'stay_management' ||
+          domains.stay_management.length > 0 ||
+          prior === 'family.original-command-archive.v5'
+        ? {
+            format: 'family.original-command-archive.v5',
+            booking_creation: domains.booking_creation,
+            transport_route: domains.transport_route,
+            transport_document: domains.transport_document,
+            transport_conversion: domains.transport_conversion,
+            stay_management: domains.stay_management,
+          }
+        : domain === 'transport_conversion' ||
+            prior === 'family.original-command-archive.v4' ||
+            domains.transport_conversion.length > 0
+          ? {
+              format: 'family.original-command-archive.v4',
+              booking_creation: domains.booking_creation,
+              transport_route: domains.transport_route,
+              transport_document: domains.transport_document,
+              transport_conversion: domains.transport_conversion,
+            }
+          : domain === 'transport_document' ||
+              prior === 'family.original-command-archive.v3' ||
+              domains.transport_document.length > 0
+            ? {
+                format: 'family.original-command-archive.v3',
+                booking_creation: domains.booking_creation,
+                transport_route: domains.transport_route,
+                transport_document: domains.transport_document,
+              }
+            : domain === 'booking_creation' && domains.transport_route.length === 0
+              ? { format: 'family.booking-creation-archive.v1', entries }
+              : {
+                  format: 'family.original-command-archive.v2',
+                  booking_creation: domains.booking_creation,
+                  transport_route: domains.transport_route,
+                };
+}
+/** Merge one domain without normalizing or rewriting another protocol's original. */
+export function originalCommandMetadata(
+  meta: unknown,
+  domain: OriginalCommandDomain,
+  entries: OriginalCommandEntry[]
+): SyncMeta {
+  const domains = originalCommandDomains(meta);
+  if (!domains) throw new Error('Original command preservation journal is unsupported. Nothing was removed.');
+  domains[domain] = entries;
+  const prior = priorArchiveFormat(meta);
+  const conversion =
+    prior === 'family.original-command-archive.v9' ||
+    [...domains.booking_units, ...domains.booking_unit_reviews].some((e) => (e.row.schemaVersion ?? 0) >= 17);
+  const lifecycle =
+    domain === 'booking_lifecycle' ||
+    prior === 'family.original-command-archive.v10' ||
+    domains.booking_lifecycle.length > 0;
+  const governance =
+    domain === 'plan_governance' ||
+    prior === 'family.original-command-archive.v11' ||
+    domains.plan_governance.length > 0;
+  const files=domain==='file_selection'||prior==='family.original-command-archive.v12'||domains.file_selection.length>0;
+  const archive = files ? {format:'family.original-command-archive.v12',...domains}: governance
+    ? { format: 'family.original-command-archive.v11', ...governanceDomains(domains) }
+    : lifecycle
+      ? { format: 'family.original-command-archive.v10', ...lifecycleDomains(domains) }
+      : conversion
+        ? { format: 'family.original-command-archive.v9', ...legacyDomains(domains) }
+        : ordinaryArchiveRequired(domains, prior)
+          ? { format: 'family.original-command-archive.v8', ...legacyDomains(domains) }
+          : legacyArchive(domains, prior, domain, entries);
+  const result: SyncMeta = {
+    tripId: ORIGINAL_COMMAND_ARCHIVE_KEY,
+    status: 'idle',
+    lastSyncedAt: null,
+    tilesBbox: null,
+    filesCachedCount: 0,
+    familyBookingCreationArchive: archive,
+  };
+  if (!originalCommandDomains(result))
+    throw new Error('Original command preservation journal exceeds its bound. Nothing was removed.');
+  return result;
+}
+
+function metadataHeader(meta: unknown): meta is Record<string, unknown> {
+  return !(
+    !object(meta) ||
+    Object.keys(meta).sort().join(',') !==
+      'familyBookingCreationArchive,filesCachedCount,lastSyncedAt,status,tilesBbox,tripId' ||
+    meta.tripId !== ORIGINAL_COMMAND_ARCHIVE_KEY ||
+    meta.lastSyncedAt !== null ||
+    meta.status !== 'idle' ||
+    meta.tilesBbox !== null ||
+    meta.filesCachedCount !== 0
+  );
+}

@@ -1,3 +1,6 @@
+import {act} from '../../../tests/helpers/render';
+import {useSettingsStore} from '../../store/settingsStore';
+import {activateFamilyFrontend} from './runtime';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '../../../tests/helpers/render';
 import { resetAllStores } from '../../../tests/helpers/store';
@@ -43,6 +46,7 @@ beforeEach(() => {
 afterEach(() => cleanup());
 
 async function mount() {
+  activateFamilyFrontend();
   return render(<FamilyPlannerTaskRecovery problem={{ current: () => current, retry: reload }} recovery={recovery} />);
 }
 it('rediscovers cancelled list restores after unmount without using local settled state', async () => {
@@ -108,6 +112,15 @@ it('does not show a saved replacement on failed authenticated discovery', async 
     throw Error('Current permission refused');
   };
   await mount();
-  await screen.findByText('Current permission refused');
+  await screen.findByText('This recovery action could not be confirmed. Inspect or export the saved original before trying again.');
+  expect(screen.queryByText('Current permission refused')).toBeNull();
   expect(screen.queryByRole('button', { name: /Prepare new restore/ })).not.toBeInTheDocument();
+});
+
+it('relabels a prepared parent restore without another prepare and keeps the literal parent name',async()=>{
+ const name='A$&B العربية';if(!task?.parents)throw Error('Missing parent fixture');task.parents.list=async()=>[{id:'bag',name}];await mount();
+ fireEvent.click(await screen.findByRole('button',{name:'Find parent bag'}));fireEvent.click(await screen.findByRole('button',{name:'Restore parent bag · '+name}));
+ await screen.findByRole('alertdialog',{name:'Restore parent bag '+name+'?'});expect(prepareParent).toHaveBeenCalledOnce();expect(parent).not.toHaveBeenCalled();
+ act(()=>useSettingsStore.getState().setLanguageTransient('es'));await screen.findByRole('alertdialog',{name:'¿Restaurar la bolsa principal '+name+'?'});
+ expect(prepareParent).toHaveBeenCalledOnce();expect(parent).not.toHaveBeenCalled();fireEvent.click(screen.getByRole('button',{name:'Conservar intento actual'}));expect(parent).not.toHaveBeenCalled();
 });

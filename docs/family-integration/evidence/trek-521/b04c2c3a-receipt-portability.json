@@ -1,0 +1,67 @@
+{
+  "format": "family.receipt-portability-server-evidence.v1",
+  "unit": "B04c2c3a",
+  "unit_complete_locally": true,
+  "parent_B04c2c3_complete": false,
+  "parent_B04c2c_complete": false,
+  "full_B04_complete": false,
+  "execution_ready": false,
+  "new_application_grants": false,
+  "normal_financial_admission": false,
+  "production_changed": false,
+  "source_basis": "6a5ac3fdeb64a93b3f831996ce44ff95e2908ba7",
+  "local_stage": "/private/tmp/family-receipt-portability263-9f76996cf0d52f36c3e8",
+  "qualification_receipt": "/private/tmp/family-receipt-portability263-9f76996cf0d52f36c3e8/proof.json",
+  "qualification_receipt_sha256": "cf7469c1b381d2a2881d2055d95cbb0efe899987c49380b1817f808ff422835e",
+  "actual_SQL_wire": "/private/tmp/family-receipt-portability263-9f76996cf0d52f36c3e8/synthetic-receipt-portability.json",
+  "actual_SQL_wire_sha256": "414c44301c4984e640d64e7dba2dcde453f79e67f85a72a3d7a95c87d961dbb1",
+  "validation": {
+    "receipt_portability_SQL_checks": 50,
+    "original_financial_SQL_checks": 87,
+    "original_receipt_command_SQL_checks": 56,
+    "SQL_checks_total": 193,
+    "source_boundary_tests": 49,
+    "original_data_projections": 321,
+    "original_rows": 306109,
+    "full_column_and_duplicate_multiplicity_preserved": true,
+    "roles_sequences_configurations_backup_preserved": true,
+    "injected_failure_atomic": true,
+    "unused_rollback_exact": true,
+    "used_admitted_dependent_later_and_retained_job_rollback_refused": true,
+    "existing_routine_owners_and_ACLs_preserved": true,
+    "temporary_RAM_database_removed": true
+  },
+  "source_sha256": {
+    "supabase/migrations/20261206111745_family_receipt_portability.sql": "c4190cc6d4adbe95b33995600eab861fbf14018cc04ca2bc5585e9ce7bf98f7f",
+    "supabase/rollback_family_receipt_portability.sql": "ea00fce8dbb7fbd3676f73e3603e88c3490441d465ac8ae1fb0398057ce5947d",
+    "supabase/tests/receipt_portability263.sql": "3ee4b79f8fbac00556b7450d4007de3499c63f53a842c7c09a316a4f755ad78c",
+    "supabase/tests/receipt_portability263_qualification.py": "e02751573bdb43a8ae0f9e2364de66c3d138f7c48d11a79e928b6a51d5a3395f",
+    "docs/backend-origin/release263-migrations.json": "03058d0d2f12665434268ecabe63487090eb8054e0312a137931bf14fc8f4d6a"
+  },
+  "qualification_source_manifest_files": 86,
+  "qualification_sources_unchanged": true,
+  "failed_attempts": [
+    {
+      "stage": "/private/tmp/family-receipt-portability263-b4d0510e85bdc8138084",
+      "promoted": false,
+      "cleanup_complete": true
+    },
+    {
+      "stage": "/private/tmp/family-receipt-portability263-1ad230e7901e01cdd307",
+      "promoted": false,
+      "cleanup_complete": true
+    },
+    {
+      "stage": "/private/tmp/family-receipt-portability263-2d5b693759aaf3a41f68",
+      "promoted": false,
+      "cleanup_complete": true
+    }
+  ],
+  "limits": [
+    "Owned offline full-data RAM restore with modeled Auth and Storage catalog rows; no real GoTrue/Storage HTTP, browser, managed-platform restore or hosted calls for schema263.",
+    "Only server copy/export/retention contracts are qualified. The canonical SDK currently refuses format3. Reader/host integration and local recovery-file portability remain B04c2c3b; compound upload/save and actual services/browser acceptance remain B04c2c3c.",
+    "Managed exports contain exact financial data, current receipt associations, requester-owned history/holds and existing file_inventory metadata. They do not contain Storage bytes or signed URLs.",
+    "No new application grant, native admission, deployment or source publication. Stored production remains schema252/Cloudflare ba5c7ff6 and was not freshly inspected. Financial migrations253-263 remain uninstalled.",
+    "TREK v5.2.2 remains deferred; B04c2c3 and B04 remain incomplete. Ordinary Costs admission still requires B04e."
+  ]
+}

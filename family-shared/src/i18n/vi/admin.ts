@@ -665,5 +665,6 @@ const admin: TranslationStrings = {
   'admin.familyMaps.missingCredential':
     'Bản đồ đó vẫn cần thông tin xác thực của gia đình, hoặc hãy tắt trước khi xóa khóa.',
   'admin.familyMaps.clearCredentialConfirm': 'Xóa khóa này và tắt các bản đồ cần nó?',
+  'admin.familyExport.tooLarge': 'Dữ liệu xuất quá lớn để chuẩn bị. Không có dữ liệu nào bị xóa.',
 };
 export default admin;

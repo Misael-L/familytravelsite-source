@@ -98,7 +98,7 @@ describe('CopyTripDialog', () => {
   it('keeps the Family retry in the same dialog and blocks confirmation while saving', () => {
     const { onClose, onConfirm, rerender } = setup({ familyCopy: true })
 
-    expect(screen.getByText('Budget items')).toBeInTheDocument()
+    expect(screen.getByText('Budget items (splits and payments reset)')).toBeInTheDocument()
     expect(screen.getByText('Road trip routes, tours & Journal')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Copy trip' }))
     expect(onConfirm).toHaveBeenCalledOnce()

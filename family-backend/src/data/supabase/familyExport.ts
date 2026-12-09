@@ -126,3 +126,7 @@ export async function getFamilyExportDownload(familyId: string, jobId: string): 
 export function isActiveExportJob(status: FamilyExportJobStatus): boolean {
   return status === 'queued' || status === 'processing'
 }
+
+// Portability document readers are data-only; they never restore or replay commands.
+export { parseFamilyFinancialExport, readFamilyExportDocument } from '../../lib/exports/familyFinancialExport'
+export type { ExactFamilyFinancialExport } from '../../lib/exports/familyFinancialExport'

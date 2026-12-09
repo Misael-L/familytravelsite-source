@@ -1,4 +1,5 @@
 import { cleanup } from '@testing-library/react';
+import fxWire from '../../../../family-backend/tests/expenseFxPublicationSqlFixture.json';
 import { invalidateOfflineSession } from '../../db/offlineDb';
 // FE-COSTS-2604-001 to -004: the summary footers and won amounts in the Costs panel (#2604)
 import userEvent from '@testing-library/user-event';
@@ -59,6 +60,24 @@ describe('CostsPanel: summary footers and won amounts (#2604)', () => {
         { user_id: 2, username: 'bob' },
       ],
     });
+
+  it('shows a Family expense in its historical target with the recorded rate basis', async () => {
+    seedStore(useSettingsStore, { settings: { ...useSettingsStore.getState().settings, default_currency: 'USD' } });
+    mount([
+      expense({
+        id: 607,
+        name: 'Family FX dinner',
+        currency: 'EUR',
+        total_price: 10.01,
+        exchange_rate: 1.25,
+        family_fx: fxWire.records.direct_save_ack.state_after.fx as never,
+      }),
+    ]);
+    await screen.findByText('Family FX dinner');
+    expect(screen.getByLabelText('Exchange rate basis')).toHaveTextContent('1 EUR = 1.25000000 USD');
+    expect(screen.getByLabelText('Exchange rate basis')).toHaveTextContent('Manual rate');
+    expect(screen.getAllByText('$12.51').length).toBeGreaterThan(0);
+  });
 
   it('FE-COSTS-2604-001: the outstanding card says settled up only once no payment is left to make', async () => {
     mount([owedByBob()], {

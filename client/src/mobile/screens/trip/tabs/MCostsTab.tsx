@@ -1,3 +1,8 @@
+import { legacyBudgetItem, legacyBudgetItems } from '../../../../utils/exactBudget'
+import { FamilyCostsView } from '../../../../components/Budget/FamilyCostsView';
+import { useTripStore } from '../../../../store/tripStore';
+import { FamilyFxExpenseReview } from '../../../../integrations/family/FamilyFxExpenseReview';
+import { FamilyFxBasis } from '../../../../components/Budget/FamilyFxBasis';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import {
   AlertCircle, ArrowDown, ArrowLeftRight, ArrowRight, ArrowUp, Check, ChevronDown, ChevronUp,
@@ -7,7 +12,6 @@ import MDancingTrek from '../../../components/MDancingTrek'
 import { useTranslation } from '../../../../i18n'
 import { formatMoney } from '../../../../utils/formatters'
 import { flowText } from '../../../../utils/flowText'
-import { openFile } from '../../../../utils/fileDownload'
 import MCostSheet from '../sheets/MCostSheet'
 import { ReceiptPreviewModal } from '../../../../components/Budget/ReceiptPreviewModal'
 import { useCostsLedger } from '../../../../components/Budget/useCostsLedger'
@@ -15,7 +19,7 @@ import { useExpenseLinks } from '../../../../components/Budget/useExpenseLinks'
 import { finalBudgetFor, finalBudgetSources, formerParticipantRows, paidByUser, readUserNote } from '../../../../components/Budget/CostsPanel.helpers'
 import { catMeta, COST_CAT_META } from '../../../../components/Budget/costsCategories'
 import MConfirmSheet from '../../settings/MConfirmSheet'
-import { CountPill, TabPanes } from './tabChrome'
+import { CountPill, TabPanes, TabScroller } from './tabChrome'
 import { AddPaymentSheet, MemberAvatar } from './MCostsPayment'
 import { STATUS_COLOR, type MTabScreenProps } from './tabModel'
 import {
@@ -23,7 +27,7 @@ import {
   paymentAmount, paymentLineOf, tint, type CostsCtx, type CostsSettlement,
 } from '../../../../components/Budget/costsModel'
 import type { BudgetParticipantFinal } from '@trek/shared'
-import type { BudgetItem, BudgetItemReceipt } from '../../../../types'
+import type { LegacyBudgetItem as BudgetItem, BudgetItemReceipt } from '../../../../types'
 
 type TFn = (key: string, params?: Record<string, string | number>) => string
 
@@ -37,8 +41,13 @@ type TFn = (key: string, params?: Record<string, string | number>) => string
  * `ExpenseModal` unchanged; "Add payment" is a small local sheet (no mobile or
  * exported desktop equivalent existed for it).
  */
-export default function MCostsTab({ planner, shell }: MTabScreenProps) {
-  const { t, tripId, trip, tripMembers, budgetItems, days, toast } = planner
+export default function MCostsTab(props: MTabScreenProps) {
+  const exact = useTripStore(s => s.familyCosts);
+  return exact ? <TabScroller><FamilyCostsView tripId={props.planner.tripId} /></TabScroller> : <LegacyMCostsTab {...props} />;
+}
+function LegacyMCostsTab({ planner, shell }: MTabScreenProps) {
+  const { t, tripId, trip, tripMembers, budgetItems: rawBudgetItems, days, toast } = planner
+  const budgetItems=legacyBudgetItems(rawBudgetItems)
   const { locale } = useTranslation()
   const canEdit = planner.can('budget_edit', trip)
 
@@ -64,7 +73,7 @@ export default function MCostsTab({ planner, shell }: MTabScreenProps) {
   const [editingExpense, setEditingExpense] = useState<BudgetItem | null>(null)
   const [confirmDelete, setConfirmDelete] = useState<BudgetItem | null>(null)
   const [previewReceipts, setPreviewReceipts] = useState<{ receipts: BudgetItemReceipt[]; initialIndex: number } | null>(null)
-  useExpenseLinks(tripId, budgetItems, (e) => { if (canEdit) { setEditingExpense(e); setExpenseModalOpen(true) } })
+  useExpenseLinks(tripId, budgetItems, (e) => { if (canEdit) { setEditingExpense(legacyBudgetItem(e)); setExpenseModalOpen(true) } })
 
   const groups = useMemo(() => groupLedgerByDay(filtered, filteredSettlements), [filtered, filteredSettlements])
   const catKeys = useMemo(() => categoryFilterKeys(budgetItems), [budgetItems])
@@ -131,6 +140,7 @@ export default function MCostsTab({ planner, shell }: MTabScreenProps) {
   // a window with room for two panes, above them everywhere else.
   const summary = (
     <>
+      <FamilyFxExpenseReview tripId={tripId} people={tripMembers} />
       {/* Hero — "Total Trip Spend" (spec §3.1). Fixed dark card, both themes. */}
       <div className="rounded-[20px] p-4 shadow-[0_18px_44px_-18px_rgba(0,0,0,.5)]" style={{ background: '#15151A', color: '#F5F5F7' }}>
         <div className="font-geist text-[0.625rem] font-bold uppercase tracking-[.09em]" style={{ color: 'rgba(245,245,247,.55)' }}>
@@ -275,7 +285,7 @@ export default function MCostsTab({ planner, shell }: MTabScreenProps) {
       <div className="mt-2 rounded-2xl border border-[color:var(--m-rowbr)] bg-m-card p-[13px]">
         <div className="font-geist text-[0.625rem] font-bold uppercase tracking-[.09em] text-m-faint">{t('costs.finalBudget')}</div>
         {!settlementKnown ? (
-          <p className="py-[14px] text-center font-geist text-[0.71875rem] text-m-muted">{settlementError ? t('common.unknownError') : t('common.loading')}</p>
+          <p className="py-[14px] text-center font-geist text-[0.71875rem] text-m-muted">{settlementPlaceholder}</p>
         ) : finalPeople.map(p => {
           const row = finalBudgetFor(settlement?.finalBudgets || [], p)
           const open = expandedFinalId === p.id
@@ -619,6 +629,7 @@ function ExpenseRow({ item, ctx, base, locale, t, canEdit, onEdit, onDelete, onT
 
         <div className="flex items-center gap-[10px]">
           <div className="min-w-0 flex-1">
+            <FamilyFxBasis expense={item} />
             <div className="flex items-center gap-1.5 min-w-0">
               <span dir="auto" className="truncate text-[0.8125rem] font-bold text-m-ink">{item.name}</span>
               {(item.receipts || []).length > 0 && (

@@ -1,3 +1,4 @@
+import {activateFamilyFrontend} from './runtime';
 import 'fake-indexeddb/auto';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { canonicalTask, canonicalTaskScope, taskFixtureId as id } from '../../../tests/helpers/familyTasks';
@@ -331,17 +332,18 @@ describe('owned cold-entry task recovery without publishing a blocked snapshot',
   });
   it('the recovery surface offers explicit actions and fresh read only after confirmation', async () => {
     const retry = vi.fn().mockResolvedValue(undefined);
+    activateFamilyFrontend();
     render(
       <FamilyPlannerTaskRecovery
         problem={{ trip: scope.trip_id, current: () => current, message: 'Held', retry }}
         recovery={recovery}
       />
     );
-    const button = await screen.findByRole('button', { name: 'Check retained task save' });
+    const button = await screen.findByRole('button', { name: 'Check original save' });
     fireEvent.click(button);
     await screen.findByText(/original save is still unresolved/);
     expect(retry).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByRole('button', { name: 'Retry original task save' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Retry original save' }));
     await waitFor(() => expect(retry).toHaveBeenCalledTimes(1));
     expect(receipts.size).toBe(1);
   });
@@ -352,13 +354,14 @@ describe('owned cold-entry task recovery without publishing a blocked snapshot',
     });
     afterExecute.run = () => wait;
     const retry = vi.fn();
+    activateFamilyFrontend();
     const view = render(
       <FamilyPlannerTaskRecovery
         problem={{ trip: scope.trip_id, current: () => current, message: 'Held', retry }}
         recovery={recovery}
       />
     );
-    fireEvent.click(await screen.findByRole('button', { name: 'Retry original task save' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Retry original save' }));
     await waitFor(() => expect(receipts.size).toBe(1));
     view.unmount();
     resume();

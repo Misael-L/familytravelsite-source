@@ -1,0 +1,201 @@
+{
+  "format": "family.expense-sdk-wire-fixture.v1",
+  "synthetic_only": true,
+  "database_schema": 255,
+  "predecessor_checks": 87,
+  "predecessor_sql_sha256": "14acb32f9e33fd4be8e9a12c79cbf291ab270c900e9043a38514c14d43000dd7",
+  "records": {
+    "outcome": {
+      "format": "family.expense-outcome.v1",
+      "status": "committed",
+      "expense_id": "c4f4088a-203a-4217-b471-d16a9d2453be",
+      "operation_id": "fc255000-0000-4000-8000-000000000101",
+      "current_scope": {
+        "layer": "published",
+        "trip_id": "fc255000-0000-4000-8000-000000000010",
+        "user_id": "fc255000-0000-4000-8000-000000000002",
+        "version": 1,
+        "family_id": "37612634-5868-43f5-ad00-e843f3cb6b84",
+        "person_id": "258a4a8f-2652-4b1f-8d61-23c88daeff95",
+        "session_id": "5e98c8c3-af71-477d-bae3-e328cfa2cbc8"
+      },
+      "acknowledgement": {
+        "action": "create",
+        "format": "family.expense-receipt.v1",
+        "status": "committed",
+        "changed": true,
+        "trip_id": "fc255000-0000-4000-8000-000000000010",
+        "expense_id": "c4f4088a-203a-4217-b471-d16a9d2453be",
+        "proposal_id": null,
+        "operation_id": "fc255000-0000-4000-8000-000000000101",
+        "trip_revision_after": 1,
+        "expense_sha256_after": "4e7282b42cf6ce9495ada1c8441c093fb95dd323b241db0147e38241b2b4998d",
+        "trip_revision_before": 1,
+        "read_current_required": true,
+        "expense_revision_after": "3",
+        "expense_revision_before": null
+      }
+    },
+    "receipt": {
+      "action": "create",
+      "format": "family.expense-receipt.v1",
+      "status": "committed",
+      "changed": true,
+      "trip_id": "fc255000-0000-4000-8000-000000000010",
+      "expense_id": "c4f4088a-203a-4217-b471-d16a9d2453be",
+      "proposal_id": null,
+      "operation_id": "fc255000-0000-4000-8000-000000000101",
+      "trip_revision_after": 1,
+      "expense_sha256_after": "4e7282b42cf6ce9495ada1c8441c093fb95dd323b241db0147e38241b2b4998d",
+      "trip_revision_before": 1,
+      "read_current_required": true,
+      "expense_revision_after": "3",
+      "expense_revision_before": null
+    },
+    "original": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "fc255000-0000-4000-8000-000000000010",
+        "user_id": "fc255000-0000-4000-8000-000000000002",
+        "version": 1,
+        "family_id": "37612634-5868-43f5-ad00-e843f3cb6b84",
+        "person_id": "258a4a8f-2652-4b1f-8d61-23c88daeff95",
+        "session_id": "5e98c8c3-af71-477d-bae3-e328cfa2cbc8"
+      },
+      "action": "create",
+      "format": "family.expense-command.v1",
+      "desired": {
+        "name": "Exact original",
+        "note": null,
+        "items": [],
+        "total": "10.01",
+        "format": "family.expense-aggregate.v1",
+        "payers": [
+          {
+            "amount": "10.01",
+            "person_id": "844c6992-5060-4849-ba91-89c919962fdd"
+          }
+        ],
+        "shares": [
+          {
+            "amount": null,
+            "person_id": "844c6992-5060-4849-ba91-89c919962fdd"
+          }
+        ],
+        "category": "food",
+        "split_mode": "equal",
+        "expense_date": null,
+        "currency_code": "USD",
+        "exchange_rate": "1",
+        "reservation_id": null
+      },
+      "targets": {
+        "currency_code": "USD",
+        "reservation_id": null
+      },
+      "expense_id": "c4f4088a-203a-4217-b471-d16a9d2453be",
+      "observation": {
+        "trip_revision": 1,
+        "expense_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "pending_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "targets_sha256": "5f38137e60848d56f6eeeaed2d261b0c8e2b72a75baa81eba2854a0c685232e3",
+        "expense_revision": null,
+        "currency_minor_unit": 2
+      },
+      "publication": "direct",
+      "operation_id": "fc255000-0000-4000-8000-000000000101"
+    },
+    "cancelled": {
+      "format": "family.expense-outcome.v1",
+      "status": "cancelled",
+      "expense_id": "50c24124-7b1e-41e9-9112-506cd5262150",
+      "operation_id": "2cd017a5-75fa-4caf-ad87-3685cb477eb7",
+      "current_scope": {
+        "layer": "published",
+        "trip_id": "fc255000-0000-4000-8000-000000000010",
+        "user_id": "fc255000-0000-4000-8000-000000000002",
+        "version": 1,
+        "family_id": "37612634-5868-43f5-ad00-e843f3cb6b84",
+        "person_id": "258a4a8f-2652-4b1f-8d61-23c88daeff95",
+        "session_id": "5e98c8c3-af71-477d-bae3-e328cfa2cbc8"
+      },
+      "acknowledgement": null
+    },
+    "ticket_context": {
+      "scope": {
+        "layer": "published",
+        "trip_id": "fc255000-0000-4000-8000-000000000010",
+        "user_id": "fc255000-0000-4000-8000-000000000002",
+        "version": 1,
+        "family_id": "37612634-5868-43f5-ad00-e843f3cb6b84",
+        "person_id": "258a4a8f-2652-4b1f-8d61-23c88daeff95",
+        "session_id": "5e98c8c3-af71-477d-bae3-e328cfa2cbc8"
+      },
+      "state": {
+        "id": "25ea8974-2b57-4de2-9f82-a9f2b09a3fb1",
+        "name": "Synthetic wire refund",
+        "note": null,
+        "items": [
+          {
+            "id": "8eabf55b-7551-4af5-a3f4-479e6e941f9d",
+            "name": "Synthetic ticket item",
+            "person_ids": [
+              "258a4a8f-2652-4b1f-8d61-23c88daeff95",
+              "844c6992-5060-4849-ba91-89c919962fdd"
+            ],
+            "sort_order": 0,
+            "amount_minor": "-3"
+          }
+        ],
+        "payers": [],
+        "shares": [
+          {
+            "person_id": "258a4a8f-2652-4b1f-8d61-23c88daeff95",
+            "amount_minor": "-1",
+            "effective_minor": "-1"
+          },
+          {
+            "person_id": "844c6992-5060-4849-ba91-89c919962fdd",
+            "amount_minor": "-2",
+            "effective_minor": "-2"
+          }
+        ],
+        "trip_id": "fc255000-0000-4000-8000-000000000010",
+        "category": "food",
+        "sort_order": 0,
+        "split_mode": "ticket",
+        "total_minor": "-3",
+        "expense_date": null,
+        "currency_code": "USD",
+        "exchange_rate": "1.00000000",
+        "reservation_id": null,
+        "expense_revision": "6",
+        "allocation_version": 2,
+        "currency_minor_unit": 2,
+        "created_by_person_id": "258a4a8f-2652-4b1f-8d61-23c88daeff95"
+      },
+      "format": "family.expense-command-context.v1",
+      "targets": {
+        "currency_code": "USD",
+        "reservation_id": null
+      },
+      "admission": {
+        "dispatch": false,
+        "native_controls": false
+      },
+      "authority": {
+        "direct": true,
+        "propose": true
+      },
+      "expense_id": "25ea8974-2b57-4de2-9f82-a9f2b09a3fb1",
+      "observation": {
+        "trip_revision": 1,
+        "expense_sha256": "b27491828ceefed468f282fffe2f519eced4587af72ca7c9ff224e245c875ca4",
+        "pending_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "targets_sha256": "5f38137e60848d56f6eeeaed2d261b0c8e2b72a75baa81eba2854a0c685232e3",
+        "expense_revision": "6",
+        "currency_minor_unit": 2
+      }
+    }
+  }
+}

@@ -12,7 +12,7 @@ const queue = ['pending', 'syncing', 'conflict', 'failed'].map((status, index) =
   body: { title: 'Original edit ' + index },
 }));
 const cases = [
-  { label: 'native', port: native, version: 14, prefix: 704800 },
+  { label: 'native', port: native, version: 18, prefix: 704800 },
   { label: 'legacy', port: legacy, version: 4, prefix: 704900 },
 ];
 const openNames = new Set<string>();

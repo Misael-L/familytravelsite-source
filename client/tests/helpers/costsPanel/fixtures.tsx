@@ -16,7 +16,7 @@ import '../../../src/hooks/useExchangeRates';
 import { seedStore } from '../store';
 import { buildUser, buildBudgetItem } from '../factories';
 import type { BudgetParticipantFinal } from '@trek/shared';
-import type { BudgetItem } from '../../../src/types';
+import type { LegacyBudgetItem as BudgetItem } from '../../../src/types';
 import CostsPanel from '../../../src/components/Budget/CostsPanel';
 import '../../../src/components/Budget/CostsPanel.helpers';
 import '../../../src/components/Budget/useFreezeMissingRates';

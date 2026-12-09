@@ -1,3 +1,4 @@
+import { expenseBundleRecoveryQualificationEnabled } from './expenseBundleRecovery';
 import { currentPlannerFileLifecyclePort } from '../../repo/plannerFileLifecyclePort';
 import { currentPlannerFileCommandPort } from '../../repo/plannerFileCommandPort';
 import { currentPlannerCalendarPort } from '../../repo/plannerCalendarPort';
@@ -13,6 +14,7 @@ export const plannerActionSupport = {
 } as const;
 /** Unqualified and unknown native actions cannot become writable from a server grant alone. */
 export function plannerActionAvailable(action: string): boolean {
+  if (action === 'budget_create') return expenseBundleRecoveryQualificationEnabled();
   if (action === 'file_delete') return currentPlannerFileLifecyclePort() !== null;
   if (action === 'file_edit') return currentPlannerFileCommandPort() !== null;
   if (action === 'file_upload') return currentPlannerFileUploadPort() !== null;

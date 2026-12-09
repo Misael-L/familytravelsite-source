@@ -1,8 +1,10 @@
+import * as expenseAuthRpc from '@family/backend/supabase/stayRpc';
 import axios from 'axios';
 import 'fake-indexeddb/auto';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { buildUser } from '../../../tests/helpers/factories';
 import { coherentTripData } from '../../../tests/helpers/familyCompleteTripV4';
+import { exactTripData } from '../../../tests/helpers/familyCompleteTripV5';
 import { nativeStayFixture } from '../../../tests/helpers/familyNativeStays';
 import { resetOfflineTestDatabase } from '../../../tests/helpers/offlineDb';
 import { resetAllStores } from '../../../tests/helpers/store';
@@ -16,8 +18,11 @@ import { _resetNetworkMode, setForcedOffline } from '../../sync/networkMode';
 import { clearSignedOut } from '../../utils/signedOut';
 import { coherentStayQualificationEnabled } from './coherentStayQualification';
 import { createCoherentTripCapture } from './coherentTripCapture';
-import { openCoherentTripRead, openCompleteTripRead } from './completeTripRead';
+import { readExactTripAncillary } from './completeTripCompanions';
+import { openCoherentTripRead, openCompleteTripRead, openExactExpenseTripRead } from './completeTripRead';
 import { parseCompleteTripV4 } from './completeTripV4';
+import { createFamilyExpenseDisplayReader, createFamilyExpenseReader } from './expenseRead';
+import * as expenseSb from './legacy/data/supabase/client';
 import { withOfflineTripReads } from './offlineTripReadPort';
 import { createOfflineTripSession, currentOfflineTripSession } from './offlineTripSession';
 import { plannerCacheDb, retirePlannerCacheOwners } from './plannerCache';
@@ -58,7 +63,12 @@ beforeEach(async () => {
     userId: p.user_id,
     personId: p.person_id,
     familyId: p.family_id,
-    user: { username: 'Synthetic', email: 'fixture@invalid.test', avatar_url: null, created_at: '2026-01-01' },
+    user: {
+      username: 'Synthetic',
+      email: 'fixture@invalid.test',
+      avatar_url: null,
+      created_at: '2026-01-01',
+    },
   };
   repo = new FamilyFrontendRepository(
     async () => user,
@@ -144,34 +154,41 @@ it('a capture loader cannot mutate or replace the retained canonical core', asyn
     'cannot replace'
   );
 });
-it.each(['source', 'family', 'person', 'trip', 'session', 'layer', 'logout', 'abort', 'invalidation'] as const)(
-  'refuses a %s change during ancillary capture and leaves no partial head',
-  async (kind) => {
-    const abort = new AbortController();
-    await expect(
-      create()(
-        selected,
-        async () => {
-          if (kind === 'source') env.source += '/changed';
-          if (kind === 'family') user.familyId = crypto.randomUUID();
-          if (kind === 'person') user.personId = crypto.randomUUID();
-          if (kind === 'trip') useTripStore.setState({ trip: { id: selected + 1 } as never });
-          if (kind === 'session') sid = crypto.randomUUID();
-          if (kind === 'layer') repo.setLayer(data.core.trip_id, 'myDraft');
-          if (kind === 'logout') {
-            setAuthed(false);
-            invalidateOfflineSession();
-          }
-          if (kind === 'abort') abort.abort();
-          if (kind === 'invalidation') repo.invalidate(data.core.trip_id);
-          return load();
-        },
-        abort.signal
-      )
-    ).rejects.toBeDefined();
-    expect(await plannerCacheDb.completeHeads.count()).toBe(0);
-  }
-);
+it.each([
+  'source',
+  'family',
+  'person',
+  'trip',
+  'session',
+  'layer',
+  'logout',
+  'abort',
+  'invalidation',
+] as const)('refuses a %s change during ancillary capture and leaves no partial head', async (kind) => {
+  const abort = new AbortController();
+  await expect(
+    create()(
+      selected,
+      async () => {
+        if (kind === 'source') env.source += '/changed';
+        if (kind === 'family') user.familyId = crypto.randomUUID();
+        if (kind === 'person') user.personId = crypto.randomUUID();
+        if (kind === 'trip') useTripStore.setState({ trip: { id: selected + 1 } as never });
+        if (kind === 'session') sid = crypto.randomUUID();
+        if (kind === 'layer') repo.setLayer(data.core.trip_id, 'myDraft');
+        if (kind === 'logout') {
+          setAuthed(false);
+          invalidateOfflineSession();
+        }
+        if (kind === 'abort') abort.abort();
+        if (kind === 'invalidation') repo.invalidate(data.core.trip_id);
+        return load();
+      },
+      abort.signal
+    )
+  ).rejects.toBeDefined();
+  expect(await plannerCacheDb.completeHeads.count()).toBe(0);
+});
 it('never calls the read on an ordinary/hosted build or offline', async () => {
   vi.stubEnv('VITE_FAMILY_STAY_READ_QUALIFICATION', '');
   expect(coherentStayQualificationEnabled()).toBe(false);
@@ -237,7 +254,9 @@ it.each(['body', 'head', 'owner', 'queue', 'family', 'source', 'expired', 'onlin
     }
     if (kind === 'owner')
       await retirePlannerCacheOwners(
-        Promise.resolve([{ key: c.envelope.ownership.ownerKey, generation: c.envelope.ownership.ownerGeneration }])
+        Promise.resolve([
+          { key: c.envelope.ownership.ownerKey, generation: c.envelope.ownership.ownerGeneration },
+        ])
       );
     if (kind === 'queue')
       await offlineDb.mutationQueue.put({
@@ -314,18 +333,21 @@ it('an accepted live observation can fence retained intent offline, while its ca
   await expect(observed.originalIntentFence()).rejects.toThrow();
 });
 
-it.each([null, { id: 999 }])('original intent follows only the captured Trip publication from %s', async (opening) => {
-  useTripStore.setState({ trip: opening as never });
-  const observed = await create()(data.core.trip_id, load);
-  await expect(observed.originalIntentFence()).rejects.toThrow();
-  useTripStore.setState({ trip: { id: selected } as never });
-  await expect(observed.originalIntentFence()).resolves.toBeUndefined();
-  await expect(observed.fence()).rejects.toThrow();
-  useTripStore.setState({ trip: { id: selected + 1 } as never });
-  await expect(observed.originalIntentFence()).rejects.toThrow();
-  useTripStore.setState({ trip: null });
-  await expect(observed.originalIntentFence()).rejects.toThrow();
-});
+it.each([null, { id: 999 }])(
+  'original intent follows only the captured Trip publication from %s',
+  async (opening) => {
+    useTripStore.setState({ trip: opening as never });
+    const observed = await create()(data.core.trip_id, load);
+    await expect(observed.originalIntentFence()).rejects.toThrow();
+    useTripStore.setState({ trip: { id: selected } as never });
+    await expect(observed.originalIntentFence()).resolves.toBeUndefined();
+    await expect(observed.fence()).rejects.toThrow();
+    useTripStore.setState({ trip: { id: selected + 1 } as never });
+    await expect(observed.originalIntentFence()).rejects.toThrow();
+    useTripStore.setState({ trip: null });
+    await expect(observed.originalIntentFence()).rejects.toThrow();
+  }
+);
 
 it('captures the separately tagged native core then cold reopens explicit ownership without a second reader', async () => {
   const native = nativeStayFixture();
@@ -350,9 +372,9 @@ it('refuses an ancillary loader that forges native core provenance', async () =>
   expect(await plannerCacheDb.completeHeads.count()).toBe(0);
 });
 it('refuses simultaneous old and native core readers', () => {
-  expect(() => createCoherentTripCapture(repo, { read, nativeRead: async () => nativeStayFixture(), auth })).toThrow(
-    'exactly one'
-  );
+  expect(() =>
+    createCoherentTripCapture(repo, { read, nativeRead: async () => nativeStayFixture(), auth })
+  ).toThrow('exactly one');
 });
 
 async function savedNativeStays(empty = false) {
@@ -369,7 +391,10 @@ async function savedNativeStays(empty = false) {
     native.core.planner.state.visits = [];
   }
   data = coherentTripData(native.core);
-  await createCoherentTripCapture(repo, { nativeRead: async () => structuredClone(native), auth })(selected, load);
+  await createCoherentTripCapture(repo, { nativeRead: async () => structuredClone(native), auth })(
+    selected,
+    load
+  );
   await plannerCacheDb.close();
   await plannerCacheDb.open();
   cold();
@@ -400,7 +425,11 @@ it('serves actual saved v4 lodgings through the handler, fetch/Axios and native 
     throw Error('No online fallback');
   });
   const release = installPlannerReadPort(
-    withOfflineTripReads({ places: async () => ({ places: [] }), days: async () => ({ days: [] }), stays: live })
+    withOfflineTripReads({
+      places: async () => ({ places: [] }),
+      days: async () => ({ days: [] }),
+      stays: live,
+    })
   );
   try {
     expect((await accommodationRepo.list(selected)).accommodations).toEqual(response.data.accommodations);
@@ -419,7 +448,9 @@ it.each(['accommodations', 'reservations'])(
   'refuses filtered saved %s instead of pretending a subset is the whole paired view',
   async (suffix) => {
     const { saved } = await savedNativeStays();
-    await expect(saved.handle(savedRequest(suffix, 'GET', new URLSearchParams('limit=1')))).rejects.toMatchObject({
+    await expect(
+      saved.handle(savedRequest(suffix, 'GET', new URLSearchParams('limit=1')))
+    ).rejects.toMatchObject({
       status: 400,
       code: 'coherent_full_read',
     });
@@ -432,20 +463,26 @@ it.each(['constructor', 'toString', '__proto__'])('refuses inherited route key %
     code: 'saved_resource_unavailable',
   });
 });
-it.each(['POST', 'PUT', 'DELETE'])('refuses saved lodging %s without mutation or queued fallback', async (method) => {
-  const { saved } = await savedNativeStays();
-  const before = JSON.stringify(saved.currentStays(selected));
-  await expect(saved.handle(savedRequest('accommodations', method))).rejects.toMatchObject({
-    status: 503,
-    code: 'saved_trip_read_only',
-  });
-  expect(JSON.stringify(saved.currentStays(selected))).toBe(before);
-  expect(await offlineDb.mutationQueue.count()).toBe(0);
-});
+it.each(['POST', 'PUT', 'DELETE'])(
+  'refuses saved lodging %s without mutation or queued fallback',
+  async (method) => {
+    const { saved } = await savedNativeStays();
+    const before = JSON.stringify(saved.currentStays(selected));
+    await expect(saved.handle(savedRequest('accommodations', method))).rejects.toMatchObject({
+      status: 503,
+      code: 'saved_trip_read_only',
+    });
+    expect(JSON.stringify(saved.currentStays(selected))).toBe(before);
+    expect(await offlineDb.mutationQueue.count()).toBe(0);
+  }
+);
 it('does not substitute another Trip or keep serving a lodging after the saved lease ends', async () => {
   const { saved } = await savedNativeStays();
   await expect(
-    saved.handle({ ...savedRequest('accommodations'), pathname: `/trips/${crypto.randomUUID()}/accommodations` })
+    saved.handle({
+      ...savedRequest('accommodations'),
+      pathname: `/trips/${crypto.randomUUID()}/accommodations`,
+    })
   ).rejects.toThrow();
   saved.dispose();
   await expect(saved.handle(savedRequest('accommodations'))).rejects.toThrow();
@@ -484,3 +521,177 @@ it.each(['source', 'family', 'person', 'logout', 'online', 'queue', 'head', 'exp
     await expect(api.get(`/trips/${selected}/accommodations`)).rejects.toBeDefined();
   }
 );
+
+function exactSetup() {
+  env.source = 'http://127.0.0.1:58071';
+  vi.stubEnv('VITE_FAMILY_EXPENSE_READ_QUALIFICATION', 'local-v5');
+  const d = exactTripData();
+  d.expenses = { ...d.expenses, scope: { ...d.expenses.scope, session_id: sid } };
+  const rpc = vi.fn(async () => structuredClone(d.expenses));
+  const financial = createFamilyExpenseReader(repo, { auth, rpc });
+  const capture = createCoherentTripCapture(repo, { read, auth, expenseRead: financial });
+  const loader = async () => {
+    const { core: _c, expenses: _e, ...other } = d;
+    return structuredClone(other);
+  };
+  return { d, rpc, financial, capture, loader };
+}
+it('captures actual exact expense reader into one v5 head and cold-reopens its projection without network', async () => {
+  const x = exactSetup(),
+    c = await x.capture(selected, x.loader);
+  expect(c.envelope.format).toBe('family.offline-trip.v5');
+  expect(c.envelope.data.companions).not.toHaveProperty('expenses');
+  await plannerCacheDb.close();
+  await plannerCacheDb.open();
+  cold();
+  const lease = await openExactExpenseTripRead(data.core.trip_id);
+  expect(lease.envelope).toEqual(c.envelope);
+  lease.close();
+  await expect(openCoherentTripRead(data.core.trip_id)).rejects.toThrow();
+  const offline = await createOfflineTripSession(data.core.trip_id, () => {});
+  await offline.load(selected);
+  expect(useTripStore.getState().budgetItems[0].total_price).toBe(-0.03);
+  expect(useTripStore.getState().budgetItems[0].members?.map((m) => m.paid)).toEqual([0, 0]);
+  expect(x.rpc).toHaveBeenCalledTimes(1);
+  expect(await offlineDb.mutationQueue.count()).toBe(0);
+  offline.dispose();
+});
+it.each(['session', 'source', 'family', 'person', 'trip', 'layer', 'invalidate', 'logout', 'abort'] as const)(
+  'refuses expense read on %s drift, including a failed reply; no cache fallback',
+  async (kind) => {
+    const x = exactSetup(),
+      controller = new AbortController();
+    x.rpc.mockImplementationOnce(async () => {
+      if (kind === 'session') sid = crypto.randomUUID();
+      if (kind === 'source') env.source = 'http://127.0.0.1:57171';
+      if (kind === 'family') user.familyId = crypto.randomUUID();
+      if (kind === 'person') user.personId = crypto.randomUUID();
+      if (kind === 'trip') useTripStore.setState({ trip: { id: selected + 1 } as never });
+      if (kind === 'layer') repo.setLayer(data.core.trip_id, 'myDraft');
+      if (kind === 'invalidate') repo.invalidate(data.core.trip_id);
+      if (kind === 'logout') invalidateOfflineSession();
+      if (kind === 'abort') controller.abort();
+      throw new Error('Late server error');
+    });
+    await expect(x.financial(selected, controller.signal)).rejects.toThrow();
+    expect(await plannerCacheDb.completeHeads.count()).toBe(0);
+  }
+);
+it('coalesces only current-owner expense flights and re-reads after a failed request', async () => {
+  const x = exactSetup();
+  let release!: () => void;
+  const go = new Promise<void>((r) => (release = r));
+  x.rpc.mockImplementationOnce(async () => {
+    await go;
+    return structuredClone(x.d.expenses);
+  });
+  const first = x.financial(selected),
+    second = x.financial(selected);
+  await vi.waitFor(() => expect(x.rpc).toHaveBeenCalledTimes(1));
+  release();
+  expect((await first).snapshot).toEqual((await second).snapshot);
+  x.rpc.mockRejectedValueOnce(new Error('Unavailable'));
+  await expect(x.financial(selected)).rejects.toThrow('Unavailable');
+  expect((await x.financial(selected)).snapshot).toEqual(x.d.expenses);
+  expect(x.rpc).toHaveBeenCalledTimes(3);
+});
+it('refuses mixed core revisions and preserves the previous complete v5 generation', async () => {
+  const x = exactSetup(),
+    old = await x.capture(selected, x.loader);
+  x.d.expenses = { ...x.d.expenses, trip_revision: x.d.core.trip_revision + 1 };
+  await expect(x.capture(selected, x.loader)).rejects.toThrow('Mixed expense/core');
+  expect((await plannerCacheDb.completeHeads.toArray())[0].generation).toBe(old.envelope.generation);
+});
+it('does not admit exact expense reads in hosted/default builds, or reopen v5 through an old selector', async () => {
+  const x = exactSetup();
+  vi.stubEnv('VITE_FAMILY_EXPENSE_READ_QUALIFICATION', '');
+  await expect(x.financial(selected)).rejects.toThrow();
+  expect(x.rpc).not.toHaveBeenCalled();
+  vi.stubEnv('VITE_FAMILY_EXPENSE_READ_QUALIFICATION', 'local-v5');
+  env.source = 'https://hosted.invalid';
+  await expect(x.financial(selected)).rejects.toThrow();
+  expect(x.rpc).not.toHaveBeenCalled();
+});
+
+it('actual repository expenseList uses the snapshot RPC exclusively and preserves exact read metadata', async () => {
+  const x = exactSetup(),
+    clientRpc = vi.fn(async () => ({ data: structuredClone(x.d.expenses), error: null }));
+  vi.spyOn(expenseAuthRpc, 'stayAuthIdentity').mockImplementation(auth);
+  vi.spyOn(expenseSb, 'getSupabaseBrowserClient').mockReturnValue({ rpc: clientRpc } as never);
+  const legacy = vi
+    .spyOn(repo.readers.expenses, 'listTripExpenses')
+    .mockRejectedValue(new Error('Legacy must not run'));
+  vi.spyOn(repo.readers, 'listTripTravelers').mockResolvedValue([]);
+  const result = await repo.expenseList(selected);
+  expect(clientRpc).toHaveBeenCalledExactlyOnceWith('get_family_expense_snapshot_v1', {
+    p_trip_id: data.core.trip_id,
+  });
+  expect(legacy).not.toHaveBeenCalled();
+  expect(result.items[0].total_price).toBe(-0.03);
+  expect(result).toHaveProperty('familyExpenseSnapshot', x.d.expenses);
+  clientRpc.mockResolvedValueOnce({ data: null, error: null } as never);
+  await expect(repo.expenseList(selected)).rejects.toThrow();
+  expect(legacy).not.toHaveBeenCalled();
+});
+it('exact companion capture never queries financial tables or emits fake financial arrays', async () => {
+  const from = vi.fn((table: string) => {
+    if (table.startsWith('trip_expense')) throw new Error('Legacy financial query');
+    const query: {
+      select: () => unknown;
+      eq: () => unknown;
+      order: () => unknown;
+      is: () => unknown;
+      not: () => unknown;
+      range: () => Promise<unknown>;
+    } = {
+      select: () => query,
+      eq: () => query,
+      order: () => query,
+      is: () => query,
+      not: () => query,
+      range: async () => ({ data: [], error: null, count: 0 }),
+    };
+    return query;
+  });
+  vi.spyOn(expenseSb, 'getSupabaseBrowserClient').mockReturnValue({ from } as never);
+  const result = await readExactTripAncillary(data.core.trip_id, data.core.family_id, async () => {});
+  expect(from.mock.calls.map((c) => c[0]).sort()).toEqual([
+    'family_place_categories',
+    'trip_file_links',
+    'trip_files',
+    'trip_travelers',
+  ]);
+  expect(result).not.toHaveProperty('expenses');
+  expect(result).not.toHaveProperty('shares');
+  expect(result).not.toHaveProperty('payers');
+});
+it('v5 cold publication refuses original queue work and an expired immutable head', async () => {
+  const x = exactSetup();
+  await x.capture(selected, x.loader);
+  cold();
+  const lease = await openExactExpenseTripRead(data.core.trip_id);
+  await offlineDb.mutationQueue.add({
+    id: 'expense-original',
+    trip_id: selected,
+    entity: 'budgetItem',
+    type: 'update',
+    payload: { id: 7 },
+  } as never);
+  await expect(lease.publish(() => {})).rejects.toThrow();
+  lease.close();
+  await offlineDb.mutationQueue.clear();
+  vi.spyOn(Date, 'now').mockReturnValue(Date.now() + 900001);
+  await expect(openExactExpenseTripRead(data.core.trip_id)).rejects.toThrow();
+});
+
+it('preflights actual expense display before replacing a previously usable saved generation', async () => {
+  const x = exactSetup(),
+    old = await x.capture(selected, x.loader);
+  const d = exactTripData(true);
+  d.expenses = { ...d.expenses, scope: { ...d.expenses.scope, session_id: sid } };
+  const financial = createFamilyExpenseDisplayReader(repo, { auth, rpc: async () => d.expenses });
+  const capture = createCoherentTripCapture(repo, { read, auth, expenseRead: financial });
+  await expect(capture(selected, x.loader)).rejects.toThrow('exact-money display');
+  expect((await plannerCacheDb.completeHeads.toArray())[0].generation).toBe(old.envelope.generation);
+  expect((await plannerCacheDb.completeSnapshots.get(old.envelope.generation))?.value).toEqual(old.envelope);
+});

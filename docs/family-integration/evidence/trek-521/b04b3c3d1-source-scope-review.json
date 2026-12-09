@@ -1,0 +1,62 @@
+{
+  "format": "family.owned-financial-services259-source-scope-review.v1",
+  "source_commit": "77b26a874325d58f8806932eaa9dcea4aeb64def",
+  "publication_authorized_by_this_receipt": false,
+  "backend_licence_grant_inferred": false,
+  "added_exact_exclusions": [
+    {
+      "path": "docs/backend-origin/release259-migrations.json",
+      "mode": "100644",
+      "bytes": 639,
+      "sha256": "01869a7ef93fb32bcf4ec2a02d4c73f9bb02a16ff8fa48ce41194d3e599b4656",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/expense_services258_browser.mjs",
+      "mode": "100644",
+      "bytes": 12350,
+      "sha256": "1e9a09f5f7219f36669b9e4e4ea31f044bf4feee76a9eff31ee8d78ce46d2609",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261206074143_family_deferred_expense_integrity.sql",
+      "mode": "100644",
+      "bytes": 4074,
+      "sha256": "3f7e83fb1a698dfecb1f9849b04f1d4928697ff80f94b46f40ce4c8ef1ecefb4",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_deferred_expense_integrity.sql",
+      "mode": "100644",
+      "bytes": 1139,
+      "sha256": "ae011a4e146047b5f099bee65956b330c7e94ad6f3c83e18a12ade3fb68d2377",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/expense_services258_qualification.py",
+      "mode": "100644",
+      "bytes": 32121,
+      "sha256": "99f407311e2aad4aae98f97f65a52598acfcd73b1924fce45b220532edf3cb8e",
+      "reason": "separate_private_backend_component"
+    }
+  ],
+  "changed_exclusions": [],
+  "removed_exclusions": [],
+  "required_website_client_SDK_and_build_roots_retained": true,
+  "default_retention_and_required_roots_unchanged": true,
+  "service_and_browser_sources_match_qualified_receipt": true,
+  "qualification_proof_sha256": "eb8cd525afc11519aba5bf9f5f72271721a845511749ced63d7dc94022a04f39",
+  "source_review_receipt_sha256": "dc3929d829a56676c38f0c05c5c50eb2802471cbe6ac4f4785979367cb07066f",
+  "policy_exclusions_sha256": "a65d50eba9eda226278f94bc1299f0a89dd1262762d9e57989c709c085faa8e0",
+  "source_policy_tests_passed": 49,
+  "origin_inventory": {
+    "verified_import_files": 472,
+    "immutable_migrations": 186,
+    "forward_migrations": 73,
+    "verified_local_patches": 15,
+    "new_successor_inventory": "release259-migrations.json",
+    "earlier_inventory_preimages_unchanged": true,
+    "clean_operator_checkout": true
+  },
+  "no_hosted_or_publication_actions": true
+}

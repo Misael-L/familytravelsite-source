@@ -19,7 +19,16 @@ def migration_parts(name, body, expected_sha256):
     if sha256(body).hexdigest() != expected_sha256:
         raise ValueError('Migration source hash changed')
     source = body.decode('utf-8')
-    lines = source.splitlines(keepends=True)
+    # A sealed predecessor ends NOTIFY and the outer COMMIT on the same line.
+    # Recognize only those exact immutable bytes; the ledger still stores source.
+    parse_source = source
+    if (name == '20261205004932_family_file_workspace_and_selection.sql'
+            and expected_sha256 == '21a8056c79a96c6dec02a07a43c478af8c0719586ee02ee4896dcd0e7dd9b6ee'):
+        suffix = "notify pgrst,'reload schema';commit;\n"
+        if not source.endswith(suffix):
+            raise ValueError('Sealed inline transaction boundary changed')
+        parse_source = source[:-len('commit;\n')] + '\ncommit;\n'
+    lines = parse_source.splitlines(keepends=True)
     begins = [i for i, line in enumerate(lines) if re.fullmatch(r'\s*begin;\s*', line, re.I)]
     commits = [i for i, line in enumerate(lines) if re.fullmatch(r'\s*commit;\s*', line, re.I)]
     if len(begins) != 1 or len(commits) != 1 or begins[0] >= commits[0]:

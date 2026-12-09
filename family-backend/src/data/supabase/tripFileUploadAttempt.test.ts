@@ -377,4 +377,40 @@ describe('retained Trip file upload attempts with the real SDK and closed transp
     expect(original.storagePath.startsWith(`${owner.familyId}/${owner.tripId}/`)).toBe(true)
     expect(requests).toHaveLength(0)
   })
+
+  it('awaits the compound fence around every individual request', async () => {
+    const original = await prepare(), order: number[] = []
+    responses.push(missing, () => reply({ Key: original.storagePath }), registered)
+    await resumeTripFileUpload(owner, original, async () => { order.push(requests.length) })
+    expect(order).toEqual([0, 1, 1, 2, 2, 3])
+    expect(new Headers(uploads()[0].init.headers).get('x-upsert')).toBe('false')
+  })
+
+  it.each([1, 2, 3, 4, 5, 6])('stops compound registration when request fence %s fails', async (failAt) => {
+    const original = await prepare()
+    responses.push(missing, () => reply({ Key: original.storagePath }), registered)
+    let calls = 0
+    await expect(resumeTripFileUpload(owner, original, async () => {
+      if (++calls === failAt) throw Error('changed-compound-owner')
+    })).rejects.toThrow('trip_file_upload_request_fence_changed')
+    expect(requests).toHaveLength(Math.floor(failAt / 2))
+    expect(requests.every((r) => r.init.method === 'POST')).toBe(true)
+  })
+
+  it('rejects an invalid request fence before any remote request', async () => {
+    const original = await prepare()
+    await expect(resumeTripFileUpload(owner, original, true as never)).rejects.toThrow('original_invalid')
+    expect(requests).toHaveLength(0)
+  })
+
+  it.each([1, 2])('a host-fence object_missing error at fence %s cannot authorize an upload', async (failAt) => {
+    const original = await prepare()
+    responses.push(missing)
+    let calls = 0
+    await expect(resumeTripFileUpload(owner, original, async () => {
+      if (++calls === failAt) throw new PrivateUploadFinalizationError('object_missing', 404)
+    })).rejects.toThrow('trip_file_upload_request_fence_changed')
+    expect(uploads()).toHaveLength(0)
+    expect(requests).toHaveLength(failAt - 1)
+  })
 })

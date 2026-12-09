@@ -9,6 +9,8 @@ import { captureFamilyActor } from './actorContext';
 import { coherentStayQualificationEnabled } from './coherentStayQualification';
 import { parseCompleteTrip } from './completeTripSnapshot';
 import { parseCompleteTripV4, type StoredCompleteTrip } from './completeTripV4';
+import { parseCompleteTripV5 } from './completeTripV5';
+import { expenseReadQualificationEnabled } from './expenseReadQualification';
 import { FamilyIdentityRegistry } from './identity';
 import { getSupabaseUrl } from './legacy/data/supabase/env';
 import { offlineTripQualificationEnabled } from './offlineTripQualification';
@@ -60,6 +62,11 @@ export function openCoherentTripRead(trip: string) {
   if (!coherentStayQualificationEnabled())
     return Promise.reject(new Error('Coherent saved Trip reading is disabled outside local qualification.'));
   return openSavedTrip(trip, parseCompleteTripV4, ['family.offline-trip.v4']);
+}
+export function openExactExpenseTripRead(trip: string) {
+  if (!expenseReadQualificationEnabled())
+    return Promise.reject(new Error('Exact expense saved reads require local qualification.'));
+  return openSavedTrip(trip, parseCompleteTripV5, ['family.offline-trip.v5']);
 }
 async function openSavedTrip<T extends StoredCompleteTrip>(
   trip: string,

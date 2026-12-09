@@ -7,6 +7,7 @@ import { useTranslation } from '../../../i18n'
 import MDancingTrek from '../../components/MDancingTrek'
 import { FamilyTripTrash } from '../../../integrations/family/FamilyAggregateTrash'
 import CopyTripDialog from '../../../components/shared/CopyTripDialog'
+import { FamilyRetainedTripCopyDialog } from '../../../integrations/family/FamilyRetainedTripCopyDialog'
 import { useDashboard } from '../../../pages/dashboard/useDashboard'
 import {
   type DashboardTrip, MS_PER_DAY, daysUntil, fullDate, getTripStatus,
@@ -54,7 +55,7 @@ export default function MDashboard(): React.ReactElement {
     spotlight, upcoming, gridTrips, isLoading, loadError, retryLoad, refreshQuietly,
     tripFilter, setTripFilter, viewMode, toggleViewMode,
     showForm, setShowForm, editingTrip, setEditingTrip,
-    deleteTrip, setDeleteTrip, copyTrip, setCopyTrip, familyCopy, copyBusy, copyRetry, applyCoverUpdate,
+    deleteTrip, setDeleteTrip, copyTrip, setCopyTrip, familyCopy, retainedCopy, acceptRetainedCopy, copyBusy, copyRetry, applyCoverUpdate,
     handleCreate, handleUpdate, confirmDelete, handleArchive, handleUnarchive, confirmCopy,
   } = useDashboard({ loadHeroBundle: false })
 
@@ -350,7 +351,9 @@ export default function MDashboard(): React.ReactElement {
         onConfirm={confirmDelete}
         onClose={() => setDeleteTrip(null)}
       />
-      {familyCopy ? (
+      {retainedCopy && copyTrip ? (
+        <FamilyRetainedTripCopyDialog tripId={copyTrip.id} tripTitle={copyTrip.title} onClose={() => setCopyTrip(null)} onCopied={acceptRetainedCopy}/>
+      ) : familyCopy ? (
         copyTrip && <CopyTripDialog
           isOpen
           tripTitle={copyTrip.title}

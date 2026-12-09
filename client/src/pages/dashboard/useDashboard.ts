@@ -104,9 +104,12 @@ export function useDashboard({ loadHeroBundle = true }: { loadHeroBundle?: boole
   useEffect(() => { loadSideData() }, [])
 
   const retryGeneration = useRef(0)
-  useEffect(() => () => { retryGeneration.current++ }, [])
+  const listGeneration = useRef(0)
+  useEffect(() => () => { retryGeneration.current++; listGeneration.current++ }, [])
 
-  const loadTrips = async (current = () => true) => {
+  const loadTrips = async (currentSession = () => true) => {
+    const generation = ++listGeneration.current
+    const current = () => currentSession() && generation === listGeneration.current
     if (!current()) return
     setIsLoading(true)
     try {
@@ -129,15 +132,20 @@ export function useDashboard({ loadHeroBundle = true }: { loadHeroBundle?: boole
   // toast, since nobody here asked for it. trips:changed goes to the acting user
   // only; trip:deleted goes to the trip's room, which this page is never in.
   const refreshQuietly = async () => {
-    const session = captureReadSession()
+    const session = captureReadSession(), generation = ++listGeneration.current
+    const current = () => session.current() && generation === listGeneration.current
     try {
       const { trips, archivedTrips } = await tripRepo.list()
-      if (!session.current()) return
+      if (!current()) return
       setTrips(sortTrips(trips))
       setArchivedTrips(sortTrips(archivedTrips))
+      setLoadError(false)
       loadSideData()
     } catch {
       // The list on screen stays; the next visit reads it again.
+    } finally {
+      // A quiet post-save read may supersede the initial loading read.
+      if (current()) setIsLoading(false)
     }
   }
   useServerPing('trips:changed', true, refreshQuietly)

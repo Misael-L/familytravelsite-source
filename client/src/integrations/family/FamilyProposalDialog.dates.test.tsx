@@ -26,7 +26,7 @@ vi.mock('heic-to/csp', () => ({ isHeic: async () => true, heicTo: io.heicTo }));
 vi.mock('./runtime', () => ({ isFamilyFrontendActive: () => true }));
 vi.mock('./repository', () => ({
   familyAuthStore: (select: (state: typeof io.identity) => unknown) => select(io.identity),
-  familyFrontend: { tripUuid: io.tripUuid },
+  familyFrontend: { tripUuid: io.tripUuid, invalidate: vi.fn() },
 }));
 vi.mock('@family/backend/supabase/client', () => ({
   getSupabaseBrowserClient: () => ({ rpc: io.rpc, functions: { invoke: io.invoke } }),

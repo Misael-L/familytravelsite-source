@@ -27,11 +27,11 @@ export function FamilyProposalDialog(props: FamilyProposalDialogProps) {
 function ProposalDialog({ open, trip, onClose, wideCreate }: FamilyProposalDialogProps) {
   const familyId = familyAuthStore((s) => s.familyId),
     personId = familyAuthStore((s) => s.personId);
-  const [action, setAction] = useState<{
-    kind: 'create' | 'edit' | 'vote';
-    proposalId?: string;
-    tripId?: string;
-  } | null>(null);
+  const [action, setAction] = useState<
+    | { kind: 'create'; proposalId?: never; tripId?: never }
+    | { kind: 'edit' | 'vote'; proposalId: string; tripId: string }
+    | null
+  >(null);
   const toast = useToast(),
     { t } = useTranslation();
   const tripId = trip?.id;
@@ -71,7 +71,10 @@ function ProposalDialog({ open, trip, onClose, wideCreate }: FamilyProposalDialo
       alive = false;
     };
   }, [open, tripId, familyId, personId]);
-  const submitted = () => {
+  const submitted = (changedTripId: string) => {
+    // A pre-submit enriched list can still be loading while the dialog saves.
+    // Retire it before dashboard listeners request the confirmed post-save list.
+    familyFrontend.invalidate(changedTripId);
     window.dispatchEvent(new CustomEvent('family:trips-changed'));
     onClose();
   };
@@ -79,11 +82,11 @@ function ProposalDialog({ open, trip, onClose, wideCreate }: FamilyProposalDialo
   return action.kind === 'vote' ? (
     <FamilyProposalVoteModal
       isOpen
-      proposalId={action.proposalId!}
+      proposalId={action.proposalId}
       familyId={familyId}
       personId={personId}
       onClose={onClose}
-      onDecided={submitted}
+      onDecided={() => submitted(action.tripId)}
     />
   ) : (
     <FamilyProposeTripModal

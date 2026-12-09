@@ -554,6 +554,35 @@ describe('useDashboard', () => {
 });
 
 describe('useDashboard: trips changed elsewhere', () => {
+  it.each(['success', 'failure'] as const)(
+    'keeps the post-proposal list when an older initial load finishes with %s', async outcome => {
+      type List = Awaited<ReturnType<typeof tripRepo.list>>;
+      let finish!: (value: List) => void;
+      let fail!: (error: Error) => void;
+      const old = new Promise<List>((resolve, reject) => { finish = resolve; fail = reject; });
+      const proposal = buildTrip({ id: 104, title: 'Confirmed Family proposal', start_date: null, end_date: null });
+      const list = vi.spyOn(tripRepo, 'list').mockReturnValueOnce(old)
+        .mockResolvedValue({ trips: [PARIS, TOKYO, proposal], archivedTrips: [ROME] });
+      const view = renderHook(() => useDashboard(), { wrapper });
+      try {
+        await waitFor(() => expect(list).toHaveBeenCalledOnce());
+        await act(async () => { globalThis.dispatchEvent(new CustomEvent('family:trips-changed')); });
+        await waitFor(() => expect(view.result.current.gridTrips.some(trip => trip.id === proposal.id)).toBe(true));
+        await act(async () => {
+          if (outcome === 'success') finish({ trips: [PARIS, TOKYO], archivedTrips: [ROME] });
+          else fail(new Error('Pre-proposal Family list retired'));
+        });
+        expect(view.result.current.gridTrips.some(trip => trip.id === proposal.id)).toBe(true);
+        expect(view.result.current.loadError).toBe(false);
+        expect(view.result.current.isLoading).toBe(false);
+        expect(toastCalls).not.toContainEqual(['Failed to load trips', 'error']);
+      } finally {
+        view.unmount();
+        list.mockRestore();
+      }
+    }
+  );
+
   it('shows a submitted Family proposal without reloading the dashboard', async () => {
     const view = await mountLoaded();
     const proposal = buildTrip({ id: 104, title: 'Mexico City Weekend', start_date: '2028-08-01', end_date: '2028-08-05' });

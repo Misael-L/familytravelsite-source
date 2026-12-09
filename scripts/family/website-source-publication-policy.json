@@ -34,7 +34,7 @@
     "scripts/family/website-source-publication-policy.json",
     "scripts/family/website_component_source.py"
   ],
-  "exclusions_sha256": "5a270dec22e45c2f4b5078b4861d94ab17a5f29cc37ec855cfee059fe95af084",
+  "exclusions_sha256": "3a680077cf866b58afd8dd0b85e19cb93a1e957480718ea954980d351a54870e",
   "exclusions": [
     {
       "path": ".cursor/plans/existing-family-backend-integration.plan.md",
@@ -538,6 +538,13 @@
       "mode": "100644",
       "bytes": 535,
       "sha256": "c06ed8f223fc9eb222f5e7ccfe057cb6d11ab6daa4ea5d4cda59aa76d37f8f78",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "docs/backend-origin/release306-migrations.json",
+      "mode": "100644",
+      "bytes": 552,
+      "sha256": "7ad318e4fbf9a56d3de57f4e4fc42eb26fa1baa7a0cdc57c1d7a9133bd08be4a",
       "reason": "separate_private_backend_component"
     },
     {
@@ -6141,6 +6148,13 @@
       "reason": "separate_private_backend_component"
     },
     {
+      "path": "supabase/migrations/20261209113353_family_export_worker_budget.sql",
+      "mode": "100644",
+      "bytes": 1976,
+      "sha256": "272eeadf47c0ff6ea247c3c63b3d26fe24743a77840e650fb1ead7bf63f2ae62",
+      "reason": "separate_private_backend_component"
+    },
+    {
       "path": "supabase/rollback_family_booking_lifecycle_api.sql",
       "mode": "100644",
       "bytes": 2089,
@@ -6362,6 +6376,13 @@
       "mode": "100644",
       "bytes": 3471,
       "sha256": "975e57ca65473fd2ac3530465fd627d3caf74d6c64aad3678b1b0b8b9ea6dbf2",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_export_worker_budget.sql",
+      "mode": "100644",
+      "bytes": 2091,
+      "sha256": "9959d17691f90c69abba35cb24140bb28733a25cadd55f06d77e9d1b03ec41ea",
       "reason": "separate_private_backend_component"
     },
     {
@@ -7790,6 +7811,13 @@
       "mode": "100644",
       "bytes": 18254,
       "sha256": "deae435a9cfac7e525b362f24956403f6df97d9dfab0aab9e6f9a789d899b58e",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/export_worker_budget306_qualification.py",
+      "mode": "100644",
+      "bytes": 13070,
+      "sha256": "d451befab72f16af2599ebafb9b854a5ecee1372e02a98e4e4fb3f2ede9e065c",
       "reason": "separate_private_backend_component"
     },
     {
@@ -12380,6 +12408,16 @@
       ],
       "previous_exact_exclusions": [],
       "reason": "Add only the exact private schema305 production Costs frozen build and synthetic real-service qualification drivers. Preserve all prior exclusions exactly. Retain the complete production profile, boundary regressions, shared closed-contract browser matrix and TLS transport in the website component. No hosted changes, publication or financial rollout admission is implied."
+    },
+    {
+      "source_commit": "8c40dfe0f21fc8fd3592bf4e3abbaaa95704520c",
+      "paths": [
+        "docs/backend-origin/release306-migrations.json",
+        "supabase/migrations/20261209113353_family_export_worker_budget.sql",
+        "supabase/rollback_family_export_worker_budget.sql",
+        "supabase/tests/export_worker_budget306_qualification.py"
+      ],
+      "reason": "Add only exact private worker-budget306 migration, reverse, inventory and real API qualifier. Preserve all1468 earlier exclusions and retain all website/API/build source. The already-published50751b0 frontend remains byte-identical; no publication is performed by this change."
     }
   ]
 }

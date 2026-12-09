@@ -1,0 +1,69 @@
+{
+  "format": "family.b04e-export306-qualified.v1",
+  "complete": true,
+  "scope": "Local worker timeout correction, API and fresh-original-data/native-envelope qualification; hosted306 and new production acceptance pending.",
+  "previous_rollout": {
+    "source_tag": "source-20261209-50751b0",
+    "version": "7198cc55-7aba-43cb-9d26-4819e0a906e5",
+    "desktop_checks_passed": 14,
+    "phone_checks_passed": 9,
+    "complete": false,
+    "failure": "Phone background export first build SQL57014 exceeded inherited8-second authenticator budget; its scheduled retry later completed. Production and six Costs flags were rolled back without reversing migrations or deleting retained data.",
+    "rollback_version": "ba5c7ff6-f8fc-4c84-80db-bc089252b814",
+    "QA_disabled": true,
+    "QA_sessions": 0
+  },
+  "baseline": {
+    "schema": 305,
+    "ddl_sha256": "5dee1dad906d36e197eb529dc93cd3b81b0f6219aa03bea7c3b6c43ad645136f",
+    "ledger_sha256": "b86e77f96892b86ed4862606ed6132af360f6aded3235e10c1a860b633ce468a",
+    "functions_sha256": "84e4f1d3126e98993cfcc605653ee402f2356c5e584654a2c9eb1d13229ecd26"
+  },
+  "target": {
+    "schema": 306,
+    "ddl_sha256": "5dee1dad906d36e197eb529dc93cd3b81b0f6219aa03bea7c3b6c43ad645136f",
+    "ledger_sha256": "da2176a3462634a4c20da45ef4b792e76b54c5c8fdccd03629f3577b26377f5d",
+    "functions_sha256": "f7ba1082affca15e953bca915776d3d9f1288ea35a2580ce0bd445f40da3866f"
+  },
+  "migration_sha256": "272eeadf47c0ff6ea247c3c63b3d26fe24743a77840e650fb1ead7bf63f2ae62",
+  "rollback_sha256": "9959d17691f90c69abba35cb24140bb28733a25cadd55f06d77e9d1b03ec41ea",
+  "API_checks": 17,
+  "fresh_original_checks": 6,
+  "native_envelope_checks": 11,
+  "original_projections": 428,
+  "original_rows": 308089,
+  "original_roles_settings_sequences_preserved": true,
+  "all_original_columns_and_multiplicity_preserved": true,
+  "function_bodies_and_ACLs_preserved": true,
+  "interactive_role_timeout": "8s",
+  "worker_timeout": "30s",
+  "export_format": 17,
+  "export_relations": 173,
+  "export_cap_bytes": 8388608,
+  "hosted306_applied": false,
+  "source_frontend_unchanged": true,
+  "full_B04e_complete": false,
+  "evidence": [
+    {
+      "path": "/private/tmp/family-export-budget306-82a35d6f41beb5b9/proof.json",
+      "sha256": "3eda3adf15c16063264ce2d96eae848e1a7dd956fb51d92b31d883624c46bc23"
+    },
+    {
+      "path": "/private/tmp/family-export306-originals-b3605dddca745776/proof.json",
+      "sha256": "e30d933175d69a6d2ed166953dac3f7268729bb3dbdc4c91b687676d79a5961b"
+    },
+    {
+      "path": "/private/tmp/family-export306-native-62c09a5cbee6c4a4/proof.json",
+      "sha256": "a898eb6ee8d54649e568f606af3953c4cc1c8c32abf57bbb07afeb571406669e"
+    },
+    {
+      "path": "/private/tmp/family-costs305-production-rollout-428e0c9cf09b41ae/rollback-complete.json",
+      "sha256": "3d6d1655420da5cf0c82890955018a4cca9f7922fd8fd6fa245b9564555fcdb6"
+    },
+    {
+      "path": "/private/tmp/family-costs305-production-rollout-428e0c9cf09b41ae/production-qa/QA-retirement.json",
+      "sha256": "82984da4b0b25a92ecdb03c6b0897556a0a15eec2ae869dd7618a8ee4fb9ced6"
+    }
+  ],
+  "next_work": "Apply the exact qualified worker-only306 migration after fresh305/retired-QA/settled-export checks, then reactivate the already-published7198cc55 frontend and repeat the complete production desktop/phone acceptance. Keep B04/B04e in progress until acceptance and QA retirement. Do not replay253\u2013305. TREK v5.2.2 remains deferred."
+}

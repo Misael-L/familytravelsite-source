@@ -207,6 +207,17 @@ async function boundary(ctx, profile, f) {
       }
       const name = u.pathname.split('/').pop();
       calls.push({ profile, name, method: req.method() });
+      // Delay a genuine Auth response; retain its exact status, body and headers.
+      // Startup must await validation without a retry click or cached authority.
+      if (name === 'get_my_auth_bootstrap' && f.bootstrapDelay) {
+        const response = await servers.fetch(req);
+        await new Promise((resolve) => setTimeout(resolve, f.bootstrapDelay));
+        f.delayedBootstraps = (f.delayedBootstraps ?? 0) + 1;
+        await route.fulfill({ ...response.fulfillment(), body: await response.body() });
+        await response.dispose();
+        return;
+      }
+
       if (
         req.method() === 'POST' &&
         [
@@ -308,6 +319,22 @@ async function exportPanel(p) {
   await until(async () => new URL(p.url()).searchParams.get('tab') === 'export');
   await p.getByRole('heading', { name: 'Family data export', exact: true }).waitFor();
   await p.getByRole('button', { name: 'Request export', exact: true }).waitFor();
+}
+async function coldAdminStartup(p, f, profile, label) {
+  const queue = await rows(p),
+    retained = await allDomains(p);
+  const delayedBefore = f.delayedBootstraps ?? 0;
+  f.bootstrapDelay = 450;
+  try {
+    await exportPanel(p);
+    assert.equal(await p.getByRole('heading', { name: 'Could not start the app', exact: true }).count(), 0);
+    assert((f.delayedBootstraps ?? 0) > delayedBefore, 'Cold startup must validate a genuine delayed Auth response');
+    assert.deepEqual(await rows(p), queue);
+    assert.deepEqual(await allDomains(p), retained);
+    record(profile, label);
+  } finally {
+    f.bootstrapDelay = 0;
+  }
 }
 async function jobs(p, family) {
   return (await rpc(p, 'list_family_export_jobs', { p_family_id: family })).jobs;
@@ -598,8 +625,21 @@ try {
     try {
       const a = await actor(input.actors[profile], fa),
         r = await actor(input.reviewers[profile], fr);
+      if (production) {
+        for (let round = 1; round <= 3; round++) {
+          await coldAdminStartup(a, fa, profile, 'cold_Admin_startup_with_delayed_real_Auth_round_' + round);
+        }
+      }
       await mixedOperations(a, r, profile, c);
       await receiptAcrossSignIn(a, fa, profile, c);
+      if (production) {
+        await coldAdminStartup(
+          a,
+          fa,
+          profile,
+          'cold_Admin_after_retained_write_and_new_signin_preserves_all_originals'
+        );
+      }
       record(profile, 'actual_expense_review_author_refresh_planning_payment_settlement_and_copy_share_one_history');
       await operator(profile, 'seal');
       let d = await edit(a, c.trip, c.expense, '90071992547409.93', 'Unsent mixed original 旅程é🙂');

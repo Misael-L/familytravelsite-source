@@ -1,28 +1,28 @@
 {
-  "privateSourceCommit": "50751b026fa8b255cb2f478fa5d3cabd392ac978",
-  "privateProductionCommit": "50751b026fa8b255cb2f478fa5d3cabd392ac978",
-  "privateCommitSubject": "Prepare production Costs profile and schema305 full-flow qualification",
-  "publicSourceTag": "source-20261209-50751b0",
+  "privateSourceCommit": "77b86c793cd7858445122ffa06b2bb6703bbef26",
+  "privateProductionCommit": "77b86c793cd7858445122ffa06b2bb6703bbef26",
+  "privateCommitSubject": "Qualify delayed Auth cold startup in the complete Costs browser flow",
+  "publicSourceTag": "source-20261209-77b86c7",
   "publicSourceRemote": "https://github.com/Misael-L/familytravelsite-source.git",
   "workersBuildUuid": null,
-  "workersVersionId": "7198cc55-7aba-43cb-9d26-4819e0a906e5",
+  "workersVersionId": "b3a849ea-7f11-47c5-93a6-38045b3937e0",
   "node": "24",
   "buildCommand": "npm run build:web",
   "origin": "https://familytravelsite.lmisael0721.workers.dev",
   "license": "AGPL-3.0-only",
-  "createdAtUtc": "2026-12-09T11:04:21.352375+00:00",
+  "createdAtUtc": "2026-12-09T13:04:35.546889+00:00",
   "deploymentBinding": "caller-supplied-version",
   "sanitization": {
     "policy": "family.website-component.v1",
-    "privateCommit": "50751b026fa8b255cb2f478fa5d3cabd392ac978",
+    "privateCommit": "77b86c793cd7858445122ffa06b2bb6703bbef26",
     "componentPolicyPath": "scripts/family/website-source-publication-policy.json",
-    "componentPolicySha256": "c7519f21375350103458fa3fa17e33329a1d338842da8474bce69ce5124314ff",
+    "componentPolicySha256": "b55a6eb321fa298597534c67af8984ef0af832400b1e8cca6e152cc41c081b33",
     "requiredMapProfile": "maplibre-only-v1",
-    "trackedFiles": 22152,
-    "sourceFilesRetained": 20684,
+    "trackedFiles": 22160,
+    "sourceFilesRetained": 20688,
     "allRetainedBytesAndModesMatchGit": true,
-    "retainedManifestSha256": "a237d44336a631393f4ae7344ff1b67109059fcb524f97460a73c7cc5ad66222",
-    "exclusionsSha256": "5a270dec22e45c2f4b5078b4861d94ab17a5f29cc37ec855cfee059fe95af084",
+    "retainedManifestSha256": "74226e8d6cc197cbee11bd9628dceb89829b429eaff0a3e118ecca28c4aa248a",
+    "exclusionsSha256": "3a680077cf866b58afd8dd0b85e19cb93a1e957480718ea954980d351a54870e",
     "omissions": [
       {
         "path": ".cursor/plans/existing-family-backend-integration.plan.md",
@@ -526,6 +526,13 @@
         "mode": "100644",
         "bytes": 535,
         "sha256": "c06ed8f223fc9eb222f5e7ccfe057cb6d11ab6daa4ea5d4cda59aa76d37f8f78",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "docs/backend-origin/release306-migrations.json",
+        "mode": "100644",
+        "bytes": 552,
+        "sha256": "7ad318e4fbf9a56d3de57f4e4fc42eb26fa1baa7a0cdc57c1d7a9133bd08be4a",
         "reason": "separate_private_backend_component"
       },
       {
@@ -6129,6 +6136,13 @@
         "reason": "separate_private_backend_component"
       },
       {
+        "path": "supabase/migrations/20261209113353_family_export_worker_budget.sql",
+        "mode": "100644",
+        "bytes": 1976,
+        "sha256": "272eeadf47c0ff6ea247c3c63b3d26fe24743a77840e650fb1ead7bf63f2ae62",
+        "reason": "separate_private_backend_component"
+      },
+      {
         "path": "supabase/rollback_family_booking_lifecycle_api.sql",
         "mode": "100644",
         "bytes": 2089,
@@ -6350,6 +6364,13 @@
         "mode": "100644",
         "bytes": 3471,
         "sha256": "975e57ca65473fd2ac3530465fd627d3caf74d6c64aad3678b1b0b8b9ea6dbf2",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/rollback_family_export_worker_budget.sql",
+        "mode": "100644",
+        "bytes": 2091,
+        "sha256": "9959d17691f90c69abba35cb24140bb28733a25cadd55f06d77e9d1b03ec41ea",
         "reason": "separate_private_backend_component"
       },
       {
@@ -7778,6 +7799,13 @@
         "mode": "100644",
         "bytes": 18254,
         "sha256": "deae435a9cfac7e525b362f24956403f6df97d9dfab0aab9e6f9a789d899b58e",
+        "reason": "separate_private_backend_component"
+      },
+      {
+        "path": "supabase/tests/export_worker_budget306_qualification.py",
+        "mode": "100644",
+        "bytes": 13070,
+        "sha256": "d451befab72f16af2599ebafb9b854a5ecee1372e02a98e4e4fb3f2ede9e065c",
         "reason": "separate_private_backend_component"
       },
       {
@@ -10307,6 +10335,6 @@
   "sourceComponent": "website",
   "buildEnvironment": {
     "FAMILY_MAP_DISTRIBUTION": "maplibre-only-v1",
-    "FAMILY_SOURCE_COMMIT": "50751b026fa8b255cb2f478fa5d3cabd392ac978"
+    "FAMILY_SOURCE_COMMIT": "77b86c793cd7858445122ffa06b2bb6703bbef26"
   }
 }

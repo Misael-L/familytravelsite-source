@@ -5801,57 +5801,202 @@
       "phase": "B",
       "title": "Finish existing expense and receipt workflows",
       "status": "in_progress",
-      "depends_on": ["B01", "B03", "S04"],
+      "depends_on": [
+        "B01",
+        "B03",
+        "S04"
+      ],
       "work": "Implement the existing baseline expense/currency/receipt flows against normalized Family money and participant models; retain accurate source currency and rounding.",
       "done_when": "Authorized writes, totals, participant scope, receipt links and durable reload are verified; new upstream-only splitting features remain later.",
       "user_input": "None for local preparation and automated verification; exact production changes and unavoidable external activation are presented when concrete.",
-      "evidence": ["docs/family-integration/baseline-workflow-traces.json"],
+      "evidence": "docs/family-integration/evidence/trek-521/b04e-startup-fix-local.json",
       "validation": {
-        "source_trace": {
-          "workflow_groups": 10,
-          "current_API_declarations": 15,
-          "native_protocols_or_queue_identities": 2,
-          "new_source_anchors": 50,
-          "local_suites": 11,
-          "local_tests_passed": 92,
-          "local_tests_failed": 0,
-          "local_tests_skipped": 0,
-          "read_only_catalog_migration_count": 186,
-          "catalog_relations_RLS_enabled": 4,
-          "convention_named_batch_RPCs": 1,
-          "live_amount_numeric_scale": 2,
-          "reproduced_cache_failures_before_fix": 3,
-          "cache_regression_cases_passed_after_fix": 4,
-          "client_typecheck": "passed_with_explicit_8_GiB_heap_after_default_4_GiB_heap_exhaustion",
-          "targeted_lint": "passed",
-          "all_expense_features_ready": false,
-          "production_mutations": 0,
-          "evidence": "docs/family-integration/baseline-workflow-traces.json"
+        "format": "family.b04e-startup-fix-local.v1",
+        "complete": true,
+        "completion_scope": "Applied and verified worker-only306 correction, controlled release recoveries, and locally qualified startup race fix. Not a successful full production Costs release.",
+        "recorded_at": "2026-12-09T12:41:07.992081+00:00",
+        "schema": 306,
+        "model": {
+          "schema": 306,
+          "ddl_sha256": "5dee1dad906d36e197eb529dc93cd3b81b0f6219aa03bea7c3b6c43ad645136f",
+          "ledger_sha256": "da2176a3462634a4c20da45ef4b792e76b54c5c8fdccd03629f3577b26377f5d",
+          "functions_sha256": "f7ba1082affca15e953bca915776d3d9f1288ea35a2580ce0bd445f40da3866f"
         },
-        "local_prerequisite_fix": {
-          "id": "settlement-original-session-cache",
-          "status": "present_in_current_production_source_and_rechecked",
-          "file": "client/src/repo/budgetRepo.ts",
-          "regression_file": "client/src/repo/budgetRepo.settlementSession.test.ts",
-          "before_failed": 3,
-          "after_passed": 4,
-          "website_candidate_refresh_required": false,
-          "frozen_source_847f21fa0_contains_fix": false,
-          "production_changed": false,
-          "evidence": "docs/family-integration/baseline-workflow-traces.json",
-          "replacement_candidate": "8f5f3438-696d-4e1b-a230-c69c30a8bccd",
-          "replacement_candidate_inactive": true,
-          "verified_live_source_commit": "7d16dcb31ec858705f9cd1d9452bd47c11afc9df",
-          "current_file_matches_live_source": true,
-          "current_file_sha256": "f25b35df23e9a08b24bc42afe964520658037602e6851e18d1b42ac0c974bbf3",
-          "regression_cases_rechecked": 4,
-          "historical_candidate_fields_are_prior_evidence_only": true
+        "active_Cloudflare_version": "ba5c7ff6-f8fc-4c84-80db-bc089252b814",
+        "active_build_version": "family-2026.12.04.3-rc.1",
+        "source_tag_published": "source-20261209-50751b0",
+        "published_Costs_version": "7198cc55-7aba-43cb-9d26-4819e0a906e5",
+        "published_Costs_version_active": false,
+        "migrations_applied": 1,
+        "Edge_updates": 0,
+        "worker_timeout": "30s",
+        "normal_API_role_timeout": "8s",
+        "worker_body_and_ACL_unchanged": true,
+        "export_cap_bytes": 8388608,
+        "export_format": 17,
+        "normal_Costs_flags_enabled": 0,
+        "normal_Costs_flags_disabled": 6,
+        "QA_disabled": true,
+        "QA_sessions": 0,
+        "active_exports": 0,
+        "temporary_Access_resources_created": 0,
+        "all_saved_data_preserved": true,
+        "production_acceptance": false,
+        "full_B04_complete": false,
+        "full_B04e_complete": false,
+        "attempts": [
+          {
+            "stage": "/private/tmp/family-costs305-production-rollout-428e0c9cf09b41ae",
+            "accepted": false,
+            "completed_checks": 23,
+            "failure": {
+              "action": "phone: managed export",
+              "type": "Error",
+              "message": "Expected compiled App state did not arrive"
+            },
+            "QA_disabled": true,
+            "QA_sessions": 0,
+            "website_rollback": "ba5c7ff6-f8fc-4c84-80db-bc089252b814",
+            "financial_flags_disabled": 6,
+            "migrations_reversed": 0
+          },
+          {
+            "stage": "/private/tmp/family-costs306-production-3944396a926e540f",
+            "accepted": false,
+            "completed_checks": 16,
+            "failure": {
+              "action": "phone: create undated trip",
+              "type": "TimeoutError",
+              "message": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Costs', exact: true }).last() to be visible\u001b[22m\n"
+            },
+            "QA_disabled": true,
+            "QA_sessions": 0,
+            "website_rollback": "ba5c7ff6-f8fc-4c84-80db-bc089252b814",
+            "financial_flags_disabled": 6,
+            "migrations_reversed": 0
+          },
+          {
+            "stage": "/private/tmp/family-costs306-production-retry-5cbb78dc398e102f",
+            "accepted": false,
+            "completed_checks": 23,
+            "failure": {
+              "action": "phone: managed export",
+              "type": "TimeoutError",
+              "message": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Open navigation', exact: true })\u001b[22m\n"
+            },
+            "QA_disabled": true,
+            "QA_sessions": 0,
+            "website_rollback": "ba5c7ff6-f8fc-4c84-80db-bc089252b814",
+            "financial_flags_disabled": 6,
+            "migrations_reversed": 0
+          }
+        ],
+        "startup_fix": {
+          "local_only": true,
+          "original_race_reproduced": true,
+          "overlapping_startups_await_current_validation": true,
+          "shared_load_bound_to_source_and_actor": true,
+          "explicit_auth_actions_invalidate_pending_loads": true,
+          "late_logout_and_source_results_cannot_activate_sync": true,
+          "access_refusals_preserved": true,
+          "focused_regression_tests": 103,
+          "new_regression_cases": 8,
+          "client_TypeScript": true,
+          "lint_errors": 0,
+          "existing_legacy_lint_warnings": 20,
+          "lint_rule_counts_unchanged": true,
+          "default_heap_checks_exhausted": true,
+          "normal_8GiB_heap_checks_passed": true,
+          "exact_production_artifact_requalification_pending": true,
+          "production_failure_causality": "The locally reproduced race can produce the observed fail-closed startup condition; the corrected compiled artifact still requires qualification."
         },
-        "qualification": "The schema296 planning-aware database command layer now has a locally qualified typed client and authenticated SDK adapter. The durable client journal, export/archive/copy-history preservation and exact compiled App acceptance remain required; existing schema294 App qualification is historical.",
-        "next": [
-          "Add the durable planning-aware removal and review journal with source/account/Family/Person/Trip/sign-in partitioning, immutable original preservation, terminal outcome lookup and cancellation, and safe interruption/history/capacity handling. Qualify managed export schema13 and archive/copy-history preservation before wiring review/removal controls into an exact compiled App profile. Preserve existing v1 originals and planning refusals; do not automatically resend, rebuild or rebase a retained v2 request. Finish remaining Costs decisions and competing-tab acceptance, refresh current source-scope review and prepare the paired rollout. Historical costs294-v1 App checks do not qualify this client checkpoint or schema296. TREK v5.2.2 remains deferred."
-        ]
-      }
+        "evidence": [
+          {
+            "path": "/private/tmp/family-auth-load-regression.log",
+            "sha256": "385da1c126f4c8839b9ab47db11d7a137eb31b3db0990d3bc8aa4e5da057e224"
+          },
+          {
+            "path": "/private/tmp/family-auth-load-red.log",
+            "sha256": "a00d8d0b2f75468e4684077fa7d2c26a9281af52af15e5b38e973ba92dc845da"
+          },
+          {
+            "path": "/private/tmp/family-auth-load-retirement-red.log",
+            "sha256": "4acff5e16321f660c7afbe102e638ddca66c53b3e55a39c017c7799279cd6231"
+          },
+          {
+            "path": "/private/tmp/family-auth-load-typecheck-8g.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "path": "/private/tmp/family-auth-load-lint-baseline.json",
+            "sha256": "74093c12fc65e8c0b1379866bd89202b714c2418ead2b4db8660db549c470d19"
+          },
+          {
+            "path": "/private/tmp/family-costs306-production-retry-5cbb78dc398e102f/independent-final-database.json",
+            "sha256": "9bf8417f418c7ab31129131e36de5dc020bb44a483fdedcf126073ef1b9d73eb"
+          },
+          {
+            "path": "/private/tmp/family-costs306-production-retry-5cbb78dc398e102f/independent-rollback-provider.json",
+            "sha256": "e4ea81a13ce740fcfec9a2a5a64d1311a88791da9d78e200a6ca3e61ffb5a333"
+          },
+          {
+            "path": "/private/tmp/family-costs306-production-retry-5cbb78dc398e102f/independent-final-issues.json",
+            "sha256": "6ee21d7d1123ff021605239773a0312c2c1567acc1a5a273c16dbffbfdab7eba"
+          },
+          {
+            "path": "/private/tmp/family-costs305-production-rollout-428e0c9cf09b41ae/production-qa/browser-c4d4a50b1a6f88da/financial-browser-proof.json",
+            "sha256": "8e47ca5b84af47d96f9231fef86a51fb850a94fc15f891e4d2335230050d7482"
+          },
+          {
+            "path": "/private/tmp/family-costs305-production-rollout-428e0c9cf09b41ae/production-qa/QA-retirement.json",
+            "sha256": "82984da4b0b25a92ecdb03c6b0897556a0a15eec2ae869dd7618a8ee4fb9ced6"
+          },
+          {
+            "path": "/private/tmp/family-costs305-production-rollout-428e0c9cf09b41ae/production-qa/Chromium-retirement.json",
+            "sha256": "5fa2462bc5ea154bb76ee134ae4f7c98eaf884f4550c8f423bb54987d6aa99fb"
+          },
+          {
+            "path": "/private/tmp/family-costs305-production-rollout-428e0c9cf09b41ae/rollback-complete.json",
+            "sha256": "3d6d1655420da5cf0c82890955018a4cca9f7922fd8fd6fa245b9564555fcdb6"
+          },
+          {
+            "path": "/private/tmp/family-costs306-production-3944396a926e540f/production-qa/browser-25d0027c6918e275/financial-browser-proof.json",
+            "sha256": "67c9512f1c2ebd5e7a108e7c983982fb1b5ebeb17c8e58d910d3a2fc8483c0fb"
+          },
+          {
+            "path": "/private/tmp/family-costs306-production-3944396a926e540f/production-qa/QA-retirement.json",
+            "sha256": "65c9306a3c8aab2399f4127506964ebdf54282e78bffcd827dd456564598fd9c"
+          },
+          {
+            "path": "/private/tmp/family-costs306-production-3944396a926e540f/production-qa/Chromium-retirement.json",
+            "sha256": "be0ef83119d24112548cc3b17ff46f4dc9f814539935c53d20c9e2e64e1fd085"
+          },
+          {
+            "path": "/private/tmp/family-costs306-production-3944396a926e540f/rollback-complete.json",
+            "sha256": "6dba39ec018a74e492d151affb8723b2541ff270f518eba2c911851224560002"
+          },
+          {
+            "path": "/private/tmp/family-costs306-production-retry-5cbb78dc398e102f/production-qa/browser-020b0f8f7f6480f6/financial-browser-proof.json",
+            "sha256": "53ab5c7a7faa600c243947bb8b6aec455b1dd16b8fdc72a04510409bddce1f9d"
+          },
+          {
+            "path": "/private/tmp/family-costs306-production-retry-5cbb78dc398e102f/production-qa/QA-retirement.json",
+            "sha256": "65c9306a3c8aab2399f4127506964ebdf54282e78bffcd827dd456564598fd9c"
+          },
+          {
+            "path": "/private/tmp/family-costs306-production-retry-5cbb78dc398e102f/production-qa/Chromium-retirement.json",
+            "sha256": "270343e5916a2480adda9d71f1e06a9f4526afc6f16329b2733a1154358cd457"
+          },
+          {
+            "path": "/private/tmp/family-costs306-production-retry-5cbb78dc398e102f/rollback-complete.json",
+            "sha256": "4f28363412ccde24e1ee1137f5449bc0e320375c0af1d9428da9e057f745f9b3"
+          }
+        ],
+        "next_work": "Rebuild and freeze a new production Costs candidate from the startup-fixed source, then qualify repeated cold-start/auth initialization and the complete desktop/phone flow against schema306. Publish that exact candidate source and perform a fresh controlled rollout only after qualification. Preserve the inactive7198cc55 candidate and all failed attempts. Do not replay253–306. Keep B04/B04e open; B05, B06 and TREK v5.2.2 remain later in plan order."
+      },
+      "qualification_status": "worker306_live_startup_fix_local_only",
+      "accepted_progress": "The scoped worker306 migration is applied and verified. All three attempted Costs acceptances remain failed and preserved; the previous stable website is restored, all six Costs flags disabled and QA disabled with zero sessions. A startup race has been reproduced and fixed locally, including late logout/source activation safeguards. All103 focused tests, client TypeScript and explicit lint checks pass with unchanged legacy warning counts. The new compiled candidate and full production acceptance are still pending.",
+      "next_work": "Rebuild and freeze a new production Costs candidate from the startup-fixed source, then qualify repeated cold-start/auth initialization and the complete desktop/phone flow against schema306. Publish that exact candidate source and perform a fresh controlled rollout only after qualification. Preserve the inactive7198cc55 candidate and all failed attempts. Do not replay253–306. Keep B04/B04e open; B05, B06 and TREK v5.2.2 remain later in plan order."
     },
     {
       "id": "B04a",
@@ -7519,51 +7664,194 @@
       "work": "Wire native/repository/UI paths to coherent reads and retained commands, qualify durable original recovery and cold reload on desktop and phone, include export history/capacity boundaries (the existing managed artifact cap remains 8 MiB), then prepare the paired database/website rollout. Do not infer unbounded history or paged-archive qualification from small synthetic fixtures.",
       "done_when": "Full real-service acceptance and recovery pass against the exact release; production acceptance confirms retained writes and QA retirement.",
       "completion_scope": "incomplete",
-      "qualification_status": "B04e_shared305_backend_and_28_protected_core_checks_qualified",
-      "accepted_progress": "Schema305 is live and independently matches its complete model. Exact unchanged rc.2 desktop14 and phone14 core checks pass across two runs, including confirmed phone editing, cold reload, planning, lost-ack recovery, removal/history and managed export17/private exact download. Both profiles have zero page/read-timeout errors; only the expected pre-upload object_missing404 probe occurs. Independent readback confirms QA disabled/sessions0, six flags disabled, zero overrides/active jobs/capture sessions, and all six owned Access pairs absent. Full B04e and ordinary production Costs admission remain pending; the current Costs cohort is preview-origin-only.",
+      "qualification_status": "worker306_live_startup_fix_local_only",
+      "accepted_progress": "The scoped worker306 migration is applied and verified. All three attempted Costs acceptances remain failed and preserved; the previous stable website is restored, all six Costs flags disabled and QA disabled with zero sessions. A startup race has been reproduced and fixed locally, including late logout/source activation safeguards. All103 focused tests, client TypeScript and explicit lint checks pass with unchanged legacy warning counts. The new compiled candidate and full production acceptance are still pending.",
       "validation": {
-        "hosted_schema": 305,
-        "hosted_database_changed": true,
-        "independent_native_and_MCP_readback": true,
-        "real_local_service_checks": 36,
-        "original_data_checks": 5,
-        "native_command_checks": 11,
-        "supervisor_cleanup_checks": 7,
-        "original_projections": 427,
-        "original_rows": 307842,
-        "fresh_backup_objects": 77064,
-        "fresh_backup_bytes": 30093067544,
-        "private_source_exclusions": 1466,
-        "website_source_retained": 20681,
-        "source_component_tests": 27,
-        "source_import_and_migration_tests": 12,
-        "source_component_scan_passed": true,
-        "critical_issues": 0,
-        "check_coverage_complete": true,
-        "preview_QA_in_progress": false,
-        "actual_artifact_full_product_acceptance": false,
-        "normal_production_website_changed": false,
-        "new_source_published": false,
-        "normal_financial_admission": false,
-        "full_B04e_complete": false,
-        "protected_core_flow_qualified": true,
-        "protected_core_flow_checks": 28,
-        "desktop_checks": 14,
-        "phone_checks": 14,
-        "phone_edit_and_refresh_confirmed": true,
-        "page_errors": 0,
-        "statement_timeout_errors": 0,
+        "format": "family.b04e-startup-fix-local.v1",
+        "complete": true,
+        "completion_scope": "Applied and verified worker-only306 correction, controlled release recoveries, and locally qualified startup race fix. Not a successful full production Costs release.",
+        "recorded_at": "2026-12-09T12:41:07.992081+00:00",
+        "schema": 306,
+        "model": {
+          "schema": 306,
+          "ddl_sha256": "5dee1dad906d36e197eb529dc93cd3b81b0f6219aa03bea7c3b6c43ad645136f",
+          "ledger_sha256": "da2176a3462634a4c20da45ef4b792e76b54c5c8fdccd03629f3577b26377f5d",
+          "functions_sha256": "f7ba1082affca15e953bca915776d3d9f1288ea35a2580ce0bd445f40da3866f"
+        },
+        "active_Cloudflare_version": "ba5c7ff6-f8fc-4c84-80db-bc089252b814",
+        "active_build_version": "family-2026.12.04.3-rc.1",
+        "source_tag_published": "source-20261209-50751b0",
+        "published_Costs_version": "7198cc55-7aba-43cb-9d26-4819e0a906e5",
+        "published_Costs_version_active": false,
+        "migrations_applied": 1,
+        "Edge_updates": 0,
+        "worker_timeout": "30s",
+        "normal_API_role_timeout": "8s",
+        "worker_body_and_ACL_unchanged": true,
+        "export_cap_bytes": 8388608,
+        "export_format": 17,
+        "normal_Costs_flags_enabled": 0,
+        "normal_Costs_flags_disabled": 6,
         "QA_disabled": true,
         "QA_sessions": 0,
-        "financial_flags_disabled": 6,
-        "QA_overrides": 0,
         "active_exports": 0,
-        "owned_capture_backends": 0,
-        "temporary_Access_resources_active": false,
-        "owned_Access_pairs_absent": 6
+        "temporary_Access_resources_created": 0,
+        "all_saved_data_preserved": true,
+        "production_acceptance": false,
+        "full_B04_complete": false,
+        "full_B04e_complete": false,
+        "attempts": [
+          {
+            "stage": "/private/tmp/family-costs305-production-rollout-428e0c9cf09b41ae",
+            "accepted": false,
+            "completed_checks": 23,
+            "failure": {
+              "action": "phone: managed export",
+              "type": "Error",
+              "message": "Expected compiled App state did not arrive"
+            },
+            "QA_disabled": true,
+            "QA_sessions": 0,
+            "website_rollback": "ba5c7ff6-f8fc-4c84-80db-bc089252b814",
+            "financial_flags_disabled": 6,
+            "migrations_reversed": 0
+          },
+          {
+            "stage": "/private/tmp/family-costs306-production-3944396a926e540f",
+            "accepted": false,
+            "completed_checks": 16,
+            "failure": {
+              "action": "phone: create undated trip",
+              "type": "TimeoutError",
+              "message": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Costs', exact: true }).last() to be visible\u001b[22m\n"
+            },
+            "QA_disabled": true,
+            "QA_sessions": 0,
+            "website_rollback": "ba5c7ff6-f8fc-4c84-80db-bc089252b814",
+            "financial_flags_disabled": 6,
+            "migrations_reversed": 0
+          },
+          {
+            "stage": "/private/tmp/family-costs306-production-retry-5cbb78dc398e102f",
+            "accepted": false,
+            "completed_checks": 23,
+            "failure": {
+              "action": "phone: managed export",
+              "type": "TimeoutError",
+              "message": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Open navigation', exact: true })\u001b[22m\n"
+            },
+            "QA_disabled": true,
+            "QA_sessions": 0,
+            "website_rollback": "ba5c7ff6-f8fc-4c84-80db-bc089252b814",
+            "financial_flags_disabled": 6,
+            "migrations_reversed": 0
+          }
+        ],
+        "startup_fix": {
+          "local_only": true,
+          "original_race_reproduced": true,
+          "overlapping_startups_await_current_validation": true,
+          "shared_load_bound_to_source_and_actor": true,
+          "explicit_auth_actions_invalidate_pending_loads": true,
+          "late_logout_and_source_results_cannot_activate_sync": true,
+          "access_refusals_preserved": true,
+          "focused_regression_tests": 103,
+          "new_regression_cases": 8,
+          "client_TypeScript": true,
+          "lint_errors": 0,
+          "existing_legacy_lint_warnings": 20,
+          "lint_rule_counts_unchanged": true,
+          "default_heap_checks_exhausted": true,
+          "normal_8GiB_heap_checks_passed": true,
+          "exact_production_artifact_requalification_pending": true,
+          "production_failure_causality": "The locally reproduced race can produce the observed fail-closed startup condition; the corrected compiled artifact still requires qualification."
+        },
+        "evidence": [
+          {
+            "path": "/private/tmp/family-auth-load-regression.log",
+            "sha256": "385da1c126f4c8839b9ab47db11d7a137eb31b3db0990d3bc8aa4e5da057e224"
+          },
+          {
+            "path": "/private/tmp/family-auth-load-red.log",
+            "sha256": "a00d8d0b2f75468e4684077fa7d2c26a9281af52af15e5b38e973ba92dc845da"
+          },
+          {
+            "path": "/private/tmp/family-auth-load-retirement-red.log",
+            "sha256": "4acff5e16321f660c7afbe102e638ddca66c53b3e55a39c017c7799279cd6231"
+          },
+          {
+            "path": "/private/tmp/family-auth-load-typecheck-8g.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "path": "/private/tmp/family-auth-load-lint-baseline.json",
+            "sha256": "74093c12fc65e8c0b1379866bd89202b714c2418ead2b4db8660db549c470d19"
+          },
+          {
+            "path": "/private/tmp/family-costs306-production-retry-5cbb78dc398e102f/independent-final-database.json",
+            "sha256": "9bf8417f418c7ab31129131e36de5dc020bb44a483fdedcf126073ef1b9d73eb"
+          },
+          {
+            "path": "/private/tmp/family-costs306-production-retry-5cbb78dc398e102f/independent-rollback-provider.json",
+            "sha256": "e4ea81a13ce740fcfec9a2a5a64d1311a88791da9d78e200a6ca3e61ffb5a333"
+          },
+          {
+            "path": "/private/tmp/family-costs306-production-retry-5cbb78dc398e102f/independent-final-issues.json",
+            "sha256": "6ee21d7d1123ff021605239773a0312c2c1567acc1a5a273c16dbffbfdab7eba"
+          },
+          {
+            "path": "/private/tmp/family-costs305-production-rollout-428e0c9cf09b41ae/production-qa/browser-c4d4a50b1a6f88da/financial-browser-proof.json",
+            "sha256": "8e47ca5b84af47d96f9231fef86a51fb850a94fc15f891e4d2335230050d7482"
+          },
+          {
+            "path": "/private/tmp/family-costs305-production-rollout-428e0c9cf09b41ae/production-qa/QA-retirement.json",
+            "sha256": "82984da4b0b25a92ecdb03c6b0897556a0a15eec2ae869dd7618a8ee4fb9ced6"
+          },
+          {
+            "path": "/private/tmp/family-costs305-production-rollout-428e0c9cf09b41ae/production-qa/Chromium-retirement.json",
+            "sha256": "5fa2462bc5ea154bb76ee134ae4f7c98eaf884f4550c8f423bb54987d6aa99fb"
+          },
+          {
+            "path": "/private/tmp/family-costs305-production-rollout-428e0c9cf09b41ae/rollback-complete.json",
+            "sha256": "3d6d1655420da5cf0c82890955018a4cca9f7922fd8fd6fa245b9564555fcdb6"
+          },
+          {
+            "path": "/private/tmp/family-costs306-production-3944396a926e540f/production-qa/browser-25d0027c6918e275/financial-browser-proof.json",
+            "sha256": "67c9512f1c2ebd5e7a108e7c983982fb1b5ebeb17c8e58d910d3a2fc8483c0fb"
+          },
+          {
+            "path": "/private/tmp/family-costs306-production-3944396a926e540f/production-qa/QA-retirement.json",
+            "sha256": "65c9306a3c8aab2399f4127506964ebdf54282e78bffcd827dd456564598fd9c"
+          },
+          {
+            "path": "/private/tmp/family-costs306-production-3944396a926e540f/production-qa/Chromium-retirement.json",
+            "sha256": "be0ef83119d24112548cc3b17ff46f4dc9f814539935c53d20c9e2e64e1fd085"
+          },
+          {
+            "path": "/private/tmp/family-costs306-production-3944396a926e540f/rollback-complete.json",
+            "sha256": "6dba39ec018a74e492d151affb8723b2541ff270f518eba2c911851224560002"
+          },
+          {
+            "path": "/private/tmp/family-costs306-production-retry-5cbb78dc398e102f/production-qa/browser-020b0f8f7f6480f6/financial-browser-proof.json",
+            "sha256": "53ab5c7a7faa600c243947bb8b6aec455b1dd16b8fdc72a04510409bddce1f9d"
+          },
+          {
+            "path": "/private/tmp/family-costs306-production-retry-5cbb78dc398e102f/production-qa/QA-retirement.json",
+            "sha256": "65c9306a3c8aab2399f4127506964ebdf54282e78bffcd827dd456564598fd9c"
+          },
+          {
+            "path": "/private/tmp/family-costs306-production-retry-5cbb78dc398e102f/production-qa/Chromium-retirement.json",
+            "sha256": "270343e5916a2480adda9d71f1e06a9f4526afc6f16329b2733a1154358cd457"
+          },
+          {
+            "path": "/private/tmp/family-costs306-production-retry-5cbb78dc398e102f/rollback-complete.json",
+            "sha256": "4f28363412ccde24e1ee1137f5449bc0e320375c0af1d9428da9e057f745f9b3"
+          }
+        ],
+        "next_work": "Rebuild and freeze a new production Costs candidate from the startup-fixed source, then qualify repeated cold-start/auth initialization and the complete desktop/phone flow against schema306. Publish that exact candidate source and perform a fresh controlled rollout only after qualification. Preserve the inactive7198cc55 candidate and all failed attempts. Do not replay253–306. Keep B04/B04e open; B05, B06 and TREK v5.2.2 remain later in plan order."
       },
-      "evidence": "docs/family-integration/evidence/trek-521/b04e-shared305-preview.json",
-      "next_work": "Prepare a separately tested normal-production Costs profile, preserving backend/site, local, preview and native boundaries. Complete the remaining release-scope acceptance matrix beyond these28 core checks, bind the actual source/build, and then perform the paired corresponding-source/Cloudflare rollout. Do not deploy the preview-origin-only candidate as the production profile. Do not replay253–305. TREK v5.2.2 remains deferred."
+      "evidence": "docs/family-integration/evidence/trek-521/b04e-startup-fix-local.json",
+      "next_work": "Rebuild and freeze a new production Costs candidate from the startup-fixed source, then qualify repeated cold-start/auth initialization and the complete desktop/phone flow against schema306. Publish that exact candidate source and perform a fresh controlled rollout only after qualification. Preserve the inactive7198cc55 candidate and all failed attempts. Do not replay253–306. Keep B04/B04e open; B05, B06 and TREK v5.2.2 remain later in plan order."
     },
     {
       "id": "B05",
@@ -12738,14 +13026,14 @@
     "actual_site_delivery_passed": true
   },
   "current_production": {
-    "verified_at": "2026-12-05T17:00:50.659680+00:00",
+    "verified_at": "2026-12-09T12:41:07.992081+00:00",
     "website_source": "7d16dcb31ec858705f9cd1d9452bd47c11afc9df",
     "cloudflare_version": "ba5c7ff6-f8fc-4c84-80db-bc089252b814",
-    "cloudflare_deployment": "d205f901-f670-4ea0-8850-4d67df088163",
+    "cloudflare_deployment": "af00fdf0-7b8d-4b61-8f97-d7f2a8f102e1",
     "percentage": 100,
     "release_id": "family-2026.12.04.3-rc.1",
-    "migration_count": 305,
-    "last_migration": "20261209085918",
+    "migration_count": 306,
+    "last_migration": "20261209113353_family_export_worker_budget",
     "source_tag": "source-20261204-7d16dcb",
     "source_mirror_commit": "d0e15cea242f029ab0c156878b7add2070f84efe",
     "schema233_incremental_receipt": "043eb80e4f11dc238a469a554f91495f8d6b274b99981c03417be517dffc9cac",
@@ -12759,7 +13047,7 @@
     "QA_sessions": 0,
     "source_published": true,
     "normal_access_restored": true,
-    "evidence": "docs/family-integration/evidence/trek-521/b03d3b-mobile-upload-production.json",
+    "evidence": "docs/family-integration/evidence/trek-521/b04e-startup-fix-local.json",
     "previous_website_version": "7652b6fa-75af-49a6-a21b-1386b68d0c4a",
     "critical_issues": [],
     "critical_check_coverage": "complete_for_mobile_Upload_website_followup",
@@ -12792,7 +13080,13 @@
     "financial305_normal_admission": false,
     "shared305_recovery_source_receipt": "docs/family-integration/evidence/trek-521/b04e-shared305-recovery-source.json",
     "shared305_external_source_checkpoint_verified": true,
-    "shared305_source_checkpoint_commit": "278310768af33611bcbc3aa2bae6a74ca6cd1fac"
+    "shared305_source_checkpoint_commit": "278310768af33611bcbc3aa2bae6a74ca6cd1fac",
+    "financial305_feature_flags_enabled": 0,
+    "costs_production_attempt_rolled_back": true,
+    "costs_production_acceptance": false,
+    "worker306_pending": false,
+    "worker306_applied": true,
+    "startup_fix_local_only": true
   },
   "production_issue_triage": {
     "date": "2026-11-29",
@@ -12874,12 +13168,12 @@
     "release_evidence": "docs/family-integration/evidence/trek-521/production-issues-release-20261129.json"
   },
   "current_website_release": {
-    "status": "production_verified",
+    "status": "previous_stable_website_restored_Costs_requalification_pending",
     "source": "7d16dcb31ec858705f9cd1d9452bd47c11afc9df",
     "source_tag": "source-20261204-7d16dcb",
     "version": "ba5c7ff6-f8fc-4c84-80db-bc089252b814",
-    "schema": 249,
-    "evidence": "docs/family-integration/evidence/trek-521/b03d3b-mobile-upload-production.json"
+    "schema": 306,
+    "evidence": "docs/family-integration/evidence/trek-521/b04e-startup-fix-local.json"
   },
   "current_production_previous": {
     "verified_at": "2026-12-05T15:24:16.684123Z",
@@ -14024,7 +14318,7 @@
     "default_native_v2_governance_admission": false,
     "release_prerequisites": ["B03", "B04", "B02h", "B02g5"]
   },
-  "next_delivery_unit": "Prepare a separately tested normal-production Costs profile, preserving backend/site, local, preview and native boundaries. Complete the remaining release-scope acceptance matrix beyond these28 core checks, bind the actual source/build, and then perform the paired corresponding-source/Cloudflare rollout. Do not deploy the preview-origin-only candidate as the production profile. Do not replay253–305. TREK v5.2.2 remains deferred.",
+  "next_delivery_unit": "Rebuild and freeze a new production Costs candidate from the startup-fixed source, then qualify repeated cold-start/auth initialization and the complete desktop/phone flow against schema306. Publish that exact candidate source and perform a fresh controlled rollout only after qualification. Preserve the inactive7198cc55 candidate and all failed attempts. Do not replay253–306. Keep B04/B04e open; B05, B06 and TREK v5.2.2 remain later in plan order.",
   "current_file_preparation": {
     "format": "family-b03d3b-files-controls-and-staging.v1",
     "unit": "B03d4d",
@@ -15545,75 +15839,217 @@
     }
   ],
   "current_expense_preparation": {
-    "unit": "B04e coherent financial/Files shared reads305",
-    "unit_complete": false,
-    "status": "B04e_shared305_backend_and_28_protected_core_checks_qualified",
-    "source_basis": "5d6e3e0c12433d2cba4a7ba8bcf80dbff0926553",
-    "qualified_source_commit": "5d6e3e0c12433d2cba4a7ba8bcf80dbff0926553",
-    "frontend_source": "7a00ea28c6556f6f38622812d9cc9ced1462e1dc",
+    "unit": "B04e_worker306_applied_startup_fix_local",
+    "unit_complete": true,
+    "status": "Costs_rollout_recovered_startup_race_locally_fixed",
+    "source_basis": "50751b026fa8b255cb2f478fa5d3cabd392ac978",
+    "qualified_source_commit": "50751b026fa8b255cb2f478fa5d3cabd392ac978",
+    "frontend_source": "50751b026fa8b255cb2f478fa5d3cabd392ac978",
     "local_target_schema": 305,
     "hosted_schema": 305,
     "backend_executed": true,
-    "hosted_database_changed": true,
+    "hosted_database_changed": false,
     "normal_production_website_changed": false,
-    "source_published": false,
+    "source_published": true,
     "normal_financial_admission": false,
     "website_activation_ready": false,
     "full_B04e_complete": false,
     "validation": {
-      "hosted_schema": 305,
-      "hosted_database_changed": true,
-      "independent_native_and_MCP_readback": true,
-      "real_local_service_checks": 36,
-      "original_data_checks": 5,
-      "native_command_checks": 11,
-      "supervisor_cleanup_checks": 7,
-      "original_projections": 427,
-      "original_rows": 307842,
-      "fresh_backup_objects": 77064,
-      "fresh_backup_bytes": 30093067544,
-      "private_source_exclusions": 1466,
-      "website_source_retained": 20681,
-      "source_component_tests": 27,
-      "source_import_and_migration_tests": 12,
-      "source_component_scan_passed": true,
-      "critical_issues": 0,
-      "check_coverage_complete": true,
-      "preview_QA_in_progress": false,
-      "actual_artifact_full_product_acceptance": false,
-      "normal_production_website_changed": false,
-      "new_source_published": false,
-      "normal_financial_admission": false,
-      "full_B04e_complete": false,
-      "protected_core_flow_qualified": true,
-      "protected_core_flow_checks": 28,
-      "desktop_checks": 14,
-      "phone_checks": 14,
-      "phone_edit_and_refresh_confirmed": true,
-      "page_errors": 0,
-      "statement_timeout_errors": 0,
+      "format": "family.b04e-startup-fix-local.v1",
+      "complete": true,
+      "completion_scope": "Applied and verified worker-only306 correction, controlled release recoveries, and locally qualified startup race fix. Not a successful full production Costs release.",
+      "recorded_at": "2026-12-09T12:41:07.992081+00:00",
+      "schema": 306,
+      "model": {
+        "schema": 306,
+        "ddl_sha256": "5dee1dad906d36e197eb529dc93cd3b81b0f6219aa03bea7c3b6c43ad645136f",
+        "ledger_sha256": "da2176a3462634a4c20da45ef4b792e76b54c5c8fdccd03629f3577b26377f5d",
+        "functions_sha256": "f7ba1082affca15e953bca915776d3d9f1288ea35a2580ce0bd445f40da3866f"
+      },
+      "active_Cloudflare_version": "ba5c7ff6-f8fc-4c84-80db-bc089252b814",
+      "active_build_version": "family-2026.12.04.3-rc.1",
+      "source_tag_published": "source-20261209-50751b0",
+      "published_Costs_version": "7198cc55-7aba-43cb-9d26-4819e0a906e5",
+      "published_Costs_version_active": false,
+      "migrations_applied": 1,
+      "Edge_updates": 0,
+      "worker_timeout": "30s",
+      "normal_API_role_timeout": "8s",
+      "worker_body_and_ACL_unchanged": true,
+      "export_cap_bytes": 8388608,
+      "export_format": 17,
+      "normal_Costs_flags_enabled": 0,
+      "normal_Costs_flags_disabled": 6,
       "QA_disabled": true,
       "QA_sessions": 0,
-      "financial_flags_disabled": 6,
-      "QA_overrides": 0,
       "active_exports": 0,
-      "owned_capture_backends": 0,
-      "temporary_Access_resources_active": false,
-      "owned_Access_pairs_absent": 6,
-      "external_tracked_source_and_execution_checkpoint_verified": true,
-      "tracked_source_files": 22149,
-      "tracked_source_archive_bytes": 240549544
+      "temporary_Access_resources_created": 0,
+      "all_saved_data_preserved": true,
+      "production_acceptance": false,
+      "full_B04_complete": false,
+      "full_B04e_complete": false,
+      "attempts": [
+        {
+          "stage": "/private/tmp/family-costs305-production-rollout-428e0c9cf09b41ae",
+          "accepted": false,
+          "completed_checks": 23,
+          "failure": {
+            "action": "phone: managed export",
+            "type": "Error",
+            "message": "Expected compiled App state did not arrive"
+          },
+          "QA_disabled": true,
+          "QA_sessions": 0,
+          "website_rollback": "ba5c7ff6-f8fc-4c84-80db-bc089252b814",
+          "financial_flags_disabled": 6,
+          "migrations_reversed": 0
+        },
+        {
+          "stage": "/private/tmp/family-costs306-production-3944396a926e540f",
+          "accepted": false,
+          "completed_checks": 16,
+          "failure": {
+            "action": "phone: create undated trip",
+            "type": "TimeoutError",
+            "message": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Costs', exact: true }).last() to be visible\u001b[22m\n"
+          },
+          "QA_disabled": true,
+          "QA_sessions": 0,
+          "website_rollback": "ba5c7ff6-f8fc-4c84-80db-bc089252b814",
+          "financial_flags_disabled": 6,
+          "migrations_reversed": 0
+        },
+        {
+          "stage": "/private/tmp/family-costs306-production-retry-5cbb78dc398e102f",
+          "accepted": false,
+          "completed_checks": 23,
+          "failure": {
+            "action": "phone: managed export",
+            "type": "TimeoutError",
+            "message": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Open navigation', exact: true })\u001b[22m\n"
+          },
+          "QA_disabled": true,
+          "QA_sessions": 0,
+          "website_rollback": "ba5c7ff6-f8fc-4c84-80db-bc089252b814",
+          "financial_flags_disabled": 6,
+          "migrations_reversed": 0
+        }
+      ],
+      "startup_fix": {
+        "local_only": true,
+        "original_race_reproduced": true,
+        "overlapping_startups_await_current_validation": true,
+        "shared_load_bound_to_source_and_actor": true,
+        "explicit_auth_actions_invalidate_pending_loads": true,
+        "late_logout_and_source_results_cannot_activate_sync": true,
+        "access_refusals_preserved": true,
+        "focused_regression_tests": 103,
+        "new_regression_cases": 8,
+        "client_TypeScript": true,
+        "lint_errors": 0,
+        "existing_legacy_lint_warnings": 20,
+        "lint_rule_counts_unchanged": true,
+        "default_heap_checks_exhausted": true,
+        "normal_8GiB_heap_checks_passed": true,
+        "exact_production_artifact_requalification_pending": true,
+        "production_failure_causality": "The locally reproduced race can produce the observed fail-closed startup condition; the corrected compiled artifact still requires qualification."
+      },
+      "evidence": [
+        {
+          "path": "/private/tmp/family-auth-load-regression.log",
+          "sha256": "385da1c126f4c8839b9ab47db11d7a137eb31b3db0990d3bc8aa4e5da057e224"
+        },
+        {
+          "path": "/private/tmp/family-auth-load-red.log",
+          "sha256": "a00d8d0b2f75468e4684077fa7d2c26a9281af52af15e5b38e973ba92dc845da"
+        },
+        {
+          "path": "/private/tmp/family-auth-load-retirement-red.log",
+          "sha256": "4acff5e16321f660c7afbe102e638ddca66c53b3e55a39c017c7799279cd6231"
+        },
+        {
+          "path": "/private/tmp/family-auth-load-typecheck-8g.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "/private/tmp/family-auth-load-lint-baseline.json",
+          "sha256": "74093c12fc65e8c0b1379866bd89202b714c2418ead2b4db8660db549c470d19"
+        },
+        {
+          "path": "/private/tmp/family-costs306-production-retry-5cbb78dc398e102f/independent-final-database.json",
+          "sha256": "9bf8417f418c7ab31129131e36de5dc020bb44a483fdedcf126073ef1b9d73eb"
+        },
+        {
+          "path": "/private/tmp/family-costs306-production-retry-5cbb78dc398e102f/independent-rollback-provider.json",
+          "sha256": "e4ea81a13ce740fcfec9a2a5a64d1311a88791da9d78e200a6ca3e61ffb5a333"
+        },
+        {
+          "path": "/private/tmp/family-costs306-production-retry-5cbb78dc398e102f/independent-final-issues.json",
+          "sha256": "6ee21d7d1123ff021605239773a0312c2c1567acc1a5a273c16dbffbfdab7eba"
+        },
+        {
+          "path": "/private/tmp/family-costs305-production-rollout-428e0c9cf09b41ae/production-qa/browser-c4d4a50b1a6f88da/financial-browser-proof.json",
+          "sha256": "8e47ca5b84af47d96f9231fef86a51fb850a94fc15f891e4d2335230050d7482"
+        },
+        {
+          "path": "/private/tmp/family-costs305-production-rollout-428e0c9cf09b41ae/production-qa/QA-retirement.json",
+          "sha256": "82984da4b0b25a92ecdb03c6b0897556a0a15eec2ae869dd7618a8ee4fb9ced6"
+        },
+        {
+          "path": "/private/tmp/family-costs305-production-rollout-428e0c9cf09b41ae/production-qa/Chromium-retirement.json",
+          "sha256": "5fa2462bc5ea154bb76ee134ae4f7c98eaf884f4550c8f423bb54987d6aa99fb"
+        },
+        {
+          "path": "/private/tmp/family-costs305-production-rollout-428e0c9cf09b41ae/rollback-complete.json",
+          "sha256": "3d6d1655420da5cf0c82890955018a4cca9f7922fd8fd6fa245b9564555fcdb6"
+        },
+        {
+          "path": "/private/tmp/family-costs306-production-3944396a926e540f/production-qa/browser-25d0027c6918e275/financial-browser-proof.json",
+          "sha256": "67c9512f1c2ebd5e7a108e7c983982fb1b5ebeb17c8e58d910d3a2fc8483c0fb"
+        },
+        {
+          "path": "/private/tmp/family-costs306-production-3944396a926e540f/production-qa/QA-retirement.json",
+          "sha256": "65c9306a3c8aab2399f4127506964ebdf54282e78bffcd827dd456564598fd9c"
+        },
+        {
+          "path": "/private/tmp/family-costs306-production-3944396a926e540f/production-qa/Chromium-retirement.json",
+          "sha256": "be0ef83119d24112548cc3b17ff46f4dc9f814539935c53d20c9e2e64e1fd085"
+        },
+        {
+          "path": "/private/tmp/family-costs306-production-3944396a926e540f/rollback-complete.json",
+          "sha256": "6dba39ec018a74e492d151affb8723b2541ff270f518eba2c911851224560002"
+        },
+        {
+          "path": "/private/tmp/family-costs306-production-retry-5cbb78dc398e102f/production-qa/browser-020b0f8f7f6480f6/financial-browser-proof.json",
+          "sha256": "53ab5c7a7faa600c243947bb8b6aec455b1dd16b8fdc72a04510409bddce1f9d"
+        },
+        {
+          "path": "/private/tmp/family-costs306-production-retry-5cbb78dc398e102f/production-qa/QA-retirement.json",
+          "sha256": "65c9306a3c8aab2399f4127506964ebdf54282e78bffcd827dd456564598fd9c"
+        },
+        {
+          "path": "/private/tmp/family-costs306-production-retry-5cbb78dc398e102f/production-qa/Chromium-retirement.json",
+          "sha256": "270343e5916a2480adda9d71f1e06a9f4526afc6f16329b2733a1154358cd457"
+        },
+        {
+          "path": "/private/tmp/family-costs306-production-retry-5cbb78dc398e102f/rollback-complete.json",
+          "sha256": "4f28363412ccde24e1ee1137f5449bc0e320375c0af1d9428da9e057f745f9b3"
+        }
+      ],
+      "next_work": "Rebuild and freeze a new production Costs candidate from the startup-fixed source, then qualify repeated cold-start/auth initialization and the complete desktop/phone flow against schema306. Publish that exact candidate source and perform a fresh controlled rollout only after qualification. Preserve the inactive7198cc55 candidate and all failed attempts. Do not replay253–306. Keep B04/B04e open; B05, B06 and TREK v5.2.2 remain later in plan order."
     },
-    "qualification_receipt": "docs/family-integration/evidence/trek-521/b04e-shared305-preview.json",
-    "predecessor_receipt": "docs/family-integration/evidence/trek-521/b04e-shared305-backend.json",
+    "qualification_receipt": "docs/family-integration/evidence/trek-521/b04e-startup-fix-local.json",
+    "predecessor_receipt": "docs/family-integration/evidence/trek-521/b04e-shared305-preview.json",
     "checkpoint": "/Users/Misael/.codex/worktrees/family-site-worker-b-20261118/FamilyTravelSite-trek-5.1.4/fx-export-preservation-ax843i65/shared305-execution-e2c050fc4956fb29",
-    "next_work": "Prepare a separately tested normal-production Costs profile, preserving backend/site, local, preview and native boundaries. Complete the remaining release-scope acceptance matrix beyond these28 core checks, bind the actual source/build, and then perform the paired corresponding-source/Cloudflare rollout. Do not deploy the preview-origin-only candidate as the production profile. Do not replay253–305. TREK v5.2.2 remains deferred.",
-    "build_version": "family-2026.12.09.304-rc.2",
+    "next_work": "Rebuild and freeze a new production Costs candidate from the startup-fixed source, then qualify repeated cold-start/auth initialization and the complete desktop/phone flow against schema306. Publish that exact candidate source and perform a fresh controlled rollout only after qualification. Preserve the inactive7198cc55 candidate and all failed attempts. Do not replay253–306. Keep B04/B04e open; B05, B06 and TREK v5.2.2 remain later in plan order.",
+    "build_version": "family-2026.12.09.305-rc.1",
     "preview_version": "86e60aa5-dbb9-4188-bcb7-55fd4fa1f6f7",
     "protected_core_flow_qualified": true,
     "shared305_recovery_source_receipt": "docs/family-integration/evidence/trek-521/b04e-shared305-recovery-source.json",
     "shared305_external_source_checkpoint_verified": true,
-    "shared305_source_checkpoint_commit": "278310768af33611bcbc3aa2bae6a74ca6cd1fac"
+    "shared305_source_checkpoint_commit": "278310768af33611bcbc3aa2bae6a74ca6cd1fac",
+    "production_candidate_checkpoint": "/Users/Misael/.codex/worktrees/family-site-worker-b-20261118/FamilyTravelSite-trek-5.1.4/fx-export-preservation-ax843i65/costs305-production-candidate-369820dca0692a83",
+    "full_B04_complete": false
   },
   "implementation_commit_basis": "7a00ea28c6556f6f38622812d9cc9ced1462e1dc",
   "expense_preparation_history": [
@@ -30358,6 +30794,177 @@
       "next_work": "Finish the bounded exact-rc.2 preview desktop/phone financial flow; retire QA, six flags and temporary Access with independent readback. Then prepare the normal-production Costs profile and paired corresponding-source/website release. Do not replay253–305. TREK v5.2.2 stays deferred.",
       "build_version": "family-2026.12.09.304-rc.2",
       "preview_version": "86e60aa5-dbb9-4188-bcb7-55fd4fa1f6f7"
+    }
+  ,
+    {
+      "unit": "B04e coherent financial/Files shared reads305",
+      "unit_complete": false,
+      "status": "B04e_shared305_backend_and_28_protected_core_checks_qualified",
+      "source_basis": "5d6e3e0c12433d2cba4a7ba8bcf80dbff0926553",
+      "qualified_source_commit": "5d6e3e0c12433d2cba4a7ba8bcf80dbff0926553",
+      "frontend_source": "7a00ea28c6556f6f38622812d9cc9ced1462e1dc",
+      "local_target_schema": 305,
+      "hosted_schema": 305,
+      "backend_executed": true,
+      "hosted_database_changed": true,
+      "normal_production_website_changed": false,
+      "source_published": false,
+      "normal_financial_admission": false,
+      "website_activation_ready": false,
+      "full_B04e_complete": false,
+      "validation": {
+        "hosted_schema": 305,
+        "hosted_database_changed": true,
+        "independent_native_and_MCP_readback": true,
+        "real_local_service_checks": 36,
+        "original_data_checks": 5,
+        "native_command_checks": 11,
+        "supervisor_cleanup_checks": 7,
+        "original_projections": 427,
+        "original_rows": 307842,
+        "fresh_backup_objects": 77064,
+        "fresh_backup_bytes": 30093067544,
+        "private_source_exclusions": 1466,
+        "website_source_retained": 20681,
+        "source_component_tests": 27,
+        "source_import_and_migration_tests": 12,
+        "source_component_scan_passed": true,
+        "critical_issues": 0,
+        "check_coverage_complete": true,
+        "preview_QA_in_progress": false,
+        "actual_artifact_full_product_acceptance": false,
+        "normal_production_website_changed": false,
+        "new_source_published": false,
+        "normal_financial_admission": false,
+        "full_B04e_complete": false,
+        "protected_core_flow_qualified": true,
+        "protected_core_flow_checks": 28,
+        "desktop_checks": 14,
+        "phone_checks": 14,
+        "phone_edit_and_refresh_confirmed": true,
+        "page_errors": 0,
+        "statement_timeout_errors": 0,
+        "QA_disabled": true,
+        "QA_sessions": 0,
+        "financial_flags_disabled": 6,
+        "QA_overrides": 0,
+        "active_exports": 0,
+        "owned_capture_backends": 0,
+        "temporary_Access_resources_active": false,
+        "owned_Access_pairs_absent": 6,
+        "external_tracked_source_and_execution_checkpoint_verified": true,
+        "tracked_source_files": 22149,
+        "tracked_source_archive_bytes": 240549544
+      },
+      "qualification_receipt": "docs/family-integration/evidence/trek-521/b04e-shared305-preview.json",
+      "predecessor_receipt": "docs/family-integration/evidence/trek-521/b04e-shared305-backend.json",
+      "checkpoint": "/Users/Misael/.codex/worktrees/family-site-worker-b-20261118/FamilyTravelSite-trek-5.1.4/fx-export-preservation-ax843i65/shared305-execution-e2c050fc4956fb29",
+      "next_work": "Prepare a separately tested normal-production Costs profile, preserving backend/site, local, preview and native boundaries. Complete the remaining release-scope acceptance matrix beyond these28 core checks, bind the actual source/build, and then perform the paired corresponding-source/Cloudflare rollout. Do not deploy the preview-origin-only candidate as the production profile. Do not replay253–305. TREK v5.2.2 remains deferred.",
+      "build_version": "family-2026.12.09.304-rc.2",
+      "preview_version": "86e60aa5-dbb9-4188-bcb7-55fd4fa1f6f7",
+      "protected_core_flow_qualified": true,
+      "shared305_recovery_source_receipt": "docs/family-integration/evidence/trek-521/b04e-shared305-recovery-source.json",
+      "shared305_external_source_checkpoint_verified": true,
+      "shared305_source_checkpoint_commit": "278310768af33611bcbc3aa2bae6a74ca6cd1fac"
+    }
+  ,
+    {
+      "unit": "B04e_costs305_production_profile_full_local_matrix",
+      "unit_complete": true,
+      "status": "production_Costs_rolled_back_export306_locally_qualified",
+      "source_basis": "50751b026fa8b255cb2f478fa5d3cabd392ac978",
+      "qualified_source_commit": "50751b026fa8b255cb2f478fa5d3cabd392ac978",
+      "frontend_source": "50751b026fa8b255cb2f478fa5d3cabd392ac978",
+      "local_target_schema": 305,
+      "hosted_schema": 305,
+      "backend_executed": true,
+      "hosted_database_changed": false,
+      "normal_production_website_changed": false,
+      "source_published": true,
+      "normal_financial_admission": false,
+      "website_activation_ready": false,
+      "full_B04e_complete": false,
+      "validation": {
+        "format": "family.b04e-export306-qualified.v1",
+        "complete": true,
+        "scope": "Local worker timeout correction, API and fresh-original-data/native-envelope qualification; hosted306 and new production acceptance pending.",
+        "previous_rollout": {
+          "source_tag": "source-20261209-50751b0",
+          "version": "7198cc55-7aba-43cb-9d26-4819e0a906e5",
+          "desktop_checks_passed": 14,
+          "phone_checks_passed": 9,
+          "complete": false,
+          "failure": "Phone background export first build SQL57014 exceeded inherited8-second authenticator budget; its scheduled retry later completed. Production and six Costs flags were rolled back without reversing migrations or deleting retained data.",
+          "rollback_version": "ba5c7ff6-f8fc-4c84-80db-bc089252b814",
+          "QA_disabled": true,
+          "QA_sessions": 0
+        },
+        "baseline": {
+          "schema": 305,
+          "ddl_sha256": "5dee1dad906d36e197eb529dc93cd3b81b0f6219aa03bea7c3b6c43ad645136f",
+          "ledger_sha256": "b86e77f96892b86ed4862606ed6132af360f6aded3235e10c1a860b633ce468a",
+          "functions_sha256": "84e4f1d3126e98993cfcc605653ee402f2356c5e584654a2c9eb1d13229ecd26"
+        },
+        "target": {
+          "schema": 306,
+          "ddl_sha256": "5dee1dad906d36e197eb529dc93cd3b81b0f6219aa03bea7c3b6c43ad645136f",
+          "ledger_sha256": "da2176a3462634a4c20da45ef4b792e76b54c5c8fdccd03629f3577b26377f5d",
+          "functions_sha256": "f7ba1082affca15e953bca915776d3d9f1288ea35a2580ce0bd445f40da3866f"
+        },
+        "migration_sha256": "272eeadf47c0ff6ea247c3c63b3d26fe24743a77840e650fb1ead7bf63f2ae62",
+        "rollback_sha256": "9959d17691f90c69abba35cb24140bb28733a25cadd55f06d77e9d1b03ec41ea",
+        "API_checks": 17,
+        "fresh_original_checks": 6,
+        "native_envelope_checks": 11,
+        "original_projections": 428,
+        "original_rows": 308089,
+        "original_roles_settings_sequences_preserved": true,
+        "all_original_columns_and_multiplicity_preserved": true,
+        "function_bodies_and_ACLs_preserved": true,
+        "interactive_role_timeout": "8s",
+        "worker_timeout": "30s",
+        "export_format": 17,
+        "export_relations": 173,
+        "export_cap_bytes": 8388608,
+        "hosted306_applied": false,
+        "source_frontend_unchanged": true,
+        "full_B04e_complete": false,
+        "evidence": [
+          {
+            "path": "/private/tmp/family-export-budget306-82a35d6f41beb5b9/proof.json",
+            "sha256": "3eda3adf15c16063264ce2d96eae848e1a7dd956fb51d92b31d883624c46bc23"
+          },
+          {
+            "path": "/private/tmp/family-export306-originals-b3605dddca745776/proof.json",
+            "sha256": "e30d933175d69a6d2ed166953dac3f7268729bb3dbdc4c91b687676d79a5961b"
+          },
+          {
+            "path": "/private/tmp/family-export306-native-62c09a5cbee6c4a4/proof.json",
+            "sha256": "a898eb6ee8d54649e568f606af3953c4cc1c8c32abf57bbb07afeb571406669e"
+          },
+          {
+            "path": "/private/tmp/family-costs305-production-rollout-428e0c9cf09b41ae/rollback-complete.json",
+            "sha256": "3d6d1655420da5cf0c82890955018a4cca9f7922fd8fd6fa245b9564555fcdb6"
+          },
+          {
+            "path": "/private/tmp/family-costs305-production-rollout-428e0c9cf09b41ae/production-qa/QA-retirement.json",
+            "sha256": "82984da4b0b25a92ecdb03c6b0897556a0a15eec2ae869dd7618a8ee4fb9ced6"
+          }
+        ],
+        "next_work": "Apply the exact qualified worker-only306 migration after fresh305/retired-QA/settled-export checks, then reactivate the already-published7198cc55 frontend and repeat the complete production desktop/phone acceptance. Keep B04/B04e in progress until acceptance and QA retirement. Do not replay253–305. TREK v5.2.2 remains deferred."
+      },
+      "qualification_receipt": "docs/family-integration/evidence/trek-521/b04e-export306-qualified.json",
+      "predecessor_receipt": "docs/family-integration/evidence/trek-521/b04e-shared305-preview.json",
+      "checkpoint": "/Users/Misael/.codex/worktrees/family-site-worker-b-20261118/FamilyTravelSite-trek-5.1.4/fx-export-preservation-ax843i65/shared305-execution-e2c050fc4956fb29",
+      "next_work": "Apply the exact qualified worker-only306 migration after fresh305/retired-QA/settled-export checks, then reactivate the already-published7198cc55 frontend and repeat the complete production desktop/phone acceptance. Keep B04/B04e in progress until acceptance and QA retirement. Do not replay253–305. TREK v5.2.2 remains deferred.",
+      "build_version": "family-2026.12.09.305-rc.1",
+      "preview_version": "86e60aa5-dbb9-4188-bcb7-55fd4fa1f6f7",
+      "protected_core_flow_qualified": true,
+      "shared305_recovery_source_receipt": "docs/family-integration/evidence/trek-521/b04e-shared305-recovery-source.json",
+      "shared305_external_source_checkpoint_verified": true,
+      "shared305_source_checkpoint_commit": "278310768af33611bcbc3aa2bae6a74ca6cd1fac",
+      "production_candidate_checkpoint": "/Users/Misael/.codex/worktrees/family-site-worker-b-20261118/FamilyTravelSite-trek-5.1.4/fx-export-preservation-ax843i65/costs305-production-candidate-369820dca0692a83",
+      "full_B04_complete": false
     }
   ]
 }

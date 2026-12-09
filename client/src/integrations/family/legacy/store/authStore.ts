@@ -10,6 +10,7 @@ import {
   signOutSupabase,
   type FamilyAuthGate,
 } from '../data/supabase/auth';
+import { getSupabaseUrl } from '../data/supabase/env';
 import { isFamilyMember, loadMembershipSnapshot, type MembershipSnapshot } from '../data/supabase/membership';
 import { resolveCurrentPersonAvatarUrl } from '../data/supabase/personAvatars';
 import { deleteCurrentUserDb, reopenForUser } from '../db/offlineDb';
@@ -87,6 +88,7 @@ interface AuthState {
 }
 
 let authSequence = 0;
+let familyAuthLoad: { sequence: number; scope: string; task: Promise<void> } | null = null;
 
 async function onAuthSuccess(userId: number): Promise<void> {
   setAuthed(true);
@@ -181,7 +183,6 @@ async function applySupabaseSession(sbUser: SbUser): Promise<{ user: User; snaps
       user.avatar_url = previousUrl;
     }
   }
-  setAuthed(true);
   return { user, snapshot };
 }
 
@@ -273,6 +274,7 @@ export const useAuthStore = create<AuthState>()(
           if (isSupabaseDataPlane()) {
             const session = await signInWithPassword(email, password);
             const { user, snapshot } = await applySupabaseSession(session.user);
+            setAuthed(true);
             set({
               user,
               isAuthenticated: true,
@@ -322,6 +324,7 @@ export const useAuthStore = create<AuthState>()(
             const session = await getSupabaseSession();
             if (!session?.user) throw new Error('No session after MFA');
             const { user, snapshot } = await applySupabaseSession(session.user);
+            setAuthed(true);
             set({
               user,
               isAuthenticated: true,
@@ -415,16 +418,88 @@ export const useAuthStore = create<AuthState>()(
       },
 
       loadUser: async (opts?: { silent?: boolean }) => {
+        const state = useAuthStore.getState();
+        const source = isSupabaseDataPlane() ? getSupabaseUrl() : null;
+        const scope =
+          source === null ? null : JSON.stringify([source, state.authUserId, state.familyId, state.personId]);
+        // Concurrent startup and actor observers must await the same validation.
+        // Starting another sequence previously let the first caller return with
+        // its persisted identity still unverified. Explicit auth actions advance
+        // authSequence, so an old account/source flight can never be joined.
+        if (scope !== null && familyAuthLoad?.sequence === authSequence && familyAuthLoad.scope === scope) {
+          if (!opts?.silent) set({ isLoading: true });
+          return familyAuthLoad.task;
+        }
         authSequence += 1;
         const seq = authSequence;
-        const silent = !!opts?.silent;
-        if (!silent) set({ isLoading: true });
+        const current = () =>
+          seq === authSequence && (source === null || (isSupabaseDataPlane() && source === getSupabaseUrl()));
+        const task = (async () => {
+          const silent = !!opts?.silent;
+          if (!silent) set({ isLoading: true });
 
-        if (isSupabaseDataPlane()) {
+          if (isSupabaseDataPlane()) {
+            try {
+              const session = await withTimeout(getSupabaseSession(), AUTH_BOOTSTRAP_TIMEOUT_MS);
+              if (!current()) return;
+              if (!session?.user) {
+                set({
+                  user: null,
+                  isAuthenticated: false,
+                  isLoading: false,
+                  authCheckFailed: false,
+                  ...clearMembershipFields(),
+                });
+                return;
+              }
+              const { user, snapshot } = await withTimeout(
+                applySupabaseSession(session.user),
+                AUTH_BOOTSTRAP_TIMEOUT_MS
+              );
+              if (!current()) return;
+              setAuthed(true);
+              set({
+                user,
+                isAuthenticated: true,
+                isLoading: false,
+                authCheckFailed: false,
+                authUserId: session.user.id,
+                ...membershipToState(snapshot),
+              });
+            } catch (err: unknown) {
+              if (!current()) return;
+              const offline = typeof navigator !== 'undefined' && !navigator.onLine;
+              if (offline && !isStartupTimeoutError(err)) {
+                set({ isLoading: false, authCheckFailed: true });
+                return;
+              }
+              console.error('[auth] supabase loadUser failed', err);
+              set({ isLoading: false, authCheckFailed: true });
+            }
+            return;
+          }
+
           try {
-            const session = await withTimeout(getSupabaseSession(), AUTH_BOOTSTRAP_TIMEOUT_MS);
-            if (seq !== authSequence) return;
-            if (!session?.user) {
+            const data = await withTimeout(authApi.me(), AUTH_BOOTSTRAP_TIMEOUT_MS);
+            if (!current()) return;
+            resetNoticesForNewUser(data.user.id);
+            set({
+              user: data.user,
+              isAuthenticated: true,
+              isLoading: false,
+              authCheckFailed: false,
+              ...clearMembershipFields(),
+            });
+            await onAuthSuccess(data.user.id);
+            connect();
+          } catch (err: unknown) {
+            if (!current()) return;
+            const status =
+              err && typeof err === 'object' && 'response' in err
+                ? (err as { response?: { status?: number } }).response?.status
+                : undefined;
+            if (status === 401) {
+              useSystemNoticeStore.getState().reset();
               set({
                 user: null,
                 isAuthenticated: false,
@@ -432,69 +507,25 @@ export const useAuthStore = create<AuthState>()(
                 authCheckFailed: false,
                 ...clearMembershipFields(),
               });
-              return;
-            }
-            const { user, snapshot } = await withTimeout(applySupabaseSession(session.user), AUTH_BOOTSTRAP_TIMEOUT_MS);
-            if (seq !== authSequence) return;
-            set({
-              user,
-              isAuthenticated: true,
-              isLoading: false,
-              authCheckFailed: false,
-              authUserId: session.user.id,
-              ...membershipToState(snapshot),
-            });
-          } catch (err: unknown) {
-            if (seq !== authSequence) return;
-            const offline = typeof navigator !== 'undefined' && !navigator.onLine;
-            if (offline && !isStartupTimeoutError(err)) {
+            } else if (
+              status === undefined &&
+              typeof navigator !== 'undefined' &&
+              !navigator.onLine &&
+              !isStartupTimeoutError(err)
+            ) {
               set({ isLoading: false, authCheckFailed: true });
-              return;
+            } else {
+              set({ isLoading: false, authCheckFailed: true });
             }
-            console.error('[auth] supabase loadUser failed', err);
-            set({ isLoading: false, authCheckFailed: true });
           }
-          return;
-        }
-
+        })();
+        if (scope === null) return task;
+        const flight = { sequence: seq, scope, task };
+        familyAuthLoad = flight;
         try {
-          const data = await withTimeout(authApi.me(), AUTH_BOOTSTRAP_TIMEOUT_MS);
-          if (seq !== authSequence) return;
-          resetNoticesForNewUser(data.user.id);
-          set({
-            user: data.user,
-            isAuthenticated: true,
-            isLoading: false,
-            authCheckFailed: false,
-            ...clearMembershipFields(),
-          });
-          await onAuthSuccess(data.user.id);
-          connect();
-        } catch (err: unknown) {
-          if (seq !== authSequence) return;
-          const status =
-            err && typeof err === 'object' && 'response' in err
-              ? (err as { response?: { status?: number } }).response?.status
-              : undefined;
-          if (status === 401) {
-            useSystemNoticeStore.getState().reset();
-            set({
-              user: null,
-              isAuthenticated: false,
-              isLoading: false,
-              authCheckFailed: false,
-              ...clearMembershipFields(),
-            });
-          } else if (
-            status === undefined &&
-            typeof navigator !== 'undefined' &&
-            !navigator.onLine &&
-            !isStartupTimeoutError(err)
-          ) {
-            set({ isLoading: false, authCheckFailed: true });
-          } else {
-            set({ isLoading: false, authCheckFailed: true });
-          }
+          await task;
+        } finally {
+          if (familyAuthLoad === flight) familyAuthLoad = null;
         }
       },
 

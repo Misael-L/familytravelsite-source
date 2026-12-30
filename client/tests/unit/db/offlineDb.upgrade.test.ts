@@ -25,6 +25,8 @@ type StoreSpec = Record<string, string | null>;
  * device that ran it has exactly this schema. A new version adds one entry.
  */
 const HISTORY: Record<number, StoreSpec> = {
+  23: {},
+  22: {},
   1: {
     trips: 'id',
     days: 'id, trip_id',
@@ -64,6 +66,16 @@ const HISTORY: Record<number, StoreSpec> = {
   16: { familyFileUploads: 'id, &requestId, tripId' },
   17: { familyExpenseUploads: 'id, &expenseId, tripId' },
   18: { familyExpenseUploadWithdrawals: 'id, tripId' },
+  19: { familyTripMetadataImages: 'id, tripId' },
+  21: {
+    familyNewTripSubmissions: 'id, draftId, [draftId+draftRevision]',
+    familyNewTripSubmissionEvents: 'id, operationId, &[operationId+sequence]',
+  },
+  20: {
+    familyNewTripDrafts: 'id, updatedAt',
+    familyNewTripDraftRevisions: 'id, draftId, &[draftId+revision]',
+    familyNewTripDraftImages: 'id, draftId',
+  },
 };
 
 const HISTORY_VERSIONS = Object.keys(HISTORY)
@@ -145,6 +157,34 @@ function rowsAt(version: number): Record<string, Record<string, unknown>> {
     tourStationVisits: { assignment_id: 71, station_key: 'stop-01', status: 'visited', trip_id: 1 },
     tourDrafts: { tripId: 1, draft: { payload: '{"version":11}', updated_at: '2026-10-22 09:00:00' } },
     routeCache: { key: 'driving:km:11.5,48.1;11.6,48.2', route: { coordinates: [], legs: [] }, savedAt: 13 },
+    familyNewTripSubmissions: {
+      id: 'future-operation',
+      draftId: 'future-draft',
+      draftRevision: 1,
+      format: 'family.new-trip-submission.v99',
+      future: true,
+    },
+    familyNewTripSubmissionEvents: {
+      id: 'future-operation/1',
+      operationId: 'future-operation',
+      sequence: 1,
+      format: 'family.new-trip-submission-event.v99',
+      future: true,
+    },
+    familyNewTripDrafts: { id: 'draft-future', format: 'family.new-trip-draft-head.v99', future: true },
+    familyNewTripDraftRevisions: {
+      id: 'draft-future/1',
+      draftId: 'draft-future',
+      revision: 1,
+      format: 'family.new-trip-draft-revision.v99',
+      future: true,
+    },
+    familyNewTripDraftImages: {
+      id: 'draft-future/image',
+      draftId: 'draft-future',
+      bytes: new Uint8Array([7, 4, 2]).buffer,
+      future: true,
+    },
     familyFileUploads: {
       id: 'upload-16',
       requestId: 'request-16',
@@ -235,6 +275,49 @@ interface UpgradeCase {
  * 1 has no predecessor, so its case is a fresh install.
  */
 const UPGRADE_CASES: Record<number, UpgradeCase> = {
+  23: {
+    intent: 'preserves all retained drafts, originals and events while fencing sharing archive30',
+    check: async (db) => {
+      expect(await db.familyNewTripDrafts.count()).toBe(1);
+      expect(await db.familyNewTripSubmissions.count()).toBe(1);
+      expect(await db.familyNewTripSubmissionEvents.count()).toBe(1);
+    },
+  },
+  22: {
+    intent: 'preserves every draft, command and event while extending verified provider selection semantics',
+    check: async (db) => {
+      expect(await db.familyNewTripDrafts.count()).toBe(1);
+      expect(await db.familyNewTripSubmissions.count()).toBe(1);
+      expect(await db.familyNewTripSubmissionEvents.count()).toBe(1);
+    },
+  },
+  21: {
+    intent: 'adds immutable proposal commands and attempt events while preserving drafts and bytes',
+    check: async (db) => {
+      expect(await db.familyNewTripSubmissions.count()).toBe(0);
+      expect(await db.familyNewTripSubmissionEvents.count()).toBe(0);
+      expect(await db.familyNewTripDrafts.count()).toBe(1);
+      expect(await db.familyNewTripDraftRevisions.count()).toBe(1);
+      expect(await db.familyNewTripDraftImages.count()).toBe(1);
+    },
+  },
+  20: {
+    intent: 'adds pre-Trip drafts without allocating Trips or rewriting retained originals',
+    check: async (db) => {
+      expect(await db.familyNewTripDrafts.count()).toBe(0);
+      expect(await db.familyNewTripDraftRevisions.count()).toBe(0);
+      expect(await db.familyNewTripDraftImages.count()).toBe(0);
+      expect(await db.familyFileUploads.count()).toBe(1);
+    },
+  },
+  19: {
+    intent: 'adds immutable metadata image originals without rewriting earlier bytes or commands',
+    check: async (db) => {
+      expect(await db.familyTripMetadataImages.count()).toBe(0);
+      expect(await db.familyExpenseUploadWithdrawals.count()).toBe(1);
+      expect(await db.familyFileUploads.count()).toBe(1);
+    },
+  },
   18: {
     intent: 'adds local draft withdrawals without rewriting expense parents, bytes or journals',
     check: async (db) => {

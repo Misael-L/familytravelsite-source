@@ -1,0 +1,158 @@
+{
+  "format": "family.b05c5b1-trip-link-exports330-local.v1",
+  "unit": "B05c5b1",
+  "date": "2026-12-10",
+  "status": "local_tested",
+  "source_commit": "28cfcbb85a5a30f7edb1594b29770a3c08fd1a7a",
+  "local_schema": 330,
+  "production_schema_last_qualified": 306,
+  "migration": "supabase/migrations/20261210131427_family_trip_link_exports.sql",
+  "rollback": "supabase/rollback_family_trip_link_exports.sql",
+  "source_sha256": {
+    "client/src/integrations/family/tripLinkExport.ts": "785c3e75529a808214a4282cc7ee422a4707084beb63fcc55ac6a1556fe46622",
+    "client/src/integrations/family/tripLinkExport.test.ts": "a7be5893c1fda2c5ac8e5b0dc5643c1ae595e0abfa2713e0d845e7001db5f608",
+    "supabase/functions/dispatch-family-exports/guards.ts": "15bc160b3b217b40f9463ccd8e63f4c1ded0ad4f3660f86b905bb68b342f9c67",
+    "supabase/functions/dispatch-family-exports/guards.test.ts": "190ec56a82e95b221599e8f922258a142d487c60cb3a7da3bebc0ebf1b2fa63c",
+    "supabase/migrations/20261210131427_family_trip_link_exports.sql": "73d0423bb6ff87f7a7ba9bb983d20a37d01de1d1fcc94ca886ebba4134b36396",
+    "supabase/rollback_family_trip_link_exports.sql": "688aeb26dc8bb9b749504647e8cef0ac536c228dd826645d4bb59715578bffd3",
+    "supabase/tests/trip_link_exports330_qualification.py": "ac5f03405624b953bf9b28b08ab35e701ba4190b55f8c73a65d38beb5a31a74c"
+  },
+  "implementation": [
+    "Adds coherent version21/financial-export.v18 with four complete link collections. Requesters retain their original commands, exact hashes and historical session identities; other members receive typed capability/effect references without Auth UUIDs, token hashes, private commands or cancelled intent.",
+    "The new private request uses existing export authority, assurance, feature, lease and storage limits. The service-only repeatable-read builder and compiled worker route only21 to the new reader. Earlier dialects preserve their existing rules and still refuse affected link history; earlier completed artifact bytes remain unchanged.",
+    "The collector uses a statically enumerated34-match extension of the exact predecessor, not an unreviewed match. Streamed new rows are bounded before JSON aggregation; complete counts and the final8MiB canonical artifact check remain. Oversized history fails permanently without an uploaded object or truncated originals.",
+    "The strict client reader validates the complete predecessor20 graph, exact preserve-only/no-activation policy, canonical original digests, actor/Person/Family/Trip identity, own/peer redaction, issuance references and complete monotone link generations. It returns the untouched original21 snapshot and cannot execute commands or activate capabilities.",
+    "A closed live eligibility predicate verifies purpose, revocation, expiry, current Trip lifecycle, active canonical issuer, active Family-head role, account ban/deletion and anonymous-account state. A historical browser session is not a delegated-link authority. No public reader is enabled by this private predicate.",
+    "Fixes the prior scope-version1.0 gap without changing migration329. Exact validator hardening plus a new stored-original CHECK prevent noncanonical originals, including the final storage step of a predecessor writer. Noncanonical existing history blocks installation instead of being rewritten.",
+    "One forced-RLS private installation receipt preserves exact predecessor definitions and installed source/authority. An unused return restores329 including its validator and removes the added CHECK. Export21 use/history prevents destructive return and requires roll forward."
+  ],
+  "validation": {
+    "local_checks": 42,
+    "checks": [
+      "exact329_has_no_source_Auth_or_Family_rows",
+      "failed_forward_is_atomic",
+      "failed_unused_return_is_atomic",
+      "unused_return_refuses_authority_and_trigger_drift",
+      "unused_return_restores_exact329",
+      "noncanonical_retained_original_refuses_install_without_rewrite",
+      "installation_changes_no_capability_original_or_business_row",
+      "new_request_and_eligibility_are_closed_and_only_service_may_build21",
+      "queue_refuses_anonymous",
+      "queue_refuses_foreign",
+      "queue_refuses_child",
+      "queue_refuses_low_MFA",
+      "queue_refuses_missing_Family",
+      "queue_refuses_service_role",
+      "canonical_version_closes_save_and_late_cancel_scale_gap",
+      "storage_constraint_blocks_old_validated_noncanonical_original",
+      "live_eligibility_separates_purpose_and_retired_predecessor",
+      "membership_suspension_and_loss_of_issuer_role_suspend_current_links",
+      "archived_canonical_issuer_suspends_link_without_rewriting_history",
+      "banned_issuer_refused_without_trusting_JWT_metadata",
+      "Trip_archival_suspends_eligibility_until_current_state_is_restored",
+      "Trash_and_explicit_revocation_refuse_live_capability",
+      "expiry_is_checked_from_current_database_clock",
+      "actual_compiled_worker_builds_and_signs_exact_export21",
+      "all_four_sections_and_preserve_only_no_activation_policy",
+      "own_originals_preserve_exact_digests_sessions_and_cancelled_intent",
+      "peer_published_effect_and_cancelled_reference_redact_Auth_and_private_intent",
+      "capabilities_include_revoked_expired_and_Trashed_rows_without_raw_secrets",
+      "all_link_sections_are_Family_scoped",
+      "peer_capability_rows_redact_user_and_token_hash",
+      "every_own_original_reconstructs_exact_PostgreSQL_digest",
+      "peer_export_gets_own_originals_and_redacted_owner_references",
+      "another_export_manager_cannot_download_requester_Auth_originals",
+      "old_dialect_still_refuses_to_silently_omit_link_history",
+      "strict_client_parses_genuine_worker_artifacts_and_refuses_tampered_graphs",
+      "large_genuine_original_history_refuses_before_upload_without_truncation",
+      "one_Familys_large_history_does_not_block_another_Family",
+      "used_export21_evidence_requires_roll_forward_and_preserves_all_links",
+      "all_synthetic_sessions_retired",
+      "all_seven_fixture_grants_retired_and_exact330_catalog_restored",
+      "security_advisors_add_no_findings",
+      "all_frozen_source_bytes_preserved"
+    ],
+    "focused_tests": 110,
+    "standalone_genuine_cases_skipped": 2,
+    "compiled_worker_guard_tests": 11,
+    "genuine_reader_tests": 27,
+    "genuine_artifacts": 2,
+    "client_TypeScript": true,
+    "lint_errors": 0,
+    "lint_warnings": 4,
+    "temporary_grants_retired": 7,
+    "synthetic_sessions_remaining": 0,
+    "security_advisors_before": 1,
+    "security_advisors_after": 1,
+    "cleanup_complete": true,
+    "protected_containers": 286,
+    "genuine_bulk_cancellation_commands": 8000,
+    "source_scan_findings": 0,
+    "source_scan_read_errors": 0
+  },
+  "private_proof": {
+    "path": "/private/tmp/family-trip-link-export330-1cb6f22068738c6a/proof.json",
+    "sha256": "eaebbf4221d839450ce76be7ae336a2f6349f5607a8d040bbe6b25c21f174b0c"
+  },
+  "bundled_eszip_sha256": {
+    "dispatch-family-exports": "2132051271f66245f2223acaabe4454c64b4e358ee318b96a6f5589b4b5bde40",
+    "get-family-export-download": "8d1865de42fc3ec1f00e1c4e45bb48787d7f54127fe5e82e900555860ef94d43"
+  },
+  "validation_logs": {
+    "focused_tests": {
+      "path": "/private/tmp/trip-link-export330-unit.log",
+      "sha256": "6d4cf302709e07d3a32b5d46122a4b60f0b202e6bb610c106e8f604689dff6bc"
+    },
+    "worker_guard_tests": {
+      "path": "/private/tmp/trip-link-export330-edge.log",
+      "sha256": "4aade8a6b4258c65eba05fb96954bdece086332954a3c7bb8d0ca827e3f1cce4"
+    },
+    "client_TypeScript": {
+      "path": "/private/tmp/trip-link-export330-ts.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lint": {
+      "path": "/private/tmp/trip-link-export330-lint.json",
+      "sha256": "fb3f7352919bc2e986800d599e8f36694631378aed9307f30798bc6625b0cdd0"
+    },
+    "source_scan": {
+      "path": "/private/tmp/family-trip-link-export330-code-source-scan.json",
+      "sha256": "9ed4c0023fd48b19d0e2e4abea939780ff84a129df51532e4d50ac932dc633bb"
+    },
+    "database_qualification": {
+      "path": "/private/tmp/trip-link-export330-live.log",
+      "sha256": "45a60774a60601b5a1be6601e2e44cd261c9b1f3e4d43202f1b8cb5d42243a5a"
+    },
+    "genuine_reader_tests": {
+      "path": "/private/tmp/family-trip-link-export330-1cb6f22068738c6a/client-contract-private.log",
+      "sha256": "7a29048355ebabb5bbc84a1f8c99b3e23660a7b635895517c8ffbf0d1092157f"
+    }
+  },
+  "earlier_unpromoted_attempts": [
+    {
+      "proof": "/private/tmp/family-trip-link-export330-850f1cd8ed7206b9/proof.json",
+      "sha256": "24de947b68fe3d5cad544345a87473e063f0e71734cccd0e8b9c5d6f19867f13",
+      "cleanup_complete": true,
+      "unpromoted": true,
+      "reason": "Qualification SQL concatenated null and where without a space while restoring the synthetic Person. It stopped before new artifact validation; all owned services were removed. A stored-original barrier was also added before the final frozen run."
+    }
+  ],
+  "decisions": [
+    "Current archival/suspension/issuer-role eligibility can resume when the current state is restored before expiry. Explicit revocation and rotation permanently retire the old capability; an artifact cannot change either state. Public resolution must apply the live predicate on every response.",
+    "Export21 includes no raw bearer secret, public URL, signed media URL or activation authority. It preserves original own commands and redacted Family business history, not a mechanism to recreate a live published link.",
+    "No new public table, enrollment rule or attendance mutation is introduced. The installation receipt is operational provenance, not a business-data mirror."
+  ],
+  "limits": [
+    "Genuine local synthetic Auth/MFA/REST/compiled Edge/Storage and strict artifact-reader qualification only. No installed website SDK/download transport, Settings selection, actual browser/IndexedDB/service-worker/native/public reader or hosted rollout acceptance is claimed.",
+    "B05c5b remains in progress. B05c5b2 must wire and qualify website export21 request/download behavior before link-write controls can be admitted.",
+    "The canonical storage test verifies the unsupported original shape is refused by the real database constraint; it is not a full live in-flight HTTP/DDL cutover rehearsal.",
+    "The110 focused selection and27 genuine reader selection overlap. The two standalone live cases are skipped without their respective private fixtures; the export21 fixture-backed case passed.",
+    "Four style warnings remain in the new reader/tests: explicit dynamic record types and function length/complexity. Lint has zero errors. Existing financial and metadata DTO boundaries are retained.",
+    "The prior attempt remains preserved and unpromoted. The final proof binds all frozen source, actual artifacts and cleanup. No source publication or Cloudflare/Supabase hosted change."
+  ],
+  "hosted_calls": false,
+  "production_changed": false,
+  "execution_ready": false,
+  "ordinary_website_delivery_qualified": false,
+  "next": "B05c5b2: integrate export21 with the existing source/session-bound request/download transport, every installed SDK/fetch boundary and Settings export selection; qualify real preserved-byte delivery, stale/refused ownership and post-fetch authorization. Then B05c5c sanitized public projection/media, B05c5d same-Family attendance invitations, B05c5e reviewed controls and B05c5f exact compiled sharing flows. B05c6 combined governance and B05d fresh recovery/coordinated rollout remain before B06. Production remains last-qualified schema306; migrations307-330 are local only. TREK v5.2.2/native remains deferred. No outside-chat action is needed now."
+}

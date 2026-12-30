@@ -1,0 +1,140 @@
+{
+  "format": "family.current343-runtime-counter-stop-normal-return.v1",
+  "source_commit": "e400aef00d89287c74a908349a76407348de692d",
+  "status": "hosted_runtime_inventory_rejected_independent_normal343_return_verified",
+  "local_qualification": {
+    "unit_checks": 290,
+    "suites": 9,
+    "isolated_rehearsals": 3,
+    "recorded_native_provider_checks": 72,
+    "hosted_product_acceptance": false
+  },
+  "hosted": {
+    "action_plan": {
+      "path": "/private/tmp/family-retained20-managed-admission-85e58ad5909c/action-plan.json",
+      "sha256": "89ad96f4be0418f522613672b766ba5b79ac58a46e8e63c8c648ec409b98a65c"
+    },
+    "native_permission_layers_installed": [
+      344,
+      345
+    ],
+    "retained_function_uploads": 0,
+    "remaining_dispatcher_upload_source_verified": true,
+    "runtime_pair_creation_dispatched": true,
+    "observed_function_changes": "All20 function version counters increased exactly1; all other metadata fields remained exact",
+    "counter_observation": {
+      "path": "/private/tmp/family-retained20-managed-admission-85e58ad5909c/runtime-triggered-edge-postimage.json",
+      "sha256": "157c76b28ea34b7387d30fa863d051fc19100f063d406bcae91943850fda6126"
+    },
+    "original_failure": {
+      "path": "/private/tmp/family-retained20-managed-admission-85e58ad5909c/live/original/failed.json",
+      "sha256": "c2eb4b9cd2465c2f2527b503b0eb722edd213bc951bda19d370f6b1284ea5101"
+    },
+    "automatic_return_failed": true,
+    "automatic_return_provider_or_permission_writes": 0,
+    "QA_retired": true,
+    "website_dispatched": false,
+    "product_flows": 0,
+    "preview_activated": false,
+    "source_published": false,
+    "production_Cloudflare_activated": false
+  },
+  "independent_recovery": {
+    "plan": {
+      "path": "/private/tmp/family-retained20-managed-admission-85e58ad5909c/observed-config-return/prepared.json",
+      "sha256": "e95e21f796e863bd33dec06b66b82962e0c50d69e7dd83932dbe1982fb4b00db"
+    },
+    "native_incident": {
+      "path": "/private/tmp/family-retained20-managed-admission-85e58ad5909c/observed-config-return/native-incident.json",
+      "sha256": "9fbcb968c6ee646757d936e65646f7b46facaeec418ca8b3b491b4e414967725"
+    },
+    "runtime_remove": {
+      "path": "/private/tmp/family-retained20-managed-admission-85e58ad5909c/observed-config-return/remove-outcome.json",
+      "sha256": "569724659d4a148d8a06348d2d0cb58807f77b12aa1a2167892ceb6719773c1f"
+    },
+    "dispatcher_restore": {
+      "path": "/private/tmp/family-retained20-managed-admission-85e58ad5909c/observed-config-return/restore-outcome.json",
+      "sha256": "9a63a4b0ede47776fe2244082c75339ca5e71611228b3dc96f1a4f96c6f65fea"
+    },
+    "permissions_return": {
+      "path": "/private/tmp/family-retained20-managed-admission-85e58ad5909c/observed-config-return/permissions-outcome.json",
+      "sha256": "9d0b1e2f1134666ca9d59df7b3086b6c4ad9bfdc0c7afa97ea7925a9d45c02ce"
+    },
+    "complete": {
+      "path": "/private/tmp/family-retained20-managed-admission-85e58ad5909c/observed-config-return/complete.json",
+      "sha256": "6a8ece7bb89761d823d9f74901fad08c798ea079b11d70763bac3dbbaf0f47ed"
+    },
+    "scope": "Only the two owned runtime keys, original dispatcher and two unused permission layers",
+    "runtime_remove_requests": 1,
+    "dispatcher_restore_requests": 1,
+    "owned_runtime_pair_absent": true,
+    "all20_second_counter_refresh_verified": true,
+    "seven_complete_source_packages_verified": true,
+    "only_original_dispatcher_source_restored": true,
+    "normal343_restored": true,
+    "original_deadline_extended": false,
+    "independent_native_deadline_seconds": 120,
+    "original_attempt_remains_failed": true,
+    "first_automatic_return_remains_failed": true,
+    "reusable_rollout_admission": false
+  },
+  "independent_health": {
+    "native": {
+      "path": "/private/tmp/family-retained20-normal-return-ef922c6c4e25/native-readiness.json",
+      "sha256": "46422144e098483ca9044b44683c527eb956e7bedc8679501afb016af95dbd5a"
+    },
+    "Cloudflare": {
+      "path": "/private/tmp/family-retained20-normal-return-ef922c6c4e25/Cloudflare-readiness.json",
+      "sha256": "1baaa2db50d366330a2cd7bce82aa08d7e0f66bbb11e24bbd04c2283e709183c"
+    },
+    "provider": {
+      "path": "/private/tmp/family-retained20-managed-admission-85e58ad5909c/independent-provider-health.json",
+      "sha256": "7871f578b74d07a93d89c87fc9c272f18e9a7f40364709344ac9b1f757314b92"
+    },
+    "advisories": {
+      "path": "/private/tmp/family-retained20-normal-return-ef922c6c4e25/advisory-readback.json",
+      "sha256": "276d293595c04dbf82e480a8595c3821613c69b9660047e99c746dcdaac8323a"
+    },
+    "retirement": {
+      "path": "/private/tmp/family-retained20-managed-admission-85e58ad5909c/outer-provider-retirement.json",
+      "sha256": "84a45d6c3fb656678d5837d1d84948c33c6db2a32ed7089a81e7358ac7bbd292"
+    },
+    "schema": 343,
+    "QA_disabled": true,
+    "QA_sessions": 0,
+    "public_tables_without_RLS": 0,
+    "normal_hook_and_cron": true,
+    "release_schemas_absent": true,
+    "project_status": "ACTIVE_HEALTHY",
+    "advisory_groups_and_counts_unchanged": true,
+    "Cloudflare_unchanged": true,
+    "temporary_Access_tokens": 0,
+    "temporary_Access_policies": 0,
+    "all_native_operators_retired": true,
+    "credential_copies_cleared": true,
+    "provider_lease_released": true
+  },
+  "recovered_provider": {
+    "Edge_functions": 20,
+    "runtime_keys": 9,
+    "retained_new_function_versions": {
+      "save-existing-trip-cover": 3,
+      "save-new-trip-cover": 3,
+      "verify-trip-cover-photo": 3,
+      "verify-new-trip-cover-photo": 3,
+      "dispatch-photo-downloads": 3
+    },
+    "public_trip_version": 3,
+    "restored_dispatcher_version": 7,
+    "retained_new_functions_inert": true,
+    "legacy_version1_profile_reuse_allowed": false
+  },
+  "remaining": {
+    "runtime_counter_compatibility_qualified": false,
+    "hosted_four_cohort_fourteen_flow_acceptance": false,
+    "source_publication": false,
+    "production_activation": false,
+    "TREK_v522_deferred": true
+  },
+  "next": "B05d3c4c2b: qualify an explicit provider profile for the source-verified recovered20-function/nine-key state and the observed whole-project version-counter refresh after owned runtime-key creation/removal. Each observed refresh must remain bound to the exact one-shot request, all20 IDs/configuration/bundle hashes and complete known source packages; do not ignore version drift or reset/delete functions. Qualify successful configuration, uncertain replies, independent dispatcher restoration and runtime removal against that behavior before a new bounded original. The former version1-only retained20 entry cannot consume the recovered version3 functions. Recheck current source/artifact/recovery freshness and owner/provider/native preimages before four-cohort/fourteen-flow hosted acceptance. The original and its first automatic return stay failed. No source publication, production activation or v5.2.2 upgrade is admitted; no outside-chat action or further routine-backup approval is required."
+}

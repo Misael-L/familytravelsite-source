@@ -153,5 +153,15 @@ const trip: TranslationStrings = {
   'trip.governance.status.skipped': 'skipped',
   'trip.explore.detail.showDisplay': 'عرض صورة المعاينة',
   'trip.explore.detail.viewOriginal': 'عرض الصورة الأصلية',
+  'trip.metadata.expired': 'انتهت جلسة تعديل الرحلة. أغلقها وافتحها مجددًا للمتابعة.',
+  'trip.metadata.saved': 'تم الحفظ. تم تحديث تفاصيل الرحلة الحالية.',
+  'trip.metadata.readOnly': 'تفاصيل الرحلة هنا للقراءة فقط.',
+  'trip.metadata.refresh': 'تحديث تفاصيل الرحلة',
+  'trip.metadata.reviewCover': 'مراجعة تغيير الغلاف',
+  'trip.metadata.reviewHeader': 'مراجعة تفاصيل الرحلة',
+  'trip.metadata.clearCover': 'إزالة صورة الغلاف',
+  'trip.metadata.privateCover': 'تم اختيار صورة غلاف خاصة.',
+  'trip.metadata.selectedPhoto': 'الصورة المختارة',
+
 };
 export default trip;

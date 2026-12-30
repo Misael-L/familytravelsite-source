@@ -1,0 +1,218 @@
+{
+  "format": "family.b05c5c1-public-trip-projection331-local.v1",
+  "unit": "B05c5c1",
+  "date": "2026-12-10",
+  "status": "local_tested",
+  "source_commit": "57fc2e7cd1706805439606f88a1b45b355b8b8b3",
+  "local_schema": 331,
+  "production_schema_last_qualified": 306,
+  "new_migrations": 1,
+  "new_business_tables": 0,
+  "new_functions": 5,
+  "migration": "supabase/migrations/20261210141131_family_public_trip_projection.sql",
+  "rollback": "supabase/rollback_family_public_trip_projection.sql",
+  "source_sha256": {
+    "supabase/migrations/20261210141131_family_public_trip_projection.sql": "62b3e9ef80dacd49d955db6008cfd8d2ecd455aec31679918230109ac1fdd217",
+    "supabase/rollback_family_public_trip_projection.sql": "0e36aa83e1d338722ca7328b0ffd667bc02ab943c12174925fd8116af2d17031",
+    "supabase/tests/public_trip_projection331_qualification.py": "07e2a5f5bc16406d7a5507730a7efda213787a57daa6bb2582131a45b001fd3b"
+  },
+  "predecessor_evidence": {
+    "path": "docs/family-integration/evidence/trek-521/b05c5b2-trip-link-export-reader330-local.json",
+    "sha256": "eb9f03ae8f67736bacb9e6c220dfde7052bd999e7e7aa01cc33f4ff473120fda"
+  },
+  "implementation": [
+    "Adds two service-only reads and three closed private helpers. The exact digest resolves only a current eligible public-read capability. Purpose, expiry/revocation, Trip state, active canonical issuer, current Family-head role and live account status remain governed by the pinned330 predicate. No new business table, anonymous SQL grant or private table exposure.",
+    "Builds family.public-trip.v1 from explicit allowed fields over normalized published facts. Five section flags and both narrowing flags apply in SQL. The response omits Family/Auth/Person identifiers, private header/location notes, confirmation codes, raw booking metadata, receipts, payer/allocation details, source settings/keys, command originals and token digests. Discussion exposes only the explicitly shared author display name, body and posted time.",
+    "Public packing contains only active common items without an owner or recipient restriction and with a visible common category. Travel-only removes activity visits/day notes and non-travel bookings, while retaining stays and their applicable places. Check-in details and stay addresses require booking sharing. Undated day identities and null calendar dates remain unchanged; money uses exact minor-unit strings.",
+    "Corrects a new projection defect found by genuine data: booking lifecycle is sparse, and no state row means active revision0. LEFT JOINs include those untouched bookings while excluding explicit Trash. No fake lifecycle rows or fabricated history are introduced to compensate.",
+    "Public image fields contain only gateway kind/ID references. The internal selector binds a current selected cover to its registered SHA/size/type/path and marks private originals as requiring a sanitized derivative. Catalog images require a ready current-source v1 hero WebP at its exact hash-bound path. Private/unready/stale/future-recipe images and disabled/narrowed image access are withheld.",
+    "The single stable query builds a coherent statement snapshot through a cursor, checking cumulative bytes and row counts during construction. It refuses incomplete results above4MiB,18000 total rows,3660 days or2000 rows in another section. No intermediate PL/pgSQL set-returning materialization of the full public document. A gated oversized section is not returned or counted.",
+    "An exact source/owner/ACL/configuration-checked additive rollback drops only these five reads/helpers without CASCADE. Because the extension stores no new business or history state, the return remains safe after reads and preserves all retained rows. Earlier330 APIs, functions and business relations are unchanged."
+  ],
+  "validation": {
+    "local_checks": 45,
+    "checks": [
+      "local_engine_time_zone_reference_is_complete",
+      "exact330_has_no_original_Auth_or_Family_rows",
+      "failed_forward_is_atomic",
+      "failed_return_is_atomic",
+      "return_refuses_authority_drift",
+      "return_restores_exact330",
+      "service_read_uses_complete_synthetic_canonical_sections",
+      "revision0_active_bookings_included_and_explicit_Trash_excluded",
+      "undated_days_stay_undated",
+      "public_projection_redacts_private_fields_and_originals",
+      "only_common_packing_is_public",
+      "budget_exposes_exact_money_without_people_or_receipts",
+      "reads_mutate_no_business_capability_original_or_membership_row",
+      "selector_binds_current_cover_to_registered_original_and_sanitization_policy",
+      "selector_binds_current_public_display_derivative_without_exposing_original",
+      "public_document_has_only_gateway_media_references",
+      "withhold_private_catalog_source_from_media_and_projection",
+      "withhold_unready_derivative_from_media_and_projection",
+      "withhold_changed_source_digest_from_media_and_projection",
+      "withhold_unqualified_recipe_from_media_and_projection",
+      "anonymous_and_authenticated_cannot_call_service_reads",
+      "unknown_malformed_and_null_digests_are_uniform_misses",
+      "attendance_invitation_cannot_authorize_public_projection",
+      "all32_section_permission_combinations_enforced_in_SQL",
+      "hide_images_withholds_cover_and_location_descriptors",
+      "closed_map_withholds_location_media_but_keeps_intended_header_cover",
+      "travel_only_omits_activities_and_notes_but_keeps_stays_and_transport",
+      "media_selector_refuses_unknown_cross_Trip_and_hidden_requests",
+      "current_issuer_suspension_withholds_projection",
+      "current_issuer_role_loss_withholds_projection",
+      "current_account_ban_withholds_projection",
+      "actual_archive_command_withholds_projection_and_media",
+      "actual_unarchive_resumes_current_unexpired_link",
+      "actual_Trash_command_withholds_projection_and_media",
+      "actual_restore_resumes_current_unexpired_link",
+      "rotation_permanently_retires_old_public_projection",
+      "explicit_revocation_withholds_projection_and_media",
+      "byte_oversize_refuses_without_partial_result_or_business_mutation",
+      "oversize_section_refuses_instead_of_truncating",
+      "disabled_oversize_map_does_not_block_other_sections",
+      "delegated_link_does_not_depend_on_historical_browser_session",
+      "temporary_writer_grants_retired_and_exact331_catalog_preserved",
+      "security_advisors_add_no_findings",
+      "read_only_return_after_use_preserves_all_business_and_original_rows",
+      "all_frozen_source_bytes_unchanged"
+    ],
+    "section_permission_combinations": 32,
+    "temporary_grants_retired": 2,
+    "synthetic_sessions_remaining": 0,
+    "security_advisors_before": 1,
+    "security_advisors_after": 1,
+    "cleanup_complete": true,
+    "protected_containers": 286,
+    "source_scan_findings": 0,
+    "source_scan_read_errors": 0,
+    "business_function_patches": 0,
+    "fixture_engine_names_only_refresh": true
+  },
+  "private_proof": {
+    "path": "/private/tmp/family-public-trip331-7b3e473ec3367334/proof.json",
+    "sha256": "997835bfddcd295bb71e192aaa39a75b81f514156f35e273580ddcb36e855168"
+  },
+  "genuine_public_projection": {
+    "path": "/private/tmp/family-public-trip331-7b3e473ec3367334/public-projection.json",
+    "sha256": "1447d7822972c299d47c10b62d4ed4caab1c74118dac9b7fa9665c5c82d89b09"
+  },
+  "validation_logs": {
+    "local_services": {
+      "path": "/private/tmp/public-trip331-live.log",
+      "sha256": "92a3b6ef096a4fcbdc0ca66280416bbff21265f14111d769164d570631e162c4"
+    },
+    "source_scan": {
+      "path": "/private/tmp/family-public-trip331-code-source-scan.json",
+      "sha256": "f13ac54609fb825a6d12b7885bd4b20fd92eab9ae6407b7ee2058ef049050389"
+    },
+    "before_advisors": {
+      "path": "/private/tmp/family-public-trip331-7b3e473ec3367334/before-advisors-private.json",
+      "sha256": "8f3f0825a262b9da1dbc41650c78f8dc2ccfa7ad762490a28f2a355bcadf7fe9"
+    },
+    "after_advisors": {
+      "path": "/private/tmp/family-public-trip331-7b3e473ec3367334/after-advisors-private.json",
+      "sha256": "8f3f0825a262b9da1dbc41650c78f8dc2ccfa7ad762490a28f2a355bcadf7fe9"
+    }
+  },
+  "earlier_unpromoted_attempts": [
+    {
+      "proof": "/private/tmp/family-public-trip331-1894380adf71b99b/proof.json",
+      "sha256": "618f3201e792f77fd76dee5f1ee7b4b2dcbee3e807ddf282754919242fb64738",
+      "cleanup_complete": true,
+      "unpromoted": true,
+      "reason": "Synthetic catalog place lacked its required country. The corrected seed uses the existing owned synthetic reference country."
+    },
+    {
+      "proof": "/private/tmp/family-public-trip331-282daab94dd7aca3/proof.json",
+      "sha256": "6dfd0a84dfc377c8c2eb34e83707993654b0419ea1a1f9a3ac5bfdab1ddc4577",
+      "cleanup_complete": true,
+      "unpromoted": true,
+      "reason": "Synthetic stay seed had no populated engine time-zone names reference. The corrected fixture rebuilds the exact names-only reference from its own engine; the existing validator stays unchanged."
+    },
+    {
+      "proof": "/private/tmp/family-public-trip331-5048fe72c515837a/proof.json",
+      "sha256": "dad3aae58b0b41811f7e028063c6dfce3741a6ff3c6a9ef8168e7d3a526bd8f7",
+      "cleanup_complete": true,
+      "unpromoted": true,
+      "reason": "The direct Trip archive seed was correctly refused by the existing column guard. The final fixture uses actual reviewed archive/unarchive/Trash/restore commands."
+    },
+    {
+      "proof": "/private/tmp/family-public-trip331-60e4bd7c812fa8f4/proof.json",
+      "sha256": "3fbfef9c725cfe806abf70b4df6feb3cb1938043e84bb20edaf2f422045ffe6c",
+      "cleanup_complete": true,
+      "unpromoted": true,
+      "reason": "A new generated SQL keyword boundary was missing a space. Corrected before the final frozen source."
+    },
+    {
+      "proof": "/private/tmp/family-public-trip331-9123ca3bea7e9b69/proof.json",
+      "sha256": "9e920b468ec9480c515432c6b9bc54b9860cea067cfab440483f65079d32991a",
+      "cleanup_complete": true,
+      "unpromoted": true,
+      "reason": "Real projection defect: inner lifecycle joins omitted untouched active revision0 bookings. Corrected to sparse-state LEFT JOINs and qualified together with explicit Trash exclusion."
+    },
+    {
+      "proof": "/private/tmp/family-public-trip331-96c578f119bb589b/proof.json",
+      "sha256": "9fac663e28cf9f6e3feea43fcd507a2e814507ca03bc4d493b4df114391a5267",
+      "cleanup_complete": true,
+      "unpromoted": true,
+      "reason": "Synthetic ready derivative lacked the required oriented dimensions, frame policy and canonical content-bound path. The final fixture satisfies the existing media validator."
+    },
+    {
+      "proof": "/private/tmp/family-public-trip331-a195b9134dea1dd7/proof.json",
+      "sha256": "d60d89e4d26ed89a1c9582e73d75dda0dea853d8500da126608b1f8e7b829798",
+      "cleanup_complete": true,
+      "unpromoted": true,
+      "reason": "Synthetic endpoint used a noncanonical role. The corrected seed uses the existing from/to/stop domain."
+    },
+    {
+      "proof": "/private/tmp/family-public-trip331-a96cad3ad30fff52/proof.json",
+      "sha256": "a9086faa6c1d87dbe68e60e14800b075ffc314807bb1474bf2c52c9de7e937ae",
+      "cleanup_complete": true,
+      "unpromoted": true,
+      "reason": "Synthetic stay seed had no populated engine time-zone names reference. The corrected fixture rebuilds the exact names-only reference from its own engine; the existing validator stays unchanged."
+    },
+    {
+      "proof": "/private/tmp/family-public-trip331-c115c353bbf69752/proof.json",
+      "sha256": "a5b63875c5bfeef315221bbcc0bf4b6f1a0cc35caa58f5fe25ba90517bf0b5fb",
+      "cleanup_complete": true,
+      "unpromoted": true,
+      "reason": "Direct explicit visit seeding was correctly refused. The final fixture uses the existing checked visit command instead."
+    },
+    {
+      "proof": "/private/tmp/family-public-trip331-d9018b7f1a1d530c/proof.json",
+      "sha256": "e17c0a899881c8a10355fc295de6d2d1b4518d5aa5dfe49c37fec9c3b37e7c34",
+      "cleanup_complete": true,
+      "unpromoted": true,
+      "reason": "A new streaming projection retained an old bare parameter name. Corrected to the current capability binding before the final frozen source."
+    },
+    {
+      "proof": "/private/tmp/family-public-trip331-eafa500c757b1138/proof.json",
+      "sha256": "1e3802e8c05488dbbb0f658a16a989649a41da68a18aa83258fa2fde63ff8bed",
+      "cleanup_complete": true,
+      "unpromoted": true,
+      "reason": "Synthetic GIF upload was refused by the earlier fixture bucket MIME allowlist. The corrected seed uses PNG; no bucket or Storage policy is loosened."
+    }
+  ],
+  "decisions": [
+    "Use a derived explicit public projection rather than a copied or denormalized sharing table. Public scopes are a contract, not a serialization of an authenticated Trip bundle.",
+    "A missing booking lifecycle row retains its existing domain meaning: active at revision0. Public reads must not demand a fabricated state row or convert it into an omitted booking.",
+    "Preserved export digests must not become browser bearer credentials. The future HTTP reader must accept and validate only the canonical raw public-read secret, hash it internally and never accept an exported hash as the public token. Trip-invite secrets have a separate purpose.",
+    "Never expose a private cover Storage URL or serve its original bytes through this selector. HTTP delivery must honor the sanitization policy, verify bounded bytes and recheck the same current descriptor after retrieval. Catalog originals remain excluded in favor of approved display derivatives.",
+    "The schema-only233 test restore excludes private reference rows. The new fixture repopulates the exact local engine names-only time-zone catalog using the existing migration238 projection and verifies set equality. No offsets, validator behavior, business helper or source/hosted data is changed."
+  ],
+  "limits": [
+    "Service-only PostgreSQL/REST selection foundation. No anonymous HTTP endpoint, public-client/SDK routing, image streaming, converter, browser/service-worker/native or hosted release qualification is claimed. B05c5c remains in progress.",
+    "The45 checks include one check covering32 section combinations; these are not77 distinct tests. SQL-only implementation: no TypeScript/frontend change or new client-test count is claimed.",
+    "Media-selector tests use canonical synthetic registry data plus an actual service-uploaded synthetic PNG cover. Catalog delivered-byte inspection, cover re-encoding/metadata stripping, post-fetch authorization and actual public response headers remain B05c5c2. External cover URLs are not exposed by this selector.",
+    "The accepted fixture proves representative canonical sections, privacy filters, lifecycle handling and limits. It is not full compiled presentation acceptance for every booking timing/subtype; that remains with the later public reader and combined sharing flows.",
+    "Earlier disposable attempts remain unpromoted and fully cleaned up. They found synthetic seed/reference mistakes, new SQL binding/spacing defects and the real sparse-booking omission; their evidence is retained below. No source publication, hosted migration, Cloudflare upload or production change."
+  ],
+  "hosted_calls": false,
+  "production_changed": false,
+  "execution_ready": false,
+  "anonymous_grants": false,
+  "website_controls_enabled": false,
+  "next": "B05c5c2: implement and qualify capability-authenticated HTTP/public-reader and restricted media delivery over the service-only331 projection. Require canonical raw public tokens, bounded input/output, no-store responses, current post-fetch media authorization and sanitized private-cover derivatives; qualify safe external-cover handling separately from private originals. Then B05c5d same-Family attendance invitations, B05c5e reviewed controls and B05c5f exact compiled sharing flows. B05c6 combined governance and B05d fresh recovery/coordinated rollout remain before B06. Production remains last-qualified schema306; migrations307-331 are local only. TREK v5.2.2/native remains deferred. No outside-chat action is needed now."
+}

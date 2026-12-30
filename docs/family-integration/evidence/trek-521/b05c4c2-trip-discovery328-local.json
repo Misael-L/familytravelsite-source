@@ -1,0 +1,139 @@
+{
+  "format": "family.b05c4c2-trip-discovery328-local.v1",
+  "date": "2026-12-10",
+  "unit": "B05c4c2",
+  "status": "local_tested",
+  "source_commit": "038eab83e79d819016a50928e9dc5ba6f117d40a",
+  "local_schema": 328,
+  "production_last_qualified_schema": 306,
+  "new_Supabase_migrations": 0,
+  "new_business_tables": 0,
+  "implementation": {
+    "lists": "Active and archived root Trip reads use exact counted pages of 100 ordered by canonical UUID. Advance by actual page length to tolerate a lower service cap. Missing/changing counts, premature empty pages, duplicates/order changes, foreign Family or archive partition rows, more than 10000 combined Trips, and more than 16 MiB of root JSON per partition refuse rather than publish a partial list. Cross-partition duplicates refuse. Original operation actor and concrete source client fence every page and final enrichment.",
+    "enrichment": "Hub traveler/place enrichment uses bounded 100-Trip batches. Independent optional enrichment failures cannot remove root Trips. Existing cover reading already batches 100 Trips. Enrichment remains best effort; this unit does not turn child-table decoration into a complete atomic business snapshot.",
+    "reader": "The new /trips/search route precedes Trip-ID routing and uses the existing strict schema328 scalar RPC contract. Opening/final SDK user/session, Family/Person, private read epoch, repository identity registry, concrete SDK client, source, qualification, network mode and AbortSignal fence every asynchronous boundary. No table fallback, saved-cache publication or write authority.",
+    "profile": "trip-discovery328-v1 inherits every metadata327 qualification and adds only the exact local-read-v1 search qualification. Whole-App profile validation rejects missing, altered, mixed and unknown qualifications, nonloopback sources, hosted origins and core writer profiles. SQL execution remains closed outside the disposable fixture.",
+    "dashboard": "Debounced search now aborts superseded requests. Accepted hits are tagged to query, active/archive list references and private generation and are rechecked before display. Private-session, Family actor and network events retire accepted hits. A returned Trip missing from the current list triggers at most one quiet list refresh per query/private generation, then re-searches the new list; unresolved incompleteness is unavailable rather than successful empty search. Local own-text matching survives remote refusal.",
+    "cancellation": "Axios cancellation returns before proxy reauthentication probing, preventing a superseded search from triggering an unrelated reload."
+  },
+  "validation": {
+    "focused_client_tests": 376,
+    "conditional_contract_fixture_skipped": 1,
+    "backend_tests": 3751,
+    "backend_test_files": 149,
+    "genuine_SDK_test": 1,
+    "genuine_SDK_checks": 15,
+    "genuine_fixture_checks": 8,
+    "SDK_checks": [
+      "real_counted_pages_return_all_1001_roots",
+      "active_and_archived_partitions_are_disjoint",
+      "counted_stable_pages_exceed_PostgREST1000",
+      "actual_Application_route_returns_all_matching_Trips",
+      "every_search_Trip_is_present_in_complete_dashboard_list",
+      "actual_dashboard_hook_shows_all_1001_including_archive",
+      "query_change_immediately_retires_accepted_matches",
+      "retained_archived_city_matches_actual_archived_Trip",
+      "offline_event_retires_current_place_matches",
+      "private_session_end_retires_current_place_matches",
+      "real_response_discarded_after_source",
+      "real_response_discarded_after_client",
+      "real_response_discarded_after_actor",
+      "real_response_discarded_after_abort",
+      "unqualified_profile_refuses_before_private_RPC"
+    ],
+    "fixture_checks": [
+      "exact328_empty_source_Family_and_Auth",
+      "1001_synthetic_Trips_one_archive_and_foreign_Family_seeded",
+      "one_fixture_only_grant_without_business_function_patches",
+      "genuine_SDK_Auth_MFA_REST_complete_list_route_and_dashboard",
+      "all_synthetic_sessions_retired",
+      "one_grant_retired_exact328_catalogue_restored",
+      "security_advisors_add_no_findings",
+      "all_source_bytes_unchanged"
+    ],
+    "genuine_Trip_count": 1001,
+    "actual_PostgREST_table_row_cap": 1000,
+    "actual_counted_Trip_root_pages": 11,
+    "client_TypeScript": true,
+    "backend_TypeScript": true,
+    "lint_errors": 0,
+    "lint_warnings": 25,
+    "backend_carryover": true,
+    "source_scan_hits": 0,
+    "source_scan_read_errors": 0,
+    "source_diff_check_excluding_literal_unified_patch_context": true,
+    "temporary_grants_retired": 1,
+    "synthetic_sessions_remaining": 0,
+    "security_advisors_before": 1,
+    "security_advisors_after": 1,
+    "cleanup_complete": true,
+    "protected_containers": 286
+  },
+  "source_sha256": {
+    "client/src/api/client.ts": "bc646099abac25ac59ae7644fad297c7ba6e0f728851a44aa6c6be40044bcd82",
+    "client/src/integrations/family/applicationHandler.ts": "243ca7bb4313a47a8e0f71b29d0ec38b95fae1cf603e188cf3342f3799031942",
+    "client/src/integrations/family/applicationRouteConditions.ts": "f93be274d45c615cff461a6c647c4335087cf7e4a214c97fabc8cd44c9cefe43",
+    "client/src/integrations/family/localFinancialAppProfile.test.ts": "7a052c122fcde003d0beb43359881a329c30fca23efde43ff6c373e6b92b2aac",
+    "client/src/integrations/family/localFinancialAppProfile.ts": "7eab5177b09403146c787a3917798e4037cc4a7ae8e7c9600a21cdb5c340c130",
+    "client/src/integrations/family/localTripDiscoveryApp328Profile.json": "afb1bb5c8af738757bbb3a69d3016398fe1c63cd61124c34a61ac6a3459f213f",
+    "client/src/integrations/family/tripDiscovery.live.test.tsx": "639293ba5363c93cb38ad856341f6738d79ead0d307f705d157d6a8f3c2c905b",
+    "client/src/integrations/family/tripPlaceSearchRead.test.ts": "78fa38d9e492dc7d184ae011d156e36807bb82ca661e85a9deb4befcf2d5b282",
+    "client/src/integrations/family/tripPlaceSearchRead.ts": "0439ebdcd294d96821ada865c79571fa740227251305aca84e3db84a993ec439",
+    "client/src/pages/dashboard/useDashboard.ts": "b7741281469bde11628d2c82556fd15413053597f34eae80a5f97bdf50a2cf0f",
+    "client/src/pages/dashboard/useTripSearch.test.tsx": "f57361c035766d2b6b90ebed849c375052b76096f89ba5d4f55fb35d62be43d8",
+    "client/src/pages/dashboard/useTripSearch.ts": "625663d856eb18fefe04140ea5ac0d6161fb73cbae049e3494313e6190776d35",
+    "docs/family-backend-carryover.json": "43992aa3b0f0f0db5f2d134704bce24a0cce2866a0f658b57585bf164e6ef2f8",
+    "docs/family-backend-patches/flexible-itineraries/trips.patch": "be2b16b9170364e6324f525840fabcd7ded29c78c7ee7b9b26c5d3c796593379",
+    "docs/family-backend-patches/trip-discovery328/trips.hubEnrich.test.ts.patch": "3a16969138021d28dd65cf258a6d11da340077f3dbb8cf215597e1dfef1cab37",
+    "family-backend/src/data/supabase/trips.hubEnrich.test.ts": "4d95181b2cdb3eccbf6eb1d5dace44899978bfe360c224bd43f5a856962605ca",
+    "family-backend/src/data/supabase/trips.paging.test.ts": "12703145f9f36838b9b4ab3baa7ccbfb88fe6d054e374bc4352ed4ea546bf4ef",
+    "family-backend/src/data/supabase/trips.ts": "9c77a25851e5b1372e1c0ec7d2db4d26dba5d96c7f9e477c4290a2ab7e3ffb95",
+    "supabase/tests/trip_discovery328_qualification.py": "dd37a77f45351d43b856b0f57859d013dcacc6654862db607ea8f2041356faab"
+  },
+  "private_proof": {
+    "path": "/private/tmp/family-trip-discovery328-7039a84926610f98/proof.json",
+    "sha256": "1fa75416b06831b297f2c602c42608427943ff3b475a1ba65c3584276847519b"
+  },
+  "private_client_proof": {
+    "path": "/private/tmp/family-trip-discovery328-7039a84926610f98/client-proof.json",
+    "sha256": "c11e0dedbae6f71b4f17d7d2bb043583bb4b810d01385ef951b8f73a35d58dbe"
+  },
+  "validation_logs": {
+    "genuine_SDK": {
+      "path": "/private/tmp/family-trip-discovery328-7039a84926610f98/client-live-private.log",
+      "sha256": "deca28caa2bc3d7416606d0fe082629b625528ff0ea03ad79bd5b2d28ac69af4"
+    },
+    "focused_client": {
+      "path": "/private/tmp/trip-discovery328-final-unit.log",
+      "sha256": "6e89ee68c3fbc161f622b31ca509ea82ace0e4ee3cf67edbbcd2de0b3b61390b"
+    },
+    "backend": {
+      "path": "/private/tmp/trip-discovery328-backend-final.log",
+      "sha256": "eb4cd0b90af63e065d9167455950735cf5102d7a7d0c3e945450152c5e7738e4"
+    },
+    "client_TypeScript": {
+      "path": "/private/tmp/trip-discovery328-client-ts.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "backend_TypeScript": {
+      "path": "/private/tmp/trip-discovery328-backend-ts.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lint": {
+      "path": "/private/tmp/trip-discovery328-lint.json",
+      "sha256": "3c1e42c8bcb7e74d1fcd60e13a2063f3a33dd35a5c7e506dd61adaf3bd159f3f"
+    }
+  },
+  "limits": [
+    "Disposable synthetic local schema328 services, real SDK/Auth/MFA/REST and the actual dashboard hook over jsdom/fake-indexeddb; not an exact compiled desktop/phone acceptance. The fixture helper supplies a current repository identity and mocks an unused Trip core read; list/search SQL, HTTP, SDK transport and route results are genuine.",
+    "Counted table pages are separate database snapshots. This is an eventual dashboard display read, not a transactionally atomic catalog snapshot or access grant. Detectable count/identity/partition drift refuses; concurrent same-count replacements can still require a fresh read. Search itself remains a single complete scalar database snapshot, and missing matching Trips trigger bounded refresh.",
+    "One previously qualified contract vector test is conditional and skipped in the focused ordinary run; the genuine SDK reader validates actual complete packets through the same strict parser. The preceding c1 qualification retains its 25/25 genuine-vector contract result.",
+    "Earlier fixture output /private/tmp/family-trip-discovery328-173dac26c7fb8516 is unpromoted. Its archive seed was refused by the unchanged column guard; cleanup completed and all protected containers were preserved. The final fixture seeds the archive at insert and changes no business guard.",
+    "The one temporary search grant and all synthetic sessions were removed. No hosted Supabase/Auth/Storage/Edge changes, source publication, Cloudflare upload/activation, production QA or native admission."
+  ],
+  "hosted_calls": false,
+  "production_changed": false,
+  "execution_ready": false,
+  "exact_compiled_website_qualified": false,
+  "next": "B05c4d: qualify one exact compiled desktop/phone whole-App candidate combining canonical bundle/roster, shared active-Trip ranking and complete scoped dashboard discovery under the local trip-discovery328-v1 profile. B05c5 sharing/invitations, B05c6 combined lifecycle/governance and B05d fresh recovery/coordinated rollout remain before B06. Production remains last-qualified schema306; migrations307-328 are staged only. TREK v5.2.2/native stays deferred. No outside-chat action is needed now."
+}

@@ -65,8 +65,8 @@ it.each(['queued', 'archive-only'] as const)('cold normal planner routes %s book
   db.rpc.mockClear();
   render(<Routes><Route path="/trips/:id" element={<FamilyPlannerReadProblem owner={owner} />} /></Routes>,
     { initialEntries: ['/trips/' + native] });
-  await screen.findByRole('button', { name: 'Check retained booking save' });
-  expect(screen.getByRole('button', { name: kind === 'archive-only' ? 'Retry original cancellation' : 'Retry original booking save' })).toBeDefined();
+  await screen.findByRole('button', { name: 'Check original save' });
+  expect(screen.getByRole('button', { name: kind === 'archive-only' ? 'Retry original cancellation' : 'Retry original save' })).toBeDefined();
   expect(useTripStore.getState().trip).toBeNull(); expect(db.rpc).not.toHaveBeenCalled();
   expect(await bookingArchiveSnapshot(captureWriteSession())).toEqual(before);
 });
@@ -1199,12 +1199,12 @@ it('U04-B cold planner failure routes packing recovery, preserving unknown work 
     </Routes>,
     { initialEntries: ['/trips/' + native] }
   );
-  fireEvent.click(await screen.findByRole('button', { name: 'Check retained packing save' }));
+  fireEvent.click(await screen.findByRole('button', { name: 'Check original save' }));
   await screen.findByText(/original save is still unresolved/);
   expect(await offlineDb.mutationQueue.get(packet.command.operation_id)).toEqual(row);
   expect(useTripStore.getState().trip).toBeNull();
   committed = true;
-  fireEvent.click(screen.getByRole('button', { name: 'Check retained packing save' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Check original save' }));
   await waitFor(() => expect(useTripStore.getState().trip?.id).toBe(native));
   expect(owner.getProblem()).toBeNull();
   expect(await offlineDb.mutationQueue.count()).toBe(0);

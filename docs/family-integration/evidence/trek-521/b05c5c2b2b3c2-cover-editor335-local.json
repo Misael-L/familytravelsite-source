@@ -1,0 +1,171 @@
+{
+  "format": "family.b05c5c2b2b3c2-cover-editor335-local.v1",
+  "unit": "B05c5c2b2b3c2",
+  "date": "2026-12-10",
+  "status": "local_tested",
+  "source_commit": "3984ef2931e5382dcec26cbfb12307d344e1c905",
+  "execution_branch": "codex/fx-export-recovery",
+  "active_worktree": "/Users/Misael/.codex/worktrees/family-fx-export-recovery/FamilyTravelSite",
+  "local_schema": 335,
+  "production_schema_last_qualified": 306,
+  "new_migrations": 0,
+  "local_archive_version_unchanged": 29,
+  "source_sha256": {
+    "client/src/integrations/family/FamilyTripCoverEditor.live.test.tsx": "573be9847e9b9e67ea29d8bb146d8629cdd4403a2b21558a9ad06919ca3f17d2",
+    "client/src/integrations/family/FamilyTripCoverEditorV2.test.tsx": "6863757a75b6c788e54ea82c677f90280d7fa1e0af88bfb771e1192104d9b039",
+    "client/src/integrations/family/FamilyTripMetadataEditor.tsx": "c0baff55a6d7dfb1d6d3fc50e5f6568583bdd9adfae20ebdcfbdde7c2cefedad",
+    "client/src/integrations/family/tripCoverCommandContract.ts": "5e7dff576efbaba5dcb7d90084909316ed1562ce087cb8c19d9d06c04a0442ac",
+    "client/src/integrations/family/tripCoverCommandQualification.ts": "9a313ef710e6da4cb71db465c6564cc8064661f4fc9e6a4ab039ea3152d91ed8",
+    "client/src/integrations/family/tripMetadataCommandQualification.ts": "cbef7c00a71dd47ff4bb1b789720051ae459d26b31cc506624475e5062c81828",
+    "client/src/integrations/family/tripMetadataEditorBinding.ts": "38fbe04d24da77ef37aa13466a5a04f37ac077cdbefd98e8920d89f1652e159b",
+    "client/src/integrations/family/tripMetadataEditorContract.ts": "54ffeb64caa50187fd592b9e07b7b665224d73b5a0976900b3e855053186cbfc",
+    "client/src/integrations/family/useTripMetadataEditor.ts": "038a0104ab81b4028be64a3236b5b5fbb48bbd5e1f852e1260d8414a3d391c2e",
+    "supabase/tests/cover_editor335_qualification.py": "01630acd7f242a8f84193cecd4c693f9a0019e938e2f3af9519a0c1280f0d37e"
+  },
+  "architecture": [
+    "The exact local-reviewed-v2 editor profile additionally requires the v1 metadata editor, v2 command/export, inspected binary upload and verified-photo selection cohorts. A selected unsupported profile refuses online workspace creation before Auth and cannot fall back to legacy cover writes. Default and hosted admission are unchanged.",
+    "The reviewed editor routes header changes through their existing v1 commands and new cover changes through v2. Known originals route by their retained envelope version for submit, exact retry, inspection, cancellation and confirmation. Current v2 provider attribution is reread after confirming a historical v1 cover, avoiding the legacy URL-only interpretation. Local discovery and prepared withdrawal remain available offline without Auth or workspace creation.",
+    "Photo search selects a photo identity through the qualified verification client. The verified fact ID/hash are retained only after current Trip/scope checks; exact photographer/profile/photo credit accompanies the draft and review, then the current authoritative v2 cover. Failed or foreign selections do not replace an earlier verified choice. Late replies and disabled searches cannot repopulate an expired, closed or reviewed editor.",
+    "Device, drag/drop, clipboard and HEIC inputs retain existing normalization and bounded MIME/hash validation. Cross-realm image buffers use the existing safe byte-copy helper. Image selection and review do not upload or retain an original until explicit Save. Binary dispatch uses the inspected Edge with the exact attempted journal marker, and lost replies cold-recover without resend. Clear preserves image bytes and registration history.",
+    "Existing section icons/helper text, six-row description, filled search button, Change/drop feedback and right-column Occasion/reminder layout are preserved. This unit qualifies the existing-Trip React editor; New Trip remains a separate creator/proposal and uncertain-creation recovery unit."
+  ],
+  "validation": {
+    "regression_tests_passed": 957,
+    "regression_test_files_passed": 30,
+    "regression_tests_skipped": 0,
+    "new_editor_tests_passed": 43,
+    "actual_client_service_tests": 1,
+    "actual_local_service_checks": 12,
+    "service_checks": [
+      "exact335_has_no_original_Family_Auth_or_media",
+      "compiled_verifier_inspected_upload_and_owned_fixed_hostname_TLS_provider_started",
+      "actual_React_editor_genuine_SDK_Auth_REST_Storage_and_compiled_services",
+      "all_six_typed_editor_originals_and_acknowledgements_match_SQL",
+      "verified_credit_matches_immutable_registered_fact",
+      "clear_keeps_one_registered_private_image_and_exact_Storage_bytes",
+      "provider_gets_only_fixed_photo_metadata_requests_without_Family_credentials_images_or_tracking",
+      "undated_days_unchanged",
+      "all_synthetic_sessions_retired",
+      "all_eleven_temporary_grants_retired_and_exact_catalog_restored",
+      "security_advisers_add_no_findings",
+      "all_frozen_sources_and_retained_source_metadata_preserved"
+    ],
+    "actual_client_checks": [
+      "desktop_picker_verifies_only_photo_identity_and_reviews_credit_before_v2_save",
+      "v1_header_and_original_recovery_keep_authoritative_v2_credit_without_rebasing",
+      "phone_binary_upload_real_Edge_commit_loss_cold_reopen_recovers_original_and_image_without_resend",
+      "reviewed_clear_retains_registered_image_and_request_history",
+      "mixed_v1_v2_prepared_uploads_withdraw_offline_without_Auth_or_HTTP_and_share_bytes",
+      "lost_cancellation_is_terminal_under_successor_and_never_retries_original_session",
+      "closing_during_actual_verified_response_withholds_selection_and_keeps_current_cover"
+    ],
+    "actual_HTTP_calls": 61,
+    "persisted_before_send_phases": [
+      "attempted",
+      "attempted",
+      "attempted",
+      "attempted",
+      "attempted",
+      "attempted",
+      "cancellation_pending"
+    ],
+    "owned_provider_metadata_requests": 2,
+    "exact_client_command_hashes_and_acknowledgements_matching_SQL": 6,
+    "verified_selections_matching_full_immutable_fact_records": 1,
+    "actual_service_proof": {
+      "path": "/private/tmp/family-cover-editor335-87b57ecd8f340353/proof.json",
+      "sha256": "cd86e2332859bd6ff35b2f64bcb101770575d3d57f61a1cd141d009c1b8fab6b"
+    },
+    "actual_client_proof": {
+      "path": "/private/tmp/family-cover-editor335-87b57ecd8f340353/client-proof.json",
+      "sha256": "ccbd300019dc9a13888384ed34ea9730c3d82917b28e3ce3bba3d3c564eb9083"
+    },
+    "owned_service_cleanup": {
+      "path": "/private/tmp/family-cover-editor335-87b57ecd8f340353/fixture/cleanup-proof.json",
+      "sha256": "5243b201679818bfb4717a7728db5202117584d2bb2c8ad63e3e2af8d62ff4f2"
+    },
+    "compiled_verifier_eszip_sha256": "38d8ae3be953a6a400646f054ac9f6183283ca6653baf30d0e0c55cc41bff872",
+    "compiled_upload_eszip_sha256": "75c88d4ff6efa48df28145c51713a881b7168a60d20a2e50db3f51eb0da9054b",
+    "owned_public_CA_sha256": "c6e44d1e806516c8fcfbae884ec84c981d3c7e3b1bdcae50308a2624d75175fd",
+    "full_client_TypeScript": true,
+    "strict_client_program": {
+      "zero_error_claim": false,
+      "baseline_commit": "d82f3128e",
+      "baseline_diagnostics": 168,
+      "current_diagnostics": 168,
+      "no_new_diagnostics": true,
+      "comparison": {
+        "path": "/private/tmp/cover-editor335-strict-baseline.json",
+        "sha256": "6fe6a7363bf53a24527d9967f10ea40da4b48c7da65a942ae1783043188a8130"
+      },
+      "configuration": {
+        "path": "/private/tmp/cover-editor335-strict-tsconfig.json",
+        "sha256": "41fe548ce3a8d36161a989b45521ab0d08400a2982baaaf5fc06c43f2143c671"
+      },
+      "baseline_mapping": "Actual React editor/hook/binding dependency graph; existing modified sources are read from baseline and the new editor-contract root maps to the prior binding root."
+    },
+    "lint_errors": 0,
+    "lint_warnings": 31,
+    "formatting_passed": true,
+    "logs": {
+      "unit_and_regression": {
+        "path": "/private/tmp/cover-editor335-regression.log",
+        "sha256": "1943121c60f42bc778b338ea4ea5fc916583d5b8d43117b015d53da7b5040e28"
+      },
+      "full_client_TypeScript": {
+        "path": "/private/tmp/cover-editor335-client-ts.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "strict_client": {
+        "path": "/private/tmp/cover-editor335-strict-ts-accepted.log",
+        "sha256": "b3c9fd308c61e83b7796bb4bc9dc56e3f7d517801521236ac9649407feaaa1b9"
+      },
+      "strict_baseline_checker": {
+        "path": "/private/tmp/check-cover-editor335-strict-baseline.mjs",
+        "sha256": "309abf3978c07ed6a79cda7edd82b8fc71955725e4874ed76d1a1b36b0984109"
+      },
+      "lint": {
+        "path": "/private/tmp/cover-editor335-lint.log",
+        "sha256": "b8ede168435637c761775010dc2e158a20b97d15ac85a4f6d0d370fa3e988cfd"
+      },
+      "genuine_service": {
+        "path": "/private/tmp/cover-editor335-genuine.log",
+        "sha256": "8226ebc64737ae26accc339153df8705e412231cb54d6fff4abef744e38fa291"
+      }
+    },
+    "source_scan": {
+      "path": "/private/tmp/family-cover-editor335-code-source-scan.json",
+      "sha256": "c037b7f4c7a19cd43d7fb2b41898a277d63d9a3346bc7c9eb36e3eca3fc1e912"
+    },
+    "source_scan_findings": 0,
+    "source_scan_read_errors": 0,
+    "temporary_fixture_grants_retired": 11,
+    "synthetic_sessions_remaining": 0,
+    "private_client_credential_file_removed": true,
+    "owned_TLS_private_keys_removed": true,
+    "owned_services_removed": true,
+    "protected_containers_preserved": 286,
+    "security_advisers_before": 1,
+    "security_advisers_after": 1
+  },
+  "qualification_limits": [
+    "The actual React editor renders desktop/phone variants in jsdom and uses its real hook, binding, authenticated workspaces, journal, current reads, installed SDK and primary request boundary against disposable GoTrue/MFA/REST/Storage335, unchanged compiled verification/upload Edges and an owned TLS provider. Only client/source/native getters, primary mode, search results, image normalization and blob preview URLs are injected. HTTP faults occur before send or after real committed responses; no business function or SQL authority is patched.",
+    "This is not compiled browser/device acceptance or hosted writer admission. Provider image loads are not exercised by jsdom and all provider calls are synthetic fixed-host photo metadata. Download tracking3d and compiled desktop/phone acceptance3e remain pending; New Trip creation/proposal semantics are unchanged and unqualified by this unit.",
+    "The normal full client TypeScript project passes. The larger strict React dependency graph contains168 identical baseline diagnostics and no new ones; this differs from the previous narrow selection graph with44 diagnostics. No guard, compiler setting or source authority was weakened.",
+    "No migration, managed-export version, real Family/Auth/media data, Cloudflare setting/version, source publication or backup-drive content changed. All eleven temporary grants retire to the exact catalog baseline, synthetic sessions reach zero, owned services and provider private keys are removed, and existing protected containers/source metadata are preserved."
+  ],
+  "local_reviewed_existing_Trip_editor_qualified": true,
+  "request_admission_default_closed": true,
+  "hosted_execution_admission_enabled": false,
+  "New_Trip_creation_qualified": false,
+  "provider_tracking_qualified": false,
+  "compiled_product_acceptance": false,
+  "production_qualified": false,
+  "hosted_changes": false,
+  "Cloudflare_changes": false,
+  "source_published": false,
+  "live_provider_calls": false,
+  "provider_image_or_tracking_calls": 0,
+  "backup_drive_changes": false,
+  "next": "B05c5c2b2b3c3: integrate New Trip verified covers with exact creation-receipt/draft recovery and the creator/proposal permission model. The existing verifier requires a real editable Trip but New Trip selects before creation; design explicit creation/proposal authority instead of inventing a Trip ID, widening Direct edit privileges or rebasing an uncertain original. Preserve the reviewed existing-Trip editor and v1/v2 originals. Durable tracking3d, exact compiled desktop/phone cover acceptance3e, restricted credited public hotlinks, invitations, reviewed sharing, combined governance and fresh recovery/coordinated rollout remain before B06. Production remains last-qualified306;307–335 are local. TREK v5.2.2/native remains deferred. No outside-chat action is needed now."
+}

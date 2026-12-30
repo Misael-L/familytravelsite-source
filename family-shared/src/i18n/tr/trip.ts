@@ -154,5 +154,15 @@ const trip: TranslationStrings = {
   'trip.governance.status.skipped': 'skipped',
   'trip.explore.detail.showDisplay': 'Önizleme resmini göster',
   'trip.explore.detail.viewOriginal': 'Orijinali görüntüle',
+  'trip.metadata.expired': 'Bu gezi düzenleyicisi sona erdi. Devam etmek için kapatıp yeniden açın.',
+  'trip.metadata.saved': 'Kaydedildi. Gezinin güncel ayrıntıları yenilendi.',
+  'trip.metadata.readOnly': 'Gezi ayrıntıları burada salt okunurdur.',
+  'trip.metadata.refresh': 'Gezi ayrıntılarını yenile',
+  'trip.metadata.reviewCover': 'Kapak değişikliğini gözden geçir',
+  'trip.metadata.reviewHeader': 'Gezi ayrıntılarını gözden geçir',
+  'trip.metadata.clearCover': 'Kapak görselini kaldır',
+  'trip.metadata.privateCover': 'Özel bir kapak görseli seçili.',
+  'trip.metadata.selectedPhoto': 'Seçilen fotoğraf',
+
 };
 export default trip;

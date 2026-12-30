@@ -6,7 +6,10 @@ import Modal from '../../components/shared/Modal';
 import { useTranslation } from '../../i18n';
 import { coreHttpsPlannerPackingProfileEnabled } from './coreHttpsPlannerPackingProfile';
 import { primaryCoreMode } from './corePrimaryProfile';
+import { FamilyTripLifecycleDialog } from './FamilyTripLifecycleDialog';
+import { familyFrontend, type FamilyFrontendRepository } from './repository';
 import { isFamilyFrontendActive } from './runtime';
+import { tripLifecycleControlsSelected } from './tripLifecycleQualification';
 
 function failed(e: unknown) {
   const failure = e as { response?: { data?: { error?: string } }; message?: string };
@@ -51,16 +54,19 @@ export function FamilyAggregateTrash({
   triggerClassName,
   showLabel = false,
   readOnly = false,
+  repo = familyFrontend,
 }: {
   domain: 'journeys' | 'trips';
   onRestored: () => Promise<void>;
   triggerClassName?: string;
   showLabel?: boolean;
   readOnly?: boolean;
+  repo?: FamilyFrontendRepository;
 }) {
   const { t } = useTranslation();
   const [page, setPage] = useState<Page | null>(null);
   const [open, setOpen] = useState(false);
+  const [restoreItem, setRestoreItem] = useState<Item | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const generation = useRef(0);
@@ -126,7 +132,7 @@ export function FamilyAggregateTrash({
         <Trash2 className={triggerClassName ? undefined : 'me-2 inline'} size={16} aria-hidden />
         {triggerClassName ? showLabel && t('files.trash') : title}
       </button>
-      <Modal isOpen={open} onClose={() => setOpen(false)} title={title} size="xl">
+      <Modal isOpen={open && !restoreItem} onClose={() => setOpen(false)} title={title} dialogLabel={title} size="xl">
         <div className="space-y-4 p-4" aria-busy={busy}>
           {error && <p role="alert">{error === 'files.toast.restoreError' ? t(error) : error}</p>}
           {page?.[domain]?.length === 0 && !busy && !error && <p>{t('files.trashEmpty')}</p>}
@@ -139,6 +145,10 @@ export function FamilyAggregateTrash({
                     type="button"
                     disabled={busy}
                     onClick={() => {
+                      if (domain === 'trips' && tripLifecycleControlsSelected()) {
+                        setRestoreItem(journey);
+                        return;
+                      }
                       void run(async () => {
                         const request = generation.current;
                         await api.post(`/${domain}/${journey.id}/restore`, { expected_revision: journey.revision });
@@ -167,6 +177,23 @@ export function FamilyAggregateTrash({
           )}
         </div>
       </Modal>
+      {restoreItem && (
+        <FamilyTripLifecycleDialog
+          tripId={restoreItem.id}
+          tripTitle={restoreItem.title}
+          action="restore"
+          repo={repo}
+          onClose={() => setRestoreItem(null)}
+          onConfirmed={async (_result, current) => {
+            if (!current()) return;
+            const request = generation.current;
+            await onRestored();
+            if (!current() || request !== generation.current) return;
+            await refresh();
+            if (current() && request === generation.current) setRestoreItem(null);
+          }}
+        />
+      )}
     </>
   );
 }

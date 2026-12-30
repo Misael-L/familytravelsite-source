@@ -1,0 +1,109 @@
+{
+  "format": "family.b05c5c2b2b3c3c2-new-trip-journal21-local.v1",
+  "unit": "B05c5c2b2b3c3c2",
+  "date": "2026-12-10",
+  "status": "local_tested",
+  "source_commit": "bc5d73532cff604b1a79b413c9b5040a3f614ef7",
+  "execution_branch": "codex/fx-export-recovery",
+  "active_worktree": "/Users/Misael/.codex/worktrees/family-fx-export-recovery/FamilyTravelSite",
+  "native_indexeddb_version": 21,
+  "local_supabase_schema": 338,
+  "production_schema_last_qualified": 306,
+  "new_supabase_migrations": 0,
+  "source_sha256": {
+    "client/src/db/newTripSubmissionRows.ts": "43cf95fc2063c077d2f78118412ee3bd44a2346e2576422d78ed20cf2eaa9135",
+    "client/src/db/offlineDb.ts": "1799fce0cdd360e72e44c9d00ff4cf99d0cca99c69c307a11d533407770fb5d0",
+    "client/src/db/sourceDatabase.ts": "c72d450ea8b018b93d34ffe96cc68256d3ddb0b679cb7c12c84c51c9dba4b21f",
+    "client/src/integrations/family/newTripCommandContract.ts": "46150ee0cf6f65e9b6eabe04a2a8624da07b8c942dff82c02bff65c6724acbb6",
+    "client/src/integrations/family/newTripDraftStore.test.ts": "de27fbf138c4a123029b43b3f32833e7cd613321926944e9846ea929bf6195c3",
+    "client/src/integrations/family/newTripDraftStore.ts": "bbb869cd0d21ba8bdfe9aade1327bdf8f745ab55f38258c06e67d237aeefce0f",
+    "client/src/integrations/family/newTripRpc.test.ts": "e811b054d47ca23f47eae7d8a21052db19ecaacd857a825cefefca450919cbe6",
+    "client/src/integrations/family/newTripRpc.ts": "685c7be0be645321d608ecba825efb3da57890c5e8b68a1551a5f198374b92b3",
+    "client/src/integrations/family/newTripSubmissionController.test.ts": "1c0a1567d3f6139416c50828d389c16ca2c3d90495fdea8203d9aac48cff42f7",
+    "client/src/integrations/family/newTripSubmissionController.ts": "293220d98339443b03d78e49e8b9e8982a4ef835a8dfcf45fae793f2b3067660",
+    "client/src/integrations/family/newTripSubmissionJournal.ts": "8f054922a4038546c85b5c7fc7d92c8c791083d86bf5e7323fc91b7ea0650bee",
+    "client/src/integrations/family/newTripSubmissionState.ts": "3e8135974997d148a7d998e6e5f78c2b13c1770ac35dc2bb35f8965fac2e6c2a",
+    "client/src/sync/originalWorkExport.ts": "89efbf5d015f3a61a7f016c991a4ef177141883e4d9b443f0783439dc8394da6",
+    "client/src/sync/queueStatus.ts": "2e7d37f2f0e2788ae3e717385e02aed03ac2d7f8ae348c466dcf801622a647b6",
+    "client/tests/browser/family-offline-lifecycle/original-work-reader.mjs": "ddc3f7fa81bcd2547652d31f1bdced4a6a0cfaf769d781e9520b2399b138c3c5",
+    "client/tests/unit/db/blobCacheCompatibility.test.ts": "7958bfe29a1076b73f6ed4c0f6d861df400fedfd3f87fe2be78a31fc03e5cf86",
+    "client/tests/unit/db/offlineDb.upgrade.test.ts": "79584ac3192a990c77eaed9b0c2b282a2e9792e7c4295d6553e47d8b3bc7fbd4"
+  },
+  "architecture": [
+    "IndexedDB21 adds immutable exact proposal originals and append-only action/result events in the existing verified source/User/Family/Person database. Every original binds its draft ID, immutable revision and digest, original proposal/session scope, complete canonical fields and cover manifest. Form projection preserves undated and end-only intent, sorts relationship IDs and derives the inclusive duration only when both calendar dates exist.",
+    "The draft/revision/image snapshot and both journal stores are read together. Owner, complete draft/image relationships and bytes, exact command projection, original digests, contiguous event sequence, previous digest, timestamps and protocol responses are validated before dispatch. Cryptographic work stays outside write transactions. Each write re-reads and compares the entire snapshot in one transaction; a stale view/tab, quota failure or late session change cannot publish partial history.",
+    "Creation and cover histories are independent. Each send, inspection or stop action is durable before its single qualified port call; successful protocol replies are separately durable results linked to that exact action. Missing/lost replies or a failed local result write retain uncertainty. Only a fresh unknown/pending observation admits an explicit same-original-session retry; a stop request survives reload and subsequent unknown/pending observations and cannot become a send.",
+    "Later private sessions may inspect/stop their own originals without rebinding them. Stable creation and image acknowledgements cannot regress to unknown/pending or contradict earlier terminal receipts. Cover dispatch requires the durable committed creation receipt and exact retained image bytes. Stopping a cover preserves the already-created Trip; local withdrawal applies only before any action. Reopening/reading does not execute or inspect a New Trip automatically.",
+    "Required cross-tab Web Locks serialize controller actions with existing Family writers. Session/source/actor checks run around asynchronous work. The default SDK port additionally requires its configured backend URL to equal the retained source owner before obtaining the client; existing qualification, Auth identity, fresh SQL authority and request-boundary checks remain unchanged. No legacy fallback or raw completion route is introduced.",
+    "At most one active or committed submission exists per draft. An uncertain or committed original blocks duplicate proposals even after draft editing. Confirmed cancellation/withdrawal permits an explicit new operation from the same reviewed revision, preserving the old original and its session without forcing artificial form edits. Composite revision lookup is deliberately nonunique; exact operation identity and transactional state enforce the business rule.",
+    "All five draft/submission stores participate in source policy, logout/cache/account preservation, retained-work counts and original-work export. Inline original-work v11 preserves exact keyed originals/events; the independent reader also verifies the existing binary-container fallback with18MiB of retained image originals. Unknown/future/corrupt/orphaned data refuses interpretation and execution while remaining preserved/exportable. Generic queue flushing never replays these originals."
+  ],
+  "bounds": {
+    "submission_originals": 256,
+    "submission_events": 2048,
+    "submission_metadata_bytes": 8388608,
+    "image_bytes": "Existing separately bounded draft originals; no additional image copies or allowance",
+    "overflow": "refuse further writes; no pruning or automatic replay"
+  },
+  "verification": {
+    "recovery_controller_tests": 46,
+    "draft_store_tests": 29,
+    "native_upgrade_tests": 31,
+    "sdk_rpc_tests": 35,
+    "regression_files": 16,
+    "regression_passed": 340,
+    "regression_skipped": 1,
+    "skipped_reason": "Existing requester-owned live export338 fixture requires FAMILY_NEW_TRIP_EXPORT338_CONFIG. No database service was started or hosted project changed for this local browser-journal batch.",
+    "ordinary_whole_client_typecheck": "passed",
+    "targeted_lint_errors": 0,
+    "targeted_lint_warnings": 2,
+    "lint_warning_scope": "Two existing explicit-any warnings in the unchanged portions of newTripRpc.test.ts; no warnings in the new submission code/tests",
+    "new_and_formatted_changed_files_style": "passed",
+    "optional_strict_dependency_diagnostics": 44,
+    "optional_strict_same_file_diagnostic_pairs_as_prior_drafts20": true,
+    "optional_strict_new_submission_diagnostics": 0,
+    "source_scan_files": 17,
+    "source_scan_findings": 0,
+    "source_scan_read_errors": 0
+  },
+  "qualification_limits": [
+    "The46 controller checks use real Dexie transactions over fake-indexeddb, synthetic Web Locks and an explicitly injected protocol port for response-loss/late-session scenarios. They prove durable ordering, cold owner recovery, exact copied-byte selection, explicit retry/stop, concurrency, rollback and independent preservation export. This is not a genuine hosted Supabase, installed-SDK journal composition or compiled real-browser product acceptance claim.",
+    "The existing qualified SDK/Edge/Supabase protocol is reused; this batch adds an explicit expected-source gate and its unit check but changes no server schema or endpoint. Genuine transport338 evidence remains separate. The journal currently projects the retained none/upload draft cohort. Verified provider metadata and the actual picker/modal wiring remain3c3c3; provider tracking3d and exact compiled acceptance3e still follow. No website/native/hosted writer admission follows from this result.",
+    "The ordinary client type check passes. The additional strict dependency probe matches the same44 file/diagnostic pairs in unchanged dependencies recorded previously, with none in the new submission files. Two pre-existing explicit-any test warnings remain; no strict-clean whole-application claim is made.",
+    "The first exploratory test command resolved a duplicate client/client config path and did not run tests; the corrected client-workspace command qualifies the actual source. Review removed an overly restrictive draft-revision unique index before publication so a confirmed stopped original can be explicitly resubmitted with a new operation. Final tests include both cancellation and withdrawal reuse and retain all prior originals."
+  ],
+  "logs": {
+    "regression": {
+      "path": "/private/tmp/new-trip-journal21-regression.log",
+      "sha256": "5039fd98fbd163c432471425a746cdc9357538a2b1a6c9c027f516d1fe32d522"
+    },
+    "whole_client_types": {
+      "path": "/private/tmp/new-trip-journal21-types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "optional_strict_types": {
+      "path": "/private/tmp/new-trip-journal21-strict-types.log",
+      "sha256": "a1977372b81af2d2443b5be3571979ff7d7367eb248b5428468d06e7d2298379"
+    },
+    "lint": {
+      "path": "/private/tmp/new-trip-journal21-lint.log",
+      "sha256": "02efe6f1cb98d2ce09f96d8975c932e2fc085cca3caec87cd831842345740df3"
+    },
+    "format": {
+      "path": "/private/tmp/new-trip-journal21-format-check.log",
+      "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    }
+  },
+  "private_source_scan": {
+    "path": "/private/tmp/family-new-trip-journal21-code-source-scan.json",
+    "sha256": "af555104eeff4c04c6d1133bc3055dc6bcf089bd2aac7a67c0ad09708fe45862"
+  },
+  "hosted_changes": false,
+  "cloudflare_changes": false,
+  "supabase_changes": false,
+  "source_published": false,
+  "backup_drive_changes": false,
+  "docker_services_started": false,
+  "user_action_needed": false,
+  "next": "B05c5c2b2b3c3c3: integrate verified pre-Trip provider selection and the actual New Trip dialog with retained drafts, copied normalized images and the exact submission/recovery controller. Extend the retained draft selection contract for verified provider metadata before the picker can write it. Show the exact saved original during uncertainty; keep creation and image decisions independent, with explicit retries/stop and no session rebinding, automatic replay or legacy URL-only fallback. Qualify close/reopen/reload/later private sign-in, default currency, undated/end-only dates, restored values/images, failed persistence and source/account changes on desktop and phone. Preserve the compact layout and Occasion on the right. Provider tracking3d and exact compiled product acceptance3e follow, then the remaining B05/B06 delivery plan. Production remains last-qualified306; local Supabase338 and browser IndexedDB21. TREK v5.2.2/native remains deferred. No outside-chat action is needed now."
+}

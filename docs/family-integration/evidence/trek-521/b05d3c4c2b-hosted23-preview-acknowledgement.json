@@ -1,0 +1,130 @@
+{
+  "format": "family.b05d3c4c2b-hosted-reopening-preview-acknowledgement.v1",
+  "date": "2026-12-22",
+  "status": "hosted-backend-qualified-preview-correction-local",
+  "source_commit": "e6ee02e191bc0fd35d25574a8785856160d3d7cb",
+  "qualified_source_files": 898,
+  "hosted_original": {
+    "source_commit": "0ee6f6b4201a6ce69744721aaf4dda80837fd5cc",
+    "backend_implementation_commit": "bc3ad22e231873b1844484b35f9e2d21ab274860",
+    "action_sha256": "a735566809457594c71e3d10fce71375d48b35edb341c9c181ed62f7b779b94e",
+    "accepted_backend_steps": 8,
+    "actual_final_reopening_passed": true,
+    "managed_product_flows": 0,
+    "website_failed_before_cohort_setup": true,
+    "original_remains_failed": true,
+    "original_replayed": false
+  },
+  "current_hosted": {
+    "schema": 345,
+    "latest_migration": "20261211185955",
+    "normal_request_hook": true,
+    "QA_disabled": true,
+    "QA_sessions": 0,
+    "public_tables_without_RLS": 0,
+    "other_managed_native_backends": 0,
+    "provider_functions": 20,
+    "runtime_keys": 11,
+    "public_retained_version": 24,
+    "dispatcher_version": 51,
+    "seven_source_packages_match_owned_epoch": true,
+    "candidate_backend_installed": true,
+    "Cloudflare_production_frontend_unchanged": true,
+    "previous_preview_version_restored": true,
+    "preview_restore_independently_confirmed": true,
+    "temporary_service_tokens": 0,
+    "reusable_policies": 0,
+    "owner_Access_configurations_restored": true,
+    "all_original_authorities_closed": true
+  },
+  "local_correction": {
+    "tests": 286,
+    "suites": 8,
+    "new_cases": 16,
+    "received_sparse_id_and_complete_GET_required": true,
+    "raw_acknowledgement_and_complete_readback_retained_separately": true,
+    "complete_readback_immutable_for_rollback": true,
+    "known_server_triggered_by_annotation_only": true,
+    "missing_reply_or_foreign_ID_cannot_be_adopted": true,
+    "response_keys_types_and_UUID_diagnostics_only": true,
+    "all_other_existing_helper_methods_AST_unchanged": true,
+    "all_caps_and_reserves_unchanged": true,
+    "other_existing_source_files_unchanged": 895,
+    "all_412_recovery_source_files_unchanged": true,
+    "new_private_source_scan_findings": 0,
+    "hosted_retry_after_correction": false
+  },
+  "advisory_profile": {
+    "checks": [
+      {
+        "type": "security",
+        "status": "complete"
+      },
+      {
+        "type": "performance",
+        "status": "complete"
+      },
+      {
+        "type": "health",
+        "status": "complete"
+      }
+    ],
+    "issues": [
+      {
+        "id": "auth_rls_initplan",
+        "severity": "warning",
+        "affected_count": 34
+      },
+      {
+        "id": "authenticated_security_definer_function_executable",
+        "severity": "warning",
+        "affected_count": 453
+      },
+      {
+        "id": "multiple_permissive_policies",
+        "severity": "warning",
+        "affected_count": 397
+      },
+      {
+        "id": "auth_db_connections_absolute",
+        "severity": "info",
+        "affected_count": 1
+      },
+      {
+        "id": "rls_enabled_no_policy",
+        "severity": "info",
+        "affected_count": 171
+      },
+      {
+        "id": "unindexed_foreign_keys",
+        "severity": "info",
+        "affected_count": 206
+      },
+      {
+        "id": "unused_index",
+        "severity": "info",
+        "affected_count": 445
+      }
+    ],
+    "explicit_public_authenticated_grants": 34,
+    "prior_security_definer_count": 419,
+    "current_security_definer_count": 453,
+    "count_delta_matches_explicit_grants": true,
+    "all_warnings_resolved": false
+  },
+  "recovery": {
+    "snapshot_exported_at": "2026-12-22T01:06:48.316337+00:00",
+    "expires_at": "2026-12-22T07:06:48.316337+00:00",
+    "native_entry": 343,
+    "clock_extended": false,
+    "current345_execution_admission": false
+  },
+  "qualification": {
+    "full_product_acceptance": false,
+    "source_published": false,
+    "production_frontend_activated": false,
+    "execution_ready": false,
+    "TREK_v522_deferred": true
+  },
+  "next": "B05d3c4c2b: prepare and qualify a new invocation entry for the actual normal345 candidate backend: the exact owned public/retained v24 and dispatcher v51 image, twenty functions and eleven runtime keys, all seven complete source packages verified against the consumed original installation epoch. Both permission layers344/345 and the candidate dispatcher/runtime are installed; only the Cloudflare production frontend stayed unchanged. The previous preview version is restored under a new deployment identity, QA is disabled with zero sessions, and no temporary service tokens or reusable policies remain. Do not reuse a normal343/v23-d49 entry or resume/replay consumed action a73556680945. Qualify the correct current345 recovery/admission path, or an independently verified unused-permission return before constructing any new343 original. Bind exact fresh source, artifact, owner/MFA/Auth, native/provider and Cloudflare facts into a separately preserved packet. The backend eight-step service/restoration/reopening sequence passed on source0ee6f6b42; the website phase failed before cohort/product setup and zero of fourteen product flows ran. Source e6ee02e19 corrects sparse received deployment acknowledgement handling, binds it to a complete same-ID/request-matching GET, freezes that readback for later cleanup, and preserves nonsecret refusal diagnostics. All286 local tests in eight suites pass, including16 new cases; this is not hosted product acceptance. Keep all original lifetimes, caps, reserves and no-replay rules; require more than1800 seconds of both Cloudflare grants at actual start and authority/action ages below600 seconds. The original343 recovery snapshot expires2026-12-22T07:06:48.316337+00:00 and its clock is never extended or relabeled as a current345 capture. Complete all four protected-preview cohorts/fourteen actual product flows, prior-preview restoration, final health and exact QA/Access retirement, then the retained-write/recovery gates before publication or production frontend activation. TREK v5.2.2 remains deferred."
+}

@@ -11,9 +11,19 @@ const reviewed = Object.freeze({
   lines: Object.freeze([345, 357, 369, 381, 393, 405, 417, 429, 481, 493, 505]),
 });
 
+// Two reviewed JSON evidence lines contain canonical public documentation,
+// not project endpoints. Bind their complete line bytes and exact paths; do
+// not extend the ordinary Markdown rule to JSON or arbitrary bare URLs.
+const documentationLines = Object.freeze({
+  'docs/family-integration/evidence/trek-521/b05c5c2b2c-public-cover341-local.json':
+    'fe05bf4d71f78de4cf9bea31cc8546f6d2a148bef491fe5c8ead1ea03f7430fb',
+  'docs/family-integration/trek-v5.2.1-delivery-plan.json':
+    '62f5e818c0beeffa3967492fdb08492fe505d6999174c967ecdaf00255674105',
+});
+
 export function scanWebsiteSource(root, identity) {
   const result = scanArtifactRoot(root, identity);
-  let metadata = 0;
+  let metadata = 0, documentation = 0;
   if (identity?.repo === 'FamilyTravelSite' && identity?.kind === 'archive'
       && result.readErrors.length === 0 && result.escapes.length === 0) {
     // The ordinary classifier scans every byte first. Only these two origin
@@ -31,8 +41,24 @@ export function scanWebsiteSource(root, identity) {
         });
       }
     } catch { /* The ordinary scanner already records any unreadable input. */ }
+    const lines = new Map();
+    result.hits = result.hits.filter((finding) => {
+      if (finding.cls !== 'HIT' || finding.kind !== 'SUPABASE_CO'
+          || !Object.hasOwn(documentationLines, finding.path)) return true;
+      try {
+        if (!lines.has(finding.path)) lines.set(finding.path,
+          readFileSync(path.join(root, finding.path), 'utf8').split(/\r?\n/));
+        const line = lines.get(finding.path)[finding.line - 1];
+        if (typeof line === 'string'
+            && createHash('sha256').update(line).digest('hex') === documentationLines[finding.path]) {
+          documentation++; return false;
+        }
+      } catch { /* Keep ordinary findings when a reviewed input cannot be read. */ }
+      return true;
+    });
   }
   return { ...result, reviewedPublicMetadataOccurrences: metadata,
+    reviewedPublicDocumentationOccurrences: documentation,
     reviewedPublicMetadataSha256: metadata ? reviewed.sha256 : null };
 }
 

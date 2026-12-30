@@ -1,6 +1,8 @@
 import type { TranslationStrings } from '../types';
 
 const dashboard: TranslationStrings = {
+  'dashboard.confirm.copy.guest.people':
+    'Các thành viên gia đình vẫn được liên kết. Mỗi khách được sao chép riêng cho chuyến đi mới. Trạng thái tham gia và hành khách trong đặt chỗ được giữ lại.',
   'dashboard.confirm.copy.removal.omits':
     'Phân công cá nhân, biên lai, thanh toán, lộ trình đường bộ, chuyến tham quan và Nhật ký.',
   'dashboard.confirm.copy.removal.history':

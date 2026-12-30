@@ -93,6 +93,9 @@ export class ApplicationRoutes {
   coverSearch() {
     return this.p === '/trips/cover-images/search' && this.m === 'GET';
   }
+  tripSearch() {
+    return this.p === '/trips/search' && this.m === 'GET';
+  }
   activeTrip() {
     return this.p === '/trips/active' && this.m === 'GET';
   }

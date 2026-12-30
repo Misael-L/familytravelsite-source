@@ -153,5 +153,15 @@ const trip: TranslationStrings = {
   'trip.governance.status.skipped': 'skipped',
   'trip.explore.detail.showDisplay': 'Показати зображення попереднього перегляду',
   'trip.explore.detail.viewOriginal': 'Переглянути оригінал',
+  'trip.metadata.expired': 'Редагування подорожі завершено. Закрийте та знову відкрийте вікно.',
+  'trip.metadata.saved': 'Збережено. Поточні відомості про подорож оновлено.',
+  'trip.metadata.readOnly': 'Тут відомості про подорож доступні лише для читання.',
+  'trip.metadata.refresh': 'Оновити відомості про подорож',
+  'trip.metadata.reviewCover': 'Перевірити зміну обкладинки',
+  'trip.metadata.reviewHeader': 'Перевірити відомості про подорож',
+  'trip.metadata.clearCover': 'Прибрати обкладинку',
+  'trip.metadata.privateCover': 'Вибрано приватну обкладинку.',
+  'trip.metadata.selectedPhoto': 'Вибране фото',
+
 };
 export default trip;

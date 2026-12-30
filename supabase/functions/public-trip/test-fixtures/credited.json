@@ -1,0 +1,194 @@
+{
+  "trip": {
+    "id": "41420456-f207-4949-87f1-5ddea3efbf82",
+    "title": "Synthetic public Trip",
+    "end_at": null,
+    "start_at": null,
+    "cover_media": null,
+    "currency_code": "USD",
+    "cover_external": {
+      "provider": "unsplash",
+      "photo_id": "SyntheticPhoto1",
+      "image_url": "https://images.unsplash.com/photo-1700000000000-a1b2c3d4e5f6?auto=format&fit=crop&w=1080&q=80&ixid=U3ludGhldGlj%3D",
+      "author_name": "Synthetic Créatrice 東京",
+      "author_username": "synthetic_creator"
+    }
+  },
+  "format": "family.public-trip.v2",
+  "sections": {
+    "days": [
+      {
+        "id": "13484b84-a308-4402-acd8-c5032f3576b0",
+        "title": null,
+        "civil_day": null,
+        "day_index": 1
+      },
+      {
+        "id": "8f818e2e-cb96-4363-96fd-8d2d9cebe132",
+        "title": null,
+        "civil_day": null,
+        "day_index": 2
+      }
+    ],
+    "stays": [
+      {
+        "id": "a1f16219-7ac9-4a7b-be3c-19308cd62da9",
+        "name": "Stay",
+        "address": null,
+        "time_zone": "America/New_York",
+        "location_id": "c7a33bff-c59f-418b-b821-0b1d0847ed09",
+        "arrival_date": "2027-01-01",
+        "check_in_time": null,
+        "arrival_day_id": null,
+        "check_out_time": null,
+        "departure_date": "2027-01-02",
+        "departure_day_id": null,
+        "check_in_window_end": null,
+        "check_in_window_end_day_offset": 0
+      }
+    ],
+    "budget": [
+      {
+        "id": "0bdf0a4c-2da6-4f9c-bf23-94359cbe2400",
+        "name": "Shared cost",
+        "category": "other",
+        "sort_order": 0,
+        "total_minor": "1234",
+        "currency_code": "USD",
+        "exchange_rate": "1.00000000",
+        "currency_minor_unit": 2
+      }
+    ],
+    "visits": [
+      {
+        "id": "9c14d643-51a9-409b-9655-74dcc57363ee",
+        "notes": null,
+        "day_id": "13484b84-a308-4402-acd8-c5032f3576b0",
+        "ends_at": null,
+        "activity": "Museum visit",
+        "starts_at": null,
+        "time_zone": null,
+        "sort_order": 0,
+        "location_id": "26e6781c-06b2-4884-a14a-e1700994da13",
+        "timing_kind": "untimed",
+        "duration_minutes": null
+      }
+    ],
+    "packing": [
+      {
+        "id": "5d116049-4e2f-472f-bcf1-d20e784c4411",
+        "name": "Common",
+        "checked": false,
+        "category": "",
+        "quantity": 1,
+        "sort_order": 0,
+        "packed_quantity": null
+      }
+    ],
+    "bookings": [
+      {
+        "id": "235880ef-1447-4c7e-940c-a79e445b6f9c",
+        "type": "flight",
+        "notes": "Shared booking note",
+        "title": "flight title",
+        "status": "pending",
+        "ends_at": null,
+        "end_date": null,
+        "starts_at": null,
+        "time_zone": null,
+        "end_day_id": null,
+        "start_date": null,
+        "timing_kind": "legacy_unclassified",
+        "start_day_id": null
+      },
+      {
+        "id": "bac19112-f844-4ad3-8a6c-75f4db4cb8e7",
+        "type": "event",
+        "notes": "Shared booking note",
+        "title": "event title",
+        "status": "pending",
+        "ends_at": null,
+        "end_date": null,
+        "starts_at": null,
+        "time_zone": null,
+        "end_day_id": null,
+        "start_date": null,
+        "timing_kind": "untimed",
+        "start_day_id": null
+      }
+    ],
+    "day_notes": [
+      {
+        "id": "33dab265-01bd-4fcf-bdc7-4502d6d67823",
+        "body": "Shared day note",
+        "icon": null,
+        "color": null,
+        "day_id": "13484b84-a308-4402-acd8-c5032f3576b0",
+        "detail": null,
+        "sort_order": 0
+      }
+    ],
+    "locations": [
+      {
+        "id": "26e6781c-06b2-4884-a14a-e1700994da13",
+        "name": "Museum",
+        "media": {
+          "id": "26e6781c-06b2-4884-a14a-e1700994da13",
+          "kind": "location"
+        },
+        "phone": null,
+        "address": null,
+        "website": null,
+        "category": null,
+        "latitude": null,
+        "longitude": null,
+        "description": null
+      },
+      {
+        "id": "c7a33bff-c59f-418b-b821-0b1d0847ed09",
+        "name": "Stay",
+        "media": null,
+        "phone": null,
+        "address": null,
+        "website": null,
+        "category": null,
+        "latitude": null,
+        "longitude": null,
+        "description": null
+      }
+    ],
+    "discussion": [
+      {
+        "id": "db62bcd7-b689-4818-a4c3-1f74ce6c5e4c",
+        "body": "Shared discussion",
+        "created_at": "2026-12-10T14:50:31.955316+00:00",
+        "author_name": "Synthetic public author"
+      }
+    ],
+    "booking_events": [],
+    "booking_endpoints": [
+      {
+        "id": "59c940ee-e707-4aaa-a00c-18f5f5ed55d8",
+        "code": null,
+        "name": "Origin",
+        "role": "from",
+        "latitude": null,
+        "sequence": 1,
+        "longitude": null,
+        "time_zone": null,
+        "local_date": null,
+        "local_time": null,
+        "reservation_id": "235880ef-1447-4c7e-940c-a79e445b6f9c"
+      }
+    ]
+  },
+  "permissions": {
+    "share_map": true,
+    "share_budget": true,
+    "share_collab": true,
+    "share_packing": true,
+    "share_bookings": true,
+    "share_hide_images": false,
+    "share_travel_only": false
+  }
+}

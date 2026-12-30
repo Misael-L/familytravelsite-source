@@ -1,0 +1,152 @@
+{
+  "format": "family.b05c5c2b2b1-external-photo-selection333-local.v1",
+  "unit": "B05c5c2b2b1",
+  "date": "2026-12-10",
+  "status": "local_tested",
+  "source_commit": "f87137c897b578e06926255f978b41f358f4fff5",
+  "execution_branch": "codex/fx-export-recovery",
+  "active_worktree": "/Users/Misael/.codex/worktrees/family-fx-export-recovery/FamilyTravelSite",
+  "local_schema": 333,
+  "production_schema_last_qualified": 306,
+  "new_migrations": 0,
+  "new_SQL_grants": 0,
+  "new_Edge_candidates": 1,
+  "source_sha256": {
+    "supabase/functions/verify-trip-cover-photo/handler.test.ts": "ec5aacc66d566b18f724326ed3c2a3b5b97078d95e4e5990769dde6d23dc73ec",
+    "supabase/functions/verify-trip-cover-photo/handler.ts": "0f70755407e9f9f75a441d9b4798f3208821d4df8afce770e061824ef7108174",
+    "supabase/functions/verify-trip-cover-photo/index.ts": "c18fad487dd41175cb9e94fa1f732d4f12b15533b4e9cc4f27400d6fc28ff2ef",
+    "supabase/tests/external_photo_selection333_qualification.py": "890ce34655271f9bd598076a5da38510681eabf0b60c3ac970e767df8d2340e6"
+  },
+  "predecessor_evidence": {
+    "path": "/Users/Misael/.codex/worktrees/family-fx-export-recovery/FamilyTravelSite/docs/family-integration/evidence/trek-521/b05c5c2b2a-external-photo333-local.json",
+    "sha256": "4dedb399624eb21a2177cb12593e8ee88b30b764c3590e7eea0bfdf3b3f31cfc"
+  },
+  "architecture": [
+    "The new verify-trip-cover-photo producer accepts only a bounded Trip UUID and provider photo ID. It fetches the selected ID from the fixed Unsplash photo metadata HTTPS endpoint, checks response identity and delegates exact allowlisting to the qualified parser. Browser-supplied author names, URLs and metadata are refused before provider I/O.",
+    "Request-scoped user and service clients use the pinned Supabase2.49.1 artifact with persistence/refresh disabled. Auth.getUser validates the actor, and the existing Trip cover context validates current session, MFA, membership and edit authority. The exact Family/Trip/user/Person/session binding is checked before provider I/O, after the provider response and after service registration. A fact ID is metadata identity, not authority to save a Trip cover.",
+    "Only the service client can register the immutable normalized schema333 fact. The provider receives only Client-ID and API version/Accept headers; Family bearer tokens, apikeys and Trip identity are never forwarded. Registration receipts must match the canonical fetched photo. Identical reselection deduplicates using the existing database fact hash.",
+    "The authenticated selection DTO retains the fact ID/hash, provider/photo identity, exact regular/thumb returned URLs, dimensions and photographer credit/profile/photo/provider referral links. It withholds private scope, current-cover observations, provider download endpoint, EXIF/location/social/email fields, credentials and image bytes. Errors are sanitized and responses are private/no-store with nosniff/no-referrer.",
+    "The handler admits at most three resident requests, reads at most1KiB request JSON and512KiB provider/SDK JSON, refuses redirects, cancels rejected bodies and shares a15s deadline across Auth/REST/provider I/O. This is verification only: it changes no Trip state and does not send provider download-tracking events.",
+    "Hosted admission remains closed. The exact local profile requires local-selection-v1 and the fixed owned proxy URL. No hosted profile, migration grant or website control is enabled. The test-only provider hostname is a Docker network alias for an owned HTTPS service. Only its CA certificate enters the Edge, with normal chain/hostname verification; its TLS private key never enters the Edge mount."
+  ],
+  "validation": {
+    "parser_and_producer_tests": 106,
+    "producer_tests": 52,
+    "parser_tests": 54,
+    "strict_handler_and_test_TypeScript": true,
+    "exact_compiled_service_checks": 19,
+    "checks": [
+      "exact333_has_no_original_Auth_or_Family_data",
+      "exact_compiled_source_runs_with_owned_provider_TLS_CA_and_pinned_SDK",
+      "closed_profile_refuses_without_provider_or_metadata_side_effect",
+      "untrusted_provider_certificate_refuses_without_fetching_provider_body_or_registering",
+      "actual_missing_invalid_AAL1_reader_and_foreign_actors_cannot_fetch_or_register",
+      "caller_metadata_and_invalid_IDs_refuse_before_provider",
+      "actual_TLS_provider_to_compiled_Edge_to_service_registration_retains_exact_credit_and_URLs",
+      "selection_response_is_minimal_private_no_store_and_contains_attribution_links",
+      "identical_reselection_deduplicates_immutable_provider_record",
+      "real_provider_status_redirect_MIME_size_identity_credit_and_URL_failures_never_register",
+      "stalled_provider_body_retires_by_deadline_without_registration_and_next_request_succeeds",
+      "current_membership_loss_after_provider_fetch_refuses_before_registration",
+      "current_membership_loss_after_registration_withholds_selection_and_only_retains_public_metadata",
+      "browser_cannot_invoke_service_only_provider_RPCs",
+      "revoked_real_Auth_session_cannot_use_unexpired_access_token",
+      "only_fixed_photo_metadata_route_receives_provider_credentials_and_no_Family_credentials",
+      "no_Trip_cover_revision_or_retained_cover_operation_was_changed",
+      "all_synthetic_sessions_and_temporary_grants_retired",
+      "frozen_repository_sources_and_retained_source_metadata_unchanged"
+    ],
+    "provider_requests": 14,
+    "stalled_provider_elapsed_seconds": 15.018,
+    "normal_certificate_validation": true,
+    "untrusted_provider_certificate_refused": true,
+    "actual_Auth_MFA_REST": true,
+    "membership_loss_before_and_after_registration": true,
+    "real_session_revocation": true,
+    "provider_credentials_isolated": true,
+    "trip_cover_revision_and_operations_unchanged": true,
+    "temporary_cover_context_grants": 1,
+    "temporary_grants_retired": true,
+    "synthetic_sessions_remaining": 0,
+    "function_owner_ACL_and_schema333_contract_unchanged": true,
+    "protected_containers": 286,
+    "cleanup_complete": true
+  },
+  "exact_compiled_eszip": {
+    "path": "/private/tmp/family-external-photo-selection333-540a55d9818e53bc/fixture/compiled/selection.eszip",
+    "sha256": "38d8ae3be953a6a400646f054ac9f6183283ca6653baf30d0e0c55cc41bff872"
+  },
+  "runtime": {
+    "edge_image": "sha256:7fbc6f3c4b8a965748f170ff71cc9639cabc2c44b148cf21d0c10ded08d85122",
+    "SDK_sha256": "d9f371683cbc5a3396d5766fa2608e6a8333281f7b97da241d3a68b06a076be7",
+    "provider_CA_sha256": "a9757b889f7efd27139e39d10409408f8504972ca61269ac2d2ba628be723029",
+    "CA_scope": "owned disposable Edge containers only",
+    "TLS_fixture_config": [
+      "SSL_CERT_FILE=/trust/ca.crt",
+      "DENO_TLS_CA_STORE=system"
+    ]
+  },
+  "actual_local_service_proof": {
+    "path": "/private/tmp/family-external-photo-selection333-540a55d9818e53bc/proof.json",
+    "sha256": "2792bc4a5eb4a0298bf1142d380f9d5c0210ea39159a38f1617447f9422eec65"
+  },
+  "validation_logs": {
+    "actual_services": {
+      "path": "/private/tmp/external-photo-selection333-qualified-system.log",
+      "sha256": "0be092becdc218f44581f12facc3eccd0d5d1b0e0c506123ab3618cbb21e3659"
+    },
+    "focused_tests": {
+      "path": "/private/tmp/external-photo-selection-tests-final.log",
+      "sha256": "531a17e50cb3c4f7fb87a1d1ea6b467a4cea7932c106e3e573c8fba70b8bb531"
+    },
+    "strict_TypeScript": {
+      "path": "/private/tmp/external-photo-selection-ts.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source_scan": {
+      "path": "/private/tmp/family-external-photo-selection333-code-source-scan.json",
+      "sha256": "71d49df6f968541c3681043a9e85244bf9c344ab6e44cb221f195d33f5e26f66"
+    },
+    "isolated_TLS_system_store": {
+      "path": "/private/tmp/external-photo-selection-tls-system-smoke.log",
+      "sha256": "c4409b738e937282cc0269ea6329d38f2d2ad79a5229c044307de3ba02f20b21"
+    }
+  },
+  "superseded_attempts": [
+    {
+      "proof": {
+        "path": "/private/tmp/family-external-photo-selection333-ec289334886bf76e/proof.json",
+        "sha256": "c07a418d549561e1cb14b6505b22e6b82ebf68218df7d6419ae78a3566939a80"
+      },
+      "qualified": false,
+      "cleanup_complete": true,
+      "reason": "The pinned Edge ignored DENO_CERT for outbound fetch and refused the synthetic provider CA with UnknownIssuer. No provider request or fact registration occurred. An isolated transport check proved system-store CA configuration, then the complete unchanged producer was qualified afresh."
+    }
+  ],
+  "limitations": [
+    "B05c5c2b2b remains in progress. New Trip/existing cover pickers still use their current save contracts; this candidate is not routed from the website.",
+    "No current-cover/history/provider fact FK, observed save/recovery/copy/export contract or public hotlink projection has been changed. Historical raw URLs remain unverified; no identity/credit is inferred from URL equality.",
+    "Provider download tracking and its durable retry/idempotency association with an actual saved cover remain to implement. Verification does not count as a committed cover selection.",
+    "Late authority loss after service registration can leave a deduplicated public-metadata fact, while the selection response is withheld and no Trip state changes. This boundary does not provide atomic save admission; the eventual cover command must independently validate current authority/revision/observation.",
+    "A future hosted profile, live provider availability/eligibility and coordinated UI/database/service qualification remain required. There were no live Unsplash or hosted Supabase/Cloudflare calls in this qualification.",
+    "No new DDL was introduced; schema333 advisor evidence remains in the predecessor. Exact installed functions/owners/ACLs and the schema333 new-object contract were unchanged after temporary grant retirement."
+  ],
+  "sources": [
+    {
+      "title": "Unsplash photo metadata, hotlink, attribution and download tracking",
+      "url": "https://unsplash.com/documentation"
+    }
+  ],
+  "source_published": false,
+  "hosted_calls": false,
+  "live_provider_calls": false,
+  "production_changed": false,
+  "execution_ready": false,
+  "website_controls_enabled": false,
+  "TREK_522_deferred": true,
+  "documentation_topics": [
+    "Supabase changelog checked before implementation",
+    "Edge request-scoped Auth.getUser and Authorization-context clients",
+    "System TLS CA store for the pinned Edge runtime"
+  ]
+}

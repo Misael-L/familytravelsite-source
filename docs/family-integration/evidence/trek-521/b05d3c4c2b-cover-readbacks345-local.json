@@ -1,0 +1,117 @@
+{
+  "format": "family.governance345-cover-readbacks-local.v1",
+  "complete": true,
+  "unit": "B05d3c4c2b",
+  "unit_complete": false,
+  "component": "canonical_cover_projection_and_recorded_media_checks",
+  "source_commit": "95205ee1f3e15b015a0d535c982d3359a8fb4287",
+  "qualification": {
+    "path": "/private/tmp/family-governance345-cover-readbacks-KlCqeUdr/qualification-proof.json",
+    "sha256": "96c0288d5feef8ebf1684683e4fbceeb2190c56737d22030fbae72b81e36746f"
+  },
+  "source_sha256": {
+    "scripts/backend/governance345_cover_readbacks.py": "7e604cac42ee54641b11ae9ddb13afb5e27cf73d7800d9877fb66f22efae53ad",
+    "scripts/backend/governance345_metadata_readbacks.py": "d03c62250ffcdc69f28d44da6d2be885967337d84fab97300a1875c21afa5dd8",
+    "scripts/backend/governance345_native_sessions.py": "cccd02bb30a1c8f317ac193d659271ad715fa7cca2aef2a752ae62d2093a8eae",
+    "scripts/backend/psql_channel.py": "1154755d80c591710c714e04c1db7001397ceabbef9961d0cdd02e59bb32ec3c",
+    "scripts/backend/governance345_qa_auth.py": "9005d95134f64d0fce068fb1a889a42cafed66f9834a9490409839f37fe2ad6a",
+    "scripts/backend/release_admission.py": "01f03f4195140cb2265a12be5883ad0a320ca16de9faeccc357866bd15310327",
+    "scripts/backend/release_journal.py": "f53cd70b853143a00c90124317e09c605fb7d8b95cb43005ab7d71542ae7d009",
+    "scripts/family/channel_protocol.py": "b62d6222ac972b1bfec7e8955c9ebe549b801597fd365c34e3d4dae157e2f3e0",
+    "scripts/backend/governance345_product_people.py": "c3ce0802725f30080bd76230a2f5f8934bfdca5a0252fa668ca1c60adac6f406",
+    "scripts/backend/governance345_product_browser.py": "21b9816f112eef2b7da661acc9a9af00551b87c84a517698cdb5d6c0e2c6cbc9",
+    "scripts/backend/governance345_product_health.py": "2d5e17fe995169c260312508597c77994ed72358de265f55078187ca23029193",
+    "scripts/backend/governance345_reopen.py": "2d39bef279c1283581113221ce5c7d5791a80a9bf2bc24f369a370fc354aeee6",
+    "scripts/backend/governance345_transition.py": "2af6c35ff4493a70bc8b32ea5fc31e67ddc2ce48b164f6103901439799364885",
+    "scripts/backend/release249_catalog.py": "40245477db7cb5773514bef3baac008a2ddd90d01681ad2c9a3fbd4dae1fd019",
+    "scripts/backend/governance345_edges.py": "03affd848d802e505c09be46b1874dbca766f450c50f20b68614e5b18b28f037",
+    "supabase/migrations/20261209185057_family_trip_ownership_model.sql": "20a0f2b5d727a57163208e23937235698ecb9ac8c32b0f2dce331e45e0271161",
+    "supabase/migrations/20261210204622_family_new_trip_originals.sql": "4953c6d07286600c928db4a768bed4f8aa90319405d9cd06515a1ebbbf5a0fb6",
+    "supabase/migrations/20261211001953_family_photo_download_outbox.sql": "b7a789572a2040984555dfef7c8cc4ec464dc91665d03e0f031495e9111c36b4"
+  },
+  "qualification_source_sha256": "230c584d1d076371a2f5a5eecf4979ef03a99339a786bd44fc10f4ef711645e5",
+  "fixture_sha256": "9c01fccf1cb6e2f54bd2a4cfcdff2ff34604a93b674db39706e411135c952274",
+  "checks": [
+    "immutable_command_ack_and_effective_owner_helpers_execute_verbatim",
+    "six_canonical_originals_four_files_four_deliveries_and_sixty_days_pass",
+    "canonical_acknowledgements_equal_recorded_actual_outputs",
+    "foreign_family_trip_and_sentinel_absent",
+    "all_four_retained_private_byte_commitments_match_native_registrations",
+    "recorded_owned_provider_log_validates_without_claiming_new_dispatch",
+    "changed_canonical_request_hash_omits_and_refuses_original",
+    "missing_storage_object_remains_visible_to_verifier",
+    "registered_file_without_storage_object_refused",
+    "delivered_result_without_dispatch_record_refused",
+    "registered_auth_user_is_not_uploaded_by_person",
+    "assigned_day_refuses_undated_itinerary",
+    "ineligible_actor_projects_no_private_rows",
+    "wrong_nonce_seed_projects_no_private_rows",
+    "extra_same_nonce_original_refused",
+    "changed_canonical_photo_fact_refused",
+    "changed_effective_owner_projects_no_private_rows",
+    "all_originals_remain_valid_after_negative_cases"
+  ],
+  "focused_Python_tests": 227,
+  "new_tests": 19,
+  "owned_PostgreSQL_checks": 18,
+  "canonical_helpers": {
+    "create function family_auth\\.effective_trip_owner_v1\\(p_trip_id uuid\\).*?\\$owner2\\$;": {
+      "migration": "20261209185057_family_trip_ownership_model.sql",
+      "migration_sha256": "20a0f2b5d727a57163208e23937235698ecb9ac8c32b0f2dce331e45e0271161",
+      "helper_sha256": "0aa58fe40366b0f8033884b7004010ff717d284405f9faee754a0fc55270fd2e"
+    },
+    "create function family_auth\\.new_trip_command_v1\\(record_id bigint\\).*?\\$f\\$;": {
+      "migration": "20261210204622_family_new_trip_originals.sql",
+      "migration_sha256": "4953c6d07286600c928db4a768bed4f8aa90319405d9cd06515a1ebbbf5a0fb6",
+      "helper_sha256": "391d68a9676f583809527ad176c0fbba622d946977bf0b74e1b2f960f281854a"
+    },
+    "create function family_auth\\.new_trip_ack_v1\\(r family_auth\\.new_trip_operations_v1\\).*?\\$f\\$;": {
+      "migration": "20261210204622_family_new_trip_originals.sql",
+      "migration_sha256": "4953c6d07286600c928db4a768bed4f8aa90319405d9cd06515a1ebbbf5a0fb6",
+      "helper_sha256": "91a158763ee66839cce6636d8d74adeb0ebcf4570a59deb8e2ef9ed1f0faa20f"
+    }
+  },
+  "readbacks": {
+    "cover_readbacks_passed": true,
+    "canonical_originals": 6,
+    "private_files": 4,
+    "durable_deliveries": 4,
+    "undated_days": 60,
+    "managed_product_acceptance": false,
+    "execution_ready": false
+  },
+  "source_scan": {
+    "files": 4,
+    "raw_findings": 0,
+    "read_errors": 0,
+    "escapes": 0,
+    "rules_unchanged": true
+  },
+  "cleanup": {
+    "complete": true,
+    "owned_container_removed": true,
+    "retained_containers_preserved": 286,
+    "retained_volumes_preserved": 141
+  },
+  "actions": {
+    "hosted_calls": false,
+    "hosted_changes": false,
+    "website_bundle_changed": false,
+    "Supabase_migrations_applied": false,
+    "QA_reactivated": false,
+    "Access_changed": false,
+    "Worker_uploaded_or_activated": false,
+    "source_published": false
+  },
+  "limits": [
+    "This is a read-only SQL projection and data/byte/log validation component, not a complete cover App/native producer or a release admission.",
+    "The owned PostgreSQL fixture is a typed subset with345 migration control rows, not the full345 schema. Canonical command, acknowledgement and effective-owner helpers execute verbatim from immutable migrations. Product writers and Auth services did not run in this fixture.",
+    "Four image byte commitments and twelve provider request records are retained synthetic fixtures from an earlier owned browser run. No fresh media GET, provider request or global worker dispatch was executed. These checks explicitly do not attest transport or live delivery.",
+    "The query derives the eight Trips from two fixed-QA nonce seeds and six exact actor/person/Family/session/name/command/request-hash-matched operations. Additional same-cohort originals, missing Storage objects, missing dispatch records and changed photo facts are refused.",
+    "All existing source files, local-only verifiers, product/release gates and frozen website bytes are unchanged. Failed and intermediate SQL reports are preserved separately; no report is promoted to product or managed acceptance."
+  ],
+  "managed_product_acceptance": false,
+  "execution_ready": false,
+  "user_outside_chat_action_needed": false,
+  "next": "B05d3c4c2b: wire the canonical cover projection into a source/Target/run-bound native reader and four-session cover driver; obtain fresh authenticated Storage bytes and actual owned provider HTTP dispatch observations in the complete ordinary App flow. The new SQL component validates recorded synthetic media/provider fixtures and does not perform a fresh media GET or dispatch. The existing photo worker processes a global queue; do not treat a preflight queue read as atomic QA scoping. Keep any actual dispatch within an appropriate coordinated service context. Then finish sharing/participant and uncertain-recovery producers and join managed observations to coordinated Snapshot/restoration/final-health evidence. B05d3c4c3 still qualifies the actual hosted backend/protected preview and platform assets/cache/range. Reobserve preimages and decide recovery freshness before the hosted306-to345 window. Publication/production remains B05d3d and final normal-access/health/QA retirement B05d3e. Keep345 candidates inactive and TREK v5.2.2/native deferred. No outside-chat action is needed for the next local implementation."
+}

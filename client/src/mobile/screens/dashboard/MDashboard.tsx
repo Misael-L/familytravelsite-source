@@ -1,7 +1,9 @@
+import { TripSearchFeedback } from '../../../pages/dashboard/TripSearchFeedback'
+import { FamilyTripLifecycleDialog } from '../../../integrations/family/FamilyTripLifecycleDialog'
 import React, { useEffect, useRef, useState } from 'react'
 import {
   Archive, ArchiveRestore, ArrowRight, Bell, CalendarDays, CalendarPlus, Copy,
-  LayoutGrid, List, MapPin, Pencil, Plus, RefreshCw, Sparkles, Trash2, Users,
+  LayoutGrid, List, MapPin, Pencil, Plus, RefreshCw, Search, Sparkles, Trash2, Users, X,
 } from 'lucide-react'
 import { useTranslation } from '../../../i18n'
 import MDancingTrek from '../../components/MDancingTrek'
@@ -53,8 +55,9 @@ export default function MDashboard(): React.ReactElement {
   const {
     demoMode, locale, t, navigate,
     spotlight, upcoming, gridTrips, isLoading, loadError, retryLoad, refreshQuietly,
-    tripFilter, setTripFilter, viewMode, toggleViewMode,
+    tripFilter, setTripFilter, viewMode, toggleViewMode, search,
     showForm, setShowForm, editingTrip, setEditingTrip,
+    lifecycleTrip, setLifecycleTrip, acceptLifecycle,
     deleteTrip, setDeleteTrip, copyTrip, setCopyTrip, familyCopy, retainedCopy, acceptRetainedCopy, copyBusy, copyRetry, applyCoverUpdate,
     handleCreate, handleUpdate, confirmDelete, handleArchive, handleUnarchive, confirmCopy,
   } = useDashboard({ loadHeroBundle: false })
@@ -128,7 +131,7 @@ export default function MDashboard(): React.ReactElement {
       : t('dashboard.card.idea')
   }
 
-  const showEmpty = tripFilter === 'planned' && !spotlight && gridTrips.length === 0 && !isLoading && !loadError
+  const showEmpty = !search.active && tripFilter === 'planned' && !spotlight && gridTrips.length === 0 && !isLoading && !loadError
 
   // One dashboard block by token: 'trips' is the filter row + trip list; the
   // rest are the inline widgets (rendered only when their toggle is on).
@@ -138,6 +141,15 @@ export default function MDashboard(): React.ReactElement {
     }
     return (
       <>
+        <label className="mt-3 flex min-w-0 items-center gap-2 rounded-full border border-[color:var(--m-gbr)] bg-[color:var(--m-glass)] px-3 py-2">
+          <Search size={16} aria-hidden />
+          <input type="search" value={search.query} onChange={e => search.setQuery(e.target.value)}
+            onKeyDown={e => { if (e.key === 'Escape') search.setQuery('') }}
+            placeholder={t('dashboard.search.placeholder')} aria-label={t('dashboard.search.label')}
+            className="min-w-0 flex-1 bg-transparent text-[0.875rem] outline-none" />
+          {search.active && <button type="button" onClick={() => search.setQuery('')} aria-label={t('dashboard.search.clear')}><X size={16} /></button>}
+        </label>
+        <TripSearchFeedback search={search} count={gridTrips.length} />
         <div className="mt-[14px] flex items-center gap-[7px]">
           {/* The chips scroll inside their own box on narrow viewports or large
               system font scales; without it this row was the widest thing on
@@ -203,6 +215,7 @@ export default function MDashboard(): React.ReactElement {
               <MTripGridCard
                 key={trip.id}
                 trip={trip}
+                matchedPlaces={search.active ? search.placeHits.get(trip.id) : undefined}
                 locale={locale}
                 badge={statusLabel(trip)}
                 pluginBadges={badgesFor(trip.id)}
@@ -218,6 +231,7 @@ export default function MDashboard(): React.ReactElement {
               <MTripListCard
                 key={trip.id}
                 trip={trip}
+                matchedPlaces={search.active ? search.placeHits.get(trip.id) : undefined}
                 locale={locale}
                 t={t}
                 badge={statusLabel(trip)}
@@ -342,6 +356,7 @@ export default function MDashboard(): React.ReactElement {
           : undefined}
       />
 
+      {lifecycleTrip && <FamilyTripLifecycleDialog tripId={lifecycleTrip.trip.id} tripTitle={lifecycleTrip.trip.title} action={lifecycleTrip.action} onClose={() => setLifecycleTrip(null)} onConfirmed={acceptLifecycle}/>}
       <MConfirmSheet
         open={!!deleteTrip}
         title={t('common.delete')}
@@ -418,11 +433,12 @@ function MSpotlightCard({ trip, t, onOpen, actions, onLongPress }: {
 
   const days = trip.day_count ?? totalDays
   const places = trip.place_count ?? 0
-  const people = (trip.shared_count ?? 0) + 1
+  const people = trip.traveler_count ?? (trip.shared_count ?? 0) + 1
 
   return (
     <div
       {...press}
+      data-dashboard-featured
       role="button"
       tabIndex={0}
       onClick={onOpen}
@@ -550,8 +566,8 @@ function coverStyle(trip: DashboardTrip): React.CSSProperties {
     : { backgroundImage: entityGradient(trip.id) }
 }
 
-function MTripGridCard({ trip, locale, badge, pluginBadges, actions, onOpen, onLongPress }: {
-  trip: DashboardTrip; locale: string; badge: string; pluginBadges: TripCardBadge[]
+function MTripGridCard({ trip, matchedPlaces, locale, badge, pluginBadges, actions, onOpen, onLongPress }: {
+  trip: DashboardTrip; matchedPlaces?: string[]; locale: string; badge: string; pluginBadges: TripCardBadge[]
   actions: CardAction[]; onOpen: () => void; onLongPress?: () => void
 }): React.ReactElement {
   const press = useLongPress(onLongPress)
@@ -579,14 +595,17 @@ function MTripGridCard({ trip, locale, badge, pluginBadges, actions, onOpen, onL
           <ArrowRight size={12} strokeWidth={2.2} className="flex-none text-m-faint" />
           <span className="truncate">{fullDate(trip.end_date, locale) ?? '—'}</span>
         </span>
+        {matchedPlaces?.length ? <p className="mt-2 flex min-w-0 items-center gap-1 text-[0.75rem] text-m-muted" title={matchedPlaces.join(', ')}>
+          <MapPin size={12} className="flex-none" aria-hidden /><span className="truncate">{matchedPlaces.join(', ')}</span>
+        </p> : null}
         <MTripBadges items={pluginBadges} />
       </div>
     </div>
   )
 }
 
-function MTripListCard({ trip, locale, t, badge, pluginBadges, actions, onOpen, onLongPress }: {
-  trip: DashboardTrip; locale: string
+function MTripListCard({ trip, matchedPlaces, locale, t, badge, pluginBadges, actions, onOpen, onLongPress }: {
+  trip: DashboardTrip; matchedPlaces?: string[]; locale: string
   t: (key: string, params?: Record<string, string | number>) => string
   badge: string; pluginBadges: TripCardBadge[]; actions: CardAction[]; onOpen: () => void; onLongPress?: () => void
 }): React.ReactElement {
@@ -622,8 +641,11 @@ function MTripListCard({ trip, locale, t, badge, pluginBadges, actions, onOpen, 
         <div className="flex text-center">
           <ListStat value={trip.day_count ?? 0} label={t('dashboard.days', { count: trip.day_count ?? 0 })} />
           <ListStat value={trip.place_count ?? 0} label={t('dashboard.places', { count: trip.place_count ?? 0 })} />
-          <ListStat value={trip.shared_count ?? 0} label={t('dashboard.card.buddies', { count: trip.shared_count ?? 0 })} />
+          <ListStat value={trip.traveler_count ?? trip.shared_count ?? 0} label={t('dashboard.card.buddies', { count: trip.traveler_count ?? trip.shared_count ?? 0 })} />
         </div>
+        {matchedPlaces?.length ? <p className="mt-2 flex min-w-0 items-center gap-1 text-[0.75rem] text-m-muted" title={matchedPlaces.join(', ')}>
+          <MapPin size={12} className="flex-none" aria-hidden /><span className="truncate">{matchedPlaces.join(', ')}</span>
+        </p> : null}
         <MTripBadges items={pluginBadges} />
       </div>
     </div>

@@ -34,7 +34,7 @@
     "scripts/family/website-source-publication-policy.json",
     "scripts/family/website_component_source.py"
   ],
-  "exclusions_sha256": "3a680077cf866b58afd8dd0b85e19cb93a1e957480718ea954980d351a54870e",
+  "exclusions_sha256": "25e7ab23c3989d009740e254bd06f92242bc7b2069b69717887016da8b5e9547",
   "exclusions": [
     {
       "path": ".cursor/plans/existing-family-backend-integration.plan.md",
@@ -1537,8 +1537,8 @@
     {
       "path": "scripts/backend/backup_v1/family_backup.py",
       "mode": "100644",
-      "bytes": 38369,
-      "sha256": "d41f21ad67e9e61c8d5c15b2e2e2b65375a1a92a98dada5ad5dc51c162dbf0bf",
+      "bytes": 38715,
+      "sha256": "5c4b33719df3877bfa067e2112e58404bec58909a7f799ad4a85b87296fc2232",
       "reason": "separate_private_backend_component"
     },
     {
@@ -1551,8 +1551,8 @@
     {
       "path": "scripts/backend/backup_v1/origin.json",
       "mode": "100644",
-      "bytes": 697,
-      "sha256": "701ed015aac57f837d7655800a8ad03cd7334d4f97a0d74a7b347277053a4b12",
+      "bytes": 961,
+      "sha256": "cf5ec87c3f18becd51df5fe6d49daf8fdd9eb0eab9bebf4ea46e823405990f98",
       "reason": "separate_private_backend_component"
     },
     {
@@ -1647,6 +1647,13 @@
       "reason": "separate_private_backend_component"
     },
     {
+      "path": "scripts/backend/build_https_trip_governance343.py",
+      "mode": "100644",
+      "bytes": 9529,
+      "sha256": "d86e6a69462cb1765ac97e440251e1f36047f00c024c8bad1aaddff828e0bf58",
+      "reason": "separate_private_backend_component"
+    },
+    {
       "path": "scripts/backend/build_payments_app302.py",
       "mode": "100644",
       "bytes": 7607,
@@ -1665,6 +1672,48 @@
       "mode": "100644",
       "bytes": 7586,
       "sha256": "c0b33dc09202c057bc8103eccaefede8f4a621fa0120fef57c7f1bb54178c035",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/build_trip_cover_app340.py",
+      "mode": "100644",
+      "bytes": 7933,
+      "sha256": "ea28c5b78b8c3c1fae258fe6ba6751aa3c99e49a517e8f2c41c3784a6d9bf3d5",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/build_trip_discovery_app328.py",
+      "mode": "100644",
+      "bytes": 7986,
+      "sha256": "a6b42169b1cc906bd5fbfd70429f226ac879d5fc81a483eed54cb82af862d0b6",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/build_trip_lifecycle_app308.py",
+      "mode": "100644",
+      "bytes": 8474,
+      "sha256": "8dfa60d909de711300fa45bf5f615de5f2a26f4e3f0e1c7167b476c1d9f42e7d",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/build_trip_metadata_app327.py",
+      "mode": "100644",
+      "bytes": 7877,
+      "sha256": "935af51f10cadee6c8db7c975078de153cd9567e935286d0f0049d1699a81670",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/build_trip_people_app322.py",
+      "mode": "100644",
+      "bytes": 7753,
+      "sha256": "1cb9dc340d26c71b7e7d734852d79a9ee2bc7272960c4f1ea8950c62c7397b63",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "scripts/backend/build_trip_sharing_app343.py",
+      "mode": "100644",
+      "bytes": 8137,
+      "sha256": "75ff1177b604334f2153314d7cfa0a81475a2fb70df615160c7628e7d359c38a",
       "reason": "separate_private_backend_component"
     },
     {
@@ -3679,8 +3728,8 @@
     {
       "path": "supabase/config.toml",
       "mode": "100644",
-      "bytes": 1480,
-      "sha256": "47cef21f770bd831e1d3f334b0266606df543e7c39755031886abe142ca8b94f",
+      "bytes": 2291,
+      "sha256": "93c200b7089d8be225e155e049e15f9bcb02c93f71bc4fb9bddbd4226e474ee3",
       "reason": "separate_private_backend_component"
     },
     {
@@ -3688,6 +3737,34 @@
       "mode": "100644",
       "bytes": 2957,
       "sha256": "4dbd23326bd268b1d19357221d23785f0af8ff304271f96666771229ad586bb3",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/functions/_shared/coverUploadBytes.ts",
+      "mode": "100644",
+      "bytes": 2299,
+      "sha256": "b52c7a17389b6f44f747f629b5cd19819bfcd8de901a1958daed53dfbfa632f1",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/functions/_shared/externalPhoto.test.ts",
+      "mode": "100644",
+      "bytes": 1562,
+      "sha256": "da719319658fafe635d50b3ae8a3bd797609262ae02771cc8e2c45e93641efe6",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/functions/_shared/tripEdgeAdmission.test.ts",
+      "mode": "100644",
+      "bytes": 4567,
+      "sha256": "9bd74813ea5b96228f490fe4d85ae8be02ee075d225863d64fade545ac1f8c46",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/functions/_shared/tripEdgeAdmission.ts",
+      "mode": "100644",
+      "bytes": 3155,
+      "sha256": "244eab4d193dc6a2927558e9a7de7d496748c8637940789303ff1717c2b8b2de",
       "reason": "separate_private_backend_component"
     },
     {
@@ -3749,22 +3826,22 @@
     {
       "path": "supabase/functions/dispatch-family-exports/guards.test.ts",
       "mode": "100644",
-      "bytes": 3582,
-      "sha256": "e22fc43f7d9fda9c617e982816791ac08529abb616162e4345c3e6bd695f9830",
+      "bytes": 5754,
+      "sha256": "52c95e3ed2f7b1538fe62a02b307a2b77c0591604d66ca5f27f73284dcd28b31",
       "reason": "separate_private_backend_component"
     },
     {
       "path": "supabase/functions/dispatch-family-exports/guards.ts",
       "mode": "100644",
-      "bytes": 2306,
-      "sha256": "62ad0bf8e6e0743f9c7f75c4c1753adc467508fbaee81a8e20c224eb82250af3",
+      "bytes": 3358,
+      "sha256": "9a59875325d10da9aca4a1ed3a86b6f3630f839f23ba87b7b0d49259be878d17",
       "reason": "separate_private_backend_component"
     },
     {
       "path": "supabase/functions/dispatch-family-exports/index.ts",
       "mode": "100644",
-      "bytes": 4679,
-      "sha256": "d4a2799d7c417bb8cb244ca7953554414e2ec7d9f2e156a8694e147d741e9245",
+      "bytes": 4725,
+      "sha256": "e99a27b63a49be1a4358baa88cbf54ec239c76ce3e58fa1cd38dc6f55a60996b",
       "reason": "separate_private_backend_component"
     },
     {
@@ -3821,6 +3898,48 @@
       "mode": "100644",
       "bytes": 4368,
       "sha256": "ebc1238b4dcad72acc59c72650f4d6660b31b59ae84cdde4f4543b2c22262686",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/functions/dispatch-photo-downloads/OPERATOR.md",
+      "mode": "100644",
+      "bytes": 3503,
+      "sha256": "77338bac65f209c56ce219883950187882bf16f1b3f11415dab3b2316cf4371b",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/functions/dispatch-photo-downloads/README.md",
+      "mode": "100644",
+      "bytes": 5204,
+      "sha256": "d69fad6480e338c7448775ddb60e637fedc93acb1ba7ea68b7d467ec5ccb8955",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/functions/dispatch-photo-downloads/handler.ts",
+      "mode": "100644",
+      "bytes": 1691,
+      "sha256": "7d774be50a6677dc0d86dcac51b05739e03540255b2eaf74a10b32270670ea5d",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/functions/dispatch-photo-downloads/index.ts",
+      "mode": "100644",
+      "bytes": 2366,
+      "sha256": "e89b107ab68778824857bd86f92e1966ab5787ac81b9bdd96b1765ef6373ee95",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/functions/dispatch-photo-downloads/worker.test.ts",
+      "mode": "100644",
+      "bytes": 12684,
+      "sha256": "71568caaabd225bb93068022e6f56e15bad93065a3db2b014096d4ef066e50cd",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/functions/dispatch-photo-downloads/worker.ts",
+      "mode": "100644",
+      "bytes": 6459,
+      "sha256": "c0936c58fba8d81b68a1223507c543cd5fbb5e1ec74efacc98faab22f3e5a3ae",
       "reason": "separate_private_backend_component"
     },
     {
@@ -3985,6 +4104,83 @@
       "reason": "separate_private_backend_component"
     },
     {
+      "path": "supabase/functions/public-trip/credited.test.ts",
+      "mode": "100644",
+      "bytes": 4897,
+      "sha256": "511bdd4f2c72e02ab365d7cd862869817760fa65092040b409f1209e53d494bc",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/functions/public-trip/handler.test.ts",
+      "mode": "100644",
+      "bytes": 17122,
+      "sha256": "50f71b56df9cd2e7e88980ed46e8aac7a7578799075691e61f44c25661c6e65a",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/functions/public-trip/handler.ts",
+      "mode": "100644",
+      "bytes": 10331,
+      "sha256": "d9d6660e4f8f3b9887f75661b76aed219c1a63a2a09bc6f7373a3a7181e3e6ef",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/functions/public-trip/index.ts",
+      "mode": "100644",
+      "bytes": 2366,
+      "sha256": "81030599a3ec9f9a540b0c6c1f9e09188ca5a45330fb840a3df02a08c29f2f2c",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/functions/save-existing-trip-cover/handler.test.ts",
+      "mode": "100644",
+      "bytes": 14141,
+      "sha256": "31d91d26d4d6217276eb5a3d9492d4c7d0acffbb7b32bf459a48786f9df10a57",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/functions/save-existing-trip-cover/handler.ts",
+      "mode": "100644",
+      "bytes": 11743,
+      "sha256": "46538e4bdc1019f6e4dbd42fb832e68783c509c9ed279f6ca5e11b4a0dec32a6",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/functions/save-existing-trip-cover/handlerV2.test.ts",
+      "mode": "100644",
+      "bytes": 14957,
+      "sha256": "24b9f0202d7016e76a92f74f8c5e20d9c636dedc352fcf8e3fdb3348c7bef671",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/functions/save-existing-trip-cover/index.ts",
+      "mode": "100644",
+      "bytes": 2176,
+      "sha256": "f517211acf9d6295c070d20db80ca4053b915a6adbfd174b5472f2be439582a2",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/functions/save-new-trip-cover/handler.test.ts",
+      "mode": "100644",
+      "bytes": 11127,
+      "sha256": "9c12fdd04b2c2c5e045b9a234060af159e8eb8bbf005f925491eaabebd6fa2d4",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/functions/save-new-trip-cover/handler.ts",
+      "mode": "100644",
+      "bytes": 7475,
+      "sha256": "89d39215096d14920765bfce2119b6a3c88bc5d876b9d7af819323e6a7440e49",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/functions/save-new-trip-cover/index.ts",
+      "mode": "100644",
+      "bytes": 2188,
+      "sha256": "9be201bcfd442547e1ab25d5ee0ca89a65932243bf59f75627bb11e2e043f3a0",
+      "reason": "separate_private_backend_component"
+    },
+    {
       "path": "supabase/functions/save-trip-cover/index.ts",
       "mode": "100644",
       "bytes": 4246,
@@ -3996,6 +4192,41 @@
       "mode": "100644",
       "bytes": 3100,
       "sha256": "f9dcbb049611749c13b7a2fc6071212eea995f68d00196ff69b3833988c0f8ce",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/functions/verify-new-trip-cover-photo/handler.test.ts",
+      "mode": "100644",
+      "bytes": 12714,
+      "sha256": "b692b6ca78991b74c657866aa6a670e5a44fea5e4be3af80e59095e80454fd3f",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/functions/verify-new-trip-cover-photo/index.ts",
+      "mode": "100644",
+      "bytes": 2781,
+      "sha256": "f24cf384c89632259b3d22af36700dd8a49c3ae0962aa5dc304418da99fc0a8b",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/functions/verify-trip-cover-photo/handler.test.ts",
+      "mode": "100644",
+      "bytes": 11084,
+      "sha256": "ec5aacc66d566b18f724326ed3c2a3b5b97078d95e4e5990769dde6d23dc73ec",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/functions/verify-trip-cover-photo/handler.ts",
+      "mode": "100644",
+      "bytes": 9791,
+      "sha256": "4dd629a87fccc24efe8bd73931a653c667f52d406ca8d0acdd32ea144636dc59",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/functions/verify-trip-cover-photo/index.ts",
+      "mode": "100644",
+      "bytes": 2735,
+      "sha256": "3c55619d10be1669527cfec70058502acc8b346cb8b096399736b1d5bfd28d97",
       "reason": "separate_private_backend_component"
     },
     {
@@ -6155,6 +6386,286 @@
       "reason": "separate_private_backend_component"
     },
     {
+      "path": "supabase/migrations/20261209144032_family_observed_trip_lifecycle.sql",
+      "mode": "100644",
+      "bytes": 16173,
+      "sha256": "d710006e872ef2f5a84e0a1f3c882936425f31224059750f0ca4221eca51ed43",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261209150019_family_trip_lifecycle_exports.sql",
+      "mode": "100644",
+      "bytes": 14237,
+      "sha256": "e8e6b036dca2117fa2797d18092e9f2c3be5328b0a4f378e46dd9e8b8f3f5374",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261209174514_family_retire_legacy_trip_duplicate.sql",
+      "mode": "100644",
+      "bytes": 1592,
+      "sha256": "bd00f59f063d56d147e93fab783d381a4abd3553c56bc9b6e8edd2f4bbbdbf37",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261209181910_family_canonical_trip_traveler_identity.sql",
+      "mode": "100644",
+      "bytes": 7604,
+      "sha256": "bfb3a6a75af05ac107817f7d59043b17614ba92ba057d40ceb1afce6242364b5",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261209185057_family_trip_ownership_model.sql",
+      "mode": "100644",
+      "bytes": 10227,
+      "sha256": "20a0f2b5d727a57163208e23937235698ecb9ac8c32b0f2dce331e45e0271161",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261209191407_family_retained_trip_participation.sql",
+      "mode": "100644",
+      "bytes": 9532,
+      "sha256": "c6f76d305294f6382a3ce5fb76d6ab1d989d05bc59378e503c059cc1ea848660",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261209193501_family_trip_guest_identity.sql",
+      "mode": "100644",
+      "bytes": 17520,
+      "sha256": "e5d4c722898e2e6f14cbd79c2dd8dd7345068c5bc1e5ad2416720e28fab22ba3",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261209200513_family_observed_trip_participation.sql",
+      "mode": "100644",
+      "bytes": 21440,
+      "sha256": "b001d4a40c8f8b93157cc6326a1ac55da28521575fc1998e4356410242ba2716",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261209202251_family_observed_trip_guest_commands.sql",
+      "mode": "100644",
+      "bytes": 26861,
+      "sha256": "55303bc516c850534e5c81265a9634261a5a57bc8bab588f2d46d0775d2b3e69",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261209203731_family_observed_trip_ownership.sql",
+      "mode": "100644",
+      "bytes": 24252,
+      "sha256": "cabe8175d422ed40a665bc2a255f51e743bd72d41b77994fda4403bdd2f75245",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261209205331_family_guest_copy_observation.sql",
+      "mode": "100644",
+      "bytes": 9671,
+      "sha256": "33495faba02a0bf06b1e0dc3089f74d67d51a3c8fa6918658c33ac69988e59fb",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261209211816_family_guest_copy_execution.sql",
+      "mode": "100644",
+      "bytes": 116760,
+      "sha256": "81f9f987223b3caeeb6d06f516427de422b76cdd4fd86c5d52fe4d3d2b17fd79",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261209220645_family_trip_identity_exports.sql",
+      "mode": "100644",
+      "bytes": 85480,
+      "sha256": "4fdfc60aeea6442c2550fbc16a9a0802df69cf57d37a7df5c1a198686838eff8",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261209231441_family_trip_people_read.sql",
+      "mode": "100644",
+      "bytes": 5550,
+      "sha256": "55902abdf3638f3511eb390e79a5274c6c9c78f1d876f8e6d0089e09a64200ad",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261209234707_family_active_trip_assignments.sql",
+      "mode": "100644",
+      "bytes": 105874,
+      "sha256": "f33b3928ad116361056d8c7f126bde336237fe686b81db2d539c000d1843b5e3",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261210013646_family_guest_copy_client_admission.sql",
+      "mode": "100644",
+      "bytes": 2039,
+      "sha256": "fa38608324234d95c5fdad803abbbe67feecbdf68e404f70ca268cb1735fbc39",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261210043657_family_observed_trip_header.sql",
+      "mode": "100644",
+      "bytes": 18131,
+      "sha256": "096aeb599d3ecc8a5f2d2eac8850e44373ad33cb5c72601c962d7410a2933af9",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261210053221_family_retained_trip_cover_files.sql",
+      "mode": "100644",
+      "bytes": 22280,
+      "sha256": "3f938cc5fa7421145b7015eb0cda96f2064fd231061a620ee79dafd3c4fa7fc6",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261210060402_family_observed_trip_cover.sql",
+      "mode": "100644",
+      "bytes": 30583,
+      "sha256": "73247d2b9eafd7835091d4b75670b95d6fff42b3b804b6f7b3d91b439669c917",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261210071721_family_trip_metadata_exports.sql",
+      "mode": "100644",
+      "bytes": 134133,
+      "sha256": "4c395711cf5d6d032e5396c317117d23777ddeda145a0f658336ddd19f15caf4",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261210080444_family_canonical_header_scope.sql",
+      "mode": "100644",
+      "bytes": 9240,
+      "sha256": "b2a88c50dff88038393395c96329d8724ed174660898b891da025bcf268cfc53",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261210111118_family_trip_place_search_read.sql",
+      "mode": "100644",
+      "bytes": 4971,
+      "sha256": "4b68c4d97e4b602c768e48e0536ec95a76a578c3904c122f9ebf60b64793f31b",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261210124830_family_trip_link_lifecycle.sql",
+      "mode": "100644",
+      "bytes": 22092,
+      "sha256": "35abd15f8afee7d43bee2917517b9402a27cd178e4143132138740b5893e9414",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261210131427_family_trip_link_exports.sql",
+      "mode": "100644",
+      "bytes": 21150,
+      "sha256": "73d0423bb6ff87f7a7ba9bb983d20a37d01de1d1fcc94ca886ebba4134b36396",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261210141131_family_public_trip_projection.sql",
+      "mode": "100644",
+      "bytes": 15858,
+      "sha256": "62b3e9ef80dacd49d955db6008cfd8d2ecd455aec31679918230109ac1fdd217",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261210150220_family_public_trip_delivery.sql",
+      "mode": "100644",
+      "bytes": 3747,
+      "sha256": "a7f187aa21f215c317b561e9bbc48e031b49c00e9d0d47f5e626456b1a4cc706",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261210160349_family_external_photo_provenance.sql",
+      "mode": "100644",
+      "bytes": 14612,
+      "sha256": "cf20829add4c960a1de89837f8af2bb3f82c5a40c956beb1f171f54b0ac66bd8",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261210165604_family_observed_external_trip_cover.sql",
+      "mode": "100644",
+      "bytes": 36426,
+      "sha256": "500e624649de715f6181631ce784298d4819021ca0baef3acf04f7278488a759",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261210173320_family_trip_external_cover_exports.sql",
+      "mode": "100644",
+      "bytes": 26761,
+      "sha256": "21330b377b68ae11473636018de9b1951249aa5a71796a28b7e9eebb96e16f0f",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261210203158_family_new_trip_photo_selection.sql",
+      "mode": "100644",
+      "bytes": 2514,
+      "sha256": "481abb0cb70770f14e0f0386b84563f279a886880501b9b311cded8aa8b7a3a2",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261210204622_family_new_trip_originals.sql",
+      "mode": "100644",
+      "bytes": 52405,
+      "sha256": "4953c6d07286600c928db4a768bed4f8aa90319405d9cd06515a1ebbbf5a0fb6",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261210213213_family_new_trip_exports.sql",
+      "mode": "100644",
+      "bytes": 22911,
+      "sha256": "20fd659b2936ad2bd83bff2b54d6cf793ff26e7849f0066c09d77f51bbf21bc6",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261211001953_family_photo_download_outbox.sql",
+      "mode": "100644",
+      "bytes": 23447,
+      "sha256": "b7a789572a2040984555dfef7c8cc4ec464dc91665d03e0f031495e9111c36b4",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261211005002_family_photo_tracking_exports.sql",
+      "mode": "100644",
+      "bytes": 16880,
+      "sha256": "d7b9eabe5240ab3878597f1db8c27c87765c7ed17743ba07acfd2312be6018e8",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261211023417_family_public_trip_credited_cover.sql",
+      "mode": "100644",
+      "bytes": 5880,
+      "sha256": "56953617f644e467240d3b4f575f69ef1a4b2b45f1d20b3272418e622cc996ea",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261211030346_family_trip_invitation_acceptance.sql",
+      "mode": "100644",
+      "bytes": 7023,
+      "sha256": "81ad3dfd6d135bed1334078edfaf4f6b953cd89f8b8e457b7c3d9da395214564",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261211032201_family_trip_invitation_recovery.sql",
+      "mode": "100644",
+      "bytes": 34174,
+      "sha256": "917e57661ad8bfa70644c43694e93122af5924b5c985d00c994528f176e0b312",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261211183846_family_trip_governance_rpc_admission.sql",
+      "mode": "100644",
+      "bytes": 45910,
+      "sha256": "c1acb974403a8816523ffa45f9689e4afee147c2a16a9498b6112e92a973edf1",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/migrations/20261211185955_family_trip_edge_https_protocol.sql",
+      "mode": "100644",
+      "bytes": 2699,
+      "sha256": "a64f2065b66414da997b734b30e1ed5edf65f65d5967da103f1561f4f77382db",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_active_trip_assignments.sql",
+      "mode": "100644",
+      "bytes": 104123,
+      "sha256": "1146f2795ef3117329fc70ee403b0290a4ec300e2c7323d42108759ca83c7f88",
+      "reason": "separate_private_backend_component"
+    },
+    {
       "path": "supabase/rollback_family_booking_lifecycle_api.sql",
       "mode": "100644",
       "bytes": 2089,
@@ -6222,6 +6733,20 @@
       "mode": "100644",
       "bytes": 2082,
       "sha256": "390f6fb853f59ca2e5eae907db95003451f921ffef34ddc1c6d4c24220383fd3",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_canonical_header_scope.sql",
+      "mode": "100644",
+      "bytes": 3904,
+      "sha256": "28a875767fa8693e4f43ff3a05a660e3737df9acb7e1107434b7802146d736c5",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_canonical_trip_traveler_identity.sql",
+      "mode": "100644",
+      "bytes": 3758,
+      "sha256": "4787b5783021ef04cd924c32be7d57ea3f65f9ceab54f65b7ac3c866547894c5",
       "reason": "separate_private_backend_component"
     },
     {
@@ -6386,6 +6911,13 @@
       "reason": "separate_private_backend_component"
     },
     {
+      "path": "supabase/rollback_family_external_photo_provenance.sql",
+      "mode": "100644",
+      "bytes": 4152,
+      "sha256": "d528f2e6559b206ed4944257ee4afc8d596d003762a3fd33da6f3d32968a9f00",
+      "reason": "separate_private_backend_component"
+    },
+    {
       "path": "supabase/rollback_family_file_workspace_and_selection.sql",
       "mode": "100644",
       "bytes": 6138,
@@ -6435,6 +6967,27 @@
       "reason": "separate_private_backend_component"
     },
     {
+      "path": "supabase/rollback_family_guest_copy_client_admission.sql",
+      "mode": "100644",
+      "bytes": 1739,
+      "sha256": "888a66983e1c87ce546defd147d31221b4b77a16580a9bc5aa5c6b7890627728",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_guest_copy_execution.sql",
+      "mode": "100644",
+      "bytes": 56943,
+      "sha256": "98aa01fd27c4bda2be52e3d3522cbb30c914fce26acdcd652c0d43a98d7f9326",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_guest_copy_observation.sql",
+      "mode": "100644",
+      "bytes": 1993,
+      "sha256": "0c41d91767362518bc171cac5a9acb933949d375d3b66c4415c323c5a13b0e6b",
+      "reason": "separate_private_backend_component"
+    },
+    {
       "path": "supabase/rollback_family_lossless_payment_exports.sql",
       "mode": "100644",
       "bytes": 2539,
@@ -6446,6 +6999,27 @@
       "mode": "100644",
       "bytes": 6064,
       "sha256": "021f299725d490e5a2322144c010b4a21ebdd68d79ac6ff1a226b23c796a13cf",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_new_trip_exports.sql",
+      "mode": "100644",
+      "bytes": 2398,
+      "sha256": "bfcdd8229b6b3be512052118f33c0d107ed66f78523ea1053482afa953375b51",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_new_trip_originals.sql",
+      "mode": "100644",
+      "bytes": 3837,
+      "sha256": "b229f593ca446feca8dd5412b7b9b1c225151d3d007d7f1fbbfee0fda62cc8e0",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_new_trip_photo_selection.sql",
+      "mode": "100644",
+      "bytes": 1085,
+      "sha256": "8ddea55377666ab913e8402adbb4ee85d651a665cfa9fc7e79e898d0508f8250",
       "reason": "separate_private_backend_component"
     },
     {
@@ -6467,6 +7041,13 @@
       "mode": "100644",
       "bytes": 4863,
       "sha256": "0341b9f7377050e98dbf9e13415edfd55bcb796ac3c8ed871102517d945e47a7",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_observed_external_trip_cover.sql",
+      "mode": "100644",
+      "bytes": 8231,
+      "sha256": "f9f9e5b27e9f3cb01ff5e97199f345697f60382d2075e5d18162897ac55ac2a5",
       "reason": "separate_private_backend_component"
     },
     {
@@ -6505,6 +7086,13 @@
       "reason": "separate_private_backend_component"
     },
     {
+      "path": "supabase/rollback_family_observed_trip_cover.sql",
+      "mode": "100644",
+      "bytes": 8334,
+      "sha256": "e52f7344d9b0532c01eb22a9fca5cadce0494e41bc2b1399bf0ef7d1bee9caa3",
+      "reason": "separate_private_backend_component"
+    },
+    {
       "path": "supabase/rollback_family_observed_trip_file_commands.sql",
       "mode": "100644",
       "bytes": 976,
@@ -6512,10 +7100,59 @@
       "reason": "separate_private_backend_component"
     },
     {
+      "path": "supabase/rollback_family_observed_trip_guest_commands.sql",
+      "mode": "100644",
+      "bytes": 8140,
+      "sha256": "46f11d0f4a0843909971d1c9ed18dc2e6bf85e42768eb5c6126f546864f71425",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_observed_trip_header.sql",
+      "mode": "100644",
+      "bytes": 5146,
+      "sha256": "5cd9a851e14674658b7aef9d970c574ee1fc134da27654ccf2e63cb57453a4ae",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_observed_trip_lifecycle.sql",
+      "mode": "100644",
+      "bytes": 1361,
+      "sha256": "5d95d64a8708fd6e6d85743435bafd39754501f66f765314ab61e5f65c784631",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_observed_trip_ownership.sql",
+      "mode": "100644",
+      "bytes": 9030,
+      "sha256": "f384b96469b1ee0f289008247924c5ef4bfc42c5b3ec325717bd9b1d771a1ccb",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_observed_trip_participation.sql",
+      "mode": "100644",
+      "bytes": 7115,
+      "sha256": "02cf2546ff524d92f66584a0c05cbfa97da4b7e5ed4b6147fb29b74f4e5076ab",
+      "reason": "separate_private_backend_component"
+    },
+    {
       "path": "supabase/rollback_family_payment_proposal_governance.sql",
       "mode": "100644",
       "bytes": 3928,
       "sha256": "d4c4014ad79bdab2d0fbfe478f6b9bdb23906d4612535a9ac9d93fafe7f20d67",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_photo_download_outbox.sql",
+      "mode": "100644",
+      "bytes": 2260,
+      "sha256": "671f3a39ef0dba31b91fe5b7dbdf51f177d8d6a818af5ea9a18e7304957e3915",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_photo_tracking_exports.sql",
+      "mode": "100644",
+      "bytes": 2397,
+      "sha256": "d7b3f019175dfb4222ebad829c3f34b1581b22f10d70d7d2b1f52545a30f172f",
       "reason": "separate_private_backend_component"
     },
     {
@@ -6572,6 +7209,27 @@
       "mode": "100644",
       "bytes": 6260,
       "sha256": "9a25e22093f1e764be9430de769392f71b0aab1d5d7f391296581246dae3531b",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_public_trip_credited_cover.sql",
+      "mode": "100644",
+      "bytes": 2014,
+      "sha256": "ecfb1172d424fe9e37fb7cffc2a5a0df4cfaf04863fca9e8a00c1bd0203dddb8",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_public_trip_delivery.sql",
+      "mode": "100644",
+      "bytes": 2638,
+      "sha256": "00bb3b24ccefd0c7a8d2d12749d44a984bd33eaf98117f1e5a9439c824681c56",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_public_trip_projection.sql",
+      "mode": "100644",
+      "bytes": 2474,
+      "sha256": "0e36aa83e1d338722ca7328b0ffd667bc02ab943c12174925fd8116af2d17031",
       "reason": "separate_private_backend_component"
     },
     {
@@ -6645,6 +7303,27 @@
       "reason": "separate_private_backend_component"
     },
     {
+      "path": "supabase/rollback_family_retained_trip_cover_files.sql",
+      "mode": "100644",
+      "bytes": 5533,
+      "sha256": "4cabcd9c538a31a89fd4c0cf2f6cb7db7b27a9c26076a094778aa6e778abc2ed",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_retained_trip_participation.sql",
+      "mode": "100644",
+      "bytes": 7339,
+      "sha256": "14b3a4d69b43d222427eebfb7b1733f6cbd19c8986e5d9e072c7634bf19cd56d",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_retire_legacy_trip_duplicate.sql",
+      "mode": "100644",
+      "bytes": 1653,
+      "sha256": "f94d37163068ea3aa0ba10638253575a71053ab822b8a2be60896363220aefb8",
+      "reason": "separate_private_backend_component"
+    },
+    {
       "path": "supabase/rollback_family_scoped_cleanup_canary.sql",
       "mode": "100644",
       "bytes": 1281,
@@ -6687,10 +7366,115 @@
       "reason": "separate_private_backend_component"
     },
     {
+      "path": "supabase/rollback_family_trip_edge_https_protocol.sql",
+      "mode": "100644",
+      "bytes": 1301,
+      "sha256": "1e38966d30537675cffd40fdb13d17fc96415e4ba09d1ee149abb167593b390d",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_trip_external_cover_exports.sql",
+      "mode": "100644",
+      "bytes": 5918,
+      "sha256": "509dd14bca7e305ea7c77104afcad18a8ada793d26a39493118e6d84b21da637",
+      "reason": "separate_private_backend_component"
+    },
+    {
       "path": "supabase/rollback_family_trip_file_saved_location_targets.sql",
       "mode": "100644",
       "bytes": 21764,
       "sha256": "0c38fba6faed7bfaea4646e7ef4a7df24aa9b689e839376d1559fdef877aa210",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_trip_governance_rpc_admission.sql",
+      "mode": "100644",
+      "bytes": 46863,
+      "sha256": "68f8389820b184689cfa6be1c717d6edceacb4896f087841b5ac34ca2bb5f0f9",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_trip_guest_identity.sql",
+      "mode": "100644",
+      "bytes": 9031,
+      "sha256": "67d923b3db24fdaa2065d00cfb0e1d8c57efefe647ba722c1d225db2ded856b0",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_trip_identity_exports.sql",
+      "mode": "100644",
+      "bytes": 3193,
+      "sha256": "d74f5991d1ae31a234de25ec37f53bda56c05dc3864116eb9f07483838b18268",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_trip_invitation_acceptance.sql",
+      "mode": "100644",
+      "bytes": 1640,
+      "sha256": "c6ef6cb7bbac36dcec188a345471753412bf253e8db9e7b30b4437949ea28a17",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_trip_invitation_recovery.sql",
+      "mode": "100644",
+      "bytes": 2904,
+      "sha256": "37a9619f6b80013ad10d3dbb3be6f8f6eb3c8e309d6a1a91b8a661dccdabfbe7",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_trip_lifecycle_exports.sql",
+      "mode": "100644",
+      "bytes": 2757,
+      "sha256": "3a795730a614c19fda7e65192601ecdec4dc73b063675bb1f4f06816c9565598",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_trip_link_exports.sql",
+      "mode": "100644",
+      "bytes": 4382,
+      "sha256": "688aeb26dc8bb9b749504647e8cef0ac536c228dd826645d4bb59715578bffd3",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_trip_link_lifecycle.sql",
+      "mode": "100644",
+      "bytes": 5563,
+      "sha256": "50f54dbf8b3840a4b67f733f6ac3ae26cb910576fa2946cec41173bb2b69718d",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_trip_metadata_exports.sql",
+      "mode": "100644",
+      "bytes": 5506,
+      "sha256": "1c871a24f74c6b298046c15c95b0ef3505848d32923c25bf714349fc44a7940b",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_trip_ownership_model.sql",
+      "mode": "100644",
+      "bytes": 5772,
+      "sha256": "b4f5a2fd0e9266cd9ed9f7e087daef27a797e1d926e6a0319050b754e8f63b6b",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_trip_people_read.sql",
+      "mode": "100644",
+      "bytes": 1244,
+      "sha256": "079a208e4a37805e56d77291ad2cace7142e85c7050c55c7e37fd7ddfc0690e1",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/rollback_family_trip_place_search_read.sql",
+      "mode": "100644",
+      "bytes": 1369,
+      "sha256": "975d64332837dc0822a1efdc4980918b5993888aad20f32be370aacc0c875e16",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/active_assignments321_qualification.py",
+      "mode": "100644",
+      "bytes": 24992,
+      "sha256": "7c8b6eeb5b7d75cffc511a033f9b5a63dc08899f663dc1f9fc0b68f66de62145",
       "reason": "separate_private_backend_component"
     },
     {
@@ -7100,6 +7884,13 @@
       "reason": "separate_private_backend_component"
     },
     {
+      "path": "supabase/tests/canonical_trip_traveler310_qualification.py",
+      "mode": "100644",
+      "bytes": 25475,
+      "sha256": "91e13f08ed36cd5d5068579e5d9331b9a907b4b4e21eb8c1281bde72d8846ad7",
+      "reason": "separate_private_backend_component"
+    },
+    {
       "path": "supabase/tests/category_model_prototype.sql",
       "mode": "100644",
       "bytes": 11406,
@@ -7384,6 +8175,41 @@
       "mode": "100644",
       "bytes": 16658,
       "sha256": "cb69975772f59995da01198ff95a3b0b9f3c319a324d9a0c018a8c9076cc7eee",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/cover_command_sdk335_qualification.py",
+      "mode": "100644",
+      "bytes": 9059,
+      "sha256": "b5098e2d402d2a1ea7395d61aa3dba82406abb68dc2a06ce2897207160569fb2",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/cover_editor335_qualification.py",
+      "mode": "100644",
+      "bytes": 12497,
+      "sha256": "01630acd7f242a8f84193cecd4c693f9a0019e938e2f3af9519a0c1280f0d37e",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/cover_journal335_qualification.py",
+      "mode": "100644",
+      "bytes": 9275,
+      "sha256": "5d8e8ccf166750f7f7b2515ae2a5f427d81fd28205d53ffc1da36aed2f4928a7",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/cover_selection_sdk335_qualification.py",
+      "mode": "100644",
+      "bytes": 9523,
+      "sha256": "3a3ef079842d840d3f4f0a19d0846b5fc922dd702ca9a26f8924cb23015008b9",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/cover_upload335_qualification.py",
+      "mode": "100644",
+      "bytes": 35875,
+      "sha256": "0fa703b381cbaf5b098c82babaca24ebc0229a3d6a014d5f01673cc111779a18",
       "reason": "separate_private_backend_component"
     },
     {
@@ -7788,8 +8614,8 @@
     {
       "path": "supabase/tests/expense_services258_qualification.py",
       "mode": "100644",
-      "bytes": 32121,
-      "sha256": "99f407311e2aad4aae98f97f65a52598acfcd73b1924fce45b220532edf3cb8e",
+      "bytes": 32628,
+      "sha256": "e5c63efd6c1b382b2a846c3b34bcea06156bbaac0764d5022bf53ab1001514d3",
       "reason": "separate_private_backend_component"
     },
     {
@@ -7818,6 +8644,76 @@
       "mode": "100644",
       "bytes": 13070,
       "sha256": "d451befab72f16af2599ebafb9b854a5ecee1372e02a98e4e4fb3f2ede9e065c",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/external_cover334_contract.py",
+      "mode": "100644",
+      "bytes": 4568,
+      "sha256": "a54214862057caf8087700900a8f3568b05b0ec4d35d33a22ef8db0ccdc560c8",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/external_cover334_qualification.py",
+      "mode": "100644",
+      "bytes": 23287,
+      "sha256": "2a38023bb9435562b2752a8830b1cf4a654f4d447a1721809c7d39220abe7641",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/external_cover_export335_artifacts.mjs",
+      "mode": "100644",
+      "bytes": 10059,
+      "sha256": "18f66f19a90f656851e520318dc7ec525ba03e9d6708909c38553e1ae7e6a53e",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/external_cover_export335_contract.py",
+      "mode": "100644",
+      "bytes": 2928,
+      "sha256": "79fc43b8a91042c9fae1b8637b6577f77b68c9179eea624c811dc8cbf553cd27",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/external_cover_export335_qualification.py",
+      "mode": "100644",
+      "bytes": 23028,
+      "sha256": "25d44921d3072e221d30514830f8c32cafa8ab2903a82087fb09346dc29aac2b",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/external_cover_export_sdk335_qualification.py",
+      "mode": "100644",
+      "bytes": 12315,
+      "sha256": "b382eb0e7ed73b94e86b6d783c07fe38380d851b40dd43ae931446143ac2d127",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/external_photo333_contract.py",
+      "mode": "100644",
+      "bytes": 2562,
+      "sha256": "8aa44993ac6a43202e18f84bcc2841dd870348ea40b8cc56f74e6824e73614a1",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/external_photo333_corpus.mjs",
+      "mode": "100644",
+      "bytes": 6552,
+      "sha256": "bdc477e52d44d682f18ae6f2acdaf007b741e8ad98368c4fa322cde53369c049",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/external_photo333_qualification.py",
+      "mode": "100644",
+      "bytes": 14286,
+      "sha256": "f4728001de2abaadf4012eaaea0e3e7b178d19f5ba20e4c1e806a9321524a7a2",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/external_photo_selection333_qualification.py",
+      "mode": "100644",
+      "bytes": 20944,
+      "sha256": "890ce34655271f9bd598076a5da38510681eabf0b60c3ac970e767df8d2340e6",
       "reason": "separate_private_backend_component"
     },
     {
@@ -8038,6 +8934,13 @@
       "reason": "separate_private_backend_component"
     },
     {
+      "path": "supabase/tests/governance_app343_qualification.py",
+      "mode": "100644",
+      "bytes": 18908,
+      "sha256": "5c4dbb7f117544e892e06d66f71321c14620f724e8e3d0fb80246690ad7eb06a",
+      "reason": "separate_private_backend_component"
+    },
+    {
       "path": "supabase/tests/governance_original_recovery.py",
       "mode": "100644",
       "bytes": 17314,
@@ -8049,6 +8952,41 @@
       "mode": "100644",
       "bytes": 4624,
       "sha256": "dcc02b46ab145cfa8abb991e650f6b8e018f0194cf7a8ef7194bd2635500df82",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/guest_copy318_qualification.py",
+      "mode": "100644",
+      "bytes": 34400,
+      "sha256": "b267892f6dc9e519be876eda386848b2cc0650f9fd453eed343bb37e70b0f337",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/guest_copy_client322_qualification.py",
+      "mode": "100644",
+      "bytes": 12297,
+      "sha256": "1320bbbaaa9d62e2dd4afcb288eca7c6bc28f8c4462ab57e1b501644192233a6",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/guest_copy_dialog322_qualification.py",
+      "mode": "100644",
+      "bytes": 14595,
+      "sha256": "a5e5b61c9fbe03dd5419b29dc63cad303dafc37a5cfd9e30ad8d7c9cd0946157",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/guest_copy_observation317_qualification.py",
+      "mode": "100644",
+      "bytes": 24870,
+      "sha256": "0a076ee15f4a0cf3ae923d3dfed7af299278515dcb58d30a15aa1048988c9df3",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/guest_copy_workspace322_qualification.py",
+      "mode": "100644",
+      "bytes": 12163,
+      "sha256": "4a964fdc719934ecc66e394c35bbdd65cf557079f26642e26ba473daf7af2e53",
       "reason": "separate_private_backend_component"
     },
     {
@@ -8105,6 +9043,13 @@
       "mode": "100644",
       "bytes": 21742,
       "sha256": "75ecd37f4aa25e9371fa96d6bdf4c1403136db1b6d078eb0cf9fd9f9d05fd15c",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/invitation_controls343_qualification.py",
+      "mode": "100644",
+      "bytes": 14676,
+      "sha256": "c8701a4b8c51effd2efa3e1a62e34781c6060e6ec9346312ba7e0bc69aae40c0",
       "reason": "separate_private_backend_component"
     },
     {
@@ -8182,6 +9127,34 @@
       "mode": "100644",
       "bytes": 9352,
       "sha256": "dee6a468cfd43e60f5707020ed91b47e978b69fe2880f068ec4a3e825a8d97ef",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/new_trip_export338_qualification.py",
+      "mode": "100644",
+      "bytes": 18820,
+      "sha256": "519111b19665f211ee64bb16f662839ae5f48f90dc060c1e564390a849df5ebc",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/new_trip_original337_qualification.py",
+      "mode": "100644",
+      "bytes": 25210,
+      "sha256": "1059c00bcd7b188f9dd3b3db24022ef8038890b13991de23f2176d8e86980fad",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/new_trip_photo_selection336_qualification.py",
+      "mode": "100644",
+      "bytes": 15294,
+      "sha256": "3a1b44184b92610be88e4e634d3133281b793f194dcb9adc9854b4ca13732b0e",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/new_trip_transport338_qualification.py",
+      "mode": "100644",
+      "bytes": 17978,
+      "sha256": "46329725fc1c7d2a6820a2ea28fa0485c3f70d64ec1e8e41f60856d04ff4bb44",
       "reason": "separate_private_backend_component"
     },
     {
@@ -8794,6 +9767,41 @@
       "reason": "separate_private_backend_component"
     },
     {
+      "path": "supabase/tests/photo_download339_qualification.py",
+      "mode": "100644",
+      "bytes": 18008,
+      "sha256": "9e4fa4434592249046dc03f2d56c5c4077d4825a218812710701abf23146ad4b",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/photo_download339_worker.mjs",
+      "mode": "100644",
+      "bytes": 3016,
+      "sha256": "a1f57eb348dcae5840f1f593b33b49c11768a2de4dcf43c230a069ad49f32c6c",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/photo_tracking340_edge_fixture.py",
+      "mode": "100644",
+      "bytes": 9312,
+      "sha256": "089325969770892c95bbd38186d7e85756087fc8fce8a033785408beaae65360",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/photo_tracking340_qualification.py",
+      "mode": "100644",
+      "bytes": 22225,
+      "sha256": "910d76619ddb261761eb960d8d96a6c30b29e1f31009b5628294dbd170c5efea",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/photo_tracking340_scheduler.py",
+      "mode": "100644",
+      "bytes": 5392,
+      "sha256": "82ace917e443f4ba0fb62142b34afa1d62493d46d8ac6888759a763ee98cd6a0",
+      "reason": "separate_private_backend_component"
+    },
+    {
       "path": "supabase/tests/plan_governance.py",
       "mode": "100644",
       "bytes": 12200,
@@ -9039,10 +10047,66 @@
       "reason": "separate_private_backend_component"
     },
     {
+      "path": "supabase/tests/preview_governance345_qualification.py",
+      "mode": "100644",
+      "bytes": 19365,
+      "sha256": "3a22a7940bbcd4cfb35a0787d103e0b126d2345ee39cf1e7ee16c91dcfd03e7d",
+      "reason": "separate_private_backend_component"
+    },
+    {
       "path": "supabase/tests/profile_display_preferences.sql",
       "mode": "100644",
       "bytes": 6641,
       "sha256": "47517385a0e7d4262f363b611c0ffd7b13908b6a8429bd0fd9c9275cd7527079",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/public_cover341_fixture.py",
+      "mode": "100644",
+      "bytes": 3053,
+      "sha256": "9a3c819984ede6b788afa3fc4bb569e81525aa30f5b6ea0b72028e1534c3d8ab",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/public_cover341_qualification.py",
+      "mode": "100644",
+      "bytes": 17163,
+      "sha256": "e74d9691f1cd38795df89dc94269e35d23dd53ffacff7e726ff62e64ff19d3a5",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/public_trip332_images.mjs",
+      "mode": "100644",
+      "bytes": 1915,
+      "sha256": "3018109107c50fd9e214a7dd474eba82f879f030dafd2936d22f6cc0d6b4d694",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/public_trip_http332_qualification.py",
+      "mode": "100644",
+      "bytes": 33705,
+      "sha256": "075d0b8fc3b7f0c78002c9b70010f8bb992b0dee01925fe46faccfb66cf63225",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/public_trip_media332_images.mjs",
+      "mode": "100644",
+      "bytes": 4753,
+      "sha256": "76480f5b1206db78c608b6d7307f375d4070dd195e926d1003c8c3605417ae6d",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/public_trip_media332_qualification.py",
+      "mode": "100644",
+      "bytes": 17549,
+      "sha256": "121d22d2513ea0c45eff5c4354b38b751b8adeee80b12a2c8158f97b60c74efd",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/public_trip_projection331_qualification.py",
+      "mode": "100644",
+      "bytes": 28225,
+      "sha256": "07e2a5f5bc16406d7a5507730a7efda213787a57daa6bb2582131a45b001fd3b",
       "reason": "separate_private_backend_component"
     },
     {
@@ -9113,6 +10177,13 @@
       "mode": "100644",
       "bytes": 9372,
       "sha256": "71aeec4a30a3daffdee0f7a3f07ce6f3cfc5437555bdddedeb5fd75e008284cd",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/recovery_screen345_qualification.py",
+      "mode": "100644",
+      "bytes": 11132,
+      "sha256": "20cadc423ec4068f504ceed509b409261b624869e577f206574faadeea311317",
       "reason": "separate_private_backend_component"
     },
     {
@@ -9795,6 +10866,34 @@
       "reason": "separate_private_backend_component"
     },
     {
+      "path": "supabase/tests/retained_source187.test.py",
+      "mode": "100644",
+      "bytes": 3605,
+      "sha256": "ab71f47a18c5b8c5f032032dae3337bf47cbac3aab11b52ea2870a8f39a7a36a",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/retained_source187_fixture.py",
+      "mode": "100644",
+      "bytes": 8879,
+      "sha256": "ed46058c301fe46dbcea02279840147e7d9fe5fd689553fffdd83397e8abe109",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/retained_source187_qualification.py",
+      "mode": "100644",
+      "bytes": 2621,
+      "sha256": "0493d6d44174729cf01b18432c30dc5a3d8615fd45557ed6cb935e376f390e32",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/retired_trip_duplicate309_qualification.py",
+      "mode": "100644",
+      "bytes": 16786,
+      "sha256": "9139d3f39054cce9c24986f8c6a8fdf13030bc86112ffe8c488c029a3ff81d47",
+      "reason": "separate_private_backend_component"
+    },
+    {
       "path": "supabase/tests/saved_locations.py",
       "mode": "100644",
       "bytes": 20736,
@@ -9827,6 +10926,20 @@
       "mode": "100644",
       "bytes": 13159,
       "sha256": "04f1c7479080d867b152da4bebc3dfac03c0375fddc3e614eec1feac255c1f01",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/sharing_controls343_qualification.py",
+      "mode": "100644",
+      "bytes": 12436,
+      "sha256": "ae6850597ecc3b03f352488b92664ccc8012797365b496c05166317a2d28f0dc",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/sharing_sdk343_qualification.py",
+      "mode": "100644",
+      "bytes": 11058,
+      "sha256": "70d78281d5ebcfce766e4508338850a404334fc68677258cce88916d16f47577",
       "reason": "separate_private_backend_component"
     },
     {
@@ -10089,6 +11202,13 @@
       "reason": "separate_private_backend_component"
     },
     {
+      "path": "supabase/tests/trip_bundle_people327_qualification.py",
+      "mode": "100644",
+      "bytes": 6884,
+      "sha256": "6be96da658700bcb1056c04ec0ed2303dbb4a16d3c6327f9dec6f62a34e0532b",
+      "reason": "separate_private_backend_component"
+    },
+    {
       "path": "supabase/tests/trip_calendar.py",
       "mode": "100644",
       "bytes": 14201,
@@ -10100,6 +11220,41 @@
       "mode": "100644",
       "bytes": 14990,
       "sha256": "c5a2fd84984337e44f8e3dd51e8ee4780bad1cdc1f76976e1319191d51d1a505",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/trip_cover325_qualification.py",
+      "mode": "100644",
+      "bytes": 35299,
+      "sha256": "05bacf6ef013162e95924ad3ee69392e21f3e21db67a04e52b5b642cf32526bf",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/trip_cover_app340_fixture.py",
+      "mode": "100644",
+      "bytes": 5083,
+      "sha256": "15d99df1aa70575324a98450944b2e832958a3f0cc1ae1ec64bc072b064a2112",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/trip_cover_app340_qualification.py",
+      "mode": "100644",
+      "bytes": 15436,
+      "sha256": "f9c852adc8435fb8d908ed5d5e8692e96dbbd59a0a6a4978e865e4efb6e38adb",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/trip_cover_edge325_qualification.py",
+      "mode": "100644",
+      "bytes": 31812,
+      "sha256": "de7d2dc8acc2637c5f1588f0b7efda39e9cc448ed84b8cf2a092ef98e9f6924c",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/trip_cover_retention324_qualification.py",
+      "mode": "100644",
+      "bytes": 21933,
+      "sha256": "5363881179fa37130ccf274a29ba93babf82e150214ff5ce823ddada28bc9dd2",
       "reason": "separate_private_backend_component"
     },
     {
@@ -10142,6 +11297,34 @@
       "mode": "100644",
       "bytes": 14504,
       "sha256": "e87f5b192a88778dbb0377054baeab9492099566a12c6ea632a4ca3423b1cf46",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/trip_discovery328_qualification.py",
+      "mode": "100644",
+      "bytes": 7199,
+      "sha256": "dd37a77f45351d43b856b0f57859d013dcacc6654862db607ea8f2041356faab",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/trip_discovery_app328_qualification.py",
+      "mode": "100644",
+      "bytes": 16572,
+      "sha256": "073b61ee0f59eff6f4770e66562cf6fb00b0d6adb54b9d963f33f3ae32087748",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/trip_edge_https345_fixture.py",
+      "mode": "100644",
+      "bytes": 14076,
+      "sha256": "79d2e2ccdae70b7852d5b3ac34cf1baf7ff00bb0377a8adf0b17a183931e66d0",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/trip_edge_https345_qualification.py",
+      "mode": "100644",
+      "bytes": 42519,
+      "sha256": "b66e97b05465f57bd5137042ab72057d2234354f4881d93df88f3b14fc0f1649",
       "reason": "separate_private_backend_component"
     },
     {
@@ -10194,6 +11377,188 @@
       "reason": "separate_private_backend_component"
     },
     {
+      "path": "supabase/tests/trip_governance_admission344_qualification.py",
+      "mode": "100644",
+      "bytes": 32934,
+      "sha256": "7d0403c756e96ef7fc8cecf93fa52999eeda87abbeeeb06a1ebb92da25e1de44",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/trip_governance_combined343_qualification.py",
+      "mode": "100644",
+      "bytes": 26720,
+      "sha256": "1daccb869721695fa094ae2becafb7759ca34d3670a1fc297b22341d140e9fc9",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/trip_guest313_qualification.py",
+      "mode": "100644",
+      "bytes": 24880,
+      "sha256": "79e9d080fa381d32271ee2cb97fdc049461d5218e3cc416e8ee5b18d954d6d52",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/trip_guest_commands315_qualification.py",
+      "mode": "100644",
+      "bytes": 33223,
+      "sha256": "eeba83ee08515330ce95bc98070fa09385a278a86b62693aa057a3d5421751b7",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/trip_header323_qualification.py",
+      "mode": "100644",
+      "bytes": 25441,
+      "sha256": "c0bf4db50e5c122ae50c3dfe1f0ba978f7cd2dfed7925e69caf04913b924b2d8",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/trip_identity319_recovery_qualification.py",
+      "mode": "100644",
+      "bytes": 22961,
+      "sha256": "200d2941788d9a7143bb7593aae965aced57a41498792cea0758c50cba1a8500",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/trip_identity_export_reader322_qualification.py",
+      "mode": "100644",
+      "bytes": 40508,
+      "sha256": "9f2a24d3ee6d0844c22288646949c0dc68be906bc8ec17967ff2543c0d989048",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/trip_identity_exports319_qualification.py",
+      "mode": "100644",
+      "bytes": 35294,
+      "sha256": "7aa5fcb94c5fc19ba80fe4a451108b9519fabc62f2c651f97caac96828bca477",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/trip_invitation342_qualification.py",
+      "mode": "100644",
+      "bytes": 18304,
+      "sha256": "d5f124619200e276717c31d10ed5467b5e7aa8e598d2b87d1ce38a40c122bdf4",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/trip_invitation343_qualification.py",
+      "mode": "100644",
+      "bytes": 25460,
+      "sha256": "4c2819dde0c75bacf87b1843df693faccdd7d1bb8f9cc8a0d064f7c098054128",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/trip_lifecycle307_qualification.py",
+      "mode": "100644",
+      "bytes": 20227,
+      "sha256": "d4747d77b87770cc4909c6c8804a6548828e8ab93ed2509dcf5bd877e433b570",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/trip_lifecycle343_recovery_catalog.test.py",
+      "mode": "100644",
+      "bytes": 2102,
+      "sha256": "a909416cc9669bd24fc9e8b268c90341a75c4a08e76fdad15fa1692e8c5e527c",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/trip_lifecycle343_recovery_qualification.py",
+      "mode": "100644",
+      "bytes": 13021,
+      "sha256": "fb13be2319b2699d3f3a033b69c5e66dc7cb1ad7dc8f589c13b65451ff64f66b",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/trip_lifecycle_client308_qualification.py",
+      "mode": "100644",
+      "bytes": 6800,
+      "sha256": "0a9b2db4deaf5f40b95c6f57db99ae412f93121bed879c7f2d62f06f06f700fb",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/trip_lifecycle_controls308_qualification.py",
+      "mode": "100644",
+      "bytes": 8298,
+      "sha256": "1ca24ceafeccff20452eac744eac12d6cc83177e09043a3e1014239c931937d3",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/trip_lifecycle_exports308_qualification.py",
+      "mode": "100644",
+      "bytes": 17196,
+      "sha256": "7b1dba81502f384fef779d14910c7631ee5807374f20813b835980e655b90dc7",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/trip_lifecycle_site308_qualification.py",
+      "mode": "100644",
+      "bytes": 24649,
+      "sha256": "7677391818f187c4336ca7d63b3a73c33a2e967b833bb02d39b2b8c3b198fc3b",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/trip_link_export_reader330_qualification.py",
+      "mode": "100644",
+      "bytes": 11865,
+      "sha256": "5723e617f48d6b2ce3f4a0a3977f7de7e891c9776bb312d28705e8d5414135bb",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/trip_link_exports330_qualification.py",
+      "mode": "100644",
+      "bytes": 23390,
+      "sha256": "ac5f03405624b953bf9b28b08ab35e701ba4190b55f8c73a65d38beb5a31a74c",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/trip_link_lifecycle329_qualification.py",
+      "mode": "100644",
+      "bytes": 18627,
+      "sha256": "3d59a28c0bb0424c4afd96d95e6e5ec54a712aba137d8969e7bdd4b8f9972ade",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/trip_membership314_qualification.py",
+      "mode": "100644",
+      "bytes": 28088,
+      "sha256": "cb89b2aaa6dec12b48c30f59bf881da3d929901144c61894323c4fdcc325fbdc",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/trip_metadata_app327_qualification.py",
+      "mode": "100644",
+      "bytes": 12350,
+      "sha256": "5c1260351442ea7a16054a6dae5103e51b58b7e36369d1ef832449619d30e54c",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/trip_metadata_command327_qualification.py",
+      "mode": "100644",
+      "bytes": 7448,
+      "sha256": "808b5bfeb709231a27e5187db3cd077fd3c32daa9ba36c712be7eaf8f8225a68",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/trip_metadata_export_reader327_qualification.py",
+      "mode": "100644",
+      "bytes": 18476,
+      "sha256": "7b9d783a80209d047296aef786dbf186c4ebc6650766db2c4dac9ce3375ed184",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/trip_metadata_exports326_qualification.py",
+      "mode": "100644",
+      "bytes": 25810,
+      "sha256": "ebc102442f33288caa78df7e3d7c23778f4acf4f069d9f4108f16733508b0197",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/trip_metadata_recovery327_qualification.py",
+      "mode": "100644",
+      "bytes": 7772,
+      "sha256": "ac41869728979ebee54ad4016dacd988d8a8f7580af95def8fd3018223b863dd",
+      "reason": "separate_private_backend_component"
+    },
+    {
       "path": "supabase/tests/trip_native_stay_calendar.py",
       "mode": "100644",
       "bytes": 10992,
@@ -10222,10 +11587,73 @@
       "reason": "separate_private_backend_component"
     },
     {
+      "path": "supabase/tests/trip_owner_commands316_qualification.py",
+      "mode": "100644",
+      "bytes": 34002,
+      "sha256": "8c0e92b731360f63e867deb00c93a77fd7c3963446faa8502eda386caee6fefb",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/trip_ownership311_qualification.py",
+      "mode": "100644",
+      "bytes": 17805,
+      "sha256": "c0c53174d1900d7d0cf08a897e6f6413fcd21ea93958f832916a6fe92d59cb23",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/trip_participation312_qualification.py",
+      "mode": "100644",
+      "bytes": 20123,
+      "sha256": "3386dfcaab1f0a7a5b4186a6037e941ef9026caec9d9b271c16003dc46ac057d",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/trip_people320_qualification.py",
+      "mode": "100644",
+      "bytes": 11113,
+      "sha256": "0d27e371c7721d7a482b782df4ba79d2d4f9922de78ce603e30edf897d31d76f",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/trip_people_app322_qualification.py",
+      "mode": "100644",
+      "bytes": 13021,
+      "sha256": "ffa9eb28da449c7a450006731b952ad25a0cf96f6748bdc6305b85b92e76707e",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/trip_people_client321_qualification.py",
+      "mode": "100644",
+      "bytes": 8445,
+      "sha256": "ce0be28dbaa59254b065d94b5dcf190e2cb18d92fbba17b311c68893ec994093",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/trip_people_editor321_qualification.py",
+      "mode": "100644",
+      "bytes": 8915,
+      "sha256": "6477b2dfca3f32b3652978917341b1906ece398ed9e8ca56bbba29752f919a1a",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/trip_place_search328_qualification.py",
+      "mode": "100644",
+      "bytes": 14947,
+      "sha256": "6236e460f738aeb92ad7de65a11505ed4109dd941a4e1ec9d7a915db21930b50",
+      "reason": "separate_private_backend_component"
+    },
+    {
       "path": "supabase/tests/trip_proposal_receipt.sql",
       "mode": "100644",
       "bytes": 11514,
       "sha256": "b23ce57646cbd41802a559d8a19be576a84e53e446c89da7a7d320cb6480205b",
+      "reason": "separate_private_backend_component"
+    },
+    {
+      "path": "supabase/tests/trip_sharing_app343_qualification.py",
+      "mode": "100644",
+      "bytes": 16391,
+      "sha256": "db851ab6680a8185539887bd817c81f4739fd50bcba8268b9f0501ab4a6a7dd1",
       "reason": "separate_private_backend_component"
     },
     {
@@ -12418,6 +13846,363 @@
         "supabase/tests/export_worker_budget306_qualification.py"
       ],
       "reason": "Add only exact private worker-budget306 migration, reverse, inventory and real API qualifier. Preserve all1468 earlier exclusions and retain all website/API/build source. The already-published50751b0 frontend remains byte-identical; no publication is performed by this change."
+    },
+    {
+      "source_commit": "a3fbb441e48e1729d12318e399f8542f21e8e230",
+      "paths": [
+        "scripts/backend/backup_v1/family_backup.py",
+        "scripts/backend/backup_v1/origin.json"
+      ],
+      "reason": "B05c2c2 local recovery review based on this source parent: update only the two existing private backup-tool descriptors for same-snapshot role/database configuration capture and its provenance. No new exclusions or changed website/API/build scope. Historical backup bytes remain unchanged; separately captured settings are explicit supplements. No publication, deployment or hosted mutation."
+    },
+    {
+      "source_commit": "54d5b61bcc4c84d2794684935ddcdb90990bbba8",
+      "frozen_artifact_source_commit": "b84433abb4b10a924dd05a6249143ccf60b71159",
+      "paths": [
+        "scripts/backend/build_https_trip_governance343.py",
+        "scripts/backend/build_trip_cover_app340.py",
+        "scripts/backend/build_trip_discovery_app328.py",
+        "scripts/backend/build_trip_lifecycle_app308.py",
+        "scripts/backend/build_trip_metadata_app327.py",
+        "scripts/backend/build_trip_people_app322.py",
+        "scripts/backend/build_trip_sharing_app343.py",
+        "supabase/functions/_shared/coverUploadBytes.ts",
+        "supabase/functions/_shared/externalPhoto.test.ts",
+        "supabase/functions/_shared/tripEdgeAdmission.test.ts",
+        "supabase/functions/_shared/tripEdgeAdmission.ts",
+        "supabase/functions/dispatch-photo-downloads/OPERATOR.md",
+        "supabase/functions/dispatch-photo-downloads/README.md",
+        "supabase/functions/dispatch-photo-downloads/handler.ts",
+        "supabase/functions/dispatch-photo-downloads/index.ts",
+        "supabase/functions/dispatch-photo-downloads/worker.test.ts",
+        "supabase/functions/dispatch-photo-downloads/worker.ts",
+        "supabase/functions/public-trip/credited.test.ts",
+        "supabase/functions/public-trip/handler.test.ts",
+        "supabase/functions/public-trip/handler.ts",
+        "supabase/functions/public-trip/index.ts",
+        "supabase/functions/save-existing-trip-cover/handler.test.ts",
+        "supabase/functions/save-existing-trip-cover/handler.ts",
+        "supabase/functions/save-existing-trip-cover/handlerV2.test.ts",
+        "supabase/functions/save-existing-trip-cover/index.ts",
+        "supabase/functions/save-new-trip-cover/handler.test.ts",
+        "supabase/functions/save-new-trip-cover/handler.ts",
+        "supabase/functions/save-new-trip-cover/index.ts",
+        "supabase/functions/verify-new-trip-cover-photo/handler.test.ts",
+        "supabase/functions/verify-new-trip-cover-photo/index.ts",
+        "supabase/functions/verify-trip-cover-photo/handler.test.ts",
+        "supabase/functions/verify-trip-cover-photo/handler.ts",
+        "supabase/functions/verify-trip-cover-photo/index.ts",
+        "supabase/migrations/20261209144032_family_observed_trip_lifecycle.sql",
+        "supabase/migrations/20261209150019_family_trip_lifecycle_exports.sql",
+        "supabase/migrations/20261209174514_family_retire_legacy_trip_duplicate.sql",
+        "supabase/migrations/20261209181910_family_canonical_trip_traveler_identity.sql",
+        "supabase/migrations/20261209185057_family_trip_ownership_model.sql",
+        "supabase/migrations/20261209191407_family_retained_trip_participation.sql",
+        "supabase/migrations/20261209193501_family_trip_guest_identity.sql",
+        "supabase/migrations/20261209200513_family_observed_trip_participation.sql",
+        "supabase/migrations/20261209202251_family_observed_trip_guest_commands.sql",
+        "supabase/migrations/20261209203731_family_observed_trip_ownership.sql",
+        "supabase/migrations/20261209205331_family_guest_copy_observation.sql",
+        "supabase/migrations/20261209211816_family_guest_copy_execution.sql",
+        "supabase/migrations/20261209220645_family_trip_identity_exports.sql",
+        "supabase/migrations/20261209231441_family_trip_people_read.sql",
+        "supabase/migrations/20261209234707_family_active_trip_assignments.sql",
+        "supabase/migrations/20261210013646_family_guest_copy_client_admission.sql",
+        "supabase/migrations/20261210043657_family_observed_trip_header.sql",
+        "supabase/migrations/20261210053221_family_retained_trip_cover_files.sql",
+        "supabase/migrations/20261210060402_family_observed_trip_cover.sql",
+        "supabase/migrations/20261210071721_family_trip_metadata_exports.sql",
+        "supabase/migrations/20261210080444_family_canonical_header_scope.sql",
+        "supabase/migrations/20261210111118_family_trip_place_search_read.sql",
+        "supabase/migrations/20261210124830_family_trip_link_lifecycle.sql",
+        "supabase/migrations/20261210131427_family_trip_link_exports.sql",
+        "supabase/migrations/20261210141131_family_public_trip_projection.sql",
+        "supabase/migrations/20261210150220_family_public_trip_delivery.sql",
+        "supabase/migrations/20261210160349_family_external_photo_provenance.sql",
+        "supabase/migrations/20261210165604_family_observed_external_trip_cover.sql",
+        "supabase/migrations/20261210173320_family_trip_external_cover_exports.sql",
+        "supabase/migrations/20261210203158_family_new_trip_photo_selection.sql",
+        "supabase/migrations/20261210204622_family_new_trip_originals.sql",
+        "supabase/migrations/20261210213213_family_new_trip_exports.sql",
+        "supabase/migrations/20261211001953_family_photo_download_outbox.sql",
+        "supabase/migrations/20261211005002_family_photo_tracking_exports.sql",
+        "supabase/migrations/20261211023417_family_public_trip_credited_cover.sql",
+        "supabase/migrations/20261211030346_family_trip_invitation_acceptance.sql",
+        "supabase/migrations/20261211032201_family_trip_invitation_recovery.sql",
+        "supabase/migrations/20261211183846_family_trip_governance_rpc_admission.sql",
+        "supabase/migrations/20261211185955_family_trip_edge_https_protocol.sql",
+        "supabase/rollback_family_active_trip_assignments.sql",
+        "supabase/rollback_family_canonical_header_scope.sql",
+        "supabase/rollback_family_canonical_trip_traveler_identity.sql",
+        "supabase/rollback_family_external_photo_provenance.sql",
+        "supabase/rollback_family_guest_copy_client_admission.sql",
+        "supabase/rollback_family_guest_copy_execution.sql",
+        "supabase/rollback_family_guest_copy_observation.sql",
+        "supabase/rollback_family_new_trip_exports.sql",
+        "supabase/rollback_family_new_trip_originals.sql",
+        "supabase/rollback_family_new_trip_photo_selection.sql",
+        "supabase/rollback_family_observed_external_trip_cover.sql",
+        "supabase/rollback_family_observed_trip_cover.sql",
+        "supabase/rollback_family_observed_trip_guest_commands.sql",
+        "supabase/rollback_family_observed_trip_header.sql",
+        "supabase/rollback_family_observed_trip_lifecycle.sql",
+        "supabase/rollback_family_observed_trip_ownership.sql",
+        "supabase/rollback_family_observed_trip_participation.sql",
+        "supabase/rollback_family_photo_download_outbox.sql",
+        "supabase/rollback_family_photo_tracking_exports.sql",
+        "supabase/rollback_family_public_trip_credited_cover.sql",
+        "supabase/rollback_family_public_trip_delivery.sql",
+        "supabase/rollback_family_public_trip_projection.sql",
+        "supabase/rollback_family_retained_trip_cover_files.sql",
+        "supabase/rollback_family_retained_trip_participation.sql",
+        "supabase/rollback_family_retire_legacy_trip_duplicate.sql",
+        "supabase/rollback_family_trip_edge_https_protocol.sql",
+        "supabase/rollback_family_trip_external_cover_exports.sql",
+        "supabase/rollback_family_trip_governance_rpc_admission.sql",
+        "supabase/rollback_family_trip_guest_identity.sql",
+        "supabase/rollback_family_trip_identity_exports.sql",
+        "supabase/rollback_family_trip_invitation_acceptance.sql",
+        "supabase/rollback_family_trip_invitation_recovery.sql",
+        "supabase/rollback_family_trip_lifecycle_exports.sql",
+        "supabase/rollback_family_trip_link_exports.sql",
+        "supabase/rollback_family_trip_link_lifecycle.sql",
+        "supabase/rollback_family_trip_metadata_exports.sql",
+        "supabase/rollback_family_trip_ownership_model.sql",
+        "supabase/rollback_family_trip_people_read.sql",
+        "supabase/rollback_family_trip_place_search_read.sql",
+        "supabase/tests/active_assignments321_qualification.py",
+        "supabase/tests/canonical_trip_traveler310_qualification.py",
+        "supabase/tests/cover_command_sdk335_qualification.py",
+        "supabase/tests/cover_editor335_qualification.py",
+        "supabase/tests/cover_journal335_qualification.py",
+        "supabase/tests/cover_selection_sdk335_qualification.py",
+        "supabase/tests/cover_upload335_qualification.py",
+        "supabase/tests/external_cover334_contract.py",
+        "supabase/tests/external_cover334_qualification.py",
+        "supabase/tests/external_cover_export335_artifacts.mjs",
+        "supabase/tests/external_cover_export335_contract.py",
+        "supabase/tests/external_cover_export335_qualification.py",
+        "supabase/tests/external_cover_export_sdk335_qualification.py",
+        "supabase/tests/external_photo333_contract.py",
+        "supabase/tests/external_photo333_corpus.mjs",
+        "supabase/tests/external_photo333_qualification.py",
+        "supabase/tests/external_photo_selection333_qualification.py",
+        "supabase/tests/governance_app343_qualification.py",
+        "supabase/tests/guest_copy318_qualification.py",
+        "supabase/tests/guest_copy_client322_qualification.py",
+        "supabase/tests/guest_copy_dialog322_qualification.py",
+        "supabase/tests/guest_copy_observation317_qualification.py",
+        "supabase/tests/guest_copy_workspace322_qualification.py",
+        "supabase/tests/invitation_controls343_qualification.py",
+        "supabase/tests/new_trip_export338_qualification.py",
+        "supabase/tests/new_trip_original337_qualification.py",
+        "supabase/tests/new_trip_photo_selection336_qualification.py",
+        "supabase/tests/new_trip_transport338_qualification.py",
+        "supabase/tests/photo_download339_qualification.py",
+        "supabase/tests/photo_download339_worker.mjs",
+        "supabase/tests/photo_tracking340_edge_fixture.py",
+        "supabase/tests/photo_tracking340_qualification.py",
+        "supabase/tests/photo_tracking340_scheduler.py",
+        "supabase/tests/preview_governance345_qualification.py",
+        "supabase/tests/public_cover341_fixture.py",
+        "supabase/tests/public_cover341_qualification.py",
+        "supabase/tests/public_trip332_images.mjs",
+        "supabase/tests/public_trip_http332_qualification.py",
+        "supabase/tests/public_trip_media332_images.mjs",
+        "supabase/tests/public_trip_media332_qualification.py",
+        "supabase/tests/public_trip_projection331_qualification.py",
+        "supabase/tests/recovery_screen345_qualification.py",
+        "supabase/tests/retained_source187.test.py",
+        "supabase/tests/retained_source187_fixture.py",
+        "supabase/tests/retained_source187_qualification.py",
+        "supabase/tests/retired_trip_duplicate309_qualification.py",
+        "supabase/tests/sharing_controls343_qualification.py",
+        "supabase/tests/sharing_sdk343_qualification.py",
+        "supabase/tests/trip_bundle_people327_qualification.py",
+        "supabase/tests/trip_cover325_qualification.py",
+        "supabase/tests/trip_cover_app340_fixture.py",
+        "supabase/tests/trip_cover_app340_qualification.py",
+        "supabase/tests/trip_cover_edge325_qualification.py",
+        "supabase/tests/trip_cover_retention324_qualification.py",
+        "supabase/tests/trip_discovery328_qualification.py",
+        "supabase/tests/trip_discovery_app328_qualification.py",
+        "supabase/tests/trip_edge_https345_fixture.py",
+        "supabase/tests/trip_edge_https345_qualification.py",
+        "supabase/tests/trip_governance_admission344_qualification.py",
+        "supabase/tests/trip_governance_combined343_qualification.py",
+        "supabase/tests/trip_guest313_qualification.py",
+        "supabase/tests/trip_guest_commands315_qualification.py",
+        "supabase/tests/trip_header323_qualification.py",
+        "supabase/tests/trip_identity319_recovery_qualification.py",
+        "supabase/tests/trip_identity_export_reader322_qualification.py",
+        "supabase/tests/trip_identity_exports319_qualification.py",
+        "supabase/tests/trip_invitation342_qualification.py",
+        "supabase/tests/trip_invitation343_qualification.py",
+        "supabase/tests/trip_lifecycle307_qualification.py",
+        "supabase/tests/trip_lifecycle343_recovery_catalog.test.py",
+        "supabase/tests/trip_lifecycle343_recovery_qualification.py",
+        "supabase/tests/trip_lifecycle_client308_qualification.py",
+        "supabase/tests/trip_lifecycle_controls308_qualification.py",
+        "supabase/tests/trip_lifecycle_exports308_qualification.py",
+        "supabase/tests/trip_lifecycle_site308_qualification.py",
+        "supabase/tests/trip_link_export_reader330_qualification.py",
+        "supabase/tests/trip_link_exports330_qualification.py",
+        "supabase/tests/trip_link_lifecycle329_qualification.py",
+        "supabase/tests/trip_membership314_qualification.py",
+        "supabase/tests/trip_metadata_app327_qualification.py",
+        "supabase/tests/trip_metadata_command327_qualification.py",
+        "supabase/tests/trip_metadata_export_reader327_qualification.py",
+        "supabase/tests/trip_metadata_exports326_qualification.py",
+        "supabase/tests/trip_metadata_recovery327_qualification.py",
+        "supabase/tests/trip_owner_commands316_qualification.py",
+        "supabase/tests/trip_ownership311_qualification.py",
+        "supabase/tests/trip_participation312_qualification.py",
+        "supabase/tests/trip_people320_qualification.py",
+        "supabase/tests/trip_people_app322_qualification.py",
+        "supabase/tests/trip_people_client321_qualification.py",
+        "supabase/tests/trip_people_editor321_qualification.py",
+        "supabase/tests/trip_place_search328_qualification.py",
+        "supabase/tests/trip_sharing_app343_qualification.py"
+      ],
+      "previous_exact_exclusions": [
+        {
+          "path": "supabase/config.toml",
+          "mode": "100644",
+          "bytes": 1480,
+          "sha256": "47cef21f770bd831e1d3f334b0266606df543e7c39755031886abe142ca8b94f",
+          "reason": "separate_private_backend_component"
+        },
+        {
+          "path": "supabase/functions/dispatch-family-exports/guards.test.ts",
+          "mode": "100644",
+          "bytes": 3582,
+          "sha256": "e22fc43f7d9fda9c617e982816791ac08529abb616162e4345c3e6bd695f9830",
+          "reason": "separate_private_backend_component"
+        },
+        {
+          "path": "supabase/functions/dispatch-family-exports/guards.ts",
+          "mode": "100644",
+          "bytes": 2306,
+          "sha256": "62ad0bf8e6e0743f9c7f75c4c1753adc467508fbaee81a8e20c224eb82250af3",
+          "reason": "separate_private_backend_component"
+        },
+        {
+          "path": "supabase/functions/dispatch-family-exports/index.ts",
+          "mode": "100644",
+          "bytes": 4679,
+          "sha256": "d4a2799d7c417bb8cb244ca7953554414e2ec7d9f2e156a8694e147d741e9245",
+          "reason": "separate_private_backend_component"
+        },
+        {
+          "path": "supabase/tests/expense_services258_qualification.py",
+          "mode": "100644",
+          "bytes": 32121,
+          "sha256": "99f407311e2aad4aae98f97f65a52598acfcd73b1924fce45b220532edf3cb8e",
+          "reason": "separate_private_backend_component"
+        }
+      ],
+      "retained_public_interfaces": [
+        {
+          "path": "supabase/functions/_shared/externalPhoto.ts",
+          "mode": "100644",
+          "bytes": 5808,
+          "sha256": "41a28428f6d1e3b4c44bda03efa6a281e9c78fe0cff5ede164c6979fc998d6d5"
+        },
+        {
+          "path": "supabase/functions/_shared/newTripProtocol.ts",
+          "mode": "100644",
+          "bytes": 11404,
+          "sha256": "04203be40294723e9a31ecd36810a9501383e0d0c22afe506b1b8f9c9df06800"
+        },
+        {
+          "path": "supabase/functions/public-trip/bytes.ts",
+          "mode": "100644",
+          "bytes": 1476,
+          "sha256": "9313620a0b51835c52e907f55632f7ee89005a7b55e3c820e00a1a224b2836bb"
+        },
+        {
+          "path": "supabase/functions/public-trip/projection.ts",
+          "mode": "100644",
+          "bytes": 11158,
+          "sha256": "12c99c443334c3e8b557a438a684758cb38dae0c352e9cbaef9981afe2b4ff41"
+        },
+        {
+          "path": "supabase/functions/public-trip/test-fixtures/credited.json",
+          "mode": "100644",
+          "bytes": 5200,
+          "sha256": "1806c689f4caa6b60ea42282905f863f5afc81ebf2a13eb09eac07418eeff76a"
+        },
+        {
+          "path": "supabase/functions/public-trip/test-fixtures/projection.json",
+          "mode": "100644",
+          "bytes": 4945,
+          "sha256": "1447d7822972c299d47c10b62d4ed4caab1c74118dac9b7fa9665c5c82d89b09"
+        },
+        {
+          "path": "supabase/functions/public-trip/webp.ts",
+          "mode": "100644",
+          "bytes": 3599,
+          "sha256": "5022e1b9de3bf0ef3c09366a9300aaaf5ab13fda4f1c229c8b599ac34627f20b"
+        },
+        {
+          "path": "supabase/tests/new_trip_protocol338_corpus.mjs",
+          "mode": "100644",
+          "bytes": 1931,
+          "sha256": "dde54d4b34e78a6bbde444e1b26c2153112cd1a399e587dfa8f703f771c86f28"
+        }
+      ],
+      "reason": "Review the exact frozen345 ordinary-preview source. Retain five browser runtime contracts and three synthetic browser-test fixtures, all absent from the imported private backend manifest. Add only204 exact backend migration/reverse/Edge/operator/qualification exclusions and refresh five changed prior rows; preserve1467 preceding rows exactly. Every retained source byte and executable bit remains frozen at the artifact commit. This scope review does not publish source, grant a new backend licence, admit hosted execution or qualify future source revisions."
     }
-  ]
+  ],
+  "retained_interfaces": [
+    {
+      "path": "supabase/functions/_shared/externalPhoto.ts",
+      "mode": "100644",
+      "bytes": 5808,
+      "sha256": "41a28428f6d1e3b4c44bda03efa6a281e9c78fe0cff5ede164c6979fc998d6d5"
+    },
+    {
+      "path": "supabase/functions/_shared/newTripProtocol.ts",
+      "mode": "100644",
+      "bytes": 11404,
+      "sha256": "04203be40294723e9a31ecd36810a9501383e0d0c22afe506b1b8f9c9df06800"
+    },
+    {
+      "path": "supabase/functions/public-trip/bytes.ts",
+      "mode": "100644",
+      "bytes": 1476,
+      "sha256": "9313620a0b51835c52e907f55632f7ee89005a7b55e3c820e00a1a224b2836bb"
+    },
+    {
+      "path": "supabase/functions/public-trip/projection.ts",
+      "mode": "100644",
+      "bytes": 11158,
+      "sha256": "12c99c443334c3e8b557a438a684758cb38dae0c352e9cbaef9981afe2b4ff41"
+    },
+    {
+      "path": "supabase/functions/public-trip/test-fixtures/credited.json",
+      "mode": "100644",
+      "bytes": 5200,
+      "sha256": "1806c689f4caa6b60ea42282905f863f5afc81ebf2a13eb09eac07418eeff76a"
+    },
+    {
+      "path": "supabase/functions/public-trip/test-fixtures/projection.json",
+      "mode": "100644",
+      "bytes": 4945,
+      "sha256": "1447d7822972c299d47c10b62d4ed4caab1c74118dac9b7fa9665c5c82d89b09"
+    },
+    {
+      "path": "supabase/functions/public-trip/webp.ts",
+      "mode": "100644",
+      "bytes": 3599,
+      "sha256": "5022e1b9de3bf0ef3c09366a9300aaaf5ab13fda4f1c229c8b599ac34627f20b"
+    },
+    {
+      "path": "supabase/tests/new_trip_protocol338_corpus.mjs",
+      "mode": "100644",
+      "bytes": 1931,
+      "sha256": "dde54d4b34e78a6bbde444e1b26c2153112cd1a399e587dfa8f703f771c86f28"
+    }
+  ],
+  "retained_interfaces_sha256": "9df5d9f427de28a28dde0816d6dd3eeeb0bc58ac6072cebebe50adbcdc879cac"
 }

@@ -1,0 +1,110 @@
+{
+  "format": "family.current343-artifact-guard.v1",
+  "date": "2026-12-17",
+  "status": "artifact_guard_verified_fresh_normal_rejected",
+  "source_commit": "d07bd855398a1d312abbb4d6f4a6541b714869ad",
+  "changes": [
+    "Reuse frozen artifact byte validation only inside one original synchronous read-only inspection",
+    "Perform complete initial and final byte/path checks and retain source/candidate/manifest checks at each lookup",
+    "Bind mutable manifest contents, sticky failures, thread ownership, closed-context refusal and the existing shared inspection inventory limit",
+    "Discard all reuse before credential issuance, provider/native operations, receipt writes, dispatch or any later guard"
+  ],
+  "fresh_python_tests": 558,
+  "python_suites": 14,
+  "new_tamper_and_scope_tests": 15,
+  "source_sha256": {
+    "scripts/backend/governance345_driver_input.py": "4f0f70b7fe4d7353e89cbf202a924cd73a76485be29f4418ec774a7344dc8cc0",
+    "scripts/backend/governance345_driver_input.test.py": "c938d225488814b71f263e5747d4678e61da3619c47a6ed0f1f06120653f88a7",
+    "scripts/backend/governance345_tool_inspection.py": "f2703c3c7b7b7c408c7a39cbfb7060e53600c947551fe2fd472ca74fdb96a289",
+    "scripts/backend/governance345_tool_inspection.test.py": "c6b8419c773fe211d8e95e86814586de0eee789002c01950bbee7198b8b1ffa9"
+  },
+  "source_scan_new_findings": 0,
+  "other_prior_source_files_unchanged": 458,
+  "staged_artifact_files": 3863,
+  "staged_artifact_and_browser_assertions_unchanged": true,
+  "preparation_profile_diagnostic": {
+    "seconds": 4.443305375054479,
+    "repeated_frozen_artifact_scans": 4,
+    "frozen_artifact_cumulative_seconds": 1.873,
+    "all_four_pure_preparations_measured": true,
+    "controlled_stop_before_recovery_bridge_and_process": true,
+    "original_remains_rejected": true
+  },
+  "receipt_guard_diagnostic": {
+    "profile_reached": false,
+    "original_remains_rejected": true
+  },
+  "artifact_benchmark_diagnostic": {
+    "rounds": 5,
+    "files": 3863,
+    "checks_per_guard": 4,
+    "full_byte_scans_before": 4,
+    "full_byte_scans_after": 2,
+    "median_seconds": {
+      "committed": 1.626193749718368,
+      "candidate": 0.7989791249856353
+    },
+    "reduction_percent": 50.86814685371861,
+    "credentials_used": false,
+    "owned_acceptance": false
+  },
+  "normal_complete": false,
+  "normal_original_proof_sha256": "6b4232e73ac0ae8cedfa7a36a16768695b84929a4290c6d1b11f4abbc1d011b5",
+  "normal_elapsed_seconds": 980.9932476668619,
+  "browser_cohorts": {
+    "metadata": {
+      "browser_assertions": 10,
+      "browser_UI_milliseconds": 70392,
+      "parent_child_completion_written": true,
+      "client_completion_written": true
+    },
+    "cover": {
+      "browser_assertions": 18,
+      "browser_UI_milliseconds": 98027,
+      "parent_child_completion_written": true,
+      "client_completion_written": true
+    },
+    "sharing": {
+      "browser_assertions": 26,
+      "browser_UI_milliseconds": 112218,
+      "parent_child_completion_written": true,
+      "client_completion_written": true
+    },
+    "recovery": {
+      "browser_assertions": 22,
+      "browser_UI_milliseconds": 145718,
+      "parent_child_completion_written": false,
+      "client_completion_written": false,
+      "failure_type": "subprocess.TimeoutExpired",
+      "failure_message": "Original child deadline expired during retained-media response; no client completion receipt"
+    }
+  },
+  "all_original_credential_API_preview_phase_limits_and_reserves_unchanged": true,
+  "earlier_originals_preserved_and_not_reclassified": true,
+  "source_inventory_sha256": "fafb41fc9f6eb7011ff69c7951b93299a05c8fca867013e9bc67255951cc5465",
+  "retained_containers_preserved": 286,
+  "QA_and_two_participants_disabled_zero_sessions": true,
+  "fixture_cleanup_complete": true,
+  "management_Cloudflare_DNS_CA_and_admission_modeled": true,
+  "actual_managed_entrypoint_exercised": false,
+  "failure_lifecycle_pending": true,
+  "current_managed_lifecycle_qualified": false,
+  "source_published": false,
+  "hosted_changes": false,
+  "execution_ready": false,
+  "user_manual_action_required": false,
+  "next": "B05d3c4c2b: profile the pure guards at the retained-media tail, especially retained-native and effects-scope, before another fresh original. The new normal passed all 76 UI assertions but its original child deadline expired during retained media, before client completion. Preserve all original assertions, validators and lifetimes; this fresh normal remains rejected. Failure lifecycle, actual managed entrypoint, hosted readiness/recovery refresh, source readmission and exact protected-preview acceptance remain pending. TREK v5.2.2 remains deferred.",
+  "all76_UI_assertions_passed": true,
+  "three_parent_children_completed": true,
+  "recovery_failure": "subprocess.TimeoutExpired",
+  "recovery_computed_child_budget_milliseconds": 161002,
+  "recovery_actual_communicate_timeout_seconds": 160.71805604314432,
+  "recovery_UI_milliseconds": 145718,
+  "recovery_client_completion_written": false,
+  "retained_native_returned": true,
+  "retained_scope_returned": true,
+  "retained_media_returned": false,
+  "retained_capture_and_finish_not_reached": true,
+  "retained_native_seconds": 4.184052500408143,
+  "retained_scope_seconds": 2.55892137484625
+}

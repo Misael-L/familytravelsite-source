@@ -1,0 +1,238 @@
+{
+  "format": "family.current343-service-API-budget-qualification.v1",
+  "complete": true,
+  "source_commit": "65fcb77f77a904254e9015edd49ee1a2c3dd4228",
+  "changed_source_files": [
+    "scripts/backend/governance343_service_window.py",
+    "scripts/backend/governance343_service_window.test.py",
+    "scripts/backend/governance345_service_window.py",
+    "supabase/tests/governance343_service_budget_qualification.py",
+    "supabase/tests/governance343_service_budget_recovery_qualification.py"
+  ],
+  "qualified_source_files": 850,
+  "qualified_source_manifest": {
+    "path": "/private/tmp/family-service-api40-final-ac854d430a7c/service-qualified-source.json",
+    "sha256": "446ed9f1a5f9be95ee20a5f341bec0093c689472ada4cee1ab465b18341f07ff"
+  },
+  "unit_tests": 312,
+  "unit_suites": 9,
+  "unit_results": [
+    {
+      "suite": "governance343_service_window.test.py",
+      "tests": 38,
+      "passed": true
+    },
+    {
+      "suite": "governance345_service_window.test.py",
+      "tests": 31,
+      "passed": true
+    },
+    {
+      "suite": "governance343_service_recovery.test.py",
+      "tests": 28,
+      "passed": true
+    },
+    {
+      "suite": "governance345_service_recovery.test.py",
+      "tests": 24,
+      "passed": true
+    },
+    {
+      "suite": "governance343_coordinated.test.py",
+      "tests": 32,
+      "passed": true
+    },
+    {
+      "suite": "governance343_original_invocation.test.py",
+      "tests": 67,
+      "passed": true
+    },
+    {
+      "suite": "governance343_managed_invocation.test.py",
+      "tests": 43,
+      "passed": true
+    },
+    {
+      "suite": "governance343_qa_preparation.test.py",
+      "tests": 23,
+      "passed": true
+    },
+    {
+      "suite": "governance343_reopen.test.py",
+      "tests": 26,
+      "passed": true
+    }
+  ],
+  "managed_rehearsals": [
+    {
+      "mode": "normal",
+      "passed": true,
+      "elapsed_seconds": 188.85845137527213,
+      "proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-eeebe488912edc6d/proof.json",
+        "sha256": "4122b46cb3630f0d0d36cbebcbb40df06467e9bfd7a67077fdb5291e5c76e98a"
+      },
+      "cleanup_complete": true,
+      "protected_containers_preserved": true,
+      "service_proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-eeebe488912edc6d/known/provider-return/proof.json",
+        "sha256": "cc025280bedc0b0f63be175c5fd6e35f33e3b884126ed164a285a7927e31343a"
+      }
+    },
+    {
+      "mode": "observation-failure",
+      "passed": true,
+      "elapsed_seconds": 189.78517400007695,
+      "proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-ffdd9aa16aa06416/proof.json",
+        "sha256": "acf88b30d897563aec9a18b84591ec468812a80fba8b7d3633b794a156ad6cfc"
+      },
+      "cleanup_complete": true,
+      "protected_containers_preserved": true,
+      "service_proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-ffdd9aa16aa06416/known/provider-return/proof.json",
+        "sha256": "6443f14bc7de767995136fece2881ee5562fd4c87f504c185e513fc59e1a55e2"
+      }
+    },
+    {
+      "mode": "lost-open-after",
+      "passed": true,
+      "elapsed_seconds": 171.9704835419543,
+      "proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-b2efe02684fd44e2/proof.json",
+        "sha256": "66b9499aa0cbb2573caab4b3719ca7218416536c495908a05e47194912cadf90"
+      },
+      "cleanup_complete": true,
+      "protected_containers_preserved": true,
+      "service_proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-b2efe02684fd44e2/known/provider-return/proof.json",
+        "sha256": "2587e6b65b1775321044eed7b45470baf08f8971b82757107046c31fb2ee903a"
+      }
+    }
+  ],
+  "service_profile": "family.governance343-service-window.v2",
+  "API_budget_seconds": 40,
+  "API_budget_anchor": "after paused read-only preflight, before first opening intent and SQL send",
+  "repause_budget_seconds": 60,
+  "original_seconds": 600,
+  "credential_seconds": 300,
+  "independent_return_seconds": 120,
+  "minimum_existing_Cloudflare_grant_runway_seconds": 1800,
+  "original_limits_extended": false,
+  "legacy306_budget_anchor_unchanged": true,
+  "unqualified_unit_runs_retained": true,
+  "source_scan_new_findings": 0,
+  "prior_hosted_action": {
+    "source_commit": "1cde972ec37a8cee1290c70c0f70be0290961298",
+    "action_plan_sha256": "42ace85694517df47bbc945fafd692fe3da15b684eb8047112b80310d9201d0a",
+    "failed_step": "service",
+    "error": "Controlled native write runway exhausted",
+    "first_control_write_refused_before_dispatch": true,
+    "product_flows_dispatched": 0,
+    "original_remains_failed": true
+  },
+  "normal_hosted_schema": 343,
+  "QA_disabled": true,
+  "QA_sessions": 0,
+  "provider_image": {
+    "functions": 20,
+    "runtime_keys": 9,
+    "retained_public_version": 9,
+    "dispatcher_version": 19,
+    "seven_source_packages_verified": true,
+    "owned_runtime_pair_absent": true,
+    "older_entries_refuse_current_image": true,
+    "new_entry_admitted": false
+  },
+  "Cloudflare_unchanged": true,
+  "temporary_QA_Access_absent": true,
+  "accepted_business_mutations": false,
+  "production_Worker_activated": false,
+  "source_published": false,
+  "candidate_assets": 3863,
+  "candidate_bytes_unchanged": true,
+  "recovery": {
+    "recovery_binding": "f9ba121e8f2cde2b598aff01775035001d88e240e38256944b2e563ad6440ded",
+    "capture": {
+      "path": "/private/tmp/family-governance343-capture-e523e47eaec2e2b8/fresh-capture-proof.json",
+      "sha256": "8de8fba327c3f2c40784b33781e12d229776dd2b3e5582cc0cb3b5a22fa816ad"
+    },
+    "recovery": {
+      "path": "/private/tmp/family-governance343-original-recovery-0862948525a418f8/proof.json",
+      "sha256": "69b52c0664f404be91553ab31d28eac24203c9c0ce7ca0e4daa67b9047f6f789"
+    },
+    "snapshot": {
+      "path": "/private/tmp/family-current343-recapture-f924444b9608/snapshot-metadata-private.json",
+      "sha256": "0f0afd822af16b2dd6288b153c38fb4f09fc7379df53875141d6bb35608f3d69"
+    },
+    "snapshot_exported_at": "2026-12-20T22:31:27.720763+00:00",
+    "maximum_reuse_seconds": 21600,
+    "read_only": true,
+    "execution_ready": false
+  },
+  "private_stage": "/private/tmp/family-service-api40-final-ac854d430a7c",
+  "evidence_references": [
+    {
+      "path": "/private/tmp/family-service-api40-final-ac854d430a7c/fixture-entry-refusal.json",
+      "sha256": "62badb56e40b61037a9a7dc4022a1293904125ddb157185a490ef04b2f6e9f03"
+    },
+    {
+      "path": "/private/tmp/family-service-api40-final-ac854d430a7c/regression-source-continuity.json",
+      "sha256": "87ee15f02261d7f8cd948553a05ed7d8862224b9a1e3f57acb6cfe3c959be2b4"
+    },
+    {
+      "path": "/private/tmp/family-service-api40-final-ac854d430a7c/operator-inspection.json",
+      "sha256": "92752bc139caf09b3b40e3e87830ae36efdd86dec4cb5e33d44eaf6497ddad80"
+    },
+    {
+      "path": "/private/tmp/family-service-api40-final-ac854d430a7c/live/original/failed.json",
+      "sha256": "fa0bb6ee7520485f755fc32655e949516008b89dac8fecd6541fb9c3dc3e9011"
+    },
+    {
+      "path": "/private/tmp/family-service-api40-final-ac854d430a7c/live/original/failure-return/complete.json",
+      "sha256": "00de6bfd3e25fd733c26337954fb11a0aaa21e57fd4283a47febbc02afb9b2ca"
+    },
+    {
+      "path": "/private/tmp/family-service-api40-final-ac854d430a7c/post-return-native-readback.json",
+      "sha256": "679254364b43537dec1ede95bd587c673a720d6821022f399faa0ed26a107ec4"
+    },
+    {
+      "path": "/private/tmp/family-service-api40-final-ac854d430a7c/post-return-issues-private.json",
+      "sha256": "98e8f15b8dd1764dbcd11a733ee38134c3a9966f3b1a3521202e12f98fa7ad52"
+    },
+    {
+      "path": "/private/tmp/family-service-api40-final-ac854d430a7c/final-hosted-readback/provider-readback.json",
+      "sha256": "500d831a3498fc2e1bab8d620e083684249d4b76a241a6bce09db2feea9c7a80"
+    },
+    {
+      "path": "/private/tmp/family-service-api40-final-ac854d430a7c/final-hosted-readback/Cloudflare-readiness.json",
+      "sha256": "7669d3c679fcb70d1017e4b8217ef5bd713602a899557653b1a557afbce05bcb"
+    },
+    {
+      "path": "/private/tmp/family-service-api40-final-ac854d430a7c/post-return-entry-refusal.json",
+      "sha256": "d65d44b5b62f877cf30c60029564671ff4854b1893cce8463eee99ece14ddf6b"
+    },
+    {
+      "path": "/private/tmp/family-service-api40-final-ac854d430a7c/service-code-scan-verification.json",
+      "sha256": "8e94b427ebce9c4a31d432a4f08ae01f307d7180e3c122bba83a51e6751b5d40"
+    },
+    {
+      "path": "/private/tmp/family-service-api40-final-ac854d430a7c/service-accepted-fixture-results.json",
+      "sha256": "41165bf6eea41a1605ca750007894ef6667969a6a48c736eb89b1c68fe4aace2"
+    },
+    {
+      "path": "/private/tmp/family-service-api40-final-ac854d430a7c/explicit-binding-units/service-unit-results.json",
+      "sha256": "b19c84a906b5a7fb0a75382fef7fef24d822e4f512fcc6bf738de2392c1c2347"
+    },
+    {
+      "path": "/private/tmp/family-service-api40-final-ac854d430a7c/serial-final-units/service-unit-results.json",
+      "sha256": "65b6d2e7f708ffc8f2ad6fede1c6737198604e6fa6b1c6293fb20cd83be8a85d"
+    },
+    {
+      "path": "/private/tmp/family-service-api40-final-ac854d430a7c/action-packet-backup.json",
+      "sha256": "4fae1340ffd924a841129c26a08777a787cd695de77c2132c712714bc8d4f12b"
+    }
+  ],
+  "execution_ready": false,
+  "next": "B05d3c4c2b: qualify an explicitly selected recovered20-v9 entry from the independently verified normal343 image: retained/public version9, dispatcher version19, all20 functions and nine existing runtime keys. Keep raw metadata, all seven source packages and the five retained upload prohibitions exact; the consumed v7 action remains failed and cannot restart. Bind the qualified service-window.v2 source and unchanged3863-asset candidate to a fresh action/nonce and source checkpoint. Require fresh owner/Auth, native/provider/Cloudflare/health facts, at least1800 seconds on the existing Cloudflare grants, and the saved recovery within its original six-hour server-snapshot limit before one new four-cohort/fourteen-flow protected-preview original. Preserve40/60 API/re-pause budgets and600/300/120 original/credential/independent-return limits. Verify prior-preview restoration and complete QA retirement before source publication or production activation. TREK v5.2.2 stays deferred."
+}

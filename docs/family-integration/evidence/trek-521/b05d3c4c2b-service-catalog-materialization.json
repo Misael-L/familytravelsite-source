@@ -1,0 +1,507 @@
+{
+  "format": "family.governance343-service-catalog-materialization-local.v1",
+  "complete": true,
+  "created_at": "2026-12-21T10:37:00.801468+00:00",
+  "source_commit": "91b4a9e907f446760c24b44a302e39fdc54fbe82",
+  "previous_HEAD": "4b6cbfeac48249d779ebfd40f57d18704334be9d",
+  "source_files": 869,
+  "source_manifest": {
+    "path": "/private/tmp/family-service-opening-c1f99cf80fb5/qualified-source.json",
+    "sha256": "a7ece3105ded46ead0318d6e65f0e3b26917aac610452a031bce903ffc32a689"
+  },
+  "problem": {
+    "previous_hosted_opening_seconds": 36.391860246658325,
+    "previous_API_budget_seconds": 40,
+    "previous_failed_native_read_seconds": 0.3338157497346401,
+    "own_backend_log_baseline_predicate_durations_ms": [
+      12144.1,
+      10453.847
+    ],
+    "cause": "Repeated construction of the complete function/ledger/catalog JSON for current and shared fingerprints"
+  },
+  "change": {
+    "scope": "Only the343 service recipe; common transition/window/resume and all other production AST unchanged",
+    "implementation": "WITH observed_catalog AS MATERIALIZED evaluates complete facts once within each SQL statement; current and shared fingerprints consume that same value",
+    "retained": [
+      "exact source commitment",
+      "phase and singleton",
+      "complete current fingerprint",
+      "complete shared fingerprint",
+      "original ledger prefix",
+      "missing-table entry refusal",
+      "complete ledger guard",
+      "physical identity and native history",
+      "all request/window/credential/runway limits"
+    ],
+    "cross_statement_cache": false
+  },
+  "unit_tests": {
+    "passed": 390,
+    "selections": 13,
+    "results": {
+      "path": "/private/tmp/family-service-opening-c1f99cf80fb5/unit-results.json",
+      "sha256": "52664571e52a6ccb13a16977853a8cf08057c1429dd6f194c2016b1137071cf7"
+    },
+    "initial_missing_fixture_pointer_failure_preserved": {
+      "path": "/private/tmp/family-service-opening-c1f99cf80fb5/unit-first-attempt.json",
+      "sha256": "fdce227c80257b59368044caaab9f3353f25886607dd5db7d16630430c23dd06"
+    }
+  },
+  "owned_rehearsals": [
+    {
+      "mode": "normal",
+      "stage": "/private/tmp/family-governance345-qa-auth-resume343-c29c003396d444d0",
+      "proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-c29c003396d444d0/proof.json",
+        "sha256": "16fc2672742e721ce92e0e3b552b2e28d973e94639f3d6a8f92ca3d00e777b41"
+      },
+      "provider_proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-c29c003396d444d0/known/provider-return/proof.json",
+        "sha256": "060f77c442529913e86be4bc62596b747f87562e97cfd41f34a68654fe20f4a5"
+      },
+      "cleanup_complete": true,
+      "protected_containers_preserved": true,
+      "catalog_SQL_decisions": 30,
+      "retired_native_probe": {
+        "complete": true,
+        "request_seconds": 0.3338157497346401,
+        "client_elapsed_seconds": 0.34572266694158316,
+        "server_observed_active_after_client_retirement": true,
+        "server_observed_absent_before_service_start": true,
+        "terminal_client_reuse_refused": true,
+        "original_deadline_unchanged": true,
+        "credential_issued": false,
+        "control_write": false,
+        "hosted_calls": false
+      },
+      "native_observation_timing": {
+        "mode": "normal",
+        "complete": true,
+        "native_observations": 7,
+        "service_requests": 14,
+        "service_guard_calls": 64,
+        "requests": [
+          {
+            "phase": "prepared",
+            "joined_identity_and_profile": false,
+            "seconds": 0.010938000399619341,
+            "minimum_modeled_seconds": 0,
+            "request_cap_seconds": 30
+          },
+          {
+            "phase": "prepared",
+            "joined_identity_and_profile": true,
+            "seconds": 0.29148575011640787,
+            "minimum_modeled_seconds": 0,
+            "request_cap_seconds": 30
+          },
+          {
+            "phase": "prepared",
+            "joined_identity_and_profile": false,
+            "seconds": 0.2666622092947364,
+            "minimum_modeled_seconds": 0,
+            "request_cap_seconds": 30
+          },
+          {
+            "phase": "prepared",
+            "joined_identity_and_profile": false,
+            "seconds": 0.005363625008612871,
+            "minimum_modeled_seconds": 0,
+            "request_cap_seconds": 30
+          },
+          {
+            "phase": "uncertain-open",
+            "joined_identity_and_profile": false,
+            "seconds": 0.4987415838986635,
+            "minimum_modeled_seconds": 0,
+            "request_cap_seconds": 30
+          },
+          {
+            "phase": "opened",
+            "joined_identity_and_profile": true,
+            "seconds": 0.2482774998061359,
+            "minimum_modeled_seconds": 0,
+            "request_cap_seconds": 30
+          },
+          {
+            "phase": "opened",
+            "joined_identity_and_profile": true,
+            "seconds": 0.2534134997986257,
+            "minimum_modeled_seconds": 0,
+            "request_cap_seconds": 30
+          },
+          {
+            "phase": "opened",
+            "joined_identity_and_profile": false,
+            "seconds": 0.00982491672039032,
+            "minimum_modeled_seconds": 0,
+            "request_cap_seconds": 29.724960499908775
+          },
+          {
+            "phase": "opened",
+            "joined_identity_and_profile": true,
+            "seconds": 0.27190583292394876,
+            "minimum_modeled_seconds": 0,
+            "request_cap_seconds": 29.081658749841154
+          },
+          {
+            "phase": "opened",
+            "joined_identity_and_profile": true,
+            "seconds": 0.2650808752514422,
+            "minimum_modeled_seconds": 0,
+            "request_cap_seconds": 27.990841958206147
+          },
+          {
+            "phase": "opened",
+            "joined_identity_and_profile": true,
+            "seconds": 0.2629483751952648,
+            "minimum_modeled_seconds": 0,
+            "request_cap_seconds": 30
+          },
+          {
+            "phase": "opened",
+            "joined_identity_and_profile": false,
+            "seconds": 0.2709207497537136,
+            "minimum_modeled_seconds": 0,
+            "request_cap_seconds": 30
+          },
+          {
+            "phase": "uncertain-pause",
+            "joined_identity_and_profile": false,
+            "seconds": 0.46826158417388797,
+            "minimum_modeled_seconds": 0,
+            "request_cap_seconds": 30
+          },
+          {
+            "phase": "paused",
+            "joined_identity_and_profile": true,
+            "seconds": 0.24691970786079764,
+            "minimum_modeled_seconds": 0,
+            "request_cap_seconds": 30
+          }
+        ],
+        "previous_normal_requests": 21,
+        "previous_normal_guards": 88,
+        "identity_and_full_profile_one_transaction": true,
+        "read_only_native_observations": true,
+        "source_checks_preserved": true,
+        "original_seconds": 600,
+        "credential_seconds": 300,
+        "incident_seconds": 120,
+        "API_seconds": 40,
+        "repause_seconds": 60,
+        "native_request_seconds": 30,
+        "clock_changed": false,
+        "deadline_extended": false,
+        "postopening_latency_modeled": false,
+        "hosted_latency_qualified": false,
+        "hosted_product_acceptance": false,
+        "later_provider_entry_admitted": false
+      },
+      "combined_return": null
+    },
+    {
+      "mode": "slow-native",
+      "stage": "/private/tmp/family-governance345-qa-auth-resume343-d7a652bbf1e5b8b0",
+      "proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-d7a652bbf1e5b8b0/proof.json",
+        "sha256": "e2896a4752bd5b05be55dec5da7355c3a29ff647f3bc390aa7d54d8a37a628b4"
+      },
+      "provider_proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-d7a652bbf1e5b8b0/known/provider-return/proof.json",
+        "sha256": "45c5613b32195d0425f40d32223c4059ca4b392c809fb811842d889cdb3ddc67"
+      },
+      "cleanup_complete": true,
+      "protected_containers_preserved": true,
+      "catalog_SQL_decisions": 30,
+      "retired_native_probe": {
+        "complete": true,
+        "request_seconds": 0.3338157497346401,
+        "client_elapsed_seconds": 0.3437652080319822,
+        "server_observed_active_after_client_retirement": true,
+        "server_observed_absent_before_service_start": true,
+        "terminal_client_reuse_refused": true,
+        "original_deadline_unchanged": true,
+        "credential_issued": false,
+        "control_write": false,
+        "hosted_calls": false
+      },
+      "native_observation_timing": {
+        "mode": "slow-native",
+        "complete": true,
+        "native_observations": 7,
+        "service_requests": 14,
+        "service_guard_calls": 64,
+        "requests": [
+          {
+            "phase": "prepared",
+            "joined_identity_and_profile": false,
+            "seconds": 1.5015102913603187,
+            "minimum_modeled_seconds": 1.5,
+            "request_cap_seconds": 30
+          },
+          {
+            "phase": "prepared",
+            "joined_identity_and_profile": true,
+            "seconds": 1.505287209060043,
+            "minimum_modeled_seconds": 1.5,
+            "request_cap_seconds": 30
+          },
+          {
+            "phase": "prepared",
+            "joined_identity_and_profile": false,
+            "seconds": 1.5061292089521885,
+            "minimum_modeled_seconds": 1.5,
+            "request_cap_seconds": 30
+          },
+          {
+            "phase": "prepared",
+            "joined_identity_and_profile": false,
+            "seconds": 1.5053785843774676,
+            "minimum_modeled_seconds": 1.5,
+            "request_cap_seconds": 30
+          },
+          {
+            "phase": "uncertain-open",
+            "joined_identity_and_profile": false,
+            "seconds": 16.007669375278056,
+            "minimum_modeled_seconds": 16,
+            "request_cap_seconds": 30
+          },
+          {
+            "phase": "opened",
+            "joined_identity_and_profile": true,
+            "seconds": 1.5071453750133514,
+            "minimum_modeled_seconds": 1.5,
+            "request_cap_seconds": 23.138183999806643
+          },
+          {
+            "phase": "opened",
+            "joined_identity_and_profile": true,
+            "seconds": 1.5027275830507278,
+            "minimum_modeled_seconds": 1.5,
+            "request_cap_seconds": 19.73121758364141
+          },
+          {
+            "phase": "opened",
+            "joined_identity_and_profile": false,
+            "seconds": 1.5045129996724427,
+            "minimum_modeled_seconds": 1.5,
+            "request_cap_seconds": 11.313362791668624
+          },
+          {
+            "phase": "opened",
+            "joined_identity_and_profile": true,
+            "seconds": 1.5082492916844785,
+            "minimum_modeled_seconds": 1.5,
+            "request_cap_seconds": 9.14399329200387
+          },
+          {
+            "phase": "opened",
+            "joined_identity_and_profile": true,
+            "seconds": 1.5079176253639162,
+            "minimum_modeled_seconds": 1.5,
+            "request_cap_seconds": 6.814482791814953
+          },
+          {
+            "phase": "opened",
+            "joined_identity_and_profile": true,
+            "seconds": 1.5080546671524644,
+            "minimum_modeled_seconds": 1.5,
+            "request_cap_seconds": 30
+          },
+          {
+            "phase": "opened",
+            "joined_identity_and_profile": false,
+            "seconds": 1.508641917258501,
+            "minimum_modeled_seconds": 1.5,
+            "request_cap_seconds": 30
+          },
+          {
+            "phase": "uncertain-pause",
+            "joined_identity_and_profile": false,
+            "seconds": 1.5093848332762718,
+            "minimum_modeled_seconds": 1.5,
+            "request_cap_seconds": 30
+          },
+          {
+            "phase": "paused",
+            "joined_identity_and_profile": true,
+            "seconds": 1.5082479999400675,
+            "minimum_modeled_seconds": 1.5,
+            "request_cap_seconds": 30
+          }
+        ],
+        "previous_normal_requests": 21,
+        "previous_normal_guards": 88,
+        "identity_and_full_profile_one_transaction": true,
+        "read_only_native_observations": true,
+        "source_checks_preserved": true,
+        "original_seconds": 600,
+        "credential_seconds": 300,
+        "incident_seconds": 120,
+        "API_seconds": 40,
+        "repause_seconds": 60,
+        "native_request_seconds": 30,
+        "clock_changed": false,
+        "deadline_extended": false,
+        "postopening_latency_modeled": true,
+        "hosted_latency_qualified": false,
+        "hosted_product_acceptance": false,
+        "later_provider_entry_admitted": false
+      },
+      "combined_return": null
+    },
+    {
+      "mode": "combined-return",
+      "stage": "/private/tmp/family-governance345-qa-auth-resume343-894a26d822026cc2",
+      "proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-894a26d822026cc2/proof.json",
+        "sha256": "dbf0cf16dcc48e78d8fc7a8f606f46bff97205a801b9a7f875ae626b3b14d864"
+      },
+      "provider_proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-894a26d822026cc2/known/provider-return/proof.json",
+        "sha256": "bc40fc023cbfb62db31e26aada96e07d6ce2a52542e3315fcb2a68b28bb881a6"
+      },
+      "cleanup_complete": true,
+      "protected_containers_preserved": true,
+      "catalog_SQL_decisions": 30,
+      "retired_native_probe": {
+        "complete": true,
+        "request_seconds": 0.3338157497346401,
+        "client_elapsed_seconds": 0.3489995407871902,
+        "server_observed_active_after_client_retirement": true,
+        "server_observed_absent_before_service_start": true,
+        "terminal_client_reuse_refused": true,
+        "original_deadline_unchanged": true,
+        "credential_issued": false,
+        "control_write": false,
+        "hosted_calls": false
+      },
+      "native_observation_timing": {
+        "mode": "combined-return",
+        "complete": true,
+        "native_observations": 1,
+        "service_requests": 4,
+        "service_guard_calls": 14,
+        "requests": [
+          {
+            "phase": "prepared",
+            "joined_identity_and_profile": false,
+            "seconds": 0.01138766622170806,
+            "minimum_modeled_seconds": 0,
+            "request_cap_seconds": 30
+          },
+          {
+            "phase": "prepared",
+            "joined_identity_and_profile": true,
+            "seconds": 0.323039666749537,
+            "minimum_modeled_seconds": 0,
+            "request_cap_seconds": 30
+          },
+          {
+            "phase": "prepared",
+            "joined_identity_and_profile": false,
+            "seconds": 0.26301162503659725,
+            "minimum_modeled_seconds": 0,
+            "request_cap_seconds": 30
+          },
+          {
+            "phase": "prepared",
+            "joined_identity_and_profile": false,
+            "seconds": 0.0051659997552633286,
+            "minimum_modeled_seconds": 0,
+            "request_cap_seconds": 30
+          }
+        ],
+        "previous_normal_requests": 21,
+        "previous_normal_guards": 88,
+        "identity_and_full_profile_one_transaction": true,
+        "read_only_native_observations": true,
+        "source_checks_preserved": true,
+        "original_seconds": 600,
+        "credential_seconds": 300,
+        "incident_seconds": 120,
+        "API_seconds": 40,
+        "repause_seconds": 60,
+        "native_request_seconds": 30,
+        "clock_changed": false,
+        "deadline_extended": false,
+        "postopening_latency_modeled": false,
+        "hosted_latency_qualified": false,
+        "hosted_product_acceptance": false,
+        "later_provider_entry_admitted": false
+      },
+      "combined_return": {
+        "independent_issuances": 1,
+        "incident_seconds": 120,
+        "normalization_and_provider_return_share_same_incident": true,
+        "total_return_seconds": 29.30567775014788,
+        "armed_incident_elapsed_seconds": 23.781993,
+        "dispatcher_restorations": 1,
+        "runtime_removals": 1,
+        "normal_schema": 343,
+        "outer_Run_binding_modeled": true,
+        "fresh_live_inspection_factory_modeled": true
+      }
+    }
+  ],
+  "hosted_readonly_benchmark": {
+    "classic_execution_ms": 2951.142,
+    "materialized_execution_ms": 1254.053,
+    "classic_and_materialized_both_accept_same_observed_catalog": true,
+    "expected_transition_is_synthetic_VALUES": true,
+    "normal343_catalog": true,
+    "plans": {
+      "path": "/private/tmp/family-service-opening-c1f99cf80fb5/hosted-readonly-plans.json",
+      "sha256": "68ec4bb72d484f69e59176700316b7b757a04167197842a931ff9ae5d597b9e0"
+    },
+    "boolean_result": {
+      "path": "/private/tmp/family-service-opening-c1f99cf80fb5/hosted-predicate-equality.json",
+      "sha256": "de5a0593234d63446d7cf2d76b3b135e56c7ade50b18f105cfaa52ccd24264d6"
+    },
+    "full_service_timing_qualified": false
+  },
+  "verification": {
+    "structural_review": {
+      "path": "/private/tmp/family-service-opening-c1f99cf80fb5/structural-review.json",
+      "sha256": "dc8408be4b326ca12dff66022b3225eb357ddbcc6de416a8100a84c448739a75"
+    },
+    "private_source_scan": {
+      "path": "/private/tmp/family-service-opening-c1f99cf80fb5/code-scan-verification.json",
+      "sha256": "c9d3f7e3e6d04dc8408231b54940a7bce10e42023b0f6dfdbdf56b664cabf381"
+    },
+    "new_private_source_findings": 0,
+    "recovery_source_readback": {
+      "path": "/private/tmp/family-service-opening-c1f99cf80fb5/recovery-source-readback.json",
+      "sha256": "642a0fb1a4d61505fb7981c69529a5f063a5d2068a79cfe2b153a860954f386c"
+    },
+    "recovery_source_files_unchanged": 412
+  },
+  "limits": {
+    "original_seconds": 600,
+    "credential_seconds": 300,
+    "independent_incident_seconds": 120,
+    "API_seconds": 40,
+    "repause_seconds": 60,
+    "opening_reserve_seconds": 100,
+    "native_request_seconds": 30,
+    "native_atomic_max_seconds": 120,
+    "Cloudflare_start_runway_seconds": 1800
+  },
+  "current_provider_image": {
+    "retained_public_version": 15,
+    "dispatcher_version": 33,
+    "execution_qualified": false,
+    "old_or_generic_entry_must_refuse": true
+  },
+  "all_local_owners_closed": true,
+  "hosted_writes": false,
+  "hosted_product_flows": 0,
+  "source_publication": false,
+  "production_activation": false,
+  "production_website_unchanged": true,
+  "original_recovery_expires_at": "2026-12-21T12:09:00.431667Z",
+  "recovery_lifetime_reset": false,
+  "next": "B05d3c4c2b: qualify the exact independently restored retained/public15 and dispatcher33 provider image before another hosted original. The343 service catalog fix passes390 tests and three owned service/failure rehearsals; a read-only hosted predicate benchmark improved2951.142ms to1254.053ms, but actual hosted end-to-end timing and fourteen product flows remain unqualified. Preserve complete source, physical identity, catalog/history, policy, authority and non-replay checks;600/300/120 lifetimes,40/60 API/re-pause caps,100-second opening reserve,30/120 native limits and1800-second Cloudflare original-start runway stay unchanged. A terminal short-deadline client does not prove its server query retired: require fresh native readiness after all old server owners are gone, and never replay the failed original or uncertain writes. Refresh all owner/MFA/Auth/native/provider/Cloudflare/health facts, unchanged3863-asset candidate and exact committed source/checkpoint; bind one fresh action/nonce. Existing recovery expires2026-12-21T12:09:00.431667Z on its original fixed six-hour clock; all412 recovery source hashes are unchanged and checkpoints do not refresh it. Complete four protected-preview cohorts/fourteen flows, prior-preview restoration, normal service and QA retirement before source publication or production activation. Consumed5a9de86c,211ff4bd,fb627df1 and8fb84586 remain failed/closed. TREK v5.2.2 remains deferred. No outside-chat action is required."
+}

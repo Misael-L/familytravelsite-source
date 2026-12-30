@@ -1,0 +1,265 @@
+{
+  "format": "family.governance345-cover-flow-local.v1",
+  "complete": true,
+  "unit": "B05d3c4c2b",
+  "unit_complete": false,
+  "component": "cover_ordinary_App_native_join",
+  "source_commit": "107ed71bdef8c396ddafb0acb84c9c0cadf4b082",
+  "accepted": {
+    "stage": "/private/tmp/family-governance345-managed-driver-lg2uW5XV",
+    "references": {
+      "qualification-proof.json": {
+        "path": "/private/tmp/family-governance345-managed-driver-lg2uW5XV/qualification-proof.json",
+        "sha256": "10ed463da0099db014b8eb6738abd2ff83ff60b200325daca0a9b016c590b1ec"
+      },
+      "flow-observations.json": {
+        "path": "/private/tmp/family-governance345-managed-driver-lg2uW5XV/flow-observations.json",
+        "sha256": "2d8fbd9f95d60b4ef00ea16045b7ff7397b14883276d8bcf25bb46765eb1e161"
+      },
+      "flow-plan.json": {
+        "path": "/private/tmp/family-governance345-managed-driver-lg2uW5XV/flow-plan.json",
+        "sha256": "8410f7b30576a832c2e824c5eca83a733256895fc782bbb81c33432e6d16bee4"
+      },
+      "flow-cleanup.json": {
+        "path": "/private/tmp/family-governance345-managed-driver-lg2uW5XV/flow-cleanup.json",
+        "sha256": "df1375b48ad2a36b296bae545d604e8fa3d7d37da5889ec8f265a290f630eb19"
+      },
+      "browser-proof.json": {
+        "path": "/private/tmp/family-governance345-managed-driver-lg2uW5XV/browser-proof.json",
+        "sha256": "dc0f28973deb99f805c561498e969f35f2940d6ec5c845c7002dd1b77d2ece9f"
+      },
+      "SQL": {
+        "path": "/private/tmp/family-governance345-cover-readbacks-n2BFJJER/qualification-proof.json",
+        "sha256": "715073a1b4872940b887d53cfdbdd818b4033b872831420e67557eb312e7d8eb"
+      }
+    },
+    "verification": {
+      "format": "family.governance345-cover-flow-verification.v1",
+      "environment": "owned-local-synthetic",
+      "cover_flow_verified": true,
+      "run_sha256": "0b35db8ef1c05ab0c79c7ab565a15fbd64d6fd8773106e3cd4f1f027719d7cf6",
+      "ordinary_browser_checks": 18,
+      "canonical_originals": 6,
+      "native_session_checks": 6,
+      "private_images": 4,
+      "owned_provider_requests": 12,
+      "managed_product_acceptance": false,
+      "execution_ready": false
+    },
+    "source_sha256": {
+      "scripts/backend/governance345_cover_reader.py": "dcf20610a3d35aa8fe76ce40a6e6267fdc6cb0d1b4aacf4fe2107596c8e602b1",
+      "scripts/backend/governance345_cover_readbacks.py": "e01e8dcd14fd7a1d08eff6d15a3b21820d31527a24a05d94b63bf7f32b5a8763",
+      "scripts/backend/governance345_metadata_readbacks.py": "d03c62250ffcdc69f28d44da6d2be885967337d84fab97300a1875c21afa5dd8",
+      "scripts/backend/governance345_native_sessions.py": "cccd02bb30a1c8f317ac193d659271ad715fa7cca2aef2a752ae62d2093a8eae",
+      "scripts/backend/psql_channel.py": "1154755d80c591710c714e04c1db7001397ceabbef9961d0cdd02e59bb32ec3c",
+      "scripts/backend/governance345_qa_auth.py": "9005d95134f64d0fce068fb1a889a42cafed66f9834a9490409839f37fe2ad6a",
+      "scripts/backend/release_admission.py": "01f03f4195140cb2265a12be5883ad0a320ca16de9faeccc357866bd15310327",
+      "scripts/backend/release_journal.py": "f53cd70b853143a00c90124317e09c605fb7d8b95cb43005ab7d71542ae7d009",
+      "scripts/family/channel_protocol.py": "b62d6222ac972b1bfec7e8955c9ebe549b801597fd365c34e3d4dae157e2f3e0",
+      "scripts/backend/governance345_product_people.py": "c3ce0802725f30080bd76230a2f5f8934bfdca5a0252fa668ca1c60adac6f406",
+      "scripts/backend/governance345_product_browser.py": "21b9816f112eef2b7da661acc9a9af00551b87c84a517698cdb5d6c0e2c6cbc9",
+      "scripts/backend/governance345_product_health.py": "2d5e17fe995169c260312508597c77994ed72358de265f55078187ca23029193",
+      "scripts/backend/governance345_reopen.py": "2d39bef279c1283581113221ce5c7d5791a80a9bf2bc24f369a370fc354aeee6",
+      "scripts/backend/governance345_transition.py": "2af6c35ff4493a70bc8b32ea5fc31e67ddc2ce48b164f6103901439799364885",
+      "scripts/backend/release249_catalog.py": "40245477db7cb5773514bef3baac008a2ddd90d01681ad2c9a3fbd4dae1fd019",
+      "scripts/backend/governance345_edges.py": "03affd848d802e505c09be46b1874dbca766f450c50f20b68614e5b18b28f037",
+      "supabase/migrations/20261209185057_family_trip_ownership_model.sql": "20a0f2b5d727a57163208e23937235698ecb9ac8c32b0f2dce331e45e0271161",
+      "supabase/migrations/20261210204622_family_new_trip_originals.sql": "4953c6d07286600c928db4a768bed4f8aa90319405d9cd06515a1ebbbf5a0fb6",
+      "supabase/migrations/20261211001953_family_photo_download_outbox.sql": "b7a789572a2040984555dfef7c8cc4ec464dc91665d03e0f031495e9111c36b4",
+      "scripts/backend/governance345_cover_flow.py": "885653d6fb83a33e5e5b865007840ac1944651c8808a36e1786f62434b7bdb8a",
+      "scripts/backend/governance345_cover_flow.mjs": "731ba3dedaa721e1748d5107ea7174f6ac2d1bd0a063714fa44189b7dfedaa89",
+      "scripts/backend/governance345_browser_hooks.mjs": "0a87e56bc11a30fd8fc27a02b1101de145831494156133f1c324281445564088",
+      "scripts/backend/governance345_managed_sessions.mjs": "f044bdc739e0765f89b34aba633a8fa4fc7287fb868de5bd248bb371a15073ac",
+      "scripts/backend/governance345_browser_transport.mjs": "3a3a114f107e3459b75be1110b4c5e368efb4d9ab8aba0475c3c829c4acbf1d5",
+      "client/scripts/check-trip-cover-app340-browser.mjs": "c06dc853698efb357c6c2134459b7dd0fa271f4456aba8b571b61d3f69b16596",
+      "client/scripts/helpers/coverImage345.mjs": "e02d3145dcaab04f85f263e769a5cc031d197e192f84985e9152b7eaeea98f46",
+      "scripts/backend/governance345_browser_trace.py": "51d3a5a5d49d01ab34544df12e6fa16c8583dadc2b721b87b8db008d2efcd7fd",
+      "client/corePrimaryProfiles.json": "aeb5862c2ea8fa5356626ad41aa53749b4dcb1125ba3f336ffd273d868127acb",
+      "docs/family-integration/evidence/trek-521/b05d3c1-staged345-bindings.json": "9f47098af7cf24f345a4464702ea42296ace168ac9db45ef89ad4973592d3af6"
+    },
+    "qualification_source_sha256": {
+      "supabase/tests/governance345_cover_flow_qualification.py": "1710e07fbb74c652df81e4a35b68e345f19cd191e984346896ace920e0fc4153",
+      "supabase/tests/governance345_cover_flow_qualification.mjs": "557dd26b79e424447602341a0cc54c90a9ed9d1b4911f876bb8f55ca6511ff75"
+    }
+  },
+  "focused_tests": 346,
+  "Python_tests": 241,
+  "Node_tests": 105,
+  "owned_App_browser_checks": 18,
+  "owned_integration_checks": 21,
+  "owned_SQL_checks": 18,
+  "source_sha256": {
+    "scripts/backend/governance345_cover_reader.py": "dcf20610a3d35aa8fe76ce40a6e6267fdc6cb0d1b4aacf4fe2107596c8e602b1",
+    "scripts/backend/governance345_cover_readbacks.py": "e01e8dcd14fd7a1d08eff6d15a3b21820d31527a24a05d94b63bf7f32b5a8763",
+    "scripts/backend/governance345_metadata_readbacks.py": "d03c62250ffcdc69f28d44da6d2be885967337d84fab97300a1875c21afa5dd8",
+    "scripts/backend/governance345_native_sessions.py": "cccd02bb30a1c8f317ac193d659271ad715fa7cca2aef2a752ae62d2093a8eae",
+    "scripts/backend/psql_channel.py": "1154755d80c591710c714e04c1db7001397ceabbef9961d0cdd02e59bb32ec3c",
+    "scripts/backend/governance345_qa_auth.py": "9005d95134f64d0fce068fb1a889a42cafed66f9834a9490409839f37fe2ad6a",
+    "scripts/backend/release_admission.py": "01f03f4195140cb2265a12be5883ad0a320ca16de9faeccc357866bd15310327",
+    "scripts/backend/release_journal.py": "f53cd70b853143a00c90124317e09c605fb7d8b95cb43005ab7d71542ae7d009",
+    "scripts/family/channel_protocol.py": "b62d6222ac972b1bfec7e8955c9ebe549b801597fd365c34e3d4dae157e2f3e0",
+    "scripts/backend/governance345_product_people.py": "c3ce0802725f30080bd76230a2f5f8934bfdca5a0252fa668ca1c60adac6f406",
+    "scripts/backend/governance345_product_browser.py": "21b9816f112eef2b7da661acc9a9af00551b87c84a517698cdb5d6c0e2c6cbc9",
+    "scripts/backend/governance345_product_health.py": "2d5e17fe995169c260312508597c77994ed72358de265f55078187ca23029193",
+    "scripts/backend/governance345_reopen.py": "2d39bef279c1283581113221ce5c7d5791a80a9bf2bc24f369a370fc354aeee6",
+    "scripts/backend/governance345_transition.py": "2af6c35ff4493a70bc8b32ea5fc31e67ddc2ce48b164f6103901439799364885",
+    "scripts/backend/release249_catalog.py": "40245477db7cb5773514bef3baac008a2ddd90d01681ad2c9a3fbd4dae1fd019",
+    "scripts/backend/governance345_edges.py": "03affd848d802e505c09be46b1874dbca766f450c50f20b68614e5b18b28f037",
+    "supabase/migrations/20261209185057_family_trip_ownership_model.sql": "20a0f2b5d727a57163208e23937235698ecb9ac8c32b0f2dce331e45e0271161",
+    "supabase/migrations/20261210204622_family_new_trip_originals.sql": "4953c6d07286600c928db4a768bed4f8aa90319405d9cd06515a1ebbbf5a0fb6",
+    "supabase/migrations/20261211001953_family_photo_download_outbox.sql": "b7a789572a2040984555dfef7c8cc4ec464dc91665d03e0f031495e9111c36b4",
+    "scripts/backend/governance345_cover_flow.py": "885653d6fb83a33e5e5b865007840ac1944651c8808a36e1786f62434b7bdb8a",
+    "scripts/backend/governance345_cover_flow.mjs": "731ba3dedaa721e1748d5107ea7174f6ac2d1bd0a063714fa44189b7dfedaa89",
+    "scripts/backend/governance345_browser_hooks.mjs": "0a87e56bc11a30fd8fc27a02b1101de145831494156133f1c324281445564088",
+    "scripts/backend/governance345_managed_sessions.mjs": "f044bdc739e0765f89b34aba633a8fa4fc7287fb868de5bd248bb371a15073ac",
+    "scripts/backend/governance345_browser_transport.mjs": "3a3a114f107e3459b75be1110b4c5e368efb4d9ab8aba0475c3c829c4acbf1d5",
+    "client/scripts/check-trip-cover-app340-browser.mjs": "c06dc853698efb357c6c2134459b7dd0fa271f4456aba8b571b61d3f69b16596",
+    "client/scripts/helpers/coverImage345.mjs": "e02d3145dcaab04f85f263e769a5cc031d197e192f84985e9152b7eaeea98f46",
+    "scripts/backend/governance345_browser_trace.py": "51d3a5a5d49d01ab34544df12e6fa16c8583dadc2b721b87b8db008d2efcd7fd",
+    "client/corePrimaryProfiles.json": "aeb5862c2ea8fa5356626ad41aa53749b4dcb1125ba3f336ffd273d868127acb",
+    "docs/family-integration/evidence/trek-521/b05d3c1-staged345-bindings.json": "9f47098af7cf24f345a4464702ea42296ace168ac9db45ef89ad4973592d3af6"
+  },
+  "qualification_source_sha256": {
+    "supabase/tests/governance345_cover_flow_qualification.py": "1710e07fbb74c652df81e4a35b68e345f19cd191e984346896ace920e0fc4153",
+    "supabase/tests/governance345_cover_flow_qualification.mjs": "557dd26b79e424447602341a0cc54c90a9ed9d1b4911f876bb8f55ca6511ff75"
+  },
+  "checks": [
+    "exact_schema306_prepared_from_schema_and_static_catalog_only",
+    "all39_immutable_migrations_apply_on_the_full_catalog",
+    "exact_eight_compiled_Edges_and_isolated_owned_provider_TLS_started",
+    "isolated_global_tracking_queue_starts_empty",
+    "fixed_synthetic_QA_signs_in_with_real_password_and_TOTP",
+    "both_new_Trip_seeds_use_canonical_creator_ownership_without_explicit_rows",
+    "all_eighteen_cover_assertions_join_six_originals_six_native_reads_fresh_media_and_owned_provider_dispatch",
+    "all_owned_readers_close_after_the_joined_flow",
+    "local_full_App_and_native_TLS_are_not_relabelled_as_hosted_acceptance",
+    "missing_ordinary_App_checks_refused",
+    "different_artifact_refused",
+    "different_driver_source_refused",
+    "changed_durable_original_refused",
+    "changed_undated_calendar_refused",
+    "different_native_Target_refused",
+    "different_native_session_question_refused",
+    "reader_not_retired_refused",
+    "changed_complete_transport_inventory_refused",
+    "actual_mutation_replay_refused",
+    "uncommitted_HTTP_reply_refused",
+    "exact_qualification_sources_remain_unchanged"
+  ],
+  "runtime_eszip_sha256": {
+    "save-existing-trip-cover": "2d56b81af0b63524441969486f7fde08ec9ec31400346b168f165343d373125a",
+    "dispatch-photo-downloads": "27cb896c3f0be4038db44e74e038b203373367a99c09b13887b7a229c547cf8c",
+    "public-trip": "a6d0979c2a6dbda9aa433151b8a93951bbb05430da9b0e0a3a19665346b7e1ba",
+    "save-new-trip-cover": "c46cc50b4f4b24cfcaf680b5e45b02adadbb674c08def14de1058212d396c5a0",
+    "search-unsplash": "b41a56325d539c477c5540a850078de3320b473d927789e8550ad7784b4e17e7",
+    "dispatch-family-exports": "f6c17e94819b2faeecdeb75d794f14b6f4c33d3ab2cd19e7ea47c60dc37c773c",
+    "verify-trip-cover-photo": "2043b2bc1000298ddf6d4ea971d2f0cf6db5e7a383c0a1daf73b08ab273e1ba1",
+    "verify-new-trip-cover-photo": "a7acbf2faf8a23b3a12036ef28d37321e6739a0f71b4108a2ac3e9534158d264"
+  },
+  "verification": {
+    "format": "family.governance345-cover-flow-verification.v1",
+    "environment": "owned-local-synthetic",
+    "cover_flow_verified": true,
+    "run_sha256": "0b35db8ef1c05ab0c79c7ab565a15fbd64d6fd8773106e3cd4f1f027719d7cf6",
+    "ordinary_browser_checks": 18,
+    "canonical_originals": 6,
+    "native_session_checks": 6,
+    "private_images": 4,
+    "owned_provider_requests": 12,
+    "managed_product_acceptance": false,
+    "execution_ready": false
+  },
+  "scope": {
+    "full_local_schema345": true,
+    "immutable_migrations_replayed": 39,
+    "actual_local_Auth_TOTP_REST_native_TLS": true,
+    "fresh_authenticated_Storage_GETs": 4,
+    "owned_provider_requests": 12,
+    "owned_tracking_dispatches": 4,
+    "canonical_New_Trip_originals": 6,
+    "undated_days": 60
+  },
+  "source_review": {
+    "files": 12,
+    "raw_findings": 0,
+    "read_errors": 0,
+    "escapes": 0,
+    "scan_rules_unchanged": true,
+    "original_operator_sources_unchanged": 193,
+    "existing_qualified_metadata_driver_unchanged": true,
+    "requalified_cover_driver_changed": true,
+    "website_bundle_changed": false
+  },
+  "cleanup": {
+    "complete": true,
+    "QA_globally_signed_out_disabled_zero_sessions": true,
+    "owned_Chrome_TLS_keys_databases_Edges_internal_network_removed": true,
+    "retained_containers_preserved": 286,
+    "retained_volumes_preserved": 141
+  },
+  "failed_runs": [
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-CLz0MncY",
+      "complete": false,
+      "cleanup_complete": true,
+      "QA_retirement": true,
+      "qualification_sha256": "6866ad915481e37bd9d758e6b20e0cd8c313c7bc2207f3f2e625d60cf40b8f51",
+      "ordinary_App_assertions": 0
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-f03Qbj4S",
+      "complete": false,
+      "cleanup_complete": true,
+      "QA_retirement": true,
+      "qualification_sha256": "28537b40d4979ec36bde1ff6ab66901eb8d3442fe3d032504f7ef0ad69e7691b",
+      "ordinary_App_assertions": 0
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-TFMmC6NU",
+      "complete": false,
+      "cleanup_complete": true,
+      "QA_retirement": true,
+      "qualification_sha256": "8614bbc167b78cf2744dbd50242cd20875c379dd8b99bbc2c534d9613a11db91",
+      "ordinary_App_assertions": 0
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-wtCqUowd",
+      "complete": false,
+      "cleanup_complete": true,
+      "QA_retirement": true,
+      "qualification_sha256": "1c5f80c6588e86ebf91252d7b2268c545e8e1e43a86771d759861eb825198b0c",
+      "ordinary_App_assertions": 18
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-H0qFA44M",
+      "complete": false,
+      "cleanup_complete": true,
+      "QA_retirement": true,
+      "qualification_sha256": "5050e7c5bdf36550f523453ec4e7ea37d1245686aa821fab19b8c7ad090bacdb",
+      "ordinary_App_assertions": 18
+    }
+  ],
+  "actions": {
+    "hosted_calls": false,
+    "hosted_changes": false,
+    "hosted_QA_reactivated": false,
+    "Supabase_migrations_applied": false,
+    "Access_changed": false,
+    "Worker_uploaded_or_activated": false,
+    "source_published": false,
+    "website_bundle_changed": false
+  },
+  "limits": [
+    "This qualifies the standalone owned local cover producer, not the entire B05d3c4c2b unit, coordinated restoration/health chain or actual managed product admission. The new verifier explicitly refuses managed=True.",
+    "The complete ordinary App uses the existing frozen inactive345 artifact. It exercises real local Auth/TOTP, REST writers, eight exact compiled Edges, native TLS, private Storage policies/bytes and an isolated provider HTTPS endpoint. No actual hosted service or external Unsplash request ran.",
+    "Fresh private file GETs use the current QA bearer against owned Storage and validate exact path, MIME, size and hash. The supplied production media/provider callbacks still require qualification in the coordinated actual-service context.",
+    "The global worker is dispatched only inside the isolated synthetic fixture whose queue starts empty and has no outside writers. No query-only preflight is presented as an atomic global-queue restriction.",
+    "The first-party response adapter remains unchanged. The cover driver now adapts only first-party requests; external images receive no Auth, cookie or Access headers and no private referrer path. Owned images use the synthetic fixture; managed external requests use the original browser request. All ten existing driver assertions remain, with18 relevant desktop/phone assertions exercised here.",
+    "The native projection now meets the existing terminal-SELECT protocol without weakening that channel. Its private baseline preserves principals, ownership and original seed-day IDs. Timeout, source/Target drift, invalid run, owner closure and concurrent use close credentials/channels without retry.",
+    "Five unsuccessful runs remain failed and separately preserved, with cleanup and synthetic QA retirement verified. They were not rebound or relabelled. A historical-data verifier diagnostic created no receipt and did not test source admission; the accepted run is a fresh run under the exact final sources."
+  ],
+  "managed_product_acceptance": false,
+  "execution_ready": false,
+  "user_outside_chat_action_needed": false,
+  "next": "B05d3c4c2b: connect and qualify the sharing/participant and uncertain-recovery producers, then join the positive product observations to coordinated Snapshot/restoration/final-health evidence. The complete cover App/native flow is locally tested with fresh private Storage reads and actual dispatch to an isolated owned provider; this does not establish hosted transport, real external Unsplash delivery or managed product admission. The existing photo worker has a global queue: keep dispatch within its appropriately coordinated service context, never treat a preflight query as atomic QA scoping. B05d3c4c3 still qualifies actual hosted backend/protected-preview flows and platform assets/cache/range. Reobserve native/provider/owner preimages and decide recovery freshness before the hosted306-to345 window. Publication/production remains B05d3d; final live normal-access/health/QA retirement remains B05d3e. Keep345 candidates inactive and TREK v5.2.2/native deferred. No outside-chat action is needed for the next local producer work."
+}

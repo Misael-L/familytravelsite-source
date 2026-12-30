@@ -1,0 +1,90 @@
+{
+  "complete": true,
+  "format": "family.current345-prebrowser-html-mismatch-qualification.v1",
+  "source_commit": "2332e70558fe42cd149a5dd284c13009f4a9ae99",
+  "HEAD": "353f75c9193833d1d36c1e3f01c84ca1a7843668",
+  "source_files": 936,
+  "tests": 1054,
+  "suites": 36,
+  "test_evidence": {
+    "path": "/private/tmp/family-retained345-attribution-c240691ec586/test-results.json",
+    "sha256": "97804d775ae7c0ffd6f008881e1cb3f63a1c5c43db179b26f778b52ef0aa4583"
+  },
+  "source_integrity": {
+    "path": "/private/tmp/family-retained345-attribution-c240691ec586/source-integrity.json",
+    "sha256": "0d7d6f9d461ddb0391d09759fbe99921c61bbeb942a2d8611ad413a9444d73a5"
+  },
+  "action": {
+    "path": "/private/tmp/family-current345-attribution-pilot-1bb776e26c3f/pilot-plan.json",
+    "sha256": "f05515a3c17cef750c6e74653b95f92da91ce1662fdad2b14a38cb9a44db2c0f"
+  },
+  "original_result": {
+    "path": "/private/tmp/family-current345-attribution-pilot-1bb776e26c3f/hosted-process-result.json",
+    "sha256": "2a117538c51e758d35b4d95a0505637e95817c8ed7b3780ca43a41c416d06ca4"
+  },
+  "original_preflight_failure": {
+    "path": "/private/tmp/family-current345-attribution-pilot-1bb776e26c3f/preview/preflight-failure.json",
+    "sha256": "9746e999660309756b8865d07e8bd9f2c1ce3b50abfba553df6e2b11d731bc71"
+  },
+  "original_failure_checked_by_unchanged_strict_reader": true,
+  "static_html_finding": {
+    "path": "/private/tmp/family-current345-attribution-pilot-1bb776e26c3f/static-html-mismatch-summary.json",
+    "sha256": "7ce32337fb3338d73c5612f6be3a5ca71a9fe318e45f0e9c99d06d192bf88fc5"
+  },
+  "independent_cleanup": {
+    "path": "/private/tmp/family-current345-attribution-pilot-1bb776e26c3f/independently-reconciled-stop.json",
+    "sha256": "482af247f7cc4d2ed2c9e87c15d366d8c18ba0f8444c82ffcdda1b69519ee048"
+  },
+  "independent_native": {
+    "path": "/private/tmp/family-current345-attribution-pilot-1bb776e26c3f/prebrowser-native-verification1/independent-final-native.json",
+    "sha256": "b1120d9b114b1ba583eb8e931a10e95f26d26899961ff57ee3f993ef33e1b001"
+  },
+  "independent_Cloudflare": {
+    "path": "/private/tmp/family-current345-attribution-pilot-1bb776e26c3f/read-only-cf-3dca411017d9/Cloudflare-reconciled.json",
+    "sha256": "506fc129da2d333dc50b36cb4f5cdf921e7329b09adef9672dfc4fa76da1e914"
+  },
+  "version_metadata_readback": {
+    "path": "/private/tmp/family-current345-attribution-pilot-1bb776e26c3f/version-assets-observation.json",
+    "sha256": "37b2dc01dae562af159f52bc4ddc809bc8d93a89d30272f86460e5758ba3c879"
+  },
+  "public_production_comparison": {
+    "path": "/private/tmp/family-current345-attribution-pilot-1bb776e26c3f/production-public-index-observation.json",
+    "sha256": "ce38c0dd0f8ac5ada1e37bec03e092a068da0afdf5b8633f88681eaa49fe28b3"
+  },
+  "current_recovery": {
+    "path": "/private/tmp/family-retained345-recovery-refresh-fc33a12f066e/recovery-descriptor.json",
+    "sha256": "dfd85068d4056513ea4040c125401a3ed372bbfa6c770a762effd07417cf82ec"
+  },
+  "recovery_expires_at": "2026-12-22T22:25:56.647884+00:00",
+  "all_local_owners_closed": true,
+  "normal_schema": 345,
+  "QA_disabled": true,
+  "QA_sessions": 0,
+  "retained_Trips_unchanged": true,
+  "metadata_operations": 0,
+  "temporary_Access_tokens": 0,
+  "temporary_Access_policies": 0,
+  "owner_Access_restored": true,
+  "previous_preview_restored": true,
+  "production_unchanged": true,
+  "ordinary_browser_dispatched": false,
+  "native_wire_observer_hosted_qualified": false,
+  "actual_product_flows": 0,
+  "required_product_flows": 14,
+  "HTML_response_bytes": 6914,
+  "frozen_HTML_bytes": 8287,
+  "both_JSON_manifests_match": true,
+  "HTML_response_provenance_unconfirmed": true,
+  "version_skew_or_HTML_rewrite_not_proved": true,
+  "original_byte_gate_and_all_clocks_preserved": true,
+  "migrations_applied": 0,
+  "new_synthetic_Trips": 0,
+  "source_published": false,
+  "production_activation": false,
+  "automatic_retry": false,
+  "execution_ready": false,
+  "qualified_at": "2026-12-22T17:18:11.758528+00:00",
+  "date": "2026-12-22",
+  "status": "wrong-html-bytes-rejected-before-browser-independently-retired",
+  "next": "B05d3c4c2b: identify the wrong HTML response before another full metadata QA attempt. Actionf05515a3 on source2332e7055 passed fresh345 inspection, QA/MFA, temporary two-app Access and candidate activation, but the original static preflight rejected index.html: HTTP200 text/html, identity encoding, cache HIT, no Set-Cookie,6914 bytes/SHA4e3ac735 instead of the exact8287 bytes/SHAa34e0d47. Both family-build.json and family-map-profile.json matched. The unchanged strict reader verifies this negative evidence. Browser/native-wire observation was not dispatched, no metadata scope opened and no business write occurred. Independent read-only native, Cloudflare and physical checks confirm normal345, QA disabled/zero sessions, banned retained subjects, unchanged retained Trips/protected rows, zero metadata ledgers, all processes/readers retired, temporary Access absent, owner policies/prior preview restored and production/routes unchanged. GET-only candidate/rollback metadata confirms both asset-only versions and the expected SPA/header configuration; it does not expose the served HTML manifest. Public production HTML also has6914 bytes but a different hash, so it does not identify this response. Earlier preflight passes and this mismatch remain preserved; neither version skew, HTML rewriting nor a network root cause is proved. Next compare the protected response provenance against archived version assets, or add bounded HTML entry/reference fingerprints to the passive preflight diagnostic. Preserve the original exact-byte validator, three GETs, failure verdict, artifact and every time/cache limit; do not normalize HTML, auto-retry, extend waits, pin a different source as accepted or claim that the new native observer ran. Prepare a new action only after the prerequisite is reviewed. Use ordinary Cloudflare renewal only after actual expiry18:03:57 UTC; do not force early renewal if remaining grants cannot cover the full480-second opening while remaining above1800 seconds. Recovery remains valid until22:25:56 UTC. Keep the same two retained synthetic Trips, fixed QA identities, exact3863 artifact files, two-app one-hour scope and mandatory rollback. Then finish metadata and all remaining adapters/14 product flows. Zero of14 is accepted. Production activation/source publication and TREK v5.2.2 remain deferred."
+}

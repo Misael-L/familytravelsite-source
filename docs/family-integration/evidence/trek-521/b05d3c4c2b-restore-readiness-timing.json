@@ -1,0 +1,789 @@
+{
+  "format": "family.governance343-restore-readiness-timing-local.v1",
+  "complete": true,
+  "recorded_at": "2026-12-21T12:23:36.522716+00:00",
+  "source_commit": "5e65149ed93d9934376b8e89720ad9f55f355190",
+  "source_files": 872,
+  "source_manifest": {
+    "path": "/private/tmp/family-restore-schedule-87b3ab4b90fe/qualified-source.json",
+    "sha256": "b47660c881129834bf826449117c9d61b2cab3b25a6fe2e12afbea7d574b6319"
+  },
+  "change": {
+    "restore_budget_seconds": 90,
+    "restore_budget_starts": "snapshot-construction",
+    "same_budget_used_for_gateway_admission_and_final_readback": true,
+    "completed_service_budget_not_reset": true,
+    "ordinary_native_groups_single_atomic_wire_request": true,
+    "recovery_atomic_writes_use_remaining_distinct_incident_budget": true,
+    "readiness_and_service_share_identical_statement_local_catalog_predicate": true,
+    "catalog_result_never_reused_across_statements": true,
+    "original_prefix_guard_body_unchanged_with_fresh_entry_exit_reads": true
+  },
+  "structural_review": {
+    "path": "/private/tmp/family-restore-schedule-87b3ab4b90fe/structural-review.json",
+    "sha256": "f40694f91ba1d1a4006642adc4f60d763646933b6201bc7b87b96f76d8e10194"
+  },
+  "unit_tests": 479,
+  "unit_selections": 16,
+  "unit_results": {
+    "path": "/private/tmp/family-restore-schedule-87b3ab4b90fe/unit-final-results.json",
+    "sha256": "208014a5eecdf7af4e72ead567ed6cf0b551b502a3d060d2ae2aeaedcce936d7"
+  },
+  "owned_rehearsals": [
+    {
+      "mode": "normal",
+      "passed": true,
+      "stage": "/private/tmp/family-governance345-qa-auth-resume343-04fd08da9701b83b",
+      "seconds": 283.88345908373594,
+      "complete": true,
+      "cleanup_complete": true,
+      "protected_containers_preserved": true,
+      "timing_proofs": [
+        {
+          "path": "/private/tmp/family-governance345-qa-auth-resume343-04fd08da9701b83b/known/provider-return/restore-timing-proof.json",
+          "sha256": "d53d4b7cb577b958c562f586bee25d06569633fc6f49033d0c620f6b2a0bc2ae"
+        }
+      ],
+      "hosted_calls": false,
+      "top_proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-04fd08da9701b83b/proof.json",
+        "sha256": "a324f54d0cf71ac08c5153ce14b829414ca5f854467351f1196b647d27cd66d9"
+      },
+      "timing": {
+        "complete": true,
+        "mode": "normal",
+        "service_completion_gap_seconds": 61.01040366664529,
+        "constructor": {
+          "constructor_seconds": 9.070501792244613,
+          "budget_end": 2641924.534115125,
+          "phase_budget_seconds": 90,
+          "prior_service_clock_unchanged": true,
+          "prior_service_expired": true
+        },
+        "catalog_SQL_decisions": [
+          {
+            "case": "complete",
+            "guard": "classic",
+            "refused": false,
+            "seconds": 0.5475562498904765,
+            "mutation_rolled_back": true
+          },
+          {
+            "case": "complete",
+            "guard": "materialized",
+            "refused": false,
+            "seconds": 0.3639046661555767,
+            "mutation_rolled_back": true
+          },
+          {
+            "case": "source",
+            "guard": "classic",
+            "refused": true,
+            "seconds": 0.08882058411836624,
+            "mutation_rolled_back": true
+          },
+          {
+            "case": "source",
+            "guard": "materialized",
+            "refused": true,
+            "seconds": 0.07862229133024812,
+            "mutation_rolled_back": true
+          },
+          {
+            "case": "current",
+            "guard": "classic",
+            "refused": true,
+            "seconds": 0.32611633324995637,
+            "mutation_rolled_back": true
+          },
+          {
+            "case": "current",
+            "guard": "materialized",
+            "refused": true,
+            "seconds": 0.39309450006112456,
+            "mutation_rolled_back": true
+          },
+          {
+            "case": "shared",
+            "guard": "classic",
+            "refused": true,
+            "seconds": 0.43396570812910795,
+            "mutation_rolled_back": true
+          },
+          {
+            "case": "shared",
+            "guard": "materialized",
+            "refused": true,
+            "seconds": 0.3357995003461838,
+            "mutation_rolled_back": true
+          },
+          {
+            "case": "prefix",
+            "guard": "classic",
+            "refused": true,
+            "seconds": 0.14122204203158617,
+            "mutation_rolled_back": true
+          },
+          {
+            "case": "prefix",
+            "guard": "materialized",
+            "refused": true,
+            "seconds": 0.13901416677981615,
+            "mutation_rolled_back": true
+          },
+          {
+            "case": "phase",
+            "guard": "classic",
+            "refused": true,
+            "seconds": 0.08301491709426045,
+            "mutation_rolled_back": true
+          },
+          {
+            "case": "phase",
+            "guard": "materialized",
+            "refused": true,
+            "seconds": 0.08857762487605214,
+            "mutation_rolled_back": true
+          },
+          {
+            "case": "missing_row",
+            "guard": "classic",
+            "refused": true,
+            "seconds": 0.07835416588932276,
+            "mutation_rolled_back": true
+          },
+          {
+            "case": "missing_row",
+            "guard": "materialized",
+            "refused": true,
+            "seconds": 0.08066066727042198,
+            "mutation_rolled_back": true
+          },
+          {
+            "case": "missing_table",
+            "guard": "classic",
+            "refused": true,
+            "seconds": 0.0788453328423202,
+            "mutation_rolled_back": true
+          },
+          {
+            "case": "missing_table",
+            "guard": "materialized",
+            "refused": true,
+            "seconds": 0.07509795762598515,
+            "mutation_rolled_back": true
+          },
+          {
+            "case": "functions",
+            "guard": "classic",
+            "refused": true,
+            "seconds": 0.30660229083150625,
+            "mutation_rolled_back": true
+          },
+          {
+            "case": "functions",
+            "guard": "materialized",
+            "refused": true,
+            "seconds": 0.32152354158461094,
+            "mutation_rolled_back": true
+          },
+          {
+            "case": "ledger",
+            "guard": "classic",
+            "refused": true,
+            "seconds": 0.16018645791336894,
+            "mutation_rolled_back": true
+          },
+          {
+            "case": "ledger",
+            "guard": "materialized",
+            "refused": true,
+            "seconds": 0.15108479233458638,
+            "mutation_rolled_back": true
+          },
+          {
+            "case": "cron",
+            "guard": "classic",
+            "refused": true,
+            "seconds": 0.3594958749599755,
+            "mutation_rolled_back": true
+          },
+          {
+            "case": "cron",
+            "guard": "materialized",
+            "refused": true,
+            "seconds": 0.33947008289396763,
+            "mutation_rolled_back": true
+          },
+          {
+            "case": "settings",
+            "guard": "classic",
+            "refused": true,
+            "seconds": 0.3371415827423334,
+            "mutation_rolled_back": true
+          },
+          {
+            "case": "settings",
+            "guard": "materialized",
+            "refused": true,
+            "seconds": 0.32046904088929296,
+            "mutation_rolled_back": true
+          },
+          {
+            "case": "storage_relations",
+            "guard": "classic",
+            "refused": true,
+            "seconds": 0.3119727079756558,
+            "mutation_rolled_back": true
+          },
+          {
+            "case": "storage_relations",
+            "guard": "materialized",
+            "refused": true,
+            "seconds": 0.32410845812410116,
+            "mutation_rolled_back": true
+          },
+          {
+            "case": "policies",
+            "guard": "classic",
+            "refused": true,
+            "seconds": 0.30560966627672315,
+            "mutation_rolled_back": true
+          },
+          {
+            "case": "policies",
+            "guard": "materialized",
+            "refused": true,
+            "seconds": 0.3220947911031544,
+            "mutation_rolled_back": true
+          },
+          {
+            "case": "triggers",
+            "guard": "classic",
+            "refused": true,
+            "seconds": 0.3049856247380376,
+            "mutation_rolled_back": true
+          },
+          {
+            "case": "triggers",
+            "guard": "materialized",
+            "refused": true,
+            "seconds": 0.31477545900270343,
+            "mutation_rolled_back": true
+          }
+        ],
+        "atomic_requests": [
+          {
+            "final_reopen": false,
+            "seconds": 1.5100859580561519,
+            "timeout": 30,
+            "modeled_reply_floor": 1.5
+          },
+          {
+            "final_reopen": false,
+            "seconds": 1.5068240840919316,
+            "timeout": 30,
+            "modeled_reply_floor": 1.5
+          },
+          {
+            "final_reopen": false,
+            "seconds": 1.5065701249986887,
+            "timeout": 30,
+            "modeled_reply_floor": 1.5
+          },
+          {
+            "final_reopen": false,
+            "seconds": 1.5083068339154124,
+            "timeout": 30,
+            "modeled_reply_floor": 1.5
+          },
+          {
+            "final_reopen": false,
+            "seconds": 1.5040435828268528,
+            "timeout": 30,
+            "modeled_reply_floor": 1.5
+          },
+          {
+            "final_reopen": false,
+            "seconds": 1.5067837918177247,
+            "timeout": 30,
+            "modeled_reply_floor": 1.5
+          },
+          {
+            "final_reopen": false,
+            "seconds": 1.5041049174033105,
+            "timeout": 30,
+            "modeled_reply_floor": 1.5
+          },
+          {
+            "final_reopen": false,
+            "seconds": 1.5082860002294183,
+            "timeout": 28.733318625018,
+            "modeled_reply_floor": 1.5
+          },
+          {
+            "final_reopen": false,
+            "seconds": 1.5002954159863293,
+            "timeout": 26.713296291884035,
+            "modeled_reply_floor": 1.5
+          },
+          {
+            "final_reopen": false,
+            "seconds": 1.5002718339674175,
+            "timeout": 24.633801333140582,
+            "modeled_reply_floor": 1.5
+          },
+          {
+            "final_reopen": false,
+            "seconds": 1.5072812917642295,
+            "timeout": 30,
+            "modeled_reply_floor": 1.5
+          },
+          {
+            "final_reopen": false,
+            "seconds": 1.5013760002329946,
+            "timeout": 30,
+            "modeled_reply_floor": 1.5
+          },
+          {
+            "final_reopen": false,
+            "seconds": 1.5036947499029338,
+            "timeout": 30,
+            "modeled_reply_floor": 1.5
+          },
+          {
+            "final_reopen": false,
+            "seconds": 1.5075064999982715,
+            "timeout": 30,
+            "modeled_reply_floor": 1.5
+          },
+          {
+            "final_reopen": false,
+            "seconds": 1.5069200829602778,
+            "timeout": 30,
+            "modeled_reply_floor": 1.5
+          },
+          {
+            "final_reopen": false,
+            "seconds": 1.5005379589274526,
+            "timeout": 30,
+            "modeled_reply_floor": 1.5
+          },
+          {
+            "final_reopen": false,
+            "seconds": 1.5055434587411582,
+            "timeout": 30,
+            "modeled_reply_floor": 1.5
+          },
+          {
+            "final_reopen": false,
+            "seconds": 1.508567790966481,
+            "timeout": 30,
+            "modeled_reply_floor": 1.5
+          },
+          {
+            "final_reopen": false,
+            "seconds": 1.5012448336929083,
+            "timeout": 30,
+            "modeled_reply_floor": 1.5
+          },
+          {
+            "final_reopen": false,
+            "seconds": 1.5057737496681511,
+            "timeout": 30,
+            "modeled_reply_floor": 1.5
+          },
+          {
+            "final_reopen": false,
+            "seconds": 1.5083676250651479,
+            "timeout": 30,
+            "modeled_reply_floor": 1.5
+          },
+          {
+            "final_reopen": false,
+            "seconds": 1.50608995789662,
+            "timeout": 30,
+            "modeled_reply_floor": 1.5
+          },
+          {
+            "final_reopen": true,
+            "seconds": 12.009022875223309,
+            "timeout": 74.99121491704136,
+            "modeled_reply_floor": 12
+          },
+          {
+            "final_reopen": false,
+            "seconds": 1.50019416725263,
+            "timeout": 20,
+            "modeled_reply_floor": 1.5
+          },
+          {
+            "final_reopen": false,
+            "seconds": 1.5010010828264058,
+            "timeout": 8,
+            "modeled_reply_floor": 1.5
+          },
+          {
+            "final_reopen": false,
+            "seconds": 1.5042861248366535,
+            "timeout": 20,
+            "modeled_reply_floor": 1.5
+          },
+          {
+            "final_reopen": false,
+            "seconds": 1.5048885410651565,
+            "timeout": 20,
+            "modeled_reply_floor": 1.5
+          },
+          {
+            "final_reopen": false,
+            "seconds": 1.5001325840130448,
+            "timeout": 8,
+            "modeled_reply_floor": 1.5
+          },
+          {
+            "final_reopen": false,
+            "seconds": 1.5074935001321137,
+            "timeout": 20,
+            "modeled_reply_floor": 1.5
+          }
+        ],
+        "one_budget_from_constructor_through_final_readback": true,
+        "original_seconds": 600,
+        "credential_seconds": 300,
+        "API_seconds": 40,
+        "repause_seconds": 60,
+        "restore_seconds": 90,
+        "opening_SQL_reserve_seconds": 100,
+        "all_clocks_and_guards_preserved": true,
+        "hosted_latency_qualified": false,
+        "hosted_product_acceptance": false
+      },
+      "armed_incident_elapsed_seconds": null,
+      "total_return_seconds": null
+    },
+    {
+      "mode": "lost-final",
+      "passed": true,
+      "stage": "/private/tmp/family-governance345-qa-auth-resume343-8930f7149a1dd446",
+      "seconds": 211.97038962505758,
+      "complete": true,
+      "cleanup_complete": true,
+      "protected_containers_preserved": true,
+      "timing_proofs": [
+        {
+          "path": "/private/tmp/family-governance345-qa-auth-resume343-8930f7149a1dd446/known/provider-return/restore-timing-proof.json",
+          "sha256": "ddda3ee2900df7f06d582aea3dcae97d71816eddbde04300b49280634618506c"
+        }
+      ],
+      "hosted_calls": false,
+      "top_proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-8930f7149a1dd446/proof.json",
+        "sha256": "47d12c96f81d6bd9fc8c680bb256249219773fb3d54d5b64ca2da4de30b852c4"
+      },
+      "timing": {
+        "complete": true,
+        "mode": "lost-final",
+        "service_completion_gap_seconds": 0.0,
+        "constructor": {
+          "constructor_seconds": 5.901200375054032,
+          "budget_end": 2642149.529252875,
+          "phase_budget_seconds": 90,
+          "prior_service_clock_unchanged": true,
+          "prior_service_expired": false
+        },
+        "catalog_SQL_decisions": [],
+        "atomic_requests": [
+          {
+            "final_reopen": false,
+            "seconds": 1.5025293328799307,
+            "timeout": 30,
+            "modeled_reply_floor": 1.5
+          },
+          {
+            "final_reopen": false,
+            "seconds": 1.5097214998677373,
+            "timeout": 30,
+            "modeled_reply_floor": 1.5
+          },
+          {
+            "final_reopen": false,
+            "seconds": 1.5060505419969559,
+            "timeout": 30,
+            "modeled_reply_floor": 1.5
+          },
+          {
+            "final_reopen": false,
+            "seconds": 1.5025000418536365,
+            "timeout": 30,
+            "modeled_reply_floor": 1.5
+          },
+          {
+            "final_reopen": false,
+            "seconds": 1.5070635410957038,
+            "timeout": 30,
+            "modeled_reply_floor": 1.5
+          },
+          {
+            "final_reopen": false,
+            "seconds": 1.5023424588143826,
+            "timeout": 30,
+            "modeled_reply_floor": 1.5
+          },
+          {
+            "final_reopen": false,
+            "seconds": 1.5090789999812841,
+            "timeout": 30,
+            "modeled_reply_floor": 1.5
+          },
+          {
+            "final_reopen": false,
+            "seconds": 1.5006511248648167,
+            "timeout": 28.397944916971028,
+            "modeled_reply_floor": 1.5
+          },
+          {
+            "final_reopen": false,
+            "seconds": 1.5064668748527765,
+            "timeout": 26.379275458399206,
+            "modeled_reply_floor": 1.5
+          },
+          {
+            "final_reopen": false,
+            "seconds": 1.5022611659951508,
+            "timeout": 24.30748466728255,
+            "modeled_reply_floor": 1.5
+          },
+          {
+            "final_reopen": false,
+            "seconds": 1.507081916090101,
+            "timeout": 30,
+            "modeled_reply_floor": 1.5
+          },
+          {
+            "final_reopen": false,
+            "seconds": 1.5010807910002768,
+            "timeout": 30,
+            "modeled_reply_floor": 1.5
+          },
+          {
+            "final_reopen": false,
+            "seconds": 1.5050205830484629,
+            "timeout": 30,
+            "modeled_reply_floor": 1.5
+          },
+          {
+            "final_reopen": false,
+            "seconds": 1.5022980417124927,
+            "timeout": 30,
+            "modeled_reply_floor": 1.5
+          },
+          {
+            "final_reopen": false,
+            "seconds": 1.5068045002408326,
+            "timeout": 30,
+            "modeled_reply_floor": 1.5
+          },
+          {
+            "final_reopen": false,
+            "seconds": 1.5063957497477531,
+            "timeout": 30,
+            "modeled_reply_floor": 1.5
+          },
+          {
+            "final_reopen": false,
+            "seconds": 1.5003444589674473,
+            "timeout": 30,
+            "modeled_reply_floor": 1.5
+          },
+          {
+            "final_reopen": false,
+            "seconds": 1.5046169171109796,
+            "timeout": 30,
+            "modeled_reply_floor": 1.5
+          },
+          {
+            "final_reopen": false,
+            "seconds": 1.5100765000097454,
+            "timeout": 30,
+            "modeled_reply_floor": 1.5
+          },
+          {
+            "final_reopen": false,
+            "seconds": 1.5004860837943852,
+            "timeout": 30,
+            "modeled_reply_floor": 1.5
+          },
+          {
+            "final_reopen": false,
+            "seconds": 1.5092580001801252,
+            "timeout": 30,
+            "modeled_reply_floor": 1.5
+          },
+          {
+            "final_reopen": false,
+            "seconds": 1.5079092080704868,
+            "timeout": 30,
+            "modeled_reply_floor": 1.5
+          },
+          {
+            "final_reopen": true,
+            "seconds": 32.006009582895786,
+            "timeout": 77.34776779217646,
+            "modeled_reply_floor": 32
+          },
+          {
+            "final_reopen": false,
+            "seconds": 1.5023397081531584,
+            "timeout": 20,
+            "modeled_reply_floor": 1.5
+          },
+          {
+            "final_reopen": false,
+            "seconds": 1.510052707977593,
+            "timeout": 8,
+            "modeled_reply_floor": 1.5
+          },
+          {
+            "final_reopen": false,
+            "seconds": 1.5011781672947109,
+            "timeout": 20,
+            "modeled_reply_floor": 1.5
+          }
+        ],
+        "one_budget_from_constructor_through_final_readback": true,
+        "original_seconds": 600,
+        "credential_seconds": 300,
+        "API_seconds": 40,
+        "repause_seconds": 60,
+        "restore_seconds": 90,
+        "opening_SQL_reserve_seconds": 100,
+        "all_clocks_and_guards_preserved": true,
+        "hosted_latency_qualified": false,
+        "hosted_product_acceptance": false
+      },
+      "armed_incident_elapsed_seconds": null,
+      "total_return_seconds": null
+    },
+    {
+      "mode": "combined-return",
+      "passed": true,
+      "stage": "/private/tmp/family-governance345-qa-auth-resume343-b3cb464403a349e3",
+      "seconds": 242.81586754182354,
+      "complete": true,
+      "cleanup_complete": true,
+      "protected_containers_preserved": true,
+      "timing_proofs": [
+        {
+          "path": "/private/tmp/family-governance345-qa-auth-resume343-b3cb464403a349e3/known/provider-return/restore-timing-proof.json",
+          "sha256": "250e223cda4397e1ec5461e0822dd1a9bb271d545eb2feed19b30c4fb8a89778"
+        }
+      ],
+      "hosted_calls": false,
+      "top_proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-b3cb464403a349e3/proof.json",
+        "sha256": "46ff6e544e919329d7ecad91c5c253b51d007b43d91977a2708f87be916034bd"
+      },
+      "timing": {
+        "complete": true,
+        "mode": "combined-return",
+        "atomic_requests": [
+          {
+            "native_reopen": true,
+            "seconds": 32.00541529105976,
+            "timeout": 41.280876,
+            "modeled_reply_floor": 32
+          }
+        ],
+        "one_unchanged_incident_seconds": 120,
+        "pre_reopen_elapsed_floor_seconds": 75,
+        "original_deadline_unchanged": true,
+        "provider_writes_replayed": 0,
+        "hosted_latency_qualified": false
+      },
+      "armed_incident_elapsed_seconds": 112.187593,
+      "total_return_seconds": 117.9251149171032
+    }
+  ],
+  "owned_rehearsal_results": {
+    "path": "/private/tmp/family-restore-schedule-87b3ab4b90fe/fixture-results.json",
+    "sha256": "0fa1e4b64598404e70fcef8bc6047b653f9985883ef4d30ec8f79ac46dcc0173"
+  },
+  "catalog_SQL_decisions": 30,
+  "real_owned_components": [
+    "native verified TLS",
+    "guarded PostgreSQL SQL",
+    "Auth/REST/private Storage",
+    "compiled Edge handlers",
+    "durable intent/outcome files"
+  ],
+  "modeled_components": [
+    "CLI issuance and DNS",
+    "provider control-plane state",
+    "reply delay/loss",
+    "outer current343 Run binding and managed environment admission"
+  ],
+  "original_parent_guard_profile": {
+    "path": "/private/tmp/family-restore-schedule-87b3ab4b90fe/parent-profile-before.json",
+    "sha256": "0ab75b760b2c52045249e3e22ad70ad27de6692c26457d00fb42fa2f1ff7c341"
+  },
+  "guard_profile_qualification": "Actual256-source graph and412-source recovery guard; actor/native/artifact bindings modeled; not hosted timing",
+  "private_source_scan": {
+    "path": "/private/tmp/family-restore-schedule-87b3ab4b90fe/code-scan-verification.json",
+    "sha256": "c42aa7a088055779da495e8023d7801804ab634afc3262d01113349b864c75df"
+  },
+  "new_private_source_findings": 0,
+  "first_fixture_missing_temporary_compatibility_pointer": {
+    "path": "/private/tmp/family-restore-schedule-87b3ab4b90fe/fixture-first-attempt.json",
+    "sha256": "e1ffad50b78ab001d68ca32998ab905d82c2227a041fe65e518908af8cf71d09"
+  },
+  "first_fixture_cleanup_complete": true,
+  "explicit_preserved_compatibility_ref": {
+    "path": "/private/tmp/family-restore-schedule-87b3ab4b90fe/compatibility-ref.json",
+    "sha256": "dd01000b324686726514593c042538cf3f16410634b1b3cf8fb4d58c2097f4f3"
+  },
+  "provisional_before_readiness_extension": {
+    "path": "/private/tmp/family-restore-schedule-87b3ab4b90fe/fixture-provisional-results.json",
+    "sha256": "ffb09536980a88a41086b16756b002a3a03a895a7e567b84dc228ef2849fa2ec"
+  },
+  "source_checkpoint_never_refreshes_recovery_lifetime": true,
+  "original_recovery_expires_at": "2026-12-21T12:09:00.431667Z",
+  "original_recovery_expired": true,
+  "recovery_source_files_unchanged": 412,
+  "recovery_source_readback": {
+    "path": "/private/tmp/family-restore-schedule-87b3ab4b90fe/recovery-source-readback.json",
+    "sha256": "642a0fb1a4d61505fb7981c69529a5f063a5d2068a79cfe2b153a860954f386c"
+  },
+  "all_fixture_owners_closed": true,
+  "retained_containers_preserved": true,
+  "hosted_calls": false,
+  "hosted_product_flows": 0,
+  "current_retained_public_versions": [
+    17
+  ],
+  "current_dispatcher_version": 37,
+  "current_provider_entry_qualified": false,
+  "current_live_execution_admitted": false,
+  "all_older_and_generic_provider_entries_still_refuse_current_image": true,
+  "retained_uploads_allowed": false,
+  "frontend_source_changed": false,
+  "unchanged_frontend_candidate_assets": 3863,
+  "source_publication": false,
+  "production_activation": false,
+  "Cloudflare_changed": false,
+  "Supabase_hosted_changed": false,
+  "consumed_originals_remain_failed": true,
+  "guards": {
+    "original_seconds": 600,
+    "credential_seconds": 300,
+    "distinct_incident_seconds": 120,
+    "API_seconds": 40,
+    "repause_seconds": 60,
+    "restore_seconds": 90,
+    "final_SQL_credential_reserve_seconds": 100,
+    "native_ordinary_seconds": 30,
+    "native_atomic_maximum_seconds": 120,
+    "Cloudflare_original_start_runway_seconds": 1800
+  },
+  "next": "B05d3c4c2b: qualify the exact independently returned retained/public17 and dispatcher37 read entry against complete metadata, runtime and seven source packages before a new hosted original. The restore/readiness/failure-return changes are locally qualified, not hosted end-to-end timing or product acceptance. The recovery snapshot expired2026-12-21T12:09:00.431667Z on its fixed six-hour clock; capture and qualify fresh recovery before execution, preserving all earlier backups. Refresh owner/MFA/Auth/native343/provider/runtime/Cloudflare/health facts, exact committed sources and the unchanged3863-asset candidate; require1800 seconds of original-start Cloudflare grant runway and sufficient complete-path credential margin. Bind a new action, nonce and checkpoint. Preserve600/300/120 original/credential/incident lifetimes,40/60 service/re-pause budgets, the single90-second restore budget from snapshot construction,100-second final SQL credential reserve,30-second ordinary/120-second atomic ceilings and every source, physical, catalog/history, policy and authority check. Never reset an armed deadline, revive closed owners, reuse consumed0bd00612 or earlier originals, or replay an uncertain write. Complete four protected-preview cohorts/fourteen flows, prior-preview restoration, normal service and full QA retirement before source publication or production activation. TREK v5.2.2 remains deferred. No outside-chat action is currently required."
+}

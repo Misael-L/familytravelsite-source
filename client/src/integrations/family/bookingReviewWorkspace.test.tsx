@@ -278,8 +278,10 @@ it('retained review recovery remains reachable after closing and reopening the d
   fireEvent.click(screen.getByRole('button', { name: 'common.close' }));
   await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Family booking proposals' })).toBeNull());
   fireEvent.click(screen.getByRole('button', { name: 'Family booking proposals' }));
-  await screen.findByRole('region', { name: 'Retained booking recovery' });
-  fireEvent.click(screen.getByRole('button', { name: 'Check original review result' }));
+  await screen.findByRole('region', { name: 'family.recovery.title' });
+  const inspect = await screen.findByRole('button', { name: 'Check original review result' });
+  await waitFor(() => expect(inspect).toBeEnabled());
+  fireEvent.click(inspect);
   await waitFor(async () => expect(await rows()).toEqual([]));
   expect(fixture.writes()).toHaveLength(1);
 });

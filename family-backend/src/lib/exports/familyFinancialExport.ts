@@ -1,4 +1,8 @@
 import {
+  exportTripIndex,
+  type ExportGraphReferences,
+} from "./exportReferences";
+import {
   checkedSettlementGovernanceExportGraph,
   SETTLEMENT_GOVERNANCE_EXPORT_TABLES,
 } from "./settlementGovernanceExport";
@@ -416,7 +420,10 @@ function checkedProvenance(
   }
 }
 /** Data reader only. Parsed history is never a current observation, write grant or replayable original. */
-export function parseFamilyFinancialExport(value: unknown) {
+export function parseFamilyFinancialExport(
+  value: unknown,
+  references?: ExportGraphReferences,
+) {
   bounded(value);
   const snapshot = object(structuredClone(value));
   requireValue(
@@ -468,15 +475,17 @@ export function parseFamilyFinancialExport(value: unknown) {
     }),
   );
   const expenses = normalizedExpenses(financial, trips);
+  const historyTrips = new Set(exportTripIndex(snapshot, references).keys());
   keyed(financial.trip_expense_versions_v1, ["trip_id"]);
   for (const row of financial.trip_expense_versions_v1)
     requireValue(
-      trips.has(expenseId(row.trip_id)) && boundedMinor(row.revision) >= 0n,
+      historyTrips.has(expenseId(row.trip_id)) &&
+        boundedMinor(row.revision) >= 0n,
     );
   keyed(financial.trip_expense_settlements, ["id"]);
   const settlementGovernanceEvidence =
     snapshot.schema_version === 10
-      ? checkedSettlementGovernanceExportGraph(snapshot, trips)
+      ? checkedSettlementGovernanceExportGraph(snapshot, historyTrips)
       : null;
   if (snapshot.schema_version !== 10)
     requireValue(
@@ -484,7 +493,7 @@ export function parseFamilyFinancialExport(value: unknown) {
     );
   const paymentGovernanceEvidence =
     snapshot.schema_version === 9 || snapshot.schema_version === 10
-      ? checkedPaymentGovernanceExportGraph(snapshot, trips)
+      ? checkedPaymentGovernanceExportGraph(snapshot, historyTrips)
       : null;
   if (snapshot.schema_version !== 9 && snapshot.schema_version !== 10)
     requireValue(
@@ -494,7 +503,7 @@ export function parseFamilyFinancialExport(value: unknown) {
     snapshot.schema_version === 8 ||
     snapshot.schema_version === 9 ||
     snapshot.schema_version === 10
-      ? checkedSettlementHistoryExportGraph(snapshot, trips)
+      ? checkedSettlementHistoryExportGraph(snapshot, historyTrips)
       : null;
   if (
     snapshot.schema_version !== 8 &&
@@ -507,7 +516,7 @@ export function parseFamilyFinancialExport(value: unknown) {
     snapshot.schema_version === 8 ||
     snapshot.schema_version === 9 ||
     snapshot.schema_version === 10
-      ? checkedPaymentHistoryExportGraph(snapshot, trips)
+      ? checkedPaymentHistoryExportGraph(snapshot, historyTrips)
       : null;
   if (
     snapshot.schema_version !== 7 &&
@@ -522,7 +531,7 @@ export function parseFamilyFinancialExport(value: unknown) {
     snapshot.schema_version === 8 ||
     snapshot.schema_version === 9 ||
     snapshot.schema_version === 10
-      ? checkedPaymentExportGraph(snapshot, trips)
+      ? checkedPaymentExportGraph(snapshot, historyTrips)
       : null;
   if (
     snapshot.schema_version !== 6 &&
@@ -541,7 +550,7 @@ export function parseFamilyFinancialExport(value: unknown) {
       recordedRate(row.exchange_rate);
     }
   }
-  checkedProvenance(financial, snapshot, trips);
+  checkedProvenance(financial, snapshot, historyTrips);
   const receiptEvidence =
     snapshot.schema_version === 3 ||
     snapshot.schema_version === 4 ||
@@ -560,11 +569,16 @@ export function parseFamilyFinancialExport(value: unknown) {
     snapshot.schema_version === 8 ||
     snapshot.schema_version === 9 ||
     snapshot.schema_version === 10
-      ? checkedFxExportGraph(snapshot, expenses, [
-          ...(paymentEvidence?.quoteIds ?? []),
-          ...(paymentHistoryEvidence?.quoteIds ?? []),
-          ...(paymentGovernanceEvidence?.quoteIds ?? []),
-        ])
+      ? checkedFxExportGraph(
+          snapshot,
+          expenses,
+          [
+            ...(paymentEvidence?.quoteIds ?? []),
+            ...(paymentHistoryEvidence?.quoteIds ?? []),
+            ...(paymentGovernanceEvidence?.quoteIds ?? []),
+          ],
+          references,
+        )
       : null;
   if (
     snapshot.schema_version !== 5 &&

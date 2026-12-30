@@ -1,0 +1,135 @@
+{
+  "format": "family.current343-retained20-qualified.v1",
+  "status": "local_qualified_fresh_hosted_original_pending",
+  "previous_source_commit": "d1b0f9f08a2fb430017011967d67e6fa78aa0340",
+  "previous_hosted_original": {
+    "source_commit": "d1b0f9f08a2fb430017011967d67e6fa78aa0340",
+    "failed": {
+      "path": "/private/tmp/family-retained17-managed-admission-qkzsuj65/live/original/failed.json",
+      "sha256": "16a54dde5e22491964dfeecf0305ea1c5e1d0970c72eca0554b2989b3f8c147d"
+    },
+    "return_receipt": {
+      "path": "/private/tmp/family-retained17-managed-admission-qkzsuj65/live/original/failure-return/complete.json",
+      "sha256": "ce04e775223db2b3bf5d180155feda8382394ee674b2092ae116188adb0421de"
+    },
+    "provider_postimage": {
+      "path": "/private/tmp/family-retained17-managed-admission-qkzsuj65/live/original/failure-return/provider-return/inert-provider-postimage.json",
+      "sha256": "0ec4de0d945a93723ba30906b67af036840c2a8815833b2a839ad7ecf0fce40d"
+    },
+    "diagnosis": {
+      "path": "/private/tmp/family-retained17-managed-admission-qkzsuj65/native-channel-diagnosis.json",
+      "sha256": "012a970d5d49529b6dc126b3e5205b77c04e00387a8d0e1213996932fb606d5c"
+    },
+    "outer_retirement": {
+      "path": "/private/tmp/family-retained17-managed-admission-qkzsuj65/outer-provider-retirement.json",
+      "sha256": "4173d93666f34584652726ca3a62af59f70fb11822e1191c546f1ab1462a62c5"
+    },
+    "failure": "Native CLI credential expired during repeated post-upload observations",
+    "original_stays_failed": true,
+    "three_new_functions_independently_source_verified": true,
+    "unused_permission_layers_returned": [
+      344,
+      345
+    ],
+    "normal343_restored": true,
+    "QA_disabled": true,
+    "QA_sessions": 0,
+    "Cloudflare_unchanged": true,
+    "temporary_Access_tokens": 0,
+    "temporary_Access_policies": 0,
+    "product_flows": 0
+  },
+  "provider_entry": {
+    "Edge_functions": 20,
+    "runtime_keys": 9,
+    "retained_version1_functions": [
+      "save-existing-trip-cover",
+      "save-new-trip-cover",
+      "verify-trip-cover-photo",
+      "verify-new-trip-cover-photo",
+      "dispatch-photo-downloads"
+    ],
+    "retained_uploads_allowed": false,
+    "remaining_uploads": [
+      "dispatch-family-exports"
+    ],
+    "runtime_pair_absent": true,
+    "source_verified": true
+  },
+  "changes": {
+    "native_readiness": "One repeatable-read observation retains the exact CLI/expiry, catalog, source, history, durable-preimage, physical identity and current-context checks",
+    "retained_observations": "Immutable verified entry receipts only; each actual write still requires fresh complete provider inventories, all retained source bytes and native readiness",
+    "old_original15_and_retained17_profiles_preserved": true,
+    "maintenance_window_seconds": 600,
+    "credential_lifetime_seconds": 300,
+    "source_guards_relaxed": false,
+    "originals_resumed": false
+  },
+  "validation": {
+    "unit_checks": 290,
+    "suites": 9,
+    "serial_regression": {
+      "path": "/private/tmp/family-current343-retained20-u1gupf19/serial-regression.json",
+      "sha256": "6813af09bae1de3e1787d58321372a50b4f3eca989edae4a3bab07ef3db505d2"
+    },
+    "native_checks": 20,
+    "retained20_provider_checks": 8,
+    "retained20_return_checks": 27,
+    "isolated_rehearsals": [
+      {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-a39ab6d3474b3c07/proof.json",
+        "sha256": "5ef91bc7ed4703b2fa8f6ce0940e010ef932b054428c0211a4f62b003db24bb4",
+        "provider_proof": {
+          "path": "/private/tmp/family-governance345-qa-auth-resume343-a39ab6d3474b3c07/known/providers/proof.json",
+          "sha256": "fd266721338c0d480a997a13cd7deabe5475ea26716ced73ac0710ab92bbe2d5"
+        },
+        "parent_checks": 15,
+        "provider_checks": 14
+      },
+      {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-77e011f77766f7e0/proof.json",
+        "sha256": "25ac732c8de10f16a74ef94b99805ee515464ad2215a8ba6e425c3671cb31e13",
+        "provider_proof": {
+          "path": "/private/tmp/family-governance345-qa-auth-resume343-77e011f77766f7e0/known/provider-return/proof.json",
+          "sha256": "4bd26e5272aadd29228ec602ac9d4a98b99931fea5e6bc068e18cf8f413153c2"
+        },
+        "parent_checks": 11,
+        "provider_checks": 9
+      },
+      {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-c9dcd1c0ccd8a4dc/proof.json",
+        "sha256": "5b2efdbd07a6778c63f20be546a0d42b7aa428c034e884aabb469d7ddc575206",
+        "provider_proof": {
+          "path": "/private/tmp/family-governance345-qa-auth-resume343-c9dcd1c0ccd8a4dc/known/provider-return/proof.json",
+          "sha256": "a05ad0e094dfc4ab005935d7865c0c966cf55ceb4da31000e96fb25549c01897"
+        },
+        "parent_checks": 10,
+        "provider_checks": 13
+      }
+    ],
+    "rejected_fixture": {
+      "path": "/private/tmp/family-current343-retained20-u1gupf19/rejected-unresolved-fixture.json",
+      "sha256": "a996583d7c01d709f5dea0e3cfcb244819f2b399b17707bb74d90b93d1f43ba4"
+    },
+    "rejected_fixture_reason": "A one-shot original dispatcher reply-loss injection also affected the independent restore; corrected only in the owned fixture and rerun",
+    "all286_preexisting_containers_preserved": true,
+    "real_local_retained_runtime_entries": 5,
+    "new_private_source_findings": 0
+  },
+  "current_source_files": {
+    "scripts/backend/governance343_provider_return.py": "e5d835fcccce6208c88eb9e546335f72009810ddfa67b1f1ea37f24d5e86ca15",
+    "scripts/backend/governance343_providers.py": "02b71d0c48f39fc6e001e7a39b21e0b09381d93049205d18fd2341c169b09620",
+    "scripts/backend/governance343_resume.py": "3f212b1dc48ab6cb36b5ba867781e73848a0133d4581fe97375aaa6d6578aa05",
+    "scripts/backend/governance343_resume.test.py": "b9b07e17b6e53d256ab591430507d4e4b430df9ad37a64453f145859089ec061",
+    "scripts/backend/governance343_retained17.test.py": "eeaea76a84c406521bec5bbd27755ec99f6387a7a4729ce1fc9dfc979e5da643",
+    "supabase/tests/governance343_provider_return_qualification.py": "7f27336b8a4aa9895802fff05cbd8b831f47b6e49465e95bb1c0520600e7bfaf",
+    "supabase/tests/governance343_providers_qualification.py": "b536511b92d6f9457664ae0a896e123b78aad1ed79058c7a485632e5b238b14f",
+    "scripts/backend/governance343_retained20.test.py": "f052d19ef55bcfb9fba5b390659314e500aef3cac301cbbf3c5c6ea67ef14207"
+  },
+  "new_hosted_original_started": false,
+  "product_acceptance": false,
+  "source_published": false,
+  "production_Cloudflare_activated": false,
+  "execution_ready": false,
+  "next": "B05d3c4c2b: readmit the exact committed source and frozen App artifact against the existing six-hour server-exported-snapshot recovery limit, refresh current owner/provider/native preimages and prepare a separate bounded retained20 managed original. Source-verify and retain all five inert version1 functions without uploading them again; only the original export dispatcher and runtime pair remain to change. Run the existing four-cohort/fourteen-flow protected-preview window, then independently verify normal health, actor retirement, zero sessions and prior-preview restoration. Preserve all failed originals, physical/source guards, the immutable600-second maintenance window and300-second credentials. Source publication and production activation remain pending; TREK v5.2.2 is deferred. No outside-chat action or additional backup approval is currently required."
+}

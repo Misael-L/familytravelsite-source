@@ -1,0 +1,154 @@
+{
+  "format": "family.b05c5c2b2b3c3b1-new-trip-original337-local.v1",
+  "unit": "B05c5c2b2b3c3b1",
+  "date": "2026-12-10",
+  "status": "local_tested",
+  "source_commit": "718961de948692e4acfe28cf5338fc95eceb8b59",
+  "execution_branch": "codex/fx-export-recovery",
+  "active_worktree": "/Users/Misael/.codex/worktrees/family-fx-export-recovery/FamilyTravelSite",
+  "local_schema": 337,
+  "production_schema_last_qualified": 306,
+  "source_sha256": {
+    "supabase/migrations/20261210204622_family_new_trip_originals.sql": "a4ca2e19219119d21205fbaf7176eb6108b4e5b567fac7bbdecfbb8ed5a4e6c6",
+    "supabase/rollback_family_new_trip_originals.sql": "b229f593ca446feca8dd5412b7b9b1c225151d3d007d7f1fbbfee0fda62cc8e0",
+    "supabase/tests/new_trip_original337_qualification.py": "1059c00bcd7b188f9dd3b3db24022ef8038890b13991de23f2176d8e86980fad"
+  },
+  "migration": {
+    "path": "/Users/Misael/.codex/worktrees/family-fx-export-recovery/FamilyTravelSite/supabase/migrations/20261210204622_family_new_trip_originals.sql",
+    "sha256": "a4ca2e19219119d21205fbaf7176eb6108b4e5b567fac7bbdecfbb8ed5a4e6c6"
+  },
+  "rollback": {
+    "path": "/Users/Misael/.codex/worktrees/family-fx-export-recovery/FamilyTravelSite/supabase/rollback_family_new_trip_originals.sql",
+    "sha256": "b229f593ca446feca8dd5412b7b9b1c225151d3d007d7f1fbbfee0fda62cc8e0"
+  },
+  "new_tables": 7,
+  "managed_export_version_unchanged": 22,
+  "local_original_archive_version_unchanged": 29,
+  "architecture": [
+    "Creation originals are normalized scalar records with separate requested countries, places and travelers, a one-to-one typed cover intent and an independent immutable private-cover resolution. Actor/Family/Person and global catalog relationships use foreign keys and supporting indexes; same-Family traveler integrity is enforced with composite keys. Provider metadata is referenced through its existing immutable fact identity rather than duplicated as JSON. No opaque original command copy or mutable session FK is stored.",
+    "Each original is assembled and sealed inside one transaction. Its sole allowed update changes unsealed to sealed without changing any other field. Child membership additions close at sealing, and a deferred whole-command reconstruction verifies the exact submitted JSONB hash once per original rather than once per child. Committed rows, child sets, outcomes and install metadata refuse rewriting/deletion/truncation. This removes quadratic validation for large requested rosters.",
+    "A strict bounded command carries the proposal-layer actor/session scope, explicit currency, civil dates or undated day count, complete sorted unique relationship sets and exactly one none/provider/image-manifest cover. Original-session execution uses current private/MFA membership/proposal authority, shared namespace serialization and fresh aggregate checks. Ordinary proposers receive no Direct metadata or Files permission. Verified external covers are selected atomically with the new Trip/proposal, while private image bytes are a later receipt-bound event.",
+    "Creation and private-cover acknowledgements remain distinct immutable outcomes. Exact retry returns the original creation receipt; later sign-ins may inspect or cancel their own original while execution refuses session rebinding. An already-created Trip is never cancelled by cancelling its pending image. Private completion requires the original session, same fresh creation revision, unreviewed proposal, exact manifest and registered same-Trip byte identity. Stale mutations, missing/wrong uploads, cross-Trip files and cancelled originals refuse instead of rebasing.",
+    "Legacy proposal receipts and typed originals exclude each other within the same actor/operation namespace. Pending image intent blocks existing proposal votes/decisions until applied or explicitly cancelled, then review resumes. The guard only examines proposal state visible to the current private Family member; raw foreign-Family vote refusals are identical whether an image is pending or absent. Old managed collectors refuse to omit the new history; complete export/reader preservation remains the next required unit. New public RPCs and all private tables/helpers remain closed to public roles. No frontend, hosted writer, new binary Edge or SDK admission is transferred from this SQL qualification."
+  ],
+  "validation": {
+    "actual_local_service_checks": 32,
+    "service_checks": [
+      "exact336_has_no_original_Family_Auth_or_media",
+      "new_tables_are_private_forced_RLS_and_APIs_are_default_closed",
+      "rollback_refuses_grant_and_integrity_trigger_drift",
+      "unused_return_restores_exact336_catalog_and_ledger",
+      "reinstallation_reproduces_exact_closed337_contract",
+      "invalid_shape_calendar_currency_travelers_provider_and_image_manifest_refuse_atomically",
+      "thousand_traveler_original_seals_once_and_reconstructs_without_quadratic_validation",
+      "ordinary_proposer_creates_exact_undated_spine_and_currency_without_Direct_edit",
+      "discarded_creation_reply_recovers_and_retries_one_exact_receipt_without_duplicates",
+      "verified_cover_is_atomic_with_creation_and_normalized_fact_identity",
+      "start_only_end_only_and_leap_range_keep_exact_calendar_intent",
+      "creation_cancellation_is_terminal_and_never_creates_a_Trip",
+      "four_real_HTTP_create_cancel_races_choose_one_terminal_original",
+      "legacy_and_typed_operation_namespaces_cannot_substitute_or_duplicate_receipts",
+      "legacy_New_Trip_upload_cannot_bind_a_typed_creation",
+      "raw_foreign_vote_refusal_does_not_disclose_whether_creation_cover_is_pending",
+      "private_manifest_is_reserved_but_incomplete_bytes_and_pending_review_refuse",
+      "lost_cover_reply_recovers_stable_creation_and_separate_same_Trip_image_outcome",
+      "registered_private_image_bytes_match_the_original_manifest",
+      "deferred_resolution_integrity_refuses_foreign_Trip_file_or_regressed_revision",
+      "stale_creation_cover_cannot_rebase_and_cancellation_keeps_the_created_Trip_and_releases_review",
+      "successor_inspects_and_cancels_exact_originals_without_resending_old_session_commands",
+      "lost_proposal_permission_still_allows_private_own_stop_and_inspection_without_creation",
+      "peer_and_foreign_accounts_cannot_inspect_or_cancel_another_actor_original",
+      "immutable_history_and_deferred_canonical_relations_refuse_rewrite_or_extra_members",
+      "older_export_collector_refuses_to_omit_New_Trip_history",
+      "used_return_refuses_without_erasing_originals_or_Trips",
+      "all_recorded_originals_and_acks_roundtrip_exactly_from_normalized_SQL_relations",
+      "revoked_real_session_cannot_inspect_using_an_unexpired_token",
+      "all_synthetic_sessions_and_nine_temporary_grants_retired",
+      "security_advisers_add_no_findings",
+      "all_frozen_sources_and_protected_source_metadata_preserved"
+    ],
+    "actual_service_proof": {
+      "path": "/private/tmp/family-new-trip337-c9f86b8d1ede9f18/proof.json",
+      "sha256": "4e01d3759325163773964418b53b6b46b476e26f35756eeb301057fd389e4ee4"
+    },
+    "owned_service_cleanup": {
+      "path": "/private/tmp/family-new-trip337-c9f86b8d1ede9f18/fixture/cleanup-proof.json",
+      "sha256": "5243b201679818bfb4717a7728db5202117584d2bb2c8ad63e3e2af8d62ff4f2"
+    },
+    "exact_command_and_ack_vectors": 16,
+    "rejected_input_cases": 28,
+    "real_HTTP_creation_cancellation_races": 4,
+    "maximum_requested_travelers_tested": 1000,
+    "thousand_traveler_original_seconds": 0.042368916096165776,
+    "migration_and_rollback": [
+      "real schema336→337 install with exact dependency metadata",
+      "changed RPC grants and canonical-integrity trigger refuse return",
+      "unused return restores exact336 catalog and ledger",
+      "reinstallation reproduces exact closed337 contract",
+      "return after retained originals refuses without erasing Trips or history"
+    ],
+    "real_authority_and_recovery": [
+      "ordinary child proposer creates an undated Trip and selected currency without Direct metadata edit",
+      "discarded committed replies recover exact creation and cover outcomes",
+      "verified provider fact selection is atomic with Trip/proposal creation",
+      "start-only, end-only and leap-date calendars preserve day count",
+      "same-actor legacy/typed operation substitution is refused atomically",
+      "pending cover refuses proposal decision; explicit cover cancellation releases review",
+      "a genuine owner header edit makes the original cover stale without rebasing",
+      "a later real sign-in inspects/cancels but cannot execute the old session",
+      "lost proposal permission still permits private own stop/inspection without creation",
+      "peer and foreign actors cannot inspect another actor original",
+      "raw foreign-Family vote refusals do not reveal pending private-cover state",
+      "server-revoked session refuses an intact unexpired JWT"
+    ],
+    "database_integrity": [
+      "private forced-RLS tables and closed API grants",
+      "normalized command/ack reconstruction and original hash equality for every recorded vector",
+      "immutable sealed originals, child sets and terminal outcomes",
+      "same-Family traveler and same-Trip retained image relationships",
+      "registered Storage bytes equal the requested manifest",
+      "old collectors refuse unsupported New Trip history"
+    ],
+    "logs": {
+      "genuine_service": {
+        "path": "/private/tmp/new-trip337-genuine.log",
+        "sha256": "be7823ae9a3015f4d853dfd3e8f7894f04aa03e2ebe939d47a9fbcd9225a83d1"
+      }
+    },
+    "source_scan": {
+      "path": "/private/tmp/family-new-trip337-code-source-scan.json",
+      "sha256": "4c2d753bbaf5f3bbf76cff72a3bf031f28ff524a2e49bb01f8de36de9a5b28ff"
+    },
+    "source_scan_findings": 0,
+    "source_scan_read_errors": 0,
+    "temporary_fixture_grants_retired": 9,
+    "synthetic_sessions_remaining": 0,
+    "owned_services_removed": true,
+    "protected_containers_preserved": 286,
+    "security_advisers_before": 1,
+    "security_advisers_after": 1,
+    "install_contract_sha256": "56498c2170a2b2e5097e000221470cb2057929b9ff8c5a857afae7ada9f384d5"
+  },
+  "qualification_limits": [
+    "All service requests use disposable real GoTrue/TOTP/PostgREST/Storage and exact local336→337 SQL. Synthetic Family, household, catalog and roster data are seeded through the established owned fixture model. Positive requests do not replace authorization code or weaken RLS. The stale competitor is a real authorized owner header RPC, and existing proposal decision behavior is exercised before and after resolving a pending cover.",
+    "Correct synthetic PNG magic/length/digest is inspected by the fixture, then only the synthetic service principal uploads it to actual Storage. This qualifies receipt-bound SQL registration and retained bytes; it does not qualify a new binary Edge, MIME decoder, client SDK boundary or browser flow. Those remain3c3b3/3c3c work.",
+    "The 1,000-traveler timing measures normalization, sealing, canonical reconstruction and terminal cancellation history; it is not a total large-Trip itinerary materialization benchmark. The API requires read-committed execution and shares existing aggregate/membership/policy lock conventions. Historical sessions are retained observations, not live-session capabilities.",
+    "Older managed exports deliberately refuse when a Family has these originals, including cancelled intents, until a complete preservation dialect and reader are qualified. New UI/local archive integration, pending image preservation, transport, provider tracking and compiled product acceptance remain unfinished. Neither3c3b nor the broader New Trip unit is complete.",
+    "No hosted migration, Edge deployment, Cloudflare/source publication, backup-drive content or real Family/Auth/media setting changed. This is a SQL-only batch; no new client TypeScript, lint or compiled-browser qualification is claimed. The earlier setup trials were discarded and cleaned; the receipt binds the final frozen candidate and complete successful fixture."
+  ],
+  "atomic_creation_SQL_qualified": true,
+  "receipt_bound_cover_SQL_qualified": true,
+  "managed_export_complete": false,
+  "new_binary_Edge_qualified": false,
+  "SDK_boundary_qualified": false,
+  "New_Trip_UI_qualified": false,
+  "durable_client_creation_recovery_qualified": false,
+  "provider_tracking_qualified": false,
+  "compiled_product_acceptance": false,
+  "hosted_execution_admission_enabled": false,
+  "hosted_changes": false,
+  "Cloudflare_changes": false,
+  "source_published": false,
+  "backup_drive_changes": false,
+  "next": "B05c5c2b2b3c3b2: complete requester-owned managed-export preservation and a strict preserve-only reader for the new normalized creation originals, cover manifests/resolutions and referenced actor/catalog/provider/private-file identities. The schema337 collector guard currently refuses older exports for a Family with these originals, so no writer admission may precede complete preservation. Then3c3b3 qualifies the inspected new-creation binary cover Edge and exact SDK command/outcome boundary, followed by3c3c durable New Trip draft/image originals, verified picker and cold recovery across close/reload/later sign-in. Do not route new originals through legacy URL-only creation, discard an uncertain request or rebind its session. Provider tracking3d, exact compiled desktop/phone cover acceptance3e, restricted public hotlinks, invitations, sharing, governance and fresh recovery/coordinated rollout remain before B06. Production remains last-qualified306;307–337 are local. TREK v5.2.2/native remains deferred. No outside-chat action is needed now."
+}

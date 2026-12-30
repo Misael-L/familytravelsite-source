@@ -168,6 +168,7 @@ apiClient.interceptors.response.use(
       return response
     },
     async (error) => {
+      if (axios.isCancel(error) || error?.code === 'ERR_CANCELED') return Promise.reject(error)
       // CF Access / Pangolin / similar: cross-origin redirect from /api/* surfaces
       // as a CORS error with no response object. Probe the health endpoint to
       // distinguish a proxy auth challenge from a genuine outage. If the server
@@ -389,7 +390,7 @@ export const tripsApi = {
   delete: (id: number | string) => apiClient.delete(`/trips/${id}`).then(r => r.data),
   uploadCover: (id: number | string, formData: FormData) => postMultipart(`/trips/${id}/cover`, formData),
   searchCoverImages: (query: string) => apiClient.get('/trips/cover-images/search', { params: { query } }).then(r => r.data),
-  search: (q: string): Promise<TripSearchResponse> => apiClient.get('/trips/search', { params: { q } }).then(r => r.data),
+  search: (q: string, signal?: AbortSignal): Promise<TripSearchResponse> => apiClient.get('/trips/search', { params: { q }, signal }).then(r => r.data),
   archive: (id: number | string) => apiClient.put(`/trips/${id}`, { is_archived: true }).then(r => r.data),
   unarchive: (id: number | string) => apiClient.put(`/trips/${id}`, { is_archived: false }).then(r => r.data),
   getMembers: (id: number | string) => apiClient.get(`/trips/${id}/members`).then(r => r.data),

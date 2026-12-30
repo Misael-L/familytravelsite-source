@@ -1,0 +1,85 @@
+{
+  "format": "family.b05c4b-active-ranking327-local.v1",
+  "date": "2026-12-10",
+  "unit": "B05c4b",
+  "status": "local_tested",
+  "source_commit": "9467a7ece636d83f4b4eee0197a24276f85c0d01",
+  "repository_migration_count": 327,
+  "new_Supabase_migrations": 0,
+  "production_last_qualified_schema": 306,
+  "implementation": {
+    "shared_selector": "Family GET /trips/active and the saved-list repository fallback use pickActiveTrip, sharing sortTripsByRelevance with the actual dashboard and existing widget selection helpers.",
+    "date": "The viewer local civil date comes from localIsoDate after the asynchronous list/cache read. UTC rollover and reads spanning local midnight do not choose a different day from the dashboard.",
+    "ranking": "Running Trips by earliest start, then upcoming by earliest start, then past by most recent start, then undated. Equal dates use canonical Family UUIDs when supplied, otherwise trip IDs, rather than query/cache arrival order.",
+    "fallback": "Startup retains the existing past/undated fallback. A dashboard hero still requires a running/upcoming Trip. Archived candidates are excluded, and an empty active list returns null.",
+    "preservation": "Selection does not edit dates, reorder its input array, write cache rows, replay retained work or grant access. The existing read-session/source fences and HTTP-refusal behavior remain in place; aborted Family requests cannot return a late selection."
+  },
+  "validation": {
+    "focused_regression_tests": 219,
+    "test_files": 12,
+    "shared_selector_tests": 10,
+    "Family_adapter_dashboard_Dexie_tests": 14,
+    "timezone_runs": [
+      {
+        "timezone": "Pacific/Kiritimati",
+        "fixture_offset": "UTC+14",
+        "tests_passed": 14
+      },
+      {
+        "timezone": "America/Los_Angeles",
+        "fixture_offset": "UTC-07 during August fixture",
+        "tests_passed": 14
+      }
+    ],
+    "timezone_executions_repeat_the_same_14_tests": true,
+    "client_TypeScript": true,
+    "lint_errors": 0,
+    "lint_warnings": 8,
+    "actual_App_startup_regressions": true,
+    "existing_widget_selection_regressions": true,
+    "source_scoped_Dexie_logic": true,
+    "private_source_scan_hits": 0,
+    "genuine_Supabase_services_started": 0,
+    "hosted_mutations": 0
+  },
+  "source_sha256": {
+    "client/src/integrations/family/activeTripRanking.test.ts": "137c59b23e40dca00e39d7412260ca303113dd6a874b17d7b7dff66dbaf6cbdb",
+    "client/src/integrations/family/applicationHandler.ts": "612062d1c2f0cc2ba5e38796982bf1eab59eab0ece0439e65c9336a7742ab509",
+    "client/src/repo/tripRepo.ts": "6d129b0f273cb289155edae6553094f5f995edb46bf9cec7cbd9441db795ca65",
+    "client/src/utils/heroTrip.test.ts": "095263936ae5dcab96b9962b898f78ec67c344d56c8d09a0a123f4acf1bea35a",
+    "client/src/utils/heroTrip.ts": "fdf942f60721d7da4acc1e3fd105a70c982f902fa89bebfa02a4b092a36eb201"
+  },
+  "validation_logs": {
+    "regressions": {
+      "path": "/private/tmp/ranking327-regressions.log",
+      "sha256": "46e109cb3e22f162bfbd3addbfd16802c59868dd5a2a9da3e33a3f178dba803e"
+    },
+    "UTCplus14": {
+      "path": "/private/tmp/ranking327-utcplus14.log",
+      "sha256": "1574f99fe77fd9801a7796ee6e39dad2ab81f2793d15fd75045c4b1452111e79"
+    },
+    "Los_Angeles": {
+      "path": "/private/tmp/ranking327-utcminus7.log",
+      "sha256": "3f94e14fe31ae9da1f7c453c33d14e1ece598a3d34c2bdebf4917f265766c884"
+    },
+    "client_TypeScript": {
+      "path": "/private/tmp/ranking327-client-ts.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lint": {
+      "path": "/private/tmp/ranking327-lint.json",
+      "sha256": "7d2510fa8d10d50bfbd017c1936d0c1c4bdcaf5b139998319b5054166eb2b4d1"
+    }
+  },
+  "limits": [
+    "Focused local Vitest verification of the Family application adapter, dashboard helper, repositories and startup components. Controlled list/refusal observations and fake-indexeddb exercise the real Dexie/session logic; these are not genuine Supabase or real-browser offline checks.",
+    "Existing native widget helper tests are regressions only and do not admit or qualify the official native client.",
+    "Exact compiled desktop/phone bundle and discovery acceptance remains B05c4d after scoped search. Earlier compiled artifacts remain qualified only for their recorded source bytes.",
+    "No Supabase schema/Auth/Storage/Edge change, source publication, Cloudflare upload/activation or production QA."
+  ],
+  "hosted_calls": false,
+  "production_changed": false,
+  "execution_ready": false,
+  "exact_compiled_website_qualified": false,
+  "next": "B05c4c: implement scoped canonical and retained-place Trip search against Family identity and visibility, including archived Trips and complete bounded results. B05c4d then qualifies the combined exact compiled desktop/phone bundle and discovery flow. B05c5 sharing/invitations, B05c6 combined lifecycle/governance and B05d fresh recovery/coordinated rollout remain before B06. Production remains last-qualified schema306; migrations307-327 are staged only. TREK v5.2.2/native work stays deferred. No outside-chat action is needed now."
+}

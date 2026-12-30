@@ -58,7 +58,7 @@ const schema = completeTripEnvelopeBase
 export type CompleteTripV4Data = z.infer<typeof dataSchema>;
 export type CompleteTripV4 = z.infer<typeof schema>;
 export type StoredCompleteTrip =
-  CompleteTripEnvelope | CompleteTripV4 | import('./completeTripV5').CompleteTripV5;
+  CompleteTripEnvelope | CompleteTripV4 | import('./completeTripV5').CompleteTripV5 | import('./completeTripV6').CompleteTripV6;
 export type CompleteTripV4Expected = {
   source: string;
   scope: PlannerScope;

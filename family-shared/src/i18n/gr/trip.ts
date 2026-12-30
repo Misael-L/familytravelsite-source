@@ -155,5 +155,15 @@ const trip: TranslationStrings = {
   'trip.governance.status.skipped': 'skipped',
   'trip.explore.detail.showDisplay': 'Εμφάνιση εικόνας προεπισκόπησης',
   'trip.explore.detail.viewOriginal': 'Προβολή πρωτοτύπου',
+  'trip.metadata.expired': 'Αυτός ο επεξεργαστής ταξιδιού έχει κλείσει. Κλείστε τον και ανοίξτε τον ξανά για να συνεχίσετε.',
+  'trip.metadata.saved': 'Αποθηκεύτηκε. Τα τρέχοντα στοιχεία του ταξιδιού ανανεώθηκαν.',
+  'trip.metadata.readOnly': 'Τα στοιχεία του ταξιδιού είναι μόνο για ανάγνωση εδώ.',
+  'trip.metadata.refresh': 'Ανανέωση στοιχείων ταξιδιού',
+  'trip.metadata.reviewCover': 'Έλεγχος αλλαγής εξωφύλλου',
+  'trip.metadata.reviewHeader': 'Έλεγχος στοιχείων ταξιδιού',
+  'trip.metadata.clearCover': 'Αφαίρεση εικόνας εξωφύλλου',
+  'trip.metadata.privateCover': 'Έχει επιλεγεί ιδιωτική εικόνα εξωφύλλου.',
+  'trip.metadata.selectedPhoto': 'Επιλεγμένη φωτογραφία',
+
 };
 export default trip;

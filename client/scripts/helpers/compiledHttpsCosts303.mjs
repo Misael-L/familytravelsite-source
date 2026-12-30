@@ -29,8 +29,9 @@ const mime = {
   '.webp': 'image/webp',
 };
 export async function artifactServers(input, contract = 'schema303-preview') {
-  assert(['schema303-preview', 'schema305-production'].includes(contract));
-  const production = contract === 'schema305-production';
+  assert(['schema303-preview', 'schema305-production', 'schema308-trip-lifecycle'].includes(contract));
+  const production = contract !== 'schema303-preview';
+  const lifecycle = contract === 'schema308-trip-lifecycle';
   const policy = JSON.parse(await readFile(new URL('../../corePrimaryProfiles.json', import.meta.url), 'utf8'));
   assert.equal(hash(Buffer.from(input.api)), policy.originSha256);
   assert.equal(hash(Buffer.from(input.site)), production ? policy.productionSiteSha256 : policy.previewSiteSha256);
@@ -38,7 +39,11 @@ export async function artifactServers(input, contract = 'schema303-preview') {
   const root = await realpath(input.artifact);
   assert(
     root.startsWith(
-      production ? '/private/tmp/family-https-costs305-build-' : '/private/tmp/family-https-costs303-build-'
+      lifecycle
+        ? '/private/tmp/family-https-trip-lifecycle308-build-'
+        : production
+          ? '/private/tmp/family-https-costs305-build-'
+          : '/private/tmp/family-https-costs303-build-'
     ) && root.endsWith('/source/client/dist')
   );
   for (const [name, digest] of Object.entries(input.manifest))

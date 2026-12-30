@@ -1,0 +1,217 @@
+{
+  "format": "family.governance343-service-completion-v23-entry.v1",
+  "complete": true,
+  "source_commit": "a505c530bd12df76b42b3c0e1eb5fb3d209b49f1",
+  "acknowledgement_source_commit": "9a49de4afda74d04e810ad882bcf6fe498d2b283",
+  "source_files": 888,
+  "source_manifest": {
+    "path": "/private/tmp/family-service-completion-ack-ab7cca11bdd6/candidate-source.json",
+    "sha256": "dad1d925d1b95b76e49abeb3b1286ea7c43a2cfe34d9da2ff0408e4dc46a3151"
+  },
+  "unit_tests": 281,
+  "unit_suites": 7,
+  "unit_results": [
+    {
+      "path": "/private/tmp/family-service-completion-ack-ab7cca11bdd6/unit-results.json",
+      "sha256": "b10787c212c57f48b0943c8c045913899e465fbdac9af556c508b0c0c7982db2"
+    },
+    {
+      "path": "/private/tmp/family-service-completion-ack-ab7cca11bdd6/profile-unit-results.json",
+      "sha256": "326179757f89c6cc10daeb5ab18282da2aea2ddf543932b007863e340792eda6"
+    }
+  ],
+  "owned_local_rehearsals": 4,
+  "local_results": {
+    "complete": true,
+    "observed_entry": {
+      "path": "/private/tmp/family-service21-restore-stop-555a20a8d7c2/provider-source-readback-74d1dba41a60/provider-current-private.json",
+      "sha256": "50956f03161745a9318e6d66f6d6361c49dde068ee22510578d82932c64b376e",
+      "copied_fields": [
+        "version"
+      ],
+      "synthetic_identities_and_services": true
+    },
+    "rows": [
+      {
+        "mode": "normal",
+        "entry": "v23-d49",
+        "passed": true,
+        "complete": true,
+        "cleanup_complete": true,
+        "protected_containers_preserved": true,
+        "seconds": 299.741406166926,
+        "stage": "/private/tmp/family-governance345-qa-auth-resume343-964aabac64309922",
+        "proofs": [
+          {
+            "path": "/private/tmp/family-governance345-qa-auth-resume343-964aabac64309922/proof.json",
+            "sha256": "f8f94e888f29fa650b0322814ec510152a1cbddef39a86a75421e43981c22071"
+          },
+          {
+            "path": "/private/tmp/family-governance345-qa-auth-resume343-964aabac64309922/known/provider-return/restore-timing-proof.json",
+            "sha256": "5fb30617533d9d44cccc3e212ab0ad80c2eda756647916eb1ad43dc56cec858c"
+          },
+          {
+            "path": "/private/tmp/family-governance345-qa-auth-resume343-964aabac64309922/known/provider-return/reopen-catalog-proof.json",
+            "sha256": "69e2975315495bd7cb7203e3859c9c5a12512e4717169e782a945dd3cdb52402"
+          },
+          {
+            "path": "/private/tmp/family-governance345-qa-auth-resume343-964aabac64309922/known/provider-return/reopen-statement-boundaries.json",
+            "sha256": "73cfe76c2464270934b5bd0b35b4389f54c0fe4e56c390a48827201d8d1c9935"
+          }
+        ],
+        "hosted_calls": false
+      },
+      {
+        "mode": "lost-final",
+        "entry": "v23-d49",
+        "passed": true,
+        "complete": true,
+        "cleanup_complete": true,
+        "protected_containers_preserved": true,
+        "seconds": 206.02723004110157,
+        "stage": "/private/tmp/family-governance345-qa-auth-resume343-6a50886166e9a7bb",
+        "proofs": [
+          {
+            "path": "/private/tmp/family-governance345-qa-auth-resume343-6a50886166e9a7bb/proof.json",
+            "sha256": "9d18cd61d0a9289fe136b550db7b33ee7a990a286e8ebb83d37b55196b4d86f1"
+          },
+          {
+            "path": "/private/tmp/family-governance345-qa-auth-resume343-6a50886166e9a7bb/known/provider-return/restore-timing-proof.json",
+            "sha256": "492b6aa9c1025cafa546c77e1d804378a485e58ecf82fba4660b4f0b17ae6839"
+          },
+          {
+            "path": "/private/tmp/family-governance345-qa-auth-resume343-6a50886166e9a7bb/known/provider-return/reopen-catalog-proof.json",
+            "sha256": "1e1118e41828c8075f4238d926dfcdbe9b522a95ffeacf15e1289f64b2f4064f"
+          }
+        ],
+        "hosted_calls": false
+      },
+      {
+        "mode": "combined-return",
+        "entry": "v23-d49",
+        "passed": true,
+        "complete": true,
+        "cleanup_complete": true,
+        "protected_containers_preserved": true,
+        "seconds": 239.88556991703808,
+        "stage": "/private/tmp/family-governance345-qa-auth-resume343-0d2628dbafda5d81",
+        "proofs": [
+          {
+            "path": "/private/tmp/family-governance345-qa-auth-resume343-0d2628dbafda5d81/proof.json",
+            "sha256": "f245aaf812d47621509f7b284ac63323f81a8351c50d754413615b380dd6b024"
+          },
+          {
+            "path": "/private/tmp/family-governance345-qa-auth-resume343-0d2628dbafda5d81/known/provider-return/restore-timing-proof.json",
+            "sha256": "e88e3f6155036698e320a1ca7385336b87e17064b58630dfdc43d7b8ceadcd8a"
+          }
+        ],
+        "hosted_calls": false
+      },
+      {
+        "mode": "partial-runtime",
+        "entry": "v23-d49",
+        "passed": true,
+        "complete": true,
+        "cleanup_complete": true,
+        "protected_containers_preserved": true,
+        "seconds": 124.31953208288178,
+        "stage": "/private/tmp/family-governance345-qa-auth-resume343-27c2f064b74f7b9b",
+        "proofs": [
+          {
+            "path": "/private/tmp/family-governance345-qa-auth-resume343-27c2f064b74f7b9b/proof.json",
+            "sha256": "15ca210679290465aaa6e7198eda774a46326e373efa9a8237dfcacd607c86b3"
+          }
+        ],
+        "hosted_calls": false
+      }
+    ]
+  },
+  "acknowledgement_review": {
+    "complete": true,
+    "new_production_methods": [
+      "provider_acknowledged",
+      "Operator.acknowledged"
+    ],
+    "only_existing_call_change": "Attempt.run: parent ready -> acknowledged",
+    "every_existing_actual_write_and_live_readiness_method_AST_unchanged": true,
+    "all_deadlines_unchanged": true,
+    "legacy306_345_source_unchanged": true,
+    "unit_tests": 155
+  },
+  "profile_review": {
+    "complete": true,
+    "only_new_production_profile": "v23-d49",
+    "all_old_profile_predicates_and_methods_AST_identical_after_removing_new_entry": true,
+    "unknown_and_future_entries_still_refused": true,
+    "actual_deployment_and_runtime_write_methods_unchanged": true
+  },
+  "private_source_scans": [
+    {
+      "complete": true,
+      "changed_and_new_files": [
+        "scripts/backend/governance343_execution.py",
+        "scripts/backend/governance343_execution.test.py",
+        "scripts/backend/governance343_service_window.py",
+        "scripts/backend/governance343_service_window.test.py"
+      ],
+      "new_private_source_findings": 0,
+      "existing_finding_source_lines_and_multiplicity_preserved": true
+    },
+    {
+      "complete": true,
+      "changed_and_new_files": [
+        "scripts/backend/governance343_providers.py",
+        "scripts/backend/governance343_recovered23_dispatcher49.test.py",
+        "supabase/tests/governance343_combined_failure_return_qualification.py",
+        "supabase/tests/governance343_coordinated_qualification.py",
+        "supabase/tests/governance343_provider_return_qualification.py",
+        "supabase/tests/governance343_recovered23_dispatcher49_qualification.py",
+        "supabase/tests/governance343_reopen_catalog_qualification.py",
+        "supabase/tests/governance343_restore_timing_qualification.py",
+        "supabase/tests/governance343_service_window_qualification.py"
+      ],
+      "new_private_source_findings": 0,
+      "existing_finding_source_lines_and_multiplicity_preserved": true
+    }
+  ],
+  "recovery_source_continuity": {
+    "complete": true,
+    "recovery_source_files": 412,
+    "all_fixed_recovery_source_bytes_unchanged": true,
+    "clock_extended": false,
+    "snapshot_exported_at": "2026-12-21T19:02:54.271971+00:00",
+    "expires_at": "2026-12-22T01:02:54.271971+00:00"
+  },
+  "previous_checkpoint": {
+    "path": "/Volumes/FamilyTravel Backup/pre-files249-cutover-20261204/recovery-94e17f5ba5c398f6195988ca9820a363/native-observation-8d4f094e0-fbc7f573/receipt.json",
+    "sha256": "ca497fc8997089e09b2dedb130b475859d3733af4c2ea13d7e961004f06de0a0"
+  },
+  "local_call_costs": {
+    "path": "/private/tmp/family-service-completion-ack-ab7cca11bdd6/local-call-costs.json",
+    "sha256": "2b09fc910dbfa7b2f61be8fa7ca7b6cd268fb78568a59be7806db71753a8f6c5"
+  },
+  "rejected_unit_run": {
+    "path": "/private/tmp/family-service-completion-ack-ab7cca11bdd6/rejected-profile-unit-redacted.json",
+    "sha256": "7480a1ee8606067a1b50eba8809ae9970bb080d700f77ebffbad2f0b86ea2459"
+  },
+  "documentation_review": {
+    "path": "/private/tmp/family-service-completion-ack-ab7cca11bdd6/documentation-review.json",
+    "sha256": "c6854a50a364630c3b97784a2f280f01070e03a4980fac8d53804fea105f617c"
+  },
+  "provider_entry_locally_qualified": "v23-d49",
+  "provider_facts_require_fresh_read_before_hosted_action": true,
+  "all_existing_write_and_live_readiness_methods_unchanged": true,
+  "all_deadline_caps_and_reserves_unchanged": true,
+  "all_local_owners_closed": true,
+  "historical_redundant_service_parent_cycle_seconds": 14.700627088546753,
+  "hosted_savings_measured": false,
+  "hosted_reopening_timing_qualified": false,
+  "remaining_final_SQL_reserve_seconds": 100,
+  "managed_product_flows": 0,
+  "hosted_calls": false,
+  "source_published": false,
+  "production_frontend_activation": false,
+  "execution_ready": false,
+  "user_manual_action_required": false,
+  "recorded_at": "2026-12-21T21:32:56.064968+00:00"
+}

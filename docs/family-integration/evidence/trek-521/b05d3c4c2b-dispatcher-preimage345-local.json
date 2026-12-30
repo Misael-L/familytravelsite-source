@@ -1,0 +1,271 @@
+{
+  "format": "family.b05d3c4c2b-dispatcher-preimage345-local.v1",
+  "recorded_at": "2026-12-14T06:50:28.413347+00:00",
+  "unit": "B05d3c4c2b",
+  "unit_complete": false,
+  "component": "durable_original_dispatcher_source_artifact",
+  "component_complete": true,
+  "source_commit": "c31dc92a7a14861f34575f540470aee20ca9308b",
+  "focused_tests": 414,
+  "new_preimage_tests": 22,
+  "owned_service_checks": 43,
+  "owned_scenarios": 2,
+  "owned_cleanup_complete": true,
+  "protected_containers_preserved": 286,
+  "owned_QA_globally_retired": true,
+  "owned_QA_sessions": 0,
+  "original_dispatcher_source_capture_qualified": true,
+  "capture_precedes_original_dispatcher_write": true,
+  "stopped_binding_includes_all_original_source_references": true,
+  "private_source_reload_after_QA_and_journal_closure_qualified": true,
+  "restoration_source_JWT_layout_verification_qualified": true,
+  "restoration_transport_qualified": false,
+  "restoration_compilation_and_runtime_qualified": false,
+  "runtime_delta_removal_qualified": false,
+  "normal_service_reopening_qualified": false,
+  "full_recovery_coordinator_qualified": false,
+  "business_migrations_replayed": false,
+  "extra_provider_restoration_writes": 0,
+  "hosted_calls": false,
+  "hosted_changes": false,
+  "actual_managed_product_acceptance": false,
+  "source_published": false,
+  "execution_ready": false,
+  "user_outside_chat_action_needed": false,
+  "evidence": "docs/family-integration/evidence/trek-521/b05d3c4c2b-dispatcher-preimage345-local.json",
+  "status": "local_tested",
+  "next": "B05d3c4c2b: use the newly sealed original dispatcher artifact to qualify provider restoration transport and its compilation/dependency contract, exact runtime-delta removal or independently qualified continuation, then normal-service coordinator recovery. The artifact and constructed restoration verification do not admit a provider write or prove restored runtime behavior. Preserve failed owners, uncertain requests, business307..343, original receipts and private media without replay. Keep the306-only factory closed to343. Then prepare a fresh original hosted window with the retained canary, current reserves and refreshed native/Edge/runtime/Workers/Access preimages; qualify all four managed cohorts, final health, three QA retirements, owned Access retirement and prior-preview restoration before production/B05d3c4c3. TREK v5.2.2/native remains deferred.",
+  "changes": [
+    "Close the missing-source recovery gap: the original installer previously read complete dispatcher source but retained only its hash. Before the first update of the existing dispatcher, seal a private source artifact containing every bounded textual file plus original metadata, entrypoint/import map, JWT configuration and source hashes.",
+    "Bind the artifact to the exact project, nonce, native/installation plan, original dispatcher metadata and preimage source commitment. Sync every file and directory and write the manifest last. Source capture or sync failure stops the original installer before the dispatcher write intent or provider POST; partial artifacts remain preserved and cannot be overwritten by retry.",
+    "Keep complete source references in stopped provider bindings after a dispatcher update is dispatched. Reload independently after the old provider code is replaced, the original journal closes and QA is retired. Reject changed/missing/extra files, aliases, unsafe paths, permissions, target/source bindings and digest/size drift. Retain legitimate empty source files.",
+    "Prepare a bounded source-restoration multipart payload and verify exact restored source/JWT/layout plus same function identity and the next provider version. A restoration is a new deployment version; it does not roll provider metadata backward. Packaging and constructed verification issue no provider writes or execution admission."
+  ],
+  "verification": {
+    "unit_results": [
+      {
+        "path": "scripts/backend/governance345_return_inspection.test.py",
+        "exit_code": 0,
+        "tests": 28,
+        "source_sha256": "7935b948b21972a65cc637538747f0196f56470e08e9ecf13208eeb6a3ce8baa",
+        "log_sha256": "659172ca24adefd07ce3af112167456a052662c07d0ece74b9f6af79e14c9bbc"
+      },
+      {
+        "path": "scripts/backend/governance345_provider_containment.test.py",
+        "exit_code": 0,
+        "tests": 24,
+        "source_sha256": "f7d792dbee35bdceb8c67ccb28fdc3c1157bba9e89e7a18435c70affe0c4814d",
+        "log_sha256": "00a0f5d2e059f2683f94027f9634aa2797c61256b860c3cf0f9fdf43ac553932"
+      },
+      {
+        "path": "scripts/backend/governance345_early_edge_return.test.py",
+        "exit_code": 0,
+        "tests": 22,
+        "source_sha256": "fe48c9c38de13dafc82e910a7b91d0da98e63d3c6105b6bb02501b7219f1e649",
+        "log_sha256": "4e1861f77fcd1ffe2b7906c4d3123c08ff3219ff9afb63e1a50255383a181313"
+      },
+      {
+        "path": "scripts/backend/governance345_provider_inspection.test.py",
+        "exit_code": 0,
+        "tests": 39,
+        "source_sha256": "47435ce76871dfb8be236f02b8a8b6c6e6e6ca8b881d42c54cc988bd70b42260",
+        "log_sha256": "9801b7d10b9f9b012df9b46ace6bb8b0a143a9ff00344cb1590b08f05927d4c4"
+      },
+      {
+        "path": "scripts/backend/governance345_committed_return.test.py",
+        "exit_code": 0,
+        "tests": 31,
+        "source_sha256": "6c2f42a0f54227c743f116295702319288c1410dbe44b277523262dd5a82f740",
+        "log_sha256": "eaafed7bfe46e2b6d375d18e45d0246a797aedb4d3ed740ddd74b1ee64c6d22b"
+      },
+      {
+        "path": "scripts/backend/governance345_service_window.test.py",
+        "exit_code": 0,
+        "tests": 30,
+        "source_sha256": "316c1670d46648fef6fcf97cc7dc5c63db20dbeb87068b978e6910fa9c68684b",
+        "log_sha256": "9f661ed25fe6dec32822e380fc9396f31f94bec8a519883d8d405f597612a577"
+      },
+      {
+        "path": "scripts/backend/governance345_service_recovery.test.py",
+        "exit_code": 0,
+        "tests": 24,
+        "source_sha256": "8f5c8b772a17f1a2d48c153d7f64abd6080da052c650592bea59dc1219678f16",
+        "log_sha256": "d927af04b652d28ea380ddb453d801180e5734fc6620513b2d1137ded91673f8"
+      },
+      {
+        "path": "scripts/backend/governance345_untouched_return.test.py",
+        "exit_code": 0,
+        "tests": 32,
+        "source_sha256": "bea30b0c3eb4f56cb103497ff50b402f82a1a734b37dff48031a4e60e1d98ecf",
+        "log_sha256": "0f698d80c420b2bc59acd1c798b407d6cddf8f3436881186a36e7da160556c61"
+      },
+      {
+        "path": "scripts/backend/governance345_execution.test.py",
+        "exit_code": 0,
+        "tests": 29,
+        "source_sha256": "779985db0eb118fd17d19e86ff78704a3dfe862fccff5e8fa91d751b8691ae71",
+        "log_sha256": "60f49a63e47fdb28a87b42b507b3e3681418e7a04d2c2266bcd33d30d413b941"
+      },
+      {
+        "path": "scripts/backend/governance345_coordinator.test.py",
+        "exit_code": 0,
+        "tests": 20,
+        "source_sha256": "be5f1806d7151f0eecb8115f59c73c67002285e90fbb28a14d5f1727ac12e938",
+        "log_sha256": "82319269d6c9861f3af33e1b59e0125c4a2c57a7baebc2a41189ca26bf0a00ae"
+      },
+      {
+        "path": "scripts/backend/governance345_transition.test.py",
+        "exit_code": 0,
+        "tests": 10,
+        "source_sha256": "f959aaa599773ba291c74f7a183d405c30149bdd7e14027fda432a759dcc4015",
+        "log_sha256": "78e2157f33307116d67e932868681cafa97cc3296f101158eab9a1bd7d825d9d"
+      },
+      {
+        "path": "scripts/backend/governance345_handoff.test.py",
+        "exit_code": 0,
+        "tests": 10,
+        "source_sha256": "5ea3aa319d415e51f2cce8fef0ee0ee1f69ab389b9c6aff3424e179cc1a302da",
+        "log_sha256": "aec8242ed6eef2d2457b7d0e87b049d355ad79b5f4e0388494678d49da8c8e00"
+      },
+      {
+        "path": "scripts/backend/governance345_edges.test.py",
+        "exit_code": 0,
+        "tests": 25,
+        "source_sha256": "3b8a0681ef490262dd4056f51c821cabd76814cf1a342ac168e61c89886a893c",
+        "log_sha256": "1e8e0ec6fc797532e794db0661433cd6993efd5075f6c2954bdd17a545bc5bb1"
+      },
+      {
+        "path": "scripts/backend/governance345_runtime.test.py",
+        "exit_code": 0,
+        "tests": 20,
+        "source_sha256": "13bdf12485cc7d55204bb828d8d85398b7869764e5f6461292c00567668d5b9b",
+        "log_sha256": "2ef2a115b434fcfa7eb0279d8f57545d7184075ce2e996694d9f23f4e6eeb3e7"
+      },
+      {
+        "path": "scripts/backend/governance345_return_reconstruction.test.py",
+        "exit_code": 0,
+        "tests": 23,
+        "source_sha256": "7e7aa918ade5b04b48daac863dba8ba6e6d976eb350bda8b6fbcdfb88d3c2159",
+        "log_sha256": "4e4a77239553deff2bd59721642b9b4a1c7c61d61b531e6dbf8903f50c94e64d"
+      },
+      {
+        "path": "scripts/backend/governance345_readmission.test.py",
+        "exit_code": 0,
+        "tests": 25,
+        "source_sha256": "2a99f58b9af39283fa6f476ccfd16ed2236622aeb09aac280c06f1b73f548df4",
+        "log_sha256": "8fd8c57e6afc8999af076d5a9e92be2e01bff0ba60175434b9c866a50740aae3"
+      },
+      {
+        "path": "scripts/backend/governance345_dispatcher_preimage.test.py",
+        "exit_code": 0,
+        "tests": 22,
+        "source_sha256": "c4bb9904a50830ecd6cfe8a90b81b804a6d5ccc1d7f3a7e13337da59ac1cc946",
+        "log_sha256": "50f7f41611265c8c3c0f84fd5a663c4858939e470ddd99c8ae1d641203102879"
+      }
+    ],
+    "owned_scenarios": [
+      {
+        "mode": "dispatcher-late",
+        "checks": [
+          "genuine_AAL2_and_registered_private_original_ready",
+          "genuine_atomic345_two_handoffs_and_new_receipt_ready",
+          "all_original_writers_closed_before_separate_containment",
+          "separate_return_is_permission_only_and_never_reopens_service",
+          "permission_return_complete_with_API_Storage_writes_and_workers_paused",
+          "paused343_native_postimage_independently_confirmed",
+          "actual_anon_member_and_service_REST_remain_paused",
+          "authorized_private_read_and_anonymous_denial_remain_intact",
+          "actual_member_and_trusted_worker_Storage_writes_remain_blocked",
+          "trusted_admin_reads_the_same_private_original_bytes",
+          "all_business_rows_receipt_days_and_canary_metadata_preserved",
+          "all_original_journal_parent_and_provider_intents_unchanged",
+          "original_pending_dispatcher_finishes_late_without_redeploy",
+          "only_GET_provider_requests_occur_during_containment",
+          "full_original_dispatcher_source_is_sealed_before_one_provider_update",
+          "stopped_provider_binding_commits_every_original_source_reference",
+          "restoration_verifier_binds_complete_source_JWT_and_new_version",
+          "original_source_reloads_after_original_journal_closes",
+          "fixed_QA_globally_retired_disabled_and_session_free",
+          "private_original_source_survives_QA_retirement",
+          "all_sources_unchanged"
+        ],
+        "artifact_files": 3,
+        "artifact_bytes": 73,
+        "artifact_plan_sha256": "c4a44eac776927dcbc12dd533406aee9507d2369788efdf20ae48744adb72511",
+        "proof_sha256": "1767f59ef32b6f8ff1e5e41a06e2bf3480009e464ecf98c5bf16ebc8fd9d9e04",
+        "cleanup_complete": true,
+        "protected_containers": 286
+      },
+      {
+        "mode": "runtime-partial-lost-return",
+        "checks": [
+          "genuine_AAL2_and_registered_private_original_ready",
+          "genuine_atomic345_two_handoffs_and_new_receipt_ready",
+          "all_original_writers_closed_before_separate_containment",
+          "separate_return_is_permission_only_and_never_reopens_service",
+          "real_committed_permission_return_lost_reply_remains_failed",
+          "paused343_native_postimage_independently_confirmed",
+          "actual_anon_member_and_service_REST_remain_paused",
+          "authorized_private_read_and_anonymous_denial_remain_intact",
+          "actual_member_and_trusted_worker_Storage_writes_remain_blocked",
+          "trusted_admin_reads_the_same_private_original_bytes",
+          "all_business_rows_receipt_days_and_canary_metadata_preserved",
+          "all_original_journal_parent_and_provider_intents_unchanged",
+          "partial_runtime_is_retained_and_no_worker_secret_recovered",
+          "only_GET_provider_requests_occur_during_containment",
+          "lost_permission_return_cannot_dispatch_again",
+          "full_original_dispatcher_source_is_sealed_before_one_provider_update",
+          "stopped_provider_binding_commits_every_original_source_reference",
+          "restoration_verifier_binds_complete_source_JWT_and_new_version",
+          "original_source_reloads_after_original_journal_closes",
+          "fixed_QA_globally_retired_disabled_and_session_free",
+          "private_original_source_survives_QA_retirement",
+          "all_sources_unchanged"
+        ],
+        "artifact_files": 3,
+        "artifact_bytes": 73,
+        "artifact_plan_sha256": "c5c8aa2b00ffa788e617fc0bbbed59a6dbf06456aa50311b2983e88cb0c71539",
+        "proof_sha256": "dbdb4d572ce0098ba41bf8c7995e9f19fb854f881dca57f726c7a4289a0ed225",
+        "cleanup_complete": true,
+        "protected_containers": 286
+      }
+    ],
+    "source_sha256": {
+      "scripts/backend/governance345_dispatcher_preimage.py": "1543a4575104308728cbceb5f7feb890401c38901b9235c793d5803270d70038",
+      "scripts/backend/governance345_dispatcher_preimage.test.py": "c4bb9904a50830ecd6cfe8a90b81b804a6d5ccc1d7f3a7e13337da59ac1cc946",
+      "scripts/backend/governance345_edges.py": "1dc32abdcbe5fea39670789aefe93c762ba9c489bc7e6f3172932ffab48e50f4",
+      "scripts/backend/governance345_provider_inspection.py": "26e0d6c0540b897ffb19df79ae988a0f5522a747a072d4e98ea8d6bd3aff1514",
+      "supabase/tests/governance345_dispatcher_preimage_qualification.py": "4f3255f9a64c259c0ab61df4653b7f000d8eb284425d3cfc67bf397a1a1e4fcb"
+    },
+    "source_scan_files": 5,
+    "source_scan_findings": 1,
+    "source_scan_classifications": [
+      {
+        "cls": "HIT",
+        "kind": "SUPABASE_CO",
+        "path": "scripts/backend/governance345_edges.py",
+        "line": 178,
+        "line_sha256": "a97cfe5fb5d346dd419779e16aa687b405a91c9e94c75b8bea11ccb05e3ae4ac",
+        "classification": "Existing public Supabase Management API origin construction; no literal project endpoint or credential."
+      }
+    ],
+    "unreviewed_sensitive_findings": 0,
+    "scanner_rules_changed": false,
+    "real_atomic39_migration_group_and_two_handoffs": true,
+    "genuine_new_header_receipt_preserved": true,
+    "original_journal_and_provider_intents_unchanged": true,
+    "all_original_dispatcher_source_bytes_preserved": true,
+    "artifact_reload_after_source_overwrite_journal_closure_and_QA_retirement": true,
+    "constructed_restoration_metadata_verification_only": true,
+    "extra_provider_restoration_writes": 0,
+    "Storage_write_rejection_and_private_bytes_verified": true
+  },
+  "limitations": [
+    "This qualifies a durable original source artifact, packaging and source/configuration verification. It does not deploy the old source, delete runtime keys, prove compiled-bundle equivalence or resolve original external dependencies. Provider restoration transport and runtime/coordinator acceptance remain next.",
+    "PostgreSQL/Auth/REST/Storage/TLS use genuine disposable services and synthetic data. Supabase management APIs, issuance and DNS are modeled. In the restoration-verifier check the prospective restored metadata is constructed; there is no rollback deployment or hosted acceptance claim.",
+    "The two cases retain source through a delayed original dispatcher completion and a partial runtime configuration with a real committed permission-return reply discarded. Failed original owners stay failed, and all original records, business data, new receipts, days, retained media, REST/Storage-write/worker pause and source commitments remain preserved.",
+    "All source payloads remain private and are included in the private checkpoint. Public repository evidence contains only commitments and counts. Private file references now support exact empty regular source files within the existing ownership/mode/single-link/size/hash checks; structured JSON/journal parsing remains strict.",
+    "One scanner occurrence is the unchanged public management API origin expression in the existing Edge transport, classified by exact line hash. Scanner rules are unchanged and no sensitive finding remains unreviewed.",
+    "No database migration/rollback, frozen website artifact, hosted setting, source publication or Cloudflare activation changed."
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "format": "family.b05c5c2b2b2b2b-cover-sdk335-local.v1",
+  "unit": "B05c5c2b2b2b2b",
+  "date": "2026-12-10",
+  "status": "local_tested",
+  "source_commit": "d3090a3fbc4440cead72816007f25ece6dee1b91",
+  "execution_branch": "codex/fx-export-recovery",
+  "active_worktree": "/Users/Misael/.codex/worktrees/family-fx-export-recovery/FamilyTravelSite",
+  "local_schema": 335,
+  "production_schema_last_qualified": 306,
+  "archive_schema_version": 22,
+  "financial_format": "family.financial-export.v19",
+  "new_migrations": 0,
+  "source_sha256": {
+    "client/src/integrations/family/familyRemovalExport.ts": "88e29d909dbf44ad9740f4a255e6315de2d572be82e458123c2b6823e4bbc9f3",
+    "client/src/integrations/family/familyTripExternalCoverExport.live.test.ts": "4a667bfe7cd213dd126afac4d2ac634cf0739c00d7e860ca293141181de43254",
+    "client/src/integrations/family/familyTripExternalCoverExportDownload.test.ts": "4e1b01febc5b3e3b6bfde209fcb6694fb3381982fd914888016747c01837675e",
+    "client/src/integrations/family/legacy/pages/admin/FamilyDataExportPanel.tsx": "be027a4456e41416a4d475bc271fc20ac173b07aa0f32d1f05ad860266876d17",
+    "client/src/integrations/family/legacy/pages/admin/useFamilyExport.ts": "ce11a3439430df4036ce3738af805735a95308dad10c5acf016561a8850ef7b9",
+    "client/src/integrations/family/tripExternalCoverExportQualification.ts": "e40a1f2a02dc66a771d284bbb0b71a37ebcdd2cc582363adbf7a6e7ab354c0a4",
+    "client/src/integrations/family/tripExternalCoverExportSdkBoundary.test.ts": "7e75639b763c01c9dde6e5166d0d5cfe027833a4db35cf76abcc7ce4a78ccf42",
+    "client/src/integrations/family/tripLinkExportSdkBoundary.ts": "ef997609ff69c0a838c5901aa17ef0a6eec5baab8d60aff7528dcef35b10fd91",
+    "family-backend/src/data/supabase/expenseRemovalExportRpc.ts": "4fd73912eedee9ff2f37529e9660839ed91a3bec78aad2356be0639c064fedb0",
+    "supabase/tests/external_cover_export_sdk335_qualification.py": "b382eb0e7ed73b94e86b6d783c07fe38380d851b40dd43ae931446143ac2d127"
+  },
+  "predecessor_reader_evidence": {
+    "path": "/Users/Misael/.codex/worktrees/family-fx-export-recovery/FamilyTravelSite/docs/family-integration/evidence/trek-521/b05c5c2b2b2b2a-cover-reader335-local.json",
+    "sha256": "0c3f0995423475380296575ee0e839d5c6721027a72f3c0a1d20e365f0eb8af4"
+  },
+  "architecture": [
+    "The fixed22 SDK transport selects only request_family_trip_external_cover_export_v1 and checks the queued/completed schema, current source/client and Auth/session identity. Existing14\u201321 transports keep their fixed dialects. The installed outer and primary fetch guards add only the exact named22 request with bounded exact UUID arguments and local reviewed profile; primary read/blocked, native, hosted, malformed and unqualified requests refuse before dispatch.",
+    "Settings selects22 before earlier request profiles. A nonempty but unqualified22 selection refuses rather than falling back. Lost replies refresh the managed-job list without retrying the request. A completed22 job uses the strict22 reader; completed21 jobs still use their own strict reader, independently of new-request opt-in. Existing job identity/digest/counts/owner fencing stays intact.",
+    "Private download preserves the original bytes: same-source signed path and attempt, bounded content/stream length, exact SHA256, UTF8, full22 graph, Family/requester identity and row counts. After bytes arrive, real SQL authorization and the captured session/source/client/current-owner fence run again before the Blob link is delivered. Existing permissions and signed URLs never admit cover activation, replay, image download or provider tracking.",
+    "The Settings panel explains that cover choices and photo credits are included while image files are separate. No protocol/schema implementation labels enter the product wording. Local request admission stays an explicit reviewed opt-in; no hosted or native qualification is implied."
+  ],
+  "validation": {
+    "client_unit_UI_tests_passed": 153,
+    "backend_transport_tests_passed": 46,
+    "optional_fixture_tests_skipped": 2,
+    "skipped_basis": "Pre-existing optional330 and independent335 archive-only fixture tests were not selected in the parallel unit run. The required new335 actual SDK/Settings service test ran with no skip.",
+    "actual_local_service_checks": 11,
+    "service_checks": [
+      "exact335_without_original_Auth_Family_or_media_rows",
+      "genuine_complete22_owner_peer_and_legacy21_artifacts_preserve_source_rows",
+      "actual_SDK_Settings_hook_fetch_chain_signed_bytes_and_revocation_checks",
+      "lost_reply_created_exactly_one_additional22_job",
+      "lost_reply_job_remains_managed_and_completes_normally",
+      "business_capabilities_originals_and_membership_rows_unchanged_by_delivery",
+      "synthetic_membership_transition_restored_to_head",
+      "all_synthetic_private_sessions_retired",
+      "all_five_temporary_grants_retired_and_exact335_catalog_restored",
+      "security_advisors_add_no_findings",
+      "all_frozen_source_bytes_preserved"
+    ],
+    "actual_Settings_SDK_test": {
+      "complete": true,
+      "source_test": "familyTripExternalCoverExport.live.test.ts",
+      "real_HTTP_calls": 33,
+      "delivered_files": 6,
+      "checks": [
+        "owner_exact22_original_bytes_and_complete_graph",
+        "request_admission_off_preserves_existing_download",
+        "real_session_revocation_after_Storage_blocks_delivery",
+        "successor_session_reads_same_artifact",
+        "peer_cannot_download_owner_originals",
+        "peer_exact22_original_bytes",
+        "real_permission_revocation_after_Storage_blocks_delivery",
+        "legacy21_original_bytes_remain_readable",
+        "real_Settings_hook_lists22_and_delivers_original_bytes",
+        "invalid_selected_profile_does_not_downgrade",
+        "real_Settings_lost_reply_queues_once_and_refreshes_active22_job",
+        "installed_export_primary_and_task_fetch_chain"
+      ],
+      "exact_compiled_artifact": false,
+      "ordinary_settings_hook_qualified": true,
+      "hosted_calls": false,
+      "signer_topology_mapping": "Private Docker proxy to owned loopback; token/path/query/digest/bytes unchanged"
+    },
+    "actual_service_proof": {
+      "path": "/private/tmp/family-cover-sdk335-821664731537a11e/proof.json",
+      "sha256": "268d16f705dd6433b92e085fd703f526215ac93b385755cb6354bc5da8d1d576"
+    },
+    "actual_client_proof": {
+      "path": "/private/tmp/family-cover-sdk335-821664731537a11e/client-proof.json",
+      "sha256": "f558e89e4047152e2cf2240cc40bbb4bd9a0ac995576e9542d10482e46f46495"
+    },
+    "compiled_Edge_eszip_sha256": {
+      "dispatch-family-exports": "ed70f757149b65eaee071ced99f64aefe21bbec067196285dd4785d5d29220e4",
+      "get-family-export-download": "8d1865de42fc3ec1f00e1c4e45bb48787d7f54127fe5e82e900555860ef94d43"
+    },
+    "source_catalog_preserved": true,
+    "temporary_fixture_grants_retired": 5,
+    "synthetic_sessions_remaining": 0,
+    "synthetic_credentials_file_removed": true,
+    "owned_services_removed": true,
+    "protected_containers_preserved": 286,
+    "security_advisers_before": 1,
+    "security_advisers_after": 1,
+    "full_client_TypeScript": true,
+    "full_backend_TypeScript": true,
+    "strict_current_diagnostics": 40,
+    "strict_predecessor_diagnostics": 40,
+    "strict_new_diagnostics": 0,
+    "strict_baseline_comparison": {
+      "path": "/private/tmp/cover-export335-sdk-strict-baseline.json",
+      "sha256": "5ce19705d12173c42156d47e3eec0013378765f31a7e246d3144d2be7ffb39c6"
+    },
+    "strict_configuration": {
+      "path": "/private/tmp/cover-export335-sdk-strict-tsconfig.json",
+      "sha256": "d50faf50ad7cf834ebfa467beae0410350237f8dcf4d1cf715915bd6ad9b87b6"
+    },
+    "strict_comparison_harness": {
+      "path": "/private/tmp/check-cover-sdk335-strict-baseline.mjs",
+      "sha256": "875f25d6aeb5ced3de5d8fbb2195077fb45b96d7c6e6e345cc40b7b7fead66f0"
+    },
+    "lint_errors": 0,
+    "lint_warnings": {
+      "changed_client_lint": 8,
+      "explicit_Settings_lint": 1
+    },
+    "logs": {
+      "client_tests": {
+        "path": "/private/tmp/cover-export335-sdk-client-tests.log",
+        "sha256": "c4f3ec8017a02568bb3332c5e400b4129267a54063de1efc42718f1efe65a066"
+      },
+      "backend_tests": {
+        "path": "/private/tmp/cover-export335-sdk-backend-tests.log",
+        "sha256": "4c5aa890ff45d116fa0ceef11ab06dfdd9a5585b61446ecb6dcd4065314f4487"
+      },
+      "client_TypeScript": {
+        "path": "/private/tmp/cover-export335-sdk-client-ts.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "backend_TypeScript": {
+        "path": "/private/tmp/cover-export335-sdk-backend-ts.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "changed_client_lint": {
+        "path": "/private/tmp/cover-export335-sdk-lint.log",
+        "sha256": "1fc8664bcc9e05d96079a2673f3528b317f2d5d80e44ce5de9d99a2c9e0466aa"
+      },
+      "explicit_Settings_lint": {
+        "path": "/private/tmp/cover-export335-sdk-settings-lint.log",
+        "sha256": "6681caa815bdef951bb360b4c5cc4fc476ad577a6fd6df1474725dc3b1713c01"
+      },
+      "strict_current": {
+        "path": "/private/tmp/cover-export335-sdk-strict-ts.log",
+        "sha256": "5e62bd4f48c5bd86d29fbddca932c1e42e2b5541f883b93792f7864e45704a10"
+      },
+      "strict_predecessor_comparison": {
+        "path": "/private/tmp/cover-export335-sdk-strict-baseline.log",
+        "sha256": "05938fee67f65dab72b481ac78ebecb0199db36f44f1077838c88d8baeedfe46"
+      }
+    },
+    "source_scan": {
+      "path": "/private/tmp/family-cover-sdk335-code-source-scan.json",
+      "sha256": "bcaf0c94cf982a6dc7266e472c9f8665bf2b486b992c272fd759c131383c293e"
+    }
+  },
+  "qualification_limits": [
+    "Actual installed SDK, fetch chain, React Settings hook, genuine GoTrue sessions/MFA, compiled dispatcher/signer and private Storage were used. Client/source/native getters are injected for the owned local services; Toast and translation are stubbed. An owned Docker-proxy origin mapping preserves signer path/query/token/digest and every downloaded byte. This is not full compiled desktop/phone product acceptance.",
+    "The stricter dependency program reports40 existing diagnostics in14 untouched legacy files; the same21 test dependency graph with the five modified existing source files read from predecessor a34290fbe reports exactly the same file/code/message set. Excluding test roots initially excluded those dependencies and was not accepted as a comparison. No validation rule, strict baseline or legacy dependency was weakened.",
+    "No new SQL/schema objects or application grants are introduced. The five exact temporary local grants were required to exercise closed335 APIs; all retired and the complete baseline routine catalog matches afterward. Synthetic session/membership transitions are restored and all owned services/credentials removed. No actual Family/Auth/media records were copied into the fixture."
+  ],
+  "local_request_profile_qualified": true,
+  "request_admission_default_closed": true,
+  "hosted_execution_admission_enabled": false,
+  "Settings_SDK22_delivery_qualified_locally": true,
+  "compiled22_product_acceptance": false,
+  "production_qualified": false,
+  "hosted_changes": false,
+  "Cloudflare_changes": false,
+  "source_published": false,
+  "provider_network_calls": 0,
+  "backup_drive_changes": false,
+  "next": "B05c5c2b2b3: complete create/edit provider-cover integration in small steps. Start with strict observed v2 context/command/acknowledgement/outcome client contracts, exact original/recovery retention and SDK HTTP admission for the installed334 APIs, preserving known v1 recovery. Then qualify the v2 inspected-upload Edge path, wire verified picker/New Trip and reviewed cover controls, add durable provider download tracking, and exercise complete compiled desktop/phone flows. No current picker/save control, tracking action or hosted22 profile is enabled by this export batch. B05c5c2b2c public eligibility/credited hotlinks, B05c5d invitations, B05c5e controls, B05c5f compiled sharing, B05c6 governance and B05d fresh recovery/coordinated rollout remain before B06. Production remains last-qualified306;307\u2013335 are local. TREK v5.2.2/native remains deferred. No outside-chat action is needed now."
+}

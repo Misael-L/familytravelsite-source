@@ -1,0 +1,218 @@
+{
+  "format": "family.governance343-postmigration-observation-local.v1",
+  "complete": true,
+  "source_commit": "a45bb4ef0708366c84b6d0a09095769f58778bf2",
+  "source_files": 881,
+  "source_manifest": {
+    "path": "/private/tmp/family-postmigration-observation-78432efddf8a/qualified-source.json",
+    "sha256": "dbdb32d8e2afce51fdd0f328dd39861cbfb9453124e61e702a5feb2c1c9a2007"
+  },
+  "implementation_change": "Use existing complete statement-local catalog guard for the345 durable native snapshot observation; metadata request and343 observations unchanged.",
+  "structural_review": {
+    "path": "/private/tmp/family-postmigration-observation-78432efddf8a/structural-review.json",
+    "sha256": "059f361e0434c872fe79644e9fd07ff5f9eb13b600f5f7aaca7ac885a43f2bf9"
+  },
+  "unit_tests": 225,
+  "unit_suites": 8,
+  "unit_results": {
+    "path": "/private/tmp/family-postmigration-observation-78432efddf8a/combined-unit-results.json",
+    "sha256": "02ee03930c76d1b10cc0b97dee3e194fe4f6436bc131d21ffa68c75b05830962"
+  },
+  "full_private_copy": {
+    "proof": {
+      "path": "/private/tmp/family-service-full-schema-112c15c354180176/diagnostic-proof.json",
+      "sha256": "d643e4f26ccf99b3bc6e914c1aa47ea66c3d39da633ee42ff6a5acec1b6892f7"
+    },
+    "SQL_guard_decisions": 30,
+    "actual_postmigration_observer": {
+      "complete": true,
+      "requests": 2,
+      "metadata_exact": true,
+      "durable_preimage_exact": true,
+      "statement_local_catalog_only": true,
+      "raw_private_preimage_sha256": "fbb2ea2284b145c63fd029cd8de10653ad640343a18d4a30684a12c8715c69b3",
+      "raw_preimage_removed": true,
+      "outer_owner_admission_modeled": true
+    },
+    "read_seconds": [
+      0.29613299993798137,
+      0.19258458307012916
+    ],
+    "native_cap_seconds": 30,
+    "transport": "isolated Unix socket; native TLS admission not qualified by this copy",
+    "cleanup_complete": true,
+    "protected_containers": 286,
+    "protected_volumes": 141
+  },
+  "TLS_rehearsals": [
+    {
+      "mode": "normal",
+      "passed": true,
+      "complete": true,
+      "cleanup_complete": true,
+      "protected_containers_preserved": true,
+      "stage": "/private/tmp/family-governance345-qa-auth-resume343-241a161fe21f79b6",
+      "seconds": 127.71050304174423,
+      "log": {
+        "path": "/private/tmp/family-postmigration-observation-78432efddf8a/qualified-TLS-normal.log",
+        "sha256": "856955f7bde94e24f21252a3178b5f71bf2b7b385ab951e09db2fe853f881c5d"
+      },
+      "proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-241a161fe21f79b6/proof.json",
+        "sha256": "9e69abc2fbe552d2359bd64bddd52c420b90768d2750572813973f15bb8cbb1f"
+      },
+      "provider_proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-241a161fe21f79b6/known/provider-return/proof.json",
+        "sha256": "91936553a3900318b5eca5d1cba48170847f44095c7969387025d16175f03620"
+      },
+      "hosted_calls": false
+    },
+    {
+      "mode": "lost-restore",
+      "passed": true,
+      "complete": true,
+      "cleanup_complete": true,
+      "protected_containers_preserved": true,
+      "stage": "/private/tmp/family-governance345-qa-auth-resume343-33972fff8da07aeb",
+      "seconds": 128.63207504199818,
+      "log": {
+        "path": "/private/tmp/family-postmigration-observation-78432efddf8a/qualified-TLS-lost-restore.log",
+        "sha256": "99e50fc778013be8af4320532be95f69f1bb47088b30801a7af09a95996cdc04"
+      },
+      "proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-33972fff8da07aeb/proof.json",
+        "sha256": "2550b36ffad1868aaf3912657f6bc4f255c82972b77326c0c15747a5fc85ef90"
+      },
+      "provider_proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-33972fff8da07aeb/known/provider-return/proof.json",
+        "sha256": "0f65cfa86d606664af7112e73355148a22b32e59b93c3dc6882d1f978f842c96"
+      },
+      "hosted_calls": false
+    }
+  ],
+  "no_provider_return": {
+    "result": {
+      "path": "/private/tmp/family-postmigration-observation-78432efddf8a/pre-provider-result.json",
+      "sha256": "cafb1ff0b668c2af1fe0b43277439e67f8413cbdee3f2a10992402d641ba4506"
+    },
+    "status": {
+      "path": "/private/tmp/family-postmigration-observation-78432efddf8a/pre-provider-run-status.json",
+      "sha256": "cc516d4f5673557a35982fd6b4e8d69d576107f3550923cad42ad77bff3730aa"
+    },
+    "actual_FailureReturn": true,
+    "normal343_verified": true,
+    "same_credential_QA_retirement": true,
+    "outer_Run_and_initial_read_loss_modeled": true,
+    "inspection_factory_modeled": true
+  },
+  "private_source_scan": {
+    "complete": true,
+    "changed_and_new_files": [
+      "scripts/backend/governance343_resume.py",
+      "scripts/backend/governance343_resume.test.py"
+    ],
+    "new_private_source_findings": 0,
+    "existing_finding_source_lines_and_multiplicity_preserved": true
+  },
+  "all_local_owners_closed": true,
+  "hosted_antecedent": {
+    "action_sha256": "6c8f3131bc74ef7f4ae15d77fc8f8547fb21401509b6f6b846de932286265efa",
+    "source_commit": "5415b5bb98f51b5a79ffc0bb846c4e1510aa1402",
+    "failed_step": "after-database",
+    "error_type": "ChannelFailure",
+    "SQLSTATE": "57014",
+    "failed_SQL_body_sha256": "efdf1c2929d93863491ff1f1e5d9764c1ef1f327bc220f32b1fb526984d20a40",
+    "generated_body_matches_server_exactly": true,
+    "statement_characters": 17976,
+    "canceled_guard": "complete transition-phase catalog comparison; inline block line16",
+    "ordinary_request_cap_seconds": 30,
+    "actual_prior_allocation_not_durably_recorded": true,
+    "accepted_steps": [
+      "pause",
+      "before-database",
+      "database"
+    ],
+    "unused_layers_returned": [
+      345,
+      344
+    ],
+    "reopen_accepted": true,
+    "automatic_final_verification_failed": true,
+    "automatic_final_verification_cause_unisolated": true,
+    "local_no_provider_branch_did_not_reproduce_that_failure": true,
+    "independent_closure": {
+      "path": "/private/tmp/family-postmigration-observation-78432efddf8a/hosted-closure-verification.json",
+      "sha256": "1791f107ea4f3da1dde5c10397b6a4890ec94ca6ec5a225eefffe28690205aa3"
+    },
+    "operator_closed": {
+      "path": "/private/tmp/family-current343-hosted19-dab4c81253b4/operator-closed-state.json",
+      "sha256": "c0387c200c02bec3afe9521567dd9ffd2cb5ca2995ab4e59b79fa1394ea71e0b"
+    },
+    "source_published": false,
+    "production_activated": false,
+    "managed_product_flows": 0
+  },
+  "managed_state": {
+    "complete": true,
+    "normal_schema": 343,
+    "entry_fingerprint_exact_before_after": true,
+    "retained_canary_exact_before_after": true,
+    "normal_request_hook": true,
+    "normal_cron": true,
+    "QA_disabled": true,
+    "QA_sessions": 0,
+    "provider_entry": "v19-d41",
+    "provider_source_packages_verified": 7,
+    "provider_inventory_unchanged": true,
+    "preview_production_and_owner_Access_unchanged": true,
+    "temporary_Access_grants": 0,
+    "all_hosted_owners_closed": true,
+    "actual_product_flows": 0,
+    "original_remains_failed": true
+  },
+  "current_provider_entry": "v19-d41",
+  "current_provider_entry_qualified": true,
+  "current_live_execution_admitted": false,
+  "hosted_after_local_change": false,
+  "hosted_latency_qualified": false,
+  "managed_product_acceptance": false,
+  "managed_product_flows_pending": 14,
+  "all_existing_deadline_ceilings_preserved": true,
+  "original_seconds": 600,
+  "credential_seconds": 300,
+  "incident_seconds": 120,
+  "API_seconds": 40,
+  "repause_seconds": 60,
+  "restore_seconds": 90,
+  "QA_seconds": 75,
+  "final_SQL_credential_reserve_seconds": 100,
+  "pre_arm_return_credential_reserve_seconds": 260,
+  "native_role_proof_seconds": 25,
+  "maximum_native_close_wait_seconds": 10,
+  "recovery": {
+    "recovery_binding": "46b75babf05b0d2c6bd6692d753d7d4972cd584f0f869af68cf6d828f65d28d8",
+    "capture": {
+      "path": "/private/tmp/family-governance343-capture-a61ea3dfdc90b879/fresh-capture-proof.json",
+      "sha256": "f5f0c9d056ba264e94f506d38ff414e32bd49784ae2e251e678bb98eb18867e4"
+    },
+    "recovery": {
+      "path": "/private/tmp/family-governance343-original-recovery-4365f4e59b8d8d56/proof.json",
+      "sha256": "c84c788490a529e76fa8a0d3495079fce9c0487a0f5c8fdbf9415c49d033d67f"
+    },
+    "snapshot": {
+      "path": "/private/tmp/family-recovery343-after17-23760a5cc5e3/snapshot-metadata-private.json",
+      "sha256": "dbf777f561d3c75220edfd6f226b2b6984c5d1dc85b5e170a0f3e50c4391d97b"
+    },
+    "snapshot_exported_at": "2026-12-21T12:46:02.620137+00:00",
+    "maximum_reuse_seconds": 21600,
+    "read_only": true,
+    "execution_ready": false
+  },
+  "recovery_clock_refreshed": false,
+  "originals_replayed": 0,
+  "source_publication": false,
+  "production_activation": false,
+  "raw_server_SQL_saved": false,
+  "credentials_included": false,
+  "recorded_at": "2026-12-21T16:36:56.634989+00:00"
+}

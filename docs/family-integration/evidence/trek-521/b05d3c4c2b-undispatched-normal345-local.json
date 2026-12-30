@@ -1,0 +1,286 @@
+{
+  "format": "family.b05d3c4c2b-undispatched-normal345-local.v1",
+  "recorded_at": "2026-12-14T10:39:12.957026+00:00",
+  "unit": "B05d3c4c2b",
+  "unit_complete": false,
+  "component": "dispatcher_restore_without_runtime_dispatch_normal343",
+  "component_complete": true,
+  "source_commit": "bff8e1fe82022a1bdd00457866b422544ef192a1",
+  "status": "local_tested",
+  "evidence": "docs/family-integration/evidence/trek-521/b05d3c4c2b-undispatched-normal345-local.json",
+  "focused_tests": 592,
+  "new_tests": 15,
+  "regression_test_files": 24,
+  "owned_service_checks": 116,
+  "owned_scenarios": 3,
+  "dispatcher_only_success": true,
+  "dispatcher_only_lost_reopen_diagnosis": true,
+  "existing_two_key_cleanup_requalified": true,
+  "runtime_absence_alone_is_not_admission": true,
+  "no_runtime_creation_or_deletion_on_undispatched_path": true,
+  "original_QA_retained_through_recovery": true,
+  "owned_QA_globally_retired": true,
+  "owned_QA_sessions": 0,
+  "owned_cleanup_complete": true,
+  "protected_containers_preserved": 286,
+  "current_Cloudflare_Access_GETs_verified": true,
+  "current_Cloudflare_versions_unchanged": true,
+  "temporary_Access_tokens": 0,
+  "source_scan_files": 6,
+  "source_scan_findings": 0,
+  "older_sealed_source_inputs_superseded_for_execution": true,
+  "original_hosted_invocation_bound": false,
+  "original_hosted_invocation_qualified": false,
+  "actual_managed_product_acceptance": false,
+  "hosted_mutations": 0,
+  "source_published": false,
+  "Cloudflare_activated": false,
+  "execution_ready": false,
+  "user_outside_chat_action_needed": false,
+  "next": "B05d3c4c2b: finish the fresh original coordinated hosted invocation with Prepared returns and the caller-owned provider lease before the first pause. Bind dispatcher-only failures to the qualified never-dispatched-runtime normal343 recipe; keep dispatched or uncertain runtime outcomes on their existing positively observed two-key cleanup/diagnostic paths. Do not reuse the older sealed source inputs after this recovery-code change: bind current source and the exact canary-inclusive capture/recovery with fresh native/provider/owner-MFA/Access/artifact/lifetime observations at admission. Keep original QA through selected recovery and final retirement, preserve original deadlines and exclusively administered provider changes, then run all four managed desktop/phone cohorts, final health, three QA retirements, owned Access retirement and previous-preview restoration before production/B05d3c4c3. No old owner/failed write is resumed or replayed; the306-only factory stays closed to343. TREK v5.2.2/native remains deferred.",
+  "changes": [
+    "Share the complete dispatcher-restoration record verifier between exact two-key cleanup and a separate normal343 return. Verify all source, compilation, request, intent, reply/readback, original identity and record hashes; reject changed records before reading their fields.",
+    "Admit the separate recipe only when the original frozen trace explicitly proves no runtime dispatch and all original runtime metadata remain exact. Do not infer non-dispatch from missing keys or relax the existing dispatched, both-key-observed cleanup contract.",
+    "Use the existing one-shot controlled open/private service probe/re-pause/final normal sequence, original QA session, original native deadline and provider lease. Frozen lost-reply evidence stays diagnostic-only for either recipe; original failed runs remain failed.",
+    "Exercise the original prepared entry through dispatcher-only success and actual committed-but-lost normal reopening. Requalify the existing partial-runtime/deferred-second-key cleanup-to-normal composition against the same refactored source."
+  ],
+  "verification": {
+    "source_sha256": {
+      "scripts/backend/governance345_dispatcher_restore.py": "84116e20ac68e26bde6b0c2e3770af34051442cbd650ccc0e15896e8075a495a",
+      "scripts/backend/governance345_runtime_remove.py": "13fc6bae5cd4f0bc5c0846f4c7aa59ca55f49f70d4a27b8e771bfca6ed0b1d1b",
+      "scripts/backend/governance345_normal_recovery.py": "2042a6fa60c6c4ebd026598e6fc621f41955c4ce13dfce4701c033604f9acb38",
+      "scripts/backend/governance345_undispatched_normal.test.py": "e47a13b1ab8eef4b7dffbbc722012dccbf7ebf6ea1af236ea5e67d8731900513",
+      "supabase/tests/governance345_dispatcher_restore_qualification.py": "0105288b718214cd23b3c03f712a92eccd0067897bf9e9dae1656667182aec95",
+      "supabase/tests/governance345_undispatched_normal_qualification.py": "4fa8e024afc6c3ef395c66517d3a0ac1c3e11309129f30074cbc548e37660d67"
+    },
+    "unit_results": [
+      {
+        "path": "scripts/backend/governance345_return_inspection.test.py",
+        "exit_code": 0,
+        "tests": 28,
+        "source_sha256": "7935b948b21972a65cc637538747f0196f56470e08e9ecf13208eeb6a3ce8baa",
+        "log_sha256": "28709ae14bae4ee698db1551f1ef875b3f1c9e465541f6e1a1772928fe7b64bb",
+        "elapsed_seconds": 39.23
+      },
+      {
+        "path": "scripts/backend/governance345_provider_containment.test.py",
+        "exit_code": 0,
+        "tests": 24,
+        "source_sha256": "f7d792dbee35bdceb8c67ccb28fdc3c1157bba9e89e7a18435c70affe0c4814d",
+        "log_sha256": "36127a2436309e9267c57cbb6f8109379bb96985a7917d4cab0dc555391c0c2d",
+        "elapsed_seconds": 27.58
+      },
+      {
+        "path": "scripts/backend/governance345_early_edge_return.test.py",
+        "exit_code": 0,
+        "tests": 22,
+        "source_sha256": "fe48c9c38de13dafc82e910a7b91d0da98e63d3c6105b6bb02501b7219f1e649",
+        "log_sha256": "abf2c9d3eaa66d78c7c47ac812b56dfc53ed78886bfaac96809966375f64ddcd",
+        "elapsed_seconds": 22.54
+      },
+      {
+        "path": "scripts/backend/governance345_provider_inspection.test.py",
+        "exit_code": 0,
+        "tests": 39,
+        "source_sha256": "47435ce76871dfb8be236f02b8a8b6c6e6e6ca8b881d42c54cc988bd70b42260",
+        "log_sha256": "7e417504242944a1e1e7f57efac6a4567adae77bced69d12e5169b63fcc1ea97",
+        "elapsed_seconds": 1.36
+      },
+      {
+        "path": "scripts/backend/governance345_committed_return.test.py",
+        "exit_code": 0,
+        "tests": 31,
+        "source_sha256": "6c2f42a0f54227c743f116295702319288c1410dbe44b277523262dd5a82f740",
+        "log_sha256": "4f0ff578834c9a1d41c4917c7e916a280ff28fbc775f6f4d0f2a585802389983",
+        "elapsed_seconds": 20.33
+      },
+      {
+        "path": "scripts/backend/governance345_service_window.test.py",
+        "exit_code": 0,
+        "tests": 30,
+        "source_sha256": "316c1670d46648fef6fcf97cc7dc5c63db20dbeb87068b978e6910fa9c68684b",
+        "log_sha256": "8cf635e26d0c456a3fe95b98b3cc861975974ead3616585dd3d8ffe2c41b8bd1",
+        "elapsed_seconds": 1.33
+      },
+      {
+        "path": "scripts/backend/governance345_service_recovery.test.py",
+        "exit_code": 0,
+        "tests": 24,
+        "source_sha256": "8f5c8b772a17f1a2d48c153d7f64abd6080da052c650592bea59dc1219678f16",
+        "log_sha256": "1581de6377b4524dc240cd630d8754fea5d98a67bfac3a7d0b9ff57f2c2069d6",
+        "elapsed_seconds": 6.43
+      },
+      {
+        "path": "scripts/backend/governance345_untouched_return.test.py",
+        "exit_code": 0,
+        "tests": 32,
+        "source_sha256": "bea30b0c3eb4f56cb103497ff50b402f82a1a734b37dff48031a4e60e1d98ecf",
+        "log_sha256": "0af9ac7ca60fb3b14367b76b028c034b284df06b7b78dfc65fae7f1241bf34ea",
+        "elapsed_seconds": 4.43
+      },
+      {
+        "path": "scripts/backend/governance345_execution.test.py",
+        "exit_code": 0,
+        "tests": 29,
+        "source_sha256": "779985db0eb118fd17d19e86ff78704a3dfe862fccff5e8fa91d751b8691ae71",
+        "log_sha256": "c55ec1ba471eab8eb5ad9695bc204b19c964ab033334b40bfe1254709b211e00",
+        "elapsed_seconds": 2.66
+      },
+      {
+        "path": "scripts/backend/governance345_coordinator.test.py",
+        "exit_code": 0,
+        "tests": 20,
+        "source_sha256": "be5f1806d7151f0eecb8115f59c73c67002285e90fbb28a14d5f1727ac12e938",
+        "log_sha256": "d9cbc16e3d2d23f84b1106a84af816ea2148682f4b491f3967f8a7b14fbc255b",
+        "elapsed_seconds": 1.71
+      },
+      {
+        "path": "scripts/backend/governance345_transition.test.py",
+        "exit_code": 0,
+        "tests": 10,
+        "source_sha256": "f959aaa599773ba291c74f7a183d405c30149bdd7e14027fda432a759dcc4015",
+        "log_sha256": "c253a52f53c8e38834145aeae30be90382e1ec365d5400c0854e34348bd3f04a",
+        "elapsed_seconds": 0.51
+      },
+      {
+        "path": "scripts/backend/governance345_handoff.test.py",
+        "exit_code": 0,
+        "tests": 10,
+        "source_sha256": "5ea3aa319d415e51f2cce8fef0ee0ee1f69ab389b9c6aff3424e179cc1a302da",
+        "log_sha256": "1e9bcd1bdfd143924c14da488ce126239e87ef7e76004af9f674a4d5c8c92b01",
+        "elapsed_seconds": 0.55
+      },
+      {
+        "path": "scripts/backend/governance345_edges.test.py",
+        "exit_code": 0,
+        "tests": 25,
+        "source_sha256": "3b8a0681ef490262dd4056f51c821cabd76814cf1a342ac168e61c89886a893c",
+        "log_sha256": "28c98a707bde6d3da260a7dde9a72337c3dfc4b95b427a2aa3c0ceb2cdf3b94e",
+        "elapsed_seconds": 3.86
+      },
+      {
+        "path": "scripts/backend/governance345_runtime.test.py",
+        "exit_code": 0,
+        "tests": 20,
+        "source_sha256": "13bdf12485cc7d55204bb828d8d85398b7869764e5f6461292c00567668d5b9b",
+        "log_sha256": "b13d64825fa642f45f418b1a7cf8fe612fe927db3eaa5723b5866473ef107b48",
+        "elapsed_seconds": 3.46
+      },
+      {
+        "path": "scripts/backend/governance345_return_reconstruction.test.py",
+        "exit_code": 0,
+        "tests": 23,
+        "source_sha256": "7e7aa918ade5b04b48daac863dba8ba6e6d976eb350bda8b6fbcdfb88d3c2159",
+        "log_sha256": "370712d34084b9b6e6775948d901d83a5c31de25ae4275fcc84e07a4630ac2fa",
+        "elapsed_seconds": 30.53
+      },
+      {
+        "path": "scripts/backend/governance345_readmission.test.py",
+        "exit_code": 0,
+        "tests": 25,
+        "source_sha256": "2a99f58b9af39283fa6f476ccfd16ed2236622aeb09aac280c06f1b73f548df4",
+        "log_sha256": "16ece8b0943b8715cc99ca552c02f55d4a4a817de605e6f7f3975b351e301986",
+        "elapsed_seconds": 44.24
+      },
+      {
+        "path": "scripts/backend/governance345_dispatcher_preimage.test.py",
+        "exit_code": 0,
+        "tests": 23,
+        "source_sha256": "c659665df8ef608ba8af02c61a6a5cb2497e73eafe48f0526da5eaeef7ee6874",
+        "log_sha256": "a44ef6146758d07198ce3ab740c1ad9b4045f7666d8a34a75f1f17c6f8151dad",
+        "elapsed_seconds": 1.98
+      },
+      {
+        "path": "scripts/backend/governance345_dispatcher_restore.test.py",
+        "exit_code": 0,
+        "tests": 21,
+        "source_sha256": "0b099d005e59a6975672eab33930afd563cb679497b8e4644da403c58d6ae496",
+        "log_sha256": "46334042c94487e945845829eb682cfeba6e8030ce82b57c975730e6af6499b5",
+        "elapsed_seconds": 49.06
+      },
+      {
+        "path": "scripts/backend/governance345_runtime_remove.test.py",
+        "exit_code": 0,
+        "tests": 25,
+        "source_sha256": "a193457e9b7d0bd2a113f6d0cba12439b6fccfc943c2a30c93682f549595d868",
+        "log_sha256": "e66c89c3a61d7cc371d5dedeb10e96647a38b5d5c869fa12a852b29f367ca4eb",
+        "elapsed_seconds": 94.64
+      },
+      {
+        "path": "scripts/backend/governance345_normal_recovery.test.py",
+        "exit_code": 0,
+        "tests": 33,
+        "source_sha256": "e9a43f44d531f6bf042ffbf787d736c94a0ac981e2c6ad9a9270da5c29946e8e",
+        "log_sha256": "1052ff97fa31cc35b54c868882724ba8ce6478beee06e7899eda624fc02d0711",
+        "elapsed_seconds": 183.86
+      },
+      {
+        "path": "scripts/backend/governance345_gateway_probe.test.py",
+        "exit_code": 0,
+        "tests": 30,
+        "source_sha256": "0d79ccce7a7eb896efbfdd0d0d312d12e159d3aca84f531de26a3adcbe64083f",
+        "log_sha256": "9e7c6e796ef16227653c1fce57052891cda1bef4b34882fc5bd502611cffd236",
+        "elapsed_seconds": 0.71
+      },
+      {
+        "path": "scripts/backend/governance345_reopen.test.py",
+        "exit_code": 0,
+        "tests": 28,
+        "source_sha256": "9a7bceda0718c24589a318e5701b4b506024f4b450f35b3a74fd1d9726790826",
+        "log_sha256": "709e313c3a1bfe692bb05e6726f8295d88409a40f3b01f32e7ac03d476c22c9c",
+        "elapsed_seconds": 5.73
+      },
+      {
+        "path": "scripts/backend/governance345_entry_recovery.test.py",
+        "exit_code": 0,
+        "tests": 25,
+        "source_sha256": "6208cbf0a12a677b334dd9043a5973c7680493e1330ad7b9f10bf7a17931207a",
+        "log_sha256": "9879b0eb9fc349d1063efabd9300db720d7998e9c9f10f4cb76d65c114a28ac3",
+        "elapsed_seconds": 7.199,
+        "serialized_after_owned_lease_release": true
+      },
+      {
+        "path": "scripts/backend/governance345_undispatched_normal.test.py",
+        "exit_code": 0,
+        "tests": 15,
+        "source_sha256": "e47a13b1ab8eef4b7dffbbc722012dccbf7ebf6ea1af236ea5e67d8731900513",
+        "log_sha256": "b0cbfbd9a022dbbd33cfd3d08f1e38acbd49e3524a47f1f1d21209c7c8920c3a",
+        "elapsed_seconds": 66.38
+      }
+    ],
+    "owned": [
+      {
+        "mode": "success",
+        "qualification_sha256": "50143bb8545b725760ad86e145085397b2c61a54c36761e209b736330569ec63",
+        "proof_sha256": "f8e542a67d4d35a603b7742893db5bdcfd54535eb90866386c698fe2660f0426",
+        "checks": 38,
+        "seconds": 177.259
+      },
+      {
+        "mode": "lost-after-reopen",
+        "qualification_sha256": "69c4d88395bba266937c39044aefee705c7d4da07ed32546aea2a57b8fa3e556",
+        "proof_sha256": "c01407f429ee0f5f1d92ba38dc28e42561ad757a5df6c233c2fd65da8118caf3",
+        "checks": 39,
+        "seconds": 163.822
+      },
+      {
+        "mode": "prior-entry-success",
+        "qualification_sha256": "bf2f625ff7b7305df81f9f3fe7522d2f7a9bd3d5da4a7d70f16c24880bdc33ca",
+        "proof_sha256": "9f445b75c3539739a4284e78d4ec35c854e528fbc04666b12244dbdf8cd3bb7a",
+        "checks": 39,
+        "seconds": 173.91
+      }
+    ],
+    "effective_unit_results_sha256": "6ccfb2f229f4bfe85a8f036f3279ba6e83787ee35ff1bcb70ec62dce8b3d7173",
+    "source_scan_sha256": "a4a0b6f1097520905a6c8501442b6a2d45ba8ecc26496a7b3aa20a28aa5ca0b8",
+    "Cloudflare_GET_proof_sha256": "fdc4e2b71061732bfc90c3e20fde94ee7c283bdeb18a516d72d6a041659dca45"
+  },
+  "limitations": [
+    "These are local backend recovery qualifications with genuine disposable PostgreSQL/Auth/REST/Storage/TLS/compiler services and synthetic data. Management control planes, credential issuance and DNS are modeled; this does not qualify the four actual managed website cohorts, a complete hosted invocation, live scheduled worker job success or production promotion.",
+    "An original dispatched runtime request with zero or one visible key is not eligible for the new path. Preserve uncertainty and use its existing read-only diagnosis; require positive observations for the independent exact two-key removal path. Unknown native/provider writes are not replayed or reclassified.",
+    "The provider lease excludes cooperating local processes, not other cloud administrators or machines. Hosted mutation still requires exclusively administered provider changes and fresh authority, deadline and metadata checks.",
+    "The first local refactor probe exposed a validation-order bug and sandbox TLS restrictions; a preliminary normal suite exceeded its wrapper timeout. These preliminary outputs are unpromoted and preserved. The complete corrected selection ran with local TLS permission. Its25 entry cases initially conflicted with the concurrently running owned project lease; they were rerun only after the service rehearsals released it. No guard or scanner rule was weakened.",
+    "This turn refreshed Cloudflare with GET-only calls: Access is readable, owner configuration and active versions match, and no temporary Access tokens or reusable policies exist. Access creation/write authority was not exercised. No Supabase/Cloudflare setting, source publication or hosted QA lifecycle changed.",
+    "The prior fresh entry-input seal remains preserved but binds the earlier source. It must not be used as execution admission for the changed recovery code. A fresh original invocation remains pending."
+  ]
+}

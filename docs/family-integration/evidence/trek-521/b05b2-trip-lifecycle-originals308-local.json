@@ -1,0 +1,121 @@
+{
+  "format": "family.b05b2-trip-lifecycle-originals308-local.v1",
+  "date": "2026-12-09",
+  "status": "local_tested",
+  "scope": "Retained website Trip lifecycle originals and explicit recovery. Dashboard and Trash controls remain B05b3.",
+  "production": {
+    "schema": 306,
+    "Cloudflare_version": "6c026d61-d596-47ea-b173-2bf6841c9073",
+    "changed": false,
+    "QA_reactivated": false,
+    "source_published": false
+  },
+  "implementation": {
+    "new_migrations": 0,
+    "new_Edge_changes": 0,
+    "local_service_schema": 308,
+    "original_command_archive_version": 25,
+    "predecessor_archive_version": 24,
+    "original_work_export_outer_version_unchanged": true,
+    "website_controls_enabled": false,
+    "normal_production_admission_unchanged": true,
+    "command_admission_requires_export18_qualification": true,
+    "automatic_replay": false,
+    "raw_table_fallback": false,
+    "active_only_header_required_for_recovery": false,
+    "pending_work_removed_without_terminal_proof": false
+  },
+  "validation": {
+    "complete": true,
+    "real_service_wrapper_checks": 9,
+    "real_service_client_checks": 15,
+    "genuine_local_Auth_TOTP_REST_Storage": true,
+    "synthetic_data_only": true,
+    "hosted_calls": false,
+    "owned_services_retired": true,
+    "protected_containers_preserved": true,
+    "website_archive_workspace_copy_export_tests": 439,
+    "backend_contract_port_and_RPC_tests": 48,
+    "total_focused_tests": 487,
+    "client_TypeScript": true,
+    "backend_TypeScript": true,
+    "new_client_files_lint_errors": 0,
+    "new_client_files_lint_warnings": 0,
+    "shared_archive_lint": {
+      "errors": 0,
+      "predecessor_warnings": 11,
+      "current_warnings": 11,
+      "rules_and_counts_unchanged": true
+    },
+    "frozen_predecessor_matches_committed_source": true,
+    "Python_qualifier_syntax": true,
+    "proof_sha256": "b36716fc29e45ac0c171bb8eaac65e36143e7f443fc5ce6d68eed4002e4a8b2e",
+    "private_proof_directory": "/private/tmp/family-trip-lifecycle-client308-e18b0cf98fed8681",
+    "checks": [
+      "exact308_without_source_Auth_Family_or_media",
+      "genuine_Auth_MFA_REST_client_and_cold_IDB_recovery",
+      "three_committed_and_two_cancelled_server_originals",
+      "local_withdrawal_and_revoked_send_do_not_invent_server_outcomes",
+      "original_Trip_and_day_ids_and_archive_state_preserved",
+      "original_private_file_bytes_and_metadata_retained",
+      "synthetic_sessions_retired",
+      "all_business_functions_owners_and_ACLs_unchanged",
+      "exact_source_bytes_unchanged"
+    ],
+    "client_checks": [
+      "cold_open_and_listing_do_not_dispatch",
+      "genuine_committed_reply_loss_retains_attempted_original",
+      "cold_reopen_recovers_without_replay",
+      "Trash_roundtrip_preserves_terminal_original",
+      "restore_recovers_trashed_parent_without_active_header",
+      "unknown_outcome_preserves_same_original",
+      "successor_signin_can_inspect_but_cannot_resend",
+      "successor_cancellation_is_durable",
+      "late_original_send_observes_server_cancellation",
+      "lost_cancellation_reply_remains_cancellation_pending",
+      "inspection_recovers_cancel_without_resend",
+      "offline_withdrawal_never_contacts_server",
+      "source_owned_recovery_export_preserves_originals",
+      "retired_actual_session_is_denied_by_SQL",
+      "session_end_keeps_the_pending_original"
+    ],
+    "source_scanned_files": 16,
+    "source_scan_unreviewed_hits": 0
+  },
+  "source_sha256": {
+    "client/src/db/originalCommandArchive.ts": "999efa3dd2803cf4a426ab504362ba9db23eb3461901223831cd6aa8cf4575cb",
+    "client/src/db/originalCommandArchiveTripLifecycle.test.ts": "92661484578d263685cfa18ccec56c8321a43fade1dae83020bdb3c864805cae",
+    "client/src/integrations/family/authenticatedTripLifecycleWorkspace.test.ts": "ce2cd55918066c5e9efafef131eeacb97e037d826ca80e05e7a7cf327942c78f",
+    "client/src/integrations/family/authenticatedTripLifecycleWorkspace.ts": "28bf6fc3167f5c5fe5d8cd9f69b110ecb75e60e6936f06dbd3195583df7a13a7",
+    "client/src/integrations/family/tripLifecycleJournal.ts": "125954c654e52aa8fe5a76ab12b8de5c2af753442f0505533e32bcc935b59947",
+    "client/src/integrations/family/tripLifecycleOriginal.ts": "92d4a52ddc1ca486aae1f2b61f624c7fea6b8efe35a4afdc7ccf569515c702b6",
+    "client/src/integrations/family/tripLifecycleQualification.ts": "01e7c0333fbe72224c588fd2ab1f34f6e029228200e5ddf9ea70276378c711c0",
+    "client/src/integrations/family/tripLifecycleWorkspace.live.test.ts": "1ac83bf29a0717e49fe4e358265cd8e0df64c312f3bfbfe3d450e8fd0dbefdf8",
+    "client/tests/fixtures/originalCommandArchive-f611652.ts": "4194eae23ffdd98cdd8d38e31ccf46de7abddfbd1846021763b5755ada6a2d82",
+    "family-backend/src/data/supabase/tripLifecycleRpc.test.ts": "d5055416a1260516ddab90cd774f382fb0c75d18f15755d900ea66f7ad47ee00",
+    "family-backend/src/data/supabase/tripLifecycleRpc.ts": "fe2d11b7874dede0c398b221ecee5820d8f74fa184ff628155b6354fd709004c",
+    "family-backend/src/lib/trips/lifecycle.ts": "900dd5f98ce1180d52a27fb33a8c1f3e3b7f1986f7041f7af2b56587f78ce67d",
+    "supabase/tests/trip_lifecycle_client308_qualification.py": "0a9b2db4deaf5f40b95c6f57db99ae412f93121bed879c7f2d62f06f06f700fb"
+  },
+  "acceptance_limits": [
+    "No exact compiled artifact, installed desktop/phone UI or real-browser cross-tab acceptance is claimed.",
+    "Unit and local live-service runs exercise source-owned IndexedDB and synthetic Web Locks; B05b3 must qualify the actual website controls.",
+    "Export18 and lifecycle website admission remain disabled in normal production. Coordinated rollout, original-data rehearsal, remaining B05 governance and production acceptance follow.",
+    "No additional SQL privileges or business-function patches were needed beyond the unchanged local307/308 fixtures."
+  ],
+  "preserved_intermediate_evidence": [
+    {
+      "directory": "/private/tmp/family-trip-lifecycle-client308-0ca7e7d1162b3601",
+      "status": "unaccepted_wrapper_count_expectation_corrected"
+    },
+    {
+      "directory": "/private/tmp/family-trip-lifecycle-client308-5fe443b05aab1062",
+      "status": "earlier_source_pass_preserved_before_archive_helper_refactor"
+    }
+  ],
+  "next": [
+    "B05b3: connect dashboard archive/unarchive/Trash and shared restore controls to the retained lifecycle workspace.",
+    "Verify complete desktop/phone website flows, recovery, pending-edit holds and coordinated export18 admission.",
+    "Finish remaining B05 governance/compatibility, recovery, reviewed source/build and actual production acceptance before B06. TREK v5.2.2/native acceptance remain deferred."
+  ]
+}

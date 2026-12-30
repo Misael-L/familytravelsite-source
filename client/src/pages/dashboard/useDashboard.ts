@@ -1,3 +1,6 @@
+import type { TripLifecycleAction } from '@family/backend/lib/trips/lifecycle'
+import { tripLifecycleControlsSelected } from '../../integrations/family/tripLifecycleQualification'
+import type { TripLifecycleListResult } from '../../integrations/family/tripLifecycleDialogBinding'
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
 import { tripsApi, authApi, reservationsApi } from '../../api/client'
@@ -9,6 +12,7 @@ import { useAuthStore } from '../../store/authStore'
 import { useTranslation } from '../../i18n'
 import { useToast } from '../../components/shared/Toast'
 import { captureFamilyActor } from '../../integrations/family/actorContext'
+import { guestCopySelected } from '../../integrations/family/guestCopyQualification'
 import { expenseFxRecoveryQualificationEnabled } from '../../integrations/family/expenseFxQualification'
 import type { FamilyFrontendRepository } from '../../integrations/family/repository'
 import { isFamilyFrontendActive } from '../../integrations/family/runtime'
@@ -44,7 +48,7 @@ export function useDashboard({ loadHeroBundle = true }: { loadHeroBundle?: boole
   const [showForm, setShowForm] = useState<boolean>(false)
   const [editingTrip, setEditingTrip] = useState<DashboardTrip | null>(null)
   const [viewMode, setViewMode] = useState<'grid' | 'list'>(() => (localStorage.getItem('trek_dashboard_view') as 'grid' | 'list') || 'grid')
-  const [deleteTrip, setDeleteTrip] = useState<DashboardTrip | null>(null)
+  const [deleteTrip, chooseDeleteTrip] = useState<DashboardTrip | null>(null)
   const [copyTrip, chooseCopyTrip] = useState<DashboardTrip | null>(null)
   const [copyBusy, setCopyBusy] = useState(false)
   const [copyRetry, setCopyRetry] = useState(false)
@@ -54,8 +58,14 @@ export function useDashboard({ loadHeroBundle = true }: { loadHeroBundle?: boole
     title: string
     inFlight: boolean
   } | null>(null)
+  const [lifecycleTrip, setLifecycleTrip] = useState<{ trip: DashboardTrip; action: TripLifecycleAction } | null>(null)
+  const retainedLifecycle = isFamilyFrontendActive() && tripLifecycleControlsSelected()
+  const setDeleteTrip = (trip: DashboardTrip | null) => {
+    if (retainedLifecycle && trip) setLifecycleTrip({ trip, action: 'trash' })
+    else chooseDeleteTrip(trip)
+  }
   const familyCopy = isFamilyFrontendActive()
-  const retainedCopy = familyCopy && expenseFxRecoveryQualificationEnabled()
+  const retainedCopy = familyCopy && (guestCopySelected() || expenseFxRecoveryQualificationEnabled())
   const setCopyTrip = (trip: DashboardTrip | null) => {
     if (copyAttempt.current?.inFlight) return
     copyAttempt.current = null
@@ -224,7 +234,7 @@ export function useDashboard({ loadHeroBundle = true }: { loadHeroBundle?: boole
   // A refusal says why (no right to archive or delete this trip, say) rather
   // than only that it failed; the generic line stays for a failure without one.
   const confirmDelete = async () => {
-    if (!deleteTrip) return
+    if (retainedLifecycle || !deleteTrip) return
     // Deleting, copying and creating a trip are the server's to do; archiving
     // and editing its name wait in the offline queue.
     if (isEffectivelyOffline()) { toast.error(t('common.needsConnection')); setDeleteTrip(null); return }
@@ -241,6 +251,11 @@ export function useDashboard({ loadHeroBundle = true }: { loadHeroBundle?: boole
   }
 
   const handleArchive = async (id: number) => {
+    if (retainedLifecycle) {
+      const trip = [...trips, ...archivedTrips].find(t => t.id === id)
+      if (trip) setLifecycleTrip({ trip, action: 'archive' })
+      return
+    }
     try {
       const data = await tripRepo.update(id, { is_archived: true })
       setTrips(prev => prev.filter(t => t.id !== id))
@@ -253,6 +268,11 @@ export function useDashboard({ loadHeroBundle = true }: { loadHeroBundle?: boole
   }
 
   const handleUnarchive = async (id: number) => {
+    if (retainedLifecycle) {
+      const trip = [...trips, ...archivedTrips].find(t => t.id === id)
+      if (trip) setLifecycleTrip({ trip, action: 'unarchive' })
+      return
+    }
     try {
       const data = await tripRepo.update(id, { is_archived: false })
       setArchivedTrips(prev => prev.filter(t => t.id !== id))
@@ -262,6 +282,13 @@ export function useDashboard({ loadHeroBundle = true }: { loadHeroBundle?: boole
     } catch (err: unknown) {
       toast.error(getApiErrorMessage(err, t('dashboard.toast.restoreError')))
     }
+  }
+
+  const acceptLifecycle = (result: TripLifecycleListResult, current: () => boolean) => {
+    if (!current()) return
+    listGeneration.current++
+    setTrips(sortTrips(result.trips)); setArchivedTrips(sortTrips(result.archivedTrips)); setLoadError(false); setIsLoading(false)
+    setLifecycleTrip(null); toast.success(t('dashboard.lifecycle.confirmed')); loadSideData()
   }
 
   const acceptRetainedCopy = (result: Awaited<ReturnType<FamilyFrontendRepository['listTrips']>>) => {
@@ -316,7 +343,7 @@ export function useDashboard({ loadHeroBundle = true }: { loadHeroBundle?: boole
   }
 
   // While a search runs it spans every trip, archived ones included (#2190).
-  const search = useTripSearch(trips, archivedTrips, locale)
+  const search = useTripSearch(trips, archivedTrips, locale, refreshQuietly)
   const gridTrips = search.active ? search.results
     : tripFilter === 'archive' ? archivedTrips
     : tripFilter === 'completed' ? rest.filter(t => getTripStatus(t) === 'past')
@@ -333,6 +360,7 @@ export function useDashboard({ loadHeroBundle = true }: { loadHeroBundle?: boole
     // ui state
     tripFilter, setTripFilter, viewMode, toggleViewMode,
     showForm, setShowForm, editingTrip, setEditingTrip,
+    lifecycleTrip, setLifecycleTrip, acceptLifecycle,
     deleteTrip, setDeleteTrip, copyTrip, setCopyTrip, familyCopy, retainedCopy, acceptRetainedCopy, copyBusy, copyRetry, applyCoverUpdate,
     search,
     // actions

@@ -1,4 +1,8 @@
 import {
+  exportTripIndex,
+  type ExportGraphReferences,
+} from "./exportReferences";
+import {
   expenseId,
   expenseIdentity,
   parseExactExpenseState,
@@ -139,7 +143,7 @@ function publishedAck(value: unknown, e: Row, b: ReturnType<typeof business>) {
   );
   return a;
 }
-function graph(d: Row) {
+function graph(d: Row, references?: ExportGraphReferences) {
   const t = object(d.tables),
     uid = expenseId(d.requester_user_id),
     pid = expenseId(d.requester_person_id),
@@ -151,7 +155,7 @@ function graph(d: Row) {
     results = index(rows(t.removal_copy_results_v2), "operation_id"),
     origins = rows(t.expense_removal_copy_planning_origins_v2);
   const people = index(rows(t.people)),
-    trips = index(rows(t.trips));
+    trips = exportTripIndex(d, references);
   function person(id: unknown) {
     const p = people.get(expenseId(id));
     check(p && p.family_id === fid);
@@ -188,6 +192,9 @@ function graph(d: Row) {
       for (const i of s.items)
         for (const id of i.person_ids) persons.add(person(id));
     }
+    // V3 identity evidence supplies the frozen source roster/ownership set.
+    for (const id of references?.copyPeople[e.id] ?? [])
+      persons.add(person(id));
     expectedPeople.set(e.id, persons);
     if (e.requester_owned) {
       const o = originals.get(e.id),
@@ -524,7 +531,10 @@ function graph(d: Row) {
 }
 /** Preserve-only immutable reader. Opaque PostgreSQL JSONB digests are bound
  * and retained, not claimed to be recomputed cryptographic proofs. */
-export function parseFamilyRemovalCopyExport(value: unknown) {
+export function parseFamilyRemovalCopyExport(
+  value: unknown,
+  references?: ExportGraphReferences,
+) {
   const d = fields(
     value,
     "tables family_id row_counts exported_at file_inventory schema_version financial_format requester_user_id copy_restore_policy requester_person_id payment_restore_policy removal_restore_policy planning_restore_policy financial_provenance_scope copy_cancellation_restore_policy removal_copy_restore_policy",
@@ -575,8 +585,8 @@ export function parseFamilyRemovalCopyExport(value: unknown) {
         copy_format: "family.trip-planning-copy.v1",
       });
     }
-  const previous = parseFamilyExpenseRemovalExport(compat),
-    removalCopyEvidence = graph(owned);
+  const previous = parseFamilyExpenseRemovalExport(compat, references),
+    removalCopyEvidence = graph(owned, references);
   return freeze({
     ...previous,
     schemaVersion: 15 as const,

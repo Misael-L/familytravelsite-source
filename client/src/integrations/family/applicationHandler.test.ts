@@ -1036,3 +1036,26 @@ describe('extracted Trip resource request ownership', () => {
     expect(list).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('retired proposal-only trip copy compatibility', () => {
+  it.each([undefined, {}, { title: 'Requested copy' }])(
+    'requires an original operation before any copy RPC: %j',
+    async (body) => {
+      const repo = new FamilyFrontendRepository(async () => session, readers({}));
+      const getClient = vi.spyOn(backendSupabase, 'getSupabaseBrowserClient');
+      try {
+        await expect(
+          createFamilyApplicationHandler(repo)({
+            method: 'POST',
+            pathname: `/trips/${trip.id}/copy`,
+            query: new URLSearchParams(),
+            body,
+          })
+        ).rejects.toMatchObject({ status: 409, code: 'family_trip_copy_original_required' });
+        expect(getClient).not.toHaveBeenCalled();
+      } finally {
+        getClient.mockRestore();
+      }
+    }
+  );
+});

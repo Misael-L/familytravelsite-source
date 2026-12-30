@@ -1,0 +1,158 @@
+{
+  "format": "family.b05c5c2b2b3c3c3-new-trip-dialog22-local.v1",
+  "date": "2026-12-10",
+  "unit": "B05c5c2b2b3c3c3",
+  "status": "local_tested",
+  "source_commit": "57494bfe7c1319626eb6a6a1c890362edee3e808",
+  "execution_branch": "codex/fx-export-recovery",
+  "active_checkout": "/Users/Misael/.codex/worktrees/family-fx-export-recovery/FamilyTravelSite",
+  "native_version": 22,
+  "local_supabase_schema": 338,
+  "last_qualified_production_schema": 306,
+  "managed_export_version": 23,
+  "source_sha256": {
+    "client/src/db/offlineDb.ts": "9b4622b83a8e7a0dc517d757866441089c1aa858d96449a8399076957813727c",
+    "client/src/integrations/family/FamilyNewTripDialog.test.tsx": "5a80020c5d58b939d652b47d665815e8bc2d926c25185c3bc596ffdb711a8b7b",
+    "client/src/integrations/family/FamilyNewTripDialog.tsx": "a0b436c43c3eea9527e02659b77db2c7e5f0fdec075239739f9b27dc8352e6b9",
+    "client/src/integrations/family/FamilyProposalDialog.tsx": "32b431ccdb1e60c9fc64ff3aa9f9d9edb358964816a90103656ef50b47d1ef50",
+    "client/src/integrations/family/authenticatedNewTripWorkspace.ts": "e34cb7d532676f094e943eed2cc02b7ef0ed388228605d9f0097a1840b3c8f98",
+    "client/src/integrations/family/coreHttpsPlannerPackingBoundary.ts": "c93e96fa14dfe78bc02507786df2e8c9256cc690ada2b2820c83c0b206b17a49",
+    "client/src/integrations/family/newTripCommandQualification.ts": "1d6eabbcdf1f93aacd8136da1b3d526c42ccd7d13045e3b451e6d30eafa53f38",
+    "client/src/integrations/family/newTripDraftContract.ts": "aad8e82cae4f72f3c2b46fcf0e9cdc2e86da943ac4def81bdb3d33e2a7da90b2",
+    "client/src/integrations/family/newTripDraftStore.test.ts": "e81846ce50b82f18ac9349829680f80233a960bb6229724570228afd52c2a618",
+    "client/src/integrations/family/newTripDraftStore.ts": "f2579097ff42fe53a5e375fd80ecae1d14e20c547c882947ece2f726204514b6",
+    "client/src/integrations/family/newTripPhotoSelection.test.ts": "6b839c09999dbe3345867f16c521f8e91454d88ad919e3d92a358d9d992f314d",
+    "client/src/integrations/family/newTripPhotoSelectionContract.ts": "b8da0ea8e670a8c07929f57a8cc2e75adc1a2989588fd0c027386b866c072ec6",
+    "client/src/integrations/family/newTripPhotoSelectionRpc.test.ts": "41dab9a866ad2077dfdcd8ee8c4baa02a1817f463d04558597363cdd16677622",
+    "client/src/integrations/family/newTripPhotoSelectionRpc.ts": "9823102b5eed5e5398faf72c0bb3b0c4f84eccf0997b3405b8b214ffebafceeb",
+    "client/src/integrations/family/newTripPhotoSelectionSdkBoundary.ts": "3ce167e1ecf0abafe3bf28f2466c893b298b55b19046ffa79061756ea880da0e",
+    "client/src/integrations/family/newTripSdkBoundary.test.ts": "6d0e5e932b192fea629017b018a54174a7ce23c91fdf12ea217badf57524ec2e",
+    "client/src/integrations/family/newTripSubmissionController.test.ts": "11a13fac843392345f87c68df0febd01839e4c8fdb0d22b65402b7b611006766",
+    "client/src/integrations/family/newTripSubmissionState.ts": "7a986ddf5004525b500a039cd65aa6a062e8c83eeb28a03fd65e0f52ea7012b4",
+    "client/src/integrations/family/useNewTripCatalogues.ts": "485cb006f7fd1d6083b0bff4a066642fbb2e6d09a8a3b3e5e11e10dad57c8d5b",
+    "client/src/integrations/family/useNewTripDialog.ts": "09e60dd6b1c5105cb69c4abc223203ace757ce1f7c945e173add34682b93df16",
+    "client/tests/browser/new-trip-dialog/README.md": "3feda213132bce253955fba1bf6ece9989b065ff72e5db5bb56f19bcab214b31",
+    "client/tests/browser/new-trip-dialog/fixture.tsx": "6b7a2190e0fc51f06a2a4639f8d0456b9326263b0474b23b61760b3492dc256b",
+    "client/tests/browser/new-trip-dialog/index.html": "528631f1f9a894ee50cc27e635a856d1f26346ab885db2b29243ff3d5745396c",
+    "client/tests/browser/new-trip-dialog/run.mjs": "9018db5da48be7566398ef73d4dac1bfa8e44d7ea3b7a44340cc9d2eeeb77aec",
+    "client/tests/helpers/newTripPhoto.ts": "f9b323ea4a3f76a85fd2e506c642ff9fd5cfec31f05dd48208c6f7f299bb7b41",
+    "client/tests/unit/db/blobCacheCompatibility.test.ts": "86cef19fee7b5e7af24077e30bcd8ca971fe0fe769d56b2f602db24ef7de528c",
+    "client/tests/unit/db/offlineDb.upgrade.test.ts": "be99b6ebc393f0a75bbebce7e8eb01b2981600b6c2bdcfbf8cf39d39ccef523d",
+    "family-shared/src/i18n/en/dashboard.ts": "a6d10d78c32c8072744265c1f9088d47f635bfec95c2021a02febbb00f1fea9c"
+  },
+  "implemented": [
+    "Verified pre-Trip selector and strict response contract bind draft, source, current actor/session and provider fact/hash. Metadata is verified through one scoped SDK call, without download/tracking/Trip creation. Exact request-boundary admission refuses extra keys, queries and GET shortcuts.",
+    "Retained drafts accept verified external selection display/credit metadata alongside none/upload, validating draft and actor on every save/read. Canonical submission includes only fact/hash. Later same-actor sessions preserve selection provenance without rebinding any original command. Independent original-work export preserves the exact metadata.",
+    "Native22 is a semantic upgrade barrier only. Existing version21 tables and opaque rows are preserved; no Supabase migration is introduced. All five retained draft/submission stores and existing original-work preservation remain in force.",
+    "The actual Family New Trip create branch uses the retained dialog only under the exact local qualification flags. A selected but unqualified cohort has no legacy fallback. Existing edit/vote/published actions remain on their existing paths.",
+    "The five-step form retains typed text, dates/duration, currency, current traveler choices/presets, countries/cities, saved catalogue hints and notes. Blank dates remain undated; end-only dates retain their selected anchor. Both dates allow a previously cleared duration and derive inclusive days in the canonical command.",
+    "Normalized image bytes are copied before submission. File/drop/paste inputs reuse HEIC normalization; original and converted byte bounds are checked. Search selection retains verified preview/photographer referral metadata. Failed selection preserves the prior cover. The compact two-column desktop layout keeps Occasion right, section icons/helpers, a taller description and filled search button.",
+    "Coalesced draft writes are serialized and flushed for navigation steps, submission and user Close. A failed local write preserves visible edits and prevents Close until a durable retry. Requested local writes may complete after component disposal; source/account fences remain mandatory. Pending dirty/active work triggers a browser before-unload guard.",
+    "One normal Propose action prepares the immutable journal, sends creation once and, if required, performs the first image upload after the durable creation receipt. Each attempt is retained before dispatch. Missing replies expose full original field/cover review and separate inspection, explicit same-session retry or stop. Closing during a request prevents a late automatic cover upload. Later private sign-in may inspect/stop originals but cannot resend them.",
+    "Parent success archives the retained draft, invalidates the existing Trip list and closes the dialog through the existing callback. Separate image cancellation preserves the created Trip. No command replay is triggered by open/reload."
+  ],
+  "verification": {
+    "regression_passed": 401,
+    "regression_skipped": 1,
+    "regression_files": 19,
+    "dialog_interaction_tests": 17,
+    "photo_contract_retention_tests": 20,
+    "photo_sdk_tests": 12,
+    "endpoint_boundary_tests": 26,
+    "native_upgrade_tests": 32,
+    "draft_store_tests": 29,
+    "submission_controller_tests": 46,
+    "browser_checks": 26,
+    "browser_profiles": [
+      "desktop 1440x1000",
+      "phone 390x844 @2x"
+    ],
+    "ordinary_whole_client_types": "passed",
+    "optional_strict_dependency_diagnostics": 44,
+    "optional_strict_same_file_diagnostic_pairs_as_prior": true,
+    "optional_strict_new_code_diagnostics": 0,
+    "targeted_lint_errors": 0,
+    "targeted_lint_warnings": 5,
+    "lint_scope": "Five warnings remain in pre-existing parent/boundary/test code; new modules have none. The owning persistence hook has a documented length-rule exception, and Blob URL lifecycle has a documented effect-rule exception.",
+    "formatting": "passed for new/formatted changed sources; native DB established style preserved with only a two-line barrier addition",
+    "source_scan_files": 28,
+    "source_scan_findings": 0,
+    "source_scan_read_errors": 0
+  },
+  "qualification_limits": [
+    "Component/contract tests use Dexie over fake-indexeddb with controlled remote ports. Clipboard/HEIC interaction checks inject the normalizer; they test retained normalized bytes and refusal ordering, not a new binary HEIC decoder qualification.",
+    "The compiled Chrome fixture uses the actual dialog/model/controller and real source-owned IndexedDB/Web Locks, but explicitly injects Auth, catalogue and remote creation/image/provider ports. Unsplash images are fulfilled with an owned PNG and all other external requests are rejected. This is UI/lifecycle evidence, not a genuine backend/hosted/installed-SDK combined acceptance claim.",
+    "One existing live export338 test remains skipped because this unit starts no service fixture. Genuine transport338 evidence remains separate. Full compiled product/service acceptance is3e, after provider tracking3d. No website/native/hosted writer admission follows from these local flags or counts.",
+    "Normal whole-client types pass. The optional strict dependency probe matches the same44 prior diagnostic pairs in unchanged dependencies, with no new-code errors. Five existing lint warnings and existing fixture bundle-size/dynamic-import warnings remain; this is not whole-application strict-clean or warning-free qualification.",
+    "The user Close and hard-unload preservation safeguards and successful local flush on component navigation are tested. Forced browser termination cannot await unfinished IndexedDB work; only committed revisions are recoverable. General application route acceptance remains part of3e."
+  ],
+  "logs": {
+    "regression": {
+      "path": "/private/tmp/new-trip-dialog22-regression.log",
+      "sha256": "6fd6cbb43bbbf3fd51ecaa4b7b46e82261e2c556b44d7cba1b7a23cb3caa3e60"
+    },
+    "types": {
+      "path": "/private/tmp/new-trip-dialog22-types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "strict": {
+      "path": "/private/tmp/new-trip-dialog22-strict-types.log",
+      "sha256": "a1977372b81af2d2443b5be3571979ff7d7367eb248b5428468d06e7d2298379"
+    },
+    "client_lint": {
+      "path": "/private/tmp/new-trip-dialog22-client-lint.json",
+      "sha256": "e27069d4b90bda45f472c53db57a2a5fdb799ab45f41412b11ec470ec7ee7672"
+    },
+    "shared_lint": {
+      "path": "/private/tmp/new-trip-dialog22-shared-lint.json",
+      "sha256": "2b29d6d495eeff05a429832f29fada7630c89314d1153d3bb51fb616808af71f"
+    },
+    "format": {
+      "path": "/private/tmp/new-trip-dialog22-format-check.log",
+      "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    "browser": {
+      "path": "/private/tmp/new-trip-dialog22-browser.log",
+      "sha256": "277dbb7afa5e843480ee095890075290cb56b587b45e31c07712361545a8fe9d"
+    }
+  },
+  "browser_proof": {
+    "path": "/private/tmp/family-new-trip-dialog22-browser-reviewed/proof.json",
+    "sha256": "3e923423b6da09a576ebcb463a8572f2adddcf10eb3398c2728aefef440f5b86"
+  },
+  "browser_artifact": {
+    "application_inputs_sha256": "dd8b8bfdd7660e081f259fab296d950c53bd6f4a8fe03b0327a3f663b3e4307d",
+    "artifact_manifest_sha256": "30824c47acaf1d86f00d35e7163dcd63d010a9ac8ac3a59ab19bf6a2294c30c6",
+    "artifact_files": 1749
+  },
+  "screenshots": [
+    {
+      "path": "/private/tmp/family-new-trip-dialog22-browser-reviewed/desktop-basics.png",
+      "sha256": "3098f7fda41f597007baa30fda9346918e323104774d3762b684bb99b8bdc708"
+    },
+    {
+      "path": "/private/tmp/family-new-trip-dialog22-browser-reviewed/phone-basics.png",
+      "sha256": "940d9a89634c775121a7a88a055e50a63b2c09d4de0578f7f20fb688bfd67293"
+    },
+    {
+      "path": "/private/tmp/family-new-trip-dialog22-browser-reviewed/desktop-original-review.png",
+      "sha256": "996b228cdb17064a4541cb1d61b85fc127481e27d18288ffb7ccbcff9e06a4b5"
+    },
+    {
+      "path": "/private/tmp/family-new-trip-dialog22-browser-reviewed/phone-original-review.png",
+      "sha256": "cb083368dd92197509b37fbbc8595af1a6038d69d73b2d2e34d2ab66dc58ae1e"
+    }
+  ],
+  "private_source_scan": {
+    "path": "/private/tmp/family-new-trip-dialog22-code-source-scan.json",
+    "sha256": "e931c1d5dc24b471faa8b31caf0f905e9467354848c8bed0fac61059f26d4771"
+  },
+  "hosted_changes": false,
+  "cloudflare_changes": false,
+  "supabase_changes": false,
+  "source_published": false,
+  "backup_drive_changes": false,
+  "docker_services_started": false,
+  "user_action_needed": false,
+  "next": "B05c5c2b2b3d: qualify durable provider download tracking and recovery for exact committed photo selections. Then B05c5c2b2b3e combines the actual compiled website, exact SDK and genuine local Auth/RLS/Storage with complete New Trip/cover flows before any website writer admission. Remaining B05/B06 delivery work follows. Production remains last-qualified306; local Supabase338, managed-export23 and browser IndexedDB22. TREK v5.2.2/native remains deferred. No outside-chat action is needed now."
+}

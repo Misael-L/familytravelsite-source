@@ -1,6 +1,7 @@
 import 'fake-indexeddb/auto';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { exactTripCapture } from '../../../tests/helpers/familyCompleteTripV5';
+import { peopleTripCapture } from '../../../tests/helpers/familyCompleteTripV6';
 import { resetOfflineTestDatabase } from '../../../tests/helpers/offlineDb';
 import { installTestLocks } from '../../../tests/helpers/webLocks';
 import { setAuthed } from '../../sync/authGate';
@@ -178,5 +179,54 @@ it.each([
     });
     expect(cohort.expenseWorkspace).toBeUndefined();
     cohort.dispose();
+  }
+);
+
+function completePeople() {
+  vi.stubEnv('VITE_FAMILY_TRIP_PEOPLE_QUALIFICATION', 'local-read-v1');
+  const people = peopleTripCapture().data.people;
+  vi.mocked(repo.tripHeader).mockResolvedValue({
+    ...fixture.data.header,
+    family_trip_revision: fixture.data.core.trip_revision,
+  } as never);
+  sdk.rpc.mockImplementation(async (name: string) => ({
+    data: name === 'get_family_trip_people_view_v1' ? structuredClone(people) : fixture.data.expenses,
+    error: null,
+  }));
+  return people;
+}
+it('the complete online bundle binds people to its planner revision and keeps explicit guests/retired travelers instead of using legacy member rows', async () => {
+  const people = completePeople(),
+    bundle = await read();
+  expect(bundle.members.filter((row) => row.username === 'Same name')).toEqual([
+    expect.objectContaining({ is_guest: false, is_active: true, selectable: true }),
+    expect.objectContaining({ is_guest: true, is_active: false, selectable: false }),
+  ]);
+  expect(bundle.members.some((row) => row.username === people.owner!.display_name)).toBe(false);
+  expect(app.mock.calls.some(([request]) => request.pathname.endsWith('/members'))).toBe(false);
+  // The checked packet belongs to preparation. The actual publication boundary
+  // is separately exercised by plannerCohort.bundlePeople/coherentTripCapture.
+  expect(bundle.familyTripPeopleSnapshot).toEqual(people);
+});
+it.each(['revision', 'header-revision', 'session', 'unknown', 'refused'])(
+  'refuses a %s people read instead of a mixed bundle/legacy fallback',
+  async (field) => {
+    const people = completePeople();
+    if (field === 'revision') people.revision = String(Number(people.revision) + 1);
+    if (field === 'header-revision')
+      vi.mocked(repo.tripHeader).mockResolvedValue({
+        ...fixture.data.header,
+        family_trip_revision: fixture.data.core.trip_revision + 1,
+      } as never);
+    if (field === 'session') people.scope.session_id = crypto.randomUUID();
+    if (field === 'unknown') Object.assign(people, { peer_email: 'peer@fixture.invalid' });
+    if (field === 'refused')
+      sdk.rpc.mockImplementation(async (name: string) =>
+        name === 'get_family_trip_people_view_v1'
+          ? { data: null, error: { status: 403, code: '42501' } }
+          : { data: fixture.data.expenses, error: null }
+      );
+    await expect(read()).rejects.toBeDefined();
+    expect(app.mock.calls.some(([request]) => request.pathname.endsWith('/members'))).toBe(false);
   }
 );

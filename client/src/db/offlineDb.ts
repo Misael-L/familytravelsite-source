@@ -1,26 +1,94 @@
+import type {
+  Ferrata,
+  RoadtripPreferences,
+  TourActivity,
+  TourDraft,
+  TourListItem,
+  TourObstacleCheck,
+  TourPackingLink,
+  TourProvenance,
+  TourVisit,
+  TourWaypoint,
+} from '@trek/shared';
+import Dexie, { type Table } from 'dexie';
+import type {
+  Accommodation,
+  LegacyBudgetItem as BudgetItem,
+  Category,
+  Day,
+  PackingItem,
+  Place,
+  Reservation,
+  Tag,
+  TodoItem,
+  Trip,
+  TripFile,
+  TripMember,
+} from '../types';
+import { BaseOfflineDb } from './baseOfflineDb';
+import { BLOB_CACHE_MAX_BYTES, BLOB_CACHE_MAX_ENTRIES, blobCacheEvictionKeys } from './blobCachePolicy';
+import { BOOKING_CREATION_ARCHIVE_KEY, hasPendingBookingCreation } from './bookingCreationArchive';
+import { createTripCacheUpserts } from './createBulkUpsert';
+import { CREATION_TERMINAL_ARCHIVE_KEY, hasPendingCreationTerminal } from './creationTerminalArchive';
+import { EXPENSE_UPLOAD_SELECTION_STORE, type ExpenseUploadSelectionRow } from './expenseUploadSelectionRows';
 import { EXPENSE_UPLOAD_WITHDRAWAL_STORE, type ExpenseUploadWithdrawalRow } from './expenseUploadWithdrawalRows';
 import { FAMILY_FILE_UPLOAD_STORE, type FamilyFileUploadRow } from './familyFileUploadRows';
-import { EXPENSE_UPLOAD_SELECTION_STORE, type ExpenseUploadSelectionRow } from './expenseUploadSelectionRows';
-import { FAMILY_IMPORT_STORES, type FamilyImportJobRow, type FamilyImportDocumentRow, type FamilyImportItemRow } from './familyImportRows';
-import { BaseOfflineDb } from './baseOfflineDb';
-import { createTripCacheUpserts } from './createBulkUpsert';
-import { createOfflineDatabaseProxy } from './offlineDatabaseProxy';
-import { registerBaseOfflineSchema } from './registerBaseOfflineSchema';
-import { BLOB_CACHE_MAX_BYTES, BLOB_CACHE_MAX_ENTRIES, blobCacheEvictionKeys } from './blobCachePolicy';
-import { CREATION_TERMINAL_ARCHIVE_KEY, hasPendingCreationTerminal } from './creationTerminalArchive';
-import { BOOKING_CREATION_ARCHIVE_KEY, hasPendingBookingCreation } from './bookingCreationArchive';
-import { PACKING_TERMINAL_ARCHIVE_KEY, hasPendingPackingTerminal } from './packingTerminalArchive';
-import { packingDependencyProtectedIds } from './packingDependencyProtection';
-import { assertSourceDatabase, bindSourceDatabase, currentSourcePolicy, initializeSourceDatabase, nativeDatabaseUser, sourceBinding, sourceOwnerMarker, sourceDatabaseMiddleware, sourceDatabaseName, SOURCE_OWNER_KEY, SOURCE_PAUSE_KEY, SourceOwnershipError, type SourceDatabaseOwner } from './sourceDatabase';
+import {
+  FAMILY_IMPORT_STORES,
+  type FamilyImportDocumentRow,
+  type FamilyImportItemRow,
+  type FamilyImportJobRow,
+} from './familyImportRows';
 import { nativeAuthSnapshotUserId } from './nativeAuthSnapshot';
+import {
+  NEW_TRIP_DRAFT_STORES,
+  type NewTripDraftHead,
+  type NewTripDraftImage,
+  type NewTripDraftRevision,
+} from './newTripDraftRows';
+import {
+  NEW_TRIP_SUBMISSION_STORES,
+  type NewTripSubmissionEvent,
+  type NewTripSubmissionOriginal,
+} from './newTripSubmissionRows';
+import { createOfflineDatabaseProxy } from './offlineDatabaseProxy';
+import { packingDependencyProtectedIds } from './packingDependencyProtection';
+import { hasPendingPackingTerminal, PACKING_TERMINAL_ARCHIVE_KEY } from './packingTerminalArchive';
 import { notifyPrivateSessionEnd } from './privateSessionEvents';
-import { isRetainedCommand, isProtectedQueueWork, protectsImportSources, RetainedCommandError } from './retainedCommand';
 import { isSupportedMutationFormat, MUTATION_SCHEMA_VERSION } from './queueFormat';
-import type { Ferrata, RoadtripPreferences, TourActivity, TourDraft, TourListItem, TourObstacleCheck, TourPackingLink, TourProvenance, TourVisit, TourWaypoint } from '@trek/shared';
-import Dexie, { type Table } from 'dexie';
-import type { Trip, Day, Place, PackingItem, TodoItem, LegacyBudgetItem as BudgetItem, Reservation, TripFile, Accommodation, TripMember, Tag, Category } from '../types';
+import { registerBaseOfflineSchema } from './registerBaseOfflineSchema';
+import {
+  isProtectedQueueWork,
+  isRetainedCommand,
+  protectsImportSources,
+  RetainedCommandError,
+} from './retainedCommand';
+import {
+  assertSourceDatabase,
+  bindSourceDatabase,
+  currentSourcePolicy,
+  initializeSourceDatabase,
+  nativeDatabaseUser,
+  SOURCE_OWNER_KEY,
+  SOURCE_PAUSE_KEY,
+  sourceBinding,
+  sourceDatabaseMiddleware,
+  sourceDatabaseName,
+  sourceOwnerMarker,
+  SourceOwnershipError,
+  type SourceDatabaseOwner,
+} from './sourceDatabase';
+import { TRIP_METADATA_IMAGE_STORE, type TripMetadataImageRow } from './tripMetadataImageRows';
 
-const FAMILY_ORIGINAL_STORES = [...FAMILY_IMPORT_STORES, FAMILY_FILE_UPLOAD_STORE, EXPENSE_UPLOAD_SELECTION_STORE, EXPENSE_UPLOAD_WITHDRAWAL_STORE] as const;
+const FAMILY_ORIGINAL_STORES = [
+  ...NEW_TRIP_SUBMISSION_STORES,
+  ...NEW_TRIP_DRAFT_STORES,
+  ...FAMILY_IMPORT_STORES,
+  FAMILY_FILE_UPLOAD_STORE,
+  EXPENSE_UPLOAD_SELECTION_STORE,
+  EXPENSE_UPLOAD_WITHDRAWAL_STORE,
+  TRIP_METADATA_IMAGE_STORE,
+] as const;
 
 /** TripMember enriched with tripId so we can index by trip. */
 export interface CachedTripMember extends TripMember {
@@ -127,7 +195,12 @@ export interface QueuedMutation {
   /** Versioned dependency proof; only the dedicated Family coordinator may interpret it. */
   familyPackingDependency?: unknown;
   /** Sign-out pauses recovery; original request body, UUID and base token never change. */
-  recoveryHold?: { reason: 'signed-out' | 'unscoped-native'; originalStatus: MutationStatus; originalSchemaVersion?: number; released?: boolean };
+  recoveryHold?: {
+    reason: 'signed-out' | 'unscoped-native';
+    originalStatus: MutationStatus;
+    originalSchemaVersion?: number;
+    released?: boolean;
+  };
   /** Retain parked Family intent across cohort release; not an authorization claim. */
   retentionPolicy?: 'family-original-v1';
   /** UUID — also used as X-Idempotency-Key sent to the server */
@@ -304,30 +377,35 @@ const databaseCreationGuards = new Set<(name: string) => void>();
 /** Creation policies also cover Dexie's implicit opens from a first read. */
 export function installOfflineDatabaseCreationGuard(guard: (name: string) => void): () => void {
   databaseCreationGuards.add(guard);
-  return () => { databaseCreationGuards.delete(guard); };
+  return () => {
+    databaseCreationGuards.delete(guard);
+  };
 }
 
 const databaseVersionGuards = new Set<(name: string) => boolean>();
 /** Refuse Dexie's unversioned fallback where the adapter requires a known schema. */
 export function installOfflineDatabaseVersionGuard(guard: (name: string) => boolean): () => void {
   databaseVersionGuards.add(guard);
-  return () => { databaseVersionGuards.delete(guard); };
+  return () => {
+    databaseVersionGuards.delete(guard);
+  };
 }
 function guardedDatabaseFactory(factory: IDBFactory | undefined, declaredVersion: () => number) {
   if (!factory) return factory;
   return new Proxy(factory, {
     get(target, property) {
-      if (property === 'open') return (name: string, version?: number) => {
-        if (sourceDatabaseName(name) || [...databaseVersionGuards].some(guard => guard(name))) {
-          const supported = declaredVersion();
-          if (version !== undefined && version > supported)
-            throw new Error('This local Trip database requires a newer application.');
-          // A VersionError must remain a refusal, not become an unversioned
-          // open followed by interpretation or repair of an unknown schema.
-          return target.open(name, version ?? supported);
-        }
-        return version === undefined ? target.open(name) : target.open(name, version);
-      };
+      if (property === 'open')
+        return (name: string, version?: number) => {
+          if (sourceDatabaseName(name) || [...databaseVersionGuards].some((guard) => guard(name))) {
+            const supported = declaredVersion();
+            if (version !== undefined && version > supported)
+              throw new Error('This local Trip database requires a newer application.');
+            // A VersionError must remain a refusal, not become an unversioned
+            // open followed by interpretation or repair of an unknown schema.
+            return target.open(name, version ?? supported);
+          }
+          return version === undefined ? target.open(name) : target.open(name, version);
+        };
       const value = Reflect.get(target, property, target);
       return typeof value === 'function' ? value.bind(target) : value;
     },
@@ -354,13 +432,22 @@ type OfflineRows = {
 };
 
 export class TrekOfflineDb extends BaseOfflineDb<OfflineRows> {
+  familyNewTripSubmissions!: Table<NewTripSubmissionOriginal, string>;
+  familyNewTripSubmissionEvents!: Table<NewTripSubmissionEvent, string>;
+  familyNewTripDrafts!: Table<NewTripDraftHead, string>;
+  familyNewTripDraftRevisions!: Table<NewTripDraftRevision, string>;
+  familyNewTripDraftImages!: Table<NewTripDraftImage, string>;
+  familyTripMetadataImages!: Table<TripMetadataImageRow, string>;
   familyFileUploads!: Table<FamilyFileUploadRow, string>;
   familyExpenseUploads!: Table<ExpenseUploadSelectionRow, string>;
   familyExpenseUploadWithdrawals!: Table<ExpenseUploadWithdrawalRow, string>;
   familyImportJobs!: Table<FamilyImportJobRow, string>;
   familyImportDocuments!: Table<FamilyImportDocumentRow, string>;
   familyImportItems!: Table<FamilyImportItemRow, string>;
-  roadtripPreferences!: Table<{ tripId: number; preferences: RoadtripPreferences; revision?: number; editable?: boolean }, number>;
+  roadtripPreferences!: Table<
+    { tripId: number; preferences: RoadtripPreferences; revision?: number; editable?: boolean },
+    number
+  >;
   areaPlaces!: Table<CachedAreaPlace, [string, number]>;
   tours!: Table<CachedTour, number>;
   budgetSettlements!: Table<CachedBudgetSettlement, number>;
@@ -401,13 +488,18 @@ export class TrekOfflineDb extends BaseOfflineDb<OfflineRows> {
     // table is dropped and rebuilt, and every stored fingerprint is cleared so
     // the next sync refills what the drop took.
     this.version(7).stores({ areaPlaces: null });
-    this.version(8).stores({
-      areaPlaces: '[gers+tripId], gers, tripId, searchName',
-    }).upgrade(async (tx) => {
-      await tx.table('syncMeta').toCollection().modify((row: { areaPlacesKey?: string }) => {
-        delete row.areaPlacesKey;
+    this.version(8)
+      .stores({
+        areaPlaces: '[gers+tripId], gers, tripId, searchName',
+      })
+      .upgrade(async (tx) => {
+        await tx
+          .table('syncMeta')
+          .toCollection()
+          .modify((row: { areaPlacesKey?: string }) => {
+            delete row.areaPlacesKey;
+          });
       });
-    });
 
     // v9: the Tours facet, keyed like the place it belongs to, so a Tour still
     // reads as one offline and can be edited there.
@@ -444,6 +536,23 @@ export class TrekOfflineDb extends BaseOfflineDb<OfflineRows> {
     this.version(16).stores({ familyFileUploads: 'id, &requestId, tripId' });
     this.version(17).stores({ familyExpenseUploads: 'id, &expenseId, tripId' });
     this.version(18).stores({ familyExpenseUploadWithdrawals: 'id, tripId' });
+    // v19: reviewed cover bytes survive ordinary cache eviction and private session changes.
+    this.version(19).stores({ familyTripMetadataImages: 'id, tripId' });
+    // v20: pre-Trip drafts and immutable revisions/images survive cache eviction and logout.
+    this.version(20).stores({
+      familyNewTripDrafts: 'id, updatedAt',
+      familyNewTripDraftRevisions: 'id, draftId, &[draftId+revision]',
+      familyNewTripDraftImages: 'id, draftId',
+    });
+    // v21: exact pre-Trip commands and independent creation/image attempt histories.
+    this.version(21).stores({
+      familyNewTripSubmissions: 'id, draftId, [draftId+draftRevision]',
+      familyNewTripSubmissionEvents: 'id, operationId, &[operationId+sequence]',
+    });
+    // Verified pre-Trip provider selections extend retained drafts; older readers must not open them.
+    this.version(22).stores({});
+    // Exact sharing/invitation originals use archive30; older clients must not open this cohort.
+    this.version(23).stores({});
     declaredNativeVersion = Math.round(this.verno * 10);
   }
 }
@@ -454,13 +563,17 @@ export class TrekOfflineDb extends BaseOfflineDb<OfflineRows> {
 let _db = new TrekOfflineDb(initialDbName());
 let _sessionEpoch = 0;
 /** Invalidates old asynchronous work even when the same account returns quickly. */
-export function invalidateOfflineSession(): void { _sessionEpoch++; notifyPrivateSessionEnd(); }
-export function offlineSessionEpoch(): number { return _sessionEpoch; }
+export function invalidateOfflineSession(): void {
+  _sessionEpoch++;
+  notifyPrivateSessionEnd();
+}
+export function offlineSessionEpoch(): number {
+  return _sessionEpoch;
+}
 
 export const offlineDb = createOfflineDatabaseProxy(() => _db);
 
 async function switchTo(name: string): Promise<void> {
-
   if (_db.name === name) {
     if (!_db.isOpen()) await _db.open();
     return;
@@ -486,7 +599,8 @@ async function selectSourceDatabase(binding: import('./sourceDatabase').SourceDa
     return;
   }
   invalidateOfflineSession();
-  const previous = _db, candidate = new TrekOfflineDb(binding.name);
+  const previous = _db,
+    candidate = new TrekOfflineDb(binding.name);
   try {
     await candidate.open();
     await candidate.syncMeta.get(SOURCE_OWNER_KEY);
@@ -496,15 +610,22 @@ async function selectSourceDatabase(binding: import('./sourceDatabase').SourceDa
     _db = candidate;
     binding.selected?.();
     if (previous.isOpen()) previous.close();
-  } catch (error) { candidate.close(); throw error; }
+  } catch (error) {
+    candidate.close();
+    throw error;
+  }
 }
 export async function prepareSourceDatabaseRead(): Promise<void> {
   const policy = currentSourcePolicy();
   if (policy) await selectSourceDatabase(await policy.read());
 }
 export function isCurrentUserDatabase(user: number): boolean {
-  try { assertSourceDatabase(_db.name); return nativeDatabaseUser(_db.name) === user; }
-  catch { return false; }
+  try {
+    assertSourceDatabase(_db.name);
+    return nativeDatabaseUser(_db.name) === user;
+  } catch {
+    return false;
+  }
 }
 export function offlineSourceOwner(): SourceDatabaseOwner | undefined {
   assertSourceDatabase(_db.name);
@@ -514,7 +635,10 @@ export function offlineSourceOwner(): SourceDatabaseOwner | undefined {
 /** Point the offline DB at a specific user's scoped database (call on login). */
 export async function reopenForUser(userId: number | string): Promise<void> {
   const policy = currentSourcePolicy();
-  if (policy) { await selectSourceDatabase(await policy.select(userId)); return; }
+  if (policy) {
+    await selectSourceDatabase(await policy.select(userId));
+    return;
+  }
   const changed = _db.name !== userDbName(userId) || !_db.isOpen();
   await switchTo(userDbName(userId));
   if (changed) await pauseRetainedWork(_db);
@@ -531,29 +655,49 @@ async function maintainSourceOriginals(db: TrekOfflineDb, clearCaches: boolean):
   if (!binding || !db.isOpen()) throw new SourceOwnershipError();
   const connection = db.backendDB();
   return new Promise((resolve, reject) => {
-    const tx = connection.transaction(clearCaches ? Array.from(connection.objectStoreNames) : ['syncMeta', 'mutationQueue', 'importFiles', ...FAMILY_ORIGINAL_STORES], 'readwrite');
+    const tx = connection.transaction(
+      clearCaches
+        ? Array.from(connection.objectStoreNames)
+        : ['syncMeta', 'mutationQueue', 'importFiles', ...FAMILY_ORIGINAL_STORES],
+      'readwrite'
+    );
     let count = 0;
     tx.onabort = () => reject(new SourceOwnershipError());
     tx.onerror = () => reject(new SourceOwnershipError());
     tx.oncomplete = () => resolve(count);
     const marker = tx.objectStore('syncMeta').get(SOURCE_OWNER_KEY);
     marker.onsuccess = () => {
-      if (JSON.stringify(marker.result) !== JSON.stringify(sourceOwnerMarker(binding.owner))) { tx.abort(); return; }
+      if (JSON.stringify(marker.result) !== JSON.stringify(sourceOwnerMarker(binding.owner))) {
+        tx.abort();
+        return;
+      }
       const keys = tx.objectStore('mutationQueue').getAllKeys();
       keys.onsuccess = () => {
         count += keys.result.length;
-        tx.objectStore('syncMeta').put({ tripId: SOURCE_PAUSE_KEY, lastSyncedAt: null, status: 'idle', tilesBbox: null, filesCachedCount: 0, sourcePaused: keys.result });
+        tx.objectStore('syncMeta').put({
+          tripId: SOURCE_PAUSE_KEY,
+          lastSyncedAt: null,
+          status: 'idle',
+          tilesBbox: null,
+          filesCachedCount: 0,
+          sourcePaused: keys.result,
+        });
       };
       for (const name of FAMILY_ORIGINAL_STORES) {
         const retained = tx.objectStore(name).count();
-        retained.onsuccess = () => { count += retained.result; };
+        retained.onsuccess = () => {
+          count += retained.result;
+        };
       }
       const imports = tx.objectStore('importFiles').count();
-      imports.onsuccess = () => { count += imports.result; };
+      imports.onsuccess = () => {
+        count += imports.result;
+      };
       if (clearCaches) {
         for (const name of Array.from(connection.objectStoreNames)) {
           if (name === 'syncMeta') tx.objectStore(name).delete(IDBKeyRange.lowerBound(0, true));
-          else if (!['mutationQueue', 'importFiles', ...FAMILY_ORIGINAL_STORES].includes(name)) tx.objectStore(name).clear();
+          else if (!['mutationQueue', 'importFiles', ...FAMILY_ORIGINAL_STORES].includes(name))
+            tx.objectStore(name).clear();
         }
       }
     };
@@ -562,41 +706,80 @@ async function maintainSourceOriginals(db: TrekOfflineDb, clearCaches: boolean):
 
 /** Pause before cache cleanup, so a later purge failure cannot silently resume originals. */
 async function pauseRetainedWork(db: TrekOfflineDb): Promise<number> {
-  return db.transaction('rw', [db.mutationQueue, db.importFiles, db.syncMeta, ...FAMILY_ORIGINAL_STORES.map(name => db.table(name))], async () => {
-    const rows = await db.mutationQueue.toArray();
-    const sources = (protectsImportSources() ? await db.importFiles.count() : 0) + (await Promise.all(FAMILY_ORIGINAL_STORES.map(name => db.table(name).count()))).reduce((a, b) => a + b, 0);
-    const archived = await db.syncMeta.get(PACKING_TERMINAL_ARCHIVE_KEY);
-    const creationArchived = await db.syncMeta.get(CREATION_TERMINAL_ARCHIVE_KEY);
-    const bookingArchived = await db.syncMeta.get(BOOKING_CREATION_ARCHIVE_KEY);
-    if (!rows.some(isProtectedQueueWork) && !sources && !archived && !creationArchived && !bookingArchived) return 0;
-    const dependencyIds = packingDependencyProtectedIds(rows);
-    for (const row of rows.filter(row => isSupportedMutationFormat(row) && !dependencyIds.has(row.id) && !((hasPendingPackingTerminal(archived) || hasPendingCreationTerminal(creationArchived) || hasPendingBookingCreation(bookingArchived)) && isRetainedCommand(row)))) await db.mutationQueue.update(row.id, {
-      status: 'conflict', retentionPolicy: 'family-original-v1',
-      schemaVersion: Math.max(row.schemaVersion ?? 1, MUTATION_SCHEMA_VERSION),
-      recoveryHold: { reason: row.recoveryHold?.reason ?? 'signed-out', originalStatus: row.recoveryHold?.originalStatus ?? row.status,
-        originalSchemaVersion: row.recoveryHold ? row.recoveryHold.originalSchemaVersion : row.schemaVersion, released: false },
-    });
-    return rows.length + sources + (archived ? 1 : 0) + (creationArchived ? 1 : 0) + (bookingArchived ? 1 : 0);
-  });
+  return db.transaction(
+    'rw',
+    [db.mutationQueue, db.importFiles, db.syncMeta, ...FAMILY_ORIGINAL_STORES.map((name) => db.table(name))],
+    async () => {
+      const rows = await db.mutationQueue.toArray();
+      const sources =
+        (protectsImportSources() ? await db.importFiles.count() : 0) +
+        (await Promise.all(FAMILY_ORIGINAL_STORES.map((name) => db.table(name).count()))).reduce((a, b) => a + b, 0);
+      const archived = await db.syncMeta.get(PACKING_TERMINAL_ARCHIVE_KEY);
+      const creationArchived = await db.syncMeta.get(CREATION_TERMINAL_ARCHIVE_KEY);
+      const bookingArchived = await db.syncMeta.get(BOOKING_CREATION_ARCHIVE_KEY);
+      if (!rows.some(isProtectedQueueWork) && !sources && !archived && !creationArchived && !bookingArchived) return 0;
+      const dependencyIds = packingDependencyProtectedIds(rows);
+      for (const row of rows.filter(
+        (row) =>
+          isSupportedMutationFormat(row) &&
+          !dependencyIds.has(row.id) &&
+          !(
+            (hasPendingPackingTerminal(archived) ||
+              hasPendingCreationTerminal(creationArchived) ||
+              hasPendingBookingCreation(bookingArchived)) &&
+            isRetainedCommand(row)
+          )
+      ))
+        await db.mutationQueue.update(row.id, {
+          status: 'conflict',
+          retentionPolicy: 'family-original-v1',
+          schemaVersion: Math.max(row.schemaVersion ?? 1, MUTATION_SCHEMA_VERSION),
+          recoveryHold: {
+            reason: row.recoveryHold?.reason ?? 'signed-out',
+            originalStatus: row.recoveryHold?.originalStatus ?? row.status,
+            originalSchemaVersion: row.recoveryHold ? row.recoveryHold.originalSchemaVersion : row.schemaVersion,
+            released: false,
+          },
+        });
+      return rows.length + sources + (archived ? 1 : 0) + (creationArchived ? 1 : 0) + (bookingArchived ? 1 : 0);
+    }
+  );
 }
 
 /** Purge read caches on logout; unresolved Family originals/dependencies stay paused in their account DB. */
 export async function deleteCurrentUserDb(): Promise<void> {
   const previous = _db;
   invalidateOfflineSession();
-  if (previous.name === ANON_DB_NAME) { await switchTo(ANON_DB_NAME); return; }
+  if (previous.name === ANON_DB_NAME) {
+    await switchTo(ANON_DB_NAME);
+    return;
+  }
   // Detach first: no cleanup error may leave the previous account as the active connection.
   _db = new TrekOfflineDb(ANON_DB_NAME);
   await _db.open();
   try {
-    if (sourceDatabaseName(previous.name)) { await maintainSourceOriginals(previous, true); return; }
+    if (sourceDatabaseName(previous.name)) {
+      await maintainSourceOriginals(previous, true);
+      return;
+    }
     const keep = await pauseRetainedWork(previous);
     await previous.transaction('rw', previous.tables, async () => {
       for (const table of previous.tables)
-        if (keep && table.name === 'syncMeta') await previous.syncMeta.filter(row => row.tripId !== PACKING_TERMINAL_ARCHIVE_KEY && row.tripId !== CREATION_TERMINAL_ARCHIVE_KEY && row.tripId !== BOOKING_CREATION_ARCHIVE_KEY).delete();
-        else if (!keep || !['mutationQueue', 'importFiles', ...FAMILY_ORIGINAL_STORES].includes(table.name)) await table.clear();
+        if (keep && table.name === 'syncMeta')
+          await previous.syncMeta
+            .filter(
+              (row) =>
+                row.tripId !== PACKING_TERMINAL_ARCHIVE_KEY &&
+                row.tripId !== CREATION_TERMINAL_ARCHIVE_KEY &&
+                row.tripId !== BOOKING_CREATION_ARCHIVE_KEY
+            )
+            .delete();
+        else if (!keep || !['mutationQueue', 'importFiles', ...FAMILY_ORIGINAL_STORES].includes(table.name))
+          await table.clear();
     });
-  } finally { previous.close(); }
+  } finally {
+    previous.close();
+  }
 }
 
 // ── Bulk upsert helpers ────────────────────────────────────────────────────────
@@ -619,7 +802,8 @@ export const {
   upsertAccommodations,
 } = createTripCacheUpserts<OfflineRows>(() => offlineDb);
 
-type TripScopedTable = 'days' | 'places' | 'packingItems' | 'todoItems' | 'budgetItems' | 'reservations' | 'tripFiles' | 'accommodations';
+type TripScopedTable =
+  'days' | 'places' | 'packingItems' | 'todoItems' | 'budgetItems' | 'reservations' | 'tripFiles' | 'accommodations';
 
 /**
  * Make one trip's rows in `table` match the server's list: put every row it
@@ -628,14 +812,19 @@ type TripScopedTable = 'days' | 'places' | 'packingItems' | 'todoItems' | 'budge
  * Rows with a negative (temporary) id were created offline and have not
  * synced yet; they stay.
  */
-export async function replaceTripRows<T extends { id: number }>(table: TripScopedTable, tripId: number, rows: T[], db = offlineDb): Promise<void> {
+export async function replaceTripRows<T extends { id: number }>(
+  table: TripScopedTable,
+  tripId: number,
+  rows: T[],
+  db = offlineDb
+): Promise<void> {
   const target = db[table] as unknown as Table<T, number>;
-  const keep = new Set(rows.map(r => r.id));
+  const keep = new Set(rows.map((r) => r.id));
   await db.transaction('rw', target, async () => {
     await target
       .where('trip_id')
       .equals(tripId)
-      .filter(row => row.id > 0 && !keep.has(row.id))
+      .filter((row) => row.id > 0 && !keep.has(row.id))
       .delete();
     await target.bulkPut(rows);
   });
@@ -644,8 +833,8 @@ export async function replaceTripRows<T extends { id: number }>(table: TripScope
 /** The recorded tracks a cached detail holds, while the list still names the same ones (ACT-01). */
 function keptActivities(previous: CachedTour | undefined, tour: TourListItem): Pick<CachedTour, 'activities'> {
   const refs = (item: Pick<TourListItem, 'activity_tracks'>) =>
-    (item.activity_tracks ?? []).map(ref => `${ref.id}:${ref.track_place_id}:${ref.assignment_id}`).join(',')
-  return previous?.activities && refs(previous) === refs(tour) ? { activities: previous.activities } : {}
+    (item.activity_tracks ?? []).map((ref) => `${ref.id}:${ref.track_place_id}:${ref.assignment_id}`).join(',');
+  return previous?.activities && refs(previous) === refs(tour) ? { activities: previous.activities } : {};
 }
 
 /**
@@ -656,40 +845,47 @@ function keptActivities(previous: CachedTour | undefined, tour: TourListItem): P
  */
 export async function replaceTripTours(tripId: number, tours: TourListItem[], db = offlineDb): Promise<void> {
   await db.transaction('rw', db.tours, async () => {
-    const cached = new Map((await db.tours.where('trip_id').equals(tripId).toArray()).map(t => [t.place_id, t]));
-    const keep = new Set(tours.map(t => t.place_id));
+    const cached = new Map((await db.tours.where('trip_id').equals(tripId).toArray()).map((t) => [t.place_id, t]));
+    const keep = new Set(tours.map((t) => t.place_id));
     await db.tours
       .where('trip_id')
       .equals(tripId)
-      .filter(t => t.place_id > 0 && !keep.has(t.place_id))
+      .filter((t) => t.place_id > 0 && !keep.has(t.place_id))
       .delete();
-    await db.tours.bulkPut(tours.map(tour => {
-      const previous = cached.get(tour.place_id);
-      const sameRoute = previous !== undefined
-        && previous.distance === tour.distance
-        && previous.elevation_gain === tour.elevation_gain
-        && previous.elevation_loss === tour.elevation_loss
-        && previous.has_waypoints === tour.has_waypoints;
-      return {
-        ...tour,
-        trip_id: tripId,
-        ...(sameRoute && previous.waypoints ? { waypoints: previous.waypoints } : {}),
-        ...(previous?.provenance ? { provenance: previous.provenance } : {}),
-        ...(previous?.obstacle_check ? { obstacle_check: previous.obstacle_check } : {}),
-        ...keptActivities(previous, tour),
-        // The list carries no packing link (P2D-XD-01); the one last read stays.
-        ...(previous?.packing_link !== undefined ? { packing_link: previous.packing_link } : {}),
-      };
-    }));
+    await db.tours.bulkPut(
+      tours.map((tour) => {
+        const previous = cached.get(tour.place_id);
+        const sameRoute =
+          previous !== undefined &&
+          previous.distance === tour.distance &&
+          previous.elevation_gain === tour.elevation_gain &&
+          previous.elevation_loss === tour.elevation_loss &&
+          previous.has_waypoints === tour.has_waypoints;
+        return {
+          ...tour,
+          trip_id: tripId,
+          ...(sameRoute && previous.waypoints ? { waypoints: previous.waypoints } : {}),
+          ...(previous?.provenance ? { provenance: previous.provenance } : {}),
+          ...(previous?.obstacle_check ? { obstacle_check: previous.obstacle_check } : {}),
+          ...keptActivities(previous, tour),
+          // The list carries no packing link (P2D-XD-01); the one last read stays.
+          ...(previous?.packing_link !== undefined ? { packing_link: previous.packing_link } : {}),
+        };
+      })
+    );
   });
 }
 
 export async function upsertTripMembers(tripId: number, members: TripMember[], db = offlineDb): Promise<void> {
-  const rows: CachedTripMember[] = members.map(m => ({ ...m, tripId }));
-  const keep = new Set(rows.map(r => r.id));
+  const rows: CachedTripMember[] = members.map((m) => ({ ...m, tripId }));
+  const keep = new Set(rows.map((r) => r.id));
   await db.transaction('rw', db.tripMembers, async () => {
     // A member who left the trip leaves the cached list too.
-    await db.tripMembers.where('tripId').equals(tripId).filter(m => !keep.has(m.id)).delete();
+    await db.tripMembers
+      .where('tripId')
+      .equals(tripId)
+      .filter((m) => !keep.has(m.id))
+      .delete();
     await db.tripMembers.bulkPut(rows);
   });
 }
@@ -716,9 +912,7 @@ export async function getCachedBlob(url: string): Promise<Blob | null> {
   try {
     const entry = await offlineDb.blobCache.get(url);
     if (!entry) return null;
-    return entry.blob.type
-      ? entry.blob
-      : new Blob([entry.blob], { type: entry.mime || 'application/octet-stream' });
+    return entry.blob.type ? entry.blob : new Blob([entry.blob], { type: entry.mime || 'application/octet-stream' });
   } catch {
     return null;
   }
@@ -728,8 +922,12 @@ export async function getCachedBlob(url: string): Promise<Blob | null> {
 
 /** Keep one concrete connection/epoch; cancellation remains best-effort for cache callers. */
 function importFilesOwner() {
-  const db = _db, epoch = _sessionEpoch;
-  const assertCurrent = () => { assertSourceDatabase(db.name); if (db !== _db || epoch !== _sessionEpoch) throw new Error('The original import-file session ended.'); };
+  const db = _db,
+    epoch = _sessionEpoch;
+  const assertCurrent = () => {
+    assertSourceDatabase(db.name);
+    if (db !== _db || epoch !== _sessionEpoch) throw new Error('The original import-file session ended.');
+  };
   return { db, assertCurrent };
 }
 
@@ -740,10 +938,12 @@ export async function saveImportFiles(jobId: string, files: File[]): Promise<voi
     await db.transaction('rw', db.importFiles, async () => {
       assertCurrent();
       const now = Date.now();
-      await db.importFiles.bulkPut(files.map(f => ({ jobId, fileName: f.name, blob: f, createdAt: now })));
+      await db.importFiles.bulkPut(files.map((f) => ({ jobId, fileName: f.name, blob: f, createdAt: now })));
       assertCurrent();
     });
-  } catch { /* The original in-memory copy remains available to the initiating job. */ }
+  } catch {
+    /* The original in-memory copy remains available to the initiating job. */
+  }
 }
 
 /** Strict review reads retain their task on cache failure; ordinary callers keep best-effort reads. */
@@ -753,7 +953,7 @@ export async function getImportFiles(jobId: string, strict = false): Promise<Fil
     assertCurrent();
     const rows = await db.importFiles.where('jobId').equals(jobId).toArray();
     assertCurrent();
-    return rows.map(r => new File([r.blob], r.fileName, { type: r.blob.type || 'application/octet-stream' }));
+    return rows.map((r) => new File([r.blob], r.fileName, { type: r.blob.type || 'application/octet-stream' }));
   } catch (error) {
     if (strict) throw error;
     return [];
@@ -766,12 +966,14 @@ export async function deleteImportFiles(jobId: string): Promise<void> {
   try {
     await db.transaction('rw', db.mutationQueue, db.importFiles, async () => {
       assertCurrent();
-      if ((await db.mutationQueue.toArray()).some(row => row.recoveryHold || isProtectedQueueWork(row))) return;
+      if ((await db.mutationQueue.toArray()).some((row) => row.recoveryHold || isProtectedQueueWork(row))) return;
       assertCurrent();
       await db.importFiles.where('jobId').equals(jobId).delete();
       assertCurrent();
     });
-  } catch { /* Preserve originals on cancellation or failed cleanup. */ }
+  } catch {
+    /* Preserve originals on cancellation or failed cleanup. */
+  }
 }
 
 // ── Blob-cache budget ───────────────────────────────────────────────────────
@@ -786,7 +988,7 @@ export { BLOB_CACHE_MAX_BYTES, BLOB_CACHE_MAX_ENTRIES };
 export async function enforceBlobBudget(
   maxCount = BLOB_CACHE_MAX_ENTRIES,
   maxBytes = BLOB_CACHE_MAX_BYTES,
-  db = offlineDb,
+  db = offlineDb
 ): Promise<void> {
   const entries = await db.blobCache.orderBy('cachedAt').toArray();
   const toDelete = blobCacheEvictionKeys(entries, maxCount, maxBytes);
@@ -853,7 +1055,7 @@ export async function clearTripData(tripId: number, db = offlineDb): Promise<voi
       // accumulated for the life of the install.
       await db.areaPlaces.where('tripId').equals(tripId).delete();
       await db.ferrataTiles.where('tripId').equals(tripId).delete();
-    },
+    }
   );
   // Remove the trip row itself outside the transaction since it's a separate table
   await db.trips.delete(tripId);
@@ -863,14 +1065,31 @@ export async function clearTripData(tripId: number, db = offlineDb): Promise<voi
 export async function clearAll(): Promise<void> {
   const db = currentOfflineDatabase();
   await db.transaction('rw', db.tables, async () => {
-    if ((await db.mutationQueue.toArray()).some(row => sourceDatabaseName(db.name) || isProtectedQueueWork(row)) || ((sourceDatabaseName(db.name) || protectsImportSources()) && await db.importFiles.count() > 0) || (await Promise.all(FAMILY_ORIGINAL_STORES.map(name => db.table(name).count()))).some(count => count > 0))
-      throw new RetainedCommandError('Original Family work or imported sources are retained. Clear cache is unavailable until they are resolved.');
+    if (
+      (await db.mutationQueue.toArray()).some((row) => sourceDatabaseName(db.name) || isProtectedQueueWork(row)) ||
+      ((sourceDatabaseName(db.name) || protectsImportSources()) && (await db.importFiles.count()) > 0) ||
+      (await Promise.all(FAMILY_ORIGINAL_STORES.map((name) => db.table(name).count()))).some((count) => count > 0)
+    )
+      throw new RetainedCommandError(
+        'Original Family work or imported sources are retained. Clear cache is unavailable until they are resolved.'
+      );
     for (const table of db.tables) {
-      if (table.name === 'syncMeta') await db.syncMeta.filter(row => row.tripId !== PACKING_TERMINAL_ARCHIVE_KEY && row.tripId !== CREATION_TERMINAL_ARCHIVE_KEY && row.tripId !== BOOKING_CREATION_ARCHIVE_KEY && (!sourceDatabaseName(db.name) || row.tripId > 0)).delete();
+      if (table.name === 'syncMeta')
+        await db.syncMeta
+          .filter(
+            (row) =>
+              row.tripId !== PACKING_TERMINAL_ARCHIVE_KEY &&
+              row.tripId !== CREATION_TERMINAL_ARCHIVE_KEY &&
+              row.tripId !== BOOKING_CREATION_ARCHIVE_KEY &&
+              (!sourceDatabaseName(db.name) || row.tripId > 0)
+          )
+          .delete();
       else await table.clear();
     }
   });
 }
 
 /** Capture the actual connection for operations that must not follow a later account switch. */
-export function currentOfflineDatabase(): TrekOfflineDb { return _db; }
+export function currentOfflineDatabase(): TrekOfflineDb {
+  return _db;
+}

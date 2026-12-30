@@ -1,0 +1,265 @@
+{
+  "format": "family.b05b3a-trip-lifecycle-controls308-local.v1",
+  "date": "2026-12-09",
+  "status": "local_tested",
+  "scope": "Connect desktop/phone dashboard lifecycle actions and shared Trip restore to retained originals; qualify the actual controls on genuine local services. Full compiled-App acceptance remains B05b3b.",
+  "production": {
+    "schema": 306,
+    "Cloudflare_version": "6c026d61-d596-47ea-b173-2bf6841c9073",
+    "changed": false,
+    "QA_reactivated": false,
+    "source_published": false
+  },
+  "implementation": {
+    "new_migrations": 0,
+    "new_Edge_changes": 0,
+    "desktop_and_phone_dashboard_actions": [
+      "archive",
+      "unarchive",
+      "trash"
+    ],
+    "shared_Trip_Trash_restore": true,
+    "exact_scope_originals_and_explicit_recovery": true,
+    "stale_review_requires_explicit_refresh": true,
+    "canonical_cache_refresh_before_success": true,
+    "only_target_cached_header_changes": true,
+    "pending_work_preserved": true,
+    "automatic_resend": false,
+    "predecessor_fallback_from_selected_cohort": false,
+    "native_lifecycle_admission_changed": false,
+    "SDK_lifecycle_named_RPCS": 3,
+    "SDK_exact_argument_validation": true,
+    "read_recovery_independent_of_new_command_admission": true,
+    "new_command_admission_requires_export18": true,
+    "normal_production_cohort_unchanged": true
+  },
+  "validation": {
+    "complete": true,
+    "focused_tests": 680,
+    "focused_suites": 21,
+    "client_TypeScript": true,
+    "Family_shared_compat_offline_build": true,
+    "targeted_client_lint_files": 8,
+    "targeted_client_lint_errors": 0,
+    "targeted_client_lint_warnings": 0,
+    "modified_existing_dashboard_and_Trash_warning_counts": {
+      "predecessor": 31,
+      "current": 31,
+      "rules_and_counts_unchanged": true
+    },
+    "real_service_wrapper_checks": 6,
+    "real_browser_checks": 32,
+    "profiles": [
+      "desktop",
+      "phone"
+    ],
+    "browser_restores_genuine_local_MFA_sessions": true,
+    "real_REST_IndexedDB_WebLocks": true,
+    "modeled_business_success_responses": 0,
+    "cross_tab_duplicate_send_prevented": true,
+    "external_browser_requests": 0,
+    "uncaught_browser_errors": 0,
+    "original_private_file_bytes_metadata_and_day_ids_preserved": true,
+    "synthetic_sessions_retired": true,
+    "owned_services_retired": true,
+    "protected_containers_preserved": true,
+    "Chromium_retirement": {
+      "status": "already-absent",
+      "group_stopped": true,
+      "receipt_validated": true,
+      "pid": 38120,
+      "pgid": 38120
+    },
+    "business_routines_owners_and_grants_unchanged": true,
+    "source_scanned_files": 23,
+    "source_scan_unreviewed_hits": 0,
+    "proof_sha256": "1799021bcf77846351b3904e0af0bf06c16138019c1dc2792be0e2ae1708daf8",
+    "private_proof_directory": "/private/tmp/family-trip-lifecycle-controls308-eb7c7f0b090183dd",
+    "checks": [
+      "exact308_without_source_accounts_or_media",
+      "actual_controls_genuine_Auth_REST_IDB_and_cross_tab_locks",
+      "both_Trips_days_original_private_bytes_and_metadata_preserved",
+      "synthetic_sessions_retired",
+      "all_business_routines_owners_and_grants_unchanged",
+      "exact_frozen_sources_unchanged"
+    ],
+    "browser_checks": [
+      {
+        "profile": "desktop",
+        "name": "dialog_fits_viewport"
+      },
+      {
+        "profile": "desktop",
+        "name": "opening_never_sends"
+      },
+      {
+        "profile": "desktop",
+        "name": "archive_uses_fresh_list"
+      },
+      {
+        "profile": "desktop",
+        "name": "unarchive_roundtrip"
+      },
+      {
+        "profile": "desktop",
+        "name": "Trash_removes_only_cached_header"
+      },
+      {
+        "profile": "desktop",
+        "name": "shared_Trash_restore_uses_retained_command"
+      },
+      {
+        "profile": "desktop",
+        "name": "lost_reply_never_auto_replays"
+      },
+      {
+        "profile": "desktop",
+        "name": "cold_reopen_recovers_without_send"
+      },
+      {
+        "profile": "desktop",
+        "name": "exact_original_survives_reload"
+      },
+      {
+        "profile": "desktop",
+        "name": "unknown_cancellation_does_not_resend"
+      },
+      {
+        "profile": "desktop",
+        "name": "offline_withdrawal_has_no_HTTP"
+      },
+      {
+        "profile": "desktop",
+        "name": "pending_edit_is_preserved"
+      },
+      {
+        "profile": "desktop",
+        "name": "real_Web_Locks_prevent_duplicate_cross_tab_send"
+      },
+      {
+        "profile": "desktop",
+        "name": "keyboard_focus_stays_in_dialog"
+      },
+      {
+        "profile": "desktop",
+        "name": "typed_RPC_argument_gate_used"
+      },
+      {
+        "profile": "desktop",
+        "name": "no_unhandled_browser_errors"
+      },
+      {
+        "profile": "phone",
+        "name": "dialog_fits_viewport"
+      },
+      {
+        "profile": "phone",
+        "name": "opening_never_sends"
+      },
+      {
+        "profile": "phone",
+        "name": "archive_uses_fresh_list"
+      },
+      {
+        "profile": "phone",
+        "name": "unarchive_roundtrip"
+      },
+      {
+        "profile": "phone",
+        "name": "Trash_removes_only_cached_header"
+      },
+      {
+        "profile": "phone",
+        "name": "shared_Trash_restore_uses_retained_command"
+      },
+      {
+        "profile": "phone",
+        "name": "lost_reply_never_auto_replays"
+      },
+      {
+        "profile": "phone",
+        "name": "cold_reopen_recovers_without_send"
+      },
+      {
+        "profile": "phone",
+        "name": "exact_original_survives_reload"
+      },
+      {
+        "profile": "phone",
+        "name": "unknown_cancellation_does_not_resend"
+      },
+      {
+        "profile": "phone",
+        "name": "offline_withdrawal_has_no_HTTP"
+      },
+      {
+        "profile": "phone",
+        "name": "pending_edit_is_preserved"
+      },
+      {
+        "profile": "phone",
+        "name": "real_Web_Locks_prevent_duplicate_cross_tab_send"
+      },
+      {
+        "profile": "phone",
+        "name": "keyboard_focus_stays_in_dialog"
+      },
+      {
+        "profile": "phone",
+        "name": "typed_RPC_argument_gate_used"
+      },
+      {
+        "profile": "phone",
+        "name": "no_unhandled_browser_errors"
+      }
+    ]
+  },
+  "source_sha256": {
+    "client/scripts/check-trip-lifecycle-services-browser.mjs": "dddc197c841cb6cfcb9a85088b337c0b4912ea94d74b2765d7f1270e9a235e23",
+    "client/src/integrations/family/FamilyAggregateTrash.tsx": "3f54405b5117a3d8dd45acd56f7d9d7d0f7f963fe8a9d1ecff0a705e62538e3d",
+    "client/src/integrations/family/FamilyTripLifecycleDialog.test.tsx": "31bbb56a2a67e4add6aeed9ff91167fa575aadf45e570c8ae2ed0f277a2feca5",
+    "client/src/integrations/family/FamilyTripLifecycleDialog.tsx": "7943d6303276514472f0f6d85f8c5f28ef7f262bd1d564dec5cf7ea39cf0227b",
+    "client/src/integrations/family/costsSdkBoundary.ts": "cc3092fbfc48a4dc945b2d991bf4c37305f511d1848c257e6a0bed235d90bb30",
+    "client/src/integrations/family/tripLifecycleDialogBinding.ts": "8dd01469781b594975a766fb12c7c62fc7ecd13bd03c66caf45350ca8a60abf9",
+    "client/src/integrations/family/tripLifecycleExportQualification.test.ts": "938cbaf2250a60f708e770b8c322f3ee3b1ed2c56d1633db9a06e697c3405cb9",
+    "client/src/integrations/family/tripLifecycleQualification.ts": "f9d53b5e0ad603e472b93e61aa2769e098a37ae19d0ff0cf28e20c363498ec63",
+    "client/src/integrations/family/tripLifecycleSdkBoundary.test.ts": "66d4b83a06b5a25dfa737bea1641af035bd23a4bda376c01931ac19bc449dd69",
+    "client/src/integrations/family/tripLifecycleSdkBoundary.ts": "957c80ee85b11a0b0b00dd2d1de4f92020a26c0b51e7d828bbb8e55d0483d6ce",
+    "client/src/integrations/family/tripRecovery.test.tsx": "bb2b8102c86b44e1752891fb772e15100078ec9b7c17195646d3548b9f11ff6b",
+    "client/src/integrations/family/useTripLifecycleDialog.ts": "45a085a5e1f6dd4d3acd4fe92d918eb8ec4f0c3c52ef8889b5f52650f20e13a0",
+    "client/src/mobile/screens/dashboard/MDashboard.tsx": "070f09b8c6a6036706f475a9ebf16ca6386fae7936b2ef8c365d133d21854fff",
+    "client/src/pages/DashboardPage.tsx": "fffa0878a3667babbcc3daee70ff6eed8aa07ecd3400ad7b1a8d6a4f581dea56",
+    "client/src/pages/dashboard/useDashboard.test.tsx": "d616798f93cb3e24a57b8a6a6b33e77c783bad5de3bc7f0ffaef46dd5226356f",
+    "client/src/pages/dashboard/useDashboard.ts": "7be3df9b494c4e21e8b19cd22e57de8e6e74b623530a84f31751c8c89e2a2f12",
+    "client/tests/browser/trip-lifecycle.html": "7e016ca4e68672bbf88703cab1e6601bd5089c24c3239b9b7a4bfc41cc6209fa",
+    "client/tests/browser/trip-lifecycle.tsx": "b75d75b2e4048f4b9a61293a8d335df703ead3b9dbac58d6f9b1efdaf39f5117",
+    "family-shared/src/i18n/en/dashboard.ts": "d950e4f9800b5a83321d74cc3bdb8845489e01e87736903a2d31f8988bcaed25",
+    "supabase/tests/trip_lifecycle_controls308_qualification.py": "1ca24ceafeccff20452eac744eac12d6cc83177e09043a3e1014239c931937d3"
+  },
+  "acceptance_limits": [
+    "The browser runs the actual shared product controls in an isolated Vite fixture; it does not run the complete compiled App or a Cloudflare release artifact.",
+    "Dashboard entry-point wiring is covered by the actual hook tests. The same controls and shared restore are exercised against genuine local Auth/MFA, REST, Storage, IndexedDB and browser Web Locks.",
+    "The fixture restores genuine synthetic MFA sessions through the SDK; it does not qualify the normal sign-in UI.",
+    "The complete installed SDK/source/site profile, coherent export18 admission and existing normal flows still need compiled-App qualification in B05b3b.",
+    "Original-data rehearsal, remaining B05 governance/compatibility, reviewed source/build and production acceptance remain later rollout requirements."
+  ],
+  "preserved_intermediate_evidence": [
+    {
+      "directory": "/private/tmp/family-trip-lifecycle-controls308-d772f2b4201a0b5e",
+      "status": "unaccepted_incomplete_test_session_restoration"
+    },
+    {
+      "directory": "/private/tmp/family-trip-lifecycle-controls308-955de13a1878c0c1",
+      "status": "unaccepted_navigation_timeout_before_product_flow"
+    },
+    {
+      "directory": "/private/tmp/family-trip-lifecycle-controls308-42ce6f4b821e3e6b",
+      "status": "unaccepted_close_selector_after_successful_restore"
+    }
+  ],
+  "next": [
+    "B05b3b: build the complete website with coordinated lifecycle/export18 qualification and verify its actual desktop/phone entry points and installed SDK fence.",
+    "Qualify normal flows and recovery against that compiled source without claiming production admission from the control fixture.",
+    "Finish B05 governance/compatibility, original-data recovery, source publication and actual-site acceptance before B06. TREK v5.2.2/native acceptance remain deferred."
+  ]
+}

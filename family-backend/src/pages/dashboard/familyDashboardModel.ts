@@ -39,6 +39,8 @@ export type FamilyHubPlaceInput = {
 export type FamilyDashboardTrip = {
   id: string
   family_id: string
+  /** Observed database Trip revision; never manufactured from display data. */
+  family_trip_revision?: number
   title: string
   description: string | null
   start_date: string | null
@@ -63,6 +65,7 @@ export type FamilyDashboardTrip = {
 export type FamilyTripRowInput = {
   id: string
   family_id: string
+  revision?: number
   name: string
   start_at: string | null
   end_at: string | null
@@ -98,6 +101,7 @@ export function familyTripRowToDashboardTrip(row: FamilyTripRowInput): FamilyDas
   return {
     id: row.id,
     family_id: row.family_id,
+    ...(row.revision !== undefined ? { family_trip_revision: row.revision } : {}),
     title: row.name,
     description: row.notes,
     start_date,

@@ -985,20 +985,20 @@
     {
       "path": "family-backend/src/data/supabase/trips.ts",
       "baseSha256": "6c0174153720141a5355722b10e8e88ad617a12e036a5e91962c50115d115354",
-      "sha256": "61828f01b479ba87abf723bd25e92dcad72e58d5bc5bae8ad99014b600881f9a",
+      "sha256": "9c77a25851e5b1372e1c0ec7d2db4d26dba5d96c7f9e477c4290a2ab7e3ffb95",
       "patch": "docs/family-backend-patches/flexible-itineraries/trips.patch",
-      "patchSha256": "c807cdd7c3730c52113c379da37fc66453624636d3f8247a17aa9fef110d51a0",
-      "packet": "Flexible itineraries",
-      "reason": "Read the relational itinerary day count for undated dashboard trips."
+      "patchSha256": "be2b16b9170364e6324f525840fabcd7ded29c78c7ee7b9b26c5d3c796593379",
+      "packet": "B05c4c2 complete Trip-list paging and scoped discovery",
+      "reason": "Preserve relative-day counts and observed revision; page complete bounded Trip roots with actor/source fences and bounded best-effort hub enrichment."
     },
     {
       "path": "family-backend/src/pages/dashboard/familyDashboardModel.ts",
       "baseSha256": "f3cb042ddce0683ca64e59ed3e19c3c4318b9997256f9f01b3d6edf42961f079",
-      "sha256": "707750f195b552cf2bbb28cf77a6c7f7e34089d26abeb58ec0633cd04502fb4d",
+      "sha256": "0d7fa08241f57dd074884b9b181e66a7f04257a9e2e684ebc9c7459758b7eb5c",
       "patch": "docs/family-backend-patches/flexible-itineraries/familyDashboardModel.patch",
-      "patchSha256": "6111ff893066c59233af26cc2553ee2ada7f9c2fee1d39998b1e2e04e83af17e",
-      "packet": "Flexible itineraries",
-      "reason": "Use materialized itinerary count for relative trips while preserving dated legacy fallbacks."
+      "patchSha256": "43dc6079f1252fefc31ef3bf15d8d348a03119aba6044e927514b5281175b286",
+      "packet": "Flexible itineraries and B05c4a canonical bundle",
+      "reason": "Preserve relative-day counts and the observed Trip revision without inventing a version for legacy data."
     },
     {
       "path": "family-backend/src/data/supabase/tripProposals.test.ts",
@@ -1012,11 +1012,11 @@
     {
       "path": "family-backend/src/data/supabase/tripProposals.ts",
       "baseSha256": "4cf29274b4999c9639838dac4ebc35523cc385e195b6d098fbbfc478a6095668",
-      "sha256": "1a600358d13d9cb0282f6f37626df93bf668a6a2e35671cd5d076420d6ff514c",
+      "sha256": "71e14b2b9de48d256beb1e11c1b9a14977f6cd1fa441b2071d19a5b397299387",
       "patch": "docs/family-backend-patches/flexible-itineraries/tripProposals.patch",
-      "patchSha256": "f6b2028330799835679f6a1a5d5d41664e282b8b2c06b6b95cb9a3784c042903",
-      "packet": "Flexible itineraries",
-      "reason": "Record the already-published end-date-only anchoring correction and regression coverage against the prior audited calendar-validation revision."
+      "patchSha256": "f37a7316e1b89741f4a48581634cfeb482c179d01a66a4ce8776bf250e13f376",
+      "packet": "B05c1 legacy Trip duplicate compatibility",
+      "reason": "Preserve prior calendar/date integration and retire proposal-only duplication before client creation. The supported Copy flow uses an explicit retained operation; never mint a replacement operation for legacy retries."
     },
     {
       "path": "family-backend/src/lib/plan/familyPlanIcs.test.ts",
@@ -1071,6 +1071,24 @@
       "sha256": "ccff26db453ebeba9b5a1aa61511867af135656dbe5a52727173f8247564be27",
       "packet": "B04b3c3c exact managed financial export readers",
       "reason": "Expose versioned data-only readers through the existing Family export adapter. Existing job RPCs and signed-download behavior are unchanged; legacy exports are never certified as exact money."
+    },
+    {
+      "path": "family-backend/src/data/supabase/tripProposals.duplicate.test.ts",
+      "baseSha256": "4e86a2fac0494b2c82bbacad23c3fc94c23485ccbba1a89137744c4e0d13b6e3",
+      "patch": "docs/family-backend-patches/trip-copy-compatibility/tripProposals.duplicate.test.patch",
+      "sha256": "2f4db684dde196b2b02d4effd10d0e2deeff14b6d7e8e1dab535d48bc41e22fd",
+      "patchSha256": "b2edf7d608746f8fa8c8c5de92e9f1fb5d977bcc0668e007311b01bfd22556da",
+      "packet": "B05c1 legacy Trip duplicate compatibility",
+      "reason": "Preserve prior calendar/date integration and retire proposal-only duplication before client creation. The supported Copy flow uses an explicit retained operation; never mint a replacement operation for legacy retries."
+    },
+    {
+      "path": "family-backend/src/data/supabase/trips.hubEnrich.test.ts",
+      "baseSha256": "d4c24dd540793fcf4d02489f887337655c94ee315f30b1590a02e4cc4e8ce489",
+      "patch": "docs/family-backend-patches/trip-discovery328/trips.hubEnrich.test.ts.patch",
+      "sha256": "4d95181b2cdb3eccbf6eb1d5dace44899978bfe360c224bd43f5a856962605ca",
+      "patchSha256": "3a16969138021d28dd65cf258a6d11da340077f3dbb8cf215597e1dfef1cab37",
+      "packet": "B05c4c2 complete Trip-list paging and scoped discovery",
+      "reason": "Adapt legacy enrichment regression query fixtures to exact counted pages without changing their independent failure coverage."
     }
   ],
   "additions": [
@@ -1460,9 +1478,9 @@
     },
     {
       "path": "family-backend/src/lib/exports/familyFinancialExport.ts",
-      "sha256": "2bee9bebbe0e5066901318a090fb263fc9716a39eb154756d366882a8d28db33",
-      "packet": "B04b3c3c / B04c2c3b / B04c2c3c2b versioned managed financial exports / B04d3 payment exports / B04d3 individual payments / B04d3 settlement batches / B04d3 individual payment governance / B04d3 settlement governance",
-      "reason": "Adds explicit format10/financial-v9 and complete settlement-governance validation without weakening earlier version contracts or allowing grafted tables."
+      "sha256": "44e400e07e69429f5f77edd2fbc7757d309dfe935f520591804c978c70bfcdc8",
+      "packet": "B05c2d5c2 complete export19 preservation and scoped reference validation",
+      "reason": "Propagate explicit version19-only validated Trip/Copy identity evidence for preserved history and fixed19 request/download transport; predecessor readers remain strict without this context. No replay, application grant or hosted mutation."
     },
     {
       "path": "family-backend/src/lib/exports/receiptExport.ts",
@@ -1508,9 +1526,9 @@
     },
     {
       "path": "family-backend/src/lib/exports/fxExport.ts",
-      "sha256": "1d62925770478f29ad0b3fd274dd2fcbbb22a98358a902c24078c3d6af167645",
-      "packet": "B04c3 / B04d3 payment exports / B04d3 individual payments / B04d3 settlement batches / B04d3 individual payment governance / B04d3 settlement governance",
-      "reason": "Permits earlier validated quote closure in explicit format10; settlement governance creates no new FX repricing path."
+      "sha256": "651c83d062b3d6f3d1569d290d9d37405b2201e47d62a36599cfa789e73516e6",
+      "packet": "B05c2d5c2 complete export19 preservation and scoped reference validation",
+      "reason": "Propagate explicit version19-only validated Trip/Copy identity evidence for preserved history and fixed19 request/download transport; predecessor readers remain strict without this context. No replay, application grant or hosted mutation."
     },
     {
       "path": "family-backend/src/lib/costs/expenseFxClient.ts",
@@ -1634,9 +1652,9 @@
     },
     {
       "path": "family-backend/src/lib/exports/planningExport.ts",
-      "sha256": "d3663611206a53be95117679cd83659f8df4b28589999a4b18706dc2237fc820",
-      "packet": "B04e preserve-only planning export history",
-      "reason": "Version11 reader validates current counts, requester-private originals and published direct/governance effects without rewriting historical readers, inventing author scope or enabling replay."
+      "sha256": "57f652869107fdc15e9f84428581f0cd7c6673fe97ae7eb32ca9f72dea9b19db",
+      "packet": "B05c2d5c2 complete export19 preservation and scoped reference validation",
+      "reason": "Propagate explicit version19-only validated Trip/Copy identity evidence for preserved history and fixed19 request/download transport; predecessor readers remain strict without this context. No replay, application grant or hosted mutation."
     },
     {
       "path": "family-backend/src/lib/costs/tripPlanningCopyContext.ts",
@@ -1652,9 +1670,9 @@
     },
     {
       "path": "family-backend/src/lib/exports/planningCopyExport.ts",
-      "sha256": "1a0029dfd3ec6758ad59aca1530576cedc988b9f3b3e0768371d36db6512728d",
-      "reason": "B04e preserve-only planning-copy export reader: actual requester originals and scope-free published business, frozen lineage and historical People closure. No replay or command admission. Share pure published-copy validation / fixed format15 transport while retaining strict predecessor profiles and original bytes.",
-      "packet": "B04e planning-copy export292"
+      "sha256": "4b2ae9262befb7db3a08a7e4ea358c322d09a199a3ea0fca36f4fca6f2e7e57d",
+      "reason": "Propagate explicit version19-only validated Trip/Copy identity evidence for preserved history and fixed19 request/download transport; predecessor readers remain strict without this context. No replay, application grant or hosted mutation.",
+      "packet": "B05c2d5c2 complete export19 preservation and scoped reference validation"
     },
     {
       "path": "family-backend/src/lib/costs/tripPlanningCopyCancellation.ts",
@@ -1664,9 +1682,9 @@
     },
     {
       "path": "family-backend/src/lib/exports/planningCopyCancellationExport.ts",
-      "sha256": "91e0e20504e857a9b0b1cecaffe0853551669bbe8510596cf35291064a060b1e",
-      "packet": "B04e planning-copy cancellation293",
-      "reason": "Explicit cancellation/recovery and preserve-only digest evidence; immutable originals remain unchanged, no replay or ordinary/native write admission."
+      "sha256": "5b307c9e45a3f502ef3fce0142f019f15aefd659c1e95d8dcaeca16b17efc0a7",
+      "packet": "B05c2d5c2 complete export19 preservation and scoped reference validation",
+      "reason": "Propagate explicit version19-only validated Trip/Copy identity evidence for preserved history and fixed19 request/download transport; predecessor readers remain strict without this context. No replay, application grant or hosted mutation."
     },
     {
       "path": "family-backend/src/data/supabase/planningCopyRpc.ts",
@@ -1712,15 +1730,15 @@
     },
     {
       "path": "family-backend/src/lib/exports/expenseRemovalExport.ts",
-      "sha256": "0f29e52005fb030b99c92e1ef88b4582842b27eb491cb01292f89ff1cd77685d",
-      "packet": "B04e preserve-only removal export14 reader297",
-      "reason": "Typed preserve-only reader, requester-bound authenticated request/sign/reauthorize transport and synthetic actual-SQL fixtures/tests. Retain original command/session bytes and published business without invented Auth scopes; no restore, replay, copy or ordinary/native admission."
+      "sha256": "316e0a33770aaebefd5d4442e0f1d296c596703c35e3bd5be34058fa35e67cbc",
+      "packet": "B05c2d5c2 complete export19 preservation and scoped reference validation",
+      "reason": "Propagate explicit version19-only validated Trip/Copy identity evidence for preserved history and fixed19 request/download transport; predecessor readers remain strict without this context. No replay, application grant or hosted mutation."
     },
     {
       "path": "family-backend/src/data/supabase/expenseRemovalExportRpc.ts",
-      "sha256": "73931fde49e7f5c92b7c3ded011354647704c978dc34d6a99039cde08341703d",
-      "packet": "B04e booking lifecycle exports304",
-      "reason": "Typed preserve-only reader, requester-bound authenticated request/sign/reauthorize transport and synthetic actual-SQL fixtures/tests. Retain original command/session bytes and published business without invented Auth scopes; no restore, replay, copy or ordinary/native admission. Share pure published-copy validation / fixed format15 transport while retaining strict predecessor profiles and original bytes. Add closed format16 request/sign/read/reauthorize profile; preserve strict14/15 APIs. Add a closed format17 request/sign/read/reauthorize path, preserving older completed jobs and exact source, requester, session and capability boundaries without retries or fallback."
+      "sha256": "a537d39f167ac8fd4168277829983de908e2952c152787ad1d736f473f7220b5",
+      "packet": "B05c5b2 preserve-only export21 website request/download",
+      "reason": "Add a fixed21 route using the same source/client/session fences, requester-private signing and post-fetch SQL reauthorization. Retain strict14-20 routes and original artifact bytes; no retry, downgrade, activation, native or hosted admission."
     },
     {
       "path": "family-backend/src/lib/costs/removalCopyContext.ts",
@@ -1754,9 +1772,9 @@
     },
     {
       "path": "family-backend/src/lib/exports/removalCopyExport.ts",
-      "sha256": "4efd47736f5ae77155c06f43b92e743975ec6e94ee0d8ead046c0f37deabe88a",
-      "reason": "Pure preserve-only copy business/export15 graph validation; no fabricated Auth scopes, replay, dispatch or ordinary/native admission.",
-      "packet": "B04e export15 reader300"
+      "sha256": "32cb730ef5feeed5f693f563718f04f7602e1344ec07e2d2379a16c8afe50e89",
+      "reason": "Propagate explicit version19-only validated Trip/Copy identity evidence for preserved history and fixed19 request/download transport; predecessor readers remain strict without this context. No replay, application grant or hosted mutation.",
+      "packet": "B05c2d5c2 complete export19 preservation and scoped reference validation"
     },
     {
       "path": "family-backend/src/lib/costs/removalCopyCancellation.ts",
@@ -1772,9 +1790,9 @@
     },
     {
       "path": "family-backend/src/lib/exports/removalCopyCancellationExport.ts",
-      "sha256": "7cb2217a586154708ae9b1e39fbb0ea9d8c2b3aff6cc391f9d44b291e955cc51",
-      "packet": "B04e v2 cancellation301",
-      "reason": "Explicit v2 copy cancellation/recovery and requester-owned preserve-only export16. No reinterpreted v1 original, automatic retry, replay or ordinary/native admission."
+      "sha256": "1999ab1c015b62e229c53ee0d2bf615d926206ce0f19182aa62e4dd12df96196",
+      "packet": "B05c2d5c2 complete export19 preservation and scoped reference validation",
+      "reason": "Propagate explicit version19-only validated Trip/Copy identity evidence for preserved history and fixed19 request/download transport; predecessor readers remain strict without this context. No replay, application grant or hosted mutation."
     },
     {
       "path": "family-backend/src/lib/costs/expenseFxAuthorCommand.ts",
@@ -1790,9 +1808,75 @@
     },
     {
       "path": "family-backend/src/lib/exports/bookingLifecycleExport.ts",
-      "sha256": "3d4aa4649167a6383c709f67e44e9e9db216150d5ed6f4ad0cac285cd3e58b8f",
-      "packet": "B04e booking lifecycle exports304",
-      "reason": "Strict preserve-only schema17 reader for requester-owned immutable booking commands and redacted shared decision references. Validate row counts, identities, target graphs, receipt evidence and the 8 MiB UTF-8 limit; retain existing financial16 validation. No replay, restore, native admission or authorization weakening."
+      "sha256": "b72f8ef71eadb58c127b88d8fd286dea2a1b6d5934db3c658b64f85ede808a68",
+      "packet": "B05c2d5c2 complete export19 preservation and scoped reference validation",
+      "reason": "Propagate explicit version19-only validated Trip/Copy identity evidence for preserved history and fixed19 request/download transport; predecessor readers remain strict without this context. No replay, application grant or hosted mutation."
+    },
+    {
+      "path": "family-backend/src/data/supabase/tripLifecycle.test.ts",
+      "sha256": "2a2588b6999daa65c92a679611d488d9dbe5f0ad99dcc46324035f192e9a779c",
+      "packet": "B05 observed lifecycle/export18 qualified carryover",
+      "reason": "Reconcile already-qualified local B05 source with its immutable committed bytes; no business implementation or admission changes.",
+      "qualifiedCommit": "a6b7d1f0123c684cf5453bbc21e4ece41c2905bf",
+      "qualificationEvidence": "docs/family-integration/evidence/trek-521/b05a-trip-lifecycle307-local.json"
+    },
+    {
+      "path": "family-backend/src/data/supabase/tripLifecycleRpc.ts",
+      "sha256": "fe2d11b7874dede0c398b221ecee5820d8f74fa184ff628155b6354fd709004c",
+      "packet": "B05 observed lifecycle/export18 qualified carryover",
+      "reason": "Reconcile already-qualified local B05 source with its immutable committed bytes; no business implementation or admission changes.",
+      "qualifiedCommit": "11b94c22d2a74ab16d5636b091458701455966b4",
+      "qualificationEvidence": "docs/family-integration/evidence/trek-521/b05b2-trip-lifecycle-originals308-local.json"
+    },
+    {
+      "path": "family-backend/src/data/supabase/tripLifecycle.ts",
+      "sha256": "a0b9542be81edb9b8375b32560b9169fe35dd17ebc655db2faed000c904f6d1a",
+      "packet": "B05 observed lifecycle/export18 qualified carryover",
+      "reason": "Reconcile already-qualified local B05 source with its immutable committed bytes; no business implementation or admission changes.",
+      "qualifiedCommit": "a6b7d1f0123c684cf5453bbc21e4ece41c2905bf",
+      "qualificationEvidence": "docs/family-integration/evidence/trek-521/b05a-trip-lifecycle307-local.json"
+    },
+    {
+      "path": "family-backend/src/data/supabase/tripLifecycleRpc.test.ts",
+      "sha256": "d5055416a1260516ddab90cd774f382fb0c75d18f15755d900ea66f7ad47ee00",
+      "packet": "B05 observed lifecycle/export18 qualified carryover",
+      "reason": "Reconcile already-qualified local B05 source with its immutable committed bytes; no business implementation or admission changes.",
+      "qualifiedCommit": "11b94c22d2a74ab16d5636b091458701455966b4",
+      "qualificationEvidence": "docs/family-integration/evidence/trek-521/b05b2-trip-lifecycle-originals308-local.json"
+    },
+    {
+      "path": "family-backend/src/lib/exports/tripLifecycleExport.ts",
+      "sha256": "9b14ec84106d578c90dcd0e65e93d5888e64293e406a2932f6d4e122a6c31b91",
+      "packet": "B05c2d5c2 complete export19 preservation and scoped reference validation",
+      "reason": "Propagate explicit version19-only validated Trip/Copy identity evidence for preserved history and fixed19 request/download transport; predecessor readers remain strict without this context. No replay, application grant or hosted mutation."
+    },
+    {
+      "path": "family-backend/src/lib/trips/lifecycle.ts",
+      "sha256": "900dd5f98ce1180d52a27fb33a8c1f3e3b7f1986f7041f7af2b56587f78ce67d",
+      "packet": "B05 observed lifecycle/export18 qualified carryover",
+      "reason": "Reconcile already-qualified local B05 source with its immutable committed bytes; no business implementation or admission changes.",
+      "qualifiedCommit": "11b94c22d2a74ab16d5636b091458701455966b4",
+      "qualificationEvidence": "docs/family-integration/evidence/trek-521/b05b2-trip-lifecycle-originals308-local.json"
+    },
+    {
+      "path": "family-backend/src/lib/trips/lifecycle.test.ts",
+      "sha256": "36e6877fda75d884913797b91bb57ef52d345601b00c5a4ac32e21859da6e1ba",
+      "packet": "B05 observed lifecycle/export18 qualified carryover",
+      "reason": "Reconcile already-qualified local B05 source with its immutable committed bytes; no business implementation or admission changes.",
+      "qualifiedCommit": "a6b7d1f0123c684cf5453bbc21e4ece41c2905bf",
+      "qualificationEvidence": "docs/family-integration/evidence/trek-521/b05a-trip-lifecycle307-local.json"
+    },
+    {
+      "path": "family-backend/src/lib/exports/exportReferences.ts",
+      "sha256": "e993bc9a14fde757a92d9bedddb2d21b4e36cc4e4e5543620e117a86fbb74922",
+      "packet": "B05c2d5c2 complete export19 preservation",
+      "reason": "Explicit Family/requester-scoped preserve-only reference context; keeps deleted Trip identity evidence separate from current Trip business payload and source Copy roster identities."
+    },
+    {
+      "path": "family-backend/src/data/supabase/trips.paging.test.ts",
+      "sha256": "12703145f9f36838b9b4ab3baa7ccbfb88fe6d054e374bc4352ed4ea546bf4ef",
+      "packet": "B05c4c2 complete Trip-list paging and scoped discovery",
+      "reason": "Regression checks for page caps, count drift, duplicates, bounds, partition/Family mismatch, source actor invalidation and no partial publication."
     }
   ],
   "historicalRevisions": [
@@ -2219,6 +2303,65 @@
           "runtime_changed_by_this_unit": true
         }
       ]
+    },
+    {
+      "unit": "B05c1 legacy Trip duplicate compatibility",
+      "basis_commit": "3092810f5b6353341c297f16f49bf06b923f355d",
+      "reason": "Preserve the prior cumulative proposal adapter patch before retiring unreceipted duplicate calls. Original and approved base digests remain unchanged.",
+      "entries": [
+        {
+          "path": "family-backend/src/data/supabase/tripProposals.ts",
+          "previous": {
+            "path": "family-backend/src/data/supabase/tripProposals.ts",
+            "baseSha256": "4cf29274b4999c9639838dac4ebc35523cc385e195b6d098fbbfc478a6095668",
+            "sha256": "1a600358d13d9cb0282f6f37626df93bf668a6a2e35671cd5d076420d6ff514c",
+            "patch": "docs/family-backend-patches/flexible-itineraries/tripProposals.patch",
+            "patchSha256": "f6b2028330799835679f6a1a5d5d41664e282b8b2c06b6b95cb9a3784c042903",
+            "packet": "Flexible itineraries",
+            "reason": "Record the already-published end-date-only anchoring correction and regression coverage against the prior audited calendar-validation revision."
+          }
+        }
+      ]
+    },
+    {
+      "unit": "B05c1 prerequisite source reconciliation",
+      "basis_commit": "3092810f5b6353341c297f16f49bf06b923f355d",
+      "reason": "Preserve the prior export transport record while recording existing B05a/B05b1/B05b2 source and tests omitted from the carryover manifest. All eight files match their original qualification commits; no validation rule changes.",
+      "entries": [
+        {
+          "path": "family-backend/src/data/supabase/expenseRemovalExportRpc.ts",
+          "previous": {
+            "path": "family-backend/src/data/supabase/expenseRemovalExportRpc.ts",
+            "sha256": "73931fde49e7f5c92b7c3ded011354647704c978dc34d6a99039cde08341703d",
+            "packet": "B04e booking lifecycle exports304",
+            "reason": "Typed preserve-only reader, requester-bound authenticated request/sign/reauthorize transport and synthetic actual-SQL fixtures/tests. Retain original command/session bytes and published business without invented Auth scopes; no restore, replay, copy or ordinary/native admission. Share pure published-copy validation / fixed format15 transport while retaining strict predecessor profiles and original bytes. Add closed format16 request/sign/read/reauthorize profile; preserve strict14/15 APIs. Add a closed format17 request/sign/read/reauthorize path, preserving older completed jobs and exact source, requester, session and capability boundaries without retries or fallback."
+          }
+        }
+      ]
+    },
+    {
+      "path": "family-backend/src/data/supabase/expenseRemovalExportRpc.ts",
+      "previous": {
+        "path": "family-backend/src/data/supabase/expenseRemovalExportRpc.ts",
+        "sha256": "17735c9e9e01159627552f0891e41bf45c4b580c0fa281ac53931cf447ce6474",
+        "packet": "B05c2d5c2 complete export19 preservation and scoped reference validation",
+        "reason": "Propagate explicit version19-only validated Trip/Copy identity evidence for preserved history and fixed19 request/download transport; predecessor readers remain strict without this context. No replay, application grant or hosted mutation."
+      },
+      "commit": "a4b029d461088a37bf53dfafcf0fbb33a5258196",
+      "sha256": "17735c9e9e01159627552f0891e41bf45c4b580c0fa281ac53931cf447ce6474",
+      "runtime_changed_by_this_unit": true
+    },
+    {
+      "path": "family-backend/src/data/supabase/expenseRemovalExportRpc.ts",
+      "previous": {
+        "path": "family-backend/src/data/supabase/expenseRemovalExportRpc.ts",
+        "sha256": "49d3d71043267ae5f9150914f47950b8118c006ad040ee11db8579cd8f14efb5",
+        "packet": "B05c3c2 complete export20 preservation and fixed request/download transport",
+        "reason": "Extend the fixed requester/session/source-bound export transport to schema20 without changing14-19 routes. No retries, downgrade, raw-file fallback, restore, native or hosted admission."
+      },
+      "commit": "6251b55f69327df30848808e67a55322aa1c80a5",
+      "sha256": "49d3d71043267ae5f9150914f47950b8118c006ad040ee11db8579cd8f14efb5",
+      "runtime_changed_by_this_unit": true
     }
   ]
 }

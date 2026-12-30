@@ -1,3 +1,5 @@
+import * as guestQualification from '../../integrations/family/guestCopyQualification';
+import * as lifecycleQualification from '../../integrations/family/tripLifecycleQualification';
 import { tripRepo } from '../../repo/tripRepo';
 import { invalidateOfflineSession, reopenForUser } from '../../db/offlineDb';
 import { setAuthed } from '../../sync/authGate';
@@ -693,4 +695,23 @@ it('the qualified retained dialog owns copying and never falls back to the prede
  const family=vi.spyOn(familyRuntime,'isFamilyFrontendActive').mockReturnValue(true),qualified=vi.spyOn(fxQualification,'expenseFxRecoveryQualificationEnabled').mockReturnValue(true),copy=vi.spyOn(tripsApi,'copy');
  try{tripsHandler([PARIS]);const{result}=await mountLoaded();act(()=>result.current.setCopyTrip(PARIS));expect(result.current.retainedCopy).toBe(true);await act(async()=>{await result.current.confirmCopy();});expect(copy).not.toHaveBeenCalled();expect(result.current.copyTrip?.id).toBe(PARIS.id);}
  finally{copy.mockRestore();qualified.mockRestore();family.mockRestore();}
+});
+
+it('qualified lifecycle actions open the retained control without invoking predecessor writers',async()=>{
+ const mode=vi.spyOn(familyRuntime,'isFamilyFrontendActive').mockReturnValue(true),qualified=vi.spyOn(lifecycleQualification,'tripLifecycleControlsSelected').mockReturnValue(true),update=vi.spyOn(tripRepo,'update'),remove=vi.spyOn(tripsApi,'delete');
+ try{tripsHandler([PARIS],[ROME]);const{result}=await mountLoaded();await act(async()=>{await result.current.handleArchive(PARIS.id);});expect(result.current.lifecycleTrip).toEqual({trip:PARIS,action:'archive'});await act(async()=>{await result.current.handleUnarchive(ROME.id);});expect(result.current.lifecycleTrip).toEqual({trip:ROME,action:'unarchive'});act(()=>result.current.setDeleteTrip(PARIS));await act(async()=>{await result.current.confirmDelete();});expect(result.current.lifecycleTrip).toEqual({trip:PARIS,action:'trash'});expect(result.current.deleteTrip).toBeNull();expect(update).not.toHaveBeenCalled();expect(remove).not.toHaveBeenCalled();}
+ finally{mode.mockRestore();qualified.mockRestore();update.mockRestore();remove.mockRestore();}
+});
+
+it('selected V3 stays in the retained route when older qualification is closed; neither dashboard can use the predecessor writer', async () => {
+ const family=vi.spyOn(familyRuntime,'isFamilyFrontendActive').mockReturnValue(true),
+   selected=vi.spyOn(guestQualification,'guestCopySelected').mockReturnValue(true),
+   fx=vi.spyOn(fxQualification,'expenseFxRecoveryQualificationEnabled').mockReturnValue(false),
+   copy=vi.spyOn(tripsApi,'copy');
+ try {
+  tripsHandler([PARIS]);const{result}=await mountLoaded();
+  act(()=>result.current.setCopyTrip(PARIS));expect(result.current.retainedCopy).toBe(true);
+  await act(async()=>{await result.current.confirmCopy();});
+  expect(copy).not.toHaveBeenCalled();expect(result.current.copyTrip?.id).toBe(PARIS.id);
+ } finally {copy.mockRestore();fx.mockRestore();selected.mockRestore();family.mockRestore();}
 });

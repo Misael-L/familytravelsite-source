@@ -1,6 +1,8 @@
 import type { TranslationStrings } from '../types';
 
 const dashboard: TranslationStrings = {
+  'dashboard.confirm.copy.guest.people':
+    'I familiari restano collegati. Ogni ospite viene copiato separatamente per il nuovo viaggio. Si conservano la partecipazione e i viaggiatori delle prenotazioni.',
   'dashboard.confirm.copy.removal.omits':
     'Assegnazioni personali, ricevute, pagamenti, itinerari stradali, tour e Diario.',
   'dashboard.confirm.copy.removal.history':

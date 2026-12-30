@@ -1,0 +1,145 @@
+{
+  "format": "family.governance343-one-native-observation.v1",
+  "complete": true,
+  "source_commit": "8d4f094e0f9f2c17c32323276ad618734aedb34a",
+  "source_files": 886,
+  "source_manifest": {
+    "path": "/private/tmp/family-native-observation-one-read-e7729195d9b8/candidate-source.json",
+    "sha256": "3bb661555c73b9845da4197514bbb2b941c5992e2d46b88136223b4043233bd2"
+  },
+  "unit_tests": 79,
+  "unit_suites": 3,
+  "unit_results": {
+    "path": "/private/tmp/family-native-observation-one-read-e7729195d9b8/unit-results.json",
+    "sha256": "86c73b8550699ec91e2e13d71a0c62b88d2f454a3c217787f38818b4b92d4aeb"
+  },
+  "local_rehearsals": 3,
+  "local_results": {
+    "complete": true,
+    "rows": [
+      {
+        "mode": "normal",
+        "passed": true,
+        "complete": true,
+        "cleanup_complete": true,
+        "protected_containers_preserved": true,
+        "seconds": 288.3443182501942,
+        "stage": "/private/tmp/family-governance345-qa-auth-resume343-abcb13e5575fa83b",
+        "proofs": [
+          {
+            "path": "/private/tmp/family-governance345-qa-auth-resume343-abcb13e5575fa83b/proof.json",
+            "sha256": "4c07fec6c0a8783ab5d0ba0e29e1cb32e9243ff1b52e21fc4b9db7c91d784bbf"
+          },
+          {
+            "path": "/private/tmp/family-governance345-qa-auth-resume343-abcb13e5575fa83b/known/provider-return/restore-timing-proof.json",
+            "sha256": "2ac80da1d34c89da78144c0b12c472a87a0a4d576b16b78503c517af6851a496"
+          },
+          {
+            "path": "/private/tmp/family-governance345-qa-auth-resume343-abcb13e5575fa83b/known/provider-return/reopen-catalog-proof.json",
+            "sha256": "e832bbcc6ecc2b3838b66deb0b5e92134aa36cab8f98114f7ff7b705effc68f7"
+          },
+          {
+            "path": "/private/tmp/family-governance345-qa-auth-resume343-abcb13e5575fa83b/known/provider-return/reopen-statement-boundaries.json",
+            "sha256": "5f786f7038bc867cb634a155e9741dd1c8b20f3d36cfcaa92838a72a99390ee1"
+          }
+        ],
+        "hosted_calls": false
+      },
+      {
+        "mode": "lost-final",
+        "passed": true,
+        "complete": true,
+        "cleanup_complete": true,
+        "protected_containers_preserved": true,
+        "seconds": 204.74634141707793,
+        "stage": "/private/tmp/family-governance345-qa-auth-resume343-0e17f9ac17f6cf87",
+        "proofs": [
+          {
+            "path": "/private/tmp/family-governance345-qa-auth-resume343-0e17f9ac17f6cf87/proof.json",
+            "sha256": "c3358c7033729179e12935df6ad96320464e922402ac7c8992c51e94455f8028"
+          },
+          {
+            "path": "/private/tmp/family-governance345-qa-auth-resume343-0e17f9ac17f6cf87/known/provider-return/restore-timing-proof.json",
+            "sha256": "6228227f3a953a00d59df24d2bddc5fe574b022d55c826fe01a3113a9f17b5a1"
+          },
+          {
+            "path": "/private/tmp/family-governance345-qa-auth-resume343-0e17f9ac17f6cf87/known/provider-return/reopen-catalog-proof.json",
+            "sha256": "01a0caf0cdc19d8ccadd714978013db62f01abf0c7d34601dad9a6777cbfeecf"
+          }
+        ],
+        "hosted_calls": false
+      },
+      {
+        "mode": "combined-return",
+        "passed": true,
+        "complete": true,
+        "cleanup_complete": true,
+        "protected_containers_preserved": true,
+        "seconds": 239.2592042912729,
+        "stage": "/private/tmp/family-governance345-qa-auth-resume343-064f81089495c1c6",
+        "proofs": [
+          {
+            "path": "/private/tmp/family-governance345-qa-auth-resume343-064f81089495c1c6/proof.json",
+            "sha256": "3467353625e56ef48a92ffcdb7e68fddf5ddcd65b0084c7e409e6aa489614a2b"
+          },
+          {
+            "path": "/private/tmp/family-governance345-qa-auth-resume343-064f81089495c1c6/known/provider-return/restore-timing-proof.json",
+            "sha256": "319cc26714e5ca6700965bb5445de8f0fad81c1637af6819c14df4e39fa7bc6a"
+          }
+        ],
+        "hosted_calls": false
+      }
+    ]
+  },
+  "structural_review": {
+    "complete": true,
+    "changed_source_methods": [
+      "governance343_resume.Owner.observed"
+    ],
+    "all_other_production_AST_unchanged": true,
+    "legacy306_345_implementation_unchanged": true,
+    "write_guards_unchanged": true,
+    "all_timing_limits_unchanged": true,
+    "metadata_and_snapshot_share_one_repeatable_read": true,
+    "query_replies_not_reused_as_write_admission": true,
+    "source_files": 886
+  },
+  "private_source_scan": {
+    "complete": true,
+    "changed_and_new_files": [
+      "scripts/backend/governance343_resume.py",
+      "scripts/backend/governance343_resume.test.py"
+    ],
+    "new_private_source_findings": 0,
+    "existing_finding_source_lines_and_multiplicity_preserved": true
+  },
+  "recovery_source_continuity": {
+    "complete": true,
+    "recovery_source_files": 412,
+    "all_fixed_recovery_source_bytes_unchanged": true,
+    "clock_extended": false,
+    "snapshot_exported_at": "2026-12-21T19:02:54.271971+00:00",
+    "expires_at": "2026-12-22T01:02:54.271971+00:00"
+  },
+  "previous_unit_checkpoint": {
+    "path": "/Volumes/FamilyTravel Backup/pre-files249-cutover-20261204/recovery-94e17f5ba5c398f6195988ca9820a363/reopen-catalog-5b9748999-adeebf32/receipt.json",
+    "sha256": "574a76377bf49a2ef8822b59854f560501abfe8a252ca37820cb7594ffacf026"
+  },
+  "prior_hosted_runway": {
+    "path": "/private/tmp/family-native-observation-one-read-e7729195d9b8/remaining-runway-analysis.json",
+    "sha256": "7412a7f6a4491f86791cc1f5326d09b17aae6f1f8382a1d56f6651d12dd70d8c"
+  },
+  "actual_hosted_savings_measured": false,
+  "all_original_deadlines_and_actual_write_guards_unchanged": true,
+  "all_local_owners_closed": true,
+  "hosted_reopening_timing_qualified": false,
+  "observed_provider_entry": "v23-d49",
+  "observed_provider_entry_qualified": false,
+  "managed_product_flows": 0,
+  "hosted_changes": false,
+  "source_published": false,
+  "production_frontend_activation": false,
+  "execution_ready": false,
+  "user_manual_action_required": false,
+  "recorded_at": "2026-12-21T20:54:48.888235+00:00"
+}

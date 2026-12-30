@@ -1,0 +1,113 @@
+{
+  "format": "family.current343-recovery-refresh.v1",
+  "source_commit": "3b907f297134683ab60ec5ef7116a496216a0bf1",
+  "status": "approved343_recapture_and_original_recovery_qualified_QA_fixes_pending",
+  "capture": {
+    "schema": 343,
+    "destination": "/Volumes/FamilyTravel Backup/pre-files249-cutover-20261204/recovery-c772ca221302de35437d82bce63b9608",
+    "database_dump_sha256": "22fb2953f75006f070eb6f3f960c99a328be4f6483665636950645571e450bc9",
+    "verified_objects": 77075,
+    "recorded_media_bytes": 30091770717,
+    "read_only": true,
+    "independent_catalog_unchanged": true,
+    "CLI_credential_cleared": true,
+    "roles_and_database_settings_from_same_snapshot": true,
+    "previous_generations_preserved": true,
+    "previous_checkpoint_receipts_preserved": 130
+  },
+  "recovery": {
+    "baseline": 343,
+    "target": 345,
+    "migrations": [
+      {
+        "schema": 344,
+        "forced_failure_atomic": true,
+        "unused_return_exact": true,
+        "originals_preserved": true
+      },
+      {
+        "schema": 345,
+        "forced_failure_atomic": true,
+        "unused_return_exact": true,
+        "originals_preserved": true
+      }
+    ],
+    "preservation_phases": 15,
+    "full_chain_return": [
+      345,
+      344
+    ],
+    "full_chain_reinstall": [
+      344,
+      345
+    ],
+    "all_original_columns_duplicates_Auth_sequences_roles_and_settings_preserved": true,
+    "private_media": {
+      "objects": 77075,
+      "bytes": 30091770717,
+      "every_original_written_and_reread": true,
+      "metadata_bijection": true,
+      "peak_detached_file_bytes": 189878371,
+      "bulk_Storage_HTTP_restore_qualified": false
+    },
+    "owned_fixture_removed": true,
+    "temporary_raw_SQL_absent": true,
+    "protected_containers": 286,
+    "protected_volumes": 141,
+    "source_files": 412,
+    "managed_platform_restore_qualified": false,
+    "post_use_downgrade_qualified": false
+  },
+  "freshness": {
+    "snapshot_exported_at": "2026-12-20T22:31:27.720763+00:00",
+    "checked_at": "2026-12-20T22:44:35.164731+00:00",
+    "age_seconds_at_verification": 787.443968,
+    "maximum_reuse_seconds": 21600,
+    "expires_at": "2026-12-21T04:31:27.720763+00:00",
+    "freshness_recheck_required_at_invocation": true
+  },
+  "capture_and_recovery_references": {
+    "recovery_binding": "f9ba121e8f2cde2b598aff01775035001d88e240e38256944b2e563ad6440ded",
+    "capture": {
+      "path": "/private/tmp/family-governance343-capture-e523e47eaec2e2b8/fresh-capture-proof.json",
+      "sha256": "8de8fba327c3f2c40784b33781e12d229776dd2b3e5582cc0cb3b5a22fa816ad"
+    },
+    "recovery": {
+      "path": "/private/tmp/family-governance343-original-recovery-0862948525a418f8/proof.json",
+      "sha256": "69b52c0664f404be91553ab31d28eac24203c9c0ce7ca0e4daa67b9047f6f789"
+    },
+    "snapshot": {
+      "path": "/private/tmp/family-current343-recapture-f924444b9608/snapshot-metadata-private.json",
+      "sha256": "0f0afd822af16b2dd6288b153c38fb4f09fc7379df53875141d6bb35608f3d69"
+    },
+    "snapshot_exported_at": "2026-12-20T22:31:27.720763+00:00",
+    "maximum_reuse_seconds": 21600,
+    "read_only": true,
+    "execution_ready": false
+  },
+  "preserved_proof_packet": {
+    "complete": true,
+    "destination": "/Volumes/FamilyTravel Backup/pre-files249-cutover-20261204/recovery-c772ca221302de35437d82bce63b9608/qualified-recovery343",
+    "files": 30,
+    "bytes": 238680,
+    "manifest_sha256": "305c24d2f54d8e0c6a5898c732295ed1568e7986e336c92e9ec2e15956a3dee6",
+    "new_full_backup_and_previous_generations_unchanged": true,
+    "previous_checkpoint_receipts_preserved": 130,
+    "database_or_media_copy": false,
+    "execution_ready": false
+  },
+  "all841_qualified_sources_unchanged": true,
+  "repository_application_and_operator_source_changes": false,
+  "prior_recovery_used_private_exact_state_helpers": true,
+  "general_QA_fixes_complete": false,
+  "actual_managed_entrypoint_exercised": false,
+  "hosted_product_flows_passed": 0,
+  "QA_reactivated": false,
+  "recapture_and_offline_restore_hosted_changes": false,
+  "source_published": false,
+  "production_activation": false,
+  "execution_ready": false,
+  "user_manual_action_required": false,
+  "backup_approval_applied": true,
+  "next": "B05d3c4c2b: before another hosted original, fix and locally qualify the300-second native bootstrap write-runway exhaustion and the provider runtime/deployment timestamp classification. Preserve raw metadata and all600/300/120-second limits; do not reuse the failed version5 original. Admit the exact independently verified post-cleanup provider image, current source and frozen3863-asset artifact. Recheck this newly captured/rehearsed343 recovery against its original server-exported-snapshot six-hour limit and current owner/Auth/provider/native/health facts before a new fourteen-flow protected-preview window. All earlier backups, failures and one-attempt claims remain preserved. Source publication and production activation remain pending. TREK v5.2.2 stays deferred. No outside-chat action is currently required."
+}

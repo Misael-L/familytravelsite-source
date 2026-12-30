@@ -1,0 +1,114 @@
+{
+  "format": "family.b05c4a-bundle-people327-local.v1",
+  "date": "2026-12-10",
+  "unit": "B05c4a",
+  "status": "local_tested",
+  "source_commit": "00e6c3059bc1a1791c7cc587fd2675ac14164a0f",
+  "local_Supabase_schema": 327,
+  "new_Supabase_migrations": 0,
+  "production_last_qualified_schema": 306,
+  "implementation": {
+    "header": "The existing RLS reader selects actual trips.revision and preserves it as family_trip_revision. No synthetic version is assigned to old fixtures or missing data.",
+    "bundle": "The selected people cohort requires matching header, planner and canonical people revisions in the original actor/Family/Trip/layer. After all companions load, it retires the settled header read and checks a fresh header before publication. A disagreement leaves the preceding visible Trip and retained work unchanged.",
+    "ownership": "Published bundle labels come from canonical ownership, not the legacy always-owner display default. A manager need not be owner. family_owner_person_id stays a canonical Person UUID; native user_id remains zero and cannot become a manufactured Nest account.",
+    "roster": "Only the actual roster supplies members. Nonparticipating owners and directory-only people are not inserted as travelers. Same-name Family people and guests keep distinct IDs; inactive guests remain retained and unselectable.",
+    "storage": "The complete people packet is available on the checked bundle but is stripped before generic Trip-store publication. No new generic member cache write, database table, migration or saved grammar is introduced.",
+    "scope": "Uses the existing explicit local people qualification. Hosted/default controls and read-only saved/native ownership presentation remain unchanged."
+  },
+  "validation": {
+    "focused_tests": 184,
+    "focused_test_files": 6,
+    "new_bundle_projection_tests": 14,
+    "new_actual_planner_store_tests": 3,
+    "genuine_SDK_test": 1,
+    "genuine_SDK_checks": [
+      "real_header_revision_matches_people",
+      "nonowner_viewer_is_not_promoted_by_legacy_owner_label",
+      "nonparticipating_owner_is_not_a_traveler",
+      "same_name_guest_and_family_person_remain_distinct",
+      "inactive_guest_is_retained_unselectable",
+      "genuine_later_header_refuses_old_people_generation",
+      "fresh_header_and_people_restore_same_person_identities",
+      "foreign_Family_header_and_people_are_refused"
+    ],
+    "real_HTTP_calls": 13,
+    "disposable_service_checks": [
+      "exact327_empty_source_Family_and_Auth",
+      "three_fixture_only_grants_without_business_function_patches",
+      "genuine_SDK_Auth_MFA_REST_bundle_people",
+      "all_synthetic_sessions_retired",
+      "three_grants_retired_exact327_catalogue_restored",
+      "security_advisors_add_no_findings",
+      "all_source_bytes_unchanged"
+    ],
+    "client_TypeScript": true,
+    "backend_TypeScript": true,
+    "lint_errors": 0,
+    "lint_warnings": 11,
+    "security_advisors_before": 1,
+    "security_advisors_after": 1,
+    "temporary_fixture_grants": 3,
+    "temporary_grants_retired": 3,
+    "synthetic_sessions_remaining": 0,
+    "cleanup_complete": true,
+    "protected_containers": 286,
+    "backend_carryover_verified": true,
+    "private_source_scan_hits": 0
+  },
+  "source_sha256": {
+    "client/src/integrations/family/plannerCohort.bundlePeople.test.tsx": "ed723a5c0684276922fc5e1ebb39cfcd1f4de4da34680c324fbf0769c1e52c4c",
+    "client/src/integrations/family/plannerCohortBundle.ts": "b76cce381f19ff3a57215a9021ac9ba3f33873a7baa4668152f9fe52747d9744",
+    "client/src/integrations/family/plannerCohortReads.ts": "88eaae82bc7ee50215d28fa4985e14d6c4807f9f4212fe3d254b99a377d23bce",
+    "client/src/integrations/family/tripBundlePeople.live.test.ts": "3b85288321056bbd811e6aa240a816c839beb805046ad4c297b8a9c26860f2a3",
+    "client/src/integrations/family/tripBundlePeople.test.ts": "2513296def81c05ce7361db0d2b1095c9f1b1dd5ee43d730a6157b7619c5944b",
+    "client/src/integrations/family/tripBundlePeople.ts": "3ec6ddec2efe3a036de3c0904f90ab300bd93415d8f20f06ac91490ccae71458",
+    "docs/family-backend-carryover.json": "91e7847ab6eb30fa3a7b93f9399ebdbd365d131f8956156b812838950051fe1f",
+    "docs/family-backend-patches/flexible-itineraries/familyDashboardModel.patch": "43dc6079f1252fefc31ef3bf15d8d348a03119aba6044e927514b5281175b286",
+    "docs/family-backend-patches/flexible-itineraries/trips.patch": "3d46f085b816144df71c05dd9fb9921fa89e4030ac3f84d36b17063abd3a552d",
+    "family-backend/src/data/supabase/trips.ts": "f79f8b0b78a1486cecfbf0492c69ff303ba76fe414b7594e3110138be2ebe078",
+    "family-backend/src/pages/dashboard/familyDashboardModel.ts": "0d7fa08241f57dd074884b9b181e66a7f04257a9e2e684ebc9c7459758b7eb5c",
+    "supabase/tests/trip_bundle_people327_qualification.py": "6be96da658700bcb1056c04ec0ed2303dbb4a16d3c6327f9dec6f62a34e0532b"
+  },
+  "private_proof": {
+    "path": "/private/tmp/family-trip-bundle-people327-70e0ee404a9cf5eb/proof.json",
+    "sha256": "e745925b30cb1ae0f3d276c7510cb2b5319ea63a30d3df1c4d8bfde012f73686"
+  },
+  "private_client_proof": {
+    "path": "/private/tmp/family-trip-bundle-people327-70e0ee404a9cf5eb/client-proof.json",
+    "sha256": "eacd816c6c8959a7b32eb50e7fde41cab6fa3ff12818834daa1d938671e88493"
+  },
+  "validation_logs": {
+    "unit": {
+      "path": "/private/tmp/bundle327-final-unit.log",
+      "sha256": "1e09ce10362f11d2e8fac5416f0840a4fbb3b10b9fd12519e8a0122212f1deef"
+    },
+    "client_TypeScript": {
+      "path": "/private/tmp/bundle327-final-client-ts.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "backend_TypeScript": {
+      "path": "/private/tmp/bundle327-backend-ts.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lint": {
+      "path": "/private/tmp/bundle327-lint.json",
+      "sha256": "333605309f9ad57b9aec433b2efc6264daeac927d42b0debf3159525d99ad992"
+    },
+    "carryover": {
+      "path": "/private/tmp/bundle327-carryover.log",
+      "sha256": "5ffe106e4f512a1867c89464b45a912b15e0fd04823fb3559f8d56dbb4aac017"
+    }
+  },
+  "limits": [
+    "Genuine local SDK/Auth/MFA/REST with disposable synthetic accounts and unchanged business routines. This is not complete hosted rollout or all B05c4 acceptance.",
+    "The actual bundle/store race tests use controlled fixture observations; the genuine SDK check separately proves real revision/ownership semantics and a competing reviewed command.",
+    "No exact compiled-browser rerun is claimed by this unit; B05c4d remains required after ranking/search integration. Prior B05c3e artifact remains qualified only for its recorded bytes.",
+    "No hosted database/Auth/Edge changes, source publication, Cloudflare upload/activation, production QA or native admission."
+  ],
+  "hosted_calls": false,
+  "production_changed": false,
+  "execution_ready": false,
+  "exact_compiled_website_qualified": false,
+  "website_controls_enabled": false,
+  "next": "B05c4b: align Family startup selection and saved-list fallback with the dashboard relevance order and viewer civil date. B05c4c then adds scoped canonical/retained-place Trip search; B05c4d qualifies the combined exact compiled desktop/phone reads. B05c5 sharing/invitations, B05c6 combined lifecycle/governance and B05d fresh recovery/coordinated rollout remain before B06. Production remains last-qualified schema306; migrations307-327 are staged only. TREK v5.2.2/native work stays deferred. No outside-chat action is needed now."
+}

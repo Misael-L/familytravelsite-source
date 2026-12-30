@@ -68,7 +68,12 @@ export function useLongPress(onLongPress: (() => void) | undefined) {
       const t = e.touches[0];
       if (Math.abs(t.clientX - start.current.x) > SLOP_PX || Math.abs(t.clientY - start.current.y) > SLOP_PX) settle();
     },
-    onTouchEnd: settle,
+    onTouchEnd: (e: TouchEvent<HTMLElement>) => {
+      // The newly opened sheet can cover the old touch target. Suppress the
+      // browser's synthetic click before it can dismiss that sheet's backdrop.
+      if (fired.current) e.preventDefault();
+      settle();
+    },
     onTouchCancel: settle,
     onContextMenu: (e: MouseEvent<HTMLElement>) => {
       e.preventDefault();

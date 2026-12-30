@@ -1,0 +1,167 @@
+{
+  "format": "family.current343-hosted-edge-stop-normal-return.v1",
+  "source_commit": "3505f672cf3d607b6cd1b780e72b4464cb78db50",
+  "observed_at": "2026-12-18T10:26:42.999636+00:00",
+  "status": "hosted_second_Edge_readback_rejected_normal343_restored_runtime_graph_fixed",
+  "source_fixes": [
+    {
+      "commit": "33abaf3d15b6788a99ec2a1bb1d187fad94876c1",
+      "problem": "Native bootstrap required Edge JSON encoding while the native journal requires a trailing newline.",
+      "fix": "Bootstrap uses the native journal canonical digest; actual native constructor and pre-claim rejection regression added."
+    },
+    {
+      "commit": "3505f672cf3d607b6cd1b780e72b4464cb78db50",
+      "problem": "Complete source graph included an import type leaf that the deployed runtime erases.",
+      "fix": "Explicit runtime graph excludes whole type-only import/export statements, keeps all inputs pinned and conservatively retains possible side-effect imports; exact byte readback remains required."
+    }
+  ],
+  "private_launcher_receipt_name_corrected": true,
+  "hosted": {
+    "original_source_commit": "33abaf3d15b6788a99ec2a1bb1d187fad94876c1",
+    "accepted_backend_steps": [
+      "pause",
+      "before-database",
+      "database",
+      "after-database"
+    ],
+    "permission_layers_installed": [
+      344,
+      345
+    ],
+    "permission_layers_returned": [
+      345,
+      344
+    ],
+    "Edge_created": [
+      "save-existing-trip-cover",
+      "save-new-trip-cover"
+    ],
+    "first_Edge_source_readback_accepted": true,
+    "second_Edge_acknowledged_but_source_readback_rejected": true,
+    "original_and_first_independent_return_remain_failed": true,
+    "initial_return_stopped_before_provider_or_native_return_write": true,
+    "separate_independent_return_complete": true,
+    "separate_return_provider_writes": 0,
+    "only_missing_file": "save-existing-trip-cover/handler.ts",
+    "missing_file_only_referenced_by_explicit_import_type": true,
+    "source_or_original_lifetime_guards_relaxed": false
+  },
+  "normal_state": {
+    "schema": 343,
+    "normal_request_hook": true,
+    "normal_cron_profile": true,
+    "release_schema_absent": true,
+    "all_public_tables_RLS": true,
+    "QA_disabled": true,
+    "sessions_remaining": 0,
+    "all_native_processes_retired": true,
+    "all_credential_copies_cleared": true,
+    "provider_lease_released": true,
+    "Edge_functions": 17,
+    "runtime_keys": 9,
+    "two_new_functions_source_verified_and_inert": true,
+    "activation_keys_absent": true,
+    "runtime_value_digests_and_custom_metadata_unchanged": true,
+    "retained_dispatcher_and_public_trip_unchanged": true,
+    "unrelated_Edge_metadata_unchanged": true,
+    "Cloudflare_production_and_preview_unchanged": true,
+    "temporary_Access_tokens": 0,
+    "reusable_Access_policies": 0
+  },
+  "validation": {
+    "focused_checks": 196,
+    "suites": [
+      {
+        "name": "governance343_original_invocation",
+        "checks": 67
+      },
+      {
+        "name": "governance343_resume",
+        "checks": 12
+      },
+      {
+        "name": "governance345_edges",
+        "checks": 41
+      },
+      {
+        "name": "governance343_providers",
+        "checks": 27
+      },
+      {
+        "name": "governance345_early_edge_return",
+        "checks": 22
+      },
+      {
+        "name": "governance343_provider_return",
+        "checks": 27
+      }
+    ],
+    "new_regressions_failed_before_fixes": true,
+    "actual_deployed_runtime_source_readback_verified": true,
+    "independent_project_health": "ACTIVE_HEALTHY",
+    "all_issue_checks_complete": true,
+    "prior_issue_group_counts_unchanged": true,
+    "private_source_scan_new_findings": 0,
+    "current_source_files": 826,
+    "cold_recovery_source_files_unchanged": 412,
+    "cold_recovery_and_original_archive_freshness_verified": true
+  },
+  "evidence": {
+    "action_plan": {
+      "path": "/private/tmp/family-current343-corrected-run-irkg3i1e/action-plan.json",
+      "sha256": "72aea093943dbec62f3447526e091a6eedcf83321849ee9293dfa3e0f68c1f48"
+    },
+    "original_failure": {
+      "path": "/private/tmp/family-current343-corrected-run-irkg3i1e/live/original/failed.json",
+      "sha256": "4c4585e0438884d75eaf308f01a5819911f5f500a76f16c90df043cef7df0b0c"
+    },
+    "original_trace": {
+      "path": "/private/tmp/family-current343-corrected-run-irkg3i1e/operator-private.log",
+      "sha256": "499e87580290bb92329f2fbdb623f5170285116bc3bd2a05f9b3e8588df762b0"
+    },
+    "independent_native_return": {
+      "path": "/private/tmp/family-current343-corrected-run-irkg3i1e/independent-normal-return/complete.json",
+      "sha256": "48d1b1a80f0200dea76ab268f0b010e002acece44ab072cce7aeeb3b34a57933"
+    },
+    "independent_authority_retirement": {
+      "path": "/private/tmp/family-current343-corrected-run-irkg3i1e/independent-normal-return/authority-retirement.json",
+      "sha256": "98c7826ddecfbdc5e6ee2432c9dab3692c697802b1ddd8f24608fba24752aa64"
+    },
+    "independent_native_health": {
+      "path": "/private/tmp/family-current343-after-return-vj4gh8as/native-readiness.json",
+      "sha256": "f2b4f6497297e44676d63da650eb33bd68860695863d0814901aced333bd2f74"
+    },
+    "independent_Cloudflare": {
+      "path": "/private/tmp/family-current343-after-return-vj4gh8as/Cloudflare-readiness.json",
+      "sha256": "1e2813fdaa8360b7c340c767520b78945198ab30be3b82f7bad38bef27b69a4d"
+    },
+    "actual_runtime_source_readback": {
+      "path": "/private/tmp/family-current343-after-return-vj4gh8as/retained-edge-source-verification.json",
+      "sha256": "d6eeecdbea561272b14410eb103e1404cd755b924432ea5665e7df025398a61f"
+    },
+    "project_issues": {
+      "path": "/private/tmp/family-current343-after-return-vj4gh8as/issues-summary.json",
+      "sha256": "2dbaa49177c8a1799920effa89f678908a4f4b258e488344684a816364992eb2"
+    },
+    "graph_validation": {
+      "path": "/private/tmp/family-current343-native-hash-fix-x8mxw4x_/graph-validation.json",
+      "sha256": "4ccf8b10b9af0cfb5167bb08f5b8f7bcbb080cb4fba0af46a81e65dc3f768f15"
+    },
+    "backup_readmission": {
+      "path": "/private/tmp/family-current343-native-hash-fix-x8mxw4x_/recovery-still-current.json",
+      "sha256": "8fcb82dcf044738270bf8f461d0137c6e87d106ccc1c650f804e9cabe87a886e"
+    }
+  },
+  "managed_browser_flows_run": 0,
+  "managed_lifecycle_qualified": false,
+  "product_acceptance": false,
+  "source_published": false,
+  "Cloudflare_production_activated": false,
+  "hosted_mutations_occurred": true,
+  "hosted_normal_state_restored": true,
+  "application_source_changed": false,
+  "user_manual_action_required": false,
+  "user_in_chat_approval_required": false,
+  "execution_ready": false,
+  "next": "B05d3c4c2b: qualify a separate exact normal343 provider entry for the recovered 17-function/nine-key baseline. Source-verify and retain the two inert cover functions without replaying their uploads; qualify the remaining four Edge changes and the unchanged runtime pair, including independent failure return. Preserve the closed originals and exact-byte guards. Then readmit current source/frozen App and the existing six-hour server-snapshot recovery gate, prepare a fresh bounded protected-preview original, and run four cohorts/fourteen flows plus independent health, actor retirement, zero sessions and prior-preview restoration. Do not use the legacy15-function/306 launchers or delete retained functions to force an old preimage. Actual managed acceptance, source publication and production activation remain pending. No outside-chat action or further backup approval is currently required. TREK v5.2.2 remains deferred."
+}

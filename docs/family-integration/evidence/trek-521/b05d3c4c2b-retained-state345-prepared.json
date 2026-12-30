@@ -1,0 +1,238 @@
+{
+  "format": "family.governance345-retained-state-preparation.v1",
+  "unit": "B05d3c4c2b",
+  "unit_complete": false,
+  "component": "original_bound_retained_state_queries_and_media_completion",
+  "component_status": "prepared_concrete_boundaries_and_shared_actual_native_queries_qualified",
+  "source_commit": "868254a9e0b07017ef3f0f17b8570c56d0fca0f0",
+  "focused_tests": 1155,
+  "Python_tests": 950,
+  "Node_tests": 205,
+  "new_focused_tests": 36,
+  "source_scan": {
+    "files": 11,
+    "raw_findings": 0,
+    "new_sensitive_findings": 0,
+    "read_errors": 0,
+    "escapes": 0,
+    "scanner_rules_changed": false
+  },
+  "new_owned_browser_checks": 76,
+  "owned_metadata_checks": 10,
+  "owned_cover_checks": 18,
+  "owned_sharing_checks": 26,
+  "owned_recovery_checks": 22,
+  "owned_canonical_originals": 56,
+  "owned_native_session_checks": 28,
+  "owned_product_flows": 14,
+  "actual_shared_retained_queries": 5,
+  "shared_retained_records": [
+    {
+      "cohort": "cover",
+      "record": {
+        "path": "/private/tmp/family-governance345-qa-auth-edges-40afa49e969f9c7c/current-cover/shared-retained-native.json",
+        "sha256": "639de53b420c765c996f37bc1ddd5ab5f5724b5f484d86d23a014938a50d3444"
+      },
+      "queries": 1
+    },
+    {
+      "cohort": "sharing",
+      "record": {
+        "path": "/private/tmp/family-governance345-qa-auth-edges-40afa49e969f9c7c/current-sharing/shared-retained-native.json",
+        "sha256": "f14cf71c8cb50cf79a155c72d72239e0acbf9c1d3fef3ea9cac7135e2d2ad691"
+      },
+      "queries": 2
+    },
+    {
+      "cohort": "recovery",
+      "record": {
+        "path": "/private/tmp/family-governance345-qa-auth-edges-40afa49e969f9c7c/current-recovery/shared-retained-native.json",
+        "sha256": "6d35f5ff7d2c5374774f0e0880624a6f5ff3ed5a8c87d7a0892a61aa58ce9a4f"
+      },
+      "queries": 2
+    }
+  ],
+  "owned_QA_and_both_participants_disabled": true,
+  "owned_sessions_remaining": 0,
+  "temporary_cleanup_complete": true,
+  "protected_existing_containers_preserved": 286,
+  "concrete_retained_reader_owner_and_SQL_positive_boundaries_mocked": true,
+  "real_Python_Node_retained_bridge_routes_tested": true,
+  "actual_managed_sequence_executions": 0,
+  "actual_managed_product_acceptance": false,
+  "execution_ready": false,
+  "cohorts": {
+    "metadata": {
+      "stage": "/private/tmp/family-governance345-managed-driver-229b34826fcdb931",
+      "trace": {
+        "path": "/private/tmp/family-governance345-qa-auth-edges-40afa49e969f9c7c/current-metadata/producer/trace.json",
+        "sha256": "80bad6684797ea471a5dfef1d0877ff92beafe50e05d73cf6a2ffc0ec1aee611"
+      },
+      "plan": {
+        "path": "/private/tmp/family-governance345-managed-driver-229b34826fcdb931/flow-plan.json",
+        "sha256": "b1adaa92864490300db55cbf84dd8da8757d7d94e880bf8f98fa2c7927bec155"
+      },
+      "observations": {
+        "path": "/private/tmp/family-governance345-managed-driver-229b34826fcdb931/flow-observations.json",
+        "sha256": "0ee38e27e7775e3a1bd818e559ebccb04cb3e4719886260f306852fdf02c7021"
+      },
+      "qualification": {
+        "path": "/private/tmp/family-governance345-managed-driver-229b34826fcdb931/qualification-proof.json",
+        "sha256": "5c8f5641d722804eceb3153ab4037a6c8ccf0374bdf5bfd6e9d461b707a9bc17"
+      },
+      "checks": 10,
+      "native_checks": 4,
+      "originals": 12
+    },
+    "cover": {
+      "stage": "/private/tmp/family-governance345-managed-driver-7595a77478090d4b",
+      "trace": {
+        "path": "/private/tmp/family-governance345-qa-auth-edges-40afa49e969f9c7c/current-cover/producer/trace.json",
+        "sha256": "04c93bd1b9620b06c214aafe8463ebe4350fc946c63b73340bb49c051e78df48"
+      },
+      "plan": {
+        "path": "/private/tmp/family-governance345-managed-driver-7595a77478090d4b/flow-plan.json",
+        "sha256": "a86bf2952618ee777c4dbfd14f6e678114a5b9c3a1578fbc6d259b8fe5c9fbe3"
+      },
+      "observations": {
+        "path": "/private/tmp/family-governance345-managed-driver-7595a77478090d4b/flow-observations.json",
+        "sha256": "d01084ba4b63ecac5b4d4d4ba2ac725443cad0494e74e1007a6a4fe3450a546c"
+      },
+      "qualification": {
+        "path": "/private/tmp/family-governance345-managed-driver-7595a77478090d4b/qualification-proof.json",
+        "sha256": "474b59c5ac0b6d6b04ee4c1221334001998503416a173f963ea955679733c77f"
+      },
+      "checks": 18,
+      "native_checks": 6,
+      "originals": 6
+    },
+    "sharing": {
+      "stage": "/private/tmp/family-governance345-managed-driver-1ffa935831119b19",
+      "trace": {
+        "path": "/private/tmp/family-governance345-qa-auth-edges-40afa49e969f9c7c/current-sharing/producer/trace.json",
+        "sha256": "76c2addc25a6d83368add0c92f889509e0d017c5c8ccbc5b9b3397ab46c680f8"
+      },
+      "plan": {
+        "path": "/private/tmp/family-governance345-managed-driver-1ffa935831119b19/flow-plan.json",
+        "sha256": "90801fd6c5fad033af971a00a301368bc6d88873343e919617674342c9e31ebc"
+      },
+      "observations": {
+        "path": "/private/tmp/family-governance345-managed-driver-1ffa935831119b19/flow-observations.json",
+        "sha256": "c9c4129dab0ff3f4a711530326cf6a77df648350b538872f51fd68f4c9fe6850"
+      },
+      "qualification": {
+        "path": "/private/tmp/family-governance345-managed-driver-1ffa935831119b19/qualification-proof.json",
+        "sha256": "1b31e1fbbf99351217bdca6d1c7a16885efb2c878449c8256070c58d7db68efe"
+      },
+      "checks": 26,
+      "native_checks": 12,
+      "originals": 14
+    },
+    "recovery": {
+      "stage": "/private/tmp/family-governance345-managed-driver-8d7d08ad13654502",
+      "trace": {
+        "path": "/private/tmp/family-governance345-qa-auth-edges-40afa49e969f9c7c/current-recovery/producer/trace.json",
+        "sha256": "471ae3f85bf932555cfd18c6ae54afc35fececb69a52a2754497cd9374098862"
+      },
+      "plan": {
+        "path": "/private/tmp/family-governance345-managed-driver-8d7d08ad13654502/flow-plan.json",
+        "sha256": "b70735a8516aaedd7bd7e7242c5b587921d3cced4245a21e6af161a2788c6ece"
+      },
+      "observations": {
+        "path": "/private/tmp/family-governance345-managed-driver-8d7d08ad13654502/flow-observations.json",
+        "sha256": "6b03cf3c1d27b21689344e708bb2e187f69d607a5902fd9610457d645861ef69"
+      },
+      "qualification": {
+        "path": "/private/tmp/family-governance345-managed-driver-8d7d08ad13654502/qualification-proof.json",
+        "sha256": "eb90e0dd4954608d42390d8810fd8e0e80532889e467c71e367d009310a23d77"
+      },
+      "checks": 22,
+      "native_checks": 6,
+      "originals": 24
+    }
+  },
+  "references": {
+    "Python": {
+      "path": "/private/tmp/family-governance345-retained-review-1bea67acb/python-tests.json",
+      "sha256": "65c3c94a524f90bd907dbf807417d4916faca19c2bf09a71f17a2720a8b5c385"
+    },
+    "Node": {
+      "path": "/private/tmp/family-governance345-retained-review-1bea67acb/node-tests.json",
+      "sha256": "3cbfb9ea66f9673f0eb884a5c3ef35c92b6c60157bf8232b45cc89bdb0b6f0d3"
+    },
+    "source_closure": {
+      "path": "/private/tmp/family-governance345-retained-review-1bea67acb/source-closure.json",
+      "sha256": "f12c2f318312671d42149cbd5ff6844f3de32dd22e88292a3015cbde683366ec"
+    },
+    "changed_source": {
+      "path": "/private/tmp/family-governance345-retained-review-1bea67acb/source-files.json",
+      "sha256": "9346296f88309d55aed463969e208bc0ffc1e01046438100e3a12c2715f30750"
+    },
+    "final_verification": {
+      "path": "/private/tmp/family-governance345-retained-review-1bea67acb/final-verification.json",
+      "sha256": "0edfa614055f82a87632c92533aafd16c3724aefce825eeb304e6bda7d67e7ab"
+    },
+    "source_scan": {
+      "path": "/private/tmp/family-governance345-retained-review-1bea67acb/source-scan.json",
+      "sha256": "8ae41effaecd1dcdd84607b42d61e533ba92e108519a81412ba33c9096670e0b"
+    },
+    "source_scan_review": {
+      "path": "/private/tmp/family-governance345-retained-review-1bea67acb/source-scan-review.json",
+      "sha256": "02364270c79c5254893ee646f7c193d792f138cf27e2e03d07e8788b58054f7a"
+    },
+    "previous_archive_verification": {
+      "path": "/private/tmp/family-governance345-retained-review-1bea67acb/previous-archive-verification.json",
+      "sha256": "9db8b443d1302dc68d199a4e12ccbb76dc366436ccacd01f8209d47ea1f9a3fc"
+    },
+    "owned_complete_lifecycle": {
+      "path": "/private/tmp/family-governance345-qa-auth-edges-40afa49e969f9c7c/proof.json",
+      "sha256": "004fb8c96c847f02b6267b74b39a65f9d499237648ff82fd8bcbf3397416a014"
+    },
+    "owned_primary_QA_retirement": {
+      "path": "/private/tmp/family-governance345-qa-auth-edges-40afa49e969f9c7c/qa/qa-retirement.json",
+      "sha256": "89c7c064af05c04a7628d06cd2d6bb78910f54298c765f55ed9978aab38d9d02"
+    }
+  },
+  "source_files": {
+    "scripts/backend/governance345_collector_bridge.mjs": "9da7245b8ec1edcb0c8c712ed585f54d745ce2d76218d590d90dc9560a10ad0f",
+    "scripts/backend/governance345_collector_bridge.py": "82787df6f9e7b17cffbf34d1fe15b8ce2e9df2c93420128af01f03138aca4560",
+    "scripts/backend/governance345_collector_bridge.test.mjs": "caf62c5620d3895e52562e7b60f597f58772d59cb68cfa7e24842c8dcb9c91a6",
+    "scripts/backend/governance345_collector_bridge.test.py": "a80c1d384a057d3f3cc5afeba1ef9993ad3007c2b996e58c692f33891735c351",
+    "scripts/backend/governance345_managed_collectors.py": "93bb6ee512ee487580c2d79c6b7eb7319888cf9600bf17e40d93556fb5c8ed08",
+    "scripts/backend/governance345_managed_collectors.test.py": "d4d66a5039a5ad5eeb3100313d5fad9f6db2b6076700d3ae87d47b77c0d52501",
+    "supabase/tests/governance345_current_cover_qualification.py": "386e4e5129a8ad230afa0c42f8347d86bcf26c7f056c706092d7fd686d0ed18a",
+    "supabase/tests/governance345_current_recovery_qualification.py": "f8fc704a0f2c1db23d3c17f7e5df81d5ea8b1c5d2f8902c0c9e80c5aa80c76f3",
+    "supabase/tests/governance345_current_sharing_qualification.py": "4c19b794eb3035b1c3fb9e235d751e2067ac3e15a56111e8bf0c04989b3a8e56",
+    "scripts/backend/governance345_retained_state.py": "430a7ac25413a821b6d81814e20270fdbb08ca98864080d43542febf368633ca",
+    "scripts/backend/governance345_retained_state.test.py": "a547be798facdf1162e1dd00ef78c0d5ad07c662696ceac3cbd188f429737e23"
+  },
+  "notes": [
+    "The new concrete retained-state reader accepts only the original completed non-metadata collector. It reopens that producer metadata/cover/sharing reference against the same original Snapshot, derives only the existing fixed native projections, and preserves the native journal identity digest rather than substituting the separate operator/metadata digest. It binds the exact prior chain, run, plan, source and Target and refuses consumed stages or drift.",
+    "Capture requires completed cohort native/state observations and the actual final phone session, independently checked through read-only Auth/bootstrap. A durable read-only intent precedes the fixed native queries. Each supplied-credential TLS connection is bounded and independently closed; its password is cleared after capture. The reader provides no arbitrary query, destination, media request, token export, credential renewal, business mutation or release admission.",
+    "All prior Trips, day IDs/dates, ownership, people, principals, canonical originals, private-file registrations and delivered tracking jobs must exactly match the original recorded facts. The helper checks actual read-only/normal345/TLS controls without assigning a transport environment to owned observations. Managed capture remains behind the original concrete collector and default Target.",
+    "Completion rechecks the same final phone and the immutable captured record. Cover accepts metadata-only retention; sharing/recovery require the existing strict registered-image bytes, current identity, source, count and default-public-TLS evidence. Only the original managed retention validators can approve the final retained reference. A failed or merely closed reader never qualifies retention or health; completed receipts and captures are not replayed.",
+    "The private Python/Node bridge now has fixed retained capture/finish/close operations with the existing exact run/capability/Host/Origin/body bounds. Native facts and the prior canonical media plan/files can cross that bridge; service keys, passwords and session tokens are not exported by these operations. An actual loopback Node-client/Python-server round trip verifies the new route bodies against an explicitly mocked concrete collector boundary.",
+    "A fresh same-process owned restoration executes the five shared fixed queries after the actual cover/sharing/recovery cohorts: one metadata projection after cover, then metadata plus cover after sharing and recovery. Three new raw owned receipts bind the actual TLS facts, query and current source hashes. All 76 ordinary desktop/phone assertions, 56 canonical originals, 28 native session observations and the existing 14-flow owned lifecycle pass. These are owned data/driver qualifications, not a positive execution of the managed retained Reader or managed sequence.",
+    "All 1,155 focused checks pass (950 Python across 40 files and 205 Node across 11 files), including 36 new checks. They cover original ownership, fixed prior queries, independent connection retirement, changed facts/Target/source, stale sessions, altered native receipts, image bytes, owned transport, repeat attempts, retained qualification gates and loopback bridge routing. Positive managed owner/SQL boundaries remain explicitly mocked. Eleven changed source/test files have no scanner findings.",
+    "All three synthetic QA actors are disabled with zero sessions, private browser inputs and temporary services/keys are removed, and all 286 retained containers are preserved. Exact final source and raw proofs reopen; old receipts and seals are not rewritten or rebound. The earlier handoff total of 1,115 was a prose typo: 915 Python plus 204 Node was already correctly recorded as 1,119 in its evidence. The current handoff corrects that text without changing its sealed historical backup.",
+    "This prepares retained native capture and validated media completion. Wiring the existing media/provider readers and the full concrete original-operator callback is still required before actual managed/default-transport, protected-preview and hosted acceptance. The unit remains incomplete and execution admission stays false."
+  ],
+  "documentation_sources": [
+    "https://supabase.com/changelog.md",
+    "https://supabase.com/docs/guides/database/connecting-to-postgres.md"
+  ],
+  "actions": {
+    "hosted_business_writes": false,
+    "hosted_private_data_reads": false,
+    "Supabase_migrations": false,
+    "hosted_Edge_deployment": false,
+    "hosted_QA_reactivation": false,
+    "Cloudflare_Access_changes": false,
+    "Worker_upload": false,
+    "Worker_activation": false,
+    "website_rebuild": false,
+    "source_published": false
+  },
+  "user_outside_chat_action_needed": false,
+  "next": "B05d3c4c2b: bind the existing default-public-TLS private-image readers and native provider/tracking observations to the collector and retained-state bridge, then finish the concrete original-operator launch callback. Qualify that whole callback before B05d3c4c3 hosted/default-transport and protected-preview acceptance with fresh recovery/preimages and the admitted backend window. Keep345 inactive and TREK v5.2.2/native deferred."
+}

@@ -1,0 +1,110 @@
+{
+  "format": "family.governance345-staged-cover-local-qualification.v1",
+  "unit": "B05d3c4b",
+  "unit_complete": false,
+  "source_commit": "4c10bd5ca6db2d6d8e7d67279451467a2975f56e",
+  "preliminary_test_commit": "28ea64fec852f8f5794a2b640b0a318c674a610c",
+  "source_sha256": {
+    "client/scripts/check-trip-cover-app340-browser.mjs": "a167a435ccfcd75bff588ddc18ff655cb33502b8b833476b2880d383d5d57b49",
+    "client/scripts/helpers/endpointArtifact345.mjs": "b0ac6402d706da851af345f8706ba27245602f73a4e2fd8db03fdcb651d73952",
+    "scripts/backend/governance345_browser_trace.py": "a8f444b8b1a50ea523c4058625164f73a7896aeba810a8700e2c67d167d96a0d",
+    "scripts/backend/governance345_browser_trace.test.py": "a2ee72e5e3bc070ca9e48231ae232df30fdf69d91de6f946611ca4977705243b",
+    "supabase/tests/preview_cover345_qualification.py": "f7e20117623e0c8f19769235e1a2fa0574e99806ae5dffb3638f9a28496ff4d5",
+    "supabase/tests/trip_edge_https345_fixture.py": "b04733e727c977ea1ed479ce8b92624f3a8d53353e8334f101d0077799c4b1f6"
+  },
+  "verification": {
+    "focused_tests": 332,
+    "suites": 15,
+    "ordinary_desktop_phone_checks": 18,
+    "service_checks": 14,
+    "proof_sha256": "1d736743d7261966f40d9ca5dff2777fb02e64c1105e8da6b8d23842e50d40c1",
+    "browser_proof_sha256": "1b4280e2d42b64de074925d8f2173194d84337a361c59d560681dfb9f2c2d143",
+    "artifact_manifest_sha256": "5371ef5fd846e8c01b896d356b4a3c748650261315ff379d80db49297a890c95",
+    "application_source_commit": "b84433abb4b10a924dd05a6249143ccf60b71159",
+    "compiled_Edge_entries": 8,
+    "compiled_Edge_eszip_sha256": {
+      "public-trip": "a6d0979c2a6dbda9aa433151b8a93951bbb05430da9b0e0a3a19665346b7e1ba",
+      "save-existing-trip-cover": "2d56b81af0b63524441969486f7fde08ec9ec31400346b168f165343d373125a",
+      "save-new-trip-cover": "c46cc50b4f4b24cfcaf680b5e45b02adadbb674c08def14de1058212d396c5a0",
+      "verify-trip-cover-photo": "2043b2bc1000298ddf6d4ea971d2f0cf6db5e7a383c0a1daf73b08ab273e1ba1",
+      "verify-new-trip-cover-photo": "a7acbf2faf8a23b3a12036ef28d37321e6739a0f71b4108a2ac3e9534158d264",
+      "dispatch-photo-downloads": "27cb896c3f0be4038db44e74e038b203373367a99c09b13887b7a229c547cf8c",
+      "dispatch-family-exports": "f6c17e94819b2faeecdeb75d794f14b6f4c33d3ab2cd19e7ea47c60dc37c773c",
+      "search-unsplash": "b41a56325d539c477c5540a850078de3320b473d927789e8550ad7784b4e17e7"
+    },
+    "browser_total_ms": 60566,
+    "profile_ms": {
+      "desktop": 29472,
+      "phone": 29278
+    },
+    "provider_requests": 12,
+    "provider_request_kinds": {
+      "search": 4,
+      "metadata": 4,
+      "download": 4
+    },
+    "manual_application_grants": 0,
+    "synthetic_sessions_remaining": 0,
+    "security_advisers_before": 1,
+    "security_advisers_after": 1,
+    "cleanup_complete": true,
+    "protected_containers_preserved": 286,
+    "owned_network_and_TLS_material_removed": true
+  },
+  "qualified": [
+    "exact inactive staged HTTPS345 website bytes run on both ordinary desktop and phone profiles; no new App build or product source change",
+    "real owned password/TOTP login and successor sign-in, browser IndexedDB and original API responses remain intact",
+    "private image drafts survive a cold reload without sending; exactly one inspected upload creates the trip",
+    "search and selected photographer credit are visible; selection does not track a download before a committed use",
+    "a lost creation reply recovers the original trip without duplicate creation or download tracking",
+    "a genuine successor session can stop the older pending image without rearming its upload",
+    "existing-trip cover selection uses provider-verified facts; replacement and clear preserve registered private bytes",
+    "actual isolated TLS provider metadata/search and four exact download requests agree with four durable delivered jobs",
+    "all six creation commands and acknowledgements equal normalized SQL, including nine undated days and saved JPY",
+    "the endpoint adapter reproduces the frozen asset referrer policy; image requests carry no authorization/cookies and no private referrer path/query",
+    "all synthetic sessions, browser processes, owned containers/networks, environment files and TLS keys retire"
+  ],
+  "limits": [
+    "this disposable fixture is distinct from the final backend-restoration operator scope and QA session",
+    "no provider/desktop/phone flow is silently appended to an unrelated restoration receipt; the existing receipt remains 4/14 observed and 10 pending",
+    "the real provider and hosted management/Access services are not contacted; managed acceptance remains unqualified",
+    "service workers remain unqualified; this run does not establish the deployment-update reload flow",
+    "the existing governance suite owns export25; its independent qualification is not counted as rerun here",
+    "complete operator readiness, fresh target drift/recovery capture and actual managed/artifact qualification remain outstanding"
+  ],
+  "corrected_failed_attempt": {
+    "proof_sha256": "4ed1860945b037b1e64073b3d325da81b2332a8a1ef300deb3557732a29bbd0e",
+    "passed_workflow_assertions": 18,
+    "complete": false,
+    "failure": "new image assertion required absent referrer, stricter than the frozen site policy that permits its public origin",
+    "correction": "read and reproduce the manifest-bound staged asset policy; allow only no referrer or the exact public origin, and reject credentials/private paths/query strings",
+    "passing_receipt_emitted": false,
+    "cleanup_complete": true,
+    "protected_containers_preserved": 286
+  },
+  "source_scan": {
+    "raw_failed": false,
+    "findings": 0,
+    "read_errors": 0,
+    "escapes": 0,
+    "publication_admitted": false
+  },
+  "release_receipt_locally_observed_flows": 4,
+  "release_receipt_pending_flows": 10,
+  "actual_managed_product_acceptance_qualified": false,
+  "full_managed_acceptance_producer_bound": false,
+  "whole_coordinated_operator_complete": false,
+  "hosted_changes": {
+    "project_requests": 0,
+    "credentials_read_or_issued": 0,
+    "Supabase": 0,
+    "Edge": 0,
+    "Cloudflare": 0,
+    "QA_reactivated": false,
+    "source_published": false,
+    "backup_drive_changed": false,
+    "production_activated": false
+  },
+  "execution_ready": false,
+  "next": "B05d3c4b: connect the concrete ordinary browser/provider/reload producers to the post-restoration v3 release receipt with exact current QA/Family/session and artifact bindings. The staged345 cover/provider run now exercises both viewports without temporary grants; it remains separate local evidence and does not increment the existing 4/14 release receipt. Compose the whole operator with protected-preview Access, current health/provider checks and QA retirement. Preserve the original 40s API, 300s credential and 600s parent limits without writer renewal/replay. Reobserve target/provider preimages, owner MFA/access and hosted drift and bind a fresh recovery-capture decision before hosted execution. Actual managed/artifact qualification remains B05d3c4c, publication/production acceptance B05d3d and final normal-access/health/QA retirement B05d3e. Keep all345 candidates inactive and TREK v5.2.2/native deferred. No outside-chat action is needed for the next local preparation."
+}

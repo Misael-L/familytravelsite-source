@@ -1,0 +1,946 @@
+{
+  "format": "family.governance343-native-observation-timing-qualification.v1",
+  "complete": true,
+  "source_commit": "090237adc17b77542de81ba8e02f1f574eb45fc8",
+  "qualified_sources": 863,
+  "local_tests": 371,
+  "unit_suites": 11,
+  "units": {
+    "path": "/private/tmp/family-native-observation-47b56f5fa2d3/unit-results.json",
+    "sha256": "11b2381544aae8a3654ac639bf2026f0d4b8299318e0bb53ab0d4e7c59b73fe2"
+  },
+  "managed_rehearsals": [
+    {
+      "mode": "normal",
+      "passed": true,
+      "stage": "/private/tmp/family-governance345-qa-auth-resume343-fbb5c6c9e5746468",
+      "elapsed_seconds": 175.11171925021335,
+      "complete": true,
+      "cleanup_complete": true,
+      "protected_containers_preserved": true,
+      "hosted_calls": false,
+      "proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-fbb5c6c9e5746468/proof.json",
+        "sha256": "faea6c26ba63a702c7c3acd6b03c33019e7a8114d8cd7110895f5438179aac3a"
+      },
+      "provider_proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-fbb5c6c9e5746468/known/provider-return/proof.json",
+        "sha256": "f7bf0dc42c4230f9d4921026011bbe87f14587cdbd247d5fab6aebb2aaf9e26a"
+      },
+      "native_observation_timing": {
+        "mode": "normal",
+        "complete": true,
+        "native_observations": 7,
+        "service_requests": 14,
+        "service_guard_calls": 64,
+        "requests": [
+          {
+            "phase": "prepared",
+            "joined_identity_and_profile": false,
+            "seconds": 0.009043999947607517,
+            "minimum_modeled_seconds": 0,
+            "request_cap_seconds": 30
+          },
+          {
+            "phase": "prepared",
+            "joined_identity_and_profile": true,
+            "seconds": 0.42590987496078014,
+            "minimum_modeled_seconds": 0,
+            "request_cap_seconds": 30
+          },
+          {
+            "phase": "prepared",
+            "joined_identity_and_profile": false,
+            "seconds": 0.27243304112926126,
+            "minimum_modeled_seconds": 0,
+            "request_cap_seconds": 30
+          },
+          {
+            "phase": "prepared",
+            "joined_identity_and_profile": false,
+            "seconds": 0.006137541960924864,
+            "minimum_modeled_seconds": 0,
+            "request_cap_seconds": 30
+          },
+          {
+            "phase": "uncertain-open",
+            "joined_identity_and_profile": false,
+            "seconds": 0.5994774582795799,
+            "minimum_modeled_seconds": 0,
+            "request_cap_seconds": 30
+          },
+          {
+            "phase": "opened",
+            "joined_identity_and_profile": true,
+            "seconds": 0.30224583437666297,
+            "minimum_modeled_seconds": 0,
+            "request_cap_seconds": 30
+          },
+          {
+            "phase": "opened",
+            "joined_identity_and_profile": true,
+            "seconds": 0.29375208308920264,
+            "minimum_modeled_seconds": 0,
+            "request_cap_seconds": 30
+          },
+          {
+            "phase": "opened",
+            "joined_identity_and_profile": false,
+            "seconds": 0.007686167024075985,
+            "minimum_modeled_seconds": 0,
+            "request_cap_seconds": 29.203939292114228
+          },
+          {
+            "phase": "opened",
+            "joined_identity_and_profile": true,
+            "seconds": 0.4069700841791928,
+            "minimum_modeled_seconds": 0,
+            "request_cap_seconds": 28.467445416841656
+          },
+          {
+            "phase": "opened",
+            "joined_identity_and_profile": true,
+            "seconds": 0.3820171249099076,
+            "minimum_modeled_seconds": 0,
+            "request_cap_seconds": 27.2416288331151
+          },
+          {
+            "phase": "opened",
+            "joined_identity_and_profile": true,
+            "seconds": 0.29981516720727086,
+            "minimum_modeled_seconds": 0,
+            "request_cap_seconds": 30
+          },
+          {
+            "phase": "opened",
+            "joined_identity_and_profile": false,
+            "seconds": 0.27048729127272964,
+            "minimum_modeled_seconds": 0,
+            "request_cap_seconds": 30
+          },
+          {
+            "phase": "uncertain-pause",
+            "joined_identity_and_profile": false,
+            "seconds": 0.6056174580007792,
+            "minimum_modeled_seconds": 0,
+            "request_cap_seconds": 30
+          },
+          {
+            "phase": "paused",
+            "joined_identity_and_profile": true,
+            "seconds": 0.2978791669011116,
+            "minimum_modeled_seconds": 0,
+            "request_cap_seconds": 30
+          }
+        ],
+        "previous_normal_requests": 21,
+        "previous_normal_guards": 88,
+        "identity_and_full_profile_one_transaction": true,
+        "read_only_native_observations": true,
+        "source_checks_preserved": true,
+        "original_seconds": 600,
+        "credential_seconds": 300,
+        "incident_seconds": 120,
+        "API_seconds": 40,
+        "repause_seconds": 60,
+        "native_request_seconds": 30,
+        "clock_changed": false,
+        "deadline_extended": false,
+        "postopening_latency_modeled": false,
+        "hosted_latency_qualified": false,
+        "hosted_product_acceptance": false,
+        "later_provider_entry_admitted": false
+      },
+      "return_guard_profile": {
+        "measured": true,
+        "guard_calls": 17,
+        "total_guard_seconds": 5.40654437802732,
+        "maximum_guard_seconds": 0.381827250123024,
+        "first_guard_profile": {
+          "first_guard_seconds": 0.38181900000199676,
+          "top_cumulative": [
+            {
+              "file": "scripts/backend/governance343_provider_return.py",
+              "line": 240,
+              "function": "unchanged",
+              "calls": 2,
+              "seconds": 0.329056167
+            },
+            {
+              "file": "scripts/backend/governance345_edges.py",
+              "line": 77,
+              "function": "unchanged",
+              "calls": 20,
+              "seconds": 0.252106127
+            },
+            {
+              "file": "scripts/backend/governance343_provider_return.py",
+              "line": 114,
+              "function": "image",
+              "calls": 2,
+              "seconds": 0.23784195900000002
+            },
+            {
+              "file": "scripts/backend/governance343_providers.py",
+              "line": 153,
+              "function": "unchanged",
+              "calls": 1,
+              "seconds": 0.232867083
+            },
+            {
+              "file": "scripts/backend/governance345_edges.py",
+              "line": 84,
+              "function": "package",
+              "calls": 14,
+              "seconds": 0.182396793
+            },
+            {
+              "file": "scripts/backend/governance345_edges.py",
+              "line": 30,
+              "function": "regular",
+              "calls": 1874,
+              "seconds": 0.15409356200000002
+            },
+            {
+              "file": "scripts/backend/governance345_source_inspection.py",
+              "line": 62,
+              "function": "read",
+              "calls": 1874,
+              "seconds": 0.151154318
+            },
+            {
+              "file": "scripts/backend/governance345_edges.py",
+              "line": 32,
+              "function": "_fresh_regular",
+              "calls": 1874,
+              "seconds": 0.149886815
+            },
+            {
+              "file": "scripts/backend/governance345_edges.py",
+              "line": 23,
+              "function": "sha",
+              "calls": 2988,
+              "seconds": 0.119773948
+            },
+            {
+              "file": "scripts/backend/governance345_source_inspection.py",
+              "line": 80,
+              "function": "digest",
+              "calls": 2988,
+              "seconds": 0.119047363
+            },
+            {
+              "file": "~",
+              "line": 0,
+              "function": "<built-in method _hashlib.openssl_sha256>",
+              "calls": 3300,
+              "seconds": 0.114207685
+            },
+            {
+              "file": "scripts/backend/governance345_edges.py",
+              "line": 22,
+              "function": "_fresh_sha",
+              "calls": 2988,
+              "seconds": 0.11400502900000001
+            },
+            {
+              "file": "scripts/backend/governance345_edges.py",
+              "line": 91,
+              "function": "verify",
+              "calls": 7,
+              "seconds": 0.09167425100000001
+            },
+            {
+              "file": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py",
+              "line": 932,
+              "function": "resolve",
+              "calls": 2274,
+              "seconds": 0.073782125
+            },
+            {
+              "file": "<frozen posixpath>",
+              "line": 388,
+              "function": "realpath",
+              "calls": 2274,
+              "seconds": 0.068230029
+            },
+            {
+              "file": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py",
+              "line": 773,
+              "function": "read_bytes",
+              "calls": 2236,
+              "seconds": 0.065300783
+            },
+            {
+              "file": "scripts/backend/governance345_dispatcher_compile.py",
+              "line": 76,
+              "function": "unchanged",
+              "calls": 2,
+              "seconds": 0.048788458
+            },
+            {
+              "file": "scripts/backend/governance345_dispatcher_compile.py",
+              "line": 16,
+              "function": "sha_file",
+              "calls": 12,
+              "seconds": 0.041748878
+            },
+            {
+              "file": "scripts/backend/governance343_providers.py",
+              "line": 90,
+              "function": "unchanged",
+              "calls": 3,
+              "seconds": 0.041568624000000005
+            },
+            {
+              "file": "~",
+              "line": 0,
+              "function": "<built-in method posix.lstat>",
+              "calls": 24216,
+              "seconds": 0.040446314000000004
+            }
+          ]
+        },
+        "hosted_latency_qualified": false,
+        "profile_paths_relative_to_repository": true
+      }
+    },
+    {
+      "mode": "slow-native",
+      "passed": true,
+      "stage": "/private/tmp/family-governance345-qa-auth-resume343-af55f6ae68348c4f",
+      "elapsed_seconds": 197.59109120815992,
+      "complete": true,
+      "cleanup_complete": true,
+      "protected_containers_preserved": true,
+      "hosted_calls": false,
+      "proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-af55f6ae68348c4f/proof.json",
+        "sha256": "fe402b8f076c7629f9556256a146dc8885566ae372cf1e5a8cc966e0866b38e0"
+      },
+      "provider_proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-af55f6ae68348c4f/known/provider-return/proof.json",
+        "sha256": "4e096d13aef7e810267621aa4df09bc88b4dd8af105cd1de22b46a4f1684792c"
+      },
+      "native_observation_timing": {
+        "mode": "slow-native",
+        "complete": true,
+        "native_observations": 7,
+        "service_requests": 14,
+        "service_guard_calls": 64,
+        "requests": [
+          {
+            "phase": "prepared",
+            "joined_identity_and_profile": false,
+            "seconds": 1.5008546249009669,
+            "minimum_modeled_seconds": 1.5,
+            "request_cap_seconds": 30
+          },
+          {
+            "phase": "prepared",
+            "joined_identity_and_profile": true,
+            "seconds": 1.5007813326083124,
+            "minimum_modeled_seconds": 1.5,
+            "request_cap_seconds": 30
+          },
+          {
+            "phase": "prepared",
+            "joined_identity_and_profile": false,
+            "seconds": 1.5072397496551275,
+            "minimum_modeled_seconds": 1.5,
+            "request_cap_seconds": 30
+          },
+          {
+            "phase": "prepared",
+            "joined_identity_and_profile": false,
+            "seconds": 1.5013072500005364,
+            "minimum_modeled_seconds": 1.5,
+            "request_cap_seconds": 30
+          },
+          {
+            "phase": "uncertain-open",
+            "joined_identity_and_profile": false,
+            "seconds": 16.007507499773055,
+            "minimum_modeled_seconds": 16,
+            "request_cap_seconds": 30
+          },
+          {
+            "phase": "opened",
+            "joined_identity_and_profile": true,
+            "seconds": 1.503863041754812,
+            "minimum_modeled_seconds": 1.5,
+            "request_cap_seconds": 20.097451457753778
+          },
+          {
+            "phase": "opened",
+            "joined_identity_and_profile": true,
+            "seconds": 1.5010033752769232,
+            "minimum_modeled_seconds": 1.5,
+            "request_cap_seconds": 16.889891082886606
+          },
+          {
+            "phase": "opened",
+            "joined_identity_and_profile": false,
+            "seconds": 1.5100406669080257,
+            "minimum_modeled_seconds": 1.5,
+            "request_cap_seconds": 7.9414148749783635
+          },
+          {
+            "phase": "opened",
+            "joined_identity_and_profile": true,
+            "seconds": 1.5087233749218285,
+            "minimum_modeled_seconds": 1.5,
+            "request_cap_seconds": 5.733136124908924
+          },
+          {
+            "phase": "opened",
+            "joined_identity_and_profile": true,
+            "seconds": 1.5078252078965306,
+            "minimum_modeled_seconds": 1.5,
+            "request_cap_seconds": 3.44550499971956
+          },
+          {
+            "phase": "opened",
+            "joined_identity_and_profile": true,
+            "seconds": 1.5085744997486472,
+            "minimum_modeled_seconds": 1.5,
+            "request_cap_seconds": 30
+          },
+          {
+            "phase": "opened",
+            "joined_identity_and_profile": false,
+            "seconds": 1.504713166039437,
+            "minimum_modeled_seconds": 1.5,
+            "request_cap_seconds": 30
+          },
+          {
+            "phase": "uncertain-pause",
+            "joined_identity_and_profile": false,
+            "seconds": 1.504689000081271,
+            "minimum_modeled_seconds": 1.5,
+            "request_cap_seconds": 30
+          },
+          {
+            "phase": "paused",
+            "joined_identity_and_profile": true,
+            "seconds": 1.506748165935278,
+            "minimum_modeled_seconds": 1.5,
+            "request_cap_seconds": 30
+          }
+        ],
+        "previous_normal_requests": 21,
+        "previous_normal_guards": 88,
+        "identity_and_full_profile_one_transaction": true,
+        "read_only_native_observations": true,
+        "source_checks_preserved": true,
+        "original_seconds": 600,
+        "credential_seconds": 300,
+        "incident_seconds": 120,
+        "API_seconds": 40,
+        "repause_seconds": 60,
+        "native_request_seconds": 30,
+        "clock_changed": false,
+        "deadline_extended": false,
+        "postopening_latency_modeled": true,
+        "hosted_latency_qualified": false,
+        "hosted_product_acceptance": false,
+        "later_provider_entry_admitted": false
+      },
+      "return_guard_profile": {
+        "measured": true,
+        "guard_calls": 17,
+        "total_guard_seconds": 5.546427251771092,
+        "maximum_guard_seconds": 0.40562875010073185,
+        "first_guard_profile": {
+          "first_guard_seconds": 0.40562083292752504,
+          "top_cumulative": [
+            {
+              "file": "scripts/backend/governance343_provider_return.py",
+              "line": 150,
+              "function": "unchanged",
+              "calls": 2,
+              "seconds": 0.33136854200000004
+            },
+            {
+              "file": "scripts/backend/governance343_provider_return.py",
+              "line": 114,
+              "function": "image",
+              "calls": 2,
+              "seconds": 0.281044167
+            },
+            {
+              "file": "scripts/backend/governance345_edges.py",
+              "line": 77,
+              "function": "unchanged",
+              "calls": 20,
+              "seconds": 0.276672124
+            },
+            {
+              "file": "scripts/backend/governance345_edges.py",
+              "line": 84,
+              "function": "package",
+              "calls": 14,
+              "seconds": 0.19880187400000002
+            },
+            {
+              "file": "scripts/backend/governance343_providers.py",
+              "line": 153,
+              "function": "unchanged",
+              "calls": 2,
+              "seconds": 0.173209167
+            },
+            {
+              "file": "scripts/backend/governance345_edges.py",
+              "line": 30,
+              "function": "regular",
+              "calls": 1874,
+              "seconds": 0.170190852
+            },
+            {
+              "file": "scripts/backend/governance345_source_inspection.py",
+              "line": 62,
+              "function": "read",
+              "calls": 1874,
+              "seconds": 0.16702186300000002
+            },
+            {
+              "file": "scripts/backend/governance345_edges.py",
+              "line": 32,
+              "function": "_fresh_regular",
+              "calls": 1874,
+              "seconds": 0.16556164
+            },
+            {
+              "file": "scripts/backend/governance345_edges.py",
+              "line": 23,
+              "function": "sha",
+              "calls": 2988,
+              "seconds": 0.12321834400000001
+            },
+            {
+              "file": "scripts/backend/governance345_source_inspection.py",
+              "line": 80,
+              "function": "digest",
+              "calls": 2988,
+              "seconds": 0.122397632
+            },
+            {
+              "file": "~",
+              "line": 0,
+              "function": "<built-in method _hashlib.openssl_sha256>",
+              "calls": 3300,
+              "seconds": 0.118959349
+            },
+            {
+              "file": "scripts/backend/governance345_edges.py",
+              "line": 22,
+              "function": "_fresh_sha",
+              "calls": 2988,
+              "seconds": 0.118554818
+            },
+            {
+              "file": "scripts/backend/governance345_edges.py",
+              "line": 91,
+              "function": "verify",
+              "calls": 7,
+              "seconds": 0.102533125
+            },
+            {
+              "file": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py",
+              "line": 932,
+              "function": "resolve",
+              "calls": 2274,
+              "seconds": 0.079256248
+            },
+            {
+              "file": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py",
+              "line": 773,
+              "function": "read_bytes",
+              "calls": 2236,
+              "seconds": 0.074820231
+            },
+            {
+              "file": "<frozen posixpath>",
+              "line": 388,
+              "function": "realpath",
+              "calls": 2274,
+              "seconds": 0.073351599
+            },
+            {
+              "file": "scripts/backend/governance343_providers.py",
+              "line": 90,
+              "function": "unchanged",
+              "calls": 3,
+              "seconds": 0.055508625000000006
+            },
+            {
+              "file": "scripts/backend/governance345_dispatcher_compile.py",
+              "line": 76,
+              "function": "unchanged",
+              "calls": 2,
+              "seconds": 0.050661958
+            },
+            {
+              "file": "~",
+              "line": 0,
+              "function": "<built-in method posix.lstat>",
+              "calls": 24216,
+              "seconds": 0.044151706000000006
+            },
+            {
+              "file": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py",
+              "line": 763,
+              "function": "open",
+              "calls": 2248,
+              "seconds": 0.040189502
+            }
+          ]
+        },
+        "hosted_latency_qualified": false,
+        "profile_paths_relative_to_repository": true
+      }
+    },
+    {
+      "mode": "combined-return",
+      "passed": true,
+      "stage": "/private/tmp/family-governance345-qa-auth-resume343-11b344d64e22c041",
+      "elapsed_seconds": 161.70515929209068,
+      "complete": true,
+      "cleanup_complete": true,
+      "protected_containers_preserved": true,
+      "hosted_calls": false,
+      "proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-11b344d64e22c041/proof.json",
+        "sha256": "c6132741ccd85830ca0a40c7c746ec704a9c33897ea5135779f0f4db14207a7a"
+      },
+      "provider_proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-11b344d64e22c041/known/provider-return/proof.json",
+        "sha256": "8b5c9417a7e0964e2aef542125a5bc8901aaad2274c47c7ac14daddd203a8aba"
+      },
+      "native_observation_timing": {
+        "mode": "combined-return",
+        "complete": true,
+        "native_observations": 1,
+        "service_requests": 4,
+        "service_guard_calls": 14,
+        "requests": [
+          {
+            "phase": "prepared",
+            "joined_identity_and_profile": false,
+            "seconds": 0.01189024979248643,
+            "minimum_modeled_seconds": 0,
+            "request_cap_seconds": 30
+          },
+          {
+            "phase": "prepared",
+            "joined_identity_and_profile": true,
+            "seconds": 0.4129990409128368,
+            "minimum_modeled_seconds": 0,
+            "request_cap_seconds": 30
+          },
+          {
+            "phase": "prepared",
+            "joined_identity_and_profile": false,
+            "seconds": 0.2827621251344681,
+            "minimum_modeled_seconds": 0,
+            "request_cap_seconds": 30
+          },
+          {
+            "phase": "prepared",
+            "joined_identity_and_profile": false,
+            "seconds": 0.006339916959404945,
+            "minimum_modeled_seconds": 0,
+            "request_cap_seconds": 30
+          }
+        ],
+        "previous_normal_requests": 21,
+        "previous_normal_guards": 88,
+        "identity_and_full_profile_one_transaction": true,
+        "read_only_native_observations": true,
+        "source_checks_preserved": true,
+        "original_seconds": 600,
+        "credential_seconds": 300,
+        "incident_seconds": 120,
+        "API_seconds": 40,
+        "repause_seconds": 60,
+        "native_request_seconds": 30,
+        "clock_changed": false,
+        "deadline_extended": false,
+        "postopening_latency_modeled": false,
+        "hosted_latency_qualified": false,
+        "hosted_product_acceptance": false,
+        "later_provider_entry_admitted": false
+      },
+      "return_guard_profile": {
+        "measured": true,
+        "guard_calls": 17,
+        "total_guard_seconds": 5.618097293190658,
+        "maximum_guard_seconds": 0.44520920794457197,
+        "first_guard_profile": {
+          "first_guard_seconds": 0.4452014579437673,
+          "top_cumulative": [
+            {
+              "file": "scripts/backend/governance345_edges.py",
+              "line": 77,
+              "function": "unchanged",
+              "calls": 20,
+              "seconds": 0.304578415
+            },
+            {
+              "file": "scripts/backend/governance343_provider_return.py",
+              "line": 114,
+              "function": "image",
+              "calls": 2,
+              "seconds": 0.287574292
+            },
+            {
+              "file": "scripts/backend/governance343_providers.py",
+              "line": 153,
+              "function": "unchanged",
+              "calls": 2,
+              "seconds": 0.282328709
+            },
+            {
+              "file": "scripts/backend/governance345_edges.py",
+              "line": 84,
+              "function": "package",
+              "calls": 14,
+              "seconds": 0.216526835
+            },
+            {
+              "file": "scripts/backend/governance345_edges.py",
+              "line": 30,
+              "function": "regular",
+              "calls": 1874,
+              "seconds": 0.199092817
+            },
+            {
+              "file": "scripts/backend/governance345_source_inspection.py",
+              "line": 62,
+              "function": "read",
+              "calls": 1874,
+              "seconds": 0.195795443
+            },
+            {
+              "file": "scripts/backend/governance345_edges.py",
+              "line": 32,
+              "function": "_fresh_regular",
+              "calls": 1874,
+              "seconds": 0.19430306700000002
+            },
+            {
+              "file": "scripts/backend/governance345_edges.py",
+              "line": 23,
+              "function": "sha",
+              "calls": 2988,
+              "seconds": 0.124223438
+            },
+            {
+              "file": "scripts/backend/governance345_source_inspection.py",
+              "line": 80,
+              "function": "digest",
+              "calls": 2988,
+              "seconds": 0.12340893500000001
+            },
+            {
+              "file": "~",
+              "line": 0,
+              "function": "<built-in method _hashlib.openssl_sha256>",
+              "calls": 3300,
+              "seconds": 0.12213510600000001
+            },
+            {
+              "file": "scripts/backend/governance345_edges.py",
+              "line": 22,
+              "function": "_fresh_sha",
+              "calls": 2988,
+              "seconds": 0.12175646200000001
+            },
+            {
+              "file": "scripts/backend/governance345_edges.py",
+              "line": 91,
+              "function": "verify",
+              "calls": 7,
+              "seconds": 0.112738374
+            },
+            {
+              "file": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py",
+              "line": 773,
+              "function": "read_bytes",
+              "calls": 2236,
+              "seconds": 0.09130033200000001
+            },
+            {
+              "file": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py",
+              "line": 932,
+              "function": "resolve",
+              "calls": 2274,
+              "seconds": 0.08397307600000001
+            },
+            {
+              "file": "<frozen posixpath>",
+              "line": 388,
+              "function": "realpath",
+              "calls": 2274,
+              "seconds": 0.077966589
+            },
+            {
+              "file": "scripts/backend/governance343_providers.py",
+              "line": 90,
+              "function": "unchanged",
+              "calls": 3,
+              "seconds": 0.056078750000000004
+            },
+            {
+              "file": "scripts/backend/governance345_dispatcher_compile.py",
+              "line": 76,
+              "function": "unchanged",
+              "calls": 2,
+              "seconds": 0.05415637500000001
+            },
+            {
+              "file": "~",
+              "line": 0,
+              "function": "<built-in method posix.lstat>",
+              "calls": 24216,
+              "seconds": 0.047097451000000005
+            },
+            {
+              "file": "scripts/backend/governance345_dispatcher_compile.py",
+              "line": 16,
+              "function": "sha_file",
+              "calls": 12,
+              "seconds": 0.045993292000000005
+            },
+            {
+              "file": "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py",
+              "line": 763,
+              "function": "open",
+              "calls": 2248,
+              "seconds": 0.045224791
+            }
+          ]
+        },
+        "hosted_latency_qualified": false,
+        "profile_paths_relative_to_repository": true
+      },
+      "combined": {
+        "independent_issuances": 1,
+        "incident_seconds": 120,
+        "normalization_and_provider_return_share_same_incident": true,
+        "total_return_seconds": 32.81062595825642,
+        "armed_incident_elapsed_seconds": 26.847473,
+        "dispatcher_restorations": 1,
+        "runtime_removals": 1,
+        "normal_schema": 343,
+        "outer_Run_binding_modeled": true,
+        "fresh_live_inspection_factory_modeled": true
+      }
+    }
+  ],
+  "qualified_source": {
+    "path": "/private/tmp/family-native-observation-47b56f5fa2d3/qualified-source.json",
+    "sha256": "65731a76fd391b1098cc036e7d8c5e4797a9152870dcca146da079631ee85c9c"
+  },
+  "source_scan": {
+    "path": "/private/tmp/family-native-observation-47b56f5fa2d3/code-scan-verification.json",
+    "sha256": "cbc09b2a6b8e883c9546960106d1dc9fff713cdad689901334b99284c0cf3fa6"
+  },
+  "structural_review": {
+    "path": "/private/tmp/family-native-observation-47b56f5fa2d3/structural-review.json",
+    "sha256": "262ecf8c6024739fd93501c518376cd59b428d5a9e6741b8cb086b4a8943e74e"
+  },
+  "implementation": {
+    "scope": "Separate343 Coordinator.native and ReadProbe.request only",
+    "read_only_transaction": true,
+    "complete_CLI_guard_preserved": true,
+    "complete_control_profile_guard_preserved": true,
+    "physical_pid_and_backend_identity_preserved": true,
+    "context_identity_preserved": true,
+    "exact_control_reply_preserved": true,
+    "one_reply_per_observation": true,
+    "one_observation_is_not_later_admission": true,
+    "fresh_HTTP_pre_post_checks_preserved": true,
+    "adjacent_HTTP_precheck_consolidated": true,
+    "HTTP_phase_and_deadline_checked_before_and_after": true,
+    "control_writes_unchanged": true,
+    "all_clocks_unchanged": true,
+    "legacy306_native_reads_unchanged": true
+  },
+  "measured_normal_service": {
+    "previous_requests": 21,
+    "current_requests": 14,
+    "requests_saved": 7,
+    "previous_guard_calls": 88,
+    "current_guard_calls": 64,
+    "guards_saved": 24,
+    "complete_native_observations": 7,
+    "previous_proof": {
+      "path": "/private/tmp/family-governance345-qa-auth-resume343-2cc4867f610c5526/known/provider-return/proof.json",
+      "sha256": "f23b8e77af7877b4d2aedc57be714221febe0c6f484afcd8c185907c9dbd7722"
+    }
+  },
+  "modeled_latency": {
+    "native_SQL_minimum_seconds": 1.5,
+    "opening_SQL_minimum_seconds": 16,
+    "all_elapsed_charged_to_original_clocks": true,
+    "request_caps_unchanged": true,
+    "actual_hosted_latency_qualified": false
+  },
+  "failed_latency_attempt": {
+    "preserved": {
+      "path": "/private/tmp/family-native-observation-47b56f5fa2d3/refused-native-latency-attempt/fixture-results.json",
+      "sha256": "d1fa2c3526c5bf8c7a8722f48187dddb787ef52cbd3a7ec81d7306ae5e2b5927"
+    },
+    "original_source_inventory": {
+      "path": "/private/tmp/family-native-observation-47b56f5fa2d3/refused-native-latency-attempt/qualified-source.json",
+      "sha256": "461caaf9ad59d4766effe6523d766329e44ab2877fa638cde1afff69f828476a"
+    },
+    "cleanup_complete": true,
+    "hosted_calls": 0,
+    "unpromoted": true,
+    "fix": "Consolidated adjacent request pre-validation; fresh pre/post bindings, phase and API clock checks remain"
+  },
+  "platform_health": {
+    "path": "/private/tmp/family-native-observation-47b56f5fa2d3/platform-health.json",
+    "sha256": "588c81db43ed1d58058d1deb08f2b299b7d84b9c60006e19148640c5a83f3d9a"
+  },
+  "recovery_source_readback": {
+    "path": "/private/tmp/family-native-observation-47b56f5fa2d3/recovery-source-readback.json",
+    "sha256": "e712c54000deedf072641bda054bd26dd0ebed33765b07775afc90529c93811a"
+  },
+  "previous_hosted_cleanup_evidence": "docs/family-integration/evidence/trek-521/b05d3c4c2b-service-guard-timing-qualification.json",
+  "hosted_state_unchanged_this_unit": true,
+  "hosted_mutations": 0,
+  "hosted_credential_issuances": 0,
+  "hosted_product_flows": 0,
+  "current_provider_entry_qualified": false,
+  "retained_public_version_last_verified": 13,
+  "dispatcher_version_last_verified": 29,
+  "source_publication": false,
+  "production_activation": false,
+  "all_owned_resources_cleaned": true,
+  "earlier_resources_preserved": true,
+  "limits": {
+    "original_seconds": 600,
+    "credential_seconds": 300,
+    "incident_seconds": 120,
+    "API_seconds": 40,
+    "repause_seconds": 60,
+    "opening_reserve_seconds": 100,
+    "native_request_seconds": 30,
+    "native_atomic_maximum_seconds": 120,
+    "Cloudflare_start_grant_seconds": 1800,
+    "all_unchanged": true
+  },
+  "qualification_limits": [
+    "Native TLS, Auth/REST/private Storage and compiled handlers are real owned services; issuance, management and DNS are modeled.",
+    "The SQL latency floor is modeled and does not establish actual hosted timing.",
+    "The combined return uses the existing modeled outer Run binding and fresh inspection factory. Its local success does not overturn the failed hosted return.",
+    "Recovery guard profiling is diagnostic; no recovery check or deadline changed.",
+    "The13/29 provider image remains read-only verified and unadmitted."
+  ],
+  "trek_v522_deferred": true,
+  "next": "B05d3c4c2b: use the measured service and combined-return profiles to finish hosted-latency qualification without relaxing checks or time limits. The new343 native observation retains both identity checks and the complete control guard in one read-only transaction; local simulated latency and combined cleanup are qualified, actual hosted end-to-end timing is not. Keep the failed211ff4bd original and both earlier consumed originals closed. Before a new hosted original, explicitly qualify the independently verified retained/public13 and dispatcher29 image,20 raw function rows,nine runtime keys and seven full source packages; v11-d25 must continue to refuse it. Refresh owner/MFA,Auth,native/provider/Cloudflare/health facts, the unchanged3863-asset candidate, recovery within its original six-hour snapshot limit (expires2026-12-21T12:09:00.431667Z), and1800 seconds of Cloudflare grant runway. Bind fresh source/checkpoint/action/nonce; never revive a closed owner, reset an armed deadline or replay an uncertain write. Preserve600/300/120 original/credential/incident limits,40/60 service/re-pause limits,100-second opening reserve and30/120 native request caps. Finish four preview cohorts/fourteen product flows, prior-preview restoration, normal service and QA retirement before source publication or production activation. TREK v5.2.2 remains deferred. No outside-chat action is currently required.",
+  "recorded_at": "2026-12-21T08:16:01.410613+00:00"
+}

@@ -1,0 +1,3658 @@
+{
+  "format": "family.governance343-return-scope-timing-qualification.v1",
+  "complete": true,
+  "source_commit": "37b13f6c905a72914a97bfbb4e788412e678484a",
+  "qualified_sources": 865,
+  "local_tests": 503,
+  "unit_suites": 14,
+  "units": {
+    "path": "/private/tmp/family-return-scope-6cae1d305aed/unit-results.json",
+    "sha256": "684a8c1f37d32b8ac1162806e4fff77a242dc81e85b2fa29278fb918a4047554"
+  },
+  "managed_rehearsals": [
+    {
+      "mode": "normal",
+      "passed": true,
+      "stage": "/private/tmp/family-governance345-qa-auth-resume343-2147084a30c13426",
+      "elapsed_seconds": 154.32125466736034,
+      "complete": true,
+      "cleanup_complete": true,
+      "protected_containers_preserved": true,
+      "hosted_calls": false,
+      "proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-2147084a30c13426/proof.json",
+        "sha256": "bb309ae1b2c8dc58eb829a5c9bf7251b8a09aef95b2e8f5904c85d9a9db6b544"
+      },
+      "provider_proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-2147084a30c13426/known/provider-return/proof.json",
+        "sha256": "081e3a6a1b9dbd5eaaef5ebe50f96a945062a93e78e41f346588436d7c1318f2"
+      },
+      "return_scope_timing": {
+        "mode": "normal",
+        "complete": true,
+        "guard_calls": 17,
+        "pure_guard_seconds": [
+          0.15109908394515514,
+          0.14286683313548565,
+          0.13717616582289338,
+          0.14564054179936647,
+          0.14032300002872944,
+          0.14332066709175706,
+          0.1641033748164773,
+          0.1472199996933341,
+          0.1453978749923408,
+          0.1387710408307612,
+          0.1402900842949748,
+          0.15220983373001218,
+          0.14152741711586714,
+          0.17191116698086262,
+          0.1512527079321444,
+          0.1463582501746714,
+          0.1700495001859963
+        ],
+        "plain_first_guard_seconds": 0.3288924163207412,
+        "transport_boundaries_outside_pure_scopes": 283,
+        "requests": [
+          {
+            "kind": "native",
+            "seconds": 0.03223320795223117,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 25
+          },
+          {
+            "kind": "native",
+            "seconds": 0.032231916673481464,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 20
+          },
+          {
+            "kind": "native",
+            "seconds": 0.03518395917490125,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 20
+          },
+          {
+            "kind": "native",
+            "seconds": 0.041927958372980356,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 20
+          },
+          {
+            "kind": "native",
+            "seconds": 0.013869957998394966,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 15
+          },
+          {
+            "kind": "native",
+            "seconds": 0.3798837913200259,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 25
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.01584254065528512,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "runtime",
+            "seconds": 0.014775124844163656,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.01581341726705432,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.999714999925345
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.018569708801805973,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.99950158270076
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.021790540777146816,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.99982833303511
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.018500249832868576,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.983712083194405
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.018864833749830723,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.98074679169804
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.018924209289252758,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.9778385409154
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.013970250263810158,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.965190375223756
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.025388208217918873,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.96185279171914
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.03543083369731903,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.958875374868512
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.03155841678380966,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.939365167170763
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.023011166602373123,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.925686959177256
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.015448249876499176,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.913229916710407
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.019627832807600498,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.9075658749789
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.01951491693034768,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.90250641712919
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.021082083228975534,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.897624666802585
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.016804667189717293,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.88791516702622
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.019061958882957697,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.882969500031322
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.028323750011622906,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.876521916594356
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.01757241692394018,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.854113415814936
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.017164249904453754,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.8364845411852
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.011191041208803654,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.819300500210375
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.012638624757528305,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.012868582736700773,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "runtime",
+            "seconds": 0.01138916565105319,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "native",
+            "seconds": 0.2744725001975894,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "native",
+            "seconds": 0.012499915901571512,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 15
+          },
+          {
+            "kind": "native",
+            "seconds": 0.3823769995942712,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 25
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.01528108399361372,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "runtime",
+            "seconds": 0.015260042157024145,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.014828874729573727,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.999889959115535
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.01799708278849721,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.99945691647008
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.023008165881037712,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.999632958322763
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.019250416662544012,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.984907375182956
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.019442415796220303,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.981315375305712
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.019624290987849236,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.976444750092924
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.01385200023651123,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.96563387522474
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.025545166339725256,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.96185062546283
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.033882416784763336,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.956793332938105
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.034840208012610674,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.94065049989149
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.024763083085417747,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.92566429078579
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.014901000075042248,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.910624000243843
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.021886457689106464,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.905657042283565
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.020153250079602003,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.900708958040923
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.020780083257704973,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.895562374964356
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.016699042171239853,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.883746542036533
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.023954415693879128,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.88051641592756
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.03592399973422289,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.874758166261017
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.030882750172168016,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.856871541123837
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.018292750231921673,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.825918458402157
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.013362667057663202,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.80760470824316
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.014306958299130201,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.01204525027424097,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "runtime",
+            "seconds": 0.012282334268093109,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "native",
+            "seconds": 0.612161916680634,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "native",
+            "seconds": 0.005131749901920557,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 15
+          },
+          {
+            "kind": "native",
+            "seconds": 0.32349858386442065,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 25
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.014537166338413954,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "runtime",
+            "seconds": 0.012271000072360039,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.013560916762799025,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.99990633269772
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.0176614997908473,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.998416082467884
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.017388666979968548,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.997788125183433
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.01992891589179635,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.986157916951925
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.02009945921599865,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.980573582462966
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.023593666031956673,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.980339124798775
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.014177000150084496,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.96620429167524
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.024015000090003014,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.960451582446694
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.03214779123663902,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.95672925002873
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.0307093751616776,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.942186874803156
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.019414584152400494,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.926744374912232
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.012853582855314016,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.914506250992417
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.01912370789796114,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.91129345819354
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.019193916581571102,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.90716583421454
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.02079274971038103,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.901503417175263
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.018441500142216682,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.892147458158433
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.028232334181666374,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.887947083916515
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.03266124986112118,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.88068358413875
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.023557208944112062,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.86297937622294
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.017308332957327366,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.83936370909214
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.011194291990250349,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.82203712593764
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.012992833741009235,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.012188958935439587,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "runtime",
+            "seconds": 0.013165333773940802,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "native",
+            "seconds": 0.4100892497226596,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.014247290790081024,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "runtime",
+            "seconds": 0.012675332836806774,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.014268292114138603,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.999738042242825
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.014667833223938942,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.999902250245214
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.019652333110570908,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.998117667622864
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.02079912507906556,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.985193375032395
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.024688791949301958,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.985302167013288
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.021995958872139454,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.978173333685845
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.015386749990284443,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.964370916131884
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.02605704078450799,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.960580999962986
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.04105754196643829,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.95613729255274
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.04495349992066622,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.93783916719258
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.03861175011843443,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.923481124918908
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.023544374853372574,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.900793957989663
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.032715083099901676,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.892579917330295
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.03171012504026294,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.88465429050848
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.017640999983996153,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.859815750271082
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.047199290711432695,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.877074582967907
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.0394127918407321,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.85291054053232
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.03079491714015603,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.83034083340317
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.04082120908424258,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.82985862530768
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.031086124945431948,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.799459000583738
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.016700750216841698,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.768356958404183
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.017865875270217657,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.014920833986252546,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "runtime",
+            "seconds": 0.013023416046053171,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "native",
+            "seconds": 0.3730187090113759,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.018139875028282404,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "runtime",
+            "seconds": 0.014601374976336956,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.018968000076711178,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.999767542351037
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.019033791031688452,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.99911979213357
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.02963412506505847,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.999524500221014
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.026838208083063364,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.980245416983962
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.029427542351186275,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.980004916898906
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.021786958910524845,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.969693667255342
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.014703208114951849,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.953364542219788
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.021909375209361315,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.95053283404559
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.035496000200510025,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.94786895951256
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.029677417129278183,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.928808209020644
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.021249125245958567,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.91455695964396
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.014249541331082582,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.902187625411898
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.020451500080525875,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.898737417068332
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.020298624876886606,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.89312537573278
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.02091629197821021,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.88777320832014
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.018314875196665525,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.87825083406642
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.022820749785751104,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.872792000416666
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.0251669161953032,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.866817083209753
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.026440833695232868,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.850135250017047
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.0197437503375113,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.823589542414993
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.0125490827485919,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.803810458164662
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.018432542216032743,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.01572020770981908,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "runtime",
+            "seconds": 0.012848124839365482,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.6128778331913054,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.821535
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.01424783281981945,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "runtime",
+            "seconds": 0.011236917227506638,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.013294707983732224,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.99972966685891
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.01722100004553795,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.999890375882387
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.01728116674348712,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.996456207707524
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.018752790987491608,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.986259708646685
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.01833554171025753,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.982482084073126
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.019682624842971563,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.978994249831885
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.013052416034042835,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.96747975097969
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.02073191711679101,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.964108125772327
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.032817458268254995,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.959276041947305
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.031327624805271626,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.943654833827168
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.02315766690298915,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.931617457885295
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.013505708891898394,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.916568167041987
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.019699415657669306,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.912142291665077
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.019524249713867903,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.9082704577595
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.019098416902124882,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.902905208058655
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.014013166073709726,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.89241962507367
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.022689790930598974,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.888716416899115
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.0283569167368114,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.883778917137533
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.02245037490502,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.86900983331725
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.011685166973620653,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.846498624887317
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.01102083409205079,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.834785958286375
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.016319833230227232,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.011855166871100664,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "runtime",
+            "seconds": 0.010965167079120874,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "native",
+            "seconds": 0.34674062533304095,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.014904458075761795,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "runtime",
+            "seconds": 0.012330541852861643,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.013053125236183405,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.999663792084903
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.01899583311751485,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.99971416592598
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.01959670800715685,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.999889416154474
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.024130957666784525,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.986294582951814
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.02649029204621911,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.980216916184872
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.03145433310419321,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.980425832793117
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.01764849992468953,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.962134500034153
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.03246441623196006,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.95365637494251
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.04235466616228223,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.948932165745646
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.040280583780258894,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.932686501648277
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.02156737493351102,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.910453834105283
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.014272541739046574,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.896411458030343
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.019892292097210884,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.8922286266461
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.019495165906846523,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.888715584296733
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.01229145796969533,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.87230941746384
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.032184625044465065,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.881960875354707
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.022201667074114084,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.869177584070712
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.017321125138550997,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.849765833001584
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.02942691696807742,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.850183584261686
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.012251249980181456,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.820687875151634
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.011017542332410812,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.808415375184268
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.018949917051941156,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.013109874911606312,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "runtime",
+            "seconds": 0.012124000117182732,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "runtime",
+            "seconds": 0.014920208137482405,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.014685207977890968,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "runtime",
+            "seconds": 0.012895124964416027,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.017536459024995565,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.999813250266016
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.022216875106096268,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.999685375019908
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.027805791702121496,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.999428832903504
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.022270292043685913,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.98206791607663
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.021669040899723768,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.97730562509969
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.022173041943460703,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.971428791061044
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.01697208359837532,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.95976383332163
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.020242583006620407,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.955584208015352
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.05956124980002642,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.949218790978193
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.05776954162865877,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.924919334240258
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.05533004179596901,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.922005999833345
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.020656957756727934,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.87681870814413
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.033026165794581175,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.866630415897816
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.0376202086918056,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.86690599983558
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.03445841697975993,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.8559754579328
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.015938416123390198,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.83358358265832
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.023965167347341776,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.829258958809078
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.028139458037912846,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.821486125234514
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.024377500172704458,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.808261584024876
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.01258974988013506,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.783832209184766
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.011210083030164242,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.771216874942183
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.012557707726955414,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.014634167309850454,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "runtime",
+            "seconds": 0.011980165727436543,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "native",
+            "seconds": 0.3953499998897314,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "native",
+            "seconds": 0.2705771252512932,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "native",
+            "seconds": 0.9087155419401824,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "native",
+            "seconds": 0.010216083843261003,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.01586058270186186,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "runtime",
+            "seconds": 0.013028583023697138,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.015148249920457602,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.99982991721481
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.01643191697075963,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.997690042015165
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.02379320887848735,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.999910042155534
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.02004216704517603,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.984509625006467
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.02007120940834284,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.981082249898463
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.020325916819274426,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.975973126012832
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.011401500087231398,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.960983332712203
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.024806249886751175,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.964442417025566
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.0271897092461586,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.955614501144737
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.028496792074292898,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.930798707995564
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.04011708265170455,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.939818375278264
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.018066542223095894,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.91138841584325
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.01971566630527377,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.90213970793411
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.020407249685376883,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.8993262918666
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.02017620811238885,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.893150040879846
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.01605154201388359,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.88239225000143
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.021504791919142008,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.878826166968793
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.028462457936257124,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.87294670799747
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.01645604195073247,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.84964970871806
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.011597333010286093,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.83313462557271
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.010853291023522615,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.821517375763506
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.012977917212992907,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.013328124769032001,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "runtime",
+            "seconds": 0.011712042149156332,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "native",
+            "seconds": 0.27724958397448063,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "native",
+            "seconds": 0.785221875179559,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.014812916982918978,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "runtime",
+            "seconds": 0.011221583001315594,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.01616799971088767,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.999643874820322
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.019948583096265793,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.99972820887342
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.023582791909575462,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.99989604111761
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.018780583050101995,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.9832831248641
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.020449291914701462,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.979638666845858
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.02121970895677805,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.97615937422961
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.01614416716620326,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.964477124623954
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.02366787474602461,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.959159042220563
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.03182754199951887,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.954914749134332
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.03480400005355477,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.938688915688545
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.022619583178311586,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.926149999257177
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.01572125032544136,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.912411416880786
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.019079832825809717,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.903469416312873
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.023232792038470507,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.903714708052576
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.022257249802350998,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.896516917273402
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.015631916001439095,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.88436924945563
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.024122999981045723,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.880437375046313
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.03106287494301796,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.874216750264168
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.026193167082965374,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.859316582791507
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.018289500381797552,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.83303029090166
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.019352583680301905,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 29.814710998907685
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.0131846247240901,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.012608916964381933,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "runtime",
+            "seconds": 0.011541374959051609,
+            "minimum_modeled_seconds": 0,
+            "original_cap_seconds": 30
+          }
+        ],
+        "modeled_native_minimum_seconds": 0,
+        "modeled_management_minimum_seconds": 0,
+        "incident_seconds": 120,
+        "credential_seconds": 300,
+        "original_seconds": 600,
+        "deadline_reset": false,
+        "private_evidence_uncached": true,
+        "all_native_and_provider_checks_preserved": true,
+        "hosted_calls": 0,
+        "actual_hosted_timing_qualified": false,
+        "hosted_product_acceptance": false
+      },
+      "combined": {
+        "independent_issuances": 1,
+        "incident_seconds": 120,
+        "normalization_and_provider_return_share_same_incident": true,
+        "total_return_seconds": 29.951206082943827,
+        "armed_incident_elapsed_seconds": 24.318308,
+        "dispatcher_restorations": 1,
+        "runtime_removals": 1,
+        "normal_schema": 343,
+        "outer_Run_binding_modeled": true,
+        "fresh_live_inspection_factory_modeled": true
+      }
+    },
+    {
+      "mode": "slow-return",
+      "passed": true,
+      "stage": "/private/tmp/family-governance345-qa-auth-resume343-801d895008f50111",
+      "elapsed_seconds": 248.02425749972463,
+      "complete": true,
+      "cleanup_complete": true,
+      "protected_containers_preserved": true,
+      "hosted_calls": false,
+      "proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-801d895008f50111/proof.json",
+        "sha256": "030da82a618cecdc619079ee391d0dcd6a6fa0052027ffc043355d7377b7c950"
+      },
+      "provider_proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-801d895008f50111/known/provider-return/proof.json",
+        "sha256": "9739abbce51fb782117933fadd0273dfdde1d4f481b1ed15e7309a6a97e7682a"
+      },
+      "return_scope_timing": {
+        "mode": "slow-return",
+        "complete": true,
+        "guard_calls": 17,
+        "pure_guard_seconds": [
+          0.14006808307021856,
+          0.15404879162088037,
+          0.141892833635211,
+          0.14374216692522168,
+          0.13664387492462993,
+          0.16138683259487152,
+          0.13870120933279395,
+          0.17299133399501443,
+          0.1379383746534586,
+          0.1636717077344656,
+          0.16936045931652188,
+          0.14314770884811878,
+          0.15031920885667205,
+          0.17780483327805996,
+          0.1586920409463346,
+          0.16419662488624454,
+          0.17463512485846877
+        ],
+        "plain_first_guard_seconds": 0.30024116626009345,
+        "transport_boundaries_outside_pure_scopes": 283,
+        "requests": [
+          {
+            "kind": "native",
+            "seconds": 1.502581374719739,
+            "minimum_modeled_seconds": 1.5,
+            "original_cap_seconds": 25
+          },
+          {
+            "kind": "native",
+            "seconds": 1.503784833010286,
+            "minimum_modeled_seconds": 1.5,
+            "original_cap_seconds": 20
+          },
+          {
+            "kind": "native",
+            "seconds": 1.501919792033732,
+            "minimum_modeled_seconds": 1.5,
+            "original_cap_seconds": 20
+          },
+          {
+            "kind": "native",
+            "seconds": 1.5100964587181807,
+            "minimum_modeled_seconds": 1.5,
+            "original_cap_seconds": 20
+          },
+          {
+            "kind": "native",
+            "seconds": 1.5020480840466917,
+            "minimum_modeled_seconds": 1.5,
+            "original_cap_seconds": 15
+          },
+          {
+            "kind": "native",
+            "seconds": 1.505641124676913,
+            "minimum_modeled_seconds": 1.5,
+            "original_cap_seconds": 25
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5100497077219188,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "runtime",
+            "seconds": 0.5009256661869586,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5100623751059175,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.999576875008643
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5114847500808537,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.99944033380598
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5122152497060597,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.999230165965855
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5002523330040276,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.48808450018987
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5048926658928394,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.48760358383879
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5056264162994921,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.486861624754965
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5064893332310021,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.987708874978125
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5082029169425368,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.981144124642015
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5163042503409088,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.982424166984856
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5001077498309314,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.455989667214453
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5042838752269745,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.451205875258893
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5099074998870492,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.452975125052035
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5100687080994248,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.955369000323117
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5008479999378324,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.946044750045985
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5071259168908,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.941082374658436
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5014126659370959,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.4450732502155
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5107666249386966,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.44519608328119
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5103967920877039,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.433627624996006
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5100746252574027,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 26.923239250201732
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5090212500654161,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 26.411825750023127
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5016982913948596,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 25.902676499914378
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5051560001447797,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5058014998212457,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "runtime",
+            "seconds": 0.5100665423087776,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "native",
+            "seconds": 1.505439749918878,
+            "minimum_modeled_seconds": 1.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "native",
+            "seconds": 1.5038607916794717,
+            "minimum_modeled_seconds": 1.5,
+            "original_cap_seconds": 15
+          },
+          {
+            "kind": "native",
+            "seconds": 1.5077409157529473,
+            "minimum_modeled_seconds": 1.5,
+            "original_cap_seconds": 25
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5074943327344954,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "runtime",
+            "seconds": 0.5100720832124352,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5003499169833958,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.999070417135954
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5086059169843793,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.998467583209276
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5088966661132872,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.998277334030718
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5100921248085797,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.498186083044857
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5109082497656345,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.489581665955484
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5130599578842521,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.489299417007715
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5023169172927737,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.987926582805812
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.508483124896884,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.975888667162508
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5160335409455001,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.9777944162488
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5012115421704948,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.434901375323534
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5017543327994645,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.434520166367292
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5085385842248797,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.43250770913437
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.501435583923012,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.93286379100755
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5012374999932945,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.932474041357636
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5048779170028865,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.923378167208284
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5006765420548618,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.431315833237022
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5109098749235272,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.43120945803821
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5114797498099506,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.418276126030833
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5002717906609178,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 26.890090542379767
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5017917919903994,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 26.388626583386213
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.504008166026324,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 25.88667654246092
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5013292911462486,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5001792497932911,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "runtime",
+            "seconds": 0.5038861250504851,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "native",
+            "seconds": 1.5084602502174675,
+            "minimum_modeled_seconds": 1.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "native",
+            "seconds": 1.5062913331203163,
+            "minimum_modeled_seconds": 1.5,
+            "original_cap_seconds": 15
+          },
+          {
+            "kind": "native",
+            "seconds": 1.5049763340502977,
+            "minimum_modeled_seconds": 1.5,
+            "original_cap_seconds": 25
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5100704156793654,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "runtime",
+            "seconds": 0.5033069169148803,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5001637078821659,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.999445792287588
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5010664169676602,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.999195207841694
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.501721290871501,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.998736042063683
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5101225418038666,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.498238417319953
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5101632499136031,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.497950915712863
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.510415832977742,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.496877207886428
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5058304583653808,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.987918458878994
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5153249590657651,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.986439125146717
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5241857077926397,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.987764332909137
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5011350410059094,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.431901041883975
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5029107076115906,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.433147291187197
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5113773327320814,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.43011875031516
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5001330827362835,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.930298625025898
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.500219457782805,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.930014499928802
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5003614998422563,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.917879542335868
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5008262922056019,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.429738583043218
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5210677920840681,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.430085374973714
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5211133328266442,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.417405541986227
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5100699588656425,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 26.896327416878194
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5019953749142587,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 26.384959042072296
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5009216670878232,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 25.882750708144158
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5100836250931025,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5036300411447883,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "runtime",
+            "seconds": 0.510101499967277,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "native",
+            "seconds": 1.5049039158038795,
+            "minimum_modeled_seconds": 1.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5011987080797553,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "runtime",
+            "seconds": 0.5020862920209765,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5000854162499309,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.99969220953062
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5054536247625947,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.999269959051162
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5046684169210494,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.995023834053427
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5033475831151009,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.498761292081326
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5031192502938211,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.489702126011252
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.513263207860291,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.49311983399093
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5101102092303336,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.99521579220891
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5149225830100477,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.97974112490192
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5373823749832809,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.986119251232594
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5006311251781881,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.448711583390832
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5001311246305704,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.436407834291458
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5026157908141613,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.433549375273287
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.501874125096947,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.94744983315468
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5005314578302205,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.93593491706997
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5031357500702143,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.930592875462025
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5053609167225659,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.445333833340555
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5098728751763701,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.427363417577
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5228237081319094,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.435053542256355
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5100777079351246,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 26.894233125261962
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5100987092591822,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 26.38290270837024
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5033379159867764,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 25.87258595833555
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5073253749869764,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5022734580561519,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "runtime",
+            "seconds": 0.5100670419633389,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "native",
+            "seconds": 1.5093578328378499,
+            "minimum_modeled_seconds": 1.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5010201251134276,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "runtime",
+            "seconds": 0.5022474583238363,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.500795082654804,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.99940283317119
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5096317906863987,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.99875875096768
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.506807416677475,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.991205249913037
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5001202910207212,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.49678024975583
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5004027909599245,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.48599141696468
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5035035419277847,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.484136290848255
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5100998328998685,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.996535500045866
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5148849580436945,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.985167416743934
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.520332083106041,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.980577040929347
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5001169159077108,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.446876083500683
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5017697499133646,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.44267062470317
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5053848749957979,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.439017499797046
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5099010830745101,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.946041208226234
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5043226657435298,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.940210917033255
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5100395418703556,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.933225540909916
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5007455828599632,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.435816374607384
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5078759589232504,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.435983333270997
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5130859999917448,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.4229898750782
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5100869997404516,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 26.90012516733259
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5004640840925276,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 26.38839766709134
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5019445829093456,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 25.88772508315742
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5028739580884576,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.510067833121866,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "runtime",
+            "seconds": 0.5005348748527467,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.679725999943912,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.843377
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5051342081278563,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "runtime",
+            "seconds": 0.507283250335604,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5019515841268003,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.998383208643645
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5041684159077704,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.999389624688774
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5102703748270869,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.99903545761481
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5041556670330465,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.494909042026848
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5109065417200327,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.49565324978903
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5071843746118248,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.487109332811087
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5000902921892703,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.990663374774158
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5030327499844134,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.979552750010043
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.517582833301276,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.98447229200974
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5055651660077274,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.45658320747316
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5030332081951201,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.453093332704157
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5065339170396328,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.45159799978137
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.50173354241997,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.95015099970624
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5020462921820581,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.949755082838237
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.505094834137708,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.944399999454618
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5030696247704327,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.448208207730204
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5067724999971688,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.439128457568586
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5228849588893354,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.447676623705775
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5031471657566726,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 26.902175999246538
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5100455419160426,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 26.398236374370754
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5030741668306291,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 25.887914791237563
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5059957914054394,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5104491249658167,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "runtime",
+            "seconds": 0.508484167046845,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "native",
+            "seconds": 1.5044030416756868,
+            "minimum_modeled_seconds": 1.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5100822919048369,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "runtime",
+            "seconds": 0.5035881660878658,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5006831251084805,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.999405625276268
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.508387042209506,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.998761167749763
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5107415826059878,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.999166751280427
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5014907079748809,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.497292417567223
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5037092911079526,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.489005917683244
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5063597499392927,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.48822562629357
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5100828749127686,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.99560350039974
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5136606250889599,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.98512887582183
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5177472089417279,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.981671292334795
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5001137079671025,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.434233041014522
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5023917919024825,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.430297250393778
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5009551253169775,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.426690709311515
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5017896671779454,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.933537875302136
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5008759591728449,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.9260321254842
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.501374333165586,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.925563500262797
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5056149158626795,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.43158954102546
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5109627917408943,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.424153374973685
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5190463750623167,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.42479987582192
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5098823746666312,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 26.881664667278528
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5027846251614392,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 26.370929001364857
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5004732911475003,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 25.86797745944932
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.500798458699137,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5100668338127434,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "runtime",
+            "seconds": 0.5023611658252776,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "runtime",
+            "seconds": 0.510092374868691,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5018412498757243,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "runtime",
+            "seconds": 0.5001398748718202,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5019058329053223,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.992696415632963
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5105971661396325,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.999622707720846
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5073633748106658,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.99531695758924
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5008692080155015,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.48914291569963
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5075236246921122,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.48764666542411
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5105854999274015,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.48870295798406
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5101350829936564,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.988025499973446
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5085988752543926,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.979864665307105
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5331746251322329,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.97807874996215
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5100473333150148,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.429346540477127
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5103186247870326,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.427031999919564
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5135625000111759,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.423512208275497
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5018991669639945,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.916499374900013
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5125382081605494,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.91811212338507
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5066656661219895,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.90857558324933
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5052093327976763,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.414467208087444
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5118815843015909,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.401288958266377
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5202212920412421,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.404643623158336
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.502494249958545,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 26.87552204122767
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5001373747363687,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 26.372219040989876
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5100995418615639,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 25.871908457949758
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5001312498934567,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5102970828302205,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "runtime",
+            "seconds": 0.510043540969491,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "native",
+            "seconds": 1.5100846248678863,
+            "minimum_modeled_seconds": 1.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "native",
+            "seconds": 1.504732457920909,
+            "minimum_modeled_seconds": 1.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "native",
+            "seconds": 1.5003882092423737,
+            "minimum_modeled_seconds": 1.5,
+            "original_cap_seconds": 28.705281
+          },
+          {
+            "kind": "native",
+            "seconds": 1.505862541962415,
+            "minimum_modeled_seconds": 1.5,
+            "original_cap_seconds": 27.026962
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5034247501753271,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "runtime",
+            "seconds": 0.5006616250611842,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5003868332132697,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.99928466696292
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5008539166301489,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.998868292197585
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5021194997243583,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.999481125269085
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5026508751325309,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.49721287516877
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5038637076504529,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.498099999967963
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5118715409189463,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.497852083295584
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5100684999488294,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.994375833310187
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5094088753685355,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.98574125021696
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5405192081816494,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.994172791950405
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5002176659181714,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.43866537604481
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.500316166318953,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.431881708092988
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5002256250008941,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.42938929144293
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5005709999240935,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.931248833425343
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5078364592045546,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.937608583830297
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.506175999995321,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.928366583306342
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5012694159522653,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.430458874441683
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5066601661965251,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.421650958247483
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5252689593471587,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.429701167158782
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5012154160067439,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 26.89042149996385
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5038859168998897,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 26.38821949996054
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5025867498479784,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 25.884111082646996
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5056516248732805,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5002644583582878,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "runtime",
+            "seconds": 0.5094554172828794,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "native",
+            "seconds": 1.5091887079179287,
+            "minimum_modeled_seconds": 1.5,
+            "original_cap_seconds": 17.359849
+          },
+          {
+            "kind": "native",
+            "seconds": 1.5047091669403017,
+            "minimum_modeled_seconds": 1.5,
+            "original_cap_seconds": 15.675959
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5009885840117931,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "runtime",
+            "seconds": 0.5100770411081612,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5026497091166675,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.99958416679874
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.502748082857579,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.99388600094244
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5118583338335156,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.999397167004645
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5067117922008038,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.49629629170522
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5014785001985729,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.489886833820492
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5136243342421949,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 29.4869378330186
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5007978747598827,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.989339374937117
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5113870417699218,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.988326250575483
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5029681250452995,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.972795582842082
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5090251252986491,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.451557917054743
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5097541669383645,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.442733166739345
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5097802090458572,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 28.42882529180497
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5100746667012572,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.941319708246738
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5097975833341479,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.931749832816422
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5031432081013918,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.91847191657871
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5005238340236247,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.43105245800689
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5100365839898586,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.42162329191342
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.511790375225246,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 27.414942082948983
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5013714581727982,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 26.91186491586268
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5071134171448648,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 26.40987033303827
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5026807500980794,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 25.902536290697753
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.5015141670592129,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "Edge",
+            "seconds": 0.506589625030756,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 30
+          },
+          {
+            "kind": "runtime",
+            "seconds": 0.5100945001468062,
+            "minimum_modeled_seconds": 0.5,
+            "original_cap_seconds": 30
+          }
+        ],
+        "modeled_native_minimum_seconds": 1.5,
+        "modeled_management_minimum_seconds": 0.5,
+        "incident_seconds": 120,
+        "credential_seconds": 300,
+        "original_seconds": 600,
+        "deadline_reset": false,
+        "private_evidence_uncached": true,
+        "all_native_and_provider_checks_preserved": true,
+        "hosted_calls": 0,
+        "actual_hosted_timing_qualified": false,
+        "hosted_product_acceptance": false
+      },
+      "combined": {
+        "independent_issuances": 1,
+        "incident_seconds": 120,
+        "normalization_and_provider_return_share_same_incident": true,
+        "total_return_seconds": 125.76219879090786,
+        "armed_incident_elapsed_seconds": 114.132176,
+        "dispatcher_restorations": 1,
+        "runtime_removals": 1,
+        "normal_schema": 343,
+        "outer_Run_binding_modeled": true,
+        "fresh_live_inspection_factory_modeled": true
+      }
+    },
+    {
+      "mode": "lost-restore",
+      "passed": true,
+      "stage": "/private/tmp/family-governance345-qa-auth-resume343-b0e384c774b16011",
+      "elapsed_seconds": 138.17437879089266,
+      "complete": true,
+      "cleanup_complete": true,
+      "protected_containers_preserved": true,
+      "hosted_calls": false,
+      "proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-b0e384c774b16011/proof.json",
+        "sha256": "47a862401da447c9fb62cd4e25dbdcf4e3c2d734dc03cd8e7823a17d801f733b"
+      },
+      "provider_proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-b0e384c774b16011/known/provider-return/proof.json",
+        "sha256": "a0fdbce51fe06bd8244ead38e76f43e20b02e7f9d5b9603f3f9f7fc6294ed25b"
+      }
+    }
+  ],
+  "measured_guard_metrics": [
+    {
+      "mode": "normal",
+      "same_state_unscoped_guard_seconds": 0.3288924163207412,
+      "first_scoped_guard_seconds": 0.15109908394515514,
+      "scoped_guard_median_seconds": 0.14564054179936647,
+      "scoped_guard_total_seconds": 2.5295175425708294,
+      "guard_calls": 17,
+      "armed_incident_seconds": 24.318308
+    },
+    {
+      "mode": "slow-return",
+      "same_state_unscoped_guard_seconds": 0.30024116626009345,
+      "first_scoped_guard_seconds": 0.14006808307021856,
+      "scoped_guard_median_seconds": 0.15404879162088037,
+      "scoped_guard_total_seconds": 2.629241209477186,
+      "guard_calls": 17,
+      "armed_incident_seconds": 114.132176
+    }
+  ],
+  "qualified_source": {
+    "path": "/private/tmp/family-return-scope-6cae1d305aed/qualified-source.json",
+    "sha256": "f9d98ac0c4fe16e98265f22e5d9bb4150670a79159f4e2328f6be00039714638"
+  },
+  "source_scan": {
+    "path": "/private/tmp/family-return-scope-6cae1d305aed/code-scan-verification.json",
+    "sha256": "edafd7b9b5236307db3356b36a48b2b95516f6bf311cff53ebd022a0cae6d8ea"
+  },
+  "structural_review": {
+    "path": "/private/tmp/family-return-scope-6cae1d305aed/structural-review.json",
+    "sha256": "64ee0c597ef4f04a5c7b8dbeda179ffd4baf3c5488a5aa894229893a28e4f9fd"
+  },
+  "implementation": {
+    "scope": "One synchronous343 provider Return.unchanged call only",
+    "original_guard_body_AST_unchanged": true,
+    "all_other_AST_unchanged": true,
+    "explicit_local_inventories_only": true,
+    "initial_and_final_full_source_reads": true,
+    "installed_tools_reverified_at_exit": true,
+    "private_evidence_uncached": true,
+    "no_source_scope_outlives_guard": true,
+    "scope_closed_before_every_observed_native_or_provider_request": true,
+    "all_provider_native_and_non_replay_checks_preserved": true,
+    "all_SQL_and_clocks_unchanged": true
+  },
+  "modeled_latency": {
+    "native_request_minimum_seconds": 1.5,
+    "management_request_minimum_seconds": 0.5,
+    "same_carried120_second_incident": true,
+    "no_deadline_reset": true,
+    "actual_hosted_timing_qualified": false
+  },
+  "recovery_source_readback": {
+    "path": "/private/tmp/family-return-scope-6cae1d305aed/recovery-source-readback.json",
+    "sha256": "e712c54000deedf072641bda054bd26dd0ebed33765b07775afc90529c93811a"
+  },
+  "platform_health": {
+    "path": "/private/tmp/family-return-scope-6cae1d305aed/platform-health.json",
+    "sha256": "1b77c3c392b0d2ce511bb03d8d96ebd509f76bbc5f4fbaea87cde329d2ac048d"
+  },
+  "limits": {
+    "original_seconds": 600,
+    "credential_seconds": 300,
+    "incident_seconds": 120,
+    "API_seconds": 40,
+    "repause_seconds": 60,
+    "opening_reserve_seconds": 100,
+    "native_request_seconds": 30,
+    "native_atomic_maximum_seconds": 120,
+    "Cloudflare_start_grant_seconds": 1800,
+    "all_unchanged": true
+  },
+  "qualification_limits": [
+    "Native TLS, policy, Auth/REST/private Storage and compiled handlers are real owned services; issuance, management and DNS are modeled.",
+    "The combined orchestration retains the existing modeled outer Run binding and fresh inspection factory.",
+    "Response floors model latency and do not establish actual hosted end-to-end timing.",
+    "The lost restoration response is deliberately discarded after a real owned commit; the failed owner stays failed and no restoration write is replayed.",
+    "The read-only verified13/29 provider image remains execution-unqualified."
+  ],
+  "all_owned_resources_cleaned": true,
+  "earlier_resources_preserved": true,
+  "hosted_mutations": 0,
+  "hosted_credential_issuances": 0,
+  "hosted_product_flows": 0,
+  "current_provider_entry_qualified": false,
+  "retained_public_version_last_verified": 13,
+  "dispatcher_version_last_verified": 29,
+  "source_publication": false,
+  "production_activation": false,
+  "trek_v522_deferred": true,
+  "next": "B05d3c4c2b: finish admission of the independently verified retained/public13 and dispatcher29 image with20 exact raw function rows,nine runtime keys and seven complete source packages; older and generic entries must refuse it and retained uploads stay prohibited. The new pure recovery guard and the previous service batching pass owned latency and failure checks, but actual hosted end-to-end timing and fourteen product flows remain unqualified. Before a new original, refresh owner/MFA,Auth,native/provider/Cloudflare/health facts, exact committed source and the unchanged3863-asset candidate. Use the existing recovery only within its original six-hour snapshot lifetime (expires2026-12-21T12:09:00.431667Z); all412 recovery source hashes remain unchanged and checkpoints do not refresh its clock. Require1800 seconds of Cloudflare grant runway and bind one fresh action/nonce/source-proof packet. Preserve600/300/120 lifetimes,40/60 service/re-pause caps,100-second opening reserve and30/120 native request caps. Never reuse211ff4bd,fb627df1 or8fb84586, revive closed owners, reset an armed deadline or replay an uncertain write. Finish four protected-preview cohorts/fourteen flows, prior-preview restoration, normal service and complete QA retirement before source publication or production activation. TREK v5.2.2 remains deferred. No outside-chat action is currently required.",
+  "recorded_at": "2026-12-21T08:47:04.800468+00:00"
+}

@@ -1,3 +1,7 @@
+import {
+  exportTripIndex,
+  type ExportGraphReferences,
+} from "./exportReferences";
 import { expenseId, expenseIdentity } from "../costs/expenseContract";
 import { parseFamilyRemovalCopyCancellationExport } from "./removalCopyCancellationExport";
 
@@ -73,7 +77,10 @@ function freeze<T>(value: T): T {
   return value;
 }
 /** Booking history is evidence; importing this document never dispatches it. */
-export function parseFamilyBookingLifecycleExport(value: unknown) {
+export function parseFamilyBookingLifecycleExport(
+  value: unknown,
+  references?: ExportGraphReferences,
+) {
   const d = object(value);
   check(new TextEncoder().encode(JSON.stringify(d)).length <= 8388608);
   check(
@@ -106,7 +113,10 @@ export function parseFamilyBookingLifecycleExport(value: unknown) {
   );
   compatibility.schema_version = 16;
   delete compatibility.booking_lifecycle_restore_policy;
-  const previous = parseFamilyRemovalCopyCancellationExport(compatibility),
+  const previous = parseFamilyRemovalCopyCancellationExport(
+      compatibility,
+      references,
+    ),
     family = expenseId(d.family_id),
     user = expenseId(d.requester_user_id),
     person = expenseId(d.requester_person_id);

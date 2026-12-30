@@ -153,5 +153,15 @@ const trip: TranslationStrings = {
   'trip.governance.status.skipped': 'skipped',
   'trip.explore.detail.showDisplay': 'Mostra immagine di anteprima',
   'trip.explore.detail.viewOriginal': 'Visualizza originale',
+  'trip.metadata.expired': 'Questo editor di viaggio è terminato. Chiudilo e riaprilo per continuare.',
+  'trip.metadata.saved': 'Salvato. I dettagli attuali del viaggio sono stati aggiornati.',
+  'trip.metadata.readOnly': 'Qui i dettagli del viaggio sono di sola lettura.',
+  'trip.metadata.refresh': 'Aggiorna i dettagli del viaggio',
+  'trip.metadata.reviewCover': 'Rivedi la modifica alla copertina',
+  'trip.metadata.reviewHeader': 'Rivedi i dettagli del viaggio',
+  'trip.metadata.clearCover': 'Rimuovi la copertina',
+  'trip.metadata.privateCover': 'È selezionata una copertina privata.',
+  'trip.metadata.selectedPhoto': 'Foto selezionata',
+
 };
 export default trip;

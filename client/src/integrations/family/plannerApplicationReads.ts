@@ -1,8 +1,10 @@
+import { isGlobalTripReadPath } from './tripReadRouting';
 import { captureReadSession } from '../../sync/readSession';
 import { FamilyApiError, type FamilyFrontendRepository } from './repository';
 import type { FamilyHandler } from './transport';
 
 function tripSelector(path: string) {
+  if (isGlobalTripReadPath(path)) return undefined;
   return (
     path.match(/^\/trips\/([^/]+)(?:\/|$)/)?.[1] ??
     path.match(/^\/(?:day-schedule|day-tints|map-markers|map-layers|trip-warnings)\/([^/]+)$/)?.[1] ??

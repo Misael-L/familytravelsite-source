@@ -1,0 +1,118 @@
+{
+  "format": "family.governance343-hosted17-service-read-stop.v1",
+  "complete": true,
+  "recorded_at": "2026-12-21T13:34:52.095712+00:00",
+  "source_commit": "ef18d170eb93d183af67deed204f08e0145fa242",
+  "qualified_source_files": 876,
+  "qualified_source_manifest": {
+    "path": "/private/tmp/family-current343-hosted17-bd106e2639e1/qualified-source.json",
+    "sha256": "43af9674fb93eb8d3f11b28633e0c9b64f277dd7b76953d6a512caa87d501fff"
+  },
+  "action_sha256": "5a542e502eb1efb61cc87ce7f9bdb37f41bb366c99015ab5794f6ecb67963a7b",
+  "action_packet_backup": {
+    "path": "/private/tmp/family-current343-hosted17-bd106e2639e1/action-packet-backup.json",
+    "sha256": "68edaaa52b0a0c68f00fbc666ece62664c5bccefccfb9cefa7746217b6c89df1"
+  },
+  "consumed_original_remains_failed": true,
+  "original_failure": {
+    "path": "/private/tmp/family-current343-hosted17-bd106e2639e1/live/original/failed.json",
+    "sha256": "3335b8f619a0c9215423afffd958ce53069201bd428eea5f013f139608bacd65"
+  },
+  "failed_step": "service",
+  "error_type": "ChannelFailure",
+  "native_error": "SQL response deadline exceeded; outcome requires inspection",
+  "native_failure_site": "ReadProbe.check initial Coordinator.native(True)",
+  "opening_acknowledged": true,
+  "API_budget_seconds": 40,
+  "repause_budget_seconds": 60,
+  "actual_native_request_allocation_not_recorded": true,
+  "exact_SQLSTATE_condition_not_isolated": true,
+  "normalization_seconds_from_durable_records": 59.711367,
+  "permission_return_seconds_from_incident_record": 111.922379,
+  "reopen_intent_seconds_from_incident_record": 115.302422,
+  "service_open_seconds_from_durable_records": 15.406284,
+  "native_only_reopen_seconds_from_durable_records": 11.275233,
+  "durable_record_intervals_are_not_timer_authority": true,
+  "automatic_return_failed_at": "independent credential issuance",
+  "automatic_return_SQLSTATE": "55000",
+  "inspected_return": {
+    "path": "/private/tmp/family-current343-hosted17-bd106e2639e1/inspected-service-return-3143a7c285bc/reviewed-plan.json",
+    "sha256": "4c71e9ef618a55eea7f0a70e0ce3c2ad31001921d45232a54e4b6e8ec0e7ffce"
+  },
+  "inspected_return_failed": {
+    "path": "/private/tmp/family-current343-hosted17-bd106e2639e1/inspected-service-return-3143a7c285bc/failed.json",
+    "sha256": "433eb49fc02819555d75a8f69390f91acfbb7b2842703a523a621a719ebd636d"
+  },
+  "service_repause_acknowledged": true,
+  "dispatcher_restore_acknowledged": true,
+  "runtime_pair_removal_acknowledged": true,
+  "unused_permission_return_acknowledged": true,
+  "inspected_final_reopen_SQLSTATE": "55000",
+  "unchanged_native_preimage_proved_prior_reopen_not_committed": {
+    "path": "/private/tmp/family-current343-hosted17-bd106e2639e1/native-only-589606b92cdc/outcome-proof.json",
+    "sha256": "f9d9ca64cffeec88103c3cbf0b399b799b017a0664497881e549a6d7647966cc"
+  },
+  "native_only_normal_return": {
+    "path": "/private/tmp/family-current343-hosted17-bd106e2639e1/native-only-589606b92cdc/complete.json",
+    "sha256": "fdc6675f5a3df9a7b7bea5bac512265eda010834c361c390e207d5851ed84278"
+  },
+  "QA_retirement": {
+    "path": "/private/tmp/family-current343-hosted17-bd106e2639e1/native-only-589606b92cdc/qa-retirement.json",
+    "sha256": "ea0f31991416572bc53eaa8f1ffebde2f8df2b8dea7561efcf7e2c4e7c141ec6"
+  },
+  "operator_closure": {
+    "path": "/private/tmp/family-current343-hosted17-bd106e2639e1/closed-operator-facts.json",
+    "sha256": "77c34672c9e809b6627e927cbc11b334a689b03e0037ad0a50362d6a78632ba9"
+  },
+  "post_native": {
+    "path": "/private/tmp/family-current343-hosted17-bd106e2639e1/post-return-readback/native-readiness.json",
+    "sha256": "5e2b90603d889d91334b8e9206df6403ed31a84265135455e0dfd67cc01bbad0"
+  },
+  "post_provider": {
+    "path": "/private/tmp/family-current343-hosted17-bd106e2639e1/post-return-readback/provider-readback.json",
+    "sha256": "19fd056459a63a7cb2030150ae53f33eac9441a2679013f6efe2785f4b2fe0f2"
+  },
+  "post_Cloudflare": {
+    "path": "/private/tmp/family-current343-hosted17-bd106e2639e1/post-return-readback/Cloudflare-readiness.json",
+    "sha256": "22e77cfbd45f7b91f653e1802774147d2492be3a09c6aa053d039d96111d6e87"
+  },
+  "health": {
+    "path": "/private/tmp/family-current343-hosted17-bd106e2639e1/health-comparison.json",
+    "sha256": "c8e6cd478d664e2f4bc94d267c2b69533fbd9dbc39fb7e2571ce89acbc6be09b"
+  },
+  "current_retained_public_version": 19,
+  "current_dispatcher_version": 41,
+  "current_image_raw_and_source_readback_only": true,
+  "current_entry_qualified": false,
+  "older_entries_refused": {
+    "path": "/private/tmp/family-current343-hosted17-bd106e2639e1/old-entry-refusal.json",
+    "sha256": "42382bf59cea0f05afab7c2f68b5bfb91978a9befead7f175f06007a34bbf299"
+  },
+  "source_and_proof_completion": {
+    "path": "/private/tmp/family-current343-hosted17-bd106e2639e1/timing-proof-completion.json",
+    "sha256": "564b93244678e8d8dc2bcd9c6de36d9369eb76172217e579a9d60173961885e1"
+  },
+  "supplemental_unchanged_dependencies": {
+    "scripts/backend/governance345_cover_data.py": "26957a26c279ebaff5710c2ef22093eac0ce98ee9e87bcdee6a48bf4ed5b6a13",
+    "scripts/backend/governance343_service_recovery.py": "dcada038d94cb59d11618ed1316fafcdc129ed7413692f7d430ce0a9383dda62"
+  },
+  "all_owners_closed": true,
+  "normal_schema": 343,
+  "maintenance_absent": true,
+  "QA_disabled": true,
+  "QA_sessions": 0,
+  "hosted_product_flows": 0,
+  "gateway_probe_completed": false,
+  "restore_snapshot_constructed": false,
+  "website_dispatched": false,
+  "preview_ever_activated": false,
+  "production_Cloudflare_changed": false,
+  "source_published": false,
+  "provider_write_replays": 0,
+  "original_deadline_extended": false,
+  "source_behavior_changed": false,
+  "new_tests_run": false,
+  "previous_provider_tests_remain_recorded_as_local_only": 127,
+  "previous_timing_tests_remain_recorded_as_local_only": 479,
+  "next": "B05d3c4c2b: diagnose and qualify the complete opened-state native read and independent service-return schedule against the full managed schema and observed latency before another original. The first native check in the gateway probe exhausted its response budget after an acknowledged service opening; it did not reach the ten gateway/Storage exchanges, restore Snapshot or website cohorts. The separately inspected return acknowledged re-pause, dispatcher restoration, runtime-pair removal and unused permission rollback, then received SQLSTATE55000 at native reopen; a new read proved the reopen had not committed and a distinct backed-up native-only incident completed normal343 and QA retirement. Do not infer the exact request allocation or SQLSTATE condition from ceilings alone. Preserve600/300/120 lifetimes,40/60 service/re-pause caps, one90-second restore clock from construction,100-second final SQL credential reserve,30/120 native ceilings and all source/physical/catalog/history/policy/authority checks. Keep consumed5a542e50,0bd00612 and all earlier originals/returns failed; never reset armed clocks, revive owners or replay uncertain writes. The current876-source coverage includes the two unchanged dependencies missing from the earlier874-file packet, and distinct outer/nested timing proofs are now preserved without replacing the original archive. Current returned19/41 has complete raw/source bookends only; qualify its explicit entry after the timing fix, then refresh all owner/MFA/Auth/native/provider/Cloudflare/health/artifact facts and bind a new action/nonce/checkpoint. The recovery remains tied to the original2026-12-21T12:46:02.620137+00:00 snapshot and expires2026-12-21T18:46:02.620137+00:00; checkpoints never refresh it. Require1800 seconds of original-start Cloudflare grant runway. Complete four protected-preview cohorts/fourteen product flows, prior-preview restoration, normal service and QA retirement before publication or activation. TREK v5.2.2 remains deferred. No outside-chat action is currently required."
+}

@@ -1,9 +1,12 @@
+import { NEW_TRIP_DRAFT_IMAGE_MAX_BYTES } from '../db/newTripDraftRows';
+import { TRIP_METADATA_IMAGE_MAX_BYTES } from '../db/tripMetadataImageRows';
 import { encodeOriginalWork, ORIGINAL_WORK_MAX_BYTES, OriginalWorkExportError } from './originalWorkArchive';
 import { checkedOriginalBinary } from './originalWorkBinary';
 
 export const ORIGINAL_WORK_PACKAGE_MAGIC = 'FAMILY-ORIGINAL-WORK-V6\n';
-// Full retained-upload allowance plus the earlier import-binary allowance.
-export const ORIGINAL_WORK_PACKAGE_MAX_BINARY_BYTES = 272 * 1024 * 1024;
+// Full retained uploads/imports plus separately bounded cover recovery bytes.
+export const ORIGINAL_WORK_PACKAGE_MAX_BINARY_BYTES =
+  272 * 1024 * 1024 + TRIP_METADATA_IMAGE_MAX_BYTES + NEW_TRIP_DRAFT_IMAGE_MAX_BYTES;
 export const ORIGINAL_WORK_PACKAGE_MAX_BYTES = ORIGINAL_WORK_PACKAGE_MAX_BINARY_BYTES + ORIGINAL_WORK_MAX_BYTES + 64;
 
 /** Preservation container, never a restore/replay instruction.

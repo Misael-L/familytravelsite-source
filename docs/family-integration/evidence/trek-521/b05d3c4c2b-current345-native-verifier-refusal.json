@@ -1,0 +1,89 @@
+{
+  "complete": true,
+  "format": "family.retained345-native-verifier-refusal-qualification.v1",
+  "source_commit": "ceb077e8effa671f1f8e1a7395cc2f8c34822f93",
+  "source_files": 936,
+  "tests": 1129,
+  "suites": 37,
+  "new_cases": 8,
+  "test_evidence": {
+    "path": "/private/tmp/family-retained345-native-refusal-eb805f9ad0cc/qualified-test-results.json",
+    "sha256": "49514815bd8f5bc43ef9d301201a5fb665d6c313ec5cc4e4136901782b41ce08"
+  },
+  "source_integrity": {
+    "path": "/private/tmp/family-retained345-native-refusal-eb805f9ad0cc/source-integrity.json",
+    "sha256": "d55106cff05e23dca503786454beffd1da5da25014ad4f753a1dfb4ce6b63b49"
+  },
+  "private_source_scan": {
+    "path": "/private/tmp/family-retained345-native-refusal-eb805f9ad0cc/implementation-scan-verification.json",
+    "sha256": "548872ee245f7f83f736320969367d4b02eea87b15d6f74f0f2e81eafbb5d84c"
+  },
+  "new_private_source_findings": 0,
+  "prior_pilot_investigation": {
+    "path": "/private/tmp/family-retained345-native-refusal-eb805f9ad0cc/prior-pilot-investigation.json",
+    "sha256": "fce1ea697cd366d74dbb989e11fb179b8d5f8b1ce104e714e3fa4d3d0772e932"
+  },
+  "prior_hosted_attempt": {
+    "path": "/private/tmp/family-current345-version-selected-pilot-319100fce2fd/pilot-plan.json",
+    "sha256": "fe199a7dbb406153ef8f0b5798b470581ce32aaa2f93e05c5a87d1d93a52dc7e"
+  },
+  "prior_hosted_retirement": {
+    "path": "/private/tmp/family-current345-version-selected-pilot-319100fce2fd/independently-reconciled-stop.json",
+    "sha256": "2b9b4dd992fa671051f0a56945b3302a1406b940e9e5cada767beb1eecec1fb5"
+  },
+  "static_selected_version_exact_artifact_preflight_passed": true,
+  "static_preflight": {
+    "path": "/private/tmp/family-current345-version-selected-pilot-319100fce2fd/preview/preflight-outcome.json",
+    "sha256": "f06cfaf27c8fcf7fb2b2c8d3f3b8fab6d6d11f9eca80e94fe888b81ddcd81822"
+  },
+  "first_failure_boundary": "session/native verification",
+  "network_root_cause_proved": false,
+  "refresh_loop_proved": false,
+  "failure_diagnostic_locally_qualified": true,
+  "failure_diagnostic_hosted_qualified": false,
+  "original_control_AST_unchanged": true,
+  "actual_native_facts_not_normalized": true,
+  "credentials_SQL_and_exception_messages_excluded": true,
+  "diagnostic_write_failure_preserves_rejection_and_cleanup": true,
+  "all_original_guards_clocks_and_caps_unchanged": true,
+  "all415_recovery_sources_unchanged": true,
+  "other909_seed_sources_unchanged": true,
+  "all_other934_sources_unchanged": true,
+  "old_receipts_unchanged": true,
+  "offline_history_current_recovery": {
+    "path": "/private/tmp/family-retained345-native-refusal-eb805f9ad0cc/offline-inspection/offline-packet-verification.json",
+    "sha256": "67ca56881182bde7232eb0693b5221dd7d875e13005ccf53fa4a57120a8617db"
+  },
+  "all_local_owners_closed": true,
+  "local_qualification_hosted_calls": false,
+  "prior_hosted_attempt_fully_retired": true,
+  "QA_disabled": true,
+  "QA_sessions": 0,
+  "temporary_Access_tokens": 0,
+  "temporary_Access_policies": 0,
+  "retained_projection_unchanged": true,
+  "metadata_ledger_counts": {
+    "header": 0,
+    "guest": 0,
+    "owner": 0,
+    "membership": 0
+  },
+  "preview_rolled_back": true,
+  "production_unchanged": true,
+  "source_published": false,
+  "production_activation": false,
+  "actual_product_flows": 0,
+  "required_product_flows": 14,
+  "current_recovery": {
+    "path": "/private/tmp/family-retained345-recovery-refresh-fc33a12f066e/recovery-descriptor.json",
+    "sha256": "dfd85068d4056513ea4040c125401a3ed372bbfa6c770a762effd07417cf82ec"
+  },
+  "recovery_expires_at": "2026-12-22T22:25:56.647884+00:00",
+  "next_normal_provider_check_not_before": "2026-12-22T19:04:18.605+00:00",
+  "no_early_grant_renewal": true,
+  "execution_ready": false,
+  "qualified_at": "2026-12-22T18:33:33.945579+00:00",
+  "date": "2026-12-22",
+  "status": "static-preflight-passed-session-verifier-stop-diagnostic-local",
+  "next": "B05d3c4c2b: diagnose the session/native verifier refusal using a fresh protected-preview metadata attempt on source ceb077e8e. The prior selected-version attempt passed all three exact-artifact preflight GETs, including the correct 8287-byte index, then failed in Hooks.control at session verification before the first accepted product check. The later ECONNRESET is not established as the initiating cause. Its 595 successful browser API replies include 518 distinct managed request URL hashes; path counts alone do not establish a dashboard refresh loop, and upcoming reservations hydrate distinct Trips in batches of three. The new failure-only collector record captures a fixed phase, bounded source frames and exact typed native control facts when available. It excludes tokens, SQL and exception messages; records no acceptance; preserves actual counts, the original failure, all guards and deadlines, and mandatory cleanup even if diagnostic writing fails. All 1129 tests/37 suites pass, including eight new cases, with no skipped tests or new source-scan findings. The exact archived-history/current-recovery inspection constructs offline; all 415 recovery sources and 909 other seed sources remain unchanged. The failed attempt is fully retired: QA disabled/zero sessions, retained subjects banned/zero sessions, retained Trips and protected rows unchanged, metadata ledgers zero, temporary Access absent, prior preview/owner policies restored, production/routes unchanged. Preserve its failed receipts and consumed action. Use a fresh action, inspection, session and one-hour two-app preview Access lease; never replay the old coordinator, seeds, migrations or uncertain writes. Existing Cloudflare grants no longer cover the conservative 480-second opening while retaining over 1800 seconds at dispatch. Do not renew early; next ordinary grant check is after 2026-12-22T19:04:18.605+00:00. Revalidate owner MFA, Auth, advisories, normal345 native state, provider inventory, the exact 3863-file candidate and rollback plan, then append the new packet before hosted dispatch. Keep recovery anchored at the original server export and expiry 2026-12-22T22:25:56.647884+00:00. The diagnostic is locally qualified only. All 14 hosted product flows, production activation/source publication and TREK v5.2.2 remain deferred; no new user approval or outside-chat step is required."
+}

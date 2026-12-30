@@ -1108,3 +1108,27 @@ describe('TripMembersModal', () => {
     view.unmount();
   });
 });
+
+
+it('keeps the qualified Family roster visible without legacy writes or a global directory lookup', async () => {
+  const globalDirectory = vi.fn(), writes = vi.fn();
+  server.use(
+    http.get('/api/trips/1/members', () => HttpResponse.json({
+      owner: { id: ownerUser.id, username: ownerUser.username, selectable: false },
+      members: [{ id: 2, username: 'Unlinked child', is_guest: false, selectable: true },
+        { id: 3, username: 'Retired guest', is_guest: true, selectable: false }],
+      directory: [{ id: ownerUser.id, username: ownerUser.username }, { id: 2, username: 'Unlinked child' }],
+      management_enabled: false,
+    })),
+    http.get('/api/auth/users', () => { globalDirectory(); return HttpResponse.json({ users: [] }); }),
+    http.post('/api/trips/1/members', () => { writes(); return HttpResponse.json({}); }),
+    http.delete('/api/trips/1/members/:id', () => { writes(); return HttpResponse.json({}); }),
+  );
+  render(<TripMembersModal {...defaultProps} />);
+  expect(await screen.findByText('Unlinked child')).toBeInTheDocument();
+  expect(await screen.findByText('Retired guest')).toBeInTheDocument();
+  expect(screen.queryByText('Leave trip')).not.toBeInTheDocument();
+  expect(screen.queryByText('Make owner')).not.toBeInTheDocument();
+  expect(screen.queryByText('Invite user')).not.toBeInTheDocument();
+  expect(globalDirectory).not.toHaveBeenCalled(); expect(writes).not.toHaveBeenCalled();
+});

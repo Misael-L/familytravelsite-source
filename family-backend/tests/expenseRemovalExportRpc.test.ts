@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { beforeEach, expect, it, vi } from "vitest";
-import { createExpenseRemovalExportTransport } from "../src/data/supabase/expenseRemovalExportRpc";
+import { createExpenseRemovalExportTransport, createTripMetadataExportTransport, checkedTripMetadataExportJob } from "../src/data/supabase/expenseRemovalExportRpc";
 import { withFamilyOperationContext } from "../src/data/supabase/operationContext";
 const s = vi.hoisted(() => ({
   source: "https://fixture.invalid",
@@ -298,3 +298,19 @@ it.each(["family_id", "job_id", "sha256", "byte_size", "schema_version"])(
     ).rejects.toThrow();
   },
 );
+
+it("requests fixed20 once and never falls back to a predecessor", async () => {
+  s.rpc.mockResolvedValueOnce({data:{...queued(),schema_version:20},error:null});
+  const result = await createTripMetadataExportTransport(identity).request(family);
+  expect(result.schemaVersion).toBe(20);
+  expect(s.rpc).toHaveBeenCalledExactlyOnceWith("request_family_trip_metadata_export_v1",{p_family_id:family});
+});
+it("keeps20 read descriptors bound to the selected dialect", () => {
+  expect(checkedTripMetadataExportJob({...job(),schemaVersion:20}).schemaVersion).toBe(20);
+  expect(()=>checkedTripMetadataExportJob(job())).toThrow();
+});
+it("does not retry20 after an uncertain request", async () => {
+  s.rpc.mockRejectedValueOnce(Error("lost20"));
+  await expect(createTripMetadataExportTransport().request(family)).rejects.toThrow("lost20");
+  expect(s.rpc).toHaveBeenCalledTimes(1);
+});

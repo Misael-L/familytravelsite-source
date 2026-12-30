@@ -1,0 +1,150 @@
+{
+  "format": "family.b05c2b3b-trip-guest-commands315-local.v1",
+  "date": "2026-12-09",
+  "status": "local_tested",
+  "scope": "Observed fresh Trip guest creation and canonical identity-preserving rename. Application execution and website controls remain closed.",
+  "production": {
+    "changed": false,
+    "schema": 306,
+    "staged_migrations": [
+      307,
+      308,
+      309,
+      310,
+      311,
+      312,
+      313,
+      314,
+      315
+    ],
+    "QA_reactivated": false,
+    "source_published": false,
+    "Cloudflare_activated": false,
+    "Edge_deployed": false
+  },
+  "decision": {
+    "selected": "Fresh credential-less guest identity for create; immutable reviewed operation history and one-use name authorization for rename.",
+    "rationale": "Authentication, Family membership, participation, authorship and ownership stay distinct. A guest name change keeps canonical Person/roster and economic references. Duplicate names do not collapse identities.",
+    "permissions": "Current trip.travelers.manage Direct authority under the existing Family-head/configured-reviewer policy. Current Auth session, Family membership, linked actor and MFA remain required. No new proposal scope or ownership-based grant.",
+    "creation": "The command supplies no existing Person ID. Its first committed execution creates a fresh Person/roster/guest atomically; exact original retry/outcome returns those same IDs without another account or participant.",
+    "rename": "Exact reviewed subject digest and Trip revision bind the target identity/name/participation. The command inserts its immutable result in the same atomic transaction and arms a private one-use context. The Person trigger consumes it only for this transaction's exact actor, original guest, previous name and desired name.",
+    "alternatives": [
+      "A caller-controlled GUC bypass would authorize unrelated profile edits and is rejected.",
+      "Reusing a historical receipt as permission to rename is rejected.",
+      "Deleting/recreating the Person would break financial and booking identity and is rejected.",
+      "Guest Auth accounts, fake email addresses and reclassification of existing Family People are rejected."
+    ],
+    "transient_context": "A separate private operational relation makes one-use authorization explicit without mutating retained originals. It is empty before return; a deferred constraint forbids unconsumed rows at commit. Both named constraints are explicitly handled by the writer. This table is not business history.",
+    "names": "Canonical names are 1–50 characters, with boundary whitespace and control characters rejected. Unicode and duplicate names are preserved; no silent deduplication or rename occurs."
+  },
+  "implementation": {
+    "migration": "20261209202251",
+    "predecessor": 314,
+    "target": 315,
+    "new_private_tables": [
+      "family_auth.trip_guest_operations_v1",
+      "family_auth.trip_guest_name_context_v1"
+    ],
+    "new_routines": 8,
+    "existing_routines_changed": [
+      "family_auth.tg_trip_guest_person_guard_v1()",
+      "public.build_family_export_v1(uuid)"
+    ],
+    "new_public_RPC": [
+      "get_family_trip_guest_context_v1",
+      "save_family_trip_guest_v1",
+      "get_family_trip_guest_outcome_v1"
+    ],
+    "application_execute_grants": 0,
+    "history": "Typed actor/Trip/Family/original-session/action/observed identity/name/revision/digests and terminal result, including cancellations and no-ops. Immutable update/delete/truncate guards, forced RLS, closed application privileges and indexed FK references.",
+    "aggregate": "Changed rename advances the existing Trip aggregate clock and appends a guest management audit event atomically. Same-name rename is a receipted no-op. Renaming a retired guest does not reactivate attendance.",
+    "identity": "The existing guest scope, Auth-link, profile-field, author/owner and physical-removal boundaries stay intact. Only display_name receives the one-use exact command exception.",
+    "recovery": "Same original replay is exact, including after later renames. New current session can recover/cancel without rebinding the original session. Permission loss blocks new writes, while own terminal recovery and explicit unknown cancellation remain private read/reconciliation operations. Trash still blocks create/rename.",
+    "Copy": "No Copy routine is changed. A committed pre-guest original still returns its exact result; fresh guest Copy remains refused until explicit source/destination identity mapping is qualified.",
+    "export": "The collector retains export18 when no guest operation exists. Any guest operation, including cancelled create with no guest/roster/state row, permanently refuses incomplete old export without an artifact.",
+    "return_to314": "Exact unused return verifies source/owner/ACL/config and table/collector authority, restores the original Person guard and preserves existing foundation guest data. Any retained guest original or active export prevents return."
+  },
+  "validation": {
+    "genuine_service_checks": 40,
+    "http_calls": 136,
+    "checks": [
+      "exact314_without_original_accounts_or_Families",
+      "authority_drift_and_failed_forward_leave_exact314",
+      "eight_new_routines_only_existing_Person_guard_and_collector_changed",
+      "both_tables_forced_RLS_and_all_application_execution_closed",
+      "unused_return_restores_original_guard_catalog_and_existing_guest_data",
+      "create_review_has_no_existing_Person_or_inferred_guest",
+      "cross_scope_unlinked_Family_Person_low_assurance_and_child_management_refused",
+      "strict_command_shape_names_control_characters_safe_revision_and_fresh_identity",
+      "observed_creation_mints_fresh_canonical_guest_roster_without_Auth",
+      "create_retry_and_recovery_are_exact_without_another_Person",
+      "changed_intent_cannot_reuse_original_operation",
+      "same_names_keep_distinct_identities_within_and_across_Trips",
+      "reviewed_rename_keeps_Person_roster_money_booking_media_and_scope",
+      "rename_retry_and_create_retry_do_not_revert_current_name",
+      "same_name_is_receipted_noop_without_Trip_revision_or_private_context",
+      "stale_name_digest_cannot_be_rebased_onto_a_fresh_Trip_revision",
+      "direct_profile_writes_GUC_and_historical_or_unconsumed_proof_are_refused",
+      "retired_guest_can_be_renamed_without_rejoin_or_identity_changes",
+      "financial_Copy_original_retry_and_media_survive_guest_name_changes",
+      "fresh_guest_Copy_stays_fenced_pending_explicit_identity_mapping",
+      "reviewer_permission_loss_blocks_new_guest_but_keeps_exact_own_receipts",
+      "unknown_creation_can_cancel_after_permission_loss_without_creating_Person",
+      "cancelled_creation_never_executes_when_permission_returns",
+      "revocation_committing_while_rename_waits_is_rechecked",
+      "Trip_change_while_creation_waits_is_rechecked",
+      "parallel_identical_originals_return_same_single_guest",
+      "parallel_distinct_renames_have_one_reviewed_revision_winner",
+      "create_cancel_race_has_one_durable_original_outcome",
+      "revoked_live_session_cannot_finish_waiting_guest_creation",
+      "fresh_current_session_recovers_original_guest_and_rename_receipts",
+      "fresh_session_cannot_redispatch_original_and_old_session_cannot_recover",
+      "fresh_session_cancels_unknown_without_rebinding_original",
+      "Trash_keeps_receipt_recovery_and_cancellation_but_denies_create_rename",
+      "guest_operation_history_is_immutable_and_all_execution_contexts_consumed",
+      "unused_guest_commands_preserve_genuine_export18_private_download",
+      "cancellation_only_guest_original_refuses_incomplete_export_without_artifact",
+      "used_return_preserves_original_names_guests_and_all_business_history",
+      "all_five_synthetic_execute_grants_retired_and_contexts_empty",
+      "no_new_security_advisor_findings",
+      "tested_sources_and_migration_inventory_unchanged"
+    ],
+    "synthetic_grants": "Three new RPC execute grants and two existing closed314 participation RPC grants were modeled only in the owned fixture. All five are revoked before final return/advisor checks; no hosted grant or rollout changed.",
+    "originals": "Genuine observed USD8.50 guest-payer expense, booking allocation and private media bytes remain intact. Financial and committed Copy originals recover exactly after guest name changes.",
+    "concurrency": "Real HTTP waiters qualify policy revocation during rename, changed Trip during creation and actual GoTrue global logout during waiting creation. Parallel same-original create is idempotent; distinct renames have one winner; create/cancel has one terminal outcome.",
+    "guard": "Unreviewed name, profile email and Family changes, caller-controlled GUC, historical rename proof and unconsumed proof are refused. Plain truncate is blocked by its referencing FK; including the context or CASCADE is blocked by the immutable-history trigger.",
+    "compatibility": "Unused315 forward/return restores exact314 catalog and originals; export18 private download succeeds without operations; cancellation-only Family refuses incomplete export; fresh-session and Trash reconciliation pass.",
+    "security_advisors": {
+      "before": 1,
+      "after": 1,
+      "new": 0
+    },
+    "owned_services_retired": true,
+    "protected_containers_preserved": 286,
+    "carryover": "Unchanged carryover validator passes; no carried backend code, provenance patch or TypeScript changes.",
+    "source_scan": {
+      "exact_changed_files": 6,
+      "unreviewed_findings": 0,
+      "private_commit_receipt_binds_final_scan": true
+    }
+  },
+  "unaccepted_attempts": {
+    "count": 1,
+    "promoted": false,
+    "retained_privately": true,
+    "reason": "The first qualifier expected the history trigger SQLSTATE for plain TRUNCATE. PostgreSQL correctly rejected the referencing FK first with0A000. The assertion was corrected and explicit combined-table/CASCADE refusal checks added; the migration did not change."
+  },
+  "limits": [
+    "New RPC execution and website controls remain closed until complete preservation and website qualification.",
+    "Ownership transfer is B05c2b3c; explicit guest-aware Copy mapping is B05c2b3d.",
+    "Guest/state/operation export and original-data recovery, active roster/directory and assignment/draft-reset integration, website qualification and production acceptance remain subsequent units.",
+    "No hosted migration, Edge deployment, source publication, Cloudflare activation or actual production acceptance is claimed."
+  ],
+  "next": "B05c2b3c observed ownership handover to an eligible current Family Person; then B05c2b3d explicit source/destination guest identity mapping in retained Copy. B05c2c versioned guest/state/operation preservation and B05c2d active roster/directory/assignment/draft-reset/website qualification remain admission prerequisites. B05c3–c6/B05d precede B06. Production stays schema306; migrations307–315 staged only. TREK v5.2.2/native acceptance deferred. Do not replay253–306.",
+  "source_parent": "ea8f597c865640fa27e8201de494bdf59ed8e0d4",
+  "source_sha256": {
+    "supabase/migrations/20261209202251_family_observed_trip_guest_commands.sql": "55303bc516c850534e5c81265a9634261a5a57bc8bab588f2d46d0775d2b3e69",
+    "supabase/rollback_family_observed_trip_guest_commands.sql": "46f11d0f4a0843909971d1c9ed18dc2e6bf85e42768eb5c6126f546864f71425",
+    "supabase/tests/trip_guest_commands315_qualification.py": "eeba83ee08515330ce95bc98070fa09385a278a86b62693aa057a3d5421751b7"
+  }
+}

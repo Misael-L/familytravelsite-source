@@ -1,4 +1,6 @@
 import { completeCostsProfileEnabled } from './completeCostsProfile';
+import { tripLifecycleExportQualified } from './tripLifecycleExportQualification';
+import { allowsTripLifecycleRpc, tripLifecycleRpcNames } from './tripLifecycleSdkBoundary';
 
 // Explicit schema303 financial contracts; no generic legacy export request or name-prefix admission.
 const rpcs = new Set([
@@ -101,6 +103,19 @@ function parameters(body: BodyInit | null | undefined): Record<string, unknown> 
 }
 /** SDK command parsers and SQL validate originals; this fence selects only their named HTTPS cohort. */
 export function allowsCompleteCostsRpc(name: string | undefined, body?: BodyInit | null): boolean | undefined {
+  if (tripLifecycleRpcNames.some((value) => value === name))
+    return completeCostsProfileEnabled() && allowsTripLifecycleRpc(name, parameters(body));
+  if (name === 'request_family_trip_lifecycle_export_v1') {
+    const p = parameters(body);
+    return (
+      completeCostsProfileEnabled() &&
+      tripLifecycleExportQualified() &&
+      !!p &&
+      Object.keys(p).join(',') === 'p_family_id' &&
+      typeof p.p_family_id === 'string' &&
+      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(p.p_family_id)
+    );
+  }
   if (!name || !rpcs.has(name) || !completeCostsProfileEnabled()) return;
   const p = parameters(body);
   return !!p && Object.keys(p).every((k) => /^p_[a-z0-9_]+$/.test(k));

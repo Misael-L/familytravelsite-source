@@ -1,0 +1,55 @@
+{
+  "format": "family.b05c2d5c1-identity-export-section319-local.v1",
+  "unit": "B05c2d5c1",
+  "status": "local_tested",
+  "source_parent": "7c78867a05cf0d1da3e3a531475f9004800ce612",
+  "new_migrations": 0,
+  "captured_service_schema": 319,
+  "staged_schema": 322,
+  "production_schema_last_qualified": 306,
+  "implementation": {
+    "scope": "Validate only the explicit export19 identity extension. The function returns independently owned frozen identity evidence, never a whole financial snapshot, request, download grant or replay command. There is no website/requester/transport admission change.",
+    "schemas": "All21 extension tables use strict shapes, exact counts, canonical UUIDs/digests, bounded UTC timestamps, signed-bigint decimal revisions and text transaction identities. Unknown row fields, missing tables and duplicate keys refuse.",
+    "graph": "Family/requester, canonical People, minimal Trip/roster/booking references, explicit guests, attendance and ownership retain closure through Trash. Same-name guests and ordinary unlinked Family children remain distinct; guest identity is explicit, not inferred from a missing Auth link.",
+    "originals": "Requester management originals retain their Auth/private-digest metadata; peers have strict redacted committed/cancelled shapes. Source history references remain typed by membership/guest/owner. V3 requester Copy originals/acks use the existing strict protocol validator and bind their exact normalized outer scope/session/operation/digest metadata.",
+    "copy": "Complete source/destination Person/roster/booking and booking-person maps match each immutable V3 receipt. Canonical Family people keep identity, guests receive distinct destination identities, retained inactive attendance is not reactivated, and cancellation subtypes cannot duplicate committed decisions.",
+    "architecture": "Indexed graph checks avoid repeated roster scans and book-map filtering. All new code is pure validation: no new tables, schema patches, backend adapter edits, network calls, restore behaviour or mutation permissions.",
+    "boundaries": "Full-file financial/history validation, byte-level artifact digest and current requester/download authorization must be composed separately in B05c2d5c2. This unit does not qualify live service execution, a rendered export UI or a compiled release artifact."
+  },
+  "validation": {
+    "regression_tests": 356,
+    "test_files": 9,
+    "identity_cases": 135,
+    "genuine_prior_capture_trees_matched": 4,
+    "capture_profiles": [
+      "minimal mapped Copy",
+      "owner",
+      "peer",
+      "Trash"
+    ],
+    "capture_byte_sha256": {
+      "minimal": "75badd7124f1fdaaf298aa1512e85df75409cea1a1f82e8dcee39ae994c89765",
+      "owner": "3651ac128513d7c92f6299533648248a680ebca75969be166a0ddb14cb6bc76f",
+      "peer": "7e8b084753f4d21d7b894ac6fa4b67609d13a39c14405988729586192bce937f",
+      "trash": "5519f85f9cdc50f6d83f836af7ef5d72965f73595908a5351ad9bc93e90b5271"
+    },
+    "client_TypeScript": true,
+    "lint_errors": 0,
+    "lint_warnings": 3,
+    "lint_warning_scope": "Complexity/function-size warnings; no waivers or source-scan exclusions added.",
+    "backend_carryover_verified": true,
+    "older_export_readers_unchanged": true,
+    "fresh_service_execution": false,
+    "fresh_browser_execution": false
+  },
+  "next_prerequisite": {
+    "issue": "Export19 retains guest Copy people lineage and financial facts/clocks for Trash references that are absent from active Trip/expense payload. The export18 reader cannot be forced onto that document without changing its semantics.",
+    "evidence": "Captured Trash documents contain three expense_fx_facts_v1 rows and two active trip_expenses headers; the older FX reader requires equality. Their Trip identity references are present. V3 removal_copy_people_v2 additionally retains mapped roster people beyond the older financial-only set.",
+    "required": "Implement reference-aware version19 full-file validation and genuine request/download acceptance. Do not pad missing business headers, remove retained facts/people or relax the older validators to make a downgrade pass."
+  },
+  "whole_export_qualified": false,
+  "website_export19_delivery_admitted": false,
+  "execution_ready": false,
+  "hosted_changes": false,
+  "next_unit": "B05c2d5c2"
+}

@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 export function readOriginalWorkArchive(bytes) {
   assert.ok(bytes.length <= 32 * 1024 * 1024);
   const outer = JSON.parse(bytes.toString('utf8'));
-  assert.ok(['family.original-work.v2', 'family.original-work.v3', 'family.original-work.v4', 'family.original-work.v5'].includes(outer.format));
+  assert.ok(['family.original-work.v2', 'family.original-work.v3', 'family.original-work.v4', 'family.original-work.v5', 'family.original-work.v7', 'family.original-work.v8', 'family.original-work.v9', 'family.original-work.v10', 'family.original-work.v11'].includes(outer.format));
   assert.equal(typeof outer.payload, 'string');
   assert.equal(createHash('sha256').update(outer.payload).digest('hex'), outer.sha256);
   const payload = JSON.parse(outer.payload),
@@ -110,5 +110,15 @@ export function readOriginalWorkArchive(bytes) {
   assert.equal(data.imports.length, payload.counts.imports);
   assert.ok(data.queue.length + data.imports.length <= 5000);
   if (outer.format === 'family.original-work.v5') assert.equal(data.file_upload_originals.length, payload.counts.file_upload_originals);
+  if (outer.format === 'family.original-work.v10') {
+    const names = ['familyNewTripDrafts', 'familyNewTripDraftRevisions', 'familyNewTripDraftImages'];
+    assert.deepEqual(Object.keys(data.new_trip_drafts).sort(), names.sort());
+    for (const name of names) assert.equal(data.new_trip_drafts[name].length, payload.counts.new_trip_drafts[name]);
+  }
+  if (outer.format === 'family.original-work.v11') {
+    const names = ['familyNewTripSubmissions', 'familyNewTripSubmissionEvents'];
+    assert.deepEqual(Object.keys(data.new_trip_submissions).sort(), names.sort());
+    for (const name of names) assert.equal(data.new_trip_submissions[name].length, payload.counts.new_trip_submissions[name]);
+  }
   return { payload, data, sha256: outer.sha256 };
 }

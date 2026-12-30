@@ -1,0 +1,145 @@
+{
+  "format": "family.b05c3d2-durable-metadata-recovery327-local.v1",
+  "date": "2026-12-10",
+  "unit": "B05c3d2",
+  "status": "local_tested",
+  "source_commit": "4644c1a6b1f658218241016179f374c31998c35a",
+  "local_Supabase_schema": 327,
+  "new_Supabase_migrations": 0,
+  "production_last_qualified_schema": 306,
+  "local_IndexedDB_schema": 19,
+  "local_command_archive": 28,
+  "local_inline_export": 9,
+  "architecture": {
+    "normalization": "Reviewed originals and terminal evidence remain in the shared immutable command archive. Separately owned image bytes live in familyTripMetadataImages, keyed by Trip/content digest in the source-owner DB. Multiple operations reuse the same exact image. No binary is embedded or duplicated in command JSON.",
+    "atomicity": "Queue hold, archive28 entry and any new image commit in one IndexedDB transaction. Exact previous queue/archive/image snapshots and current owner are checked before transition; failed writes roll back together. Hashing and outcome verification happen outside short transactions.",
+    "integrity": "Every original row digest, actor/source/Trip/native mapping, image owner/reference/MIME/size/content digest and terminal outcome is checked. Unknown, orphaned, foreign and changed records remain preserved and are refused. Capacity is32 images/128 MiB without automatic eviction.",
+    "recovery": "Prepared, attempted and cancellation-pending states are distinct. Attempt/cancellation markers commit before dispatch. Unknown replies never clear or rearm the original. Withdrawal is local only before any attempt; terminal settlement requires exact checked backend evidence. A different current session may inspect or cancel the original but may not send/rebase it. Explicit same-session retry retains the exact operation.",
+    "lifecycle": "Source, SDK, user/Family/Person, current session, Trip layer and host disposal remain fenced. Source/queue locks and conflicting pending work guard sends. Closing a UI cannot publish or settle a late success. A current read must be at least as recent as its committed receipt; receipts do not replace the planner cache.",
+    "planner": "The actual held-planner dispatcher discovers only the exact owned original. Discovery sends no HTTP. Its actions inspect or explicitly stop; it never retries a header or image save and does not depend on an active-only Trip header.",
+    "preservation": "Additive private schema19 preserves predecessor stores and ownership markers. Archive28 preserves predecessor domains/bytes and remains opaque to older readers. Cache clearing refuses loss and logout retains originals/bytes. Export9 includes all image rows plus exact commands/outcomes, hashes and ownership; opaque future records remain exportable. The existing separate-binary container remains preservation-only with a400 MiB aggregate bound, combining earlier272 MiB plus the new128 MiB allowance.",
+    "admission": "No Supabase schema, backend source, persistent RPC grant, native client or desktop/phone editor control is activated. The existing exact loopback command cohort is used only by synthetic QA; seven temporary fixture grants retire."
+  },
+  "validation": {
+    "focused_client_tests": 936,
+    "test_files": 28,
+    "recovery_regressions": 711,
+    "compatibility_regressions": 225,
+    "client_TypeScript": true,
+    "client_TypeScript_heap_MiB": 12288,
+    "lint_errors": 0,
+    "lint_warnings": 47,
+    "genuine_fixture_checks": 8,
+    "checks": [
+      "exact327_without_source_Family_Auth_or_media",
+      "genuine_SDK_boundary_Auth_REST_inspected_Edge_and_Storage",
+      "deselected_cover_file_and_history_retained",
+      "undated_calendar_untouched",
+      "all_synthetic_sessions_retired",
+      "all_seven_fixture_grants_retired_and_exact_catalog_restored",
+      "security_advisors_add_no_findings",
+      "source_and_retained_source_metadata_unchanged"
+    ],
+    "genuine_client": {
+      "complete": true,
+      "checks": [
+        "closed_DB_reopens_exact_header_original_and_inspects_lost_commit_without_send",
+        "successor_session_recovers_exact_image_and_inspects_old_upload_without_retry",
+        "actual_held_planner_discovers_and_withdraws_prepared_original_without_HTTP",
+        "lost_cancellation_reply_survives_reopen_and_never_rearms_a_send",
+        "disposed_UI_cannot_publish_or_settle_late_success_and_new_owner_can_inspect",
+        "clear_keeps_registered_and_local_original_image_bytes",
+        "version9_local_export_preserves_complete_originals_and_binary_without_network_or_replay",
+        "every_send_follows_durable_attempt_or_cancellation_marker_and_no_active_parent_read"
+      ],
+      "real_HTTP_calls": 26,
+      "durable_pre_send_checks": 6,
+      "local_images": 1,
+      "native_version": 19,
+      "archive_version": 28,
+      "export_version": 9,
+      "hosted_calls": false,
+      "exact_compiled_website": false,
+      "actual_editor_UI_qualified": false,
+      "real_browser_IDB_qualified": false,
+      "topology_mapping": "Fixed function path to owned loopback Edge port; exact original command and bytes unchanged"
+    },
+    "security_advisors_before": 1,
+    "security_advisors_after": 1,
+    "temporary_fixture_grants": 7,
+    "temporary_fixture_grants_retired": true,
+    "synthetic_private_sessions_remaining": 0,
+    "cleanup_complete": true,
+    "protected_containers": 286,
+    "frozen_sources_unchanged": true,
+    "carryover_verified": true,
+    "private_source_scan_hits": 0
+  },
+  "source_sha256": {
+    "client/src/db/offlineDb.ts": "c0a520c81afa23887e9d5a8d6e623d1b0d41764a830d90c8c00bf063848b28b2",
+    "client/src/db/originalCommandArchive.ts": "d410977da3a155863af110ff78c011b0b3644f7544ee45e7305a8b8cf42f5411",
+    "client/src/db/originalCommandArchiveMetadata.test.ts": "bbce700090fa4f2f7f3fb9c25d32b476bffc5028628348bc18106fca09aa68e0",
+    "client/src/db/sourceDatabase.ts": "cd49cda7ab5538453f19e259d3537306bcfe14dee69ba123b52a191876f18da8",
+    "client/src/db/tripMetadataImageRows.ts": "5c9e03bf0dba61b9abef5bb49b1e283ef89ae7a2b0b47816bb93316e3872eaee",
+    "client/src/integrations/family/authenticatedTripMetadataWorkspace.test.ts": "82dac485a857faf78572c7f7456355d5fdeb9147d28200c568a5810bb6b0848c",
+    "client/src/integrations/family/authenticatedTripMetadataWorkspace.ts": "3680eddcb7fefda22a6074c1430ec29f39b15351dc6859d5833f3542e9e63252",
+    "client/src/integrations/family/plannerCommandRecovery.ts": "5991a71f936a2e4d0121d66f9163decbe56567948b1d3dd3d4ea60bf0b35a345",
+    "client/src/integrations/family/plannerTripMetadataRecovery.ts": "a19fb95bb5d3c42cffca678885fefb76e50a2b0c752684007b9550d4e325b882",
+    "client/src/integrations/family/retainedRecoveryMessages.ts": "a318b489a38593bdecc7528b70e364f83202fc5d1ae2682f92f3ee6efd657ad5",
+    "client/src/integrations/family/tripMetadataJournal.test.ts": "423c9f42f1aa40ff59cf2c5149b6a063cdd29dc57d868e2fc02407873ae466d1",
+    "client/src/integrations/family/tripMetadataJournal.ts": "600fe592dffef15500a73349b597bd3d608da3d0175cd470b2aeac809e79ee1d",
+    "client/src/integrations/family/tripMetadataOriginal.ts": "6ad53d86527f5e106bde3303c46bf7c1877b2611762e72f3c2a8dd4f4ce152cd",
+    "client/src/integrations/family/tripMetadataRecovery.live.test.ts": "65ca987dbaab2dd3ba5ef0dc29dd18b3c4b4d10fe282bdacc5e22dc68fc972ce",
+    "client/src/sync/originalWorkExport.ts": "d9102fa9e17952344f691539b4e67f4401f1eb0f31211267274229578903147f",
+    "client/src/sync/originalWorkPackage.ts": "e74f790c52af82e6a5286390b694a6e36a854bbe09db853bb3085c0bd84e8863",
+    "client/src/sync/queueStatus.ts": "e630635432b1bb2bdc305bcc6ab9c85bd2d16161bbc5bb4d3599eca0e313e6a1",
+    "client/tests/fixtures/originalCommandArchive-7646077.ts": "1bdd593fa3db866d27cf66b14a4e93223bad0073cd6f3df851b2ea3e9d42171e",
+    "client/tests/unit/db/offlineDb.upgrade.test.ts": "98ef3762ab5458711eab20a2281be093dd14db855e11189d65482bc35433de81",
+    "supabase/tests/trip_metadata_recovery327_qualification.py": "ac41869728979ebee54ad4016dacd988d8a8f7580af95def8fd3018223b863dd"
+  },
+  "bundled_eszip_sha256": {
+    "save-existing-trip-cover": "8c525272435e8da1919a2ea4449db79303bbc6d957880eff18cddaa604e04fdc",
+    "save-trip-cover": "a54e8a479c145cb762ce3d0402b242560456ce878837b8ffae933defa8b63c2f"
+  },
+  "private_proof": {
+    "path": "/private/tmp/family-metadata-recovery327-e0fbe249955bf3a4/proof.json",
+    "sha256": "8bf05bbe93afc67ae06b9b1c9b4cefc53e27851068933faaaa21b264c5c7f4e8"
+  },
+  "private_source_scan": "/private/tmp/family-metadata-recovery327-source-scan.json",
+  "validation_logs": {
+    "client_regressions": {
+      "path": "/private/tmp/metadata-recovery-regression-precheck.log",
+      "sha256": "137b0ca122b56c1fa5c80266ecfad7f73cb2f72513e1c4e08c7ae5c3950e09b4"
+    },
+    "client_compatibility": {
+      "path": "/private/tmp/metadata-recovery-compatibility.log",
+      "sha256": "7d1f96ba3ad7f403de65b414fa73c60b1f7c55c23158961f65ab47d99654219d"
+    },
+    "TypeScript": {
+      "path": "/private/tmp/metadata-recovery-final-ts.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lint": {
+      "path": "/private/tmp/metadata-recovery-final-lint.json",
+      "sha256": "42341d02a93514fed0b5a0d9d3ea90a45b0f4cb08271a81f60ad3e44c0a47c5f"
+    },
+    "carryover": {
+      "path": "/private/tmp/metadata-recovery-carryover.log",
+      "sha256": "5ffe106e4f512a1867c89464b45a912b15e0fd04823fb3559f8d56dbb4aac017"
+    }
+  },
+  "limits": [
+    "Genuine owned synthetic Auth/MFA/REST/Edge/Storage use the website recovery modules and closed/reopened fake IndexedDB. This does not qualify actual browser restart, real-browser IndexedDB, compiled UI or native acceptance.",
+    "Desktop/phone editor controls remain B05c3d3; exact compiled/genuine browser acceptance remains B05c3e.",
+    "Image retention is bounded and never auto-pruned. Lossless export contains data, not executable replay or automatic restore instructions.",
+    "No hosted call, backend migration application, Cloudflare activation, source publication or production QA."
+  ],
+  "hosted_calls": false,
+  "production_changed": false,
+  "execution_ready": false,
+  "website_controls_enabled": false,
+  "actual_editor_UI_qualified": false,
+  "real_browser_IDB_qualified": false,
+  "exact_compiled_website_qualified": false,
+  "next": "B05c3d3: integrate the reviewed header/cover editors on desktop and phone, with visible saved-request recovery and focused surface checks. Then B05c3e: exact compiled website plus genuine-service combined acceptance before enabling the new writers. B05c4-c6/B05d precede B06. Production remains last-qualified schema306; migrations307-327 staged only. Fresh recovery capture and coordinated hosted acceptance remain required. TREK v5.2.2/native work stays deferred. No outside-chat action is needed now."
+}

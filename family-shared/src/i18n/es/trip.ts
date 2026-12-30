@@ -162,5 +162,15 @@ const trip: TranslationStrings = {
   'features.unavailable.back': 'Volver a Mis viajes',
   'trip.explore.detail.showDisplay': 'Mostrar imagen de vista previa',
   'trip.explore.detail.viewOriginal': 'Ver original',
+  'trip.metadata.expired': 'Este editor de viaje ha finalizado. Ciérralo y vuelve a abrirlo para continuar.',
+  'trip.metadata.saved': 'Guardado. Se han actualizado los detalles actuales del viaje.',
+  'trip.metadata.readOnly': 'Aquí solo puedes consultar los detalles del viaje.',
+  'trip.metadata.refresh': 'Actualizar detalles del viaje',
+  'trip.metadata.reviewCover': 'Revisar cambio de portada',
+  'trip.metadata.reviewHeader': 'Revisar detalles del viaje',
+  'trip.metadata.clearCover': 'Quitar imagen de portada',
+  'trip.metadata.privateCover': 'Hay una imagen de portada privada seleccionada.',
+  'trip.metadata.selectedPhoto': 'Foto seleccionada',
+
 };
 export default trip;

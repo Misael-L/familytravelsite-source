@@ -1,0 +1,87 @@
+{
+  "complete": true,
+  "format": "family.retained345-TLS-cause-qualification.v1",
+  "source_commit": "9a14b01010fbeff97764cd2f119f87d44ad7df2f",
+  "source_files": 936,
+  "tests": 1197,
+  "suites": 39,
+  "new_cases": 7,
+  "test_evidence": {
+    "path": "/private/tmp/family-retained345-TLS-causes-5dac7a3cacce/qualified-test-results.json",
+    "sha256": "5c66629256fb39cec28d11acbcbd5bd36d08a4b0657657173a9ac526d4cc2bfa"
+  },
+  "source_integrity": {
+    "path": "/private/tmp/family-retained345-TLS-causes-5dac7a3cacce/source-integrity.json",
+    "sha256": "16e575d8a29a6104b04a6148d036d4fe28f2c5cc99d5ba5b1eb249375798ab06"
+  },
+  "private_source_scan": {
+    "path": "/private/tmp/family-retained345-TLS-causes-5dac7a3cacce/implementation-scan-verification.json",
+    "sha256": "5b3e5dbb06584fed31f51be30c2904339beebdd27c83e20ae1c3a893ca39213b"
+  },
+  "new_private_source_findings": 0,
+  "TLS_revision": {
+    "path": "/private/tmp/family-retained345-TLS-causes-5dac7a3cacce/TLS-revision.json",
+    "sha256": "0e14803b4b54e03473e0a3c379cb6e158a90dd3914e2333c2081a297e89e9c8c"
+  },
+  "reader_qualification": {
+    "path": "/private/tmp/family-retained345-TLS-causes-5dac7a3cacce/diagnostic-reader-check.json",
+    "sha256": "6a97976e03369db76709bb32b75aeba31e5f4f210b3518aa1fed4025f6ab9c9f"
+  },
+  "prior_investigation": {
+    "path": "/private/tmp/family-retained345-TLS-causes-5dac7a3cacce/prior-pilot-investigation.json",
+    "sha256": "de8d06d20f7603f4afbe329947e9453ca3cd64181d193fdcbdfe6e34491f1e68"
+  },
+  "exact_reviewed_revisions": {
+    "path": "/private/tmp/family-retained345-TLS-causes-5dac7a3cacce/reviewed-source-revision.json",
+    "sha256": "a2091fce9618ed6305953b49b90489a5c97fc169020466f59c55c7c733152ac9"
+  },
+  "three_TLS_error_causes_preserved": true,
+  "original_outer_messages_callback_count_cleanup_TLS_checks_deadlines_and_agent_limits_unchanged": true,
+  "negative_wire_envelope": "family.retained345-wire-error.v3",
+  "cause_codes_allowlisted_and_bounded_to_four": true,
+  "outer_error_code_not_replaced": true,
+  "raw_messages_and_credentials_excluded": true,
+  "reader_accepts_exact_v2_and_v3_shapes": true,
+  "reader_tamper_cases_refused": 35,
+  "all415_recovery_sources_unchanged": true,
+  "other906_seed_sources_unchanged": true,
+  "other931_qualified_sources_unchanged": true,
+  "five_exact_historical_mechanical_revisions": true,
+  "historical_receipts_unchanged": true,
+  "offline_history_and_recovery": {
+    "path": "/private/tmp/family-retained345-TLS-causes-5dac7a3cacce/offline-inspection/offline-packet-verification.json",
+    "sha256": "b963cdb44220a72fd27010d51b98ec3dafe6dbbbb42312030d089827e74da268"
+  },
+  "local_only": true,
+  "hosted_calls": false,
+  "TLS_diagnostic_hosted_qualified": false,
+  "previous_desktop_signin_checkpoint_recorded": true,
+  "previous_native_question_desktop_boundary_passed": true,
+  "initiating_TLS_failure_known": false,
+  "all_local_owners_closed": true,
+  "prior_hosted_retirement": {
+    "path": "/private/tmp/family-current345-question-encoding-pilot-5703c6e63817/independently-reconciled-stop.json",
+    "sha256": "33cfdaf56e0fc532eb697c12b56fb54c8b56fa86a1fc76980d2b9798bd55ee97"
+  },
+  "prior_failed_action_sha256": "40e9fa15cfdbfcfc451afb7717aaf37be1c051dcfd5b3d634eb03f4db4d7b248",
+  "QA_disabled": true,
+  "QA_sessions": 0,
+  "temporary_Access_objects": 0,
+  "retained_Trips_and_protected_rows_unchanged": true,
+  "actual_product_flows": 0,
+  "required_product_flows": 14,
+  "source_published": false,
+  "production_activation": false,
+  "production_unchanged": true,
+  "current_recovery": {
+    "path": "/private/tmp/family-retained345-recovery-refresh-fc33a12f066e/recovery-descriptor.json",
+    "sha256": "dfd85068d4056513ea4040c125401a3ed372bbfa6c770a762effd07417cf82ec"
+  },
+  "recovery_expires_at": "2026-12-22T22:25:56.647884+00:00",
+  "next_normal_grant_check_not_before": "2026-12-22T22:05:26.500+00:00",
+  "execution_ready": false,
+  "qualified_at": "2026-12-22T21:26:19.351703+00:00",
+  "date": "2026-12-22",
+  "status": "TLS-causes-locally-qualified",
+  "next": "B05d3c4c2b: prepare one fresh protected-preview metadata attempt on source 9a14b0101. The previous attempt passed exact artifact preflight and recorded the desktop ordinary password/TOTP sign-in checkpoint, advancing beyond the corrected native-question boundary. It failed before metadata mutations or a complete profile. Its first wire error at36177ms came from the managed TLS callback; the desktop checkpoint was recorded at46322ms and subsequent Trip navigation failed after the transport had failed. The original TLS wrapper discarded the initiating cause, so no reset, deadline or trust rejection is claimed as proved. Independent verification confirms normal345, QA disabled/zero sessions, banned retained subjects, unchanged Trips/protected rows, zero metadata ledgers, restored preview/owner policies and no temporary Access. The consumed action remains failed; no writes or cleanup were replayed. The three TLS failure wrappers now retain Error.cause. Original outer messages, one callback, refusal/cleanup, five-second TLS deadline,15-second request deadline,8 active/2 free sockets and every TLS/peer/response check remain unchanged. The negative wire envelope is explicitly v3 and adds at most four allowlisted cause-code categories, separately from the unchanged outer code. No raw messages or credentials are recorded. The strict reader supports original v2 and new v3 separately and rejects35 tamper cases. All1197 tests/39 suites pass, including seven new cases; source scans add no findings, all415 recovery sources and906 other seed sources remain exact, and five historical mechanical revisions are explicitly qualified through v6 without rewriting old receipts. Offline history/current-recovery construction passes. This diagnostic correction is local only and does not qualify a hosted product flow. Recheck the same3863-file artifact and candidate/rollback, current advisories, strict service-token setting and owner MFA/Auth last; append and reread a new action/source/test packet before one fresh QA session/inspection and the approved one-hour two-app lease. Retain every original limit, >1800-second opening/dispatch grant checks and conservative >2280-second initial runway; use normal renewal only after actual expiry if needed. Current grants expire22:05:22.446 and22:05:24.500 UTC; next normal check not before22:05:26.500 UTC. Recovery stays bound to its16:25:56.647884 export and22:25:56.647884 expiry. Do not reuse a consumed action, coordinator, snapshot, seed, migration or uncertain write. Zero of14 complete hosted flows is accepted. Production/source publication and TREK v5.2.2 remain deferred. No manual action or approval is pending."
+}

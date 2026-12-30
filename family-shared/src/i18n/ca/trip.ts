@@ -153,5 +153,15 @@ const trip: TranslationStrings = {
   'trip.governance.status.skipped': 'skipped',
   'trip.explore.detail.showDisplay': 'Mostra la imatge de previsualització',
   'trip.explore.detail.viewOriginal': 'Mostra l’original',
+  'trip.metadata.expired': 'Aquest editor de viatge ha finalitzat. Tanca’l i torna’l a obrir per continuar.',
+  'trip.metadata.saved': 'Desat. S’han actualitzat els detalls actuals del viatge.',
+  'trip.metadata.readOnly': 'Aquí els detalls del viatge són de només lectura.',
+  'trip.metadata.refresh': 'Actualitza els detalls del viatge',
+  'trip.metadata.reviewCover': 'Revisa el canvi de portada',
+  'trip.metadata.reviewHeader': 'Revisa els detalls del viatge',
+  'trip.metadata.clearCover': 'Treu la imatge de portada',
+  'trip.metadata.privateCover': 'Hi ha una imatge de portada privada seleccionada.',
+  'trip.metadata.selectedPhoto': 'Foto seleccionada',
+
 };
 export default trip;

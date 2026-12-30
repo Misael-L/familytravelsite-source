@@ -1,0 +1,116 @@
+{
+  "format": "family.governance345-browser-child-preparation.v1",
+  "unit": "B05d3c4c2b",
+  "unit_complete": false,
+  "component": "fixed_original_browser_child_with_remaining_credential_budget",
+  "component_status": "connected_focused_tests_and_synthetic_process_probes_qualified",
+  "source_commit": "7b772d79f4bf39db65d20b62ae3fd7d572fd79d0",
+  "focused_tests": 1358,
+  "Python_tests": 1091,
+  "Node_tests": 267,
+  "additional_checks": 58,
+  "Python_test_files": 44,
+  "Node_test_files": 14,
+  "source_files": {
+    "scripts/backend/governance345_browser_child.mjs": "350ec2e8e3ab01ec83e5b37c06e53fb71d3e3a4d01a555bb0141a8247e5803ef",
+    "scripts/backend/governance345_browser_child.py": "9db5547a4fc9be0027160cb65e6f19d6e20b6e62d14b35518b42c1e13da72273",
+    "scripts/backend/governance345_browser_child.test.mjs": "35acbed4b62f68a811a9189d2190872bee8b4a379c8e2ac954f0aba66d3c36b7",
+    "scripts/backend/governance345_browser_child.test.py": "fe4c7e7c55d762ed59f54ee741d5da3c6cae85e79175ed2e225392451ef8b06a",
+    "scripts/backend/governance345_collector_bridge.py": "869cbf05ebf6e2774e7202758f86d0fe0c464cfb8f516c8e8ffc8d89b6185b99",
+    "scripts/backend/governance345_collector_bridge.test.py": "4296aa34e406051a458ddbf5796fa59001bdf18dfbb0e9c7ef1ec3b4e507bca5",
+    "scripts/backend/governance345_managed_sequence.py": "2b2929868bcebdd17540c27ed7f1a4cfb16c45ec93b357dafa8fb1cdc92bc73b"
+  },
+  "source_closure_files": 92,
+  "maximum_browser_child_seconds": 180,
+  "reserved_observation_seconds": 60,
+  "child_budget_from_current_original_handoff": true,
+  "private_stdin_handoff": true,
+  "fixed_Node_command": true,
+  "sanitized_child_environment": true,
+  "bounded_original_process_group_retirement": true,
+  "RPC_retirement_preserves_successful_collectors_for_health": true,
+  "automatic_retry": false,
+  "synthetic_Node_stdin_and_timeout_probes": 2,
+  "fixed_Node_entrypoint_refusal_qualified": true,
+  "managed_positive_boundaries_modeled": true,
+  "new_ordinary_browser_checks": 0,
+  "actual_managed_sequence_executions": 0,
+  "actual_managed_product_acceptance": false,
+  "execution_ready": false,
+  "source_scan": {
+    "files": 7,
+    "raw_findings": 0,
+    "new_sensitive_findings": 0,
+    "read_errors": 0,
+    "escapes": 0,
+    "scanner_rules_changed": false
+  },
+  "references": {
+    "Python": {
+      "path": "/private/tmp/family-governance345-browser-child-review-4e8a4146cc/python-tests.json",
+      "sha256": "56242b12ac9659722ef99b2cf68c68223ac977653eed38006db3ba4ddaf89d6d"
+    },
+    "Node": {
+      "path": "/private/tmp/family-governance345-browser-child-review-4e8a4146cc/node-tests.json",
+      "sha256": "22575da5182fda003f6a6c5a65b5d5cb8e8b263cb4415d3d3419ac36e1f22b87"
+    },
+    "source": {
+      "path": "/private/tmp/family-governance345-browser-child-review-4e8a4146cc/source-files.json",
+      "sha256": "361532da1e9f46a94c011249b1987ebf6df570a95f12bf6d435ea91e872dcab3"
+    },
+    "source_closure": {
+      "path": "/private/tmp/family-governance345-browser-child-review-4e8a4146cc/source-closure.json",
+      "sha256": "773bd30dddd092af3629eecbb995c2d3b851e135e42cd24458121f3515058701"
+    },
+    "verification": {
+      "path": "/private/tmp/family-governance345-browser-child-review-4e8a4146cc/verification.json",
+      "sha256": "d1381144dba8bf2fcb4655fb2d0e65727f93859afe5e8cfb365e84c0b0903dd0"
+    },
+    "source_scan": {
+      "path": "/private/tmp/family-governance345-browser-child-review-4e8a4146cc/source-scan.json",
+      "sha256": "f48e22dee59c4effd740a90572ed7e9823d4225bd33df0347d91fe9ea0efeb50"
+    },
+    "source_scan_review": {
+      "path": "/private/tmp/family-governance345-browser-child-review-4e8a4146cc/source-scan-review.json",
+      "sha256": "c9e16feeeb3f67ed58516adab1b3b1805588e792040f282c2bc203e15cc76bd4"
+    },
+    "last_reserve_regression": {
+      "path": "/private/tmp/family-governance345-browser-child-review-4e8a4146cc/final-reserve-regression.json",
+      "sha256": "1c441232795c706a656b2b64943ceae5e5f6425d9f170a7d16e20ac7aa451ff2"
+    },
+    "previous_source_owned_browser_verification": {
+      "path": "/private/tmp/family-governance345-tracking-review-66e67e349/final-verification.json",
+      "sha256": "8ce38ea3b77e025518738f97918c23108b919e556ae144c6dcd8b7e2bf1e47b5"
+    },
+    "previous_source_archive_completion": {
+      "path": "/private/tmp/family-governance345-tracking-review-66e67e349/completion.json",
+      "sha256": "55c7d7b1b88c919a216b78100fc1d96ce4721f6d666e212aac32eec0a5896d4a"
+    }
+  },
+  "notes": [
+    "The existing original sequence now exposes one fixed browser launch method. It takes the exact concrete bound collectors from its active producer and requires the original observation credential owner for that same cohort. Cached-password mode, changed handoff, duplicate owners, another active producer, reused outputs or source/tool drift cannot launch this path.",
+    "Only the already supplied private preview lease, closed transport description, same-run loopback capability, exact native contexts and browser input path go to the fixed Node child through private stdin. No database password or service/management/worker token goes to that child. The process has a sanitized environment, private-input path/permission/plan checks, no caller command or environment override, discarded stdout/stderr and generic refusal text. The source closure includes both new entrypoints.",
+    "The parent computes its process deadline from the current credential owner remaining budget with sixty seconds reserved for follow-up observation. The child admits at most 180 seconds and receives an independent timer. Startup, stdin transfer, execution, result validation and RPC retirement all remain inside the original parent deadline. The health reserve is rechecked after loopback shutdown. No credential renewal, release deadline extension or retry is added.",
+    "The Node entrypoint composes the existing factory transport, closed collector bridge, media/retention effects, independently bound participant observer and concrete ordinary launcher. Primary and participant native source manifests stay separate. Managed raw flow validation remains mandatory after exact child bytes/run/source/receipt checks; owned observations cannot be relabeled. No hosted product acceptance is granted by a child receipt.",
+    "One fresh process group is created per attempt. Timeout, nonzero exit, lost/missing/altered receipt, input mutation, invalid observations, late result or unconfirmed shutdown refuses completion. The parent retires the whole original process group, including descendants after its leader exits, and closes collectors on failure. A successful RPC shutdown revokes its capability while preserving completed collectors for the next fresh health step. The complete operator callback must still own final health and cleanup.",
+    "All 1,358 focused checks pass: 1,091 Python across 44 files and 267 Node across 14 files, 58 additional checks. The actual Python-to-Node stdin process and actual stalled Node termination are exercised with explicitly modeled positive managed collectors/result validation. The actual fixed Node entrypoint refuses an invalid private handoff with redacted output before any hosted request. Negative checks cover late replies, source/tool/input drift, reused results, budget exhaustion before dispatch and after RPC retirement, unsafe input paths/permissions, original producer/handoff mismatch, concurrent/repeated attempts and independent cleanup.",
+    "The full 44-file Python regression selection passed before the final reserve tightening. Its directly affected 34-test child file was rerun afterward; the 43 unchanged test-file results are preserved. All fourteen Node test files pass against the final Node sources. Seven source/test files have no private-material scan finding; scanner rules are unchanged.",
+    "No fresh ordinary website browser cohort or complete managed entrypoint is claimed in this batch. The earlier 76 owned browser checks remain qualified only against their recorded prior source, with original receipts and archive preserved. Private preview lease setup, QA/ordinary-participant setup, sharing setup delivery and whole-callback qualification remain open. No website build, source publication, Supabase or Access change, hosted request, scheduler or deployment occurred."
+  ],
+  "actions": {
+    "hosted_business_writes": false,
+    "hosted_private_data_reads": false,
+    "hosted_credentials_issued": false,
+    "Supabase_migrations": false,
+    "hosted_Edge_deployment": false,
+    "hosted_QA_reactivation": false,
+    "Cloudflare_Access_changes": false,
+    "Worker_upload": false,
+    "Worker_activation": false,
+    "website_rebuild": false,
+    "source_published": false,
+    "scheduler_activated": false
+  },
+  "user_outside_chat_action_needed": false,
+  "next": "B05d3c4c2b: finish the original-operator callback using the connected bounded browser child, observation credential owner, tracking owner, sequence, collectors, media/retention effects and finalizer. Bind the private preview lease and QA/ordinary-participant setup, complete sharing setup delivery, and qualify all four actual cohorts plus health within the original handoff budgets. The whole callback and cleanup must pass before B05d3c4c3 actual hosted/default-transport and protected-preview acceptance with fresh recovery/preimages and the admitted backend window. Keep345 inactive and TREK v5.2.2/native deferred."
+}

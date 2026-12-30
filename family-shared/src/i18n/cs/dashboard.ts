@@ -1,6 +1,8 @@
 import type { TranslationStrings } from '../types';
 
 const dashboard: TranslationStrings = {
+  'dashboard.confirm.copy.guest.people':
+    'Členové rodiny zůstávají propojení. Každý host se zkopíruje samostatně pro novou cestu. Účast a cestující v rezervacích zůstanou zachováni.',
   'dashboard.confirm.copy.removal.omits': 'Osobní přiřazení, účtenky, platby, silniční trasy, prohlídky a Deník.',
   'dashboard.confirm.copy.removal.history':
     'Dřívější odstranění výdajů a jejich posouzení se uchovávají jako neměnná historie zdroje. Neprovádějí se znovu.',

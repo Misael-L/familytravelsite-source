@@ -1,0 +1,190 @@
+{
+  "format": "family.current343-fresh-recovery-refresh22.v1",
+  "complete": true,
+  "source_commit": "d5e22048889941c4198694aa1d0167cc1ed8b773",
+  "source_files": 897,
+  "qualified_source_manifest": {
+    "path": "/private/tmp/family-recovery343-refresh-c19c4522c185/qualified-source.json",
+    "sha256": "78729cb3b4e9be236764e9854936b424f8cd2914cceed9ca63edd248302b58a5"
+  },
+  "all_local_owners_closed": true,
+  "verified_recovery": {
+    "format": "family.current343-fresh-recovery-verified.v1",
+    "complete": true,
+    "source_commit": "d5e22048889941c4198694aa1d0167cc1ed8b773",
+    "capture_proof": {
+      "path": "/private/tmp/family-governance343-capture-3c5da4e315f5d7bb/fresh-capture-proof.json",
+      "sha256": "90ba7818401bda13abc143f485d5efb493b37196a206cfe613861a04a383ba6e"
+    },
+    "recovery_proof": {
+      "path": "/private/tmp/family-governance343-original-recovery-9d9d94dbc3aa359b/proof.json",
+      "sha256": "ca4c6ba78dcdad9e9c9b8bd434707c897e97ae8b1b61fb72c4f650e86898674e"
+    },
+    "backup_destination": "/Volumes/FamilyTravel Backup/pre-files249-cutover-20261204/recovery-99af468ab48200b5ea666ec108a8d11e",
+    "database_dump_sha256": "3b2d3df68f76e055bfcb4fa761cba5ba09718301ef25aaaaee4767205cde972e",
+    "schema": 343,
+    "target": 345,
+    "source_files": 897,
+    "restore_source_files": 412,
+    "preservation_phases": 15,
+    "migrations": [
+      {
+        "schema": 344,
+        "forced_failure_atomic": true,
+        "unused_return_exact": true,
+        "originals_preserved": true
+      },
+      {
+        "schema": 345,
+        "forced_failure_atomic": true,
+        "unused_return_exact": true,
+        "originals_preserved": true
+      }
+    ],
+    "private_media": {
+      "objects": 77075,
+      "bytes": 30091770717,
+      "every_original_written_and_reread": true,
+      "metadata_bijection": true,
+      "peak_detached_file_bytes": 189878371,
+      "bulk_Storage_HTTP_restore_qualified": false
+    },
+    "roles": {
+      "roles": 32,
+      "memberships": 22,
+      "only_local_CLI_expiry_model_excepted": false
+    },
+    "sequences": {
+      "archived_sequences_unchanged": 7
+    },
+    "snapshot_exported_at": "2026-12-22T01:06:48.316337+00:00",
+    "snapshot_age_seconds": 833.829408,
+    "maximum_reuse_seconds": 21600,
+    "freshness_checked_at": "2026-12-22T01:20:42.145745+00:00",
+    "new_full_capture": true,
+    "previous_checkpoints_preserved": 327,
+    "protected_containers": 286,
+    "protected_volumes": 141,
+    "owned_fixture_removed": true,
+    "temporary_raw_SQL_absent": true,
+    "proof_sha256": {
+      "/private/tmp/family-governance343-capture-3c5da4e315f5d7bb/fresh-capture-proof.json": "90ba7818401bda13abc143f485d5efb493b37196a206cfe613861a04a383ba6e",
+      "/private/tmp/family-governance343-original-recovery-9d9d94dbc3aa359b/proof.json": "ca4c6ba78dcdad9e9c9b8bd434707c897e97ae8b1b61fb72c4f650e86898674e",
+      "/private/tmp/family-governance343-original-recovery-9d9d94dbc3aa359b/cleanup-proof.json": "8cb7e0eb58568e56ff88ce5661e53e3ebe88cdd238d109f2c8fd1c379e792170",
+      "/private/tmp/family-recovery343-refresh-c19c4522c185/sealed-capture.json": "0c122770ed4432cf581b2bb93877ead11893d322fb2d06c74b3017478933c0b5"
+    },
+    "original306_replay": false,
+    "managed_platform_restore_qualified": false,
+    "post_use_downgrade_qualified": false,
+    "actual_managed_entrypoint_exercised": false,
+    "source_published": false,
+    "hosted_writes": false,
+    "execution_ready": false,
+    "user_manual_action_required": false
+  },
+  "preserved_recovery_proofs": {
+    "complete": true,
+    "destination": "/Volumes/FamilyTravel Backup/pre-files249-cutover-20261204/recovery-99af468ab48200b5ea666ec108a8d11e/qualified-recovery343",
+    "files": 30,
+    "bytes": 238812,
+    "manifest_sha256": "aebe1b158a1984b4ac2811a588bbdf0ed0d0422e9994297ca0acbab491c06838",
+    "new_full_backup_and_previous_generations_unchanged": true,
+    "previous_checkpoint_receipts_preserved": 327,
+    "database_or_media_copy": false,
+    "execution_ready": false
+  },
+  "recovery_descriptor": {
+    "path": "/private/tmp/family-recovery343-refresh-c19c4522c185/recovery-descriptor.json",
+    "sha256": "cfe52f938fbe7dd044ed774691d98e7a1dce1999c16a2be467ad90981d3f6272"
+  },
+  "snapshot_exported_at": "2026-12-22T01:06:48.316337+00:00",
+  "expires_at": "2026-12-22T07:06:48.316337+00:00",
+  "original_snapshot_clock_not_extended": true,
+  "prior_recovery_anchor": {
+    "current_recovery_descriptor": "/private/tmp/family-recovery343-after21-60d93eb45add/recovery-descriptor.json",
+    "current_recovery_verified": "/private/tmp/family-recovery343-after21-60d93eb45add/verified-recovery.json",
+    "current_recovery_snapshot_exported_at": "2026-12-21T19:02:54.271971+00:00",
+    "current_recovery_expires_at": "2026-12-22T01:02:54.271971+00:00"
+  },
+  "prior_capture_generations_preserved": 21,
+  "current_full_generation_count": 22,
+  "prior_checkpoint_receipts_preserved": 327,
+  "read_only_authority": {
+    "observed_at": "2026-12-22T01:03:14.872513+00:00",
+    "project_healthy": true,
+    "owner_count": 1,
+    "all_owners_MFA_enabled": true,
+    "management_credential_available": true,
+    "management_credential_retained": false,
+    "hosted_writes": false,
+    "execution_ready": false,
+    "Auth": {
+      "password_hibp_enabled": true,
+      "mfa_totp_enroll_enabled": true,
+      "mfa_totp_verify_enabled": true
+    },
+    "complete": true,
+    "credential_copies_cleared": true
+  },
+  "pre_capture_readiness": {
+    "complete": true,
+    "observed_at": "2026-12-22T01:04:04.240316+00:00",
+    "credential_issuances": 1,
+    "read_only": true,
+    "QA_reactivated": false,
+    "hosted_configuration_changes": 0,
+    "execution_ready": false,
+    "verified_TLS": true,
+    "normal_schema": 343,
+    "maintenance_absent": true,
+    "QA_disabled": true,
+    "QA_sessions": 0,
+    "catalog_bookends_equal": true,
+    "objects": 77075,
+    "media_bytes": 30091770717,
+    "native_process_retired": true,
+    "credential_copies_cleared": true
+  },
+  "post_capture_readiness": {
+    "complete": true,
+    "observed_at": "2026-12-22T01:15:32.682283+00:00",
+    "credential_issuances": 1,
+    "read_only": true,
+    "QA_reactivated": false,
+    "hosted_configuration_changes": 0,
+    "execution_ready": false,
+    "verified_TLS": true,
+    "normal_schema": 343,
+    "maintenance_absent": true,
+    "QA_disabled": true,
+    "QA_sessions": 0,
+    "catalog_bookends_equal": true,
+    "objects": 77075,
+    "media_bytes": 30091770717,
+    "native_process_retired": true,
+    "credential_copies_cleared": true
+  },
+  "advisory_groups_unchanged": true,
+  "launcher_import_failure_before_any_capture": {
+    "complete": true,
+    "failed_before_capture_stage_creation": true,
+    "credential_issued": false,
+    "backup_started": false,
+    "launcher_uses_module_execution": true,
+    "production_source_unchanged": true
+  },
+  "source_implementation_unchanged": true,
+  "previous_implementation_qualification": {
+    "path": "/private/tmp/family-counter-validation-039dc3a57e57/qualification.json",
+    "sha256": "5f33ba9fdd0ec5f19d796ee83fb39463ed8b9e9106ec6c1460e694c0e36cbc6e"
+  },
+  "hosted_business_changes": false,
+  "QA_reactivated": false,
+  "hosted_new_original_dispatched": false,
+  "managed_product_flows": 0,
+  "source_published": false,
+  "production_frontend_activation": false,
+  "execution_ready": false,
+  "user_manual_action_required": false,
+  "recorded_at": "2026-12-22T01:22:49.493005+00:00"
+}

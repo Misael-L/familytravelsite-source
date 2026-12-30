@@ -1,3 +1,4 @@
+import { tripPeopleReadSelected } from '../../integrations/family/tripPeopleReadQualification'
 import { DEFAULT_PERMS, type SharePerm } from './tripLinkContract'
 export type { SharePerm } from './tripLinkContract'
 import { usePublicTripLink, useInviteTripLink } from './useTripLinks'
@@ -48,7 +49,8 @@ export function useTripMembers({ isOpen, tripId, onClose, onMembersChanged }: {
   onMembersChanged?: () => void
 }) {
   const { capture, data, allUsers, loading, loadMembers } = useMemberRoster(tripId, isOpen, onMembersChanged)
-  const own = memberActions(capture, isOpen)
+  const memberManagementEnabled = !tripPeopleReadSelected() && data?.management_enabled !== false
+  const own = memberActions(capture, isOpen && memberManagementEnabled)
   const [selectedUserId, setSelectedUserId] = useStayState(capture, '')
   const [adding, setAdding] = useStayState(capture, false)
   const [removingId, setRemovingId] = useStayState<number | null>(capture, null)
@@ -184,9 +186,10 @@ export function useTripMembers({ isOpen, tripId, onClose, onMembersChanged }: {
   const guests = data ? data.members.filter(m => m.is_guest) : []
 
   return {
-    user, loading, realMembers, guests, allUsers, availableUsers,
-    isCurrentOwner: !!data?.owner && data.owner.id === user?.id,
-    canManageMembers: can('member_manage', trip),
+    user, loading, realMembers, guests, allUsers, availableUsers, memberManagementEnabled,
+    refreshMembers: () => loadMembers(true),
+    isCurrentOwner: memberManagementEnabled && !!data?.owner && data.owner.id === user?.id,
+    canManageMembers: memberManagementEnabled && can('member_manage', trip),
     canManageShare: can('share_manage', trip),
     selectedUserId, setSelectedUserId, adding, add,
     transferringId, transfer, removingId, remove,

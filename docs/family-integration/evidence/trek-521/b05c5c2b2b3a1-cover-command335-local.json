@@ -1,0 +1,134 @@
+{
+  "format": "family.b05c5c2b2b3a1-cover-command335-local.v1",
+  "unit": "B05c5c2b2b3a1",
+  "date": "2026-12-10",
+  "status": "local_tested",
+  "source_commit": "0167ba90c1d41b4f88dc974c05996dfdd955eaf3",
+  "execution_branch": "codex/fx-export-recovery",
+  "active_worktree": "/Users/Misael/.codex/worktrees/family-fx-export-recovery/FamilyTravelSite",
+  "local_schema": 335,
+  "production_schema_last_qualified": 306,
+  "new_migrations": 0,
+  "local_archive_version_unchanged": 28,
+  "source_sha256": {
+    "client/src/integrations/family/coreHttpsPlannerPackingBoundary.ts": "5d04230b6a369cb4dc7fe84dd605b35dfbabb9cb6612aa2b2845c5806ac80fba",
+    "client/src/integrations/family/tripCoverCommand.live.test.ts": "ff340ca022cbe044c103413fa142fa3a2863516c4bd0c56459f7b8b2ec211ec9",
+    "client/src/integrations/family/tripCoverCommandContract.test.ts": "8660a0d57d5bb7d50349fbdfb9e72ebb371fa3e146e736a0ee0f8c52cfc6a833",
+    "client/src/integrations/family/tripCoverCommandContract.ts": "936a2074e6a8a53efdf9a7e4816e42b19e0df8a5fbdbb045ec5600907f5f2e83",
+    "client/src/integrations/family/tripCoverCommandQualification.ts": "ca48f2eb4fb39454d8af1581217e1b6551b9bad12abe0ce29d2d386330ff2568",
+    "client/src/integrations/family/tripCoverRpc.test.ts": "a42557743b6ce165f2ad2aaab8ac403015241c45524475ec8b1651fff03ceca6",
+    "client/src/integrations/family/tripCoverRpc.ts": "abe1b5f838da3eab75bf10e838c440cd452aa3100addcbba329f1dbb2cfd5a27",
+    "client/src/integrations/family/tripCoverRpcContract.ts": "5e2f2a9576cd22f0c4098e0ec79c88e5930949946d6c9c8229a09d6697185665",
+    "client/src/integrations/family/tripCoverSdkBoundary.test.ts": "210ba338b50ce60ae27ed4c998e17e40ffe52418120b5aa1bc3c1844cd5c2d9e",
+    "client/src/integrations/family/tripCoverSdkBoundary.ts": "b7b1c547718385205b94b27003484a4b76f71872a32542b4f2d3f818e60d2a9e",
+    "supabase/tests/cover_command_sdk335_qualification.py": "b5098e2d402d2a1ea7395d61aa3dba82406abb68dc2a06ce2897207160569fb2"
+  },
+  "architecture": [
+    "A separate strict v2 command/context/acknowledgement/outcome grammar preserves the immutable provider fact ID and metadata hash alongside the exact observed cover hash, Trip revision and original actor/session scope. Clear/remote/private upload grammars remain distinct. Inputs are copied before asynchronous review hashing; outputs are deeply frozen. Provider display URLs, author fields and observation digests are validated without network fetches.",
+    "Context/save/outcome dispatch uses only the three named v2 APIs with exact bounded arguments. The existing primary SDK boundary applies the new local-only opt-in; read mode permits observation and outcome discovery while writes and cancellation require write mode. Upload target APIs and direct upload saves are refused. Typed upload originals/outcomes can be parsed for recovery; a v2 inspected binary upload path is a separate unqualified unit.",
+    "One exact request captures SDK/client/source, host owner and current Auth/session before and after work and parsing. Recovery permits only the original actor/Family/Person/Trip with a successor private session; a successor cannot resend the old original. There is no automatic retry, v1 fallback or revision rebase. Known v1 functions, command grammar, local journal/image store and known receipt recovery remain unchanged.",
+    "External acknowledgements bind the requested fact ID even when cancelled, unlike the always-null cancelled file selection. Revision/terminal/session fields are checked. SQL enforces immutable full-fact integrity and changed/no-op semantics; the compact original does not contain the entire provider fact, so the client requires current-state confirmation and does not infer provider equality from an image URL.",
+    "The current v1 retention grammar is deliberately not widened in this unit. Exact-original/archive support and cold recovery must be qualified before v2 editor/picker wiring. No schema table, index, trigger, grant or managed archive dialect changed; this is a local typed protocol/SDK qualification."
+  ],
+  "validation": {
+    "unit_tests_passed": 376,
+    "unit_tests_skipped": 0,
+    "actual_local_service_checks": 10,
+    "service_checks": [
+      "exact335_without_original_Family_Auth_or_media",
+      "genuine_SDK_primary_boundary_Auth_REST_and_successor_recovery",
+      "all_five_typed_client_original_hashes_and_acknowledgements_match_SQL",
+      "legacy_v1_originals_remain_byte_identical",
+      "same_image_credit_revision_preserved_without_duplicating_provider_facts",
+      "undated_days_and_private_Storage_untouched",
+      "all_synthetic_private_sessions_retired",
+      "all_six_temporary_grants_retired_and_exact_catalog_restored",
+      "security_advisers_add_no_findings",
+      "all_frozen_sources_and_protected_source_metadata_preserved"
+    ],
+    "actual_client_checks": [
+      "exact_provider_fact_hash_selected_and_current_context_verified",
+      "same_fact_noop_preserves_revision_and_original",
+      "same_image_with_changed_credit_is_a_new_selection",
+      "known_v1_receipt_recovers_after_v2_selection",
+      "stale_review_refuses_without_rebase",
+      "SQL_refuses_wrong_immutable_fact_hash",
+      "lost_reply_recovers_exact_original_without_resend",
+      "explicit_cancellation_is_terminal_and_retains_fact_identity",
+      "primary_read_mode_does_not_promote_save_or_cancellation",
+      "server_revoked_session_refuses_despite_intact_SDK_cache",
+      "successor_recovers_v1_and_v2_without_rewriting_original_session",
+      "unqualified_profile_refuses_before_authenticated_request"
+    ],
+    "actual_HTTP_calls": 31,
+    "exact_client_command_hashes_and_acknowledgements_matching_SQL": 5,
+    "actual_service_proof": {
+      "path": "/private/tmp/family-cover-command335-7de183f68ec20f3f/proof.json",
+      "sha256": "39cf90e62df2c9f0f4906f0123e55aabf3e0a80b6c9626e3e8414aee57e1dec6"
+    },
+    "actual_client_proof": {
+      "path": "/private/tmp/family-cover-command335-7de183f68ec20f3f/client-proof.json",
+      "sha256": "5d99deaa9f0c79fc6b338866b8b7a587c0c6b80b9dd75deae890b0f0ebef6a6d"
+    },
+    "legacy_v1_original_rows_unchanged": true,
+    "same_URL_changed_credit_and_same_fact_noop_qualified": true,
+    "local_archive_and_existing_journal_unchanged": true,
+    "full_client_TypeScript": true,
+    "scoped_strict_protocol_TypeScript": true,
+    "strict_configuration": {
+      "path": "/private/tmp/cover-command335-strict-tsconfig.json",
+      "sha256": "3139ffb48be48e773b381b522e5342ebaa589f3b4e3bacbf08d3599fb7cb2e89"
+    },
+    "lint_errors": 0,
+    "lint_warnings": 13,
+    "logs": {
+      "unit_tests": {
+        "path": "/private/tmp/cover-command335-unit-final.log",
+        "sha256": "4244f17999446f86cd4e419a92a01b2a10b1b224ee9e173561eb6d04c44f77bd"
+      },
+      "full_client_TypeScript": {
+        "path": "/private/tmp/cover-command335-client-ts-final.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "strict_protocol_TypeScript": {
+        "path": "/private/tmp/cover-command335-strict-ts-final.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "lint": {
+        "path": "/private/tmp/cover-command335-lint-final.log",
+        "sha256": "9e2f26a3a5935c7fb2809e3bc856484b6409a1441c5397b7ac06d7499648b7fe"
+      }
+    },
+    "source_scan": {
+      "path": "/private/tmp/family-cover-command335-code-source-scan.json",
+      "sha256": "f322c9d8db240c2ca1faa97962fbf7381ac7073bc3d2e9c2d4aa28a736437454"
+    },
+    "temporary_fixture_grants_retired": 6,
+    "synthetic_sessions_remaining": 0,
+    "synthetic_credentials_removed": true,
+    "owned_services_removed": true,
+    "protected_containers_preserved": 286,
+    "security_advisers_before": 1,
+    "security_advisers_after": 1
+  },
+  "qualification_limits": [
+    "The genuine installed SDK used real local GoTrue/MFA and REST plus the real primary fetch guard. Owned client/source/native getters and the synthetic primary mode are injected. This is not a compiled website/editor or durable local journal acceptance.",
+    "The first completed service pass is preserved as an unpromoted proof. Its subsequent lint/type review corrected the equivalent author control-character expression and two unit-test declarations/casts. Final fresh services qualify every exact committed source byte; no predecessor proof is substituted.",
+    "Six exact application grants were temporary in the disposable fixture only. The routine catalog matches its closed335 baseline after retirement; all synthetic sessions and owned services/credentials are removed, with original protected source metadata unchanged. No provider image/API request or actual Family/Auth/media data is used."
+  ],
+  "local_protocol_SDK_qualified": true,
+  "request_admission_default_closed": true,
+  "hosted_execution_admission_enabled": false,
+  "durable_v2_journal_qualified": false,
+  "v2_upload_Edge_qualified": false,
+  "picker_New_Trip_edit_qualified": false,
+  "provider_tracking_qualified": false,
+  "compiled_product_acceptance": false,
+  "production_qualified": false,
+  "hosted_changes": false,
+  "Cloudflare_changes": false,
+  "source_published": false,
+  "provider_network_calls": 0,
+  "backup_drive_changes": false,
+  "next": "B05c5c2b2b3a2: extend versioned exact-original retention and offline recovery to v2 cover commands, preserving all known v1 originals, immutable request/session/fact hashes, local-before-send withdrawal and attempted/cancellation/terminal markers. The current metadata journal/image reader accepts only v1 grammar. Use an explicit versioned archive/original contract so older clients preserve unsupported v2 data; evaluate archive29 while retaining all28 domains and existing content-addressed image bytes. Qualify cold reopen, identity/source changes, lost replies, successor discovery/cancellation, original-work export and intact queue/byte evidence without sending v2 through a v1 path. Then B05c5c2b2b3b v2 inspected upload Edge;3c verified picker/New Trip and reviewed edit integration;3d durable provider tracking;3e compiled desktop/phone cover acceptance. Public eligibility/credited hotlinks, invitations, reviewed sharing, combined governance and fresh recovery/coordinated rollout remain before B06. Production remains last-qualified306;307\u2013335 are local. TREK v5.2.2/native remains deferred. No outside-chat action is needed now."
+}

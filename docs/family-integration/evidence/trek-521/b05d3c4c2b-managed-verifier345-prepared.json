@@ -1,0 +1,103 @@
+{
+  "format": "family.governance345-managed-verifier-preparation.v1",
+  "unit": "B05d3c4c2b",
+  "unit_complete": false,
+  "component": "correct_managed_validation_for_child_completion_and_final_health",
+  "component_status": "fixed_six_nonmetadata_consumers_and_focused_regressions_qualified",
+  "source_commit": "1214b607921a8b475504fa8eb6e6519802211f23",
+  "focused_tests": 1371,
+  "Python_tests": 1104,
+  "Node_tests": 267,
+  "additional_checks": 13,
+  "Python_test_files": 44,
+  "Node_test_files": 14,
+  "source_files": {
+    "scripts/backend/governance345_browser_child.py": "ba58a5a1a5a494314905cccabd4a91282b5696eda64f366fde9c590c1d7d32bf",
+    "scripts/backend/governance345_browser_child.test.py": "c3bba91a246c3410e98de5f394e8a60747aebf9ce73a9f84a07fe90f96a1c30d",
+    "scripts/backend/governance345_managed_collectors.py": "0e7e8bcfb60848441915d1098355d4fb1aecc6959e5be4a822b99cca550fc08b",
+    "scripts/backend/governance345_managed_collectors.test.py": "9e08505465732fe15b4980cb09aef74ed7525f715bef7b4f20574433e81b050b"
+  },
+  "source_closure_files": 92,
+  "pre_fix_paths_reproduced": 6,
+  "corrected_nonmetadata_child_paths": 3,
+  "corrected_nonmetadata_health_paths": 3,
+  "raw_owned_cohorts_reopened": 4,
+  "actual_owned_raw_observations_refused_as_managed": 4,
+  "original_owned_browser_checks_reopened": 76,
+  "new_ordinary_browser_runs": 0,
+  "managed_positive_native_and_raw_proof_boundaries_modeled": true,
+  "actual_managed_sequence_executions": 0,
+  "actual_managed_product_acceptance": false,
+  "execution_ready": false,
+  "source_scan": {
+    "files": 4,
+    "raw_findings": 0,
+    "new_sensitive_findings": 0,
+    "read_errors": 0,
+    "escapes": 0,
+    "scanner_rules_changed": false
+  },
+  "references": {
+    "Python": {
+      "path": "/private/tmp/family-governance345-managed-verifier-review-71fee9b6a3/python-tests.json",
+      "sha256": "acfc089b5529cd13c2eb5bdcb86c5f7e098286b5bded3f96614679303b507b7b"
+    },
+    "Node": {
+      "path": "/private/tmp/family-governance345-managed-verifier-review-71fee9b6a3/node-tests.json",
+      "sha256": "aa58c567de4aca5a7b99c352f5c8963c639acdfdb40e0479c1084684de714eb3"
+    },
+    "source": {
+      "path": "/private/tmp/family-governance345-managed-verifier-review-71fee9b6a3/source-files.json",
+      "sha256": "cfdedd7fbe8538f3bd851ff35520f3d33da6bd70c83af2d9eff1d3958f551ecd"
+    },
+    "source_closure": {
+      "path": "/private/tmp/family-governance345-managed-verifier-review-71fee9b6a3/source-closure.json",
+      "sha256": "f162a13d171a1f77854e0153001e0975a8b8ef18fd7cd65f729a51f20a038f98"
+    },
+    "verification": {
+      "path": "/private/tmp/family-governance345-managed-verifier-review-71fee9b6a3/verification.json",
+      "sha256": "39af7b1d2b36df2180705825e28d8b0b1e2ad514fe45b661c3bd5fff8e96442c"
+    },
+    "source_scan": {
+      "path": "/private/tmp/family-governance345-managed-verifier-review-71fee9b6a3/source-scan.json",
+      "sha256": "16fe7ea8681130dc82affa4d86827e8728d750236b2c1416d9d4624b3c53a52b"
+    },
+    "source_scan_review": {
+      "path": "/private/tmp/family-governance345-managed-verifier-review-71fee9b6a3/source-scan-review.json",
+      "sha256": "e0e41001e916a3505cfe579d01edcd2b8e484e611e2688b0339b587bb8957e3e"
+    },
+    "baseline_six_path_reproduction": {
+      "path": "/private/tmp/family-governance345-managed-verifier-review-71fee9b6a3/baseline-regression.json",
+      "sha256": "1684acdcd7ecf4e59718e49aba62ef1177c3480fd68c5fbb08a9d637c5a8dc94"
+    },
+    "four_owned_raw_refusals": {
+      "path": "/private/tmp/family-governance345-managed-verifier-review-71fee9b6a3/owned-managed-refusals.json",
+      "sha256": "168c4652e7b3527709e407dd39b319b8861b283c545e23ecf3c6018a4ce66663"
+    }
+  },
+  "notes": [
+    "The next setup review found an actual prerequisite defect in previously prepared code: both the fixed browser-child completion and the managed collectors final-health path invoked flow.verify(..., managed=True) for every cohort. Metadata supports that signature, but cover, sharing and recovery deliberately reserve verify for owned-only evidence and expose a separate verify_managed entrypoint. Genuine managed observations for those three cohorts would fail before the correct validator.",
+    "A closed four-cohort helper now selects metadata.verify(..., managed=True) or the existing cover/sharing/recovery.verify_managed wrapper. Both consumers use this same selection. No environment flag, owned-only wrapper, strict raw validator, scope check, transport rule or product admission is relaxed. Invalid managed proof still fails with no owned fallback.",
+    "The new regressions exercise each of the three nonmetadata child-completion paths and each corresponding final-health path through the actual managed public wrapper. Their native/provider and inner positive proof validation remain explicitly modeled. Additional cases cover metadata selection, unknown cohorts, closed owned wrappers, failure propagation without fallback, failure before health startup and refusal to leave a child completion after failed validation.",
+    "Preserved pre-fix methods from source 4ea63089c6a6aa3ca4d8029910a2321bb32dd407 fail all six new positive path tests with their exact owned-only rejection. Current methods pass. The baseline source bytes and expected-failure log are retained, with process reaping modeled in the same way as the current synthetic child unit harness.",
+    "The four prior raw owned cohorts were reopened without modifying them. Each still passes its full actual owned flow validator, and each is refused by the current managed helper. Those original 76 browser checks retain their source 781211256ad8f41299ec3d307934d474c7de86f6 qualification and original receipts; this is no new UI run, no evidence rebinding and no managed product acceptance.",
+    "All 1,371 focused checks pass (1,104 Python across 44 files and 267 Node across 14 files; 13 additional regressions). Four changed Python source/test files have no private-material scan finding; scanner rules are unchanged. The previous metadata success tests and generic negative guards did not cover the six nonmetadata consumers; the new tests directly cover them.",
+    "This priority fix precedes further setup integration. Private preview lease and QA/ordinary-participant setup, sharing setup delivery and full actual callback qualification remain open. No hosted request, QA reactivation, database migration, website rebuild, source publication, Edge/Access change, scheduling or deployment occurs in this batch."
+  ],
+  "actions": {
+    "hosted_business_writes": false,
+    "hosted_private_data_reads": false,
+    "hosted_credentials_issued": false,
+    "Supabase_migrations": false,
+    "hosted_Edge_deployment": false,
+    "hosted_QA_reactivation": false,
+    "Cloudflare_Access_changes": false,
+    "Worker_upload": false,
+    "Worker_activation": false,
+    "website_rebuild": false,
+    "source_published": false,
+    "scheduler_activated": false
+  },
+  "user_outside_chat_action_needed": false,
+  "next": "B05d3c4c2b: resume the original-operator callback using the corrected four-cohort managed verification, bounded browser child, observation credential owner, tracking owner, sequence, collectors, media/retention effects and finalizer. Bind the private preview lease and QA/ordinary-participant setup, complete sharing setup delivery, and qualify all four actual cohorts plus health within the original budgets. The complete callback and cleanup remain required before B05d3c4c3 actual hosted/default-transport and protected-preview acceptance with fresh recovery/preimages and the admitted backend window. Keep345 inactive and TREK v5.2.2/native deferred."
+}

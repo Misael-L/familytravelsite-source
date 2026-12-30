@@ -1,3 +1,4 @@
+import { isGlobalTripReadPath } from './tripReadRouting';
 import { bookingLifecycleProfileEnabled } from './bookingLifecycleProfile';
 import { completeBookingProfileEnabled } from './completeBookingProfile';
 import { completeFilesProfileEnabled } from './completeFilesProfile';
@@ -24,6 +25,7 @@ import type { FamilyHandler } from './transport';
 /** Only Trip-scoped planner contracts enter the private read/session boundary.
  * Authentication, public routes and account bootstrap remain on the application handler. */
 export function isPlannerRequest(path: string): boolean {
+  if (isGlobalTripReadPath(path)) return false;
   return (
     /^\/trips\/[^/]+(?:\/|$)/.test(path) ||
     /^\/(?:day-schedule|day-tints|map-markers|map-layers|trip-warnings)\/[^/]+$/.test(path) ||

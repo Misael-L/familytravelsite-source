@@ -1,0 +1,126 @@
+{
+  "format": "family.b05d3c4c2b.driver-hooks345-local.v1",
+  "unit": "B05d3c4c2b",
+  "parent": "B05d3c4c2",
+  "unit_complete": false,
+  "component": "metadata_driver_and_native_session_hooks",
+  "component_status": "local_tested",
+  "source_commit": "ce58eafff9789b8d813f12d902c485496737cbd0",
+  "date": "2026-12-12",
+  "verification": {
+    "focused_tests": 240,
+    "Node_guards": 97,
+    "native_reader_tests": 14,
+    "existing_admission_tests": 129,
+    "owned_SQL_checks": 6,
+    "owned_browser_hook_checks": 22,
+    "unchanged_session_chain_validator_profiles": 2,
+    "existing_browser_assertions_preserved": 28,
+    "source_sha256": {
+      "scripts/backend/governance345_browser_hooks.mjs": "f0f8b18b212868816dabafaaf37e4b9b0b8d7a9a8fb58b092609c90fd4bc5e31",
+      "scripts/backend/governance345_browser_hooks.test.mjs": "3a1e16d912f74556b5bd6d7c7051518e2026cacb71cebffe056dca280d6de309",
+      "scripts/backend/governance345_native_sessions.py": "cccd02bb30a1c8f317ac193d659271ad715fa7cca2aef2a752ae62d2093a8eae",
+      "scripts/backend/governance345_native_sessions.test.py": "7eeb1fa6c46daff34294356ac66eb74dd6dc59529efb5e5801b192dc853780fd",
+      "client/scripts/check-governance-app343-browser.mjs": "e67301b6f051764345762f1b65f127df1409bf7c5f1791e6a2df07a7f3f2ae19",
+      "supabase/tests/governance345_driver_hooks_qualification.py": "d592f45f787691d2d450c75ea0c5a4b170c60e43c7c7c05eba442366afbb1a1f",
+      "supabase/tests/governance345_driver_hooks_qualification.mjs": "96dd2086a3b2abc10281ca3a565149227598146a0d30d351bd32ee8650dac3eb"
+    },
+    "proof": {
+      "path": "/private/tmp/family-governance345-managed-driver-9375557dc1dc3518/run-final/qualification-proof.json",
+      "sha256": "2ad99a6a62d660686483d2f92aba9913beb3b4fb1ee526815b9b262d1eb8eb22"
+    },
+    "browser_proof": {
+      "path": "/private/tmp/family-governance345-managed-driver-9375557dc1dc3518/run-final/browser-hooks-proof.json",
+      "sha256": "11d274a8d1dfb2f89d7a006a13b9e05a02d9930ddea48394deb87dae62fb4be7"
+    },
+    "prior_operator_files_compared": 195,
+    "prior_operator_files_unchanged": 194,
+    "reviewed_changed_driver": [
+      "client/scripts/check-governance-app343-browser.mjs"
+    ],
+    "old_driver_bytes_preserved": true,
+    "syntax_format_and_diff_checks": true
+  },
+  "behavior": {
+    "metadata_driver_has_explicit_in_memory_managed_hooks": true,
+    "old_local_driver_path_preserved": true,
+    "Access_and_native_credentials_not_written_by_hooks": true,
+    "factory_and_nonce_bound_one_shot_launch": true,
+    "original_browser_API_requests_and_replies_preserved": true,
+    "QA_logout_uses_the_original_browser_POST": true,
+    "duplicate_logout_refused": true,
+    "source_bound_native_session_questions_only": true,
+    "fixed_QA_identity_and_pinned_primary_Target": true,
+    "native_transactions_read_only": true,
+    "current_session_honors_not_after": true,
+    "predecessor_requires_physical_absence": true,
+    "extra_QA_sessions_refused": true,
+    "desktop_requires_zero_sessions": true,
+    "phone_requires_one_live_session": true,
+    "native_reader_closes_its_owned_channel": true,
+    "async_native_retirement_awaited_once": true
+  },
+  "qualification": {
+    "synthetic_minimal_SQL_catalog": true,
+    "full_schema345_restored": false,
+    "synthetic_Auth_replies_and_browser_JWTs": true,
+    "frozen_legal_document_rendered_on_owned_desktop_and_phone": true,
+    "ordinary_Trip_App": false,
+    "actual_hosted_Auth": false,
+    "actual_managed_native_TLS": false,
+    "actual_product_business_readbacks": false,
+    "owned_PostgreSQL_network_disabled": true,
+    "owned_PostgreSQL_memory_limit_bytes": 536870912,
+    "owned_PostgreSQL_persistent_volume": false,
+    "owned_container_removed": true,
+    "all_retained_containers_preserved": 286,
+    "all_retained_volumes_preserved": 141,
+    "owned_browser_closed": true,
+    "temporary_TLS_keys_removed": true,
+    "cleanup_complete": true
+  },
+  "intermediate_attempts": {
+    "initial_sync_cleanup_pass_preserved": true,
+    "initial_browser_checks": 20,
+    "repeated_directory_failure_preserved": true,
+    "failure_scope": "Negative-launch test directory already existed; no product failure or hosted action",
+    "failed_attempt_cleanup_complete": true,
+    "final_run_uses_fresh_directory": true,
+    "no_failed_receipt_relabeled": true
+  },
+  "source_review": {
+    "raw_findings": 1,
+    "reviewed_mock_native_Target_fixture": 1,
+    "fixture_uses_synthetic_CA_password_and_mocked_channel": true,
+    "read_errors": 0,
+    "escapes": 0,
+    "scan_rules_unchanged": true,
+    "source_publication_admitted": false
+  },
+  "actions": {
+    "hosted_business_writes": false,
+    "hosted_Auth_or_native_queries": false,
+    "Supabase_migrations": false,
+    "hosted_QA_Auth_reactivation": false,
+    "Access_mutations": false,
+    "Worker_upload_or_activation": false,
+    "website_bytes_changed": false,
+    "source_published": false
+  },
+  "limits": [
+    "This qualifies metadata driver hooks and native session probe semantics locally, not the complete metadata/people App flow or a managed native TLS connection.",
+    "The SQL rehearsal uses a synthetic minimal catalog. It does not restore the full345 schema or prove its complete native controls. The production Reader requires the existing pinned verify-full Target/channel and actual native TLS; its local negative test refuses non-TLS replies.",
+    "Owned Chrome renders the frozen legal document with synthetic Auth replies and browser JWTs. Normal login, canonical business originals/readbacks, provider callbacks, sharing/participants and uncertain-recovery App acceptance remain pending.",
+    "Only the already admitted non-bundle driver changed among the195 prior files. Its28 ordinary assertions remain; earlier whole-product proofs remain historical and are not recounted as current-source App acceptance.",
+    "One raw source scan finding is retained in a mocked native Target test using synthetic CA/password data. No scanner suppression or source-publication admission was added."
+  ],
+  "sources": [
+    "https://supabase.com/docs/guides/auth/sessions"
+  ],
+  "managed_browser_acceptance": false,
+  "managed_product_acceptance": false,
+  "source_publication_admitted": false,
+  "execution_ready": false,
+  "user_outside_chat_action_needed": false,
+  "next": "B05d3c4c2b: implement genuine managed positive product producers and canonical business readbacks, beginning with the now-connected metadata/people driver. Qualify complete ordinary App flows rather than the owned legal-document hook fixture. Add cover/provider, sharing/participant and uncertain-recovery driver support while preserving local-only verifier guards and exact source/artifact/session bindings. Then B05d3c4c3 performs coordinated hosted backend and protected-preview product qualification. Reobserve native/provider/owner preimages and decide recovery freshness before the hosted306-to345 window. Publication/production stays B05d3d; final live normal-access/health/QA retirement stays B05d3e. Keep345 candidates inactive and TREK v5.2.2/native deferred. No outside-chat action is needed for the next implementation."
+}

@@ -1,6 +1,8 @@
 import { useEffect, useEffectEvent, useState } from 'react';
 import { useToast } from '../../components/shared/Toast';
 import type { Trip } from '../../types';
+import { FamilyNewTripDialog } from './FamilyNewTripDialog';
+import { FamilyTripMetadataDialog } from './FamilyTripMetadataEditor';
 import FamilyProposalVoteModal from './legacy/components/Trips/FamilyProposalVoteModal';
 import FamilyProposeTripModal from './legacy/components/Trips/FamilyProposeTripModal';
 import {
@@ -9,7 +11,9 @@ import {
   listOpenTripProposals,
 } from './legacy/data/supabase/tripProposals';
 import { TranslationProvider, useTranslation } from './legacy/i18n';
+import { newTripDialogSelected } from './newTripCommandQualification';
 import { familyAuthStore, familyFrontend } from './repository';
+import { tripMetadataEditorSelected } from './tripMetadataCommandQualification';
 type FamilyProposalDialogProps = {
   open: boolean;
   trip?: Pick<Trip, 'id'> | null;
@@ -29,6 +33,7 @@ function ProposalDialog({ open, trip, onClose, wideCreate }: FamilyProposalDialo
     personId = familyAuthStore((s) => s.personId);
   const [action, setAction] = useState<
     | { kind: 'create'; proposalId?: never; tripId?: never }
+    | { kind: 'published'; tripId: string; proposalId?: never }
     | { kind: 'edit' | 'vote'; proposalId: string; tripId: string }
     | null
   >(null);
@@ -59,6 +64,10 @@ function ProposalDialog({ open, trip, onClose, wideCreate }: FamilyProposalDialo
         const next = hubPencilAction(tripId, personId, indexOpenProposalsByTripId(proposals));
         if (!alive) return;
         if (next.kind === 'published') {
+          if (tripMetadataEditorSelected()) {
+            setAction({ kind: 'published', tripId });
+            return;
+          }
           reportPublished();
           return;
         }
@@ -79,6 +88,10 @@ function ProposalDialog({ open, trip, onClose, wideCreate }: FamilyProposalDialo
     onClose();
   };
   if (!open || !action) return null;
+  if (action.kind === 'create' && newTripDialogSelected())
+    return <FamilyNewTripDialog onClose={onClose} onSubmitted={submitted} />;
+  if (action.kind === 'published' && trip)
+    return <FamilyTripMetadataDialog key={trip.id} tripId={trip.id} phone={!wideCreate} onClose={onClose} />;
   return action.kind === 'vote' ? (
     <FamilyProposalVoteModal
       isOpen

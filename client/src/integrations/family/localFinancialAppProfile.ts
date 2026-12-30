@@ -4,6 +4,12 @@ import paymentsProfile from './localCostsApp302Profile.json';
 import authorProfile from './localCostsApp303AuthorProfile.json';
 import historyProfile from './localCostsApp303HistoryProfile.json';
 import costsProfile from './localCostsAppProfile.json';
+import coverProfile from './localTripCoverApp340Profile.json';
+import tripDiscoveryProfile from './localTripDiscoveryApp328Profile.json';
+import tripLinkProfile from './localTripLinkExportApp330Profile.json';
+import tripMetadataProfile from './localTripMetadataApp327Profile.json';
+import tripPeopleProfile from './localTripPeopleApp322Profile.json';
+import sharingProfile from './localTripSharingApp343Profile.json';
 /** Owned local whole-App qualification. This is configuration, never permission,
  * SQL admission, an alternate writer or a hosted release profile. */
 const qualifications = {
@@ -17,21 +23,33 @@ const fxQualifications = {
   VITE_FAMILY_EXPENSE_FX_RECOVERY_QUALIFICATION: 'local-original-v1',
 } as const;
 function selectedQualifications(profile: unknown) {
-  return profile === historyProfile.profile
-    ? historyProfile.qualifications
-    : profile === authorProfile.profile
-      ? authorProfile.qualifications
-      : profile === copyProfile.profile
-        ? copyProfile.qualifications
-        : profile === paymentsProfile.profile
-          ? paymentsProfile.qualifications
-          : profile === removalProfile.profile
-            ? removalProfile.qualifications
-            : profile === costsProfile.profile
-              ? costsProfile.qualifications
-              : profile === 'expense-fx-v1'
-                ? fxQualifications
-                : qualifications;
+  return profile === sharingProfile.profile
+    ? sharingProfile.qualifications
+    : profile === coverProfile.profile
+      ? coverProfile.qualifications
+      : profile === tripLinkProfile.profile
+        ? tripLinkProfile.qualifications
+        : profile === tripDiscoveryProfile.profile
+          ? tripDiscoveryProfile.qualifications
+          : profile === tripMetadataProfile.profile
+            ? tripMetadataProfile.qualifications
+            : profile === tripPeopleProfile.profile
+              ? tripPeopleProfile.qualifications
+              : profile === historyProfile.profile
+                ? historyProfile.qualifications
+                : profile === authorProfile.profile
+                  ? authorProfile.qualifications
+                  : profile === copyProfile.profile
+                    ? copyProfile.qualifications
+                    : profile === paymentsProfile.profile
+                      ? paymentsProfile.qualifications
+                      : profile === removalProfile.profile
+                        ? removalProfile.qualifications
+                        : profile === costsProfile.profile
+                          ? costsProfile.qualifications
+                          : profile === 'expense-fx-v1'
+                            ? fxQualifications
+                            : qualifications;
 }
 export function localFinancialAppProfileEnabled(
   env: Record<string, unknown> = import.meta.env,
@@ -49,6 +67,12 @@ export function localFinancialAppProfileEnabled(
       copyProfile.profile,
       authorProfile.profile,
       historyProfile.profile,
+      tripPeopleProfile.profile,
+      tripMetadataProfile.profile,
+      tripDiscoveryProfile.profile,
+      tripLinkProfile.profile,
+      coverProfile.profile,
+      sharingProfile.profile,
     ].includes(String(profile)) ||
     env.VITE_DATA_PLANE !== 'supabase' ||
     env.VITE_SUPABASE_URL !== 'http://127.0.0.1:58071' ||

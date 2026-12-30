@@ -798,13 +798,13 @@ describe('U03-D11 actual cohort cold-entry recovery contract', () => {
       return dispatch(name, args);
     });
     open();
-    const button = await screen.findByRole('button', { name: 'Check retained task save' });
+    const button = await screen.findByRole('button', { name: 'Check original save' });
     expect(useTripStore.getState().trip).toBeNull();
     expect(sdk.rpc.mock.calls.some(([name]) => name === 'get_family_trip_tasks_v1')).toBe(false);
     fireEvent.click(button);
     await screen.findByText(/original save is still unresolved/);
     expect(await offlineDb.mutationQueue.count()).toBe(1);
-    fireEvent.click(screen.getByRole('button', { name: 'Retry original task save' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Retry original save' }));
     await ready();
     expect(await offlineDb.mutationQueue.count()).toBe(0);
     expect(useTripStore.getState().todoItems[0].name).toBe('Current canonical task after original acknowledgement');

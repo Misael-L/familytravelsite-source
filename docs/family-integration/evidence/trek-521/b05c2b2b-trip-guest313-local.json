@@ -1,0 +1,153 @@
+{
+  "format": "family.b05c2b2b-trip-guest313-local.v1",
+  "date": "2026-12-09",
+  "status": "local_tested",
+  "scope": "Closed database Trip guest identity model. No public guest/member/ownership command or website authoring admission.",
+  "production": {
+    "changed": false,
+    "schema": 306,
+    "staged_migrations": [
+      307,
+      308,
+      309,
+      310,
+      311,
+      312,
+      313
+    ],
+    "QA_reactivated": false,
+    "source_published": false,
+    "Cloudflare_activated": false,
+    "Edge_deployed": false
+  },
+  "decision": {
+    "selected": "Explicit immutable Trip guest relation referring to a newly created credential-less canonical Person and retained roster.",
+    "rationale": "Existing financial/booking Person references remain usable. Per-Trip identities allow identical names without deduplication or a fake login. No existing unlinked Family Person is reclassified.",
+    "alternatives": [
+      {
+        "option": "Guest Auth/users account with synthetic email",
+        "tradeoff": "Conflates authentication with participation and creates unnecessary credentials/principal rows; rejected."
+      },
+      {
+        "option": "Infer guest from user_id being null",
+        "tradeoff": "Misclassifies unlinked Family children/people; rejected."
+      },
+      {
+        "option": "Scope checks with a plain lock or advisory lock only",
+        "tradeoff": "A stale REPEATABLE READ snapshot may miss a newly registered identity. A private tuple write supplies a serialization conflict instead."
+      }
+    ],
+    "serialization": "A private per-Person MVCC row serializes account/Family updates, roster writes, Trip authorship and guest registration. Derived metadata has no business export meaning.",
+    "creation": "An insertion-only transaction certificate proves fresh Person creation. A deferred trigger clears it before commit; the creator explicitly handles that constraint and clears it before return. Updating an old Person cannot forge freshness."
+  },
+  "implementation": {
+    "migration": "20261209193501",
+    "predecessor": 312,
+    "target": 313,
+    "new_tables": [
+      "public.trip_guests",
+      "family_auth.person_identity_locks_v1"
+    ],
+    "new_columns_on_existing_tables": 0,
+    "new_public_RPC": 0,
+    "new_application_grants": 0,
+    "new_private_helpers": 12,
+    "existing_routines_changed": [
+      "family_auth.get_trip_planning_copy_context_v2(uuid)",
+      "public.build_family_export_v1(uuid)"
+    ],
+    "creation": "Private atomic create validates/trims1–50 character names, creates a new Person/roster/guest with null user_id/email/calendar token, and restores the caller identity-link setting. Duplicate names are allowed.",
+    "constraints": "One guest Trip per Person; same-Family Trip/Person FKs and retained roster FK. A guest cannot move scope, link Auth, become a Trip author/default owner, be erased, or be reused on another Trip.",
+    "profile_changes": "Guest identity/name is immutable in this foundation; observed rename/other intended changes remain B05c2b3. Participation retirement uses the312 state relation without changing Person/financial records.",
+    "access": "Both new tables force RLS; no PUBLIC/anon/authenticated/service_role access or helper grants.",
+    "Copy": "Fresh Copy context/save refuses a source containing guests until explicit destination guest-ID mapping is qualified. Existing terminal acknowledgements and unknown-original cancellation/recovery remain available.",
+    "export": "Empty guest model preserves export18. Guest identity requires a newer complete format; incomplete older generation is permanently refused before artifact publication.",
+    "guarded_return": "Exact313, no pending exports or guest identities and unchanged helper/Copy/export authority/source. Empty return removes derived latches and restores312 without deleting any new normal Family Person."
+  },
+  "validation": {
+    "genuine_service_checks": 40,
+    "checks": [
+      "exact312_without_original_accounts_or_Families",
+      "Copy_authority_refuses_forward_atomically",
+      "export_authority_refuses_forward_atomically",
+      "application_install_and_failed_forward_leave_exact312",
+      "exact313_adds_twelve_private_helpers_only_changes_Copy_reader_and_export",
+      "no_Guest_or_private_identity_backfill_and_business_originals_preserved",
+      "both_tables_forced_RLS_all_helpers_and_application_access_closed",
+      "failed_or_drifted_empty_return_preserves_exact313",
+      "unused_return_restores_exact312_routines_and_originals",
+      "pending_Copy_observation_survives_empty_guest_model_install",
+      "reviewed_pre_migration_Copy_still_commits_without_guests",
+      "normal_Family_Person_creation_clears_transient_certificate",
+      "empty_return_drops_only_derived_latches_preserving_new_Family_Person",
+      "pending_export_prevents_empty_return",
+      "empty_Guest_model_keeps_genuine_export18_and_private_download_compatible",
+      "actual_SQL_and_REST_cannot_author_or_read_unadmitted_Guest_records",
+      "blank_and_oversize_Guest_names_are_refused",
+      "existing_linked_or_unlinked_Person_cannot_be_reclassified_even_after_same_transaction_update",
+      "same_transaction_return_cannot_erase_new_guest",
+      "private_creator_restores_prior_identity_link_setting",
+      "same_name_Guests_get_distinct_Trip_scoped_Person_IDs",
+      "Guest_creation_mints_no_Auth_or_Family_membership_and_clears_certificates",
+      "Guest_rows_retain_canonical_same_Family_roster_links",
+      "guest_cannot_cross_Trip_or_Family_link_Auth_rename_or_become_author_owner",
+      "guest_identity_and_roster_cannot_be_erased_or_retargeted",
+      "read_committed_concurrent_other_Trip_insertion_refuses_after_birth_commits",
+      "repeatable_read_concurrent_other_Trip_insertion_refuses_after_birth_commits",
+      "genuine_observed_expense_accepts_credentialless_Guest_payer_and_shares",
+      "guest_retirement_preserves_booking_money_and_identity_without_resplit",
+      "used_return_preserves_every_Guest_and_business_original",
+      "old_committed_Copy_retry_and_recovery_survive_new_guests",
+      "new_Guest_copy_preparation_refused_until_identity_mapping_qualified",
+      "prepared_unknown_Copy_cannot_silently_omit_new_Guest",
+      "blocked_original_Copy_can_still_be_explicitly_cancelled_and_recovered",
+      "financial_original_retry_and_outcome_survive_guest_retirement",
+      "Guest_records_refuse_incomplete_legacy_export_without_artifact",
+      "private_original_media_bytes_remain_unchanged",
+      "all_committed_creation_certificates_cleared",
+      "no_new_security_advisor_findings",
+      "tested_sources_and_migration_inventory_unchanged"
+    ],
+    "http_calls": 42,
+    "private_proof_sha256": "523f0f42806665fbb31230ecbdfec2387d24bb40311899345305e1c29f45b29f",
+    "export18_sha256": "c3f7a2cf8c7fe3123e2d8f3fbdbe8ef9688c4ddbfb21e9b66796586ad67901f7",
+    "security_advisors": {
+      "before": 1,
+      "after": 1,
+      "new": 0
+    },
+    "concurrency": "Two genuine PostgreSQL connections: READ COMMITTED cross-Trip insertion waits then refuses23514; a preexisting REPEATABLE READ snapshot waits then refuses40001 after guest birth commits.",
+    "money_and_bookings": "A public observed FX command saves USD8.50 with the credential-less guest as payer/shared participant; real booking allocations and original money retry/outcome survive retirement.",
+    "recovery": "Copy reviewed before migration still commits. After guests appear, its exact terminal retry/outcome survives; another pre-guest unknown original cannot silently copy and can still be explicitly cancelled/recovered.",
+    "account_semantics": "Guest creation changes neither Auth user count nor Family membership. Same-name guests on different Trips have distinct canonical IDs. Committed transient certificates are always cleared.",
+    "owned_services_retired": true,
+    "protected_containers_preserved": 286,
+    "carryover": "Unchanged validator passes; no backend source/provenance metadata changed.",
+    "source_scan": {
+      "exact_changed_files": 6,
+      "unreviewed_findings": 0,
+      "private_commit_receipt_binds_final_scan": true
+    },
+    "TypeScript": "No TypeScript or generated types changed; no redundant TypeScript run claimed."
+  },
+  "unaccepted_attempts": {
+    "count": 1,
+    "promoted": false,
+    "retained_privately": true,
+    "reason": "Local recovery parser refused a same-line outer COMMIT before schema313 installation; corrected and prevalidated before service rerun."
+  },
+  "limits": [
+    "No public guest creation, rename, retirement or ownership transfer is enabled.",
+    "Guest-aware Copy identity mappings must be qualified before guest authoring admission; fresh guest Copy is deliberately refused meanwhile.",
+    "Observed command/session/retry governance remains B05c2b3; explicit guest/state/history export and recovery remain B05c2c.",
+    "Active roster/directory DTOs, downstream assignment and draft-reset paths and website controls remain integration prerequisites.",
+    "No original-data rehearsal, source publication, compiled313 or production acceptance."
+  ],
+  "next": "B05c2b3 observed member/guest/ownership commands and guest-aware Copy identity mapping; then B05c2c versioned preservation/recovery and B05c2d website qualification. B05c3–c6/B05d precede B06; TREK v5.2.2/native acceptance deferred.",
+  "source_parent": "7b4d2f89f613b47e858d799ce1c63f1f91e534fb",
+  "source_sha256": {
+    "supabase/migrations/20261209193501_family_trip_guest_identity.sql": "e5d4c722898e2e6f14cbd79c2dd8dd7345068c5bc1e5ad2416720e28fab22ba3",
+    "supabase/rollback_family_trip_guest_identity.sql": "67d923b3db24fdaa2065d00cfb0e1d8c57efefe647ba722c1d225db2ded856b0",
+    "supabase/tests/trip_guest313_qualification.py": "79e9d080fa381d32271ee2cb97fdc049461d5218e3cc416e8ee5b18d954d6d52"
+  }
+}

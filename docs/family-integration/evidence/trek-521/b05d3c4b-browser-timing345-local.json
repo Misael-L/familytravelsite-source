@@ -1,0 +1,139 @@
+{
+  "format": "family.governance345-browser-timing-local-qualification.v1",
+  "unit": "B05d3c4b",
+  "unit_complete": false,
+  "source_commit": "c9d7826a405be34b6f0d1a4f838c9d082835e7cd",
+  "browser_run_source_commit": "520fb754bc9abc511698d0c6f4d421ae004b88d2",
+  "fixture_key_retirement": {
+    "proof_sha256": "f7a3e1443bcac40ab07c3dde3ec078bce83882cee851667524b42ed9c31ad498",
+    "actual_owned_keys_removed": 2,
+    "network_and_containers_retired_before_keys": true
+  },
+  "application_source_commit": "b84433abb4b10a924dd05a6249143ccf60b71159",
+  "artifact_manifest_sha256": "5371ef5fd846e8c01b896d356b4a3c748650261315ff379d80db49297a890c95",
+  "source_sha256": {
+    "client/scripts/check-governance-app343-browser.mjs": "ed17e4c5fda535b1672b67c0b42e566d9026024fc0e58af671cf9cad637ee93e",
+    "scripts/backend/governance345_browser_trace.py": "2a0b3025e20e6072939e0a24da9c139e1783042f28b86a2dec85a1e01eff6efd",
+    "scripts/backend/governance345_browser_trace.test.py": "337fee062a27a0711384ea1e89147d9940623f77b08b2c415da69585101b3659",
+    "supabase/tests/preview_governance345_qualification.py": "93f416f3ce07e2e23689d9c645401b4ea90f4570c29d3eefaa8c1e6647588e9a",
+    "supabase/tests/trip_edge_https345_fixture.py": "83d33825db2beade1783d9e7d183d21d640ed1313f69eef1cdc176b7da1ef7d3",
+    "supabase/tests/trip_edge_https345_fixture.test.py": "2e70baea09a8b0f0b87cb63afa34c92682b299c338f89ff1fad2a09e846b0cad"
+  },
+  "local_qualification": {
+    "focused_tests": 248,
+    "guard_suites": 11,
+    "service_checks": 25,
+    "browser_checks": 56,
+    "desktop_checks": 28,
+    "phone_checks": 28,
+    "observed_UI_groups": 6,
+    "manual_application_grants": 0,
+    "temporary_grants": 0,
+    "Auth_SDK_repository_replaced": false,
+    "real_IndexedDB_and_Web_Locks": true,
+    "original_day_IDs_and_private_bytes_preserved": true,
+    "original_Family_people_and_roles_preserved": true,
+    "source_exact": true,
+    "security_advisors_before": 1,
+    "security_advisors_after": 1,
+    "synthetic_sessions_remaining": 0,
+    "cleanup_complete": true,
+    "protected_containers_preserved": 286,
+    "proof_sha256": "06f0becbfe8584ea222b8108066bf530c6e544dc750fbc42d59bf732970c3002",
+    "browser_proof_sha256": "885162d9e7ec3986e7386cbe6e6cd2269966693551075979f4fb59db2951a59d",
+    "timing_inspection_sha256": "f3d8b8abebd2020eb8259eca631ab4a6770da87c4a8409b0c0980a5be4e16bb5"
+  },
+  "measured_timing": {
+    "format": "family.governance345-browser-timing-inspection.v1",
+    "environment": "owned-local-synthetic",
+    "artifact_manifest_sha256": "5371ef5fd846e8c01b896d356b4a3c748650261315ff379d80db49297a890c95",
+    "driver_sha256": "ed17e4c5fda535b1672b67c0b42e566d9026024fc0e58af671cf9cad637ee93e",
+    "total_ms": 247661,
+    "profile_ms": {
+      "desktop": 124397,
+      "phone": 120990
+    },
+    "API_cycle_budget_ms": 40000,
+    "whole_suite_fits_API_cycle": false,
+    "observed_local_groups": {
+      "desktop": {
+        "metadata_people": {
+          "assertions": 4,
+          "first_checkpoint_ms": 10269,
+          "last_checkpoint_ms": 28916
+        },
+        "sharing_invitation": {
+          "assertions": 5,
+          "first_checkpoint_ms": 32363,
+          "last_checkpoint_ms": 125391
+        },
+        "uncertain_recovery": {
+          "assertions": 3,
+          "first_checkpoint_ms": 49160,
+          "last_checkpoint_ms": 114734
+        }
+      },
+      "phone": {
+        "metadata_people": {
+          "assertions": 4,
+          "first_checkpoint_ms": 133319,
+          "last_checkpoint_ms": 148760
+        },
+        "sharing_invitation": {
+          "assertions": 5,
+          "first_checkpoint_ms": 151518,
+          "last_checkpoint_ms": 246494
+        },
+        "uncertain_recovery": {
+          "assertions": 3,
+          "first_checkpoint_ms": 166128,
+          "last_checkpoint_ms": 236410
+        }
+      }
+    },
+    "observed_group_count": 6,
+    "cover_upload_selection_qualified": false,
+    "positive_provider_qualified": false,
+    "final_normal_access_recovery_qualified": false,
+    "managed_product_acceptance": false,
+    "execution_ready": false
+  },
+  "qualified": [
+    "actual ordered checkpoints and profile spans measured with performance.now in the existing driver",
+    "exact inactive preview manifests and frozen backend inputs remain bound",
+    "only reviewed non-bundle operator/test/publication changes may differ from the original website build",
+    "unknown website, API, dependency or schema source deltas still refuse frozen-candidate qualification",
+    "failed, skipped, reordered, incomplete, nonmonotonic, overlapping or source/artifact-mismatched traces are refused"
+  ],
+  "limits": [
+    "synthetic local normal345 run, not an actual native cutover or managed gateway run",
+    "six local UI groups are not six completed managed release checks",
+    "cover upload/selection and positive search/selection/credit/tracking are not qualified by this driver",
+    "normal access to the synthetic fixture is not final cutover recovery",
+    "the current product-before-reopen ordering is not changed or admitted by this batch",
+    "no deadline, permission, credential or active version is changed"
+  ],
+  "actual_managed_product_acceptance_qualified": false,
+  "full_managed_acceptance_producer_bound": false,
+  "whole_coordinated_operator_complete": false,
+  "source_scan": {
+    "raw_failed": false,
+    "findings": 0,
+    "read_errors": 0,
+    "escapes": 0,
+    "publication_admitted": false
+  },
+  "hosted_changes": {
+    "project_requests": 0,
+    "credentials_read_or_issued": 0,
+    "Supabase": 0,
+    "Edge": 0,
+    "Cloudflare": 0,
+    "QA_reactivated": false,
+    "source_published": false,
+    "backup_drive_changed": false,
+    "production_activated": false
+  },
+  "execution_ready": false,
+  "next": "B05d3c4b: correct the ordering of backend restoration and complete product acceptance. Final normal-access recovery must be proved after restoring service, and lengthy product QA must not depend on an expiring native writer. Keep the original 40s API cycle, 300s credentials and 600s parent window, and retain complete managed acceptance before website publication/activation. Bind the concrete checks required before backend restoration and its exact normal postimage, then join positive-provider and exact staged desktop/phone/recovery producers to the separate website release gate. Current synthetic browser timings and six observed UI groups are diagnostic only, not managed admission. Reobserve target/provider preimages, owner MFA/access and hosted drift and bind recovery capture before hosted execution. Managed/artifact acceptance remains B05d3c4c, publication/production acceptance B05d3d and QA retirement B05d3e. Keep all345 candidates inactive and TREK v5.2.2/native deferred. No outside-chat action is needed for the next local preparation."
+}

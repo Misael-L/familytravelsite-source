@@ -1,3 +1,4 @@
+import { tripGovernanceFallbackSelected } from './integrations/family/tripGovernanceFallbackProfile'
 import { FamilyStartupBoundary } from './integrations/family/FamilyStartupBoundary'
 import { accountDataReady, hideAccountWidgets } from './integrations/family/authReadiness'
 import React, { useEffect, useState, useRef, ReactNode, Suspense } from 'react'
@@ -63,6 +64,7 @@ const PluginPage = lazyWithRetry(() => import('./pages/PluginPage'))
 const ForgotPasswordPage = lazyWithRetry(() => import('./pages/ForgotPasswordPage'))
 const NativeHandoffPage = lazyWithRetry(() => import('./pages/NativeHandoffPage'))
 const ResetPasswordPage = lazyWithRetry(() => import('./pages/ResetPasswordPage'))
+const FamilyRecoveryPage = lazyWithRetry(() => import('./integrations/family/FamilyRecoveryPage'))
 const DashboardPage = lazyWithRetry(() => import('./pages/DashboardPage'))
 const TripPlannerPage = lazyWithRetry(() => import('./pages/TripPlannerPage'))
 const FilesPage = lazyWithRetry(() => import('./pages/FilesPage'))
@@ -174,6 +176,10 @@ function ValidatedProtectedRoute({ children, adminRequired = false, addonId }: P
     return <Navigate to="/dashboard" replace />
   }
 
+  if (isFamilyFrontendActive() && familySignedIn && familyGate === 'ok' && tripGovernanceFallbackSelected()) {
+    return <Suspense fallback={<p role="status">Opening recovery…</p>}><FamilyRecoveryPage /></Suspense>
+  }
+
   // Below the md breakpoint the new mobile shell owns chrome (tokens, dock,
   // sheets, toasts); from 768px up the legacy wrapper stays untouched. The
   // shell branches internally so pages keep their state when the viewport
@@ -283,6 +289,7 @@ function RootRedirect() {
 
   useEffect(() => {
     if (isLoading || !isAuthenticated || target) return
+    if (tripGovernanceFallbackSelected()) { setTarget('/dashboard'); return }
     // The installed app coming back after the system threw it away (#1024):
     // back to the trip and tab it was in, ahead of the start page.
     const resume = takeResumeRoute()
@@ -346,7 +353,7 @@ export default function App() {
   const { loadPlugins } = usePluginStore()
   const familyReady = useFamilyAuthStore(s => s.isAuthenticated && s.authGate === 'ok' && !s.isLoading && !s.authCheckFailed)
   const nativeValidationFailed = useAuthStore(s => s.authCheckFailed)
-  const dataSessionReady = accountDataReady({ authenticated: isAuthenticated, loading: isLoading, familyActive: isFamilyFrontendActive(), familyReady: familyReady && !nativeValidationFailed })
+  const dataSessionReady = !tripGovernanceFallbackSelected() && accountDataReady({ authenticated: isAuthenticated, loading: isLoading, familyActive: isFamilyFrontendActive(), familyReady: familyReady && !nativeValidationFailed })
 
 
   useEffect(() => {
@@ -461,7 +468,7 @@ export default function App() {
   // drifted, this one naming only /public/journey/ while the response
   // interceptor's covers all of /public/. A route that is public to one and not
   // to the other is exactly the seam that puts a 401 back.
-  const hideAuthedWidgets = hideAccountWidgets({ authPage: isAuthPage, publicPage: isAuthPublicPath(location.pathname), familyActive: isFamilyFrontendActive(), dataReady: dataSessionReady })
+  const hideAuthedWidgets = tripGovernanceFallbackSelected() || hideAccountWidgets({ authPage: isAuthPage, publicPage: isAuthPublicPath(location.pathname), familyActive: isFamilyFrontendActive(), dataReady: dataSessionReady })
   // The Help & Docs page is the wiki, written for somebody who runs TREK
   // themselves: keys, backups, updates, the server behind it. A managed install
   // does not offer it; the in-app help center stays.
@@ -481,7 +488,7 @@ export default function App() {
           <Suspense fallback={null}>{isPhone ? <MAssistantHomeScreen /> : <AssistantHost />}</Suspense>
         </ErrorBoundary>
       )}
-      <ErrorBoundary boundaryId="widget:offline-banner" fallback={null}><OfflineBanner /></ErrorBoundary>
+      {!tripGovernanceFallbackSelected() && <ErrorBoundary boundaryId="widget:offline-banner" fallback={null}><OfflineBanner /></ErrorBoundary>}
       <ErrorBoundary boundaryId="widget:new-version" fallback={null}><NewVersionNotice /></ErrorBoundary>
       <ErrorBoundary boundaryId="widget:native-update" fallback={null}><NativeUpdateNotice /></ErrorBoundary>
       <ErrorBoundary boundaryId="widget:app-lock" fallback={null}><AppLockGate /></ErrorBoundary>

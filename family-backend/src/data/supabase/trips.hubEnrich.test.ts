@@ -34,8 +34,9 @@ function thenable(result: { data: unknown; error: unknown }) {
   t.is = self
   t.not = self
   t.order = self
+  t.range = self
   t.then = (resolve: (v: unknown) => unknown, reject?: (e: unknown) => unknown) =>
-    Promise.resolve(result).then(resolve, reject)
+    Promise.resolve({ ...result, count: Array.isArray(result.data) ? result.data.length : null }).then(resolve, reject)
   return t
 }
 

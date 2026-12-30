@@ -1,0 +1,135 @@
+{
+  "format": "family.b05d3c2a-current306-window.v1",
+  "unit": "B05d3c2a",
+  "parent": "B05d3c2",
+  "status": "local_tested",
+  "source_sha256": {
+    "scripts/backend/governance345_window.py": "00e23959497e45fced6ff6611b89490df4ab5a0624b7daaa6a5f5324640ef032",
+    "supabase/tests/governance345_window_qualification.py": "38c73f6ec9034cb625b1244d382e1080a1d7c08c0dd21a83799f78c1396ed8ee"
+  },
+  "proof_sha256": "2056f916e14e9cc05c96a4c02f8bd44d845b2a68bcd8bbf2bf5a77df90cba636",
+  "staged_bindings_sha256": "9f47098af7cf24f345a4464702ea42296ace168ac9db45ef89ad4973592d3af6",
+  "staged_versions": {
+    "preview": "7f9bfc0d-fc85-4885-917a-c38e109180db",
+    "production": "ea4ff5f7-6142-4587-98f3-094692473105",
+    "recovery": "c43cdab8-30f3-4dad-9bd6-a225871afbe9"
+  },
+  "changes": [
+    "Add a SQL-only current306 pause/untouched-return recipe, with no target, credentials, dispatch, migration install or post-use downgrade.",
+    "Require the actual managed CLI login/delegation and verify-full channel, exact original306 routine/ledger/Storage preimages, frozen staged-version commitment, permanent hook and three-job schedule. Keep application routine bodies and grants intact.",
+    "Use bounded advisory/table barriers and reject old API transactions, queued/processing exports, unsettled cleanup, multipart/prepared activity before committing a pause. Stop scheduling, require actual three-role REST maintenance and block all Storage statements including privileged/preissued uploads.",
+    "Bind the nonce, deadline, operator context and exact private guard definitions/authority. Expiry, wrong commitments and drift never reopen. Permit only an explicit untouched306 return restoring exact hook, cron, policies, triggers and routine preimages."
+  ],
+  "verification": {
+    "genuine_local_service_checks": 26,
+    "checks": [
+      "exact306_legacy_Auth_Files_and_preissued_signed_upload",
+      "unsettled_queued_export_refuses_pause_atomically",
+      "unsettled_processing_export_refuses_pause_atomically",
+      "unsettled_Storage_worker_refuses_pause_atomically",
+      "old_API_transaction_refuses_pause_atomically",
+      "changed_baseline_refuses_before_fence",
+      "managed_CLI_nonsuperuser_pause_without_RPC_body_or_ACL_change",
+      "all_three_real_REST_roles_receive_exact_maintenance",
+      "dispatch_cron_is_paused_with_original_commands_preserved",
+      "private_maintenance_state_has_no_application_access",
+      "member_service_and_preissued_signed_Storage_writes_refuse",
+      "denied_Storage_requests_preserve_all_backend_file_paths_and_bytes",
+      "statement_fence_covers_TRUNCATE_and_privileged_Storage_role",
+      "wrong_nonce_cannot_reopen",
+      "second_pause_cannot_replace_existing_window",
+      "wrong_staged_version_binding_cannot_reopen",
+      "expired_window_fails_closed_without_automatic_reopen",
+      "guard_authority_drift_is_refused_atomically",
+      "maintenance_operator_cannot_bypass_existing_trip_column_guard",
+      "untouched_abort_restores_exact306_functions_settings_cron_and_triggers",
+      "legacy_owner_reopens_through_actual_REST",
+      "legacy_Files_read_survives_pause_return",
+      "same_preissued_signed_upload_works_after_explicit_return",
+      "original_private_bytes_remain_identical",
+      "consumed_window_cannot_be_returned_twice",
+      "synthetic_sessions_retired"
+    ],
+    "Storage_write_attempts": {
+      "member_insert": {
+        "status": 400
+      },
+      "member_replace": {
+        "status": 400
+      },
+      "member_delete": {
+        "status": 400
+      },
+      "preissued_signed_upload": {
+        "status": 400
+      },
+      "service_insert": {
+        "status": 400
+      },
+      "service_replace": {
+        "status": 400
+      },
+      "service_delete": {
+        "status": 400
+      }
+    },
+    "managed_CLI_TLS_verify_full": true,
+    "nonsuperuser_postgres": true,
+    "application_routine_or_permission_patches": 0,
+    "synthetic_accounts_and_media_only": true,
+    "all_original_backend_file_paths_and_bytes_preserved_during_pause": true,
+    "actual_dispatch_workers_started": false,
+    "cron_commands_modeled": true,
+    "current306_cron_profiles": 3,
+    "protected_containers_preserved": 286,
+    "owned_services_removed": true,
+    "synthetic_sessions_retired": true,
+    "backend_migrations_applied": 0,
+    "source_scan": {
+      "files": 2,
+      "findings": 0,
+      "read_errors": 0,
+      "escapes": 0
+    },
+    "source_scan_sha256": "9f21010549b19987ae10375c2644a07afe3d4c250233efc214a7fa3d6249b2cb"
+  },
+  "failed_runs_retained": [
+    {
+      "attempt": 1,
+      "reason": "Historical constructor required a removed marker; switched to the already qualified retained-source adapter without recreating the marker or altering historical guards."
+    },
+    {
+      "attempt": 2,
+      "reason": "Historical fixture had only two inert schedules; explicitly model the third observed current306 schedule. The production scheduling guard stays strict."
+    },
+    {
+      "attempt": 3,
+      "reason": "Native execution caught a missing SQL identifier separator before pause commit. Corrected the generator; all owned services were removed."
+    },
+    {
+      "attempt": 4,
+      "reason": "Duplicate pause correctly refused at the earlier original-hook guard; the qualifier expected a later scheduling refusal. Corrected the exact diagnostic and used one transaction timestamp for the expiry fixture. No maintenance rule, timeout or refusal assertion was relaxed."
+    },
+    {
+      "attempt": 5,
+      "reason": "The existing Trip column guard correctly refused the maintenance operator before the artificial division-by-zero. The qualifier now requires that exact authorization refusal and unchanged title; no guard is bypassed."
+    }
+  ],
+  "limits": [
+    "This is current306 pause and untouched return qualification. The39 migration group, compatibility of the old306 client with345 and used343 permission/protocol return are not qualified by this unit.",
+    "All services and accounts/media are disposable and synthetic. Cron commands are inert; no actual running Edge worker drain, managed provider/JWT gateway, hosted Access, Cloudflare/browser or physical/native acceptance is claimed.",
+    "The SQL producer has no execution/admission coordinator. The actual staged-version binding, stopped-operation journal, managed five-minute credential handoff, group install, post-use return and reopen acceptance remain separate prerequisites.",
+    "Existing protected staged artifacts, hosted schema306 and production are unchanged. No fresh hosted readback or capture is claimed."
+  ],
+  "execution_ready": false,
+  "hosted_calls": false,
+  "Supabase_changes": 0,
+  "Edge_deployed": false,
+  "Cloudflare_uploads": 0,
+  "production_activated": false,
+  "source_published": false,
+  "QA_reactivated": false,
+  "backup_drive_changed": false,
+  "user_outside_chat_action_needed": false,
+  "next": "B05d3c2b: qualify the bounded native306-to345 migration group and guarded permission/protocol returns while retaining the qualified REST/Storage pause. Verify the current306 client against the resulting database/Edge sequence and all three staged website versions; retain browser23/archive30/export25 recovery. Resolve effective QA Access/Auth prerequisites before any hosted backend window. Hosted managed JWT/provider/browser acceptance remains B05d3c4, source publication/production acceptance B05d3d and normal-access/health/QA retirement B05d3e. TREK v5.2.2/native remains deferred. No outside-chat action is needed for the next local work."
+}

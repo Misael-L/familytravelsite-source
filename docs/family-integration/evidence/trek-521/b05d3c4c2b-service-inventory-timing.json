@@ -1,0 +1,207 @@
+{
+  "format": "family.governance343-service-inventory-timing-local.v1",
+  "complete": true,
+  "source_commit": "34a1222aef0513237795abf48652d58235dadb18",
+  "source_files": 885,
+  "source_manifest": {
+    "path": "/private/tmp/family-service-read-batch-abca24a1a06f/qualified-source.json",
+    "sha256": "bbf687d0be74d99bb76a01bbfdce36191c37c7812317799e8fe9ab0816ac7176"
+  },
+  "unit_tests": 278,
+  "unit_suites": 9,
+  "unit_results": {
+    "path": "/private/tmp/family-service-read-batch-abca24a1a06f/unit-results.json",
+    "sha256": "4771227d38e1a1a3acdf2b1c462171af0aa1286ca3c98f3cc2823f86e6a320e8"
+  },
+  "owned_rehearsals": [
+    {
+      "mode": "normal",
+      "passed": true,
+      "complete": true,
+      "cleanup_complete": true,
+      "protected_containers_preserved": true,
+      "seconds": 189.33366841683164,
+      "stage": "/private/tmp/family-governance345-qa-auth-resume343-f4228f47623583d8",
+      "proofs": [
+        {
+          "path": "/private/tmp/family-governance345-qa-auth-resume343-f4228f47623583d8/proof.json",
+          "sha256": "a50d1a5073fdf64e55acf0cdb0834a257f923a606f42dbd2ee87c469e2d5c9a4"
+        },
+        {
+          "path": "/private/tmp/family-governance345-qa-auth-resume343-f4228f47623583d8/known/provider-return/service-inventory-timing-proof.json",
+          "sha256": "3b7a61a86e40b6cf2026eefc48b0ecfe56dfea4eed84dd48ce7aaba07051a28e"
+        }
+      ],
+      "hosted_calls": false
+    },
+    {
+      "mode": "observation-failure",
+      "passed": true,
+      "complete": true,
+      "cleanup_complete": true,
+      "protected_containers_preserved": true,
+      "seconds": 200.28918558405712,
+      "stage": "/private/tmp/family-governance345-qa-auth-resume343-94d26113d41549c1",
+      "proofs": [
+        {
+          "path": "/private/tmp/family-governance345-qa-auth-resume343-94d26113d41549c1/proof.json",
+          "sha256": "dd1244538064fbe05232362a866ec46960d69b2e6379c010730d02a698f2a325"
+        },
+        {
+          "path": "/private/tmp/family-governance345-qa-auth-resume343-94d26113d41549c1/known/provider-return/service-inventory-timing-proof.json",
+          "sha256": "55b68d3f1f1960f974f76620ad6d42b001fd998c1446607d02815b44ef2f4a10"
+        }
+      ],
+      "hosted_calls": false
+    },
+    {
+      "mode": "lost-open-after",
+      "passed": true,
+      "complete": true,
+      "cleanup_complete": true,
+      "protected_containers_preserved": true,
+      "seconds": 159.26358533417806,
+      "stage": "/private/tmp/family-governance345-qa-auth-resume343-067ae1140e313227",
+      "proofs": [
+        {
+          "path": "/private/tmp/family-governance345-qa-auth-resume343-067ae1140e313227/proof.json",
+          "sha256": "50c3cca88a5733ca534620c427f2c74f3f2e5d6f1112212f7f1ec11151e7e8f8"
+        },
+        {
+          "path": "/private/tmp/family-governance345-qa-auth-resume343-067ae1140e313227/known/provider-return/service-inventory-timing-proof.json",
+          "sha256": "ec2fd356df8b2c9b5d0ceb39d94799f28376dcadf7caa1931bcb2ea92946ee2a"
+        }
+      ],
+      "hosted_calls": false
+    },
+    {
+      "mode": "restore-gap",
+      "passed": true,
+      "complete": true,
+      "cleanup_complete": true,
+      "protected_containers_preserved": true,
+      "seconds": 288.5216550421901,
+      "stage": "/private/tmp/family-governance345-qa-auth-resume343-ad27de4d0db8902a",
+      "proofs": [
+        {
+          "path": "/private/tmp/family-governance345-qa-auth-resume343-ad27de4d0db8902a/proof.json",
+          "sha256": "d1a93d92049b1156b3fa2e39f05b1fd2e96573f2e242619127155dbbbffbaacb"
+        },
+        {
+          "path": "/private/tmp/family-governance345-qa-auth-resume343-ad27de4d0db8902a/known/provider-return/restore-timing-proof.json",
+          "sha256": "a7815507b1a4d408e5a6c7b6decb38dc4b841cd3149e2307e3be4305e3047c85"
+        }
+      ],
+      "hosted_calls": false
+    }
+  ],
+  "local_rehearsals": 4,
+  "local_normal_opening_seconds": 30.513519959058613,
+  "opening_seconds_are_local_with_modeled_latency": true,
+  "native_latency_floors_from_failed_hosted_evidence": true,
+  "rejected_generic_lost_open_fixture": {
+    "path": "/private/tmp/family-service-read-batch-abca24a1a06f/rejected-lost-open-fixture.json",
+    "sha256": "bfed2e4b0592703305925878b7d76dc1cd42ef06b0c047935024be8a02971b26"
+  },
+  "corrected_lost_open_canonical_fixture": {
+    "path": "/Users/Misael/.codex/worktrees/family-fx-export-recovery/FamilyTravelSite/supabase/tests/governance343_combined_failure_return_qualification.py",
+    "sha256": "e8d2be676dd148cd296c900f630fc0876086d47dc93199bf16822ab66bcdbef3"
+  },
+  "rejected_external_adapter": {
+    "path": "/private/tmp/family-service-read-batch-abca24a1a06f/rejected-external-adapter.json",
+    "sha256": "20b2b825dec1b88c120ebd518ebccbd0bd01264ab6b820922e0e11925052bd57"
+  },
+  "normal_and_expiry_fixture_reuse": {
+    "path": "/private/tmp/family-service-read-batch-abca24a1a06f/fixture-correction-reuse.json",
+    "sha256": "eb4e45fabb975de6ac8feafb9f2c025c765a38bbf2c9efff9e6d126be4d6f378"
+  },
+  "canonical_lost_open_return": {
+    "path": "/private/tmp/family-service-read-batch-abca24a1a06f/canonical-lost-open-return.json",
+    "sha256": "db92b4a6598552643e052142ea1e4c56e91ebe088ecbaf2dcd1796edda28c4dd"
+  },
+  "rejected_restore_review_input": {
+    "path": "/private/tmp/family-service-read-batch-abca24a1a06f/rejected-restore-reference-input.json",
+    "sha256": "298115f4167b51f53dafaac975cc64e7dbcd1c28de85bfca55a04a3e145085c5"
+  },
+  "compatibility_reference_preflight": {
+    "path": "/private/tmp/family-service-read-batch-abca24a1a06f/compatibility-reference-preflight.json",
+    "sha256": "c51e26843aa436a6ee9aa225b861fe1d7f37c14f4213a782d23efbc817174296"
+  },
+  "metadata_reply_latency_floor_seconds": 0.8,
+  "normal_native_requests": 13,
+  "prior_native_requests": 14,
+  "complete_native_predicates_preserved": true,
+  "exact_bound_complete_probe_required": true,
+  "no_wire_dispatch_between_final_native_and_pure_probe_receipt": true,
+  "provider_GET_workers": 2,
+  "mutable_guards_and_clocks_stay_on_caller_thread": true,
+  "inflight_GETs_join_before_return_or_compensation": true,
+  "service_receipt_sync_charged_to_same_opening_clock": true,
+  "existing_SQL_HTTP_gateway_legacy_implementations_unchanged": true,
+  "structural_review": {
+    "path": "/private/tmp/family-service-read-batch-abca24a1a06f/structural-review.json",
+    "sha256": "dec6b0684272236786109da8f739d205a432f6c9e226a76b1af69614036e40eb"
+  },
+  "baseline_profile": {
+    "path": "/private/tmp/family-service-read-batch-abca24a1a06f/baseline-profile.json",
+    "sha256": "5bf0adb70d8f33a1979006d0f3592712cc51491efc4f950983d3d87d428f292f"
+  },
+  "code_scan": {
+    "complete": true,
+    "changed_and_new_files": [
+      "scripts/backend/governance343_service_inventory.test.py",
+      "scripts/backend/governance343_service_window.py",
+      "supabase/tests/governance343_combined_failure_return_qualification.py",
+      "supabase/tests/governance343_restore_timing_qualification.py",
+      "supabase/tests/governance343_service_inventory_qualification.py",
+      "supabase/tests/governance343_service_window_qualification.py"
+    ],
+    "new_private_source_findings": 0,
+    "existing_finding_source_lines_and_multiplicity_preserved": true
+  },
+  "all_local_owners_closed": true,
+  "source_bound_unit_graph_unchanged": true,
+  "hosted_metadata_observation": {
+    "path": "/private/tmp/family-service-read-batch-abca24a1a06f/metadata-read-diagnostic/read-only-timing.json",
+    "sha256": "119793889dd15dbf0972bfa5ea64be73d21a6836e058628416a53aa80642e817"
+  },
+  "hosted_metadata_timing_samples_are_not_service_qualification": true,
+  "health": {
+    "path": "/private/tmp/family-service-read-batch-abca24a1a06f/prerequisites/current-health-redacted.json",
+    "sha256": "bb491c5d805b3f1c85ac62338dcdeb70b1e613574edce0788746037a5ff190a8"
+  },
+  "Cloudflare": {
+    "path": "/private/tmp/family-service-read-batch-abca24a1a06f/prerequisites/Cloudflare-readiness.json",
+    "sha256": "ff95374523db226f50e117338d0068b466dc973deacf7de86d26ff71d5475ded"
+  },
+  "Cloudflare_grants_refreshed_without_signin": true,
+  "temporary_Access_grants": 0,
+  "owner_preview_production_unchanged": true,
+  "fixed_recovery_anchor": "2026-12-21T12:46:02.620137+00:00",
+  "fixed_recovery_expires_at": "2026-12-21T18:46:02.620137+00:00",
+  "recovery_clock_not_reset": true,
+  "recovery_expired_at_recording": true,
+  "all_existing_deadline_ceilings_preserved": true,
+  "original_seconds": 600,
+  "credential_seconds": 300,
+  "incident_seconds": 120,
+  "API_seconds": 40,
+  "repause_seconds": 60,
+  "restore_seconds": 90,
+  "QA_retirement_seconds": 75,
+  "opening_SQL_credential_reserve_seconds": 100,
+  "pre_arm_return_credential_reserve_seconds": 260,
+  "ordinary_native_seconds": 30,
+  "atomic_native_seconds": 120,
+  "native_role_proof_seconds": 25,
+  "maximum_native_close_wait_seconds": 10,
+  "minimum_Cloudflare_start_runway_seconds": 1800,
+  "new_hosted_original_dispatched": false,
+  "service_fix_locally_qualified": true,
+  "service_timing_hosted_qualified": false,
+  "managed_product_flows": 0,
+  "source_published": false,
+  "production_activated": false,
+  "execution_ready": false,
+  "recorded_at": "2026-12-21T18:55:06.277348+00:00"
+}

@@ -1,0 +1,68 @@
+{
+  "complete": true,
+  "format": "family.retained345-request-response-observer-qualification.v1",
+  "source_commit": "2332e70558fe42cd149a5dd284c13009f4a9ae99",
+  "source_files": 936,
+  "tests": 1054,
+  "suites": 36,
+  "new_cases": 12,
+  "all_local_owners_closed": true,
+  "test_evidence": {
+    "path": "/private/tmp/family-retained345-attribution-c240691ec586/test-results.json",
+    "sha256": "97804d775ae7c0ffd6f008881e1cb3f63a1c5c43db179b26f778b52ef0aa4583"
+  },
+  "source_integrity": {
+    "path": "/private/tmp/family-retained345-attribution-c240691ec586/source-integrity.json",
+    "sha256": "0d7d6f9d461ddb0391d09759fbe99921c61bbeb942a2d8611ad413a9444d73a5"
+  },
+  "private_source_scan": {
+    "path": "/private/tmp/family-retained345-attribution-c240691ec586/implementation-scan-verification.json",
+    "sha256": "b77df3be4d62e55433a2c5aa208134a540ca882ba3cf276cfa694a8e789e9e7f"
+  },
+  "diagnostic_reader_check": {
+    "path": "/private/tmp/family-retained345-attribution-c240691ec586/diagnostic-reader-check.json",
+    "sha256": "7abb34b943b8db4c793785d684b8bb19b5bab4b1ec7851e4ac31a5183b5f33b2"
+  },
+  "Node_API_reference": {
+    "path": "/private/tmp/family-retained345-attribution-c240691ec586/Node-api-reference.json",
+    "sha256": "11690b28e494c12188da6d421bbf71c20a2fd44062de10e374ca2c5a9d63ea16"
+  },
+  "new_private_source_findings": 0,
+  "passive_channels": [
+    "http.client.request.error",
+    "http.client.response.finish"
+  ],
+  "response_errorMonitor_preserves_original_error_listener_and_default_exit": true,
+  "response_monitor_limit": 64,
+  "owned_listener_and_subscriber_cleanup_verified": true,
+  "original_HTTPS_TLS_transport_and_session_hooks_unchanged": true,
+  "original_failureFacts_and_failed_receipt_unchanged": true,
+  "canonical_request_target_hash_and_method_retained": true,
+  "monotonic_observation_time_not_an_admission_clock": true,
+  "original_clocks_limits_and_cache_caps_unchanged": true,
+  "raw_URLs_headers_bodies_error_messages_or_credentials_not_added": true,
+  "first_native_error_may_still_include_cleanup_effects": true,
+  "matching_request_target_does_not_prove_unique_request_identity_or_causality": true,
+  "negative_diagnostics_only": true,
+  "sidecar_maximum_bytes": 32768,
+  "sidecar_bound_to_run_input_and_wrapper_source": true,
+  "route_and_wire_formats": "v2",
+  "all415_cold_sources_and910_other_seed_sources_unchanged": true,
+  "recovery_descriptor": {
+    "path": "/private/tmp/family-retained345-recovery-refresh-fc33a12f066e/recovery-descriptor.json",
+    "sha256": "dfd85068d4056513ea4040c125401a3ed372bbfa6c770a762effd07417cf82ec"
+  },
+  "recovery_expires_at": "2026-12-22T22:25:56.647884+00:00",
+  "hosted_native_observer_qualified": false,
+  "actual_product_flows": 0,
+  "required_product_flows": 14,
+  "hosted_changes": false,
+  "migrations_applied": 0,
+  "source_published": false,
+  "production_activation": false,
+  "execution_ready": false,
+  "qualified_at": "2026-12-22T17:02:05.299511+00:00",
+  "date": "2026-12-22",
+  "status": "request-response-diagnostics-locally-qualified-next-fresh-preview",
+  "next": "B05d3c4c2b: prepare a fresh exact metadata preview from source2332e7055 using the new installed345 recovery descriptor (server export16:25:56 UTC; expiry22:25:56 UTC). All1054 tests/36 suites and the source scan pass. The retained-only diagnostic now observes request errors and response-stream errors without consuming them; v2 records carry method, canonical target SHA and monotonic observation time. The reader checks source/run/input bindings, rejects23 tamper cases and reports target/order correlation only, never unique request identity or root-cause proof. Preserve original transport, failed verdict, success checks, historical receipts and every clock/cache bound. First complete ordinary Cloudflare renewal after actual expiry, fresh owner-MFA/Auth/native/advisory/provider checks, exact3863 frozen artifact verification and source/test/proof checkpoint. Use a new action/inspection and fixed QA identities with only the existing two retained synthetic Trips, the same two-app one-hour Access lease, exact candidate activation and mandatory rollback. Both actual provider grants must exceed1800 seconds at opening and browser dispatch; require enough runway for the full480-second opening. Never force early renewal, reuse a consumed coordinator/session, replay a seed/uncertain write or normalize family counts. After all owners retire, read the original failure and bounded v2 native/route diagnostics together. Then finish metadata, participant/tracking, cover/sharing/recovery/finalization adapters and all14 hosted product flows. Zero of14 is accepted. Whole-current345 invocation, managed-platform/Storage HTTP restoration and post-use downgrade remain unqualified. Source publication and production activation await acceptance/recovery gates. TREK v5.2.2 remains deferred."
+}

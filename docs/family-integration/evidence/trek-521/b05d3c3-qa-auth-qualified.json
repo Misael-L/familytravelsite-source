@@ -1,0 +1,197 @@
+{
+  "format": "family.b05d3c3-QA-auth-qualified.v1",
+  "unit": "B05d3c3",
+  "status": "local_tested",
+  "local_prerequisite_complete": true,
+  "unit_complete": true,
+  "status_scope": "Access provider rehearsal qualified; QA Auth/retirement locally qualified. Coordinated hosted execution and product acceptance are B05d3c4.",
+  "source_commit": "e45f5c6fd5fb5105cdf631729d58ee429f92c9b5",
+  "new_source_sha256": {
+    "scripts/backend/governance345_qa_auth.py": "9005d95134f64d0fce068fb1a889a42cafed66f9834a9490409839f37fe2ad6a",
+    "scripts/backend/governance345_qa_auth.test.py": "8f161b881b10e684146d3e58110115b3a4e4bcb17bb7c954d8c753fbe38d9860",
+    "supabase/tests/governance345_qa_auth_qualification.py": "a6052a2df9b392eea20807c4db82b7359447f2f1e21a3e3c1a2538bee436afdf"
+  },
+  "earlier_Access_qualification": {
+    "path": "docs/family-integration/evidence/trek-521/b05d3c3-preview-access-qualified.json",
+    "sha256": "b306f7de39e27c085eb4f082e9cfd8fd40f2c446736eeb6fc9f6e26597724489"
+  },
+  "handoff": {
+    "path": "docs/family-integration/evidence/trek-521/b05d3c3-qa-auth-handoff.json",
+    "sha256": "5fa6d55352dd939da0210bb0b7e82aa1215c957d628ad1dd6d68b4c50a772c69"
+  },
+  "verification": {
+    "guard_tests": 17,
+    "real_local_service_checks": 31,
+    "checks": [
+      "revoked_QA_refuses_before_any_Auth_mutation",
+      "normal306_real_password_TOTP_AAL2_and_current_Family",
+      "normal306_two_real_sessions_exist",
+      "normal306_global_retirement_native_zero_and_ban",
+      "normal306_all_in_memory_secrets_cleared",
+      "normal306_other_session_refresh_refused",
+      "normal306_stale_Family_token_refused",
+      "lost-signin306_lost_actual_reply_stops_admission",
+      "lost-signin306_global_retirement_native_zero_and_ban",
+      "lost-signin306_all_in_memory_secrets_cleared",
+      "real_native39_migration_group_installed_for_Auth345",
+      "normal345-paused_real_password_TOTP_AAL2_and_current_Family",
+      "normal345-paused_two_real_sessions_exist",
+      "normal345-paused_global_retirement_native_zero_and_ban",
+      "normal345-paused_all_in_memory_secrets_cleared",
+      "normal345-paused_other_session_refresh_refused",
+      "retirement345_succeeds_while_REST_is_paused",
+      "real_used_permission_return343_preserves_QA_identity",
+      "returned343_stale_Family_token_refused",
+      "lost-MFA343_lost_actual_reply_stops_admission",
+      "lost-MFA343_global_retirement_native_zero_and_ban",
+      "lost-MFA343_all_in_memory_secrets_cleared",
+      "normal343_real_password_TOTP_AAL2_and_current_Family",
+      "normal343_two_real_sessions_exist",
+      "normal343_global_retirement_native_zero_and_ban",
+      "normal343_all_in_memory_secrets_cleared",
+      "normal343_other_session_refresh_refused",
+      "native345_readmission_preserves_retired_QA",
+      "unrelated_Auth_user_bytes_preserved",
+      "only_reviewed_owned_TLS_routes_requested",
+      "all_qualification_sources_unchanged"
+    ],
+    "native_phases": {
+      "306": "20261209113353",
+      "343": "20261211032201",
+      "345": "20261211185955"
+    },
+    "actual_password_TOTP_AAL2": true,
+    "actual_two_session_global_retirement": true,
+    "actual_other_session_refresh_refused": true,
+    "Family_request_hook_refuses_stale_access_token": true,
+    "cryptographic_JWT_invalidation_claimed": false,
+    "retirement_with_REST_paused_at345": true,
+    "lost_actual_signin_and_MFA_replies_qualified": true,
+    "unrelated_synthetic_Auth_user_row_unchanged": true,
+    "synthetic_only": true,
+    "hosted_Auth_mutations": false,
+    "fixture_services": "Real disposable Postgres, Auth, REST and verify-full TLS; current306, native345 migration group, permission/protocol return343 and345 readmission.",
+    "fixtures_modeled": [
+      "managed grantor provenance and external API gateway control plane",
+      "third baseline cron identity uses inert select 1"
+    ],
+    "modern_opaque_API_key_header_boundary_unit_tested": true,
+    "real_local_Auth_uses_legacy_JWT_keys": true
+  },
+  "private_proof": {
+    "path": "/private/tmp/family-governance345-qa-auth-6acdec403bbd5666/proof.json",
+    "sha256": "9dc40f5544e7b47a1636a857e59513a3aeeec77a4dfcd5b1a83494df1999160b",
+    "source_sha256": {
+      "scripts/backend/governance345_qa_auth.py": "9005d95134f64d0fce068fb1a889a42cafed66f9834a9490409839f37fe2ad6a",
+      "scripts/backend/release_admission.py": "01f03f4195140cb2265a12be5883ad0a320ca16de9faeccc357866bd15310327",
+      "scripts/backend/auth_transport.py": "a2c5a61415f6ca0a46cdc3287cc3df17ee1a9ed7a2ecce8c89bdd4f1ff0f8474",
+      "scripts/backend/release_auth_policy.py": "be2214fc4aa134a5de8df8d7fcc414a390608bf6f30629e559caffbabfde70bd",
+      "scripts/backend/release_journal.py": "f53cd70b853143a00c90124317e09c605fb7d8b95cb43005ab7d71542ae7d009",
+      "scripts/backend/release_io.py": "f78d6b80bc92035772e30489578272aee6b3378abfb4e8c4438492f3accd9382",
+      "scripts/family/channel_protocol.py": "b62d6222ac972b1bfec7e8955c9ebe549b801597fd365c34e3d4dae157e2f3e0",
+      "supabase/tests/governance345_qa_auth_qualification.py": "a6052a2df9b392eea20807c4db82b7359447f2f1e21a3e3c1a2538bee436afdf"
+    },
+    "qualification_dependency_sha256": {
+      "scripts/backend/governance345_transition.py": "a48eb6673c93e1ff7c274cda1101e9f55802366c3048a094afad27217ac8d309",
+      "supabase/tests/release240_product_hooks_qualification.py": "61fc1abc6c67048b7e8aeb5e8721c86c89821f1057cdd506de16063191b56796",
+      "supabase/tests/expense_author303_qualification.py": "436a008268f7fe131746ade5c23f239c1d34a1ad87be3983cfec659a30a3c73c",
+      "supabase/tests/financial_capacity301_qualification.py": "107c178029ba7a643700e76324a6036757483e4456457eb5226b6b44f691ca7f",
+      "supabase/tests/booking_lifecycle_storage_http.py": "e1d211985817aaa91d6187538707cb6520ba0ff3ce96fd082676ae2f7064d1cd",
+      "supabase/tests/booking_lifecycle_exports304_qualification.py": "bb7ba63712cfa28a0b2982ec7b1d160ce1d7b8d1abf945c04667a7966b7df679",
+      "supabase/tests/booking_creation_http_fixture.py": "6a2bd12f02648e334398d369d795eb56f50943ecb0baa490f07b636b04b321ce",
+      "supabase/tests/export_collector302_qualification.py": "deae435a9cfac7e525b362f24956403f6df97d9dfab0aab9e6f9a789d899b58e",
+      "scripts/backend/governance345_window.py": "00e23959497e45fced6ff6611b89490df4ab5a0624b7daaa6a5f5324640ef032",
+      "supabase/tests/governance345_qa_auth_qualification.py": "a6052a2df9b392eea20807c4db82b7359447f2f1e21a3e3c1a2538bee436afdf",
+      "supabase/tests/expense_services258_qualification.py": "e5c63efd6c1b382b2a846c3b34bcea06156bbaac0764d5022bf53ab1001514d3",
+      "supabase/tests/release249_product_hooks_qualification.py": "aadf735c77f4340ce4d8a56cccf0dab03e055367378a0c6292c3d58ec7c0493f",
+      "supabase/tests/trip_fx_copy_services275_qualification.py": "11f5f3f6f9ee6b69a1dc5ceced430dfaf7e174dcf89484f6aa6486447d28f18f",
+      "supabase/tests/release240_service_fixture.py": "539f169d0150db727d25983e6f8a2b66044ec7cfc4678a9e6efb367c5d271de7",
+      "supabase/tests/expense_delete_planning294_qualification.py": "7aaf59eb99097789bdb667beedd569b7e60ce616a16ac40d062d13a422d8da52",
+      "supabase/tests/removal_copy_cancellation301_qualification.py": "1b193464f3d092377a984463aa336cd488e1ee92066d459ba0bab5e7cc1172d8",
+      "supabase/tests/trip_lifecycle307_qualification.py": "d4747d77b87770cc4909c6c8804a6548828e8ab93ed2509dcf5bd877e433b570",
+      "supabase/tests/financial_file_shared_reads305_qualification.py": "171a0ce8e49c432c803813095a819434fd779ff9ef68ef488d19cab7299c2866",
+      "supabase/tests/retained_source187_fixture.py": "ed46058c301fe46dbcea02279840147e7d9fe5fd689553fffdd83397e8abe109"
+    }
+  },
+  "failed_local_attempts_preserved": [
+    {
+      "path": "/private/tmp/family-governance345-qa-auth-c0ed439f0c2316c4",
+      "cause": "NOINHERIT native login needed to select its already authorized postgres role before metadata reads.",
+      "qualified": false,
+      "cleanup_complete": true
+    },
+    {
+      "path": "/private/tmp/family-governance345-qa-auth-30e1d3a948120e06",
+      "cause": "Real MFA QR response exceeded initial64KiB cap; bounded transport now uses the canonical1MiB cap. Retirement completed before fixture cleanup.",
+      "qualified": false,
+      "cleanup_complete": true
+    },
+    {
+      "path": "/private/tmp/family-governance345-qa-auth-f01f1dd0743e82bb",
+      "cause": "Fixture lacked third inert cron identity in the already qualified306 baseline; native pause refused transition before mutation.",
+      "qualified": false,
+      "cleanup_complete": true
+    }
+  ],
+  "cleanup": {
+    "disposable_services_removed": true,
+    "temporary_RAM_released": true,
+    "retained_source_untouched": true,
+    "protected_preexisting_containers": 286,
+    "all_protected_containers_preserved": true
+  },
+  "private_operator_source_review": {
+    "path": "/private/tmp/family-governance345-qa-auth-source-review-final/review.json",
+    "sha256": "29e18130afce65a215675e05f7c905e029c279a75e73344af3cf9986d0c9b2d7",
+    "private_review_qualified": true,
+    "raw_artifact_scan_failed": true,
+    "classified_public_project_reference_matches": 1,
+    "unclassified_findings": 0,
+    "scanner_rules_modified": false,
+    "findings_suppressed": false,
+    "source_publication_admitted": false
+  },
+  "hosted_readiness": {
+    "path": "/private/tmp/family-governance345-qa-auth-handoff/hosted-readiness-observation.json",
+    "sha256": "201a448b9cd9b452be5752071bb3ead36e9da40f5f103bb6a5b3ef2f54230543",
+    "read_only": true,
+    "observation": {
+      "scope": true,
+      "banned": true,
+      "latest": "20261209113353",
+      "paused": false,
+      "schema": 306,
+      "present": true,
+      "sessions": 0,
+      "all_owned": true,
+      "memberships": 1,
+      "profile_safe": true,
+      "linked_people": 1,
+      "family_members": 1
+    },
+    "fresh_recheck_required_before_execution": true
+  },
+  "scope": {
+    "Supabase_changes": 0,
+    "Edge_updates": 0,
+    "Cloudflare_changes": 0,
+    "Worker_uploads": 0,
+    "production_activated": false,
+    "source_publication": false,
+    "backup_drive_changed": false,
+    "hosted_QA_reactivated": false,
+    "QA_disabled_after": true,
+    "QA_sessions_after": 0
+  },
+  "limits": [
+    "Local qualification is not managed hosted Auth/JWT/gateway/provider/product or physical-device acceptance.",
+    "Global logout retires sessions and refresh tokens; existing access JWTs can remain cryptographically valid until expiry. Immediate refusal is qualified at the Family request hook.",
+    "Source hashes bind only the reviewed helpers and fixture inputs, not admission for an unbound coordinated operator.",
+    "The generic archive scan retains its raw failure for one existing public project reference in this private fixed-target operator. No credential finding is waived, rules changed or source publication admitted.",
+    "Fresh bounded Access must be issued for the later accepted QA window; prior service tokens and policies remain retired."
+  ],
+  "execution_ready": false,
+  "hosted_product_acceptance": false,
+  "user_outside_chat_action_needed": false,
+  "next": "B05d3c4: bind the coordinated native/Edge/gateway/provider/browser and rollback operator to the qualified345 sources and exact staged artifacts. Make a fresh drift/capture decision before opening any hosted backend window; locally qualified Auth/retirement and retired preview Access do not admit hosted execution. Keep all three345 Worker versions inactive until managed gateway/provider/desktop/phone/recovery acceptance. Exact source publication/production acceptance remains B05d3d and normal-access/health/QA retirement B05d3e. TREK v5.2.2/native remains deferred. No outside-chat action is needed for the next local preparation."
+}

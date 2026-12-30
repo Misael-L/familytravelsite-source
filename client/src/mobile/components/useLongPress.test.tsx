@@ -24,6 +24,7 @@ function touch(el: Element, type: 'touchstart' | 'touchmove' | 'touchend', x = 5
   act(() => {
     el.dispatchEvent(e);
   });
+  return e;
 }
 
 function setup() {
@@ -47,7 +48,7 @@ describe('useLongPress', () => {
     expect(onLongPress).toHaveBeenCalledOnce();
     expect(pressHaptic).toHaveBeenCalled();
     expect(card.hasAttribute('data-pressing')).toBe(false);
-    touch(card, 'touchend');
+    expect(touch(card, 'touchend').defaultPrevented).toBe(true);
     fireEvent.click(card);
     expect(onClick).not.toHaveBeenCalled();
   });
@@ -68,7 +69,7 @@ describe('useLongPress', () => {
     act(() => {
       vi.advanceTimersByTime(100);
     });
-    touch(card, 'touchend');
+    expect(touch(card, 'touchend').defaultPrevented).toBe(false);
     fireEvent.click(card);
     expect(onLongPress).not.toHaveBeenCalled();
     expect(onClick).toHaveBeenCalledOnce();

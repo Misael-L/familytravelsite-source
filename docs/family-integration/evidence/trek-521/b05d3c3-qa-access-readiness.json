@@ -1,0 +1,104 @@
+{
+  "format": "family.b05d3c3-QA-access-readiness.v1",
+  "unit": "B05d3c3",
+  "status": "in_progress",
+  "unit_complete": false,
+  "source_commit": "9c17b7dbb80d54a99ed678c403b313f62ab58d0a",
+  "source_sha256": {
+    "scripts/backend/governance345_qa_access.py": "e47f61ed3f15c9502ee7eaf95353537de9ba5998fabf08f039c08b700e742130",
+    "scripts/backend/governance345_qa_access.test.py": "5b09cb78098704100098ad188be9b756fe9ffc47e8d681c6a2f94eb756543f31"
+  },
+  "scope": "Fresh read-only hosted prerequisites and locally tested pure request/retirement guards; temporary access not yet exercised",
+  "observations": {
+    "database": {
+      "schema": 306,
+      "latest_migration": "20261209113353",
+      "QA_present": true,
+      "QA_disabled": true,
+      "QA_sessions": 0,
+      "QA_verified_factors": 1,
+      "QA_active_memberships": 1,
+      "QA_family_members": 1,
+      "QA_isolated_scope": true,
+      "all_QA_trips_owned": true,
+      "public_tables_without_RLS": 0,
+      "source": "Supabase connector read-only SQL"
+    },
+    "Cloudflare": {
+      "live_versions": {
+        "familytravelsite": "6c026d61-d596-47ea-b173-2bf6841c9073",
+        "familytravelsite-integration-preview": "86e60aa5-dbb9-4188-bcb7-55fd4fa1f6f7"
+      },
+      "all_three345_versions_inactive": true,
+      "all_three345_versions_anonymously_Access_challenged": true,
+      "service_tokens": 0,
+      "existing_CLI_Access_application_read_status": 403,
+      "existing_CLI_service_token_list_status": 200,
+      "existing_CLI_service_token_creation_authority_tested": false,
+      "source": "GET-only existing CLI credential and unauthenticated HTTPS probes"
+    },
+    "dashboard": {
+      "existing_owner_sign_in_usable": true,
+      "preview_applications": 2,
+      "owner_Allow_policies": 2,
+      "only_owner_email_in_each_Allow_policy": true,
+      "integration_target": "Worker production and preview URLs",
+      "production_target": "Worker preview URLs only",
+      "production_live_origin_excluded": true,
+      "application_session_hours": 8,
+      "owner_policies_changed": false,
+      "UI_service_token_minimum_years": 1,
+      "UI_one_hour_entry_refused": true,
+      "service_token_form_cancelled": true,
+      "created_token": false,
+      "source": "Authenticated native Chrome accessibility inspection; own tab closed and original view restored"
+    },
+    "integration_options": {
+      "Cloudflare_plugin_search_results": 0,
+      "pinned_Wrangler_version": "4.169.0",
+      "pinned_Wrangler_public_login_scopes_include_Access_management": false,
+      "new_credentials_or_scope_grants": false
+    }
+  },
+  "verification": {
+    "new_guard_tests": 11,
+    "existing_staging_regression_tests": 14,
+    "code_scan_files": 2,
+    "code_scan_hits": 0,
+    "code_scan_read_errors": 0,
+    "code_scan_escapes": 0
+  },
+  "proposal": {
+    "private_path": "/private/tmp/family-governance345-qa-access-review/proposal.json",
+    "sha256": "9d489dd73f99be48154398bf2514900b49054dd36a38394bfdb06aeeb7df0f11",
+    "token_duration": "1h",
+    "new_Service_Auth_policies": 2,
+    "owner_policies_preserved": true,
+    "live_production_Access_unchanged": true,
+    "Supabase_changes": false,
+    "remove_exact_created_token_and_policies_after_rehearsal": true,
+    "in_chat_approval_pending": true,
+    "reason_for_approval": "Current scope adds production-version previews beyond the earlier integration-only QA approval."
+  },
+  "constraints": [
+    "Guard functions have no network or credential discovery and do not constitute execution admission.",
+    "The dashboard one-year minimum is not an acceptable substitute for the planned one-hour token.",
+    "GET200 service-token inventory does not prove create/delete authority; no write or permission expansion was attempted.",
+    "Do not replay historical249 QA admission/retirement checks against306/343/345; bind the coordinated current-schema Auth retirement check before any reactivation.",
+    "The QA account stays disabled in this access-only rehearsal. Actual Auth/AAL2 and managed backend/product acceptance remains separately pending.",
+    "An uncertain token creation must be reconciled read-only before any further action; do not blindly retry."
+  ],
+  "hosted_reads": true,
+  "Supabase_changes": 0,
+  "Edge_updates": 0,
+  "Cloudflare_uploads": 0,
+  "Cloudflare_Access_changes": 0,
+  "production_activated": false,
+  "source_published": false,
+  "QA_reactivated": false,
+  "backup_drive_changed": false,
+  "execution_ready": false,
+  "user_outside_chat_action_needed": false,
+  "private_provider_proof_sha256": "49f6347d1392af9c3e142818ec356a19502b49d75d7890f7d4bcc1aae6d443dd",
+  "code_source_scan_sha256": "a5fe81242a988544342ae2817b0010a6907f4b313ac425faba76fbca5da68246"
+}

@@ -1,0 +1,172 @@
+{
+  "format": "family.governance343-recovered11-and-fresh-recovery-qualification.v1",
+  "complete": true,
+  "source_commit": "e345da46a30ac18ffde0ea4fa6e8b1637d4f9729",
+  "qualified_sources": 859,
+  "provider_entry": "v11-d25",
+  "local_tests": 127,
+  "unit_suites": 4,
+  "units": {
+    "path": "/private/tmp/family-current343-recovered11-41391c08149c/qualified-unit-results.json",
+    "sha256": "02271a38be5f566c4baab50fab39b307bd9950349cffc9e64f7c7139deb30d82"
+  },
+  "managed_rehearsals": [
+    {
+      "mode": "normal",
+      "passed": true,
+      "stage": "/private/tmp/family-governance345-qa-auth-resume343-3b19f0538330c3c8",
+      "elapsed_seconds": 158.4679524586536,
+      "complete": true,
+      "cleanup_complete": true,
+      "protected_containers_preserved": true,
+      "hosted_calls": false,
+      "proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-3b19f0538330c3c8/proof.json",
+        "sha256": "60b71c715f1a458743f29f0f5857578ef519f7bb4ff70990ad623418f396929f"
+      },
+      "provider_proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-3b19f0538330c3c8/known/provider-return/proof.json",
+        "sha256": "800f11b6d33e224cdf2b735646f101f048009fb8873937a3001f5abcf6f6fa36"
+      }
+    },
+    {
+      "mode": "lost-restore",
+      "passed": true,
+      "stage": "/private/tmp/family-governance345-qa-auth-resume343-21fc16818efdf47b",
+      "elapsed_seconds": 157.86735229194164,
+      "complete": true,
+      "cleanup_complete": true,
+      "protected_containers_preserved": true,
+      "hosted_calls": false,
+      "proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-21fc16818efdf47b/proof.json",
+        "sha256": "63309cb5580918ff615f235d561a39c1f02da9c01fc4ac7b0512dd187d656b56"
+      },
+      "provider_proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-21fc16818efdf47b/known/provider-return/proof.json",
+        "sha256": "6a666f0a6a07154632b17f08cc607a457000657cb3772416acc9dbd02be77980"
+      }
+    },
+    {
+      "mode": "partial-runtime",
+      "passed": true,
+      "stage": "/private/tmp/family-governance345-qa-auth-resume343-59d9cb9e012dca27",
+      "elapsed_seconds": 148.81757691688836,
+      "complete": true,
+      "cleanup_complete": true,
+      "protected_containers_preserved": true,
+      "hosted_calls": false,
+      "proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-59d9cb9e012dca27/proof.json",
+        "sha256": "dfaeff7ac594ab461074b6a64b1c05a72616a50a944d6afe2cefd2b76fb54900"
+      },
+      "provider_proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-59d9cb9e012dca27/known/provider-return/proof.json",
+        "sha256": "2e5c17d2cf7a38805ee59321561b0bfd2eb5d46bc28168748945f1b0551d6f39"
+      }
+    }
+  ],
+  "qualified_source": {
+    "path": "/private/tmp/family-current343-recovered11-41391c08149c/qualified-source.json",
+    "sha256": "3e689638f4fd7cd5bf808fd6104d15b7d755993633da77cefe2a6daaab0d7399"
+  },
+  "source_scan": {
+    "path": "/private/tmp/family-current343-recovered11-41391c08149c/code-scan-verification.json",
+    "sha256": "12cca5a07a9fc2f69241430cc9459d5144b7780780f282f334119f6dbc60ca91"
+  },
+  "read_only_provider_profile": {
+    "path": "/private/tmp/family-current343-recovered11-41391c08149c/qualified-provider-profile.json",
+    "sha256": "614cf1935b44d8a990e04e2f076c9e39e56e68cf73d92f22b0e91a14b3866fe4"
+  },
+  "provider_verification": {
+    "functions": 20,
+    "runtime_keys": 9,
+    "full_source_packages": 7,
+    "retained_public_version": 11,
+    "dispatcher_version": 25,
+    "older_and_generic_entries_refuse_current_image": true,
+    "retained_uploads_allowed": false,
+    "execution_ready": false
+  },
+  "normal343_authority": {
+    "path": "/private/tmp/family-current343-recovered11-41391c08149c/authority-current.json",
+    "sha256": "110e2dadbeff6e88a9592364e83781f13d9658cbe4575a7509eeadd2d3b084e4"
+  },
+  "normal343_readback": {
+    "path": "/private/tmp/family-current343-recovered11-41391c08149c/capture-native-readiness.json",
+    "sha256": "fff148b61ca075ff034b6725066932a9a5a1622492c736b4826d72b731dad691"
+  },
+  "new_recovery": {
+    "capture_proof": {
+      "path": "/private/tmp/family-governance343-capture-9a83156afcb711ef/fresh-capture-proof.json",
+      "sha256": "150bf4410c2c428299b1dc2d9cf87b70bedfe2ebacb9b6b867187e4a7ced77b2"
+    },
+    "recovery_proof": {
+      "path": "/private/tmp/family-governance343-original-recovery-f87b014247ce78a0/proof.json",
+      "sha256": "85cae799376c4462a54fb69541ef143264ba55dac2dc4bb024d6c13467403550"
+    },
+    "verification": {
+      "path": "/private/tmp/family-current343-recovered11-41391c08149c/verified-recovery.json",
+      "sha256": "7e90dcd7a9a1b6cdbeba5e771ca34086ff999ff25a5950d724e9e3a689306ff7"
+    },
+    "descriptor": {
+      "path": "/private/tmp/family-current343-recovered11-41391c08149c/recovery-descriptor.json",
+      "sha256": "b76065286c78f8f24a96658eb8d40f8595c10548f6508e3b75aa7e683a37a0f0"
+    },
+    "preserved_proofs": {
+      "path": "/private/tmp/family-current343-recovered11-41391c08149c/preserved-recovery-proofs.json",
+      "sha256": "30c15372562a95f45ccba400e49981b56d9f27ead4ae8e83b6558a639f95d1c5"
+    },
+    "backup_destination": "/Volumes/FamilyTravel Backup/pre-files249-cutover-20261204/recovery-408b50ac094381ab5fe4908d050edb51",
+    "objects": 77075,
+    "media_bytes": 30091770717,
+    "preservation_phases": 15,
+    "restore_source_files": 412,
+    "protected_containers": 286,
+    "protected_volumes": 141,
+    "snapshot_exported_at": "2026-12-21T06:09:00.431667+00:00",
+    "expires_at": "2026-12-21T12:09:00.431667+00:00",
+    "maximum_reuse_seconds": 21600,
+    "previous_checkpoint_receipts_preserved": 284,
+    "full_data_approval_reference": {
+      "path": "/private/tmp/family-current343-recovered11-41391c08149c/full-backup-approval.json",
+      "sha256": "53e8e7a32565d9b5b2c79b190fd12d5ba3ff1a3a4e8e8df62772e2e5c12c2935"
+    },
+    "managed_platform_restore_qualified": false,
+    "bulk_Storage_HTTP_restore_qualified": false,
+    "post_use_downgrade_qualified": false
+  },
+  "limits": {
+    "original_seconds": 600,
+    "credential_seconds": 300,
+    "independent_incident_seconds": 120,
+    "opening_reserve_seconds": 100,
+    "API_seconds": 40,
+    "repause_seconds": 60,
+    "native_request_seconds": 30,
+    "native_atomic_maximum_seconds": 120,
+    "cloudflare_start_grant_seconds": 1800,
+    "all_unchanged": true
+  },
+  "unchanged_timing_implementation": {
+    "scripts/backend/governance343_execution.py": "f7f8868a009f896f2a0b1cc8f159a2d0740d29f20b0e9df88bfde4ca39673bee",
+    "scripts/backend/governance343_provider_return.py": "147ef492ef28b201bf83881848f2f7fe07ae4c1e767feb6088e2350a635d16f9",
+    "scripts/backend/governance343_service_window.py": "3d9051fd6c0a39bd6f6ddde26a07d36d1fbf6c70dea18d399a205bac0c32446f",
+    "scripts/backend/governance343_original_invocation.py": "542056de16e4627c69e244d91109bf24128ccce68f8eef7785130353751dc992"
+  },
+  "qualification_limits": [
+    "Management/provider behavior, issuance, DNS and injected loss are modeled in owned service fixtures.",
+    "Observed hosted counters alone are copied into synthetic identities; genuine native TLS, Auth/REST/Storage and compiled handlers exercise local return paths.",
+    "Hosted end-to-end product timing and the fourteen managed product flows remain unqualified.",
+    "Recovery exercises a full local original-data restore and only344/345 permission layers; it does not qualify a managed-platform restore or post-use business downgrade."
+  ],
+  "all_qualification_fixtures_and_owned_resources_cleaned": true,
+  "previous_containers_and_volumes_preserved": true,
+  "hosted_product_flows": 0,
+  "hosted_configuration_changes": 0,
+  "source_publication": false,
+  "production_activation": false,
+  "trek_v522_deferred": true,
+  "next": "B05d3c4c2b: readmit the committed 859-file operator source and unchanged 3,863-asset candidate with the explicitly qualified retained/public 11 and dispatcher 25 entry. Use the fresh normal343 recovery capture/rehearsal only while its original server snapshot remains within 21,600 seconds (expires 2026-12-21T12:09:00.431667+00:00); checkpoints never refresh it. Refresh owner/MFA, Auth, native/provider/Cloudflare/health facts, require the existing 1,800-second grant runway, and bind a new action/nonce and approved checkpoint before a fresh protected-preview original. Never reuse fb627df1 or 8fb84586, revive closed owners or replay uncertain writes. Complete all four cohorts/fourteen flows, verified normal service, prior-preview restoration and actor/session retirement before source publication or production activation. Preserve600/300/120 lifetimes,100-second opening reserve, 40/60 API/re-pause caps and 30/120 native request limits. Local qualification does not establish hosted end-to-end timing. TREK v5.2.2 remains deferred. No outside-chat action is currently required.",
+  "recorded_at": "2026-12-21T06:23:24.499383+00:00"
+}

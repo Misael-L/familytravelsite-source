@@ -1,0 +1,138 @@
+{
+  "format": "family.b05c2b2a-retained-participation312-local.v1",
+  "date": "2026-12-09",
+  "status": "local_tested",
+  "scope": "Retained participation prerequisite for guest/member removal. No Trip guest classification or public governance writer/UI is added.",
+  "production": {
+    "changed": false,
+    "schema": 306,
+    "staged_migrations": [
+      307,
+      308,
+      309,
+      310,
+      311,
+      312
+    ],
+    "QA_reactivated": false,
+    "source_published": false,
+    "Cloudflare_activated": false,
+    "Edge_deployed": false
+  },
+  "decision": {
+    "selected": "Sparse explicit active-state relation referencing the original Trip traveler and Person. Absence is active; no missing traveler is invented.",
+    "rationale": "Retiring attendance must preserve the original roster UUID and financial/booking identity. Rejoining changes the same state instead of minting another Person or replaying allocations.",
+    "alternatives": [
+      {
+        "option": "Delete and recreate the traveler",
+        "tradeoff": "Conflicts with booking references and makes stable historical participation harder to preserve."
+      },
+      {
+        "option": "Add status fields to every historical participant record",
+        "tradeoff": "Duplicates one attendance fact across bookings, money and assignments; risks accidental rewriting of originals."
+      },
+      {
+        "option": "Store status on the existing roster row",
+        "tradeoff": "Viable relational design, but changes serialized roster fields in existing exports. A separate state relation keeps the original roster contract stable."
+      }
+    ],
+    "authority": "Only permissions obtained through the trip_travelers actor scope observe retirement. Family membership, head/reviewer or independently granted Family rights are not removed.",
+    "guest_identity": "Neither an unlinked Person nor a participation state implies a Trip guest or Auth account. Trip-scoped identity remains B05c2b2b."
+  },
+  "implementation": {
+    "migration": "20261209191407",
+    "predecessor": 311,
+    "target": 312,
+    "new_tables": [
+      "public.trip_participation_states"
+    ],
+    "new_columns_on_existing_tables": 0,
+    "new_public_RPC": 0,
+    "new_application_grants": 0,
+    "new_private_helpers": 4,
+    "existing_routines_changed": [
+      "family_auth.actor_in_scope(uuid,public.family_permission_actor_scope,uuid)",
+      "public.build_family_export_v1(uuid)"
+    ],
+    "data_model": "One explicit boolean state per Trip/Person; same-Family composite FKs and a retained roster FK. Scope is immutable. State deletion/truncation is refused.",
+    "authority_change": "Retired canonical roster rows no longer satisfy trip_travelers scope. The exact preexisting scope body/authority is guarded, retaining other branches.",
+    "revision_audit": "Use the existing Trip lock, revision and governed audit. No initial state rows or business history are backfilled.",
+    "access": "Forced RLS, no PUBLIC/anon/authenticated/service_role table privileges and no new helper execution grants.",
+    "export": "An empty state relation preserves export18. Any explicit state, including a rejoined active row, permanently refuses an older incomplete artifact.",
+    "guarded_return": "Only exact312 with no active export work, drift or state rows. Existing311 ownership data and all prior routines/business rows are preserved."
+  },
+  "validation": {
+    "genuine_service_checks": 32,
+    "checks": [
+      "exact311_without_original_accounts_or_Families",
+      "genuine_observed_shared_money_created_with_child_payer",
+      "genuine_active_traveler_scope_is_direct_on_both_Trips",
+      "scope_authority_refuses_forward_without_business_changes",
+      "collector_authority_refuses_forward_without_business_changes",
+      "application_install_and_failed_forward_leave_exact311",
+      "exact312_adds_four_private_helpers_changes_only_scope_and_collector",
+      "install_preserves_all_original_business_rows_and_existing_ownership",
+      "existing_attendance_defaults_active_without_inventing_missing_members",
+      "forced_RLS_and_all_application_roles_closed",
+      "failed_or_drifted_empty_return_is_atomic",
+      "unused_return_restores_exact_scope_routines_and_originals",
+      "real_SQL_and_REST_cannot_read_or_author_unadmitted_state",
+      "pre_migration_Copy_observation_survives_install_unchanged",
+      "reviewed_pre_migration_Copy_of_money_and_allocations_commits",
+      "pending_export_prevents_empty_return",
+      "empty_state_preserves_genuine_export18_worker_and_private_download",
+      "missing_foreign_or_cross_Family_participation_cannot_be_retired",
+      "same_transaction_return_cannot_drop_new_state",
+      "retirement_revokes_actual_traveler_scope_only_on_its_Trip",
+      "retirement_preserves_roster_UUID_money_payers_shares_booking_links_people_and_roles",
+      "state_changes_use_existing_Trip_revision_and_audit",
+      "retained_state_cannot_be_erased_or_retargeted",
+      "state_itself_protects_canonical_roster_without_booking_dependency",
+      "rejoin_restores_scope_on_same_identity_without_rewriting_originals",
+      "used_return_preserves_retirement_and_rejoin_state",
+      "financial_original_retry_and_recovery_remain_exact",
+      "committed_Copy_retry_and_recovery_survive_retirement_and_rejoin",
+      "explicit_rejoin_state_refuses_incomplete_older_export_without_artifact",
+      "private_original_bytes_are_unchanged",
+      "no_new_security_advisor_findings",
+      "tested_sources_and_migration_inventory_unchanged"
+    ],
+    "http_calls": 40,
+    "private_proof_sha256": "e3c089fb55f9c64a0289d3b356cccc7304d2df79a2cdf1abf13d8ebac77beb65",
+    "genuine_export18_sha256": "6bc02fe51b16940e8287ed9cd66dd6636a45b52f86ce3d2f3c69f12ee79720e5",
+    "security_advisors": {
+      "before": 1,
+      "after": 1,
+      "new": 0
+    },
+    "observed_money": "Genuine public FX command creates USD12.34 with two equal shares and the child as payer. Amounts, shares, payers and original acknowledgements survive retirement/rejoin.",
+    "booking": "A real allocated booking retains its original Person/roster reference. A second roster row without a booking isolates the new state FK deletion protection.",
+    "identity": "Original roster UUIDs, Person records, Family roles, Auth user count, existing ownership and private file bytes remain unchanged.",
+    "actual_scope": "Real Auth/TOTP/REST direct permission is removed on the retired Trip, remains on the second Trip and returns on rejoin. Family-head authority remains.",
+    "recovery": "A Copy reviewed before schema312 commits; its terminal retry/outcome and the financial original retry/outcome remain exact after state changes.",
+    "owned_services_retired": true,
+    "protected_containers_preserved": 286,
+    "carryover": "Unchanged validator passes. No backend source/provenance metadata changed.",
+    "source_scan": {
+      "exact_changed_files": 6,
+      "unreviewed_findings": 0,
+      "private_commit_receipt_binds_final_scan": true
+    },
+    "TypeScript": "No TypeScript or generated types changed; no redundant TypeScript run claimed."
+  },
+  "unaccepted_attempts": 0,
+  "limits": [
+    "No public retirement/rejoin/guest command or website control is admitted.",
+    "Trip-scoped guest identities remain the next prerequisite. Observed-command history and eligibility/session race qualification remain B05c2b3.",
+    "Active roster reads, downstream new-assignment validation and legacy draft-roster reset paths must be integrated before retirement write admission.",
+    "B05c2c must version and preserve explicit state/history before rollout; the current export guard deliberately refuses loss.",
+    "No original-data rehearsal, source publication, compiled312 or production acceptance."
+  ],
+  "next": "B05c2b2b Trip-scoped guest identity; then B05c2b3 observed membership/guest/ownership commands, B05c2c versioned export/recovery and B05c2d website integration. B05c3–c6/B05d precede B06. TREK v5.2.2/native acceptance deferred.",
+  "source_parent": "f1c3116102c586e7b96f196f361852484f7b817c",
+  "source_sha256": {
+    "supabase/migrations/20261209191407_family_retained_trip_participation.sql": "c6f76d305294f6382a3ce5fb76d6ab1d989d05bc59378e503c059cc1ea848660",
+    "supabase/rollback_family_retained_trip_participation.sql": "14b3a4d69b43d222427eebfb7b1733f6cbd19c8986e5d9e072c7634bf19cd56d",
+    "supabase/tests/trip_participation312_qualification.py": "3386dfcaab1f0a7a5b4186a6037e941ef9026caec9d9b271c16003dc46ac057d"
+  }
+}

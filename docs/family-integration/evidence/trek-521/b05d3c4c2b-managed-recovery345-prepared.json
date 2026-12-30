@@ -1,0 +1,157 @@
+{
+  "format": "family.governance345-managed-recovery-preparation.v1",
+  "unit": "B05d3c4c2b",
+  "unit_complete": false,
+  "component": "managed_uncertain_recovery_producer_and_fourteen_flow_assembler",
+  "component_status": "prepared_boundary_and_owned_tested",
+  "source_commit": "2827bfea3842f55fcdb3b31ba68220fbafef3601",
+  "focused_tests": 948,
+  "Python_tests": 782,
+  "Node_tests": 166,
+  "new_tests": 44,
+  "source_scan": {
+    "files": 13,
+    "raw_findings": 1,
+    "unchanged_prior_public_findings": 1,
+    "new_sensitive_findings": 0,
+    "read_errors": 0,
+    "escapes": 0,
+    "scanner_rules_changed": false
+  },
+  "expected_managed_recovery_product_leaves": 2,
+  "expected_managed_assembled_product_flows": 14,
+  "managed_recovery_flows_actually_executed": 0,
+  "managed_fourteen_flow_assembly_actually_executed": false,
+  "managed_recovery_live_qualified": false,
+  "managed_product_acceptance": false,
+  "execution_ready": false,
+  "new_owned_browser_checks": 48,
+  "owned_sharing_browser_checks": 26,
+  "owned_recovery_browser_checks": 22,
+  "owned_sharing_originals": 14,
+  "owned_recovery_originals": 24,
+  "owned_recovery_original_dispatches": 22,
+  "owned_cancellation_decisions": 2,
+  "owned_copy_destinations": 2,
+  "owned_new_undated_days": 6,
+  "owned_native_session_checks": 18,
+  "owned_retained_private_recovery_images": 2,
+  "owned_provider_requests_during_recovery": 0,
+  "owned_migrations_applied_on_isolated_full_catalog": 39,
+  "owned_QA_and_both_participants_disabled": true,
+  "owned_sessions_remaining": 0,
+  "temporary_cleanup_complete": true,
+  "protected_existing_containers_preserved": 286,
+  "owned_receipts_relabelled_in_memory_refuse_managed": true,
+  "new_hosted_executions": 0,
+  "real_public_GETs": 0,
+  "source_files": [
+    "scripts/backend/governance345_browser_trace.py",
+    "scripts/backend/governance345_browser_trace.test.py",
+    "scripts/backend/governance345_product.py",
+    "scripts/backend/governance345_product_lifecycle.py",
+    "scripts/backend/governance345_recovery_flow.py",
+    "scripts/backend/governance345_recovery_flow.test.py",
+    "scripts/backend/governance345_recovery_readbacks.py",
+    "scripts/backend/governance345_recovery_readbacks.test.py",
+    "scripts/backend/governance345_recovery_reader.py",
+    "scripts/backend/governance345_managed_product.py",
+    "scripts/backend/governance345_managed_product.test.py",
+    "scripts/backend/governance345_managed_recovery.py",
+    "scripts/backend/governance345_managed_recovery.test.py"
+  ],
+  "references": {
+    "Python": {
+      "path": "/private/tmp/family-governance345-managed-recovery-review-cbc3347d9/python-tests.json",
+      "sha256": "bf60975572aaafd6987eee82ee03712262325f1c7ea2fcfdcf69343b1c2c5a7a"
+    },
+    "Node": {
+      "path": "/private/tmp/family-governance345-managed-recovery-review-cbc3347d9/node-tests.json",
+      "sha256": "a89b1345ca585f1aa56a65e23a86eb8f63537c4de23bcb02d2f229bf33f8257c"
+    },
+    "recovery_component": {
+      "path": "/private/tmp/family-governance345-managed-recovery-review-cbc3347d9/recovery-component.json",
+      "sha256": "1264a7aaad3659ba6d71f46b5f87a66d85f5f7ecafb514bee07c01c16d69b5f2"
+    },
+    "final_verification": {
+      "path": "/private/tmp/family-governance345-managed-recovery-review-cbc3347d9/final-verification.json",
+      "sha256": "13af8bf8e830ae6138c916681069d920d7b455c7b3d39c19d4d035e458079abf"
+    },
+    "source_scan": {
+      "path": "/private/tmp/family-governance345-managed-recovery-review-cbc3347d9/source-scan.json",
+      "sha256": "e5ae9c5dafe3b3e70ced3f2a59c31f8502690bffd14c179aee9fd62388900f82"
+    },
+    "source_scan_review": {
+      "path": "/private/tmp/family-governance345-managed-recovery-review-cbc3347d9/source-scan-review.json",
+      "sha256": "fb67af23ca70cd3bc33f71696a28714732f8518a90aa170d18be6fac72717243"
+    },
+    "sharing_qualification": {
+      "path": "/private/tmp/family-governance345-managed-driver-213da717af6236ac/qualification-proof.json",
+      "sha256": "06d43897a9919150af289e1d804571e15522cf48e26ec81e9d507d942de9dcd7"
+    },
+    "sharing_plan": {
+      "path": "/private/tmp/family-governance345-managed-driver-213da717af6236ac/flow-plan.json",
+      "sha256": "ac9ff89a1250c44c17d4fcc9821692bee8150d0ddb291412357c9fbe85a899e3"
+    },
+    "sharing_observations": {
+      "path": "/private/tmp/family-governance345-managed-driver-213da717af6236ac/flow-observations.json",
+      "sha256": "34b5f67b5af7d7a8d5cb498f1f886402e4b24c0fa62cb3c78bd92a5c34215d55"
+    },
+    "sharing_browser": {
+      "path": "/private/tmp/family-governance345-managed-driver-213da717af6236ac/browser-proof.json",
+      "sha256": "09a0fdba065a46001c79ffd45d88d80c40de28c65984321b94b9995b50709ebd"
+    },
+    "sharing_cleanup": {
+      "path": "/private/tmp/family-governance345-managed-driver-213da717af6236ac/flow-cleanup.json",
+      "sha256": "eba93fa635eacfee4306fc24e29b5edfe4b0b869292150221e4740920acff32a"
+    },
+    "recovery_qualification": {
+      "path": "/private/tmp/family-governance345-managed-driver-15307c995031219b/qualification-proof.json",
+      "sha256": "bec7062ed49eda89a77f49510754d078e6352aebe820ddadeea4433a191eae46"
+    },
+    "recovery_plan": {
+      "path": "/private/tmp/family-governance345-managed-driver-15307c995031219b/flow-plan.json",
+      "sha256": "e01ebcbda02ea9c0a868dadcf6518153a71b8c3ac48a33da57db2075f52a7e84"
+    },
+    "recovery_observations": {
+      "path": "/private/tmp/family-governance345-managed-driver-15307c995031219b/flow-observations.json",
+      "sha256": "8d8beb07a93c1e031035055a59e9b9defec8d85353530c086dec76c3d373b6fd"
+    },
+    "recovery_browser": {
+      "path": "/private/tmp/family-governance345-managed-driver-15307c995031219b/browser-proof.json",
+      "sha256": "de7da9d878ae50b1c7a5ae94588fb150abce472f671e1465d5fd0989f3a96086"
+    },
+    "recovery_cleanup": {
+      "path": "/private/tmp/family-governance345-managed-driver-15307c995031219b/flow-cleanup.json",
+      "sha256": "eba93fa635eacfee4306fc24e29b5edfe4b0b869292150221e4740920acff32a"
+    }
+  },
+  "notes": [
+    "The distinct managed recovery producer continues the exact managed sharing predecessor, original restoration, native Target, frozen artifact, actors, two sharing Trips, immutable prior receipts and final owner session. It requires managed gateway/restoration before stage creation, retains earlier metadata/cover native originals and four private images, and binds fresh final health to the actual phone successor and original QA lineage.",
+    "Managed recovery uses actual default-public-TLS first-party exchanges, four Auth/bootstrap sessions and six native observations; twenty-four canonical originals include two deliberately unsent requests cancelled exactly once. Twenty-two actual original dispatches and two original lost cancellation replies must match their captured request/response bytes. No replay, invented session, extra Copy or reused guest/roster/day identity can replace the observed flow.",
+    "The native managed reader preserves real successful200..299 delivery status while the legacy owned verifier keeps its exact204 fixture. Two distinct scoped jobs must already be delivered once and remain exactly unchanged, together with private originals, principals and historical revocations. Managed observations do not substitute an empty synthetic provider log for real upstream observation: only scoped native delivery preservation and actual browser transport are claimed, with no independent upstream packet capture.",
+    "The managed recovery media path reuses the exact two-Trip authenticated reader and requires original bytes, native registrations, default verified public TLS and the final phone successor. Existing local producers and flow entrypoints remain closed to managed admission; relabelled local bytes cannot pass the managed transport checks.",
+    "The new managed product assembler derives ten closed browser/provider leaves from the exact metadata-cover-sharing-recovery chain and adds only the same-restoration gateway and final-health flows. It validates all fourteen before a complete managed product receipt can be emitted, refuses missing/extra/local/borrowed evidence, remains one-shot and binds source/raw-proof drift. It performs no sign-in, enrollment, credential discovery, retirement, source publication or activation. Its positive collection/materialization tests use explicitly mocked component boundaries, not a real hosted run.",
+    "A fresh full-catalog owned rehearsal applies all39 immutable migrations and runs sharing then recovery on one isolated Auth/TOTP, REST, compiled-Edge, Storage/native-TLS fixture without business setup between cohorts. All48 ordinary desktop/phone checks pass:26 sharing and22 recovery. Fourteen sharing originals, twenty-four recovery originals, eighteen native observations, two cancellations, two fresh Copy destinations and six fresh undated days are checked. Actual owned provider logs contain no recovery requests; this local observation is not asserted as independent hosted upstream evidence.",
+    "Actual owned sharing/recovery records with every environment label changed in memory still fail the original default-public-TLS requirement. Earlier metadata, cover, sharing and full fourteen-flow records stay historical at their recorded source commitments; none is rebound. No actual managed recovery or fourteen-flow assembly was executed.",
+    "Isolated QA and both participants are disabled with zero sessions. Temporary services and keys are cleaned up and286 retained containers are preserved. No hosted operation, business/private-data access, schema/Edge/Access change, worker dispatch/deployment, website rebuild, source publication or Cloudflare activation occurred. Coordinated managed operator/participant-retirement wiring remains before the actual hosted acceptance window."
+  ],
+  "documentation_sources": [
+    "https://supabase.com/changelog.md",
+    "https://supabase.com/docs/guides/auth/sessions"
+  ],
+  "actions": {
+    "hosted_business_writes": false,
+    "hosted_private_data_reads": false,
+    "Supabase_migrations": false,
+    "Edge_deployment": false,
+    "QA_Auth_reactivation": false,
+    "Cloudflare_Access_changes": false,
+    "Worker_upload": false,
+    "Worker_activation": false,
+    "source_published": false,
+    "website_rebuild": false
+  },
+  "user_outside_chat_action_needed": false,
+  "next": "B05d3c4c2b: finish coordinated managed operator and participant-retirement wiring for the prepared producers and fourteen-flow assembler. B05d3c4c3 obtains actual hosted/default-transport, protected-preview and final platform acceptance after fresh recovery/preimages and the admitted backend window. Keep345 inactive and TREK v5.2.2/native deferred."
+}

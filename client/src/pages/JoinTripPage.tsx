@@ -1,3 +1,6 @@
+import { useParams } from 'react-router'
+import { FamilyTripInvitationPage } from '../integrations/family/FamilyTripInvitationPage'
+import { tripSharingEditorSelected } from '../integrations/family/tripSharingQualification'
 import { Users, Check, X } from 'lucide-react'
 import { useTranslation } from '../i18n'
 import { useJoinTrip } from './join/useJoinTrip'
@@ -12,6 +15,10 @@ import { useJoinTrip } from './join/useJoinTrip'
  * (or the owner) is simply taken straight to the trip.
  */
 export default function JoinTripPage() {
+  const {token=''}=useParams<{token:string}>()
+  return /^(?:pr1_|ti1_)/.test(token) || tripSharingEditorSelected() ? <FamilyTripInvitationPage/> : <LegacyJoinTripPage/>
+}
+function LegacyJoinTripPage() {
   const { t } = useTranslation()
   const { state, title, accept, goToDashboard } = useJoinTrip()
 

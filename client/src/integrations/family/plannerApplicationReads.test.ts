@@ -520,3 +520,17 @@ describe('read ownership across asynchronous application work', () => {
     expect(app).not.toHaveBeenCalled();
   });
 });
+
+it.each(['/trips/search', '/trips/active', '/trips/recovery', '/trips/cover-images/search'])(
+  'global %s does not become a Trip UUID in ancillary reads', async pathname => {
+    const app = vi.fn(async () => ({ global: true }));
+    const lookup = vi.spyOn(repo, 'tripUuid');
+    const headerRead = vi.spyOn(repo, 'tripHeader');
+    const wrapped = createPlannerApplicationReads(repo, app, () => false, () => 'same-source');
+    const request = { method: 'GET', pathname, query: new URLSearchParams({ q: 'Café' }), body: undefined };
+    await expect(wrapped(request)).resolves.toEqual({ global: true });
+    expect(lookup).not.toHaveBeenCalled();
+    expect(headerRead).not.toHaveBeenCalled();
+    expect(app).toHaveBeenCalledExactlyOnceWith(request);
+  }
+);

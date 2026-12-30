@@ -81,6 +81,7 @@ function buildDash(over: Record<string, unknown> = {}): Record<string, unknown> 
     navigate: vi.fn(),
     spotlight: null,
     upcoming: [],
+    search: { query: '', setQuery: vi.fn(), active: false, placeHits: new Map(), placeSearchStatus: 'idle' },
     gridTrips: [],
     isLoading: false,
     loadError: false,
@@ -677,4 +678,27 @@ describe('MDashboard', () => {
     expect(screen.getByRole('button', { name: 'dashboard.subscribeAllTrips' }).className)
       .toContain('ms-auto');
   });
+
+it('connects the phone search field, clear action and archived place label to shared search state', () => {
+  const setQuery = vi.fn();
+  mocks.dash = buildDash({ gridTrips: [buildTrip()], search: { query: 'Café', setQuery, active: true, placeHits: new Map([[1, ['Retained Café']]]), placeSearchStatus: 'ready' } });
+  const trip = (mocks.dash.gridTrips as DashboardTrip[])[0];
+  (mocks.dash.search as { placeHits: Map<number, string[]> }).placeHits = new Map([[trip.id, ['Retained Café']]]);
+  render(<MDashboard />);
+  fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'Tokyo' } });
+  expect(setQuery).toHaveBeenCalledWith('Tokyo');
+  expect(screen.getByText('Retained Café')).toBeVisible();
+  fireEvent.click(screen.getByLabelText('dashboard.search.clear'));
+  expect(setQuery).toHaveBeenCalledWith('');
+});
+
+  it.each(['grid', 'list'])('uses the explicit Family traveler count in %s and the featured card', viewMode => {
+    const t = vi.fn((key: string) => key);
+    const trip = { ...buildTrip(), traveler_count: 0, shared_count: 7 };
+    mocks.dash = buildDash({ t, spotlight: trip, gridTrips: [trip], viewMode });
+    render(<MDashboard />);
+    expect(t).toHaveBeenCalledWith('dashboard.hero.travelers', { count: 0 });
+    if (viewMode === 'list') expect(t).toHaveBeenCalledWith('dashboard.card.buddies', { count: 0 });
+  });
+
 });

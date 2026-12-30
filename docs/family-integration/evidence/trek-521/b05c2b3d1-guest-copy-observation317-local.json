@@ -1,0 +1,132 @@
+{
+  "format": "family.b05c2b3d1-guest-copy-observation317-local.v1",
+  "date": "2026-12-09",
+  "status": "local_tested",
+  "scope": "Complete versioned v3 Copy source identity/state/booking/history observation. No destination identity mapping or Copy writer is admitted or claimed complete.",
+  "production": {
+    "changed": false,
+    "schema": 306,
+    "staged_migrations": [
+      307,
+      308,
+      309,
+      310,
+      311,
+      312,
+      313,
+      314,
+      315,
+      316,
+      317
+    ],
+    "QA_reactivated": false,
+    "source_published": false,
+    "Cloudflare_activated": false,
+    "Edge_deployed": false
+  },
+  "decision": {
+    "selected": "A separate v3 observation contract; preserve the qualified v2 contract, exact originals and guest fence.",
+    "reason": "Guest identities are Trip-scoped. A new destination needs new guest/roster IDs; source financial/planning/removal/management history retains its original identities as lineage. Unlinked Family People remain shared canonical People.",
+    "source_roster": "Observe every retained roster row, including inactive guests, its canonical Person/name/user/archive status, explicit guest kind, active/explicit participation and canonical row digest. Duplicate names remain separate IDs. Roster notes and legacy-user snapshot are hashed rather than materialized as a second private document.",
+    "bookings": "Retain all explicit source booking-Person bindings, including retired guests, so a later writer can map them instead of silently dropping or reactivating them.",
+    "ownership": "Observe source creator/explicit/effective owner independently. Destination responsibility remains with its new proposal author; source ownership does not convey Family authority.",
+    "management_history": "Digest all316 membership, guest and ownership originals, including no-ops/cancellations that need not advance the Trip clock. No source operation is replayed or copied as a new action.",
+    "limits": "Count combined roster/booking/new management-history rows before aggregation: at most20,000. Aggregate roster notes are bounded at8MiB before JSON hashing; the complete context is bounded at8MiB. Refuse rather than truncate.",
+    "locking": "Private invoker reader takes the existing Trip recovery/row gate, locks canonical roster People in stable ID order, and rereads financial/planning/removal/identity/history and authority before return. No identity allocation or business row is written.",
+    "alternatives": [
+      "Reusing a source guest Person in the destination violates Trip scope and is rejected.",
+      "Guessing guest status from user_id being null misclassifies Family children and is rejected.",
+      "Removing the existing v2 guest fence before the mapped writer/recovery is qualified is rejected.",
+      "Silently modifying a v2 reviewed command into a new guest copy dialect is rejected."
+    ]
+  },
+  "implementation": {
+    "migration": "20261209205331",
+    "predecessor": 316,
+    "target": 317,
+    "new_tables": 0,
+    "new_routines": 3,
+    "new_public_RPC": "get_family_trip_planning_copy_context_v3(uuid)",
+    "application_execute_grants": 0,
+    "existing_routines_changed": [],
+    "contract": "family.trip-planning-copy-context.v3 retains the qualified financial/planning source and adds roster/booking/ownership/management observations, people/source SHA256 and explicit future mapping policies. complete=true means complete source observation; admission.commands=false and native_controls=false.",
+    "policy": "Family People share canonical IDs; guests require fresh destination Person/roster identities. Retained participation is preserved without implicit reactivation, booking travelers map to destination identities, fresh unallocated costs and source-only historical lineage remain the existing Copy policies.",
+    "defaults": "All three new routines are closed to PUBLIC/anon/authenticated/service_role. The public reader delegates to the existing private session/MFA, Trip proposer/Costs authority and Family FX/planning/removal gates.",
+    "compatibility": "Existing v2 source/writer/receipt/cancellation helpers and every existing function definition are unchanged. The v2 route refuses guest source preparation and rejects a v3 context. Old committed original retry/recovery and unknown cancellation still work.",
+    "return_to316": "Exact source/owner/ACL/config check, then remove only the observation routines/ledger entry. It is safe after source reads because no new persisted intent, mapping, destination or use marker was introduced; newer source data is preserved."
+  },
+  "validation": {
+    "genuine_service_checks": 30,
+    "http_calls": 64,
+    "checks": [
+      "exact316_without_original_accounts_or_Families",
+      "authority_drift_and_failed_forward_preserve_exact316",
+      "three_new_routines_no_existing_function_changed",
+      "all_new_application_execution_closed",
+      "return_restores_exact316_and_originals",
+      "v3_complete_observation_remains_non_executable",
+      "guests_are_explicit_and_same_name_guests_keep_separate_source_IDs",
+      "unlinked_Family_Person_is_not_reclassified_as_guest",
+      "retired_guest_and_its_booking_remain_in_the_mapping_plan",
+      "policy_requires_fresh_guest_IDs_and_no_implicit_reactivation_or_permissions",
+      "deterministic_repeated_read_does_not_create_rows_or_change_business_data",
+      "cross_Family_unknown_source_low_assurance_and_nonproposer_denied",
+      "existing_removal_copy_family_gate_still_applies",
+      "existing_v2_context_and_writer_refuse_guest_sources_and_v3_context",
+      "old_terminal_copy_retry_and_recovery_stay_exact",
+      "old_unknown_guest_copy_can_cancel_without_replay",
+      "rejoin_and_membership_original_change_source_digest",
+      "rename_and_guest_original_change_source_digest_without_new_identity",
+      "source_ownership_is_observed_without_changing_destination_owner_policy",
+      "ordinary_Person_label_change_updates_identity_digest_without_Trip_clock",
+      "concurrent_Person_label_is_consistent_or_explicitly_refused",
+      "oversized_history_is_refused_without_partial_observation_or_retained_bulk_rows",
+      "oversized_roster_notes_are_refused_before_JSON_hashing_and_rolled_back",
+      "financial_snapshot_retains_source_guest_references_and_no_mutation",
+      "fresh_live_session_is_reflected_without_rebinding_old_session",
+      "Trash_source_is_not_preparable_for_new_copy",
+      "observation_only_return_preserves_all_newer_source_data_and_restores_exact316",
+      "all_seven_synthetic_read_and_command_grants_retired",
+      "no_new_security_advisor_findings",
+      "tested_sources_and_migration_inventory_unchanged"
+    ],
+    "synthetic_grants": "One new read EXECUTE grant plus six closed314–316 context/command grants for genuine source-change regression were modeled only in the disposable fixture. All seven were revoked before final return/advisor checks.",
+    "sources": "Active and retired same-name guests, unlinked Family child, explicit booking for a retired guest, observed rejoin/rename/ownership originals and a normal Person label change without a Trip revision are all represented in the source/digest.",
+    "concurrency": "A real canonical Person update holds its row while the HTTP reader waits; the observation returns the committed label consistently or explicitly refuses the changed source.",
+    "bounds": "More than20,000 synthetic private history rows and more than8MiB roster notes are refused before aggregation/hash materialization; both negative transactions roll back without retained bulk data.",
+    "originals": "A genuine USD8.50 guest-payer financial original and private media bytes remain unchanged. Existing committed Copy retry/outcome and unknown cancellation stay exact; no v2 bypass is introduced.",
+    "recovery": "Forward failure and unused/used observation-only return restore exact316 catalog; default application closure, low assurance/cross-Family/nonproposer denial, Family gate, new current session and Trash refusal pass.",
+    "security_advisors": {
+      "before": 1,
+      "after": 1,
+      "new": 0
+    },
+    "owned_services_retired": true,
+    "protected_containers_preserved": 286,
+    "carryover": "Unchanged carryover validator passes; no carried backend, provenance patch or TypeScript changes.",
+    "source_scan": {
+      "exact_changed_files": 6,
+      "unreviewed_findings": 0,
+      "private_commit_receipt_binds_final_scan": true
+    }
+  },
+  "unpromoted_candidates": {
+    "count": 1,
+    "retained_privately": true,
+    "execution_admitted": false,
+    "reason": "The initial observation passed29 checks but was not promoted after resource-bound review. The final candidate bounds total roster note bytes before JSON hashing and tests atomic refusal; financial/booking/media tables are also included in the no-mutation fingerprint."
+  },
+  "limits": [
+    "Guest-aware Copy is not complete: retained destination mapping, atomic writer and original recovery/cancellation are B05c2b3d2.",
+    "No guest destination identity, new proposal or copy receipt is created by this migration or reader.",
+    "Application execution and website controls remain closed. Versioned preservation, downstream integration, original-data rehearsal and actual production acceptance remain subsequent units.",
+    "No hosted migration, Edge update, source publication, Cloudflare activation or actual production test occurred."
+  ],
+  "next": "B05c2b3d2 atomic guest-aware Copy writer with retained source/destination identity mappings, lineage, original retry/recovery and cancellation.317 qualifies the complete v3 source observation only; legacy v2 guest Copy remains fenced. Then B05c2c versioned guest/state/ownership/operation preservation and B05c2d active roster/directory/assignment/draft-reset/website qualification before application admission. B05c3–c6/B05d precede B06. Production stays schema306; migrations307–317 staged only. TREK v5.2.2/native acceptance deferred. Do not replay253–306.",
+  "source_parent": "b9cca74bfa6dba425a72d2bbed43c46d46295cbb",
+  "source_sha256": {
+    "supabase/migrations/20261209205331_family_guest_copy_observation.sql": "33495faba02a0bf06b1e0dc3089f74d67d51a3c8fa6918658c33ac69988e59fb",
+    "supabase/rollback_family_guest_copy_observation.sql": "0c41d91767362518bc171cac5a9acb933949d375d3b66c4415c323c5a13b0e6b",
+    "supabase/tests/guest_copy_observation317_qualification.py": "0a076ee15f4a0cf3ae923d3dfed7af299278515dcb58d30a15aa1048988c9df3"
+  }
+}

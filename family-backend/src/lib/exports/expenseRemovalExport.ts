@@ -1,3 +1,7 @@
+import {
+  exportTripIndex,
+  type ExportGraphReferences,
+} from "./exportReferences";
 import { expenseId, expenseIdentity } from "../costs/expenseContract";
 import {
   parseExpensePlanningDeleteBusinessContext,
@@ -153,7 +157,10 @@ function acknowledgement(raw: unknown, b: Row, published: Map<string, Row>) {
   return a;
 }
 /** A data reader only: immutable detached bytes/values, no restore or dispatch. */
-export function parseFamilyExpenseRemovalExport(value: unknown) {
+export function parseFamilyExpenseRemovalExport(
+  value: unknown,
+  references?: ExportGraphReferences,
+) {
   const d = fields(
     value,
     "tables family_id row_counts exported_at file_inventory schema_version financial_format requester_user_id copy_restore_policy requester_person_id payment_restore_policy removal_restore_policy planning_restore_policy financial_provenance_scope copy_cancellation_restore_policy",
@@ -200,12 +207,15 @@ export function parseFamilyExpenseRemovalExport(value: unknown) {
   check(
     Object.keys(t).sort().join(",") === Object.keys(counts).sort().join(","),
   );
-  const previous = parseFamilyPlanningCopyCancellationExport(compatibility),
+  const previous = parseFamilyPlanningCopyCancellationExport(
+      compatibility,
+      references,
+    ),
     family = expenseId(d.family_id),
     user = expenseId(d.requester_user_id),
     person = expenseId(d.requester_person_id),
     people = index(rows(t.people)),
-    trips = index(rows(t.trips)),
+    trips = exportTripIndex(owned, references),
     originals = index(rows(t.expense_delete_originals_v2)),
     outcomes = index(rows(t.expense_delete_outcomes_v2), "original_id"),
     published = index(rows(t.expense_delete_business_v2)),

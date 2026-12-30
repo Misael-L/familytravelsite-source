@@ -1,0 +1,289 @@
+{
+  "format": "family.governance345-sharing-data-preparation.v1",
+  "unit": "B05d3c4c2b",
+  "unit_complete": false,
+  "component": "canonical_sharing_Trip_guest_owner_location_visit_provisioning",
+  "component_status": "connected_owned_REST_native_TLS_originals_and_browser_qualified",
+  "source_commit": "813649ab22a4a944f04c8e425fc33dd099b60982",
+  "source_files": {
+    "scripts/backend/governance345_managed_sequence.py": "95c11c809a43d66ee6ade95467212e9d7e45a7459f64bea89ebfca2731a6c9a3",
+    "supabase/tests/governance345_qa_auth_qualification.py": "2d075182c20a6d6fc5fc77c2fc76f7bfdec0e31ffc82bfd5644552ad873c9fe3",
+    "supabase/tests/governance345_sharing_flow_qualification.py": "8c2296e04af6be2462a4a9422f8af00b830323d7fccf516347109e88018f58a4",
+    "scripts/backend/governance345_sharing_data.py": "6bbd2ad2362f558b8904800e9d03c2c9752baa163b04bae5b48b9823a74aa969",
+    "scripts/backend/governance345_sharing_data.test.py": "81698197ea0ccfd15f14f762823a360fbb14c5d926941b6112483de9be156a5a",
+    "supabase/tests/governance345_sharing_data_qualification.py": "e0e56f3ce868880818e071e60247df95b35f5a4a2d4182be4681a30910341a26"
+  },
+  "source_closure_files": 106,
+  "focused_tests": 1570,
+  "Python_tests": 1303,
+  "Node_tests": 267,
+  "Python_test_files": 50,
+  "Node_test_files": 14,
+  "additional_checks": 39,
+  "maximum_setup_seconds": 60,
+  "reserved_phase_seconds": 180,
+  "maximum_RPC_seconds": 8,
+  "native_statement_timeout_seconds": 15,
+  "native_lock_timeout_seconds": 2,
+  "ordinary_fixed_QA_public_key_and_AAL2_session": true,
+  "admin_API_key_used": false,
+  "new_credential_issuances": 0,
+  "native_SQL_business_writes": 0,
+  "permanent_privilege_or_DDL_or_RLS_changes": false,
+  "automatic_retry": false,
+  "automatic_delete_on_uncertainty": false,
+  "uncertain_write_requires_read_only_inspection": true,
+  "preexisting_Trip_ID_refused_before_followup_mutation": true,
+  "creation_original_revision_and_three_undated_days_verified_before_followup_mutation": true,
+  "observed_country_from_selected_catalog_place": true,
+  "responsibility_transfer_after_location_visit_creation": true,
+  "prior_QA_rows_preserved": true,
+  "sharing_data_records": [
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-d34712496d17e239/sharing-data-owned.json",
+      "sha256": "3ba5021f03b4e4089bb2b3443aac5d8af7757e9e6d964a473b60d84c2480a110"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-d34712496d17e239/sharing-data/00-intent.json",
+      "sha256": "b58469fb4484c553420b53dea7b8b18d6f4d36ad94c292065aeab19cb998e1b2"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-d34712496d17e239/sharing-data/00-outcome.json",
+      "sha256": "499e499b8bb6c5625189e2760ad30caaea52b05a0e71136168dbfea353b94bb6"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-d34712496d17e239/sharing-data/01-intent.json",
+      "sha256": "17408d1abbb5ca99aaf55e2fe3a57b6c4d0ad3b1282fdae719fe650205ee51cd"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-d34712496d17e239/sharing-data/01-outcome.json",
+      "sha256": "bcf83ec7291c23200caef16f3f3244d99a409243243b7df05c223bc0c10cc61a"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-d34712496d17e239/sharing-data/02-intent.json",
+      "sha256": "4e22b42d8ebc6e43f908ef05e0e810453d8be23a4af04ab57669a25d75a792d3"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-d34712496d17e239/sharing-data/02-outcome.json",
+      "sha256": "7272e39a90dd20ff07770ad93f9cbe7724058167a00111495e649d630207e5d6"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-d34712496d17e239/sharing-data/03-intent.json",
+      "sha256": "3af09043c2a5bbb5dfdbc16e910a85c106166aaeae55f885efdf20f3d4553a2b"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-d34712496d17e239/sharing-data/03-outcome.json",
+      "sha256": "05f71f5e4b2e5e82dbe353474771a5bc7848229a73bcad894fbe451f8da64845"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-d34712496d17e239/sharing-data/04-intent.json",
+      "sha256": "4e22b42d8ebc6e43f908ef05e0e810453d8be23a4af04ab57669a25d75a792d3"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-d34712496d17e239/sharing-data/04-outcome.json",
+      "sha256": "e833d150a30a7c40fd1b6f9c59eb9c7a4e259b78fe17281b60df905a011191d1"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-d34712496d17e239/sharing-data/05-intent.json",
+      "sha256": "27e6fe9d1c86263187c22d4c2169ab033525c2fadc9fe5ac4a5a2e573be7c8f5"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-d34712496d17e239/sharing-data/05-outcome.json",
+      "sha256": "677d342685d970a71f3b047106b4570ac5a8351b8c5d863dc38e67dbf1e5d42e"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-d34712496d17e239/sharing-data/06-intent.json",
+      "sha256": "80f28714572f6cedf593840d651090a34c4ead66ea12d3a4842f52f13941afaf"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-d34712496d17e239/sharing-data/06-outcome.json",
+      "sha256": "9f1f51842cf019635827942a06f8d49dc663c5f37da0cd977dc56fb9997859f7"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-d34712496d17e239/sharing-data/07-intent.json",
+      "sha256": "49c9569690c36b570d2764cf4ee1d250eeab09df5d8dbd9b20ee5be1650c46ca"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-d34712496d17e239/sharing-data/07-outcome.json",
+      "sha256": "50760d71cbc2cd0d617d1f22045c2a08ceb92d9333c64e100cb1b2b37e08b0ef"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-d34712496d17e239/sharing-data/08-intent.json",
+      "sha256": "edaad9b4698d4b472a3cac74ab348e3bb1d005b451b4c6c52587ae2c92f622cf"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-d34712496d17e239/sharing-data/08-outcome.json",
+      "sha256": "5ac00534e405824e6e1666973caa23b394c7619e347c60c62037671d6cb83894"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-d34712496d17e239/sharing-data/09-intent.json",
+      "sha256": "a45b8a938f3b6f1859bc38715b2e434b99de5efc3cfaaa967c9c45752e632b42"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-d34712496d17e239/sharing-data/09-outcome.json",
+      "sha256": "36176307945e43b5022d6846f0d7f2d70c8ee63036cc14f3eaf61d6eacfe52ec"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-d34712496d17e239/sharing-data/10-intent.json",
+      "sha256": "b58469fb4484c553420b53dea7b8b18d6f4d36ad94c292065aeab19cb998e1b2"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-d34712496d17e239/sharing-data/10-outcome.json",
+      "sha256": "499e499b8bb6c5625189e2760ad30caaea52b05a0e71136168dbfea353b94bb6"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-d34712496d17e239/sharing-data/11-intent.json",
+      "sha256": "c444f604a267151dc21705061ba9a633aa0d79833a7878e0ffd223fca2b91853"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-d34712496d17e239/sharing-data/11-outcome.json",
+      "sha256": "ce5178987add11e745970f19540b35e2a873485c9b1c9a685587e8daffe7123c"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-d34712496d17e239/sharing-data/12-intent.json",
+      "sha256": "435dfb0ab09f74f7a979081af88d29efca62c70654e2de2c2132d3d10c411ff5"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-d34712496d17e239/sharing-data/12-outcome.json",
+      "sha256": "c50c2c9546e9f683341bb267497a78a6b6ff29a4ee3160f91fb4c4836dd3efae"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-d34712496d17e239/sharing-data/13-intent.json",
+      "sha256": "a5aa36546be98e560ed46b9193f648fb26be0a1fa365c488379e8455243af797"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-d34712496d17e239/sharing-data/13-outcome.json",
+      "sha256": "ad8e58f6be7cd91ae72c8111be58807a6a0c63e60b92a974876ca85de34b5f92"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-d34712496d17e239/sharing-data/14-intent.json",
+      "sha256": "435dfb0ab09f74f7a979081af88d29efca62c70654e2de2c2132d3d10c411ff5"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-d34712496d17e239/sharing-data/14-outcome.json",
+      "sha256": "ca1dbde8b7210d9bf5c1c668729674edaa39c2fa3c6065cd7e3a5a1284079956"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-d34712496d17e239/sharing-data/15-intent.json",
+      "sha256": "f55ec8346d7a5307d36714d9d8303f538e79d618481235cc147ce364badaedd8"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-d34712496d17e239/sharing-data/15-outcome.json",
+      "sha256": "d26ee5e02925a8419e8328e23dc6dc9eb4647caebaa58e46047e4baa33763c81"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-d34712496d17e239/sharing-data/16-intent.json",
+      "sha256": "8498bb454705cdb6ebf75a65b96c3039b486c54eb7b6db4170d869c81f81d0bb"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-d34712496d17e239/sharing-data/16-outcome.json",
+      "sha256": "180256a1e6dac4d3619d46953385137609025f73a12222346e89a78c9328094d"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-d34712496d17e239/sharing-data/17-intent.json",
+      "sha256": "1c5bd96a570b98a16a4b5895dba77e22191e3ca8c7e2c0dd7e515e06a819009a"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-d34712496d17e239/sharing-data/17-outcome.json",
+      "sha256": "b3e94dead1a79a9c3f9a387464a17b71b770a22aa248c5308fa9f1a87d96b7a1"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-d34712496d17e239/sharing-data/18-intent.json",
+      "sha256": "4f308598ba97d185f9ec6869f55fda89f3e7c87c48ea7bbe20302ee92de20047"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-d34712496d17e239/sharing-data/18-outcome.json",
+      "sha256": "bfd1e38d6e52b8fedb622dfbfa53669589983d31cc7029df7e2be53026f92a44"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-d34712496d17e239/sharing-data/19-intent.json",
+      "sha256": "512831fbaca1b7a5b9a6a227c8fca08d0e166e91427a91e310513fb04358b5d2"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-d34712496d17e239/sharing-data/19-outcome.json",
+      "sha256": "6da55ac5608f31bb9a80b07cab8f7f4b2d1e7230d3ecefb16f5370c6affccd11"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-d34712496d17e239/sharing-data/before.json",
+      "sha256": "ef751f2c5fc02023419a74fbb0d2e5d712e013bbfd78af388c8e0927e0950f50"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-d34712496d17e239/sharing-data/complete.json",
+      "sha256": "ef339371d98106facf12d9966bc28c765497e7d69a9d20e124d2455a94abcde5"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-d34712496d17e239/sharing-data/desktop-creation.json",
+      "sha256": "fadc31f213ed268e0694c0afec0e9ed9626daeb647f5fbecbd4975e0aeef7798"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-d34712496d17e239/sharing-data/phone-creation.json",
+      "sha256": "2b29e6d0a3688fce70f074909e3bf3a51aeb2804df01453a6bf3973ecd67e955"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-d34712496d17e239/sharing-data/prepared.json",
+      "sha256": "8a682e70eb7e535b8bca6b846787d383abac4d87bb61d683d562d876040f15d1"
+    }
+  ],
+  "actual_owned_canonical_writes": 12,
+  "actual_owned_REST_TLS_requests": 20,
+  "actual_owned_native_readbacks": 4,
+  "new_Trips": 2,
+  "distinct_same_name_guests": 4,
+  "explicit_child_responsibility_transfers": 2,
+  "catalog_locations": 2,
+  "untimed_Day1_visits": 2,
+  "source_scan_files": 6,
+  "source_scan_raw_findings": 2,
+  "source_scan_public_hostname_findings": 2,
+  "new_sensitive_findings": 0,
+  "scanner_rules_unchanged": true,
+  "owned_rehearsal": {
+    "stage": "/private/tmp/family-governance345-qa-auth-edges-1d0a5daedf56c05e",
+    "proof_sha256": "02064551609aa1f52c9094eda0f7ceaf4f37b326c0b51548fedb6c3aafe5d840",
+    "ordinary_browser_checks": 76,
+    "canonical_browser_originals": 56,
+    "product_native_session_checks": 28,
+    "product_flows": 14,
+    "tracking_worker_calls": 6,
+    "participant_MFA_setups": 2,
+    "QA_and_participants_disabled": true,
+    "sessions_remaining": 0,
+    "cleanup_complete": true,
+    "protected_existing_containers_preserved": 286
+  },
+  "original_managed_parent_and_logical_Target_binding_modeled": true,
+  "actual_managed_sequence_executions": 0,
+  "actual_managed_product_acceptance": false,
+  "execution_ready": false,
+  "earlier_receipts_rebound": false,
+  "failed_owned_attempt": {
+    "path": "/private/tmp/family-governance345-sharing-data-review-e47b75b021/failed-catalog-wrapper/preservation.json",
+    "sha256": "acba2f41be440b89f071f91de9fd14040473ba0ee2db01a3c865923c0f834b5d",
+    "business_RPC_requests": 0,
+    "cleanup_complete": true,
+    "source_and_raw_proofs_preserved": true
+  },
+  "limits": [
+    "The original managed sequence/producer and observation-owner admission and logical native Target mapping are modeled in the owned qualifier. Actual business RPCs execute through verified owned HTTPS against real Auth/PostgREST/database services. Positive managed admission remains unqualified.",
+    "The two fresh sharing Trips use the same observed New Trip command as the app. Country selection is read from the chosen live catalog place. Contexts/revisions are fetched afresh; each creation is verified natively before guest/owner/location/visit mutation.",
+    "All twelve setup originals/receipts are joined back to their exact requests and acknowledgements over native TLS; a before/after fingerprint preserves prior QA Family/principal/Trip/child rows.",
+    "Expense, private-cover/file provisioning, the complete original callback, live provider permission success, protected-preview acceptance and Access retirement remain pending.",
+    "Lost or rejected replies never retry or trigger automatic deletion. Any possibly committed setup original is retained for inspection and the enclosing lifecycle remains responsible for QA retirement. No earlier receipt is rebound."
+  ],
+  "actions": {
+    "hosted_business_writes": false,
+    "hosted_private_data_reads": false,
+    "hosted_credentials_issued": false,
+    "Supabase_migrations": false,
+    "hosted_Edge_deployment": false,
+    "hosted_QA_reactivation": false,
+    "Cloudflare_Access_changes": false,
+    "Worker_upload": false,
+    "Worker_activation": false,
+    "website_rebuild": false,
+    "source_published": false,
+    "scheduler_activated": false
+  },
+  "user_outside_chat_action_needed": false,
+  "next": "B05d3c4c2b: finish expense and private-cover upload/retained-file provisioning using the existing canonical services. Existing catalog selection, Trip creation, same-name guests, responsibility transfer, locations/visits and participant MFA are connected; do not reintroduce native SQL business seed writes in the release callback. Then compose the original operator callback with the dataset, preview open/bind/finally retirement, observation/tracking owners, sharing delivery, bounded child, collectors/effects and finalizer. Qualify all four actual managed cohorts, health and exact Access retirement within the original budgets. Confirm fresh provider permission/configuration in the separately admitted hosted window; this owned run does not resolve the earlier HTTP403. The complete callback precedes B05d3c4c3 actual hosted/default-transport and protected-preview acceptance with fresh recovery/preimages. Keep345 inactive and TREK v5.2.2/native deferred."
+}

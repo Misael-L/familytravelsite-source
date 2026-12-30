@@ -1,6 +1,3 @@
-import { activateFamilyFrontend } from './runtime';
-import { PlannerBoundaryOwner } from './plannerBoundaryOwner';
-import { PlannerCohortReads } from './plannerCohortReads';
 import { parseExactExpenseDesired, parseExpenseScope } from '@family/backend/lib/costs/expenseContract';
 import 'fake-indexeddb/auto';
 import { createElement } from 'react';
@@ -22,8 +19,11 @@ import { expenseUploadSelectionState } from './expenseUploadSelectionState';
 import { openExpenseUploadSelectionStore } from './expenseUploadSelectionStore';
 import { FamilyPlannerTaskRecovery } from './FamilyPlannerTaskRecovery';
 import { packingDependencyHash } from './packingBagDependencyContract';
+import { PlannerBoundaryOwner } from './plannerBoundaryOwner';
+import { PlannerCohortReads } from './plannerCohortReads';
 import { createPlannerExpenseUploadDraftRecovery } from './plannerExpenseUploadDraftRecovery';
 import { guardedPlannerRead } from './plannerReadGuard';
+import { activateFamilyFrontend } from './runtime';
 import { openTripFileUploadStore } from './tripFileUploadStore';
 vi.mock('./expenseBundleRecovery', () => ({ expenseBundleRecoveryQualificationEnabled: () => true }));
 const need = <T>(value: T | null | undefined): T => {
@@ -172,7 +172,7 @@ it('exports the local decision with complete originals as v8 without replay', as
     expect(e.format).toBe('family.original-work.v8');
     expect(out.filename).toBe('family-original-work-v8.json');
     expect(p.automatic_replay).toBe(false);
-    expect(p.native_version).toBe(18);
+    expect(p.native_version).toBe(23);
     expect(p.counts).toMatchObject({
       expense_upload_withdrawals: 1,
       expense_upload_selections: 1,
@@ -506,7 +506,9 @@ it('keeps a failed cancellation recoverable in the panel without automatic resub
     .spyOn(offlineDb.familyExpenseUploadWithdrawals, 'add')
     .mockRejectedValueOnce(Error('Decision write failed'));
   fireEvent.click(screen.getByRole('button', { name: 'Confirm cancel draft' }));
-  await screen.findByText('This recovery action could not be confirmed. Inspect or export the saved original before trying again.');
+  await screen.findByText(
+    'This recovery action could not be confirmed. Inspect or export the saved original before trying again.'
+  );
   expect(screen.queryByText('Decision write failed')).toBeNull();
   await screen.findByRole('button', { name: 'Cancel draft…' });
   expect(add).toHaveBeenCalledOnce();
@@ -559,29 +561,44 @@ it('preserves and exports an orphan withdrawal even when all parent and file ori
 });
 
 it.each(['retained', 'partial', 'registered'] as const)(
-  'normal planner startup surfaces the %s selected draft before any canonical publication', async (phase) => {
+  'normal planner startup surfaces the %s selected draft before any canonical publication',
+  async (phase) => {
     const selected = await store.retain(input());
     const uploads = await openTripFileUploadStore(fixture.repo, importTrip);
     for (const file of phase === 'registered' ? selected.files : phase === 'partial' ? selected.files.slice(0, 1) : [])
-      await uploads.registered(file.id, file.originalKey, {fileId:crypto.randomUUID(),storagePath:file.original.storagePath});
+      await uploads.registered(file.id, file.originalKey, {
+        fileId: crypto.randomUUID(),
+        storagePath: file.original.storagePath,
+      });
     const before = await original();
     const boundary = new PlannerBoundaryOwner(fixture.repo, {} as never);
     const bundle = vi.fn();
     const reads = new PlannerCohortReads(fixture.repo, {} as never, bundle as never, {
-      boundary, expenseCommands:true, receiptCommands:true, expenseBundles:true,
-      source:()=>importOwner.source, disposed:()=>false, reset:()=>{}, tasks:()=>{},
+      boundary,
+      expenseCommands: true,
+      receiptCommands: true,
+      expenseBundles: true,
+      source: () => importOwner.source,
+      disposed: () => false,
+      reset: () => {},
+      tasks: () => {},
     });
     try {
-      await expect(reads.load(importTrip)).rejects.toMatchObject({code:'planner_local_work'});
+      await expect(reads.load(importTrip)).rejects.toMatchObject({ code: 'planner_local_work' });
       expect(bundle).not.toHaveBeenCalled();
       expect(boundary.get()).toBeNull();
-      const problem=need(boundary.getProblem());
-      const recovery=need(problem.taskRecovery);
+      const problem = need(boundary.getProblem());
+      const recovery = need(problem.taskRecovery);
       activateFamilyFrontend();
-      render(createElement(FamilyPlannerTaskRecovery,{problem,recovery}));
-      await screen.findByRole('button',{name:'Check retained draft'});
-      expect(screen.getByRole('region',{name:'Unsubmitted expense draft'})).toHaveTextContent(selected.row.original.desired.total);
+      render(createElement(FamilyPlannerTaskRecovery, { problem, recovery }));
+      await screen.findByRole('button', { name: 'Check retained draft' });
+      expect(screen.getByRole('region', { name: 'Unsubmitted expense draft' })).toHaveTextContent(
+        selected.row.original.desired.total
+      );
       await unchanged(before);
-    } finally {cleanup();reads.cancel();}
+    } finally {
+      cleanup();
+      reads.cancel();
+    }
   }
 );

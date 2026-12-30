@@ -1,0 +1,124 @@
+{
+  "format": "family.governance345-release-ordering-local-qualification.v1",
+  "unit": "B05d3c4b",
+  "unit_complete": false,
+  "source_commit": "8bdfee0a6ebf00175d3ab58117a9cd1e21f454df",
+  "source_sha256": {
+    "scripts/backend/governance345_reopen.py": "0ebcae496788703c23cfe8f607fb0b253e3de9f1dfc1b92dcb800a5663ec95e1",
+    "scripts/backend/governance345_reopen.test.py": "9a7bceda0718c24589a318e5701b4b506024f4b450f35b3a74fd1d9726790826",
+    "scripts/backend/governance345_transition.py": "2af6c35ff4493a70bc8b32ea5fc31e67ddc2ce48b164f6103901439799364885",
+    "scripts/backend/governance345_ordering.test.py": "216791a704aba8054edc1f9a0fd8687b551f49b7fb199d1e36f75a30cf3ee88d",
+    "supabase/tests/governance345_reopen_qualification.py": "2b46b1a1932fd876bff2c563fd5d202f78ad90a4531c6137c77805d283a8c0a1"
+  },
+  "verification": {
+    "focused_tests": 278,
+    "suites": 13,
+    "qualified_cases": [
+      {
+        "outcome": "normal",
+        "main_checks": 24,
+        "runtime_subchecks": 8,
+        "controlled_service_subchecks": 11,
+        "restoration_subchecks": 14,
+        "dispatch_intents": 1,
+        "committed_reopen_writes": 1,
+        "normal_postimage_verified": true,
+        "proof_sha256": "1a6056e135582c59536b25ef8456532a913475b4e6627654b6675d99876c3851",
+        "cleanup_complete": true,
+        "protected_containers_preserved": 286
+      },
+      {
+        "outcome": "lost",
+        "main_checks": 24,
+        "runtime_subchecks": 8,
+        "controlled_service_subchecks": 11,
+        "restoration_subchecks": 13,
+        "dispatch_intents": 1,
+        "committed_reopen_writes": 1,
+        "normal_postimage_verified": true,
+        "proof_sha256": "2e680da6ab1523453b1eef6253e339296b26e632ae1b42d30234c9bead0567b0",
+        "cleanup_complete": true,
+        "protected_containers_preserved": 286
+      },
+      {
+        "outcome": "before",
+        "main_checks": 24,
+        "runtime_subchecks": 8,
+        "controlled_service_subchecks": 11,
+        "restoration_subchecks": 12,
+        "dispatch_intents": 1,
+        "committed_reopen_writes": 0,
+        "normal_postimage_verified": false,
+        "proof_sha256": "8e8f29607042682a90ef64c6c3ba3d79428e33d4b23dd97aa6352f01f6aefc93",
+        "cleanup_complete": true,
+        "protected_containers_preserved": 286
+      }
+    ],
+    "unchanged_native_guard_methods": {
+      "reopen_sql": true,
+      "normal_assertions": true,
+      "paused_assertions": true,
+      "run": true
+    }
+  },
+  "contracts": {
+    "backend_admission": "family.governance345-backend-restore-admission.v1",
+    "backend_scope": "restore-backend-service-only",
+    "restored_receipt": "family.governance345-backend-restored.v1",
+    "website_admission": "family.governance345-product-acceptance.v3",
+    "website_admission_requires_restored_receipt": true,
+    "backend_restoration_allows_website_promotion": false
+  },
+  "qualified": [
+    "completed live service/gateway/private-media and pinned baseline306 compatibility admit only backend restoration",
+    "normal native/Auth/Storage/scheduling postimage must be verified before recording restoration",
+    "acknowledged restoration receipts are created only after all original native and management writers close",
+    "uncertain committed outcomes can produce restoration evidence only after independent normal inspection closes its reader",
+    "paused or undispatched outcomes cannot produce a restoration receipt",
+    "website product admission requires an externally bound restoration receipt and all fourteen product flows",
+    "later product-file validation does not resume the native writer or use its old deadline",
+    "the original native guards, data-preservation assertions and no-replay behavior remain unchanged"
+  ],
+  "limits": [
+    "managed transport/control plane remains modeled; actual hosted admission is not qualified",
+    "native postimages and Auth/Storage are exercised on owned services, not the hosted project",
+    "full provider and staged desktop/phone/recovery producers and final fresh health still require integration",
+    "restoration is a point-in-time observation and does not establish current health by itself",
+    "no new website build or browser qualification is claimed",
+    "whole coordinated operator remains incomplete"
+  ],
+  "failed_environmental_attempt": {
+    "outcome": "lost",
+    "failure": "fixed local loopback port still unavailable immediately after successful teardown",
+    "before_service_setup": true,
+    "migrations_or_backend_writes": 0,
+    "cleanup_complete": true,
+    "admitted": false,
+    "subsequent_runs_require_verified_free_fixed_ports": true
+  },
+  "final_reopen_product_ordering_correction_pending": false,
+  "actual_managed_backend_admission_qualified": false,
+  "actual_managed_product_acceptance_qualified": false,
+  "full_managed_acceptance_producer_bound": false,
+  "whole_coordinated_operator_complete": false,
+  "source_scan": {
+    "raw_failed": false,
+    "findings": 0,
+    "read_errors": 0,
+    "escapes": 0,
+    "publication_admitted": false
+  },
+  "hosted_changes": {
+    "project_requests": 0,
+    "credentials_read_or_issued": 0,
+    "Supabase": 0,
+    "Edge": 0,
+    "Cloudflare": 0,
+    "QA_reactivated": false,
+    "source_published": false,
+    "backup_drive_changed": false,
+    "production_activated": false
+  },
+  "execution_ready": false,
+  "next": "B05d3c4b: bind the concrete positive-provider and exact-artifact desktop/phone/recovery producers to website product admission v3 after verified backend restoration. Compose the whole operator/readiness handover with explicit QA-session lineage, current read-only health/provider checks and Access/retirement. Backend restoration cannot publish or promote the website; complete managed product acceptance must remain a separate requirement. Preserve the original 40s API, 300s credential and 600s parent limits with no automatic renewals/replays. Reobserve target/provider preimages, owner MFA/access and hosted drift and bind a fresh recovery-capture decision before hosted execution. Actual managed/artifact qualification remains B05d3c4c, publication/production acceptance B05d3d and normal-access/health/QA retirement B05d3e. Keep all345 candidates inactive and TREK v5.2.2/native deferred. No outside-chat action is needed for the next local preparation."
+}

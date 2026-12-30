@@ -1,6 +1,8 @@
 import type { TranslationStrings } from '../types';
 
 const dashboard: TranslationStrings = {
+  'dashboard.confirm.copy.guest.people':
+    '가족 구성원은 계속 연결됩니다. 각 게스트는 새 여행에 개별적으로 복사됩니다. 참여 상태와 예약의 여행자는 유지됩니다.',
   'dashboard.confirm.copy.removal.omits': '개인 배정, 영수증, 결제, 자동차 여행 경로, 투어 및 저널.',
   'dashboard.confirm.copy.removal.history':
     '이전 경비 삭제와 검토는 변경되지 않는 원본 기록으로 보존됩니다. 해당 작업은 다시 실행되지 않습니다.',

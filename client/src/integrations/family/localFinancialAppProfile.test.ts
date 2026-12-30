@@ -10,6 +10,12 @@ import authorProfile from './localCostsApp303AuthorProfile.json';
 import historyProfile from './localCostsApp303HistoryProfile.json';
 import costsProfile from './localCostsAppProfile.json';
 import { localFinancialAppProfileEnabled } from './localFinancialAppProfile';
+import coverProfile from './localTripCoverApp340Profile.json';
+import tripDiscoveryProfile from './localTripDiscoveryApp328Profile.json';
+import linkExportProfile from './localTripLinkExportApp330Profile.json';
+import tripMetadataProfile from './localTripMetadataApp327Profile.json';
+import tripPeopleProfile from './localTripPeopleApp322Profile.json';
+import sharingProfile from './localTripSharingApp343Profile.json';
 vi.mock('./legacy/data/supabase/env', () => ({ getSupabaseUrl: () => import.meta.env.VITE_SUPABASE_URL }));
 const env = {
   VITE_FAMILY_LOCAL_APP_PROFILE: 'expense-receipts-v1',
@@ -260,4 +266,163 @@ it('keeps the complete financial export candidate separate from author-only and 
 it.each(Object.keys(history))('history profile refuses missing or altered %s', (key) => {
   for (const value of [undefined, 'unexpected'])
     expect(localFinancialAppProfileEnabled({ ...history, [key]: value }, site)).toBe(false);
+});
+
+const people322 = {
+  ...env,
+  VITE_FAMILY_LOCAL_APP_PROFILE: tripPeopleProfile.profile,
+  ...tripPeopleProfile.qualifications,
+};
+it('selects one complete local322 App cohort without granting hosted authority', () => {
+  for (const enabled of surfaces) expect(enabled(people322, site)).toBe(true);
+  expect(
+    localFinancialAppProfileEnabled(
+      { ...people322, VITE_FAMILY_CORE_WRITER_PROFILE: 'primary-complete-trip-lifecycle-production-v1' },
+      site
+    )
+  ).toBe(false);
+  expect(localFinancialAppProfileEnabled(people322, 'https://familytravelsite.lmisael0721.workers.dev')).toBe(false);
+});
+it.each(Object.keys(people322))('requires every322 field %s and refuses downgrade/mixed cohorts', (key) => {
+  for (const value of [undefined, 'unexpected'])
+    expect(localFinancialAppProfileEnabled({ ...people322, [key]: value }, site)).toBe(false);
+});
+it.each(['costs303-history-v1', 'expense-receipts-v1', 'expense-fx-v1'])(
+  'does not accept322 flags under predecessor %s',
+  (profile) => {
+    expect(localFinancialAppProfileEnabled({ ...people322, VITE_FAMILY_LOCAL_APP_PROFILE: profile }, site)).toBe(false);
+  }
+);
+it('rejects unknown322 flags and nonloopback backends', () => {
+  expect(localFinancialAppProfileEnabled({ ...people322, VITE_FAMILY_RANDOM_QUALIFICATION: 'local-v1' }, site)).toBe(
+    false
+  );
+  expect(localFinancialAppProfileEnabled({ ...people322, VITE_SUPABASE_URL: 'https://other.invalid' }, site)).toBe(
+    false
+  );
+});
+
+const metadata327 = {
+  ...env,
+  VITE_FAMILY_LOCAL_APP_PROFILE: tripMetadataProfile.profile,
+  ...tripMetadataProfile.qualifications,
+};
+it('selects the complete local327 metadata App and refuses hosted or mixed admission', () => {
+  for (const enabled of surfaces) expect(enabled(metadata327, site)).toBe(true);
+  for (const origin of ['https://familytravelsite.lmisael0721.workers.dev', 'http://localhost:58070'])
+    expect(localFinancialAppProfileEnabled(metadata327, origin)).toBe(false);
+  expect(
+    localFinancialAppProfileEnabled(
+      { ...metadata327, VITE_FAMILY_CORE_WRITER_PROFILE: 'primary-complete-trip-lifecycle-production-v1' },
+      site
+    )
+  ).toBe(false);
+  expect(localFinancialAppProfileEnabled({ ...metadata327, VITE_FAMILY_RANDOM_QUALIFICATION: 'unknown' }, site)).toBe(
+    false
+  );
+  expect(localFinancialAppProfileEnabled({ ...people322, ...tripMetadataProfile.qualifications }, site)).toBe(false);
+});
+it.each(Object.keys(metadata327))('requires every327 field %s', (key) => {
+  for (const value of [undefined, 'unexpected'])
+    expect(localFinancialAppProfileEnabled({ ...metadata327, [key]: value }, site)).toBe(false);
+});
+
+const discovery328 = {
+  ...env,
+  VITE_FAMILY_LOCAL_APP_PROFILE: tripDiscoveryProfile.profile,
+  ...tripDiscoveryProfile.qualifications,
+};
+it('selects the complete local328 discovery App and refuses hosted/mixed admission', () => {
+  for (const enabled of surfaces) expect(enabled(discovery328, site)).toBe(true);
+  expect(localFinancialAppProfileEnabled(discovery328, 'https://familytravelsite.lmisael0721.workers.dev')).toBe(false);
+  expect(
+    localFinancialAppProfileEnabled(
+      { ...discovery328, VITE_FAMILY_LOCAL_APP_PROFILE: tripMetadataProfile.profile },
+      site
+    )
+  ).toBe(false);
+  expect(localFinancialAppProfileEnabled({ ...discovery328, VITE_FAMILY_RANDOM_QUALIFICATION: 'unknown' }, site)).toBe(
+    false
+  );
+  expect(
+    localFinancialAppProfileEnabled(
+      { ...discovery328, VITE_FAMILY_CORE_WRITER_PROFILE: 'primary-complete-trip-lifecycle-production-v1' },
+      site
+    )
+  ).toBe(false);
+});
+it.each(Object.keys(discovery328))('requires every328 field %s', (key) => {
+  for (const value of [undefined, 'unexpected'])
+    expect(localFinancialAppProfileEnabled({ ...discovery328, [key]: value }, site)).toBe(false);
+});
+
+it('admits only the exact separate local330 export profile and rejects mixed older settings', () => {
+  const values = {
+    VITE_DATA_PLANE: 'supabase',
+    VITE_SUPABASE_URL: linkExportProfile.api,
+    VITE_FAMILY_LOCAL_APP_PROFILE: linkExportProfile.profile,
+    ...linkExportProfile.qualifications,
+  };
+  expect(localFinancialAppProfileEnabled(values, 'http://127.0.0.1:4567')).toBe(true);
+  expect(
+    localFinancialAppProfileEnabled(
+      { ...values, VITE_FAMILY_LOCAL_APP_PROFILE: 'trip-discovery328-v1' },
+      'http://127.0.0.1:4567'
+    )
+  ).toBe(false);
+  expect(
+    localFinancialAppProfileEnabled(
+      { ...values, VITE_FAMILY_TRIP_LINK_EXPORT_QUALIFICATION: 'wrong' },
+      'http://127.0.0.1:4567'
+    )
+  ).toBe(false);
+  expect(localFinancialAppProfileEnabled(values, 'https://site.invalid')).toBe(false);
+});
+it('admits only the exact separate local340 export profile and rejects mixed older settings', () => {
+  const values = {
+    VITE_DATA_PLANE: 'supabase',
+    VITE_SUPABASE_URL: coverProfile.api,
+    VITE_FAMILY_LOCAL_APP_PROFILE: coverProfile.profile,
+    ...coverProfile.qualifications,
+  };
+  expect(localFinancialAppProfileEnabled(values, 'http://127.0.0.1:4567')).toBe(true);
+  expect(
+    localFinancialAppProfileEnabled(
+      { ...values, VITE_FAMILY_LOCAL_APP_PROFILE: 'trip-discovery328-v1' },
+      'http://127.0.0.1:4567'
+    )
+  ).toBe(false);
+  expect(
+    localFinancialAppProfileEnabled(
+      { ...values, VITE_FAMILY_PHOTO_TRACKING_EXPORT_QUALIFICATION: 'wrong' },
+      'http://127.0.0.1:4567'
+    )
+  ).toBe(false);
+  expect(localFinancialAppProfileEnabled(values, 'https://site.invalid')).toBe(false);
+});
+
+const sharing343 = { ...env, VITE_FAMILY_LOCAL_APP_PROFILE: sharingProfile.profile, ...sharingProfile.qualifications };
+it('requires the entire343 sharing, invitation, credited public and export25 cohort on loopback only', () => {
+  expect(sharingProfile.schema).toBe(343);
+  for (const enabled of surfaces) {
+    expect(enabled(sharing343, site)).toBe(true);
+    expect(enabled(sharing343, 'https://host.invalid')).toBe(false);
+  }
+  for (const profile of [coverProfile.profile, tripPeopleProfile.profile, 'expense-fx-v1'])
+    expect(localFinancialAppProfileEnabled({ ...sharing343, VITE_FAMILY_LOCAL_APP_PROFILE: profile }, site)).toBe(
+      false
+    );
+  expect(localFinancialAppProfileEnabled({ ...sharing343, VITE_FAMILY_RANDOM_QUALIFICATION: 'local-v1' }, site)).toBe(
+    false
+  );
+  expect(
+    localFinancialAppProfileEnabled(
+      { ...sharing343, VITE_FAMILY_CORE_WRITER_PROFILE: 'primary-complete-trip-lifecycle-production-v1' },
+      site
+    )
+  ).toBe(false);
+});
+it.each(Object.keys(sharing343))('schema343 refuses missing or altered %s', (key) => {
+  for (const value of [undefined, 'unexpected'])
+    expect(localFinancialAppProfileEnabled({ ...sharing343, [key]: value }, site)).toBe(false);
 });

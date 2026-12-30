@@ -7,7 +7,7 @@ import { captureFamilyOperation } from "./operationContext";
 import { stayAuthIdentity, type StayAuthIdentity } from "./stayRpc";
 const failure = () =>
   Error(
-    "The removal-history export changed or is unavailable. Refresh Family exports before continuing.",
+    "The Family export changed or is unavailable. Refresh Family exports before continuing.",
   );
 function check(v: unknown): asserts v {
   if (!v) throw failure();
@@ -28,7 +28,7 @@ function sourceOrigin(raw: string) {
 }
 function checkedHistoryExportJob(
   value: FamilyExportJob,
-  version: 14 | 15 | 16 | 17,
+  version: 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25,
 ) {
   const job = structuredClone(value);
   expenseId(job.id);
@@ -67,7 +67,7 @@ export type RemovalExportReadOwner = StayAuthIdentity & {
 /** Fixed request/sign/reauthorize operations, with captured SDK/source/host and
  * current sign-in fences. No predecessor fallback, raw table read or retry. */
 function createHistoryExportTransport(
-  version: 14 | 15 | 16 | 17,
+  version: 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25,
   expectedIdentity?: StayAuthIdentity,
 ) {
   const owner = captureFamilyOperation(),
@@ -111,13 +111,29 @@ function createHistoryExportTransport(
       return operation(async () => {
         const { data, error } = await owner.perform(() =>
           client.rpc(
-            version === 17
-              ? "request_family_booking_lifecycle_export_v1"
-              : version === 16
-                ? "request_family_removal_copy_cancellation_export_v2"
-                : version === 15
-                  ? "request_family_removal_copy_export_v2"
-                  : "request_family_expense_removal_export_v2",
+            version === 25
+              ? "request_family_trip_invitation_export_v1"
+              : version === 24
+                ? "request_family_photo_tracking_export_v1"
+                : version === 23
+                  ? "request_family_new_trip_export_v1"
+                  : version === 22
+                    ? "request_family_trip_external_cover_export_v1"
+                    : version === 21
+                      ? "request_family_trip_link_export_v1"
+                      : version === 20
+                        ? "request_family_trip_metadata_export_v1"
+                        : version === 19
+                          ? "request_family_trip_identity_export_v1"
+                          : version === 18
+                            ? "request_family_trip_lifecycle_export_v1"
+                            : version === 17
+                              ? "request_family_booking_lifecycle_export_v1"
+                              : version === 16
+                                ? "request_family_removal_copy_cancellation_export_v2"
+                                : version === 15
+                                  ? "request_family_removal_copy_export_v2"
+                                  : "request_family_expense_removal_export_v2",
             {
               p_family_id: family,
             },
@@ -277,4 +293,77 @@ export function createBookingLifecycleExportTransport(
   expectedIdentity?: StayAuthIdentity,
 ) {
   return createHistoryExportTransport(17, expectedIdentity);
+}
+
+export function checkedTripLifecycleExportJob(value: FamilyExportJob) {
+  return checkedHistoryExportJob(value, 18);
+}
+export function createTripLifecycleExportTransport(
+  expectedIdentity?: StayAuthIdentity,
+) {
+  return createHistoryExportTransport(18, expectedIdentity);
+}
+
+export function checkedTripIdentityExportJob(value: FamilyExportJob) {
+  return checkedHistoryExportJob(value, 19);
+}
+export function createTripIdentityExportTransport(
+  expectedIdentity?: StayAuthIdentity,
+) {
+  return createHistoryExportTransport(19, expectedIdentity);
+}
+
+export function checkedTripMetadataExportJob(value: FamilyExportJob) {
+  return checkedHistoryExportJob(value, 20);
+}
+export function createTripMetadataExportTransport(
+  expectedIdentity?: StayAuthIdentity,
+) {
+  return createHistoryExportTransport(20, expectedIdentity);
+}
+
+export function checkedTripLinkExportJob(value: FamilyExportJob) {
+  return checkedHistoryExportJob(value, 21);
+}
+export function createTripLinkExportTransport(
+  expectedIdentity?: StayAuthIdentity,
+) {
+  return createHistoryExportTransport(21, expectedIdentity);
+}
+
+export function checkedTripExternalCoverExportJob(value: FamilyExportJob) {
+  return checkedHistoryExportJob(value, 22);
+}
+export function createTripExternalCoverExportTransport(
+  expectedIdentity?: StayAuthIdentity,
+) {
+  return createHistoryExportTransport(22, expectedIdentity);
+}
+
+export function checkedNewTripExportJob(value: FamilyExportJob) {
+  return checkedHistoryExportJob(value, 23);
+}
+/** Existing23 artifacts remain readable; this adapter admits no new23 request. */
+export function createNewTripExportReadTransport(
+  expectedIdentity?: StayAuthIdentity,
+) {
+  const transport = createHistoryExportTransport(23, expectedIdentity);
+  return { readArtifact: transport.readArtifact };
+}
+export function checkedPhotoTrackingExportJob(value: FamilyExportJob) {
+  return checkedHistoryExportJob(value, 24);
+}
+export function createPhotoTrackingExportTransport(
+  expectedIdentity?: StayAuthIdentity,
+) {
+  return createHistoryExportTransport(24, expectedIdentity);
+}
+
+export function checkedTripInvitationExportJob(value: FamilyExportJob) {
+  return checkedHistoryExportJob(value, 25);
+}
+export function createTripInvitationExportTransport(
+  expectedIdentity?: StayAuthIdentity,
+) {
+  return createHistoryExportTransport(25, expectedIdentity);
 }

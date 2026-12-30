@@ -1,0 +1,119 @@
+{
+  "format": "family.current343-recovered5-qualified.v1",
+  "status": "explicit_v5_qualified_fresh_recovery_required_before_hosted_acceptance",
+  "source_commit": "e6400f35444cf117bd9a6afd862486b8b52b1dfa",
+  "provider_entry": {
+    "format": "family.governance343-recovered20-v5-provider-baseline.v1",
+    "required_keyword": {
+      "recovered_runtime_counters": true,
+      "recovered_entry": "v5"
+    },
+    "Edge_functions": 20,
+    "runtime_keys": 9,
+    "retained_functions_version": 5,
+    "public_trip_version": 5,
+    "original_dispatcher_version": 11,
+    "retained_uploads_allowed": false,
+    "source_packages_read_back": 7,
+    "all_raw_metadata_bound": true
+  },
+  "changes": {
+    "default_profiles_unchanged": [
+      "original15",
+      "retained17",
+      "retained20-version1",
+      "recovered20-version3"
+    ],
+    "unknown_entries_and_later_counters_refused": true,
+    "no_version_normalization": true,
+    "whole20_counter_effect_unchanged": true,
+    "original_window_seconds": 600,
+    "credential_seconds": 300,
+    "independent_return_seconds": 120
+  },
+  "validation": {
+    "unit_checks": 215,
+    "suite_files": 5,
+    "explicit_v5_cases": 59,
+    "legacy_profile_checks": 156,
+    "unit_proof": {
+      "path": "/private/tmp/family-current343-recovered5-99841e431be9/final-units.json",
+      "sha256": "74f41c5d22c38f8c12832fc450d232088dbb0246759032183a605cfe36b0dfbf"
+    },
+    "isolated_rehearsals": [
+      {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-574da504005f95ba/proof.json",
+        "sha256": "fa175e0a63afaeccdb169a92aa248b4ed254589f5014916f0b798d219334955e",
+        "mode": "forward",
+        "child_field": "provider_integration",
+        "parent_checks": 15,
+        "provider_checks": 15,
+        "runtime_counter_effects": 1
+      },
+      {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-8abdd4082ec660a3/proof.json",
+        "sha256": "40af8315b923ee6335a7156f71a1734effab474f119c6f4419fb1524c52cab9d",
+        "mode": "normal",
+        "child_field": "provider_recovery",
+        "parent_checks": 11,
+        "provider_checks": 9,
+        "runtime_counter_effects": 2
+      },
+      {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-d7029dfd521a1786/proof.json",
+        "sha256": "2bae8b5d1b682610b1fa0b7715490612440aeb2baaf50e9692e61592b59e4a73",
+        "mode": "lost-runtime",
+        "child_field": "provider_recovery",
+        "parent_checks": 10,
+        "provider_checks": 9,
+        "runtime_counter_effects": 2
+      }
+    ],
+    "protected_containers_preserved": 286,
+    "all_cleanup_complete": true,
+    "live_source_readback": {
+      "path": "/private/tmp/family-current343-recovered5-99841e431be9/live-profile-verification.json",
+      "sha256": "5dd69e2a83aff476b3b95755add0a8cfee33f65a2390d711f5701cdeb1af2f41"
+    },
+    "normal_service": {
+      "path": "/private/tmp/family-current343-recovered5-99841e431be9/live-normal-observation.json",
+      "sha256": "61148576ca6d4b9cccd2867b0c0d06297ec17fd7072324b503b8e8ffc7596f88"
+    },
+    "project": {
+      "path": "/private/tmp/family-current343-recovered5-99841e431be9/project-provider.json",
+      "sha256": "edb4e7321175ba5ca69ab1059c19e203ba71a774d4f6240f7c2967aba7965d1f"
+    },
+    "issues": {
+      "path": "/private/tmp/family-current343-recovered5-99841e431be9/issues-summary.json",
+      "sha256": "1b1a6a3c1f8f2cbab6220a1ee5d20389474e75b5bd1152dc62cae62b7fcf6381"
+    },
+    "source_scan": {
+      "path": "/private/tmp/family-current343-recovered5-99841e431be9/source-scan-verification.json",
+      "sha256": "4ff8483b50a276f2a2655666413f3bdb2d1056a6dd7520b351faa591659f8249"
+    },
+    "cold_source": {
+      "path": "/private/tmp/family-current343-recovered5-99841e431be9/cold-source-verification.json",
+      "sha256": "bbabe103d1b4f04ff198d7313e7b0314739df36e1eefcbf06de0fbb14b38640e"
+    }
+  },
+  "recovery_freshness": {
+    "path": "/private/tmp/family-current343-recovered5-99841e431be9/recovery-freshness.json",
+    "sha256": "0fae059355704889a962a0abf7d4eda54d45b9fe4eab27e7973dc484daa5cc3d"
+  },
+  "saved_snapshot_stale": true,
+  "recovery_freshness_waived": false,
+  "current_source_files": {
+    "scripts/backend/governance343_providers.py": "3ae704347b561a842441f68e271a70d2ddf89c05dd6b25da1892b7ec020516c0",
+    "supabase/tests/governance343_provider_return_qualification.py": "6b9c3ec0e09e7d807e87e70b188edd698058d785a524747891b977602c1cdc8a",
+    "supabase/tests/governance343_providers_qualification.py": "4baa23d47f7a3d37bf5c72b6c9762c01fa4a0a99baabbefbc600963fb518efbf",
+    "scripts/backend/governance343_recovered5.test.py": "8284984de05ca51aa650c9337d6dfb6163ad7bcadcfa9be3a5d210f7e4e804bb"
+  },
+  "qualified_source_files": 841,
+  "hosted_changes": false,
+  "new_managed_original_started": false,
+  "hosted_product_flows": 0,
+  "source_published": false,
+  "production_Cloudflare_activated": false,
+  "execution_ready": false,
+  "next": "B05d3c4c2b: prepare a fresh normal343 database/Auth/private-Storage recovery capture and qualify its original-data restoration before another hosted original. The saved server-exported snapshot has exceeded its existing six-hour limit; unchanged412 recovery source files do not waive freshness. Preserve all prior generations. Then readmit the committed841-file source and unchanged frozen3863-asset candidate with the explicit recovered20-v5 entry, refresh owner/Auth/provider/native preimages, and run a fresh four-cohort/fourteen-flow protected-preview window. Retain the five functions without uploads; only the original export dispatcher and owned runtime pair remain to change. Keep exact raw counters/source, immutable600-second original,300-second credentials,120-second independent return and non-replay guards. Source publication and production activation remain pending; TREK v5.2.2 remains deferred. No outside-chat action is currently required."
+}

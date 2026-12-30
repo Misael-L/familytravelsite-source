@@ -5,12 +5,14 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { buildUser } from '../../../tests/helpers/factories';
 import { coherentTripData } from '../../../tests/helpers/familyCompleteTripV4';
 import { exactTripData } from '../../../tests/helpers/familyCompleteTripV5';
+import { peopleTripCapture } from '../../../tests/helpers/familyCompleteTripV6';
 import { nativeStayFixture } from '../../../tests/helpers/familyNativeStays';
 import { resetOfflineTestDatabase } from '../../../tests/helpers/offlineDb';
 import { resetAllStores } from '../../../tests/helpers/store';
 import { invalidateOfflineSession, offlineDb, reopenAnonymous, reopenForUser } from '../../db/offlineDb';
 import { accommodationRepo } from '../../repo/accommodationRepo';
 import { installPlannerReadPort } from '../../repo/plannerReadPort';
+import { tripMembersRepo } from '../../repo/tripMembersRepo';
 import { useAuthStore } from '../../store/authStore';
 import { useTripStore } from '../../store/tripStore';
 import { setAuthed } from '../../sync/authGate';
@@ -19,7 +21,12 @@ import { clearSignedOut } from '../../utils/signedOut';
 import { coherentStayQualificationEnabled } from './coherentStayQualification';
 import { createCoherentTripCapture } from './coherentTripCapture';
 import { readExactTripAncillary } from './completeTripCompanions';
-import { openCoherentTripRead, openCompleteTripRead, openExactExpenseTripRead } from './completeTripRead';
+import {
+  openCoherentTripRead,
+  openCompleteTripRead,
+  openExactExpenseTripRead,
+  openTripPeopleSavedRead,
+} from './completeTripRead';
 import { parseCompleteTripV4 } from './completeTripV4';
 import { createFamilyExpenseDisplayReader, createFamilyExpenseReader } from './expenseRead';
 import * as expenseSb from './legacy/data/supabase/client';
@@ -29,6 +36,7 @@ import { plannerCacheDb, retirePlannerCacheOwners } from './plannerCache';
 import { withdrawCompleteTripGeneration } from './plannerCompleteStorage';
 import { FamilyFrontendRepository, familyAuthStore, type FamilySession } from './repository';
 import { createFamilyAxiosAdapter, createFamilyFetch, type FamilyRequest } from './transport';
+import { createTripPeopleSnapshotReader } from './tripPeopleRead';
 function required<T>(v: T | null | undefined): T {
   if (v == null) throw new Error('Missing test observation');
   return v;
@@ -154,41 +162,34 @@ it('a capture loader cannot mutate or replace the retained canonical core', asyn
     'cannot replace'
   );
 });
-it.each([
-  'source',
-  'family',
-  'person',
-  'trip',
-  'session',
-  'layer',
-  'logout',
-  'abort',
-  'invalidation',
-] as const)('refuses a %s change during ancillary capture and leaves no partial head', async (kind) => {
-  const abort = new AbortController();
-  await expect(
-    create()(
-      selected,
-      async () => {
-        if (kind === 'source') env.source += '/changed';
-        if (kind === 'family') user.familyId = crypto.randomUUID();
-        if (kind === 'person') user.personId = crypto.randomUUID();
-        if (kind === 'trip') useTripStore.setState({ trip: { id: selected + 1 } as never });
-        if (kind === 'session') sid = crypto.randomUUID();
-        if (kind === 'layer') repo.setLayer(data.core.trip_id, 'myDraft');
-        if (kind === 'logout') {
-          setAuthed(false);
-          invalidateOfflineSession();
-        }
-        if (kind === 'abort') abort.abort();
-        if (kind === 'invalidation') repo.invalidate(data.core.trip_id);
-        return load();
-      },
-      abort.signal
-    )
-  ).rejects.toBeDefined();
-  expect(await plannerCacheDb.completeHeads.count()).toBe(0);
-});
+it.each(['source', 'family', 'person', 'trip', 'session', 'layer', 'logout', 'abort', 'invalidation'] as const)(
+  'refuses a %s change during ancillary capture and leaves no partial head',
+  async (kind) => {
+    const abort = new AbortController();
+    await expect(
+      create()(
+        selected,
+        async () => {
+          if (kind === 'source') env.source += '/changed';
+          if (kind === 'family') user.familyId = crypto.randomUUID();
+          if (kind === 'person') user.personId = crypto.randomUUID();
+          if (kind === 'trip') useTripStore.setState({ trip: { id: selected + 1 } as never });
+          if (kind === 'session') sid = crypto.randomUUID();
+          if (kind === 'layer') repo.setLayer(data.core.trip_id, 'myDraft');
+          if (kind === 'logout') {
+            setAuthed(false);
+            invalidateOfflineSession();
+          }
+          if (kind === 'abort') abort.abort();
+          if (kind === 'invalidation') repo.invalidate(data.core.trip_id);
+          return load();
+        },
+        abort.signal
+      )
+    ).rejects.toBeDefined();
+    expect(await plannerCacheDb.completeHeads.count()).toBe(0);
+  }
+);
 it('never calls the read on an ordinary/hosted build or offline', async () => {
   vi.stubEnv('VITE_FAMILY_STAY_READ_QUALIFICATION', '');
   expect(coherentStayQualificationEnabled()).toBe(false);
@@ -254,9 +255,7 @@ it.each(['body', 'head', 'owner', 'queue', 'family', 'source', 'expired', 'onlin
     }
     if (kind === 'owner')
       await retirePlannerCacheOwners(
-        Promise.resolve([
-          { key: c.envelope.ownership.ownerKey, generation: c.envelope.ownership.ownerGeneration },
-        ])
+        Promise.resolve([{ key: c.envelope.ownership.ownerKey, generation: c.envelope.ownership.ownerGeneration }])
       );
     if (kind === 'queue')
       await offlineDb.mutationQueue.put({
@@ -333,21 +332,18 @@ it('an accepted live observation can fence retained intent offline, while its ca
   await expect(observed.originalIntentFence()).rejects.toThrow();
 });
 
-it.each([null, { id: 999 }])(
-  'original intent follows only the captured Trip publication from %s',
-  async (opening) => {
-    useTripStore.setState({ trip: opening as never });
-    const observed = await create()(data.core.trip_id, load);
-    await expect(observed.originalIntentFence()).rejects.toThrow();
-    useTripStore.setState({ trip: { id: selected } as never });
-    await expect(observed.originalIntentFence()).resolves.toBeUndefined();
-    await expect(observed.fence()).rejects.toThrow();
-    useTripStore.setState({ trip: { id: selected + 1 } as never });
-    await expect(observed.originalIntentFence()).rejects.toThrow();
-    useTripStore.setState({ trip: null });
-    await expect(observed.originalIntentFence()).rejects.toThrow();
-  }
-);
+it.each([null, { id: 999 }])('original intent follows only the captured Trip publication from %s', async (opening) => {
+  useTripStore.setState({ trip: opening as never });
+  const observed = await create()(data.core.trip_id, load);
+  await expect(observed.originalIntentFence()).rejects.toThrow();
+  useTripStore.setState({ trip: { id: selected } as never });
+  await expect(observed.originalIntentFence()).resolves.toBeUndefined();
+  await expect(observed.fence()).rejects.toThrow();
+  useTripStore.setState({ trip: { id: selected + 1 } as never });
+  await expect(observed.originalIntentFence()).rejects.toThrow();
+  useTripStore.setState({ trip: null });
+  await expect(observed.originalIntentFence()).rejects.toThrow();
+});
 
 it('captures the separately tagged native core then cold reopens explicit ownership without a second reader', async () => {
   const native = nativeStayFixture();
@@ -372,9 +368,9 @@ it('refuses an ancillary loader that forges native core provenance', async () =>
   expect(await plannerCacheDb.completeHeads.count()).toBe(0);
 });
 it('refuses simultaneous old and native core readers', () => {
-  expect(() =>
-    createCoherentTripCapture(repo, { read, nativeRead: async () => nativeStayFixture(), auth })
-  ).toThrow('exactly one');
+  expect(() => createCoherentTripCapture(repo, { read, nativeRead: async () => nativeStayFixture(), auth })).toThrow(
+    'exactly one'
+  );
 });
 
 async function savedNativeStays(empty = false) {
@@ -391,10 +387,7 @@ async function savedNativeStays(empty = false) {
     native.core.planner.state.visits = [];
   }
   data = coherentTripData(native.core);
-  await createCoherentTripCapture(repo, { nativeRead: async () => structuredClone(native), auth })(
-    selected,
-    load
-  );
+  await createCoherentTripCapture(repo, { nativeRead: async () => structuredClone(native), auth })(selected, load);
   await plannerCacheDb.close();
   await plannerCacheDb.open();
   cold();
@@ -448,9 +441,7 @@ it.each(['accommodations', 'reservations'])(
   'refuses filtered saved %s instead of pretending a subset is the whole paired view',
   async (suffix) => {
     const { saved } = await savedNativeStays();
-    await expect(
-      saved.handle(savedRequest(suffix, 'GET', new URLSearchParams('limit=1')))
-    ).rejects.toMatchObject({
+    await expect(saved.handle(savedRequest(suffix, 'GET', new URLSearchParams('limit=1')))).rejects.toMatchObject({
       status: 400,
       code: 'coherent_full_read',
     });
@@ -463,19 +454,16 @@ it.each(['constructor', 'toString', '__proto__'])('refuses inherited route key %
     code: 'saved_resource_unavailable',
   });
 });
-it.each(['POST', 'PUT', 'DELETE'])(
-  'refuses saved lodging %s without mutation or queued fallback',
-  async (method) => {
-    const { saved } = await savedNativeStays();
-    const before = JSON.stringify(saved.currentStays(selected));
-    await expect(saved.handle(savedRequest('accommodations', method))).rejects.toMatchObject({
-      status: 503,
-      code: 'saved_trip_read_only',
-    });
-    expect(JSON.stringify(saved.currentStays(selected))).toBe(before);
-    expect(await offlineDb.mutationQueue.count()).toBe(0);
-  }
-);
+it.each(['POST', 'PUT', 'DELETE'])('refuses saved lodging %s without mutation or queued fallback', async (method) => {
+  const { saved } = await savedNativeStays();
+  const before = JSON.stringify(saved.currentStays(selected));
+  await expect(saved.handle(savedRequest('accommodations', method))).rejects.toMatchObject({
+    status: 503,
+    code: 'saved_trip_read_only',
+  });
+  expect(JSON.stringify(saved.currentStays(selected))).toBe(before);
+  expect(await offlineDb.mutationQueue.count()).toBe(0);
+});
 it('does not substitute another Trip or keep serving a lodging after the saved lease ends', async () => {
   const { saved } = await savedNativeStays();
   await expect(
@@ -695,3 +683,160 @@ it('preflights actual expense display before replacing a previously usable saved
   expect((await plannerCacheDb.completeHeads.toArray())[0].generation).toBe(old.envelope.generation);
   expect((await plannerCacheDb.completeSnapshots.get(old.envelope.generation))?.value).toEqual(old.envelope);
 });
+
+function peopleSetup() {
+  env.source = 'http://127.0.0.1:58071';
+  vi.stubEnv('VITE_FAMILY_EXPENSE_READ_QUALIFICATION', 'local-v5');
+  vi.stubEnv('VITE_FAMILY_TRIP_PEOPLE_QUALIFICATION', 'local-read-v1');
+  vi.stubEnv('VITE_FAMILY_TRIP_PEOPLE_SAVED_QUALIFICATION', 'local-v6');
+  const d = peopleTripCapture().data;
+  d.people.scope.session_id = sid;
+  d.expenses = { ...d.expenses, scope: { ...d.expenses.scope, session_id: sid } };
+  const rpc = vi.fn(async () => structuredClone(d.people));
+  const financial = createFamilyExpenseReader(repo, { auth, rpc: async () => structuredClone(d.expenses) });
+  const peopleRead = createTripPeopleSnapshotReader(repo, { auth, rpc });
+  const capture = createCoherentTripCapture(repo, { read, auth, expenseRead: financial, peopleRead });
+  const loader = async () => {
+    const { core: _c, expenses: _e, people: _p, ...ancillary } = d;
+    // The old independent roster could be incomplete. It must never replace the complete people read.
+    return { ...ancillary, companions: { ...ancillary.companions, members: [] } };
+  };
+  return { d, rpc, capture, loader };
+}
+it('publishes V6 as one immutable head, reopens it from IndexedDB and excludes inactive guests without losing historical roster or owner', async () => {
+  const x = peopleSetup(),
+    before = useTripStore.getState(),
+    c = await x.capture(selected, x.loader);
+  expect(c.envelope.format).toBe('family.offline-trip.v6');
+  expect(useTripStore.getState()).toBe(before);
+  expect(await plannerCacheDb.completeHeads.count()).toBe(1);
+  expect(await plannerCacheDb.completeSnapshots.count()).toBe(1);
+  expect(await offlineDb.tripMembers.count()).toBe(0);
+  expect(c.envelope.data.companions).not.toHaveProperty('members');
+  await plannerCacheDb.close();
+  await plannerCacheDb.open();
+  cold();
+  for (const old of [openCompleteTripRead, openCoherentTripRead, openExactExpenseTripRead])
+    await expect(old(data.core.trip_id)).rejects.toThrow();
+  expect(await plannerCacheDb.completeSnapshots.count()).toBe(1);
+  const lease = await openTripPeopleSavedRead(data.core.trip_id);
+  expect(lease.envelope).toEqual(c.envelope);
+  lease.close();
+  const saved = await createOfflineTripSession(data.core.trip_id, () => {});
+  await saved.load(selected);
+  expect(useTripStore.getState()).not.toHaveProperty('familyTripPeopleSnapshot');
+  const roster = await saved.people(selected),
+    choices = await tripMembersRepo.list(selected);
+  expect(roster.owner).toMatchObject({ username: 'Non-traveling owner', is_active: false, selectable: false });
+  expect(roster.management_enabled).toBe(false);
+  expect(roster.members.filter((r) => r.username === 'Same name')).toHaveLength(2);
+  expect(choices.filter((r) => r.username === 'Same name')).toEqual([expect.objectContaining({ is_guest: false })]);
+  for (const choice of choices) expect(choice).toMatchObject({ selectable: true });
+  const guest = roster.members.find((r) => r.is_guest)!;
+  expect(choices.some((r) => r.id === guest.id || r.id === roster.owner?.id)).toBe(false);
+  const request = {
+    method: 'GET',
+    pathname: `/trips/${selected}/members`,
+    query: new URLSearchParams(),
+    body: undefined,
+  };
+  expect(await saved.handle(request)).toEqual(roster);
+  await expect(saved.handle({ ...request, method: 'POST' })).rejects.toMatchObject({ code: 'saved_trip_read_only' });
+  expect(x.rpc).toHaveBeenCalledTimes(1);
+  expect(await offlineDb.mutationQueue.count()).toBe(0);
+  saved.dispose();
+  await expect(tripMembersRepo.list(selected)).rejects.toThrow('Reconnect');
+  await expect(saved.people(selected)).rejects.toThrow();
+});
+it('a selected people cohort refuses an older head without deleting it or inventing an active roster', async () => {
+  await create()(selected, load);
+  peopleSetup();
+  cold();
+  await expect(createOfflineTripSession(data.core.trip_id, () => {})).rejects.toThrow();
+  expect(await plannerCacheDb.completeHeads.count()).toBe(1);
+  expect((await plannerCacheDb.completeSnapshots.toArray())[0].value.format).toBe('family.offline-trip.v4');
+  await expect(tripMembersRepo.list(selected)).rejects.toThrow('Reconnect');
+});
+it.each([
+  'revision',
+  'session',
+  'unknown',
+  'missing-flag',
+  'source',
+  'family',
+  'person',
+  'trip',
+  'layer',
+  'logout',
+  'abort',
+])('refuses mixed people %s capture and leaves no partial head', async (field) => {
+  const x = peopleSetup(),
+    controller = new AbortController();
+  if (field === 'revision') x.d.people.revision = String(Number(x.d.people.revision) + 1);
+  if (field === 'session') x.d.people.scope.session_id = crypto.randomUUID();
+  if (field === 'unknown') Object.assign(x.d.people, { unknown: true });
+  if (field === 'missing-flag') vi.stubEnv('VITE_FAMILY_TRIP_PEOPLE_SAVED_QUALIFICATION', '');
+  await expect(
+    x.capture(
+      selected,
+      async () => {
+        if (field === 'source') env.source += '/other';
+        if (field === 'family') user.familyId = crypto.randomUUID();
+        if (field === 'person') user.personId = crypto.randomUUID();
+        if (field === 'trip') useTripStore.setState({ trip: { id: selected + 1 } as never });
+        if (field === 'layer') repo.setLayer(data.core.trip_id, 'myDraft');
+        if (field === 'logout') {
+          setAuthed(false);
+          invalidateOfflineSession();
+        }
+        if (field === 'abort') controller.abort();
+        return x.loader();
+      },
+      controller.signal
+    )
+  ).rejects.toBeDefined();
+  expect(await plannerCacheDb.completeHeads.count()).toBe(0);
+  expect(await plannerCacheDb.completeSnapshots.count()).toBe(0);
+});
+it.each(['source', 'family', 'person', 'logout', 'online', 'queue', 'head', 'body', 'expiry', 'trip'])(
+  'refuses saved people after %s without an old rows fallback',
+  async (field) => {
+    const x = peopleSetup();
+    await x.capture(selected, x.loader);
+    cold();
+    const saved = await createOfflineTripSession(data.core.trip_id, () => {});
+    await saved.load(selected);
+    if (field === 'source') env.source += '/other';
+    if (field === 'family') familyAuthStore.setState({ familyId: crypto.randomUUID() });
+    if (field === 'person') familyAuthStore.setState({ personId: crypto.randomUUID() });
+    if (field === 'logout') {
+      invalidateOfflineSession();
+      familyAuthStore.setState({ isAuthenticated: false });
+    }
+    if (field === 'online') setForcedOffline(false);
+    if (field === 'queue')
+      await offlineDb.mutationQueue.put({
+        id: crypto.randomUUID(),
+        tripId: selected,
+        url: '/trips/' + data.core.trip_id + '/places',
+        method: 'POST',
+        body: {},
+        createdAt: Date.now(),
+        attempts: 0,
+        status: 'pending',
+      } as never);
+    if (field === 'head') {
+      const h = required((await plannerCacheDb.completeHeads.toArray())[0]);
+      await plannerCacheDb.completeHeads.put({ ...h, generation: crypto.randomUUID() });
+    }
+    if (field === 'body') {
+      const row = required((await plannerCacheDb.completeSnapshots.toArray())[0]);
+      if (row.value.format !== 'family.offline-trip.v6') throw Error('Expected V6');
+      row.value.data.people.roster[0].display_name = 'changed saved bytes';
+      await plannerCacheDb.completeSnapshots.put(row);
+    }
+    if (field === 'expiry') vi.spyOn(Date, 'now').mockReturnValue(Date.now() + 900001);
+    if (field === 'trip') useTripStore.setState({ trip: { id: selected + 1 } as never });
+    await expect(saved.people(selected)).rejects.toBeDefined();
+  }
+);

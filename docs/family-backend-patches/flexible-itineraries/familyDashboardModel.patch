@@ -1,6 +1,15 @@
 --- a/family-backend/src/pages/dashboard/familyDashboardModel.ts
 +++ b/family-backend/src/pages/dashboard/familyDashboardModel.ts
-@@ -53,6 +53,7 @@
+@@ -39,6 +39,8 @@
+ export type FamilyDashboardTrip = {
+   id: string
+   family_id: string
++  /** Observed database Trip revision; never manufactured from display data. */
++  family_trip_revision?: number
+   title: string
+   description: string | null
+   start_date: string | null
+@@ -53,6 +55,7 @@
    traveler_count?: number
    is_owner?: number
    owner_username?: string
@@ -8,7 +17,15 @@
    /** Nest collaborator count — omit on Family trips (do not use as traveler total). */
    shared_count?: number
    hub_members?: FamilyHubMember[]
-@@ -71,6 +72,8 @@
+@@ -62,6 +65,7 @@
+ export type FamilyTripRowInput = {
+   id: string
+   family_id: string
++  revision?: number
+   name: string
+   start_at: string | null
+   end_at: string | null
+@@ -71,6 +75,8 @@
    reminder_days: number | null
    archived_at: string | null
    currency_code?: string | null
@@ -17,7 +34,15 @@
  }
  
  /** YYYY-MM-DD from timestamptz / date string for hub date helpers. */
-@@ -104,7 +107,8 @@
+@@ -95,6 +101,7 @@
+   return {
+     id: row.id,
+     family_id: row.family_id,
++    ...(row.revision !== undefined ? { family_trip_revision: row.revision } : {}),
+     title: row.name,
+     description: row.notes,
+     start_date,
+@@ -104,7 +111,8 @@
      currency: (row.currency_code?.trim() || 'USD').toUpperCase(),
      reminder_days: row.reminder_days ?? 0,
      status: row.status,

@@ -1,0 +1,308 @@
+{
+  "format": "family.b05d3c4c2b-early-edge-return345-local.v1",
+  "recorded_at": "2026-12-14T05:00:47.790249+00:00",
+  "unit": "B05d3c4c2b",
+  "unit_complete": false,
+  "component": "normal343_return_after_dormant_early_Edge_creations",
+  "component_complete": true,
+  "source_commit": "44313cf96c618e327a89928085365e33633af38f",
+  "focused_tests": 416,
+  "python_tests": 292,
+  "activation_gate_tests": 124,
+  "new_early_return_tests": 22,
+  "owned_service_checks": 28,
+  "owned_scenarios": 2,
+  "actual_compiled_dormant_entries_per_scenario": 3,
+  "owned_cleanup_complete": true,
+  "protected_containers_preserved": 286,
+  "owned_QA_globally_retired": true,
+  "owned_QA_sessions": 0,
+  "early_creation_normal_service_recovery_qualified": true,
+  "dispatcher_dispatch_recovery_qualified": false,
+  "runtime_dispatch_recovery_qualified": false,
+  "native343_entry_qualified": false,
+  "provider_mutations_during_recovery": 0,
+  "business_migrations_reversed": false,
+  "failed_run_continuation_allowed": false,
+  "hosted_calls": false,
+  "hosted_changes": false,
+  "actual_managed_product_acceptance": false,
+  "source_published": false,
+  "execution_ready": false,
+  "user_outside_chat_action_needed": false,
+  "evidence": "docs/family-integration/evidence/trek-521/b05d3c4c2b-early-edge-return345-local.json",
+  "status": "local_tested",
+  "next": "B05d3c4c2b: qualify recovery after the existing export dispatcher or runtime has been dispatched; the dormant early-creation return explicitly refuses those cases. Also qualify fresh343 native entry/readmission after a committed return, without replaying business307..343. Preserve uncertain provider operations and failed-run records. Then prepare a fresh original hosted window with the retained canary, current credential/deadline reserves and refreshed native/Edge/runtime/Workers/Access preimages. Run the four original managed cohorts, final health, three QA retirements, owned Access retirement and prior-preview restoration. Actual hosted acceptance precedes production/B05d3c4c3. TREK v5.2.2/native remains deferred.",
+  "changes": [
+    "Prepare a separate normal343 recovery from the original pre-dispatch return and same-process stopped provider binding. Require the intact original live journal/deadline, target/source/QA/canary commitments, closed original native/management owners and the two acknowledged handoffs.",
+    "Admit only early new-function creations before dispatcher or runtime dispatch. Pin all14 existing functions and complete original export dispatcher bytes, plus all nine original runtime digests/timestamps with activation profile and tracking keys absent.",
+    "Read complete source/configuration for every present candidate. Allow only the original pending new creation to appear late with exact identity/version/source; never infer that an absent result means no write. Previously observed functions may not disappear or change. Retain every provider object, intent and original failed-run record.",
+    "Reuse the qualified permission-only normal343 return and controlled/private service checks, with durable intents and original finite reserves. Preserve business307..343, original day IDs, private media and full operation receipts. A known service-check failure re-pauses once; uncertain native responses never replay.",
+    "Keep all recovery provider requests GET-only. Do not delete, redeploy, rewrite secrets, activate the website or adopt a loaded diagnostic. New compiled functions remain dormant because this recovery cannot install their activation profile."
+  ],
+  "verification": {
+    "unit_results": [
+      {
+        "path": "scripts/backend/governance345_early_edge_return.test.py",
+        "exit_code": 0,
+        "tests": 22,
+        "source_sha256": "fe48c9c38de13dafc82e910a7b91d0da98e63d3c6105b6bb02501b7219f1e649",
+        "log_sha256": "f08f3418f0f81e2abac06b4c79e10b79499e7bc26f574d73c6321abb9ff68f55"
+      },
+      {
+        "path": "scripts/backend/governance345_provider_inspection.test.py",
+        "exit_code": 0,
+        "tests": 39,
+        "source_sha256": "47435ce76871dfb8be236f02b8a8b6c6e6e6ca8b881d42c54cc988bd70b42260",
+        "log_sha256": "7b7e4050d896c7ca135f0acae79507e962f7817dea9453b0af3b62351719442c"
+      },
+      {
+        "path": "scripts/backend/governance345_committed_return.test.py",
+        "exit_code": 0,
+        "tests": 31,
+        "source_sha256": "6c2f42a0f54227c743f116295702319288c1410dbe44b277523262dd5a82f740",
+        "log_sha256": "ad8414f4f393321dfd1862fded82e1b676f9126ad578bfd23421d0ae9ea2487f"
+      },
+      {
+        "path": "scripts/backend/governance345_service_window.test.py",
+        "exit_code": 0,
+        "tests": 30,
+        "source_sha256": "316c1670d46648fef6fcf97cc7dc5c63db20dbeb87068b978e6910fa9c68684b",
+        "log_sha256": "c4be0072ee39045f594eb82c14d5126271e9cfabfb80c0528ce916af9cb22582"
+      },
+      {
+        "path": "scripts/backend/governance345_service_recovery.test.py",
+        "exit_code": 0,
+        "tests": 24,
+        "source_sha256": "8f5c8b772a17f1a2d48c153d7f64abd6080da052c650592bea59dc1219678f16",
+        "log_sha256": "c1e526da79d453c5d645392cf668056932b45174d3b0c1480be545a79bff2117"
+      },
+      {
+        "path": "scripts/backend/governance345_untouched_return.test.py",
+        "exit_code": 0,
+        "tests": 32,
+        "source_sha256": "bea30b0c3eb4f56cb103497ff50b402f82a1a734b37dff48031a4e60e1d98ecf",
+        "log_sha256": "d1d176fa8de82527247a176e3a5fcd4b6774e4f54a9cc9ee3ce7ba6a5c32836a"
+      },
+      {
+        "path": "scripts/backend/governance345_execution.test.py",
+        "exit_code": 0,
+        "tests": 29,
+        "source_sha256": "779985db0eb118fd17d19e86ff78704a3dfe862fccff5e8fa91d751b8691ae71",
+        "log_sha256": "f2277c8558808a35dfbe0bf0cf9fac82e5419e8356b601c2a54e61288bc26799"
+      },
+      {
+        "path": "scripts/backend/governance345_coordinator.test.py",
+        "exit_code": 0,
+        "tests": 20,
+        "source_sha256": "be5f1806d7151f0eecb8115f59c73c67002285e90fbb28a14d5f1727ac12e938",
+        "log_sha256": "2cee90253b3d2593f4a0d14f0d36195df5661e04e7aa058bd19ac387363073d9"
+      },
+      {
+        "path": "scripts/backend/governance345_transition.test.py",
+        "exit_code": 0,
+        "tests": 10,
+        "source_sha256": "f959aaa599773ba291c74f7a183d405c30149bdd7e14027fda432a759dcc4015",
+        "log_sha256": "09358670230717704167671626c503acedf3509881a8451bd63e4cc3abfba556"
+      },
+      {
+        "path": "scripts/backend/governance345_handoff.test.py",
+        "exit_code": 0,
+        "tests": 10,
+        "source_sha256": "5ea3aa319d415e51f2cce8fef0ee0ee1f69ab389b9c6aff3424e179cc1a302da",
+        "log_sha256": "42f65b82105a0d494e2162713fd47c4fc510b305a71828c9a5ad08a196d0e0c2"
+      },
+      {
+        "path": "scripts/backend/governance345_edges.test.py",
+        "exit_code": 0,
+        "tests": 25,
+        "source_sha256": "3b8a0681ef490262dd4056f51c821cabd76814cf1a342ac168e61c89886a893c",
+        "log_sha256": "d183aac2c6bbccb5c2233ac2837d98d3b6ad069efd8cb7d12e8afce34f234098"
+      },
+      {
+        "path": "scripts/backend/governance345_runtime.test.py",
+        "exit_code": 0,
+        "tests": 20,
+        "source_sha256": "13bdf12485cc7d55204bb828d8d85398b7869764e5f6461292c00567668d5b9b",
+        "log_sha256": "80da9652b8a519809c85700b2442bd1353143b9269d448602ddc7819a7a93a60"
+      }
+    ],
+    "activation_gate": {
+      "path": "supabase/functions/_shared/tripEdgeAdmission.test.ts",
+      "source_sha256": "9bd74813ea5b96228f490fe4d85ae8be02ee075d225863d64fade545ac1f8c46",
+      "exit_code": 0,
+      "tests": 124,
+      "pass": 124,
+      "fail": 0,
+      "skipped": 0,
+      "hosted_calls": false
+    },
+    "owned_scenarios": [
+      {
+        "mode": "observed",
+        "checks": [
+          "genuine_AAL2_and_registered_private_original_ready",
+          "genuine345_group_and_new_business_receipt_ready",
+          "early_failure_stops_original_writers_before_dispatcher_or_runtime",
+          "separate_source_bound_recovery_preserves_failed_run",
+          "normal343_recovery_completed_without_provider_mutation",
+          "normal343_native_API_private_original_and_scheduling_independently_verify",
+          "actual_member_anonymous_service_admission_and_private_bytes_verified",
+          "whole_new_business_receipt_days_and_canary_preserved",
+          "original_journal_parent_and_candidate_intents_unchanged",
+          "three_actual_compiled_entries_remain_dormant_without_profile",
+          "only_GET_provider_requests_during_recovery_and_preimages_unchanged",
+          "fixed_QA_globally_retired_disabled_and_session_free",
+          "all_sources_unchanged"
+        ],
+        "dormant_entries": [
+          {
+            "slug": "public-trip",
+            "status": 503,
+            "compiled_sha256": "a6d0979c2a6dbda9aa433151b8a93951bbb05430da9b0e0a3a19665346b7e1ba",
+            "activation_profile_present": false,
+            "isolated_internal_network": true
+          },
+          {
+            "slug": "save-existing-trip-cover",
+            "status": 503,
+            "compiled_sha256": "2d56b81af0b63524441969486f7fde08ec9ec31400346b168f165343d373125a",
+            "activation_profile_present": false,
+            "isolated_internal_network": true
+          },
+          {
+            "slug": "save-new-trip-cover",
+            "status": 503,
+            "compiled_sha256": "c46cc50b4f4b24cfcaf680b5e45b02adadbb674c08def14de1058212d396c5a0",
+            "activation_profile_present": false,
+            "isolated_internal_network": true
+          }
+        ],
+        "proof_sha256": "d42556e93088cfd4187c18ccfe749dab234ba0689282f614bc59eb00550d8c06",
+        "cleanup_complete": true,
+        "protected_containers": 286
+      },
+      {
+        "mode": "late-lost-reopen",
+        "checks": [
+          "genuine_AAL2_and_registered_private_original_ready",
+          "genuine345_group_and_new_business_receipt_ready",
+          "early_failure_stops_original_writers_before_dispatcher_or_runtime",
+          "separate_source_bound_recovery_preserves_failed_run",
+          "lost_native_reopen_stays_failed_after_real_commit",
+          "normal343_native_API_private_original_and_scheduling_independently_verify",
+          "original_deferred_creation_arrives_after_permission_return_without_replay",
+          "actual_member_anonymous_service_admission_and_private_bytes_verified",
+          "whole_new_business_receipt_days_and_canary_preserved",
+          "original_journal_parent_and_candidate_intents_unchanged",
+          "three_actual_compiled_entries_remain_dormant_without_profile",
+          "only_GET_provider_requests_during_recovery_and_preimages_unchanged",
+          "failed_native_reopen_cannot_dispatch_again",
+          "fixed_QA_globally_retired_disabled_and_session_free",
+          "all_sources_unchanged"
+        ],
+        "dormant_entries": [
+          {
+            "slug": "public-trip",
+            "status": 503,
+            "compiled_sha256": "a6d0979c2a6dbda9aa433151b8a93951bbb05430da9b0e0a3a19665346b7e1ba",
+            "activation_profile_present": false,
+            "isolated_internal_network": true
+          },
+          {
+            "slug": "save-existing-trip-cover",
+            "status": 503,
+            "compiled_sha256": "2d56b81af0b63524441969486f7fde08ec9ec31400346b168f165343d373125a",
+            "activation_profile_present": false,
+            "isolated_internal_network": true
+          },
+          {
+            "slug": "save-new-trip-cover",
+            "status": 503,
+            "compiled_sha256": "c46cc50b4f4b24cfcaf680b5e45b02adadbb674c08def14de1058212d396c5a0",
+            "activation_profile_present": false,
+            "isolated_internal_network": true
+          }
+        ],
+        "proof_sha256": "ff9e819b3050ddf0f37fdfa8c6872265ba7a6428d1d4e13a85a9ddb63f5ff462",
+        "cleanup_complete": true,
+        "protected_containers": 286
+      }
+    ],
+    "source_sha256": {
+      "scripts/backend/governance345_committed_return.py": "4c012997e9df581d6ce8f761f0330e67e296e9f1aba673bd4082d3005f4f29f8",
+      "scripts/backend/governance345_execution.py": "c1cf3924f14e9c0d106b14df3fb8999765abb935a40468e659af077e70f8c7a8",
+      "supabase/tests/governance345_edges_qualification.py": "510af099c1cdcf92fd0356756422f34bd7dc312a1c979469942abcee88c719ff",
+      "scripts/backend/governance345_early_edge_return.py": "64f88fcfef3e64560131d66bf4d1db604afa0372a8da38d695a17308619fd542",
+      "scripts/backend/governance345_early_edge_return.test.py": "fe48c9c38de13dafc82e910a7b91d0da98e63d3c6105b6bb02501b7219f1e649",
+      "supabase/tests/governance345_early_edge_return_qualification.py": "e25c6df57e4a321de087239322e10ec9689184b65424a9616a522e90035cfd00"
+    },
+    "source_scan_files": 6,
+    "source_scan_findings": 6,
+    "source_scan_classifications": [
+      {
+        "cls": "HIT",
+        "kind": "SUPABASE_CO",
+        "path": "scripts/backend/governance345_committed_return.py",
+        "line": 41,
+        "line_sha256": "eddb3d471cc1831a2a4526c22952869260c39e0df03d800b84b04131fcf0fddf",
+        "classification": "Exact bound project-origin digest construction; no credential or persisted project endpoint."
+      },
+      {
+        "cls": "HIT",
+        "kind": "SUPABASE_CO",
+        "path": "supabase/tests/governance345_edges_qualification.py",
+        "line": 40,
+        "line_sha256": "41581a69d31afd5aab2c01de1acb623caa2d3d49067449059b348abb621b7e1c",
+        "classification": "Public management API hostname used only by the owned TLS fixture/curl loopback mapping; no credential or Family data."
+      },
+      {
+        "cls": "HIT",
+        "kind": "SUPABASE_CO",
+        "path": "supabase/tests/governance345_edges_qualification.py",
+        "line": 40,
+        "line_sha256": "41581a69d31afd5aab2c01de1acb623caa2d3d49067449059b348abb621b7e1c",
+        "classification": "Public management API hostname used only by the owned TLS fixture/curl loopback mapping; no credential or Family data."
+      },
+      {
+        "cls": "HIT",
+        "kind": "SUPABASE_CO",
+        "path": "supabase/tests/governance345_edges_qualification.py",
+        "line": 50,
+        "line_sha256": "39d91dedde035d6fdd573da93a56f8adfc02e5126d4c2d4f8b4f2fc0ec45b6be",
+        "classification": "Public management API hostname used only by the owned TLS fixture/curl loopback mapping; no credential or Family data."
+      },
+      {
+        "cls": "HIT",
+        "kind": "SUPABASE_CO",
+        "path": "supabase/tests/governance345_edges_qualification.py",
+        "line": 87,
+        "line_sha256": "970b11eac7bafcfd15e3e46546d1f2e6c8212f2d5a6981600e9501b62234f433",
+        "classification": "Public management API hostname used only by the owned TLS fixture/curl loopback mapping; no credential or Family data."
+      },
+      {
+        "cls": "HIT",
+        "kind": "SUPABASE_CO",
+        "path": "supabase/tests/governance345_edges_qualification.py",
+        "line": 87,
+        "line_sha256": "970b11eac7bafcfd15e3e46546d1f2e6c8212f2d5a6981600e9501b62234f433",
+        "classification": "Public management API hostname used only by the owned TLS fixture/curl loopback mapping; no credential or Family data."
+      }
+    ],
+    "unreviewed_sensitive_findings": 0,
+    "scanner_rules_changed": false,
+    "real_atomic39_migration_group_and_two_handoffs": true,
+    "genuine_new_header_receipt_preserved": true,
+    "original_journal_parent_and_candidate_intents_unchanged": true,
+    "normal_three_role_API_and_private_original_verified": true,
+    "recovery_provider_write_operations": 0
+  },
+  "limitations": [
+    "Native/Auth/REST/Storage/TLS and the three compiled Edge entries are genuine disposable services with synthetic data. Supabase management APIs, credential issuance and DNS routing are modeled. The delayed management operation completes inside that owned model, not on hosted Supabase.",
+    "The supported branch is early dormant creations only. Any existing dispatcher dispatch, runtime preparation/dispatch, activation-profile change, unrelated provider drift, loaded/closed journal or insufficient original reserve refuses. Their recovery and fresh343 native entry remain unqualified.",
+    "The late-arrival scenario retains the pending original function after the permission return and discards the real committed final reopening response. Independent normal343 inspection passes, but the recovery stays failed and refuses redispatch.",
+    "Compiled-entry 503 checks run on an isolated internal network with the primary-shaped origin and original synthetic credentials but no activation profile. They qualify dormant handlers, not hosted gateway/JWT behavior or full product acceptance.",
+    "The initial owned run restored normal343 and preserved its receipt but failed its host-side compiled-entry probe. It remains failed with successful QA retirement and teardown; its exact differing harness is preserved. The corrected probe runs inside the same isolated network as the compiled entries.",
+    "No business migration/rollback file or frozen website artifact was changed. Supabase and Cloudflare were not contacted or changed."
+  ]
+}

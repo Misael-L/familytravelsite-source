@@ -1,5 +1,7 @@
 import { cmp, type DBCore, type DBCoreKeyRange, type DBCoreMutateRequest } from 'dexie';
 import { nativeDatabaseUser, sourceDatabaseName } from './nativeDatabaseNames';
+import { NEW_TRIP_DRAFT_STORES } from './newTripDraftRows';
+import { NEW_TRIP_SUBMISSION_STORES } from './newTripSubmissionRows';
 export { nativeDatabaseUser, sourceDatabaseName } from './nativeDatabaseNames';
 
 export type SourceDatabaseOwner = Readonly<{
@@ -155,12 +157,15 @@ export function sourceDatabaseMiddleware(name: string) {
               policy &&
               stores.some((store) =>
                 [
+                  ...NEW_TRIP_DRAFT_STORES,
+                  ...NEW_TRIP_SUBMISSION_STORES,
                   'mutationQueue',
                   'importFiles',
                   'familyImportJobs',
                   'familyImportDocuments',
                   'familyImportItems',
                   'familyFileUploads',
+                  'familyTripMetadataImages',
                   'familyExpenseUploads',
                   'familyExpenseUploadWithdrawals',
                 ].includes(store)

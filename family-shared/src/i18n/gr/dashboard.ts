@@ -1,6 +1,8 @@
 import type { TranslationStrings } from '../types';
 
 const dashboard: TranslationStrings = {
+  'dashboard.confirm.copy.guest.people':
+    'Τα μέλη της οικογένειας παραμένουν συνδεδεμένα. Κάθε επισκέπτης αντιγράφεται ξεχωριστά για το νέο ταξίδι. Η συμμετοχή και οι ταξιδιώτες των κρατήσεων διατηρούνται.',
   'dashboard.confirm.copy.removal.omits':
     'Προσωπικές αναθέσεις, αποδείξεις, πληρωμές, οδικές διαδρομές, περιηγήσεις και Ημερολόγιο.',
   'dashboard.confirm.copy.removal.history':

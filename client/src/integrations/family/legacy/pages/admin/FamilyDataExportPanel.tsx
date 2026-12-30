@@ -5,6 +5,7 @@ import { useTranslation } from '../../i18n';
 import { useFamilyExport } from './useFamilyExport';
 
 const fxIncludes = 'Includes saved conversion rates, their provenance, and your financial history.';
+const coverIncludes = 'Includes trip cover choices and photo credits. Image files are not included.';
 const activeMessage = 'An export is being prepared. Wait for it to finish before requesting another.';
 
 const STATUS_KEY: Record<FamilyExportJobStatus, string> = {
@@ -24,7 +25,8 @@ function formatExpiry(value: string | null, locale: string): string {
 
 export default function FamilyDataExportPanel(): React.ReactElement {
   const { t, locale } = useTranslation();
-  const { snapshot, canManage, loading, error, busy, active, fx, requestExport, downloadExport } = useFamilyExport();
+  const { snapshot, canManage, loading, error, busy, active, fx, cover, requestExport, downloadExport } =
+    useFamilyExport();
 
   if (loading) {
     return <p className="text-body text-content-muted">{t('common.loading')}</p>;
@@ -47,6 +49,7 @@ export default function FamilyDataExportPanel(): React.ReactElement {
       <div className="space-y-2 rounded-xl border border-edge bg-surface-card px-4 py-3 text-body text-content-muted">
         <p>{t('admin.familyExport.includes')}</p>
         {fx && <p>{fxIncludes}</p>}
+        {cover && <p>{coverIncludes}</p>}
         <p>{t('admin.familyExport.excludes')}</p>
         <p>{t('admin.familyExport.retention')}</p>
       </div>
@@ -76,6 +79,7 @@ export default function FamilyDataExportPanel(): React.ReactElement {
                 {job.schemaVersion >= 5 && job.schemaVersion <= 17 && (
                   <p className="text-caption text-content-muted">{fxIncludes}</p>
                 )}
+                {job.schemaVersion >= 22 && job.schemaVersion <= 24 && <p className="text-caption text-content-muted">{coverIncludes}</p>}
                 <p className="text-caption text-content-faint">
                   {t('admin.familyExport.expires')}: {formatExpiry(job.expiresAt, locale)}
                 </p>

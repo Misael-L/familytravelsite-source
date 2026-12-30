@@ -1,0 +1,150 @@
+{
+  "format": "family.sharing-controls343-local-receipt.v1",
+  "date": "2026-12-10",
+  "unit": "B05c5e2",
+  "status": "local_tested",
+  "source_commit": "cfa95576190a5c4a8c984f35301deec097ad97b3",
+  "local_target_schema": 343,
+  "last_qualified_production_schema": 306,
+  "managed_export_schema": 25,
+  "browser_schema": 23,
+  "original_archive_version": 30,
+  "new_migrations": 0,
+  "source_sha256": {
+    "client/src/components/Trips/TripShareDialog.tsx": "b3ee53ca67e09aaa589fc1bb4b82c054a5aa1df56568ba7f3b970a7d9009b5aa",
+    "client/src/integrations/family/FamilyPublicTripPage.test.tsx": "5a4c9bc840fb9734fd6f80f29ecf0de793a79bfd1307b5005c147eba0d5d49a1",
+    "client/src/integrations/family/FamilyPublicTripPage.tsx": "2c9309f576cff33dd3811571a55edd8110f51abfcf01818b690805c9f3a03588",
+    "client/src/integrations/family/FamilyTripSharingEditor.test.tsx": "290e122d4d472ec8dd5361572395793f5447c3f20fce1e8c2f2213ebc26b7152",
+    "client/src/integrations/family/FamilyTripSharingEditor.tsx": "5df2e50b3f6eae0a09c160fa009503ca87a0dc3bfd0b6125d22206cda5beb377",
+    "client/src/integrations/family/tripPeopleEditorSurfaces.test.tsx": "3da43e19a9baff29f6bdb3f61de8c07fb66590db15812728d0276cfe471379a8",
+    "client/src/integrations/family/tripSharingEditor.live.test.tsx": "0100ca78207aceae026b5469beb9a87504b900319aa66a14d58061ae3578b45c",
+    "client/src/integrations/family/tripSharingEditorBinding.ts": "5330a541a310c7b28100348539347d905690284fb818f916a71becc3633aecb5",
+    "client/src/integrations/family/tripSharingQualification.ts": "92399f984d77b9d3927ec62bacef4de36bd30c0797ca5a6cd5dcfd521f5d93b7",
+    "client/src/integrations/family/useTripSharingEditor.ts": "d35121979583cb42a374c2d6adc39326980e2e00e049d9d47dce13e66f28738b",
+    "client/src/mobile/screens/trip/sheets/MTripSettingsSheet.tsx": "69b1bd84e4388cd56b6c08f3f8cc087e818aa8fa9b0374b4914f09103396c52d",
+    "client/src/pages/SharedTripPage.tsx": "497e0fcfb75c5dbe5402850a8c17d34d379fbe9fdb18e535928f7842661fe576",
+    "family-shared/src/i18n/en/share.ts": "d1e26f5c83c340acd2fea62cc74b2747189ee9fb565359cabbff89789e87ebdf",
+    "supabase/tests/sharing_controls343_qualification.py": "ae6850597ecc3b03f352488b92664ccc8012797365b496c05166317a2d28f0dc"
+  },
+  "implementation": [
+    "Desktop Trip settings and phone sheet select the same source-owned reviewed sharing editor. A selected but unqualified Family cohort never falls back to legacy link or invitation writes. Original SDK/browser23/archive30 and private export25 remain unchanged.",
+    "Visibility, image-hiding/travel-only options and bounded link lifetime require explicit review before issue/replacement/revocation. Duplicate saves share one flight. No permission checkbox autosaves. Real link commands retain only the digest; raw URLs remain volatile and are exposed only after authoritative commit and matching current link identity. Clipboard copying rechecks current sharing first.",
+    "Cold reopen discovers exact pending originals and offers explicit inspection/cancellation/retry or offline unsent withdrawal. Original-session restrictions remain intact; successor recovery never rebinds or resends. Losing a URL requires explicit replacement after resolving prior work. Session, actor, source, selected-trip or layer retirement fences publication and clears volatile links.",
+    "The ordinary guest route selects the strict memory-only public reader for the Family cohort and purpose-separated public tokens. Hosted/unqualified sources, invalid tokens, expired/revoked links and malformed/private/uncredited documents refuse without a legacy or authenticated read fallback. Each source/token lifetime retires pending readers and owned Blob URLs.",
+    "The public view presents only validated permission-projected days, places/map, activities/notes, booking details/stops/events, stays, packing, exact decimal costs and discussion. Provider covers keep visible linked photographer/Unsplash credit; private projected images use the existing bounded authorized reader on explicit request. User text is plain React text and external website links accept only credential-free HTTP(S)."
+  ],
+  "validation": {
+    "regression_selection": {
+      "passed": 259,
+      "skipped": 1,
+      "files": 11,
+      "log": "/private/tmp/sharing-controls343-regressions-final.log",
+      "skip_reason": "The predecessor standalone link329 fixture reader requires its own optional historical input; genuine343 link context/original/recovery paths ran in the service check."
+    },
+    "genuine_editor": {
+      "checks": [
+        "visibility_and_review_perform_no_mutation",
+        "desktop_review_saves_once_with_exact_durable_attempt",
+        "retained_original_and_proof_contain_no_raw_bearer",
+        "phone_reopen_explains_missing_URL_without_reissuing",
+        "lost_reply_preserves_exact_attempted_original",
+        "cold_browser_recovery_confirms_without_resend_or_token_invention",
+        "phone_explicit_revocation_retains_three_exact_terminal_originals",
+        "every_actual_mutation_followed_its_retained_marker"
+      ],
+      "mutations": 3,
+      "server_calls": 18,
+      "mutation_markers": 3
+    },
+    "genuine_SDK_regression": {
+      "checks": [
+        "preparation_retains_original_without_authenticated_mutation",
+        "duplicate_clicks_share_one_original_and_one_mutation",
+        "cold_lost_reply_recovery_keeps_exact_original_and_never_resends",
+        "durable_cancellation_marker_refuses_retry_before_authoritative_cancellation",
+        "local_withdrawal_is_offline_and_does_not_invent_server_cancellation",
+        "contending_workspaces_serialize_through_the_shared_Web_Lock",
+        "scope_retired_after_server_commit_preserves_pending_original_until_inspection",
+        "successor_signin_inspects_and_cancels_without_rebinding_or_resending",
+        "issued_invitation_journal_contains_only_the_digest_not_the_bearer",
+        "SDK_signer_reader_reauthorization_delivers_exact_preserve_only25_bytes",
+        "exact25_request_selection_has_no_predecessor_fallback",
+        "child_acceptance_lost_reply_and_cold_recovery_share_one_canonical_outcome",
+        "ordinary_cache_eviction_keeps_terminal_original_and_historical_proof",
+        "every_authenticated_mutation_had_a_durable_exact_attempt_or_cancel_marker",
+        "revoked_signin_refuses_recovery_before_the_business_RPC"
+      ],
+      "mutation_markers": 11,
+      "server_calls": 38,
+      "export_deliveries": 1
+    },
+    "fixture_checks": [
+      "fresh343_without_source_Family_Auth_media",
+      "compiled25_artifact_retains_owned_cancelled_original",
+      "actual_SDK_journal_workspace_and_private_export_qualified",
+      "actual_desktop_phone_sharing_controls_qualified",
+      "controls_preserve_Person_Family_roles_and_Trip_owner",
+      "one_canonical_child_roster",
+      "no_Person_Family_role_or_Trip_owner_changes",
+      "one_managed25_job_retained_after_SDK_request",
+      "retained_request_completes_normally",
+      "all_synthetic_sessions_retired",
+      "only_fixture_grants_retired_and_catalog_exact",
+      "security_advisers_add_no_findings",
+      "frozen_source_exact"
+    ],
+    "client_TypeScript": "passed",
+    "shared_package_build": "passed",
+    "format": "passed",
+    "lint": {
+      "errors": 0,
+      "warnings": 18,
+      "files": 12,
+      "no_suppressions_added": true
+    },
+    "code_scan": {
+      "files": 14,
+      "findings": 0,
+      "read_errors": 0,
+      "report": "/private/tmp/family-sharing-controls343-code-source-scan.json",
+      "sha256": "b1c23a0d4111f6f52b567dfdd79015eccae1c7cecab66bd34910e1e8b14e6aaa"
+    }
+  },
+  "services": {
+    "stage": "/private/tmp/family-sharing-controls343-dbbc106cef2c6617",
+    "proof_sha256": "28567f048e263dee78db90da8316a4489fe443669b03f2b8c34ea387268cbc13",
+    "editor_proof_sha256": "2746d915f061aa24df595feb381fc30328eff66479dd23497b94875f6b363e8e",
+    "SDK_proof_sha256": "874140d266484c2f37da6537ca7fbfbb113830a4a80f1e91e0fe5666017e61ee",
+    "cleanup_complete": true,
+    "temporary_grants_retired": 7,
+    "synthetic_sessions_remaining": 0,
+    "security_advisers_before": 1,
+    "security_advisers_after": 1,
+    "protected_containers": 286
+  },
+  "limits": [
+    "Genuine PostgreSQL/Auth/MFA/PostgREST/Storage and compiled export services qualify the local SDK and React controls. IndexedDB is fake-indexeddb and Web Locks a controlled test implementation; these are not real-browser, full-App, exact production-artifact, cross-tab, native or hosted acceptance.",
+    "Guest-page rendering and fetch boundaries are unit-qualified using strict synthetic projections. This batch does not requalify the actual public-trip HTTP Edge in a compiled App or real map renderer. Full public response/image and browser flows remain B05c5f.",
+    "Existing database/function grants, hosted/default admission, backend schema and export dialect are unchanged. No source publication, hosted Supabase migration/Edge/grant, Cloudflare activation, provider scheduler, native or backup-drive change occurred.",
+    "One initial genuine fixture attempt refused its private config filename before any SDK business request. It is unaccepted, preserved with cleanup complete; the runner now supplies a separate private input bearing the existing strict SDK filename prefix. No application guard was relaxed.",
+    "Early UI test failures reflected disabled-button timing or missing Family startup in the test setup; final waits and startup were corrected. No error handling, scope/session check, retained-original invariant or legacy write gate was removed."
+  ],
+  "unaccepted_attempts": [
+    {
+      "stage": "/private/tmp/family-sharing-controls343-266318455f3c854d",
+      "proof_sha256": "9a999c1e54b4192f146134addd4a8fc16d57cace41902af9316d411ab4004a7a",
+      "complete": false,
+      "cleanup_complete": true,
+      "reason": "strict private SDK input filename refused"
+    }
+  ],
+  "documentation_scan": {
+    "raw_findings": 1,
+    "review": "Existing official public documentation link in the delivery plan; no project credential or private Family information. Keep the raw report; no scanner rule is suppressed."
+  },
+  "execution_ready": false,
+  "ordinary_App_qualified": false,
+  "hosted_changes": false,
+  "user_action_needed": false,
+  "next": "B05c5e3: add purpose-separated same-Family invitation link issue/replacement/revocation, preview and self-attendance acceptance controls using the qualified sharing workspace and exact retained originals. Preserve raw-bearer ownership, lost-reply recovery, original-session send restrictions, successor inspection/cancellation and export25. Then B05c5f verifies the exact compiled desktop/phone App, real IndexedDB/Web Locks, cross-tab recovery and public HTTP/image flows; B05c6 combined governance and B05d fresh recovery/coordinated rollout follow. Production remains last-qualified306; local target343, managed-export25, browser23 and archive30. Rollback after browser23 use requires a compatible reader. TREK v5.2.2/native remains deferred. No outside-chat action is needed now."
+}

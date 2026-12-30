@@ -1,0 +1,120 @@
+{
+  "format": "family.interrupted-QA-normal343-recovery.v1",
+  "source_commit": "a2778dc983d53959182d8c0ae7e30b0c87fe73ab",
+  "status": "normal343_recovered_new_full_backup_approved",
+  "original_attempt": "/private/tmp/family-recovered5-managed-admission-839119ee65b7",
+  "original_failed": true,
+  "original_failure": "Controlled native write runway exhausted",
+  "failed_step": "service",
+  "website_dispatched": false,
+  "hosted_product_flows_passed": 0,
+  "retirement": {
+    "QA_disabled": true,
+    "sessions": 0
+  },
+  "recovery": {
+    "dispatcher_original_source_restoration_independently_confirmed": true,
+    "dispatcher_not_uploaded_again": true,
+    "provider_timestamp_difference_ms": 1,
+    "all_original_value_digests_preserved": true,
+    "new_owned_runtime_pair_removed_once": true,
+    "unused_permission_layers_returned": [
+      344,
+      345
+    ],
+    "permission_return_response_timed_out": true,
+    "committed_permission_return_independently_observed": true,
+    "permission_return_not_repeated": true,
+    "normal343_independently_verified": true,
+    "normal_request_hook_and_cron_restored": true,
+    "all_seven_source_packages_verified": true,
+    "retained_canary_preserved": true,
+    "original_deadline_extended": false,
+    "all_new_native_owners_and_credentials_retired": true,
+    "provider_lease_released": true
+  },
+  "qualification": {
+    "exact_recovery_boundary_tests": 7,
+    "source_qualified_files_unchanged": 841,
+    "offline_restore_sources_unchanged": 412,
+    "general_runway_and_timestamp_fixes_complete": false
+  },
+  "live_health": {
+    "complete": true,
+    "window_start": "2026-12-20T22:15:00Z",
+    "restoration_boundary": "2026-12-20T22:24:50Z",
+    "aggregate_only": true,
+    "observations": [
+      {
+        "period": "after_normal_restoration",
+        "requests": 86,
+        "status": "200"
+      },
+      {
+        "period": "after_normal_restoration",
+        "requests": 1,
+        "status": "401"
+      },
+      {
+        "period": "before_normal_restoration",
+        "requests": 1,
+        "status": "200"
+      },
+      {
+        "period": "before_normal_restoration",
+        "requests": 12,
+        "status": "503"
+      }
+    ],
+    "product_acceptance": false,
+    "requested_window_end": "2026-12-20T22:28:30Z",
+    "query_observed_no_later_than": "2026-12-20T22:28:12Z",
+    "current_5xx_absent_in_returned_logs": true
+  },
+  "recovery_evidence": [
+    {
+      "path": "/private/tmp/family-current343-resume-7ad0c493f0f8/recovery-action-plan.json",
+      "sha256": "27357f60568458ac9cdfa42876c79ef9e6d78170da4aae281235c4284165f3dd"
+    },
+    {
+      "path": "/private/tmp/family-current343-resume-7ad0c493f0f8/recovery-execution/complete.json",
+      "sha256": "224462d1344349bec1f20dddb6fc0e8f5fb447c88e7e6eb58f045bbcbb21d6b8"
+    },
+    {
+      "path": "/private/tmp/family-current343-resume-7ad0c493f0f8/normal-action-plan.json",
+      "sha256": "95d52d0281721becca80a201da0d01f4850e0f2b7aea95443c47d5e0b1ce4ea3"
+    },
+    {
+      "path": "/private/tmp/family-current343-resume-7ad0c493f0f8/normal-execution/complete.json",
+      "sha256": "0185004ec172a9dffb0adab7ca5424a5b0ec8429ddf8aa89f47c46f4b92ebb1b"
+    },
+    {
+      "path": "/private/tmp/family-current343-resume-7ad0c493f0f8/normal-execution/normal343-catalog-private.json",
+      "sha256": "8e7024e59b93a4c5336586526dea9cf190d341282f3d970469e85b89ba034ac4"
+    },
+    {
+      "path": "/private/tmp/family-current343-resume-7ad0c493f0f8/normal-api-log-verification.json",
+      "sha256": "e72a1144a063e49b791173329f48eda9f89b07f402409362750259eadc076f6a"
+    },
+    {
+      "path": "/private/tmp/family-current343-resume-7ad0c493f0f8/recovery-tests.json",
+      "sha256": "534cab1a9fa72a0434ee1e52b1e4e9ad3fcb83a84457076283a62abd6cc2e364"
+    },
+    {
+      "path": "/private/tmp/family-current343-resume-7ad0c493f0f8/original-stage-timing.json",
+      "sha256": "e0de1b3efcb2a9700529645b20b432ff6a1e839f25b797237f779e8b259dbe0e"
+    },
+    {
+      "path": "/private/tmp/family-current343-resume-7ad0c493f0f8/full-backup-approval.json",
+      "sha256": "53e8e7a32565d9b5b2c79b190fd12d5ba3ff1a3a4e8e8df62772e2e5c12c2935"
+    }
+  ],
+  "fresh_full_backup_explicitly_approved": true,
+  "earlier_backups_preserved": true,
+  "new_application_or_operator_source_changes": false,
+  "production_Worker_activation": false,
+  "source_published": false,
+  "execution_ready": false,
+  "user_manual_action_required": false,
+  "next": "B05d3c4c2b: finish the explicitly approved new normal343 database/Auth/private-Storage recovery generation and qualify its original-data restoration. The old recovery snapshot is expired. First require current normal343 catalog, owner/Auth and health readbacks; preserve the stopped QA original and every earlier backup. Before another hosted QA original, fix and locally qualify the300-second native write-runway exhaustion and provider timestamp classification; admit the exact source-verified post-cleanup counters and current source/artifact. The prior version5 original remains failed with zero hosted product flows; do not reuse or replay it. All600/300/120-second limits remain unchanged. Fourteen-flow protected-preview acceptance, source publication and production activation remain pending. TREK v5.2.2 stays deferred."
+}

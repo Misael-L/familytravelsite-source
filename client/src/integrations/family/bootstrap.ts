@@ -43,6 +43,7 @@ import { familyAuthStore, familyFrontend } from './repository';
 import { activateFamilyFrontend } from './runtime';
 import { installFamilyCollectionStore, retireFamilyCollections } from './collectionRuntime';
 import { createFamilyAxiosAdapter, createFamilyFetch } from './transport';
+import { tripLinkExportFetch } from './tripLinkExportSdkBoundary';
 
 let uninstall: (() => void) | undefined;
 
@@ -151,7 +152,7 @@ export function installFamilyFrontend() {
   let disposed = false;
   const previousFetch = window.fetch,
     previousAdapter = apiClient.defaults.adapter;
-  const nativeFetch = coreHttpsPlannerPackingFetch(coreHttpsTaskFetch(window.fetch.bind(window)));
+  const nativeFetch = tripLinkExportFetch(coreHttpsPlannerPackingFetch(coreHttpsTaskFetch(window.fetch.bind(window))));
   const release = createFamilyReleaseObserver(nativeFetch, getSupabaseUrl);
   const planner = installFamilyPlanner(
     familyFrontend,

@@ -464,6 +464,11 @@ it.each([
   primaryPolicy.filesProduction,
   primaryPolicy.costsCandidate,
   primaryPolicy.costsProduction,
+  primaryPolicy.tripLifecycleCandidate,
+  primaryPolicy.tripLifecycleProduction,
+  primaryPolicy.tripGovernanceCandidate,
+  primaryPolicy.tripGovernanceProduction,
+  primaryPolicy.tripGovernanceFallback,
 ])('refuses complete booking profile %s on the isolated fixture source', (profile) => {
   const input = { ...env(), [primaryPolicy.field]: profile };
   expect(() =>

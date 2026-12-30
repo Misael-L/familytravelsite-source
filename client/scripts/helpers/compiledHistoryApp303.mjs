@@ -32,7 +32,16 @@ const mime = {
 };
 export async function artifactServers(input) {
   const root = await realpath(input.artifact);
-  assert(root.startsWith('/private/tmp/family-history-app303-build-') && root.endsWith('/source/client/dist'));
+  assert(
+    [
+      '/private/tmp/family-history-app303-build-',
+      '/private/tmp/family-trip-people-app322-build-',
+      '/private/tmp/family-trip-metadata-app327-build-',
+      '/private/tmp/family-trip-discovery-app328-build-',
+      '/private/tmp/family-trip-cover-app340-build-',
+      '/private/tmp/family-trip-sharing-app343-build-',
+    ].some((prefix) => root.startsWith(prefix)) && root.endsWith('/source/client/dist')
+  );
   for (const [name, sha] of Object.entries(input.manifest))
     assert.equal(hash(await readFile(path.join(root, name))), sha);
   const servers = [];

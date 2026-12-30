@@ -1,0 +1,125 @@
+{
+  "format": "family.governance345-sharing-session-hooks-local.v1",
+  "complete": true,
+  "unit": "B05d3c4c2b",
+  "unit_complete": false,
+  "component": "sharing_primary_participant_driver_hooks",
+  "source_commit": "d791fc90b8c051887266eda9dba266dbc8cdb2aa",
+  "accepted": {
+    "stage": "/private/tmp/family-governance345-managed-driver-octz39hk",
+    "references": {
+      "qualification-proof.json": {
+        "path": "/private/tmp/family-governance345-managed-driver-octz39hk/qualification-proof.json",
+        "sha256": "f88ffb2e88b7029ebc32f5f75812a0eb01aa864804697099f3bb0380349c8e83"
+      },
+      "participant-plan.json": {
+        "path": "/private/tmp/family-governance345-managed-driver-octz39hk/participant-plan.json",
+        "sha256": "27fb800c694ea8e69cb9fef7548c349d2020441d2257dccc18d4668d628928a6"
+      },
+      "participant-observations.json": {
+        "path": "/private/tmp/family-governance345-managed-driver-octz39hk/participant-observations.json",
+        "sha256": "0099e67f496a65604d3c5257ac9a88529d6621c312e3f4d2bff0495abe59fad4"
+      },
+      "flow-cleanup.json": {
+        "path": "/private/tmp/family-governance345-managed-driver-octz39hk/flow-cleanup.json",
+        "sha256": "df1375b48ad2a36b296bae545d604e8fa3d7d37da5889ec8f265a290f630eb19"
+      },
+      "fixture/cleanup-proof.json": {
+        "path": "/private/tmp/family-governance345-managed-driver-octz39hk/fixture/cleanup-proof.json",
+        "sha256": "5243b201679818bfb4717a7728db5202117584d2bb2c8ad63e3e2af8d62ff4f2"
+      }
+    }
+  },
+  "source_sha256": {
+    "scripts/backend/governance345_participant_native.py": "f4a04c9c2b18cfc64b8127d2be60447b944a53f874af5f435bab036248e2e9fb",
+    "scripts/backend/governance345_native_sessions.py": "cccd02bb30a1c8f317ac193d659271ad715fa7cca2aef2a752ae62d2093a8eae",
+    "scripts/backend/psql_channel.py": "1154755d80c591710c714e04c1db7001397ceabbef9961d0cdd02e59bb32ec3c",
+    "scripts/backend/governance345_qa_auth.py": "9005d95134f64d0fce068fb1a889a42cafed66f9834a9490409839f37fe2ad6a",
+    "scripts/backend/release_admission.py": "01f03f4195140cb2265a12be5883ad0a320ca16de9faeccc357866bd15310327",
+    "scripts/backend/release_journal.py": "f53cd70b853143a00c90124317e09c605fb7d8b95cb43005ab7d71542ae7d009",
+    "scripts/family/channel_protocol.py": "b62d6222ac972b1bfec7e8955c9ebe549b801597fd365c34e3d4dae157e2f3e0",
+    "scripts/backend/governance345_participant_sessions.mjs": "a81d97087aaf7862b5c81ec12d19f577ebb546bbf31f0e04dd138ef38ed892cb",
+    "scripts/backend/governance345_browser_hooks.mjs": "f97a40d243d7ce784ae034af29d7c1363e67ee0823e84b7c9abb009eece458c0",
+    "scripts/backend/governance345_browser_trace.py": "7c1950cb71e1ccdd6b747cd7214e4b4fc44176502f7e1e55fc8c404665f402cb",
+    "scripts/backend/governance345_browser_transport.mjs": "3a3a114f107e3459b75be1110b4c5e368efb4d9ab8aba0475c3c829c4acbf1d5",
+    "scripts/backend/governance345_managed_sessions.mjs": "f044bdc739e0765f89b34aba633a8fa4fc7287fb868de5bd248bb371a15073ac",
+    "client/scripts/check-governance-app343-browser.mjs": "e67301b6f051764345762f1b65f127df1409bf7c5f1791e6a2df07a7f3f2ae19",
+    "client/scripts/helpers/compiledHistoryApp303.mjs": "fce79f1702c36417a58057ca0be51fbdb045dea9d27a2adb1bb962d0e0a63e4f",
+    "supabase/tests/governance345_participant_qualification.py": "5b1240b9603a875b4f640c694d41de1e4b6ec240f44adeca393c1b1d728245fd",
+    "supabase/tests/governance345_participant_qualification.mjs": "25a5b1f05235293768a6f21adbd21cf8d951144168313aa57364074d52398263"
+  },
+  "checks": [
+    "full345_schema_replays39_immutable_migrations_from_schema_and_static_catalog_only",
+    "fixed_owner_has_a_real_current_AAL2_session",
+    "two_distinct_ordinary_participants_have_real_verified_TOTP_and_zero_initial_sessions",
+    "four_ordinary_App_participant_AAL2_signins_join_eight_real_native_TLS_checks",
+    "existing_sharing_participant_normalizer_accepts_all_four_sessions_and_retirements",
+    "owned_HTTPS_evidence_stays_local_and_does_not_admit_managed_product",
+    "signin_and_role_do_not_change_original_days_attendance_guests_or_effective_ownership",
+    "both_participants_are_physically_retired_while_owner_session_remains_live",
+    "sharing_hooks_bind_both_primary_sessions_to_all_four_participants_and_close_both_readers",
+    "seventeen_factory_binding_and_driver_sequence_rejections_use_thirteen_extra_read_only_native_checks",
+    "sharing_desktop_owner_physically_retires_and_phone_owner_is_held_until_final_cleanup",
+    "exact_participant_native_observer_and_rehearsal_sources_remain_unchanged"
+  ],
+  "focused_tests": 466,
+  "Python_tests": 319,
+  "Node_tests": 147,
+  "owned_integration_checks": 12,
+  "ordinary_App_signins": 6,
+  "observer_browser_checks": 12,
+  "positive_native_TLS_checks": 12,
+  "negative_cases": 17,
+  "negative_read_only_native_TLS_checks": 13,
+  "physical_participant_retirements": 4,
+  "full_local_schema345": true,
+  "immutable_migrations_replayed": 39,
+  "domain_preservation": {
+    "original_Trips": 2,
+    "original_undated_days": 6,
+    "roster_rows": 2,
+    "guests": 0,
+    "explicit_owner_rows": 0,
+    "trip_rows_days_attendance_guests_effective_ownership_exactly_unchanged": true
+  },
+  "source_review": {
+    "files": 4,
+    "raw_findings": 0,
+    "read_errors": 0,
+    "escapes": 0,
+    "rules_unchanged": true,
+    "owner_only_JWT_parser_Auth_observer_native_reader_and_first_party_transport_unchanged": true,
+    "browser_driver_scripts_unchanged": true,
+    "website_bundle_changed": false
+  },
+  "cleanup": {
+    "complete": true,
+    "primary_QA_disabled_zero_sessions": true,
+    "participants_disabled_zero_sessions": 2,
+    "owned_Chrome_TLS_keys_database_services_removed": true,
+    "retained_containers_preserved": 286
+  },
+  "initial_component_run": {
+    "stage": "/private/tmp/family-governance345-managed-driver-jua5bis0",
+    "sha256": "e24b9b26ddccbfab4f4af05fced60af23c0752cd4612d6a15b63cdb8797d998f",
+    "disposition": "Passed initial join; superseded by sequence guard review, not final-source qualification.",
+    "relabelled_as_final_source_qualification": false
+  },
+  "limits": [
+    "This qualifies the session-hook connection, not the complete26-check sharing flow or capability/invitation/media functionality. Canonical sharing and invitation readbacks and the ordinary sharing-driver join remain next.",
+    "A sharing hook may claim only its own factory-branded prepared participant observer with the same exact run, public key and native Target. Another owner, a changed binding, lookalike collector, duplicate claim or metadata scope is refused.",
+    "Hooks coordinate foreign then same-Family child participants within each desktop/phone primary session. Participant observations and physical native retirements must occur through the hook sequence; independent observer activity is detected before another driver operation.",
+    "A participant finish requires an original browser global-logout attempt and native physical session absence. The desktop owner cannot retire before both peers. Wrong-account logout, early finish, repeated participant observation, wrong-profile calls and early profile completion close both native readers without retry.",
+    "The owned full345 fixture replays39 immutable migrations and uses real local Auth/TOTP, unchanged compiled-App sign-ins and actual native TLS. Positive and negative owners use separate factory transports. Thirteen extra native probes in rejection tests are read-only and issue no extra logout or business write.",
+    "The ordinary sharing browser script, first-party transport, owner-only claim parser, primary Auth observer and primary native reader remain unchanged. Earlier metadata/cover evidence remains historical at its recorded source bytes; coordinated final source qualification is still pending.",
+    "All three synthetic accounts are disabled with zero sessions after qualification. Only owned fixture resources are removed. No hosted account, Access policy, Supabase migration, Edge Function, source publication or Cloudflare version changes.",
+    "The initial successful component run is preserved separately. It predates the independent-observer sequence guard and is not presented as qualification of the corrected final source."
+  ],
+  "sharing_driver_executed": false,
+  "full_sharing_UI_qualified": false,
+  "managed_product_acceptance": false,
+  "execution_ready": false,
+  "hosted_changes": false,
+  "user_outside_chat_action_needed": false,
+  "next": "B05d3c4c2b: add canonical sharing/invitation readbacks and join the existing26-check ordinary sharing driver to the now-tested primary/participant hooks. The joined session component exercised six actual compiled-App owner/participant sign-ins, twelve ordered positive native checks, seventeen rejection cases and thirteen extra read-only native probes; it did not issue public capabilities, accept invitations or execute the full sharing driver. Then finish the uncertain-recovery producer and join all positive product observations to coordinated Snapshot/restoration/final-health evidence. B05d3c4c3 still qualifies actual hosted backend/protected-preview transport and platform assets/cache/range. Reobserve preimages and decide recovery freshness before the hosted306-to345 window. Publication/production remains B05d3d; final live normal-access/health/QA retirement remains B05d3e. Keep345 candidates inactive and TREK v5.2.2/native deferred. No outside-chat action is needed for the next local readback/full-sharing work."
+}

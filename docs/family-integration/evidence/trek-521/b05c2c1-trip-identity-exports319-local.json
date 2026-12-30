@@ -1,0 +1,170 @@
+{
+  "format": "family.b05c2c1-trip-identity-exports319-local.v1",
+  "date": "2026-12-09",
+  "unit": "B05c2c1",
+  "status": "local_tested",
+  "scope": "Version19 portability preservation of explicit Trip guests, participation, ownership, management originals and guest-aware Copy lineage. This is not a database import, command replay or full original-data recovery rehearsal.",
+  "production": {
+    "changed": false,
+    "schema": 306,
+    "staged_migrations": [
+      307,
+      308,
+      309,
+      310,
+      311,
+      312,
+      313,
+      314,
+      315,
+      316,
+      317,
+      318,
+      319
+    ],
+    "QA_reactivated": false,
+    "source_published": false,
+    "Cloudflare_activated": false,
+    "Edge_deployed": false
+  },
+  "decisions": {
+    "architecture": "Extend the normalized retained model in a new portability version; create no duplicate business-state tables. One private installation-evidence row records predecessor source/authority and first use.",
+    "privacy": "Keep exact normalized management originals and digests for their author. Peers receive typed business references without Auth user/session IDs or private original/subject digests. Unpublished cancelled guest names stay with their author. Copy management lineage uses stable typed history references instead of exposing source actor account IDs.",
+    "identity": "Retain explicit guest/participation/owner rows, same-name identity distinctions, source/destination Person/roster/booking maps, source management lineage and requester-owned cancellation subtype. Minimal Trip/roster/booking references preserve closure through Trash without restoring its business payload.",
+    "original": "Keep existing financial/planning/removal policies and journals. A v3 copy without expenses still retains its base original receipt, which the earlier financial exporter omitted by its version filter.",
+    "coherence": "New service-only build_family_export_v3 selects repeatable-read isolation through PostgREST function configuration and verifies it at runtime. The version19 collector refuses the older reader under read committed. A real rename during a held export proves base People and management history are from one database snapshot.",
+    "compatibility": "Worker versions1–18 retain build_family_export_v2; only version19 selects v3. Unknown versions are refused. Existing requester/readers and function definitions remain unchanged apart from the explicitly extended versioned collector. Unaffected Families retain export18; old formats refuse new retained state.",
+    "bounds": "Keep the existing8MiB artifact limit. Bound raw roster note bytes before base aggregation; the new row helper enforces a running byte budget before its tuplestore can grow beyond the cap. Oversized state is refused, never truncated.",
+    "numeric": "New identity revisions are decimal strings, including revisions beyond JavaScript safe-integer precision. Original digests use hex, historic transaction identities use text, and emitted timestamps are normalized in UTC.",
+    "recovery": "Portability remains preserve-only with replay_allowed=false. Full database/Auth/private-media restore and original-data preservation are B05c2c2. Website commands remain closed pending that rehearsal and B05c2d."
+  },
+  "implementation": {
+    "migration": "20261209220645",
+    "predecessor": 318,
+    "target": 319,
+    "wire_version": 19,
+    "new_routines": 9,
+    "new_private_tables": [
+      "family_auth.trip_identity_export_install_v1"
+    ],
+    "wire_tables": [
+      "trip_identity_trip_references_v1",
+      "trip_identity_roster_references_v1",
+      "trip_identity_booking_references_v1",
+      "trip_owners",
+      "trip_participation_states",
+      "trip_guests",
+      "trip_membership_operations_v1",
+      "trip_membership_operation_references_v1",
+      "trip_guest_operations_v1",
+      "trip_guest_operation_references_v1",
+      "trip_owner_operations_v1",
+      "trip_owner_operation_references_v1",
+      "trip_copy_identity_batches_v3",
+      "trip_copy_person_mappings_v3",
+      "trip_copy_booking_mappings_v3",
+      "trip_copy_booking_people_v3",
+      "trip_copy_membership_history_v3",
+      "trip_copy_guest_history_v3",
+      "trip_copy_owner_history_v3",
+      "trip_copy_cancellations_v3",
+      "trip_copy_cancellation_references_v3"
+    ],
+    "existing_routines_changed": [
+      "public.build_family_export_v1(uuid)"
+    ],
+    "application_execute_grants": 0,
+    "new_service_reader_grants": 1,
+    "new_public_requester": "request_family_trip_identity_export_v1(uuid)",
+    "new_service_reader": "build_family_export_v3(uuid,integer,uuid)",
+    "Edge_files": [
+      "supabase/functions/dispatch-family-exports/index.ts",
+      "supabase/functions/dispatch-family-exports/guards.ts"
+    ],
+    "return_to318": "Exact source/owner/ACL/config checks restore the predecessor collector and remove only new export helpers/installation metadata. First use or any version19 job requires roll-forward preservation; newer318 guest/Copy/management state is retained by an unused return."
+  },
+  "validation": {
+    "genuine_service_checks": 33,
+    "tracked_Auth_RPC_calls": 96,
+    "checks": [
+      "exact318_without_original_Family_or_Auth_data",
+      "drift_application_and_failed_forward_preserve_exact318",
+      "only_collector_changes_existing_code_and_old_reader_stays_exact",
+      "unused_return_restores_exact318_with_existing_management_originals",
+      "new_export_request_closed_and_coherent_reader_service_only",
+      "installation_metadata_forced_RLS_and_no_application_access",
+      "current_export_manager_assurance_Family_and_user_session_required",
+      "old_export18_remains_refused_for_new_governance_and_guest_history",
+      "real_mixed_originals_noops_cancellations_and_mapped_copies_seeded",
+      "unused_export_return_preserves_new_copy_and_management_rows",
+      "coherent_reader_builds_real19_snapshot_for_the_same_valid_lease",
+      "legacy_lease_reader_cannot_build_export19_without_repeatable_read",
+      "owner_genuine_Edge_export19_and_private_download",
+      "owner_own_originals_peer_redaction_and_complete_history_reference_closure",
+      "owner_mapped_identity_state_and_old_lifecycle_history_complete",
+      "owner_other_manager_cannot_download_private_originals",
+      "peer_genuine_Edge_export19_and_private_download",
+      "peer_own_originals_peer_redaction_and_complete_history_reference_closure",
+      "peer_mapped_identity_state_and_old_lifecycle_history_complete",
+      "peer_other_manager_cannot_download_private_originals",
+      "repeatable_read_keeps_People_and_originals_coherent_during_real_rename",
+      "fresh_export_observes_committed_rename_and_matching_history",
+      "Trash_preserves_canonical_and_copy_FK_closure_without_restoring_business_payload",
+      "financial_original_and_private_media_bytes_still_unchanged",
+      "unaffected_Family_still_roundtrips_legacy_export18",
+      "zero_expense_v3_copy_keeps_original_receipt",
+      "foreign_Family_names_and_originals_are_absent",
+      "identity_revision_beyond_JavaScript_integer_limit_is_lossless_text",
+      "oversized_notes_refused_atomically_before_collector_aggregation",
+      "used_return_refuses_and_preserves_originals_and_artifacts",
+      "all_thirteen_synthetic_execute_grants_retired",
+      "no_new_security_advisor_findings",
+      "tested_sources_and_migration_inventory_unchanged"
+    ],
+    "focused_worker_tests": 18,
+    "real_GoTrue_TOTP_PostgREST_Storage_Edge": true,
+    "claim_injection": false,
+    "synthetic_fixture_execute_grants": 13,
+    "all_fixture_grants_retired": true,
+    "security_advisors": {
+      "before": 1,
+      "after": 1,
+      "new": 0
+    },
+    "owned_services_retired": true,
+    "protected_containers_preserved": 286,
+    "carryover": "Unchanged carryover validator passes; no carried backend/provenance changes.",
+    "source_scan": {
+      "exact_changed_files": 9,
+      "unreviewed_findings": 0,
+      "private_commit_receipt_binds_final_scan": true
+    }
+  },
+  "limits": [
+    "Local synthetic qualification only; no full original-data recovery or hosted acceptance is claimed.",
+    "The new application export requester and governance commands remain closed. The service reader alone has its required service_role execute grant.",
+    "Portability is not a database backup or executable import. Auth credentials/session tokens and private media bytes are not exported as part of the JSON artifact.",
+    "No hosted migration/settings/Edge/source publication/Cloudflare change or QA activation occurred."
+  ],
+  "unpromoted_candidates": {
+    "retained_privately": true,
+    "admitted": false,
+    "reason": "Local qualification corrected a no-op source-drift control and cache-readiness probes before accepting the real worker flow. No incomplete candidate was promoted."
+  },
+  "sources": [
+    {
+      "title": "PostgREST per-function transaction isolation",
+      "url": "https://docs.postgrest.org/en/v12/references/transactions.html"
+    }
+  ],
+  "source_parent": "de600f3db4d440de654b6a8a4d40c679b81bd96a",
+  "source_sha256": {
+    "supabase/migrations/20261209220645_family_trip_identity_exports.sql": "4fdfc60aeea6442c2550fbc16a9a0802df69cf57d37a7df5c1a198686838eff8",
+    "supabase/rollback_family_trip_identity_exports.sql": "d74f5991d1ae31a234de25ec37f53bda56c05dc3864116eb9f07483838b18268",
+    "supabase/tests/trip_identity_exports319_qualification.py": "7aa5fcb94c5fc19ba80fe4a451108b9519fabc62f2c651f97caac96828bca477",
+    "supabase/functions/dispatch-family-exports/index.ts": "e99a27b63a49be1a4358baa88cbf54ec239c76ce3e58fa1cd38dc6f55a60996b",
+    "supabase/functions/dispatch-family-exports/guards.ts": "e1371aca74e16cca0f447de2860f5e282785a352c66b77f97ac73c02b0606d42",
+    "supabase/functions/dispatch-family-exports/guards.test.ts": "5902e0a2c5a138350f94d67f6ea0449378177d0d7de238bc3017f6da6ae8c178"
+  },
+  "next": "B05c2c2 original database/Auth/private-media recovery rehearsal through exact319 with original-column, identity, journal, ACL, sequence and rollback preservation.319 qualifies coherent export19 locally; it does not qualify full original-data restore or admit new website commands. Then B05c2d active roster/directory/assignment/draft-reset and website qualification. B05c3–c6/B05d precede B06. Production stays schema306; migrations307–319 and the version19 worker route are staged only. TREK v5.2.2/native acceptance deferred. Do not replay253–306."
+}

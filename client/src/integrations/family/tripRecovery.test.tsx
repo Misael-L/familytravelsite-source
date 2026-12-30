@@ -10,6 +10,7 @@ import { FamilyAggregateTrash, FamilyTripTrash } from './FamilyAggregateTrash';
 import { FamilyIdentityRegistry } from './identity';
 import type { FamilyFrontendRepository } from './repository';
 import { createFamilyAxiosAdapter } from './transport';
+import * as lifecycleQualification from './tripLifecycleQualification';
 
 const boundary = vi.hoisted(() => ({ rpc: vi.fn(), limited: false }));
 vi.mock('./runtime', () => ({ isFamilyFrontendActive: () => true }));
@@ -100,6 +101,7 @@ describe('Trip lifecycle through full Family application dispatcher, native cach
     expect(trash).toHaveClass('trip-list-tool');
     expect(trash).not.toHaveClass('fixed');
     fireEvent.click(trash);
+    expect(await screen.findByRole('dialog', { name: 'dashboard.title · files.trash' })).toBeInTheDocument();
     await screen.findByText('Preserved trip');
     fireEvent.click(screen.getByRole('button', { name: 'files.restore' }));
     await screen.findByText('files.trashEmpty');
@@ -156,4 +158,18 @@ describe('Trip lifecycle through full Family application dispatcher, native cach
     expect(await screen.findByRole('alert')).toHaveTextContent('Trip changed; reload');
     expect(deleted).toBe(true);
   });
+});
+
+it('qualified Trip restore opens the retained control and cannot call the predecessor restore API', async () => {
+  deleted = true;
+  const qualified = vi.spyOn(lifecycleQualification, 'tripLifecycleControlsSelected').mockReturnValue(true);
+  try {
+    render(<FamilyTripTrash onRestored={async () => {}} className="trip-list-tool" />);
+    fireEvent.click(await screen.findByRole('button', { name: 'dashboard.title · files.trash' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'files.restore' }));
+    expect(await screen.findByRole('dialog', { name: 'dashboard.lifecycle.restore' })).toBeInTheDocument();
+    expect(boundary.rpc.mock.calls.some(([name]) => name === 'restore_family_trip')).toBe(false);
+  } finally {
+    qualified.mockRestore();
+  }
 });

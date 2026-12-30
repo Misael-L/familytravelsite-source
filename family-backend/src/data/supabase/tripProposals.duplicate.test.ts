@@ -2,37 +2,16 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { getSupabaseBrowserClient } from './client'
 import { duplicateTrip } from './tripProposals'
 
-vi.mock('./client', () => ({
-  getSupabaseBrowserClient: vi.fn(),
-}))
+vi.mock('./client', () => ({ getSupabaseBrowserClient: vi.fn() }))
 
-const rpc = vi.fn()
+beforeEach(() => { vi.clearAllMocks() })
 
-beforeEach(() => {
-  rpc.mockReset()
-  vi.mocked(getSupabaseBrowserClient).mockReturnValue({ rpc } as never)
-})
-
-describe('duplicateTrip', () => {
-  it('calls duplicate_trip with p_source_trip_id and parses ids', async () => {
-    rpc.mockResolvedValue({
-      data: { trip_id: 't-new', proposal_id: 'p-new' },
-      error: null,
+describe('retired proposal-only duplicate compatibility', () => {
+  it('requires review through Copy Trip without opening a client or minting a replacement operation', async () => {
+    await expect(duplicateTrip('10000000-0000-4000-8000-000000000001')).rejects.toMatchObject({
+      name: 'TripCopyOriginalRequiredError',
+      message: 'Open Copy Trip and review the plan before saving a copy.',
     })
-    await expect(duplicateTrip('t-src')).resolves.toEqual({
-      tripId: 't-new',
-      proposalId: 'p-new',
-    })
-    expect(rpc).toHaveBeenCalledWith('duplicate_trip', { p_source_trip_id: 't-src' })
-  })
-
-  it('throws on rpc error', async () => {
-    rpc.mockResolvedValue({
-      data: null,
-      error: { message: 'Not an active member of this family' },
-    })
-    await expect(duplicateTrip('t-src')).rejects.toMatchObject({
-      message: 'Not an active member of this family',
-    })
+    expect(getSupabaseBrowserClient).not.toHaveBeenCalled()
   })
 })

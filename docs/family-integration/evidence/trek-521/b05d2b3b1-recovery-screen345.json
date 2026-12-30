@@ -1,0 +1,131 @@
+{
+  "format": "family.b05d2b3b1-recovery-screen345.v1",
+  "date": "2026-12-11",
+  "unit": "B05d2b3b1",
+  "parent": "B05d2b3b",
+  "status": "local_tested",
+  "source_commit": "4b34c4f40da81ddf0637070a9247f2863ac05b07",
+  "source_parent": "dd70906c6f9f7d99c12abce11e1d1ec484d6c38e",
+  "scope": {
+    "authenticated_recovery_screen": true,
+    "existing_MFA_and_membership_gates_preserved": true,
+    "ordinary_editors_and_loaders_mounted": false,
+    "original_checks_are_explicit": true,
+    "automatic_replay": false,
+    "journal_settlement_or_deletion": false,
+    "new_exports_or_uploads": false,
+    "ordinary_mutations": false,
+    "pending_current_validation_refuses_before_Auth_or_RPC": true,
+    "source_Family_Person_user_role_session_and_visibility_fences": true,
+    "modern_export_versions_supported": [
+      14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25
+    ],
+    "other_export_formats_preserved_without_download_admission": true,
+    "client_flags_grant_database_authority": false,
+    "SQL_or_grants_changed": false
+  },
+  "fixes": [
+    "Correct four real Family bootstrap RPC contracts from empty arguments to exact p_family_id; actual preference/map/feature/unread loaders pass through the installed SDK.",
+    "Protect recovery behind existing App sign-in/MFA/member checks; retain MFA enrollment settings, and keep normal dashboard loaders, widgets and editors out of the recovery profile.",
+    "Read and validate New Trip drafts/submission chains with a reader type; write APIs still require the unchanged write-session guard.",
+    "Discover supported originals without automatic remote checks, retain other work with an archive route, and check original results with p_cancel:false through exact typed codecs.",
+    "Recheck original journal/queue bytes and fresh session identity around each result request; refuse stale or forged responses without settling or removing originals.",
+    "Clear private details on owner/session retirement or hidden visibility, remount safely on Refresh, and retain local archive access when saved-export reads fail.",
+    "Keep sign-out independent of unavailable/retired recovery and prevent a late retired read from clearing a newer sign-out action.",
+    "Reauthorize each existing export download and use only strict session-bound readers14-25; keep unsupported older/future formats visible without a misleading download action."
+  ],
+  "verification": {
+    "regression_passed": 925,
+    "regression_skipped": 3,
+    "test_files_passed": 25,
+    "test_files_skipped": 2,
+    "test_workers": 1,
+    "new_controller_bootstrap_and_page_tests": 49,
+    "additional_App_boundary_cases": 5,
+    "client_typecheck": "passed",
+    "exact_clean_source_typecheck": true,
+    "new_recovery_lint_errors": 0,
+    "new_recovery_lint_warnings": 0,
+    "other_changed_existing_files_lint_errors": 0,
+    "other_changed_existing_files_lint_warnings": 25,
+    "targeted_formatting": "passed",
+    "producer_python_syntax": "passed",
+    "changed_source_scan": {
+      "files": 13,
+      "findings": 0,
+      "read_errors": 0,
+      "rules_suppressed": false
+    },
+    "regression_log_sha256": "b0faa00940f4a2492858471a6c788817c6e9761634ae33b7d006e585c475321f",
+    "typecheck_proof_sha256": "080d83f8d16466e80b51c3f9b69a22585922ba7b37bef14363075628b39f4a52",
+    "new_lint_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source_scan_report_sha256": "2fe63c9901ae45119e2e7bf45f3f1c50ee88e41b6d94a89a13e9f48eab4913ef",
+    "complete_source_documentation_scan": {
+      "files": 16,
+      "raw_failed": true,
+      "raw_findings": 1,
+      "read_errors": 0,
+      "known_reference_kind": "unchanged official public changelog URL",
+      "unchanged_reference_line_sha256": "62f5e818c0beeffa3967492fdb08492fe505d6999174c967ecdaf00255674105",
+      "other_findings": 0,
+      "scanner_rules_or_hits_suppressed": false,
+      "accepted_known_public_reference_only": true
+    }
+  },
+  "artifact": {
+    "version": "family-2026.12.11.345-rc.2",
+    "source_files_verified": 22768,
+    "javascript_chunks_parsed": 440,
+    "independently_verified_files": 3863,
+    "independently_verified_changed_source_files": 13,
+    "asset_manifest_sha256": "30b4f1a15f74074d34fa41fe06659ae2534e27ae00b76cda28f4423551d10ecb",
+    "entry_hash_and_size_verified": true,
+    "Cloudflare_dry_run_no_upload": true,
+    "source_bound_distribution_scan": "passed",
+    "execution_ready": false,
+    "actual_service_browser_acceptance_pending": true,
+    "producer_proof_sha256": "77702cd736fc6574b8e5bdb74c8b2f8c60ea9246ce0a26cea46a5271beb1c4f3",
+    "independent_verification_sha256": "7ed01272640d3de2db08616c37b4c26124ca1c82c25b3717ff036c3af66038ec"
+  },
+  "source_sha256": {
+    "client/src/App.familyStartup.test.tsx": "54d48f93644516e7e07993aa6f9e6c1cbb31bf54e38b55a66a64ffcfcaff0f07",
+    "client/src/App.tsx": "1efc99918361ab68efb5160b30ba9590fc2d6c96743cfe24a9cbbf26254b2054",
+    "client/src/integrations/family/FamilyRecoveryPage.test.tsx": "380318f67bd4ada32ae8a8531d48f5e7867d863cfbbf016ab101de1bc710d155",
+    "client/src/integrations/family/FamilyRecoveryPage.tsx": "4ebfd22a033d6c43bb7a8443fafecbb1f9d74c9eeafafe5562e4ba7dd5a2db7a",
+    "client/src/integrations/family/newTripDraftStore.ts": "fc5a09e49379b6b944b46e432180dc42a911c36f7d456e5abf2b6e79a9eb76e8",
+    "client/src/integrations/family/newTripSubmissionJournal.ts": "ace2fc117c5162e129784bd2da3ad54ddc63409544ef18fe1c536f47c5821320",
+    "client/src/integrations/family/tripGovernanceFallback.test.ts": "7f5c70b5c4e1d604709150ca2adced4426b2ddb66289bb72806081a71be3b8cf",
+    "client/src/integrations/family/tripGovernanceFallbackBoundary.ts": "a644c36d13c1a1f95cfd96f5b6ea9260eb86bca8b757c0fe70f8a9b01694cefe",
+    "client/src/integrations/family/tripGovernanceRecovery.test.ts": "34ea7a10d4e6dc438b52c0315999437877ed614e33031e9a2382a3e615755a11",
+    "client/src/integrations/family/tripGovernanceRecovery.ts": "00cbcb9edafc0af14f27c5217e771936ccc4ffde07afe29af226603fac0b4f82",
+    "client/src/integrations/family/tripGovernanceRecoveryBootstrap.test.ts": "f2d023aae72801a3c88170a475e45c4794b7c101be41785a285d109304b0a143",
+    "client/src/integrations/family/tripGovernanceRecoveryOriginal.ts": "5cf7477a68953e562806004675b2b2ce783c1321afcecddf7509c21f37b749ec",
+    "scripts/backend/build_https_trip_governance343.py": "d54deab61355edbab0c1d1d8e0b082ddb502a002cedd7cea5db92f1c3ef7222b"
+  },
+  "retained_check_history": {
+    "earlier_candidate_sources": ["c10823e24", "124803112"],
+    "earlier_candidate_unpromoted": true,
+    "overlapping_run_three_admin_loading_failures_preserved": true,
+    "affected_two_suites_rechecked_with_one_worker": 158,
+    "final_serial_selection_passed": true,
+    "test_timeouts_or_assertions_relaxed": false,
+    "optional_baseline_lint_comparison_retired": true,
+    "inherited_warning_equivalence_claimed": false
+  },
+  "limits": [
+    "This qualifies local controller/component/App gate behavior and frozen compilation; it does not qualify the exact artifact in an actual desktop/phone browser with genuine local Auth/MFA/PostgREST/Storage/Edge services.",
+    "The permission-return refusal is simulated in this unit; real admitted345/returned343 acceptance remains B05d2b3b2.",
+    "Older retained domains have archive preservation but no new outcome-read permission; export formats outside14-25 remain preserved for the full editor.",
+    "Whole-release, hosted JWT gateway and actual-site acceptance, source publication, Cloudflare upload/activation and fresh pre-cutover capture remain pending."
+  ],
+  "changes": {
+    "hosted_database": false,
+    "Edge_functions": false,
+    "Cloudflare": false,
+    "source_publication": false,
+    "QA": false,
+    "backup_drive": false,
+    "fresh_hosted_readback_claimed": false
+  },
+  "next": "B05d2b3b2: qualify the exact rebuilt recovery artifact in real desktop/phone browsers with genuine owned local Auth/MFA/REST/Storage/Edges. Exercise admitted345 and permission-returned343 states, signed-in owner/MFA/role/session changes, archive and existing-export downloads, cold startup and sign-out; fix acceptance findings and rebuild exact bytes. B05d2c publication/rollout preparation and B05d3 fresh capture/hosted acceptance remain later. TREK v5.2.2/native remains deferred. No outside-chat action is needed."
+}

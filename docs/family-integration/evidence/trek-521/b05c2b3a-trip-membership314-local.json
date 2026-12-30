@@ -1,0 +1,144 @@
+{
+  "format": "family.b05c2b3a-trip-membership314-local.v1",
+  "date": "2026-12-09",
+  "status": "local_tested",
+  "scope": "Observed add/retire/rejoin of a same-Family canonical Person, including participation of an already-scoped guest. Application execution remains closed.",
+  "production": {
+    "changed": false,
+    "schema": 306,
+    "staged_migrations": [
+      307,
+      308,
+      309,
+      310,
+      311,
+      312,
+      313,
+      314
+    ],
+    "QA_reactivated": false,
+    "source_published": false,
+    "Cloudflare_activated": false,
+    "Edge_deployed": false
+  },
+  "decision": {
+    "selected": "Immutable typed operation originals and terminal receipts over retained canonical roster/state rows.",
+    "permissions": "Use existing trip.travelers.manage Direct authority: Family-head override or configured reviewers. The catalog has no allowed proposal scopes; this slice does not invent one. Attendance and ownership never grant Family authority.",
+    "lifecycle": "Joining inserts a missing roster only once. Retirement/rejoin changes sparse participation state and retains the original Person/roster UUID and linked money/booking history. Retiring a nonparticipant is a receipted no-op.",
+    "normalized_history": "Store actor/subject identities, original session, revision and subject/request digests, desired state and terminal result in typed columns. No mutable duplicate of the Person/Trip is saved.",
+    "serialization": "Operation advisory lock, Trip recovery advisory/row lock, current Auth session/user and actor membership/Person locks, then short SHARE policy-table lock and reviewed target Person/MVCC identity latch.",
+    "policy_tradeoff": "The brief policy-table SHARE lock blocks policy mutations across Families while a participation command commits. This handles an absent override/first insertion and resets without fabricating policy rows; reassess for a higher-volume workload.",
+    "recovery": "A new current session for the same active Family actor can recover or explicitly cancel an original without reusing its original session for execution. Own terminal recovery does not require current mutation rights; session/Family membership/MFA remain required. Trash permits recovery and cancellation only.",
+    "alternatives": [
+      "Deleting/recreating roster rows breaks historical identity and is rejected.",
+      "Inferring a guest or creating an Auth principal from an unlinked Person is rejected.",
+      "Silently rebasing a stale observation or dispatching a new operation on retry is rejected."
+    ]
+  },
+  "implementation": {
+    "migration": "20261209200513",
+    "predecessor": 313,
+    "target": 314,
+    "new_table": "family_auth.trip_membership_operations_v1",
+    "new_private_helpers": 6,
+    "new_public_RPC": [
+      "get_family_trip_membership_context_v1",
+      "save_family_trip_membership_v1",
+      "get_family_trip_membership_outcome_v1"
+    ],
+    "application_execute_grants": 0,
+    "existing_routines_changed": [
+      "public.build_family_export_v1(uuid)"
+    ],
+    "review": "Exact bounded JSON shape, canonical UUIDs, safe integer Trip revision, subject SHA256 over displayed identity, archive status, guest scope, roster ID and active state. Both Trip changes and Person-only renames invalidate review.",
+    "history": "Forced RLS, no application table privileges, immutable update/delete/truncate guards, restrictive canonical Family/Person/Trip/roster references and indexed reverse references. Live sessions intentionally have no FK so originals survive logout.",
+    "export": "No operation rows retains the qualified export18 wire shape. Any original, including cancellation or a no-op with no roster/state, refuses an incomplete old export permanently without an artifact.",
+    "return_to313": "Exact unused return validates routine source/owner/ACL/config, collector and table authority, and refuses any operation history or active export. Never discards committed/cancelled originals."
+  },
+  "validation": {
+    "genuine_service_checks": 39,
+    "http_calls": 113,
+    "checks": [
+      "exact313_without_original_accounts_or_Families",
+      "authority_drift_and_failed_install_leave_exact313",
+      "nine_new_routines_only_existing_collector_changed",
+      "journal_forced_RLS_and_all_application_execution_closed",
+      "unused_return_restores_exact313_catalog_and_business_data",
+      "reviewed_subject_has_canonical_identity_and_no_initial_roster",
+      "cross_Family_subject_actor_and_insufficient_assurance_denied",
+      "active_child_cannot_dispatch_manage_command",
+      "absent_retirement_is_receipted_noop_without_fabricated_roster",
+      "same_original_retry_and_outcome_are_exact_without_business_replay",
+      "changed_operation_reuse_refused_in_save_and_recovery",
+      "strict_shape_types_UUID_digest_bounds_and_recovery_mode",
+      "Person_rename_invalidates_review_even_without_Trip_revision_change",
+      "unlinked_Family_Person_joins_without_authentication_or_owner_changes",
+      "already_active_join_is_noop",
+      "retirement_preserves_roster_identity",
+      "rejoin_reuses_same_canonical_Person_and_roster",
+      "permission_loss_blocks_new_write_but_preserves_own_terminal_receipt",
+      "unknown_original_can_be_cancelled_after_manage_rights_lost",
+      "cancelled_original_never_dispatches_when_permission_returns",
+      "permission_revocation_committing_while_save_waits_is_rechecked",
+      "Trip_change_while_save_waits_refuses_stale_review",
+      "membership_suspension_while_save_waits_is_rechecked",
+      "parallel_different_originals_have_one_revision_winner",
+      "send_cancel_race_has_one_durable_terminal_outcome",
+      "guest_retire_rejoin_preserves_money_booking_and_roster_originals",
+      "archived_Person_may_retire_but_cannot_join",
+      "new_session_recovers_original_receipt_without_rebinding",
+      "new_session_cannot_redispatch_original_and_retired_session_cannot_recover",
+      "new_session_cancels_unknown_without_rebinding_original_session",
+      "own_receipt_and_unknown_cancellation_remain_recoverable_in_Trash",
+      "Trash_blocks_new_membership_dispatch",
+      "history_update_delete_and_truncate_are_refused",
+      "unused_command_model_preserves_genuine_export18_and_download",
+      "receipt_only_Family_refuses_incomplete_export_without_artifact",
+      "used_return_preserves_all_operation_and_business_originals",
+      "fixture_admission_retired_and_application_execution_closed",
+      "no_new_security_advisor_findings",
+      "tested_sources_and_migration_inventory_unchanged"
+    ],
+    "temporary_admission": "Exactly three authenticated EXECUTE grants were modeled only in the disposable fixture after the default-closed state was verified. All were revoked before final advisor/return checks; no hosted grant or application rollout profile was changed.",
+    "concurrency": "Real PostgREST lock waiters verify permission revocation, Trip revision change and Family membership suspension; parallel different originals have one winner; Save/cancel has one terminal outcome.",
+    "references": "A real observed USD8.50 guest-payer expense and real booking allocation keep their exact original rows through guest retirement/rejoin. Financial original retry remains exact.",
+    "auth": "Real GoTrue password/TOTP sessions, cross-Family and insufficient-assurance denials, management denial for children, configured reviewer authority, permission loss recovery and fresh-session original recovery/cancellation.",
+    "security_advisors": {
+      "before": 1,
+      "after": 1,
+      "new": 0
+    },
+    "owned_services_retired": true,
+    "protected_containers_preserved": 286,
+    "carryover": "Unchanged validator passes; no carried backend source, provenance patches or TypeScript changed.",
+    "source_scan": {
+      "exact_changed_files": 6,
+      "unreviewed_findings": 0,
+      "private_commit_receipt_binds_final_scan": true
+    }
+  },
+  "unaccepted_attempts": {
+    "count": 4,
+    "promoted": false,
+    "retained_privately": true,
+    "reasons": [
+      "A concurrency fixture attempted an actorless Trip-name edit and the existing guard correctly refused it. It now changes only the aggregate timestamp to exercise revision conflict; receipt assertions were made explicit.",
+      "A subsequent run exposed Trip-active assurance blocking receipt recovery in Trash. The new recovery helper now validates current Family assurance while Save still requires active Trip/manage authority.",
+      "One retry stopped before schema setup because the fixed local fixture ports were briefly unavailable. Owned cleanup passed; all three ports were verified available before rerunning.",
+      "The synthetic receipt-only export Family initially lacked the existing FX rollout overrides required by export18. Those existing fixture gates are now explicitly modeled for that Family; hosted gates and export functions stay unchanged."
+    ]
+  },
+  "limits": [
+    "No website or retained application EXECUTE admission; this is local exact313/314 qualification.",
+    "Observed guest creation/rename and ownership handover are not implemented by this migration.",
+    "Guest-aware Copy mapping remains required before guest authoring admission; the existing guest Copy fence stays intact.",
+    "Complete operation/state/guest export, original-data rehearsal, downstream assignment/draft-reset integration, website controls and production acceptance remain subsequent work."
+  ],
+  "next": "B05c2b3b observed guest create/rename, then B05c2b3c observed ownership handover and B05c2b3d explicit guest-aware Copy identity mapping. B05c2c versioned guest/state/operation preservation and B05c2d active roster/directory/assignment/draft-reset/website qualification remain admission prerequisites. B05c3–c6/B05d precede B06. Production stays schema306; migrations307–314 staged only. TREK v5.2.2/native acceptance deferred. Do not replay253–306.",
+  "source_parent": "4b5738be8cd5bf44f0f15a3d2a29bd5278071c3b",
+  "source_sha256": {
+    "supabase/migrations/20261209200513_family_observed_trip_participation.sql": "b001d4a40c8f8b93157cc6326a1ac55da28521575fc1998e4356410242ba2716",
+    "supabase/rollback_family_observed_trip_participation.sql": "02cf2546ff524d92f66584a0c05cbfa97da4b7e5ed4b6147fb29b74f4e5076ab",
+    "supabase/tests/trip_membership314_qualification.py": "cb89b2aaa6dec12b48c30f59bf881da3d929901144c61894323c4fdcc325fbdc"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "format": "family.governance343-recovered17-fresh-recovery.v1",
+  "complete": true,
+  "recorded_at": "2026-12-21T12:59:32.113979+00:00",
+  "source_commit": "6a49c48881fc6f3e0885cb959026e737554008f9",
+  "capture_and_rehearsal_commit": "e5e28b48aeb45f802e5cdea211659070b7409cc4",
+  "source_files": 874,
+  "restore_source_files": 412,
+  "source_manifest": {
+    "path": "/private/tmp/family-recovery343-after17-23760a5cc5e3/qualified-source.json",
+    "sha256": "9a26e1706c2fc38af27389b44b42381475b8279c6d37d0db1bdca4a81d5e7221"
+  },
+  "provider_entry": "v17-d37",
+  "provider_read_qualification": "docs/family-integration/evidence/trek-521/b05d3c4c2b-recovered17-dispatcher37.json",
+  "existing_full_backup_approval": {
+    "path": "/private/tmp/family-recovery343-after17-23760a5cc5e3/full-backup-approval.json",
+    "sha256": "53e8e7a32565d9b5b2c79b190fd12d5ba3ff1a3a4e8e8df62772e2e5c12c2935"
+  },
+  "capture_proof": {
+    "path": "/private/tmp/family-governance343-capture-a61ea3dfdc90b879/fresh-capture-proof.json",
+    "sha256": "f5f0c9d056ba264e94f506d38ff414e32bd49784ae2e251e678bb98eb18867e4"
+  },
+  "recovery_proof": {
+    "path": "/private/tmp/family-governance343-original-recovery-4365f4e59b8d8d56/proof.json",
+    "sha256": "c84c788490a529e76fa8a0d3495079fce9c0487a0f5c8fdbf9415c49d033d67f"
+  },
+  "verified_recovery": {
+    "path": "/private/tmp/family-recovery343-after17-23760a5cc5e3/verified-recovery.json",
+    "sha256": "4a6c04576d441d16776c97a824e18ecc0dbeaf90ea3dbd7aeec153480d6e325a"
+  },
+  "recovery_descriptor": {
+    "path": "/private/tmp/family-recovery343-after17-23760a5cc5e3/recovery-descriptor.json",
+    "sha256": "42d5773cba99fd6f05fae1533a0d5bd2e28a9bc9dd9342373105bad516d6e6e5"
+  },
+  "preserved_recovery_proofs": {
+    "path": "/private/tmp/family-recovery343-after17-23760a5cc5e3/preserved-recovery-proofs.json",
+    "sha256": "a37d1e96a4e95abfa766d7d19988ee748f7e65794c406bac555e68bda8a692f8"
+  },
+  "backup_destination": "/Volumes/FamilyTravel Backup/pre-files249-cutover-20261204/recovery-af6480f77fc2ea4812a06dfaa23106be",
+  "verified_private_objects": 77075,
+  "verified_private_media_bytes": 30091770717,
+  "all_media_written_and_reread": true,
+  "object_metadata_bijection": true,
+  "preservation_phases": 15,
+  "migrations": [
+    {
+      "schema": 344,
+      "forced_failure_atomic": true,
+      "unused_return_exact": true,
+      "originals_preserved": true
+    },
+    {
+      "schema": 345,
+      "forced_failure_atomic": true,
+      "unused_return_exact": true,
+      "originals_preserved": true
+    }
+  ],
+  "full_chain_return": [
+    345,
+    344
+  ],
+  "full_chain_reinstall": [
+    344,
+    345
+  ],
+  "every_original_column_and_duplicate_multiplicity_preserved": true,
+  "Auth_roles_sequences_and_settings_preserved": true,
+  "database_Auth_roles_and_settings_captured_from_same_snapshot": true,
+  "independent_catalog_bookends_equal": true,
+  "previous_checkpoint_receipts_preserved": 303,
+  "previous_full_generations_preserved": 19,
+  "protected_containers": 286,
+  "protected_volumes": 141,
+  "owned_fixture_removed": true,
+  "temporary_raw_SQL_absent": true,
+  "capture_credential_copies_cleared": true,
+  "all_capture_recovery_and_observer_owners_closed": true,
+  "schema": 343,
+  "target": 345,
+  "new_full_capture": true,
+  "snapshot_exported_at": "2026-12-21T12:46:02.620137+00:00",
+  "snapshot_expires_at": "2026-12-21T18:46:02.620137+00:00",
+  "maximum_reuse_seconds": 21600,
+  "snapshot_expired_at_recording": false,
+  "original_recovery_expired_at": "2026-12-21T12:09:00.431667Z",
+  "original_recovery_remains_expired": true,
+  "snapshot_lifetime_reset": false,
+  "unchanged_provider_qualification_tests": 127,
+  "unchanged_provider_qualification_selections": 4,
+  "unchanged_provider_qualification_rehearsals": 3,
+  "new_operator_source_changes": false,
+  "execution_admitted": false,
+  "hosted_product_flows": 0,
+  "source_publication": false,
+  "production_activation": false,
+  "hosted_business_writes": false,
+  "hosted_read_only_catalog_observation": true,
+  "QA_disabled": true,
+  "QA_sessions": 0,
+  "original306_replay": false,
+  "failed_action_0bd00612_remains_failed": true,
+  "managed_platform_restore_qualified": false,
+  "post_use_downgrade_qualified": false,
+  "bulk_Storage_HTTP_restore_qualified": false,
+  "next": "B05d3c4c2b: refresh the complete hosted preflight for the committed 874-source operator, the explicitly read-qualified retained/public 17 and dispatcher 37 profile, and the unchanged 3,863-asset candidate. Use the newly captured and locally restored schema343 recovery only while its server snapshot remains within 21,600 seconds (expires 2026-12-21T18:46:02.620137+00:00); source/proof checkpoints never refresh this clock. Refresh owner/MFA/Auth, native343, provider/runtime, Cloudflare and health facts; require 1,800 seconds of original-start Cloudflare grant runway and sufficient complete-path credential margin. Bind a new action, nonce and approved checkpoint before dispatch. Preserve 600/300/120-second original/credential/incident lifetimes, 40/60-second service/re-pause caps, the single 90-second restore clock from Snapshot construction through final readback, the 100-second final SQL credential reserve, 30/120-second native ceilings and all source/physical/catalog/history/policy/authority checks. Keep consumed action 0bd00612 and earlier originals failed; never revive owners, reset armed deadlines or replay uncertain writes. Complete four protected-preview cohorts/fourteen product flows, normal service, prior-preview restoration and QA retirement before source publication or production activation. Managed-platform restore, post-use downgrade and bulk Storage HTTP restore remain unqualified. TREK v5.2.2 remains deferred. No outside-chat action is currently required."
+}

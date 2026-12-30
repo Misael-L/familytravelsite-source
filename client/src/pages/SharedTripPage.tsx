@@ -1,3 +1,6 @@
+import { useParams } from 'react-router';
+import { FamilyPublicTripPage } from '../integrations/family/FamilyPublicTripPage';
+import { tripSharingEditorSelected } from '../integrations/family/tripSharingQualification';
 import { Map, MessageCircle, PackageCheck, Ticket, Wallet } from 'lucide-react';
 import { useTranslation } from '../i18n';
 import { useSharedTrip } from './sharedTrip/useSharedTrip';
@@ -17,6 +20,10 @@ import { SharedBookingsView } from './sharedTrip/SharedBookingsView';
 import { SharedChatView, SharedCostsView, SharedPackingView } from './sharedTrip/SharedListsViews';
 
 export default function SharedTripPage() {
+  const {token=''}=useParams<{token:string}>();
+  return /^(?:pr1_|ti1_)/.test(token) || tripSharingEditorSelected() || Boolean(import.meta.env.VITE_FAMILY_PUBLIC_TRIP_READ_QUALIFICATION) ? <FamilyPublicTripPage/> : <LegacySharedTripPage/>;
+}
+function LegacySharedTripPage() {
   const { t, locale } = useTranslation();
   // Page = wiring container: share fetch + view state live in the hook.
   const {

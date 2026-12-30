@@ -3,7 +3,15 @@ import { isNativeApp } from '../../native/platform';
 import { primaryCoreMode } from './corePrimaryProfile';
 
 function costsProfileSelected(profile: unknown): boolean {
-  return profile === policy.costsCandidate || profile === policy.costsProduction;
+  return [
+    policy.costsCandidate,
+    policy.costsProduction,
+    policy.tripLifecycleCandidate,
+    policy.tripLifecycleProduction,
+    policy.tripGovernanceCandidate,
+    policy.tripGovernanceProduction,
+    policy.tripGovernanceFallback,
+  ].includes(String(profile));
 }
 
 /** Source/site-bound web cohorts; SQL scope, feature rollout and permission checks still apply. */

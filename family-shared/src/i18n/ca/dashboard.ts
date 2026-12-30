@@ -1,6 +1,8 @@
 import type { TranslationStrings } from '../types';
 
 const dashboard: TranslationStrings = {
+  'dashboard.confirm.copy.guest.people':
+    'Els familiars mantenen el vincle. Cada convidat es copia per separat per al nou viatge. Es conserven la participació i els viatgers de les reserves.',
   'dashboard.confirm.copy.removal.omits':
     'Assignacions personals, rebuts, pagaments, rutes per carretera, excursions i Diari.',
   'dashboard.confirm.copy.removal.history':

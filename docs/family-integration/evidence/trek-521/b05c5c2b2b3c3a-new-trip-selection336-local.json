@@ -1,0 +1,164 @@
+{
+  "format": "family.b05c5c2b2b3c3a-new-trip-selection336-local.v1",
+  "unit": "B05c5c2b2b3c3a",
+  "date": "2026-12-10",
+  "status": "local_tested",
+  "source_commit": "a6e1fc0d025aa14cc1ca9e8102a4088df540b5d9",
+  "execution_branch": "codex/fx-export-recovery",
+  "active_worktree": "/Users/Misael/.codex/worktrees/family-fx-export-recovery/FamilyTravelSite",
+  "local_schema": 336,
+  "production_schema_last_qualified": 306,
+  "source_sha256": {
+    "supabase/config.toml": "555c003b1db2374f1f9fc4efdf4bb94f1b8fa68d73537efe94a64456483829d1",
+    "supabase/functions/verify-new-trip-cover-photo/handler.test.ts": "b692b6ca78991b74c657866aa6a670e5a44fea5e4be3af80e59095e80454fd3f",
+    "supabase/functions/verify-new-trip-cover-photo/index.ts": "b5857f62b29280a8af2d18018961302d313818b6019890da040e4a8dbc6b9756",
+    "supabase/functions/verify-trip-cover-photo/handler.ts": "671165d26667176080b456751b9e63d5c6a5f081d0136d443f463ed0351b1440",
+    "supabase/migrations/20261210203158_family_new_trip_photo_selection.sql": "481abb0cb70770f14e0f0386b84563f279a886880501b9b311cded8aa8b7a3a2",
+    "supabase/rollback_family_new_trip_photo_selection.sql": "8ddea55377666ab913e8402adbb4ee85d651a665cfa9fc7e79e898d0508f8250",
+    "supabase/tests/new_trip_photo_selection336_qualification.py": "3a1b44184b92610be88e4e634d3133281b793f194dcb9adc9854b4ca13732b0e"
+  },
+  "migration": {
+    "path": "/Users/Misael/.codex/worktrees/family-fx-export-recovery/FamilyTravelSite/supabase/migrations/20261210203158_family_new_trip_photo_selection.sql",
+    "sha256": "481abb0cb70770f14e0f0386b84563f279a886880501b9b311cded8aa8b7a3a2"
+  },
+  "rollback": {
+    "path": "/Users/Misael/.codex/worktrees/family-fx-export-recovery/FamilyTravelSite/supabase/rollback_family_new_trip_photo_selection.sql",
+    "sha256": "8ddea55377666ab913e8402adbb4ee85d651a665cfa9fc7e79e898d0508f8250"
+  },
+  "new_tables": 0,
+  "managed_export_version_unchanged": 22,
+  "local_original_archive_version_unchanged": 29,
+  "architecture": [
+    "A closed get_family_new_trip_cover_context_v1 observes the current Family proposal author and live private/MFA session. Its proposal-layer scope contains Family, User, Person and session identities, with no Trip. It uses the existing trip.propose authority helper, whose source and execution properties are checked before installation; no trip.metadata.edit permission is inferred or granted.",
+    "The distinct verify-new-trip-cover-photo endpoint accepts only exact Family/draft/photo selectors. A fixed server-selected protocol requires a strict proposal context before provider I/O, before metadata registration and before returning the selection. Existing-Trip requests keep their own strict Trip context, request shape and response dialect. A caller cannot select the protocol or provide trusted metadata in the request.",
+    "The shared bounded verifier preserves exact provider/photo identity and safe URLs, normalized immutable fact/hash and photographer referral credit. The pre-Trip response adds the observed creator scope and draft identity; these are observations, not authorization tokens, saved drafts or creation receipts. It reuses normalized external-photo facts/renditions rather than creating duplicate per-draft metadata tables.",
+    "The new producer has a separate local-only qualification and explicitly requires JWT verification in config. Both the RPC execution grant and hosted producer admission remain closed. Selection performs no Trip/cover write, private upload, creation receipt, image fetch, tracking or automatic save fallback.",
+    "The broader New Trip unit remains in progress. Existing New Trip keeps uncertain retry state only in the open modal and its legacy create arguments carry a URL rather than a verified fact. Atomic typed creation/outcomes precede durable original/image storage and reviewed picker wiring. This prerequisite does not transfer verified metadata into the old creation call or treat an ordinary proposer as a Direct Trip editor."
+  ],
+  "validation": {
+    "handler_tests_passed": 110,
+    "existing_protocol_handler_tests": 52,
+    "new_protocol_handler_tests": 58,
+    "handler_tests_skipped": 0,
+    "client_regression_tests_passed": 957,
+    "client_regression_files_passed": 30,
+    "client_regression_tests_skipped": 0,
+    "actual_local_service_checks": 22,
+    "service_checks": [
+      "migration_refuses_changed_proposal_author_without_partial_install",
+      "rollback_refuses_changed_grants_and_function_contract",
+      "unused_rollback_restores_exact335_catalog_and_ledger",
+      "clean_reinstallation_is_exact_and_default_closed",
+      "both_exact_compiled_endpoints_run_with_pinned_SDK_and_owned_provider_TLS",
+      "closed_profile_and_untrusted_TLS_refuse_without_provider_or_fact_side_effect",
+      "missing_invalid_AAL1_guest_and_foreign_actors_refuse_before_provider",
+      "exact_creation_selector_never_accepts_Trip_ID_or_caller_attribution",
+      "ordinary_proposer_verifies_before_any_Trip_or_receipt_exists",
+      "verified_fact_hash_URLs_credit_and_referral_links_match_registered_metadata",
+      "draft_identity_is_echoed_without_changing_immutable_provider_fact",
+      "proposer_can_select_for_creation_without_any_Direct_edit_expansion_and_existing_protocol_stays_distinct",
+      "permission_loss_during_real_provider_fetch_prevents_registration",
+      "permission_loss_after_registration_withholds_selection_without_inventing_Trip",
+      "provider_failures_identity_credit_redirect_and_size_fail_without_fallback",
+      "new_sign_in_observes_new_session_instead_of_reusing_selection_scope",
+      "revoked_session_refuses_with_intact_unexpired_token",
+      "only_photo_metadata_is_sent_to_provider_without_Family_credentials",
+      "selection_never_writes_Trip_cover_receipts_or_private_media",
+      "all_sessions_and_two_temporary_grants_retired",
+      "security_advisers_add_no_findings",
+      "frozen_sources_and_protected_source_metadata_preserved"
+    ],
+    "actual_service_proof": {
+      "path": "/private/tmp/family-new-trip-selection336-92302817e26a7e49/proof.json",
+      "sha256": "cb982f46e3d8cb39861f0ddc99bf468abd9b9b2ae344f5e653cbad450e66e9a2"
+    },
+    "owned_service_cleanup": {
+      "path": "/private/tmp/family-new-trip-selection336-92302817e26a7e49/fixture/cleanup-proof.json",
+      "sha256": "5243b201679818bfb4717a7728db5202117584d2bb2c8ad63e3e2af8d62ff4f2"
+    },
+    "owned_provider_metadata_requests": 13,
+    "migration_and_rollback_checks": [
+      "changed proposal-author volatility refuses migration before partial installation",
+      "changed RPC grants and volatility refuse rollback",
+      "unused return exactly restores schema335 catalog/ledger",
+      "reinstallation exactly reproduces closed schema336"
+    ],
+    "real_authority_checks": [
+      "child proposer verifies before any Trip or receipt exists",
+      "the same proposer has no Direct existing-Trip cover edit authority",
+      "missing/invalid/AAL1/guest/foreign actors refuse before provider",
+      "permission changes during provider I/O prevent registration",
+      "permission changes after metadata registration withhold the selection",
+      "later real sign-in returns a new observed session",
+      "server-revoked session refuses despite unexpired JWT"
+    ],
+    "strict_Edge_TypeScript": true,
+    "strict_types_qualification": "Both handlers/tests and both entry points compile strictly with explicit Deno ambient declarations and installed Supabase SDK types; runtime bundling and requests independently use pinned2.49.1 bytes. No full-client type-check rerun is claimed by this backend-only batch.",
+    "strict_Deno_shape": {
+      "path": "/private/tmp/new-trip-selection336-deno.d.ts",
+      "sha256": "cd720436d6491210fb57f61bfd699bd29b79e8760fdd65bb2a9e37932219490b"
+    },
+    "lint_errors": 0,
+    "lint_warnings": 0,
+    "lint_configuration": "Existing server/eslint.config.mjs passed explicitly for Edge sources outside client/server config discovery.",
+    "formatting_passed": true,
+    "logs": {
+      "handler_tests": {
+        "path": "/private/tmp/new-trip-selection336-handler.log",
+        "sha256": "4da5cdf2b3cab8de1f906364cef4e28ff5c719fa4f5be0eab36b4696a4a3bb41"
+      },
+      "client_regressions": {
+        "path": "/private/tmp/new-trip-selection336-regression.log",
+        "sha256": "6b0bdb939ffcbe09684bba0ac68335438673160fb6a8df94096f5fdf1acf2d8e"
+      },
+      "strict_types": {
+        "path": "/private/tmp/new-trip-selection336-types.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "lint": {
+        "path": "/private/tmp/new-trip-selection336-lint.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "genuine_service": {
+        "path": "/private/tmp/new-trip-selection336-genuine.log",
+        "sha256": "7a00cf8eb48b3c77ded32a6b22c8d6b87f4c452c5ebd5dfcc75a39e5f7b4472f"
+      }
+    },
+    "source_scan": {
+      "path": "/private/tmp/family-new-trip-selection336-code-source-scan.json",
+      "sha256": "394c741268e2aa44d6c32c877f1d38a6dbe507e59cb71cd50a0dfe2800dd520b"
+    },
+    "source_scan_findings": 0,
+    "source_scan_read_errors": 0,
+    "compiled_existing_verifier_eszip_sha256": "9b091dd6a2d34bb26a2be4e6a0e23d54ccfd9561a9a2f50d16095b84b2b83b05",
+    "compiled_new_verifier_eszip_sha256": "ecc1cf65d749a27028f991c6a6ec73c034e55be8136603c8033dac440a5f4c71",
+    "owned_public_CA_sha256": "42545efa064c3e017c5c981bbe62697d7548f13b158d5f4badcf35ed4b7576e7",
+    "temporary_fixture_grants_retired": 2,
+    "synthetic_sessions_remaining": 0,
+    "owned_TLS_private_keys_removed": true,
+    "owned_services_removed": true,
+    "protected_containers_preserved": 286,
+    "security_advisers_before": 1,
+    "security_advisers_after": 1
+  },
+  "qualification_limits": [
+    "The rehearsal uses disposable real GoTrue/TOTP/PostgREST, exact local335→336 SQL, compiled old/new verifier entry points and an owned TLS server at the fixed api.unsplash.com hostname. Its CA enters only the owned Edge; no TLS bypass or live provider key/call occurs. Production/private Family/Auth/media data and retained containers are not used as test data.",
+    "Intentional catalog drift probes temporarily change predecessor/new function volatility or the new RPC grant solely to prove migration/rollback refusal, then restore the exact catalog. Positive authorization tests use unmodified permission code and real current membership/role changes; no bypass is installed to make a proposer pass.",
+    "The minimal fact response is trusted verification metadata. Its fact/hash is independently checked against the registered full immutable record in the genuine service test; it is not a save capability. A public metadata fact may remain if authority changes immediately after registration, but that response is withheld and no Trip, cover or receipt is written.",
+    "This qualifies the pre-Trip backend producer only. The existing New Trip UI, creation RPC, transient retry behavior, local archive and managed-export dialect remain unchanged. Typed atomic creation and durable cold recovery, client SDK boundary/UI integration, tracking and compiled product acceptance remain pending. The broader3c3 and3c units are not complete.",
+    "No hosted migration, Edge deployment, Cloudflare/source publication, backup-drive content, real account setting or live Family data changed. The full client behavior regression set passes, but full browser/device acceptance is separate."
+  ],
+  "pre_Trip_selection_backend_qualified": true,
+  "Trip_creation_qualified": false,
+  "New_Trip_UI_qualified": false,
+  "durable_creation_recovery_qualified": false,
+  "provider_tracking_qualified": false,
+  "compiled_product_acceptance": false,
+  "hosted_execution_admission_enabled": false,
+  "hosted_changes": false,
+  "Cloudflare_changes": false,
+  "source_published": false,
+  "live_provider_calls": false,
+  "backup_drive_changes": false,
+  "next": "B05c5c2b2b3c3b: add atomic typed New Trip creation and exact terminal outcomes that retain the verified cover fact or private-image manifest under the creator/proposal authority model. Preserve original inputs, operation/session identity, undated day count and currency; bind any private upload to its own committed creation receipt and refuse changed originals or legacy substitution. Qualify normalized history, retention/export dependencies and guarded return before admission. Then3c3c adds durable draft/image/request preservation, SDK/picker integration and cold creation/cover recovery across close, reload and later sign-in. The existing dialog currently holds pending creation state only in memory; do not enable the new picker with a URL-only or transient retry shortcut. Provider tracking3d, exact compiled desktop/phone cover acceptance3e, restricted credited public hotlinks, invitations, sharing, governance and fresh recovery/coordinated rollout remain before B06. Production remains last-qualified306;307–336 are local. TREK v5.2.2/native remains deferred. No outside-chat action is needed now."
+}

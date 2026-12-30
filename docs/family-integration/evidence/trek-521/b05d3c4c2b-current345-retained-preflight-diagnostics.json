@@ -1,0 +1,97 @@
+{
+  "format": "family.retained345-current-inspection-preflight-diagnostics-qualification.v1",
+  "complete": true,
+  "source_commit": "b21f3922969ffc15ac1087a8883b4aa569408ed5",
+  "initial_lifecycle_fix_commit": "494515503e4423c5d76a7c78d237711aaf0bd195",
+  "source_files": 936,
+  "tests": 1006,
+  "suites": 36,
+  "new_cases_this_fix": 7,
+  "new_cases_since_previous_delivery": 13,
+  "test_evidence": {
+    "path": "/private/tmp/family-retained345-preflight-diagnostics-16e966ca75f7/test-results.json",
+    "sha256": "84139ddef048989214cb1d0d2c274e48c8601112352c5c3dd2d88fcbaac12c62"
+  },
+  "initial_lifecycle_tests": {
+    "path": "/private/tmp/family-current345-preview-packet-f7fac61fab1b/test-results.json",
+    "sha256": "0df14d926e2eff88fcafba5c593a921d00419f215137084c025a869029d00f46"
+  },
+  "private_source_scan": {
+    "path": "/private/tmp/family-retained345-preflight-diagnostics-16e966ca75f7/implementation-scan-verification.json",
+    "sha256": "2d06d91ce795231328cf66b26a5ebe9469576c95ed833087b08a044eb34ae91d"
+  },
+  "new_private_source_findings": 0,
+  "source_integrity": {
+    "path": "/private/tmp/family-retained345-preflight-diagnostics-16e966ca75f7/source-integrity.json",
+    "sha256": "745f76dde421038397b5322e14913605402d9176608eca270a7e27a2f31a0eef"
+  },
+  "current_inspection_activation_preview_and_health_use_same_completion_bridge": true,
+  "original_activation_body_preserved": true,
+  "read_only_normal_SQL_reused": true,
+  "fresh_in_process_inspection_hosted_qualified": true,
+  "fresh_QA_activation_MFA_and_retirement_hosted_qualified": true,
+  "current_inspection_preview_admission_hosted_qualified": true,
+  "current_inspection_health_hosted_qualified": false,
+  "failed_pilot_action": {
+    "path": "/private/tmp/family-current345-preview-pilot-2bc52ab6303d/pilot-plan.json",
+    "sha256": "00748c0daf56ad1a8a77f9b2f802392acc37ba301d5c6c746be10547a9b7f694"
+  },
+  "failed_pilot_result": {
+    "path": "/private/tmp/family-current345-preview-pilot-2bc52ab6303d/hosted-process-result.json",
+    "sha256": "2a117538c51e758d35b4d95a0505637e95817c8ed7b3780ca43a41c416d06ca4"
+  },
+  "failed_preflight_intent": {
+    "path": "/private/tmp/family-current345-preview-pilot-2bc52ab6303d/preview/preflight-intent.json",
+    "sha256": "de874ad567211aa465eee07e72f8f3105d7e328a5f6d2f0d5fe04ee30c09d4c6"
+  },
+  "failed_pilot_preserved": true,
+  "refusal_before_browser_and_metadata_writes": true,
+  "original_preflight_failure_detail_unavailable": true,
+  "root_cause_known": false,
+  "retained_preflight_diagnostic_locally_qualified": true,
+  "retained_preflight_diagnostic_hosted_qualified": false,
+  "original_three_GET_runner_and_success_validator_unchanged": true,
+  "failure_diagnostics_include_only_source_locations_fixed_categories_and_bound_hashes": true,
+  "original_30_second_child_deadline_unchanged": true,
+  "success_record_requires_reaped_child_and_closed_pipes": true,
+  "all_other_time_scope_and_cache_limits_unchanged": true,
+  "independent_cleanup": {
+    "path": "/private/tmp/family-current345-preview-pilot-2bc52ab6303d/independently-reconciled-stop.json",
+    "sha256": "830e16f156c529bb170ba6563c53a9be8b8d40e6e69f41e70d2fe898ba8ebbc8"
+  },
+  "independent_native": {
+    "path": "/private/tmp/family-current345-preview-pilot-2bc52ab6303d/prebrowser-native-verification1/independent-final-native.json",
+    "sha256": "30eec116b5e8bb062176fc41618fd9a1da8316c6e8a8d84bac58bb4d7ad9d846"
+  },
+  "independent_Cloudflare": {
+    "path": "/private/tmp/family-current345-preview-pilot-2bc52ab6303d/read-only-cf-f0694e535782/Cloudflare-reconciled.json",
+    "sha256": "0c604a1786f1b86f48329c1f7015d97ada07ed7323285de1efdb00cdc5755959"
+  },
+  "physical_process_absence": {
+    "path": "/private/tmp/family-current345-preview-pilot-2bc52ab6303d/physical-processes-final.json",
+    "sha256": "22c7690d75a08e6721090a0f41e95be6ffbe0fa0a791ef7a75f7bec37719cf45"
+  },
+  "QA_disabled": true,
+  "QA_sessions": 0,
+  "both_retained_subjects_banned": true,
+  "retained_seed_projection_unchanged": true,
+  "protected_business_rows_unchanged": true,
+  "retained_metadata_operations": 0,
+  "temporary_Access_tokens": 0,
+  "temporary_Access_policies": 0,
+  "owner_Access_restored": true,
+  "previous_preview_restored": true,
+  "production_unchanged": true,
+  "all_local_owners_closed": true,
+  "new_seeds": 0,
+  "migrations_applied": 0,
+  "source_published": false,
+  "production_activation": false,
+  "actual_product_flows": 0,
+  "required_product_flows": 14,
+  "execution_ready": false,
+  "qualified_at": "2026-12-22T12:16:28.212905+00:00",
+  "date": "2026-12-22",
+  "status": "current-inspection-lifecycle-qualified-preview-preflight-failed-diagnostics-locally-qualified",
+  "next": "B05d3c4c2b: prepare a new exact protected-preview metadata packet on sourceb21f39229, using the retained preflight diagnostics. The source494515503 current-inspection bridge passed a fresh actual normal345 inspection, new fixed-QA MFA lifecycle, preview admission and cleanup. The new action00748c0d activated the exact preview candidate but stopped at the original static three-GET preflight before any browser child or metadata mutation; its child discarded the detailed reason. Preserve that failed action and do not retry or relabel it. Independent native and Cloudflare reads confirm normal345, QA disabled/zero sessions, exact retained seed projection and protected rows unchanged, zero metadata-operation rows, both retained subjects banned, temporary Access token/policy absent, owner preimages restored, prior preview restored and production unchanged. The separate retained preflight now reuses the unchanged original runPreflight345 and success validator, adds only bounded source-frame/fixed-category failure diagnostics tied to the exact window/input/source hashes, and requires reaping/closed private pipes before durable success. All1006 tests in36 suites pass; all415 cold-restore sources and910 other seed sources are exact; no new private-source findings. The new diagnostic has not run against hosted preview, and the preflight/browser root cause is still unknown. Require a new current in-process inspection, fresh owner-MFA/Auth/provider/native checks, both actual Cloudflare grants exceeding1800 seconds at opening and child dispatch, the exact3863 frozen artifact bytes and reviewed activation/rollback for the same two approved preview apps. Keep the original recovery export2026-12-22T10:44:46.462243+00:00 and expiry2026-12-22T16:44:46.462243+00:00; never renew its clock or substitute the expired archival seed recovery. Keep all120/75-second QA,600-second observation,300-second native,240-second metadata/provider,120-second cleanup,180-second browser/60-second reserve,90-second health and256-file/32-MiB optional cache caps. If actual grants lack dispatch runway, wait for ordinary expiry/renewal; do not force renewal. Then qualify the diagnostic metadata pilot, remaining participant/tracking, cover/sharing/recovery/finalization adapters and all14 hosted product flows. Zero of14 is accepted. Whole-current345 invocation, managed-platform/Storage HTTP restoration and post-use downgrade remain unqualified. Source publication and production activation require the remaining acceptance/recovery gates. TREK v5.2.2 remains deferred."
+}

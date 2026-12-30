@@ -1,0 +1,166 @@
+{
+  "format": "family.b05c5c2b2b3c3b2-new-trip-export338-local.v1",
+  "unit": "B05c5c2b2b3c3b2",
+  "date": "2026-12-10",
+  "status": "local_tested",
+  "source_commit": "a16b23ffad356ea43bf0b37b1a5d4d08aa0816dc",
+  "execution_branch": "codex/fx-export-recovery",
+  "active_worktree": "/Users/Misael/.codex/worktrees/family-fx-export-recovery/FamilyTravelSite",
+  "local_schema": 338,
+  "production_schema_last_qualified": 306,
+  "managed_export_version": 23,
+  "financial_format": "family.financial-export.v20",
+  "local_original_archive_version_unchanged": 29,
+  "source_sha256": {
+    "client/src/integrations/family/newTripExport.test.ts": "77e20f9c06e985f5dca7ca73dbab7f215acd79de0bd395369ff8d11cd6b79d19",
+    "client/src/integrations/family/newTripExportLayer.ts": "4b6fb9a93315d6604a20110739af27a06e0997349698d3b6e3cbc901ce2cf175",
+    "client/src/integrations/family/tripExternalCoverExportLayer.ts": "0f5052a58d3f855581fe25a29d3c5a24b105c68f0376863a90ba9fa15e1cf82c",
+    "client/src/integrations/family/tripLinkExport.ts": "06a430e2d8feb7e9304912ced9a42ffcf01d7d9a22f41428e723274746dc8dc2",
+    "client/src/integrations/family/tripMetadataExport.ts": "66f4f923962e7c72779a942aa3a2db90bd941e7a8d7bb530d33803f71e7cf53f",
+    "supabase/functions/dispatch-family-exports/guards.test.ts": "2d57f56a52b9f18241e6def2f07ba88814ef1e1c4ad590b22bc1e36317d4a9dc",
+    "supabase/functions/dispatch-family-exports/guards.ts": "2dc22949a1bcea52d006aa88bdfc9e6494c7ed1232d3e55434d5e894a712222b",
+    "supabase/migrations/20261210213213_family_new_trip_exports.sql": "ccbc5cd45316878e5b8e0308c222ff7cd3aa194f760a38d39942dd769ebf29d3",
+    "supabase/rollback_family_new_trip_exports.sql": "debde5a1a8a8549b0419d9c7370a293b7b9316f5e4f3d8704297f8813e0cde7f",
+    "supabase/tests/new_trip_export338_qualification.py": "519111b19665f211ee64bb16f662839ae5f48f90dc060c1e564390a849df5ebc"
+  },
+  "migration": {
+    "path": "/Users/Misael/.codex/worktrees/family-fx-export-recovery/FamilyTravelSite/supabase/migrations/20261210213213_family_new_trip_exports.sql",
+    "sha256": "ccbc5cd45316878e5b8e0308c222ff7cd3aa194f760a38d39942dd769ebf29d3"
+  },
+  "rollback": {
+    "path": "/Users/Misael/.codex/worktrees/family-fx-export-recovery/FamilyTravelSite/supabase/rollback_family_new_trip_exports.sql",
+    "sha256": "debde5a1a8a8549b0419d9c7370a293b7b9316f5e4f3d8704297f8813e0cde7f"
+  },
+  "new_business_tables": 0,
+  "new_private_installation_tables": 1,
+  "new_export_sections": 11,
+  "architecture": [
+    "Complete23 retains normalized requester-owned creation originals, cover intents, requested country/place/traveler junctions and independent private-image resolutions. Stable history references replace internal sequence IDs in archive relations. Exact original commands and the separate creation/image acknowledgements are reconstructed from typed fields and validated against their recorded SHA256 and genuine wire receipts; no replay authority or live-session capability is created.",
+    "Other Family actors retain only redacted creation and resolution references. Their cancelled titles, notes, relationships, manifests, command digests, user IDs and session identities are excluded from these new history sections. Referenced catalog rows are exactly closed over requester originals. Shared provider closure includes current covers, existing qualified history, own cancelled selections and committed peer selections, while excluding peer cancellation-only, unused global and foreign facts.",
+    "Creation effects and later image application effects join existing cover v1/v2 effects before checking current Trip selection and revision. Original private-image manifests bind retained same-Trip file digests, MIME and length after later deselection. Existing File inventory and immutable provider fact/rendition readers still validate their full predecessor graphs; none is downgraded into a validation bypass.",
+    "The collector extends the existing bounded coherent snapshot and row-count rules. New extension rows enforce the8MiB stream cap before aggregation. The compiled worker selects the service-only version7 lease-fenced repeatable-read builder for schema23. Browser request and raw helper grants stay closed. Earlier archives remain readable; older export jobs refuse unsupported creation history instead of omitting it.",
+    "The one new private forced-RLS installation table retains predecessor definitions and an exact installed catalog fingerprint. Unused return rejects grant/trigger drift, removes only extension objects, restores earlier definitions and verifies the original337 catalog after removal. Once23 is requested, return refuses and preserves original records and completed artifacts. Business creation records and private media are never removed by this rollback."
+  ],
+  "validation": {
+    "actual_local_service_checks": 19,
+    "service_checks": [
+      "exact337_has_no_original_Family_Auth_or_media",
+      "unused_return_refuses_function_and_integrity_guard_drift",
+      "unused_return_restores_exact337_catalog_and_ledger",
+      "reinstallation_matches_exact_closed338_contract",
+      "real_anonymous_child_foreign_AAL1_and_service_role_cannot_request_export23",
+      "actual_compiled_worker_preserves_empty_predecessor_export22",
+      "actual_creation_originals_cover_manifests_cancellations_and_deselected_image_are_retained",
+      "old22_worker_refuses_omitting_creation_history_and_keeps_existing_artifact",
+      "compiled23_owner_peer_foreign_archives_have_complete_counts_and_sections",
+      "requester_owns_full_normalized_originals_and_other_histories_are_redacted",
+      "provider_closure_retains_cancelled_own_and_committed_peer_but_no_unused_or_foreign_facts",
+      "deselected_private_image_registry_and_actual_storage_bytes_are_unchanged",
+      "complete_website_reader_preserves_exact_originals_and_both_acknowledgements_and_refuses_corruption",
+      "real_download_signer_refuses_other_manager_and_foreign_requester_access",
+      "streamed_capacity_refusal_rolls_back_all_oversize_history_rows",
+      "used_return_refuses_without_erasing_originals_or_export_artifacts",
+      "all_ten_temporary_grants_retire_exact_catalog_and_sessions_zero",
+      "security_advisers_add_no_findings",
+      "frozen_sources_and_protected_inputs_preserved"
+    ],
+    "actual_service_proof": {
+      "path": "/private/tmp/family-new-trip-export338-46532bc4011d8247/proof.json",
+      "sha256": "132e376bbe03c775a4bb94b3863301c32927a55a22aafcf18b7da5d9c6191ca0"
+    },
+    "owned_service_cleanup": {
+      "path": "/private/tmp/family-new-trip-export338-46532bc4011d8247/fixture/cleanup-proof.json",
+      "sha256": "5243b201679818bfb4717a7728db5202117584d2bb2c8ad63e3e2af8d62ff4f2"
+    },
+    "strict_reader_genuine_archives": 3,
+    "exact_original_and_acknowledgement_vectors": 10,
+    "actual_reader_tests": 28,
+    "genuine_archive_corruptions_refused": 63,
+    "external_reader_calls": 0,
+    "client_regression_tests_passed": 130,
+    "client_regression_live_tests_skipped": 3,
+    "worker_tests_passed": 22,
+    "client_TypeScript_passed": true,
+    "strict_reader_dependency_TypeScript_passed": true,
+    "client_TypeScript_heap_MiB": 8192,
+    "targeted_lint_errors": 0,
+    "targeted_lint_warnings": 22,
+    "logs": {
+      "genuine_service": {
+        "path": "/private/tmp/new-trip-export338-genuine.log",
+        "sha256": "e95d8f65b326d9d14ff8ca0f7c8abf155ae8a922543a3ec3dc2190443f4fff87"
+      },
+      "reader": {
+        "path": "/private/tmp/family-new-trip-export338-46532bc4011d8247/reader-live-private.log",
+        "sha256": "68837fa51ecf053f16e5d102e59ed046e9b8ae41467111e28714bef630389db5"
+      },
+      "reader_proof": {
+        "path": "/private/tmp/family-new-trip-export338-46532bc4011d8247/reader-proof.json",
+        "sha256": "dee7a83ad963bcdc737f01f035f2c7ff92d63fc1fab0e6b7cc10980dbb1ef8cc"
+      },
+      "client_regressions": {
+        "path": "/private/tmp/new-trip-export338-unit.log",
+        "sha256": "04e32e96052798f5668d49b9d77f0231993af6d02c8a13e6ab10f78d9b5cfc43"
+      },
+      "worker": {
+        "path": "/private/tmp/new-trip-export338-worker.log",
+        "sha256": "39afba1cc44dfd12e9d0a4cfbd3b002734c7eaed00ae7f0ec3517202cf57a3aa"
+      },
+      "client_TypeScript": {
+        "path": "/private/tmp/new-trip-export338-types.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "strict_TypeScript": {
+        "path": "/private/tmp/new-trip-export338-strict-types.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "targeted_lint": {
+        "path": "/private/tmp/new-trip-export338-lint.log",
+        "sha256": "370d011fd99329ecfcadb3ba800e03e58af46fd85060c6fda0ebe6c25b9fe83f"
+      }
+    },
+    "strict_configuration": {
+      "path": "/private/tmp/new-trip-export338-strict-tsconfig.json",
+      "sha256": "6a3a5cad8326dd5f41ad9b36e26f93b54fb6673a3c20d1ef677d4d5cbc463bf7"
+    },
+    "bundled_eszip_sha256": {
+      "dispatch-family-exports": "c4467fdcd3985204d1bc653da6ac120c828016107b2d4a56d27d4281d37768e9",
+      "get-family-export-download": "8d1865de42fc3ec1f00e1c4e45bb48787d7f54127fe5e82e900555860ef94d43"
+    },
+    "source_scan": {
+      "path": "/private/tmp/family-new-trip-export338-code-source-scan.json",
+      "sha256": "51d8dc5c5cb70743c6b4e5d6b9ea097ea362414c8fb1d7fb3ab3aaae298f4e96"
+    },
+    "source_scan_findings": 0,
+    "source_scan_read_errors": 0,
+    "temporary_fixture_grants_retired": 10,
+    "synthetic_sessions_remaining": 0,
+    "owned_services_removed": true,
+    "protected_containers_preserved": 286,
+    "security_advisers_before": 1,
+    "security_advisers_after": 1,
+    "install_contract_sha256": "1cb3d3dda2aedf38c453e4e8c75ed3e9b747b974fa33a602d1dca72513b60a8e"
+  },
+  "qualification_limits": [
+    "The final fresh disposable337→338 fixture uses genuine Auth/TOTP/PostgREST/Storage and freshly compiled export/signer workers over protected static schema inputs. All Family, household, actor, catalog and image data are synthetic. Positive requests do not inject JWT claims, replace authorization functions or weaken RLS. Correct inspected synthetic PNG bytes are uploaded by the fixture service principal solely to qualify retained SQL/file identity; this is not the new binary Edge qualification.",
+    "Three genuine owner/peer/foreign artifacts are read by the actual complete website preservation reader. Their ten exact originals and both kinds of acknowledgement match real responses;63 archive corruptions refuse without external fetches. The27 pure reader tests also run in that28-test genuine selection, so these counts are overlapping and must not be summed as unique cases. The separate130-test regression selection has three opt-in live tests skipped; the new genuine-artifact test itself is not skipped.",
+    "Capacity-only valid cancellation rows are assembled through the normalized history helper and rolled back when the stream refuses oversized output. This checks bounded export construction, not authority through that private helper. Source business/original data and retained PNG bytes remain unchanged by export generation/delivery. All ten temporary RPC grants and synthetic sessions are retired; advisers remain1→1 and286 protected containers survive owned-service cleanup.",
+    "The initial exploratory unused-install rollback caught predecessor verification occurring before removing extension objects; its capture/verification order is corrected and exact unused return passes in the final rehearsal. The initial genuine fixture trial stopped at a duplicate synthetic household name, was cleaned and is excluded. The receipt binds the subsequent complete frozen-source run. The initial default4GiB client type-check exhausted its heap; final whole-client and strict dependency checks pass with8GiB. Targeted lint has no errors and22 warnings (including existing broad-reader complexity and new explicit-any/non-null/complexity warnings).",
+    "Managed JSON exports preserve records, file identity and inventory according to existing conventions; they do not embed private image bytes, download/rehost provider images, replay commands, create Trips, activate covers or authorize uploads. Pending images retain manifests only. Actual client draft/image persistence, new binary upload transport, SDK execution boundary, provider tracking and compiled desktop/phone acceptance remain unfinished.",
+    "No hosted migration, Edge deployment, source/Cloudflare publication, real Family/Auth/media change or backup-drive write occurred. The parent creation integration remains in progress; this preservation qualification does not enable a frontend writer or the old transient modal retry path."
+  ],
+  "managed_export_complete": true,
+  "strict_preserve_only_reader_qualified": true,
+  "new_binary_Edge_qualified": false,
+  "SDK_boundary_qualified": false,
+  "New_Trip_UI_qualified": false,
+  "durable_client_creation_recovery_qualified": false,
+  "provider_tracking_qualified": false,
+  "compiled_product_acceptance": false,
+  "hosted_execution_admission_enabled": false,
+  "hosted_changes": false,
+  "Cloudflare_changes": false,
+  "source_published": false,
+  "backup_drive_changes": false,
+  "next": "B05c5c2b2b3c3b3: qualify the inspected receipt-bound New Trip binary-cover Edge and exact SDK command/outcome boundary against normalized creation originals. Keep original-session execution distinct from later-session private inspection/cancellation, preserve uncertain commands, bind image bytes only to the exact committed creation receipt and refuse legacy fallback or session rebinding. Then3c3c adds durable New Trip draft/image originals, the verified picker and cold creation/cover recovery across close/reload/later sign-in. Provider tracking3d, exact compiled desktop/phone product acceptance3e, restricted credited hotlinks, invitations, sharing, governance and fresh recovery/coordinated rollout remain before B06. Production remains last-qualified306;307–338 are local. TREK v5.2.2/native remains deferred. No outside-chat action is needed now."
+}

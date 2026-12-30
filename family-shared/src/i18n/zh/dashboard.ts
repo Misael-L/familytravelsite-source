@@ -1,6 +1,8 @@
 import type { TranslationStrings } from '../types';
 
 const dashboard: TranslationStrings = {
+  'dashboard.confirm.copy.guest.people':
+    '家庭成员保持关联。每位访客会为新行程单独复制。参与状态和预订中的旅行者均会保留。',
   'dashboard.confirm.copy.removal.omits': '个人分配、收据、付款、公路旅行路线、导览和日记。',
   'dashboard.confirm.copy.removal.history': '此前的费用删除和审核会作为不可变的来源历史保留，不会再次执行。',
   'dashboard.confirm.copy.planning.cancellation_pending': '取消待确认',

@@ -1,0 +1,204 @@
+{
+  "format": "family.governance345-sharing-assets-preparation.v1",
+  "unit": "B05d3c4c2b",
+  "unit_complete": false,
+  "component": "canonical_sharing_expense_and_retained_private_cover_provisioning",
+  "component_status": "connected_owned_REST_Edge_Storage_native_TLS_and_full_browser_qualified",
+  "source_commit": "8c4dcb5d30c5869ec12f0921db06eca3fcd8ae13",
+  "source_files": {
+    "scripts/backend/governance345_managed_sequence.py": "6da43aa5fa95830986cb0e2c2393ce988a588babafdfca8900d476a3b94d6afc",
+    "scripts/backend/governance345_sharing_data.py": "e848b1cefe2f5ba730e87a6d92ec94e740d6e2ce811f3fe84acf39364813a9ad",
+    "supabase/tests/governance345_qa_auth_qualification.py": "ae3c3a5e2e5fe1101eda69a21e545624cdccea971c9d71cc024fd722ab38f0a1",
+    "supabase/tests/governance345_sharing_flow_qualification.py": "86a41545853cedfd4f6314aeb4ddaef3c487009822af68e6872c61056bf72bfa",
+    "scripts/backend/governance345_sharing_assets.py": "875e7465c8cfc99d022347726baa960a7fc38e23f3450c988207d736f1483b41",
+    "scripts/backend/governance345_sharing_assets.test.py": "c1d67c4035759af424caab776c92ad6b3f3f07123115239134dcad63b0fd0add",
+    "supabase/tests/governance345_sharing_assets_qualification.py": "6c7e7dbd847315962e01127f559963c8784bd12bc9c1bb76bbcf9d977b609f5e"
+  },
+  "source_closure_files": 116,
+  "focused_tests": 1597,
+  "Python_tests": 1330,
+  "Node_tests": 267,
+  "Python_test_files": 51,
+  "Node_test_files": 14,
+  "additional_asset_checks": 27,
+  "maximum_setup_seconds": 60,
+  "reserved_phase_seconds": 180,
+  "maximum_HTTPS_seconds": 8,
+  "ordinary_fixed_QA_public_key_and_AAL2_session": true,
+  "admin_API_key_used": false,
+  "new_credential_issuances": 0,
+  "native_SQL_business_writes": 0,
+  "permanent_privilege_or_DDL_or_RLS_changes": false,
+  "automatic_retry": false,
+  "automatic_delete_on_uncertainty": false,
+  "uncertain_write_requires_read_only_inspection": true,
+  "canonical_expense_command": "save_family_expense_fx_command_v1",
+  "canonical_cover_upload": "save-existing-trip-cover",
+  "two_manual_synthetic_FX_facts": true,
+  "two_retained_private_PNGs": true,
+  "private_PNGs_read_through_authenticated_Storage": true,
+  "ordinary_QA_has_no_direct_Storage_write": true,
+  "prior_QA_and_sharing_business_rows_preserved": true,
+  "all_four_exact_originals_and_final_state_joined": true,
+  "actual_owned_canonical_writes": 4,
+  "actual_owned_HTTPS_requests": 10,
+  "actual_owned_native_readbacks": 3,
+  "sharing_asset_records": [
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-99daadb96f62cb99/sharing-assets-owned.json",
+      "sha256": "4d5386f49e56955bc4e22a66f3c52b2bb49b18d2ea58eb4ba7611bed0f830385"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-99daadb96f62cb99/sharing-assets/00-intent.json",
+      "sha256": "f275eea9364c5b1655f6e2c2f8e38211090155aea2b0d65d9e63ba3e638d087f"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-99daadb96f62cb99/sharing-assets/00-outcome.json",
+      "sha256": "e18249b7937a91418d7b23af4651343f4e5c065aee9d23a10526f4441cdbde69"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-99daadb96f62cb99/sharing-assets/01-intent.json",
+      "sha256": "e4d71ee1e4f6214d3b8f6cf851a68c9ca7040d3326bcb8d9e9bc72a8acb8ffa2"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-99daadb96f62cb99/sharing-assets/01-outcome.json",
+      "sha256": "c1c394229cd73622fac3b035b3cb46ee5b73f8511f6905a1a6fdc3c593657c09"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-99daadb96f62cb99/sharing-assets/02-intent.json",
+      "sha256": "34611406f369f65b25b3ed1a7fd567b1faedb9b34a4a991265bcfb90ef5e876d"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-99daadb96f62cb99/sharing-assets/02-outcome.json",
+      "sha256": "67b2eec81204fbec38879ece7b97df309b644a85fc9e6310baf716e71f862537"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-99daadb96f62cb99/sharing-assets/03-intent.json",
+      "sha256": "b706225b0235fd0b8937b5abf4094387eef3d38e50895dfe3a7b95beaff08f8e"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-99daadb96f62cb99/sharing-assets/03-outcome.json",
+      "sha256": "0f0bc7049b46ee26670a55c5667fb2c7a36bb27ca2a491d1d86a728f45a489b9"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-99daadb96f62cb99/sharing-assets/04-intent.json",
+      "sha256": "b4799f730156933528985bc3f5f113e48a5658638c354f1e8ecbc81d6cebe4d2"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-99daadb96f62cb99/sharing-assets/04-outcome.json",
+      "sha256": "ba016579461f0607314c7f132e0556a17cf0e2aec630a5f0fc42467221ba7785"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-99daadb96f62cb99/sharing-assets/05-intent.json",
+      "sha256": "670f27052355af130ef58526ea7f3d833aedb806d6d1b91811f01024563706d6"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-99daadb96f62cb99/sharing-assets/05-outcome.json",
+      "sha256": "3e36a6cb603d1e46698e91578252d90017510cdca8a112ac380ee5aaf5b63b8b"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-99daadb96f62cb99/sharing-assets/06-intent.json",
+      "sha256": "2c5848ed953af5eb145fb90455abef33909b846f350085df5e1c40270d0a56d4"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-99daadb96f62cb99/sharing-assets/06-outcome.json",
+      "sha256": "ad343dbdb1b9a30453f68c699f81a8c91252a3bae92ecf22832780e9bd067901"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-99daadb96f62cb99/sharing-assets/07-intent.json",
+      "sha256": "129d5f79cba2b27c8288368b03fef74879b6a88f95e3c7a76e9a2e61dbc9fe46"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-99daadb96f62cb99/sharing-assets/07-outcome.json",
+      "sha256": "75527b813e1a5154d010eb32ef4b1d3884fe447d49442ce25be183f38baf3d84"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-99daadb96f62cb99/sharing-assets/08-intent.json",
+      "sha256": "76fbf34231e23578b40349bb6af85281936bcd12491d9fe098176743b4fa468d"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-99daadb96f62cb99/sharing-assets/08-outcome.json",
+      "sha256": "3915115ce502089339aa4e70980ad6b84a7329bd31edaeb4f74ab3dc456a6337"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-99daadb96f62cb99/sharing-assets/09-intent.json",
+      "sha256": "48d5c34d38362991cdf29138c903434e153d57c24ca26293457dcfc419681e66"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-99daadb96f62cb99/sharing-assets/09-outcome.json",
+      "sha256": "ba016579461f0607314c7f132e0556a17cf0e2aec630a5f0fc42467221ba7785"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-99daadb96f62cb99/sharing-assets/before.json",
+      "sha256": "312bd6606069589fba39eac9a4da70ecc58bb0f70cd58b19442890e0aff36160"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-99daadb96f62cb99/sharing-assets/complete.json",
+      "sha256": "8e8c4f1837efc3ff6da7a57759473ce10ebfc9a57d6aae9fc3e220d25d9a6ae8"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-99daadb96f62cb99/sharing-assets/prepared.json",
+      "sha256": "66aaa1f15cda27f61d41402f3728408f5654ac51906522955bae4a525689df7c"
+    }
+  ],
+  "source_scan_files": 7,
+  "source_scan_raw_findings": 2,
+  "new_sensitive_findings": 0,
+  "scanner_rules_unchanged": true,
+  "owned_rehearsal": {
+    "stage": "/private/tmp/family-governance345-qa-auth-edges-35527973689dc1e9",
+    "proof_sha256": "f20d10e3dc9af16077f8a8bcf9f560cd4a35ca45c6950d8ce4578b3304867b89",
+    "ordinary_browser_checks": 76,
+    "canonical_browser_originals": 56,
+    "product_native_session_checks": 28,
+    "product_flows": 14,
+    "tracking_worker_calls": 6,
+    "participant_MFA_setups": 2,
+    "QA_and_participants_disabled": true,
+    "sessions_remaining": 0,
+    "cleanup_complete": true,
+    "protected_existing_containers_preserved": 286
+  },
+  "original_managed_parent_and_logical_Target_binding_modeled": true,
+  "actual_managed_sequence_executions": 0,
+  "actual_managed_product_acceptance": false,
+  "execution_ready": false,
+  "earlier_receipts_rebound": false,
+  "failed_owned_attempts": [
+    {
+      "path": "/private/tmp/family-governance345-sharing-assets-review-3b66d57e3b/failed-TLS-adapter/preservation.json",
+      "sha256": "256a238e6f120d64e88231c0b0ddc71374fad6f1daff5133328305119f55356f",
+      "cleanup_complete": true,
+      "source_and_raw_proofs_preserved": true
+    },
+    {
+      "path": "/private/tmp/family-governance345-sharing-assets-review-3b66d57e3b/failed-readonly-snapshot/preservation.json",
+      "sha256": "10b2686e488bd9c330e2b45e6283121473f77190d62b00d7b6611c8f718cc164",
+      "cleanup_complete": true,
+      "source_and_raw_proofs_preserved": true
+    }
+  ],
+  "limits": [
+    "The original managed parent/producer admission and logical DNS/CA mapping are modeled in the owned qualifier. Ordinary retained QA credentials perform real REST, compiled Edge upload, authenticated Storage GET and native TLS reads. Hosted/default transport acceptance remains unqualified.",
+    "The fixed synthetic expenses deliberately use manual USD-to-EUR rate 1; this is QA data, not a fetched or current exchange rate. No provider or user financial data is contacted.",
+    "The upload Edge uses its existing internal Storage authority and canonical save path; the operator uses no admin key and performs no direct Storage registration or SQL business writes. Current registered bytes/subtype, exact requests/acknowledgements, expense/FX state and unchanged earlier rows are checked natively.",
+    "The first owned attempt stops at the HTTPS adapter class-substitution defect. Its code and raw results remain preserved. The corrected connection factory keeps Python TLS classes intact and bounded reads finish cleanly when HTTP closes the body. Four actual local TLS regression checks were added. A second run completed all four service writes and both byte reads, then stopped because the final native snapshot helper took row locks. The final projection reads the exact scalar expense state, verifies empty allocation/receipt child tables, and uses only the pure FX fact reader within the read-only transaction.",
+    "The whole original managed callback, preview permission success/retirement, separately admitted hosted validation and release activation remain pending. No previous source or proof was rebound."
+  ],
+  "actions": {
+    "hosted_business_writes": false,
+    "hosted_private_data_reads": false,
+    "hosted_credentials_issued": false,
+    "Supabase_migrations": false,
+    "hosted_Edge_deployment": false,
+    "hosted_QA_reactivation": false,
+    "Cloudflare_Access_changes": false,
+    "Worker_upload": false,
+    "Worker_activation": false,
+    "website_rebuild": false,
+    "source_published": false,
+    "scheduler_activated": false
+  },
+  "user_outside_chat_action_needed": false,
+  "next": "B05d3c4c2b: compose the original operator callback using the completed metadata setup, public catalog selection, participant MFA, canonical sharing business dataset and expense/private-cover provisioning. Bind the same fixed QA lifecycle, preview open/bind/finally retirement, observation/tracking owners, sharing delivery, bounded browser child, collectors/effects and finalizer. Qualify all four actual managed cohorts, health and exact Access retirement within the original budgets before B05d3c4c3 hosted/default-transport and protected-preview acceptance. Obtain fresh recovery/preimages and verify current provider permissions in the separately admitted hosted window; these owned checks do not resolve the earlier Cloudflare HTTP403. Keep345 inactive and TREK v5.2.2/native deferred."
+}

@@ -1,0 +1,177 @@
+{
+  "format": "family.governance343-hosted13-service-budget-failure.v1",
+  "complete": true,
+  "qualification_outcome": "hosted_attempt_failed_normal343_recovery_verified",
+  "source_commit": "cb79d10db2a8382c3c0404d0f2c4b1bb26c63155",
+  "invocation_HEAD": "d453f3c321356145a888a4b28e8d183a1807095b",
+  "qualified_sources": 867,
+  "local_tests": 127,
+  "unit_suites": 4,
+  "prior_local_qualification": {
+    "path": "/private/tmp/family-recovered13-ea66b516d1e7/qualification.json",
+    "sha256": "b44f339e77f561f95fd5498eabeefc4f51a7be140e0957af4efd3ff84af40f35"
+  },
+  "managed_rehearsals": [
+    {
+      "mode": "normal",
+      "passed": true,
+      "stage": "/private/tmp/family-governance345-qa-auth-resume343-49926724dd7f53c8",
+      "seconds": 135.17413150006905,
+      "complete": true,
+      "cleanup_complete": true,
+      "protected_containers_preserved": true,
+      "hosted_calls": false,
+      "proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-49926724dd7f53c8/proof.json",
+        "sha256": "bda2e51e27c899944e52b9907d6adef6bd9b046be12aef3e1ddfbcb9a29af0bf"
+      },
+      "provider_proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-49926724dd7f53c8/known/provider-return/proof.json",
+        "sha256": "29a866e9eeae5e34d3d2f5777a52398d005529251e240a3e845f14726045eac5"
+      }
+    },
+    {
+      "mode": "lost-restore",
+      "passed": true,
+      "stage": "/private/tmp/family-governance345-qa-auth-resume343-f6be7cba75e6fd2b",
+      "seconds": 137.23566974978894,
+      "complete": true,
+      "cleanup_complete": true,
+      "protected_containers_preserved": true,
+      "hosted_calls": false,
+      "proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-f6be7cba75e6fd2b/proof.json",
+        "sha256": "ce2a5f73a3c2a74b929e30ea08b2e80a0e50190a878dce81ae3fe944d988c3ff"
+      },
+      "provider_proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-f6be7cba75e6fd2b/known/provider-return/proof.json",
+        "sha256": "5a1d12a74e36422250920c2a08d45c4d1c1fb3373e251b731e80a7a98c2486da"
+      }
+    },
+    {
+      "mode": "partial-runtime",
+      "passed": true,
+      "stage": "/private/tmp/family-governance345-qa-auth-resume343-39efe23358dc01f3",
+      "seconds": 125.92841912526637,
+      "complete": true,
+      "cleanup_complete": true,
+      "protected_containers_preserved": true,
+      "hosted_calls": false,
+      "proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-39efe23358dc01f3/proof.json",
+        "sha256": "fc29954f25691546d6fd7e1d5974b7e9a741ac3e6f1f07e8021c6bf46c6c3b0e"
+      },
+      "provider_proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-39efe23358dc01f3/known/provider-return/proof.json",
+        "sha256": "48a379e38df71c0bf04d38dff1080d5d5327de9fbaadf66883740dd656c85bf8"
+      }
+    }
+  ],
+  "action_plan": {
+    "path": "/private/tmp/family-current343-hosted13-431b75bc5995/action-plan.json",
+    "sha256": "5a9de86cc6e216e36310a3115cedb73e945c0b0c5bf6194d761fa64ea494f181"
+  },
+  "action_packet_backup": {
+    "path": "/private/tmp/family-current343-hosted13-431b75bc5995/action-packet-backup.json",
+    "sha256": "5ae08d604c853061e8532eb6eb09e3d99e488e42c3ee31bef7e8fa6d6e72aa2d"
+  },
+  "original_attempt_remains_failed": true,
+  "original_replay_allowed": false,
+  "accepted_backend_steps": [
+    "pause",
+    "before-database",
+    "database",
+    "after-database",
+    "edges",
+    "runtime",
+    "website-preparation"
+  ],
+  "failed_step": "service",
+  "error_type": "ChannelFailure",
+  "opening_seconds": 36.391860246658325,
+  "failed_native_request_seconds": 0.3338157497346401,
+  "failure_timing": {
+    "path": "/private/tmp/family-current343-hosted13-431b75bc5995/service-failure-timing.json",
+    "sha256": "37965c9c7929c778dbadf9723cc51feea86d03b01d86011d1a37efc7fe72f0eb"
+  },
+  "recovery": {
+    "complete": true,
+    "normal_schema": 343,
+    "normal_hook_and_cron_verified": true,
+    "QA_disabled": true,
+    "QA_sessions": 0,
+    "dispatcher_original_source_restored": true,
+    "runtime_pair_absent": true,
+    "all_owners_closed": true,
+    "operator_process_exited": true,
+    "independent_post_return_readback": {
+      "path": "/private/tmp/family-current343-hosted13-431b75bc5995/normal-return-verified.json",
+      "sha256": "45a7b59b2becab8f8d57054978771855e9bc6ba082b52c34720cc95d3e3a4bfa"
+    },
+    "provider_write_replays": 0,
+    "prior_unacknowledged_reopen_independently_proved_not_committed": {
+      "path": "/private/tmp/family-current343-hosted13-431b75bc5995/native-only-92b3f245a6fd/outcome-proof.json",
+      "sha256": "a65751f6a6c63747399e50b906acee5688bd44396008edd023a8ef7d3c438f6e"
+    },
+    "fresh_native_reopen_acknowledgement": {
+      "path": "/private/tmp/family-current343-hosted13-431b75bc5995/native-only-92b3f245a6fd/reopen-outcome.json",
+      "sha256": "5c20bd29bf7ca8b7551d51eb510f4da8d31ee09235a56fde057832f23e1821d6"
+    },
+    "QA_retirement": {
+      "path": "/private/tmp/family-current343-hosted13-431b75bc5995/native-only-92b3f245a6fd/qa-retirement.json",
+      "sha256": "ea0f31991416572bc53eaa8f1ffebde2f8df2b8dea7561efcf7e2c4e7c141ec6"
+    },
+    "local_finalization": {
+      "path": "/private/tmp/family-current343-hosted13-431b75bc5995/native-only-92b3f245a6fd/local-finalization.json",
+      "sha256": "1a89f93251d5af181d198787ce7529468d0ddf2e6ffb008d02a1d3c054b7ff72"
+    },
+    "bookkeeping_issue": "Uppercase QA evidence filename was refused after acknowledged native reopen and completed QA retirement; the result was saved under a valid lowercase name and remaining holders were closed. The failed driver was not rerun."
+  },
+  "current_provider_metadata": {
+    "retained_public_versions": [
+      15
+    ],
+    "dispatcher_version": 33,
+    "functions": 20,
+    "runtime_keys": 9,
+    "complete_source_packages": 7,
+    "current_entry_admitted": false,
+    "older_and_generic_entries_refused": [
+      null,
+      "v5",
+      "v7",
+      "v9",
+      "v9-d21",
+      "v11-d25",
+      "v13-d29",
+      "v15"
+    ]
+  },
+  "production_website_unchanged": true,
+  "previous_preview_unchanged": true,
+  "temporary_Access_objects_created": 0,
+  "platform_health_groups_unchanged": true,
+  "hosted_product_flows": 0,
+  "source_publication": false,
+  "production_activation": false,
+  "limits_unchanged": {
+    "original_seconds": 600,
+    "credential_seconds": 300,
+    "incident_seconds": 120,
+    "API_seconds": 40,
+    "repause_seconds": 60,
+    "opening_reserve_seconds": 100,
+    "native_request_seconds": 30,
+    "native_atomic_maximum_seconds": 120,
+    "Cloudflare_start_runway_seconds": 1800
+  },
+  "qualification_limits": [
+    "Opening envelope and failed request allocation are measured; the exact SQL/provider/local-validation cost breakdown is not yet qualified.",
+    "No protected-preview product flow ran. Local qualification of the13/29 read entry does not qualify the returned15/33 image or hosted timing.",
+    "All failed originals and recovery drivers retain their failed status; separate acknowledgements, outcome proof, finalization and fresh readbacks establish recovery."
+  ],
+  "trek_v522_deferred": true,
+  "no_outside_chat_action_required": true,
+  "next": "B05d3c4c2b: fix and qualify the controlled-service opening path before another hosted attempt or another provider-entry increment. Actual opening work consumed36.391860s of the single40s API budget; the first gateway native read received only0.333816s and timed out. Profile SQL, provider and pure-validation costs against this hosted timing; retain all source, identity, policy, authority and non-replay checks and the existing600/300/120,40/60,100-second reserve,30/120 native caps and1800-second Cloudflare start runway. Include the resulting short-budget/retired-server-owner recovery behavior in the local rehearsal. Normal343, disabled QA/zero sessions, exact restored dispatcher, absent owned runtime pair, unchanged Cloudflare and unchanged health groups are independently verified. The returned15/33 provider image is read-only verified and unqualified for execution; older and generic entries refuse it. After the timing fix, explicitly qualify the current raw image, refresh all authorities and grant runway, bind one fresh action/nonce and complete four protected-preview cohorts/fourteen flows before publication or production activation. Existing original-data recovery expires2026-12-21T12:09:00.431667Z; checkpoints do not refresh it. Never replay5a9de86c,211ff4bd,fb627df1 or8fb84586, revive closed owners, reset armed deadlines or repeat uncertain provider writes. TREK v5.2.2 remains deferred. No outside-chat action is required.",
+  "recorded_at": "2026-12-21T09:38:30.620118+00:00"
+}

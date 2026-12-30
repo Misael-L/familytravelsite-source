@@ -1,4 +1,8 @@
 import {
+  exportTripIndex,
+  type ExportGraphReferences,
+} from "./exportReferences";
+import {
   planningCopyLegacyReceipt as legacyReceipt,
   parsePublishedPlanningCopyBusiness as business,
   parsePublishedPlanningCopyAck as publishedAck,
@@ -75,7 +79,7 @@ function freeze<T>(v: T): T {
   }
   return v;
 }
-function graph(d: Row) {
+function graph(d: Row, references?: ExportGraphReferences) {
   const t = object(d.tables),
     uid = expenseId(d.requester_user_id),
     pid = expenseId(d.requester_person_id),
@@ -87,7 +91,7 @@ function graph(d: Row) {
     results = index(rows(t.planning_copy_results_v1), "operation_id"),
     origins = rows(t.expense_planning_copy_origins_v1);
   const people = index(rows(t.people)),
-    trips = index(rows(t.trips));
+    trips = exportTripIndex(d, references);
   function person(id: unknown) {
     const p = people.get(expenseId(id));
     check(p && p.family_id === fid);
@@ -322,7 +326,10 @@ function graph(d: Row) {
 }
 /** Own a validation-only view for predecessor financial rules; retain the full
  * original format12 document. This reader has no restore or command transport. */
-export function parseFamilyPlanningCopyExport(value: unknown) {
+export function parseFamilyPlanningCopyExport(
+  value: unknown,
+  references?: ExportGraphReferences,
+) {
   const d = object(value);
   check(new TextEncoder().encode(JSON.stringify(d)).length <= 8388608);
   check(
@@ -355,12 +362,12 @@ export function parseFamilyPlanningCopyExport(value: unknown) {
     if (row.result.copy_format === "family.trip-planning-copy.v1")
       row.result = legacyReceipt(row.result);
   check(same(Object.keys(d.tables).sort(), FORMAT12_TABLES));
-  const previous = parseFamilyPlanningExport(compatibility);
+  const previous = parseFamilyPlanningExport(compatibility, references);
   check(
     Object.keys(d.tables).sort().join(",") ===
       Object.keys(d.row_counts).sort().join(","),
   );
-  const copyEvidence = graph(owned);
+  const copyEvidence = graph(owned, references);
   return freeze({
     ...previous,
     schemaVersion: 12 as const,

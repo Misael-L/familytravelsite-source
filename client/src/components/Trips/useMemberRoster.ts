@@ -37,6 +37,15 @@ export function useMemberRoster(tripId: number, open: boolean, onChanged?: () =>
     try {
       const value = await action.perform(() => tripMembersRepo.roster(tripId));
       setData(value);
+      if (value.directory) setAllUsers(value.directory);
+      else {
+        try {
+          const directory = await action.perform(() => tripMembersRepo.directory());
+          action.effect(() => setAllUsers(directory.users));
+        } catch {
+          /* A legacy directory refusal does not discard the loaded roster. */
+        }
+      }
       if (notify) action.effect(() => onChanged?.());
     } catch {
       action.effect(() => toast.error(t('members.loadError')));
@@ -45,14 +54,7 @@ export function useMemberRoster(tripId: number, open: boolean, onChanged?: () =>
     }
   };
   const readOnOpen = useEffectEvent(() => {
-    const action = capture();
     void loadMembers();
-    void action
-      .perform(() => tripMembersRepo.directory())
-      .then(
-        (d) => action.effect(() => setAllUsers(d.users)),
-        () => {}
-      );
   });
   useEffect(() => {
     if (open && tripId) readOnOpen();

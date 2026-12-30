@@ -153,5 +153,15 @@ const trip: TranslationStrings = {
   'trip.governance.status.skipped': 'skipped',
   'trip.explore.detail.showDisplay': 'Mostrar imagem de prévia',
   'trip.explore.detail.viewOriginal': 'Ver original',
+  'trip.metadata.expired': 'Esta edição da viagem foi encerrada. Feche e abra novamente para continuar.',
+  'trip.metadata.saved': 'Salvo. Os detalhes atuais da viagem foram atualizados.',
+  'trip.metadata.readOnly': 'Os detalhes da viagem são somente leitura aqui.',
+  'trip.metadata.refresh': 'Atualizar detalhes da viagem',
+  'trip.metadata.reviewCover': 'Revisar alteração da capa',
+  'trip.metadata.reviewHeader': 'Revisar detalhes da viagem',
+  'trip.metadata.clearCover': 'Remover imagem de capa',
+  'trip.metadata.privateCover': 'Uma imagem de capa privada está selecionada.',
+  'trip.metadata.selectedPhoto': 'Foto selecionada',
+
 };
 export default trip;

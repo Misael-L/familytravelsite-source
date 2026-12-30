@@ -1,0 +1,310 @@
+{
+  "format": "family.b05c5c2b1-public-media332-local.v1",
+  "unit": "B05c5c2b1",
+  "date": "2026-12-10",
+  "status": "local_tested",
+  "source_commit": "d0c8891f8b0fc19bcb163b8ceb2b73de5c4652ba",
+  "local_schema": 332,
+  "production_schema_last_qualified": 306,
+  "new_migrations": 0,
+  "new_business_tables": 0,
+  "new_SQL_functions": 0,
+  "source_sha256": {
+    "client/src/integrations/family/publicTripReader.test.ts": "8d5cb0a2a369a7289ff79c878d608618e99578e95a39760f37a4a70c614f88e0",
+    "client/src/integrations/family/publicTripReader.ts": "19a24f3cfae2cd81e5601bee4c579c643b50d25bbd913d7f9325a153f6c96fbf",
+    "supabase/functions/public-trip/bytes.ts": "9313620a0b51835c52e907f55632f7ee89005a7b55e3c820e00a1a224b2836bb",
+    "supabase/functions/public-trip/handler.test.ts": "50f71b56df9cd2e7e88980ed46e8aac7a7578799075691e61f44c25661c6e65a",
+    "supabase/functions/public-trip/handler.ts": "a4a086ab1956d3ee99f26965621cf3ea63e1cd908f5955b1ef97c24e9a915d6c",
+    "supabase/tests/public_trip_media332_images.mjs": "76480f5b1206db78c608b6d7307f375d4070dd195e926d1003c8c3605417ae6d",
+    "supabase/tests/public_trip_media332_qualification.py": "121d22d2513ea0c45eff5c4354b38b751b8adeee80b12a2c8158f97b60c74efd"
+  },
+  "predecessor_evidence": {
+    "path": "/Users/Misael/.codex/worktrees/family-fx-export-recovery/FamilyTravelSite/docs/family-integration/evidence/trek-521/b05c5c2a-public-trip-http332-local.json",
+    "sha256": "1352236f4f963cf2bd6851c8228ca0114999b18aa342dba66bad46452bd32a73"
+  },
+  "implementation": [
+    "Explicitly retires unread rejected source/render bodies and refused request bodies, including busy replies. The browser reader cancels abandoned or rejected response bodies when status, header contract, source or current screen changes. Disposal does not await a stalled sender.",
+    "Checks cancellation immediately after initial document/media RPCs, so an already retired operation does not advance to subsequent backend work. Existing final publication checks, no-store responses, strict DTOs and request/time/concurrency bounds remain in force.",
+    "Uses the already qualified renderer/profile and canonical332 registry/selector without a new schema, table, business-function patch or hosted admission. All five accepted cover MIME types pass through actual private Storage and service-selected hashes; source bytes are never a public fallback.",
+    "Independently decodes nine delivered static WebP cases: PNG, JPEG, WebP, AVIF, GIF, two-frame GIF/WebP first frames and alpha PNG/WebP. Orientation/preoriented AVIF, first-frame pixel colors, alpha pixels, dimensions and absence of EXIF/XMP/ICC/IPTC/orientation metadata are asserted. A digest-correct but corrupt registered JPEG is refused."
+  ],
+  "validation": {
+    "focused_Edge_tests": 36,
+    "focused_reader_tests": 27,
+    "new_focused_cases": 18,
+    "actual_service_checks": 32,
+    "checks": [
+      "exact332_without_original_Auth_or_Family_rows",
+      "all_five_registered_MIME_types_use_real_Storage_and_digest_registry",
+      "compiled_updated_worker_with_exact_renderer_and_closed_default_profile",
+      "real_png_public_delivery",
+      "real_jpeg_public_delivery",
+      "real_webp_public_delivery",
+      "real_avif_public_delivery",
+      "real_gif_public_delivery",
+      "real_animated-gif_public_delivery",
+      "real_animated-webp_public_delivery",
+      "real_alpha-png_public_delivery",
+      "real_alpha-webp_public_delivery",
+      "corrupt_registered_original_refuses_without_original_fallback",
+      "all_delivered_formats_independently_decode_as_static_metadata_free_WebP",
+      "EXIF_orientation_and_preoriented_AVIF_preserved",
+      "animated_GIF_and_WebP_use_only_first_frame",
+      "PNG_and_WebP_transparency_survives_sanitization",
+      "real_source-body_deadline_cancels_upstream_without_publication",
+      "capacity_recovers_after_source-body",
+      "real_render-body_deadline_cancels_upstream_without_publication",
+      "capacity_recovers_after_render-body",
+      "real_snapshot_deadline_cancels_upstream_without_publication",
+      "capacity_recovers_after_snapshot",
+      "real_final-selector_deadline_cancels_upstream_without_publication",
+      "capacity_recovers_after_final-selector",
+      "real_worker_resident_limit_refuses_fourth_operation",
+      "real_worker_capacity_fully_recovers_after_concurrent_deadlines",
+      "actual_consumer_disconnect_retires_upstream_within_deadline",
+      "worker_remains_usable_after_consumer_disconnect",
+      "zero_synthetic_sessions_remain",
+      "exact332_function_owner_ACL_catalog_unchanged_after_grant_retirement",
+      "all_frozen_source_bytes_unchanged"
+    ],
+    "registered_MIME_formats": 5,
+    "decoded_positive_cases": 9,
+    "corrupt_original_refusals": 1,
+    "real_deadlines": [
+      {
+        "phase": "source-body",
+        "seconds": 15.056,
+        "public_bytes": false,
+        "upstream_closed": true
+      },
+      {
+        "phase": "render-body",
+        "seconds": 15.031,
+        "public_bytes": false,
+        "upstream_closed": true
+      },
+      {
+        "phase": "snapshot",
+        "seconds": 15.006,
+        "public_bytes": false,
+        "upstream_closed": true
+      },
+      {
+        "phase": "final-selector",
+        "seconds": 15.008,
+        "public_bytes": false,
+        "upstream_closed": true
+      }
+    ],
+    "consumer_disconnect": {
+      "seconds": 14.925,
+      "mode": "deadline",
+      "public_response_received": false,
+      "upstream_closed": true
+    },
+    "real_worker_concurrent_capacity": 3,
+    "fourth_concurrent_request_status": 429,
+    "client_TypeScript": true,
+    "Edge_TypeScript": true,
+    "client_lint_errors": 0,
+    "client_lint_warnings": 0,
+    "synthetic_sessions_remaining": 0,
+    "temporary_writer_grants_retired": 2,
+    "SQL332_function_owner_ACL_catalog_unchanged": true
+  },
+  "actual_local_service_proof": {
+    "path": "/private/tmp/family-public-media332-03554ddd9ee4fa9d/proof.json",
+    "sha256": "550414d8bd74d510395c48691da95240060ffb4aa788037628bf812618d7717e"
+  },
+  "decoded_images": [
+    {
+      "name": "png",
+      "source_format": "png",
+      "source_frames": 1,
+      "bytes": 1394,
+      "width": 600,
+      "height": 1200,
+      "frames": 1,
+      "metadata_stripped": true,
+      "alpha_verified": false,
+      "first_frame_verified": false,
+      "decoded": true
+    },
+    {
+      "name": "jpeg",
+      "source_format": "jpeg",
+      "source_frames": 1,
+      "bytes": 1394,
+      "width": 600,
+      "height": 1200,
+      "frames": 1,
+      "metadata_stripped": true,
+      "alpha_verified": false,
+      "first_frame_verified": false,
+      "decoded": true
+    },
+    {
+      "name": "webp",
+      "source_format": "webp",
+      "source_frames": 1,
+      "bytes": 1394,
+      "width": 600,
+      "height": 1200,
+      "frames": 1,
+      "metadata_stripped": true,
+      "alpha_verified": false,
+      "first_frame_verified": false,
+      "decoded": true
+    },
+    {
+      "name": "avif",
+      "source_format": "heif",
+      "source_frames": 1,
+      "bytes": 1394,
+      "width": 600,
+      "height": 1200,
+      "frames": 1,
+      "metadata_stripped": true,
+      "alpha_verified": false,
+      "first_frame_verified": false,
+      "decoded": true
+    },
+    {
+      "name": "gif",
+      "source_format": "gif",
+      "source_frames": 1,
+      "bytes": 86,
+      "width": 16,
+      "height": 8,
+      "frames": 1,
+      "metadata_stripped": true,
+      "alpha_verified": false,
+      "first_frame_verified": true,
+      "decoded": true
+    },
+    {
+      "name": "animated-gif",
+      "source_format": "gif",
+      "source_frames": 2,
+      "bytes": 86,
+      "width": 1,
+      "height": 1,
+      "frames": 1,
+      "metadata_stripped": true,
+      "alpha_verified": false,
+      "first_frame_verified": true,
+      "decoded": true
+    },
+    {
+      "name": "animated-webp",
+      "source_format": "webp",
+      "source_frames": 2,
+      "bytes": 86,
+      "width": 1,
+      "height": 1,
+      "frames": 1,
+      "metadata_stripped": true,
+      "alpha_verified": false,
+      "first_frame_verified": true,
+      "decoded": true
+    },
+    {
+      "name": "alpha-png",
+      "source_format": "png",
+      "source_frames": 1,
+      "bytes": 100,
+      "width": 8,
+      "height": 4,
+      "frames": 1,
+      "metadata_stripped": true,
+      "alpha_verified": true,
+      "first_frame_verified": false,
+      "decoded": true
+    },
+    {
+      "name": "alpha-webp",
+      "source_format": "webp",
+      "source_frames": 1,
+      "bytes": 100,
+      "width": 8,
+      "height": 4,
+      "frames": 1,
+      "metadata_stripped": true,
+      "alpha_verified": true,
+      "first_frame_verified": false,
+      "decoded": true
+    }
+  ],
+  "compiled_ESZip": {
+    "path": "/private/tmp/family-public-media332-03554ddd9ee4fa9d/fixture/function/compiled/function.eszip",
+    "sha256": "d73a4abd95ae4605ba8d7063405b43d09946b267fe19109bf60bbbc2ae070408"
+  },
+  "renderer": {
+    "image": "sha256:89b5d64dff8c83eeb5aeaa199c5494a062680d9ac8cce7180c210807fe5a7bae",
+    "manifest": "sha256:6db046632f568931e165d61ce289382804f7bbce5b791db6fb6b8d4ace507378",
+    "newly_downloaded_this_unit": false
+  },
+  "validation_logs": {
+    "actual_services": {
+      "path": "/private/tmp/public-media332-live.log",
+      "sha256": "1995c5071cbe30c23de420a8146773b3ceb14a3642d351c727f6203c93885032"
+    },
+    "Edge_tests": {
+      "path": "/private/tmp/public-media332-edge-tests.log",
+      "sha256": "dec0b16fbf25e9f531c66f44b82885afd84feca8b032c353c81444ec1aff74d4"
+    },
+    "reader_tests": {
+      "path": "/private/tmp/public-media332-client-tests.log",
+      "sha256": "8c8fd2782eaf0910c46978420b0fbd7b8597f37d06109ffb5b238cb827867003"
+    },
+    "client_TypeScript": {
+      "path": "/private/tmp/public-media332-client-ts.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "Edge_TypeScript": {
+      "path": "/private/tmp/public-media332-edge-ts.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "client_lint": {
+      "path": "/private/tmp/public-media332-client-lint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source_scan": {
+      "path": "/private/tmp/family-public-media332-code-source-scan.json",
+      "sha256": "9e091ec9f91d1df997e0dd578483f00d9c70ce51e57bf116c79c671ee6ef9e18"
+    }
+  },
+  "external_cover_findings": {
+    "current_save_contract": "Family metadata selection stores kind=remote,url only, although search results carry photo ID, photographer and source link. The new public selector intentionally omits these unqualified raw references. A URL-only save does not retain enough provider provenance/credit for the intended public display.",
+    "current_code": [
+      "client/src/integrations/family/FamilyTripMetadataEditor.tsx:227",
+      "client/src/integrations/family/FamilyTripMetadataEditor.tsx:543",
+      "family-backend/src/data/supabase/unsplash.ts",
+      "supabase/migrations/20261210060402_family_observed_trip_cover.sql:33"
+    ],
+    "provider_requirements": "Unsplash API images require the returned photo.urls for every use, including saved covers, plus photographer/Unsplash attribution and linked profile. Its guidance directs applications needing their own image hosting to a separate arrangement; no such arrangement is assumed or needed for the preferred direct hotlink design.",
+    "sources": [
+      "https://help.unsplash.com/en/articles/2511271-guideline-hotlinking-images",
+      "https://help.unsplash.com/en/articles/2511315-guideline-attribution"
+    ],
+    "next": "Retain source identity/credit as first-class data through observed cover commands and portability before admitting a provider-specific public hotlink. Historical raw URLs remain withheld unless provenance can be recovered accurately; do not guess credit or silently import/rehost API images."
+  },
+  "limits": [
+    "B05c5c2b1 is the registered-media/cancellation portion of B05c5c2b. The parent and B05c5c2 remain in progress while B05c5c2b2 completes the provider-aware external-cover path. No external URL is newly exposed or fetched; no network request carries Family data to a photo provider.",
+    "In the pinned real Edge ingress, consumer disconnection did not immediately propagate cancellation: upstream work closed after14.925seconds at the fixed15second operation deadline. This is bounded cleanup, not an assertion of immediate backend cancellation. Direct reader retirement and rejected headers explicitly cancel browser streams in focused tests.",
+    "No new schema was authored, so advisors were not rerun for a new SQL design. The exact existing332 function/owner/ACL catalog is preserved after retiring the two fixture-only writer grants, and the protected source fingerprint is unchanged. Current schema332 advisor evidence remains in the predecessor receipt.",
+    "Hosted Storage/renderer behavior, deployed credentials/profile admission, service-worker/native/offline behavior and full compiled browser sharing UI remain later qualifications. The worker/guest reader remain default-closed outside the explicit local synthetic profile."
+  ],
+  "cleanup": {
+    "complete": true,
+    "media_volume_removed": true,
+    "protected_containers": 286,
+    "synthetic_sessions_remaining": 0
+  },
+  "hosted_calls": false,
+  "production_changed": false,
+  "source_published": false,
+  "execution_ready": false,
+  "website_controls_enabled": false,
+  "next": "B05c5c2b2: retain verified external-photo identity and attribution through the canonical cover selection/save/export path, then qualify a restricted public hotlink descriptor and rendering path. Inspect/reuse existing media/provenance relations before adding normalized references. Do not proxy arbitrary HTTPS URLs, fabricate missing photographer credit or treat historical raw URLs as verified public media. Keep unqualified external covers withheld. Then B05c5d same-Family invitations, B05c5e reviewed controls/SDK routing, B05c5f compiled desktop/phone sharing, B05c6 combined governance and B05d fresh recovery/coordinated rollout before B06. Hosted renderer validation remains a rollout prerequisite. Production remains last-qualified306;307\u2013332 are local. TREK v5.2.2/native remains deferred. No outside-chat action is needed now."
+}

@@ -17,6 +17,28 @@ const s = vi.hoisted(() => ({
   enabled: true,
   fxEnabled: true,
   copyEnabled: false,
+  invitationSelected: false,
+  invitationRequest: vi.fn(),
+  invitationDownload: vi.fn(),
+  trackingSelected: false,
+  trackingRequest: vi.fn(),
+  trackingDownload: vi.fn(),
+  newTripDownload: vi.fn(),
+  coverSelected: false,
+  coverRequest: vi.fn(),
+  coverDownload: vi.fn(),
+  linkExportSelected: false,
+  linkExportRequest: vi.fn(),
+  linkExportDownload: vi.fn(),
+  metadataExportSelected: false,
+  metadataExportRequest: vi.fn(),
+  metadataExportDownload: vi.fn(),
+  identityExportSelected: false,
+  identityExportRequest: vi.fn(),
+  identityExportDownload: vi.fn(),
+  tripExportEnabled: false,
+  tripExportRequest: vi.fn(),
+  tripExportDownload: vi.fn(),
   bookingExportEnabled: false,
   bookingExportRequest: vi.fn(),
   bookingExportDownload: vi.fn(),
@@ -37,6 +59,28 @@ const s = vi.hoisted(() => ({
   t: (v: string) => v,
 }));
 vi.mock('./familyRemovalExport', () => ({
+  familyTripInvitationExportSelected: () => s.invitationSelected,
+  requestFamilyTripInvitationExport: (...a: unknown[]) => s.invitationRequest(...a),
+  downloadFamilyTripInvitationExport: (...a: unknown[]) => s.invitationDownload(...a),
+  familyPhotoTrackingExportSelected: () => s.trackingSelected,
+  requestFamilyPhotoTrackingExport: (...a: unknown[]) => s.trackingRequest(...a),
+  downloadFamilyPhotoTrackingExport: (...a: unknown[]) => s.trackingDownload(...a),
+  downloadFamilyNewTripExport: (...a: unknown[]) => s.newTripDownload(...a),
+  familyTripExternalCoverExportSelected: () => s.coverSelected,
+  requestFamilyTripExternalCoverExport: (...a: unknown[]) => s.coverRequest(...a),
+  downloadFamilyTripExternalCoverExport: (...a: unknown[]) => s.coverDownload(...a),
+  familyTripLinkExportSelected: () => s.linkExportSelected,
+  requestFamilyTripLinkExport: (...a: unknown[]) => s.linkExportRequest(...a),
+  downloadFamilyTripLinkExport: (...a: unknown[]) => s.linkExportDownload(...a),
+  familyTripMetadataExportSelected: () => s.metadataExportSelected,
+  requestFamilyTripMetadataExport: (...a: unknown[]) => s.metadataExportRequest(...a),
+  downloadFamilyTripMetadataExport: (...a: unknown[]) => s.metadataExportDownload(...a),
+  familyTripIdentityExportSelected: () => s.identityExportSelected,
+  requestFamilyTripIdentityExport: (...a: unknown[]) => s.identityExportRequest(...a),
+  downloadFamilyTripIdentityExport: (...a: unknown[]) => s.identityExportDownload(...a),
+  familyTripLifecycleExportRequestEnabled: () => s.tripExportEnabled,
+  requestFamilyTripLifecycleExport: (...a: unknown[]) => s.tripExportRequest(...a),
+  downloadFamilyTripLifecycleExport: (...a: unknown[]) => s.tripExportDownload(...a),
   familyBookingLifecycleExportRequestEnabled: () => s.bookingExportEnabled,
   requestFamilyBookingLifecycleExport: (...a: unknown[]) => s.bookingExportRequest(...a),
   downloadFamilyBookingLifecycleExport: (...a: unknown[]) => s.bookingExportDownload(...a),
@@ -92,11 +136,33 @@ beforeEach(() => {
   });
   s.enabled = true;
   s.fxEnabled = true;
+  s.invitationSelected = false;
+  s.trackingSelected = false;
+  s.coverSelected = false;
+  s.linkExportSelected = false;
+  s.metadataExportSelected = false;
+  s.identityExportSelected = false;
+  s.tripExportEnabled = false;
   s.bookingExportEnabled = false;
   s.cancelExportEnabled = false;
   s.copyEnabled = false;
   s.snapshot = { familyId: family, canManage: true, jobs: [job] };
   for (const f of [
+    s.invitationRequest,
+    s.invitationDownload,
+    s.trackingRequest,
+    s.trackingDownload,
+    s.newTripDownload,
+    s.coverRequest,
+    s.coverDownload,
+    s.linkExportRequest,
+    s.linkExportDownload,
+    s.metadataExportRequest,
+    s.metadataExportDownload,
+    s.identityExportRequest,
+    s.identityExportDownload,
+    s.tripExportRequest,
+    s.tripExportDownload,
     s.bookingExportRequest,
     s.bookingExportDownload,
     s.cancelExportRequest,
@@ -282,4 +348,188 @@ it('uses the format17 reader for a retained completed job even after new request
   expect(s.bookingExportDownload).toHaveBeenCalledOnce();
   expect(s.cancelExportDownload).not.toHaveBeenCalled();
   expect(s.oldDownload).not.toHaveBeenCalled();
+});
+
+it('selects qualified export18 and never downgrades an uncertain request', async () => {
+  s.tripExportEnabled = true;
+  s.bookingExportEnabled = true;
+  s.tripExportRequest.mockRejectedValueOnce(Error('lost Trip export reply'));
+  const h = await mount();
+  await act(async () => h.result.current.requestExport());
+  expect(s.tripExportRequest).toHaveBeenCalledOnce();
+  expect(s.bookingExportRequest).not.toHaveBeenCalled();
+  expect(s.oldRequest).not.toHaveBeenCalled();
+});
+it('uses the18 reader for retained completed history with request admission closed', async () => {
+  s.metadataExportSelected = false;
+  s.identityExportSelected = false;
+  s.tripExportEnabled = false;
+  s.snapshot.jobs = [{ ...job, schemaVersion: 18 }];
+  const h = await mount();
+  await act(async () => h.result.current.downloadExport(id));
+  expect(s.tripExportDownload).toHaveBeenCalledOnce();
+  expect(s.bookingExportDownload).not.toHaveBeenCalled();
+  expect(s.oldDownload).not.toHaveBeenCalled();
+});
+
+it('selects19 before every predecessor and does not downgrade failed admission', async () => {
+  s.identityExportSelected = true;
+  s.tripExportEnabled = true;
+  s.identityExportRequest.mockRejectedValue(Error('unqualified19'));
+  const h = await mount();
+  await act(async () => h.result.current.requestExport());
+  expect(s.identityExportRequest).toHaveBeenCalledOnce();
+  expect(s.tripExportRequest).not.toHaveBeenCalled();
+  expect(s.oldRequest).not.toHaveBeenCalled();
+  expect(s.toast.error).toHaveBeenCalledWith('unqualified19');
+});
+it('routes retained19 jobs to their reader with new requests disabled', async () => {
+  s.snapshot.jobs = [{ ...job, schemaVersion: 19 }];
+  const h = await mount();
+  await act(async () => h.result.current.downloadExport(id));
+  expect(s.identityExportDownload).toHaveBeenCalledWith(family, s.snapshot.jobs[0], expect.any(Function));
+  expect(s.tripExportDownload).not.toHaveBeenCalled();
+  expect(s.oldSign).not.toHaveBeenCalled();
+});
+
+it('selects20 before older profiles without falling back after a lost reply', async () => {
+  s.metadataExportSelected = true;
+  s.identityExportSelected = true;
+  s.metadataExportRequest.mockRejectedValueOnce(Error('lost20 reply'));
+  const { result } = renderHook(() => useFamilyExport());
+  await waitFor(() => expect(result.current.snapshot).not.toBeNull());
+  await act(async () => {
+    await result.current.requestExport();
+  });
+  expect(s.metadataExportRequest).toHaveBeenCalledOnce();
+  expect(s.identityExportRequest).not.toHaveBeenCalled();
+  expect(s.request).not.toHaveBeenCalled();
+  expect(s.oldRequest).not.toHaveBeenCalled();
+});
+it('routes an existing20 artifact through its complete reader when requests are off', async () => {
+  s.snapshot = { familyId: family, canManage: true, jobs: [{ ...job, schemaVersion: 20 }] };
+  const { result } = renderHook(() => useFamilyExport());
+  await waitFor(() => expect(result.current.snapshot).not.toBeNull());
+  await act(async () => {
+    await result.current.downloadExport(id);
+  });
+  expect(s.metadataExportDownload).toHaveBeenCalledOnce();
+  expect(s.identityExportDownload).not.toHaveBeenCalled();
+  expect(s.oldSign).not.toHaveBeenCalled();
+});
+
+it('selects21 exclusively and refreshes a lost reply without an older request', async () => {
+  s.linkExportSelected = true;
+  s.metadataExportSelected = true;
+  s.identityExportSelected = true;
+  s.linkExportRequest.mockRejectedValueOnce(Error('lost21 reply'));
+  const h = await mount();
+  await act(async () => h.result.current.requestExport());
+  expect(s.linkExportRequest).toHaveBeenCalledOnce();
+  expect(s.metadataExportRequest).not.toHaveBeenCalled();
+  expect(s.identityExportRequest).not.toHaveBeenCalled();
+  expect(s.oldRequest).not.toHaveBeenCalled();
+  expect(s.list.mock.calls.length).toBeGreaterThan(1);
+});
+it('routes completed21 jobs to their own reader when new requests are closed', async () => {
+  s.linkExportSelected = false;
+  s.snapshot.jobs = [{ ...job, schemaVersion: 21 }];
+  const h = await mount();
+  await act(async () => h.result.current.downloadExport(id));
+  expect(s.linkExportDownload).toHaveBeenCalledWith(family, s.snapshot.jobs[0], expect.any(Function));
+  expect(s.metadataExportDownload).not.toHaveBeenCalled();
+  expect(s.oldSign).not.toHaveBeenCalled();
+});
+it('retires a21 delivery continuation when access changes', async () => {
+  s.snapshot.jobs = [{ ...job, schemaVersion: 21 }];
+  const h = await mount();
+  let gate: () => boolean = () => false;
+  s.linkExportDownload.mockImplementationOnce(async (_family, _job, current) => {
+    gate = current;
+    expect(gate()).toBe(true);
+  });
+  await act(async () => h.result.current.downloadExport(id));
+  // The hook's existing source/account scope retirement also applies to the21 continuation.
+  await act(async () => useAuthStore.setState({ authGate: null, isAuthenticated: false }));
+  expect(gate()).toBe(false);
+});
+
+it('selects24 first and never downgrades an uncertain reply', async () => {
+  s.trackingSelected = true;
+  s.coverSelected = true;
+  s.linkExportSelected = true;
+  s.trackingRequest.mockRejectedValueOnce(Error('uncertain24'));
+  const h = await mount();
+  await act(async () => h.result.current.requestExport());
+  expect(s.trackingRequest).toHaveBeenCalledOnce();
+  expect(s.coverRequest).not.toHaveBeenCalled();
+  expect(s.linkExportRequest).not.toHaveBeenCalled();
+  expect(s.oldRequest).not.toHaveBeenCalled();
+  expect(s.list.mock.calls.length).toBeGreaterThan(1);
+});
+it.each([23, 24])('downloads retained%s with new requests closed', async (version) => {
+  s.snapshot.jobs = [{ ...job, schemaVersion: version }];
+  const h = await mount();
+  await act(async () => h.result.current.downloadExport(id));
+  expect(version === 24 ? s.trackingDownload : s.newTripDownload).toHaveBeenCalledWith(
+    family,
+    s.snapshot.jobs[0],
+    expect.any(Function)
+  );
+  expect(s.oldSign).not.toHaveBeenCalled();
+});
+
+it('selects25 before older formats without downgrade on a failed or uncertain request', async () => {
+  s.invitationSelected = true;
+  s.trackingSelected = true;
+  s.invitationRequest.mockRejectedValueOnce(Error('unqualified or lost25'));
+  const h = await mount();
+  await act(async () => h.result.current.requestExport());
+  expect(s.invitationRequest).toHaveBeenCalledOnce();
+  expect(s.trackingRequest).not.toHaveBeenCalled();
+  expect(s.oldRequest).not.toHaveBeenCalled();
+  expect(s.toast.error).toHaveBeenCalledWith('unqualified or lost25');
+});
+it('uses the25 reader for retained jobs while new request admission is closed', async () => {
+  s.invitationSelected = false;
+  s.snapshot.jobs = [{ ...job, schemaVersion: 25 }];
+  const h = await mount();
+  await act(async () => h.result.current.downloadExport(id));
+  expect(s.invitationDownload).toHaveBeenCalledWith(family, s.snapshot.jobs[0], expect.any(Function));
+  expect(s.trackingDownload).not.toHaveBeenCalled();
+  expect(s.oldDownload).not.toHaveBeenCalled();
+});
+it('invalidates a25 download if its retained artifact descriptor changes', async () => {
+  s.snapshot.jobs = [
+    { ...job, schemaVersion: 25 },
+    { ...job, id: person, status: 'queued' },
+  ];
+  let release = () => {},
+    current = () => false;
+  s.invitationDownload.mockImplementation((_family, _job, check) => {
+    current = check;
+    return new Promise<void>((r) => {
+      release = r;
+    });
+  });
+  const h = await mount();
+  let pending: Promise<void> | undefined;
+  try {
+    act(() => {
+      pending = h.result.current.downloadExport(id);
+    });
+    await waitFor(() => expect(s.invitationDownload).toHaveBeenCalledOnce());
+    expect(current()).toBe(true);
+    s.snapshot = {
+      ...s.snapshot,
+      jobs: s.snapshot.jobs.map((j) => (j.id === id ? { ...j, sha256: 'b'.repeat(64) } : j)),
+    };
+    await waitFor(() => expect(current()).toBe(false), { timeout: 5500 });
+  } finally {
+    release();
+    if (pending)
+      await act(async () => {
+        await pending;
+      });
+  }
 });

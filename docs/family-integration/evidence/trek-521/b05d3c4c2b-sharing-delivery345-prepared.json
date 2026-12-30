@@ -1,0 +1,148 @@
+{
+  "format": "family.governance345-sharing-delivery-preparation.v1",
+  "unit": "B05d3c4c2b",
+  "unit_complete": false,
+  "component": "original_sharing_setup_worker_delivery_and_native_job_checks",
+  "component_status": "connected_focused_tests_and_actual_owned_TLS_SQL_worker_delivery_qualified",
+  "source_commit": "69470a60efbe3d450c06ba01163e6421ae466b9d",
+  "focused_tests": 1400,
+  "Python_tests": 1133,
+  "Node_tests": 267,
+  "additional_checks": 29,
+  "Python_test_files": 45,
+  "Node_test_files": 14,
+  "source_files": {
+    "scripts/backend/governance345_managed_sequence.py": "94be98d63bca6078b091e4759007965d21b636328cf672e923dc2b2711470ed0",
+    "scripts/backend/governance345_sharing_delivery.py": "54283242b0eaaee68a14864a8834bdcfae7a445faef3cba7a6eb8200647ea006",
+    "scripts/backend/governance345_sharing_delivery.test.py": "2112ac65aa1d2a576dcc1a03421fd98a6a21a3a9cd452992bc427ca91fe02057",
+    "supabase/tests/governance345_current_cover_qualification.py": "83dafe9beaaf4a65196635d98931e34afb24ff90a6c60a5cc4215df6f3ac721c",
+    "supabase/tests/governance345_current_sharing_qualification.py": "d48b84b8fbbe9b54860dc4c35e4a81a1d51c373c663d097e858153963a26781c",
+    "supabase/tests/governance345_sharing_flow_qualification.py": "df63dce67961924265dfd41559398b7d49d31f93c82cac260ad8b16269ab750b"
+  },
+  "source_closure_files": 93,
+  "maximum_setup_worker_calls": 8,
+  "maximum_setup_seconds": 60,
+  "reserved_phase_seconds": 120,
+  "normal_global_queue": true,
+  "private_QA_only_dispatch_claim": false,
+  "scheduler_activated": false,
+  "automatic_retry": false,
+  "actual_owned_cover_worker_calls": 4,
+  "actual_owned_sharing_setup_worker_calls": 2,
+  "actual_owned_tracking_worker_calls": 6,
+  "actual_sharing_setup_native_queries": 5,
+  "actual_sharing_setup_canonical_original_joins": 2,
+  "new_owned_browser_checks": 76,
+  "canonical_originals": 56,
+  "native_session_checks": 28,
+  "all_current_owned_product_flows": 14,
+  "actual_shared_retained_queries": 5,
+  "actual_native_credential_probes": 6,
+  "actual_expired_password_refused": true,
+  "sharing_delivery_records": [
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-efd144a9c04746a1/controlled-sharing-tracking-owned.json",
+      "sha256": "80f68c05f1b69cc578393f2b99517ac5cbe6d1fcec943accc6429549848ec426"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-efd144a9c04746a1/controlled-tracking-owned-target.json",
+      "sha256": "2f05b60cb7dcb655c78bb7f0e897ad88df3fd759205e3c5969fea18cc2f860fe"
+    }
+  ],
+  "controlled_cover_tracking_records": [
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-e732f242152d2b40/controlled-tracking-owned.json",
+      "sha256": "888a7d95f27240855ee76b3caad47c8c497e1bcb3ec2f4a360ec9d7d04bb6b7f"
+    },
+    {
+      "path": "/private/tmp/family-governance345-qa-auth-edges-543afda07a0fd8c0/current-cover/controlled-tracking/prepared.json",
+      "sha256": "359e575b77b1992bf4f24c8faa96383661018a16ef3f45ef4c2986580a31e512"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-e732f242152d2b40/controlled-tracking-owned-target.json",
+      "sha256": "2f05b60cb7dcb655c78bb7f0e897ad88df3fd759205e3c5969fea18cc2f860fe"
+    }
+  ],
+  "QA_and_both_participants_disabled": true,
+  "sessions_remaining": 0,
+  "temporary_cleanup_complete": true,
+  "protected_existing_containers_preserved": 286,
+  "original_runtime_material_retired_at_restoration": true,
+  "original_writer_deadline_unchanged": true,
+  "managed_setup_owner_positive_boundaries_modeled": true,
+  "actual_managed_sequence_executions": 0,
+  "actual_managed_product_acceptance": false,
+  "execution_ready": false,
+  "source_scan": {
+    "files": 6,
+    "raw_findings": 0,
+    "new_sensitive_findings": 0,
+    "read_errors": 0,
+    "escapes": 0,
+    "scanner_rules_changed": false
+  },
+  "references": {
+    "Python": {
+      "path": "/private/tmp/family-governance345-sharing-delivery-review-32f53a373d/python-tests.json",
+      "sha256": "d12cf0be50c1327fb502fc4a45c28e997b318821c403a86b711ddf470cc448bb"
+    },
+    "Node": {
+      "path": "/private/tmp/family-governance345-sharing-delivery-review-32f53a373d/node-tests.json",
+      "sha256": "3111abfad9981e01afbec911d76341eef427bd866893f435ae31aaf564576d8b"
+    },
+    "changed_source": {
+      "path": "/private/tmp/family-governance345-sharing-delivery-review-32f53a373d/source-files.json",
+      "sha256": "e721023cdda2814a4a1845dcb189b84c0c3a6762ad8c63cf3fa22c5eb78acc83"
+    },
+    "source_closure": {
+      "path": "/private/tmp/family-governance345-sharing-delivery-review-32f53a373d/source-closure.json",
+      "sha256": "035013921d23b2fce59557b982e3dded9f5cef21345a222bb86646c75252f137"
+    },
+    "verification": {
+      "path": "/private/tmp/family-governance345-sharing-delivery-review-32f53a373d/final-verification.json",
+      "sha256": "97bc4e2b7a95882d965ee2ddf6f4b6cfff628e21798eaa81e653b984ac1323e0"
+    },
+    "source_scan": {
+      "path": "/private/tmp/family-governance345-sharing-delivery-review-32f53a373d/source-scan.json",
+      "sha256": "16ed5ea8274764dc13d49318d27c15947caaadf89cbfdff2ae2028bfddcc436e"
+    },
+    "source_scan_review": {
+      "path": "/private/tmp/family-governance345-sharing-delivery-review-32f53a373d/source-scan-review.json",
+      "sha256": "8ef0103071434ca9df1ada992f3bb50e79624850dde6b5b8d6f3675265ce5ef6"
+    },
+    "provider_selection_join": {
+      "path": "/private/tmp/family-governance345-sharing-delivery-review-32f53a373d/provider-selection-join.json",
+      "sha256": "8ac15e2434da5bd8ee06163f924f60f33c5c2bb6d5d76e0c710cab7d754e1cb5"
+    },
+    "full_owned_lifecycle": {
+      "path": "/private/tmp/family-governance345-qa-auth-edges-543afda07a0fd8c0/proof.json",
+      "sha256": "371f9ec7364319a7ab111be0eed9e4b8525ec297de8bde6c3f4c90032ec6c57f"
+    }
+  },
+  "notes": [
+    "The original sequence now has a concrete sharing setup delivery step. It requires the exact active bound sharing producer, original observation credentials and retained runtime-owned tracking owner after both cover profiles complete. One setup instance/attempt per original owner is sealed before dispatch. No new credential discovery, setup mutation, scheduler or provider GET is introduced.",
+    "A closed read-only native projection checks exactly two uses/jobs on the nonce-bound sharing Trips, their current verified external fact IDs/digests and immutable attempt/dispatch/result rows. The existing sharing baseline guards the exact QA/participant principals, normal345 controls, days, guests, private file registrations, ownership, notes, expenses and pre-browser originals. Both current external facts must be valid; the entire baseline must remain equal after delivery. No database schema, RLS policy or business function changes.",
+    "The existing fixed TLS worker client dispatches one normal global queue job per POST using only the original retained manual key. This is not a scoped QA queue. Native facts determine when both setup uses have delivered; unrelated legitimate queue work may be delivered while progressing toward them. At most eight requests fit a sixty-second setup budget, with at least 120 seconds of the original sharing observation phase reserved. Every native/worker request is individually bounded, and the phase/release deadlines do not extend.",
+    "Only an exact confirmed single delivered worker result permits another global claim. Missing or duplicate uses/jobs, changed immutable identities/facts, already attempted queued work, live/uncertain/rejected jobs, empty/held/non-delivery replies, lost responses, source/binding drift or exhausted budgets stop without retry. Failure clears the retained worker key; fresh original failure cleanup remains owned by the surrounding sequence. Successful setup leaves the original wire for final sequence retirement.",
+    "All 1,400 focused checks pass (1,133 Python across 45 files and 267 Node across 14 files; 29 additional checks). They exercise original owner/phase/proof binding, exact native projection, immutable fact/job joins, one-use delivery, no replay, all terminal conditions, bounded unrelated global work, native channel closure and absence of credentials from records. Positive managed owner/native boundaries remain explicitly modeled.",
+    "A fresh original owned306-to345 coordinator retains the real tracking wire through cover and sharing. The actual fixed Node TLS worker child sends four cover calls and two sharing setup calls through the unchanged compiled Edge worker. Five real read-only native TLS queries check the setup baseline before/after and jobs progressing from zero to one to two delivered. Both setup uses join to their exact committed canonical cover commands and acknowledgements; their observations stay owned and cannot establish managed transport or release admission.",
+    "The same fresh owned run passes 76 ordinary desktop/phone assertions across metadata, cover, sharing and recovery,56 canonical originals, 28 native session checks, five prior-state retained queries and the fourteen-flow lifecycle. The six native credential probes and expired-password rejection remain qualified. All three synthetic QA actors are disabled with zero sessions, temporary services/TLS keys/private browser inputs are removed, the original runtime material retires at restoration and all protected existing containers remain preserved.",
+    "Six changed source/test/qualification files have no private-material finding with unchanged scan rules. Earlier evidence/backup generations remain preserved. The actual managed setup owner and complete operator callback have not executed; private preview lease and QA/ordinary-participant setup still need composition and full managed/default-transport/protected-preview acceptance. No hosted request, database migration, QA reactivation, source publication, website rebuild, Edge/Access change or deployment occurs here."
+  ],
+  "actions": {
+    "hosted_business_writes": false,
+    "hosted_private_data_reads": false,
+    "hosted_credentials_issued": false,
+    "Supabase_migrations": false,
+    "hosted_Edge_deployment": false,
+    "hosted_QA_reactivation": false,
+    "Cloudflare_Access_changes": false,
+    "Worker_upload": false,
+    "Worker_activation": false,
+    "website_rebuild": false,
+    "source_published": false,
+    "scheduler_activated": false
+  },
+  "user_outside_chat_action_needed": false,
+  "next": "B05d3c4c2b: finish the original-operator callback using the connected sharing setup delivery, corrected four-cohort managed verification, bounded browser child, observation/tracking credential owners, sequence, collectors, media/retention effects and finalizer. Bind the private preview lease and QA/ordinary-participant setup, then qualify all four actual managed cohorts plus health within the original budgets. The full callback and cleanup remain required before B05d3c4c3 hosted/default-transport and protected-preview acceptance with fresh recovery/preimages and the admitted backend window. Keep345 inactive and TREK v5.2.2/native deferred."
+}

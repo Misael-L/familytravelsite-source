@@ -1,0 +1,109 @@
+{
+  "format": "family.governance345-participant-setup-preparation.v1",
+  "unit": "B05d3c4c2b",
+  "unit_complete": false,
+  "component": "ordinary_participant_Auth_MFA_setup_and_original_sequence_handoff",
+  "component_status": "connected_focused_and_full_owned_Auth_TLS_native_browser_qualified",
+  "source_commit": "a7ab15de7c66bb9c3b9e5d98896b1523d479a03b",
+  "source_files": {
+    "scripts/backend/governance345_managed_sequence.py": "3009a3f36d8bf0c6f05d7458ca861148fac1686c62dc6cf657ade2a67c854abe",
+    "scripts/backend/governance345_participant_setup.py": "2125e4205fa915e7a9bc5ab0b323efef85cad69727579c281d4ad661e679d7b7",
+    "scripts/backend/governance345_participant_setup.test.py": "a6a6110704ccbf78286e14418914e711388d291f18b3b6808f10e744d8914c5d",
+    "supabase/tests/governance345_bound_sharing_qualification.py": "a3fd58603e62ecfa5bd2359bd88a4ec5c1576f0ab8ddb974c8faec13f0a06744",
+    "supabase/tests/governance345_qa_auth_qualification.py": "036ec5e5a7c1145a86bc843f0941d23b3cd66d5ea35f277bb3f1104945f94903",
+    "supabase/tests/governance345_sharing_flow_qualification.py": "29583dba597be22e4c01a3eccf304547420cc31889b20dc7718c15cd2287ac21"
+  },
+  "source_closure_files": 97,
+  "focused_tests": 1461,
+  "Python_tests": 1194,
+  "Node_tests": 267,
+  "Python_test_files": 47,
+  "Node_test_files": 14,
+  "additional_checks": 30,
+  "new_setup_and_sequence_checks": 27,
+  "new_actual_owned_TLS_route_checks": 3,
+  "source_scan_files": 6,
+  "source_scan_public_hostname_templates": 2,
+  "source_scan_new_sensitive_findings": 0,
+  "scanner_rules_unchanged": true,
+  "maximum_setup_seconds": 60,
+  "maximum_failure_cleanup_seconds": 100,
+  "reserved_remaining_cohort_seconds": 180,
+  "existing_explicit_accounts_only": true,
+  "both_native_and_Auth_scopes_checked_before_password_change": true,
+  "SQL_writer": false,
+  "account_creation": false,
+  "Family_membership_or_role_change": false,
+  "credential_discovery": false,
+  "automatic_retry": false,
+  "private_browser_handoff_in_memory": true,
+  "ordinary_browser_execution_in_setup": false,
+  "actual_owned_participant_MFA_setups": 2,
+  "actual_owned_participant_native_setup_reads": 2,
+  "participant_setup_records": [
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-4bfd8acb6d20e275/participant-setup-owned.json",
+      "sha256": "c4fe9195ac4e587d92e964455309d2a9fd4b70bbf676f9d5ee8e23dff9e4d565"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-4bfd8acb6d20e275/participant-setup/prepared.json",
+      "sha256": "7e87c92b18f3793248c54bc2806890518c478dba5fdccfb95f184786b791375b"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-4bfd8acb6d20e275/participant-setup/setup-intent.json",
+      "sha256": "fc22287600fb6a25bd8761f338eb73c73be0502dec5ec94826ca89ec7b5ae41c"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-4bfd8acb6d20e275/participant-setup/complete.json",
+      "sha256": "96ac0a1f722e712b9414aee46b341aadbda4430aa5e67b822356979ad494b91a"
+    }
+  ],
+  "owned_rehearsal": {
+    "stage": "/private/tmp/family-governance345-qa-auth-edges-ecb5ddca59c8ad3d",
+    "proof_sha256": "4a1d3826b9b925d3472dd83e40cf9223bce925030723b0f4944574b65ba349f9",
+    "ordinary_browser_checks": 76,
+    "canonical_originals": 56,
+    "native_session_checks": 28,
+    "product_flows": 14,
+    "tracking_worker_calls": 6,
+    "QA_and_participants_disabled": true,
+    "sessions_remaining": 0,
+    "cleanup_complete": true,
+    "protected_existing_containers_preserved": 286
+  },
+  "failed_attempt": {
+    "stage": "/private/tmp/family-governance345-qa-auth-edges-1e060eb82b224710",
+    "preserved_source_and_log": true,
+    "failure": "original primary-QA TLS gateway refused non-primary setup route before participant Auth mutation",
+    "cleanup_complete": true,
+    "original_records_rebound": false
+  },
+  "actual_managed_sequence_executions": 0,
+  "actual_managed_product_acceptance": false,
+  "execution_ready": false,
+  "original_writer_deadline_unchanged": true,
+  "earlier_receipts_rebound": false,
+  "limits": [
+    "The new setup uses supplied existing active synthetic accounts with no initial sessions/factors; account/Family provisioning remains a separate prerequisite.",
+    "Owned fixture provisioning still creates synthetic metadata and links before this setup. It is not a managed setup writer or an executed original hosted callback.",
+    "Sequence budget and positive managed owner/transport boundaries remain modeled; the full managed callback and protected-preview retirement are unexecuted.",
+    "The earlier Cloudflare HTTP403 was not rechecked or resolved.",
+    "The failed routing attempt and original source bytes are preserved separately from the corrected full owned run."
+  ],
+  "actions": {
+    "hosted_business_writes": false,
+    "hosted_private_data_reads": false,
+    "hosted_credentials_issued": false,
+    "Supabase_migrations": false,
+    "hosted_Edge_deployment": false,
+    "hosted_QA_reactivation": false,
+    "Cloudflare_Access_changes": false,
+    "Worker_upload": false,
+    "Worker_activation": false,
+    "website_rebuild": false,
+    "source_published": false,
+    "scheduler_activated": false
+  },
+  "user_outside_chat_action_needed": false,
+  "next": "B05d3c4c2b: finish controlled QA dataset/participant provisioning and compose the original operator callback using the prepared participant MFA setup, fixed-QA lifecycle, preview owner (explicit open/bind/finally retirement), observation/tracking owners, sharing delivery, bounded browser child, collectors/effects and finalizer. Qualify all four actual managed cohorts plus health and exact Access retirement within the original budgets. Confirm fresh provider permission/configuration readbacks in the separately admitted hosted window; local tests do not resolve the earlier HTTP403. The complete callback and cleanup precede B05d3c4c3 actual hosted/default-transport and protected-preview acceptance with fresh recovery/preimages. Keep345 inactive and TREK v5.2.2/native deferred."
+}

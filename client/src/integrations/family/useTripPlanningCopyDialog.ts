@@ -54,7 +54,7 @@ export function useTripPlanningCopyDialog(
     try {
       const owner = captureWriteSession(),
         ids = repo.knownViews()?.ids;
-      if (!ids) throw tripPlanningCopyFailure();
+      if (!ids || !port.enabled()) throw tripPlanningCopyFailure();
       const trip = ids.uuid('trip', selector),
         context = repo.captureContext(trip, { revision: false }),
         origin = getSupabaseUrl();

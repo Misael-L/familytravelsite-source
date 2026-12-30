@@ -1,20 +1,27 @@
-import { expenseReadQualificationEnabled } from './expenseReadQualification';
-import { deriveCompleteTripV5 } from './completeTripV5';
 import { liveQuery } from 'dexie';
 import { currentOfflineDatabase } from '../../db/offlineDb';
 import { onPrivateSessionEnd } from '../../db/privateSessionEvents';
 import { installReadOnlySession } from '../../db/readOnlySession';
 import { installSavedFilePreview } from '../../repo/preparedFilePreview';
 import { installSavedPackingReadPort } from '../../repo/savedPackingReadPort';
+import { installSavedTripPeopleReadPort } from '../../repo/savedTripPeopleReadPort';
 import { useTripStore } from '../../store/tripStore';
 import { isEffectivelyOffline, onNetworkModeChange } from '../../sync/networkMode';
 import { onFamilyActorChange } from './actorEvents';
 import { coherentStayQualificationEnabled } from './coherentStayQualification';
 import { projectCompleteTrip } from './completeTripProjection';
-import { openExactExpenseTripRead, openCoherentTripRead, openCompleteTripRead } from './completeTripRead';
+import {
+  openCoherentTripRead,
+  openCompleteTripRead,
+  openExactExpenseTripRead,
+  openTripPeopleSavedRead,
+} from './completeTripRead';
 import type { CompleteTripData } from './completeTripSnapshot';
 import { deriveCompleteTripV4 } from './completeTripV4';
+import { deriveCompleteTripV5 } from './completeTripV5';
+import { deriveCompleteTripV6 } from './completeTripV6';
 import { FamilyApiError } from './errors';
+import { expenseReadQualificationEnabled } from './expenseReadQualification';
 import { NOT_HANDLED } from './listHandler';
 import { offlineTripQualificationEnabled, v4PrivateFileSource, v4PublicImageSource } from './offlineTripQualification';
 import { inspectCompleteTrip } from './plannerCache';
@@ -22,8 +29,13 @@ import { createPublicVariantImages } from './publicVariantImages';
 import { createSavedPackingReader } from './savedPackingReader';
 import { installSavedPrivateFiles } from './savedPrivateFiles';
 import type { FamilyRequest } from './transport';
+import { projectTripPeople } from './tripPeopleContract';
+import { tripPeopleReadSelected } from './tripPeopleReadQualification';
 type SavedTripLease = Awaited<
-  ReturnType<typeof openCompleteTripRead> | ReturnType<typeof openCoherentTripRead> | ReturnType<typeof openExactExpenseTripRead>
+  | ReturnType<typeof openTripPeopleSavedRead>
+  | ReturnType<typeof openCompleteTripRead>
+  | ReturnType<typeof openCoherentTripRead>
+  | ReturnType<typeof openExactExpenseTripRead>
 >;
 
 let active: OfflineTripSession | null = null;
@@ -31,19 +43,29 @@ export type OfflineTripSession = Awaited<ReturnType<typeof createOfflineTripSess
 export const currentOfflineTripSession = () => active;
 export async function createOfflineTripSession(trip: string, ended: () => void) {
   if (!offlineTripQualificationEnabled()) throw new Error('Cold Trip reading is disabled outside local qualification.');
-  const lease = await (expenseReadQualificationEnabled()
-    ? openExactExpenseTripRead(trip)
-    : coherentStayQualificationEnabled() ? openCoherentTripRead(trip) : openCompleteTripRead(trip));
+  const lease = await (tripPeopleReadSelected()
+    ? openTripPeopleSavedRead(trip)
+    : expenseReadQualificationEnabled()
+      ? openExactExpenseTripRead(trip)
+      : coherentStayQualificationEnabled()
+        ? openCoherentTripRead(trip)
+        : openCompleteTripRead(trip));
   let savedData: CompleteTripData;
   let pendingImages: ReturnType<typeof createPublicVariantImages> | undefined;
   let projection: Awaited<ReturnType<typeof projectCompleteTrip>>;
   let nativeTrip: number;
   try {
     const { envelope } = lease;
-    savedData = envelope.format === 'family.offline-trip.v5'
-      ? deriveCompleteTripV5(envelope.data)
-      : envelope.format === 'family.offline-trip.v4' ? deriveCompleteTripV4(envelope.data) : envelope.data;
+    savedData =
+      envelope.format === 'family.offline-trip.v6'
+        ? deriveCompleteTripV6(envelope.data)
+        : envelope.format === 'family.offline-trip.v5'
+          ? deriveCompleteTripV5(envelope.data)
+          : envelope.format === 'family.offline-trip.v4'
+            ? deriveCompleteTripV4(envelope.data)
+            : envelope.data;
     pendingImages =
+      envelope.format === 'family.offline-trip.v6' ||
       envelope.format === 'family.offline-trip.v5' ||
       (envelope.format === 'family.offline-trip.v4' && !v4PublicImageSource(envelope.source))
         ? { resolve: async () => null, dispose: () => {}, current: lease.current }
@@ -63,6 +85,7 @@ export async function createOfflineTripSession(trip: string, ended: () => void) 
   let disposed = false,
     served = false;
   let releasePacking: (() => void) | undefined;
+  let releasePeople: (() => void) | undefined;
   const assertTrip = (value: number | string) => {
     lease.check();
     if (
@@ -122,6 +145,7 @@ export async function createOfflineTripSession(trip: string, ended: () => void) 
     if (disposed) return;
     disposed = true;
     releasePacking?.();
+    releasePeople?.();
     tripWatch();
     images.dispose();
     releaseFiles();
@@ -132,8 +156,19 @@ export async function createOfflineTripSession(trip: string, ended: () => void) 
     if (served && useTripStore.getState().trip?.id === nativeTrip) useTripStore.getState().resetTrip();
   }
   const currentStays = currentStayReader(projection, lease, assertTrip, () => served);
+  const people = async (value: number | string) => {
+    assertTrip(value);
+    if (lease.envelope.format !== 'family.offline-trip.v6')
+      throw new Error('Reconnect for a current complete Family people read.');
+    const valueAtOpen = projectTripPeople(lease.envelope.data.people, (person) =>
+      projection.ids.register('person', person)
+    );
+    await lease.publish(() => assertTrip(value));
+    return valueAtOpen;
+  };
   const session = {
     ...projection,
+    people,
     trip,
     load,
     handle,
@@ -144,6 +179,12 @@ export async function createOfflineTripSession(trip: string, ended: () => void) 
   if (active) {
     dispose();
     throw new Error('Another saved Trip session is already active.');
+  }
+  try {
+    releasePeople = installSavedTripPeopleReadPort(people);
+  } catch (error) {
+    dispose();
+    throw error;
   }
   active = session;
   return session;
@@ -246,7 +287,10 @@ function createSavedTripHandler(
         : { accommodations: { accommodations: projection.accommodations } }),
       budget: { items: b.budgetItems },
       files: { files: b.files },
-      members: { members: b.members },
+      members:
+        lease.envelope.format === 'family.offline-trip.v6'
+          ? projectTripPeople(lease.envelope.data.people, (person) => projection.ids.register('person', person))
+          : { members: b.members },
     };
     if (!Object.prototype.hasOwnProperty.call(result, suffix))
       throw new FamilyApiError(503, 'saved_resource_unavailable', 'This resource is not in the saved Trip.');
@@ -257,6 +301,7 @@ function createSavedTripHandler(
 
 function savedBundleFields(bundle: Awaited<ReturnType<typeof projectCompleteTrip>>['bundle']) {
   const {
+    familyTripPeopleSnapshot: _people,
     familyExpenseSnapshot: _expenses,
     familyTaskSnapshot: _tasks,
     familyPackingSnapshot: _packing,
@@ -267,7 +312,8 @@ function savedBundleFields(bundle: Awaited<ReturnType<typeof projectCompleteTrip
 }
 
 function installFiles(lease: SavedTripLease) {
-  return lease.envelope.format === 'family.offline-trip.v5' ||
+  return lease.envelope.format === 'family.offline-trip.v6' ||
+    lease.envelope.format === 'family.offline-trip.v5' ||
     (lease.envelope.format === 'family.offline-trip.v4' && !v4PrivateFileSource(lease.envelope.source))
     ? installSavedFilePreview({
         acquire: async () => {

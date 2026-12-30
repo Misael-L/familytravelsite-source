@@ -1,0 +1,142 @@
+{
+  "format": "family.b05c2a-canonical-trip-traveler310-local.v1",
+  "date": "2026-12-09",
+  "status": "local_tested",
+  "scope": "Canonical Family Person/Trip participation integrity only. Guest, ownership, retained governance commands and UI admission remain B05c2b–d.",
+  "production": {
+    "changed": false,
+    "schema": 306,
+    "staged_migrations": [
+      307,
+      308,
+      309,
+      310
+    ],
+    "QA_reactivated": false,
+    "source_published": false,
+    "Cloudflare_activated": false,
+    "Edge_deployed": false
+  },
+  "read_only_hosted_observation": {
+    "rows": 129,
+    "personless": 0,
+    "cross_family": 0,
+    "conflicting_account_snapshots": 0,
+    "limit": "Aggregate preflight observation only; no original-data schema310 recovery or production acceptance."
+  },
+  "decision": {
+    "selected": "One canonical Person per participation; a derived Family witness enforced by composite Trip and Person foreign keys.",
+    "rationale": "Declarative referenced-key checks cover parent changes and concurrent transactions. The witness is not independent authorization or another identity.",
+    "alternatives": [
+      {
+        "option": "Procedural same-Family checks alone",
+        "tradeoff": "Requires coordinated guards on every parent mutation and more complex concurrent visibility reasoning."
+      },
+      {
+        "option": "Auth accounts for credential-less companions",
+        "tradeoff": "Conflates Trip participation with authentication and Family membership; rejected."
+      }
+    ],
+    "person_classification": "An unlinked Person is not automatically a Trip guest or Family guest. Preserve existing identities.",
+    "ownership": "Authorship remains unchanged; normalized owner/guest relations and current Family action governance are the next unit."
+  },
+  "implementation": {
+    "migration": "20261209181910",
+    "predecessor": 309,
+    "target": 310,
+    "new_tables": 0,
+    "new_columns": 1,
+    "new_application_RPC": 0,
+    "new_application_grants": 0,
+    "private_trigger_functions_added": 1,
+    "existing_function_definitions_changed": 1,
+    "identity": "Require Person, derive Family witness, refuse participation retargeting and conflicting non-null account snapshots.",
+    "references": "Replace the two existing named FKs with composite same-Family FKs; preserve relationship names, uniqueness and existing CASCADE behavior. Existing booking NO ACTION references remain.",
+    "index": "Person/Family/Trip reverse index. Existing leading Trip index bounds Trip-FK lookups.",
+    "backfill": "Under bounded transaction and explicit table locks, suspend only the exact qualified aggregate/audit triggers for witness backfill; re-enable in the same transaction. No Trip revision/audit rewrite.",
+    "export": "Omit only the derived roster family_id witness from existing versioned exports; preserve all business fields and format18.",
+    "migration_preconditions": "Managed owner, exact schema309, exact trigger definitions/enabled state, canonical existing identities, unchanged qualified export18 collector and no queued/processing exports.",
+    "return_preconditions": "Managed owner, exact schema310, unchanged private helper/authority, exact reversible collector and no pending exports; preserve all old and new business rows."
+  },
+  "validation": {
+    "genuine_service_checks": 32,
+    "checks": [
+      "exact309_without_original_accounts_or_Families",
+      "personless_refuses_forward_without_repairing_or_rewriting_data",
+      "foreign_Person_refuses_forward_without_repairing_or_rewriting_data",
+      "conflicting_account_refuses_forward_without_repairing_or_rewriting_data",
+      "disabled_audit_refuses_forward_without_repairing_or_rewriting_data",
+      "collector_authority_refuses_forward_without_repairing_or_rewriting_data",
+      "application_install_and_failed_forward_leave_exact309",
+      "exact310_only_collector_changes_existing_routines",
+      "backfill_preserves_roster_IDs_Trip_revisions_audit_booking_links_and_originals",
+      "both_composite_FKs_validated_and_person_not_null",
+      "helper_closed_to_all_application_roles",
+      "drifted_or_failed_return_leaves_exact310",
+      "unused_return_restores_prior_logical_schema_and_every_business_row",
+      "PostgREST_new_write_metadata_observed_without_mutating_business_data",
+      "anonymous_foreign_child_and_AAL1_cannot_author_roster",
+      "direct_REST_cannot_cross_Family_omit_Person_or_forge_account",
+      "roster_identity_cannot_be_retargeted_by_PATCH",
+      "existing_embedding_query_and_person_only_insert_still_work_over_REST",
+      "linked_and_unlinked_People_are_not_reclassified_or_relinked",
+      "booking_allocation_cannot_be_destroyed_by_removing_its_roster_row",
+      "referenced_Trip_and_Person_Family_cannot_diverge",
+      "concurrent_referenced_key_update_waits_then_refuses",
+      "pending_export_prevents_return",
+      "genuine_export18_worker_and_download_preserve_versioned_roster_shape",
+      "current_Copy_keeps_numbered_days_currency_and_canonical_roster",
+      "current_Copy_retry_and_original_recovery_remain_exact",
+      "used_return_preserves_new_participation_originals_and_booking_links",
+      "pending_export_prevents_forward",
+      "private_Storage_original_remains_byte_identical",
+      "revoked_session_cannot_author_participation",
+      "no_new_CLI_security_advisor_findings",
+      "qualified_source_and_migration_inventory_unchanged"
+    ],
+    "http_calls": 48,
+    "private_proof_sha256": "e05c7195e5951230afcc5959c8ba12f362b2208d2f4de3c1d9e04fb48b39f228",
+    "export18_sha256": "60ceeb09d84cbbb4f0185b44d0811cc8be79b728d89f928a09dfbad9316cd34b",
+    "advisors": {
+      "before": 1,
+      "after": 1,
+      "new": 0
+    },
+    "protected_containers_preserved": 286,
+    "owned_services_retired": true,
+    "carryover": "Unchanged validator passes: immutable120, approved21, current22 patches, additions127. No backend source/provenance record changed.",
+    "current_copy": "Three numbered days, EUR, nonempty canonical roster, identical retry and original acknowledgement recovery.",
+    "scope": "Owned synthetic PostgreSQL17.12/Auth/TOTP/PostgREST/Storage/export-worker services; no hosted service test or compiled website acceptance.",
+    "TypeScript": "No TypeScript or generated types changed; no redundant full TypeScript run claimed.",
+    "source_scan": {
+      "exact_changed_files": 6,
+      "unreviewed_findings": 0,
+      "private_commit_receipt_binds_final_scan": true
+    }
+  },
+  "unaccepted_attempts": {
+    "promoted": false,
+    "retained_privately": true,
+    "reasons": [
+      "Person fixture seeding refused its identity guard",
+      "superseded fixture setup interrupted and retired",
+      "parallel-port probe refused before services start",
+      "schema readiness confused SELECT with cached write metadata",
+      "schema catalog exceeded the small RPC response reader",
+      "large-response helper intentionally excludes REST",
+      "export feature cohort not yet enabled in the synthetic Family"
+    ]
+  },
+  "limits": [
+    "No guest creation/rename/retirement or ownership transfer is enabled by this migration.",
+    "Existing people/FK deletion behavior is preserved; future guest retirement must retain historical finance/booking identity.",
+    "No original-data migration rehearsal, source publication, compiled310 release candidate or hosted deployment acceptance."
+  ],
+  "next": "B05c2b normalized guest/owner relations and observed commands; then B05c2c recovery/export and B05c2d website integration. B05c3–c6/B05d remain before B06; TREK v5.2.2/native acceptance deferred.",
+  "source_parent": "3e064e2a0f7c6cc9a4e7b45bb02b8d4d09c77b9d",
+  "source_sha256": {
+    "supabase/migrations/20261209181910_family_canonical_trip_traveler_identity.sql": "bfb3a6a75af05ac107817f7d59043b17614ba92ba057d40ceb1afce6242364b5",
+    "supabase/rollback_family_canonical_trip_traveler_identity.sql": "4787b5783021ef04cd924c32be7d57ea3f65f9ceab54f65b7ac3c866547894c5",
+    "supabase/tests/canonical_trip_traveler310_qualification.py": "91e13f08ed36cd5d5068579e5d9331b9a907b4b4e21eb8c1281bde72d8846ad7"
+  }
+}

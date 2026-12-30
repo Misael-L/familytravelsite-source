@@ -2,6 +2,7 @@
 // sort-imports-ignore
 // Preserve the existing Family Auth/settings import-cycle evaluation order.
 import { fetchFamilyAtlasStats as fetchFamilyAtlasStatsBackend } from './atlasStats';
+import { createTripPlaceSearchReader } from './tripPlaceSearchRead';
 import { familyCountryGeo } from './applicationCountryGeo';
 import { FAMILY_APP_CONFIG as APP_CONFIG } from './applicationCapabilities';
 import { object, text, optionalText, number, array } from './applicationValues';
@@ -33,7 +34,6 @@ import { fetchFamilyTravelStats as fetchFamilyTravelStatsBackend } from './legac
 import * as changesBackend from './legacy/data/supabase/tripChangeRequests';
 import * as expensesBackend from './legacy/data/supabase/tripExpenses';
 import * as placesBackend from './legacy/data/supabase/tripPlaces';
-import { duplicateTrip as duplicateTripBackend } from './legacy/data/supabase/tripProposals';
 import { copyFamilyTripWithReceipt as copyFamilyTripBackend } from './tripCopyReceipt';
 import * as reservationsBackend from './legacy/data/supabase/tripReservations';
 import * as familyTripsBackend from './legacy/data/supabase/trips';
@@ -91,6 +91,9 @@ import {
   noteRemoveProposal,
   noteSaveProposal,
 } from './applicationRouteConditions';
+
+import { pickActiveTrip } from '../../utils/heroTrip';
+import { localIsoDate } from '../../utils/localDate';
 
 function unsupported(message: string): never {
   throw new FamilyApiError(422, 'family_action_unavailable', message);
@@ -278,7 +281,6 @@ function captureApplicationOperations(repo: FamilyFrontendRepository, request: F
   const auth = scopeFamilyOperations(repo, authBackend, actor);
   const {
     searchUnsplash,
-    duplicateTrip,
     copyFamilyTrip,
     getWeather,
     getDetailedWeather,
@@ -292,7 +294,6 @@ function captureApplicationOperations(repo: FamilyFrontendRepository, request: F
     repo,
     {
       searchUnsplash: searchUnsplashBackend,
-      duplicateTrip: duplicateTripBackend,
       copyFamilyTrip: copyFamilyTripBackend,
       getWeather: getWeatherBackend,
       getDetailedWeather: getDetailedWeatherBackend,
@@ -316,7 +317,6 @@ function captureApplicationOperations(repo: FamilyFrontendRepository, request: F
     actor,
     auth,
     searchUnsplash,
-    duplicateTrip,
     copyFamilyTrip,
     getWeather,
     getDetailedWeather,
@@ -547,17 +547,13 @@ async function handleApplicationDiscovery(context: ApplicationContext) {
     await repo.session();
     return { photos: await searchUnsplash(request.query.get('query') ?? '') };
   }
+  if (routes.tripSearch()) return createTripPlaceSearchReader(repo)(request.query.get('q'), request.signal);
   if (routes.activeTrip()) {
-    const list = (await repo.listTrips(false)).trips,
-      today = new Date().toISOString().slice(0, 10);
-    const trip =
-      list.find((t) => t.start_date && t.end_date && t.start_date <= today && t.end_date >= today) ??
-      list
-        .filter((t) => t.start_date && t.start_date >= today)
-        .sort((a, b) => a.start_date!.localeCompare(b.start_date!))[0] ??
-      list[list.length - 1] ??
-      null;
-    return { trip };
+    if (request.signal?.aborted) throw new DOMException('Aborted', 'AbortError');
+    const list = (await repo.listTrips(false)).trips;
+    if (request.signal?.aborted) throw new DOMException('Aborted', 'AbortError');
+    // Decide after the read: local midnight may have passed while it was pending.
+    return { trip: pickActiveTrip(list, localIsoDate()) };
   }
   if (routes.upcoming()) {
     const today = new Date().toISOString().slice(0, 10),
@@ -568,11 +564,15 @@ async function handleApplicationDiscovery(context: ApplicationContext) {
     // inspect every Trip before selecting the earliest twenty reservations.
     for (let offset = 0; offset < trips.length; offset += 3) {
       if (request.signal?.aborted) throw new DOMException('Aborted', 'AbortError');
-      lists.push(...await Promise.all(
-        trips.slice(offset, offset + 3).map(async (trip) =>
-          (await repo.reservationList(trip.id)).reservations.map((row) => ({ ...row, trip_title: trip.title }))
-        )
-      ));
+      lists.push(
+        ...(await Promise.all(
+          trips
+            .slice(offset, offset + 3)
+            .map(async (trip) =>
+              (await repo.reservationList(trip.id)).reservations.map((row) => ({ ...row, trip_title: trip.title }))
+            )
+        ))
+      );
     }
     if (request.signal?.aborted) throw new DOMException('Aborted', 'AbortError');
     return {
@@ -630,7 +630,7 @@ async function handleApplicationTrip(context: ApplicationContext) {
   return handleTripPreflight({ ...context, tripId, suffix, tripRoutes });
 }
 async function handleTripPreflight(context: TripRequestContext) {
-  const { repo, request, b, duplicateTrip, copyFamilyTrip, familyTrips, tripId, suffix, tripRoutes } = context;
+  const { repo, request, b, copyFamilyTrip, familyTrips, tripId, suffix, tripRoutes } = context;
   const fixture = isRoutePlanningFixture(tripId);
   const hostedRead = request.method === 'GET' && !request.query.size && hostedRoadtripToursTripId() === tripId;
   if (
@@ -693,8 +693,11 @@ async function handleTripPreflight(context: TripRequestContext) {
       const copy = await repo.tripHeader(receipt.trip_id);
       return { trip: (await repo.views()).trip(copy) };
     }
-    const result = await duplicateTrip(tripId);
-    return repo.trip(result.tripId);
+    throw new FamilyApiError(
+      409,
+      'family_trip_copy_original_required',
+      'Open Copy Trip and review the plan before saving a copy.'
+    );
   }
   if (tripRoutes.archive()) {
     await repo.write(tripId, 'trip.archive', () =>

@@ -153,5 +153,15 @@ const trip: TranslationStrings = {
   'trip.governance.status.skipped': 'skipped',
   'trip.explore.detail.showDisplay': 'Visa förhandsbild',
   'trip.explore.detail.viewOriginal': 'Visa original',
+  'trip.metadata.expired': 'Den här resredigeringen har avslutats. Stäng och öppna den igen för att fortsätta.',
+  'trip.metadata.saved': 'Sparat. Resans aktuella uppgifter har uppdaterats.',
+  'trip.metadata.readOnly': 'Resans uppgifter kan bara läsas här.',
+  'trip.metadata.refresh': 'Uppdatera resans uppgifter',
+  'trip.metadata.reviewCover': 'Granska ändringen av omslagsbild',
+  'trip.metadata.reviewHeader': 'Granska resans uppgifter',
+  'trip.metadata.clearCover': 'Ta bort omslagsbild',
+  'trip.metadata.privateCover': 'En privat omslagsbild är vald.',
+  'trip.metadata.selectedPhoto': 'Valt foto',
+
 };
 export default trip;

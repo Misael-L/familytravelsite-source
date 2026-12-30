@@ -1,0 +1,79 @@
+{
+  "format": "family.retained345-partial-recovery-delivery.v1",
+  "complete": true,
+  "source_commit": "9aa38f17c5656c12a08f8a9955bca6459822f5c7",
+  "source_files": 945,
+  "recovery_source_files": 415,
+  "runtime_sources_unchanged": true,
+  "prior_regression_tests": 1273,
+  "prior_regression_suites": 44,
+  "prior_regression_rerun": false,
+  "full_generations": 27,
+  "earlier_full_generations_preserved": 26,
+  "earlier_checkpoint_receipts_preserved": 391,
+  "earlier_partial_files_preserved": 2,
+  "media_objects": 77075,
+  "media_bytes": 30091770717,
+  "preservation_phases": 2,
+  "original_projections": 480,
+  "original_rows": 313072,
+  "full_original_columns_duplicates_Auth_roles_settings_and_sequences_preserved": true,
+  "partial_original_operations": 3,
+  "partial_guest_People": 2,
+  "retained_partial_rows_and_failed_fingerprint_preserved": true,
+  "explicit_partial_dataset_pair_verified": true,
+  "default_fresh_descriptor_substitution_refused": true,
+  "expired_historical_active_recovery_refused": true,
+  "old_seed_records_and_clock_unchanged": true,
+  "qualification": {
+    "path": "/private/tmp/family-retained345-partial-recovery-995tufq2/qualification.json",
+    "sha256": "5af30da328676337c2627eed43f32862a533c730647f3ebd7b6158407ae40a64"
+  },
+  "sealed_capture": {
+    "path": "/private/tmp/family-retained345-partial-recovery-995tufq2/sealed-capture.json",
+    "sha256": "8199f9bed76adbe281d531678d9fef0f78270eeb49c753fb95ffed341c121871"
+  },
+  "partial_coverage": {
+    "path": "/private/tmp/family-retained345-partial-recovery-995tufq2/restored-partial-data-coverage.json",
+    "sha256": "8e1d45b54b862996104f9fccb88fa95461e93302c8542f034eec5768e01e6b4f"
+  },
+  "descriptor": {
+    "path": "/private/tmp/family-retained345-partial-recovery-995tufq2/recovery-descriptor.json",
+    "sha256": "36b549a3870470911c89f02ec2ed9b79e9146b9edf130f07e94e70b11e2819e8"
+  },
+  "current_handover": {
+    "path": "/private/tmp/family-retained345-partial-recovery-995tufq2/current-recovery-handover.json",
+    "sha256": "8ceedad9ef74443c286d64e8cc0d1173ca87047463bbaa4d79c0e7ab9ef43755"
+  },
+  "observer_role_review": {
+    "path": "/private/tmp/family-retained345-partial-recovery-995tufq2/observer-role-review.json",
+    "sha256": "11d5b0eb66b7140a461a5a3222a4c1f53900b52d49f5df03dfbb1d846ee3e78f"
+  },
+  "snapshot_exported_at": "2026-12-23T00:50:11.964776+00:00",
+  "expires_at": "2026-12-23T06:50:11.964776+00:00",
+  "maximum_reuse_seconds": 21600,
+  "first_supplemental_role_refusal_preserved": true,
+  "original_cold_preservation_checks_unchanged": true,
+  "read_only_postgres_observation": true,
+  "no_permission_or_business_function_patch": true,
+  "raw_SQL_and_media_scratch_removed": true,
+  "all_owners_closed": true,
+  "QA_disabled": true,
+  "QA_sessions": 0,
+  "hosted_business_writes": false,
+  "Auth_activation": false,
+  "Cloudflare_changes": false,
+  "managed_platform_restore_qualified": false,
+  "Storage_HTTP_restore_qualified": false,
+  "post_use_downgrade_qualified": false,
+  "hosted_continuation_qualified": false,
+  "managed_coordinator_timing_qualified": false,
+  "new_QA_admission": false,
+  "accepted_hosted_product_flows": 0,
+  "required_hosted_product_flows": 14,
+  "production_activation": false,
+  "source_publication": false,
+  "execution_ready": false,
+  "qualified_at": "2026-12-23T01:09:33.183345+00:00",
+  "next": "B05d3c4c2b: prepare a new exact-source hosted retained-partial metadata pilot, then execute it only after its fresh authority/provider/grant and source-bound action checks pass. A new full schema345 recovery is qualified against the actual partial state:27 full generations preserved,77075 media objects/30091770717 bytes reread,480 full-column projections/313072 rows preserved at both cold checkpoints, and explicit read-only comparisons of all three saved originals, two guest People, roster rows, Trips and failed protected fingerprint. The current recovery snapshot was exported at2026-12-23T00:50:11.964776+00:00 and expires at2026-12-23T06:50:11.964776+00:00; preserve its original21600-second limit. Historical seed recovery remains expired and unchanged; the explicit current/historical handover and partial dataset pair are verified. No hosted Auth or business change occurred. Keep the qualified local renderer and unchanged945-source/1273-test/44-suite baseline. Use the exact3863-file frozen artifact and public-key hashes, existing candidate/rollback, original two retained synthetic Trips and three immutable old operation IDs. Never use the stale synthetic public-input key, replay an old/uncertain command, recreate guests, reset/reseed, normalize old counts or stitch old checkpoints into acceptance. Obtain fresh owner-MFA/Auth/normal345/provider/Access facts and real grants, including conservative>2280-second initial runway and both actual grants>1800 seconds at opening and dispatch. Open protected static preview first, issue one metadata scope, activate only the existing session-free child, and verify eligibility before any Trip write. Preserve its zero sessions/factors and the foreign ban; retire the child after final reads and before primary cleanup using the shared cleanup-only handoff. Keep metadata240/browser180/reserve60, native300/window600/cleanup120, health90, provider240-per-operation, action/authority600, source-cache and recovery limits unchanged. The actual managed coordinator/health/provider timing is still pending. Zero of14 complete hosted product flows is accepted. Production/source publication and TREK v5.2.2 remain deferred. Existing authorization covers this preparation and narrow QA scope; no outside-chat action is currently required."
+}

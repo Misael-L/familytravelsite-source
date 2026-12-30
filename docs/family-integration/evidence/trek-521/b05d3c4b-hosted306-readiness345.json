@@ -1,0 +1,210 @@
+{
+  "format": "family.governance345-current-hosted-readiness-review.v1",
+  "complete": true,
+  "unit": "B05d3c4b",
+  "unit_complete": false,
+  "reviewed_source_commit": "249ecd037e6b34047aea4135b8054027b3ce2310",
+  "reviewed_at": "2026-12-12T14:16:05.059083+00:00",
+  "scope": "Current read-only provider, schema306, artifact and preserved-recovery comparison; no execution admission",
+  "local_product_flows": {
+    "observed": 14,
+    "required": 14,
+    "pending": 0,
+    "qualification": "owned-local-synthetic only",
+    "evidence": "docs/family-integration/evidence/trek-521/b05d3c4b-bound-recovery345-local.json",
+    "evidence_sha256": "45608e8e62aa173e363f03556b4a3b24e003ecbea97cdeef179b19d7b9ebe0f6"
+  },
+  "database": {
+    "schema": 306,
+    "target": 345,
+    "pending_migrations": 39,
+    "latest": "20261209113353",
+    "PostgreSQL": "17.12",
+    "full_ledger_rows_and_statements_exact": true,
+    "full_catalog_and_cron_exact": true,
+    "role_and_database_role_settings_exact": true,
+    "session_guard_source_bodies_and_authority_exact": 3,
+    "public_tables": 171,
+    "public_tables_without_RLS": 0,
+    "release_schemas_absent": true,
+    "QA_disabled": true,
+    "QA_sessions": 0
+  },
+  "authority": {
+    "project_healthy": true,
+    "owners": 1,
+    "all_owners_MFA_enabled": true,
+    "leaked_password_and_TOTP_controls_enabled": true,
+    "existing_management_credentials_used_only_in_memory": true,
+    "new_database_credentials_issued": 0
+  },
+  "Edge": {
+    "active_functions": 14,
+    "all_ids_versions_JWT_flags_and_bundle_hashes_match_recovery_baseline": true,
+    "source_bundles_not_redownloaded_this_review": true,
+    "actual_gateway_product_acceptance_qualified": false
+  },
+  "Cloudflare": {
+    "active_production_version": "6c026d61-d596-47ea-b173-2bf6841c9073",
+    "active_integration_version": "86e60aa5-dbb9-4188-bcb7-55fd4fa1f6f7",
+    "active_versions_and_routes_unchanged": true,
+    "all_three_inactive345_version_metadata_and_local_asset_bytes_exact": true,
+    "all_three_anonymous_version_previews_challenged": true,
+    "original_owner_Access_applications_and_policies_exact": true,
+    "temporary_tokens": 0,
+    "reusable_policies": 0,
+    "existing_Access_management_permission_blocker_resolved": true,
+    "public_build": "family-2026.12.09.306-rc.2",
+    "public_entry_sha256": "b09ead4a2c418351c0cd0b079e84ccf432dd9a8b414d1f21cc570269b2baae9f",
+    "public_entry_bytes": 1953223,
+    "public_entry_matches_descriptor": true,
+    "map_profile": "maplibre-only-v1",
+    "CSP_nosniff_referrer_and_HSTS_headers_present": true,
+    "public_GET_requests": 3
+  },
+  "advisories": {
+    "checks_complete": [
+      "security",
+      "performance",
+      "health"
+    ],
+    "critical": 0,
+    "warning_groups_match_prior_warning_scope": [
+      {
+        "id": "auth_rls_initplan",
+        "severity": "warning",
+        "affected_count": 34
+      },
+      {
+        "id": "authenticated_security_definer_function_executable",
+        "severity": "warning",
+        "affected_count": 416
+      },
+      {
+        "id": "multiple_permissive_policies",
+        "severity": "warning",
+        "affected_count": 397
+      }
+    ],
+    "informational_groups_recorded_without_prior_scope_equivalence_claim": [
+      {
+        "id": "auth_db_connections_absolute",
+        "severity": "info",
+        "affected_count": 1
+      },
+      {
+        "id": "rls_enabled_no_policy",
+        "severity": "info",
+        "affected_count": 120
+      },
+      {
+        "id": "unindexed_foreign_keys",
+        "severity": "info",
+        "affected_count": 193
+      },
+      {
+        "id": "unused_index",
+        "severity": "info",
+        "affected_count": 368
+      }
+    ],
+    "not_a_complete_project_authorization_audit": true
+  },
+  "recovery": {
+    "previous_snapshot_created_at": "2026-12-12T00:02:15.283988+00:00",
+    "existing_database_dump_sha256": "dafdb1108d20868c61b5504591d495a35119407fa74dfab83c61e0e604f65668",
+    "existing_verified_object_manifest_sha256": "219d07c205073cd6a66830a863eeee3dc3731c9e23f74fafa5fffbea730de1df",
+    "snapshot_core_files_and_operator_archive_rehashed": true,
+    "operator_context_files_rehashed": 12,
+    "recorded_Storage_objects": 77074,
+    "recorded_Storage_bytes": 30091770668,
+    "current_Storage_totals_match_previous": true,
+    "drive": {
+      "mounted": true,
+      "writable": true,
+      "canonical": true,
+      "free_bytes": 1945017257984,
+      "minimum_free_bytes": 54028530792
+    },
+    "CA_bytes_verified": true,
+    "decision": "Preserve tested recovery; take and bind a fresh consistent database/Auth/Storage-metadata capture and verify media immediately before opening the hosted window.",
+    "reason": "Storage totals and catalog fingerprints do not establish equality of current business/Auth rows; normal production users and jobs were not paused during this review.",
+    "fresh_capture_required_before_hosted_execution": true,
+    "fresh_capture_complete": false,
+    "all_current_business_and_Auth_rows_compared": false,
+    "media_object_bytes_rehashed_this_review": false,
+    "managed_bulk_Storage_HTTP_restore_qualified": false
+  },
+  "review_attempts": [
+    {
+      "attempt": "catalog CTE read",
+      "result": "connection timeout; no passing result",
+      "resolution": "materialized CTE read completed once and matches the preserved catalog hashes"
+    },
+    {
+      "attempt": "guard comparison",
+      "result": "local comparison refused mismatched full-definition and source-body hash projections",
+      "resolution": "independent prosrc read matches all three qualified source-body hashes and exact authority/settings; full-catalog hashes also match"
+    },
+    {
+      "attempt": "advisory comparison",
+      "result": "local comparison refused comparing current info+warning scope to a prior warning-only scope",
+      "resolution": "all current severities checked for critical findings, three warning groups/counts compared exactly, four informational groups recorded separately without claiming a prior info comparison"
+    },
+    {
+      "attempt": "backup mount read",
+      "result": "sandbox could not access DiskManagement",
+      "resolution": "same read-only check completed with approved local filesystem access; no drive write"
+    }
+  ],
+  "private_observation_sha256": {
+    "Access-applications-private.json": "e5367ebbd322214daf36cffb4f9c37fc8bd33387407d8964505adb596c14d787",
+    "Access-temporary-inventories.json": "25b4b0907cb780904f123066428881c301decb1e458b540014b58a91220d10f2",
+    "Cloudflare-authority.json": "101d015d9653440d6f973fc4a7dcbdfdba0eefbb5b53f49d7b6bde6b2c522fd3",
+    "Cloudflare-current-private.json": "6f7fbd05a115256f84065163b8e2fd83fac130782f4e40d46277e50f9e8b3bac",
+    "Edge-current-private.json": "63cf92d90b9db6b1a1c6bfc52d8a7bcaffccd0f998794844cda02d799e83518e",
+    "Supabase-authority-current.json": "5cbec57b1960400acfe63baac52e25cc51eea97893491c22f7b3ffe973cf1eef",
+    "catalog-current-private.json": "707206bc036148624e83bb14ed212f7850f9c78ab216402c75e149dadf669afd",
+    "catalog-first-attempt-private.json": "2dec1319d01f6a0957ed6a34614cb962bbc3cb5096fdcb8b1fa7f4ef802ba502",
+    "comparisons-and-recovery-private.json": "ffe70415f939aaafbcd91b11b07faa7394dc90804aa8c85f4292079e3ec3d4b6",
+    "database-current-private.json": "6a3be4cf4043457a2d69fe837c592e0264071a9c9beffb95b77697737ac720fd",
+    "finish-readonly.py": "65ea2b97b266d7301b3e9ae1fdfe32fa239b051c3bbe139cf188ad7986194fcd",
+    "issues-current-private.json": "91afcef651d00735e932b09e66203408f9fbca6d96e88aa18261b33c516e2f14",
+    "ledger-current-private.json": "6e2f2827d2423bd6e5f4d5d2852fd346fa8aa9bbd3f9728255f3551fd2382d8f",
+    "production-current-private.json": "b489e8017cdc726cb80e4619885d00b80bb53c8dd1bbd451fb771c7120a58cff",
+    "provider-readers.py": "4a4f451af4e284e366f50ea4874eff31f0ab76a629e06e3f835ee60e58580416",
+    "qualified-query-projections-private.json": "ee963a9e16b5e7bed08d42305d4a975a365e5d2478cd12ba95add908054e6f86",
+    "queries-private.json": "a3a24abf3ba5961cc7e9b182fde1156dbe2b7c8f1c2bd1e444d9ce5b33b8430f",
+    "record-review.py": "efccc0ac822e22a4049d7ad851f291f54864d5651757b6d4b31fd30a0c463feb",
+    "review-attempts-private.json": "61ed54b8783a11fc55fca40875b97cbfe331b9fcfb27ff5c0a9ed72dd4c85c46",
+    "session-guard-bodies-current-private.json": "16f27d715dae918dabc798067fe2e8596849a29f7bb5c6713bd676acccbb8988",
+    "session-guards-current-private.json": "b10686a9b5334275eba3bcdb700e6b7cd2b0fa0b5a047c7aa5f3f7ffe2bc75c2"
+  },
+  "verification": {
+    "current_read_only_comparisons": "passed",
+    "public_production_integrity": "passed",
+    "documentation_and_source_scan": {
+      "final_bytes_checked": true,
+      "files": 3,
+      "findings": 0,
+      "read_errors": 0,
+      "escapes": 0
+    },
+    "new_product_or_database_tests_run": 0,
+    "existing_local_product_results_not_recounted": true
+  },
+  "actual_managed_product_acceptance_qualified": false,
+  "whole_coordinated_operator_complete": false,
+  "hosted_changes": {
+    "Supabase": 0,
+    "Edge": 0,
+    "Cloudflare": 0,
+    "QA_reactivated": false,
+    "source_published": false,
+    "backup_drive_written": false,
+    "production_activated": false
+  },
+  "execution_ready": false,
+  "user_outside_chat_action_needed": false,
+  "next": "B05d3c4b: finish composing the single coordinated operator using the completed 14/14 local product flows and the current read-only306 provider/recovery review. Take and bind a fresh original-data recovery capture immediately before the hosted window, then qualify actual managed transport, gateway/provider behavior, protected-preview desktop/phone flows and recovery in B05d3c4c. Keep the original writer deadlines and no-replay behavior. Publication/production acceptance remains B05d3d, final access/health/QA retirement B05d3e. Keep all345 candidates inactive and TREK v5.2.2/native deferred. No outside-chat action is needed for the next operator preparation."
+}

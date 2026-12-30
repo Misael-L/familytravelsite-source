@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '../../../tests/helpers/render';
 import { FamilyRetainedTripCopyDialog } from './FamilyRetainedTripCopyDialog';
+import { guestAwareCopyDialogPort } from './retainedCopyDialogPort';
 const gate = vi.hoisted(() => ({ source: 'http://127.0.0.1:58071', native: false }));
 vi.mock('../../native/platform', () => ({ isNativeApp: () => gate.native }));
 vi.mock('./legacy/data/supabase/env', () => ({ getSupabaseUrl: () => gate.source }));
@@ -12,7 +13,11 @@ vi.mock('./FamilyTripPlanningCopyDialog', () => ({
         e.currentTarget.textContent = 'Planning request refused';
       }}
     >
-      {port ? 'Removal retained copy' : 'Planning retained copy'}
+      {port === guestAwareCopyDialogPort
+        ? 'Guest retained copy'
+        : port
+          ? 'Removal retained copy'
+          : 'Planning retained copy'}
     </button>
   ),
 }));
@@ -77,6 +82,44 @@ it('keeps the existing native route even when all newer local flags are present'
   gate.native = true;
   vi.stubEnv('VITE_FAMILY_REMOVAL_COPY_JOURNAL_QUALIFICATION', 'local-journal-v2');
   vi.stubEnv('VITE_FAMILY_REMOVAL_COPY_WORKSPACE_QUALIFICATION', 'local-workspace-v2');
+  show();
+  expect(screen.getByText('Existing retained copy')).toBeInTheDocument();
+});
+
+const enableGuests = () => {
+  vi.stubEnv('VITE_FAMILY_TRIP_PEOPLE_QUALIFICATION', 'local-read-v1');
+  vi.stubEnv('VITE_FAMILY_GUEST_COPY_QUALIFICATION', 'local-original-v3');
+  vi.stubEnv('VITE_FAMILY_REMOVAL_COPY_JOURNAL_QUALIFICATION', 'local-journal-v2');
+  vi.stubEnv('VITE_FAMILY_REMOVAL_COPY_WORKSPACE_QUALIFICATION', 'local-workspace-v2');
+};
+it('selects guest-aware copying only with truthful complete local admission', () => {
+  enableGuests();
+  show();
+  expect(screen.getByText('Guest retained copy')).toBeInTheDocument();
+  expect(guestAwareCopyDialogPort.enabled()).toBe(true);
+});
+it.each([
+  'VITE_FAMILY_GUEST_COPY_QUALIFICATION',
+  'VITE_FAMILY_TRIP_PEOPLE_QUALIFICATION',
+  'VITE_FAMILY_REMOVAL_COPY_WORKSPACE_QUALIFICATION',
+])('selected V3 with invalid %s never falls back to an older writer', (flag) => {
+  enableGuests();
+  vi.stubEnv(flag, 'unexpected');
+  show();
+  expect(screen.getByText('Guest retained copy')).toBeInTheDocument();
+  expect(guestAwareCopyDialogPort.enabled()).toBe(false);
+  expect(screen.queryByText('Removal retained copy')).not.toBeInTheDocument();
+});
+it('selected V3 remains closed for a hosted source', () => {
+  enableGuests();
+  gate.source = 'https://example.invalid';
+  show();
+  expect(screen.getByText('Guest retained copy')).toBeInTheDocument();
+  expect(guestAwareCopyDialogPort.enabled()).toBe(false);
+});
+it('V3 does not widen the native route', () => {
+  enableGuests();
+  gate.native = true;
   show();
   expect(screen.getByText('Existing retained copy')).toBeInTheDocument();
 });

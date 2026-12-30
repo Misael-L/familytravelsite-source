@@ -1,0 +1,94 @@
+{
+  "format": "family.current343-fresh-recovery.v1",
+  "source_commit": "a7e33e20ddd1f2cdc9ab8062b7b2713fa61f9f43",
+  "status": "fresh343_capture_and_offline_recovery_qualified_managed_pending",
+  "backup_consent": {
+    "prior_automatic_review_block_resolved": true,
+    "approval_basis": "User replied Great! Continue immediately after the specific full database/Auth/private-media backup request for the existing backup parent.",
+    "approval_applied": true,
+    "further_in_chat_approval_pending": false
+  },
+  "capture": {
+    "schema": 343,
+    "destination": "/Volumes/FamilyTravel Backup/pre-files249-cutover-20261204/recovery-4a739e5fc1ffbbd12d0a0f288cf1ab4d",
+    "database_dump_sha256": "51a95e7aa1e9b6be9d99afcbc9eafb6d8a6ab308111fe6cb005cd49e33453d81",
+    "verified_objects": 77075,
+    "recorded_media_bytes": 30091770717,
+    "read_only": true,
+    "independent_catalog_unchanged": true,
+    "CLI_credential_cleared": true,
+    "previous_generations_preserved": true,
+    "previous_checkpoint_receipts_preserved": 121,
+    "roles_and_database_settings_from_same_snapshot": true
+  },
+  "recovery": {
+    "cold343": true,
+    "baseline": 343,
+    "target": 345,
+    "migrations": [
+      {
+        "schema": 344,
+        "forced_failure_atomic": true,
+        "unused_return_exact": true,
+        "originals_preserved": true
+      },
+      {
+        "schema": 345,
+        "forced_failure_atomic": true,
+        "unused_return_exact": true,
+        "originals_preserved": true
+      }
+    ],
+    "full_chain_return": [
+      345,
+      344
+    ],
+    "full_chain_reinstall": [
+      344,
+      345
+    ],
+    "preservation_phases": 15,
+    "all_original_columns_duplicates_Auth_sequences_roles_and_settings_preserved": true,
+    "private_media": {
+      "objects": 77075,
+      "bytes": 30091770717,
+      "every_original_written_and_reread": true,
+      "metadata_bijection": true,
+      "peak_detached_file_bytes": 189878371,
+      "bulk_Storage_HTTP_restore_qualified": false
+    },
+    "owned_fixture_removed": true,
+    "temporary_raw_SQL_absent": true,
+    "protected_containers": 286,
+    "protected_volumes": 141,
+    "source_files": 412,
+    "original306_replay": false,
+    "managed_platform_restore_qualified": false,
+    "post_use_downgrade_qualified": false
+  },
+  "freshness": {
+    "snapshot_exported_at": "2026-12-18T07:58:29.432498+00:00",
+    "checked_at": "2026-12-18T08:12:26.920614+00:00",
+    "age_seconds_at_verification": 837.488116,
+    "maximum_reuse_seconds": 21600,
+    "live_rows_after_capture_claimed_identical": false
+  },
+  "preserved_proof_packet": {
+    "destination": "/Volumes/FamilyTravel Backup/pre-files249-cutover-20261204/recovery-4a739e5fc1ffbbd12d0a0f288cf1ab4d/qualified-recovery343",
+    "files": 30,
+    "bytes": 238882,
+    "manifest_sha256": "e17409ea920924002f2b6d87421df5fa391afb97ecc7d8542a9b7e3bb8a3d07f"
+  },
+  "all464_qualified_flow_sources_unchanged": true,
+  "new_application_operator_or_browser_source_changes": false,
+  "actual_current343_original_constructed": false,
+  "actual_managed_entrypoint_exercised": false,
+  "managed_lifecycle_qualified": false,
+  "source_published": false,
+  "hosted_business_or_configuration_changes": false,
+  "QA_reactivated": false,
+  "execution_ready": false,
+  "user_manual_action_required": false,
+  "user_in_chat_approval_required": false,
+  "next": "B05d3c4c2b: prepare and qualify the fresh current343 original invocation using the existing typed owners and this exact newly captured/rehearsed recovery point, then readmit current source and frozen App artifact before the bounded hosted four-cohort/fourteen-flow window. Refresh owner/provider/native preimages at admission time; use the exported-snapshot timestamp for the existing six-hour recovery freshness limit. The backup consent is resolved and no outside-chat action is needed. Current managed entrypoint acceptance, publication and production activation remain pending. Preserve every original failure, all lifetimes and earlier backups. TREK v5.2.2 remains deferred."
+}

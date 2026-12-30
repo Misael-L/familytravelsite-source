@@ -1,0 +1,211 @@
+{
+  "format": "family.b05c5c2b2b2b1-cover-export335-local.v1",
+  "unit": "B05c5c2b2b2b1",
+  "date": "2026-12-10",
+  "status": "local_tested",
+  "source_commit": "0bf7f7bcf8db2645d4658545a6440d04282e78f1",
+  "execution_branch": "codex/fx-export-recovery",
+  "active_worktree": "/Users/Misael/.codex/worktrees/family-fx-export-recovery/FamilyTravelSite",
+  "local_schema": 335,
+  "production_schema_last_qualified": 306,
+  "archive_schema_version": 22,
+  "financial_format": "family.financial-export.v19",
+  "new_migrations": 1,
+  "new_installation_tables": 1,
+  "new_functions": 8,
+  "changed_SQL_integrations": 1,
+  "source_sha256": {
+    "supabase/functions/dispatch-family-exports/guards.test.ts": "c57d03dbadedb374a92ff19742890323ed6b05c4bae885b5cbc015abcf1880a8",
+    "supabase/functions/dispatch-family-exports/guards.ts": "ae72cec0fdb36044e7ff7f72245c69fb4aef584559c56182549170cc536821c4",
+    "supabase/migrations/20261210173320_family_trip_external_cover_exports.sql": "d854299875e3b1b1d2d146201500348aaafec9c88d2b2559cdd271dec192645f",
+    "supabase/rollback_family_trip_external_cover_exports.sql": "509dd14bca7e305ea7c77104afcad18a8ada793d26a39493118e6d84b21da637",
+    "supabase/tests/external_cover_export335_artifacts.mjs": "18f66f19a90f656851e520318dc7ec525ba03e9d6708909c38553e1ae7e6a53e",
+    "supabase/tests/external_cover_export335_contract.py": "79fc43b8a91042c9fae1b8637b6577f77b68c9179eea624c811dc8cbf553cd27",
+    "supabase/tests/external_cover_export335_qualification.py": "25d44921d3072e221d30514830f8c32cafa8ab2903a82087fb09346dc29aac2b"
+  },
+  "predecessor_evidence": {
+    "path": "/Users/Misael/.codex/worktrees/family-fx-export-recovery/FamilyTravelSite/docs/family-integration/evidence/trek-521/b05c5c2b2b2a-external-cover334-local.json",
+    "sha256": "b2d2a2285dec5615de5fea2adbd270495e663f49ca8e15e341f9d65deec9d580"
+  },
+  "architecture": [
+    "A new preserve-only export22 includes every prior business/identity/header/private-cover/link section and five explicit provider-cover sections: current references, immutable provider facts, exact role URLs, requester-owned v2 originals and privacy-safe peer references. The global provider cache is not a Family catalogue. Only current references and the visible history closure select facts; peer-only cancelled selections, unused global facts and foreign Family history stay out.",
+    "Own v2 rows preserve every typed original, provider/private previous/result FK, command and cover observation hash, original session and terminal acknowledgement fields. Other actors expose only limited references; cancelled peer references carry no chosen fact/URL, private command hash, actor Auth ID or original session. Immutable metadata hashes permit exact original reconstruction without duplicating provider data in every history row.",
+    "The private row producer streams and bounds the extension to8MiB before JSON aggregation; the existing complete-snapshot and encoded-artifact8MiB limits remain. UTC and exact decimal revision strings preserve digest inputs. A service-only build_family_export_v6 validates a live22 lease and repeatable-read transaction before invoking the pinned common collector. The worker routes22 to that builder and preserves1\u201321 routing; unknown23 still refuses.",
+    "The new manager/MFA-scoped request remains closed to application execution. Only the service builder receives a grant; raw helpers and installation state stay private, with forced RLS/no table privileges. No existing application permission is removed. Request use marks an immutable one-way installation record. The unused reverse checks installed routine source/owner/ACL/config and private installation metadata, restores the pinned334 collector, and refuses once22 evidence exists.",
+    "Existing21 artifacts stay byte-identical and downloadable by their requester. New provider/v2 state causes old21 construction to fail permanently with unsupported_schema_version rather than silently omit it. New22 archives preserve exact current, copied and trashed cover references without image download, rehosting, tracking replay, bearer activation or command replay."
+  ],
+  "restore_policy": {
+    "format": "family.external-cover-export-policy.v1",
+    "mode": "preserve_only",
+    "command_history": "requester_owned",
+    "other_history": "redacted_family_references",
+    "provider_facts": "referenced_only",
+    "external_images": "not_downloaded_or_rehosted",
+    "provider_tracking": "not_replayed",
+    "restore": "no_replay_or_cover_activation",
+    "replay_allowed": false,
+    "cover_activation_allowed": false,
+    "external_fetch_allowed": false
+  },
+  "validation": {
+    "actual_SQL_Auth_compiled_Edge_Storage_checks": 26,
+    "checks": [
+      "exact334_without_original_Auth_Family_or_Storage_data",
+      "queued_export_refuses_install_before_any_partial_change",
+      "failed_install_is_atomic",
+      "changed_predecessor_authority_refuses_install",
+      "only_common_collector_changes_and_eight_closed_extension_functions_are_added",
+      "failed_unused_return_is_atomic",
+      "unused_return_refuses_function_authority_drift",
+      "unused_return_restores_exact334_and_existing_artifact_bytes",
+      "reinstallation_preserves_exact_object_contract",
+      "new_installation_is_private_forced_RLS_and_no_browser_can_build_or_request22",
+      "raw_provider_history_helpers_are_not_application_APIs",
+      "real_anonymous_foreign_child_AAL1_and_service_role_cannot_request22",
+      "actual_compiled_worker_refuses_legacy21_instead_of_omitting_new_records",
+      "compiled22_owner_peer_and_foreign_archives_have_complete_sections_and_counts",
+      "provider_fact_closure_includes_current_history_and_own_cancel_but_not_peer_cancel_unused_or_foreign",
+      "own_exact_originals_and_peer_cancellation_redaction_are_preserved",
+      "current_and_Trash_and_copy_references_preserve_fact_identity",
+      "private_file_registry_and_original_bytes_survive_provider_export",
+      "independent_byte_audit_reconstructs_fact_hashes_original_commands_observations_and_exact_FK_closure",
+      "real_signer_refuses_other_manager_and_foreign_access_to_requester_originals",
+      "streamed_extension_refuses_oversize_before_JSON_aggregation_and_rolls_back_capacity_rows",
+      "export_generation_and_delivery_never_mutate_source_business_or_original_rows",
+      "used_return_refuses_the_exact_evidence_guard_without_changing_existing_archives",
+      "all_temporary_grants_retired_baseline_permissions_preserved_and_sessions_zero",
+      "security_advisers_add_no_findings",
+      "all_frozen_sources_and_protected_source_metadata_are_unchanged"
+    ],
+    "worker_guard_tests": 12,
+    "strict_worker_and_test_TypeScript": true,
+    "independent_archive_audits": {
+      "complete": true,
+      "documents": 3,
+      "results": [
+        {
+          "facts": 4,
+          "renditions": 8,
+          "own_originals": 8,
+          "peer_references": 2
+        },
+        {
+          "facts": 4,
+          "renditions": 8,
+          "own_originals": 2,
+          "peer_references": 8
+        },
+        {
+          "facts": 1,
+          "renditions": 2,
+          "own_originals": 1,
+          "peer_references": 0
+        }
+      ],
+      "external_calls": 0,
+      "replay_admission": false
+    },
+    "real_owner_peer_foreign_MFA": true,
+    "requester_download_isolation": true,
+    "atomic_install_and_unused_return": true,
+    "existing21_bytes_preserved": true,
+    "used_return_refused": true,
+    "synthetic_capacity_rows_rolled_back": 2200,
+    "capacity_scope": "valid typed capacity-only cancellation originals materialized under the owned SQL operator; not an authentication test",
+    "temporary_grants_retired": 11,
+    "preexisting_lifecycle_grants_preserved": true,
+    "synthetic_sessions_remaining": 0,
+    "security_advisers_before": 1,
+    "security_advisers_after": 1,
+    "protected_containers": 286,
+    "cleanup_complete": true
+  },
+  "actual_local_service_proof": {
+    "path": "/private/tmp/family-cover-export335-08dc849d93261ff0/proof.json",
+    "sha256": "6ad9ca04052334906ccf8eec904f43a9f96319648aaa5f72965f5022aada947c"
+  },
+  "object_contract": {
+    "path": "/private/tmp/family-cover-export335-08dc849d93261ff0/new-object-contract.json",
+    "sha256": "db7b30ff370b37fb722e441dec1624c01be174d241508c2d3c844ec48125cdc7"
+  },
+  "object_contract_sha256": "a3914bd1b81de5b405144275c65ad5319fbbda29bff53371227fcd9290119d58",
+  "bundled_eszip_sha256": {
+    "dispatch-family-exports": "ed70f757149b65eaee071ced99f64aefe21bbec067196285dd4785d5d29220e4",
+    "get-family-export-download": "8d1865de42fc3ec1f00e1c4e45bb48787d7f54127fe5e82e900555860ef94d43"
+  },
+  "artifact_audit_proof": {
+    "path": "/private/tmp/family-cover-export335-08dc849d93261ff0/artifact-audit-proof.json",
+    "sha256": "44af67d89035337061a1dcbd0d30cc29bee94b05f2cf632b39dcd579eb529eb8"
+  },
+  "synthetic_archives": [
+    {
+      "path": "/private/tmp/family-cover-export335-08dc849d93261ff0/artifact22-0.json",
+      "sha256": "d1656732e33f5f2989b46f44804f851a412e5788915102f0a748073d23992fdf"
+    },
+    {
+      "path": "/private/tmp/family-cover-export335-08dc849d93261ff0/artifact22-1.json",
+      "sha256": "916deda3de8ec6bcb26804ff3b1492bfc8218bb20c38dcd92d632364078817f7"
+    },
+    {
+      "path": "/private/tmp/family-cover-export335-08dc849d93261ff0/artifact22-2.json",
+      "sha256": "16a72518b4e3e7ab76484402c9d0b04fbe43b030fe580ce522314a31c5096071"
+    }
+  ],
+  "validation_logs": {
+    "actual_services": {
+      "path": "/private/tmp/cover-export335-qualified-final.log",
+      "sha256": "f698c7333993f30d69073c432b6311ee2b9b32171574ee4db0d04520f51d3597"
+    },
+    "worker_guards": {
+      "path": "/private/tmp/cover-export335-worker-guards.log",
+      "sha256": "9a6ea40b90111701b8302ab6342c4dce0d3f816e02acb547f3055fd88d07310f"
+    },
+    "strict_TypeScript": {
+      "path": "/private/tmp/cover-export335-worker-ts.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source_scan": {
+      "path": "/private/tmp/family-cover-export335-code-source-scan.json",
+      "sha256": "1fcf2ff70f6179be9784aba9112e998f5507aa6e3542556772817ef9c900fd43"
+    },
+    "before_advisers": {
+      "path": "/private/tmp/family-cover-export335-08dc849d93261ff0/before-advisers-private.json",
+      "sha256": "8f3f0825a262b9da1dbc41650c78f8dc2ccfa7ad762490a28f2a355bcadf7fe9"
+    },
+    "after_advisers": {
+      "path": "/private/tmp/family-cover-export335-08dc849d93261ff0/after-advisers-private.json",
+      "sha256": "8f3f0825a262b9da1dbc41650c78f8dc2ccfa7ad762490a28f2a355bcadf7fe9"
+    }
+  },
+  "limitations": [
+    "B05c5c2b2b2b remains in progress. This qualifies the complete database/compiled-worker/archive format, not the website strict reader, Settings hook, SDK fence or user-facing delivery controls.",
+    "The independent Node audit checks provider facts, original/observation hashes, FK closure, privacy shapes and preserve-only policy against actual downloaded bytes. It is a targeted test audit, not the complete strict browser reader or its predecessor business-graph validation.",
+    "The new reader must validate merged v1/v2 cover history and current selection. Existing metadata20 terminal checks consider only v1 commits and can reject a valid later v2 replacement. Preserve the original22 bytes, exact command reconstruction and all predecessor sections; do not add caller-controlled validation bypasses.",
+    "The archive policy forbids command replay, cover activation, external fetch/rehosting and provider tracking replay. No client save/picker/creation/inspected-upload Edge integration or durable tracking is enabled by this unit.",
+    "No live provider call, hosted Supabase migration, Edge deployment, source publication, Cloudflare activation or backup-drive write occurred. Production remains last-qualified306;307\u2013335 are local."
+  ],
+  "source_published": false,
+  "hosted_calls": false,
+  "live_provider_calls": false,
+  "production_changed": false,
+  "execution_ready": false,
+  "website_controls_enabled": false,
+  "strict_website_reader_qualified": false,
+  "TREK_522_deferred": true,
+  "superseded_attempts": [
+    {
+      "proof": {
+        "path": "/private/tmp/family-cover-export335-2868cb6e6aa11e87/proof.json",
+        "sha256": "e17ab9efd538f402002041c17492fdcb09d6267cfffb81427c0cc2141dde4126"
+      },
+      "failure": {
+        "path": "/private/tmp/family-cover-export335-2868cb6e6aa11e87/failure-private.log",
+        "sha256": "3e4265198bb55290dcef802c97fe1d8ffc75622905bde52770d44bb6e5ffd151"
+      },
+      "checks": 23,
+      "qualified": false,
+      "cleanup_complete": true,
+      "reason": "All archive/privacy/hash/capacity checks passed. The final fixture retired two pre-existing lifecycle grants instead of restoring the baseline. The corrected fixture tracks only grants it adds; final fresh qualification preserves the complete installed catalog and retires11 temporary additions."
+    }
+  ]
+}

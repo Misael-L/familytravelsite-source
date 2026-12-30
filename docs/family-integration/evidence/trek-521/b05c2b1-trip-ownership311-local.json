@@ -1,0 +1,146 @@
+{
+  "format": "family.b05c2b1-trip-ownership311-local.v1",
+  "date": "2026-12-09",
+  "status": "local_tested",
+  "scope": "Closed database ownership foundation only. No public member/guest/handover command, roster UI or write admission is added.",
+  "production": {
+    "changed": false,
+    "schema": 306,
+    "staged_migrations": [
+      307,
+      308,
+      309,
+      310,
+      311
+    ],
+    "QA_reactivated": false,
+    "source_published": false,
+    "Cloudflare_activated": false,
+    "Edge_deployed": false
+  },
+  "read_only_hosted_observation": {
+    "trips": 99,
+    "same_Family_creators": 99,
+    "creators_on_traveler_roster": 97,
+    "missing_creators": 0,
+    "archived_creators": 0,
+    "limit": "Aggregate metadata/integrity observation only. No original-data schema311 migration/recovery or production acceptance."
+  },
+  "decision": {
+    "selected": "Sparse explicit ownership relation separate from immutable authorship; canonical same-Family creator is the default when no explicit assignment exists.",
+    "rationale": "Keeps historical authorship and existing Trip serialization intact, while allowing responsibility to change. Avoids filling a new table with duplicate creator defaults or inventing handover history.",
+    "alternatives": [
+      {
+        "option": "Reuse created_by_person_id for handover",
+        "tradeoff": "Erases original authorship and changes the meaning of history; rejected."
+      },
+      {
+        "option": "Add owner_person_id to the Trip header",
+        "tradeoff": "Viable relational design, but changes the whole-header serialization used by already retained Copy observations and existing exports. Separate responsibility keeps those contracts stable."
+      },
+      {
+        "option": "Require the owner to attend the Trip",
+        "tradeoff": "Conflates responsibility with attendance; existing creators include nontravelers. Family membership and current action policy govern authority separately."
+      }
+    ],
+    "guest_identity": "No guest inference from an unlinked Person or from Family role. Trip-scoped guest identity is B05c2b2.",
+    "default": "Unknown creator remains unassigned. No first-traveler promotion. No default assignment row is fabricated."
+  },
+  "implementation": {
+    "migration": "20261209185057",
+    "predecessor": 310,
+    "target": 311,
+    "new_tables": [
+      "public.trip_owners"
+    ],
+    "new_columns_on_existing_tables": 0,
+    "new_public_RPC": 0,
+    "new_application_grants": 0,
+    "private_helpers": 5,
+    "existing_routines_changed": [
+      "public.build_family_export_v1(uuid)"
+    ],
+    "owner_relation": "One explicit same-Family Person assignment per Trip. Separate from authentication, Family membership, authorship and attendance.",
+    "author_reference": "Retain the existing FK name; use a same-Family composite creator FK with RESTRICT and a reverse index. Authorship changes are refused. Archiving/anonymizing a retained Person is distinct from physically deleting its historical identity.",
+    "assignment_validation": "Current linked, unarchived Person with active non-guest Family membership; lock Trip and eligibility rows. Later suspension is permitted and never grants ownership-based access.",
+    "observation": "Use existing Trip lock/revision and governed audit when an explicit assignment changes. No model backfill or initial business-row mutation.",
+    "table_access": "Forced RLS and no privileges for PUBLIC/anon/authenticated/service_role. All five private helpers are closed to application roles.",
+    "export": "Empty explicit assignment relation preserves export18. An explicit assignment refuses older export generation permanently as unsupported_schema_version before an incomplete artifact can be emitted.",
+    "guarded_return": "Exact311 only; no pending exports, authority/helper/collector drift or explicit assignments. Restore exact310 routines and prior creator FK without rewriting any business row."
+  },
+  "validation": {
+    "genuine_service_checks": 31,
+    "checks": [
+      "exact310_without_original_accounts_Families_or_assignments",
+      "cross_Family_creator_refuses_forward_atomically",
+      "collector_authority_refuses_forward_atomically",
+      "roster_definition_refuses_forward_atomically",
+      "application_install_and_failed_forward_leave_exact310",
+      "exact311_adds_five_private_helpers_only_changes_existing_collector",
+      "migration_does_not_backfill_inferred_assignments_or_touch_original_business_data",
+      "creator_is_default_but_first_traveler_is_never_promoted",
+      "all_application_roles_closed_on_table_and_helpers",
+      "table_has_forced_RLS_and_two_validated_Family_FKs",
+      "drifted_or_failed_empty_return_preserves_exact311",
+      "unused_return_restores_all_prior_routines_and_business_rows",
+      "raw_SQL_roles_cannot_read_ownership_or_call_internal_lookup",
+      "real_REST_does_not_expose_ownership_table_to_any_client",
+      "authorship_is_immutable_same_Family_and_survives_Person_delete_attempt",
+      "pre_migration_Copy_observation_survives_model_install",
+      "reviewed_pre_migration_Copy_commits_numbered_EUR_plan_with_creator_default",
+      "pending_export_prevents_empty_return",
+      "empty_assignment_model_keeps_genuine_export18_worker_and_download_compatible",
+      "target_has_no_traveler_attendance_or_trip_management_power",
+      "foreign_unlinked_guest_or_wrong_scope_assignment_refused",
+      "return_never_drops_a_new_assignment_in_its_transaction",
+      "explicit_nontraveler_owner_is_separate_from_authorship_and_attendance",
+      "ownership_change_advances_existing_Trip_revision_without_new_permissions",
+      "explicit_owner_cannot_be_erased_or_retargeted",
+      "used_return_preserves_assignment_and_business_originals",
+      "old_committed_Copy_retry_and_recovery_survive_responsibility_change",
+      "explicit_assignment_refuses_incomplete_legacy_export_without_artifact",
+      "private_original_bytes_survive_install_copy_and_assignment",
+      "no_new_security_advisor_findings",
+      "tested_sources_and_migration_inventory_unchanged"
+    ],
+    "http_calls": 35,
+    "private_proof_sha256": "87c22deccd6e6009c6a52fd0fea20678e3de7367501c380f61e88cb7b2eeb7b0",
+    "genuine_export18_sha256": "a7bdf5cdbc8e39ae031a1ee9ebb7e10726938b4956a2b4b05ce5a18e9a93cb37",
+    "security_advisors": {
+      "before": 1,
+      "after": 1,
+      "new": 0
+    },
+    "owned_services_retired": true,
+    "protected_containers_preserved": 286,
+    "backend_carryover": "Unchanged validator passes: immutable120, committed21, local22 patches and additions127. No backend source/provenance metadata changed.",
+    "source_scan": {
+      "exact_changed_files": 6,
+      "unreviewed_findings": 0,
+      "private_commit_receipt_binds_final_scan": true
+    },
+    "scope": "Synthetic local PostgreSQL17.12, Auth/TOTP, REST, private Storage and export worker. No claims of full public command/session-race or compiled website acceptance.",
+    "TypeScript": "No TypeScript or generated types changed; no redundant TypeScript run claimed."
+  },
+  "unaccepted_attempts": {
+    "promoted": false,
+    "retained_privately": true,
+    "reasons": [
+      "Missing SQL token separator in a negative test",
+      "Audited-author deletion reached the existing append-only audit guard; replaced by a sentinel isolating the new author FK"
+    ]
+  },
+  "limits": [
+    "No public owner transfer, member mutation, guest creation/retirement or owner roster projection is enabled.",
+    "Versioned preservation of explicit ownership is still required in B05c2c; this schema cannot be promoted on its own.",
+    "Eligibility/session races, observed commands, retry/cancellation journal and review authority remain B05c2b3 qualification.",
+    "No original-data rehearsal, source publication, production deployment or compiled311 acceptance."
+  ],
+  "next": "B05c2b2 canonical Trip guest identity and retained participation; then B05c2b3 observed member/guest/ownership commands. Public write admission waits for B05c2c export/recovery and B05c2d website qualification. B05c3–c6/B05d precede B06; TREK v5.2.2/native acceptance remain deferred.",
+  "source_parent": "d0381b969b1def0b2d5d8fff3161130f08f81a4f",
+  "source_sha256": {
+    "supabase/migrations/20261209185057_family_trip_ownership_model.sql": "20a0f2b5d727a57163208e23937235698ecb9ac8c32b0f2dce331e45e0271161",
+    "supabase/rollback_family_trip_ownership_model.sql": "b4f5a2fd0e9266cd9ed9f7e087daef27a797e1d926e6a0319050b754e8f63b6b",
+    "supabase/tests/trip_ownership311_qualification.py": "c0c53174d1900d7d0cf08a897e6f6413fcd21ea93958f832916a6fe92d59cb23"
+  }
+}

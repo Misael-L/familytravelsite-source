@@ -256,13 +256,11 @@ export async function createTripProposal(input: CreateTripProposalInput): Promis
   return parseRpcResult(data)
 }
 
-/** Hub Duplicate: copy source hub envelope into a new submitted proposal. */
-export async function duplicateTrip(sourceTripId: string): Promise<CreateTripProposalResult> {
-  const { data, error } = await getSupabaseBrowserClient().rpc('duplicate_trip', {
-    p_source_trip_id: sourceTripId,
-  })
-  if (error) throw error
-  return parseRpcResult(data)
+/** @deprecated Proposal-only duplication has no retained original or replay-safe outcome. */
+export async function duplicateTrip(_sourceTripId: string): Promise<CreateTripProposalResult> {
+  const error = new Error('Open Copy Trip and review the plan before saving a copy.')
+  error.name = 'TripCopyOriginalRequiredError'
+  throw error
 }
 
 export async function updateTripProposal(input: UpdateTripProposalInput): Promise<CreateTripProposalResult> {

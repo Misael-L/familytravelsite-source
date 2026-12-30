@@ -1,6 +1,8 @@
 import type { TranslationStrings } from '../types';
 
 const dashboard: TranslationStrings = {
+  'dashboard.confirm.copy.guest.people':
+    'Aile üyeleri bağlantılı kalır. Her misafir yeni gezi için ayrı kopyalanır. Katılım ve rezervasyonlardaki yolcular korunur.',
   'dashboard.confirm.copy.removal.omits':
     'Kişisel atamalar, makbuzlar, ödemeler, yol gezisi rotaları, turlar ve Günlük.',
   'dashboard.confirm.copy.removal.history':

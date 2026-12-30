@@ -20,17 +20,17 @@ import {
   type CompleteTripV4Expected,
 } from './completeTripV4';
 import { expenseSnapshotCompanions } from './exactExpenseProjection';
-const dataSchema = coherentTripDataSchema
+export const completeTripV5DataSchema = coherentTripDataSchema
   .extend({
     companions: completeTripCompanions.omit({ expenses: true, shares: true, payers: true }).strict(),
     expenses: z.unknown().transform(parseExpenseSnapshot),
   })
   .strict();
-const schema = completeTripEnvelopeBase
+export const completeTripV5Schema = completeTripEnvelopeBase
   .extend({
     format: z.literal('family.offline-trip.v5'),
     producer: z.literal('family-web/complete-trip-v5'),
-    data: dataSchema,
+    data: completeTripV5DataSchema,
     capabilities: completeTripEnvelopeBase.shape.capabilities.extend({
       coldRead: z.literal(true),
       coherentStays: z.literal(true),
@@ -42,8 +42,8 @@ const schema = completeTripEnvelopeBase
       .strict(),
   })
   .strict();
-export type CompleteTripV5Data = z.infer<typeof dataSchema>;
-export type CompleteTripV5 = z.infer<typeof schema>;
+export type CompleteTripV5Data = z.infer<typeof completeTripV5DataSchema>;
+export type CompleteTripV5 = z.infer<typeof completeTripV5Schema>;
 function compatible(data: CompleteTripV5Data) {
   const { expenses, ...other } = data;
   return { ...other, companions: { ...other.companions, ...expenseSnapshotCompanions(expenses) } };
@@ -51,8 +51,8 @@ function compatible(data: CompleteTripV5Data) {
 export function deriveCompleteTripV5(data: CompleteTripV5Data) {
   return deriveCompleteTripV4(compatible(data));
 }
-async function checked(raw: unknown, scope: CompleteTripV4Expected['scope']) {
-  const data = dataSchema.parse(raw),
+export async function checkedCompleteTripV5Data(raw: unknown, scope: CompleteTripV4Expected['scope']) {
+  const data = completeTripV5DataSchema.parse(raw),
     e = data.expenses;
   if (canonicalTripJson(data) !== canonicalTripJson(raw)) throw new Error('Lossy complete Trip v5 data');
   if (
@@ -67,7 +67,7 @@ async function checked(raw: unknown, scope: CompleteTripV4Expected['scope']) {
     validated = await checkedCoherentTripData(v4, scope);
   return { data, v4, derived: validated.derived };
 }
-function revisions(
+export function completeTripV5Revisions(
   d: CompleteTripV5Data,
   v4: ReturnType<typeof compatible>,
   derived: ReturnType<typeof deriveCompleteTripV4>
@@ -100,7 +100,7 @@ function revisions(
 }
 export async function serializeCompleteTripV5(c: CompleteTripV4Capture): Promise<CompleteTripV5> {
   boundCompleteTrip(c);
-  const { data, v4, derived } = await checked(c.data, c.scope);
+  const { data, v4, derived } = await checkedCompleteTripV5Data(c.data, c.scope);
   const body = {
     format: 'family.offline-trip.v5' as const,
     producer: 'family-web/complete-trip-v5' as const,
@@ -123,33 +123,26 @@ export async function serializeCompleteTripV5(c: CompleteTripV4Capture): Promise
     access: { policy: 'recent-read-only-v1' as const, checkedAt: c.verifiedAt },
     data,
     bindings: coherentTripBindings(v4, derived),
-    revisions: revisions(data, v4, derived),
+    revisions: completeTripV5Revisions(data, v4, derived),
     manifests: await completeTripManifests(data),
     media: completeTripMediaManifest(derived),
   };
-  return parseCompleteTripV5(
-    { ...body, digest: (await hashCompleteTrip(body)).sha256 },
-    { ...c, now: c.verifiedAt }
-  );
+  return parseCompleteTripV5({ ...body, digest: (await hashCompleteTrip(body)).sha256 }, { ...c, now: c.verifiedAt });
 }
-export async function parseCompleteTripV5(
-  raw: unknown,
-  expected: CompleteTripV4Expected
-): Promise<CompleteTripV5> {
+export async function parseCompleteTripV5(raw: unknown, expected: CompleteTripV4Expected): Promise<CompleteTripV5> {
   const input = boundCompleteTrip(raw),
-    e = schema.parse(input);
+    e = completeTripV5Schema.parse(input);
   if (canonicalTripJson(e) !== canonicalTripJson(input)) throw new Error('Lossy complete Trip v5 envelope');
   checkCoherentTripOwnership(e, expected);
   const { digest, ...body } = e;
   if (digest !== (await hashCompleteTrip(body)).sha256) throw new Error('Invalid complete Trip v5 digest');
-  const { data, v4, derived } = await checked(e.data, expected.scope);
+  const { data, v4, derived } = await checkedCompleteTripV5Data(e.data, expected.scope);
   for (const [actual, wanted] of [
     [e.bindings, coherentTripBindings(v4, derived)],
-    [e.revisions, revisions(data, v4, derived)],
+    [e.revisions, completeTripV5Revisions(data, v4, derived)],
     [e.manifests, await completeTripManifests(data)],
     [e.media, completeTripMediaManifest(derived)],
   ])
-    if (canonicalTripJson(actual) !== canonicalTripJson(wanted))
-      throw new Error('Invalid complete Trip v5 manifest');
+    if (canonicalTripJson(actual) !== canonicalTripJson(wanted)) throw new Error('Invalid complete Trip v5 manifest');
   return e;
 }

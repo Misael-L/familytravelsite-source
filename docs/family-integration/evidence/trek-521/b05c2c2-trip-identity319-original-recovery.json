@@ -1,0 +1,161 @@
+{
+  "format": "family.b05c2c2-trip-identity319-original-recovery.v1",
+  "date": "2026-12-09",
+  "unit": "B05c2c2",
+  "status": "local_tested",
+  "source_parent": "a3fbb441e48e1729d12318e399f8542f21e8e230",
+  "scope": "Cold original306 PostgreSQL restore, preserved Auth/business/journal columns and staged307–319 atomic apply/failure/unused-return/reapply. Rehydrate every captured media original into bounded detached private scratch and reconcile the complete restored Storage identity set.",
+  "validation": {
+    "original_projections": 428,
+    "original_rows": 308531,
+    "preservation_phases": 54,
+    "migrations": [
+      {
+        "schema": 307,
+        "forced_failure_atomic": true,
+        "unused_return_exact": true,
+        "originals_preserved": true
+      },
+      {
+        "schema": 308,
+        "forced_failure_atomic": true,
+        "unused_return_exact": true,
+        "originals_preserved": true
+      },
+      {
+        "schema": 309,
+        "forced_failure_atomic": true,
+        "unused_return_exact": true,
+        "originals_preserved": true
+      },
+      {
+        "schema": 310,
+        "forced_failure_atomic": true,
+        "unused_return_exact": true,
+        "originals_preserved": true
+      },
+      {
+        "schema": 311,
+        "forced_failure_atomic": true,
+        "unused_return_exact": true,
+        "originals_preserved": true
+      },
+      {
+        "schema": 312,
+        "forced_failure_atomic": true,
+        "unused_return_exact": true,
+        "originals_preserved": true
+      },
+      {
+        "schema": 313,
+        "forced_failure_atomic": true,
+        "unused_return_exact": true,
+        "originals_preserved": true
+      },
+      {
+        "schema": 314,
+        "forced_failure_atomic": true,
+        "unused_return_exact": true,
+        "originals_preserved": true
+      },
+      {
+        "schema": 315,
+        "forced_failure_atomic": true,
+        "unused_return_exact": true,
+        "originals_preserved": true
+      },
+      {
+        "schema": 316,
+        "forced_failure_atomic": true,
+        "unused_return_exact": true,
+        "originals_preserved": true
+      },
+      {
+        "schema": 317,
+        "forced_failure_atomic": true,
+        "unused_return_exact": true,
+        "originals_preserved": true
+      },
+      {
+        "schema": 318,
+        "forced_failure_atomic": true,
+        "unused_return_exact": true,
+        "originals_preserved": true
+      },
+      {
+        "schema": 319,
+        "forced_failure_atomic": true,
+        "unused_return_exact": true,
+        "originals_preserved": true
+      }
+    ],
+    "roles": {
+      "roles": 32,
+      "memberships": 22,
+      "only_local_CLI_expiry_model_excepted": false
+    },
+    "sequences": {
+      "archived_sequences_unchanged": 6
+    },
+    "private_media": {
+      "objects": 77080,
+      "bytes": 30103752465,
+      "every_original_written_and_reread": true,
+      "metadata_bijection": true,
+      "peak_detached_file_bytes": 189878371,
+      "bulk_Storage_HTTP_restore_qualified": false
+    },
+    "identity": {
+      "noncanonical_roster": 0,
+      "no_guest_reclassification": true,
+      "no_invented_management_originals": true
+    },
+    "settings_capture_SQL_executed": true,
+    "backup_tests": 47,
+    "source_boundary_tests": 27,
+    "protected_containers": 286,
+    "owned_target_retired": true,
+    "expanded_private_archive_removed": true,
+    "all_captured_original_columns_and_duplicate_multiplicity_preserved": true
+  },
+  "recovery_settings": {
+    "earlier_capture_unchanged": true,
+    "historical_role_settings_not_captured": true,
+    "separate_read_only306_settings_supplement": true,
+    "supplement_is_not_snapshot_consistent": true,
+    "source_FIX": "Future role exports include role and database-role configurations in the same read-only snapshot. Existing role attributes/memberships remain captured; no credentials are provisioned.",
+    "supplement_sha256": "e2fc599bfe4838cb1788ab2b1075421ff20eeefd6631fd4517e14df5e77e7c96"
+  },
+  "source_boundary": {
+    "new_exclusions": 0,
+    "changed_existing_private_descriptors": 2,
+    "all_prior_other_descriptors_unchanged": true,
+    "website_API_build_source_retained": true
+  },
+  "bindings": {
+    "private_proof_sha256": "53cd9b2f757a457338685765e8999d0430f1d9df0985d6142657959eaa5f5aa0",
+    "database_archive_sha256": "3804d284bc50e238db1833c3a8f21bda900cbaf01ab2e019c518282aca47bdaa",
+    "private_media_manifest_sha256": "e360864327cda07fd66cd5824090ac839f47f86864ae6d84791fde66e4088265",
+    "backup_tests_sha256": "d19875b1c1254ec40d3eeb162999421d9641a3b1c6d6ae0fca6cf4b58eb976c3",
+    "source_boundary_tests_sha256": "cbb6c3698578ca9fc28786aa28fffe0fb397d9086432cb29a1258275cc9f6472",
+    "carryover_sha256": "71d206389463afcd35e13afe4633b1745331c6811ce25a926506ff033a05e734"
+  },
+  "limits": {
+    "managed_platform_restore_qualified": false,
+    "Storage_HTTP_reprovisioning_qualified": false,
+    "project_credentials_reprovisioned": false,
+    "source_role_membership_grantors_reproduced": false,
+    "original_media_rehydrated_one_at_a_time": true,
+    "new_application_admission": false,
+    "execution_ready": false
+  },
+  "hosted": {
+    "writes": false,
+    "QA_reactivated": false,
+    "Cloudflare_activated": false,
+    "Edge_deployed": false,
+    "source_published": false,
+    "schema_read_only306_confirmed": true
+  },
+  "next": "B05c2d active roster/directory/new-assignment/draft-reset and member/guest/ownership website qualification. B05c2c2 qualifies the original306 database/Auth and private-media recovery through319 locally; new governance/Copy/export commands remain closed until website qualification. B05c3–c6/B05d precede B06. Production stays schema306; migrations307–319 and the version19 worker route remain staged. A fresh pre-cutover recovery capture and coordinated acceptance still precede rollout. TREK v5.2.2/native acceptance deferred. Do not replay253–306."
+}

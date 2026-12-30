@@ -1,0 +1,263 @@
+{
+  "format": "family.governance343-recovered19-close-wait-qualification.v1",
+  "complete": true,
+  "source_commit": "241e33c2381f91aa30fa9b329d3985cf815d65f6",
+  "source_files": 881,
+  "source_manifest": {
+    "path": "/private/tmp/family-current343-recovered19-136b30f027f5/qualified-source.json",
+    "sha256": "710c35698d10c4822e7885ac42bcc4757fcfbe443d74c7052e2ebd83816efdc1"
+  },
+  "explicit_entry": "v19-d41",
+  "current_provider_entry_qualified": true,
+  "hosted_execution_admitted": false,
+  "raw_provider": {
+    "path": "/private/tmp/family-current343-recovered19-136b30f027f5/provider-current-private.json",
+    "sha256": "82792ac27a63ea83aac0c5ab5d9971644cf96671b9158ab8f3cc5f2f16de56c4"
+  },
+  "formal_provider": {
+    "path": "/private/tmp/family-current343-recovered19-136b30f027f5/post-qualification-readback/provider-entry-private.json",
+    "sha256": "7fe85f903106fed3d7f69c672746aae0cc551c7b9e1936972fd1f50b040a957c"
+  },
+  "native_readiness": {
+    "path": "/private/tmp/family-current343-recovered19-136b30f027f5/post-qualification-readback/native-readiness.json",
+    "sha256": "0aa235ca06d549a91f4ea91145ecfbf506004e9bed1036a56c31279f9c056569"
+  },
+  "post_readback": {
+    "complete": true,
+    "explicit_entry": "v19-d41",
+    "complete_metadata_and_source_bookends_unchanged": true,
+    "normal_schema": 343,
+    "QA_disabled": true,
+    "QA_sessions": 0,
+    "all_hosted_readers_closed": true,
+    "hosted_writes": false
+  },
+  "unit_tests": 204,
+  "unit_suites": 6,
+  "unit_results": {
+    "path": "/private/tmp/family-current343-recovered19-136b30f027f5/combined-unit-results.json",
+    "sha256": "4cba02ae9f76d35d344a819250b5457c4d1e2601d919d3a15dd13a801d17b575"
+  },
+  "fixture_source_correction": {
+    "path": "/private/tmp/family-current343-recovered19-136b30f027f5/fixture-source-correction.json",
+    "sha256": "4c91c5fef60d1d5674edec22025a0384c67837c2abdfb1fbf0c2fd7f0dc7cdd3"
+  },
+  "native_close_change_scope": {
+    "path": "/private/tmp/family-current343-recovered19-136b30f027f5/native-close-change-scope.json",
+    "sha256": "b0eb83a40b9e6ea21aa52f456104c1058f5af79211e891b031674e282ef0aa85"
+  },
+  "native_close_equivalence": {
+    "path": "/private/tmp/family-current343-recovered19-136b30f027f5/native-close-code-equivalence.json",
+    "sha256": "1c99254b4055ca73b52ff8ee67c87252bbbde814cf97b7931e540ba4336a14bc"
+  },
+  "owned_rehearsals": [
+    {
+      "mode": "normal",
+      "passed": true,
+      "complete": true,
+      "cleanup_complete": true,
+      "protected_containers_preserved": true,
+      "stage": "/private/tmp/family-governance345-qa-auth-resume343-de5e52fd457320cc",
+      "seconds": 131.34464279189706,
+      "proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-de5e52fd457320cc/proof.json",
+        "sha256": "3ab7494a15c39c482848d047b515087fd8e19cc90ae52ce297ab22dab3b36033"
+      },
+      "provider_proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-de5e52fd457320cc/known/provider-return/proof.json",
+        "sha256": "b703b57957746c0f449b56b50d2e43580daac80532c0aa9bb39f19b7d328c63e"
+      },
+      "hosted_calls": false
+    },
+    {
+      "mode": "lost-restore",
+      "passed": true,
+      "complete": true,
+      "cleanup_complete": true,
+      "protected_containers_preserved": true,
+      "stage": "/private/tmp/family-governance345-qa-auth-resume343-418b5b7dcec660bf",
+      "seconds": 136.0981753328815,
+      "proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-418b5b7dcec660bf/proof.json",
+        "sha256": "6dbfd6b030cf2a88baa5355dd6ac70b79f32658993ca7d56eb4714c780fb17f6"
+      },
+      "provider_proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-418b5b7dcec660bf/known/provider-return/proof.json",
+        "sha256": "01ed7132b7c7adfe9261c981cedba52c72b2f61ac12bf7bce611cd8f7653679a"
+      },
+      "hosted_calls": false
+    },
+    {
+      "mode": "partial-runtime",
+      "passed": true,
+      "complete": true,
+      "cleanup_complete": true,
+      "protected_containers_preserved": true,
+      "stage": "/private/tmp/family-governance345-qa-auth-resume343-af206bf625e205c1",
+      "seconds": 122.06897766608745,
+      "proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-af206bf625e205c1/proof.json",
+        "sha256": "8b99161e7955e836dc552099c02c08e271a6de93acc809a6186478d054926694"
+      },
+      "provider_proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-af206bf625e205c1/known/provider-return/proof.json",
+        "sha256": "95139eb8ce23874110d64f20437f00fa264c8f64f2b309daf06fb1f1a5095566"
+      },
+      "hosted_calls": false
+    }
+  ],
+  "same_credential_QA": {
+    "complete": true,
+    "stage": "/private/tmp/family-governance345-qa-auth-resume343-90c5e2d2d9818e48",
+    "mode": "combined-return-and-QA",
+    "source_unchanged": true,
+    "fixture_sha256": "d02605e706e4f0232f3b4cff866fa4a75f29fb046ed78e0e4e1dea1b86961a77",
+    "all_owners_closed": true,
+    "proofs": [
+      {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-90c5e2d2d9818e48/proof.json",
+        "sha256": "b1b7d5a739fbddbb6ea0d2f33f4f7fcfedabd1ea8766140a7b9665153c486087"
+      },
+      {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-90c5e2d2d9818e48/known/provider-return/same-credential-qa-proof.json",
+        "sha256": "e534943c5b0d20fb2b04b1fd142b43b5fa45786ea26d21e148f9569e30e3e6fc"
+      },
+      {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-90c5e2d2d9818e48/known/provider-return/native-close-TLS-proof.json",
+        "sha256": "525ed6efd3cbd55a3f68b4e1028a3d5c5e34dc753762159c68b0b56873a5d37f"
+      },
+      {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-90c5e2d2d9818e48/known/provider-return/restore-timing-proof.json",
+        "sha256": "c89dcefe03864a256932370476f0a61401eb427def7940f4a04f7f7e4470f8f5"
+      },
+      {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-90c5e2d2d9818e48/qa/qa-retirement.json",
+        "sha256": "ea0f31991416572bc53eaa8f1ffebde2f8df2b8dea7561efcf7e2c4e7c141ec6"
+      },
+      {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-90c5e2d2d9818e48/known/combined-failure-return/incident-runway-observation.json",
+        "sha256": "f9b01c220b8655778618e20f3c47507de69256e737a78a6e08151c160dc3582b"
+      }
+    ]
+  },
+  "real_PostgreSQL_close_cases": {
+    "path": "/private/tmp/family-native-close-sql-2d26f8137409a9cd/proof.json",
+    "sha256": "aa805141984022eff642f8101cee3873362556306a6cf656ccb995c103fc265c"
+  },
+  "real_PostgreSQL_close_results": [
+    {
+      "case": "no_other_owner",
+      "seconds": 0.047945250291377306,
+      "immediate": true
+    },
+    {
+      "case": "closing_original_reader",
+      "seconds": 2.1534658330492675,
+      "reader_closed_by_owned_test_thread": true,
+      "admitted_only_after_close": true,
+      "role_remaining_seconds": 296.681255
+    },
+    {
+      "case": "persistent_original_reader",
+      "seconds": 10.252356958109885,
+      "refused": true,
+      "SQLSTATE": "55000",
+      "original_reader_alive_and_still_holds_lock": true
+    }
+  ],
+  "TLS_close_wait": [
+    {
+      "seconds": 2.0318299997597933,
+      "request_timeout_seconds": 25,
+      "role_remaining_seconds": 296.752845,
+      "real_native_TLS": true,
+      "closing_reader_modeled": true,
+      "other_backend_closed_by_owned_test_thread": true,
+      "exclusive_guard_preserved": true,
+      "credential_renewed": false
+    }
+  ],
+  "QA_retirement_seconds": 63.623671624809504,
+  "QA_last_native": [
+    {
+      "credential_remaining_seconds": 113.88157425029203,
+      "QA_budget_remaining_seconds": 14.80527316685766,
+      "elapsed_seconds": 60.19484662497416
+    }
+  ],
+  "all_fixture_owners_closed": true,
+  "source_scan": {
+    "complete": true,
+    "changed_and_new_files": [
+      "scripts/backend/governance343_execution.py",
+      "scripts/backend/governance343_native_close_wait.test.py",
+      "scripts/backend/governance343_providers.py",
+      "scripts/backend/governance343_recovered19_dispatcher41.test.py",
+      "supabase/tests/governance343_provider_return_qualification.py",
+      "supabase/tests/governance343_recovered19_dispatcher41_qualification.py"
+    ],
+    "new_private_source_findings": 0,
+    "existing_finding_source_lines_and_multiplicity_preserved": true
+  },
+  "health": {
+    "complete": true,
+    "coverage": [
+      {
+        "type": "security",
+        "status": "complete"
+      },
+      {
+        "type": "performance",
+        "status": "complete"
+      },
+      {
+        "type": "health",
+        "status": "complete"
+      }
+    ],
+    "existing_advisory_groups": 7,
+    "baseline_groups_unchanged": true,
+    "new_error_or_critical_groups": 0,
+    "read_only": true
+  },
+  "deployment_semantics_review": {
+    "path": "/private/tmp/family-current343-recovered19-136b30f027f5/deployment-semantics-review.json",
+    "sha256": "44234274b2d8206a28b1c82589402902d0c894b34f03484dacde56f16e5cd6c8"
+  },
+  "redacted_server_diagnostics": {
+    "path": "/private/tmp/family-current343-recovered19-136b30f027f5/prior-native-errors-redacted.json",
+    "sha256": "d95dae50274a74f6a1227be9c1118a12d614ca235e30cdfab1ded8f440d3048e"
+  },
+  "native_close_assessment": {
+    "path": "/private/tmp/family-current343-recovered19-136b30f027f5/native-close-race-assessment.json",
+    "sha256": "d021b6fdd1f4c919177c2cb5730696c840dc97056667d8bf09d9cc2b330df7b7"
+  },
+  "raw_server_SQL_saved": false,
+  "credentials_included": false,
+  "original_seconds": 600,
+  "credential_seconds": 300,
+  "incident_seconds": 120,
+  "API_seconds": 40,
+  "repause_seconds": 60,
+  "restore_seconds": 90,
+  "QA_seconds": 75,
+  "pre_arm_return_reserve_seconds": 260,
+  "opening_SQL_reserve_seconds": 100,
+  "ordinary_native_seconds": 30,
+  "atomic_native_seconds": 120,
+  "native_role_proof_seconds": 25,
+  "maximum_native_close_wait_seconds": 10,
+  "old_owners_revived": false,
+  "other_backends_terminated_by_waiter": false,
+  "credential_reissued": false,
+  "previous_failed_originals_replayed": 0,
+  "all_prior_authority_and_exclusive_guards_preserved": true,
+  "all_existing_deadline_ceilings_preserved": true,
+  "source_published": false,
+  "production_activation": false,
+  "hosted_writes": false,
+  "actual_hosted_product_flows": 0,
+  "control_plane_issuance_provider_and_DNS_modeled": true,
+  "recorded_at": "2026-12-21T15:46:20.012475+00:00",
+  "next": "B05d3c4c2b: prepare fresh execution admission for the qualified retained/public19 and dispatcher41 entry. Refresh owner/MFA/Auth/native/provider/Cloudflare/health/artifact/recovery facts, verify exact source/artifact bookends, bind a new action and nonce, and checkpoint its reviewed packet. Require1800 seconds of original-start Cloudflare grant runway. Preserve600/300/120 lifetimes,40/60 service caps, one90-second restore clock,75-second QA retirement,100-second final SQL credential reserve,30/120 native ceilings,25-second initial native proof,260-second pre-arm return reserve and the bounded10-second server-close wait before unchanged exclusivity. The original recovery snapshot remains2026-12-21T12:46:02.620137+00:00 and expires2026-12-21T18:46:02.620137+00:00; this checkpoint never refreshes it. All earlier originals and uncertain returns remain failed; never revive owners, reset armed clocks, or replay unknown writes. A new hosted original must qualify all four protected-preview cohorts/fourteen actual product flows, prior-preview restoration, normal service and QA retirement before source publication or production activation. Current profile qualification is not live execution admission. TREK v5.2.2 remains deferred. No outside-chat action is currently required."
+}

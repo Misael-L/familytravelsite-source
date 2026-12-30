@@ -2,6 +2,7 @@ import { checkedNativeStayCore } from './bookingStayContract';
 import type { CompleteTripCompanions } from './completeTripCompanions';
 import { deriveCompleteTripV4, type StoredCompleteTrip } from './completeTripV4';
 import { deriveCompleteTripV5 } from './completeTripV5';
+import { deriveCompleteTripV6 } from './completeTripV6';
 import { FamilyApiError } from './errors';
 import { projectExactExpenses } from './exactExpenseProjection';
 import { FamilyIdentityRegistry } from './identity';
@@ -14,6 +15,7 @@ import { projectPacking } from './plannerPacking';
 import { projectPlannerState, type ProjectedPlannerState } from './plannerProjection';
 import { projectTask } from './plannerTasks';
 import type { PublicVariantResolver } from './publicVariantImages';
+import { projectTripPeopleRoster } from './tripPeopleContract';
 import { FamilyViews } from './views';
 
 function expenseRows(c: CompleteTripCompanions): FamilyTripExpense[] {
@@ -57,7 +59,9 @@ function projectNativeArrivals(
   ids: FamilyIdentityRegistry
 ) {
   if (
-    (envelope.format !== 'family.offline-trip.v4' && envelope.format !== 'family.offline-trip.v5') ||
+    (envelope.format !== 'family.offline-trip.v4' &&
+      envelope.format !== 'family.offline-trip.v5' &&
+      envelope.format !== 'family.offline-trip.v6') ||
     !envelope.data.native_stay_format
   )
     return;
@@ -79,11 +83,13 @@ export async function projectCompleteTrip(
 ) {
   const { scope } = envelope,
     data =
-      envelope.format === 'family.offline-trip.v5'
-        ? deriveCompleteTripV5(envelope.data)
-        : envelope.format === 'family.offline-trip.v4'
-          ? deriveCompleteTripV4(envelope.data)
-          : envelope.data,
+      envelope.format === 'family.offline-trip.v6'
+        ? deriveCompleteTripV6(envelope.data)
+        : envelope.format === 'family.offline-trip.v5'
+          ? deriveCompleteTripV5(envelope.data)
+          : envelope.format === 'family.offline-trip.v4'
+            ? deriveCompleteTripV4(envelope.data)
+            : envelope.data,
     c = data.companions,
     ids = new FamilyIdentityRegistry(scope.user_id),
     views = new FamilyViews(ids);
@@ -110,13 +116,11 @@ export async function projectCompleteTrip(
     names = new Map(roster.map((r) => [r.personId, r.displayName]));
   const related = reconcilePlannerResources(
     {
-      todoItems: data.tasks.tasks.map((r) =>
-        projectTask(r, data.tasks.scope, data.tasks.collection_revision, ids)
-      ),
+      todoItems: data.tasks.tasks.map((r) => projectTask(r, data.tasks.scope, data.tasks.collection_revision, ids)),
       packingItems: packing.items,
       reservations: data.booking.bookings.map((r) => projectBooking(r, data.booking, views)),
       budgetItems:
-        envelope.format === 'family.offline-trip.v5'
+        envelope.format === 'family.offline-trip.v5' || envelope.format === 'family.offline-trip.v6'
           ? projectExactExpenses(envelope.data.expenses, views, names)
           : expenseRows(c).map((r) => views.expense(r, names)),
       files: c.files.map((r) =>
@@ -170,7 +174,9 @@ export async function projectCompleteTrip(
     if (ids.register(binding.kind as import('./identity').IdentityKind, binding.uuid) !== binding.key)
       throw new Error('The saved identity map changed.');
   const stayReadiness =
-    envelope.format === 'family.offline-trip.v4' || envelope.format === 'family.offline-trip.v5'
+    envelope.format === 'family.offline-trip.v4' ||
+    envelope.format === 'family.offline-trip.v5' ||
+    envelope.format === 'family.offline-trip.v6'
       ? nativeStayReadiness(envelope.data.core, ids, {
           nativeArrivals: envelope.data.native_stay_format !== undefined,
         })
@@ -194,9 +200,15 @@ export async function projectCompleteTrip(
       days: state.native.days,
       places: state.native.places,
       ...related,
+      ...(envelope.format === 'family.offline-trip.v6'
+        ? {
+            familyTripPeopleSnapshot: envelope.data.people,
+            members: projectTripPeopleRoster(envelope.data.people, (person) => ids.register('person', person)),
+          }
+        : {}),
       files,
       familyTaskSnapshot: data.tasks,
-      ...(envelope.format === 'family.offline-trip.v5'
+      ...(envelope.format === 'family.offline-trip.v5' || envelope.format === 'family.offline-trip.v6'
         ? { familyExpenseSnapshot: envelope.data.expenses }
         : {}),
       familyPackingSnapshot: data.packing,

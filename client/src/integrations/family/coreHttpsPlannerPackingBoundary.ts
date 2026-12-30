@@ -2,6 +2,7 @@ import { FAMILY_AVATAR_BUCKET, SIGNED_URL_EXPIRES_SEC } from '@family/backend/su
 import { TRIP_COVER_PATH, TRIP_COVER_SIGN_SECONDS } from '@family/backend/supabase/tripCovers';
 import { allowsCompleteBookingRpc, isCompleteBookingRequest } from './bookingBoundary';
 import { completePlannerProfileEnabled } from './completePlannerProfile';
+import { tripGovernanceHostedProfileSelected } from './completeTripGovernanceProfile';
 import {
   coreHttpsCombinedProfileEnabled,
   coreHttpsPlannerPackingProfileEnabled,
@@ -10,8 +11,27 @@ import { primaryCoreMode, type PrimaryCoreMode } from './corePrimaryProfile';
 import { allowsCompleteCostsPost, allowsCompleteCostsRpc } from './costsSdkBoundary';
 import { FamilyApiError } from './errors';
 import { allowsCompleteFilesPost, allowsCompleteFilesRpc } from './fileSdkBoundary';
+import { isGuestCopyRpc } from './guestCopyRpcContract';
+import { allowsGuestCopyRpc } from './guestCopySdkBoundary';
+import { allowsNewTripPhotoSelection } from './newTripPhotoSelectionSdkBoundary';
+import { allowsNewTripRpc, allowsNewTripUpload, isNewTripRpc } from './newTripSdkBoundary';
+import { allowsPublicTripRead } from './publicTripReadBoundary';
 import { hostedRoadtripToursTripId, isHostedMexicoPreview, routePlanningPreviewTripId } from './routePlanningPreview';
 import type { FamilyRequest } from './transport';
+import { isTripCoverRpcV2 } from './tripCoverRpcContract';
+import { allowsTripCoverRpcV2, allowsTripCoverUploadV2 } from './tripCoverSdkBoundary';
+import { allowsTripCoverPhotoSelection } from './tripCoverSelectionSdkBoundary';
+import { allowsTripGovernanceFallbackGet, allowsTripGovernanceFallbackRpc } from './tripGovernanceFallbackBoundary';
+import { tripGovernanceFallbackSelected } from './tripGovernanceFallbackProfile';
+import { allowsTripGovernanceReadRpc } from './tripGovernanceReadBoundary';
+import { allowsTripLinkExportRpc, allowsTripLinkExportSigning } from './tripLinkExportSdkBoundary';
+import { isTripMetadataRpc } from './tripMetadataRpcContract';
+import { allowsTripMetadataRpc, allowsTripMetadataUpload } from './tripMetadataSdkBoundary';
+import { isTripPeopleRpc } from './tripPeopleRpcContract';
+import { allowsTripPeopleRpc } from './tripPeopleSdkBoundary';
+import { allowsTripPlaceSearchRpc } from './tripPlaceSearchSdkBoundary';
+import { isTripSharingRpc } from './tripSharingRpcContract';
+import { allowsTripSharingRpc } from './tripSharingSdkBoundary';
 
 const reads = new Set([
   'get_family_complete_planner_view_v1',
@@ -153,12 +173,22 @@ function refused(taskEnabled: boolean, primary?: PrimaryCoreMode): never {
       : 'This isolated HTTPS profile qualifies planner and base packing commands only. Other work remains retained.'
   );
 }
+function allowsFallbackApplicationRequest(
+  request: Pick<FamilyRequest, 'method' | 'pathname'>,
+  primary: PrimaryCoreMode
+): boolean {
+  if (!tripGovernanceFallbackSelected()) return false;
+  if (request.method === 'POST' && (auth.has(request.pathname) || primaryAuthContinuations.has(request.pathname)))
+    return true;
+  refused(true, primary);
+}
 /** Native transport and installed SDK both refuse unrelated writes before dispatch. */
 export function assertCoreHttpsPlannerPackingRequest(request: Pick<FamilyRequest, 'method' | 'pathname'>) {
   const primary = primaryCoreMode();
   if (primary === 'blocked') refused(true, primary);
   if (!coreHttpsPlannerPackingProfileEnabled() || ['GET', 'HEAD'].includes(request.method)) return;
   const taskEnabled = coreHttpsCombinedProfileEnabled();
+  if (allowsFallbackApplicationRequest(request, primary)) return;
   if (isCompleteBookingRequest(request.method, request.pathname) || allowsNativeBooking(request, primary)) return;
   if (
     (primary === 'write' || primary === 'read') &&
@@ -257,6 +287,18 @@ function allowsRpc(
   body: BodyInit | null | undefined
 ) {
   const name = pathname.match(/^\/rest\/v1\/rpc\/([a-z0-9_]+)$/)?.[1];
+  if (tripGovernanceFallbackSelected()) return allowsTripGovernanceFallbackRpc(name, body);
+  const governanceRead = allowsTripGovernanceReadRpc(name, body);
+  if (governanceRead !== undefined) return governanceRead;
+  const exportAllowed = allowsTripLinkExportRpc(name, body, primary);
+  if (exportAllowed !== undefined) return exportAllowed;
+  if (name === 'search_family_trip_places_v1') return allowsTripPlaceSearchRpc(body, primary);
+  if (isNewTripRpc(name)) return allowsNewTripRpc(name, body, primary === 'write');
+  if (isTripCoverRpcV2(name)) return allowsTripCoverRpcV2(name, body, primary === 'write');
+  if (isTripSharingRpc(name)) return allowsTripSharingRpc(name, body, primary);
+  if (isTripMetadataRpc(name)) return allowsTripMetadataRpc(name, body, primary === 'write');
+  if (isGuestCopyRpc(name)) return allowsGuestCopyRpc(name, body);
+  if (isTripPeopleRpc(name)) return allowsTripPeopleRpc(name, body);
   return (
     allowsCompleteCostsRpc(name, body) ??
     allowsCompleteFilesRpc(name, body) ??
@@ -434,12 +476,25 @@ function allowsTripCoverSigning(url: URL, body?: BodyInit | null): boolean {
 }
 
 function allowsNonRpcPost(url: URL, primary: PrimaryCoreMode, body?: BodyInit | null, headers?: HeadersInit): boolean {
+  if ((primary === 'write' || primary === 'read') && allowsTripLinkExportSigning(url, body)) return true;
   if (primary === 'write' && (allowsCompleteCostsPost(url, body) || allowsCompleteFilesPost(url, body, headers)))
     return true;
   if (authWriteAllowed(url, primary, body) || allowsMexicoMediaSigning(url)) return true;
   // Cover search carries its query in the request body.
   if (url.pathname === '/functions/v1/search-unsplash')
     return !url.search && (primary === 'write' || isHostedMexicoPreview());
+  if (url.pathname === '/functions/v1/verify-new-trip-cover-photo')
+    return !url.search && primary === 'write' && allowsNewTripPhotoSelection(body, headers);
+  if (url.pathname === '/functions/v1/verify-trip-cover-photo')
+    return !url.search && primary === 'write' && allowsTripCoverPhotoSelection(body, headers);
+  if (url.pathname === '/functions/v1/save-existing-trip-cover')
+    return (
+      !url.search &&
+      primary === 'write' &&
+      (allowsTripMetadataUpload(body, headers) || allowsTripCoverUploadV2(body, headers))
+    );
+  if (url.pathname === '/functions/v1/save-new-trip-cover')
+    return !url.search && primary === 'write' && allowsNewTripUpload(body, headers);
   if (url.pathname === '/functions/v1/save-trip-cover') return !url.search && primary === 'write';
   return (
     (primary === 'write' || primary === 'read') && (allowsAvatarSigning(url, body) || allowsTripCoverSigning(url, body))
@@ -460,12 +515,30 @@ function assertSdkRequest(
     if (!readMethod) refused(taskEnabled, primary);
     return;
   }
-  if (url.username || url.password || url.pathname.includes('/render/image/')) refused(taskEnabled, primary);
+  if (
+    url.username ||
+    url.password ||
+    (tripGovernanceFallbackSelected() && url.hash) ||
+    url.pathname.includes('/render/image/')
+  )
+    refused(taskEnabled, primary);
+  if (
+    [
+      '/functions/v1/save-existing-trip-cover',
+      '/functions/v1/verify-trip-cover-photo',
+      '/functions/v1/verify-new-trip-cover-photo',
+      '/functions/v1/save-new-trip-cover',
+    ].includes(url.pathname) &&
+    method !== 'POST'
+  )
+    refused(taskEnabled, primary);
   if (url.pathname.startsWith('/rest/v1/rpc/')) {
-    if (method !== 'POST' || url.search || !allowsRpc(url.pathname, taskEnabled, primary, body))
+    if (method !== 'POST' || url.search || url.hash || !allowsRpc(url.pathname, taskEnabled, primary, body))
       refused(taskEnabled, primary);
     return;
   }
+  if (tripGovernanceFallbackSelected() && readMethod && !allowsTripGovernanceFallbackGet(url))
+    refused(taskEnabled, primary);
   if (method === 'PUT' && allowsRecoveredPasswordUpdate(url, primary, body)) return;
   if (!readMethod && (method !== 'POST' || !allowsNonRpcPost(url, primary, body, headers)))
     refused(taskEnabled, primary);
@@ -476,6 +549,10 @@ export function coreHttpsPlannerPackingFetch(next: typeof fetch): typeof fetch {
     if (primary || coreHttpsPlannerPackingProfileEnabled()) {
       const url = new URL(input instanceof Request ? input.url : String(input), window.location.origin);
       const method = (init?.method ?? (input instanceof Request ? input.method : 'GET')).toUpperCase();
+      if (tripGovernanceHostedProfileSelected() && url.pathname === '/functions/v1/public-trip') {
+        if (primary !== 'write' || !allowsPublicTripRead(input, init, url)) refused(true, primary);
+        return next(input, init);
+      }
       assertSdkRequest(url, method, primary !== undefined || coreHttpsCombinedProfileEnabled(), primary, {
         body: init?.body,
         headers: init?.headers ?? (input instanceof Request ? input.headers : undefined),

@@ -1,0 +1,86 @@
+{
+  "format": "family.current343-recovery-preparation.v1",
+  "source_commit": "7d40edbfe53233fd6d4410aa811de008363cf5e4",
+  "status": "capture_prepared_automatic_review_requires_full_payload_approval",
+  "capture_only_change": {
+    "issue": "unused_index",
+    "prior": [
+      "info",
+      446
+    ],
+    "current": [
+      "info",
+      445
+    ],
+    "all_other_advisory_groups_unchanged": true,
+    "exact_inventory_validation_preserved": true,
+    "historical306_behavior_unchanged": true
+  },
+  "tests": {
+    "complete": true,
+    "suites": {
+      "capture343": 13,
+      "capture345": 10,
+      "capture249": 15
+    },
+    "total": 38,
+    "hosted_writes": false
+  },
+  "source_scan": {
+    "files": 2,
+    "new_findings": 0,
+    "unchanged_baseline_findings": 1,
+    "read_errors": 0,
+    "escapes": 0
+  },
+  "current_catalog_exact_to_previous343_capture": true,
+  "migration_ledger_sha256": "3d6dbdb5dacd51d637a578505d7962b02149c7fe263c4e15f0c066eff1081f16",
+  "new37_migration_sources_exact": true,
+  "project_healthy": true,
+  "owners": 1,
+  "all_owners_MFA_enabled": true,
+  "Auth": {
+    "password_hibp_enabled": true,
+    "mfa_totp_enroll_enabled": true,
+    "mfa_totp_verify_enabled": true
+  },
+  "QA_disabled": true,
+  "QA_sessions": 0,
+  "offline_restore": {
+    "pinned_image_present": true,
+    "network_off_required": true,
+    "bounded_RAM_profile_unchanged": true,
+    "source_files": 412,
+    "protected_containers": 286,
+    "protected_volumes": 141,
+    "restore_started": false,
+    "resource_changes": 0
+  },
+  "all464_qualified_flow_source_files_unchanged": true,
+  "invocation_outline_prepared": true,
+  "actual_current343_original_constructed": false,
+  "actual_managed_entrypoint_exercised": false,
+  "managed_lifecycle_qualified": false,
+  "full_backup": {
+    "prepared": true,
+    "dispatched": false,
+    "copied": false,
+    "object_count": 77075,
+    "media_bytes": 30091770717,
+    "backup_parent": "/Volumes/FamilyTravel Backup/pre-files249-cutover-20261204",
+    "separate_new_generation": true,
+    "earlier_generations_preserved": true
+  },
+  "automatic_approval_review": {
+    "rejected": true,
+    "reason": "The full private database/Auth snapshot and approximately 30.1 GB of media are outside the standing source/test/proof checkpoint approval; explicit consent for this payload and backup destination is required.",
+    "in_chat_question_pending": true
+  },
+  "source_published": false,
+  "hosted_writes": false,
+  "new_database_capture": false,
+  "execution_ready": false,
+  "user_manual_action_required": false,
+  "user_in_chat_approval_required": true,
+  "next": "B05d3c4c2b: await explicit in-chat consent for the full schema343 database/Auth/private-media backup on the existing drive. Refresh the short-lived capture admission after approval, then capture, independently seal and cold-restore/rehearse only344/345 using the existing343 recovery path. The capture-only advisory baseline is updated and 38 tests pass; the current catalog, source37 and owner MFA/Auth checks pass. All 464 qualified flow sources are unchanged. No fresh capture or managed original has run. Current343 invocation, exact source/artifact readmission and hosted four-cohort/fourteen-flow acceptance remain pending; TREK v5.2.2 is deferred."
+}

@@ -1,0 +1,132 @@
+{
+  "format": "family.governance345-runtime-configuration-local-evidence.v1",
+  "unit": "B05d3c4b",
+  "status": "in_progress",
+  "unit_complete": false,
+  "component_locally_qualified": true,
+  "source_commit": "db684b16bc1150a1e6babbc5ebcbbfcc27390764",
+  "recorded_at": "2026-12-12T05:24:42.410747+00:00",
+  "hosted_observation": {
+    "read_only": true,
+    "observed_at": "2026-12-12T05:12:09.856066+00:00",
+    "metadata_sha256": "b151b1d2ef3f60ea42a4b0744e4841d36d93b24eccdd1b8be4fea536dbd503cc",
+    "keys": 9,
+    "required_existing_keys_present": true,
+    "profile_missing": true,
+    "independent_photo_tracking_secret_missing": true,
+    "local_qualification_flags_present": 0,
+    "plaintext_values_exposed": false,
+    "configuration_changed": false,
+    "read_only_calls_this_continuation": 1,
+    "read_only_calls_including_interrupted_shape_inspections": 3
+  },
+  "verified_contract": {
+    "pinned_CLI": "2.109.1",
+    "CLI_list_source": "supabase/cli/apps/cli-go/internal/secrets/list/list.go",
+    "CLI_list_ref": "v2.109.1",
+    "CLI_list_blob": "3e6c1a2baf084377ab30e5afa42a9b537f00cbbd",
+    "CLI_set_blob": "159a2b4e06bea75ca95787f1df10d63a76de6960",
+    "metadata_value_field": "SHA-256 digest, not cleartext",
+    "read_path": "GET /v1/projects/{ref}/secrets",
+    "write_path": "POST /v1/projects/{ref}/secrets",
+    "write_success_status": 201
+  },
+  "runtime_scope": {
+    "created_keys": [
+      "FAMILY_TRIP_GOVERNANCE_EDGE_PROFILE",
+      "PHOTO_TRACKING_CRON_SECRET"
+    ],
+    "existing_keys_replaced": 0,
+    "keys_deleted": 0,
+    "required_existing_keys": [
+      "SUPABASE_URL",
+      "SUPABASE_ANON_KEY",
+      "SUPABASE_SERVICE_ROLE_KEY",
+      "UNSPLASH_ACCESS_KEY",
+      "CRON_SECRET"
+    ],
+    "local_flags_must_be_absent": 5,
+    "tracking_entropy_bytes": 32,
+    "origin_and_preimage_sealed": true,
+    "only_after_seven_exact_Edge_outcomes": true,
+    "actual_native_345_generation2_pause_required": true,
+    "existing_full_digests_and_timestamps_preserved": true,
+    "durable_intent_before_single_write": true,
+    "partial_or_uncertain_response": "stop both owners, clear credentials, explicit read-only inspection only",
+    "management_write_atomicity_not_assumed": true,
+    "external_concurrent_provider_changes_require_stop_and_review": true,
+    "credentials_in_memory_only": true,
+    "service_and_product_acceptance_pending": true
+  },
+  "validation": {
+    "guard_regression_tests": 57,
+    "runtime_guard_tests": 20,
+    "existing_Edge_guard_tests": 20,
+    "existing_native_regression_tests": 17,
+    "joined_main_checks": 19,
+    "runtime_subchecks": 8,
+    "exact_compiled_Edge_bundles": 7,
+    "checks": [
+      "verified_TLS_metadata_has_nine_synthetic_predecessors",
+      "actual_paused345_owner_and_seven_Edges_gate_runtime_delta",
+      "only_two_missing_keys_created_once",
+      "all_existing_digests_and_timestamps_exact",
+      "independent_photo_tracking_authentication",
+      "complete_fresh_readback_without_service_admission",
+      "private_records_contain_no_credentials",
+      "all_three_API_roles_remain_paused"
+    ],
+    "proof_sha256": "d8d355ca136b232a6848262807e5d2ed3b00f517c31716025f5a3462036d33f5",
+    "actual_local_native_Auth_REST_TLS": true,
+    "managed_control_plane_modeled": true,
+    "actual_hosted_runtime_changes": 0,
+    "cleanup_complete": true,
+    "protected_containers_preserved": 286,
+    "retained_source_unchanged": true,
+    "no_new_frontend_bytes": true,
+    "no_new_browser_acceptance_claimed": true
+  },
+  "source_sha256": {
+    "scripts/backend/governance345_runtime.py": "6853e7deed5f0b9afe9969cde92120acae7c3e98f1be928dd08b81f5e3731ada",
+    "scripts/backend/governance345_runtime.test.py": "13bdf12485cc7d55204bb828d8d85398b7869764e5f6461292c00567668d5b9b",
+    "supabase/tests/governance345_edges_qualification.py": "8b5cbb0d2da8dc2d42f0a24b11f0715b4496321fc7c2a99e6b8a7f52ba16f8d1",
+    "supabase/tests/governance345_runtime_qualification.py": "50cfbbf7e4d94fe67815ed5ce99f54797f415aa488813f31a51fefd79e452684"
+  },
+  "private_source_scan": {
+    "raw_scan_sha256": "06df4ec3ff17bd7602c557db5789efcca84efce9da8871823e440c927bf5f8b9",
+    "raw_scan_failed": true,
+    "review_sha256": "451d680c11599648cbc110040ce8ffb08f76c065f34d1127310f1f87548567a3",
+    "classified_findings": 14,
+    "public_management_host_matches": 11,
+    "constructed_origin_matches": 3,
+    "unclassified_findings": 0,
+    "read_errors": 0,
+    "escapes": 0,
+    "scanner_rules_modified": false,
+    "findings_suppressed": false,
+    "source_publication_admitted": false
+  },
+  "preceding_rehearsal": {
+    "proof_sha256": "f55d20a3ee40fe83239f860398aa0d5db9f3285df6725eb193f0e633ae070e9c",
+    "complete": true,
+    "cleanup_complete": true,
+    "promoted": false,
+    "reason": "Final target/preimage seal review added two guards and three regressions; final full rehearsal uses the corrected exact source."
+  },
+  "hosted_changes": {
+    "Supabase": 0,
+    "Edge_deployments": 0,
+    "Edge_secret_changes": 0,
+    "Cloudflare": 0,
+    "QA_reactivated": false,
+    "source_published": false,
+    "backup_drive_changed": false,
+    "production_activated": false
+  },
+  "actual_target_and_credential_factories_bound": false,
+  "controlled_acceptance_reopen_handoff_qualified": false,
+  "fresh_hosted_drift_capture_decision_pending": true,
+  "whole_coordinated_operator_complete": false,
+  "execution_ready": false,
+  "next": "B05d3c4b: bind the actual native/management target and credential factories, then qualify the controlled service/QA acceptance and reopen handoff with the locally qualified two-key runtime adapter, seven-function installer, native prefix and existing QA Access/retirement. The blanket pause still blocks all three API roles; installation and configuration readbacks are not functional service/product acceptance. Make a fresh hosted drift/recovery-capture decision and bind complete current preimages immediately before any backend window. Managed exact-artifact gateway/provider/desktop/phone/recovery acceptance remains B05d3c4c, source publication/production acceptance B05d3d and normal-access/health/QA retirement B05d3e. Keep all345 versions inactive and TREK v5.2.2/native deferred. No outside-chat action is needed for the next local preparation."
+}

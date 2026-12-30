@@ -6,7 +6,10 @@ import type { FamilyRequest } from './transport';
 
 const { rpc } = vi.hoisted(() => ({ rpc: vi.fn() }));
 vi.mock('./legacy/data/supabase/client', () => ({ getSupabaseBrowserClient: () => ({ rpc }) }));
-vi.mock('../../sync/networkMode', () => ({ isEffectivelyOffline: () => false }));
+vi.mock('../../sync/networkMode', async (original) => ({
+  ...(await original<object>()),
+  isEffectivelyOffline: () => false,
+}));
 
 const trip = '00000000-0000-4000-8000-000000000001';
 const journey = '00000000-0000-4000-8000-000000000002';

@@ -1,0 +1,254 @@
+{
+  "format": "family.b05c5c2b2b3b-cover-upload335-local.v1",
+  "unit": "B05c5c2b2b3b",
+  "date": "2026-12-10",
+  "status": "local_tested",
+  "source_commit": "5766a50d531f5f621a6d109e85bd9a25b95bfb79",
+  "execution_branch": "codex/fx-export-recovery",
+  "active_worktree": "/Users/Misael/.codex/worktrees/family-fx-export-recovery/FamilyTravelSite",
+  "local_schema": 335,
+  "production_schema_last_qualified": 306,
+  "new_migrations": 0,
+  "local_archive_version_unchanged": 29,
+  "original_work_export_version_unchanged": 9,
+  "source_sha256": {
+    "client/src/integrations/family/authenticatedTripCoverWorkspace.test.ts": "8bd1322df1d9b1f71d5ac2af3f13da15e4a0e499eb4797ff06e4d87148ed289c",
+    "client/src/integrations/family/authenticatedTripCoverWorkspace.ts": "f3729d31e5450b9a571907c509a19aa4b8805c65ae1ff946d9613501911e70ff",
+    "client/src/integrations/family/coreHttpsPlannerPackingBoundary.ts": "60baeb1727ebac52923e01cd1f7b306e527a178909b843b90e2f23e97292adb1",
+    "client/src/integrations/family/tripCoverCommandQualification.ts": "1f99960a456119a0d3809fbd8e38cb332ed2c280e5612b7f12e83ece09cc52c4",
+    "client/src/integrations/family/tripCoverRpc.test.ts": "dea93caae796b69b481f7e025a2433c2f602a021124bfbebcc8f65751e6fac4d",
+    "client/src/integrations/family/tripCoverRpc.ts": "89c12e28fd259b23dd19f04e047470b1b9e25b157f22ef492dacd6400683122f",
+    "client/src/integrations/family/tripCoverSdkBoundary.ts": "61267123ce9598e7563bd378938380ca96b46c19dfa186dc4e5c3e83da367ee5",
+    "client/src/integrations/family/tripCoverUpload.live.test.ts": "6577cd4e1beac04a1ab0a44749f41ad57ce9b0efa683a671f41fa9f4acfdf3a5",
+    "client/src/integrations/family/tripCoverUpload.test.ts": "4984d9e3d0d2e30b37728caee872398f5cbaa2539c6d0d2ed510b060ba2cdb84",
+    "client/src/integrations/family/tripCoverUploadFrame.ts": "8a6c4ce8a4d1fee9ee5ca8b78968b844bfbfbc6d1bf32c8bda87f06c17ea3622",
+    "supabase/functions/save-existing-trip-cover/handler.test.ts": "31d91d26d4d6217276eb5a3d9492d4c7d0acffbb7b32bf459a48786f9df10a57",
+    "supabase/functions/save-existing-trip-cover/handler.ts": "96095161d34781a9ede406d49fc2f23db3b01d167fb382d8206488959d10f291",
+    "supabase/functions/save-existing-trip-cover/handlerV2.test.ts": "24b9f0202d7016e76a92f74f8c5e20d9c636dedc352fcf8e3fdb3348c7bef671",
+    "supabase/tests/cover_upload335_qualification.py": "e9374b2ed482629c4068905d231b1e9ef845dda58ff0a8b481c2b06499cb5980"
+  },
+  "architecture": [
+    "The existing inspected cover Edge accepts an explicit v2 MIME frame, paired only with the strict v2 command, upload-target and acknowledgement dialects. V1 framing, retries and response fields remain intact. V2 uploaded covers require file identity and a null provider fact; mixed or malformed versions refuse without fallback.",
+    "Both versions retain the bounded four-byte metadata frame and8MiB private image limit. Auth/actor and authoritative SQL target checks precede requested image inspection and storage; exact length, digest, MIME magic and canonical immutable path precede registration. Duplicate or lost upload replies inspect existing bytes without overwrite/delete. Final SQL save repeats current session, authority, review, cancellation and cleanup-barrier checks; unknown saves are not automatically retried.",
+    "The explicit local-inspected-v2 flag is additional to the existing local v2 command/export qualification. The installed SDK guard admits only the typed frame on the exact write-only Edge path; browser target RPCs and direct upload saves remain closed. Hosted/native and default admission remain closed. The Edge has no service credentials in the client.",
+    "Binary transport captures the host owner/source/SDK before copying/hashing the reviewed bytes, fences Auth around one dispatch and validates the exact matching v2 receipt. The retained workspace reads the original image and persists attempted state before send. Lost replies stay attempted until authoritative inspection; a successor session may recover or cancel but cannot rebind/resend the old upload. Provider reselection preserves private bytes and all originals.",
+    "No database schema, routine, grant, private bucket configuration, archive29/image store or managed export dialect changed. The legacy and v2 handler tests add readonly tuple typing without changing runtime expectations. Website picker/create/edit and durable provider tracking remain separate next units."
+  ],
+  "validation": {
+    "client_regression_tests_passed": 798,
+    "client_test_files_passed": 25,
+    "Edge_handler_tests_passed": 35,
+    "unit_tests_skipped": 0,
+    "actual_local_service_checks": 41,
+    "service_checks": [
+      "exact335_is_synthetic_only_and_all_new_RPCS_are_closed",
+      "both_original_creation_and_new_reviewed_Edges_bundle_offline_with_canonical_inspector",
+      "qualification_does_not_enable_website_or_change_context_admission",
+      "genuine_SDK_primary_boundary_journal_and_compiled_v2_Edge",
+      "all_client_original_hashes_and_typed_acknowledgements_match_SQL",
+      "known_v1_rows_unchanged_after_inspected_v2_SDK_recovery",
+      "actual_registered_SDK_upload_bytes_remain_exact_after_provider_reselection",
+      "anonymous_forged_foreign_and_insufficient_MFA_have_no_Storage_or_row_effect",
+      "malformed_truncated_extra_and_mismatched_image_frames_leave_no_writes",
+      "genuine_inspected_upload_selects_registered_retained_original_and_one_revision",
+      "committed_retry_never_reuploads_or_resends_final_save",
+      "exact_duplicate_bytes_are_reinspected_and_reuse_original_without_revision",
+      "replacement_retains_both_private_originals_and_file_identity",
+      "clear_and_reselect_preserve_original_bytes_and_selected_file_ID",
+      "changed_intent_and_stale_reviews_refuse_before_object_upload",
+      "cancelled_original_refuses_upload_and_cannot_be_resurrected",
+      "cancel_during_upload_wins_without_selecting_or_registering_late_bytes",
+      "late_orphan_is_preserved_without_becoming_readable_to_its_uploader",
+      "final_save_rechecks_current_permission_after_real_upload",
+      "revoked_original_session_cannot_finalize_uploaded_bytes",
+      "later_session_recovers_exact_original_without_rebinding_old_upload",
+      "lost_final_reply_is_truthfully_uncertain_and_inspection_finds_one_commit",
+      "exact_retry_after_lost_reply_returns_receipt_without_new_bytes_or_save",
+      "lost_immutable_upload_reply_is_recovered_by_inspecting_existing_bytes",
+      "poisoned_digest_MIME_and_size_collisions_are_not_registered_or_overwritten",
+      "simultaneous_identical_Edge_requests_commit_one_retained_original",
+      "competing_reviewed_Edge_uploads_cannot_overwrite_each_other",
+      "browser_cannot_bypass_inspector_using_reserved_cover_path",
+      "armed_cleanup_barrier_refuses_Edge_before_any_Storage_request",
+      "cleanup_armed_after_upload_is_rechecked_by_final_save",
+      "exact_8_MiB_signature_bound_is_supported_without_unbounded_multipart",
+      "image_larger_than_8_MiB_is_rejected_before_admission",
+      "all_five_existing_inspector_MIME_families_use_their_canonical_extensions",
+      "real_legacy_creation_Edge_initial_retry_works_and_cannot_override_later_clear",
+      "old_receipt_is_historical_and_does_not_claim_current_selection",
+      "cover_uploads_preserve_calendar_roster_booking_and_money",
+      "all_eight_fixture_grants_retired_and_exact_catalog_restored",
+      "endpoint_cannot_write_when_its_database_admission_is_closed",
+      "security_advisors_add_no_findings",
+      "synthetic_private_sessions_are_globally_retired",
+      "frozen_Edge_SQL_and_retained_source_metadata_are_unchanged"
+    ],
+    "actual_client_service_tests": 1,
+    "actual_client_checks": [
+      "v1_original_and_image_are_retained_before29_upgrade",
+      "cold_reopen_preserves_exact_attempt_and_recovers_committed_v2_without_resend",
+      "held_planner_discovers_and_withdraws_prepared_v2_without_HTTP",
+      "lost_cancellation_reply_keeps_marker_and_recovers_terminal_fact_identity",
+      "successor_recovers_commit_after_owner_disposal_without_rebasing_or_retry",
+      "v1_terminal_original_stays_recoverable_inside_mixed29_journal",
+      "v1_v2_share_exact_image_bytes_while_unqualified_upload_dispatch_is_closed",
+      "genuine_inspected_binary_commit_lost_reply_cold_recovers_exact_registered_bytes_without_resend",
+      "same_v1_v2_image_bytes_reuse_registered_file_without_revision",
+      "interrupted_binary_request_can_cancel_exact_original_without_Storage_dispatch",
+      "provider_reselection_retains_private_image_and_full_cover_originals",
+      "cache_eviction_and_account_deletion_preserve29_originals_and_lossless_v9_export"
+    ],
+    "actual_HTTP_calls": 40,
+    "durable_markers_before_actual_requests": [
+      "attempted",
+      "attempted",
+      "cancellation_pending",
+      "attempted",
+      "attempted",
+      "attempted",
+      "attempted",
+      "cancellation_pending",
+      "attempted"
+    ],
+    "exact_client_original_hashes_and_acknowledgements_matching_SQL": 7,
+    "superseded_rehearsals": [
+      {
+        "proof": {
+          "path": "/private/tmp/family-cover-upload335-682c3f9345d8ce7a/proof.json",
+          "sha256": "288d73b7bd43aa99e43e6f0d19164c5893fe42c8e4d5902a4d6251ef690f9fc2"
+        },
+        "complete": false,
+        "cleanup_complete": true,
+        "passed_checks": 32
+      },
+      {
+        "proof": {
+          "path": "/private/tmp/family-cover-upload335-1cab0ce62bd504c5/proof.json",
+          "sha256": "3a896e45b697229c9955ca34610b70996bb85f374fcb52b5f5ff0f6dc16b0163"
+        },
+        "complete": false,
+        "cleanup_complete": true,
+        "passed_checks": 3
+      },
+      {
+        "proof": {
+          "path": "/private/tmp/family-cover-upload335-d1ffb8d27248469e/proof.json",
+          "sha256": "15ab345c6339631915f89f1184a5a959d8b6537af9ff27a42786eceb880b8713"
+        },
+        "complete": false,
+        "cleanup_complete": true,
+        "passed_checks": 3
+      },
+      {
+        "proof": {
+          "path": "/private/tmp/family-cover-upload335-69dec29bdcb61c23/proof.json",
+          "sha256": "304a0aaeea9d2de332ca2db8dc3014ce57fcdc839b246a7bb496ba687e1f938b"
+        },
+        "complete": false,
+        "cleanup_complete": true,
+        "passed_checks": 3
+      }
+    ],
+    "actual_service_proof": {
+      "path": "/private/tmp/family-cover-upload335-c19f8073062d4167/proof.json",
+      "sha256": "f054204f3c273c1b153969bf45b8741ead2cea664e23de4ed93f4e777395c9a3"
+    },
+    "actual_client_proof": {
+      "path": "/private/tmp/family-cover-upload335-c19f8073062d4167/client-proof.json",
+      "sha256": "4380fbe7a384a0184129e364113a3a7be7de1bf88a109ce1fbd742e81839634b"
+    },
+    "owned_service_cleanup": {
+      "path": "/private/tmp/family-cover-upload335-c19f8073062d4167/fixture/cleanup-proof.json",
+      "sha256": "5243b201679818bfb4717a7728db5202117584d2bb2c8ad63e3e2af8d62ff4f2"
+    },
+    "compiled_Edge_eszip_sha256": {
+      "save-existing-trip-cover": "75c88d4ff6efa48df28145c51713a881b7168a60d20a2e50db3f51eb0da9054b",
+      "save-trip-cover": "a54e8a479c145cb762ce3d0402b242560456ce878837b8ffae933defa8b63c2f"
+    },
+    "full_client_TypeScript": true,
+    "strict_Edge_handler_and_tests_TypeScript": true,
+    "strict_client_program": {
+      "zero_error_claim": false,
+      "baseline_commit": "459bc71b2",
+      "baseline_diagnostics": 44,
+      "current_diagnostics": 44,
+      "no_new_diagnostics": true,
+      "comparison": {
+        "path": "/private/tmp/cover-upload335-strict-baseline.json",
+        "sha256": "cf7df788c2434726112bda31adddc1696facb7e25ad4917d64bfd7d63dd0f0ca"
+      },
+      "configuration": {
+        "path": "/private/tmp/cover-upload335-strict-tsconfig.json",
+        "sha256": "fede24a55f03cdf6b2373341795c89158f118f0b80eaecdf79844c9b0e116fc9"
+      }
+    },
+    "strict_Edge_configuration": {
+      "path": "/private/tmp/cover-upload335-edge-tsconfig.json",
+      "sha256": "5a3183a1e9089c62bf39da4dea334b82301b6c70ec0d5c435c7dfbbb449d9de5"
+    },
+    "lint_errors": 0,
+    "lint_warnings": 40,
+    "logs": {
+      "client_tests": {
+        "path": "/private/tmp/cover-upload335-regression-accepted.log",
+        "sha256": "1764c8dae1f6286e439e2331b33793856821b16bbad7069de8acd105b672c8f6"
+      },
+      "handler_tests": {
+        "path": "/private/tmp/cover-upload335-handler-final.log",
+        "sha256": "b6e647e43449c2ec92ef5b5f45677dea780db582f27d776a827123774cfbb008"
+      },
+      "full_client_TypeScript": {
+        "path": "/private/tmp/cover-upload335-client-ts-accepted.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "strict_client": {
+        "path": "/private/tmp/cover-upload335-strict-ts-accepted.log",
+        "sha256": "a1977372b81af2d2443b5be3571979ff7d7367eb248b5428468d06e7d2298379"
+      },
+      "strict_Edge": {
+        "path": "/private/tmp/cover-upload335-edge-ts-final.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "lint": {
+        "path": "/private/tmp/cover-upload335-lint-accepted.log",
+        "sha256": "efe73252152c46689a0f0b49a80d1f3f142389f3d318343369daca4a388186f4"
+      },
+      "genuine_service": {
+        "path": "/private/tmp/cover-upload335-service-accepted.log",
+        "sha256": "11e76dda42067953618d698d8a515de56aa98f27551d07617ddfaae8fdf05b13"
+      }
+    },
+    "source_scan": {
+      "path": "/private/tmp/family-cover-upload335-code-source-scan.json",
+      "sha256": "a95f02a522aec894d5ed4211bea6a86d683ffb4e2617f5ceb8d4b17c97efa1a9"
+    },
+    "source_scan_findings": 0,
+    "source_scan_read_errors": 0,
+    "temporary_fixture_grants_retired": 8,
+    "synthetic_sessions_remaining": 0,
+    "synthetic_credentials_removed": true,
+    "owned_services_removed": true,
+    "protected_containers_preserved": 286,
+    "security_advisers_before": 1,
+    "security_advisers_after": 1
+  },
+  "qualification_limits": [
+    "The genuine disposable335 rehearsal uses real Auth/MFA, REST, private Storage and two offline-bundled Edge artifacts. Synthetic transport faults exercise lost replies and actual concurrency/authority/session/cleanup races. The installed SDK uses the real primary boundary and Dexie/fakeIndexedDB, with owned client/source/native/repository adapters and a loopback HTTP bridge. This does not qualify a compiled browser/device or complete picker/New Trip/edit flow.",
+    "Image inspection means bounded length, MIME magic and SHA-256, not complete image decoding. Five canonical MIME families and a full8MiB object are checked by the actual compiled Edge/Storage path. Identical registered bytes, private orphans, historical receipts, old creation retries, readonly/foreign/AAL1/session revocation and explicit cancellation remain distinct.",
+    "Earlier unpromoted rehearsals are preserved and cleaned. The first completed32 Edge checks but tried to create a new v1 request after v2 correctly sealed new legacy writes. The final fixture seeds and qualifies v1 work before v2. The second exposed a null JSON-body assumption in the SDK test bridge before binary HTTP; the corrected bridge uses optional access and explicitly asserts that a simulated lost reply followed a real successful Edge response. Further isolated SDK/workspace and cross-realm tests reproduced a real buffer-handoff defect: instanceof rejected genuine retained ArrayBuffers from another realm before HTTP. Native brand validation and a bounded current-realm copy now accept those bytes without caller slice/species hooks while refusing forged buffers. The final fresh run binds all14 corrected source files. No business authorization or SQL function was patched.",
+    "All eight application grants and synthetic sessions retire, the exact routine catalog returns to its closed baseline, and owned services/credentials are removed.286 protected containers and retained source metadata are preserved. No original Family/Auth/media records, live provider APIs, hosted services or backup drive are used."
+  ],
+  "local_inspected_v2_upload_Edge_SDK_and_recovery_qualified": true,
+  "request_admission_default_closed": true,
+  "hosted_execution_admission_enabled": false,
+  "picker_New_Trip_edit_qualified": false,
+  "provider_tracking_qualified": false,
+  "compiled_product_acceptance": false,
+  "production_qualified": false,
+  "hosted_changes": false,
+  "Cloudflare_changes": false,
+  "source_published": false,
+  "provider_network_calls": 0,
+  "backup_drive_changes": false,
+  "next": "B05c5c2b2b3c: wire verified provider selection and inspected private uploads into New Trip and reviewed cover editing, preserving exact original commands, image bytes, current actor/source/session/review checks, uncertain creation/save recovery and known v1 retries. Then B05c5c2b2b3d durable provider download tracking and3e exact compiled desktop/phone cover acceptance. Restricted credited public hotlinks, invitations, reviewed sharing, combined governance and fresh recovery/coordinated rollout remain before B06. Production remains last-qualified306;307–335 are local. TREK v5.2.2/native remains deferred. No outside-chat action is needed now."
+}

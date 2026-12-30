@@ -1,0 +1,456 @@
+{
+  "format": "family.b05d2c1-preview345-local.v1",
+  "unit": "B05d2c1",
+  "parent": "B05d2c",
+  "status": "local_tested",
+  "qualification_source_commit": "4da6e30e7b741d0dd41a674aa942e6315a5000a3",
+  "artifact_source_commit": "b84433abb4b10a924dd05a6249143ccf60b71159",
+  "fixes": [
+    "Admit only exact anonymous public read/media requests through the actual composed hosted fetch boundary. Refuse credentials, altered origins/sites/profiles, extra body fields, mutations and inherited Request credentials.",
+    "Keep candidate artifact outputs separate from production/recovery builds. Route immutable bytes and unchanged API responses only to owned local services.",
+    "Correct local test transport capacity and idle connections, foreground private browser actions, and retire unused worker instances without relaxing application permissions, assertions or timeouts."
+  ],
+  "scope": {
+    "exact_compiled_App": true,
+    "desktop_viewport": [1440, 1000],
+    "phone_viewport": [390, 844],
+    "phone_Chromium_emulation": true,
+    "physical_phone_or_native_app": false,
+    "genuine_local_services": [
+      "Auth/password/TOTP",
+      "PostgREST/PostgreSQL345",
+      "private Storage",
+      "compiled public-trip",
+      "compiled dispatch-family-exports",
+      "compiled get-family-export-download"
+    ],
+    "site_fulfilled_from_verified_artifact": true,
+    "browser_API_forwarded_only_to_owned_services": true,
+    "compiled_public_key_mapped_to_synthetic_anon_key": true,
+    "authenticated_JWT_command_and_response_bytes_unchanged": true,
+    "signed_download_URL_unchanged": true,
+    "synthetic_external_photo_bytes": true,
+    "live_provider_or_hosted_calls": false,
+    "manual_application_grants": 0,
+    "business_function_patches": 0,
+    "new_migrations": 0
+  },
+  "verification": {
+    "focused_tests_passed": 434,
+    "focused_test_files": 6,
+    "new_public_boundary_cases": 48,
+    "client_TypeScript": "passed",
+    "Node_heap_MB": 12288,
+    "targeted_lint_errors": 0,
+    "targeted_lint_complexity_warnings": 3,
+    "browser_flow_checks": 56,
+    "desktop_checks": 28,
+    "phone_checks": 28,
+    "service_catalog_checks": 24,
+    "uncaught_page_errors": 0,
+    "unexpected_external_requests": 0,
+    "routing_failures": 0,
+    "parallel_transport_requests": 64,
+    "parallel_transport_concurrency": 32,
+    "transport_retries": 0,
+    "closed_public_read_repetitions": 5,
+    "tracked_sources_unchanged_during_fixture": true,
+    "synthetic_sessions_remaining": 0,
+    "owned_services_retired": true,
+    "protected_containers_preserved": 286,
+    "exact345_catalog_restored": true,
+    "security_advisors_before": 1,
+    "security_advisors_after": 1,
+    "source_scan_files": 7,
+    "source_scan_findings": 0,
+    "source_scan_read_errors": 0,
+    "scanner_rules_suppressed": false,
+    "complete_source_documentation_scan": {
+      "files": 10,
+      "raw_failed": true,
+      "raw_findings": 1,
+      "read_errors": 0,
+      "known_reference_kind": "unchanged official public changelog URL",
+      "unchanged_reference_line_sha256": "62f5e818c0beeffa3967492fdb08492fe505d6999174c967ecdaf00255674105",
+      "other_findings": 0,
+      "scanner_rules_or_hits_suppressed": false,
+      "accepted_known_public_reference_only": true
+    }
+  },
+  "browser_checks": [
+    {
+      "profile": "desktop",
+      "name": "ordinary_password_TOTP_signin_into_exact_compiled_App"
+    },
+    {
+      "profile": "desktop",
+      "name": "combined_header_lost_reply_recovers_exact_original_and_keeps_undated_planner"
+    },
+    {
+      "profile": "desktop",
+      "name": "combined_same_name_guests_and_cold_people_recovery_keep_distinct_IDs"
+    },
+    {
+      "profile": "desktop",
+      "name": "combined_ownership_is_independent_of_attendance_and_Family_role"
+    },
+    {
+      "profile": "desktop",
+      "name": "real_cross_tab_roster_change_refuses_stale_header_review_and_rejoin_preserves_identity"
+    },
+    {
+      "profile": "desktop",
+      "name": "ordinary_desktop_phone_reviewed_visibility_issue_and_digest_only_original"
+    },
+    {
+      "profile": "desktop",
+      "name": "real_browser_copy_rechecks_current_link_before_clipboard_delivery"
+    },
+    {
+      "profile": "desktop",
+      "name": "ordinary_guest_page_uses_actual_public_Edge_registered_media_exact_costs_and_visible_credit"
+    },
+    {
+      "profile": "desktop",
+      "name": "guest_document_and_image_repeat_on_the_same_owned_transport"
+    },
+    {
+      "profile": "desktop",
+      "name": "reviewed_cover_clear_is_reflected_by_actual_public_reader_without_changing_private_originals"
+    },
+    {
+      "profile": "desktop",
+      "name": "real_IDB23_cold_recovery_and_cross_tab_Web_Locks_preserve_original_without_replay"
+    },
+    {
+      "profile": "desktop",
+      "name": "replaced_public_link_is_denied_by_the_actual_HTTP_gateway"
+    },
+    {
+      "profile": "desktop",
+      "name": "lost_cancellation_and_real_successor_signin_never_rearm_or_resend"
+    },
+    {
+      "profile": "desktop",
+      "name": "ordinary_invitation_issue_has_a_separate_purpose_and_no_public_permissions"
+    },
+    {
+      "profile": "desktop",
+      "name": "different_Family_signin_cannot_preview_or_accept_the_live_invitation"
+    },
+    {
+      "profile": "desktop",
+      "name": "ordinary_protected_route_login_and_reviewed_self_acceptance_recover_one_exact_original"
+    },
+    {
+      "profile": "desktop",
+      "name": "real_current_authorized_planner_loads_after_explicit_acceptance_destination"
+    },
+    {
+      "profile": "desktop",
+      "name": "responsible_child_current_UI_has_no_Direct_people_management_authority"
+    },
+    {
+      "profile": "desktop",
+      "name": "revocation_closes_new_invitation_preview_without_retiring_attendance"
+    },
+    {
+      "profile": "desktop",
+      "name": "pending_same_Trip_copy_prevents_lifecycle_send_and_keeps_exact_original"
+    },
+    {
+      "profile": "desktop",
+      "name": "combined_dashboard_Copy_recovers_one_destination_and_remaps_canonical_guests"
+    },
+    {
+      "profile": "desktop",
+      "name": "copied_destination_loads_fresh_current_authorized_complete_planner"
+    },
+    {
+      "profile": "desktop",
+      "name": "ordinary_archive_pauses_both_public_and_authenticated_invitation_delivery"
+    },
+    {
+      "profile": "desktop",
+      "name": "ordinary_unarchive_rechecks_live_unrevoked_public_eligibility"
+    },
+    {
+      "profile": "desktop",
+      "name": "ordinary_Trash_restore_preserves_people_responsibility_and_explicit_revocations"
+    },
+    {
+      "profile": "desktop",
+      "name": "combined_lost_lifecycle_reply_recovers_historical_original_before_fresh_unarchive"
+    },
+    {
+      "profile": "desktop",
+      "name": "ordinary_export25_request_signed_verified_download_preserves_history_without_raw_bearers"
+    },
+    {
+      "profile": "desktop",
+      "name": "public_revocation_removes_guest_access_on_the_same_compiled_candidate"
+    },
+    {
+      "profile": "phone",
+      "name": "ordinary_password_TOTP_signin_into_exact_compiled_App"
+    },
+    {
+      "profile": "phone",
+      "name": "combined_header_lost_reply_recovers_exact_original_and_keeps_undated_planner"
+    },
+    {
+      "profile": "phone",
+      "name": "combined_same_name_guests_and_cold_people_recovery_keep_distinct_IDs"
+    },
+    {
+      "profile": "phone",
+      "name": "combined_ownership_is_independent_of_attendance_and_Family_role"
+    },
+    {
+      "profile": "phone",
+      "name": "real_cross_tab_roster_change_refuses_stale_header_review_and_rejoin_preserves_identity"
+    },
+    {
+      "profile": "phone",
+      "name": "ordinary_desktop_phone_reviewed_visibility_issue_and_digest_only_original"
+    },
+    {
+      "profile": "phone",
+      "name": "real_browser_copy_rechecks_current_link_before_clipboard_delivery"
+    },
+    {
+      "profile": "phone",
+      "name": "ordinary_guest_page_uses_actual_public_Edge_registered_media_exact_costs_and_visible_credit"
+    },
+    {
+      "profile": "phone",
+      "name": "guest_document_and_image_repeat_on_the_same_owned_transport"
+    },
+    {
+      "profile": "phone",
+      "name": "reviewed_cover_clear_is_reflected_by_actual_public_reader_without_changing_private_originals"
+    },
+    {
+      "profile": "phone",
+      "name": "real_IDB23_cold_recovery_and_cross_tab_Web_Locks_preserve_original_without_replay"
+    },
+    {
+      "profile": "phone",
+      "name": "replaced_public_link_is_denied_by_the_actual_HTTP_gateway"
+    },
+    {
+      "profile": "phone",
+      "name": "lost_cancellation_and_real_successor_signin_never_rearm_or_resend"
+    },
+    {
+      "profile": "phone",
+      "name": "ordinary_invitation_issue_has_a_separate_purpose_and_no_public_permissions"
+    },
+    {
+      "profile": "phone",
+      "name": "different_Family_signin_cannot_preview_or_accept_the_live_invitation"
+    },
+    {
+      "profile": "phone",
+      "name": "ordinary_protected_route_login_and_reviewed_self_acceptance_recover_one_exact_original"
+    },
+    {
+      "profile": "phone",
+      "name": "real_current_authorized_planner_loads_after_explicit_acceptance_destination"
+    },
+    {
+      "profile": "phone",
+      "name": "responsible_child_current_UI_has_no_Direct_people_management_authority"
+    },
+    {
+      "profile": "phone",
+      "name": "revocation_closes_new_invitation_preview_without_retiring_attendance"
+    },
+    {
+      "profile": "phone",
+      "name": "pending_same_Trip_copy_prevents_lifecycle_send_and_keeps_exact_original"
+    },
+    {
+      "profile": "phone",
+      "name": "combined_dashboard_Copy_recovers_one_destination_and_remaps_canonical_guests"
+    },
+    {
+      "profile": "phone",
+      "name": "copied_destination_loads_fresh_current_authorized_complete_planner"
+    },
+    {
+      "profile": "phone",
+      "name": "ordinary_archive_pauses_both_public_and_authenticated_invitation_delivery"
+    },
+    {
+      "profile": "phone",
+      "name": "ordinary_unarchive_rechecks_live_unrevoked_public_eligibility"
+    },
+    {
+      "profile": "phone",
+      "name": "ordinary_Trash_restore_preserves_people_responsibility_and_explicit_revocations"
+    },
+    {
+      "profile": "phone",
+      "name": "combined_lost_lifecycle_reply_recovers_historical_original_before_fresh_unarchive"
+    },
+    {
+      "profile": "phone",
+      "name": "ordinary_export25_request_signed_verified_download_preserves_history_without_raw_bearers"
+    },
+    {
+      "profile": "phone",
+      "name": "public_revocation_removes_guest_access_on_the_same_compiled_candidate"
+    }
+  ],
+  "service_checks": [
+    "exact345_without_original_Auth_Family_or_media",
+    "baseline_private_original_bytes_readable_desktop",
+    "baseline_private_original_bytes_readable_phone",
+    "synthetic_undated_trips_verified_credit_catalog_media_and_roles_seeded",
+    "parallel_owned_reads_have_no_transport_resets",
+    "exact_compiled_public_and_export_workers_share_owned_transport",
+    "frozen_MapLibre_HTTPS_preview_App_and_local_Cloudflare_dry_run",
+    "closed_public_reads_repeat_without_transport_timeout",
+    "actual_compiled_desktop_phone_combined_governance_lifecycle_and_export",
+    "one_child_attendance_desktop",
+    "one_child_attendance_phone",
+    "Family_Person_accounts_and_roles_unchanged",
+    "source_undated_day_IDs_preserved_desktop",
+    "source_people_owner_and_mapped_copy_preserved_desktop",
+    "revoked_predecessor_cannot_read_private_Storage_desktop",
+    "original_private_media_bytes_preserved_desktop",
+    "source_undated_day_IDs_preserved_phone",
+    "source_people_owner_and_mapped_copy_preserved_phone",
+    "revoked_predecessor_cannot_read_private_Storage_phone",
+    "original_private_media_bytes_preserved_phone",
+    "all_synthetic_sessions_retired",
+    "zero_temporary_grants_and_exact345_catalog_restored",
+    "security_advisors_add_no_findings",
+    "all_source_bytes_unchanged"
+  ],
+  "artifact": {
+    "version": "family-2026.12.11.345-rc.3",
+    "cohort": "candidate",
+    "source_commit": "b84433abb4b10a924dd05a6249143ccf60b71159",
+    "source_files_verified": 22775,
+    "javascript_chunks_parsed": 440,
+    "independently_verified_files": 3863,
+    "asset_manifest_sha256": "5371ef5fd846e8c01b896d356b4a3c748650261315ff379d80db49297a890c95",
+    "Cloudflare_dry_run_no_upload": true,
+    "source_bound_distribution_scan": "passed",
+    "qualification_delta_only": [
+      "client/scripts/check-governance-app343-browser.mjs",
+      "client/scripts/helpers/endpointArtifact345.mjs",
+      "supabase/tests/preview_governance345_qualification.py"
+    ],
+    "execution_ready": false,
+    "recovery_artifact_manifest_sha256": "9c91afa0e06e0d95fd28d9b1fafed75be3f4368f5ec4d5d4f8a4cdedf632d363"
+  },
+  "qualification_source_sha256": {
+    "client/scripts/check-governance-app343-browser.mjs": "f6cacebce2e463b6d79ca46b23f73bd40da70d29edfd3588c8a38ef73e011160",
+    "client/scripts/helpers/endpointArtifact345.mjs": "2b6eb1a9feda387f822a499cbb8e8849efe83bf5bac06d9342477cd6bc86ee4b",
+    "client/src/integrations/family/completeTripGovernanceProfile.test.ts": "357d80e195bddbb4ec0ca9808cbe16b5f8b3d820f0d72e16410c299acd2b31c0",
+    "client/src/integrations/family/coreHttpsPlannerPackingBoundary.ts": "562abc76a693e2981639afc16784769af6f08f6349ea7cdf06a095c8fdc0039c",
+    "client/src/integrations/family/publicTripReadBoundary.ts": "9965b66990da692e0818b6119f6767893c25a7c68616cb59291e129b7d877538",
+    "scripts/backend/build_https_trip_governance343.py": "d86e6a69462cb1765ac97e440251e1f36047f00c024c8bad1aaddff828e0bf58",
+    "supabase/tests/preview_governance345_qualification.py": "534c158f4a2b424f2c7a5dead17eb2d7aeb38dd8fb3d5fe581216ec7fdb3a9ea"
+  },
+  "artifact_verified_source_sha256": {
+    "client/scripts/check-governance-app343-browser.mjs": "c66cbdeaa8640228ee07fe3a520df982dd703404c319fed34231e8047a37b816",
+    "client/scripts/helpers/endpointArtifact345.mjs": "5011eccd64395e3dbf0a119ca118d993846ebc8dbc9cb784d3359b550dd8dc74",
+    "client/src/integrations/family/completeTripGovernanceProfile.test.ts": "357d80e195bddbb4ec0ca9808cbe16b5f8b3d820f0d72e16410c299acd2b31c0",
+    "client/src/integrations/family/coreHttpsPlannerPackingBoundary.ts": "562abc76a693e2981639afc16784769af6f08f6349ea7cdf06a095c8fdc0039c",
+    "client/src/integrations/family/publicTripReadBoundary.ts": "9965b66990da692e0818b6119f6767893c25a7c68616cb59291e129b7d877538",
+    "scripts/backend/build_https_trip_governance343.py": "d86e6a69462cb1765ac97e440251e1f36047f00c024c8bad1aaddff828e0bf58",
+    "supabase/tests/preview_governance345_qualification.py": "3a22a7940bbcd4cfb35a0787d103e0b126d2345ee39cf1e7ee16c91dcfd03e7d"
+  },
+  "compiled_Edge_sha256": {
+    "public-trip": "a6d0979c2a6dbda9aa433151b8a93951bbb05430da9b0e0a3a19665346b7e1ba",
+    "dispatch-family-exports": "f6c17e94819b2faeecdeb75d794f14b6f4c33d3ab2cd19e7ea47c60dc37c773c",
+    "get-family-export-download": "632cb6d7a254f2709b2ee01208e38d29b005565e29193f9f1f7557078832d0ba"
+  },
+  "proof_sha256": {
+    "service_fixture": "1c856e765b441a53e01785b2d3d369c49a6bdde09ef72c8ba16cbc940f6f5e32",
+    "browser": "21b55352b556d9e637184c84058608dd90170d8cb94539e21f8f2400cac7b49e",
+    "parallel_transport": "712ff4ebd0af0fbacf675f05d6650cefd7a26b63952f9e8c3092dc8ad927159d",
+    "repeated_closed_public": "c8c8f0bf4b7c8c237379071638e8ec0f6289fa693c4393cb4b560a7177c7e938",
+    "build": "1a2a079f04605e8e7349185c84a9eb8e349a1ed37b1115c71eedba5ee1a10d66",
+    "independent_verification": "6221b916959ca885352256acd32c9b56fe57fdc73fb5308c359e14462a8e8826",
+    "focused_tests": "dde6772064627690c1e52da0404150ad7486e74fd997d0b093db4b21ed58748c",
+    "TypeScript": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "lint": "056590017bc8348215c84356330e00a1e144d2c3d680833352ddec72b8640442",
+    "source_scan": "b2a0b91a9edbd2355c352c0ec1e9e7ab7ec1080ab690d7c2e302a68e81fe8906",
+    "desktop_image": "5b40c32de15a1fc1a79b030f189d4c8085404ed77f988d93eb801d99fe47d860",
+    "phone_image": "e755757c1f13a4e4cc09c37dcda0b290ae86df4b66df426e4676340c4fdab6d2"
+  },
+  "retained_check_history": [
+    {
+      "stage_id": "d2ec6df0562e0ab7",
+      "reason": "Ordinary public reader was refused before the network by the composed hosted fetch boundary. Corrected application code with exact anonymous-read admission and 48 regression cases.",
+      "proof_sha256": "07c68872bbb75659616debbe5f7bc4f72a71bb4c14d0a91a00c19db1e4e206fb",
+      "complete": false,
+      "cleanup_complete": true
+    },
+    {
+      "stage_id": "cf4286f77ff11691",
+      "reason": "Owned Edge media relay stalled; retained failed result and added private transport diagnostics.",
+      "proof_sha256": "71e4d0b8f7b3da9e8662102c85dcf46afeb16a158c538fcfc2ce5cff3a97ba60",
+      "complete": false,
+      "cleanup_complete": true
+    },
+    {
+      "stage_id": "159b4051073c81be",
+      "reason": "Owned relay returned a 504 during public revocation; direct reads confirmed the expected closed capability. Kept the failure and corrected only local transport.",
+      "proof_sha256": "5894c519652f65512fdac17e2fbe0deeeaaef9ee662e5e5372a547b4dd5e1a2b",
+      "complete": false,
+      "cleanup_complete": true
+    },
+    {
+      "stage_id": "0e6a8bc3e92dbed1",
+      "reason": "Owned relay connections and multiple background browser tabs stalled a private read. Scoped the fixture to required workers, fresh connections and explicit foreground actions.",
+      "proof_sha256": "ae1e28f40c85a11a811a7d8637924da949503ab2f4826620193012297107cf94",
+      "complete": false,
+      "cleanup_complete": true
+    },
+    {
+      "stage_id": "7f97a8feadfe486c",
+      "reason": "All 56 functional flows passed but five actual local connection resets failed the final routing assertion. The inherited local HTTP server had a five-connection backlog. Resized its listen queue and added 64 concurrent genuine reads without retry.",
+      "proof_sha256": "bdebd48d64a6e670a88dfd2fbe2d52ff6c8f7cbe9375b4d925a8d980d270e16b",
+      "complete": false,
+      "cleanup_complete": true
+    }
+  ],
+  "test_timeouts_or_assertions_relaxed": false,
+  "source_package_preparation": {
+    "status": "private_draft_only",
+    "runtime_protocol_sources_required": [
+      "supabase/functions/_shared/externalPhoto.ts",
+      "supabase/functions/_shared/newTripProtocol.ts",
+      "supabase/functions/public-trip/bytes.ts",
+      "supabase/functions/public-trip/projection.ts",
+      "supabase/functions/public-trip/webp.ts"
+    ],
+    "new_exclusion_paths_requiring_review": 212,
+    "changed_prior_exclusion_rows": 5,
+    "publication_policy_changed": false,
+    "source_package_rebuilt": false,
+    "publication_ready": false
+  },
+  "limits": [
+    "Local ordinary-App acceptance only. Playwright forwarding does not qualify hosted Cloudflare headers/TLS, the managed JWT gateway, service-worker updates or real native/physical devices.",
+    "Only synthetic accounts, Families, provider image bytes and media are used. Genuine backend and Edge responses are unchanged; external provider requests are not qualified here.",
+    "Application artifact source and later test-only qualification source are bound separately. Failed attempts remain retained and unpromoted.",
+    "Source package review/rebuild, coordinated rollout inputs, fresh capture, hosted staging and actual-site acceptance remain pending. Execution readiness is false."
+  ],
+  "changes": {
+    "hosted_database": false,
+    "Edge_deployment": false,
+    "Cloudflare": false,
+    "source_publication": false,
+    "production_QA": false,
+    "backup_drive": false,
+    "fresh_hosted_readback_claimed": false
+  },
+  "next": "B05d2c2: complete and independently rebuild the website source package, retaining the five runtime protocol sources and reviewing exact exclusion drift; prepare coordinated rollout and return inputs. B05d3 still requires fresh recovery capture and hosted/actual-site acceptance. Preserve the qualified recovery artifact. TREK v5.2.2/native remains deferred. No outside-chat action is needed now."
+}

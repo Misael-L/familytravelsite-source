@@ -1,0 +1,88 @@
+{
+  "complete": true,
+  "format": "family.retained345-static-version-selection-qualification.v1",
+  "source_commit": "c478b59715cfdeb2827f63275c9321734c656a25",
+  "source_files": 936,
+  "tests": 1121,
+  "suites": 37,
+  "new_cases": 12,
+  "additional_existing_transport_tests": 55,
+  "test_evidence": {
+    "path": "/private/tmp/family-retained345-version-selection-05bc615da4bb/qualified-test-results.json",
+    "sha256": "ce165279c68c0d37fd6e1599fefae7491459ecd75c89647f51f796fec0001d88"
+  },
+  "initial_fixture_failure_preserved": {
+    "path": "/private/tmp/family-retained345-version-selection-05bc615da4bb/test-results.json",
+    "sha256": "51df1410decfa9760587201058b6c70650b1cf64f39d89fd34d6c6b70966f862"
+  },
+  "original_gateway_fixture_restored": true,
+  "implementation_code_unchanged_after_full_selection": true,
+  "source_integrity": {
+    "path": "/private/tmp/family-retained345-version-selection-05bc615da4bb/source-integrity.json",
+    "sha256": "fc6b7773b5a49dcbdcb2ea2784e938b2cd250648db4c360470818d13cc0db284"
+  },
+  "private_source_scan": {
+    "path": "/private/tmp/family-retained345-version-selection-05bc615da4bb/final-implementation-scan-verification.json",
+    "sha256": "1396fd0ed9d74b6d7e17c6ae5758ca70ba768adf8e2ddb408e7dc26b5f562ac6"
+  },
+  "new_private_source_findings": 0,
+  "provenance": {
+    "path": "/private/tmp/family-retained345-version-selection-05bc615da4bb/HTML-provenance.json",
+    "sha256": "a77d321c07fc5c248c678ae7a1368fc0305dccfd6e9e464e98ad049116f47526"
+  },
+  "archived_manifest_canonical_digest_verified": true,
+  "previous_correct_index_preflight": {
+    "path": "/private/tmp/family-current345-route-cause-pilot-b4c8810a3b2b/preview/preflight-outcome.json",
+    "sha256": "655650054fe2a5cb592ad9af5861a156b02bdc73a717dd260f6c7f1a97fefb81"
+  },
+  "same_candidate_previously_served_correct_HTML": true,
+  "mixed_artifact_sets_proved": true,
+  "actual_serving_Worker_version_not_attested": true,
+  "provider_routing_mechanism_not_proved": true,
+  "provider_reference": {
+    "path": "/private/tmp/family-retained345-version-selection-05bc615da4bb/provider-version-reference.json",
+    "sha256": "45a6e7c8a63441f8e8e28fe2b87eebb3dc7ea1b9038926a46370fbc11c3da14e"
+  },
+  "static_site_only_candidate_selector": "familytravelsite-integration-preview=\"7f9bfc0d-fc85-4885-917a-c38e109180db\"",
+  "browser_supplied_version_headers_refused": true,
+  "API_headers_unchanged": true,
+  "Access_lease_validation_unchanged": true,
+  "original_default_HTTPS_TLS_public_peer_response_and_deadline_checks_unchanged": true,
+  "original_three_GET_30_second_preflight_unchanged": true,
+  "original_exact_byte_gate_preserved": true,
+  "original_recovery415_sources_unchanged": true,
+  "other_historical_seed909_sources_unchanged": true,
+  "two_exact_mechanical_revisions_explicitly_qualified": true,
+  "old_source_maps_and_receipts_not_rewritten": true,
+  "offline_real_history_and_recovery_pair": {
+    "path": "/private/tmp/family-retained345-version-selection-05bc615da4bb/offline-inspection/offline-packet-verification.json",
+    "sha256": "a21ee459b259c1c0527e8eeef8827338850e182be3484aff6ee88d581369f99e"
+  },
+  "actual_managed_constructor_check": {
+    "path": "/private/tmp/family-retained345-version-selection-05bc615da4bb/managed-construction-check.json",
+    "sha256": "adb71ae9d0ad652a732e80cd0f0b94145598b641e1693b0e36ac1b905ef08db6"
+  },
+  "all_local_owners_closed": true,
+  "hosted_calls": false,
+  "hosted_fix_qualified": false,
+  "actual_product_flows": 0,
+  "required_product_flows": 14,
+  "prior_hosted_cleanup": {
+    "path": "/private/tmp/family-current345-attribution-pilot-1bb776e26c3f/independently-reconciled-stop.json",
+    "sha256": "482af247f7cc4d2ed2c9e87c15d366d8c18ba0f8444c82ffcdda1b69519ee048"
+  },
+  "current_recovery": {
+    "path": "/private/tmp/family-retained345-recovery-refresh-fc33a12f066e/recovery-descriptor.json",
+    "sha256": "dfd85068d4056513ea4040c125401a3ed372bbfa6c770a762effd07417cf82ec"
+  },
+  "recovery_expires_at": "2026-12-22T22:25:56.647884+00:00",
+  "no_grant_refresh_or_lifetime_extension": true,
+  "next_normal_provider_check_not_before": "2026-12-22T18:03:59+00:00",
+  "source_published": false,
+  "production_activation": false,
+  "execution_ready": false,
+  "qualified_at": "2026-12-22T17:33:42.732375+00:00",
+  "date": "2026-12-22",
+  "status": "rollback-HTML-provenance-and-static-selector-locally-qualified",
+  "next": "B05d3c4c2b: run a new exact metadata preview on sourcec478b5971 with the locally qualified static-site candidate selector. The rejected6914-byte HTML exactly matches the archived Booking/Export304 candidate, its verified manifest/build proof and rollout record for rollback86e60aa5. The same request sequence served the current345 build descriptor; an earlier same-candidate preflight served the correct8287-byte index. Mixed artifact sets are proved; the precise Cloudflare routing/cache mechanism and actual serving Worker version are not attested. The transport now sets Cloudflare-Workers-Version-Overrides only for static-site requests to select candidate7f9bfc0d, and rejects caller-supplied version/affinity headers. API traffic, Access checks, default HTTPS/TLS/public-peer behavior, exact response/MIME/security/cache checks, three-GET preflight and every deadline/cache cap stay intact. If Cloudflare ignores the selector, the original byte gate must still reject the response. All1121 tests across37 suites pass with12 new cases and55 added original transport regression checks. The failed gateway fixture run is preserved; only the unnecessary fixture edit was reverted and all31 fixture checks then passed without implementation changes. Real archived-history/current-recovery construction and the actual managed owner constructor pass offline, with no credentials or HTTP request. The six changed source files match the scanned bytes, with no new findings; all415 cold-recovery sources and909 other original seed sources are unchanged. This is local qualification, not hosted proof. The current grants cannot cover a full480-second opening while staying above1800 seconds at browser dispatch. Perform ordinary renewal only after both actual grants expire; next check after2026-12-22T18:03:59+00:00. Do not force early renewal, add wait/retry allowances or reset clocks. Then refresh owner-MFA/Auth/advisory/native/provider facts, verify exact3863 artifact bytes and the same two-app one-hour Access/candidate/rollback plan, append the reviewed packet, and use a fresh action/session/inspection against only the existing two retained synthetic Trips. Keep the original recovery anchor and six-hour expiry22:25:56 UTC. Preserve every failed action; no original coordinator, seed, migration or uncertain-write replay. Confirm static bytes before browser dispatch, then qualify metadata and the remaining adapters/all14 hosted product flows. Zero of14 is accepted. Production activation/source publication and TREK v5.2.2 remain deferred."
+}

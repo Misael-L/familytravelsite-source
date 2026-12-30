@@ -12,7 +12,15 @@ import { usePluginStore } from './store/pluginStore';
 import { useSettingsStore } from './store/settingsStore';
 
 const initialFamilyAuth = familyAuthStore.getState();
-const family = vi.hoisted(() => ({ active: false }));
+const family = vi.hoisted(() => ({ active: false, recovery: false }));
+vi.mock('./integrations/family/tripGovernanceFallbackProfile', () => ({
+  tripGovernanceFallbackSelected: () => family.recovery,
+}));
+vi.mock('./integrations/family/FamilyRecoveryPage', () => ({
+  default: () => <div>Authenticated recovery screen</div>,
+}));
+vi.mock('./components/Layout/OfflineBanner', () => ({ default: () => <div>Ordinary queue sync indicator</div> }));
+vi.mock('./pages/SettingsPage', () => ({ default: () => <div>MFA account settings</div> }));
 vi.mock('./integrations/family/runtime', () => ({ isFamilyFrontendActive: () => family.active }));
 vi.mock('./integrations/family/legacy/pages/RequestAccessPage', () => ({
   default: () => <div>Current Family access refusal</div>,
@@ -29,6 +37,7 @@ beforeEach(() => {
   resetAllStores();
   vi.clearAllMocks();
   family.active = false;
+  family.recovery = false;
 });
 
 function mount(route = '/dashboard') {
@@ -168,5 +177,56 @@ describe('actual App startup auth gate', () => {
     useAuthStore.setState({ user: buildUser(), isAuthenticated: true, isLoading: true, loadUser });
     mount('/login');
     expect(loadUser).toHaveBeenCalledExactlyOnceWith();
+  });
+});
+
+describe('recovery profile preserves actual App auth gates', () => {
+  it.each(['ok', 'mfa_challenge', 'mfa_enroll', 'suspended'] as const)(
+    'routes the %s gate before recovery',
+    async (authGate) => {
+      family.active = family.recovery = true;
+      familyAuthStore.setState({ isAuthenticated: true, isLoading: false, authGate, authCheckFailed: false });
+      useAuthStore.setState({
+        user: buildUser({ mfa_enabled: true }),
+        isAuthenticated: true,
+        isLoading: false,
+        loadUser: vi.fn(async () => {}),
+      });
+      mount();
+      const expected =
+        authGate === 'ok'
+          ? 'Authenticated recovery screen'
+          : authGate === 'mfa_challenge'
+            ? 'Sign-in route'
+            : authGate === 'mfa_enroll'
+              ? 'MFA account settings'
+              : 'Current Family access refusal';
+      expect(await screen.findByText(expected)).toBeVisible();
+      expect(screen.queryByText('Validated dashboard')).not.toBeInTheDocument();
+      if (authGate !== 'ok') expect(screen.queryByText('Authenticated recovery screen')).not.toBeInTheDocument();
+    }
+  );
+  it('does not start ordinary loaders or notifications in recovery mode', async () => {
+    family.active = family.recovery = true;
+    familyAuthStore.setState({ isAuthenticated: true, isLoading: false, authGate: 'ok', authCheckFailed: false });
+    const settings = vi.fn(async () => {}),
+      addons = vi.fn(async () => {}),
+      plugins = vi.fn(async () => {});
+    useSettingsStore.setState({ loadSettings: settings });
+    useAddonStore.setState({ loadAddons: addons });
+    usePluginStore.setState({ loadPlugins: plugins });
+    useAuthStore.setState({
+      user: buildUser({ mfa_enabled: true }),
+      isAuthenticated: true,
+      isLoading: false,
+      loadUser: vi.fn(async () => {}),
+    });
+    mount();
+    expect(await screen.findByText('Authenticated recovery screen')).toBeVisible();
+    expect(settings).not.toHaveBeenCalled();
+    expect(addons).not.toHaveBeenCalled();
+    expect(plugins).not.toHaveBeenCalled();
+    expect(useInAppNotificationListener).toHaveBeenLastCalledWith(false);
+    expect(screen.queryByText('Ordinary queue sync indicator')).not.toBeInTheDocument();
   });
 });

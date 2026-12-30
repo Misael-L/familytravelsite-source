@@ -1,0 +1,164 @@
+{
+  "format": "family.combined-trip-governance343-local-receipt.v1",
+  "date": "2026-12-11",
+  "unit": "B05c6a",
+  "status": "local_tested",
+  "source_commit": "d53383b42a32ecc5f48ead4c621a13682d109896",
+  "local_target_schema": 343,
+  "last_qualified_production_schema": 306,
+  "managed_export_schema": 25,
+  "browser_schema": 23,
+  "original_archive_version": 30,
+  "new_migrations": 0,
+  "application_changes": 0,
+  "source_sha256": {
+    "client/src/integrations/family/tripGovernanceCombined343.live.test.ts": "4b78b8a1a338fbc84d418245d7e12eebc1435bc76c8a970886756ff1611ca28f",
+    "supabase/tests/trip_governance_combined343_qualification.py": "1daccb869721695fa094ae2becafb7759ca34d3670a1fc297b22341d140e9fc9"
+  },
+  "scope": "Combined genuine service contracts; compiled ordinary App combined acceptance remainsB05c6b.",
+  "implementation": [
+    "One fresh343 aggregate exercises observed cover/header, guest/attendance/ownership, invitation/public-link, canonical copy and archive/Trash/restore commands together. Business mutations use real authenticated AAL2 RPCs; public reads and export25 delivery use actual compiled Edge services and private Storage.",
+    "Cover changes invalidate older header, lifecycle, copy and link reviews. Later roster changes invalidate reviewed acceptance. Explicit cancellation refuses late sends. Concurrent header/guest commands contend on one canonical Trip revision and admit exactly one winner.",
+    "Ownership responsibility preserves the creator and Family role. Removed attendance cannot be recreated by historical acceptance replay; authorized restoration reuses the canonical roster ID. Same-name guests remain distinct; copies remap guests, retain Family Person identity, add no Auth/Family membership and copy no live public/invitation authority.",
+    "Archive/Trash pause current public/invitation eligibility while original outcomes remain recoverable. Unarchive rechecks current unrevoked links. Explicit revocation while in Trash stays revoked after restore. Original private file bytes, undated day identities, people and responsibility survive lifecycle changes.",
+    "Current role loss refuses a prepared edit and closes public delivery. Suspension also closes private recovery. A new session inspects historical outcomes across domains without rebinding/resending old originals; a separate Family remains excluded.",
+    "Actual manager-requested export25 snapshots include the mixed histories, requester-scoped originals and peer references without raw link bearers. A responsible child remains refused manager-only export. The strict current reader accepts three distinct requester snapshots from two Families and rejects a forged original digest."
+  ],
+  "validation": {
+    "genuine_service_checks": 42,
+    "checks": [
+      "exact343_without_original_Auth_Family_or_media",
+      "actual_compiled_public_and_export_services_ready",
+      "cover_change_invalidates_earlier_header_lifecycle_copy_and_link_reviews",
+      "stale_header_after_cover_refused",
+      "stale_lifecycle_after_cover_refused",
+      "stale_link_after_cover_refused",
+      "stale_copy_after_cover_refused_without_destination",
+      "fresh_header_keeps_undated_calendar_and_selected_currency",
+      "public_projection_combines_current_header_and_credited_cover_without_private_notes",
+      "same_name_guest_creation_keeps_distinct_canonical_identities",
+      "roster_change_stales_acceptance_and_cancellation_prevents_late_send",
+      "fresh_invitation_adds_one_canonical_attendance",
+      "ownership_responsibility_does_not_promote_Family_role_or_replace_creator",
+      "responsibility_does_not_bypass_current_Direct_metadata_policy",
+      "historical_acceptance_does_not_reactivate_removed_attendance",
+      "authorized_attendance_restore_keeps_roster_identity_and_ownership",
+      "manager_self_acceptance_does_not_create_new_Family_authority",
+      "concurrent_cross_domain_reviews_have_exactly_one_winner",
+      "copy_remaps_guests_but_preserves_Family_Person_identity",
+      "copy_has_no_public_invitation_or_source_original_authority",
+      "copy_replay_recovers_exact_destination_without_duplicate",
+      "archive_closes_public_and_invitation_reads_and_stales_pre_archive_review",
+      "archive_preserves_historical_cover_header_people_link_and_acceptance_outcomes",
+      "unarchive_rechecks_current_unrevoked_capability_eligibility",
+      "Trash_hides_current_readers_but_preserves_exact_lifecycle_outcome",
+      "explicit_revocation_in_Trash_survives_restore_without_erasing_history",
+      "retained_media_days_roster_and_owner_survive_archive_Trash_restore",
+      "original_private_Storage_bytes_survive_lifecycle",
+      "current_role_loss_closes_issued_public_access_and_uncommitted_edit",
+      "suspension_closes_private_original_recovery",
+      "restored_operator_role_preserves_authentication_and_Family_identity",
+      "cross_Family_read_and_copy_contexts_remain_refused",
+      "successor_inspects_all_original_domains_without_replay_or_rebind",
+      "successor_cannot_resend_old_session_original",
+      "responsible_child_remains_unable_to_request_manager_export",
+      "combined_export25_preserves_all_present_domain_histories",
+      "export25_retains_self_acceptance_and_redacts_peer_private_originals",
+      "strict_current_export_reader_accepts_combined_history_and_refuses_tampered_originals",
+      "all_synthetic_sessions_retired",
+      "all_temporary_grants_retired_and_exact_catalog_restored",
+      "security_advisors_add_no_findings",
+      "all_source_bytes_unchanged"
+    ],
+    "strict_current_export_reader": {
+      "complete": true,
+      "documents": 3,
+      "tampered_originals_refused": 1
+    },
+    "live_reader_test": {
+      "passed": 1,
+      "skipped": 0,
+      "log": "/private/tmp/family-governance-combined343-f3b4591a28653057/client-contract-private.log"
+    },
+    "client_TypeScript": {
+      "passed": true,
+      "log": "/private/tmp/combined-governance343-types-final.log",
+      "node_heap_MiB": 12288,
+      "initial_default_heap_exhausted": true
+    },
+    "targeted_lint": {
+      "errors": 0,
+      "warnings": 0,
+      "files": 1,
+      "report": "/private/tmp/combined-governance343-lint-final.json"
+    },
+    "formatting": {
+      "passed": true,
+      "log": "/private/tmp/combined-governance343-format2.log"
+    },
+    "code_scan": {
+      "files": 2,
+      "findings": 0,
+      "read_errors": 0,
+      "report": "/private/tmp/family-combined-governance343-code-source-scan.json",
+      "sha256": "fed3b7b03b6bf61bf7b7b9935db735db91afffbf5688a5a55b3600c31fb92c24"
+    }
+  },
+  "services": {
+    "stage": "/private/tmp/family-governance-combined343-f3b4591a28653057",
+    "proof_sha256": "f93e86329674b3ce37d9056cbd224d086a252a04e0091fe00e28698fbc73bdbe",
+    "client_proof_sha256": "1bf454a8f7ef4bf69263d5f64f24eacc4a92b5bc9f31ab91822815b9bcac61a1",
+    "compiled_public_sha256": "9e83908cf1a07e4ef66bca9b71c4105880de4afd7ad1e870cc46d345774f8d84",
+    "compiled_exports": {
+      "dispatch-family-exports": "9f212d29446e4a85f9c1b2b26531bf1efd9a575970814f5e1659b45e5243e7af",
+      "get-family-export-download": "8d1865de42fc3ec1f00e1c4e45bb48787d7f54127fe5e82e900555860ef94d43"
+    },
+    "temporary_grants_retired": 26,
+    "synthetic_sessions_remaining": 0,
+    "security_advisors_before": 1,
+    "security_advisors_after": 1,
+    "protected_containers": 286,
+    "cleanup_complete": true
+  },
+  "limits": [
+    "Synthetic nonce-owned local Auth/TOTP/REST/Storage/Edge only. No original Family/Auth/media import, real provider call, business-function patch, hosted grant, source publication, database migration application or Cloudflare activation.",
+    "This service-level matrix does not qualify an ordinary compiled App, installed SDK, renderer, actual browser IndexedDB/Web Locks, service worker or native combined flow. Earlier B05c5f desktop/phone sharing qualification is preserved; the combined App matrix remainsB05c6b.",
+    "Current implementation intentionally permits a still-valid unrevoked link after unarchive if issuer/Trip eligibility is restored; archive is a pause, while explicit revocation is durable. The tests verify that distinction.",
+    "Production remains last-qualified306. Local343/browser23/archive30/export25 and their compatible rollback-reader requirements remain unchanged; fresh recovery/coordinated rollout and actual-site acceptance remainB05d."
+  ],
+  "unaccepted_attempts": [
+    {
+      "stage": "/private/tmp/family-governance-combined343-28facf5c64f31d03",
+      "proof_sha256": "0a86cff0f95ac2f3dc8a50fcc9ebabae517695a4f1c49dd720af7e1169d5a4ba",
+      "checks_passed": 33,
+      "complete": false,
+      "cleanup_complete": true,
+      "reason": "33 cross-feature checks passed before the test incorrectly expected manager-only export admission for a responsible child. Kept the child denial and used the already-existing peer manager for requester history; no authorization change."
+    },
+    {
+      "stage": "/private/tmp/family-governance-combined343-d2afd23835300681",
+      "proof_sha256": "ed23524a83a0381666267d509dffaae153593b32dfe797bd5fb1301f790e117d",
+      "checks_passed": 35,
+      "complete": false,
+      "cleanup_complete": true,
+      "reason": "35 checks and both same-Family manager exports passed, then the separate synthetic Family correctly refused export because its required rollout cohort was absent. Corrected fixture cohorts for both Families and required three distinct requesters/two Families in the strict reader."
+    },
+    {
+      "stage": "/private/tmp/family-governance-combined343-a30d019ec8c2e99b",
+      "proof_sha256": "10faadceba28c08945fed5875bb211e0432947f3f1299a9605c365ba73c0c678",
+      "checks_passed": 38,
+      "complete": false,
+      "cleanup_complete": true,
+      "reason": "All38 functional checks and actual strict export-reader checks passed. Cleanup attempted global signout of both original and successor sessions for one account; the first correctly invalidated the second. The complete owned fixture was removed. Corrected cleanup to sign out one fresh session per distinct synthetic account, retaining the final zero-session assertion."
+    }
+  ],
+  "documentation_scan": {
+    "raw_findings": 1,
+    "review": "Existing official public Supabase changelog link in the plan; retain raw scan evidence. No suppressed rules, private Family information or project credential."
+  },
+  "execution_ready": false,
+  "ordinary_App_qualified": false,
+  "hosted_changes": false,
+  "user_action_needed": false,
+  "next": "B05c6b: qualify the exact compiled ordinary desktop/phone App across combined people/ownership, metadata/cover, copy and archive/Trash/restore flows using genuine343 services, current authorization and real retained originals. Include sharing/invitation eligibility through lifecycle changes, revoked-link behavior after restore, mixed export25 delivery and pending original recovery without publishing historical acknowledgements as current state. Resolve browser/candidate defects before B05d fresh recovery, coordinated rollout and actual production acceptance. Production remains last-qualified306; local target343, managed-export25, browser23 and archive30. TREK v5.2.2/native remains deferred. No outside-chat action is needed now."
+}

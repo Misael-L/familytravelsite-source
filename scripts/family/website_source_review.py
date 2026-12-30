@@ -12,6 +12,34 @@ from source_boundary import ROOT, review
 
 POLICY = 'scripts/family/website-source-review-policy.json'
 
+# Exact browser runtime contracts, not a backend folder/prefix exception.
+PUBLIC_INTERFACE_PATHS = frozenset({
+    'supabase/functions/_shared/externalPhoto.ts',
+    'supabase/functions/_shared/newTripProtocol.ts',
+    'supabase/functions/public-trip/bytes.ts',
+    'supabase/functions/public-trip/projection.ts',
+    'supabase/functions/public-trip/webp.ts',
+    'supabase/functions/public-trip/test-fixtures/credited.json',
+    'supabase/functions/public-trip/test-fixtures/projection.json',
+    'supabase/tests/new_trip_protocol338_corpus.mjs',
+})
+
+
+def public_interface_rows(rows):
+    if not isinstance(rows, list):
+        raise ValueError('Public interface rows must be a list')
+    selected = {}
+    for row in rows:
+        if (not isinstance(row, dict) or set(row) != {'path', 'mode', 'bytes', 'sha256'}
+                or not isinstance(row['path'], str) or row['path'] not in PUBLIC_INTERFACE_PATHS
+                or row['path'] in selected
+                or row['mode'] != '100644' or type(row['bytes']) is not int or row['bytes'] <= 0
+                or not isinstance(row['sha256'], str) or len(row['sha256']) != 64
+                or any(c not in '0123456789abcdef' for c in row['sha256'])):
+            raise ValueError('Invalid or duplicate public interface scope')
+        selected[row['path']] = row
+    return selected
+
 
 def encoded(value):
     return (json.dumps(value, sort_keys=True, separators=(',', ':'), ensure_ascii=True) + '\n').encode()
@@ -46,7 +74,7 @@ def source_tree(repo, commit):
     return files
 
 
-def prepare(commit, output, *, repo=ROOT, with_private_reference=False):
+def prepare(commit, output, *, repo=ROOT, with_private_reference=False, public_interfaces=None):
     repo = Path(repo).resolve()
     git = lambda *args: subprocess.check_output(['git', '-C', str(repo), *args])
     commit = git('rev-parse', '--verify', '--end-of-options', commit + '^{commit}').decode().strip()
@@ -61,9 +89,16 @@ def prepare(commit, output, *, repo=ROOT, with_private_reference=False):
     if missing:
         raise ValueError('Mandatory source missing: ' + ', '.join(sorted(missing)))
     boundary = review(commit, repo)
+    interfaces = public_interface_rows([] if public_interfaces is None else public_interfaces)
+    imported = {row['destination_path'] for row in
+                json.loads(git('show', commit + ':docs/backend-origin/import-manifest.json'))['files']}
+    if interfaces.keys() - files.keys() or interfaces.keys() & imported:
+        raise ValueError('Public interface source missing or belongs to imported private backend')
     reasons = {name: 'canonical_private_backend_review_pending' for name in boundary['pending_files']}
     reasons.update({row['path']: 'exact_nonempty_private_backend_copy_review_pending'
                     for row in boundary['additional_exact_copy_paths']})
+    for name in interfaces:
+        reasons.pop(name, None)
     plan = policy['private_plan']
     safe_path(plan['path'])
     if plan['path'] in files:
@@ -104,6 +139,9 @@ def prepare(commit, output, *, repo=ROOT, with_private_reference=False):
             if len(body) != meta['bytes'] or terminator != b'\n' or object_id != meta['blob']:
                 raise ValueError('Git object contents mismatch')
             row = {'path': name, **meta, 'sha256': hashlib.sha256(body).hexdigest()}
+            if name in interfaces and any(row[key] != interfaces[name][key]
+                                          for key in ('mode', 'bytes', 'sha256')):
+                raise ValueError('Public interface bytes or mode differ from reviewed scope: ' + name)
             if name == plan['path'] and (row['sha256'] != plan['sha256'] or meta['mode'] != plan['mode']):
                 raise ValueError('Private plan changed; omission requires review')
             if name in reasons:
@@ -130,6 +168,7 @@ def prepare(commit, output, *, repo=ROOT, with_private_reference=False):
             'policy_path': POLICY,
             'policy_sha256': hashlib.sha256(policy_body).hexdigest(),
             'private_reference_included': bool(reference),
+            'retained_public_interfaces': list(interfaces.values()),
             'tracked_files': len(files),
             'retained_files': len(retained),
             'omitted_files': len(omissions),

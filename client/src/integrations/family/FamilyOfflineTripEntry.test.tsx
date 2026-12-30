@@ -4,7 +4,8 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { FamilyOfflineTripEntry } from './FamilyOfflineTripEntry';
 import { FamilyIdentityRegistry } from './identity';
 import { createOfflineTripSession } from './offlineTripSession';
-const mode = vi.hoisted(() => ({ phone: false }));
+const mode = vi.hoisted(() => ({ phone: false, complete: false }));
+vi.mock('./completePlannerQualification', () => ({ completePlannerQualificationEnabled: () => mode.complete }));
 const source = 'http://127.0.0.1:57171',
   trip = '90000000-0000-4000-8000-000000000001';
 vi.mock('./legacy/data/supabase/env', () => ({ getSupabaseUrl: () => 'http://127.0.0.1:57171' }));
@@ -27,6 +28,7 @@ const ids = new FamilyIdentityRegistry('90000000-0000-4000-8000-000000000002'),
   native = ids.register('trip', trip);
 beforeEach(() => {
   mode.phone = false;
+  mode.complete = false;
   vi.stubEnv('VITE_SUPABASE_URL', source);
   vi.stubEnv('VITE_FAMILY_STAY_COMMAND_QUALIFICATION', 'local-native-v1');
   vi.mocked(createOfflineTripSession)
@@ -54,6 +56,21 @@ it.each(['ordinary', 'numeric'])('keeps %s offline entry refused', (reason) => {
   if (reason === 'ordinary') vi.stubEnv('VITE_FAMILY_STAY_COMMAND_QUALIFICATION', '');
   render(
     <MemoryRouter initialEntries={['/trips/' + (reason === 'numeric' ? native : trip)]}>
+      <Routes>
+        <Route path="/trips/:id" element={<FamilyOfflineTripEntry fallback={<p>Refused</p>} />} />
+      </Routes>
+    </MemoryRouter>
+  );
+  expect(screen.getByText('Refused')).toBeVisible();
+  expect(createOfflineTripSession).not.toHaveBeenCalled();
+});
+
+it.each(['desktop', 'phone'])('a complete native %s entry refuses before opening an older saved head', (variant) => {
+  mode.phone = variant === 'phone';
+  mode.complete = true;
+  // The saved-session factory would otherwise admit the fixture's existing head.
+  render(
+    <MemoryRouter initialEntries={['/trips/' + trip]}>
       <Routes>
         <Route path="/trips/:id" element={<FamilyOfflineTripEntry fallback={<p>Refused</p>} />} />
       </Routes>

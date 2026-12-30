@@ -1,0 +1,84 @@
+{
+  "format": "family.b04e-new-trip-overlap306-qualified.v1",
+  "complete": true,
+  "completion_scope": "Targeted compiled New Trip overlap regression and pre-fix control; corrected product bytes remain identical to the prior qualified rc.2.",
+  "recorded_at": "2026-12-09T14:05:39.236111+00:00",
+  "qualified_source": "9b39c88848370a3ffe79bdfa8ebc9dca651448dc",
+  "previous_source": "77b86c793cd7858445122ffa06b2bb6703bbef26",
+  "schema": 306,
+  "product_code_changed": false,
+  "corrected_desktop_checks": 5,
+  "corrected_phone_checks": 5,
+  "previous_build_control_checks": 10,
+  "previous_build_reproduces_missing_card_on_both_profiles": true,
+  "corrected_card_visible_before_old_response_released": true,
+  "corrected_card_survives_old_response": true,
+  "genuine_Auth_and_TOTP": true,
+  "HTTP_success_bodies_forwarded_unchanged": true,
+  "each_submission_creates_one_undated_three_day_USD_trip": true,
+  "no_save_replay": true,
+  "no_reload_recovery": true,
+  "corrected_complete_browser_checks": 42,
+  "prior_complete_browser_checks": 32,
+  "prior_unit_tests": 139,
+  "prior_source_and_runtime_rebuilds_still_exact": true,
+  "source_published": false,
+  "artifact_uploaded": false,
+  "production_acceptance": false,
+  "full_B04_complete": false,
+  "full_B04e_complete": false,
+  "production_changed": false,
+  "hosted_calls": false,
+  "active_Cloudflare_version": "ba5c7ff6-f8fc-4c84-80db-bc089252b814",
+  "QA_disabled": true,
+  "QA_sessions": 0,
+  "normal_Costs_flags_enabled": 0,
+  "synthetic_sessions_retired": true,
+  "owned_services_retired": 4,
+  "protected_services_preserved": 286,
+  "temporary_browser_credentials_removed": true,
+  "hosted_connections": 0,
+  "evidence": [
+    {
+      "path": "/private/tmp/family-newtrip306-overlap-95d9f31790ee0c69/proof.json",
+      "sha256": "694c37eed62242e8231e8bc42e1b1f7f2d3b3959d1c9caf1b5bf615b8d59e428"
+    },
+    {
+      "path": "/private/tmp/family-newtrip306-overlap-95d9f31790ee0c69/independent-cleanup.json",
+      "sha256": "85390dc34f8b1d88285f29c974d0872bc12a693e9a5c2c1b1ff35f54383fd0bc"
+    },
+    {
+      "path": "/private/tmp/newtrip306-overlap-browser.mjs",
+      "sha256": "450bab66ae624018afbee12ccabbda66a102346854772f8ffba36d6362c5ee22"
+    },
+    {
+      "path": "/private/tmp/qualify-newtrip306-overlap.py",
+      "sha256": "42faeca556af0a14502dc79588bfa3bfe85773a09007fc4b538b1f2d5438f8f5"
+    },
+    {
+      "path": "/private/tmp/family-newtrip306-overlap-95d9f31790ee0c69/corrected/browser-proof.json",
+      "sha256": "fc4461907197bff3872f1a0e2dc517896cbed93a93cff5be4b12fc8724bec075"
+    },
+    {
+      "path": "/private/tmp/family-newtrip306-overlap-95d9f31790ee0c69/corrected/TLS-transport-private.json",
+      "sha256": "2ef0e65b3428fc1c4005b11a386c1e5bed5fc0ea8abf6750d228a7c00852146f"
+    },
+    {
+      "path": "/private/tmp/family-newtrip306-overlap-95d9f31790ee0c69/corrected/independent-Chromium-retirement.json",
+      "sha256": "f414eba1e181886dd5d05826ee35def4cb73c37ad9d3ac6a0cab0f48b12c5d57"
+    },
+    {
+      "path": "/private/tmp/family-newtrip306-overlap-95d9f31790ee0c69/previous/browser-proof.json",
+      "sha256": "104f1ff25a4bbe9fe1297d632378e1fb1c8b04c2075ea84268b54f2de1987023"
+    },
+    {
+      "path": "/private/tmp/family-newtrip306-overlap-95d9f31790ee0c69/previous/TLS-transport-private.json",
+      "sha256": "0fe3addd294a64fccc366c2d0c2b8bf3af2bcdb4612dc6f0e36a34c54409817a"
+    },
+    {
+      "path": "/private/tmp/family-newtrip306-overlap-95d9f31790ee0c69/previous/independent-Chromium-retirement.json",
+      "sha256": "44e42f70fdbf6b3ffaf799733bac63e0067a242136f042d2509a85c62e29124c"
+    }
+  ],
+  "next_work": "Refresh the schema306 database/Auth/private-media recovery capture and prepare the release packet for the unchanged qualified9b39c8884 rc.2 artifact. Publish its exact reviewed corresponding source before activation, then run complete actual production desktop/phone acceptance without concurrent database diagnostics and retire QA. No migration or Edge update is needed. Keep B04/B04e open until actual acceptance; B05, B06 and TREK v5.2.2 remain later. Never replay253\u2013306 or repeat unchanged failed b3a849ea acceptance."
+}

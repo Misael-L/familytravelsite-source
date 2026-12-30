@@ -1,0 +1,101 @@
+{
+  "complete": true,
+  "source_commit": "9918129d153f383271d32b64daae3eec9067271f",
+  "action_source_commit": "6d609d2b386651352196b5de0295418822f57300",
+  "original_action_sha256": "fb627df1d40463c7052d620b46e2c7970c7f5a1f392cfff3b129676331cad083",
+  "original_attempt_passed": false,
+  "original_consumed": true,
+  "failed_step": "service",
+  "original_SQLSTATE": "55000",
+  "controlled_service_not_qualified": true,
+  "credential_probe_to_open_seconds": 275.254656791687,
+  "maximum_remaining_seconds_at_open": 24.74534320831299,
+  "required_open_reserve_seconds": 100,
+  "native_original_deadline_seconds": 600,
+  "maximum_credential_seconds": 300,
+  "maximum_independent_return_seconds": 120,
+  "prior_reopen_atomic_timeout_seconds": 2.0298,
+  "prior_reopen_atomic_allowed_maximum_seconds": 120,
+  "automatic_return_failed_at_reopen": true,
+  "initial_automatic_review_rejection": true,
+  "read_only_proof_resolved_prior_commit_uncertainty": true,
+  "stronger_guarded_cleanup_review_accepted": true,
+  "normal_hosted_schema": 343,
+  "maintenance_absent": true,
+  "normal_request_hook": true,
+  "normal_cron": true,
+  "QA_disabled": true,
+  "QA_sessions": 0,
+  "all_owners_and_operator_closed": true,
+  "Edge_functions": 20,
+  "runtime_keys": 9,
+  "source_packages_verified": 7,
+  "owned_pair_absent": true,
+  "original_dispatcher_source_restored": true,
+  "provider_versions": {
+    "retained_public": 11,
+    "dispatcher": 25
+  },
+  "new_entry_admitted": false,
+  "Cloudflare_unchanged": true,
+  "temporary_QA_Access": 0,
+  "local_unit_tests": 166,
+  "local_unit_suites": 5,
+  "source_reader_stress_repetitions": 100,
+  "local_managed_rehearsals": 3,
+  "hosted_product_flows": 0,
+  "source_published": false,
+  "production_activation": false,
+  "execution_ready": false,
+  "evidence": {
+    "qualification.json": {
+      "path": "/private/tmp/family-current343-dispatcher21-e511165198e3/qualification.json",
+      "sha256": "a7ed27b1e57b65ccc6e348d5d7f33f2992605ac19107e3deaa5b833de5d0a43f"
+    },
+    "service-timing-inspection.json": {
+      "path": "/private/tmp/family-current343-dispatcher21-e511165198e3/service-timing-inspection.json",
+      "sha256": "cac6bfa5ae4fb6713d624752daac43642f433eb848d77b90cbe71eee1ae5ac05"
+    },
+    "sql-failure-shape.json": {
+      "path": "/private/tmp/family-current343-dispatcher21-e511165198e3/sql-failure-shape.json",
+      "sha256": "6dd3ecc9818e1fb0b9ccdebab5150069e389aa24c4500cc6a49a89425f5f378e"
+    },
+    "failure-diagnosis.json": {
+      "path": "/private/tmp/family-current343-dispatcher21-e511165198e3/failure-diagnosis.json",
+      "sha256": "39a93bcb9a938a057ff969ea3b40b491d42b737717baf6923daf396f219c7fff"
+    },
+    "closed-operator-facts.json": {
+      "path": "/private/tmp/family-current343-dispatcher21-e511165198e3/closed-operator-facts.json",
+      "sha256": "27ec01092d2fe87eb539c500d6f5c208bca36f5f5ec067042483fba32295aa53"
+    },
+    "recovery-approval-plan.json": {
+      "path": "/private/tmp/family-current343-dispatcher21-e511165198e3/recovery-approval-plan.json",
+      "sha256": "4fff282a320e7d0ecdeeeb8369a400df693d957f7b92ee65f4c700d846d03620"
+    },
+    "reopen-outcome-proof-e27701fcfa95/outcome-proof.json": {
+      "path": "/private/tmp/family-current343-dispatcher21-e511165198e3/reopen-outcome-proof-e27701fcfa95/outcome-proof.json",
+      "sha256": "231c80495d8d66128cfb5efa77e0325e7449ddba75902a849bb73dc43bf8daa2"
+    },
+    "native-recovery-8c786101ec24/complete.json": {
+      "path": "/private/tmp/family-current343-dispatcher21-e511165198e3/native-recovery-8c786101ec24/complete.json",
+      "sha256": "c66ce3c28e84f3b316222fac37794c7c7f20cde0f9df883de1eaf69f2bde0406"
+    },
+    "post-return-readback/native-readiness.json": {
+      "path": "/private/tmp/family-current343-dispatcher21-e511165198e3/post-return-readback/native-readiness.json",
+      "sha256": "977a6eb0fdb29f609179b97ee6220ec550729f9e4c086d6fb5fdca5e54727268"
+    },
+    "post-return-readback/provider-readback.json": {
+      "path": "/private/tmp/family-current343-dispatcher21-e511165198e3/post-return-readback/provider-readback.json",
+      "sha256": "b6db55aee7a068dea087267cf713eea1faf0f98a49aabf8a60b5bee1899fb7b4"
+    },
+    "post-return-readback/Cloudflare-readiness.json": {
+      "path": "/private/tmp/family-current343-dispatcher21-e511165198e3/post-return-readback/Cloudflare-readiness.json",
+      "sha256": "5d5708c54ac0dd4cebcb3a3a1710f4e57d3273ac7732f4af1871538e7015fce3"
+    },
+    "post-return-readback/project-issues-private.json": {
+      "path": "/private/tmp/family-current343-dispatcher21-e511165198e3/post-return-readback/project-issues-private.json",
+      "sha256": "d2fe9d17f9bb2660a12c0576e3ea00a5f47033ff0d03d14750c2e1d87a3d8b26"
+    }
+  },
+  "next": "B05d3c4c2b: fix native credential runway and carried recovery-budget consumption before any further hosted original. Profile the actual preflight/native/provider path:275.25 seconds elapsed after the300-second credential probe before the first service opening, leaving at most24.75 seconds against the mandatory100-second reserve. Preserve all source, physical identity, metadata and retained-upload checks; do not lower that reserve, extend600/300/120 limits, reset an armed deadline, change40/60 API/re-pause caps or relax1800-second grant runway. Qualify the corrected scheduling and bounded preflight with realistic latency and full failure/cleanup cases. Only then qualify the exact independently recovered retained/public11 and dispatcher25 image (20 functions, nine runtime keys, seven sources), bind a fresh action/nonce and approved checkpoint, and require a still-valid recovery capture/rehearsal plus fresh owner/Auth/native/provider/Cloudflare/health facts. The existing recovery expires at2026-12-21T04:31:27.720763Z; checkpoints do not refresh that snapshot. Never reusefb627df1 or8fb84586, revive stopped owners, or replay uncertain writes. Complete four protected-preview cohorts/fourteen flows and all cleanup before source publication or production activation. TREK v5.2.2 remains deferred."
+}

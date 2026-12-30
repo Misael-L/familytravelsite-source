@@ -154,5 +154,15 @@ const trip: TranslationStrings = {
   'trip.governance.status.skipped': 'skipped',
   'trip.explore.detail.showDisplay': 'Tampilkan gambar pratinjau',
   'trip.explore.detail.viewOriginal': 'Lihat gambar asli',
+  'trip.metadata.expired': 'Editor perjalanan ini telah berakhir. Tutup dan buka kembali untuk melanjutkan.',
+  'trip.metadata.saved': 'Tersimpan. Detail perjalanan saat ini telah diperbarui.',
+  'trip.metadata.readOnly': 'Detail perjalanan hanya dapat dibaca di sini.',
+  'trip.metadata.refresh': 'Perbarui detail perjalanan',
+  'trip.metadata.reviewCover': 'Tinjau perubahan sampul',
+  'trip.metadata.reviewHeader': 'Tinjau detail perjalanan',
+  'trip.metadata.clearCover': 'Hapus gambar sampul',
+  'trip.metadata.privateCover': 'Gambar sampul pribadi dipilih.',
+  'trip.metadata.selectedPhoto': 'Foto yang dipilih',
+
 };
 export default trip;

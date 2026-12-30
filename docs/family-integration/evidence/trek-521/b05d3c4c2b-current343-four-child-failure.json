@@ -1,0 +1,118 @@
+{
+  "format": "family.current343-four-child-finalizer-failures.v1",
+  "source_commit": "e218f5d55c84e975e3cbdc955de0a427a4f86c11",
+  "status": "owned_four_child_finalizer_failures_qualified_managed_pending",
+  "changes": [
+    "Join the existing original finalizer-failure observer to the same four typed child paths as the qualified normal run",
+    "Bind the accepted original inputs, artifact contexts, media grant keys, health and process/RPC retirement references before and after the fault",
+    "Confirm original browser workers are reaped, streams and private handoff buffers cleared, and original Node/Chromium groups absent",
+    "Preserve the failed finalizer and close the preview through its existing failure teardown; never synthesize normal finalizer or join completion",
+    "Record original preview restoration, Access preservation and removal of temporary Access objects separately from fault qualification"
+  ],
+  "fresh_python_tests": 229,
+  "python_suites": 7,
+  "new_routing_and_refusal_tests": 22,
+  "source_sha256": {
+    "supabase/tests/governance343_four_child_failure_qualification.py": "6aa73c2fb00449cf00c8d8632ae65c68751bc15ee9e18a7ac95d70f973b8f4bd",
+    "scripts/backend/governance343_four_child_failure.test.py": "e242a35338ba78e04825d0b68c422f511474137cbfdb675e491303a0ab0504f0"
+  },
+  "source_scan_new_findings": 0,
+  "source_inventory_files": 464,
+  "source_inventory_sha256": "8da53a71cc364fa1e34b218c2ffed7b18c10ac33d844dba591762aeeb01090ab",
+  "all_prior_462_source_files_unchanged": true,
+  "application_operator_guards_and_browser_drivers_unchanged": true,
+  "normal_qualification_carried_by_unchanged_source": {
+    "source_commit": "dd1e19efc2bb49fdef3614c8e5cc3b35acaf2ad8",
+    "original_proof_sha256": "08da0388b0679ecdf8d8dd8f19db43d45b1435c0c618002d33c3cf83869b6d56",
+    "ordinary_App_checks": 76,
+    "raw_flows": 14,
+    "original_replayed": false,
+    "original_reclassified": false
+  },
+  "failure_scenarios": {
+    "observation": {
+      "complete": true,
+      "source_commit": "e218f5d55c84e975e3cbdc955de0a427a4f86c11",
+      "elapsed_seconds": 1024.4643950830214,
+      "ordinary_App_checks": 76,
+      "browser_checks_by_cohort": {
+        "metadata": 10,
+        "cover": 18,
+        "sharing": 26,
+        "recovery": 22
+      },
+      "raw_flows": 14,
+      "bound_proof_files": 82,
+      "original_proof_sha256": "1a8f68e40e595240e6715d39cf497192bd549ead188fc31df204638646dd1140",
+      "four_child_failure_retired_proof_sha256": "0aa42df7a7d9c884c8716a25b083e2040e468d3d8f4ae325c45b52fc718f3d85",
+      "original_finalizer_remains_failed": true,
+      "normal_finalization_completed": false,
+      "original_process_and_RPC_witnesses": true,
+      "once_only_fixed_QA_retirement": true,
+      "phase_issuances": [
+        "cleanup"
+      ],
+      "native_TLS_queries": 3,
+      "participant_replays": 0,
+      "QA_and_participants_disabled_zero_sessions": true,
+      "original_preview_restored": true,
+      "owner_Access_policies_preserved": true,
+      "temporary_Access_objects_removed": true,
+      "join_closed_without_normal_completion": true,
+      "fixture_cleanup_complete": true,
+      "retained_containers_preserved": 286,
+      "original_deadlines_unchanged": true,
+      "managed_product_acceptance": false,
+      "hosted_changes": false,
+      "execution_ready": false
+    },
+    "native-reply": {
+      "complete": true,
+      "source_commit": "e218f5d55c84e975e3cbdc955de0a427a4f86c11",
+      "elapsed_seconds": 1033.0398735417984,
+      "ordinary_App_checks": 76,
+      "browser_checks_by_cohort": {
+        "metadata": 10,
+        "cover": 18,
+        "sharing": 26,
+        "recovery": 22
+      },
+      "raw_flows": 14,
+      "bound_proof_files": 82,
+      "original_proof_sha256": "6172a18b12487164050593cb23c10c447e54692647d789fe36fd63659f7907da",
+      "four_child_failure_retired_proof_sha256": "206dfacd19394bcb4b47817dedffb5c44701d0ec3853dae7d3285464e2541c5e",
+      "original_finalizer_remains_failed": true,
+      "normal_finalization_completed": false,
+      "original_process_and_RPC_witnesses": true,
+      "once_only_fixed_QA_retirement": true,
+      "phase_issuances": [
+        "finalization"
+      ],
+      "native_TLS_queries": 3,
+      "participant_replays": 0,
+      "QA_and_participants_disabled_zero_sessions": true,
+      "original_preview_restored": true,
+      "owner_Access_policies_preserved": true,
+      "temporary_Access_objects_removed": true,
+      "join_closed_without_normal_completion": true,
+      "fixture_cleanup_complete": true,
+      "retained_containers_preserved": 286,
+      "original_deadlines_unchanged": true,
+      "managed_product_acceptance": false,
+      "hosted_changes": false,
+      "execution_ready": false
+    }
+  },
+  "fresh_browser_assertions_across_two_originals": 152,
+  "raw_flow_evaluations_across_two_originals": 28,
+  "four_child_owned_finalizer_failure_lifecycle_qualified": true,
+  "actual_managed_entrypoint_exercised": false,
+  "managed_lifecycle_qualified": false,
+  "management_Cloudflare_DNS_CA_and_admission_modeled": true,
+  "original_failures_preserved": true,
+  "source_published": false,
+  "hosted_changes": false,
+  "execution_ready": false,
+  "user_manual_action_required": false,
+  "next": "B05d3c4c2b: qualify the actual managed entrypoint against current Admission using the original resource witnesses, current source and exact artifact. The four-child owned normal route and both finalizer-failure scenarios are qualified locally; issuance, Cloudflare state, DNS/CA and admission remain modeled. Carry the observed recovery timing into managed qualification. Hosted readiness/recovery refresh, source readmission and exact protected-preview acceptance follow. Preserve every original failure, all existing lifetimes and the prior backup generation. TREK v5.2.2 remains deferred."
+}

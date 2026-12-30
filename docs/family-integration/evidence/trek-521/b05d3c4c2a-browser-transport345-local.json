@@ -1,0 +1,122 @@
+{
+  "format": "family.b05d3c4c2a.browser-transport345-local.v1",
+  "unit": "B05d3c4c2a",
+  "parent": "B05d3c4c2",
+  "unit_complete": true,
+  "parent_unit_complete": false,
+  "source_commit": "b84bf18875d6f6074dc45ace7fc013a0fd0d98ce",
+  "date": "2026-12-12",
+  "scope": "First-party managed browser transport component qualified with owned HTTPS/Chrome; separate real public static reads",
+  "verification": {
+    "focused_tests": 183,
+    "new_transport_guards": 54,
+    "existing_admission_tests": {
+      "browser_binding": 33,
+      "browser_trace": 55,
+      "product_admission": 23,
+      "health_admission": 18
+    },
+    "qualification_checks": 22,
+    "owned_renderer_checks": 16,
+    "profiles": [
+      "desktop",
+      "phone"
+    ],
+    "real_unauthenticated_production_GETs": 3,
+    "final_qualification_sha256": "e581f9e39d58350299c1700a2c430f81287ef17e786ab6e8ad88fa616c72e53b",
+    "source_sha256": {
+      "scripts/backend/governance345_browser_transport.mjs": "aa01ae5d1ad977dd93c2f2e4d2f1bfa395738c0acbfa42e70aac9978d93dbc2f",
+      "scripts/backend/governance345_browser_transport.test.mjs": "2dc69f5f8d0e04d5f89835183230970df8a47fa14c0b0de4ccc7216129cd923a",
+      "supabase/tests/governance345_browser_transport_qualification.mjs": "8b2c4ebb409530fa68758a2113969045f6e197ba711b85368060bcfaa4ca8acf"
+    },
+    "source_scan_files": 3,
+    "source_scan_findings": 0,
+    "source_scan_read_errors": 0,
+    "source_scan_escapes": 0,
+    "previous_operator_sources_unchanged": 195,
+    "syntax_and_format_checks": true
+  },
+  "transport": {
+    "fixed_first_party_origins": true,
+    "protected_integration_base_origin": true,
+    "exact_frozen_asset_preflight": true,
+    "default_CA_public_peer_before_HTTP": true,
+    "automatic_proxy_disabled": true,
+    "redirects_and_transport_retries": false,
+    "original_browser_request_and_reply_bytes_preserved": true,
+    "Access_headers_static_only": true,
+    "scoped_QA_and_participant_JWTs_only": true,
+    "service_role_and_secret_keys_refused": true,
+    "fixed_wall_and_monotonic_lease_deadlines": true,
+    "source_profile_and_binding_drift_refused_before_network": true,
+    "no_caller_body_or_reply_replacement": true,
+    "lost_actual_reply_forwarded_once": true,
+    "credential_free_observations": true
+  },
+  "qualification": {
+    "owned_TLS_override_explicit": true,
+    "owned_renderer_document": "Frozen legal document; synthetic API probe only",
+    "ordinary_Trip_App": false,
+    "actual_managed_API_requests": 0,
+    "real_public_reads": [
+      {
+        "status": 200,
+        "bytes": 205,
+        "sha256": "bb9f68647d586603f32267183582320e2f7b5558e3dec32b11cc8c33aba284bd",
+        "tls_protocol": "TLSv1.3",
+        "default_verified_public_TLS": true
+      },
+      {
+        "status": 200,
+        "bytes": 1953223,
+        "sha256": "b09ead4a2c418351c0cd0b079e84ccf432dd9a8b414d1f21cc570269b2baae9f",
+        "tls_protocol": "TLSv1.3",
+        "default_verified_public_TLS": true
+      },
+      {
+        "status": 200,
+        "bytes": 71,
+        "sha256": "13a0a3aaa1585800af11f3ce0b9b79ad1f6ba532c4b26a3093737187713263c7",
+        "tls_protocol": "TLSv1.3",
+        "default_verified_public_TLS": true
+      }
+    ],
+    "cleanup_complete": true,
+    "browser_owner_closed": true,
+    "synthetic_TLS_keys_removed": true,
+    "system_CA_installation": false
+  },
+  "corrections": {
+    "first_attempt_preserved": true,
+    "first_attempt_complete": false,
+    "first_attempt_failure": "Navigation to the known legal document incorrectly selected the SPA fallback; exact byte guard refused and cleanup completed",
+    "correction": "Select exact known document before the SPA fallback; normalize HTTP framing only when fulfilling browser response",
+    "intermediate_results_preserved": true,
+    "final_current_source_bound": true,
+    "nonpublic_IPv6_documentation_range_refused": "3fff::/20 (IANA, RFC9637)"
+  },
+  "actions": {
+    "hosted_business_writes": false,
+    "Supabase_migrations": false,
+    "hosted_QA_Auth_reactivation": false,
+    "Access_leases_or_policies": false,
+    "Worker_upload_or_activation": false,
+    "website_bytes_changed": false,
+    "source_published": false
+  },
+  "limits": [
+    "The renderer uses an explicitly owned HTTPS fixture and synthetic API probe; it does not qualify real Supabase Auth or ordinary Trip App flows.",
+    "The three real default-TLS production GETs qualify descriptor, current entry bytes and MapLibre profile only. They carry no Access or user credentials.",
+    "Managed cover/provider, people, sharing and recovery producers and coordinated hosted product acceptance remain pending. Existing positive local-only producer guards are unchanged.",
+    "No source-publication or execution admission is granted by the transport observations; both remain false. Recovery freshness and current hosted preimages must be observed at the actual window."
+  ],
+  "sources": [
+    "https://www.iana.org/assignments/iana-ipv6-special-registry/iana-ipv6-special-registry.xhtml"
+  ],
+  "managed_browser_acceptance": false,
+  "managed_product_acceptance": false,
+  "source_publication_admitted": false,
+  "execution_ready": false,
+  "user_outside_chat_action_needed": false,
+  "next": "B05d3c4c2: finish genuine managed product producers and connect them to the qualified browser transport and existing session/driver controls. Preserve the local-only positive verifiers; bind managed cover/provider, people, sharing and recovery observations to the exact source, artifact, run and sessions. Then B05d3c4c3 performs coordinated hosted backend and protected-preview desktop/phone/product qualification. Reobserve native/provider/owner preimages and decide recovery freshness before opening the hosted306-to345 window. Publication/production stays B05d3d and final live normal-access/health/QA retirement B05d3e. Keep345 candidates inactive and TREK v5.2.2/native deferred during this preparation. No outside-chat action is needed for the next implementation."
+}

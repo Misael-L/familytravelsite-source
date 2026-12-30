@@ -1,0 +1,241 @@
+{
+  "format": "family.b05c5c2b2b2a-external-cover334-local.v1",
+  "unit": "B05c5c2b2b2a",
+  "date": "2026-12-10",
+  "status": "local_tested",
+  "source_commit": "7460f0857407627166e3f344b88878113a4dfb83",
+  "execution_branch": "codex/fx-export-recovery",
+  "active_worktree": "/Users/Misael/.codex/worktrees/family-fx-export-recovery/FamilyTravelSite",
+  "local_schema": 334,
+  "production_schema_last_qualified": 306,
+  "new_migrations": 1,
+  "new_relations": 3,
+  "new_functions": 14,
+  "pinned_integration_changes": 5,
+  "source_sha256": {
+    "supabase/migrations/20261210165604_family_observed_external_trip_cover.sql": "500e624649de715f6181631ce784298d4819021ca0baef3acf04f7278488a759",
+    "supabase/rollback_family_observed_external_trip_cover.sql": "c981bb04196d86b5dd44e6adcc323ff572062ad97cdd0422ee8110666d96d943",
+    "supabase/tests/external_cover334_contract.py": "241fe3edd37b2fdf7010686a3a8b1ff05b3acc4dc1f64e4ed5b37edbd6975ec3",
+    "supabase/tests/external_cover334_qualification.py": "2a38023bb9435562b2752a8830b1cf4a654f4d447a1721809c7d39220abe7641"
+  },
+  "predecessor_evidence": {
+    "path": "/Users/Misael/.codex/worktrees/family-fx-export-recovery/FamilyTravelSite/docs/family-integration/evidence/trek-521/b05c5c2b2b1-external-photo-selection333-local.json",
+    "sha256": "e87faacd7c156190bb50860ab4f21a4cff3c2f9a9f5c27fb678ecdffc088efe5"
+  },
+  "architecture": [
+    "The current provider reference is a private Trip-to-immutable-fact FK with an indexed reverse lookup. cover_url remains an exact regular-rendition compatibility projection. Deferred integrity on Trips, private references and provider references enforces consistent and exclusive selection. No old URL is certified, no Storage file is invented and immutable provider metadata stays normalized in333.",
+    "A separate typed immutable v2 operation journal preserves v1 originals and covers clear/remote/upload/external intent, current observation and revision, original actor/Person/Family/session, terminal cancellation/commit, previous/result private file identities and requested/previous provider fact IDs. Exact fact/hash validation allows canonical reconstruction without copying provider metadata into every journal row. FK columns are indexed, including nullable requested/previous facts and same-Trip retained private assets.",
+    "Four closed v2 RPCs provide context, upload target, save and outcome recovery. They recheck private-session/MFA and current membership/authority, bind exact originals to a shared cross-version operation lock and current Trip observation, and preserve idempotent original acknowledgements. New sessions can recover an exact retained original but cannot resend under a different original session. Changed fact identity or attribution advances the aggregate even with an unchanged URL; exact same-fact noops retain their receipt without advancing the revision.",
+    "Five source/owner/ACL-pinned existing integrations change. The old review gate refuses new v1 writes for Trips using v2, while known v1 receipts and outcomes remain recoverable. Operation IDs cannot cross protocols; creation-only cover routes cannot overwrite v2 state. Canonical reviewed guest-aware copy carries the exact current provider fact into its fresh same-Family destination without changing the source or rehosting its image.",
+    "The common exporter now calls a private scoped guard that refuses any current provider reference or v2 journal state, preventing current export dialects from silently omitting it. This is a completeness seal, not the new export dialect. Complete requester-scoped provider/reference/original sections, service-worker routing, strict reader and original-recovery qualification remain the next subunit.",
+    "All three new relations force RLS with no application table privileges; all14 new functions, including the four RPCs, remain closed to application execution. The unused return checks the exact function/owner/ACL/table/index/constraint/trigger contract, restores and verifies all five predecessor definitions, and refuses any retained v2 outcome or provider reference. It never removes used state or old private bytes."
+  ],
+  "validation": {
+    "actual_SQL_Auth_Storage_checks": 41,
+    "checks": [
+      "exact333_has_no_original_Auth_Family_or_media",
+      "failed_install_is_atomic",
+      "source_authority_drift_refuses_install",
+      "installation_preserves_all_original_Trip_private_cover_bytes_and_v1_history",
+      "only_five_pinned_integrations_change_and_fourteen_closed_functions_are_added",
+      "failed_unused_return_is_atomic",
+      "unused_return_refuses_authority_drift",
+      "unused_return_restores_exact333_without_losing_original_rows_or_bytes",
+      "reinstallation_retains_exact_object_contract",
+      "all_new_tables_force_RLS_without_browser_or_service_table_privileges",
+      "all_fourteen_new_functions_are_closed_to_application_roles",
+      "actual_anonymous_AAL1_child_and_foreign_cannot_save",
+      "spoofed_provider_fields_missing_facts_and_wrong_fact_hashes_refuse_without_changes",
+      "provider_save_retains_fact_credit_and_exact_URL_and_advances_once",
+      "provider_selection_preserves_previously_uploaded_private_cover_bytes",
+      "exact_save_retry_and_outcome_return_one_terminal_original",
+      "operation_ID_refuses_changed_verified_fact_intent",
+      "incorrect_cover_observation_refuses",
+      "same_URL_changed_credit_is_a_new_observed_selection",
+      "same_fact_noop_retains_original_without_revision_change",
+      "stale_Trip_revision_refuses",
+      "cancel_before_send_is_terminal_and_does_not_change_current_cover",
+      "legacy_pending_writer_cannot_overwrite_new_provider_selection",
+      "historical_v1_acknowledgement_and_recovery_remain_available",
+      "operation_identity_cannot_cross_v1_v2_protocols",
+      "retained_v2_originals_refuse_update_delete_and_truncate",
+      "mirror_fact_FK_and_Trip_identity_constraints_refuse_atomically",
+      "deferred_integrity_refuses_simultaneous_private_and_provider_selection",
+      "v2_private_replacement_retains_previous_provider_identity_and_all_original_bytes",
+      "clear_retains_provider_history_and_removes_only_current_pointer",
+      "concurrent_exact_retries_commit_one_original",
+      "real_save_cancel_race_has_exactly_one_terminal_outcome",
+      "new_session_recovers_exact_old_original_but_cannot_resend_it",
+      "current_membership_required_for_recovery",
+      "canonical_copy_preserves_exact_provider_identity_and_credit_in_same_Family",
+      "canonical_copy_retry_retains_same_destination_and_does_not_duplicate_selection",
+      "older_export_admission_refuses_to_silently_omit_new_provider_state",
+      "used_return_preserves_provider_references_and_retained_originals",
+      "all_temporary_grants_and_real_synthetic_sessions_retired",
+      "security_advisers_add_no_findings",
+      "all_frozen_sources_and_protected_source_metadata_unchanged"
+    ],
+    "atomic_forward_and_unused_return": true,
+    "source_authority_drift_refused": true,
+    "exact_unused_return_to333": true,
+    "used_return_refused": true,
+    "typed_original_idempotency_and_cancellation": true,
+    "current_observation_and_revision": true,
+    "same_URL_credit_change": true,
+    "real_concurrent_save_retries_and_save_cancel_race": true,
+    "cross_session_recovery": true,
+    "old_private_image_bytes_preserved": true,
+    "canonical_reviewed_copy": true,
+    "all_temporary_grants_retired": true,
+    "synthetic_sessions_remaining": 0,
+    "security_advisers_before": 1,
+    "security_advisers_after": 1,
+    "protected_containers": 286,
+    "cleanup_complete": true,
+    "integrity_SQL_uses_exact_genuine_actor_claims": true
+  },
+  "actual_local_service_proof": {
+    "path": "/private/tmp/family-external-cover334-800f8ca4d0107aae/proof.json",
+    "sha256": "0fcc68576b24488452d928e77dffdb44d918bb1d8be13b1821d8f6f57922375d"
+  },
+  "object_contract": {
+    "path": "/private/tmp/family-external-cover334-800f8ca4d0107aae/new-object-contract.json",
+    "sha256": "686e57aaee9c8304d585b2a2dbd0e13bb7f293789b711c676f5dcaf4018966ab"
+  },
+  "object_contract_sha256": "18da0c8e55cb72d6538cdcde1696cf037d9a5e368f2789549ec4d89640c07eed",
+  "validation_logs": {
+    "actual_services": {
+      "path": "/private/tmp/external-cover334-final-qualified.log",
+      "sha256": "dc020b4f53f33972a409d0df8165c7244c0326f555b438c2c71a03c8737f3f06"
+    },
+    "source_scan": {
+      "path": "/private/tmp/family-external-cover334-code-source-scan.json",
+      "sha256": "d1924adbc0fd4e100153714d0254beb5a0c9928698606f83c824499e84e4da14"
+    },
+    "DDL_preflight": {
+      "path": "/private/tmp/external-cover334-ddl-smoke.log",
+      "sha256": "2d60f6722033b4f393854f03211eb690061d1a743939a35638c1ee93994aa48b"
+    },
+    "before_advisers": {
+      "path": "/private/tmp/family-external-cover334-800f8ca4d0107aae/before-advisers-private.json",
+      "sha256": "8f3f0825a262b9da1dbc41650c78f8dc2ccfa7ad762490a28f2a355bcadf7fe9"
+    },
+    "after_advisers": {
+      "path": "/private/tmp/family-external-cover334-800f8ca4d0107aae/after-advisers-private.json",
+      "sha256": "8f3f0825a262b9da1dbc41650c78f8dc2ccfa7ad762490a28f2a355bcadf7fe9"
+    }
+  },
+  "limitations": [
+    "B05c5c2b2b2 remains in progress. Complete new export/strict recovery delivery is not implemented; all previous export dialects refuse rather than omit v2 state. This migration cannot be rolled out on its own before that completeness work.",
+    "No picker, client original/recovery journal, New Trip creation integration, v2 inspected-upload Edge routing or durable provider download tracking is admitted. Synthetic service uploads exercise the database gate only. The earlier verified metadata producer remains separately qualified and default-closed.",
+    "The restricted public hotlink projection/eligibility/guest reader and compiled browser sharing flows remain future units. No historical URL receives invented identity or credit. Current canonical copy adds provider references only; it does not claim a new private-image byte-copy implementation.",
+    "New v2 APIs and all application writes to new relations stay closed. No live provider fetch, hosted database change, source publication, Cloudflare activation or new backup-drive write occurred. Production remains last-qualified306;307\u2013334 are local."
+  ],
+  "source_published": false,
+  "hosted_calls": false,
+  "live_provider_calls": false,
+  "production_changed": false,
+  "execution_ready": false,
+  "website_controls_enabled": false,
+  "TREK_522_deferred": true,
+  "superseded_attempts": [
+    {
+      "proof": {
+        "path": "/private/tmp/family-external-cover334-3ae240cc66bb6625/proof.json",
+        "sha256": "a021626be882135eed7c10fa048ee335bdc078337672c8c6aa425c0ed5d39c10"
+      },
+      "failure": {
+        "path": "/private/tmp/family-external-cover334-3ae240cc66bb6625/failure-private.log",
+        "sha256": "8c6abafe741ec3c4edfbd011dee2a8433afb066d637d5d58041fcb2ba6dd7afd"
+      },
+      "qualified": false,
+      "cleanup_complete": true,
+      "checks": 1,
+      "reason": "Fixture snapshot queried relations before installation; changed absent relations to empty snapshots while retaining catalog checks."
+    },
+    {
+      "proof": {
+        "path": "/private/tmp/family-external-cover334-c4feb7a491a64adc/proof.json",
+        "sha256": "a87cdde988032736a63285ef9d482135e8284340fb0a474124c802ac00079ca4"
+      },
+      "failure": {
+        "path": "/private/tmp/family-external-cover334-c4feb7a491a64adc/failure-private.log",
+        "sha256": "1d46e837330d52cb4cb60a4272cf1118ec165ef01b0c443815ac902573337d20"
+      },
+      "qualified": false,
+      "cleanup_complete": true,
+      "checks": 8,
+      "reason": "Fixture used the older corpus CLI with an unapproved output prefix; switched to its exported pure synthetic factory without changing that guard."
+    },
+    {
+      "proof": {
+        "path": "/private/tmp/family-external-cover334-c3644f1f20aaaa77/proof.json",
+        "sha256": "c6687e7f64b93f704818f1645acdf27fc314919bf34c8ec64118f94a6df8a831"
+      },
+      "failure": {
+        "path": "/private/tmp/family-external-cover334-c3644f1f20aaaa77/failure-private.log",
+        "sha256": "b353f1fb3a7d57d91c55dba1434c03d6117d85b0342e8fdde8e4b3102abcf86e"
+      },
+      "qualified": false,
+      "cleanup_complete": true,
+      "checks": 12,
+      "reason": "Fixture incorrectly carried a user bearer into a service-only registration; separated the explicit service and actor transports."
+    },
+    {
+      "proof": {
+        "path": "/private/tmp/family-external-cover334-110e3ea7e18ae0c8/proof.json",
+        "sha256": "bd01d94e58ac103cf6016fb90c0fcb714b31c23c4d03721b2a937c3131bbc13e"
+      },
+      "failure": {
+        "path": "/private/tmp/family-external-cover334-110e3ea7e18ae0c8/failure-private.log",
+        "sha256": "35054fd7e6021118668e17ff53ac2c51cbb124860abb1bc9094645f8fccf8bc3"
+      },
+      "qualified": false,
+      "cleanup_complete": true,
+      "checks": 13,
+      "reason": "Actual save found a new cross-table trigger CASE resolving fields absent on Trips; corrected to independent table branches and repinned rollback."
+    },
+    {
+      "proof": {
+        "path": "/private/tmp/family-external-cover334-67f2a709fca03eee/proof.json",
+        "sha256": "b9f77cd7301d24814447fcd0a295271d67b145744ae8c98371212c9de88755fb"
+      },
+      "failure": {
+        "path": "/private/tmp/family-external-cover334-67f2a709fca03eee/failure-private.log",
+        "sha256": "fff58e2cbd21def6e42db5fcd52df9aef4a6252cc1f68636a86e8d281e0b53bf"
+      },
+      "qualified": false,
+      "cleanup_complete": true,
+      "checks": 22,
+      "reason": "Integrity-only SQL lacked a real actor and was correctly refused before the consistency check; applied exact claims from the genuine fixture actor."
+    },
+    {
+      "proof": {
+        "path": "/private/tmp/family-external-cover334-c0b0af2365aefea0/proof.json",
+        "sha256": "72b9c58b39c45767dccc0b5b3ca7765a5fab449b460e9990d7967d4f4d8a7337"
+      },
+      "failure": {
+        "path": "/private/tmp/family-external-cover334-c0b0af2365aefea0/failure-private.log",
+        "sha256": "600a5077cd94df3085f1971c89e8596725edca5fb23a4495e53785cdb470d204"
+      },
+      "qualified": false,
+      "cleanup_complete": true,
+      "checks": 30,
+      "reason": "A fixture command variable shadowed the concurrency module; renamed it and checked all module-import/local bindings."
+    },
+    {
+      "proof": {
+        "path": "/private/tmp/family-external-cover334-5c4c85fdb94efafa/proof.json",
+        "sha256": "c05b94bd19ad01c36868552779740646e05818735403d3962f08d3bd77450658"
+      },
+      "failure": {
+        "path": "/private/tmp/family-external-cover334-5c4c85fdb94efafa/failure-private.log",
+        "sha256": "59d1cce1456ce125aaa94e1eaa4f64b979f9f74ede7c734283b3ac9434208fb2"
+      },
+      "qualified": false,
+      "cleanup_complete": true,
+      "checks": 37,
+      "reason": "Used-return test ran while temporary RPC grants intentionally differed from the installed contract; retired grants first and required the precise retained-data refusal."
+    }
+  ]
+}

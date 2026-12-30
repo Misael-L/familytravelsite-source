@@ -1,0 +1,94 @@
+{
+  "format": "family.b05d3c4c2b-cf-preview-readiness.v1",
+  "recorded_at": "2026-12-13T22:57:47.048635+00:00",
+  "unit": "B05d3c4c2b",
+  "unit_complete": false,
+  "component": "approved_cf_Access_profile_and_preview_transition_guards",
+  "component_status": "connected_tested_and_readonly_provider_verified_activation_owner_pending",
+  "source_commit": "1c65e742f551cab703317a77e519cdad65b37494",
+  "focused_tests": 188,
+  "Python_tests": 181,
+  "Node_tests": 7,
+  "actual_split_credential_provider_reads": true,
+  "Cloudflare_Access_403_resolved_for_approved_profile": true,
+  "preview_transition_guard_tests": 11,
+  "exact_staged_files_reverified": 3863,
+  "actual_managed_runner_executions": 0,
+  "actual_managed_product_acceptance": false,
+  "hosted_mutations": 0,
+  "execution_ready": false,
+  "user_outside_chat_action_needed": false,
+  "evidence": "docs/family-integration/evidence/trek-521/b05d3c4c2b-cf-preview345-readiness.json",
+  "status": "in_progress",
+  "next": "B05d3c4c2b: connect an original temporary integration-preview activation/rollback owner to the existing runner and lease deployment guards. Bind the exact candidate activation POST reply and fresh GET readback, require the recorded production/route preimages unchanged, and restore only the original owned preview deployment in finally without replaying an uncertain write. Then capture fresh recovery/preimages and run the original four actual managed cohorts with current final health, all three QA accounts retired and exact Access retirement. The approved cf profile now resolves Access reads; retain its separation from the Workers login and load any refreshed OAuth credential before the hosted window, never renew a QA service-token lease. Continue B05d3c4c3 and later production only after actual hosted acceptance. Keep345 inactive and TREK v5.2.2/native deferred.",
+  "changes": [
+    "Add an explicit private-pipe bridge to the separately approved family-preview-qa cf profile. Pin the reviewed cf 1.0.0 credential-store adapter, validate its exact account/user/Access-only scopes and expiry, verify the fixed account, and clear borrowed credentials without writing them to records.",
+    "Forward the explicit Access credential through the original operator and managed runner. The preview lease uses it only for Access endpoints and retains the original Workers credential for deployment reads; the new profile is not expanded to Workers management. Bound the critical window by provider expiry and monotonic time, reserving retirement time.",
+    "Prepare pure guards for one fixed 100-percent integration-preview activation and restoration. Preserve exact production and route preimages; rollback requires the original confirmed activation reply and matching current readback. These helpers do not send requests, retry mutations, establish execution admission or qualify product QA."
+  ],
+  "verification": {
+    "Python_test_files": 8,
+    "Python_tests": 181,
+    "Node_tests": 7,
+    "focused_tests": 188,
+    "profile_and_split_credential_tests": 15,
+    "preview_transition_guard_tests": 11,
+    "source_files": 9,
+    "new_sensitive_findings": 0,
+    "actual_approved_Access_configuration_GETs": true,
+    "actual_original_Workers_deployment_GETs": true,
+    "full_3863_file_artifact_recheck": true,
+    "exact_remote_candidate_static_runtime_and_headers": true,
+    "active_deployments_and_routes_unchanged": true,
+    "base_preview_anonymously_Access_challenged": true,
+    "candidate_and_rollback_in_latest_100_versions": true,
+    "private_credential_copies_cleared": true,
+    "stateful_Access_lifecycle_and_transition_failures_modeled": true,
+    "temporary_service_tokens_created": 0,
+    "temporary_policies_created": 0,
+    "actual_activation_or_rollback_POSTs": 0,
+    "actual_managed_product_acceptance": false
+  },
+  "hosted_observation": {
+    "production_version": "6c026d61-d596-47ea-b173-2bf6841c9073",
+    "active_preview_version": "86e60aa5-dbb9-4188-bcb7-55fd4fa1f6f7",
+    "inactive_candidate": "7f9bfc0d-fc85-4885-917a-c38e109180db",
+    "candidate_rank": 1,
+    "rollback_rank": 2,
+    "Access_reads": {
+      "integration": {
+        "read_succeeded": true,
+        "owner_policy_preserved": true,
+        "configuration_sha256": "2b83a0dd403a9caf5a120f5186b2c7d46e781804d16da64c719bae74ae67d590"
+      },
+      "production_previews": {
+        "read_succeeded": true,
+        "owner_policy_preserved": true,
+        "configuration_sha256": "975a1e1fa01c9db4809558c6672d1d08946239722558971d6c10a6d5479a6c8a"
+      }
+    }
+  },
+  "source_sha256": {
+    "scripts/backend/governance345_cf_credentials.py": "ec4a08c1ed891260500673f0daf4df5b5fe81f2fb91c7a767f47b844c2d3c29d",
+    "scripts/backend/governance345_cf_credentials.test.py": "d58d0e5b5671d833656660b176caed13a055ca22e606061475c2289d6cb8999b",
+    "scripts/backend/governance345_cf_profile.mjs": "969cbd843323bc2198a9ff442af32a7e9053a5c756f79ee99b7e13d8c61f820f",
+    "scripts/backend/governance345_cf_profile.test.mjs": "57e3c52906b216de3e1ea63372aac5f554c1cb5ef0c89ccc82086b3d98957846",
+    "scripts/backend/governance345_execution.py": "ea96f184e9bbd50ce8259286583aed3df850fc130fac32475a13d9b8854c14df",
+    "scripts/backend/governance345_managed_runner.py": "9d0aad901058902c935457cbc34b18ff49c2f1a57ee9568bd49417b628c2429a",
+    "scripts/backend/governance345_preview_activation.py": "823b9842efa9add62a8eba343c2a4a7367aab5329951f1626ef8ea5f9a7bc2c8",
+    "scripts/backend/governance345_preview_activation.test.py": "f199b5311ee3102e17ed50ac69cf833980bcb223d72c6fdfc04ff6277c889dcf",
+    "scripts/backend/governance345_preview_lease.py": "ef37ff5f45137a8f3cca1cf0c5f099009949146c19bad281ac89e2d758024fa2"
+  },
+  "readiness_sha256": "e99ce0ad923b91bf07e602c94098dbd708ac3eb2a631818c843c371cf0ff1436",
+  "activation_plan_sha256": "1ec39e35bba2d2cffa2caea574450a324bd997023196a344ba665c7089eb84d4",
+  "prior_inactive_proof_sha256": "fa8aa6fcabaee4af481def2d154ae44e0a377b118cad777775655bc7a5dc2a6b",
+  "limitations": [
+    "Actual temporary activation/rollback ownership and the lease deployment-guard transition are not connected yet; the candidate remains inactive.",
+    "The credential-store bridge deliberately pins reviewed cf 1.0.0 files. A vendor update requires reviewing that adapter, rather than accepting changed vendor bytes.",
+    "The earlier source-specific runner/browser qualification is preserved as historical evidence and is not rebound to this operator source. No application artifact was rebuilt or changed."
+  ],
+  "source_published": false,
+  "Supabase_changes": 0,
+  "Cloudflare_hosted_mutations": 0,
+  "QA_reactivated": false
+}

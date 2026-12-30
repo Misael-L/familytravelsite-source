@@ -9,8 +9,15 @@ export function completeFilesProfileEnabled(
 ): boolean {
   if (localFinancialAppProfileEnabled(env, site)) return true;
   return (
-    [policy.filesCandidate, policy.filesProduction, policy.costsCandidate, policy.costsProduction].includes(
-      env[policy.field] as string
-    ) && bookingLifecycleProfileEnabled(env, site)
+    [
+      policy.filesCandidate,
+      policy.filesProduction,
+      policy.costsCandidate,
+      policy.costsProduction,
+      policy.tripLifecycleCandidate,
+      policy.tripLifecycleProduction,
+      policy.tripGovernanceCandidate,
+      policy.tripGovernanceProduction,
+    ].includes(env[policy.field] as string) && bookingLifecycleProfileEnabled(env, site)
   );
 }

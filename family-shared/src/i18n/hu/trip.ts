@@ -155,5 +155,15 @@ const trip: TranslationStrings = {
   'trip.governance.status.skipped': 'skipped',
   'trip.explore.detail.showDisplay': 'Előnézeti kép megjelenítése',
   'trip.explore.detail.viewOriginal': 'Eredeti megtekintése',
+  'trip.metadata.expired': 'Ez az utazásszerkesztő lezárult. A folytatáshoz zárd be, majd nyisd meg újra.',
+  'trip.metadata.saved': 'Mentve. Az utazás aktuális adatai frissültek.',
+  'trip.metadata.readOnly': 'Az utazás adatai itt csak olvashatók.',
+  'trip.metadata.refresh': 'Utazás adatainak frissítése',
+  'trip.metadata.reviewCover': 'Borítókép módosításának ellenőrzése',
+  'trip.metadata.reviewHeader': 'Utazás adatainak ellenőrzése',
+  'trip.metadata.clearCover': 'Borítókép eltávolítása',
+  'trip.metadata.privateCover': 'Privát borítókép van kiválasztva.',
+  'trip.metadata.selectedPhoto': 'Kiválasztott fénykép',
+
 };
 export default trip;

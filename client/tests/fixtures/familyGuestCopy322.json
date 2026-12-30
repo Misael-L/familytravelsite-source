@@ -1,0 +1,832 @@
+{
+  "format": "family.guest-copy-client322-wire.v1",
+  "complete": true,
+  "synthetic_only": true,
+  "records": {
+    "write_context": {
+      "format": "family.trip-guest-copy-write-context.v3",
+      "context": {
+        "format": "family.trip-planning-copy-context.v3",
+        "scope": {
+          "version": 1,
+          "trip_id": "dde58712-b237-4091-b49e-acdd9462818d",
+          "family_id": "1e0ecbbf-6cec-49c9-8749-51bf85d5eca0",
+          "user_id": "b2ee2626-95c8-48c1-987e-72705888ba23",
+          "person_id": "ba83dacf-225a-4fe9-a689-591c1eaf4a9a",
+          "layer": "published",
+          "session_id": "14c4e36a-592a-4681-b090-79614b7026b8"
+        },
+        "financial": {
+          "scope": {
+            "layer": "published",
+            "trip_id": "dde58712-b237-4091-b49e-acdd9462818d",
+            "user_id": "b2ee2626-95c8-48c1-987e-72705888ba23",
+            "version": 1,
+            "family_id": "1e0ecbbf-6cec-49c9-8749-51bf85d5eca0",
+            "person_id": "ba83dacf-225a-4fe9-a689-591c1eaf4a9a",
+            "session_id": "14c4e36a-592a-4681-b090-79614b7026b8"
+          },
+          "counts": {
+            "items": 0,
+            "payers": 0,
+            "shares": 0,
+            "expenses": 0,
+            "fx_facts": 0,
+            "receipts": 0,
+            "item_participants": 0
+          },
+          "format": "family.expense-snapshot.v3",
+          "entries": [],
+          "complete": true,
+          "receipts": [],
+          "admission": {
+            "commands": false,
+            "native_controls": false
+          },
+          "trip_revision": 10,
+          "trip_currency_code": "USD",
+          "collection_revision": "0"
+        },
+        "planning": [],
+        "observation": {
+          "trip_revision": 10,
+          "expense_collection_revision": "0",
+          "trip_sha256": "19bf2fc9fc8b954e4fc7a7902a23894210836161d70007dacf2f3d2bf13929a2",
+          "financial_sha256": "5b933883c4f83855fa125420385fbe64b7d526d5bb66fae5492039c43aa11377",
+          "planning_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "planning_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "currencies_sha256": "63bf3338ff62d6a8f3423cc029e93c24ade0d95d72635b00a44de563f8b10809",
+          "direct_history_sha256": "db4ea41be36b28ae5ffbe305164766ef5b82ae0d84e5d462c97c56d455390c51",
+          "governance_history_sha256": "663dc16224d6e07f10dbff8e0953988d1c10b9acae041303ecf1b79357f66420",
+          "removal_history_sha256": "5dcc0e831f14dcb76986868f18140426b77ebaa27e59f51c5fe17e5e62f237e2",
+          "people_sha256": "697b9102cad7a58096ab021174754c5764154ac266e7dbd61a3f10c9f5957298",
+          "source_sha256": "633bd735a8b8ec757ac157012ee4981e53ed1f947ace084241c5c02972156301"
+        },
+        "policy": {
+          "money": "fresh_unallocated",
+          "fx": "historical_origin_only",
+          "receipts": "excluded",
+          "planning": "independent_destination_clock",
+          "history": "source_lineage_without_replay",
+          "removals": "immutable_source_lineage_without_replay",
+          "trip_guests": "fresh_destination_person_and_roster",
+          "family_people": "shared_canonical_person",
+          "participation": "preserve_retained_state_without_reactivation",
+          "booking_travelers": "map_to_destination_identity",
+          "ownership": "new_proposal_author_without_source_permission_grant",
+          "management_history": "source_lineage_without_replay"
+        },
+        "people": {
+          "roster": [
+            {
+              "roster_id": "89c60b7a-96fa-4467-97fb-bb270dd7586f",
+              "person_id": "10259e59-3c8e-4a63-9738-a18e743160f9",
+              "display_name": "Same name",
+              "user_id": null,
+              "archived_at": null,
+              "identity_kind": "trip_guest",
+              "destination_identity": "fresh_trip_guest",
+              "is_active": true,
+              "explicit_participation": null,
+              "roster_sha256": "672a9cdf091532d06c438255bd1681385bad2039d888ae035eb3e2f16ba97e34"
+            },
+            {
+              "roster_id": "ba38c61c-bfdb-49a0-a14b-23b44179d7b3",
+              "person_id": "865cc785-e996-4800-bca2-f2a72f894092",
+              "display_name": "Same name",
+              "user_id": null,
+              "archived_at": null,
+              "identity_kind": "trip_guest",
+              "destination_identity": "fresh_trip_guest",
+              "is_active": false,
+              "explicit_participation": false,
+              "roster_sha256": "e03c9a87d5ab52b05096379068297659a697c8463b68cfd3638e0b7af14e30dc"
+            },
+            {
+              "roster_id": "c48d4f53-a578-4baa-99b0-821ceb4cffb4",
+              "person_id": "ba83dacf-225a-4fe9-a689-591c1eaf4a9a",
+              "display_name": "Synthetic booking actor",
+              "user_id": "b2ee2626-95c8-48c1-987e-72705888ba23",
+              "archived_at": null,
+              "identity_kind": "family_person",
+              "destination_identity": "shared_canonical_person",
+              "is_active": false,
+              "explicit_participation": false,
+              "roster_sha256": "cec381c968aef712d325cd39446fe465e1c3dd910088741aafc642d8bf22a5ac"
+            },
+            {
+              "roster_id": "ea632713-73da-4b07-a58d-849866ce77c0",
+              "person_id": "ca76d7ce-c5f0-43c5-b2ac-2d7f634f2377",
+              "display_name": "Same name",
+              "user_id": null,
+              "archived_at": null,
+              "identity_kind": "family_person",
+              "destination_identity": "shared_canonical_person",
+              "is_active": true,
+              "explicit_participation": null,
+              "roster_sha256": "21d73d514c9e831ecdeeb221ab3b2f1a6e68185f0fb2ffce245fb9c06dc15401"
+            }
+          ],
+          "booking_travelers": [
+            {
+              "reservation_id": "480a7ebe-8f95-4d2b-9bcb-432f2e977633",
+              "person_id": "865cc785-e996-4800-bca2-f2a72f894092"
+            }
+          ],
+          "ownership": {
+            "creator_person_id": "ba83dacf-225a-4fe9-a689-591c1eaf4a9a",
+            "explicit_owner_person_id": null,
+            "effective_owner_person_id": "ba83dacf-225a-4fe9-a689-591c1eaf4a9a"
+          },
+          "management_history": {
+            "membership_sha256": "2e06852a4c40153aca2da234fbc49b2118f175b04745db28795d02b9073fa213",
+            "guest_sha256": "0dac17ca061b22330e10fa2d36952e3852dd6f6e834ddb891f491b02e47fcb6d",
+            "ownership_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "complete": true,
+        "admission": {
+          "commands": false,
+          "native_controls": false
+        }
+      },
+      "admission": {
+        "commands": true,
+        "native_controls": false
+      }
+    },
+    "original": {
+      "format": "family.trip-planning-copy-original.v3",
+      "source_url": "http://127.0.0.1:58071",
+      "command": {
+        "format": "family.trip-planning-copy-command.v3",
+        "operation_id": "882aa1cc-69df-4235-91ea-ef593871b2a5",
+        "source_trip_id": "dde58712-b237-4091-b49e-acdd9462818d",
+        "scope": {
+          "version": 1,
+          "trip_id": "dde58712-b237-4091-b49e-acdd9462818d",
+          "family_id": "1e0ecbbf-6cec-49c9-8749-51bf85d5eca0",
+          "user_id": "b2ee2626-95c8-48c1-987e-72705888ba23",
+          "person_id": "ba83dacf-225a-4fe9-a689-591c1eaf4a9a",
+          "layer": "published",
+          "session_id": "14c4e36a-592a-4681-b090-79614b7026b8"
+        },
+        "title": "Guest-aware independent proposal",
+        "context": {
+          "format": "family.trip-planning-copy-context.v3",
+          "scope": {
+            "version": 1,
+            "trip_id": "dde58712-b237-4091-b49e-acdd9462818d",
+            "family_id": "1e0ecbbf-6cec-49c9-8749-51bf85d5eca0",
+            "user_id": "b2ee2626-95c8-48c1-987e-72705888ba23",
+            "person_id": "ba83dacf-225a-4fe9-a689-591c1eaf4a9a",
+            "layer": "published",
+            "session_id": "14c4e36a-592a-4681-b090-79614b7026b8"
+          },
+          "financial": {
+            "scope": {
+              "layer": "published",
+              "trip_id": "dde58712-b237-4091-b49e-acdd9462818d",
+              "user_id": "b2ee2626-95c8-48c1-987e-72705888ba23",
+              "version": 1,
+              "family_id": "1e0ecbbf-6cec-49c9-8749-51bf85d5eca0",
+              "person_id": "ba83dacf-225a-4fe9-a689-591c1eaf4a9a",
+              "session_id": "14c4e36a-592a-4681-b090-79614b7026b8"
+            },
+            "counts": {
+              "items": 0,
+              "payers": 0,
+              "shares": 0,
+              "expenses": 0,
+              "fx_facts": 0,
+              "receipts": 0,
+              "item_participants": 0
+            },
+            "format": "family.expense-snapshot.v3",
+            "entries": [],
+            "complete": true,
+            "receipts": [],
+            "admission": {
+              "commands": false,
+              "native_controls": false
+            },
+            "trip_revision": 10,
+            "trip_currency_code": "USD",
+            "collection_revision": "0"
+          },
+          "planning": [],
+          "observation": {
+            "trip_revision": 10,
+            "expense_collection_revision": "0",
+            "trip_sha256": "19bf2fc9fc8b954e4fc7a7902a23894210836161d70007dacf2f3d2bf13929a2",
+            "financial_sha256": "5b933883c4f83855fa125420385fbe64b7d526d5bb66fae5492039c43aa11377",
+            "planning_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "planning_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "currencies_sha256": "63bf3338ff62d6a8f3423cc029e93c24ade0d95d72635b00a44de563f8b10809",
+            "direct_history_sha256": "db4ea41be36b28ae5ffbe305164766ef5b82ae0d84e5d462c97c56d455390c51",
+            "governance_history_sha256": "663dc16224d6e07f10dbff8e0953988d1c10b9acae041303ecf1b79357f66420",
+            "removal_history_sha256": "5dcc0e831f14dcb76986868f18140426b77ebaa27e59f51c5fe17e5e62f237e2",
+            "people_sha256": "697b9102cad7a58096ab021174754c5764154ac266e7dbd61a3f10c9f5957298",
+            "source_sha256": "633bd735a8b8ec757ac157012ee4981e53ed1f947ace084241c5c02972156301"
+          },
+          "policy": {
+            "money": "fresh_unallocated",
+            "fx": "historical_origin_only",
+            "receipts": "excluded",
+            "planning": "independent_destination_clock",
+            "history": "source_lineage_without_replay",
+            "removals": "immutable_source_lineage_without_replay",
+            "trip_guests": "fresh_destination_person_and_roster",
+            "family_people": "shared_canonical_person",
+            "participation": "preserve_retained_state_without_reactivation",
+            "booking_travelers": "map_to_destination_identity",
+            "ownership": "new_proposal_author_without_source_permission_grant",
+            "management_history": "source_lineage_without_replay"
+          },
+          "people": {
+            "roster": [
+              {
+                "roster_id": "89c60b7a-96fa-4467-97fb-bb270dd7586f",
+                "person_id": "10259e59-3c8e-4a63-9738-a18e743160f9",
+                "display_name": "Same name",
+                "user_id": null,
+                "archived_at": null,
+                "identity_kind": "trip_guest",
+                "destination_identity": "fresh_trip_guest",
+                "is_active": true,
+                "explicit_participation": null,
+                "roster_sha256": "672a9cdf091532d06c438255bd1681385bad2039d888ae035eb3e2f16ba97e34"
+              },
+              {
+                "roster_id": "ba38c61c-bfdb-49a0-a14b-23b44179d7b3",
+                "person_id": "865cc785-e996-4800-bca2-f2a72f894092",
+                "display_name": "Same name",
+                "user_id": null,
+                "archived_at": null,
+                "identity_kind": "trip_guest",
+                "destination_identity": "fresh_trip_guest",
+                "is_active": false,
+                "explicit_participation": false,
+                "roster_sha256": "e03c9a87d5ab52b05096379068297659a697c8463b68cfd3638e0b7af14e30dc"
+              },
+              {
+                "roster_id": "c48d4f53-a578-4baa-99b0-821ceb4cffb4",
+                "person_id": "ba83dacf-225a-4fe9-a689-591c1eaf4a9a",
+                "display_name": "Synthetic booking actor",
+                "user_id": "b2ee2626-95c8-48c1-987e-72705888ba23",
+                "archived_at": null,
+                "identity_kind": "family_person",
+                "destination_identity": "shared_canonical_person",
+                "is_active": false,
+                "explicit_participation": false,
+                "roster_sha256": "cec381c968aef712d325cd39446fe465e1c3dd910088741aafc642d8bf22a5ac"
+              },
+              {
+                "roster_id": "ea632713-73da-4b07-a58d-849866ce77c0",
+                "person_id": "ca76d7ce-c5f0-43c5-b2ac-2d7f634f2377",
+                "display_name": "Same name",
+                "user_id": null,
+                "archived_at": null,
+                "identity_kind": "family_person",
+                "destination_identity": "shared_canonical_person",
+                "is_active": true,
+                "explicit_participation": null,
+                "roster_sha256": "21d73d514c9e831ecdeeb221ab3b2f1a6e68185f0fb2ffce245fb9c06dc15401"
+              }
+            ],
+            "booking_travelers": [
+              {
+                "reservation_id": "480a7ebe-8f95-4d2b-9bcb-432f2e977633",
+                "person_id": "865cc785-e996-4800-bca2-f2a72f894092"
+              }
+            ],
+            "ownership": {
+              "creator_person_id": "ba83dacf-225a-4fe9-a689-591c1eaf4a9a",
+              "explicit_owner_person_id": null,
+              "effective_owner_person_id": "ba83dacf-225a-4fe9-a689-591c1eaf4a9a"
+            },
+            "management_history": {
+              "membership_sha256": "2e06852a4c40153aca2da234fbc49b2118f175b04745db28795d02b9073fa213",
+              "guest_sha256": "0dac17ca061b22330e10fa2d36952e3852dd6f6e834ddb891f491b02e47fcb6d",
+              "ownership_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "complete": true,
+          "admission": {
+            "commands": false,
+            "native_controls": false
+          }
+        }
+      }
+    },
+    "unknown_outcome": {
+      "format": "family.trip-planning-copy-outcome.v5",
+      "operation_id": "882aa1cc-69df-4235-91ea-ef593871b2a5",
+      "current_scope": {
+        "version": 1,
+        "trip_id": "dde58712-b237-4091-b49e-acdd9462818d",
+        "family_id": "1e0ecbbf-6cec-49c9-8749-51bf85d5eca0",
+        "user_id": "b2ee2626-95c8-48c1-987e-72705888ba23",
+        "person_id": "ba83dacf-225a-4fe9-a689-591c1eaf4a9a",
+        "layer": "published",
+        "session_id": "14c4e36a-592a-4681-b090-79614b7026b8"
+      },
+      "status": "unknown",
+      "acknowledgement": null,
+      "cancellation": null
+    },
+    "ack": {
+      "format": "family.trip-planning-copy-ack.v3",
+      "receipt": {
+        "trip_id": "e2b2c636-e88f-4f67-9eef-d20ed3df1459",
+        "occasion": "trip",
+        "planning": {
+          "clock_policy": "independent_destination_clock",
+          "source_sha256": "633bd735a8b8ec757ac157012ee4981e53ed1f947ace084241c5c02972156301",
+          "history_policy": "source_lineage_without_replay"
+        },
+        "removals": {
+          "source_sha256": "5dcc0e831f14dcb76986868f18140426b77ebaa27e59f51c5fe17e5e62f237e2",
+          "history_policy": "immutable_source_lineage_without_replay"
+        },
+        "financial": {
+          "fx_policy": "historical_origin_only",
+          "origin_count": 0,
+          "budget_policy": "fresh_unallocated",
+          "history_policy": "not_copied",
+          "receipt_policy": "excluded"
+        },
+        "copy_format": "family.trip-planning-copy.v3",
+        "proposal_id": "e1202b95-6329-4069-b9d0-14565dd9644d",
+        "reminder_days": 3,
+        "audience_branch_id": "a0b42c29-53e0-4c49-a893-02616ea3fef6",
+        "proposed_by_person_id": "ba83dacf-225a-4fe9-a689-591c1eaf4a9a",
+        "identities": {
+          "format": "family.trip-copy-identities.v3",
+          "source_people_sha256": "697b9102cad7a58096ab021174754c5764154ac266e7dbd61a3f10c9f5957298",
+          "person_mappings": [
+            {
+              "source_person_id": "10259e59-3c8e-4a63-9738-a18e743160f9",
+              "destination_person_id": "44602cd9-9b01-42d2-8ced-1a2f2517f2be",
+              "source_roster_id": "89c60b7a-96fa-4467-97fb-bb270dd7586f",
+              "destination_roster_id": "22cf2c4a-51e4-4c25-a40d-48735c1c5098",
+              "identity_kind": "trip_guest",
+              "is_active": true,
+              "explicit_participation": null
+            },
+            {
+              "source_person_id": "865cc785-e996-4800-bca2-f2a72f894092",
+              "destination_person_id": "44481dcf-0742-4de2-b735-1738b71b272a",
+              "source_roster_id": "ba38c61c-bfdb-49a0-a14b-23b44179d7b3",
+              "destination_roster_id": "888e9147-9ec4-4428-876d-c10040a5ad95",
+              "identity_kind": "trip_guest",
+              "is_active": false,
+              "explicit_participation": false
+            },
+            {
+              "source_person_id": "ba83dacf-225a-4fe9-a689-591c1eaf4a9a",
+              "destination_person_id": "ba83dacf-225a-4fe9-a689-591c1eaf4a9a",
+              "source_roster_id": "c48d4f53-a578-4baa-99b0-821ceb4cffb4",
+              "destination_roster_id": "74286a88-7d86-4064-ba62-0f8296ce692f",
+              "identity_kind": "family_person",
+              "is_active": false,
+              "explicit_participation": false
+            },
+            {
+              "source_person_id": "ca76d7ce-c5f0-43c5-b2ac-2d7f634f2377",
+              "destination_person_id": "ca76d7ce-c5f0-43c5-b2ac-2d7f634f2377",
+              "source_roster_id": "ea632713-73da-4b07-a58d-849866ce77c0",
+              "destination_roster_id": "34eb1c25-5af2-47d8-b9cb-022287a374d4",
+              "identity_kind": "family_person",
+              "is_active": true,
+              "explicit_participation": null
+            }
+          ],
+          "booking_mappings": [
+            {
+              "source_reservation_id": "480a7ebe-8f95-4d2b-9bcb-432f2e977633",
+              "destination_reservation_id": "99fd35e8-6673-4529-8a48-0e3d371672d7"
+            }
+          ],
+          "booking_people": [
+            {
+              "source_reservation_id": "480a7ebe-8f95-4d2b-9bcb-432f2e977633",
+              "source_person_id": "865cc785-e996-4800-bca2-f2a72f894092",
+              "destination_reservation_id": "99fd35e8-6673-4529-8a48-0e3d371672d7",
+              "destination_person_id": "44481dcf-0742-4de2-b735-1738b71b272a"
+            }
+          ]
+        }
+      },
+      "operation_id": "882aa1cc-69df-4235-91ea-ef593871b2a5",
+      "source_sha256": "633bd735a8b8ec757ac157012ee4981e53ed1f947ace084241c5c02972156301",
+      "source_trip_id": "dde58712-b237-4091-b49e-acdd9462818d",
+      "planning_origins": [],
+      "financial_origins": [],
+      "destination_trip_id": "e2b2c636-e88f-4f67-9eef-d20ed3df1459",
+      "read_current_required": true
+    },
+    "committed_outcome": {
+      "format": "family.trip-planning-copy-outcome.v5",
+      "operation_id": "882aa1cc-69df-4235-91ea-ef593871b2a5",
+      "current_scope": {
+        "version": 1,
+        "trip_id": "dde58712-b237-4091-b49e-acdd9462818d",
+        "family_id": "1e0ecbbf-6cec-49c9-8749-51bf85d5eca0",
+        "user_id": "b2ee2626-95c8-48c1-987e-72705888ba23",
+        "person_id": "ba83dacf-225a-4fe9-a689-591c1eaf4a9a",
+        "layer": "published",
+        "session_id": "14c4e36a-592a-4681-b090-79614b7026b8"
+      },
+      "status": "committed",
+      "acknowledgement": {
+        "format": "family.trip-planning-copy-ack.v3",
+        "receipt": {
+          "trip_id": "e2b2c636-e88f-4f67-9eef-d20ed3df1459",
+          "occasion": "trip",
+          "planning": {
+            "clock_policy": "independent_destination_clock",
+            "source_sha256": "633bd735a8b8ec757ac157012ee4981e53ed1f947ace084241c5c02972156301",
+            "history_policy": "source_lineage_without_replay"
+          },
+          "removals": {
+            "source_sha256": "5dcc0e831f14dcb76986868f18140426b77ebaa27e59f51c5fe17e5e62f237e2",
+            "history_policy": "immutable_source_lineage_without_replay"
+          },
+          "financial": {
+            "fx_policy": "historical_origin_only",
+            "origin_count": 0,
+            "budget_policy": "fresh_unallocated",
+            "history_policy": "not_copied",
+            "receipt_policy": "excluded"
+          },
+          "copy_format": "family.trip-planning-copy.v3",
+          "proposal_id": "e1202b95-6329-4069-b9d0-14565dd9644d",
+          "reminder_days": 3,
+          "audience_branch_id": "a0b42c29-53e0-4c49-a893-02616ea3fef6",
+          "proposed_by_person_id": "ba83dacf-225a-4fe9-a689-591c1eaf4a9a",
+          "identities": {
+            "format": "family.trip-copy-identities.v3",
+            "source_people_sha256": "697b9102cad7a58096ab021174754c5764154ac266e7dbd61a3f10c9f5957298",
+            "person_mappings": [
+              {
+                "source_person_id": "10259e59-3c8e-4a63-9738-a18e743160f9",
+                "destination_person_id": "44602cd9-9b01-42d2-8ced-1a2f2517f2be",
+                "source_roster_id": "89c60b7a-96fa-4467-97fb-bb270dd7586f",
+                "destination_roster_id": "22cf2c4a-51e4-4c25-a40d-48735c1c5098",
+                "identity_kind": "trip_guest",
+                "is_active": true,
+                "explicit_participation": null
+              },
+              {
+                "source_person_id": "865cc785-e996-4800-bca2-f2a72f894092",
+                "destination_person_id": "44481dcf-0742-4de2-b735-1738b71b272a",
+                "source_roster_id": "ba38c61c-bfdb-49a0-a14b-23b44179d7b3",
+                "destination_roster_id": "888e9147-9ec4-4428-876d-c10040a5ad95",
+                "identity_kind": "trip_guest",
+                "is_active": false,
+                "explicit_participation": false
+              },
+              {
+                "source_person_id": "ba83dacf-225a-4fe9-a689-591c1eaf4a9a",
+                "destination_person_id": "ba83dacf-225a-4fe9-a689-591c1eaf4a9a",
+                "source_roster_id": "c48d4f53-a578-4baa-99b0-821ceb4cffb4",
+                "destination_roster_id": "74286a88-7d86-4064-ba62-0f8296ce692f",
+                "identity_kind": "family_person",
+                "is_active": false,
+                "explicit_participation": false
+              },
+              {
+                "source_person_id": "ca76d7ce-c5f0-43c5-b2ac-2d7f634f2377",
+                "destination_person_id": "ca76d7ce-c5f0-43c5-b2ac-2d7f634f2377",
+                "source_roster_id": "ea632713-73da-4b07-a58d-849866ce77c0",
+                "destination_roster_id": "34eb1c25-5af2-47d8-b9cb-022287a374d4",
+                "identity_kind": "family_person",
+                "is_active": true,
+                "explicit_participation": null
+              }
+            ],
+            "booking_mappings": [
+              {
+                "source_reservation_id": "480a7ebe-8f95-4d2b-9bcb-432f2e977633",
+                "destination_reservation_id": "99fd35e8-6673-4529-8a48-0e3d371672d7"
+              }
+            ],
+            "booking_people": [
+              {
+                "source_reservation_id": "480a7ebe-8f95-4d2b-9bcb-432f2e977633",
+                "source_person_id": "865cc785-e996-4800-bca2-f2a72f894092",
+                "destination_reservation_id": "99fd35e8-6673-4529-8a48-0e3d371672d7",
+                "destination_person_id": "44481dcf-0742-4de2-b735-1738b71b272a"
+              }
+            ]
+          }
+        },
+        "operation_id": "882aa1cc-69df-4235-91ea-ef593871b2a5",
+        "source_sha256": "633bd735a8b8ec757ac157012ee4981e53ed1f947ace084241c5c02972156301",
+        "source_trip_id": "dde58712-b237-4091-b49e-acdd9462818d",
+        "planning_origins": [],
+        "financial_origins": [],
+        "destination_trip_id": "e2b2c636-e88f-4f67-9eef-d20ed3df1459",
+        "read_current_required": true
+      },
+      "cancellation": null
+    },
+    "cancelled_original": {
+      "format": "family.trip-planning-copy-original.v3",
+      "source_url": "http://127.0.0.1:58071",
+      "command": {
+        "format": "family.trip-planning-copy-command.v3",
+        "operation_id": "917d34f5-cf23-4461-8823-462938938c3c",
+        "source_trip_id": "dde58712-b237-4091-b49e-acdd9462818d",
+        "scope": {
+          "version": 1,
+          "trip_id": "dde58712-b237-4091-b49e-acdd9462818d",
+          "family_id": "1e0ecbbf-6cec-49c9-8749-51bf85d5eca0",
+          "user_id": "b2ee2626-95c8-48c1-987e-72705888ba23",
+          "person_id": "ba83dacf-225a-4fe9-a689-591c1eaf4a9a",
+          "layer": "published",
+          "session_id": "14c4e36a-592a-4681-b090-79614b7026b8"
+        },
+        "title": "Guest-aware independent proposal",
+        "context": {
+          "format": "family.trip-planning-copy-context.v3",
+          "scope": {
+            "version": 1,
+            "trip_id": "dde58712-b237-4091-b49e-acdd9462818d",
+            "family_id": "1e0ecbbf-6cec-49c9-8749-51bf85d5eca0",
+            "user_id": "b2ee2626-95c8-48c1-987e-72705888ba23",
+            "person_id": "ba83dacf-225a-4fe9-a689-591c1eaf4a9a",
+            "layer": "published",
+            "session_id": "14c4e36a-592a-4681-b090-79614b7026b8"
+          },
+          "financial": {
+            "scope": {
+              "layer": "published",
+              "trip_id": "dde58712-b237-4091-b49e-acdd9462818d",
+              "user_id": "b2ee2626-95c8-48c1-987e-72705888ba23",
+              "version": 1,
+              "family_id": "1e0ecbbf-6cec-49c9-8749-51bf85d5eca0",
+              "person_id": "ba83dacf-225a-4fe9-a689-591c1eaf4a9a",
+              "session_id": "14c4e36a-592a-4681-b090-79614b7026b8"
+            },
+            "counts": {
+              "items": 0,
+              "payers": 0,
+              "shares": 0,
+              "expenses": 0,
+              "fx_facts": 0,
+              "receipts": 0,
+              "item_participants": 0
+            },
+            "format": "family.expense-snapshot.v3",
+            "entries": [],
+            "complete": true,
+            "receipts": [],
+            "admission": {
+              "commands": false,
+              "native_controls": false
+            },
+            "trip_revision": 10,
+            "trip_currency_code": "USD",
+            "collection_revision": "0"
+          },
+          "planning": [],
+          "observation": {
+            "trip_revision": 10,
+            "expense_collection_revision": "0",
+            "trip_sha256": "19bf2fc9fc8b954e4fc7a7902a23894210836161d70007dacf2f3d2bf13929a2",
+            "financial_sha256": "5b933883c4f83855fa125420385fbe64b7d526d5bb66fae5492039c43aa11377",
+            "planning_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "planning_rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "currencies_sha256": "63bf3338ff62d6a8f3423cc029e93c24ade0d95d72635b00a44de563f8b10809",
+            "direct_history_sha256": "db4ea41be36b28ae5ffbe305164766ef5b82ae0d84e5d462c97c56d455390c51",
+            "governance_history_sha256": "663dc16224d6e07f10dbff8e0953988d1c10b9acae041303ecf1b79357f66420",
+            "removal_history_sha256": "5dcc0e831f14dcb76986868f18140426b77ebaa27e59f51c5fe17e5e62f237e2",
+            "people_sha256": "697b9102cad7a58096ab021174754c5764154ac266e7dbd61a3f10c9f5957298",
+            "source_sha256": "633bd735a8b8ec757ac157012ee4981e53ed1f947ace084241c5c02972156301"
+          },
+          "policy": {
+            "money": "fresh_unallocated",
+            "fx": "historical_origin_only",
+            "receipts": "excluded",
+            "planning": "independent_destination_clock",
+            "history": "source_lineage_without_replay",
+            "removals": "immutable_source_lineage_without_replay",
+            "trip_guests": "fresh_destination_person_and_roster",
+            "family_people": "shared_canonical_person",
+            "participation": "preserve_retained_state_without_reactivation",
+            "booking_travelers": "map_to_destination_identity",
+            "ownership": "new_proposal_author_without_source_permission_grant",
+            "management_history": "source_lineage_without_replay"
+          },
+          "people": {
+            "roster": [
+              {
+                "roster_id": "89c60b7a-96fa-4467-97fb-bb270dd7586f",
+                "person_id": "10259e59-3c8e-4a63-9738-a18e743160f9",
+                "display_name": "Same name",
+                "user_id": null,
+                "archived_at": null,
+                "identity_kind": "trip_guest",
+                "destination_identity": "fresh_trip_guest",
+                "is_active": true,
+                "explicit_participation": null,
+                "roster_sha256": "672a9cdf091532d06c438255bd1681385bad2039d888ae035eb3e2f16ba97e34"
+              },
+              {
+                "roster_id": "ba38c61c-bfdb-49a0-a14b-23b44179d7b3",
+                "person_id": "865cc785-e996-4800-bca2-f2a72f894092",
+                "display_name": "Same name",
+                "user_id": null,
+                "archived_at": null,
+                "identity_kind": "trip_guest",
+                "destination_identity": "fresh_trip_guest",
+                "is_active": false,
+                "explicit_participation": false,
+                "roster_sha256": "e03c9a87d5ab52b05096379068297659a697c8463b68cfd3638e0b7af14e30dc"
+              },
+              {
+                "roster_id": "c48d4f53-a578-4baa-99b0-821ceb4cffb4",
+                "person_id": "ba83dacf-225a-4fe9-a689-591c1eaf4a9a",
+                "display_name": "Synthetic booking actor",
+                "user_id": "b2ee2626-95c8-48c1-987e-72705888ba23",
+                "archived_at": null,
+                "identity_kind": "family_person",
+                "destination_identity": "shared_canonical_person",
+                "is_active": false,
+                "explicit_participation": false,
+                "roster_sha256": "cec381c968aef712d325cd39446fe465e1c3dd910088741aafc642d8bf22a5ac"
+              },
+              {
+                "roster_id": "ea632713-73da-4b07-a58d-849866ce77c0",
+                "person_id": "ca76d7ce-c5f0-43c5-b2ac-2d7f634f2377",
+                "display_name": "Same name",
+                "user_id": null,
+                "archived_at": null,
+                "identity_kind": "family_person",
+                "destination_identity": "shared_canonical_person",
+                "is_active": true,
+                "explicit_participation": null,
+                "roster_sha256": "21d73d514c9e831ecdeeb221ab3b2f1a6e68185f0fb2ffce245fb9c06dc15401"
+              }
+            ],
+            "booking_travelers": [
+              {
+                "reservation_id": "480a7ebe-8f95-4d2b-9bcb-432f2e977633",
+                "person_id": "865cc785-e996-4800-bca2-f2a72f894092"
+              }
+            ],
+            "ownership": {
+              "creator_person_id": "ba83dacf-225a-4fe9-a689-591c1eaf4a9a",
+              "explicit_owner_person_id": null,
+              "effective_owner_person_id": "ba83dacf-225a-4fe9-a689-591c1eaf4a9a"
+            },
+            "management_history": {
+              "membership_sha256": "2e06852a4c40153aca2da234fbc49b2118f175b04745db28795d02b9073fa213",
+              "guest_sha256": "0dac17ca061b22330e10fa2d36952e3852dd6f6e834ddb891f491b02e47fcb6d",
+              "ownership_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "complete": true,
+          "admission": {
+            "commands": false,
+            "native_controls": false
+          }
+        }
+      }
+    },
+    "cancelled_outcome": {
+      "format": "family.trip-planning-copy-outcome.v5",
+      "operation_id": "917d34f5-cf23-4461-8823-462938938c3c",
+      "current_scope": {
+        "version": 1,
+        "trip_id": "dde58712-b237-4091-b49e-acdd9462818d",
+        "family_id": "1e0ecbbf-6cec-49c9-8749-51bf85d5eca0",
+        "user_id": "b2ee2626-95c8-48c1-987e-72705888ba23",
+        "person_id": "ba83dacf-225a-4fe9-a689-591c1eaf4a9a",
+        "layer": "published",
+        "session_id": "14c4e36a-592a-4681-b090-79614b7026b8"
+      },
+      "status": "cancelled",
+      "acknowledgement": null,
+      "cancellation": {
+        "format": "family.trip-planning-copy-cancelled.v3",
+        "cancelled_at": "2026-12-10T01:50:14.681478Z",
+        "operation_id": "917d34f5-cf23-4461-8823-462938938c3c",
+        "command_sha256": "b1ce466d79ed692ce973c50913d6a62e7de2f9a7c2a44b89c062bba9764998f9",
+        "source_trip_id": "dde58712-b237-4091-b49e-acdd9462818d",
+        "original_session_id": "14c4e36a-592a-4681-b090-79614b7026b8",
+        "read_current_required": true
+      }
+    },
+    "successor_outcome": {
+      "format": "family.trip-planning-copy-outcome.v5",
+      "operation_id": "882aa1cc-69df-4235-91ea-ef593871b2a5",
+      "current_scope": {
+        "version": 1,
+        "trip_id": "dde58712-b237-4091-b49e-acdd9462818d",
+        "family_id": "1e0ecbbf-6cec-49c9-8749-51bf85d5eca0",
+        "user_id": "b2ee2626-95c8-48c1-987e-72705888ba23",
+        "person_id": "ba83dacf-225a-4fe9-a689-591c1eaf4a9a",
+        "layer": "published",
+        "session_id": "dd8201d8-66f0-4284-9920-fbf7a9443dfe"
+      },
+      "status": "committed",
+      "acknowledgement": {
+        "format": "family.trip-planning-copy-ack.v3",
+        "receipt": {
+          "trip_id": "e2b2c636-e88f-4f67-9eef-d20ed3df1459",
+          "occasion": "trip",
+          "planning": {
+            "clock_policy": "independent_destination_clock",
+            "source_sha256": "633bd735a8b8ec757ac157012ee4981e53ed1f947ace084241c5c02972156301",
+            "history_policy": "source_lineage_without_replay"
+          },
+          "removals": {
+            "source_sha256": "5dcc0e831f14dcb76986868f18140426b77ebaa27e59f51c5fe17e5e62f237e2",
+            "history_policy": "immutable_source_lineage_without_replay"
+          },
+          "financial": {
+            "fx_policy": "historical_origin_only",
+            "origin_count": 0,
+            "budget_policy": "fresh_unallocated",
+            "history_policy": "not_copied",
+            "receipt_policy": "excluded"
+          },
+          "copy_format": "family.trip-planning-copy.v3",
+          "proposal_id": "e1202b95-6329-4069-b9d0-14565dd9644d",
+          "reminder_days": 3,
+          "audience_branch_id": "a0b42c29-53e0-4c49-a893-02616ea3fef6",
+          "proposed_by_person_id": "ba83dacf-225a-4fe9-a689-591c1eaf4a9a",
+          "identities": {
+            "format": "family.trip-copy-identities.v3",
+            "source_people_sha256": "697b9102cad7a58096ab021174754c5764154ac266e7dbd61a3f10c9f5957298",
+            "person_mappings": [
+              {
+                "source_person_id": "10259e59-3c8e-4a63-9738-a18e743160f9",
+                "destination_person_id": "44602cd9-9b01-42d2-8ced-1a2f2517f2be",
+                "source_roster_id": "89c60b7a-96fa-4467-97fb-bb270dd7586f",
+                "destination_roster_id": "22cf2c4a-51e4-4c25-a40d-48735c1c5098",
+                "identity_kind": "trip_guest",
+                "is_active": true,
+                "explicit_participation": null
+              },
+              {
+                "source_person_id": "865cc785-e996-4800-bca2-f2a72f894092",
+                "destination_person_id": "44481dcf-0742-4de2-b735-1738b71b272a",
+                "source_roster_id": "ba38c61c-bfdb-49a0-a14b-23b44179d7b3",
+                "destination_roster_id": "888e9147-9ec4-4428-876d-c10040a5ad95",
+                "identity_kind": "trip_guest",
+                "is_active": false,
+                "explicit_participation": false
+              },
+              {
+                "source_person_id": "ba83dacf-225a-4fe9-a689-591c1eaf4a9a",
+                "destination_person_id": "ba83dacf-225a-4fe9-a689-591c1eaf4a9a",
+                "source_roster_id": "c48d4f53-a578-4baa-99b0-821ceb4cffb4",
+                "destination_roster_id": "74286a88-7d86-4064-ba62-0f8296ce692f",
+                "identity_kind": "family_person",
+                "is_active": false,
+                "explicit_participation": false
+              },
+              {
+                "source_person_id": "ca76d7ce-c5f0-43c5-b2ac-2d7f634f2377",
+                "destination_person_id": "ca76d7ce-c5f0-43c5-b2ac-2d7f634f2377",
+                "source_roster_id": "ea632713-73da-4b07-a58d-849866ce77c0",
+                "destination_roster_id": "34eb1c25-5af2-47d8-b9cb-022287a374d4",
+                "identity_kind": "family_person",
+                "is_active": true,
+                "explicit_participation": null
+              }
+            ],
+            "booking_mappings": [
+              {
+                "source_reservation_id": "480a7ebe-8f95-4d2b-9bcb-432f2e977633",
+                "destination_reservation_id": "99fd35e8-6673-4529-8a48-0e3d371672d7"
+              }
+            ],
+            "booking_people": [
+              {
+                "source_reservation_id": "480a7ebe-8f95-4d2b-9bcb-432f2e977633",
+                "source_person_id": "865cc785-e996-4800-bca2-f2a72f894092",
+                "destination_reservation_id": "99fd35e8-6673-4529-8a48-0e3d371672d7",
+                "destination_person_id": "44481dcf-0742-4de2-b735-1738b71b272a"
+              }
+            ]
+          }
+        },
+        "operation_id": "882aa1cc-69df-4235-91ea-ef593871b2a5",
+        "source_sha256": "633bd735a8b8ec757ac157012ee4981e53ed1f947ace084241c5c02972156301",
+        "source_trip_id": "dde58712-b237-4091-b49e-acdd9462818d",
+        "planning_origins": [],
+        "financial_origins": [],
+        "destination_trip_id": "e2b2c636-e88f-4f67-9eef-d20ed3df1459",
+        "read_current_required": true
+      },
+      "cancellation": null
+    }
+  },
+  "admission_migration_sha256": "fa38608324234d95c5fdad803abbbe67feecbdf68e404f70ca268cb1735fbc39",
+  "source_schema": 322
+}

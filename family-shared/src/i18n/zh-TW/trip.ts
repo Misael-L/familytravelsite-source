@@ -152,5 +152,15 @@ const trip: TranslationStrings = {
   'trip.governance.status.skipped': 'skipped',
   'trip.explore.detail.showDisplay': '顯示預覽圖片',
   'trip.explore.detail.viewOriginal': '檢視原圖',
+  'trip.metadata.expired': '本次行程編輯已結束。請關閉後重新開啟以繼續。',
+  'trip.metadata.saved': '已儲存。目前行程詳情已重新整理。',
+  'trip.metadata.readOnly': '此處的行程詳情為唯讀。',
+  'trip.metadata.refresh': '重新整理行程詳情',
+  'trip.metadata.reviewCover': '檢查封面變更',
+  'trip.metadata.reviewHeader': '檢查行程詳情',
+  'trip.metadata.clearCover': '移除封面圖片',
+  'trip.metadata.privateCover': '已選擇私人封面圖片。',
+  'trip.metadata.selectedPhoto': '所選照片',
+
 };
 export default trip;

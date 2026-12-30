@@ -745,6 +745,7 @@ function publishBundle(b: Awaited<ReturnType<Bundle>>) {
       days,
       places,
       familyExpenseSnapshot: _expenses,
+      familyTripPeopleSnapshot: _people,
       familyCosts = null,
       familyStayProjection: _stays,
       familyTaskSnapshot: _taskSnapshot,
@@ -753,6 +754,7 @@ function publishBundle(b: Awaited<ReturnType<Bundle>>) {
       familyPackingProjection: _packingProjection,
       ...other
     } = b as typeof b & {
+      familyTripPeopleSnapshot?: import('./tripPeopleContract').TripPeopleView;
       familyExpenseSnapshot?:
         | import('@family/backend/lib/costs/expenseSnapshot').ExpenseSnapshot
         | ExpenseReceiptSnapshot

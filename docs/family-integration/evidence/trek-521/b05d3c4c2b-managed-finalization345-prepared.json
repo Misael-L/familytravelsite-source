@@ -1,0 +1,137 @@
+{
+  "format": "family.governance345-managed-finalization-preparation.v1",
+  "unit": "B05d3c4c2b",
+  "unit_complete": false,
+  "component": "managed_product_finalization_and_exact_participant_retirement",
+  "component_status": "prepared_mocked_coordinator_and_actual_owned_cleanup_tested",
+  "source_commit": "eda5809af19eff5ad2f71cb9c7bc7d0392fcd181",
+  "focused_tests": 980,
+  "Python_tests": 814,
+  "Node_tests": 166,
+  "new_tests": 32,
+  "source_scan": {
+    "files": 6,
+    "raw_findings": 2,
+    "new_public_hostname_test_constructions": 2,
+    "new_sensitive_findings": 0,
+    "read_errors": 0,
+    "escapes": 0,
+    "scanner_rules_changed": false
+  },
+  "expected_managed_product_flows": 14,
+  "actual_managed_finalization_executions": 0,
+  "actual_managed_fourteen_flow_executions": 0,
+  "managed_product_acceptance": false,
+  "execution_ready": false,
+  "new_owned_browser_checks": 0,
+  "retained_original_browser_checks": 48,
+  "retained_sharing_checks": 26,
+  "retained_recovery_checks": 22,
+  "raw_sharing_and_recovery_flow_source_closures_unchanged": true,
+  "earlier_whole_product_qualification_rebound": false,
+  "owned_migrations_applied_on_isolated_full_catalog": 39,
+  "owned_native_preflight_passed": true,
+  "owned_participant_Auth_exchanges": 6,
+  "owned_QA_and_both_participants_disabled": true,
+  "owned_sessions_remaining": 0,
+  "temporary_cleanup_complete": true,
+  "protected_existing_containers_preserved": 286,
+  "preserved_failed_attempts": [
+    {
+      "path": "/private/tmp/family-governance345-finalization-review-2827bfea3/qualification-proof.json",
+      "sha256": "4aa9da8e0f9eb68ca6f40ae8273120ad25d54753cf92b455e4c4202a52892c2b",
+      "failure_type": "RuntimeError",
+      "cleaned_up": true
+    },
+    {
+      "path": "/private/tmp/family-governance345-finalization-review-2827bfea3-final/qualification-proof.json",
+      "sha256": "54de03ec868d8af384a78dc29d3057b8766e414836ff97b0fc9bd5be832e1437",
+      "failure_type": "ChannelFailure",
+      "cleaned_up": true
+    },
+    {
+      "path": "/private/tmp/family-governance345-finalization-review-2827bfea3-checked/qualification-proof.json",
+      "sha256": "fb324b90dd50013cfae18c174da50103a9171e381b12826856b32751c6994dbf",
+      "failure_type": "ChannelFailure",
+      "cleaned_up": true
+    }
+  ],
+  "references": {
+    "Python": {
+      "path": "/private/tmp/family-governance345-finalization-review-2827bfea3-qualified/python-tests.json",
+      "sha256": "01cc95b945b6f36c9c765ab0a5bb7e7fd87812e5f7bc4aed393cfac52164fd44"
+    },
+    "Node": {
+      "path": "/private/tmp/family-governance345-finalization-review-2827bfea3-qualified/node-tests.json",
+      "sha256": "a89b1345ca585f1aa56a65e23a86eb8f63537c4de23bcb02d2f229bf33f8257c"
+    },
+    "owned_qualification": {
+      "path": "/private/tmp/family-governance345-finalization-review-2827bfea3-qualified/qualification-proof.json",
+      "sha256": "58716374f8c9e6dd2bd392c348819a8647f738dc4b6c0bf5c81c2ffc75d890e0"
+    },
+    "retained_compatibility": {
+      "path": "/private/tmp/family-governance345-finalization-review-2827bfea3-qualified/retained-compatibility.json",
+      "sha256": "7f5335b2167f32392b3cefd41c4c89cebea58e26e71f8ed163084d5638df8620"
+    },
+    "final_verification": {
+      "path": "/private/tmp/family-governance345-finalization-review-2827bfea3-qualified/final-verification.json",
+      "sha256": "724375438fb22c11be34131e717355868638f65e51e90ecf214a948de5d076d8"
+    },
+    "source_scan": {
+      "path": "/private/tmp/family-governance345-finalization-review-2827bfea3-qualified/source-scan.json",
+      "sha256": "17728d1772380e90cb3be6e965d279c8b930687bab732f9ea378e9e7924201cc"
+    },
+    "source_scan_review": {
+      "path": "/private/tmp/family-governance345-finalization-review-2827bfea3-qualified/source-scan-review.json",
+      "sha256": "0ee4417db973fa8d09a3c7058254ab9686cdddb86112defafa4874a4b1c17e76"
+    },
+    "participant_retirement": {
+      "path": "/private/tmp/family-governance345-finalization-review-2827bfea3-qualified/participant-retirement/retirement-outcome.json",
+      "sha256": "faedb48944c67595f02f1112d5fbe634e6c0e5fc49a7c77507b99a5ee0798e6c"
+    },
+    "participant_summary": {
+      "path": "/private/tmp/family-governance345-finalization-review-2827bfea3-qualified/participant-retirement/participant-summary.json",
+      "sha256": "d50c4803f1cb483f38b1797319c520faaebe09b1341a786223d8d6a69febbd41"
+    },
+    "primary_QA_retirement": {
+      "path": "/private/tmp/family-governance345-qa-auth-finalization-ebd2a2eaf981bfdc/qa-retirement.json",
+      "sha256": "b9778767aacb2a991bd181fdfa90af68e540363f05bac2d962e42a03318594bf"
+    }
+  },
+  "source_files": [
+    "scripts/backend/governance345_product_lifecycle.py",
+    "supabase/tests/governance345_qa_auth_qualification.py",
+    "scripts/backend/governance345_managed_finalization.py",
+    "scripts/backend/governance345_managed_finalization.test.py",
+    "scripts/backend/governance345_participant_retirement.py",
+    "scripts/backend/governance345_participant_retirement.test.py"
+  ],
+  "notes": [
+    "The managed finalizer accepts only the original completed operator, same-process restoration, exact native Target, source-bound final recovery chain, supplied fixed QA activation and final browser successor. All fourteen actual managed leaves must assemble successfully before participant retirement begins. This component finishes an already-run chain; it does not launch the four product drivers.",
+    "Participant cleanup accepts only the two explicit ordinary synthetic actors from the sharing scope. It reads both exact Auth identities and a read-only native snapshot before any Admin write. Native checks require normal345, TLS, effective postgres role, verified accounts, no elevated profile, unchanged isolated Family/person links and already-closed sessions. It does not discover accounts, enroll MFA, grant authority or change Family membership.",
+    "Each participant is disabled once with a random replacement password, and a negative password sign-in must be refused. The native after-read must show the same two identities disabled with zero sessions. A lost response never retries; the independent second bound account is still attempted. Source, Target, actor and run drift cannot qualify success. Credentials are cleared and native readers closed.",
+    "The finalizer feeds the real fourteen-flow receipt and exact participant summary into the existing lifecycle, then retires the fixed primary QA and checks all three accounts have no sessions. A failed chain attempts fixed primary cleanup and writes incomplete proof. No completion enables website activation or retires preview Access. Positive coordinator tests use explicitly mocked component boundaries; they do not qualify a hosted run.",
+    "The final fresh isolated rehearsal applies all 39 immutable migrations, opens genuine Auth/TOTP sessions, closes both participant sessions, preflights the actual PostgreSQL query, performs exactly six participant Auth exchanges (GET, GET, PUT, POST, PUT, POST), verifies both bans/login refusals using two native TLS reads and retires primary QA. All services and temporary TLS keys are removed; 286 retained containers remain preserved.",
+    "Three earlier failed local attempts remain preserved with cleanup proof. Their corrections address the existing profile-creation trigger in fixture setup, SQL token separation in the new query, and an owned adapter missing the production reader effective-role setting. The final owned adapter logs in as cli_login_postgres and selects its already-authorized postgres role; database privileges were not weakened.",
+    "All 980 focused tests pass (814 Python and 166 Node), including 32 new tests. The original 26 sharing and 22 recovery browser records were verified against unchanged raw flow source closures. There are zero new browser checks, no relabelled whole-product proof, and no actual managed finalization or fourteen-flow execution.",
+    "No hosted business/private-data access, Supabase/Edge/Access change, hosted QA activation, worker upload/deployment, website rebuild, source publication or Cloudflare activation occurred. Driver launch integration remains in this preparation unit; actual managed acceptance remains in the following unit."
+  ],
+  "documentation_sources": [
+    "https://supabase.com/docs/reference/javascript/auth-signout",
+    "https://supabase.com/docs/reference/javascript/auth-admin-updateuserbyid"
+  ],
+  "actions": {
+    "hosted_business_writes": false,
+    "hosted_private_data_reads": false,
+    "Supabase_migrations": false,
+    "Edge_deployment": false,
+    "hosted_QA_Auth_reactivation": false,
+    "Cloudflare_Access_changes": false,
+    "Worker_upload": false,
+    "Worker_activation": false,
+    "source_published": false,
+    "website_rebuild": false
+  },
+  "user_outside_chat_action_needed": false,
+  "next": "B05d3c4c2b: connect the sequential managed metadata, cover, sharing and recovery driver launch sequence to the prepared finalizer on the same original operator and QA session. B05d3c4c3 retains actual hosted/default-transport, protected-preview and platform acceptance after fresh recovery/preimages and the admitted backend window. Keep345 inactive and TREK v5.2.2/native deferred."
+}

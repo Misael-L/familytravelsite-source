@@ -1,0 +1,166 @@
+"""One temporary preview-access rehearsal using an existing cf auth profile.
+No login/grant, Supabase write, Worker upload/activation or product admission.
+"""
+import concurrent.futures,hashlib,json,os,re,secrets,signal,subprocess,sys,time
+from pathlib import Path
+ROOT=Path('/Users/Misael/.codex/worktrees/family-fx-export-recovery/FamilyTravelSite')
+sys.path.insert(0,str(ROOT))
+from scripts.backend import governance345_qa_access as q,governance345_staging as s
+TOOL=Path('/private/tmp/family-cf-auth-inspection-70156293c')
+NODE='/Users/Misael/.nvm/versions/node/v24.22.2/bin/node'
+
+def digest(value):return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+def same_app(a,b):return {k:v for k,v in a.items()if k!='updated_at'}=={k:v for k,v in b.items()if k!='updated_at'}
+def stop(signum,frame):raise InterruptedError('Stopped; retire the exact owned temporary access')
+
+def fetch(url,headers):
+    """Exact pinned descriptor request; no retry, redirect or cookie persistence."""
+    marker=secrets.token_hex(20);opts={'url':url,'request':'GET','proto':'=https','tlsv1.2':None,'proxy':'','noproxy':'*','silent':None,'globoff':None,'max-redirs':'0','connect-timeout':'5','max-time':'15','max-filesize':'65536','dump-header':'-','write-out':'\n'+marker+':%{http_code}:%{ssl_verify_result}'}
+    config=''.join(k+(''if v is None else' = '+s.transport.net._quote(v))+'\n'for k,v in opts.items())
+    for key,value in headers.items():config+='header = '+s.transport.net._quote(key+': '+value)+'\n'
+    config+='header = "Accept-Encoding: identity"\n'
+    p=subprocess.Popen(s.transport.net._curl_command(),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,start_new_session=True)
+    try:
+        raw,_=p.communicate(config.encode(),timeout=18)
+        if p.returncode:raise ValueError('Descriptor request incomplete; no retry')
+        raw,sep,tail=raw.rpartition(('\n'+marker+':').encode())
+        if not sep or not re.fullmatch(rb'[1-5][0-9]{2}:0',tail):raise ValueError('Verified HTTPS reply required')
+        status=int(tail[:3]);response={}
+        while raw.startswith(b'HTTP/'):
+            block,sep,raw=raw.partition(b'\r\n\r\n')
+            if not sep:raise ValueError('Unambiguous HTTP reply required')
+            response={}
+            for line in block.split(b'\r\n')[1:]:
+                key,sep,value=line.partition(b':')
+                if not sep:raise ValueError('Valid response header required')
+                name=key.decode().lower();text=value.decode('latin1').strip()
+                if name=='set-cookie':response.setdefault(name,[]).append(text)
+                else:response[name]=text
+        if len(raw)>65536:raise ValueError('Bounded descriptor required')
+        return status,raw,response
+    finally:
+        if p.poll()is None:p.kill();p.wait()
+
+class Rehearsal:
+    def __init__(self):
+        self.nonce=secrets.token_hex(8);self.stage=Path('/private/tmp/family345-access-rehearsal-'+self.nonce);self.stage.mkdir(mode=0o700)
+        self.env={k:v for k,v in os.environ.items()if k in('HOME','USER','LOGNAME','LANG','LC_ALL','TMPDIR','PATH')};self.env.update(CI='true',CF_SEND_TELEMETRY='false',DO_NOT_TRACK='1',CLOUDFLARE_ACCOUNT_ID=q.ACCOUNT)
+        self.index=0;self.before={};self.created=None;self.metadata=None;self.policies={};self.names={};self.errors={};self.issuance=None;self.token_name=None;self.cf=None
+        self.proof=dict(format='family.governance345-existing-cf-access-rehearsal.v1',complete=False,execution_ready=False,hosted_product_acceptance=False,new_credential_or_OAuth_grant=False,descriptor_checks=[],retirement={},errors=self.errors)
+    def call(self,resource,action,*args,secret=False):
+        if (resource,action)not in {('applications','get'),('applications','update'),('service-tokens','list'),('service-tokens','create'),('service-tokens','delete'),('policies','list'),('policies','create'),('policies','delete')}:raise ValueError('Closed Access operation required')
+        self.index+=1;label=str(self.index).zfill(3)+'-'+resource+'-'+action
+        argv=[NODE,str(TOOL/'node_modules/cf/bin/cf'),'zero-trust','access',resource,action,*args]
+        s.write(self.stage/(label+'-intent.json'),dict(argv=argv,attempts=1,management_account=q.ACCOUNT))
+        p=subprocess.Popen(argv,cwd=TOOL,env=self.env,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,start_new_session=True)
+        try:out,err=p.communicate(timeout=35)
+        finally:
+            if p.poll()is None:os.killpg(p.pid,signal.SIGTERM);p.wait(timeout=5)
+        # Token creation output contains its one-time secret; keep only in memory.
+        if not secret:
+            fd=os.open(self.stage/(label+'-reply.json'),os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
+            with os.fdopen(fd,'wb')as f:f.write(out)
+        fd=os.open(self.stage/(label+'-stderr.txt'),os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
+        with os.fdopen(fd,'wb')as f:f.write(err)
+        s.write(self.stage/(label+'-status.json'),dict(exit_code=p.returncode,stderr_sha256=hashlib.sha256(err).hexdigest()))
+        if p.returncode:raise ValueError('Access command refused; inspect journal before any retry')
+        return json.loads(out)if out.strip()else None
+    def app(self,which):return self.call('applications','get',q.APPLICATIONS[which][0])
+    def compile(self,which,current,policy,attach):return q.application_update(self.before[which],current,which,policy,attach=attach)
+    def install(self):
+        auth=json.loads((TOOL/'whoami.stdout').read_text())
+        if auth.get('authenticated')is not True or auth.get('tokenValid')is not True or 'access:write'not in auth.get('scopes',[])or [x.get('id')for x in auth.get('accounts',[])]!=[q.ACCOUNT]:raise ValueError('One existing authorized Access account required')
+        self.cf=s.Reader(self.stage);q.deployments_unchanged(self.cf.observe())
+        if self.call('service-tokens','list')!=[]or self.call('policies','list')!=[]:raise ValueError('Exact empty temporary-access inventories required')
+        self.inputs=json.loads(Path('/private/tmp/family-governance345-inactive-a4b45931cdb33896/inputs-private.json').read_text())
+        self.sources={str(p):s.sha(p)for p in [Path(__file__),ROOT/'scripts/backend/governance345_qa_access.py',TOOL/'node_modules/cf/package.json',TOOL/'node_modules/cf/dist/auth-DyniKh7d.mjs',TOOL/'node_modules/cf/dist/api-DWRcxoWB.mjs']}
+        for which in q.APPLICATIONS:
+            before=self.app(which);self.compile_guard(before,which);self.before[which]=before;s.write(self.stage/('original-'+which+'.json'),before)
+        self.proof.update(existing_profile_authorized=True,CLI_version='1.1.0',source_sha256=self.sources,original_application_hashes={k:digest(v)for k,v in self.before.items()})
+        for cohort,(worker,version)in q.COHORTS.items():self.cf.probe('https://'+worker+'.lmisael0721.workers.dev',version)
+        body=q.creation_body(self.nonce);self.token_name=body['name'];self.issuance=time.time()
+        self.created=self.call('service-tokens','create','--name',body['name'],'--duration','1h','--enabled',secret=True)
+        self.metadata=q.lease_metadata(self.created,body,intent_at=self.issuance,observed_at=time.time());s.write(self.stage/'owned-token-metadata.json',self.metadata)
+        # Tokens cannot enter either preview before an exact Service Auth policy.
+        url,headers=q.preview_request('preview','/family-build.json',self.created);status,_,_=fetch(url,headers)
+        if status not in(302,401,403):raise ValueError('Unattached token must be refused')
+        self.proof['unattached_token_refused']=status
+        self.proof['token_lifetime_seconds']=q.timestamp(self.metadata['expires_at'])-q.timestamp(self.metadata['created_at'])
+        for which in q.APPLICATIONS:
+            body=q.policy_body(self.metadata);body['name']+=' '+which+' '+self.nonce;self.names[which]=body['name']
+            row=self.call('policies','create','--name',body['name'],'--decision','non_identity','--include',json.dumps(body['include']),'--exclude','[]','--require','[]','--session-duration','1h')
+            if not isinstance(row,dict)or not q.UUID.fullmatch(row.get('id','')):raise ValueError('Exact created policy identity required')
+            self.policies[which]=row['id'];s.write(self.stage/('owned-policy-'+which+'.json'),row)
+            if any(row.get(k)!=body[k]for k in('name','decision','include','exclude','require','session_duration')):raise ValueError('Created Service Auth selector differs')
+            current=self.app(which);update=self.compile(which,current,row['id'],True)
+            self.call('applications','update',q.APPLICATIONS[which][0],'--body',json.dumps(update))
+            after=self.app(which);self.compile(which,after,row['id'],False)
+            extras=[p for p in after['policies']if p['id']==row['id']]
+            if len(extras)!=1 or any(extras[0].get(k)!=body[k]for k in('name','decision','include','exclude','require','session_duration')):raise ValueError('Attached temporary policy differs')
+        for cohort in q.COHORTS:
+            artifact=Path(self.inputs['artifacts'][cohort]['artifact']);manifest=json.loads(Path(self.inputs['artifacts'][cohort]['manifest']).read_text())
+            for path in('/family-build.json','/family-map-profile.json'):
+                local=artifact/path.lstrip('/');expected=hashlib.sha256(local.read_bytes()).hexdigest()
+                if manifest[path.lstrip('/')]!=expected:raise ValueError('Retained descriptor bytes changed')
+                url,headers=q.preview_request(cohort,path,self.created);deadline=time.monotonic()+60;polls=[]
+                while True:
+                    status,raw,response=fetch(url,headers);actual=hashlib.sha256(raw).hexdigest()
+                    cookie_names=[v.partition('=')[0].lower()for v in response.get('set-cookie',[])]
+                    polls.append(dict(status=status,sha256=actual,expected_sha256=expected,content_type=response.get('content-type'),cookie_names=cookie_names))
+                    if status==200 or status not in(302,401,403,404,503)or time.monotonic()>=deadline:break
+                    time.sleep(2)
+                s.write(self.stage/('descriptor-'+cohort+'-'+path.rsplit('/',1)[1]+'-observations.json'),dict(polls=polls,transport_retries=0))
+                if status!=200 or actual!=expected or'cf_authorization'in cookie_names:raise ValueError('Exact HTTPS descriptor without service authorization cookie required')
+                self.proof['descriptor_checks'].append(dict(cohort=cohort,path=path,status=200,sha256=actual,exact_bytes=True,no_service_cookie=True,readiness_polls=len(polls),other_cookie_names=cookie_names))
+        self.proof['exact_descriptor_acceptance']=True
+    def compile_guard(self,before,which):q.application_update(before,before,which,'00000000-0000-0000-0000-000000000001',attach=True)
+    def cleanup(self):
+        # Restore references before deleting policies/tokens: token-in-use deletion is refused.
+        reusable=self.call('policies','list')
+        for which,name in self.names.items():
+            matches=[p for p in reusable if p.get('name')==name]
+            if len(matches)>1:raise ValueError('Uncertain policy creation is ambiguous')
+            if matches:self.policies[which]=matches[0]['id']
+        for which,policy in self.policies.items():
+            current=self.app(which);body=self.compile(which,current,policy,False)
+            if any(p['id']==policy for p in current['policies']):self.call('applications','update',q.APPLICATIONS[which][0],'--body',json.dumps(body))
+            after=self.app(which)
+            if not same_app(self.before[which],after):raise ValueError('Original owner or application configuration differs after retirement')
+            self.call('policies','delete',policy,'--force')
+        rows=self.call('service-tokens','list')
+        owned=[r for r in rows if r.get('name')==self.token_name]if self.token_name else[]
+        for row in owned:
+            if self.metadata is None:
+                if row.get('duration')!='1h'or not self.issuance-5<=q.timestamp(row['created_at'])<=self.issuance+40:raise ValueError('Uncertain creation requires separate review')
+                self.metadata={k:row[k]for k in('id','name','duration','created_at','expires_at')}
+            q.retirement_endpoint(self.metadata,row,account=q.ACCOUNT)
+            self.call('service-tokens','delete',row['id'],'--force')
+        self.proof['retirement'].update(owned_tokens_deleted=len(owned),order=['detach_policies','delete_policies','delete_token'])
+        if self.created:
+            for cohort in q.COHORTS:
+                url,headers=q.preview_request(cohort,'/family-build.json',self.created);status,_,_=fetch(url,headers)
+                if status not in(302,401,403):raise ValueError('Retired service credential still accepted')
+            self.proof['retirement']['former_token_refused_all_three']=True
+        if self.call('service-tokens','list')!=[]or self.call('policies','list')!=[]:raise ValueError('Temporary access inventories not restored')
+        for which,before in self.before.items():
+            if not same_app(before,self.app(which)):raise ValueError('Original application not restored')
+        q.deployments_unchanged(self.cf.observe())
+        for _,(worker,version)in q.COHORTS.items():self.cf.probe('https://'+worker+'.lmisael0721.workers.dev',version)
+        for p,want in self.sources.items():
+            if s.sha(p)!=want:raise ValueError('Rehearsal source changed')
+        self.proof['retirement'].update(empty_token_inventory=True,empty_reusable_policy_inventory=True,both_owner_policies_exact=True,all_unrelated_application_settings_exact=True,anonymous_previews_challenged=True,live_deployments_unchanged=True)
+    def run(self):
+        try:self.install()
+        except BaseException as error:self.errors['rehearsal']=type(error).__name__+': '+str(error)
+        finally:
+            try:self.cleanup()
+            except BaseException as error:self.errors['retirement']=type(error).__name__+': '+str(error)
+            self.created=None
+            if self.cf:self.cf.close()
+            self.proof['complete']=not self.errors and len(self.proof['descriptor_checks'])==6
+            s.write(self.stage/'proof.json',self.proof)
+            print(json.dumps(dict(stage=str(self.stage),complete=self.proof['complete'],descriptor_checks=len(self.proof['descriptor_checks']),retirement=self.proof['retirement'],errors=self.errors,execution_ready=False)),flush=True)
+        return 0 if self.proof['complete']else 1
+
+if __name__=='__main__':
+    os.umask(0o077);signal.signal(signal.SIGTERM,stop);raise SystemExit(Rehearsal().run())

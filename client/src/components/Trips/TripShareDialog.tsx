@@ -1,3 +1,9 @@
+import { FamilyTripSharingEditor } from '../../integrations/family/FamilyTripSharingEditor'
+import { tripSharingEditorSelected } from '../../integrations/family/tripSharingQualification'
+import { tripMetadataEditorSelected } from '../../integrations/family/tripMetadataCommandQualification'
+import { FamilyTripMetadataLauncher } from '../../integrations/family/FamilyTripMetadataEditor'
+import { FamilyTripPeopleEditor } from '../../integrations/family/FamilyTripPeopleEditor'
+import { tripPeopleReadSelected } from '../../integrations/family/tripPeopleReadQualification'
 import { useId, useState, type ReactNode } from 'react'
 import { Check, Copy, Crown, Link2, LogOut, Pencil, Plus, Settings, Trash2, UserMinus, UserPlus, UserRound, Users } from 'lucide-react'
 import { useTranslation } from '../../i18n'
@@ -61,7 +67,7 @@ function OpenDialog({ onClose, tripId, tripTitle, onMembersChanged }: TripShareD
   const [ask, setAsk] = useState<Ask | null>(null)
   const [area, setArea] = useState<Area>('people')
   const journalSection = useTripJournalSectionVisible(tripId)
-  const areas = AREAS.filter(a => a.id === 'people' || (a.id === 'sharing' ? m.canManageShare : journalSection))
+  const areas = AREAS.filter(a => a.id === 'people' || (a.id === 'sharing' ? tripSharingEditorSelected() || m.canManageShare : journalSection))
   const current = areas.find(a => a.id === area) ?? areas[0]
   const panelOf = (id: Area) => areas.find(a => a.id === id)
   const persons = `${m.realMembers.length} ${t('members.persons', { count: m.realMembers.length })}`
@@ -71,7 +77,7 @@ function OpenDialog({ onClose, tripId, tripTitle, onMembersChanged }: TripShareD
       <DialogShell
         onClose={onClose}
         labelledBy={labelId}
-        width={areas.length > 1 ? 'wide' : 'detail'}
+        width={tripMetadataEditorSelected() || areas.length > 1 ? 'wide' : 'detail'}
         blocked={!!ask}
         bodyClassName={BODY}
         header={(
@@ -95,14 +101,16 @@ function OpenDialog({ onClose, tripId, tripTitle, onMembersChanged }: TripShareD
         <div className="min-h-0 flex-1 overflow-y-auto px-7 pb-7 pt-6 max-sm:px-5">
           {/* Every area stays mounted, so its links and lists are loaded by the time it is picked. */}
           <AreaPanel area={panelOf('people')} shown={current.id === 'people'} titled={areas.length > 1}>
-            {m.canManageMembers && <InviteUser m={m} />}
-            <MembersList m={m} onAsk={setAsk} />
-            {(m.isCurrentOwner || m.guests.length > 0) && <GuestsList m={m} onAsk={setAsk} />}
+            <FamilyTripMetadataLauncher tripId={tripId} />
+            {tripPeopleReadSelected() ? <FamilyTripPeopleEditor tripId={tripId} onMembersChanged={()=>m.refreshMembers()} /> : <>
+              {m.canManageMembers && <InviteUser m={m} />}
+              <MembersList m={m} onAsk={setAsk} />
+              {(m.isCurrentOwner || m.guests.length > 0) && <GuestsList m={m} onAsk={setAsk} />}
+            </>}
           </AreaPanel>
-          {m.canManageShare && (
+          {(tripSharingEditorSelected() || m.canManageShare) && (
             <AreaPanel area={panelOf('sharing')} shown={current.id === 'sharing'} titled>
-              <PublicLink tripId={tripId} />
-              <InviteLink tripId={tripId} />
+              {tripSharingEditorSelected() ? <><FamilyTripSharingEditor tripId={tripId} /><FamilyTripSharingEditor tripId={tripId} purpose="trip_invite" /></> : <><PublicLink tripId={tripId} /><InviteLink tripId={tripId} /></>}
             </AreaPanel>
           )}
           {journalSection && (
@@ -226,7 +234,7 @@ function MembersList({ m, onAsk }: { m: TripMembersState; onAsk: (ask: Ask) => v
           {m.realMembers.map(member => {
             const isSelf = member.id === m.user?.id
             const isOwner = member.role === 'owner'
-            const canRemove = isSelf || (m.canManageMembers && !isOwner)
+            const canRemove = m.memberManagementEnabled !== false && (isSelf || (m.canManageMembers && !isOwner))
             return (
               <div key={member.id} className={ROW}>
                 <TripMemberAvatar username={member.username} avatarUrl={member.avatar_url ?? null} />

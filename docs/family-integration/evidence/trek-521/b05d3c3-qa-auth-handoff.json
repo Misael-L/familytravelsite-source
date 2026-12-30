@@ -1,0 +1,71 @@
+{
+  "format": "family.b05d3c3-QA-auth-handoff.v1",
+  "unit": "B05d3c3",
+  "status": "local_tested",
+  "source_commit": "e45f5c6fd5fb5105cdf631729d58ee429f92c9b5",
+  "source_sha256": {
+    "scripts/backend/governance345_qa_auth.py": "9005d95134f64d0fce068fb1a889a42cafed66f9834a9490409839f37fe2ad6a",
+    "scripts/backend/release_admission.py": "01f03f4195140cb2265a12be5883ad0a320ca16de9faeccc357866bd15310327",
+    "scripts/backend/auth_transport.py": "a2c5a61415f6ca0a46cdc3287cc3df17ee1a9ed7a2ecce8c89bdd4f1ff0f8474",
+    "scripts/backend/release_auth_policy.py": "be2214fc4aa134a5de8df8d7fcc414a390608bf6f30629e559caffbabfde70bd",
+    "scripts/backend/release_journal.py": "f53cd70b853143a00c90124317e09c605fb7d8b95cb43005ab7d71542ae7d009",
+    "scripts/backend/release_io.py": "f78d6b80bc92035772e30489578272aee6b3378abfb4e8c4438492f3accd9382",
+    "scripts/family/channel_protocol.py": "b62d6222ac972b1bfec7e8955c9ebe549b801597fd365c34e3d4dae157e2f3e0"
+  },
+  "allowed_native_phases": {
+    "306": "20261209113353",
+    "343": "20261211032201",
+    "345": "20261211185955"
+  },
+  "fixed_identity_bound_by_operator_source": true,
+  "target_origin_matches_current_client_profile": true,
+  "credential_inputs": [
+    "supplied publishable/anon API key",
+    "supplied secret/service-role API key",
+    "externally bound fresh native read-only channel factory"
+  ],
+  "credential_discovery": false,
+  "native_channel_requirements": {
+    "database": "postgres",
+    "login": "cli_login_postgres",
+    "sslmode": "verify-full",
+    "port": 5432,
+    "CA_sha256": "700723581420dd1ac98fd7e9ac529f0ef210eadcaf87fc868a3ad7d114c2f3b7",
+    "exact_project_and_host_bound_by_private_profile": true,
+    "fresh_externally_bound_channel_factory_required": true,
+    "close_all_owners_before_credential_handoff": true,
+    "automatic_reconnect_or_credential_reissue": false,
+    "already_authorized_role_selected_for_read_only_metadata": true,
+    "new_grants_or_schema_writes": false
+  },
+  "opening_requirements": [
+    "exact retired synthetic Admin identity",
+    "one private Family membership and linked person",
+    "non-super-admin profile",
+    "zero sessions and no maintenance window",
+    "source bytes match external binding"
+  ],
+  "retirement_requirements": [
+    "known-user global signout",
+    "one explicit retirement-only login if the original sign-in reply was lost",
+    "fixed-user ban and random password rotation",
+    "expected banned/invalid-credential password refusal",
+    "native zero sessions and ban at the explicit306/343/345 phase",
+    "continue loaded fixed cleanup after source drift while refusing admission"
+  ],
+  "private_exact_profile": {
+    "path": "/private/tmp/family-governance345-qa-auth-handoff/qualified-local.json",
+    "sha256": "0efa88994e5413cb9b24f27385a943878970bccde1bb87957986c8f613cb7afc"
+  },
+  "local_qualification_complete": true,
+  "hosted_qualification_complete": false,
+  "execution_ready": false,
+  "remaining_coordinator_binding": [
+    "fresh drift and recovery-capture decision",
+    "source-bound native/Edge/gateway/provider/browser/rollback execution and credential ownership",
+    "new bounded temporary Access lease for the actual accepted QA window",
+    "managed service, exact-artifact product and recovery acceptance"
+  ],
+  "business_writes_or_deployment_admitted": false,
+  "next": "B05d3c4: bind the coordinated native/Edge/gateway/provider/browser and rollback operator to the qualified345 sources and exact staged artifacts. Make a fresh drift/capture decision before opening any hosted backend window; locally qualified Auth/retirement and retired preview Access do not admit hosted execution. Keep all three345 Worker versions inactive until managed gateway/provider/desktop/phone/recovery acceptance. Exact source publication/production acceptance remains B05d3d and normal-access/health/QA retirement B05d3e. TREK v5.2.2/native remains deferred. No outside-chat action is needed for the next local preparation."
+}

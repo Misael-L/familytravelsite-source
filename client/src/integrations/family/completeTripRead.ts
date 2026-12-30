@@ -10,6 +10,7 @@ import { coherentStayQualificationEnabled } from './coherentStayQualification';
 import { parseCompleteTrip } from './completeTripSnapshot';
 import { parseCompleteTripV4, type StoredCompleteTrip } from './completeTripV4';
 import { parseCompleteTripV5 } from './completeTripV5';
+import { parseCompleteTripV6 } from './completeTripV6';
 import { expenseReadQualificationEnabled } from './expenseReadQualification';
 import { FamilyIdentityRegistry } from './identity';
 import { getSupabaseUrl } from './legacy/data/supabase/env';
@@ -18,6 +19,7 @@ import { CompleteTripReadRefusal, inspectCompleteTrip } from './plannerCache';
 import { guardedPlannerRead } from './plannerReadGuard';
 import { plannerScope } from './plannerViewContract';
 import { familyAuthStore } from './repository';
+import { tripPeopleSavedQualified } from './tripPeopleSavedQualification';
 
 class SavedTripReadRefusal extends Error {}
 
@@ -67,6 +69,12 @@ export function openExactExpenseTripRead(trip: string) {
   if (!expenseReadQualificationEnabled())
     return Promise.reject(new Error('Exact expense saved reads require local qualification.'));
   return openSavedTrip(trip, parseCompleteTripV5, ['family.offline-trip.v5']);
+}
+/** Only a coherent V6 head can supply explicit guest and retained participation facts. */
+export function openTripPeopleSavedRead(trip: string) {
+  if (!tripPeopleSavedQualified())
+    return Promise.reject(new Error('Complete people saved reads require local qualification.'));
+  return openSavedTrip(trip, parseCompleteTripV6, ['family.offline-trip.v6']);
 }
 async function openSavedTrip<T extends StoredCompleteTrip>(
   trip: string,

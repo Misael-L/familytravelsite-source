@@ -46,9 +46,17 @@ import { createPlannerTaskRecovery, type PlannerTaskRecovery } from './plannerTa
 import { createPlannerTransportConversionRecovery } from './plannerTransportConversionRecovery';
 import { createPlannerTransportDocumentRecovery } from './plannerTransportDocumentRecovery';
 import { createPlannerTransportRouteRecovery } from './plannerTransportRouteRecovery';
+import { createPlannerTripCoverRecoveryV2 } from './plannerTripCoverRecovery';
+import { createPlannerTripMetadataRecovery } from './plannerTripMetadataRecovery';
+import { createPlannerTripPeopleRecovery } from './plannerTripPeopleRecovery';
+import { createPlannerTripSharingRecovery } from './plannerTripSharingRecovery';
 import { planningGovernanceQualificationEnabled } from './planningGovernanceQualification';
 import { receiptRecoveryQualificationEnabled } from './receiptRecoverySession';
 import type { FamilyFrontendRepository } from './repository';
+import { tripCoverCommandsV2Qualified } from './tripCoverCommandQualification';
+import { tripMetadataCommandsQualified } from './tripMetadataCommandQualification';
+import { tripPeopleCommandsQualified } from './tripPeopleCommandQualification';
+import { tripSharingCommandsQualified } from './tripSharingQualification';
 
 /** One recovery surface; no snapshot or command is published while entry is blocked. */
 export function createPlannerCommandRecovery(
@@ -136,6 +144,10 @@ export function createPlannerCommandRecovery(
   const packing = createPlannerPackingRecovery(repo, trip, { ...environment, bagCommands: qualified }),
     tasks = createPlannerTaskRecovery(repo, trip, environment);
   const inspectors: Array<Pick<PlannerTaskRecovery, 'inspect'> | null> = [
+    tripCoverCommandsV2Qualified() ? createPlannerTripCoverRecoveryV2(repo, trip, environment) : null,
+    tripMetadataCommandsQualified() ? createPlannerTripMetadataRecovery(repo, trip, environment) : null,
+    tripPeopleCommandsQualified() ? createPlannerTripPeopleRecovery(repo, trip, environment) : null,
+    tripSharingCommandsQualified() ? createPlannerTripSharingRecovery(repo, trip, environment) : null,
     planningGovernance,
     payments,
     planningRemoval,

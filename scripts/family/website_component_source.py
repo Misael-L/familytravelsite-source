@@ -8,7 +8,8 @@ import shutil
 import subprocess
 import tempfile
 
-from website_source_review import encoded, prepare, safe_path, source_tree
+from website_source_review import (PUBLIC_INTERFACE_PATHS, encoded, prepare,
+                                   public_interface_rows, safe_path, source_tree)
 
 POLICY = 'scripts/family/website-source-publication-policy.json'
 MAP_PROFILE = 'maplibre-only-v1'
@@ -46,6 +47,10 @@ def load_policy(repo, commit):
         raise ValueError('Website publication policy removed a required source root')
     if not set(REQUIRED_FILES).issubset(policy.get('mandatory_files', [])):
         raise ValueError('Website publication policy removed required build material')
+    interfaces = public_interface_rows(policy.get('retained_interfaces', []))
+    if ('retained_interfaces' in policy and hashlib.sha256(encoded(policy['retained_interfaces'])).hexdigest()
+            != policy.get('retained_interfaces_sha256')):
+        raise ValueError('Public interface digest mismatch')
     paths = set()
     for row in policy['exclusions']:
         if set(row) != {'path', 'mode', 'bytes', 'sha256', 'reason'}:
@@ -58,6 +63,8 @@ def load_policy(repo, commit):
         if name in paths:
             raise ValueError('Duplicate website exclusion')
         paths.add(name)
+        if name in interfaces:
+            raise ValueError('Exclusion intersects required public interface: ' + name)
         if (name in policy['mandatory_files'] or name.startswith(tuple(policy['mandatory_prefixes']))):
             raise ValueError('Exclusion intersects required website source: ' + name)
     if hashlib.sha256(encoded(policy['exclusions'])).hexdigest() != policy['exclusions_sha256']:
@@ -88,6 +95,10 @@ def export_component(repo, commit, output, *, scope_commit=None):
     policy, policy_hash = load_policy(repo, policy_source)
     files = source_tree(repo, commit)
     selected = [row for row in policy['exclusions'] if row['path'] in files]
+    interfaces = public_interface_rows(policy.get('retained_interfaces', []))
+    selected_interfaces = [row for row in interfaces.values() if row['path'] in files]
+    if {row['path'] for row in selected_interfaces} != PUBLIC_INTERFACE_PATHS.intersection(files):
+        raise ValueError('Required website protocol source has no exact scope review')
     if scope_commit is None and selected != policy['exclusions']:
         raise ValueError('Website exclusions changed; exact source scope review required')
     if set(policy['mandatory_files']) - files.keys():
@@ -108,14 +119,16 @@ def export_component(repo, commit, output, *, scope_commit=None):
     created = False
     try:
         with tempfile.TemporaryDirectory(prefix='.website-component-', dir=output) as work:
-            receipt = prepare(commit, Path(work) / 'review', repo=repo)
+            receipt = prepare(commit, Path(work) / 'review', repo=repo,
+                              public_interfaces=selected_interfaces)
             actual = omission_rows(receipt)
             if actual != selected:
                 raise ValueError('Website exclusions changed; review exact paths, bytes and modes before publication')
             retained = {row['path'] for row in receipt['retained_manifest']}
             if set(policy['mandatory_files']) - retained:
                 raise ValueError('Required website source would be omitted')
-            if any(row['path'].startswith('supabase/') for row in receipt['retained_manifest']):
+            if any(row['path'].startswith('supabase/') and row['path'] not in interfaces
+                   for row in receipt['retained_manifest']):
                 raise ValueError('Raw private backend source remains in website component')
             archive = {
                 'policy': 'family.website-component.v1', 'privateCommit': commit,
@@ -123,6 +136,8 @@ def export_component(repo, commit, output, *, scope_commit=None):
                 'requiredMapProfile': MAP_PROFILE,
                 'trackedFiles': receipt['tracked_files'], 'sourceFilesRetained': receipt['retained_files'],
                 'allRetainedBytesAndModesMatchGit': True,
+                'retainedPublicInterfaces': selected_interfaces,
+                'retainedPublicInterfacesSha256': hashlib.sha256(encoded(selected_interfaces)).hexdigest(),
                 'retainedManifestSha256': receipt['retained_manifest_sha256'],
                 'exclusionsSha256': hashlib.sha256(encoded(actual)).hexdigest(), 'omissions': actual,
                 'scope': 'Complete website/client interfaces and build inputs; separate private backend implementation excluded.',

@@ -1,0 +1,181 @@
+{
+  "format": "family.b05d3c4c2b-hosted343-recovery.v1",
+  "recorded_at": "2026-12-14T12:36:29.689720+00:00",
+  "unit": "B05d3c4c2b",
+  "unit_complete": false,
+  "component": "hosted343_recovery_and_provider_readback_corrections",
+  "source_commit": "2479631a14b10ca4783f4ccf9f63ad4504e4c6ac",
+  "status": "normal343_restored_local_corrections_qualified_new_resume_required",
+  "evidence": "docs/family-integration/evidence/trek-521/b05d3c4c2b-hosted343-recovery.json",
+  "focused_tests": 695,
+  "regression_test_files": 28,
+  "owned_service_checks": 19,
+  "owned_scenarios": 1,
+  "owned_cleanup_complete": true,
+  "protected_containers_preserved": 286,
+  "hosted_original_failed": true,
+  "atomic_migrations_committed": 39,
+  "atomic_group_seconds": 49.586,
+  "business_migrations_retained": 37,
+  "permission_layers_returned": [
+    345,
+    344
+  ],
+  "hosted_schema": 343,
+  "hosted_normal_service_verified": true,
+  "hosted_MFA_session_verified": true,
+  "hosted_QA_disabled": true,
+  "hosted_QA_sessions": 0,
+  "source_verified_Edge_creations": 1,
+  "remaining_Edge_updates": 6,
+  "runtime_activation_pair_created": false,
+  "provider_builtin_timestamp_refreshes": 7,
+  "provider_secret_digests_unchanged": true,
+  "provider_custom_metadata_unchanged": true,
+  "provider_timestamp_classification_read_only": true,
+  "provider_timestamp_write_admission_integrated": false,
+  "source_scan_files": 9,
+  "source_scan_raw_findings": 5,
+  "source_scan_unreviewed_findings": 0,
+  "critical_provider_issues": 0,
+  "critical_check_coverage": "complete",
+  "Cloudflare_production_activated": false,
+  "Cloudflare_preview_activated": false,
+  "source_published": false,
+  "actual_managed_product_acceptance": false,
+  "execution_ready": false,
+  "user_outside_chat_action_needed": false,
+  "next": "B05d3c4c2b: prepare a source-bound resume from the ACTUAL normal343/15-function/nine-key baseline. Review343 advisory deltas; capture and rehearse fresh343 recovery before further hosted writes. Reuse public-trip only after complete current-source readback in the NEW plan; never replay the failed original or migrations307..343. Integrate the qualified provider path/timestamp contract into admission and recovery without weakening value/custom-key checks. Qualify separate incident restoration that remains available after the rollout window expires; keep that original window immutable. Then qualify only layers344/345, the remaining six Edge updates, the exact two runtime keys and all fourteen actual protected desktop/phone flows, final health, QA/Access retirement and prior-preview restoration before production/B05d3c4c3. TREK v5.2.2/native remains deferred.",
+  "hosted_attempt_source_commit": "0884284bbf43466a32c594e8358059ecc5770cd8",
+  "hosted_attempt_result_sha256": "9cc9ef0967d37ea9611b0dbbe3e5b770d144c854f11f050904af2d50cfb01d96",
+  "hosted_invocation_result_sha256": "b89901fbedb42036690bf9997c0916ed1e438e15b01665df24a8bd7c7a5c03de",
+  "private_evidence_sha256": {
+    "normal343-incident-after-expiry/incident-plan.json": "d152eb480b63b12b725d266bfc6461d535385f3fbef17603ae3364e4c6364a48",
+    "normal343-incident-after-expiry/result.json": "97b9752b61e3b6bede56cff76e68b5a73b3a39f69b2350a384d1acc2027b38ab",
+    "normal343-independent-raw.json": "893a4115e725a229e03d4e24bb5beb9849401d8caafde1d4966b2a8eebd150ef",
+    "post343-database-raw.json": "374daaa3a39d7eb2363fccae2f1e3bb05031a3f055c086107dafb680f77aeda9",
+    "post343-issues-raw.json": "9462de5e21706416952d233f5f099ad8dadbca4776098ff2d1ed7adff38d6780",
+    "normal-api-proof.json": "51850b84c2be4370131eba4d44e58d123d5f69324a1b05047aa3165976dbaafd",
+    "normal-member-v2/result.json": "ef566efc750ed6f253f599550dd5a2988321524ba040ba027fcb7a3d441734ad",
+    "qualified-readback/proof.json": "fcd4f57458528d37a7ac832882e2c5c1c94cf5660c5d2e1c5c76cc91e08eefea",
+    "after-incident/Cloudflare-proof.json": "6edae96412d3c99c1a4b02fd972a47f01293fa00151c01ef27b25c4ac3dce205",
+    "OAuth-renewal-result.json": "f71df8baf4d33cba294cfe3105a010a1b03638e86a00a8b79d16bf66e42b4447",
+    "qualification/effective-unit-results.json": "d2657b991d6eeb5fe1cf771ccd973ea1ba3192d2e8ecd8e7d0ac7785edacfdf1",
+    "qualification/owned-results.json": "d37551d3ceb97656d0f033cccc9710b1f9f1a4488d1afa9330550cba9f0682d2",
+    "qualification/source-scan-review.json": "09d1435e0bedbe1cb354c5e6ec5a2d7e44fe8856839310c36fa1c9050e5d0a6f"
+  },
+  "source_sha256": {
+    "scripts/backend/governance345_committed_return.py": "45acbedcbfea2858e529fcdab0609e51c4390aaaac984f5f98639ef5ccd8a3be",
+    "scripts/backend/governance345_committed_return.test.py": "097d5f08177c2993d7241522616470f8e0ce2986fefe328fac179f8303271fea",
+    "scripts/backend/governance345_early_edge_return.test.py": "c465140d1b79799f6a88ccb816f664a51975bafcb82564ad58ca14e8fe892eb0",
+    "scripts/backend/governance345_edges.py": "b0fa4e4384266edb8ac9f3c51eee93c0b29ae3f0815c1b76e1660a7fb707c557",
+    "scripts/backend/governance345_edges.test.py": "b774dd0265e4d7c86ad2f8cc22fb47b8bb05044b3d6d147b0a6d8faf364120cb",
+    "scripts/backend/governance345_normal_recovery.test.py": "7ee1beaf3192cea35233c09f76f53a75f9177f57df0f498f575ed0e88344d618",
+    "scripts/backend/governance345_provider_containment.test.py": "a96142ab64295f43158247fc8ce282a7ce0e86e1a6106e5a37b20c59b20716ff",
+    "scripts/backend/governance345_provider_observation.py": "d6cd51fe814f116ee6e312243752ede86d7cfb6e802221a3a0f0046838eeb672",
+    "scripts/backend/governance345_provider_observation.test.py": "c0d396f9c437d48b22f662b25f98fa586e6a55b5f8c81acdb80ac3a8acf31f65"
+  },
+  "post_restore": {
+    "schema": 343,
+    "latest_migration": "20261211032201",
+    "maintenance_removed": true,
+    "normal_request_hook": true,
+    "cron": [
+      {
+        "name": "dispatch-family-exports-5m",
+        "active": true
+      },
+      {
+        "name": "dispatch-normal-storage-cleanup-15m",
+        "active": true
+      },
+      {
+        "name": "dispatch-storage-cleanup-15m",
+        "active": false
+      }
+    ],
+    "normal_admission": {
+      "anon": 401,
+      "member": 200,
+      "service": 403
+    },
+    "AAL2_and_session_verified": true,
+    "QA_disabled": true,
+    "QA_sessions": 0,
+    "private_objects": 77075,
+    "private_media_bytes": 30091770717,
+    "retained_original_present": true,
+    "public_tables_without_RLS": 0
+  },
+  "provider_changes": {
+    "public_trip_created": true,
+    "exact_source_files": 9,
+    "source_bytes": 625184,
+    "remaining_six_updates_not_dispatched": true,
+    "original_dispatcher_unchanged": true,
+    "activation_pair_absent": true,
+    "existing_key_count": 9,
+    "changed_value_digests": 0,
+    "custom_metadata_changes": 0,
+    "platform_timestamp_refreshes": 7
+  },
+  "recovery": {
+    "original_and_original_return_remain_failed": true,
+    "first_separate_read_refused_timestamp_drift_before_credential_issuance": true,
+    "unbatched_permission_return_timed_out_and_independent_read_observed_rollback": true,
+    "later_batched_return_refused_expiring_original_reserve_and_rolled_back": true,
+    "separate_incident_started_after_original_expiry": true,
+    "separate_incident_budget_seconds": 150,
+    "separate_native_credential_lifetime_seconds": 300,
+    "original_not_after_not_extended": true,
+    "incident_requires_expired_original_exact_nonce_state_source_and_authority": true,
+    "only_permission_layers_and_normal_controls_changed": true,
+    "business_data_not_downgraded_or_replayed": true,
+    "original_records_unchanged": true
+  },
+  "qualification_limits": [
+    "The hosted original failed before product runner dispatch. There is no fourteen-flow managed product acceptance, source publication or new website activation.",
+    "The separate expired-window incident recovery was an explicitly scoped service-restoration action using the existing qualified permission/reopen SQL and independently checked original preimages. It was not continuation of the original owner; its current private incident wrapper is not a reusable, fully qualified automatic rollout component. Prepare and rehearse that recovery boundary before another window.",
+    "The new provider runtime classifier only recognizes built-in timestamps at supplied source-qualified deployment events. It preserves metadata and rejects changed values/custom keys; it does not itself admit writes or recovery. Its admission integration belongs to the new343 resume.",
+    "The owned rehearsal verifies unchanged runtime/fixture source bytes on genuine PostgreSQL/Auth/REST/Storage/TLS/compiler services; management, issuance and DNS/CA routing are modeled. Later unit-only fake-wire corrections intercept both transport entrypoints; final unit receipts bind their exact revisions.",
+    "The first normal-session harness used a maintenance-only probe helper and failed after safe QA retirement. A separate corrected normal-policy run passed real AAL2/session and all three actor responses, then retired QA again.",
+    "All five raw source scan findings are unchanged generic origin construction or official public Management API URLs. They are reviewed without changing scanner rules."
+  ],
+  "issue_groups": [
+    {
+      "id": "auth_rls_initplan",
+      "severity": "warning",
+      "affected_count": 34
+    },
+    {
+      "id": "authenticated_security_definer_function_executable",
+      "severity": "warning",
+      "affected_count": 419
+    },
+    {
+      "id": "multiple_permissive_policies",
+      "severity": "warning",
+      "affected_count": 397
+    },
+    {
+      "id": "auth_db_connections_absolute",
+      "severity": "info",
+      "affected_count": 1
+    },
+    {
+      "id": "rls_enabled_no_policy",
+      "severity": "info",
+      "affected_count": 171
+    },
+    {
+      "id": "unindexed_foreign_keys",
+      "severity": "info",
+      "affected_count": 206
+    },
+    {
+      "id": "unused_index",
+      "severity": "info",
+      "affected_count": 446
+    }
+  ]
+}

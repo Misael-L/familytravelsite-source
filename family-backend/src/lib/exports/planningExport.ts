@@ -1,4 +1,8 @@
 import {
+  exportTripIndex,
+  type ExportGraphReferences,
+} from "./exportReferences";
+import {
   FAMILY_FINANCIAL_EXPORT_MAX_BYTES,
   parseFamilyFinancialExport,
 } from "./familyFinancialExport";
@@ -195,7 +199,7 @@ function governanceAck(
   }
   return a;
 }
-function graph(doc: Row) {
+function graph(doc: Row, references?: ExportGraphReferences) {
   const t = object(doc.tables),
     fid = expenseId(doc.family_id),
     requester = expenseId(doc.requester_user_id),
@@ -207,7 +211,7 @@ function graph(doc: Row) {
       return [name, value];
     }),
   ) as Record<(typeof PLANNING_EXPORT_TABLES)[number], Row[]>;
-  const trips = index(rows(t.trips)),
+  const trips = exportTripIndex(doc, references),
     persons = index(rows(t.people)),
     expenses = index(rows(t.trip_expenses));
   const person = (v: unknown) => {
@@ -526,7 +530,10 @@ function graph(doc: Row) {
 }
 /** Validates an owned compatibility view; retains the complete version11 document.
  * No old reader is taught to accept unknown formats and no restore writer exists. */
-export function parseFamilyPlanningExport(value: unknown) {
+export function parseFamilyPlanningExport(
+  value: unknown,
+  references?: ExportGraphReferences,
+) {
   const doc = object(value);
   check(
     new TextEncoder().encode(JSON.stringify(doc)).length <=
@@ -556,12 +563,12 @@ export function parseFamilyPlanningExport(value: unknown) {
     delete compatibility.tables[name];
     delete compatibility.row_counts[name];
   }
-  const financial = parseFamilyFinancialExport(compatibility);
+  const financial = parseFamilyFinancialExport(compatibility, references);
   check(
     Object.keys(doc.tables).sort().join(",") ===
       Object.keys(doc.row_counts).sort().join(","),
   );
-  const planningEvidence = graph(owned);
+  const planningEvidence = graph(owned, references);
   return frozen({
     ...financial,
     schemaVersion: 11 as const,

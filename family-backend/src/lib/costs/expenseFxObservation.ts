@@ -193,6 +193,7 @@ export function parseExpenseFxBusinessContext(
   if (state)
     requireValue(
       state.trip_id === trip &&
+        money.state !== null &&
         state.expense_id === money.expense_id &&
         state.source.currency_code === money.state.currency_code &&
         state.source.minor_unit === money.state.currency_minor_unit &&

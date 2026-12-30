@@ -1,0 +1,151 @@
+{
+  "format": "family.governance343-recovered15-dispatcher33-local.v1",
+  "complete": true,
+  "recorded_at": "2026-12-21T10:56:24.720110+00:00",
+  "source_commit": "462b7043e0b042be1ad9ba094aca824a24b836b4",
+  "source_files": 871,
+  "source_manifest": {
+    "path": "/private/tmp/family-recovered15-97b960151264/qualified-source.json",
+    "sha256": "4d71349090735ff011226be61be4772aff82f49a0d08e57014975f7e7241ae60"
+  },
+  "entry": "v15-d33",
+  "retained_public_version": 15,
+  "dispatcher_version": 33,
+  "live_provider_readback": {
+    "path": "/private/tmp/family-recovered15-97b960151264/provider-readback.json",
+    "sha256": "c7d12062e7e5e14639d30a4cd7f684f1cfb8d5a0870e0b40c734b9ff3e15d2ff"
+  },
+  "qualified_read_profile": {
+    "path": "/private/tmp/family-recovered15-97b960151264/qualified-provider-profile.json",
+    "sha256": "ba114214e13db8e9fc07ab62e1c89f5ac41f57b8b64bda87da3fc3a8d923a3df"
+  },
+  "functions": 20,
+  "runtime_keys": 9,
+  "source_packages_verified": 7,
+  "provider_bookends_equal": true,
+  "old_and_generic_profiles_refused": [
+    null,
+    "v5",
+    "v7",
+    "v9",
+    "v9-d21",
+    "v11-d25",
+    "v13-d29",
+    "v15"
+  ],
+  "retained_uploads_allowed": false,
+  "unit_tests": 127,
+  "unit_selections": 4,
+  "unit_results": {
+    "path": "/private/tmp/family-recovered15-97b960151264/unit-results.json",
+    "sha256": "5567528f7af5563fb69485d24b60689dc3538a44e01e95e0e3a46001568deece"
+  },
+  "sandbox_listener_refusal_preserved": {
+    "path": "/private/tmp/family-recovered15-97b960151264/unit-first-attempt.json",
+    "sha256": "d9053f3c99c5890d802ff4f2086537c0b2593c9637209c242b9851fdaf174718"
+  },
+  "sandbox_rerun": {
+    "source_unchanged": true,
+    "prior_passing_cases": 50,
+    "blocked_cases_rerun_and_passed": 13,
+    "hosted_writes": false
+  },
+  "managed_rehearsals": [
+    {
+      "mode": "normal",
+      "passed": true,
+      "stage": "/private/tmp/family-governance345-qa-auth-resume343-637fa19c4c862df2",
+      "seconds": 132.13519637519494,
+      "complete": true,
+      "cleanup_complete": true,
+      "protected_containers_preserved": true,
+      "hosted_calls": false,
+      "proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-637fa19c4c862df2/proof.json",
+        "sha256": "641a11bbb74a8a48239f505a9ba845ebd8f8e16897604f392397fa6b3956779d"
+      },
+      "provider_proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-637fa19c4c862df2/known/provider-return/proof.json",
+        "sha256": "ef11d4a5546d372ac27b6d36f133f3fc667581f333a5eef7c3f77ab579046c71"
+      }
+    },
+    {
+      "mode": "lost-restore",
+      "passed": true,
+      "stage": "/private/tmp/family-governance345-qa-auth-resume343-8d0ae176ef0f3a62",
+      "seconds": 135.99449487496167,
+      "complete": true,
+      "cleanup_complete": true,
+      "protected_containers_preserved": true,
+      "hosted_calls": false,
+      "proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-8d0ae176ef0f3a62/proof.json",
+        "sha256": "457978410086f0e7d4bf3632c949fc6d9e74e3aa63e49af7336fb120644a3c3b"
+      },
+      "provider_proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-8d0ae176ef0f3a62/known/provider-return/proof.json",
+        "sha256": "c31eac9a468811d4e3b66c44b05c75db4603e03f2b6d83a5e128c185d3fe6a0c"
+      }
+    },
+    {
+      "mode": "partial-runtime",
+      "passed": true,
+      "stage": "/private/tmp/family-governance345-qa-auth-resume343-a6d42ee310414c8e",
+      "seconds": 123.18338587507606,
+      "complete": true,
+      "cleanup_complete": true,
+      "protected_containers_preserved": true,
+      "hosted_calls": false,
+      "proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-a6d42ee310414c8e/proof.json",
+        "sha256": "0d62ea51be5d29b06397d7c5726a42889ee80d0ad76f2a4d91f0e1fe29f3be37"
+      },
+      "provider_proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-a6d42ee310414c8e/known/provider-return/proof.json",
+        "sha256": "0359290d3e159b4b2291aa3c2110a690eaa092592dd34a9b576977302303137c"
+      }
+    }
+  ],
+  "structural_review": {
+    "path": "/private/tmp/family-recovered15-97b960151264/structural-review.json",
+    "sha256": "f2c9cfd5dd05538258ffe606b093003b0b7fb1104963720acddf633fa0075178"
+  },
+  "private_source_scan": {
+    "path": "/private/tmp/family-recovered15-97b960151264/code-scan-verification.json",
+    "sha256": "4afe30b2a5806e73c3cd3472472bb7d50dd6d1746ac75db69a297adebeb44f8f"
+  },
+  "new_private_source_findings": 0,
+  "recovery_source_readback": {
+    "path": "/private/tmp/family-recovered15-97b960151264/recovery-source-readback.json",
+    "sha256": "326ecec50d3aa0417b91453668349b6b404ea96c6bb7e792c17a31a4739e531b"
+  },
+  "recovery_source_files_unchanged": 412,
+  "health_comparison": {
+    "path": "/private/tmp/family-recovered15-97b960151264/health-comparison.json",
+    "sha256": "99dbaeb6eaa3b4d97b087b16744c097a655aa1a603085778a236ad66c98f7ca9"
+  },
+  "health_issue_groups_unchanged": true,
+  "source_publication": false,
+  "production_activation": false,
+  "hosted_writes": false,
+  "hosted_product_flows": 0,
+  "hosted_execution_admitted": false,
+  "current_live_entry_admitted": false,
+  "all_operator_and_fixture_owners_closed": true,
+  "frontend_source_changed": false,
+  "service_and_return_timing_code_unchanged": true,
+  "previous_catalog_fix_source": "91b4a9e907f446760c24b44a302e39fdc54fbe82",
+  "original_recovery_expires_at": "2026-12-21T12:09:00.431667Z",
+  "snapshot_lifetime_reset": false,
+  "upstream_documentation_review": {
+    "complete": true,
+    "relevant_note": "Edge Functions: Skip unchanged deploys (2026-12-14)",
+    "private_review_record": {
+      "path": "/private/tmp/family-recovered15-97b960151264/upstream-documentation-review.json",
+      "sha256": "4de092aba36417946b2a5721d48e7fbdfc29dbe2806cffb7f6aeb2cebb696f50"
+    },
+    "metadata_and_full_sources_checked": true,
+    "no_deploy_API_change_in_this_unit": true
+  },
+  "next": "B05d3c4c2b: prepare one fresh protected-preview original bound to the explicitly qualified retained/public15 and dispatcher33 read entry, exact871-source committed packet and the3863-asset candidate. This entry qualifies a complete provider readback, not execution, hosted end-to-end timing or product acceptance. Refresh all owner/MFA/Auth/native343/retained-canary/provider/runtime/Cloudflare/health facts, require1800 seconds of original-start Cloudflare grant runway and bind a new action/nonce/checkpoint. The original-data recovery remains usable only until2026-12-21T12:09:00.431667Z on its fixed six-hour clock; all412 recovery source hashes remain unchanged, and source/proof checkpoints never refresh its lifetime. Preserve600/300/120 original/credential/incident lifetimes,40/60 API/re-pause caps,100-second opening reserve,30/120 native request limits and all source/physical/catalog/history/policy/authority checks. A closed client does not prove its server query retired; require fresh native readiness after old server owners are absent. Never reuse consumed5a9de86c,211ff4bd,fb627df1 or8fb84586, revive closed owners, reset an armed deadline or replay uncertain writes. Complete all four preview cohorts/fourteen flows, prior-preview restoration, normal service and full QA retirement before source publication or production activation. TREK v5.2.2 remains deferred. No outside-chat action is currently required."
+}

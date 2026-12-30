@@ -1,0 +1,131 @@
+{
+  "format": "family.current343-artifact-alias.v1",
+  "source_commit": "dd1e19efc2bb49fdef3614c8e5cc3b35acaf2ad8",
+  "status": "fresh_owned_normal_qualified_failure_and_managed_pending",
+  "changes": [
+    "Share one complete initial and final public-asset scan across distinct but exactly equal owner manifests only within the same synchronous pure inspection",
+    "Retain each manifest independently; check every fingerprint before and after final byte scans",
+    "Require the same directory and checker; retain separate scans for different directories, checkers and file maps",
+    "Count every retained alias toward the existing shared limit; refuse changed or incomplete checks and discard all state at scope exit"
+  ],
+  "fresh_python_tests": 684,
+  "python_suites": 16,
+  "new_alias_regression_tests": 15,
+  "initial_sandbox_loopback_errors_preserved": true,
+  "all_focused_suites_pass_after_loopback_permission": true,
+  "source_sha256": {
+    "scripts/backend/governance345_tool_inspection.py": "cc0c8796ae5d2d48fb07aa2909b3c2e5fa7002315143290a71e9dfea100973a7",
+    "scripts/backend/governance345_tool_inspection.test.py": "df29aad95f04e1cb6b8101f578304c108aa7b4cdc39ec0b4b8ca06cdaf98450b"
+  },
+  "source_scan_new_findings": 0,
+  "other_prior_source_files_unchanged": 460,
+  "source_inventory_sha256": "06eed5d47ada83281b4cbe0df258b23042371901bb0d2a8c7eee6a45c492d153",
+  "public_asset_only": true,
+  "private_evidence_memoized": false,
+  "staged_artifact_files": 3863,
+  "staged_artifact_bytes": 237956489,
+  "frozen_App_and_browser_drivers_unchanged": true,
+  "all_original_assertions_credential_API_native_budgets_unchanged": true,
+  "diagnostic": {
+    "source_commit": "4adc9c2d8ba8d09d80c6cfd4acaf7a161ee39423",
+    "normal_lifecycle_completed": true,
+    "ordinary_App_checks": 76,
+    "raw_flows": 14,
+    "bound_proof_files": 71,
+    "post_browser_checks": [
+      {
+        "name": "check_observation_budget",
+        "seconds": 2.7867323751561344,
+        "returned": true,
+        "body_delegated_once": true
+      },
+      {
+        "name": "verify_observed",
+        "seconds": 0.990169916767627,
+        "returned": true,
+        "body_delegated_once": true
+      },
+      {
+        "name": "check_observation_budget",
+        "seconds": 3.0446522906422615,
+        "returned": true,
+        "body_delegated_once": true
+      },
+      {
+        "name": "unchanged",
+        "seconds": 1.616089416667819,
+        "returned": true,
+        "body_delegated_once": true
+      },
+      {
+        "name": "bridge_manifest",
+        "seconds": 0.0388845419511199,
+        "returned": true,
+        "body_delegated_once": true
+      },
+      {
+        "name": "final_budget_check",
+        "seconds": 0.2690075831487775,
+        "returned": true,
+        "body_delegated_once": true
+      }
+    ],
+    "outputs_after_original_cleanup": true,
+    "qualification_admission": false,
+    "original_proof_sha256": "e31d66fb63bbd5bc3b6d5bebe9a5f0dacc97459e5423921c4518e20a4025acac"
+  },
+  "paired_public_asset_benchmark": {
+    "rounds": 5,
+    "distinct_equal_manifests": 2,
+    "checks_per_guard": 3,
+    "baseline_full_scans_per_guard": 4,
+    "candidate_full_scans_per_guard": 2,
+    "complete_initial_and_final_byte_scans": true,
+    "all_aliases_independently_fingerprinted": true,
+    "medians_seconds": {
+      "baseline": 0.9518514168448746,
+      "candidate": 0.4838471249677241
+    },
+    "reduction_percent": 49.16778854292784,
+    "credentials_used": false,
+    "owners_reconstructed": false,
+    "qualification_admission": false
+  },
+  "fresh_normal": {
+    "complete": true,
+    "source_commit": "dd1e19efc2bb49fdef3614c8e5cc3b35acaf2ad8",
+    "ordinary_App_checks": 76,
+    "browser_checks_by_cohort": {
+      "metadata": 10,
+      "cover": 18,
+      "sharing": 26,
+      "recovery": 22
+    },
+    "raw_flows": 14,
+    "bound_proof_files": 71,
+    "elapsed_seconds": 1029.350590125192,
+    "original_proof_sha256": "08da0388b0679ecdf8d8dd8f19db43d45b1435c0c618002d33c3cf83869b6d56",
+    "original_deadlines_unchanged": true,
+    "QA_and_participants_disabled_zero_sessions": true,
+    "fixture_cleanup_complete": true,
+    "retained_containers_preserved": 286,
+    "actual_managed_entrypoint_exercised": false
+  },
+  "recovery_timing": {
+    "computed_child_budget_milliseconds": 166178,
+    "parent_receipt_seconds_after_intent": 157.07038712501526,
+    "approximate_difference_seconds_by_file_timestamps": 9.107612874984738,
+    "previous_approximate_difference_seconds": 0.099,
+    "file_timestamps_not_a_monotonic_runway_measurement": true,
+    "separate_runs_not_a_paired_end_to_end_performance_comparison": true,
+    "production_timing_not_qualified": true
+  },
+  "failure_lifecycle_pending": true,
+  "managed_lifecycle_qualified": false,
+  "management_Cloudflare_DNS_CA_and_admission_modeled": true,
+  "source_published": false,
+  "hosted_changes": false,
+  "execution_ready": false,
+  "user_manual_action_required": false,
+  "next": "B05d3c4c2b: qualify the changed-source failure lifecycle with the original resource witnesses, then qualify the actual managed entrypoint against current Admission, carrying the observed recovery timing into that qualification. Hosted readiness/recovery refresh, source readmission and exact protected-preview acceptance follow. All existing lifetimes and previously rejected originals remain unchanged. TREK v5.2.2 remains deferred."
+}

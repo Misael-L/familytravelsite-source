@@ -1,0 +1,180 @@
+{
+  "format": "family.b05c5a-trip-link-lifecycle329-local.v1",
+  "unit": "B05c5a",
+  "date": "2026-12-10",
+  "status": "local_tested",
+  "source_commit": "42f8dcd0260dd03b2d1007bf631493b114f71640",
+  "local_schema": 329,
+  "production_schema": 306,
+  "migration": "supabase/migrations/20261210124830_family_trip_link_lifecycle.sql",
+  "rollback": "supabase/rollback_family_trip_link_lifecycle.sql",
+  "source_sha256": {
+    "client/src/integrations/family/tripLinkLifecycleContract.ts": "55cc6afeabaa123403231000a0929b82d3bb9b808bdd6484e77cfcf195f85a40",
+    "client/src/integrations/family/tripLinkLifecycleContract.test.ts": "5b3de595b07288f16a693aab3c9271e538e3429871393cde92ee4ddbeb4daacf",
+    "supabase/migrations/20261210124830_family_trip_link_lifecycle.sql": "35abd15f8afee7d43bee2917517b9402a27cd178e4143132138740b5893e9414",
+    "supabase/rollback_family_trip_link_lifecycle.sql": "50f54dbf8b3840a4b67f733f6ac3ae26cb910576fa2946cec41173bb2b69718d",
+    "supabase/tests/trip_link_lifecycle329_qualification.py": "3d59a28c0bb0424c4afd96d95e6e5ec54a712aba137d8969e7bdd4b8f9972ade"
+  },
+  "implementation": [
+    "Two normalized private relations: purpose-separated issued capabilities with typed public permission flags, and immutable bounded reviewed-command artifacts/outcomes. Composite Trip/Family and Person/Family foreign keys, expiry/revocation constraints and current-link uniqueness are database enforced.",
+    "Three closed private RPCs provide current context, exact reviewed issue/revoke, and actor-bound read/cancel recovery. Current private session, linked Person, Family membership, Direct authority, Trip revision and link generation are checked under canonical locking.",
+    "Caller-generated 256-bit CSPRNG tokens have distinct pr1_/ti1_ prefixes; only SHA-256 enters SQL. Context, acknowledgement, outcome and ordinary audit do not return or retain the bearer secret. Purpose-specific public/invitation settings cannot be mixed.",
+    "Each mutation advances the link generation; stale and competing reviewed commands refuse. Lost-reply retries return the original outcome without reissuing. Durable cancellation prevents a late command; successor sessions inspect/cancel the old original but cannot execute it.",
+    "Past-expiry requests and archived/trashed Trip issuance refuse; explicit current Family-head revocation remains available in Trash. The generic Trip mutation guard is unchanged. Links alone cannot add Family members, alter attendance, or publish a private Trip DTO.",
+    "All application roles remain closed and private tables force RLS. Older export collection refuses affected link history rather than silently omitting it. Unused exact return restores328; used return refuses and preserves all capability/original evidence."
+  ],
+  "validation": {
+    "local_checks": 49,
+    "checks": [
+      "exact328_without_source_Family_or_Auth",
+      "failed_install_is_atomic",
+      "new_functions_and_tables_closed_to_all_app_roles",
+      "both_private_tables_force_RLS_without_public_policies",
+      "unused_return_restores_exact328",
+      "reviewed_public_issue_has_one_effect",
+      "raw_bearer_absent_from_private_rows_ack_and_context",
+      "lost_reply_replay_returns_exact_original_ack",
+      "operation_id_cannot_change_reviewed_permissions",
+      "competing_issue_refuses_stale_generation",
+      "invitation_has_separate_generation_and_no_public_flags",
+      "refuse_unknown_root",
+      "refuse_raw_token",
+      "refuse_unknown_permission",
+      "refuse_string_permission",
+      "refuse_unsafe_revision",
+      "refuse_negative_revision",
+      "refuse_date_normalization",
+      "refuse_unknown_scope",
+      "refuse_invalid_uuid",
+      "refuse_cross_purpose_flags",
+      "refuse_expired",
+      "refuse_over_public_limit",
+      "shorter_invitation_lifetime_enforced",
+      "unknown_cancel_is_durable_before_late_request",
+      "refuse_anonymous_read_write_recovery",
+      "refuse_foreign_read_write_recovery",
+      "refuse_child_read_write_recovery",
+      "refuse_aal1_read_write_recovery",
+      "refuse_service_role_read_write_recovery",
+      "same_account_cannot_read_another_Family_link",
+      "another_Family_owner_cannot_recover_actor_original",
+      "revoked_session_refused",
+      "successor_can_inspect_original_without_replaying_old_session",
+      "no_Trip_calendar_roster_Family_membership_or_Person_mutation",
+      "archived_Trip_cannot_issue_public_capability",
+      "Trash_blocks_issue_but_preserves_explicit_revocation",
+      "repeated_empty_revocation_is_a_recorded_noop",
+      "concurrent_issuers_cannot_overwrite_each_other",
+      "loss_of_Direct_authority_refuses_new_issue_but_preserves_own_outcome",
+      "suspended_membership_refuses_private_link_recovery",
+      "originals_cannot_be_updated_or_truncated",
+      "older_export_dialect_refuses_omitting_link_history_only_for_affected_Family",
+      "strict_client_contract_accepts_genuine_REST_originals_and_outcomes",
+      "all_synthetic_sessions_retired",
+      "all_three_fixture_only_grants_retired",
+      "used_return_refuses_without_losing_capabilities_or_originals",
+      "security_advisors_add_no_findings",
+      "frozen_source_bytes_unchanged"
+    ],
+    "focused_client_tests": 95,
+    "standalone_live_case_skipped": 1,
+    "genuine_contract_tests": 28,
+    "genuine_contract_vectors": 5,
+    "client_TypeScript": true,
+    "lint_errors": 0,
+    "lint_warnings": 0,
+    "temporary_grants_retired": 3,
+    "synthetic_sessions_remaining": 0,
+    "security_advisors_before": 1,
+    "security_advisors_after": 1,
+    "cleanup_complete": true,
+    "protected_containers": 286,
+    "source_scan_findings": 0,
+    "source_scan_read_errors": 0
+  },
+  "private_proof": {
+    "path": "/private/tmp/family-trip-links329-6cb2d34d697efd64/proof.json",
+    "sha256": "8ccde27d7b8acf33583a6880513fa1e27cafb0ad4db761c0fa30f64ad31f88c9"
+  },
+  "validation_logs": {
+    "focused_tests": {
+      "path": "/private/tmp/trip-links329-unit.log",
+      "sha256": "4fc3cb5eaa3810a3b0b97f350068b8a83adc1a6ecbf2f31e1b716822280055ff"
+    },
+    "client_TypeScript": {
+      "path": "/private/tmp/trip-links329-ts.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lint": {
+      "path": "/private/tmp/trip-links329-lint.json",
+      "sha256": "2c6dd47650c6dcd827de4baf44011c97b7ad6d7d634329cf577611b44f7c2bc4"
+    },
+    "source_scan": {
+      "path": "/private/tmp/family-trip-links329-code-source-scan.json",
+      "sha256": "e4d4add0f081e389e5858613c73b484ef038f8d457db90b4e92e4a178264e2d1"
+    },
+    "database_qualification": {
+      "path": "/private/tmp/trip-links329-live.log",
+      "sha256": "6ec6b2e90eecc39bf0975cf6976179a73b52e59c750f16b881baa8af37eb609e"
+    },
+    "genuine_contract_tests": {
+      "path": "/private/tmp/family-trip-links329-6cb2d34d697efd64/client-contract-private.log",
+      "sha256": "ac0f3b07815a98a9ce24489090f2e444141c03895f481eb4fe17f83fdb9b14e3"
+    }
+  },
+  "earlier_unpromoted_attempts": [
+    {
+      "proof": "/private/tmp/family-trip-links329-a62e2d5e0e0d3906/proof.json",
+      "sha256": "01ac14215472bcddb4245f6d62c277fb92b766886645d71b5cbbe64984e61ed7",
+      "cleanup_complete": true,
+      "unpromoted": true,
+      "reason": "Advisory CLI version/output syntax mismatch before migration installation."
+    },
+    {
+      "proof": "/private/tmp/family-trip-links329-ee886be9366678ae/proof.json",
+      "sha256": "8e5118293531c2199dae1b53fcfead2b4aa76cd442859a8d7770e317ea5e97c4",
+      "cleanup_complete": true,
+      "unpromoted": true,
+      "reason": "PostgreSQL rejected an unparenthesized CASE expiry expression; atomic forward rehearsal stopped."
+    },
+    {
+      "proof": "/private/tmp/family-trip-links329-0ed42901e45db21c/proof.json",
+      "sha256": "d1d343586d2a5aeaecdb3714468ff911d40e25f99a73d774e76b1349b459d03f",
+      "cleanup_complete": true,
+      "unpromoted": true,
+      "reason": "PostgreSQL rejected an unparenthesized CASE in the unused-return guard."
+    },
+    {
+      "proof": "/private/tmp/family-trip-links329-d7e8ae15e495655c/proof.json",
+      "sha256": "e8a38063d44805fa468f12a60a317e4cd23762eea294f09562c4d931441b46c0",
+      "cleanup_complete": true,
+      "unpromoted": true,
+      "reason": "Qualification overwrote its expected acknowledgement variable; backend original readback was preserved."
+    },
+    {
+      "proof": "/private/tmp/family-trip-links329-82eae82a99428eed/proof.json",
+      "sha256": "2ed176bc3eb1c8c87473b9a081eb66794f63af6ac223f2e62471171589d08336",
+      "cleanup_complete": true,
+      "unpromoted": true,
+      "reason": "Real edge case: generic Trip mutation authority also closed context/revocation for Trash. Corrected with a current Family-head revoke-only exception."
+    }
+  ],
+  "decisions": [
+    "Public view capabilities and Trip attendance invitations are separate purposes. Account/Family enrollment remains the existing authorized invitation workflow. Later attendance acceptance must bind an already active same-Family account to its canonical Person, without granting Family membership or owner authority.",
+    "Only digests are recoverable from the database. A fresh browser can see that a link exists but cannot retrieve its raw secret; the reviewed UI must offer explicit rotation if the caller no longer owns the secret. It must not copy TREK token-echo GET behavior or silently rotate during recovery.",
+    "Lifetimes are explicit absolute UTC milliseconds, bounded to2160hours for public viewing and720hours for attendance invitations. No implicit perpetual link or timezone/DST-dependent database bound.",
+    "Immutable command JSON is an original intent artifact with a strict grammar; capability business facts and public permissions are separately typed. No generic schemaless permission or membership document is introduced."
+  ],
+  "limits": [
+    "Private lifecycle foundation only. No anonymous public DTO/reader, public media gateway, invitation preview/acceptance, end-user controls, SDK routing, compiled-browser, service-worker or native qualification is claimed.",
+    "Export version20 deliberately refuses affected link history until B05c5b supplies a complete preserve-only dialect. Website and hosted API grants must stay closed meanwhile.",
+    "Future public resolution must qualify expiry, revocation, purpose, current Trip lifecycle and issuer eligibility on every response; database capability existence alone does not authorize a private projection.",
+    "The95 focused selection and28 genuine contract-test results overlap; they are not123 distinct tests. The standalone live vector case is skipped only outside the genuine fixture run.",
+    "Five earlier disposable attempts are retained as unpromoted records; each cleaned up all owned services. The final proof binds the corrected frozen source, not earlier candidates."
+  ],
+  "hosted_calls": false,
+  "production_changed": false,
+  "execution_ready": false,
+  "website_controls_enabled": false,
+  "next": "B05c5b: add complete, preserve-only Trip link/history export support and qualify retained capability eligibility across lifecycle and membership changes before any public reader or website write admission. B05c5c sanitized public projection, B05c5d same-Family attendance invitation acceptance, B05c5e reviewed website/SDK integration and B05c5f exact compiled desktop/phone flows follow. B05c6 combined governance and B05d fresh recovery/coordinated rollout remain before B06. Production remains last-qualified schema306; migrations307-329 are local only. TREK v5.2.2/native remains deferred. No outside-chat action is needed now."
+}

@@ -1,3 +1,4 @@
+import { activateFamilyFrontend } from '../../../src/integrations/family/runtime';
 import axios from 'axios';
 import { http, HttpResponse } from 'msw';
 import { afterEach, beforeEach, vi } from 'vitest';
@@ -50,6 +51,7 @@ import {
 } from './state';
 
 beforeEach(async () => {
+  activateFamilyFrontend();
   server.use(http.get('*/api/health', () => HttpResponse.json({ status: 'ok' })));
   resetAllStores();
   seedPlaceFormStores();

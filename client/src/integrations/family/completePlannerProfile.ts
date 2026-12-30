@@ -17,6 +17,10 @@ export function completePlannerProfileEnabled(
       policy.filesProduction,
       policy.costsCandidate,
       policy.costsProduction,
+      policy.tripLifecycleCandidate,
+      policy.tripLifecycleProduction,
+      policy.tripGovernanceCandidate,
+      policy.tripGovernanceProduction,
     ].includes(env[policy.field] as string) && primaryCoreMode(env, site) === 'write'
   );
 }

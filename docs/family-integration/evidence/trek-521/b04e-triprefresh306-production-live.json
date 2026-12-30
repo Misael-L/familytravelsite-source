@@ -1,0 +1,478 @@
+{
+  "format": "family.b04e-triprefresh306-production-live.v1",
+  "complete": true,
+  "recorded_at": "2026-12-09T14:32:55.914842+00:00",
+  "completion_scope": "Current-baseline Costs production website, exact-source publication, compiled cold-start qualification, retained-write/export verification and QA retirement. Remaining baseline chunks and native app qualification remain separate.",
+  "source_commit": "9b39c88848370a3ffe79bdfa8ebc9dca651448dc",
+  "Cloudflare_version": "6c026d61-d596-47ea-b173-2bf6841c9073",
+  "build_version": "family-2026.12.09.306-rc.2",
+  "source_tag": "source-20261209-9b39c88",
+  "source_mirror_commit": "ff85ff853063549804c9efadd6966ca4d7c78a1b",
+  "artifact_manifest_sha256": "44ee705c02201099a132e95eae1e42d9a14529f144d7bd122ca61afa6664bda4",
+  "schema": 306,
+  "model": {
+    "schema": 306,
+    "ddl_sha256": "5dee1dad906d36e197eb529dc93cd3b81b0f6219aa03bea7c3b6c43ad645136f",
+    "ledger_sha256": "da2176a3462634a4c20da45ef4b792e76b54c5c8fdccd03629f3577b26377f5d",
+    "functions_sha256": "f7ba1082affca15e953bca915776d3d9f1288ea35a2580ce0bd445f40da3866f"
+  },
+  "migrations_applied": 0,
+  "Edge_updates": 0,
+  "previously_applied_worker306_preserved": true,
+  "worker_timeout": "30s",
+  "ordinary_API_role_timeout": "8s",
+  "routine_bodies_and_ACLs_unchanged": true,
+  "worker_constraints_verified_after_QA": true,
+  "normal_financial_admission": true,
+  "native_financial_admission": false,
+  "full_B04_complete": true,
+  "full_B04e_complete": true,
+  "full_baseline_complete": false,
+  "official_TREK_app_qualified": false,
+  "financial_flags_enabled": 6,
+  "feature_rollout_audit_ids": [
+    "054bb67a-b63b-49a7-84c7-2372eeff9c35",
+    "f482c3c5-50c3-414d-911a-5e3f2619601e",
+    "f4bb3907-1fa1-4406-a24f-02c11aa2b5e6",
+    "3112d220-494d-41fc-b220-ca295d01de60",
+    "a812b187-4933-48e7-bc13-f60f585415fc",
+    "a5b19a33-7e5d-45c1-894e-5326a4b66874"
+  ],
+  "actual_production_browser_checks": 36,
+  "desktop_checks": 18,
+  "phone_checks": 18,
+  "local_complete_browser_checks": 32,
+  "local_targeted_New_Trip_checks": 10,
+  "total_corrected_local_browser_checks": 42,
+  "previous_build_control_checks": 10,
+  "compiled_old_build_reproduces_missing_card_on_both_profiles": true,
+  "compiled_corrected_New_Trip_overlap_qualified": true,
+  "local_checks_by_profile": {
+    "desktop": 16,
+    "phone": 16
+  },
+  "production_checks_by_profile": {
+    "desktop": [
+      "actual_production_password_and_MFA_sign_in",
+      "cold_Admin_delayed_real_Auth_round_1",
+      "cold_Admin_delayed_real_Auth_round_2",
+      "cold_Admin_delayed_real_Auth_round_3",
+      "compact_new_trip_with_cover_picker_occasion_and_currency_renders",
+      "three_day_undated_trip_and_selected_currency_saved",
+      "foreign_currency_expense_and_private_PDF_receipt_saved",
+      "cold_reload_preserves_exact_expense_original",
+      "existing_expense_editor_saves_and_reads_back",
+      "planning_counts_saved_through_qualified_command",
+      "lost_acknowledgement_recovers_original_without_resending_or_duplication",
+      "expense_removal_preserves_confirmed_original_and_server_history",
+      "cold_Admin_after_retained_writes_preserves_originals",
+      "scheduled_dispatcher_completes_export_format17",
+      "private_export_download_matches_recorded_digest_and_QA_family",
+      "prior_booking_originals_and_redacted_shared_references_preserved",
+      "exact_export17_request_once_without_legacy_fallback",
+      "independent_HTTP_reads_of_observed_assets_match_qualified_bytes"
+    ],
+    "phone": [
+      "actual_production_password_and_MFA_sign_in",
+      "cold_Admin_delayed_real_Auth_round_1",
+      "cold_Admin_delayed_real_Auth_round_2",
+      "cold_Admin_delayed_real_Auth_round_3",
+      "compact_new_trip_with_cover_picker_occasion_and_currency_renders",
+      "three_day_undated_trip_and_selected_currency_saved",
+      "foreign_currency_expense_and_private_PDF_receipt_saved",
+      "cold_reload_preserves_exact_expense_original",
+      "existing_expense_editor_saves_and_reads_back",
+      "planning_counts_saved_through_qualified_command",
+      "lost_acknowledgement_recovers_original_without_resending_or_duplication",
+      "expense_removal_preserves_confirmed_original_and_server_history",
+      "cold_Admin_after_retained_writes_preserves_originals",
+      "scheduled_dispatcher_completes_export_format17",
+      "private_export_download_matches_recorded_digest_and_QA_family",
+      "prior_booking_originals_and_redacted_shared_references_preserved",
+      "exact_export17_request_once_without_legacy_fallback",
+      "independent_HTTP_reads_of_observed_assets_match_qualified_bytes"
+    ]
+  },
+  "actual_production_delayed_real_Auth_cold_start_checks": 8,
+  "local_delayed_real_Auth_cold_start_checks": 8,
+  "startup_originals_and_actor_source_logout_fences_preserved": true,
+  "affected_tests": 139,
+  "client_TypeScript": true,
+  "existing_legacy_lint_warning_counts_unchanged": true,
+  "prior_failed_attempts_preserved": [
+    {
+      "stage": "/private/tmp/family-costs305-production-rollout-428e0c9cf09b41ae",
+      "accepted": false,
+      "completed_checks": 23,
+      "failure": {
+        "action": "phone: managed export",
+        "type": "Error",
+        "message": "Expected compiled App state did not arrive"
+      },
+      "QA_disabled": true,
+      "QA_sessions": 0,
+      "website_rollback": "ba5c7ff6-f8fc-4c84-80db-bc089252b814",
+      "financial_flags_disabled": 6,
+      "migrations_reversed": 0
+    },
+    {
+      "stage": "/private/tmp/family-costs306-production-3944396a926e540f",
+      "accepted": false,
+      "completed_checks": 16,
+      "failure": {
+        "action": "phone: create undated trip",
+        "type": "TimeoutError",
+        "message": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Costs', exact: true }).last() to be visible\u001b[22m\n"
+      },
+      "QA_disabled": true,
+      "QA_sessions": 0,
+      "website_rollback": "ba5c7ff6-f8fc-4c84-80db-bc089252b814",
+      "financial_flags_disabled": 6,
+      "migrations_reversed": 0
+    },
+    {
+      "stage": "/private/tmp/family-costs306-production-retry-5cbb78dc398e102f",
+      "accepted": false,
+      "completed_checks": 23,
+      "failure": {
+        "action": "phone: managed export",
+        "type": "TimeoutError",
+        "message": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Open navigation', exact: true })\u001b[22m\n"
+      },
+      "QA_disabled": true,
+      "QA_sessions": 0,
+      "website_rollback": "ba5c7ff6-f8fc-4c84-80db-bc089252b814",
+      "financial_flags_disabled": 6,
+      "migrations_reversed": 0
+    },
+    {
+      "stage": "/private/tmp/family-startup306-rollout-cb1ed36956447e05",
+      "accepted": false,
+      "completed_checks": 8,
+      "desktop_checks": 8,
+      "phone_checks": 0,
+      "failure": {
+        "action": "desktop: edit expense",
+        "type": "TimeoutError",
+        "message": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: 'Edit expense', exact: true }) to be detached\u001b[22m\n\u001b[2m    63 \u00d7 locator resolved to visible <div role=\"dialog\" tabindex=\"-1\" aria-labelledby=\"_r_d_\" class=\"trek-modal-enter relative flex max-h-full w-full max-w-[720px] flex-col overflow-hidden rounded-[22px] bg-surface-card shadow-2xl outline-none\">\u2026</div>\u001b[22m\n"
+      },
+      "original_retirement_acknowledgement_complete": false,
+      "independent_retirement_resolution": {
+        "complete": true,
+        "original_acknowledgement_uncertain": true,
+        "original_retirement_record_preserved": true,
+        "independent_QA_disabled": true,
+        "independent_QA_sessions": 0,
+        "successful_edit_not_resent": true,
+        "committed_expense_rows": [
+          {
+            "id": "a058d5d3-4610-4f68-9b40-f9f71089bba8",
+            "total_amount": "0.40"
+          }
+        ],
+        "scope": "Desired account retirement independently verified after the logout transport acknowledgement failed."
+      },
+      "QA_disabled": true,
+      "QA_sessions": 0,
+      "website_rollback": "ba5c7ff6-f8fc-4c84-80db-bc089252b814",
+      "financial_flags_disabled": 6,
+      "migrations_reversed": 0
+    },
+    {
+      "stage": "/private/tmp/family-startup306-isolated-retry-b0e494ad25feb3e6",
+      "accepted": false,
+      "completed_checks": 23,
+      "desktop_checks": 18,
+      "phone_checks": 5,
+      "failure": {
+        "action": "phone: create undated trip",
+        "type": "TimeoutError",
+        "message": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('Financial305 phone 90e96e4ae7', { exact: true }).first()\u001b[22m\n"
+      },
+      "original_retirement_acknowledgement_complete": true,
+      "independent_retirement_resolution": null,
+      "QA_disabled": true,
+      "QA_sessions": 0,
+      "website_rollback": "ba5c7ff6-f8fc-4c84-80db-bc089252b814",
+      "financial_flags_disabled": 6,
+      "migrations_reversed": 0
+    }
+  ],
+  "prior_failures_not_counted_as_acceptance": true,
+  "qualification_workload_isolated": true,
+  "production_transient_timeout_cause_unconfirmed": true,
+  "followup": "Keep heavy advisor/catalog sweeps outside foreground acceptance; preserve and review observed transient read timeouts without claiming a proven cause.",
+  "unexpected_HTTP_failures": 0,
+  "expected_preupload_object_missing_404": 2,
+  "page_errors": 0,
+  "observed_asset_responses_verified": 497,
+  "managed_export_format": 17,
+  "managed_export_relations": 173,
+  "managed_export_cap_bytes": 8388608,
+  "near_cap_and_truncation_and_oversize_recovery_qualified_locally": true,
+  "previous_website": "ba5c7ff6-f8fc-4c84-80db-bc089252b814",
+  "QA_disabled": true,
+  "QA_sessions": 0,
+  "QA_overrides": 0,
+  "active_exports": 0,
+  "owned_Chromium_retired": true,
+  "temporary_Access_resources_created": 0,
+  "preview_owner_policy_preserved": true,
+  "anonymous_previews_challenged": true,
+  "organization_owner_MFA_verified": true,
+  "critical_issues": 0,
+  "check_coverage": [
+    {
+      "type": "security",
+      "status": "complete"
+    },
+    {
+      "type": "performance",
+      "status": "complete"
+    },
+    {
+      "type": "health",
+      "status": "complete"
+    }
+  ],
+  "existing_warnings": [
+    {
+      "id": "auth_rls_initplan",
+      "severity": "warning",
+      "affected_count": 34
+    },
+    {
+      "id": "authenticated_security_definer_function_executable",
+      "severity": "warning",
+      "affected_count": 416
+    },
+    {
+      "id": "multiple_permissive_policies",
+      "severity": "warning",
+      "affected_count": 397
+    }
+  ],
+  "source_parity": {
+    "all_tested_asset_files": 3827,
+    "retained_website_files": 20688,
+    "scanned_textual_source_files": 18507,
+    "actual_profile_full_and_website_bytes_identical": true,
+    "runtime": {
+      "packages": 181,
+      "chunks": 410,
+      "verified_dependency_files": 2977,
+      "sha256": "5acd6d7314ff8b8583cca45860fa291b3a9276369028fa5467deb22e2b7a91c5"
+    },
+    "modified_excerpt_paths": [
+      "scripts/family/website-source-publication-policy.json"
+    ]
+  },
+  "fresh_backup": {
+    "complete": true,
+    "source_commit": "be548ca3528567d07e1224ace1651c557d19068e",
+    "destination": "/Volumes/FamilyTravel Backup/pre-files249-cutover-20261204/recovery-fb4cc08395d3369d23a84ba8aecef2d7",
+    "previous": "/Volumes/FamilyTravel Backup/pre-files249-cutover-20261204/recovery-b4d9c8f520b27d2d801d398c5b9e7e18",
+    "schema": 306,
+    "target_schema": 306,
+    "database_read_only": true,
+    "hosted_business_changes": false,
+    "QA_reactivated": false,
+    "restore_qualified": false,
+    "database_dump_sha256": "3804d284bc50e238db1833c3a8f21bda900cbaf01ab2e019c518282aca47bdaa",
+    "object_manifest_sha256": "e360864327cda07fd66cd5824090ac839f47f86864ae6d84791fde66e4088265",
+    "verified_objects": 77080,
+    "recorded_media_bytes": 30103752465,
+    "snapshot_created_at": "2026-12-09T14:13:10.683798+00:00",
+    "completed_at": "2026-12-09T14:16:40.675146+00:00",
+    "previous_preserved": true,
+    "CLI_credential_cleared": true,
+    "catalog_unchanged": true
+  },
+  "private_source_preservation": {
+    "complete": true,
+    "source_commit": "9b39c88848370a3ffe79bdfa8ebc9dca651448dc",
+    "source_files": 22160,
+    "source_bytes": 446412800,
+    "source_sha256": "2bdbcbb5e19ef6e4d662b979c30e7ad86a09bb419838ebe79e5aefe3e19a9f0f",
+    "local": "/Users/Misael/.codex/worktrees/family-site-worker-b-20261118/FamilyTravelSite-trek-5.1.4/fx-export-preservation-ax843i65/triprefresh306-production-candidate-9ba043ddc4177801",
+    "backup": "/Volumes/FamilyTravel Backup/pre-files249-cutover-20261204/recovery-fb4cc08395d3369d23a84ba8aecef2d7/triprefresh306-source-and-tests",
+    "database_schema": 306,
+    "backup_database_dump_sha256": "3804d284bc50e238db1833c3a8f21bda900cbaf01ab2e019c518282aca47bdaa",
+    "earlier_generations_preserved": true,
+    "standalone_operator_runtime_claimed": false,
+    "matched_artifact_manifest_sha256": "44ee705c02201099a132e95eae1e42d9a14529f144d7bd122ca61afa6664bda4",
+    "evidence": [
+      {
+        "path": "evidence-0-preservation-proof.json",
+        "sha256": "458b3bb8dcdcdca2afff73cca5fe74eeddafa301b0f99f36899a45c30bbcb466",
+        "bytes": 538
+      },
+      {
+        "path": "evidence-1-proof.json",
+        "sha256": "9cec648adadb015491907e45728c5195e4ac9453781123e7825113f9e6dfbfe6",
+        "bytes": 450998
+      },
+      {
+        "path": "evidence-2-artifact-manifest.json",
+        "sha256": "a3d35ea8215b022f3087d0b9422a227581d30831cafbc0e9eca56b4ce6788faf",
+        "bytes": 440787
+      },
+      {
+        "path": "evidence-3-proof.json",
+        "sha256": "64b7ab1d7f4cd7839a204ed262b33e5ce4ef89eb203cb4fbc93cab2e26c9cc87",
+        "bytes": 1368
+      },
+      {
+        "path": "evidence-4-compiled-overlap-proof.json",
+        "sha256": "694c37eed62242e8231e8bc42e1b1f7f2d3b3959d1c9caf1b5bf615b8d59e428",
+        "bytes": 4340
+      },
+      {
+        "path": "evidence-5-compiled-overlap-independent-cleanup.json",
+        "sha256": "85390dc34f8b1d88285f29c974d0872bc12a693e9a5c2c1b1ff35f54383fd0bc",
+        "bytes": 193
+      },
+      {
+        "path": "evidence-6-qualified-source-bindings.json",
+        "sha256": "62b760944aa34d98ce693d82639606895b6222617c7c46e3e87dfdfbfc075dc8",
+        "bytes": 485
+      },
+      {
+        "path": "evidence-7-independent-preflight.json",
+        "sha256": "5458d552b1a9e815f2d98c34dca4360c4dfc42ad3c2738af5159d342913f65c1",
+        "bytes": 1863
+      },
+      {
+        "path": "evidence-8-independent-preflight-provider.json",
+        "sha256": "a7915d65935d60c5366383d01ef11bab323d2425ce11c0f8643ea27032f2446c",
+        "bytes": 8382
+      },
+      {
+        "path": "evidence-9-independent-preview-owner-readback.json",
+        "sha256": "8b63cb0caa4367878e1ae005dfac6c9dc58f07e2d9303a1863f779c681e76bed",
+        "bytes": 313
+      },
+      {
+        "path": "evidence-10-independent-preflight-issues.json",
+        "sha256": "46f443732ceb29897fc12b52f94c4634fa3fb22781fe587da48c3962691094d4",
+        "bytes": 637
+      },
+      {
+        "path": "evidence-11-inactive-prepared.json",
+        "sha256": "f5b563bbf43426d9af91aea4d4ebb4a554aaf4b28e94195f473140261efa2a9a",
+        "bytes": 31137
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "path": "/private/tmp/family-triprefresh306-rollout-cda00283eaa7702b/independent-preflight.json",
+      "sha256": "5458d552b1a9e815f2d98c34dca4360c4dfc42ad3c2738af5159d342913f65c1"
+    },
+    {
+      "path": "/private/tmp/family-triprefresh306-rollout-cda00283eaa7702b/local-qualification.json",
+      "sha256": "47d599a828c808a064cf8451441ed0f45bd9675c4322fa5b13213a59e6343a98"
+    },
+    {
+      "path": "/private/tmp/family-triprefresh306-rollout-cda00283eaa7702b/source-qualification/proof.json",
+      "sha256": "64b7ab1d7f4cd7839a204ed262b33e5ce4ef89eb203cb4fbc93cab2e26c9cc87"
+    },
+    {
+      "path": "/private/tmp/family-triprefresh306-rollout-cda00283eaa7702b/fresh-capture/fresh-capture-proof.json",
+      "sha256": "f7420542aeffd8d0a24ffcbea63de07f6a33a2c651d76a8645f1892c8f453deb"
+    },
+    {
+      "path": "/private/tmp/family-triprefresh306-rollout-cda00283eaa7702b/fresh-capture/supervisor-result.json",
+      "sha256": "95a7ff63b9af3ae018ab3340513179e84b30e5959ce3ffd8afda39f36f93e8df"
+    },
+    {
+      "path": "/private/tmp/family-triprefresh306-rollout-cda00283eaa7702b/inactive-uploaded.json",
+      "sha256": "6ba075305e7bff0fc6dfdc9c2ed72718ec0706c30233c779787a3413958cb34d"
+    },
+    {
+      "path": "/private/tmp/family-triprefresh306-rollout-cda00283eaa7702b/source-published.json",
+      "sha256": "0e96af78b5e7f715008179b1a83e19b24d99979269ac6240a4bf6164776eebd9"
+    },
+    {
+      "path": "/private/tmp/family-triprefresh306-rollout-cda00283eaa7702b/financial-flags-enabled.json",
+      "sha256": "684f9bf35884497bfbd68296adeb61f6d956a752d6b22a9314c8de9c70df0de8"
+    },
+    {
+      "path": "/private/tmp/family-triprefresh306-rollout-cda00283eaa7702b/production-activated.json",
+      "sha256": "c5925a96513ab271613aac0a35aac42de142592ca3d5a2d991dae711b4fb61ca"
+    },
+    {
+      "path": "/private/tmp/family-triprefresh306-rollout-cda00283eaa7702b/independent-final-database.json",
+      "sha256": "a0e48d421f8f80f7ee5a3e0644873ef819c10e2ced8b61d8c6fa0fa08c526ac7"
+    },
+    {
+      "path": "/private/tmp/family-triprefresh306-rollout-cda00283eaa7702b/independent-final-provider.json",
+      "sha256": "389090327c9b7c599ae09cc1e4ac6d5d7e2235ff9763a6c27bf6427fa8d0a8fd"
+    },
+    {
+      "path": "/private/tmp/family-triprefresh306-rollout-cda00283eaa7702b/independent-final-issues.json",
+      "sha256": "46f443732ceb29897fc12b52f94c4634fa3fb22781fe587da48c3962691094d4"
+    },
+    {
+      "path": "/private/tmp/family-triprefresh306-rollout-cda00283eaa7702b/independent-preview-owner-readback.json",
+      "sha256": "8b63cb0caa4367878e1ae005dfac6c9dc58f07e2d9303a1863f779c681e76bed"
+    },
+    {
+      "path": "/private/tmp/family-triprefresh306-rollout-cda00283eaa7702b/independent-runtime-config.json",
+      "sha256": "fc8a6a22435663971f8a6cfc8b0b5e201d9a779dd6dcf2a1d1173d38324fe003"
+    },
+    {
+      "path": "/private/tmp/family-triprefresh306-rollout-cda00283eaa7702b/independent-source-remote.json",
+      "sha256": "dcd6231a1a65f6eb12874ad78348e555b10bf7441f221219fa276b4fb7060230"
+    },
+    {
+      "path": "/private/tmp/family-triprefresh306-rollout-cda00283eaa7702b/source-preservation.json",
+      "sha256": "d29a21dd0de151297c7abd9557a81c31ad5af2ea3c5e9e2985f86123c0b2a15d"
+    },
+    {
+      "path": "/private/tmp/family-triprefresh306-rollout-cda00283eaa7702b/production-qa/browser-354ed91f07860c7b/financial-browser-proof.json",
+      "sha256": "3a70e10a24e1e7db740775606d723bf9f8f6413b2c7bb7f602a81428e777687b"
+    },
+    {
+      "path": "/private/tmp/family-triprefresh306-rollout-cda00283eaa7702b/production-qa/QA-retirement.json",
+      "sha256": "65c9306a3c8aab2399f4127506964ebdf54282e78bffcd827dd456564598fd9c"
+    },
+    {
+      "path": "/private/tmp/family-triprefresh306-rollout-cda00283eaa7702b/production-qa/owner-closeout.json",
+      "sha256": "e6227a4fd59f78c2fe84b3bf110dee275c300141da73b6436fae9feea53e5b20"
+    },
+    {
+      "path": "/private/tmp/family-triprefresh306-rollout-cda00283eaa7702b/production-qa/Chromium-retirement.json",
+      "sha256": "1532b0446897612588d16e74d81b381b0d6ce5a45fb690c58afe5138a32210ff"
+    },
+    {
+      "path": "/Users/Misael/.codex/worktrees/family-fx-export-recovery/FamilyTravelSite/docs/family-integration/evidence/trek-521/b04e-startup-fix-local.json",
+      "sha256": "50e0d7196456818bf2f625e10169220b8b1f3fd2f31855c8117b1af2cf8de690"
+    },
+    {
+      "path": "/private/tmp/family-triprefresh306-rollout-cda00283eaa7702b/qualified-source-bindings.json",
+      "sha256": "62b760944aa34d98ce693d82639606895b6222617c7c46e3e87dfdfbfc075dc8"
+    },
+    {
+      "path": "/private/tmp/family-startup306-rollout-cb1ed36956447e05/readonly-diagnostic-5650f5bc5aa3fe90/proof.json",
+      "sha256": "d6c01e62c5c3dc5075d49f2f5b4abaa76680e13e42c7047c42196a09931827de"
+    },
+    {
+      "path": "/private/tmp/family-startup306-rollout-cb1ed36956447e05/rollback-complete.json",
+      "sha256": "547257daa33211cdd47b7dd8e84c2086faaeb6362a5976475e7a1c0e337516a5"
+    },
+    {
+      "path": "/private/tmp/family-startup306-rollout-cb1ed36956447e05/independent-retirement-resolution.json",
+      "sha256": "f6b514fde9c5836864814766bfee8988eff56d817dfbd68e77b9673bd3b9d369"
+    },
+    {
+      "path": "/private/tmp/family-startup306-rollout-cb1ed36956447e05/production-qa/browser-a748f1a2bbf6d95d/financial-browser-proof.json",
+      "sha256": "2a9f60f3416fbd802622e6d0198cc49acc05fcdb2951412f9d699f2e2004a8f3"
+    },
+    {
+      "path": "/private/tmp/family-triprefresh306-rollout-cda00283eaa7702b/production-qa/browser-354ed91f07860c7b/network-timings-private.json",
+      "sha256": "39a3204ae2f3f7be390c9ef004aea5fd6611cf4331d7772779178c690888d065"
+    }
+  ],
+  "next_work": "B05: inspect and finish existing Trip lifecycle and recoverable Trash against the qualified schema306/Costs production baseline, preserving linked files and original commands. Continue B06 and remaining baseline chunks in plan order. TREK v5.2.2 and official native-client acceptance remain deferred. Do not replay253\u2013306."
+}

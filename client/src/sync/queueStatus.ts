@@ -1,6 +1,8 @@
 import { liveQuery } from 'dexie';
-import { CREATION_TERMINAL_ARCHIVE_KEY, creationTerminalArchiveCount } from '../db/creationTerminalArchive';
 import { BOOKING_CREATION_ARCHIVE_KEY, bookingCreationArchiveCount } from '../db/bookingCreationArchive';
+import { CREATION_TERMINAL_ARCHIVE_KEY, creationTerminalArchiveCount } from '../db/creationTerminalArchive';
+import { NEW_TRIP_DRAFT_STORES } from '../db/newTripDraftRows';
+import { NEW_TRIP_SUBMISSION_STORES } from '../db/newTripSubmissionRows';
 import type { QueuedMutation } from '../db/offlineDb';
 import { PACKING_TERMINAL_ARCHIVE_KEY, packingTerminalArchiveCount } from '../db/packingTerminalArchive';
 import { SOURCE_PAUSE_KEY, sourceDatabaseName } from '../db/sourceDatabase';
@@ -31,7 +33,19 @@ export async function readQueueStatus(
     bookingArchived,
   } = await db.transaction(
     'r',
-    [db.mutationQueue, db.syncMeta, ...(includeImportSources ? [db.importFiles, db.familyFileUploads] : [])],
+    [
+      db.mutationQueue,
+      db.syncMeta,
+      ...(includeImportSources
+        ? [
+            db.importFiles,
+            db.familyFileUploads,
+            db.familyTripMetadataImages,
+            ...NEW_TRIP_DRAFT_STORES.map((name) => db.table(name)),
+            ...NEW_TRIP_SUBMISSION_STORES.map((name) => db.table(name)),
+          ]
+        : []),
+    ],
     async () => ({
       rows: await db.mutationQueue.toArray(),
       archived: await db.syncMeta.get(PACKING_TERMINAL_ARCHIVE_KEY),
@@ -40,7 +54,16 @@ export async function readQueueStatus(
       paused: new Set(
         sourceDatabaseName(db.name) ? ((await db.syncMeta.get(SOURCE_PAUSE_KEY))?.sourcePaused ?? []) : []
       ),
-      sources: includeImportSources ? (await db.importFiles.count()) + (await db.familyFileUploads.count()) : 0,
+      sources: includeImportSources
+        ? (await db.importFiles.count()) +
+          (await db.familyFileUploads.count()) +
+          (await db.familyTripMetadataImages.count()) +
+          (
+            await Promise.all(
+              [...NEW_TRIP_DRAFT_STORES, ...NEW_TRIP_SUBMISSION_STORES].map((name) => db.table(name).count())
+            )
+          ).reduce((sum, count) => sum + count, 0)
+        : 0,
     })
   );
   session.assertCurrent();

@@ -1,0 +1,348 @@
+{
+  "format": "family.b05c4d-trip-discovery-app328-local.v1",
+  "date": "2026-12-10",
+  "unit": "B05c4d",
+  "status": "local_tested",
+  "source_commit": "25d6606c1ea57c8e28206f5cec048a084e567d37",
+  "schema": 328,
+  "new_migrations": 0,
+  "new_business_tables": 0,
+  "production_last_qualified_schema": 306,
+  "implementation": {
+    "phone": "Connected the shared query/clear controls and matching-place labels to both phone card layouts. Phone featured/list counters honor the explicit Family traveler count, including zero, before legacy shared-count fallbacks.",
+    "feedback": "Shared desktop/phone feedback distinguishes pending, unavailable and local-only place search from a completed empty result.",
+    "SDK": "Fixed the missing installed SDK admission with one exact loopback read contract: lowercase Family UUID, normalized bounded query, exact argument keys, POST without URL parameters, explicit local read qualification and primary read/write mode. Hosted/native/unqualified cohorts and adjacent RPCs stay refused. SQL remains current authorization authority.",
+    "routing": "Fixed global Trip reads being interpreted as Trip UUIDs. Exact active/search/recovery/cover-search paths bypass Trip-specific dispatch and ancillary Trip identity lookup. Unknown and actual Trip selectors retain their existing route validation.",
+    "candidate": "Standard frozen ordinary main/index/App with all source blobs verified, copied pinned offline toolchain, exact trip-discovery328-v1 profile and MapLibre-only distribution. No SDK, component, repository or Auth replacement in the browser."
+  },
+  "validation": {
+    "focused_test_selections": [
+      {
+        "tests": 96,
+        "files": 5
+      },
+      {
+        "tests": 150,
+        "files": 4
+      },
+      {
+        "tests": 156,
+        "files": 5
+      }
+    ],
+    "test_selections_overlap": true,
+    "client_TypeScript": true,
+    "lint_errors": 0,
+    "source_scan_hits": 0,
+    "source_scan_read_errors": 0,
+    "source_files_verified": 22460,
+    "JS_chunks": 423,
+    "clean_Cloudflare_dry_run": true,
+    "browser_checks": 44,
+    "browser_cases": [
+      {
+        "profile": "desktop",
+        "name": "ordinary_password_TOTP_and_dashboard"
+      },
+      {
+        "profile": "desktop",
+        "name": "complete_counted_Trip_list_reaches_real_browser_IndexedDB_above_1000"
+      },
+      {
+        "profile": "desktop",
+        "name": "local_day_running_Trip_and_equal_date_UUID_tie"
+      },
+      {
+        "profile": "desktop",
+        "name": "compiled_startup_active_read_matches_local_day_hero"
+      },
+      {
+        "profile": "desktop",
+        "name": "all_1001_place_matches_render_including_archive"
+      },
+      {
+        "profile": "desktop",
+        "name": "archived_Trip_retained_archived_city_name_shown"
+      },
+      {
+        "profile": "desktop",
+        "name": "late_superseded_search_does_not_restore_old_hits"
+      },
+      {
+        "profile": "desktop",
+        "name": "new_matching_Trip_missing_from_list_refreshes_and_appears"
+      },
+      {
+        "profile": "desktop",
+        "name": "competing_real_header_save_retries_read_to_fresh_people_generation_without_command"
+      },
+      {
+        "profile": "desktop",
+        "name": "same_name_guest_and_person_remain_distinct_with_inactive_history_and_nontraveler_owner"
+      },
+      {
+        "profile": "desktop",
+        "name": "actual_settings_launcher_icons_helpers_description_and_right_side_occasion"
+      },
+      {
+        "profile": "desktop",
+        "name": "reviewed_header_commits_once_and_fresh_planner_read_confirms_fields"
+      },
+      {
+        "profile": "desktop",
+        "name": "browser_reload_held_planner_inspects_lost_header_without_resend"
+      },
+      {
+        "profile": "desktop",
+        "name": "new_browser_page_recovers_lost_inspected_upload_and_exact_image_bytes"
+      },
+      {
+        "profile": "desktop",
+        "name": "private_cover_replacement_retains_prior_bytes_and_renders_on_fresh_dashboard"
+      },
+      {
+        "profile": "desktop",
+        "name": "reviewed_clear_retains_registered_private_media_and_local_original"
+      },
+      {
+        "profile": "desktop",
+        "name": "stale_review_is_refused_before_retention_or_mutation"
+      },
+      {
+        "profile": "desktop",
+        "name": "ordinary_logout_login_retains_original_and_successor_cancels_without_replay"
+      },
+      {
+        "profile": "desktop",
+        "name": "offline_transition_preserves_exact_originals_and_dispatches_no_mutation"
+      },
+      {
+        "profile": "desktop",
+        "name": "actual_recovery_download_preserves_archive28_export9_and_exact_binary"
+      },
+      {
+        "profile": "desktop",
+        "name": "lost_cancellation_survives_browser_reload_and_never_rearms"
+      },
+      {
+        "profile": "desktop",
+        "name": "ordinary_dashboard_pencil_opens_published_trip_reviewed_editor"
+      },
+      {
+        "profile": "phone",
+        "name": "ordinary_password_TOTP_and_dashboard"
+      },
+      {
+        "profile": "phone",
+        "name": "complete_counted_Trip_list_reaches_real_browser_IndexedDB_above_1000"
+      },
+      {
+        "profile": "phone",
+        "name": "local_day_running_Trip_and_equal_date_UUID_tie"
+      },
+      {
+        "profile": "phone",
+        "name": "compiled_startup_active_read_matches_local_day_hero"
+      },
+      {
+        "profile": "phone",
+        "name": "all_1001_place_matches_render_including_archive"
+      },
+      {
+        "profile": "phone",
+        "name": "archived_Trip_retained_archived_city_name_shown"
+      },
+      {
+        "profile": "phone",
+        "name": "late_superseded_search_does_not_restore_old_hits"
+      },
+      {
+        "profile": "phone",
+        "name": "new_matching_Trip_missing_from_list_refreshes_and_appears"
+      },
+      {
+        "profile": "phone",
+        "name": "competing_real_header_save_retries_read_to_fresh_people_generation_without_command"
+      },
+      {
+        "profile": "phone",
+        "name": "same_name_guest_and_person_remain_distinct_with_inactive_history_and_nontraveler_owner"
+      },
+      {
+        "profile": "phone",
+        "name": "actual_settings_launcher_icons_helpers_description_and_right_side_occasion"
+      },
+      {
+        "profile": "phone",
+        "name": "reviewed_header_commits_once_and_fresh_planner_read_confirms_fields"
+      },
+      {
+        "profile": "phone",
+        "name": "browser_reload_held_planner_inspects_lost_header_without_resend"
+      },
+      {
+        "profile": "phone",
+        "name": "new_browser_page_recovers_lost_inspected_upload_and_exact_image_bytes"
+      },
+      {
+        "profile": "phone",
+        "name": "private_cover_replacement_retains_prior_bytes_and_renders_on_fresh_dashboard"
+      },
+      {
+        "profile": "phone",
+        "name": "reviewed_clear_retains_registered_private_media_and_local_original"
+      },
+      {
+        "profile": "phone",
+        "name": "stale_review_is_refused_before_retention_or_mutation"
+      },
+      {
+        "profile": "phone",
+        "name": "ordinary_logout_login_retains_original_and_successor_cancels_without_replay"
+      },
+      {
+        "profile": "phone",
+        "name": "offline_transition_preserves_exact_originals_and_dispatches_no_mutation"
+      },
+      {
+        "profile": "phone",
+        "name": "actual_recovery_download_preserves_archive28_export9_and_exact_binary"
+      },
+      {
+        "profile": "phone",
+        "name": "lost_cancellation_survives_browser_reload_and_never_rearms"
+      },
+      {
+        "profile": "phone",
+        "name": "ordinary_dashboard_pencil_opens_published_trip_reviewed_editor"
+      }
+    ],
+    "fixture_checks": [
+      "exact328_without_original_Auth_or_Family_data",
+      "twenty_two_fixture_only_grants_without_function_body_changes",
+      "synthetic_Families_only_and_real_bundled_inspected_cover_Edge",
+      "frozen_standard_MapLibre_App_and_local_Cloudflare_dry_run",
+      "actual_compiled_desktop_phone_metadata_and_real_IDB_recovery",
+      "deselected_private_files_objects_and_undated_itinerary_preserved",
+      "all_synthetic_sessions_retired",
+      "all_twenty_two_fixture_grants_retired_and_exact328_catalog_restored",
+      "security_advisors_add_no_findings",
+      "all_source_bytes_unchanged"
+    ],
+    "genuine_Trip_count_per_Family_before_remote_insert": 1007,
+    "place_matches_per_browser": 1001,
+    "ordinary_password_TOTP": true,
+    "real_Auth_REST_Edge_Storage": true,
+    "actual_browser_IndexedDB": true,
+    "no_uncaught_browser_errors": true,
+    "no_unexpected_external_requests": true,
+    "no_routing_errors": true,
+    "original_request_markers": 14,
+    "artifact_manifest_revalidated": true,
+    "all_temporary_fixture_grants_retired": 22,
+    "synthetic_sessions_remaining": 0,
+    "security_advisors_before": 1,
+    "security_advisors_after": 1,
+    "cleanup_complete": true,
+    "protected_containers": 286
+  },
+  "artifact": {
+    "path": "/private/tmp/family-trip-discovery-app328-build-a080eae38ecb7168/source/client/dist",
+    "version": "family-2026.12.10.328-rc.1",
+    "source_commit": "25d6606c1ea57c8e28206f5cec048a084e567d37",
+    "manifest_path": "/private/tmp/family-trip-discovery-app328-build-a080eae38ecb7168/artifact-manifest.json",
+    "manifest_sha256": "024343e073134316326985c112e56a02e49f46e84397d48c506f7f85f3c9d501",
+    "asset_manifest_sha256": "6c9d46aa8eb1852926511843624569a68b4604ca3f18a2bed31f2ff95fa3e367"
+  },
+  "private_proofs": {
+    "fixture": {
+      "path": "/private/tmp/family-trip-discovery-app328-site-4d46838ca9600d42/proof.json",
+      "sha256": "4e14621d6c7c1f3753c74fedfcae68e84da537848d85b28f82c62bd57cbef3aa"
+    },
+    "browser": {
+      "path": "/private/tmp/family-trip-discovery-app328-site-4d46838ca9600d42/browser-proof.json",
+      "sha256": "f34e94fc3cb3ce2115d3e376ee0697b43e4ca22bf29c68f123ef0c3fc61bf00b"
+    },
+    "build": {
+      "path": "/private/tmp/family-trip-discovery-app328-build-a080eae38ecb7168/proof.json",
+      "sha256": "2c6016734ea11417f319270da223cc11f359f933422c97ca8e50f39a38a3834f"
+    }
+  },
+  "source_sha256": {
+    "client/scripts/check-trip-discovery-app328-browser.mjs": "aba3d51e3252a08cfea210e93dbf076c613954c0b12ef98c2ebc70adcdcdfcd3",
+    "client/scripts/helpers/compiledHistoryApp303.mjs": "93dcf2723bb736d785a2222224e9bb94b0e86feaaadc4a71ab161bd3d6b8152f",
+    "client/src/integrations/family/coreHttpsPlannerPackingBoundary.ts": "8b929eabf4a9db69eb1e186573689881589bc2e5513baee4d46354ee0a766702",
+    "client/src/integrations/family/plannerApplicationReads.test.ts": "4884119ff2ea5208a62ff6e7aed3700660b5087dd40632e72c1ea5dd9f1113f7",
+    "client/src/integrations/family/plannerApplicationReads.ts": "7015b8d599859e0bb6cf70cd4132f6f400921e113cd9131fa04d04b0c0bd6f22",
+    "client/src/integrations/family/plannerBootstrap.test.ts": "22780120a1a47079107742ec393ca8e1a2fe4741ba32c5f5f70864bb49a7ba7b",
+    "client/src/integrations/family/plannerBootstrap.ts": "0f00fa63ba23ad89af17ffb6c35743ba0eb5cee899c7da19faf66cce0cfc88e9",
+    "client/src/integrations/family/tripPlaceSearchQualification.ts": "46356103eba3d6449c4f68098e1872f650e49f00484addb2fb88be012b613d79",
+    "client/src/integrations/family/tripPlaceSearchRead.ts": "7522d8a65081cc91d5dffa6c942ee32d1ee1bb217ae8aaa57564855f028539c7",
+    "client/src/integrations/family/tripPlaceSearchSdkBoundary.test.ts": "59b39303b2cdf07ddaa55dfbed12374cef3adc498764ea737173fafab07d91b2",
+    "client/src/integrations/family/tripPlaceSearchSdkBoundary.ts": "a3df4cb0abf97d1ca4f3fa8b544de619c425baf2d4777cbb1a3c97259cd086fb",
+    "client/src/integrations/family/tripReadRouting.ts": "9fe98c073fb46ed4ac11f978373a20ca77a5442dc718de6a87ce2a0cbb59fb29",
+    "client/src/mobile/screens/dashboard/MDashboard.tsx": "dbdbb550b983647221769bd91929015c299d2f7619d4bd8b696adfdf9511e611",
+    "client/src/pages/DashboardPage.tsx": "5ab92138e25285674839d678d052cc54d970c744c19b6ee202e4fa3e067b96d2",
+    "client/src/pages/dashboard/TripSearchFeedback.test.tsx": "db1f4dab50bd06debb3a79011e3641b3597878b3c4a638d543728cd66693d264",
+    "client/src/pages/dashboard/TripSearchFeedback.tsx": "563cce7d12519189530e9705cb87829f3f6c969685d18ee4e67ad4d73e71b002",
+    "client/tests/unit/mobile/dashboard/MDashboard.test.tsx": "bed1f8d635b41aa69ca46557689f98d18a21b84342eae6b25a69d9aa426ceb9f",
+    "family-shared/src/i18n/en/dashboard.ts": "455137deb6b61687ca6f5d291fb29f08e680418578a275a959f3b1d8b93f560e",
+    "scripts/backend/build_trip_discovery_app328.py": "a6b42169b1cc906bd5fbfd70429f226ac879d5fc81a483eed54cb82af862d0b6",
+    "shared/src/i18n/en/dashboard.ts": "ecd5b3cbec006cf8499ce64bfbee62b64ff753fd98a7f8cb1f8a1e22ad5776e5",
+    "supabase/tests/trip_discovery_app328_qualification.py": "073b61ee0f59eff6f4770e66562cf6fb00b0d6adb54b9d963f33f3ae32087748"
+  },
+  "validation_logs": {
+    "initial_UI_selection": {
+      "path": "/private/tmp/trip-discovery-app328-unit.log",
+      "sha256": "e1fb635395822f0d71b467564a0b09a4f7d1b4eb4e97a36790f820bdf8ed24fd"
+    },
+    "SDK_selection": {
+      "path": "/private/tmp/trip-discovery-app328-boundary-tests.log",
+      "sha256": "28d051442cc0a4cb95dd2bb8f52f40b83a3dae6d5c55bc7d6ad0e8a6b82af396"
+    },
+    "routing_and_phone_selection": {
+      "path": "/private/tmp/trip-discovery-app328-routing-tests.log",
+      "sha256": "ec8b7595a012d69f0751441973962c34fa697ba70e1f228c9017958b6b5d890b"
+    },
+    "client_TypeScript": {
+      "path": "/private/tmp/trip-discovery-app328-ts.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "UI_lint": {
+      "path": "/private/tmp/trip-discovery-app328-lint.json",
+      "sha256": "1c2d4e19b4d0dff65ae54c85bf7c5ee425bd2115dd870745bd9c36587922f3c8"
+    },
+    "SDK_lint": {
+      "path": "/private/tmp/trip-discovery-app328-boundary-lint.json",
+      "sha256": "c5047bc5033e797f867189aa10cb3d4fe5ec8c796074a250380d9379e4c15dc7"
+    },
+    "routing_lint": {
+      "path": "/private/tmp/trip-discovery-app328-routing-lint.json",
+      "sha256": "73231b5f033c9fa911777cf53da96c1a588981e6d5f03be3361dff9cbf74a73b"
+    },
+    "browser": {
+      "path": "/private/tmp/family-trip-discovery-app328-site-4d46838ca9600d42/browser.log",
+      "sha256": "ec95bda5ec0a2b538048d41faa02db59c4d40005c227bf80907eb01cd87b12c8"
+    },
+    "build": {
+      "path": "/private/tmp/family-trip-discovery-app328-build-a080eae38ecb7168/build.log",
+      "sha256": "26f7250a41224817122a23d1b4a37d317a9aa777ea33aa215141797bca18f01d"
+    },
+    "dry_run": {
+      "path": "/private/tmp/family-trip-discovery-app328-build-a080eae38ecb7168/cloudflare-dry-run.log",
+      "sha256": "e737c0417a01b17b12dc167f9a4b118b7256952841984adbebad3f93aa78062b"
+    }
+  },
+  "limits": [
+    "Exact local loopback compiled desktop and touch-phone browser emulation over synthetic schema328 services; no physical-device/native or hosted production acceptance.",
+    "Service workers are blocked and external map/weather/rate dependencies are denied. This does not requalify offline shell delivery, update banners, live provider traffic or every financial/booking flow.",
+    "A competing reviewed header save can legitimately cause a read-only retry. Acceptance requires a newer people generation and ready canonical roster with no command/replay; early loading header text alone is not treated as mixed-bundle publication.",
+    "Recorded unit selections overlap. Earlier compiled runs remain unpromoted: two exposed missing SDK/global-routing integration, and the others stopped on test expectations/selectors for fresh read retry, duplicate owner labels the phone-specific title presentation or a qualification-only SQL-count typo. Each earlier disposable fixture cleaned up.",
+    "All 22 temporary application grants and all synthetic sessions are retired; exact closed328 catalogue restored and pre-existing containers preserved. No new hosted DB/Auth/Storage/Edge change, source publication, Cloudflare upload/activation, public share or native admission."
+  ],
+  "hosted_calls": false,
+  "production_changed": false,
+  "execution_ready": false,
+  "exact_compiled_website_qualified": true,
+  "next": "B05c5: qualify public sharing and Trip invitation compatibility against the existing Family identity, visibility, session and retained-work model. B05c6 combined lifecycle/governance and B05d fresh recovery/coordinated rollout remain before B06. Production remains last-qualified schema306; migrations307-328 are staged only. TREK v5.2.2/native remains deferred. No outside-chat action is needed now."
+}

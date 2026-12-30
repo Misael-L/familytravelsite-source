@@ -1,0 +1,146 @@
+{
+  "format": "family.b05c3c2-complete-export20-reader327-local.v1",
+  "date": "2026-12-10",
+  "unit": "B05c3c2",
+  "status": "local_tested",
+  "source_commit": "0e6afc3462f7647ef29cf3fdd0606eb1c7b679ca",
+  "local_schema": 327,
+  "production_last_qualified_schema": 306,
+  "architecture": {
+    "reader": "Strict complete20 and predecessor graph validation; exact seven projections, policy, row counts, requester identities, references, retained assets and canonical original digests. Detached19 is used only for previous graph validation; returned20 evidence and delivered original bytes are untouched and immutable.",
+    "transport": "Fixed request_family_trip_metadata_export_v1 only, selected-but-unqualified refusal before Auth/I/O, no mutating retry or predecessor fallback. Download validates original UTF-8 bytes, bound size/SHA/counts/requester and fresh server authorization before Blob delivery. Completed19 remains readable.",
+    "canonical_header_prerequisite": "Schema323 admitted scope version1.0 via JSONB numeric equality although typed retained fields reconstruct version1. Schema327 tightens scope encoding and adds a private typed-intent SHA helper plus journal CHECK. Preflight refuses unreconstructable existing history without rewriting it; the constraint fences an already-validated in-flight legacy writer at its eventual insert.",
+    "return": "Closed header admission, exact source/authority/checkpoint/constraint and unchanged immutable originals are required. Successful unused return restores326; any added original requires roll forward. No original or file data is removed.",
+    "admission": "Local127.0.0.1:58071 web profile only, native off. No hosted request/editor admission or new persistent application grants; eight temporary fixture RPC grants retired."
+  },
+  "validation": {
+    "client_tests": 395,
+    "client_test_files": 11,
+    "backend_tests": 46,
+    "genuine_service_and_SQL_checks": 17,
+    "checks": [
+      "exact326_static_only_and_new_request_closed",
+      "unreconstructable_legacy_original_refuses_install_without_rewriting_history",
+      "validator_source_and_authority_drift_refuse_install",
+      "forward_failure_preserves_exact326",
+      "canonical_install_preserves_existing_originals_and_Trip_rows",
+      "return_failure_source_constraint_and_checkpoint_drift_preserve327",
+      "unused_return_restores_exact326_and_existing_history",
+      "old_already_validated_HTTP_writer_cannot_cross_new_constraint",
+      "new_noncanonical_HTTP_scope_rejected_before_any_write",
+      "real_export20_preserves_current_private_cover_and_deselected_Trash_originals",
+      "genuine_SDK_Auth_Edge_Storage20_delivery_and_recovery",
+      "uncertain_request_queues_one20_job_without_older_fallback",
+      "all_synthetic_Auth_sessions_retired",
+      "all_eight_fixture_grants_retired_and_closed_catalog_restored",
+      "used_header_originals_require_roll_forward",
+      "security_advisors_add_no_findings",
+      "frozen_sources_and_retained_source_metadata_unchanged"
+    ],
+    "reader": {
+      "complete": true,
+      "source_test": "familyTripMetadataExport.live.test.ts",
+      "real_HTTP_calls": 24,
+      "delivered_files": 5,
+      "checks": [
+        "owner_exact_original_bytes_and_full20_graph",
+        "header_cover_originals_and_retained_Trash_metadata",
+        "requests_off_download_allowed",
+        "server_revocation_blocks_after_Storage",
+        "fresh_session_recovers_same_artifact",
+        "peer_cannot_download_owner_originals",
+        "peer_exact_original_bytes",
+        "lost_reply_queues_once_without_fallback",
+        "legacy19_original_bytes_remain_readable"
+      ],
+      "exact_compiled_artifact": false,
+      "ordinary_settings_UI_qualified": false,
+      "hosted_calls": false,
+      "signer_topology_mapping": "Docker proxy origin to owned loopback only; token, path, query, digest and artifact bytes unchanged"
+    },
+    "client_TypeScript": true,
+    "client_TypeScript_heap_MiB": 12288,
+    "backend_TypeScript": true,
+    "lint_errors": 0,
+    "lint_warnings": 36,
+    "carryover_verified": true,
+    "security_advisors_before": 1,
+    "security_advisors_after": 1,
+    "new_application_grants": 0,
+    "temporary_fixture_grants": 8,
+    "temporary_fixture_grants_retired": true,
+    "synthetic_private_sessions_remaining": 0,
+    "protected_containers": 286,
+    "cleanup_complete": true,
+    "frozen_sources_unchanged": true,
+    "private_source_scan_hits": 0
+  },
+  "source_sha256": {
+    "client/src/integrations/family/familyRemovalExport.ts": "709920ef367ceb6598babf21bf91472095863fe772a3139a7a209bc3245c1a52",
+    "client/src/integrations/family/familyRemovalExportHook.test.tsx": "2cd80dfafd485c06f457096092adbe0f89cb91f4981f14c083da049d7885adfc",
+    "client/src/integrations/family/familyTripMetadataExport.live.test.ts": "a1118ad8b26a84d7ed335065feb0297accb6153b2c874c5f0d12d6c5f4b81ce3",
+    "client/src/integrations/family/familyTripMetadataExportDownload.test.ts": "ea65a4d04a066e0f5640807440be200536a19c058ca4aab92210b16efccbc603",
+    "client/src/integrations/family/legacy/pages/admin/useFamilyExport.ts": "6a94c2aa148cf0f8f3b95b73990b9e5be579fb2266aa28b2fe6f2258aadf9612",
+    "client/src/integrations/family/tripMetadataExport.test.ts": "51803d8312720d221508ad5ddb5e4a0578d4147dc7d2446d8eccbd12b04874b0",
+    "client/src/integrations/family/tripMetadataExport.ts": "17efb5efde6d8d701f766e0f1a13d45c5329b5f17eacfb766d9d92faa9659f62",
+    "client/src/integrations/family/tripMetadataExportSchema.ts": "8940e4ca54ade04b0be1e71330b7a41c5bc578b44be22f66d8a4eb98f4d513ac",
+    "client/tests/fixtures/familyTripMetadataExport326.json": "14e3c79b17ec7aa49e4b2d321370e59d1bc8b9ebb4f10be6ef2050ba09cf3142",
+    "docs/family-backend-carryover.json": "7036f0965fdf7877e6cd5a78574ad0cbab0a0002ded077775214834dcef50833",
+    "family-backend/src/data/supabase/expenseRemovalExportRpc.ts": "49d3d71043267ae5f9150914f47950b8118c006ad040ee11db8579cd8f14efb5",
+    "family-backend/tests/expenseRemovalExportRpc.test.ts": "6405016ec539904f0f7ab3a6813c5297d9b865ad61a8b65e66b22cdfa15327ff",
+    "supabase/migrations/20261210080444_family_canonical_header_scope.sql": "b2a88c50dff88038393395c96329d8724ed174660898b891da025bcf268cfc53",
+    "supabase/rollback_family_canonical_header_scope.sql": "28a875767fa8693e4f43ff3a05a660e3737df9acb7e1107434b7802146d736c5",
+    "supabase/tests/trip_metadata_export_reader327_qualification.py": "7b9d783a80209d047296aef786dbf186c4ebc6650766db2c4dac9ce3375ed184"
+  },
+  "bundled_eszip_sha256": {
+    "dispatch-family-exports": "e207c9c2773c65f8e190524f2d2dcd533194d57dd2526d16f8c701ec3bc9bea8",
+    "get-family-export-download": "8d1865de42fc3ec1f00e1c4e45bb48787d7f54127fe5e82e900555860ef94d43"
+  },
+  "private_proof": {
+    "path": "/private/tmp/family-metadata-reader327-913a51cce01c6798/proof.json",
+    "sha256": "74dab3c73a03685cc002fc51170c2171967ca8eb540945f32aceee68f5599666"
+  },
+  "private_validation_logs": {
+    "client_regressions": {
+      "path": "/private/tmp/metadata-export20-client-regression327.log",
+      "sha256": "be955e98c24ac770df7deb61bffcd5456bd8200c2f3505c42cafe18c38f5e377"
+    },
+    "client_predecessor_compatibility": {
+      "path": "/private/tmp/metadata-export20-client-compat327.log",
+      "sha256": "90e5643fd580b78ababc9a656238bbdafb37ab313e3d29b6c98f285143244886"
+    },
+    "backend_regressions": {
+      "path": "/private/tmp/metadata-export20-backend-tests327.log",
+      "sha256": "94d092d81e28cbc5e074d95d69ab94cf8fdcb229923a94e2c30e37a9016b1cf7"
+    },
+    "client_TypeScript": {
+      "path": "/private/tmp/metadata-export20-client-ts327.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "backend_TypeScript": {
+      "path": "/private/tmp/metadata-export20-backend-ts327.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lint": {
+      "path": "/private/tmp/metadata-export20-lint327.json",
+      "sha256": "82cbe957e1fc04a0e3e4b3e08ffc0c4f8aff47ce858c4ca923ce0b1d8b6c290a"
+    },
+    "carryover": {
+      "path": "/private/tmp/metadata-export20-carryover327.log",
+      "sha256": "5ffe106e4f512a1867c89464b45a912b15e0fd04823fb3559f8d56dbb4aac017"
+    }
+  },
+  "limits": [
+    "Uses genuine owned synthetic Auth/TOTP/REST/export workers/Storage with website reader and download modules. Does not qualify the exact compiled Settings UI or native shell.",
+    "Files Trash setup is controlled typed SQL integrity setup, not qualification of a new Files writer.",
+    "Completed local326 proof remains historical; schema327 proof binds the final reader and corrected migration/return sources.",
+    "No hosted calls, source publication, production QA, Supabase migration application or Cloudflare activation."
+  ],
+  "hosted_calls": false,
+  "production_changed": false,
+  "execution_ready": false,
+  "exact_compiled_website_qualified": false,
+  "website_controls_enabled": false,
+  "next": "B05c3d reviewed desktop/phone header and cover editors plus retained-original recovery; then B05c3e exact compiled/genuine combined acceptance. B05c4-c6/B05d before B06; TREK v5.2.2/native work deferred.",
+  "private_source_scan": "/private/tmp/family-metadata-reader327-source-scan.json"
+}

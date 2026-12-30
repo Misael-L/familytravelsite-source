@@ -1,0 +1,114 @@
+{
+  "format": "family.current343-recovered9-dispatcher21-local-qualification.v1",
+  "complete": true,
+  "observed_at": "2026-12-21T03:23:23.849818+00:00",
+  "source_commit": "9918129d153f383271d32b64daae3eec9067271f",
+  "qualified_source_files": 855,
+  "qualified_source_manifest": {
+    "path": "/private/tmp/family-current343-dispatcher21-e511165198e3/qualified-source.json",
+    "sha256": "15f7be1b3ebd9310c14047cbabeceb6e0da7a67d194c8df05e1b0ebea1ccdd03"
+  },
+  "changed_source_files": [
+    "scripts/backend/governance343_providers.py",
+    "scripts/backend/governance343_recovered9_dispatcher21.test.py",
+    "scripts/backend/governance343_source_reads.test.py",
+    "supabase/tests/governance343_provider_return_qualification.py",
+    "supabase/tests/governance343_recovered9_dispatcher21_qualification.py"
+  ],
+  "unit_tests": 166,
+  "unit_suites": 5,
+  "unit_results": {
+    "path": "/private/tmp/family-recovered9-dispatcher21-a1289de1fa90/qualified-unit-results.json",
+    "sha256": "0be45c7bb8f66c9de8d7fde197f79fd722b5249cc07d2e265f156842bdcc3c91"
+  },
+  "source_reader_stress_repetitions": 100,
+  "test_fixture_race_corrected": true,
+  "managed_rehearsals": [
+    {
+      "mode": "normal",
+      "passed": true,
+      "stage": "/private/tmp/family-governance345-qa-auth-resume343-1f233b8305c2751e",
+      "elapsed_seconds": 169.80850308435038,
+      "proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-1f233b8305c2751e/proof.json",
+        "sha256": "20a9c2b136bdb3b621eff6e5db913eaa688f6da13b850a2d0d417abda69deef8"
+      },
+      "cleanup_complete": true,
+      "protected_containers_preserved": true,
+      "provider_proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-1f233b8305c2751e/known/provider-return/proof.json",
+        "sha256": "858e3511af98058d56431f68454da7b60d644ce75b3a0812ba1fef7c0e06ca56"
+      }
+    },
+    {
+      "mode": "lost-restore",
+      "passed": true,
+      "stage": "/private/tmp/family-governance345-qa-auth-resume343-ab22d1f38c3a9cec",
+      "elapsed_seconds": 180.71833025012165,
+      "proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-ab22d1f38c3a9cec/proof.json",
+        "sha256": "2e5f933a58ba05d864b3c9e08e0ada9cdece7b024b0955572a869ecb8898bf73"
+      },
+      "cleanup_complete": true,
+      "protected_containers_preserved": true,
+      "provider_proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-ab22d1f38c3a9cec/known/provider-return/proof.json",
+        "sha256": "5f17db918127575963bb2e35aa716911fc8cb8395a31feecd0b6730b737a1d5e"
+      }
+    },
+    {
+      "mode": "partial-runtime",
+      "passed": true,
+      "stage": "/private/tmp/family-governance345-qa-auth-resume343-85d45d0b7d518eb2",
+      "elapsed_seconds": 156.7087192912586,
+      "proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-85d45d0b7d518eb2/proof.json",
+        "sha256": "db40107c26e513d2402ad5bbaeb2f1eb819a31eff1c165c66c007be526b3a5dd"
+      },
+      "cleanup_complete": true,
+      "protected_containers_preserved": true,
+      "provider_proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-85d45d0b7d518eb2/known/provider-return/proof.json",
+        "sha256": "5197d456d1346ae1ff88238fa86099a6221f9eddfeff09adbb11f383cb00d025"
+      }
+    }
+  ],
+  "entry": "recovered20-v9-d21",
+  "retained_and_public_version": 9,
+  "dispatcher_version": 21,
+  "raw_provider_image_matches_sealed_normal_return": true,
+  "five_retained_uploads_forbidden": true,
+  "raw_timestamps_preserved": true,
+  "legacy_v3_v5_v7_v9_guards_preserved": true,
+  "max_read_workers": 3,
+  "readback_protocol": "metadata/body/metadata",
+  "source_read_performance": {
+    "path": "/private/tmp/family-recovered9-dispatcher21-a1289de1fa90/source-read-performance.json",
+    "sha256": "ac4aa84fefc587d127dc97c27ed0abc02b1888db24ab0a864df5010cd9bf351c"
+  },
+  "source_read_performance_prior_measurement": true,
+  "all_timing_guards_unchanged": true,
+  "source_private_scan": {
+    "path": "/private/tmp/family-recovered9-dispatcher21-a1289de1fa90/code-scan-verification.json",
+    "sha256": "29a5497158e36a81bf2e5b262956bdcd0078c8c6021b309e77ba5c042bb8cbcd"
+  },
+  "recovery_freshness": {
+    "path": "/private/tmp/family-current343-dispatcher21-e511165198e3/recovery-freshness.json",
+    "sha256": "de39106740a1d1653cc25c50661c834ec0cd9bf9efd851e2e60093531dae6e5c"
+  },
+  "candidate": {
+    "path": "/private/tmp/family-current343-dispatcher21-e511165198e3/frozen-artifact-verification.json",
+    "sha256": "77242673fa8eea00fa97c3e147bdb3b9a603cc7365a5288a3cde2515ed2fc92e"
+  },
+  "compatibility": {
+    "path": "/private/tmp/family-current343-dispatcher21-e511165198e3/compatibility-recovery.json",
+    "sha256": "4fc97554aca822edb1feaca3dd564b184acbaa7d52608337157a5d464138a1f9"
+  },
+  "private_stage": "/private/tmp/family-current343-dispatcher21-e511165198e3",
+  "actual_hosted_product_flows": 0,
+  "hosted_configuration_changes": 0,
+  "source_published": false,
+  "production_activation": false,
+  "execution_ready": false,
+  "next": "B05d3c4c2b: bind the explicitly qualified retained9/dispatcher21 entry and unchanged3863-asset candidate to one fresh action/nonce/process and approved private source/test/proof checkpoint. Refresh owner/Auth, native/provider/Cloudflare/health facts and saved recovery freshness under its original six-hour snapshot limit. Require1800 seconds of Workers/Access grant runway at start; use only the normal vendor refresh flow. Preserve40/60 API/re-pause budgets,600/300/120 original/credential/independent-return limits,100-second SQL opening reserve, exact raw metadata and source checks, five retained upload prohibitions and non-replay guards. Run four protected-preview cohorts/fourteen flows, restore the prior preview and verify normal service and complete QA retirement before source publication or production activation. Consumed8fb84586 and its first failed return remain failed. TREK v5.2.2 stays deferred."
+}

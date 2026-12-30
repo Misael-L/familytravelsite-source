@@ -1,0 +1,142 @@
+{
+  "format": "family.b05d3c4c2b.metadata-readbacks345-local.v1",
+  "unit": "B05d3c4c2b",
+  "parent": "B05d3c4c2",
+  "unit_complete": false,
+  "component": "canonical_metadata_readbacks",
+  "component_status": "local_tested",
+  "source_commit": "a8f665bf7f891dcd2b9c277186734b7bde9506f3",
+  "date": "2026-12-12",
+  "verification": {
+    "focused_tests": 86,
+    "new_reader_tests": 20,
+    "existing_people_tests": 43,
+    "existing_product_tests": 23,
+    "owned_SQL_checks": 13,
+    "canonical_originals": 12,
+    "unmodified_ack_helpers": {
+      "header": {
+        "migration": "20261210043657_family_observed_trip_header.sql",
+        "helper_sha256": "ab1fe4a6770f9913fa281ccd87f062af3906c2db53748438010c078ef8cb0df9",
+        "migration_sha256": "096aeb599d3ecc8a5f2d2eac8850e44373ad33cb5c72601c962d7410a2933af9"
+      },
+      "guest": {
+        "migration": "20261209202251_family_observed_trip_guest_commands.sql",
+        "helper_sha256": "12a02dc66a7c88764f26aa3265bcf9b89128a87c184ab64d9c0054d7a38cff97",
+        "migration_sha256": "55303bc516c850534e5c81265a9634261a5a57bc8bab588f2d46d0775d2b3e69"
+      },
+      "owner": {
+        "migration": "20261209203731_family_observed_trip_ownership.sql",
+        "helper_sha256": "bbb09588de53f195dd6fc2b9f67222f83a0af1c04f0a8775a1d247399f2d80e0",
+        "migration_sha256": "cabe8175d422ed40a665bc2a255f51e743bd72d41b77994fda4403bdd2f75245"
+      },
+      "membership": {
+        "migration": "20261209200513_family_observed_trip_participation.sql",
+        "helper_sha256": "39f06648cc3854c013c46131142138b36e976ca0e9916036ae51be6159b6c3cb",
+        "migration_sha256": "b001d4a40c8f8b93157cc6326a1ac55da28521575fc1998e4356410242ba2716"
+      }
+    },
+    "original_undated_days": 6,
+    "source_sha256": {
+      "scripts/backend/governance345_metadata_readbacks.py": "9db4661c731d997601c51dfae1efd8ec39f0b9adc25d1e64b6492530f6e64450",
+      "scripts/backend/governance345_metadata_readbacks.test.py": "7dbc41d3f5f60e890a48e905fb713b56dbc3ca6b7be879c2a5ca65e7a71842f2",
+      "supabase/tests/governance345_metadata_readback_qualification.py": "7fa86b72092ad4b0b0a18e946b9cd95b93dc314eb0ead01c2b8bc39823f9583d"
+    },
+    "reader_source_closure_sha256": {
+      "scripts/backend/governance345_metadata_readbacks.py": "9db4661c731d997601c51dfae1efd8ec39f0b9adc25d1e64b6492530f6e64450",
+      "scripts/backend/governance345_native_sessions.py": "cccd02bb30a1c8f317ac193d659271ad715fa7cca2aef2a752ae62d2093a8eae",
+      "scripts/backend/psql_channel.py": "1154755d80c591710c714e04c1db7001397ceabbef9961d0cdd02e59bb32ec3c",
+      "scripts/backend/governance345_qa_auth.py": "9005d95134f64d0fce068fb1a889a42cafed66f9834a9490409839f37fe2ad6a",
+      "scripts/backend/release_admission.py": "01f03f4195140cb2265a12be5883ad0a320ca16de9faeccc357866bd15310327",
+      "scripts/backend/release_journal.py": "f53cd70b853143a00c90124317e09c605fb7d8b95cb43005ab7d71542ae7d009",
+      "scripts/family/channel_protocol.py": "b62d6222ac972b1bfec7e8955c9ebe549b801597fd365c34e3d4dae157e2f3e0",
+      "scripts/backend/governance345_product_people.py": "c3ce0802725f30080bd76230a2f5f8934bfdca5a0252fa668ca1c60adac6f406",
+      "scripts/backend/governance345_product_browser.py": "21b9816f112eef2b7da661acc9a9af00551b87c84a517698cdb5d6c0e2c6cbc9",
+      "scripts/backend/governance345_product_health.py": "2d5e17fe995169c260312508597c77994ed72358de265f55078187ca23029193",
+      "scripts/backend/governance345_reopen.py": "2d39bef279c1283581113221ce5c7d5791a80a9bf2bc24f369a370fc354aeee6",
+      "scripts/backend/governance345_transition.py": "2af6c35ff4493a70bc8b32ea5fc31e67ddc2ce48b164f6103901439799364885",
+      "scripts/backend/release249_catalog.py": "40245477db7cb5773514bef3baac008a2ddd90d01681ad2c9a3fbd4dae1fd019",
+      "scripts/backend/governance345_edges.py": "03affd848d802e505c09be46b1874dbca766f450c50f20b68614e5b18b28f037"
+    },
+    "proof": {
+      "path": "/private/tmp/family-governance345-metadata-readbacks-282b8699fde4d6ce/run-qualified/qualification-proof.json",
+      "sha256": "3ed61aa22419b8949f8ab87f34f45972c1476d44c9e6aa9aa8b09dbe155694da"
+    },
+    "retained_synthetic_fixture_sha256": {
+      "producer/prepared.json": "3b153416cbda1a4dda9d61261f94146feb99a51538fbba467122ee0ddc105d50",
+      "browser-proof.json": "f5b42a0c94d1a588b198b36d5720f7f9bb63ad129d892ba48004539b276f9f3b",
+      "readback.json": "8f0ef2c75e1e1d13601212b26bb1dbc0b33743e8aceac1cb14ec13e49843d33d"
+    },
+    "previous_operator_sources_compared": 195,
+    "previous_operator_sources_unchanged": 194,
+    "previously_reviewed_changed_driver_unchanged_this_unit": true,
+    "previous_driver_hooks_files_exact": 7,
+    "syntax_and_diff_checks": true
+  },
+  "behavior": {
+    "native_baseline_captured_privately": true,
+    "two_exact_nonce_bound_fixed_QA_Trips": true,
+    "scoped_eligible_read_only_snapshots": true,
+    "foreign_or_moved_Trip_emits_no_private_projections": true,
+    "Auth_emails_hashed": true,
+    "exact_original_request_JSONB_hashes_and_acknowledgements": true,
+    "same_name_guest_identity_preserved": true,
+    "attendance_distinct_from_Family_role_and_ownership": true,
+    "roster_identity_preserved": true,
+    "currency_and_six_original_undated_days_preserved": true,
+    "distinct_current_profile_sessions_required": true,
+    "unexpected_responsibility_target_sessions_refused": true,
+    "Reader_requires_actual_verified_native_TLS": true,
+    "Reader_binds_source_Target_and_run": true,
+    "concurrent_or_repeated_capture_refused": true,
+    "owned_channel_and_credential_retired": true,
+    "no_automatic_retry_or_release_admission": true
+  },
+  "qualification": {
+    "typed_minimal_SQL_fixture": true,
+    "full_schema345_restored": false,
+    "recorded_synthetic_browser_commands": true,
+    "real_canonical_ack_helper_bodies": true,
+    "product_writers_executed": false,
+    "current_ordinary_Trip_App": false,
+    "actual_hosted_Auth": false,
+    "actual_managed_native_TLS": false,
+    "PostgreSQL_image": "sha256:7f9767b254b1c1fbb6621fa2224d1a7dc11b9d149c554ea749643bb1d921559f",
+    "owned_PostgreSQL_network_disabled": true,
+    "owned_PostgreSQL_memory_limit_bytes": 536870912,
+    "owned_PostgreSQL_persistent_volume": false,
+    "owned_container_removed": true,
+    "all_retained_containers_preserved": 286,
+    "all_retained_volumes_preserved": 141,
+    "cleanup_complete": true
+  },
+  "source_review": {
+    "files": 3,
+    "raw_findings": 0,
+    "read_errors": 0,
+    "escapes": 0,
+    "scan_rules_unchanged": true,
+    "source_publication_admitted": false
+  },
+  "actions": {
+    "hosted_queries_or_writes": false,
+    "Supabase_migrations": false,
+    "hosted_QA_Auth_reactivation": false,
+    "Access_mutations": false,
+    "Worker_upload_or_activation": false,
+    "website_bytes_changed": false,
+    "source_published": false
+  },
+  "limits": [
+    "This qualifies canonical readback collection and domain validation locally. It does not qualify the current ordinary metadata/people App, actual hosted Auth, native managed TLS or a release.",
+    "The disposable typed fixture uses recorded synthetic browser commands and seeded canonical histories. It executes four unmodified acknowledgement helpers, not product command writers, and does not restore the full345 schema.",
+    "The production Reader requires a pinned verify-full native Target, actual TLS and its own preceding baseline capture. Those managed connections remain for the coordinated window.",
+    "The195 prior operator files remain at their preceding checkpoint bytes:194 match the original binding; the one previously reviewed driver matches its last committed hooks version. No website/runtime or schema source changed in this unit."
+  ],
+  "managed_browser_acceptance": false,
+  "managed_product_acceptance": false,
+  "source_publication_admitted": false,
+  "execution_ready": false,
+  "user_outside_chat_action_needed": false,
+  "next": "B05d3c4c2b: connect the locally qualified canonical metadata readbacks to complete current-source ordinary metadata/people App acceptance using the managed transport, session observer and driver/native hooks. Preserve the local-only positive verifiers; the new collector does not admit a release. Add cover/provider, sharing/participant and uncertain-recovery producers with exact source/artifact/session bindings. Then B05d3c4c3 qualifies the coordinated hosted backend and protected-preview product flows. Reobserve native/provider/owner preimages and decide recovery freshness before the hosted306-to345 window. Publication/production stays B05d3d; final live normal-access/health/QA retirement stays B05d3e. Keep345 candidates inactive and TREK v5.2.2/native deferred. No outside-chat action is needed for the next implementation."
+}

@@ -1,0 +1,212 @@
+{
+  "format": "family.b05c5c2a-public-trip-http332-local.v1",
+  "unit": "B05c5c2a",
+  "date": "2026-12-10",
+  "status": "local_tested",
+  "source_commit": "533c085427876ed1bfa1f17bc9e6f3dc24ac9a10",
+  "local_schema": 332,
+  "production_schema_last_qualified": 306,
+  "new_migrations": 1,
+  "new_business_tables": 0,
+  "new_functions": 2,
+  "migration": "supabase/migrations/20261210150220_family_public_trip_delivery.sql",
+  "rollback": "supabase/rollback_family_public_trip_delivery.sql",
+  "source_sha256": {
+    "client/src/integrations/family/publicTripReader.test.ts": "4bdf18293c765e23a2bba211dced57e8d1a72f620d0306e46603326c66ce7edf",
+    "client/src/integrations/family/publicTripReader.ts": "099e7fb988d5a96ddc9c99802f35e4b7247c747a1ec1e1059bcc6fc04404d669",
+    "supabase/config.toml": "c6a65d2bbc64f1ffce829b616d4ea182d739a8cbb659ce746161cd5e21837b57",
+    "supabase/functions/public-trip/bytes.ts": "0f4f776cfe15b0ec5fe459ff57bc65ff5d893ce95455694f172cdf90ad2d0d65",
+    "supabase/functions/public-trip/handler.test.ts": "61af0fbbe6083941fdb41aa71ab5e14efac0fa50b890b4901d457d4896fd5ae2",
+    "supabase/functions/public-trip/handler.ts": "0c44177ef073b97ad64438706b47b817b626f86d1285694df735c28d3b7180ab",
+    "supabase/functions/public-trip/index.ts": "c0607b229c53375f780447502376f592bb32efb88dc4e08894719b87b69c1a6e",
+    "supabase/functions/public-trip/projection.ts": "b20a7456fcd48b36e4ccc82e0c86c6c4089fa3bc6c5ae134244368f0fc5da4d5",
+    "supabase/functions/public-trip/test-fixtures/projection.json": "1447d7822972c299d47c10b62d4ed4caab1c74118dac9b7fa9665c5c82d89b09",
+    "supabase/functions/public-trip/webp.ts": "5022e1b9de3bf0ef3c09366a9300aaaf5ab13fda4f1c229c8b599ac34627f20b",
+    "supabase/migrations/20261210150220_family_public_trip_delivery.sql": "a7f187aa21f215c317b561e9bbc48e031b49c00e9d0d47f5e626456b1a4cc706",
+    "supabase/rollback_family_public_trip_delivery.sql": "00bb3b24ccefd0c7a8d2d12749d44a984bd33eaf98117f1e5a9439c824681c56",
+    "supabase/tests/public_trip332_images.mjs": "3018109107c50fd9e214a7dd474eba82f879f030dafd2936d22f6cc0d6b4d694",
+    "supabase/tests/public_trip_http332_qualification.py": "075d0b8fc3b7f0c78002c9b70010f8bb992b0dee01925fe46faccfb66cf63225"
+  },
+  "predecessor_evidence": {
+    "path": "/Users/Misael/.codex/worktrees/family-fx-export-recovery/FamilyTravelSite/docs/family-integration/evidence/trek-521/b05c5c1-public-trip-projection331-local.json",
+    "sha256": "8c501f91c51eefbbfbc0a24dcf1fe2da3829ec0d4aa148a6d31ec54c45bca447"
+  },
+  "implementation": [
+    "Two additive service-only stable reads bind the sanitized331 document to a coherent Trip revision and cheaply recheck current capability eligibility/revision before publication. No new business table, browser SQL grant, copied sharing data or predecessor RPC fallback.",
+    "A default-closed Edge worker accepts only a bounded canonical raw public-read secret in an exact JSON POST body. It hashes internally; exported digests, invitation secrets, malformed inputs, query parameters, extra fields and unsupported methods do not authorize public reads. Responses are no-store/private, nosniff, no-referrer and credential-free CORS.",
+    "A single explicit public document validator checks allowed field sets, types, references, limits and all seven permission flags. It is shared by the Edge boundary and a memory-only guest reader that omits credentials, SDK user sessions, offline/private caches and mutation paths. Source/screen changes and retirement withhold in-flight bytes.",
+    "Media accepts only a service-selected current registered cover or approved catalog hero derivative. Source size, MIME and SHA256 are verified. Private covers use the authenticated Storage renderer with fixed1200px bounds, quality80 and explicit WebP. Static WebP chunks are rebuilt without EXIF/XMP/ICC metadata. A fresh SQL descriptor check after retrieval/rendering rejects revocation or changed selection before bytes publish. Private originals, paths, service credentials and signed URLs are never returned.",
+    "The worker bounds request bytes to1024, public JSON to4MiB, static WebP to1MiB, concurrent resident operations to3 and operation lifetime to15seconds. This is per worker, not a claim of distributed rate limiting.",
+    "A source/owner/ACL/configuration-checked reverse drops only the two additive functions, preserves all retained rows and exactly restores331. Failed forward/reverse transactions and authority drift refuse atomically."
+  ],
+  "validation": {
+    "focused_Edge_tests": 24,
+    "focused_guest_reader_tests": 21,
+    "actual_service_checks": 35,
+    "checks": [
+      "local_engine_time_zone_reference_is_complete",
+      "exact331_has_no_original_Auth_or_Family_rows",
+      "failed_forward_is_atomic",
+      "failed_return_is_atomic",
+      "return_refuses_authority_drift",
+      "return_restores_exact331",
+      "compiled_Edge_from_frozen_source_and_cached_pinned_SDK",
+      "default_hosted_profile_remains_closed",
+      "real_HTTP_uses_raw_public_capability_without_browser_auth",
+      "public_HTTP_exposes_no_digest_revision_private_ID_path_or_original",
+      "public_HTTP_preserves_undated_days_and_exact_money",
+      "anonymous_HTTP_does_not_make_SQL_projection_an_anonymous_RPC",
+      "HTTP_refuses_digest_without_publication",
+      "HTTP_refuses_invite_without_publication",
+      "HTTP_refuses_unknown_without_publication",
+      "HTTP_query_bounded",
+      "HTTP_large_bounded",
+      "HTTP_mime_bounded",
+      "HTTP_verb_bounded",
+      "HTTP_preflight_bounded",
+      "real_private_Storage_renderer_resizes_orients_and_strips_metadata",
+      "catalog_gateway_serves_only_verified_display_derivative",
+      "media_and_document_reads_mutate_no_retained_business_rows",
+      "all32_SQL_section_combinations_pass_actual_HTTP_contract",
+      "hidden_images_refuse_actual_HTTP_media",
+      "travel_only_boundary_retains_transport_stays_without_activities",
+      "real_child_change_during_HTTP_read_withholds_stale_document",
+      "real_revocation_after_render_withholds_inflight_image",
+      "revoked_link_cannot_reload_document_or_image",
+      "delegation_survives_issuer_browser_logout_without_public_session",
+      "temporary_writer_grants_retired_exact332_catalog_preserved",
+      "security_advisors_add_no_findings",
+      "return_after_HTTP_reads_preserves_all_retained_rows_and_exact331",
+      "HTTP_after_extension_return_refuses_without_predecessor_fallback",
+      "all_frozen_source_bytes_unchanged"
+    ],
+    "section_permission_combinations": 32,
+    "actual_compiled_Edge_runtime": true,
+    "actual_Auth_TOTP_REST_Storage_image_renderer": true,
+    "synthetic_only": true,
+    "actual_inflight_child_revision_and_link_revocation_checked": true,
+    "synthetic_sessions_remaining": 0,
+    "temporary_writer_grants_retired": 2,
+    "security_advisors_before": 1,
+    "security_advisors_after": 1,
+    "client_TypeScript": true,
+    "Edge_boundary_TypeScript": true,
+    "client_lint_errors": 0,
+    "client_lint_warnings": 0
+  },
+  "local_service_proof": {
+    "path": "/private/tmp/family-public-http332-e81f69578156a102/proof.json",
+    "sha256": "13c6121cd49f5d3e9db219f80a248f57826ef53ba1c0dfd5c671f7d9973831d8"
+  },
+  "renderer": {
+    "image": "sha256:89b5d64dff8c83eeb5aeaa199c5494a062680d9ac8cce7180c210807fe5a7bae",
+    "manifest": "sha256:6db046632f568931e165d61ce289382804f7bbce5b791db6fb6b8d4ace507378",
+    "local_only": true
+  },
+  "compiled_ESZip": {
+    "path": "/private/tmp/family-public-http332-e81f69578156a102/fixture/function/compiled/function.eszip",
+    "sha256": "f345dd3f92c36ee180956fc9a43c36c2ac8e061c96734e4d00cf8d6167df6d1e"
+  },
+  "decoded_images": {
+    "cover": {
+      "bytes": 1394,
+      "width": 600,
+      "height": 1200,
+      "metadata_stripped": true,
+      "decoded": true
+    },
+    "catalog": {
+      "bytes": 60,
+      "width": 3,
+      "height": 2,
+      "metadata_stripped": true,
+      "decoded": true
+    }
+  },
+  "validation_logs": {
+    "local_services": {
+      "path": "/private/tmp/public-trip332-live-f.log",
+      "sha256": "9a5b90f1e211fb762dbc85f76c52f802eff02bea8c087ac4a19f9b521040395a"
+    },
+    "Edge_tests": {
+      "path": "/private/tmp/public-trip332-unit-d.log",
+      "sha256": "6fc83a98238ff64b7f11482f4355cae09f82b7baff79663272b2fe9b927171c3"
+    },
+    "reader_tests": {
+      "path": "/private/tmp/public-trip332-client-tests-e.log",
+      "sha256": "10a1422aad98f73e154486da4d31d154775ab21e8ab71528c6baa961a662e0c5"
+    },
+    "client_TypeScript": {
+      "path": "/private/tmp/public-trip332-client-ts-e.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "Edge_TypeScript": {
+      "path": "/private/tmp/public-trip332-edge-ts-d.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "client_lint": {
+      "path": "/private/tmp/public-trip332-client-lint-e.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source_scan": {
+      "path": "/private/tmp/family-public-trip332-code-source-scan.json",
+      "sha256": "48fdb1fb76fcef82fa01f04d7afd4943f1eede347606a446a52b7aa21cd6dfbd"
+    }
+  },
+  "limits": [
+    "This qualifies the core HTTP/registered-media delivery and memory-only reader as B05c5c2a. B05c5c2 remains in progress: safe external-cover handling and the broader image-format/animation/cancellation cases remain B05c5c2b. No public website controls, full compiled desktop/phone presentation, service-worker/native/offline or hosted acceptance is claimed.",
+    "The genuine image proof covers an EXIF-oriented PNG private cover and a ready WebP catalog derivative. Its delivered bytes are independently decoded by Sharp. Animated WebP is refused; it is not an animation converter. Other registered source formats require their own real-renderer acceptance.",
+    "The worker and browser reader admit only the explicit synthetic local profile. Hosted Storage transformation availability, exact renderer output/configuration and deployed-source readiness remain rollout prerequisites. No new npm dependency was added. A current official imgproxy v3.31.0 image was downloaded and pinned for the disposable local renderer; all other official service images and the preserved hash-pinned SDK were cached. The old cached3.8 renderer failed PNG orientation; hosted renderer qualification remains mandatory.",
+    "Authorization is rechecked after retrieval, immediately before constructing the response. Already delivered public bytes cannot be recalled. No durable/public derived-media cache or private Storage mutation is introduced.",
+    "Earlier disposable attempts are unpromoted. They found test bootstrap/replacement duplication, macOS bind-mount xattr limitations, an obsolete imported SDK-cache location and implicit image-format negotiation. Their owned services were removed. The final source uses a small nonce-owned Docker volume with verified cleanup and explicit WebP rendering."
+  ],
+  "hosted_calls": false,
+  "production_changed": false,
+  "execution_ready": false,
+  "website_controls_enabled": false,
+  "cleanup_complete": true,
+  "media_volume_removed": true,
+  "next": "B05c5c2b: qualify the remaining registered image formats/animation and bounded cancellation, then implement separately restricted external-cover handling. Keep public controls closed until B05c5e and full compiled flows B05c5f. Continue with B05c5d same-Family invitations in the planned order after completing B05c5c, combined governance B05c6 and fresh recovery/coordinated rollout B05d before B06. TREK v5.2.2/native remains deferred.",
+  "earlier_unpromoted_attempts": [
+    {
+      "proof": {
+        "path": "/private/tmp/family-public-http332-7033f92bd30ce4e4/proof.json",
+        "sha256": "db987d5b91439864f01abe7b4ee00dffe2ff414e2a8e5165311d20ace38a2caf"
+      },
+      "cleanup_complete": true,
+      "reason": "Bootstrap Storage was replaced during the pinned233 restore, causing a duplicate image-service start."
+    },
+    {
+      "proof": {
+        "path": "/private/tmp/family-public-http332-e3269d939ff02051/proof.json",
+        "sha256": "f842c10a3093e09a80cfc1e2b22d21a22fafb35077f0299bf46d08778edd7b66"
+      },
+      "cleanup_complete": true,
+      "reason": "macOS shared bind mounts do not support the xattrs required by the official Storage file backend."
+    },
+    {
+      "proof": {
+        "path": "/private/tmp/family-public-http332-d40246c74099251a/proof.json",
+        "sha256": "d243dbccc5c6efd9b0336de4f2cdc3bbe0e35bf09ba58141d8bdfa68c2268493"
+      },
+      "cleanup_complete": true,
+      "reason": "The test imported the obsolete SDK-cache path by value before the preserved-input manifest repointed it."
+    },
+    {
+      "proof": {
+        "path": "/private/tmp/family-public-http332-8da11598625db524/proof.json",
+        "sha256": "8e9bd0c6abe6f51f7439ce2e09396ba3ded4449e663e762332786ccd083441fc"
+      },
+      "cleanup_complete": true,
+      "reason": "Implicit Accept-based image-format negotiation returned PNG. Explicit WebP output is now fixed in the worker."
+    },
+    {
+      "proof": {
+        "path": "/private/tmp/family-public-http332-e4af57e4bb161925/proof.json",
+        "sha256": "113d72662f9175ce3199964c84c311e5c253401576bf54ad010e0f907361f7a6"
+      },
+      "cleanup_complete": true,
+      "reason": "The old cached imgproxy3.8 renderer ignored PNG EXIF orientation. The same assertion passes on the explicitly pinned current3.31 renderer; no expectation was weakened."
+    }
+  ]
+}

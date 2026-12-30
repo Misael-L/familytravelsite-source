@@ -324,14 +324,13 @@ describe('P04aj actual cover picker ownership', () => {
 });
 
 describe('P04aj actual member dialog continuation ownership', () => {
-  it.each(changes)('late roster and directory reads do not populate after %s', async (change) => {
-    const data = deferred(roster()),
-      directory = deferred({ users: [{ id: 1300, username: 'Original directory' }] });
+  it.each(changes)('late roster reads do not populate after %s', async (change) => {
+    const data = deferred(roster());
     vi.spyOn(tripsApi, 'getMembers')
       .mockReturnValueOnce(data.promise)
       .mockResolvedValue({ owner: { id: 1202, username: 'Replacement' }, members: [] });
     const { authApi } = await import('../../api/client');
-    vi.spyOn(authApi, 'listUsers').mockReturnValueOnce(directory.promise).mockResolvedValue({ users: [] });
+    vi.spyOn(authApi, 'listUsers').mockResolvedValue({ users: [] });
     const o = memberOpts(),
       h = renderHook((p) => useTripMembers(p), { initialProps: o });
     if (change === 'other' || change === 'same')
@@ -345,10 +344,36 @@ describe('P04aj actual member dialog continuation ownership', () => {
     else h.unmount();
     await act(async () => {
       data.resolve(roster());
-      directory.resolve({ users: [{ id: 1300, username: 'Original directory' }] });
-      await Promise.all([data.promise, directory.promise]);
+      await data.promise;
     });
     expect(h.result.current.guests).toEqual([]);
+    expect(h.result.current.allUsers).toEqual([]);
+  });
+  it.each(changes)('a directory read already in flight cannot publish after %s', async (change) => {
+    const directory = deferred({ users: [{ id: 1300, username: 'Original directory' }] });
+    vi.spyOn(tripsApi, 'getMembers')
+      .mockResolvedValueOnce(roster())
+      .mockResolvedValue({ owner: { id: 1202, username: 'Replacement' }, members: [] });
+    const { authApi } = await import('../../api/client');
+    vi.spyOn(authApi, 'listUsers').mockReturnValueOnce(directory.promise).mockResolvedValue({ users: [] });
+    const o = memberOpts(),
+      h = renderHook((p) => useTripMembers(p), { initialProps: o });
+    // The old directory request must exist before changing its owner. A new
+    // Trip's first request is not a delayed response from its predecessor.
+    await waitFor(() => expect(authApi.listUsers).toHaveBeenCalledTimes(1));
+    if (change === 'other' || change === 'same')
+      await act(async () => {
+        await switchAccount(change === 'same');
+      });
+    else if (change === 'navigate') {
+      act(navigate);
+      h.rerender({ ...o, tripId: 102 });
+    } else if (change === 'close') h.rerender({ ...o, isOpen: false });
+    else h.unmount();
+    await act(async () => {
+      directory.resolve({ users: [{ id: 1300, username: 'Original directory' }] });
+      await directory.promise;
+    });
     expect(h.result.current.allUsers).toEqual([]);
   });
   it.each(['addGuest', 'removeGuest', 'remove', 'rename'] as const)(

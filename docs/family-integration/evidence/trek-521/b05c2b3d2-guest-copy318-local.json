@@ -1,0 +1,177 @@
+{
+  "format": "family.b05c2b3d2-guest-copy318-local.v1",
+  "date": "2026-12-09",
+  "status": "local_tested",
+  "scope": "Atomic guest-aware Copy with typed source/destination identity mapping, retained source management lineage, exact original retry/recovery and cancellation. Application admission and complete export/recovery remain subsequent work.",
+  "production": {
+    "changed": false,
+    "schema": 306,
+    "staged_migrations": [
+      307,
+      308,
+      309,
+      310,
+      311,
+      312,
+      313,
+      314,
+      315,
+      316,
+      317,
+      318
+    ],
+    "QA_reactivated": false,
+    "source_published": false,
+    "Cloudflare_activated": false,
+    "Edge_deployed": false
+  },
+  "decision": {
+    "selected": "A new strict v3 Copy command and typed identity subtype reusing the immutable existing copy/financial/planning/removal journal.",
+    "reason": "Reusing the retained parent and existing history FKs avoids duplicating financial journals or rewriting reviewed v2 originals. The legacy-named v2 parent stores one exact v3 command; its discriminator selects the version. Legacy public v2 validators and guest fence stay strict.",
+    "identities": "Family People, including unlinked children, retain canonical Person IDs. Each Trip guest receives a fresh destination Person and roster identity, even for duplicate names or a copy of a copy. Guests acquire no Auth/profile/Family-member account.",
+    "participation": "Preserve roster notes and explicit participation state, including NULL/default-active, retirement and rejoin. Retired booking participants remain retired and their booking bindings use destination identities.",
+    "ownership": "New proposal authorship remains immutable and responsibility defaults to that author. Source creator/explicit/effective owner and management originals remain observed source history; source handover grants no destination authority.",
+    "lineage": "Immutable typed mapping rows reference canonical identities and original command rows. Mutable booking assignment associations are not FK targets, so later source/destination allocation edits remain possible without changing the original receipt.",
+    "costs": "Retain existing fresh unallocated budget-template behavior, exact historical FX/planning/removal lineage and source identities. Do not create copied actual debts, payments or receipt/media bytes.",
+    "locking": "Serialize the original operation and source Trip; recheck the full qualified v3 source, sorted Person identity locks, Family authority and financial feature gates before completion. Failed or stale copies roll back the entire destination and mapping/history.",
+    "cancellation": "One global copy operation namespace. A current-transaction v3 cancellation subtype binds the retained C2 cancellation row; old routes cannot report it as unknown or dispatch a downgraded intent. A current private session can recover its own exact result or cancel an unknown original after feature withdrawal, session replacement or Source Trip Trash.",
+    "alternatives": [
+      "Reuse source guest identities across Trips: rejected because it violates Trip scope.",
+      "Infer guests from missing accounts: rejected because unlinked Family People are legitimate shared canonical identities.",
+      "Replay source financial or management commands into the destination: rejected because a copy is a new proposal with retained source lineage.",
+      "Keep the legacy booking allocation helper in the v3 engine: rejected because it inserts source guest IDs; the new engine calls the mapped allocation helper instead.",
+      "Create another complete financial/history parent journal: rejected because typed subtypes and existing immutable lineage preserve stronger consistency with less duplication."
+    ]
+  },
+  "implementation": {
+    "migration": "20261209211816",
+    "predecessor": 317,
+    "target": 318,
+    "new_private_tables": [
+      "trip_copy_identity_batches_v3",
+      "trip_copy_person_mappings_v3",
+      "trip_copy_booking_mappings_v3",
+      "trip_copy_booking_people_v3",
+      "trip_copy_cancellations_v3",
+      "trip_copy_membership_history_v3",
+      "trip_copy_guest_history_v3",
+      "trip_copy_owner_history_v3"
+    ],
+    "new_routines": 16,
+    "new_public_RPC": [
+      "get_family_trip_guest_copy_write_context_v3(uuid)",
+      "copy_family_trip_with_guest_identities_v3(jsonb)",
+      "get_family_trip_guest_copy_outcome_v3(jsonb,boolean)"
+    ],
+    "application_execute_grants": 0,
+    "existing_routines_changed": [
+      "family_auth.tg_removal_copy_original_v2()",
+      "family_auth.planning_copy_person_ids_v1(jsonb,uuid)",
+      "family_auth.tg_planning_copy_generation_v1()",
+      "family_auth.guard_expense_fx_copy_origin_v1()",
+      "family_auth.tg_expense_delete_portability_v2()",
+      "family_auth.removal_copy_ack_v2(uuid,uuid)",
+      "family_auth.tg_removal_copy_complete_v2()",
+      "family_auth.booking_lifecycle_reference_inventory_v1(uuid,uuid)",
+      "family_auth.tg_removal_copy_cancel_namespace_v2()",
+      "public.build_family_export_v1(uuid)"
+    ],
+    "contracts": {
+      "command": "family.trip-planning-copy-command.v3",
+      "context": "family.trip-planning-copy-context.v3",
+      "receipt": "family.trip-planning-copy.v3",
+      "acknowledgement": "family.trip-planning-copy-ack.v3",
+      "outcome": "family.trip-planning-copy-outcome.v5",
+      "identities": "family.trip-copy-identities.v3"
+    },
+    "export": "An unused v3 installation preserves complete schema18 exports. A v3 original or cancellation requires a complete later versioned export; the collector refuses an incomplete artifact, including a cancellation-only Family with no guest rows.",
+    "return_to317": "Only unused v3 installations may return. Source/authority checks pin all affected routines and the collector; the return restores the exact predecessor catalog. Existing v3 originals or cancellation markers require roll-forward preservation.",
+    "booking_Trash": "The existing booking-lifecycle source guard remains intact. Three precise historical mapping FK shapes are added to the catalog inventory, retaining their counts/hashes; an unknown FK still refuses lifecycle changes even without rows. No production booking Trash vulnerability is claimed."
+  },
+  "validation": {
+    "genuine_service_checks": 42,
+    "http_calls": 110,
+    "checks": [
+      "exact317_without_original_Family_or_Auth_data",
+      "drift_and_failed_forward_preserve_exact317",
+      "new_tables_forced_RLS_and_new_entry_points_closed",
+      "unused_return_restores_exact317_and_source_originals",
+      "new_write_context_keeps_release_admission_closed",
+      "scope_assurance_and_proposer_authority_enforced",
+      "mid_copy_failure_rolls_back_destination_guests_and_all_history",
+      "missing_management_lineage_refuses_atomic_completion",
+      "same_name_guests_receive_distinct_fresh_destination_identities",
+      "ordinary_linked_and_unlinked_Family_People_keep_canonical_IDs",
+      "retired_guest_stays_retired_and_active_guest_stays_active",
+      "booking_points_to_new_guest_identity_even_when_retired",
+      "new_copy_does_not_create_Auth_or_inherit_source_ownership",
+      "costs_are_fresh_unallocated_templates_and_source_history_is_not_replayed",
+      "source_management_history_has_retained_FK_lineage",
+      "source_money_booking_roster_ownership_and_private_media_are_preserved",
+      "feature_withdrawal_keeps_own_terminal_recovery_and_unknown_cancellation",
+      "exact_retry_and_outcome_do_not_allocate_again",
+      "changed_intent_cannot_reuse_copy_operation",
+      "legacy_route_stays_strict_and_old_terminal_original_stays_exact",
+      "association_edits_do_not_erase_or_break_original_mapping_receipt",
+      "copy_of_copy_gets_another_independent_guest_identity",
+      "stale_source_refused_without_partial_destination",
+      "concurrent_source_edit_serializes_and_refuses_stale_copy",
+      "new_booking_lineage_FKs_are_exactly_classified_and_hashed",
+      "unknown_booking_FK_still_blocks_even_when_empty",
+      "existing_booking_Trash_guard_is_preserved",
+      "committed_original_still_recovers_with_booking_in_Trash",
+      "new_terminal_cancellation_cannot_become_unknown_or_dispatch_via_old_dialect",
+      "parallel_identical_originals_have_one_destination",
+      "save_cancel_race_has_one_terminal_original",
+      "fresh_session_recovers_original_without_rebinding",
+      "fresh_session_cancels_unknown_original",
+      "Trip_Trash_preserves_terminal_recovery_and_unknown_cancellation",
+      "mapping_and_cancellation_history_cannot_be_deleted_or_truncated",
+      "incomplete_old_export_refused_without_artifact",
+      "unused_v3_preserves_complete_legacy_export18",
+      "v3_cancellation_alone_refuses_incomplete_export_without_guest_rows",
+      "used_return_preserves_every_original_and_mapping",
+      "all_nine_synthetic_execute_grants_retired",
+      "no_new_security_advisor_findings",
+      "tested_sources_and_migration_inventory_unchanged"
+    ],
+    "synthetic_fixture_execute_grants": 9,
+    "all_fixture_grants_revoked": true,
+    "real_GoTrue_TOTP_PostgREST_Storage": true,
+    "claim_injection": false,
+    "injection": "An owned completion-trigger failure and an omitted source ownership-history insertion each roll back destination Trips, guest identities and all typed history. Neither changes a production routine body.",
+    "concurrency": "Real HTTP requests exercise identical concurrent dispatch, Save/cancel serialization, and a Copy waiting behind an actual source roster update. The latter refuses stale reviewed input without allocating a destination.",
+    "originals": "Genuine guest-payer money original, booking, roster, participation, ownership and private Storage bytes remain unchanged by Copy. Old v2 terminal originals remain exact; mutable association edits cannot erase the saved mapping receipt.",
+    "security_advisors": {
+      "before": 1,
+      "after": 1,
+      "new": 0
+    },
+    "owned_services_retired": true,
+    "protected_containers_preserved": 286,
+    "carryover": "Unchanged carryover validator passes; no carried backend, provenance patch or TypeScript changes.",
+    "source_scan": {
+      "exact_changed_files": 6,
+      "unreviewed_findings": 0,
+      "private_commit_receipt_binds_final_scan": true
+    }
+  },
+  "limits": [
+    "This is local synthetic qualification only. No compiled website, original-data recovery rehearsal or production acceptance is claimed.",
+    "All new application entry points remain closed. B05c2c complete versioned preservation/recovery and B05c2d downstream/website qualification precede write admission.",
+    "Legacy v2 guest preparation remains fenced. No existing reviewed v2 intent is upgraded or rebased.",
+    "No hosted migration, settings change, Edge update, QA activation, source publication or Cloudflare activation occurred."
+  ],
+  "unpromoted_candidates": {
+    "retained_privately": true,
+    "execution_admitted": false,
+    "reason": "Draft syntax/return defects and an obsolete booking-allocation helper were caught before local qualification. Lifecycle compatibility also exposed new unmapped incoming-FK shapes; the exact three historical shapes were added to the retained inventory without weakening unknown-dependency refusal."
+  },
+  "source_parent": "28939532c4c4b1dcad461e3c5588355f6829fe39",
+  "source_sha256": {
+    "supabase/migrations/20261209211816_family_guest_copy_execution.sql": "81f9f987223b3caeeb6d06f516427de422b76cdd4fd86c5d52fe4d3d2b17fd79",
+    "supabase/rollback_family_guest_copy_execution.sql": "98aa01fd27c4bda2be52e3d3522cbb30c914fce26acdcd652c0d43a98d7f9326",
+    "supabase/tests/guest_copy318_qualification.py": "b267892f6dc9e519be876eda386848b2cc0650f9fd453eed343bb37e70b0f337"
+  },
+  "next": "B05c2c complete versioned guest, participation, ownership, management originals and v3 Copy mapping/cancellation preservation with original-data recovery.318 qualifies the atomic mapped Copy backend locally; new application commands remain closed. Then B05c2d active roster/directory/assignment/draft-reset and website qualification before application admission. B05c3–c6/B05d precede B06. Production stays schema306; migrations307–318 staged only. TREK v5.2.2/native acceptance deferred. Do not replay253–306."
+}

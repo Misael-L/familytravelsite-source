@@ -1,0 +1,148 @@
+{
+  "format": "family.b05c5c2b2b3d1-photo-tracking339-local.v1",
+  "date": "2026-12-10",
+  "unit": "B05c5c2b2b3d1",
+  "status": "local_tested",
+  "source_commit": "4d888cb45a6cb8c9826ddd3432abdc6b71497092",
+  "execution_branch": "codex/fx-export-recovery",
+  "active_checkout": "/Users/Misael/.codex/worktrees/family-fx-export-recovery/FamilyTravelSite",
+  "local_schema": 339,
+  "last_qualified_production_schema": 306,
+  "managed_export_version": 23,
+  "browser_native_version": 22,
+  "source_sha256": {
+    "supabase/functions/dispatch-photo-downloads/README.md": "d69fad6480e338c7448775ddb60e637fedc93acb1ba7ea68b7d467ec5ccb8955",
+    "supabase/functions/dispatch-photo-downloads/handler.ts": "7d774be50a6677dc0d86dcac51b05739e03540255b2eaf74a10b32270670ea5d",
+    "supabase/functions/dispatch-photo-downloads/index.ts": "deaecf564b83bf679564c07cc53196bd2d482e6a5599a9ddb6c085ac7fa60d63",
+    "supabase/functions/dispatch-photo-downloads/worker.test.ts": "43a40026810e0fc2ef63d39f89553dd811d3dd1ee1ca0b0f4f9c7f70dff19721",
+    "supabase/functions/dispatch-photo-downloads/worker.ts": "0a5f86fb02d22cfd662c2324936b2d34db013a6bc66557544e9e7af6ebcda1ee",
+    "supabase/migrations/20261211001953_family_photo_download_outbox.sql": "b7a789572a2040984555dfef7c8cc4ec464dc91665d03e0f031495e9111c36b4",
+    "supabase/rollback_family_photo_download_outbox.sql": "671f3a39ef0dba31b91fe5b7dbdf51f177d8d6a818af5ea9a18e7304957e3915",
+    "supabase/tests/photo_download339_qualification.py": "9e4fa4434592249046dc03f2d56c5c4077d4825a218812710701abf23146ad4b",
+    "supabase/tests/photo_download339_worker.mjs": "a1f57eb348dcae5840f1f593b33b49c11768a2de4dcf43c230a069ad49f32c6c"
+  },
+  "architecture": [
+    "One immutable provider-use event is emitted by a new or changed verified Trip cover relationship; the event and its unique job commit atomically with that relationship. This shared relational path covers creation, editing and copy integration without separate form-specific bookkeeping. Old covers are not backfilled, and unchanged/replayed/cancelled/rolled-back work produces no extra event.",
+    "Seven private forced-RLS relations normalize uses, jobs, attempts, durable dispatch admissions, observed outcomes, explicit reviews and the exact unused-return installation contract. Events reference Trip and immutable provider fact; jobs reference the event rather than copying Family/actor/provider JSON or credentials. Scoped FK and partial ready/live indexes support claims and inspection.",
+    "Six service-only RPCs expose bounded protocol/claim/begin/finish/status/review operations. Browser/anonymous execution and all direct private-table access remain revoked. Cross-worker row locks with SKIP LOCKED issue disjoint 60-second claims, at most ten per RPC and one per worker invocation; a separate durable single-use dispatch admission precedes the one tracking-only GET.",
+    "Undispatched expired work is safely abandoned and reclaimable. Expiry after dispatch and transport/5xx loss are durably uncertain, without automatic replay. A late delivery observation can resolve its exact expired attempt. Known 429 outcomes use exponential backoff plus supported Retry-After seconds/date; unsupported delays beyond24 hours are held rather than shortened. Five attempts are the hard limit.",
+    "Immutable bounded result observations retain HTTP classification rather than response bodies or returned media URLs. Lost receipt persistence cannot cause an inline provider retry. Exact repeated observations return the original result, while contradictory observations refuse.",
+    "Operator decisions bind a unique review ID, job and expected attempt. Retrying uncertainty requires explicit duplicate-risk acceptance; stop prevents future dispatch and cannot reverse an event already sent. Stable review replay is idempotent; changed intent, stale attempts, terminal decisions and exhausted capacity refuse. Existing attempts and observations are never overwritten.",
+    "The local Edge candidate requires its exact protocol, explicit local qualification, fixed owned fixture backend, a separate cron secret and server-held service/provider credentials. It accepts POST empty JSON only, takes no caller-selected URL/job/Family, preserves the exact verified URL/query, rejects redirects, bounds calls and discards the response body. No Family/user/session/Trip/job identifier is sent to the provider.",
+    "Managed tracking preservation is a separate boundary. Until3d2, new export requests for tracking Families refuse rather than omit new history. Enqueue and export guards serialize by Family under Read Committed and refuse unsupported isolation. Families without tracking history and existing artifacts are preserved. No cron/scheduler or website admission is enabled.",
+    "Forward installation is atomic on the exact338 ledger and refuses prefix collisions/active exports. The unused-only return checks new schema/ACL/trigger/relationship metadata, names its own objects explicitly and refuses any retained use/job/attempt/dispatch/result/review. Used work requires forward-compatible recovery."
+  ],
+  "verification": {
+    "provider_and_worker_regressions": 215,
+    "worker_tests": 51,
+    "skipped": 0,
+    "genuine_service_checks": 31,
+    "genuine_HTTP_worker_cases": 3,
+    "real_lease_expiry_seconds": 60,
+    "strict_worker_handler_test_types": "passed",
+    "Edge_entry_syntax_bundle": "passed; SDK URL remains external",
+    "formatting": "passed",
+    "source_scan_files": 9,
+    "source_scan_findings": 0,
+    "source_scan_read_errors": 0,
+    "security_advisers_before": 1,
+    "security_advisers_after": 1,
+    "new_security_findings": 0,
+    "protected_containers_preserved": 286,
+    "temporary_user_grants_retired": 3,
+    "synthetic_sessions_remaining": 0,
+    "source_inputs_frozen": 11
+  },
+  "genuine_service_evidence": {
+    "path": "/private/tmp/family-photo-download339-97fbe0c4816722ad/proof.json",
+    "sha256": "134f80ab1a89f849166a0f5027d40d93224649a417dcdd32df86bd1f8ceebaf8"
+  },
+  "cleanup_evidence": {
+    "path": "/private/tmp/family-photo-download339-97fbe0c4816722ad/fixture/cleanup-proof.json",
+    "sha256": "5243b201679818bfb4717a7728db5202117584d2bb2c8ad63e3e2af8d62ff4f2"
+  },
+  "genuine_checks": [
+    "exact338_has_no_source_Family_Auth_or_Storage",
+    "failed_install_rolls_back_every_object_and_ledger",
+    "unused_return_restores_exact338_catalog_and_ledger",
+    "unused_return_refuses_grant_and_trigger_drift_atomically",
+    "seven_relations_are_private_forced_RLS",
+    "only_service_role_has_worker_RPC_execution",
+    "actual_anonymous_RPC_requests_refuse",
+    "real_authenticated_user_cannot_claim_or_read_tracking_state",
+    "none_and_cancelled_originals_produce_no_event",
+    "committed_creation_queues_exactly_one_use_and_replay_cannot_duplicate",
+    "unchanged_cover_relationship_produces_no_event",
+    "actual_existing_copy_cover_helper_queues_its_own_committed_use",
+    "rolled_back_cover_and_outbox_changes_leave_no_event",
+    "older_export_requests_refuse_to_omit_new_tracking_history",
+    "stale_snapshot_transaction_cannot_cross_tracking_export_boundary",
+    "used_return_refuses_without_erasing_uses_or_jobs",
+    "concurrent_claims_are_disjoint_and_bounded",
+    "durable_begin_is_single_use_and_returns_exact_retained_URL",
+    "NULL_status_cannot_certify_delivery",
+    "matching_result_replay_is_idempotent_and_conflicts_refuse",
+    "uncertainty_never_automatically_replays_or_retries_without_risk_acceptance",
+    "explicit_review_is_exact_and_old_or_stopped_leases_cannot_dispatch",
+    "real_expiry_safely_reclaims_only_undispatched_work",
+    "late_delivery_observation_resolves_same_uncertain_attempt",
+    "known_rate_limits_have_backoff_and_a_five_attempt_cap",
+    "actual_worker_real_SQL_and_owned_provider_delivered",
+    "actual_worker_real_SQL_and_owned_provider_lost",
+    "actual_worker_real_SQL_and_owned_provider_limited",
+    "temporary_user_grants_and_real_sessions_retire",
+    "security_advisers_add_no_findings",
+    "qualified_source_inputs_stay_exact"
+  ],
+  "qualification_limits": [
+    "This closes3d1, the transactional outbox/leased dispatch foundation, not the entire3d provider-tracking phase. Managed preservation and independent readers are not yet extended; the request guard remains a release prerequisite rather than pretending those exports are complete.",
+    "The real worker composition uses actual local PostgreSQL/PostgREST and an owned HTTP provider mock for delivered, rate-limit and lost-reply outcomes. No actual Unsplash tracking endpoint or hosted project is contacted. This does not qualify the compiled Deno Edge/cron wrapper; that remains3d2, followed by full compiled website/product acceptance3e.",
+    "Strict type checks cover worker, request handler and tests; the Edge entry point is syntax-bundled with its existing pinned remote SDK external. It is not a Deno deployment/type/runtime qualification or a whole-application regression claim.",
+    "The existing private cover-copy helper is exercised with genuine sign-in claims. This is not a newly qualified full browser copy/governance flow. The physical cover relationship is the shared event source; command replays/no-op relationships are separately tested.",
+    "No exactly-once delivery claim is made for an external counter endpoint without an original-operation lookup. Uncertain work remains visible, and an explicit uncertain retry can duplicate a previously counted event. Stops preserve truthful late observations.",
+    "The first fixture iteration used incomplete sign-in claims for the private copy helper and was retired; the final fixture uses the real MFA token claims. A broad source scanner matched two official documentation links, which were replaced by documentation titles/paths. Final scans have no findings or read errors."
+  ],
+  "logs": {
+    "regression": {
+      "path": "/private/tmp/photo-tracking339-regression.log",
+      "sha256": "797b9de1b4b1abe7dc25e2052f7dca03caa0ae77604f450ae70bfa6bfdd16ef5"
+    },
+    "worker": {
+      "path": "/private/tmp/photo-tracking339-worker.log",
+      "sha256": "f7200c3a713d67df3da7d525559bad1d0af220c6364835a561c8e7aab3ec7a15"
+    },
+    "types": {
+      "path": "/private/tmp/photo-tracking339-types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "format": {
+      "path": "/private/tmp/photo-tracking339-format-check.log",
+      "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    "bundle": {
+      "path": "/private/tmp/photo-tracking339-bundle.log",
+      "sha256": "575890bc2b285b178603317d3a1cabb5577dcf28fb719e7cc6c46349b8d87f9c"
+    },
+    "genuine": {
+      "path": "/private/tmp/photo-tracking339-genuine.log",
+      "sha256": "924d0528ec8129173a16ee21ec119a5732571f8369c8da08146f4bffa4714cfd"
+    }
+  },
+  "Edge_syntax_candidate": {
+    "path": "/private/tmp/photo-tracking339-edge-candidate.js",
+    "sha256": "8dee0164bd18db0b856fcbdb500e78d749fc63937f213bdac9ac93e6a8e0dcbd"
+  },
+  "private_source_scan": {
+    "path": "/private/tmp/family-photo-tracking339-code-source-scan.json",
+    "sha256": "c0b614f284f6e4617555357fd43789fee017739228dde2260d18e73f7d36e028"
+  },
+  "hosted_changes": false,
+  "cloudflare_changes": false,
+  "production_database_changes": false,
+  "source_published": false,
+  "real_provider_calls": false,
+  "cron_activated": false,
+  "backup_drive_changes": false,
+  "user_action_needed": false,
+  "next": "B05c5c2b2b3d2: complete preserve-only managed exports and independent readers for provider uses, attempts, dispatches, observations and reviews; qualify the compiled Edge invocation with genuine local services and an owned provider mock, then prepare inactive scheduler/operator activation and retirement checks. The current export request guard deliberately refuses to omit tracking history and must be superseded only by that qualified preservation path. Then3e combines exact compiled desktop/phone website and genuine Auth/RLS/Storage before writer admission. Production remains last-qualified306; local Supabase339, managed-export23 and browser IndexedDB22. TREK v5.2.2/native remains deferred. No outside-chat action is needed now."
+}

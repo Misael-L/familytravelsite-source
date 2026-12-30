@@ -1,0 +1,100 @@
+{
+  "format": "family.governance345-fresh-health-local-qualification.v1",
+  "unit": "B05d3c4b",
+  "unit_complete": false,
+  "source_commit": "223cac272ca5ac34ce5fcf54c0ffa3922a241388",
+  "source_sha256": {
+    "scripts/backend/governance345_gateway_probe.py": "34e8e6ce691adddebb56832ff4e23a40983d8e138af7a3fccdb7bc8b3bc99543",
+    "scripts/backend/governance345_product.py": "f4eea532646659a0369a8f858391a070046171bdc2e08a39878aa2ec677c6ca7",
+    "scripts/backend/governance345_reopen.py": "2d39bef279c1283581113221ce5c7d5791a80a9bf2bc24f369a370fc354aeee6",
+    "supabase/tests/governance345_edges_qualification.py": "cfd2d8b6bdf2b91ed591a4cd3db0c0fc83f49ac7e85423c698053374b8f80177",
+    "scripts/backend/governance345_product_health.py": "2d5e17fe995169c260312508597c77994ed72358de265f55078187ca23029193",
+    "scripts/backend/governance345_product_health.test.py": "321001400894147fcc490ce9073e2c76885d05ba5914de617c36f47df39d51d1",
+    "supabase/tests/governance345_product_health_qualification.py": "681730b18039c3a52cda2dd2cc4244bafcebb595af1ff5d26dc357f9e5f60b90"
+  },
+  "verification": {
+    "focused_tests": 313,
+    "suites": 15,
+    "main_service_checks": 24,
+    "runtime_subchecks": 8,
+    "controlled_service_subchecks": 11,
+    "restoration_and_health_subchecks": 22,
+    "fresh_health_subchecks": 8,
+    "proof_sha256": "b0cfcf54602c5c82ce541c21c42c06c391c0d5a4f03072955b9308e941f324d0",
+    "unchanged_native_guard_methods": {
+      "readonly": true,
+      "Snapshot": true,
+      "RestoreAdmission": true,
+      "Restored": true,
+      "Admission": true,
+      "Coordinator": true,
+      "Inspection": true
+    },
+    "cleanup_complete": true,
+    "protected_containers_preserved": 286,
+    "owned_network_and_TLS_material_removed": true
+  },
+  "contracts": {
+    "backend_restored": "family.governance345-backend-restored.v1",
+    "fresh_health": "family.governance345-fresh-product-health.v1",
+    "website_admission": "family.governance345-product-acceptance.v3",
+    "required_flows": 14,
+    "locally_observed_flows": 4,
+    "pending_flows": 10,
+    "full_product_acceptance": false,
+    "website_promotion_allowed": false
+  },
+  "qualified": [
+    "fresh normal native/Auth/API/private-Storage checks start after all original migration and management writers close",
+    "current QA identity is explicitly linked to the initial approved AAL2 identity; a successor session requires the predecessor to be absent and current session present",
+    "the original anchored reader remains strict; only the new fresh reader accepts an explicitly bound current session",
+    "actual logout, password sign-in and TOTP verification create the owned QA successor; the old session is refused by the permanent API hook",
+    "normal schema and authority/scheduling facts, complete provider inventories before/after, exact retained private bytes and anonymous/public denials are reopened and verified",
+    "all supplied native/management/QA readers close before passing health evidence can be emitted",
+    "gateway and fresh recovery flows join an explicitly incomplete v3 receipt; missing flows cannot become managed acceptance",
+    "original native writer deadlines, SQL assertions, no-replay behavior and existing restoration/admission classes remain unchanged"
+  ],
+  "limits": [
+    "owned local Auth/REST/Storage/native and compiled Edge services are exercised; the hosted management control plane and acceptance of local transport remain modeled",
+    "positive-provider, exact staged desktop/phone and reload-recovery flow producers remain outstanding",
+    "the fresh health observation is point-in-time and must be repeated at the final release boundary",
+    "no frontend bytes changed and no new browser/build qualification is claimed",
+    "whole coordinated operator and actual managed backend/product acceptance remain incomplete"
+  ],
+  "corrected_failed_attempt": {
+    "proof_sha256": "342a6ce728915c1fd6201dcd34dfce52711da59cfbd932ec7319585521da359a",
+    "failure": "new health validator used compact JSON hashing for session fields produced by the existing newline-terminated journal hashing contract",
+    "corrected": "use the established journal digest for the normalized session fields; unit coverage now invokes the real ProbeClient.session normalization",
+    "health_pass_emitted": false,
+    "website_admitted": false,
+    "cleanup_complete": true,
+    "QA_retirement_complete": true,
+    "protected_containers_preserved": true
+  },
+  "source_scan": {
+    "raw_failed": true,
+    "findings": 7,
+    "classified_public_origin_or_owned_fixture_hostnames": 7,
+    "unclassified": 0,
+    "read_errors": 0,
+    "escapes": 0,
+    "publication_admitted": false
+  },
+  "actual_managed_backend_admission_qualified": false,
+  "actual_managed_product_acceptance_qualified": false,
+  "full_managed_acceptance_producer_bound": false,
+  "whole_coordinated_operator_complete": false,
+  "hosted_changes": {
+    "project_requests": 0,
+    "credentials_read_or_issued": 0,
+    "Supabase": 0,
+    "Edge": 0,
+    "Cloudflare": 0,
+    "QA_reactivated": false,
+    "source_published": false,
+    "backup_drive_changed": false,
+    "production_activated": false
+  },
+  "execution_ready": false,
+  "next": "B05d3c4b: bind the remaining ten positive-provider, exact-artifact desktop/phone and reload-recovery flows to independent website product admission v3 after backend restoration. The two gateway and two fresh recovery-health flows are locally integrated with explicit current-QA session lineage; this does not qualify managed acceptance. Compose the complete operator/readiness handover with protected-preview Access and QA retirement, and observe fresh health again at the final release boundary. Preserve the original 40s API, 300s credential and 600s parent limits with no writer renewal/replay. Reobserve target/provider preimages, owner MFA/access and hosted drift and bind a fresh recovery-capture decision before hosted execution. Actual managed/artifact qualification remains B05d3c4c, publication/production acceptance B05d3d and normal-access/health/QA retirement B05d3e. Keep all345 candidates inactive and TREK v5.2.2/native deferred. No outside-chat action is needed for the next local preparation."
+}

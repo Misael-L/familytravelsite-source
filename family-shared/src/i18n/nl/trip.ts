@@ -153,5 +153,15 @@ const trip: TranslationStrings = {
   'trip.governance.status.skipped': 'skipped',
   'trip.explore.detail.showDisplay': 'Voorbeeldafbeelding tonen',
   'trip.explore.detail.viewOriginal': 'Origineel bekijken',
+  'trip.metadata.expired': 'Deze reisbewerking is beëindigd. Sluit en heropen het venster om verder te gaan.',
+  'trip.metadata.saved': 'Opgeslagen. De huidige reisgegevens zijn vernieuwd.',
+  'trip.metadata.readOnly': 'Reisgegevens zijn hier alleen te lezen.',
+  'trip.metadata.refresh': 'Reisgegevens vernieuwen',
+  'trip.metadata.reviewCover': 'Omslagwijziging controleren',
+  'trip.metadata.reviewHeader': 'Reisgegevens controleren',
+  'trip.metadata.clearCover': 'Omslagafbeelding verwijderen',
+  'trip.metadata.privateCover': 'Er is een privéomslagafbeelding geselecteerd.',
+  'trip.metadata.selectedPhoto': 'Geselecteerde foto',
+
 };
 export default trip;

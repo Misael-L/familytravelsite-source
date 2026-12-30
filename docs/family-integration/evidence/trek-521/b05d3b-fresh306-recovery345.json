@@ -1,0 +1,217 @@
+{
+  "format": "family.b05d3b-fresh306-recovery345.v1",
+  "unit": "B05d3b",
+  "parent": "B05d3",
+  "status": "local_tested",
+  "source_commit": "995b638093c621dc82c879bf0743b640f1336e1b",
+  "capture": {
+    "schema": 306,
+    "target_schema": 306,
+    "database_read_only": true,
+    "snapshot_created_at": "2026-12-12T00:02:15.283988+00:00",
+    "database_dump_sha256": "dafdb1108d20868c61b5504591d495a35119407fa74dfab83c61e0e604f65668",
+    "object_manifest_sha256": "219d07c205073cd6a66830a863eeee3dc3731c9e23f74fafa5fffbea730de1df",
+    "objects": 77074,
+    "media_bytes": 30091770668,
+    "verification_failed": 0,
+    "previous_generation_preserved": true,
+    "new_independent_generation": true,
+    "media_downloads_use_transformations": false,
+    "retained_media_objects_reused_and_rehashed": 77072,
+    "new_media_objects_downloaded": 2,
+    "read_only_TLS_CA_probe_passed": true,
+    "single_managed_credential_per_explicit_attempt": true,
+    "capture_connection_password_and_service_key_persisted": false,
+    "credentials_cleared": true,
+    "catalog_before_after_exact": true,
+    "roles_and_database_settings_from_same_snapshot": true,
+    "provider_settings_separately_observed": true,
+    "live_Edge_functions_archived": 14,
+    "live_Edge_source_files_archived": 44,
+    "unique_Edge_content_blobs": 25,
+    "Edge_versions_JWT_flags_bundle_hashes_match_readback": true,
+    "private_source_archive": {
+      "source_commit": "1725bb5bd155693ab4732b83f61f22fc7b2d339b",
+      "bytes": 242566139,
+      "sha256": "650f8ee3a852cf45c44d01c0a3db2df3c7d200c23e4d9e4340447dbbc9171b18"
+    },
+    "operator_receipt_sha256": "925ce2046bdb282697749355bdf902fb2106bfe28d25bebee19b5f89708e8d63",
+    "source_correction_checkpoint": {
+      "source_commit": "995b638093c621dc82c879bf0743b640f1336e1b",
+      "base_source_commit": "1725bb5bd155693ab4732b83f61f22fc7b2d339b",
+      "patch_sha256": "4467ec59cc0b1676ac81855ae3f17ad6f26c4a0a9228a5b3ff973a9b1a799c86",
+      "patch_bytes": 37668,
+      "changed_files": 4,
+      "all_changed_bytes_reconstructed": true,
+      "checkpoint_sha256": "20a0fc93ea5c642dbf60a1e18ec6e6d69595adecbb60ac9251211230c3b5f777"
+    }
+  },
+  "hosted_final": {
+    "production_version": "6c026d61-d596-47ea-b173-2bf6841c9073",
+    "production_percentage": 100,
+    "production_unchanged": true,
+    "project_healthy": true,
+    "owner_MFA_enabled": true,
+    "password_hibp_and_totp_controls_on": true,
+    "integration_preview_anonymous_challenged": true,
+    "schema": 306,
+    "QA_disabled": true,
+    "QA_sessions": 0,
+    "public_tables_without_RLS": 0,
+    "provider_issue_checks": [
+      {
+        "type": "security",
+        "status": "complete"
+      },
+      {
+        "type": "performance",
+        "status": "complete"
+      },
+      {
+        "type": "health",
+        "status": "complete"
+      }
+    ],
+    "provider_advisory_groups_unchanged": true,
+    "critical_provider_issues": 0,
+    "not_a_whole_project_authorization_audit": true,
+    "Access_management_qualification_pending": true
+  },
+  "recovery": {
+    "baseline": 306,
+    "target": 345,
+    "immutable_pinned_image": true,
+    "network_none": true,
+    "no_public_ports": true,
+    "read_only_root_filesystem": true,
+    "jobs_and_pg_net_disabled": true,
+    "postgres_nonsuperuser_after_restore": true,
+    "source_bound_migrations": 39,
+    "every_migration_atomic_failure_and_unused_return_exact": true,
+    "full_unused_chain_return_to306_exact": true,
+    "full_chain_reinstall_to345_exact": true,
+    "final_reinstall_visible_column_positions_compared_instead_of_physical_holes": true,
+    "preservation_phases": 244,
+    "original_projections": 428,
+    "original_rows": 309563,
+    "all_original_columns_and_duplicate_multiplicity_preserved": true,
+    "sequences_roles_memberships_and_snapshot_settings_preserved": true,
+    "roles": {
+      "roles": 32,
+      "memberships": 22,
+      "only_local_CLI_expiry_model_excepted": false
+    },
+    "sequences": {
+      "archived_sequences_unchanged": 6
+    },
+    "integrity": {
+      "noncanonical_roster": 0,
+      "invented_invitation_acceptances": 0,
+      "cover_reference_without_retained_file": 0
+    },
+    "collation334": {
+      "contract_sha256": "18da0c8e55cb72d6538cdcde1696cf037d9a5e368f2789549ec4d89640c07eed",
+      "authority_source_and_index_drift_refused": 3,
+      "database_locale": {
+        "ctype": "en_US.UTF-8",
+        "locale": "en-US",
+        "collate": "en_US.UTF-8",
+        "provider": "i"
+      }
+    },
+    "collation337": {
+      "contract_sha256": "b5d49081ebfb4de4fcd80c4a5c7bfcc835608b39b7bbd8320979011465d2db67",
+      "authority_source_and_index_drift_refused": 3
+    },
+    "private_media": {
+      "objects": 77074,
+      "bytes": 30091770668,
+      "every_original_written_and_reread": true,
+      "metadata_bijection": true,
+      "peak_detached_file_bytes": 189878371,
+      "bulk_Storage_HTTP_restore_qualified": false
+    },
+    "cleanup_complete": true,
+    "protected_containers": 286,
+    "only_exact_owned_RAM_target_removed": true,
+    "source_manifest_entries": 396
+  },
+  "corrections": [
+    "The first capture attempt passed verified read-only TLS, then refused before creating a backup generation because two different migration-ledger hash projections were compared. Both actual306 histories matched the original capture. The corrected adapter compares the exact same catalog projection between independent MCP, direct read-only before-capture and post-capture observations. The failed pre-write attempt is retained privately.",
+    "The first full rehearsal passed all37 business migrations, then344 refused an incidental grant-array order difference for the unchanged trash function. Its owner, body and exact semantic grants matched. Both unapplied344 guards now parse ACL items and compare them in C order while retaining grantee/grantor/rights/grant-option and NULL-vs-empty checks. All16 actual SQL regressions pass; the first target was cleaned up and the complete39-migration rehearsal was repeated from the same fresh capture. The revised rollout hashes and a small byte-reconstructed source patch are sealed without changing the original archive.",
+    "The fixed historical original306/319 and343 readers are preserved. The new345 reader admits a fresh explicitly hash-sealed capture; current role attributes and config values are projected into their separate strict legacy comparisons without dropping either. Unknown role attributes or partial/settings-supplement receipts refuse.",
+    "The shared capture engine exposes snapshot/dump/decode timing constants without changing its legacy defaults. The current adapter extends only its exported read-only snapshot idle limit to650 seconds and bounds pg_dump to540 seconds; the outer owned capture worker is bounded at1,200 seconds."
+  ],
+  "rollout_inputs": "docs/family-integration/evidence/trek-521/b05d3b-rollout345-inputs.json",
+  "ACL_order_correction": {
+    "SQL_checks": 16,
+    "first_failed_rehearsal_cleaned_up": true,
+    "body_owner_and_semantic_grants_unchanged": true,
+    "forward_and_return_guard_only_change": true,
+    "ordinary_preview_production_and_recovery_website_artifacts_unchanged": true,
+    "correction_checkpoint_sha256": "20a0fc93ea5c642dbf60a1e18ec6e6d69595adecbb60ac9251211230c3b5f777",
+    "actual_SQL_regression_proof_sha256": "ecb67aa26a425d0e137b3f89799a156b9cd921c920de17f5c740b3d7af77191f"
+  },
+  "verification": {
+    "capture_adapter_tests": 10,
+    "existing_backup_tests": 47,
+    "fresh_capture_receipt_and_role_tests": 6,
+    "total_tests": 63,
+    "recovery_code_scan": {
+      "files": 2,
+      "unreviewed_findings": 0,
+      "read_errors": 0,
+      "escapes": 0
+    },
+    "capture_code_review": {
+      "files": 3,
+      "raw_findings": 9,
+      "inherited_private_backup_occurrences": 5,
+      "dynamic_checked_target_occurrences": 2,
+      "synthetic_fixture_occurrences": 2,
+      "unreviewed_findings": 0,
+      "scanner_rules_changed": false,
+      "public_disclosure_authorized": false
+    }
+  },
+  "proof_sha256": {
+    "final_hosted": "6b0c7215cbf0573b9c8ff7ef793f97f4ef1ca1e3e4df3d2d52c5ccde87456f94",
+    "final_hosted_database": "2b4868413a9fadf0e2c3a352336e22a6e9c25566faf2bb486bd877e7d26d1d06",
+    "final_provider_issues": "3feef160e95e17305862834a0a629c95866111446206b7ab6e736ec6d28c371d",
+    "ACL_original_regressions": "ecb67aa26a425d0e137b3f89799a156b9cd921c920de17f5c740b3d7af77191f",
+    "ACL_original_cleanup": "8cb7e0eb58568e56ff88ce5661e53e3ebe88cdd238d109f2c8fd1c379e792170",
+    "ACL_code_scan": "5bd64c49afa8f75d763440e5a07117aee1339526189df7aef6633420c059fb74",
+    "revised_rollout_inputs": "f4e94a9e021a8204d24ba89f9cb1c660280e29b21ac56744135e81f2e693d6fb",
+    "first_failed_rehearsal": "7efd7a686b3263f324d20e373b0b17118d57ac7035b1c811f42fd85bc1c2f210",
+    "first_failed_rehearsal_cleanup": "8cb7e0eb58568e56ff88ce5661e53e3ebe88cdd238d109f2c8fd1c379e792170",
+    "fresh_capture": "faa9b3af04671051bae05d747b2a6b84ec96c15fb9f75936fd22bf570fa8739c",
+    "capture_seal": "7f54e55393777bb3c102f7130e80027bcfc9544e52cfa6743c59747d255ca2a1",
+    "capture_before": "4f7de30e7a4fb31e5a4443a824b0ca98c831791a517fb4cfc7b0e560994c8580",
+    "capture_after": "4f7de30e7a4fb31e5a4443a824b0ca98c831791a517fb4cfc7b0e560994c8580",
+    "TLS_probe": "fed5f52b3e6e3ba76094df620eb0bdc92242334412f49e48e2a57c4f07bee7b9",
+    "recovery": "9a1e273be552b3bb2a0439d2ba796416d7f3ad3ae3b44af45a2f0cf19a393e1d",
+    "recovery_cleanup": "8cb7e0eb58568e56ff88ce5661e53e3ebe88cdd238d109f2c8fd1c379e792170",
+    "recovery_inputs": "3d4b537248882105d644a725edcefb6d932a4d5c04af22ed34ce97e47190fe4d",
+    "capture_tests": "006ac55040db8bd82eeb2e5abab682d80dc719e313b23af3bbac2921bafb69a1",
+    "backup_regressions": "8d81d044123963f04025adc9ae312590fe345a66c3ea4a89c7150e31fbc17d37",
+    "receipt_tests": "6f8a987ff9d3dcb6541362dcfb63b18ec406e6a8b06eb1797ce44daef9fbd18f",
+    "capture_code_review": "03766d2bbc221e29e4fe9a6fd5f36f88d2e9d60d71abec9ba968b4bc8579eb10",
+    "recovery_source_scan": "52ef96208beee7cc4e3009df6c0445672cc5f336321a3eda49b5831e33cf98e8"
+  },
+  "limits": [
+    "This qualifies restoration and unused migration returns only in a new isolated local PostgreSQL17 target, with every captured column/duplicate multiplicity and media byte checked. It is not a managed Supabase platform/Storage HTTP restore or a post-use destructive downgrade qualification.",
+    "Database/Auth/Storage metadata and role settings share one repeatable-read snapshot. Provider Auth/Cloudflare/Access/Edge settings and source are separately observed and sealed; they are not falsely labeled database-snapshot-consistent. Platform secret values/signing keys were not exported by these readbacks.",
+    "Physical recreated pg_attribute holes are ignored only for the final whole-chain reinstall comparison; visible column order, type/default/nullability, all other catalog/authority fields and all original rows remain strict.",
+    "The API Access-management limitation remains from B05d3a. The owner dashboard policy and anonymous challenges were observed, but temporary QA token/policy operations need suitable authorized management access before hosted qualification.",
+    "All345 ordinary/production/recovery website outputs remain non-executable. Fresh capture and local rehearsal do not authorize database/Edge/Cloudflare activation or substitute for actual-origin and managed-gateway acceptance."
+  ],
+  "execution_ready": false,
+  "hosted_database_changed": false,
+  "Edge_deployed": false,
+  "Cloudflare_changed": false,
+  "source_published": false,
+  "QA_reactivated": false,
+  "backup_drive_written": true,
+  "user_action_needed": false,
+  "next": "B05d3c: prepare coordinated hosted preview and database/Edge admission against the fresh345 recovery inputs, qualify current provider/JWT and gateway behavior, and resolve automation Access management before adding temporary QA access. Preserve owner access and normal production306 until the coordinated deployment checks pass. Source publication and actual-production acceptance remain B05d3d; normal-access/health/QA retirement remains B05d3e. TREK v5.2.2/native stays deferred. No outside-chat action is needed for the next preparation work."
+}

@@ -1,0 +1,141 @@
+{
+  "format": "family.governance345-metadata-setup-preparation.v1",
+  "unit": "B05d3c4c2b",
+  "unit_complete": false,
+  "component": "separately_credentialed_atomic_QA_metadata_provisioning",
+  "component_status": "connected_full_owned_Auth_native_TLS_rollback_and_browser_qualified",
+  "source_commit": "467114f1080d061bc0d83891d92b7e792db02f87",
+  "source_files": {
+    "scripts/backend/governance345_managed_sequence.py": "b8235bc1b28f88c6b56ef3ff1cb7d567761f8310b93fc4686e15697b27d25131",
+    "scripts/backend/governance345_metadata_setup.py": "c1416a38c1145b873cf0b187488aba1074ba18433ee68917a40a121a66731f64",
+    "scripts/backend/governance345_metadata_setup.test.py": "e774c0c8dabff73cf52fdfe4a2a13c1f09b390268c8471bea6b117a60df9fecf",
+    "supabase/tests/governance345_current_metadata_qualification.py": "8483c5c55204015aeb7ff4a9be62dd4f72eb7cca3f2e81028601607516b883dd",
+    "supabase/tests/governance345_metadata_flow_qualification.py": "bbde068856b4b51822259d2374ffbfb041d59ba487277e9a368c5bb7a0b7f813",
+    "supabase/tests/governance345_metadata_setup_qualification.py": "b03647a5acb9a5d005a33ebc4800dbcf8101afb83c872dd1d322fa4cabcfe3f7",
+    "supabase/tests/governance345_qa_auth_qualification.py": "bd9ec5afbbc89789c22b338202f4c8ae8de768d71023bfcb017ffdab697f8cfd"
+  },
+  "source_closure_files": 98,
+  "focused_tests": 1493,
+  "Python_tests": 1226,
+  "Node_tests": 267,
+  "Python_test_files": 48,
+  "Node_test_files": 14,
+  "additional_checks": 32,
+  "new_owner_plan_and_transaction_checks": 30,
+  "new_actual_creation_TLS_route_checks": 2,
+  "source_scan_files": 7,
+  "source_scan_findings": 0,
+  "scanner_rules_unchanged": true,
+  "maximum_setup_seconds": 120,
+  "maximum_failure_cleanup_seconds": 40,
+  "statement_timeout_seconds": 15,
+  "lock_timeout_seconds": 2,
+  "idle_transaction_timeout_seconds": 5,
+  "Auth_network_calls_inside_SQL_transaction": false,
+  "separate_setup_issuances": 1,
+  "original_migration_writer_reopened": false,
+  "observation_credential_reused_for_writes": false,
+  "original_writer_deadline_extended": false,
+  "DDL_or_RLS_or_permanent_privilege_changes": false,
+  "existing_profiles_downgraded": false,
+  "initial_Auth_creation_banned": true,
+  "activation_follows_committed_transaction_and_native_readback": true,
+  "original_live_QA_session_required": true,
+  "automatic_mutation_retry": false,
+  "metadata_setup_records": [
+    {
+      "path": "/private/tmp/family-governance345-qa-auth-edges-2c752b778d1822cf/current-metadata/metadata-setup/auth-create-intent.json",
+      "sha256": "4e66c3acc864ee3a7ae19fcf0d367644b6c2ca21418da9661bfd0cd2400fe6c4"
+    },
+    {
+      "path": "/private/tmp/family-governance345-qa-auth-edges-2c752b778d1822cf/current-metadata/metadata-setup/before.json",
+      "sha256": "87b428a6d88117382a5123cca8c3363d73675ae4ef77a437d10c91ba47615b89"
+    },
+    {
+      "path": "/private/tmp/family-governance345-qa-auth-edges-2c752b778d1822cf/current-metadata/metadata-setup/bound.json",
+      "sha256": "8618fe4ffa47e61d9c324328dfac566ea3fd4a949a96123916639347477f027c"
+    },
+    {
+      "path": "/private/tmp/family-governance345-qa-auth-edges-2c752b778d1822cf/current-metadata/metadata-setup/complete.json",
+      "sha256": "a3fef40c03f0ab0f260f3f543a744df2afd5a71d88d4bdf7665aec0e334150ad"
+    },
+    {
+      "path": "/private/tmp/family-governance345-qa-auth-edges-2c752b778d1822cf/current-metadata/metadata-setup/created.json",
+      "sha256": "5dc94e6736a5e32195f1b269738784c056f1555d82e20faf81dbb49dad0f765b"
+    },
+    {
+      "path": "/private/tmp/family-governance345-qa-auth-edges-2c752b778d1822cf/current-metadata/metadata-setup/credential-intent.json",
+      "sha256": "4927ad38eb1f3e038565e5d7a81599155e713afa458d5ca89f2ff3be75e24005"
+    },
+    {
+      "path": "/private/tmp/family-governance345-qa-auth-edges-2c752b778d1822cf/current-metadata/metadata-setup/credential-outcome.json",
+      "sha256": "c08094dc4ab7899db65db2251c5c941443363910703f199a59787e4563a5cf22"
+    },
+    {
+      "path": "/private/tmp/family-governance345-qa-auth-edges-2c752b778d1822cf/current-metadata/metadata-setup/linked.json",
+      "sha256": "111bd8bb16c06ef2056643b25234742103353bc195ba8ad81fe725aa85f197b8"
+    },
+    {
+      "path": "/private/tmp/family-governance345-qa-auth-edges-2c752b778d1822cf/current-metadata/metadata-setup/owned-qualification.json",
+      "sha256": "a50067a127436168a8ff1e584104239ec20ed4873292605d745dc55e09cd63e8"
+    },
+    {
+      "path": "/private/tmp/family-governance345-qa-auth-edges-2c752b778d1822cf/current-metadata/metadata-setup/prepared.json",
+      "sha256": "cbde599747e14af018fbe59589fca72fdbd74f0e24161aeabe59ba4c01230531"
+    },
+    {
+      "path": "/private/tmp/family-governance345-qa-auth-edges-2c752b778d1822cf/current-metadata/metadata-setup/write-intent.json",
+      "sha256": "59421d2b5fce04679399c642a3da0785dcd113a2b963a9161f0fcf956cb657ab"
+    }
+  ],
+  "actual_owned_metadata_setup_issuances": 1,
+  "actual_owned_metadata_setup_transactions": 1,
+  "actual_owned_metadata_setup_rollback_probes": 2,
+  "actual_owned_metadata_setup_native_reads": 8,
+  "actual_owned_metadata_setup_Auth_TLS_requests": 2,
+  "seed_Trips": 2,
+  "numbered_undated_days": 6,
+  "linked_ordinary_child": 1,
+  "protected_QA_rows_preserved": true,
+  "owned_rehearsal": {
+    "stage": "/private/tmp/family-governance345-qa-auth-edges-2c752b778d1822cf",
+    "proof_sha256": "d31cd1e210cde8c31c9380b7424d8731b3dd3539ee88102792a3747ef04a439e",
+    "ordinary_browser_checks": 76,
+    "canonical_originals": 56,
+    "product_native_session_checks": 28,
+    "product_flows": 14,
+    "tracking_worker_calls": 6,
+    "participant_MFA_setups": 2,
+    "QA_and_participants_disabled": true,
+    "sessions_remaining": 0,
+    "cleanup_complete": true,
+    "protected_existing_containers_preserved": 286
+  },
+  "actual_managed_sequence_executions": 0,
+  "actual_managed_product_acceptance": false,
+  "execution_ready": false,
+  "earlier_receipts_rebound": false,
+  "limits": [
+    "The separate setup CLI issuance and logical managed DNS/CA mapping are modeled in the owned qualifier; Auth, native TLS, the actual transaction and rollback probes execute on fresh synthetic local services.",
+    "The rollback probes deliberately modify the expected fingerprint or final day index in owned-only SQL. Both preserve the original production generator and roll back the seed rows.",
+    "This completes metadata provisioning only. Foreign participant and remaining sharing/catalog/media/finance preparation remain separate fixture-only work.",
+    "The complete managed callback, live provider permission success, protected-preview acceptance and Access retirement remain unexecuted.",
+    "No earlier receipts are rebound and no migration/DDL/RLS/role-grant change is introduced."
+  ],
+  "actions": {
+    "hosted_business_writes": false,
+    "hosted_private_data_reads": false,
+    "hosted_credentials_issued": false,
+    "Supabase_migrations": false,
+    "hosted_Edge_deployment": false,
+    "hosted_QA_reactivation": false,
+    "Cloudflare_Access_changes": false,
+    "Worker_upload": false,
+    "Worker_activation": false,
+    "website_rebuild": false,
+    "source_published": false,
+    "scheduler_activated": false
+  },
+  "user_outside_chat_action_needed": false,
+  "next": "B05d3c4c2b: finish controlled sharing-data provisioning (the foreign participant and remaining fixture-only sharing data), then compose the original operator callback using metadata setup, participant MFA setup, fixed-QA lifecycle, preview open/bind/finally retirement, observation/tracking owners, sharing delivery, bounded child, collectors/effects and finalizer. Prefer existing catalog data and canonical business APIs where suitable rather than publishing synthetic global catalog rows. Qualify all four actual managed cohorts, health and exact Access retirement within the original budgets. Confirm fresh provider permission/configuration in the separately admitted hosted window; local tests do not resolve the earlier HTTP403. The complete callback precedes B05d3c4c3 actual hosted/default-transport and protected-preview acceptance with fresh recovery/preimages. Keep345 inactive and TREK v5.2.2/native deferred."
+}

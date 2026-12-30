@@ -1,0 +1,148 @@
+{
+  "format": "family.retained345-readiness-and-transport-stop.v1",
+  "local_observer_qualified": true,
+  "hosted_observer_qualified": false,
+  "source_commit": "b195a2ea7a9d787cc5b68828918e4b6d36bc14d3",
+  "runtime_source_files": 945,
+  "recovery_source_files": 415,
+  "exact_runtime_delta": {
+    "format": "family.retained345-bounded-readiness-source-change.v1",
+    "before": {
+      "client/scripts/check-governance-app343-browser.mjs": "ef0c6adcdfbac0613828c0ecb23dd75edbc63456dc532850ced80f6834c516cb",
+      "scripts/backend/governance345_retained_route_source.py": "cb498e63aeb2a66aa7231331eda5c3e2e7d73f7c7a4c733dc39dd78f67f2b98d",
+      "scripts/backend/governance345_retained_route_source.test.py": "ef50fd33524e9f61c1ad7f1eadc8ad70377af83901642f92c9fcc6fe58226496",
+      "client/scripts/retainedRouteBoundary345.test.mjs": "7c5a0f9033a858170a87f0e9cf4bf0d561451bb48d22878b17e790096e429a6c"
+    },
+    "after": {
+      "client/scripts/check-governance-app343-browser.mjs": "93cd4e1a8f399f73418be1f1d32f0c741e6dc03dc4b183c0e6178d213b43b3e0",
+      "scripts/backend/governance345_retained_route_source.py": "8911a46ef4ed2919e8f54a7bd5fe54c31e84322d8ba1882ef9a789c1ba12e1f3",
+      "scripts/backend/governance345_retained_route_source.test.py": "0e8df1a463943c420767ade7525cfcc89027e574849809567388504568c6d258",
+      "client/scripts/retainedRouteBoundary345.test.mjs": "1ddcae2e1949a2232f067252846b294511ecf078320b708181b17287f2247f35"
+    },
+    "source_files": 4,
+    "driver_before": "ef0c6adcdfbac0613828c0ecb23dd75edbc63456dc532850ced80f6834c516cb",
+    "driver_after": "93cd4e1a8f399f73418be1f1d32f0c741e6dc03dc4b183c0e6178d213b43b3e0",
+    "deadline_or_acceptance_changes": false,
+    "application_bundle_changes": false,
+    "all_owners_closed_required": true
+  },
+  "regression_tests": 1281,
+  "regression_suites": 44,
+  "regression_failures": 0,
+  "local_frozen_App_checks": 10,
+  "local_frozen_assets": 3863,
+  "local_readiness_snapshots": 5,
+  "local_browser_ms": 59570,
+  "local_metadata_seconds": 63.765,
+  "all_local_fixture_owners_closed": true,
+  "protected_containers": 286,
+  "local_originals": 15,
+  "local_preserved_originals": 3,
+  "local_fresh_originals": 12,
+  "hosted_action": {
+    "path": "/private/tmp/family-retained345-readiness-hosted-cp_wu2e5/pilot-plan.json",
+    "sha256": "550acb85fba824c5bf5ccb6e41861726f34e21a3a0d585f6f9d3c191527a4d18"
+  },
+  "hosted_run_sha256": "d5553aa5a7e25c6de18eb6572caff8264472e0c9a9a496a92530a012200b7589",
+  "hosted_stop": {
+    "path": "/private/tmp/family-retained345-readiness-hosted-cp_wu2e5/independently-reconciled-stop.json",
+    "sha256": "f1b2b3e5f66572209dc3f4fc0f35adc06bb2724f2fe905d3c8ce413e22095014"
+  },
+  "hosted_browser_dispatched": true,
+  "ordinary_desktop_AAL2_signin_checkpoint": true,
+  "hosted_checkpoints": 1,
+  "first_checkpoint_ms": 40309,
+  "original_browser_handoff_ms": 82016,
+  "browser_failure": "Trip_navigation_ERR_FAILED_after_managed_HTTPS_exchange_refusal",
+  "first_route_refusal_at_ms": 39526,
+  "first_refused_path": "/rest/v1/trip_places",
+  "first_refused_method": "GET",
+  "first_refused_request_sha256": "c9e369521156c796b4a1231c4e3511efd2a771bd4ae009d91742228dabd8f2de",
+  "first_native_wire_failure_source": "scripts/backend/governance345_browser_transport.mjs:403",
+  "native_wire_failure_category": "Managed HTTPS request failed; no retry",
+  "exact_native_HTTP_error_or_timeout_reason_known": false,
+  "first_native_HTTP_error_durable_record_present": false,
+  "managed_HTTPS_owner_closed_after_failure": true,
+  "cascaded_route_errors": 98,
+  "API_responses": 413,
+  "API_statuses": {
+    "200": 413
+  },
+  "page_errors": [],
+  "hosted_readiness_snapshots": 0,
+  "observer_start_after_goto_did_not_cover_navigation_failure": true,
+  "Trip_mutation_requests": 0,
+  "QA_Trip_inventory": 92,
+  "unarchived_QA_Trips": 92,
+  "known_request_hash_attribution": {
+    "previous": {
+      "header": {
+        "distinct_Trips": 91,
+        "exchanges": 96,
+        "outside_two_retained_Trips": 89
+      },
+      "days": {
+        "distinct_Trips": 91,
+        "exchanges": 91,
+        "outside_two_retained_Trips": 89
+      },
+      "notes": {
+        "distinct_Trips": 91,
+        "exchanges": 91,
+        "outside_two_retained_Trips": 89
+      }
+    },
+    "current": {
+      "header": {
+        "distinct_Trips": 45,
+        "exchanges": 46,
+        "outside_two_retained_Trips": 43
+      },
+      "days": {
+        "distinct_Trips": 45,
+        "exchanges": 45,
+        "outside_two_retained_Trips": 43
+      },
+      "notes": {
+        "distinct_Trips": 45,
+        "exchanges": 45,
+        "outside_two_retained_Trips": 43
+      }
+    }
+  },
+  "request_attribution_offline_network_calls": 0,
+  "bulk_reads_span_distinct_Trips": true,
+  "infinite_read_loop_confirmed": false,
+  "dashboard_upcoming_source_iterates_every_Trip_in_batches_of": 3,
+  "runtime_initiator_stack_captured": false,
+  "bulk_loading_is_a_supported_explanation": true,
+  "transport_failure_root_cause_known": false,
+  "root_cause_fix_qualified": false,
+  "metadata_flow_qualified": false,
+  "original_partial_rows_guest_People_rosters_Trips_three_operations_and_failed_fingerprint_exactly_preserved": true,
+  "QA_disabled": true,
+  "QA_sessions": 0,
+  "retained_subjects_banned": true,
+  "retained_subject_sessions": 0,
+  "retained_subject_factors": 0,
+  "temporary_Access_retired": true,
+  "preview_restored": true,
+  "all_operator_owners_closed": true,
+  "original_deadlines_scope_source_cache_grant_checks_preserved": true,
+  "all_recovery_source_bytes_unchanged": true,
+  "current_recovery": {
+    "path": "/private/tmp/family-retained345-partial-recovery-995tufq2/qualification.json",
+    "sha256": "5af30da328676337c2627eed43f32862a533c730647f3ebd7b6158407ae40a64"
+  },
+  "current_recovery_expires_at": "2026-12-23T06:50:11.964776+00:00",
+  "checkpoint_receipts": 397,
+  "full_generations": 27,
+  "accepted_full_product_flows": 0,
+  "required_full_product_flows": 14,
+  "production_activation": false,
+  "source_publication": false,
+  "trek_v522_deferred": true,
+  "execution_ready": false,
+  "recorded_at": "2026-12-23T03:13:30.225177+00:00",
+  "next": "B05d3c4c2b: diagnose the first underlying managed HTTPS request error and cover the pre-navigation/dashboard period before another retained metadata pilot. Source b195a2ea7 adds at most eight read-only DOM snapshots per profile, with250ms probes, unchanged original waits and no input/credential/URL-content capture. All1281 tests in44 suites and all ten exact3863-file local App checks pass; five real local snapshots were recorded. The hosted action550acb85 dispatched under the original gates and reached ordinary desktop AAL2 sign-in, but its first managed HTTPS read failed at39.526s on GET trip_places. The transport closed and98 routing failures followed, including ERR_FAILED on Trip navigation. The snapshot observer began after goto, so no hosted snapshots were obtained. The low-level failure path still omits the original HTTP error and no wire-error record survived the parent deadline; do not claim timeout, reset, pool saturation or an App root cause without evidence. First preserve fixed error categories/causes durably at the failure boundary and start bounded readiness observation before navigation, then qualify those exact source changes and the navigation-failure case. A read-only inventory found92 existing QA-family Trips. Offline SDK request-URL attribution matches91 distinct Trips in the prior run and45 in this run, including89/43 outside the two retained pilot Trips. The dashboard upcoming-reservations reader iterates every Trip in batches of three and hydrates reservation/core data. This explains why wide finite background loading is plausible; it is not proof of an infinite loop, a captured runtime initiator stack or the underlying HTTPS failure. Do not clear/reseed retained Trips, skip inspected reservations, raise transport concurrency, extend deadlines, replace API replies or enlarge the source cache to make the test pass. Independent native verification exactly matches all old originals, guest People, roster rows, Trips and the original failed protected fingerprint. QA and both retained subjects are banned with zero sessions/factors; temporary Access is removed, the preview restored and every hosted/local owner closed. Preserve the failed action and all old evidence. Recovery generation27 retains its original21600-second clock and expires2026-12-23T06:50:11.964776+00:00; all415 recovery-source bytes remain unchanged. Before any fresh hosted pilot, keep authority facts last, verify both actual grants and original opening/dispatch runway, and allow normal provider renewal only after actual expiry. Last sampled grants were about3600 seconds at2026-12-23T02:51:55Z; conservatively recheck normal renewal after2026-12-23T03:52:10Z if current runway is insufficient. Keep observation600/native300/metadata240/browser180/reserve60/health90/cleanup120/provider240, exact source bindings and existing cache bounds. Zero of14 full hosted product flows is accepted. Production/source publication and TREK v5.2.2 remain deferred. No outside-chat action or new approval is currently required for local diagnostics."
+}

@@ -1,0 +1,239 @@
+{
+  "format": "family.governance343-hosted-service-reopen-catalog.v1",
+  "complete": true,
+  "source_commit": "5b9748999a13cf1c5cb69a9171d8a5a9da818844",
+  "source_files": 886,
+  "source_manifest": {
+    "path": "/private/tmp/family-service21-restore-stop-555a20a8d7c2/candidate-source.json",
+    "sha256": "0a1717c7e5e904b8c367c1c8594df3990fe8a40fc33785b25d1e9226f67fc169"
+  },
+  "unit_tests": 97,
+  "unit_suites": 3,
+  "unit_results": {
+    "path": "/private/tmp/family-service21-restore-stop-555a20a8d7c2/focused-unit-results-current.json",
+    "sha256": "e7034f3dee447aeeaa94d442df8fdf395845326520e2d52ee065928dc7fddc1e"
+  },
+  "new_boundary_tests": 4,
+  "owned_local_rehearsals": [
+    {
+      "mode": "normal",
+      "passed": true,
+      "complete": true,
+      "cleanup_complete": true,
+      "protected_containers_preserved": true,
+      "seconds": 286.07260387483984,
+      "stage": "/private/tmp/family-governance345-qa-auth-resume343-680b6f0a82938197",
+      "proofs": [
+        {
+          "path": "/private/tmp/family-governance345-qa-auth-resume343-680b6f0a82938197/proof.json",
+          "sha256": "41a8528c894af9b677836b45875647cb61aa6ae945f030a05556228a1d3b41dd"
+        },
+        {
+          "path": "/private/tmp/family-governance345-qa-auth-resume343-680b6f0a82938197/known/provider-return/restore-timing-proof.json",
+          "sha256": "c392de74e098da5239c2e9a8260cb3dd83e3ab3311b98369a6cd23138f826021"
+        },
+        {
+          "path": "/private/tmp/family-governance345-qa-auth-resume343-680b6f0a82938197/known/provider-return/reopen-catalog-proof.json",
+          "sha256": "0fdde6c48fc6b24df72ac13b36defe29cc063987e150f0d215d17a8da0828859"
+        },
+        {
+          "path": "/private/tmp/family-governance345-qa-auth-resume343-680b6f0a82938197/known/provider-return/reopen-statement-boundaries.json",
+          "sha256": "40f3109f89c4d76609dcffa593b52b438e79f5351c18e441c5b3eaf80f7a9836"
+        }
+      ],
+      "hosted_calls": false
+    },
+    {
+      "mode": "lost-final",
+      "passed": true,
+      "complete": true,
+      "cleanup_complete": true,
+      "protected_containers_preserved": true,
+      "seconds": 202.80507691716775,
+      "stage": "/private/tmp/family-governance345-qa-auth-resume343-2c66542202e6e86d",
+      "proofs": [
+        {
+          "path": "/private/tmp/family-governance345-qa-auth-resume343-2c66542202e6e86d/proof.json",
+          "sha256": "14155e0a1b89c35d5829c8e141d11bd4ca4beedacfcdd1acf5b037a557eaf1ee"
+        },
+        {
+          "path": "/private/tmp/family-governance345-qa-auth-resume343-2c66542202e6e86d/known/provider-return/restore-timing-proof.json",
+          "sha256": "088b880005fc8d9a3ff447967f24e7c883af331e6d380005398cb993badf658a"
+        },
+        {
+          "path": "/private/tmp/family-governance345-qa-auth-resume343-2c66542202e6e86d/known/provider-return/reopen-catalog-proof.json",
+          "sha256": "4852fd38592dd9d3062c1f9ce4cdb58d3b8c89d753ebe559cfeab50f282a4094"
+        }
+      ],
+      "hosted_calls": false
+    },
+    {
+      "mode": "combined-return",
+      "passed": true,
+      "complete": true,
+      "cleanup_complete": true,
+      "protected_containers_preserved": true,
+      "seconds": 237.63862799992785,
+      "stage": "/private/tmp/family-governance345-qa-auth-resume343-a81c36919845b3ab",
+      "proofs": [
+        {
+          "path": "/private/tmp/family-governance345-qa-auth-resume343-a81c36919845b3ab/proof.json",
+          "sha256": "203a24708ada65f48c80554fe237d9ae5eed19648ddc79874022aa561de08517"
+        },
+        {
+          "path": "/private/tmp/family-governance345-qa-auth-resume343-a81c36919845b3ab/known/provider-return/restore-timing-proof.json",
+          "sha256": "65f3803c5f15ee1073ec1892b9d1745f1506f323c2c68b4044190b6143bd1900"
+        }
+      ],
+      "hosted_calls": false
+    }
+  ],
+  "local_rehearsals": 3,
+  "original_catalog_SQL_decisions": 30,
+  "additional_statement_boundary_cases": 3,
+  "all_owners_closed": true,
+  "structural_review": {
+    "path": "/private/tmp/family-service21-restore-stop-555a20a8d7c2/structural-review.json",
+    "sha256": "6e5d0d8648e2bae57ab939bfa9c50e9fb41e76f55736d8d5506a7d9c7a115e1d"
+  },
+  "private_source_scan": {
+    "complete": true,
+    "changed_and_new_files": [
+      "scripts/backend/governance343_reopen.py",
+      "scripts/backend/governance343_reopen.test.py",
+      "supabase/tests/governance343_reopen_catalog_qualification.py"
+    ],
+    "new_private_source_findings": 0,
+    "existing_finding_source_lines_and_multiplicity_preserved": true
+  },
+  "fresh_full_recovery": {
+    "verified": {
+      "path": "/private/tmp/family-recovery343-after21-60d93eb45add/verified-recovery.json",
+      "sha256": "e5c0bb83202df93af84bb1de61f9a238cef744daf04a385cf59f820e793a6289"
+    },
+    "preserved": {
+      "path": "/private/tmp/family-recovery343-after21-60d93eb45add/preserved-recovery-proofs.json",
+      "sha256": "89c86bda4ffaf5a80a80739dbfe4053c753911d2e1f13f390e424401746311b5"
+    },
+    "objects": 77075,
+    "media_bytes": 30091770717,
+    "preservation_phases": 15,
+    "snapshot_exported_at": "2026-12-21T19:02:54.271971+00:00",
+    "expires_at": "2026-12-22T01:02:54.271971+00:00",
+    "recovery_source_files": 412,
+    "recovery_sources_unchanged": true,
+    "clock_extended": false
+  },
+  "hosted_attempt": {
+    "action_sha256": "8ada187b1fb33a4e7e57968324527e6a61f174df95f17161d83ac69707d0d42f",
+    "source_commit": "c2744e3f7688ca8a8aa633efdedc7b95a869a09e",
+    "service_accepted": true,
+    "accepted_steps": 8,
+    "gateway_private_Storage_exchanges": 10,
+    "restoration_complete": false,
+    "restore_SQLSTATE": "55000",
+    "failure_site": "Final reopening atomic SQL",
+    "original_SQL_sha256": "d58a23ec7847cb23d3a8916646e2568edad85f283476bbde52346947c151f95d",
+    "source_recompiled_SQL_hash_matched": true,
+    "independent_return_complete": true,
+    "QA_retired": true,
+    "original_remains_failed": true,
+    "all_owners_closed": true,
+    "proof": {
+      "path": "/private/tmp/family-current343-hosted21-service-35395e10f0d4/live/original/failed.json",
+      "sha256": "944d90a50212f68bd87fa6656563b0102b57e0026d50ce8e2d850459d3079743"
+    },
+    "closed_state": {
+      "path": "/private/tmp/family-current343-hosted21-service-35395e10f0d4/operator-closed-state.json",
+      "sha256": "7b5015c2e212d1c6f94c829657858a9c6103025feac93e4b4025180c898e010a"
+    },
+    "native_error": {
+      "path": "/private/tmp/family-current343-hosted21-service-35395e10f0d4/restore-native-error-v2-redacted.json",
+      "sha256": "cbf4d84009157a81af99d3c69818f881524687aaeeeea8b966c7d0827b013833"
+    }
+  },
+  "post_recovery": {
+    "native": {
+      "path": "/private/tmp/family-service21-restore-stop-555a20a8d7c2/post-readback/native-readiness.json",
+      "sha256": "778b8dab04e41b0bc84cafbf81c075e4fdd438686512c381614a39f2c39cda11"
+    },
+    "Cloudflare": {
+      "path": "/private/tmp/family-service21-restore-stop-555a20a8d7c2/post-readback/Cloudflare-readiness.json",
+      "sha256": "d9d23e4671e848989e0b629006db6fd0c5a8b3a4553d1a667f79b7fb9e5f71b1"
+    },
+    "provider": {
+      "path": "/private/tmp/family-service21-restore-stop-555a20a8d7c2/provider-source-readback-74d1dba41a60/provider-readback.json",
+      "sha256": "d044a6d727a5162ee2548c3d80953adaafd4965d7d96913a448ab0036ff2ec97"
+    },
+    "normal_schema": 343,
+    "QA_disabled": true,
+    "QA_sessions": 0,
+    "public_and_retained_version": 23,
+    "dispatcher_version": 49,
+    "provider_source_packages_verified": 7,
+    "original_dispatcher_restored": true,
+    "runtime_pair_absent": true,
+    "original_runtime_values_and_custom_metadata_preserved": true,
+    "builtin_timestamp_refresh_matches_owned_return": true,
+    "preview_and_production_unchanged": true,
+    "temporary_Access_grants": 0
+  },
+  "read_only_hosted_timing": {
+    "proof": {
+      "path": "/private/tmp/family-service21-restore-stop-555a20a8d7c2/catalog-readonly-timing-90ee7c3abd9d/read-only-timing.json",
+      "sha256": "4569a012e3f3635d5b4071f0d2348f4636a8ce9fdfd1b8d5247cbc373b964452"
+    },
+    "observations": [
+      {
+        "mode": "materialized",
+        "seconds": 1.3136496250517666,
+        "SQL_sha256": "642f489eb5f9ef3ed5b5ecc2722e1032229ee81ae15e6e21772d2a520b1e6d79",
+        "same_complete_catalog_result": true
+      },
+      {
+        "mode": "classic",
+        "seconds": 1.6131230420432985,
+        "SQL_sha256": "e276c28ae8b4c4c996d6193bdd0fe1d91e5f3c05ea34f259a533f9d4ec5c0c64",
+        "same_complete_catalog_result": true
+      },
+      {
+        "mode": "materialized",
+        "seconds": 1.6346126249991357,
+        "SQL_sha256": "642f489eb5f9ef3ed5b5ecc2722e1032229ee81ae15e6e21772d2a520b1e6d79",
+        "same_complete_catalog_result": true
+      },
+      {
+        "mode": "classic",
+        "seconds": 1.6752497088164091,
+        "SQL_sha256": "e276c28ae8b4c4c996d6193bdd0fe1d91e5f3c05ea34f259a533f9d4ec5c0c64",
+        "same_complete_catalog_result": true
+      }
+    ],
+    "mean_classic_seconds": 1.6441863754298538,
+    "mean_statement_local_seconds": 1.4741311250254512,
+    "same_complete_results": true,
+    "normal343_and_QA0_bookends": true,
+    "only_modest_catalog_gain": true,
+    "does_not_qualify_reopening_runway": true
+  },
+  "known_final_runway_requirement_seconds": 100,
+  "known_requirement_unmet_in_failed_sequence": true,
+  "first_refusing_guard_not_independently_isolated": true,
+  "hosted_reopening_timing_qualified": false,
+  "observed_v23_d49_entry_qualified": false,
+  "managed_product_flows": 0,
+  "source_published": false,
+  "production_frontend_activation": false,
+  "execution_ready": false,
+  "user_manual_action_required": false,
+  "all_existing_deadline_ceilings_and_reserves_preserved": true,
+  "rejected_parallel_fixture": {
+    "path": "/private/tmp/family-service21-restore-stop-555a20a8d7c2/rejected-parallel-rehearsal.json",
+    "sha256": "08e22c0829928047328dfceb3f99a0fb042d51acfc6207a15900105256c2db29"
+  },
+  "rejected_readonly_wrapper": {
+    "path": "/private/tmp/family-service21-restore-stop-555a20a8d7c2/rejected-readonly-wrapper.json",
+    "sha256": "d3117799e9f6c96b0faf761f46b39b52b5fa163fa8517933b9c2aebfbe16b8b1"
+  },
+  "recorded_at": "2026-12-21T20:29:57.568499+00:00"
+}

@@ -153,5 +153,15 @@ const trip: TranslationStrings = {
   'trip.governance.status.skipped': 'skipped',
   'trip.explore.detail.showDisplay': 'Hiển thị ảnh xem trước',
   'trip.explore.detail.viewOriginal': 'Xem ảnh gốc',
+  'trip.metadata.expired': 'Phiên chỉnh sửa chuyến đi này đã kết thúc. Hãy đóng rồi mở lại để tiếp tục.',
+  'trip.metadata.saved': 'Đã lưu. Chi tiết hiện tại của chuyến đi đã được làm mới.',
+  'trip.metadata.readOnly': 'Chi tiết chuyến đi chỉ có thể xem tại đây.',
+  'trip.metadata.refresh': 'Làm mới chi tiết chuyến đi',
+  'trip.metadata.reviewCover': 'Xem lại thay đổi ảnh bìa',
+  'trip.metadata.reviewHeader': 'Xem lại chi tiết chuyến đi',
+  'trip.metadata.clearCover': 'Gỡ ảnh bìa',
+  'trip.metadata.privateCover': 'Đã chọn ảnh bìa riêng tư.',
+  'trip.metadata.selectedPhoto': 'Ảnh đã chọn',
+
 };
 export default trip;

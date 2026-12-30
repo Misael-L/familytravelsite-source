@@ -1,0 +1,142 @@
+{
+  "format": "family.b05c3a-published-header323-local.v1",
+  "unit": "B05c3a",
+  "date": "2026-12-10",
+  "status": "local_tested",
+  "source_parent": "dc59229aae751e513e7f3f3fb44999507d2bfcb5",
+  "source_commit": "9a56a3e5b343f71da880fd31c8264b01f692e4e3",
+  "migration": "20261210043657",
+  "predecessor_schema": 322,
+  "local_schema": 323,
+  "production_schema_last_qualified": 306,
+  "scope": {
+    "current_record": "public.trips remains the single current header record. Only name, notes, occasion and reminder_days participate in this command. Calendar, currency, cover, ownership, participation, booking and file operations remain separate contracts.",
+    "relational_history": "One private forced-RLS append-only operation journal stores typed requested scalars and committed/cancelled outcomes. This temporal intent evidence is not a second mutable Trip. Composite Family/Trip and Family/Person foreign keys, Auth-user ownership and indexed access preserve identity boundaries. The Family-leading history index supports export checks and future requester-scoped history.",
+    "observation": "Exact bounded JSON command, original actor/Family/Person/Trip/private-session scope, safe aggregate revision and server-observed header digest. Current fields are compared under the existing aggregate lock. Calendar/currency/cover/arbitrary field patches are rejected before mutation.",
+    "nullability": "Catalog inspection confirms required name, Occasion and Reminder, with nullable notes. The legacy adapter nullable types were not treated as schema authority. Notes preserve null versus empty string; Occasion and Reminder nulls are rejected rather than silently defaulted. Existing 2000-byte title and100000-byte notes limits are retained; reminder values remain0-30.",
+    "concurrency": "Existing aggregate actor/session lock ordering and one operation advisory lock serialize review/save/cancel. Current policy insertion/reset is serialized before new mutation. Duplicate sends return the immutable terminal receipt without reapplying changes; stale observations require fresh review.",
+    "recovery": "Unknown inspection writes no journal row. Explicit cancellation durably fences a late save. A later valid private session can inspect or cancel the original without rebasing it or replaying its old authenticated request. Own outcomes remain recoverable after metadata permission loss or Trash; live membership and assurance are still required.",
+    "admission": "Three new public RPCs and six private helpers remain closed to all application roles. Context advertises website_controls=false. Four explicit local fixture grants, including the pre-existing export19 request, are removed after qualification.",
+    "export": "The common collector refuses legacy export generation when this Family has new header history, so no original is silently omitted. Existing finished export19 artifacts remain downloadable byte-for-byte. A new complete header/cover export dialect is required before website admission.",
+    "rollback": "Only an exact unused schema323 may return to322. Function body hashes, owners, ACLs, configuration and collector metadata are checked. A nonempty committed/cancelled journal requires roll forward; the return script never deletes used originals."
+  },
+  "validation": {
+    "genuine_service_checks": 43,
+    "malformed_payload_cases": 29,
+    "checks": [
+      "exact322_without_original_Auth_or_Families",
+      "current_header_column_nullability_is_verified_from_the_catalog",
+      "queued_export_refuses_install_without_partial_schema",
+      "source_authority_and_predecessor_drift_refuse_atomically",
+      "application_install_and_failed_forward_preserve_exact322",
+      "exact323_adds_nine_closed_routines_and_only_extends_export_guard",
+      "migration_never_rewrites_original_business_rows",
+      "private_journal_forced_RLS_and_closed_roles",
+      "unused_return_refuses_source_and_authority_drift",
+      "unused_return_restores_exact322",
+      "migration_grants_no_application_execution",
+      "genuine_TOTP_context_is_exact_review_without_website_admission",
+      "anonymous_and_other_Family_cannot_read_header_context",
+      "insufficient_MFA_assurance_cannot_open_header_context",
+      "outcome_inspection_is_read_only_and_requires_explicit_recovery_mode",
+      "schema323_without_header_history_preserves_real_export19",
+      "unchanged_review_records_immutable_noop_without_trip_revision",
+      "twenty_nine_malformed_or_cross_domain_payloads_cannot_mutate",
+      "published_scalar_save_advances_revision_and_preserves_other_domains",
+      "lost_reply_can_be_inspected_or_retried_without_reapplication",
+      "same_operation_never_rebinds_different_fields",
+      "stale_revision_and_changed_header_observation_refuse",
+      "nullable_notes_and_empty_string_round_trip_without_defaults",
+      "existing_proposal_byte_bounds_are_preserved",
+      "current_Direct_authority_and_original_Family_scope_are_required",
+      "concurrent_identical_save_has_one_receipt_and_one_effect",
+      "concurrent_distinct_reviews_never_overwrite_each_other",
+      "durable_cancellation_fences_a_late_original_save",
+      "save_cancel_races_have_one_terminal_outcome",
+      "permission_loss_preserves_own_outcome_and_allows_safe_stop",
+      "waiting_writer_rechecks_committed_permission_reset",
+      "new_private_session_inspects_original_without_rebasing_or_resending",
+      "row_lock_wait_revalidates_live_private_session",
+      "Trash_holds_new_writes_but_preserves_own_original_outcomes",
+      "even_privileged_history_update_delete_and_truncate_refuse",
+      "export19_refuses_unrepresented_header_history_instead_of_omitting_it",
+      "previously_completed_export19_bytes_remain_downloadable",
+      "registered_private_attachment_bytes_are_unchanged",
+      "four_fixture_grants_retired_and_exact323_catalog_restored",
+      "used_journal_refuses_unused_return_and_preserves_history",
+      "security_advisors_add_no_findings",
+      "all_synthetic_private_sessions_retired",
+      "all_input_source_hashes_unchanged"
+    ],
+    "genuine_Auth_TOTP_REST_Storage": true,
+    "catalog_verified_header_columns": {
+      "name": {
+        "type": "text",
+        "not_null": true
+      },
+      "notes": {
+        "type": "text",
+        "not_null": false
+      },
+      "occasion": {
+        "type": "trip_occasion",
+        "not_null": true
+      },
+      "reminder_days": {
+        "type": "integer",
+        "not_null": true
+      }
+    },
+    "queued_export_install_refusal": true,
+    "failed_forward_atomicity": true,
+    "source_authority_drift_refusal": true,
+    "unused_return_restores_exact322": true,
+    "used_journal_return_refuses": true,
+    "concurrent_duplicate_distinct_and_save_cancel_cases": true,
+    "permission_reset_while_waiting": true,
+    "logout_while_waiting": true,
+    "existing_export_bytes_and_registered_attachment_preserved": true,
+    "new_routines": 9,
+    "only_existing_routine_changed": "public.build_family_export_v1(uuid)",
+    "business_function_fixture_patches": 0,
+    "migration_application_grants": 0,
+    "fixture_grants_retired": 4,
+    "security_advisors_before": 1,
+    "security_advisors_after": 1,
+    "new_advisor_findings": 0,
+    "synthetic_private_sessions_remaining": 0,
+    "protected_containers_preserved": 286,
+    "owned_services_retired": true,
+    "source_parser_and_rollback_hash_pins": true,
+    "unrelated_backend_or_client_runtime_changed": false
+  },
+  "boundaries": {
+    "website_controls_enabled": false,
+    "exact_compiled_browser_qualified_this_unit": false,
+    "header_and_cover_export_ready": false,
+    "existing_cover_changes_qualified_this_unit": false,
+    "hosted_changes": false,
+    "source_published": false,
+    "Cloudflare_activated": false,
+    "hosted_Supabase_migrations_applied": false,
+    "production_ready": false,
+    "execution_ready": false,
+    "local_fixture_features": "The synthetic Family models the six already qualified financial feature overrides required by export19. Hosted feature settings are untouched.",
+    "download_topology": "The real signer returns Docker proxy:9000. The test sends the signed path/query to the owned loopback API and verifies original byte size and SHA256; exact hosted networking is not qualified."
+  },
+  "next_unit": "B05c3b",
+  "private_evidence": {
+    "stage": "/private/tmp/family-trip-header323-6a4338ed91245ebe",
+    "proof_sha256": "a840ebc88e023f71e37646a25e226577773012258cc316b09c5409470ce6dc1b",
+    "source_scan": "/private/tmp/family-trip-header323-source-scan.json"
+  },
+  "documentation": [
+    "Supabase database functions guide (current docs verified)",
+    "Supabase changelog (relevant breaking changes reviewed)"
+  ],
+  "source_sha256": {
+    "supabase/migrations/20261210043657_family_observed_trip_header.sql": "096aeb599d3ecc8a5f2d2eac8850e44373ad33cb5c72601c962d7410a2933af9",
+    "supabase/rollback_family_observed_trip_header.sql": "5cd9a851e14674658b7aef9d970c574ee1fc134da27654ccf2e63cb57453a4ae",
+    "supabase/tests/trip_header323_qualification.py": "c0bf4db50e5c122ae50c3dfe1f0ba978f7cd2dfed7925e69caf04913b924b2d8"
+  }
+}

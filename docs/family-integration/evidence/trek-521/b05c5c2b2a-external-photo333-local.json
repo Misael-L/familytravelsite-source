@@ -1,0 +1,164 @@
+{
+  "format": "family.b05c5c2b2a-external-photo333-local.v1",
+  "unit": "B05c5c2b2a",
+  "date": "2026-12-10",
+  "status": "local_tested",
+  "source_commit": "08a9c7962bc7f934e36b7697a1eb39e9d54bd34e",
+  "local_schema": 333,
+  "production_schema_last_qualified": 306,
+  "new_migrations": 1,
+  "new_tables": 2,
+  "new_SQL_functions": 10,
+  "migration": "supabase/migrations/20261210160349_family_external_photo_provenance.sql",
+  "rollback": "supabase/rollback_family_external_photo_provenance.sql",
+  "source_sha256": {
+    "supabase/functions/_shared/externalPhoto.test.ts": "da719319658fafe635d50b3ae8a3bd797609262ae02771cc8e2c45e93641efe6",
+    "supabase/functions/_shared/externalPhoto.ts": "41a28428f6d1e3b4c44bda03efa6a281e9c78fe0cff5ede164c6979fc998d6d5",
+    "supabase/migrations/20261210160349_family_external_photo_provenance.sql": "cf20829add4c960a1de89837f8af2bb3f82c5a40c956beb1f171f54b0ac66bd8",
+    "supabase/rollback_family_external_photo_provenance.sql": "d528f2e6559b206ed4944257ee4afc8d596d003762a3fd33da6f3d32968a9f00",
+    "supabase/tests/external_photo333_contract.py": "8aa44993ac6a43202e18f84bcc2841dd870348ea40b8cc56f74e6824e73614a1",
+    "supabase/tests/external_photo333_corpus.mjs": "bdc477e52d44d682f18ae6f2acdaf007b741e8ad98368c4fa322cde53369c049",
+    "supabase/tests/external_photo333_qualification.py": "f4728001de2abaadf4012eaaea0e3e7b178d19f5ba20e4c1e806a9321524a7a2"
+  },
+  "predecessor_evidence": {
+    "path": "/Users/Misael/.codex/worktrees/family-fx-export-recovery/FamilyTravelSite/docs/family-integration/evidence/trek-521/b05c5c2b1-public-media332-local.json",
+    "sha256": "084df60e126ff49ddc8278cc7d800911ecfe69e4ab29296818accb70f238bc44"
+  },
+  "architecture": [
+    "Existing media_assets models Storage-backed bytes and requires bucket/path/content metadata. External hotlink provenance is represented separately without fake Storage files or downloaded bytes. Two private normalized relations store immutable attribution/source snapshots and exact returned URL renditions keyed by fact and role.",
+    "Facts retain provider photo/author identity, display credit, safe username, provider dimensions and the private download-tracking endpoint. Profile/photo attribution links can be constructed from bounded identities; no redundant arbitrary profile URL is trusted. Exact regular/thumb URLs and provider tracking parameters are retained as provided. Unknown provider EXIF/location/social/email fields are discarded.",
+    "A database-computed SHA256 over canonical versioned JSON deduplicates identical facts, including reordered URL roles. Different attribution creates another immutable fact. The UUID and metadata-hash indexes support lookup/retry, a provider/photo index supports identity history and the rendition primary key also indexes its FK. No Family/Auth/Person association, current Trip pointer or selection authority is inferred from raw URL equality.",
+    "Deferred integrity checks require both roles and an exact digest over the reconstructed normalized graph at commit. Partial, orphaned and hash-inconsistent records cannot commit. Update/delete/truncate guards protect retained facts and renditions. The unused reverse binds exact table/function source/owner/ACL/RLS/constraint/index/trigger metadata and refuses once any provider facts exist.",
+    "Both tables force RLS and have no browser or service-role table grants. Eight private functions have no application execute grants; two narrowly scoped definer RPCs permit only the trusted service role to register/read provider facts. This is a producer boundary; a future producer must fetch authoritative provider data and check its requested photo identity, not accept browser-supplied credits as verification.",
+    "The deferred integrity trigger is private SECURITY DEFINER with a fixed search path/UTC and no application EXECUTE. Commit-time triggers run after the definer writer has returned to the producer role; owner authority is required for this internal cross-table check. This corrects transaction context while retaining all closed table/helper permissions. It returns no provider data and exposes no user API."
+  ],
+  "validation": {
+    "parser_tests": 54,
+    "strict_TypeScript": true,
+    "actual_database_service_checks": 24,
+    "checks": [
+      "exact332_has_no_original_Auth_or_Family_rows",
+      "failed_install_is_atomic",
+      "all_existing_functions_owners_and_ACLs_preserved",
+      "failed_unused_return_is_atomic",
+      "unused_return_refuses_grant_drift",
+      "unused_return_restores_exact332",
+      "exact_new_object_contract_survives_reinstallation",
+      "both_new_tables_force_RLS_and_have_no_application_table_grants",
+      "rendition_primary_key_covers_foreign_key_index",
+      "all_browser_and_service_roles_refuse_raw_provenance_tables",
+      "private_helpers_refuse_all_application_roles",
+      "all_SQL_and_provider_parser_contract_vectors_agree",
+      "service_roundtrip_retains_exact_provider_ID_credit_and_original_tracking_URLs",
+      "rendition_order_and_identical_retries_deduplicate",
+      "concurrent_identical_ingestions_commit_one_complete_fact",
+      "changed_attribution_creates_new_version_without_overwriting_old",
+      "actual_anonymous_and_authenticated_RPCs_cannot_register_or_read_facts",
+      "retained_fact_and_rendition_mutation_delete_and_truncate_refuse",
+      "deferred_constraints_refuse_partial_or_digest_inconsistent_rows_atomically",
+      "rendition_foreign_key_refuses_orphans",
+      "used_return_preserves_provider_facts_instead_of_dropping_them",
+      "zero_synthetic_sessions_and_no_new_execution_grants",
+      "security_advisors_add_no_findings",
+      "all_frozen_source_bytes_unchanged"
+    ],
+    "SQL_parser_contract_vectors": 48,
+    "accepted_vectors": 7,
+    "concurrent_ingestion": true,
+    "actual_anonymous_and_MFA_authenticated_denial": true,
+    "atomic_install_unused_return": true,
+    "used_return_refused": true,
+    "existing_functions_owners_ACLs_preserved": true,
+    "synthetic_sessions_remaining": 0,
+    "new_execution_grants_to_browser_roles": 0,
+    "security_advisors_before": 1,
+    "security_advisors_after": 1
+  },
+  "actual_local_service_proof": {
+    "path": "/private/tmp/family-external-photo333-9266b1ab93206e42/proof.json",
+    "sha256": "8713c11d29a5e56d4dcf86d3ca0f8534e6ccc33726b1049790c53dbaa217d851"
+  },
+  "new_object_contract": {
+    "path": "/private/tmp/family-external-photo333-9266b1ab93206e42/new-object-contract.json",
+    "sha256": "07ff98dcea807e200de0ea59d287a6c818771dec2c5cb321d91d2163b9639086"
+  },
+  "object_contract_sha256": "1a0bab2b81527a5f31b496a6f09def0faf3a98e3139aa66ca0d2a284928a89d1",
+  "validation_logs": {
+    "actual_services": {
+      "path": "/private/tmp/external-photo333-qualified-b.log",
+      "sha256": "5959d7a68c362111d3814fadf03e9c27f472835d005eae16d293478bf2ae679a"
+    },
+    "parser_tests": {
+      "path": "/private/tmp/external-photo333-tests-final.log",
+      "sha256": "d069b3e9e8fbf8595880b9b2ff9ac0f554a2059a700f0c72c727e6b65224ab41"
+    },
+    "strict_TypeScript": {
+      "path": "/private/tmp/external-photo333-strict-ts.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source_scan": {
+      "path": "/private/tmp/family-external-photo333-code-source-scan.json",
+      "sha256": "a84a7169faa77caa35faf8ed75b36d37f9af1256e0f6dcbf844e9978dd757c2f"
+    },
+    "service_context_preflight": {
+      "path": "/private/tmp/external-photo333-service-context-fixed.log",
+      "sha256": "d4ab906f57ab84e20eb6c9408a0b1be52108bc46c382e64287eb31675c06e8d9"
+    },
+    "before_advisors": {
+      "path": "/private/tmp/family-external-photo333-9266b1ab93206e42/before-advisors-private.json",
+      "sha256": "8f3f0825a262b9da1dbc41650c78f8dc2ccfa7ad762490a28f2a355bcadf7fe9"
+    },
+    "after_advisors": {
+      "path": "/private/tmp/family-external-photo333-9266b1ab93206e42/after-advisors-private.json",
+      "sha256": "8f3f0825a262b9da1dbc41650c78f8dc2ccfa7ad762490a28f2a355bcadf7fe9"
+    }
+  },
+  "provider_sources": [
+    "https://help.unsplash.com/en/articles/2511271-guideline-hotlinking-images",
+    "https://help.unsplash.com/en/articles/2511315-guideline-attribution"
+  ],
+  "limits": [
+    "Closed source/attribution foundation only. Search, selection, current cover commands, recovery/copy/export and public DTO/guest UI are not wired to this registry yet. B05c5c2b2 remains in progress. No claim is made that external covers now display or that missing historical credits were reconstructed.",
+    "The producer parser was exercised with synthetic provider responses, then its54 Node cases and48 contract vectors were checked against actual SQL/REST. No live Unsplash request, real photographer record or API key was needed. Service-role registration alone is not evidence of an authoritative provider fetch; that fetch/binding belongs to the next unit.",
+    "These immutable snapshots preserve attribution history; the following public eligibility work must handle provider availability/withdrawal and safe current selection before admission. No arbitrary URL proxy, provider image rehosting or photos added to Storage is introduced.",
+    "The unused reverse is intentionally refused after facts are recorded. A later used-state downgrade must preserve facts and any new references rather than bypassing this guard. No reverse is approved or executed against hosted data.",
+    "Client UI and existing Edge entrypoints are unchanged, so no new client-build/browser/native or hosted behavior qualification is claimed. Production remains306. New migration333, prior307\u2013332, these APIs and the helper are staged locally."
+  ],
+  "cleanup": {
+    "complete": true,
+    "protected_containers": 286,
+    "synthetic_sessions_remaining": 0
+  },
+  "hosted_calls": false,
+  "production_changed": false,
+  "source_published": false,
+  "execution_ready": false,
+  "website_controls_enabled": false,
+  "next": "B05c5c2b2b: implement selection-time provider verification, then bind the retained provider-fact ID into observed cover save/recovery/copy/export contracts and create/edit UI. The trusted producer must fetch the selected ID from the fixed provider API; validated browser-supplied attribution is not verification. Preserve current/history/original references and tracking behavior. Then B05c5c2b2c restricted credited public hotlink projection/reader and provider eligibility; keep arbitrary/raw historical URLs withheld. B05c5d invitations, B05c5e reviewed controls, B05c5f compiled sharing flows, B05c6 combined governance and B05d fresh recovery/coordinated rollout remain before B06. Production remains last-qualified306;307\u2013333 are local. TREK v5.2.2/native remains deferred. No outside-chat action is needed now.",
+  "earlier_unpromoted_attempts": [
+    {
+      "proof": {
+        "path": "/private/tmp/family-external-photo333-17f7bd83a01dc885/proof.json",
+        "sha256": "e2e73859574cb27ca8f1d95d3a66719feddeb7522f53ffc39be59011c8f8a21f"
+      },
+      "cleanup_complete": true,
+      "reason": "The first probe caught missing parentheses around a PL/pgSQL CASE expression. Corrected before accepted qualification."
+    },
+    {
+      "proof": {
+        "path": "/private/tmp/family-external-photo333-c0c3e99df5cb80a9/proof.json",
+        "sha256": "7c8dfc77fe03c7b6ab3e3b50dc54a9ef95601b7bb5862b5c0ec3e4b48dd5fcd3"
+      },
+      "cleanup_complete": true,
+      "reason": "PostgreSQL rejects a counted regex repetition above255. Tracking-ID character validation now uses an independent length check; all boundaries were compared in the same-engine SQL harness."
+    },
+    {
+      "proof": {
+        "path": "/private/tmp/family-external-photo333-a38e9d64dcd5a917/proof.json",
+        "sha256": "907f01958d90267539fca81da42e43208a095a0d9c05f18709bb077172b76365"
+      },
+      "cleanup_complete": true,
+      "reason": "Actual service-role ingestion exposed deferred trigger execution after the writer returned. Reproduced under SET ROLE in the small harness; the closed owner-authority trigger corrects this without granting raw table/helper access."
+    }
+  ]
+}

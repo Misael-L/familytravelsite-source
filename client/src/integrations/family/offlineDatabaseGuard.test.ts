@@ -215,6 +215,6 @@ describe('qualified Family database creation boundary', () => {
     const user = next();
     setForcedOffline(true);
     await reopenForUser(user);
-    expect(currentOfflineDatabase().verno).toBe(18);
+    expect(currentOfflineDatabase().verno).toBe(23);
   });
 });

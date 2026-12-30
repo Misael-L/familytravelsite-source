@@ -1,0 +1,80 @@
+{
+  "format": "family.governance345-product-evidence-local-qualification.v1",
+  "unit": "B05d3c4b",
+  "unit_complete": false,
+  "source_commit": "b87089e2e87de664d4bed5a017dc1ad9effc058b",
+  "source_sha256": {
+    "scripts/backend/governance345_gateway_probe.py": "3a9bef4e7a0f583a53520e6cd55b654f22552bb50a9bc6e070bb3a7763717d10",
+    "scripts/backend/governance345_gateway_probe.test.py": "0d79ccce7a7eb896efbfdd0d0d312d12e159d3aca84f531de26a3adcbe64083f",
+    "scripts/backend/governance345_product.py": "683dd4b6d82ab183b2a3838f3914e155e0898db97ca0bdf99bf60e11c140e569",
+    "scripts/backend/governance345_product.test.py": "a82f12b116d0d3d28addb9f00dd1fb323f196881f1f738e62c0b952d7e383c75",
+    "scripts/backend/governance345_reopen.py": "30042c8291752dbdc9f3f85eee7f7d7aa6866517741407244d5097981a4a3621",
+    "scripts/backend/governance345_reopen.test.py": "d0694f515a4eb235d0a52d2f65e527e7a0f89177887caede247d41e94fee9268",
+    "supabase/tests/governance345_product_qualification.py": "a5458bf9767d4d0824f7117f532b28ef6f6e32f7a2cfa09a3b0bd4d95a816751",
+    "supabase/tests/governance345_edges_qualification.py": "baba32e6bc74b64057948440a05f760612a1f51dda5bd8c1dcc1f1a871bca80b"
+  },
+  "qualification": {
+    "environment": "owned-local-synthetic",
+    "main_checks": 24,
+    "runtime_subchecks": 8,
+    "service_subchecks": 11,
+    "product_subchecks": 10,
+    "focused_tests": 214,
+    "suites": 9,
+    "compiled_Edge_bundles": 7,
+    "observed_gateway_flows": 2,
+    "required_product_flows": 14,
+    "pending_product_flows": 12,
+    "proof_sha256": "5c4ee776f7936f36b0cfc49edf62889d3778e52b8ca1d83411eeb10a44bba64a",
+    "source_exact": true,
+    "cleanup_complete": true,
+    "protected_containers_preserved": 286
+  },
+  "contracts": {
+    "acceptance": "family.governance345-product-acceptance.v2",
+    "category": "family.governance345-product-check.v2",
+    "flow": "family.governance345-product-flow.v1",
+    "trace": "family.governance345-gateway-exchanges.v1"
+  },
+  "qualified": [
+    "all ten bounded verified-TLS responses are retained as private source-bound trace records",
+    "underlying category, flow and raw exchange files are opened, semantically checked and reread",
+    "exact target, QA session, original canary, service cycle and staged artifacts remain bound",
+    "local/custom transport is derived from concrete peer and curl command, never caller-supplied environment",
+    "rehashing a replacement trace and immediate observation cannot replace the sealed service cycle",
+    "partial/local evidence is refused before authenticated or native dispatch",
+    "producer performs no network request, credential issuance, deadline renewal or business mutation"
+  ],
+  "limits": [
+    "two gateway/private-media flows only; no complete product or managed qualification",
+    "seven negative Edge contracts are not positive provider or browser acceptance",
+    "non-gateway producer types remain explicitly unqualified and cannot admit execution",
+    "private external-hash-bound operator evidence; no remote service attestation",
+    "existing time budgets are unchanged; whole-window product timing/composition remains pending",
+    "no new website build or browser qualification"
+  ],
+  "actual_managed_product_acceptance_qualified": false,
+  "full_managed_acceptance_producer_bound": false,
+  "whole_coordinated_operator_complete": false,
+  "source_scan": {
+    "raw_failed": true,
+    "classified_matches": 8,
+    "unclassified_findings": 0,
+    "rules_changed": false,
+    "findings_suppressed": false,
+    "publication_admitted": false
+  },
+  "hosted_changes": {
+    "project_requests": 0,
+    "credentials_read_or_issued": 0,
+    "Supabase": 0,
+    "Edge": 0,
+    "Cloudflare": 0,
+    "QA_reactivated": false,
+    "source_published": false,
+    "backup_drive_changed": false,
+    "production_activated": false
+  },
+  "execution_ready": false,
+  "next": "B05d3c4b: integrate the concrete positive-provider and exact-artifact desktop/phone/recovery evidence producers, then compose whole-window launch/readiness. Measure and bind their execution schedule against the original 40s API cycle, 300s credential and 600s parent window; do not silently extend any budget or assume the full browser suite fits. The two gateway/private-media flows now have actual referenced traces, but the other twelve product flows and complete managed admission remain pending. Reobserve target/provider preimages, owner MFA/access and hosted drift, and bind a fresh recovery-capture decision before hosted execution. Actual managed/artifact qualification remains B05d3c4c, publication/production acceptance B05d3d and normal-access/health/QA retirement B05d3e. Keep all345 versions inactive and TREK v5.2.2/native deferred. No outside-chat action is needed for the next local preparation."
+}

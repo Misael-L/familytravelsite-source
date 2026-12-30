@@ -1,0 +1,197 @@
+{
+  "format": "family.b05c5c2b2b3d2-photo-tracking340-local.v1",
+  "date": "2026-12-10",
+  "unit": "B05c5c2b2b3d2",
+  "status": "local_tested",
+  "source_commit": "766e532afa509a7ebd626cd74d59c2342607d6e1",
+  "execution_branch": "codex/fx-export-recovery",
+  "active_checkout": "/Users/Misael/.codex/worktrees/family-fx-export-recovery/FamilyTravelSite",
+  "local_schema": 340,
+  "last_qualified_production_schema": 306,
+  "managed_export_version": 24,
+  "browser_native_version": 22,
+  "source_sha256": {
+    "client/src/integrations/family/newTripExportLayer.ts": "159d55f14efa495405f146097e32e46301b8aca17fd05191ec06efe82c691e65",
+    "client/src/integrations/family/photoTrackingExport.test.ts": "f291408ed6b30361c6c05dd101332fc9c7d30311c7077b2a170a3e10bc420465",
+    "client/src/integrations/family/photoTrackingExportLayer.ts": "c4000184849e5622b35ec148f53164f3269d86dddd705b99a4dace785ebb47d0",
+    "client/src/integrations/family/tripExternalCoverExportLayer.ts": "23c501971eda86226f0b6180b998cb336a7c809a778cba3a527f3ad71f64de24",
+    "client/src/integrations/family/tripLinkExport.ts": "51e6efa9ee30798d387a31c75d05ce9877677eea116a11fd83b399e9a4d62d5e",
+    "client/src/integrations/family/tripMetadataExport.ts": "bed61982a2f4e4898c4bb0df561cce07d3eafb318cdd1434f6db8eb0c18e9e74",
+    "scripts/family/sql/photo-tracking-scheduler-prepare.sql": "fdfbeef2fb0a46a69b8bf9780f8cb318e90fc29a54bbc1bf382da3c3707b851b",
+    "scripts/family/sql/photo-tracking-scheduler-retire.sql": "2b0f853d7075ea1655682eb9a18c0c3142f91afcd2fa8375f1d414aa87dacc8c",
+    "supabase/functions/dispatch-family-exports/guards.test.ts": "b277df59af181b8e64bafbf7dd2319011b160b268e61b96765daef519e84e75a",
+    "supabase/functions/dispatch-family-exports/guards.ts": "e7392296e308cc2769b487af58eefae0959ad65d7989722305f4034d00e257a9",
+    "supabase/functions/dispatch-photo-downloads/OPERATOR.md": "77338bac65f209c56ce219883950187882bf16f1b3f11415dab3b2316cf4371b",
+    "supabase/migrations/20261211005002_family_photo_tracking_exports.sql": "d7b9eabe5240ab3878597f1db8c27c87765c7ed17743ba07acfd2312be6018e8",
+    "supabase/rollback_family_photo_tracking_exports.sql": "d7b3f019175dfb4222ebad829c3f34b1581b22f10d70d7d2b1f52545a30f172f",
+    "supabase/tests/photo_tracking340_edge_fixture.py": "089325969770892c95bbd38186d7e85756087fc8fce8a033785408beaae65360",
+    "supabase/tests/photo_tracking340_qualification.py": "910d76619ddb261761eb960d8d96a6c30b29e1f31009b5628294dbd170c5efea",
+    "supabase/tests/photo_tracking340_scheduler.py": "82ace917e443f4ba0fb62142b34afa1d62493d46d8ac6888759a763ee98cd6a0"
+  },
+  "architecture": [
+    "Export24 preserves all six normalized Family-scoped tracking relations: uses, jobs, attempts, durable dispatches, immutable observations and explicit reviews. Historical uses extend the exact provider-fact closure even when no current cover or creation/edit original references that fact. No provider/cron/service credentials or provider response body is exported.",
+    "The new service-only V8 builder requires a coherent Repeatable Read snapshot and the exact active lease. New24 requests can coexist with source writes, while the serialized Read Committed request/source boundary continues to refuse older formats that would omit tracking. Earlier completed artifact bytes remain intact.",
+    "The strict independent reader composes every predecessor domain without rewriting its snapshot. It checks exact sections/counts/policies, unique identities, Family/Trip/fact closure, one job per use, contiguous bounded claims, durable dispatches, outcome classification, retry causes and operator reviews. Retained IDs are historical observations and grant no dispatch, requeue, review, creation or upload authority.",
+    "Late provider observations can follow explicit review. A late delivery remains truthful after successor leasing; a late uncertain observation can require two distinct risk-accepted reviews for one attempt. Up to nine reviews are legitimate across the bounded attempt lifecycle, so the reader preserves that history rather than imposing the initial six-record assumption.",
+    "The exact offline-bundled Deno tracking entry point and pinned SDK run against genuine local SQL and a nonce-owned fixed-host TLS provider. Default-closed/wrong-secret/invalid requests cannot claim work. A dedicated CA is the only extra trust material; an untrusted certificate cannot reach the provider. Delivered, transport-loss, supported429, unsupported delay, redirect and5xx cases do not automatically duplicate requests.",
+    "The inactive scheduler/operator packet requires reviewed operator row-lock privilege and refuses both table-level and column-only header disclosure to application roles. It uses only dedicated Vault references and empty JSON, never a service-role bearer or literal provider/target credential. Preparation refuses unsafe request-header visibility and existing named jobs. Creation/disabling commit atomically; retirement refuses active or changed jobs. No activation command is supplied. The local entry point still refuses hosted execution.",
+    "Atomic installation and an exact unused-only return preserve339 tracking tables/data and338 definitions. Failed installs, drifted grants/guards and used returns refuse or roll back without erasing history or existing artifacts. The new export request remains closed to browser/service callers until a separately admitted release."
+  ],
+  "verification": {
+    "reader_regressions": 167,
+    "reader_regression_skipped": 4,
+    "worker_and_export_guard_tests": 64,
+    "genuine_service_checks": 44,
+    "genuine_reader": {
+      "complete": true,
+      "documents": 3,
+      "corruptions_refused": 36,
+      "external_calls": 0,
+      "dispatch_admission": false
+    },
+    "compiled_tracking_Edge": true,
+    "manual_cron_header_HTTP_invocation": true,
+    "scheduled_HTTP_delivery_qualified": false,
+    "compiled_export_Edges": {
+      "dispatch-family-exports": "4a85ff3669d3ff43dc2d262c56c81b1ba79eeba86793bfe6d4cb74f07908dd97",
+      "get-family-export-download": "8d1865de42fc3ec1f00e1c4e45bb48787d7f54127fe5e82e900555860ef94d43"
+    },
+    "tracking_eszip_sha256": "ca62896246471359dd48431922ec8b2237468e518c4258576c6c6d4034ed3ade",
+    "provider_CA_sha256": "e53e7e418eb3d91e4ad46376203055af7ebc60488af7dd9d89eb046c78a1c7c3",
+    "owned_provider_requests": 6,
+    "full_client_types": "passed",
+    "strict_new_reader_types": "passed",
+    "format": "passed",
+    "targeted_lint_errors": 0,
+    "targeted_lint_warnings": 21,
+    "runtime_source_scan_files": 11,
+    "runtime_source_scan_findings": 0,
+    "full_changed_source_scan_files": 16,
+    "full_changed_source_scan_reviewed_synthetic_hits": 1,
+    "source_scan_read_errors": 0,
+    "security_advisers_before": 1,
+    "security_advisers_after": 1,
+    "protected_containers_preserved": 286,
+    "temporary_grants_retired": 4,
+    "fixture_operator_column_grants_retired": 1,
+    "synthetic_sessions_remaining": 0
+  },
+  "genuine_service_evidence": {
+    "path": "/private/tmp/family-photo-tracking340-a7c55d844a50e8cd/proof.json",
+    "sha256": "acc9f5f94ce56b123b567af3bfb35e75b52328a94d72637e6bb9a6952f79fcbb"
+  },
+  "cleanup_evidence": {
+    "path": "/private/tmp/family-photo-tracking340-a7c55d844a50e8cd/fixture/cleanup-proof.json",
+    "sha256": "5243b201679818bfb4717a7728db5202117584d2bb2c8ad63e3e2af8d62ff4f2"
+  },
+  "genuine_checks": [
+    "fresh339_contains_no_original_Family_Auth_or_media",
+    "synthetic_Vault_encrypt_decrypt_uses_only_owned_RAM_root",
+    "failed_install_rolls_back_objects_and_ledger",
+    "unused_return_refuses_ACL_and_guard_drift",
+    "unused_return_restores_exact339_and_retains_tracking_tables",
+    "reinstall_matches_exact_closed340",
+    "new_request_is_default_closed_and_builder_service_only",
+    "real_anonymous_child_foreign_AAL1_and_service_role_cannot_request",
+    "compiled_worker_retains_predecessor23_before_any_tracking",
+    "exact_tracking_Edge_bundles_offline_and_runs_with_dedicated_CA",
+    "closed_wrong_secret_and_invalid_requests_cannot_claim_or_contact_provider",
+    "untrusted_TLS_cannot_reach_provider_and_is_durably_uncertain",
+    "compiled_Edge_observes_delivered_without_automatic_duplicate",
+    "compiled_Edge_observes_lost_without_automatic_duplicate",
+    "compiled_Edge_observes_limited_without_automatic_duplicate",
+    "compiled_Edge_observes_longwait_without_automatic_duplicate",
+    "compiled_Edge_observes_redirect_without_automatic_duplicate",
+    "compiled_Edge_observes_error_without_automatic_duplicate",
+    "fixed_download_GET_only_with_provider_credentials_and_no_Family_identity",
+    "late_uncertain_observation_can_require_two_distinct_risk_reviews_for_one_attempt",
+    "late_delivery_after_explicit_retry_preserves_both_attempts_and_review",
+    "older_requests_refuse_tracking_omission_and_previous_artifact_bytes_remain",
+    "compiled24_archives_have_six_complete_tables_and_exact_counts",
+    "Family_tracking_history_is_shared_but_foreign_history_is_excluded",
+    "historical_copied_use_retains_exact_fact_without_current_cover",
+    "provider_fact_closure_excludes_unused_and_foreign_facts",
+    "strict_reader_accepts_exact_compiled_artifacts_and_refuses_corruption_without_I_O",
+    "export_and_reader_never_dispatch_requeue_review_or_change_tracking",
+    "genuine_download_signer_keeps_each_export_requester_private",
+    "read_committed_builder_refuses_incoherent_snapshot",
+    "used_return_refuses_without_erasing_history_or_artifacts",
+    "temporary_grants_retire_and_all_synthetic_sessions_are_zero",
+    "fixture_uses_only_narrow_operator_column_grant_for_real_row_locking",
+    "inactive_scheduler_packet_refuses_existing_unsafe_queue_access",
+    "inactive_scheduler_requires_preexisting_Vault_entries",
+    "scheduler_refuses_column_level_header_disclosure_without_changing_shared_ACLs",
+    "preparation_commits_exactly_one_inactive_job_with_Vault_references_and_no_literals",
+    "scheduler_refuses_replacing_an_existing_named_job",
+    "retirement_refuses_active_job_atomically_without_exposing_active_interval",
+    "retirement_refuses_changed_command_atomically",
+    "exact_inactive_retirement_preserves_all_existing_jobs_and_sends_no_requests",
+    "fixture_queue_ACL_and_prior_cron_installation_are_preserved",
+    "security_advisers_add_no_findings",
+    "repository_sources_and_protected_inputs_stay_exact"
+  ],
+  "scheduler": {
+    "prepared": true,
+    "retired": true,
+    "queue_access_review_required": false,
+    "active_jobs_created": 0,
+    "net_requests": 0,
+    "prepare_sha256": "fdfbeef2fb0a46a69b8bf9780f8cb318e90fc29a54bbc1bf382da3c3707b851b",
+    "retire_sha256": "2b0f853d7075ea1655682eb9a18c0c3142f91afcd2fa8375f1d414aa87dacc8c"
+  },
+  "qualification_limits": [
+    "This qualifies the local preservation/compiled-Edge/operator preparation boundary, not hosted admission or the combined compiled website/browser/native product flow. Actual managed gateway authentication, hosted server profile, secrets, provider distribution terms, current queue/Vault permissions and exact admitted release bytes remain coordinated-rollout checks. No live provider event or active cron invocation is qualified here.",
+    "The scheduler test first refuses the retained local extension defaults. It preserves the existing Cron installation/jobs, temporarily narrows queue SELECT and supplies only UPDATE(jobid) to the fixture operator, exercises genuine row-locked preparation/retirement, then restores the original queue ACL and retires the column grant. Vault encryption/decryption uses an independently generated RAM-only test root; no retained encryption key or Vault data is imported. If Cron is absent, only a fixture-owned temporary installation is used and removed. It changes no shared/hosted extension permission or scheduler.",
+    "The historical-only fact case seeds consistent legacy source/copy destination rows and exercises the existing private copy-cover helper with real MFA claims. It is not full browser copy/governance acceptance. Earlier invalid fixtures were rejected by the actual database/reader consistency guards and were discarded.",
+    "The end-user export SDK still routes through its earlier qualified request boundary. Current export24 request/download integration remains part of combined product/admission acceptance; this receipt qualifies the closed preservation service and independent reader, not admission of that older client path.",
+    "No external counter provides an original-operation lookup. Unknown outcomes require explicit review, and an accepted uncertain retry may duplicate a counted event. Stops cannot unsend an earlier request. Preserved exports never retry events.",
+    "The full changed-source scan retains one reviewed synthetic domain-fragment hit in the inactive scheduler test, bound to its exact file hash. It contains no project identifier or credential. The raw scanner result is preserved, not changed or suppressed; the eleven-file runtime-source scan has zero findings. There is no source-publication claim.",
+    "Targeted lint has zero errors and21 warnings, including existing large predecessor validators and new validation complexity/non-null assertions. Four ordinary regression fixtures need explicit live-service configuration; the separate real export24 reader check is enabled against all three newly generated artifacts."
+  ],
+  "logs": {
+    "reader": {
+      "path": "/private/tmp/photo-tracking340-reader.log",
+      "sha256": "65f0da076cd4bf4ed4234aaa5214c34785ad17cb86c2aaef83c790edc2e3db35"
+    },
+    "worker": {
+      "path": "/private/tmp/photo-tracking340-worker.log",
+      "sha256": "8fe267ee12a1040c906123a9688fb943ea8d23e3c22b59d5b61a5954839ae897"
+    },
+    "types": {
+      "path": "/private/tmp/photo-tracking340-types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "strict_reader": {
+      "path": "/private/tmp/photo-tracking340-strict-reader.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "format": {
+      "path": "/private/tmp/photo-tracking340-format-check.log",
+      "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    "lint": {
+      "path": "/private/tmp/photo-tracking340-lint.log",
+      "sha256": "17718c35ec4b76a7d553a3406d5df2d53e217c6dd6cdd8d0578af8c51fc62b3f"
+    },
+    "genuine": {
+      "path": "/private/tmp/photo-tracking340-genuine.log",
+      "sha256": "fc72caca1b9a733fe1c255bc6e746ae28e17d99649bbe6be3235475df5f5c867"
+    }
+  },
+  "runtime_source_scan": {
+    "path": "/private/tmp/family-photo-tracking340-runtime-source-scan.json",
+    "sha256": "da6d2758ecbf50c9428ad838ad2f34b01dbbfde58c49548047a94b13b27f5962"
+  },
+  "full_source_scan": {
+    "path": "/private/tmp/family-photo-tracking340-code-source-scan.json",
+    "sha256": "30203b4e19773ce990c1c5d7560fabebcbc58b654cb82b0140e0c9474d148f50"
+  },
+  "hosted_changes": false,
+  "cloudflare_changes": false,
+  "source_published": false,
+  "real_provider_calls": false,
+  "cron_activated": false,
+  "backup_drive_changes": false,
+  "user_action_needed": false,
+  "next": "B05c5c2b2b3e: qualify the exact compiled desktop/phone website, installed SDK and genuine local Auth/MFA/RLS/Storage together for complete New Trip and reviewed cover flows, cold recovery, durable provider-use tracking and current managed-export24 request/download integration before website writer admission. Keep the provider isolated and scheduling inactive. Restricted credited public hotlinks, invitations, sharing, combined governance and fresh recovery/coordinated rollout follow before B06. Production remains last-qualified306; local Supabase340, managed-export24 and browser IndexedDB22. TREK v5.2.2/native remains deferred. No outside-chat action is needed now."
+}

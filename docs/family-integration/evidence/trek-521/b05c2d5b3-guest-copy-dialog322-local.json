@@ -1,0 +1,155 @@
+{
+  "format": "family.b05c2d5b3-guest-copy-dialog322-local.v1",
+  "unit": "B05c2d5b3",
+  "status": "local_tested",
+  "source_parent": "450fef156ff061bab4b624bc140477c3abdda619",
+  "new_migrations": 0,
+  "local_schema": 322,
+  "production_schema_last_qualified": 306,
+  "implementation": {
+    "routing": "Both dashboard surfaces already mount the shared retained Copy control. A selected guest-copy profile now stays in that route even if older FX qualification closes. The V3-selected dialog remains closed if current qualification fails; there is no automatic fallback to V2/V1. New V3 work uses the guest-aware workspace; saved V1/V2/V3 work is strictly validated and dispatched/withdrawn by its original protocol without rewriting bytes. Duplicate cross-domain IDs refuse the combined selector.",
+    "view": "The same responsive Copy dialog uses the durable V3 journal and explicit recovery actions. Guest-aware requests explain linked Family members, separate copied guests, retained attendance and booking travelers; older requests keep their earlier description. All23 supported Family catalogs contain the new explanation. The compiled Family package is rebuilt and its runtime locale loaders are checked against source catalogs.",
+    "closed_state": "The shared hook now reports closed initial qualification as an error with copying disabled instead of remaining on Loading. It does not prepare, send or inspect automatically. Existing private-session, account/source, selected Trip, queue and ownership guards remain authoritative.",
+    "confirmation": "Saved committed proof precedes queue removal. The actual V3 workspace requires fresh destination header/list and a complete current people mapping before onCopied. A failed people read leaves the committed original intact and offers refresh; refresh never creates another copy.",
+    "qualification_boundary": "Real desktop and phone Chromium exercise the actual shared component on genuine local Auth/MFA/RPC with real source-owned IndexedDB/Web Locks. The fixture supplies narrow header/list RLS projections and a synthetic Family bootstrap. It is a development control fixture, not whole-App, native-shell or exact compiled release acceptance. Full authenticated compiled desktop/phone qualification remains B05c2d6."
+  },
+  "validation": {
+    "regression_tests": 852,
+    "regression_files": 30,
+    "guest_dialog_recovery_tests": 16,
+    "dashboard_hook_tests": 49,
+    "runtime_locale_loaders": 23,
+    "rendered_browser_checks": 20,
+    "browser_check_names": [
+      {
+        "profile": "desktop",
+        "name": "opening_reads_only_local_originals"
+      },
+      {
+        "profile": "desktop",
+        "name": "guest_explanation_and_dialog_fit_viewport"
+      },
+      {
+        "profile": "desktop",
+        "name": "shared_dialog_saves_and_reads_current_people_before_success"
+      },
+      {
+        "profile": "desktop",
+        "name": "cold_page_reload_preserves_attempt_without_replay"
+      },
+      {
+        "profile": "desktop",
+        "name": "explicit_inspection_recovers_commit_without_second_copy"
+      },
+      {
+        "profile": "desktop",
+        "name": "failed_destination_people_read_preserves_commit_and_refresh_never_copies_again"
+      },
+      {
+        "profile": "desktop",
+        "name": "lost_cancellation_reply_cold_recovers_without_resend"
+      },
+      {
+        "profile": "desktop",
+        "name": "offline_withdrawal_needs_no_Auth_or_RPC"
+      },
+      {
+        "profile": "desktop",
+        "name": "session_end_hides_originals_and_keyboard_focus_stays_in_dialog"
+      },
+      {
+        "profile": "desktop",
+        "name": "no_unhandled_browser_errors"
+      },
+      {
+        "profile": "phone",
+        "name": "opening_reads_only_local_originals"
+      },
+      {
+        "profile": "phone",
+        "name": "guest_explanation_and_dialog_fit_viewport"
+      },
+      {
+        "profile": "phone",
+        "name": "shared_dialog_saves_and_reads_current_people_before_success"
+      },
+      {
+        "profile": "phone",
+        "name": "cold_page_reload_preserves_attempt_without_replay"
+      },
+      {
+        "profile": "phone",
+        "name": "explicit_inspection_recovers_commit_without_second_copy"
+      },
+      {
+        "profile": "phone",
+        "name": "failed_destination_people_read_preserves_commit_and_refresh_never_copies_again"
+      },
+      {
+        "profile": "phone",
+        "name": "lost_cancellation_reply_cold_recovers_without_resend"
+      },
+      {
+        "profile": "phone",
+        "name": "offline_withdrawal_needs_no_Auth_or_RPC"
+      },
+      {
+        "profile": "phone",
+        "name": "session_end_hides_originals_and_keyboard_focus_stays_in_dialog"
+      },
+      {
+        "profile": "phone",
+        "name": "no_unhandled_browser_errors"
+      }
+    ],
+    "profiles": [
+      "desktop 1440x1000",
+      "phone 390x844"
+    ],
+    "browser_errors": 0,
+    "external_requests": 0,
+    "fixture_checks": 14,
+    "fixture_check_names": [
+      "exact321_without_original_Auth_Family_or_media",
+      "322_does_not_add_application_grants",
+      "unused_rollback_restores_exact321_catalog",
+      "context_only_grant_keeps_command_admission_false",
+      "synthetic_same_name_child_and_guests_and_retired_booking_source_prepared",
+      "complete_fixture_privileges_admit_only_web_copy",
+      "foreign_family_context_refused",
+      "genuine_shared_dialog_Auth_MFA_RPC_and_cold_recovery",
+      "copy_creates_no_authentication_or_family_membership",
+      "exactly_one_new_destination_per_committed_operation",
+      "all_eight_fixture_grants_retired_and_catalog_unchanged",
+      "advisors_add_no_findings",
+      "exact_source_bytes_unchanged",
+      "synthetic_sessions_retired"
+    ],
+    "committed_destinations": 6,
+    "client_TypeScript": true,
+    "Family_shared_build": true,
+    "compile_only_MapLibre_build": true,
+    "artifact_files": 3495,
+    "artifact_sha256": "35eb7eb4768c6007f6d12f4a9765438c93d3105e700f00391c5abd01eab03cfc",
+    "lint_errors": 0,
+    "lint_warnings": 32,
+    "lint_warning_scope": "Function-size/complexity, existing effect patterns, test typing and the isolated renderer; no warning waivers or scanner exclusions added.",
+    "backend_carryover_verified": true,
+    "security_advisors_before": 1,
+    "security_advisors_after": 1,
+    "temporary_fixture_grants_revoked": 8,
+    "protected_containers": 286,
+    "owned_services_retired": true,
+    "owned_Chromium_retired": true,
+    "synthetic_sessions_retired": true,
+    "frozen_source_and_compiled_locale_bytes_unchanged": true,
+    "whole_App": false,
+    "exact_compiled_authenticated_browser": false
+  },
+  "local_V3_dialog_qualified": true,
+  "hosted_V3_controls_admitted": false,
+  "native_controls_admitted": false,
+  "execution_ready": false,
+  "hosted_changes": false,
+  "next_unit": "B05c2d5c"
+}

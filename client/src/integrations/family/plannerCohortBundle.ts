@@ -41,6 +41,10 @@ import { projectSettlementExpenses } from './settlementProjection';
 import { prepareFamilyCosts } from './settlementPublication';
 import { createFamilySettlementReader, settlementReadQualificationEnabled } from './settlementRead';
 import type { FamilyHandler } from './transport';
+import { projectTripPeople, projectTripPeopleRoster } from './tripPeopleContract';
+import { createTripPeopleSnapshotReader } from './tripPeopleRead';
+import { tripPeopleReadSelected } from './tripPeopleReadQualification';
+import { checkedTripBundlePeople } from './tripBundlePeople';
 
 type StayProjection = Pick<
   import('../../repo/plannerReadPort').PlannerStayRead,
@@ -216,6 +220,7 @@ export function createPlannerBundle(
           const get = bundleGet(app, trip, signal);
           const financialTask = expenseReader ? expenseReader(trip, signal) : Promise.resolve(null);
           const observedFiles = readBundleFiles(filesReader, trip, () => get('files'));
+          const peopleTask = tripPeopleReadSelected() ? createTripPeopleSnapshotReader(repo)(trip) : null;
           const [view, header, packing, todo, budget, reservations, files, members, categories, tags, financial] =
             await Promise.all([
               viewTask,
@@ -225,7 +230,12 @@ export function createPlannerBundle(
               expenseReader ? Promise.resolve(null) : get('budget'),
               combined?.then((value) => value.booking) ?? bookings.read(trip, signal),
               observedFiles.files,
-              get('members'),
+              peopleTask !== null
+                ? peopleTask.then((p) => ({
+                    ...projectTripPeople(p.value, (id) => ids.register('person', id)),
+                    members: projectTripPeopleRoster(p.value, (id) => ids.register('person', id)),
+                  }))
+                : get('members'),
               repo.categories(),
               app({ method: 'GET', pathname: '/tags', query: new URLSearchParams(), body: undefined, signal }),
               financialTask,
@@ -238,6 +248,10 @@ export function createPlannerBundle(
                 { disposed, source, invalidated: revision.invalidated, signal }
               ),
             [
+              async () => {
+                const people = await peopleTask;
+                await people?.fence();
+              },
               () => financial?.fence() ?? Promise.resolve(),
               observedFiles.fence,
               todo.fence,
@@ -250,6 +264,11 @@ export function createPlannerBundle(
           assertBundleHeader(header, trip, session.familyId);
           assertFinancialBundleRead(financial, view.state.trip_revision, header.currency);
           assertBookingCalendar(reservations.packet, view.state);
+          const people = await peopleTask;
+          // Bind the opening header to this same planner/people revision before
+          // starting later work. A settled header is never evidence of freshness.
+          if (people) checkedTripBundlePeople(header, people.value, view.state.trip_revision, session,
+            (person) => ids.register('person', person));
           const [fileLocations, current] = await Promise.all([
             observedFiles.locations(view.state.trip_revision),
             combined,
@@ -269,6 +288,15 @@ export function createPlannerBundle(
             retainedOrdinaryBookingLinks(current?.view, ids),
             fileLocations
           );
+          // The header read includes signing/enrichment awaits. Re-read after all
+          // companions, so a remote header/ownership change cannot publish a mixed bundle.
+          if (people) repo.retireTripHeaderRead(trip);
+          const latestHeader = people ? await repo.tripHeader(trip) : header;
+          const canonicalPeople = people
+            ? checkedTripBundlePeople(latestHeader, people.value, view.state.trip_revision, session,
+                (person) => ids.register('person', person))
+            : null;
+          await fence();
           const result = checkedBundleResult({
             ...(financial ? { familyExpenseSnapshot: financial.snapshot } : {}),
             familyCosts:
@@ -278,10 +306,15 @@ export function createPlannerBundle(
             familyStayProjection: current?.stays as StayProjection | undefined,
             familyFileWorkspace: await observedFiles.workspace(),
             ...resourceSnapshots(todo, packing),
-            trip: tripCalendarHeader(header, ids, view.state.trip_revision),
+            trip: { ...tripCalendarHeader(latestHeader, ids, view.state.trip_revision),
+              ...(canonicalPeople ? canonicalPeople.ownership : {}) },
             days: view.state.native.days,
             places: view.state.native.places,
             ...related,
+            ...(canonicalPeople ? {
+              members: canonicalPeople.members,
+              familyTripPeopleSnapshot: canonicalPeople.familyTripPeopleSnapshot,
+            } : {}),
             ...projectPlannerBookingLifecycle(current?.lifecycle, related.reservations, ids),
           });
           if (!complete)

@@ -1,0 +1,94 @@
+{
+  "complete": true,
+  "format": "family.retained345-current-recovery-qualification.v1",
+  "source_commit": "f7efcb7d030701753fa552fd75187c6a737355b0",
+  "source_files": 936,
+  "recovery_source_files": 415,
+  "recovery_sources_unchanged": true,
+  "current_capture_profile_verified": true,
+  "capture": {
+    "path": "/private/tmp/family-installed345-capture-9f729680d5afc20f/fresh-capture-proof.json",
+    "sha256": "c00a0350e9f75407f1b85f42a67a85783315430a4d179eb1e8c35591338965db"
+  },
+  "cold_restore": {
+    "path": "/private/tmp/family-installed345-original-recovery-15fdc1ba1fe33fb4/proof.json",
+    "sha256": "cad5802657e90b01f85c8f3a96c257c70d3d636640123cd85c2b30f650f8bd1b"
+  },
+  "recovery_descriptor": {
+    "path": "/private/tmp/family-retained345-recovery-refresh-ffc2429e8a60/recovery-descriptor.json",
+    "sha256": "0e0c6d63244b35246aca206213bd9dc02e97a7b9c82e04bfad201615900a98c3"
+  },
+  "handover_plan": {
+    "path": "/private/tmp/family-retained345-recovery-refresh-ffc2429e8a60/current-recovery-handover.json",
+    "sha256": "3c287e58066bb1c4c821f55fcfdcad0cf2154b69e6a73998b59a02bbd58b056e"
+  },
+  "historical_descriptor": {
+    "path": "/private/tmp/family-installed345-recovery-6977a03d8eec/recovery-descriptor.json",
+    "sha256": "d5a770bf18fb561adf3d737dfd785fba980c768f3ed1c476a59135d83ed2a296"
+  },
+  "historical_binding": "8433ab02dacfbf46e38be4f6e43847e8ed8464d21ffcd19b247d530df61e2403",
+  "historical_snapshot_exported_at": "2026-12-22T04:40:53.599141+00:00",
+  "historical_expires_at": "2026-12-22T10:40:53.599141+00:00",
+  "historical_expired_active_recovery_refused": true,
+  "default_fresh_descriptor_substitution_refused": true,
+  "explicit_fresh_pair_verified": true,
+  "original_seed_retirement_and_recovery_records_unchanged": true,
+  "historical_seed_replayed": false,
+  "original_clock_reset": false,
+  "normal_schema": 345,
+  "preservation_phases": 2,
+  "original_projections": 480,
+  "original_rows": 312998,
+  "all_original_columns_and_duplicate_multiplicity_preserved": true,
+  "sequences_roles_and_snapshot_consistent_settings_preserved": true,
+  "media": {
+    "objects": 77075,
+    "bytes": 30091770717,
+    "every_original_written_and_reread": true,
+    "metadata_bijection": true,
+    "peak_detached_file_bytes": 189878371,
+    "bulk_Storage_HTTP_restore_qualified": false
+  },
+  "cleanup": {
+    "only_exact_owned_target_removed": true,
+    "RAM_copy_discarded": true,
+    "no_hosted_changes": true,
+    "errors": []
+  },
+  "protected_containers_preserved": 286,
+  "protected_volumes_preserved": 141,
+  "raw_SQL_removed": true,
+  "bounded_media_scratch_removed": true,
+  "full_generations": 26,
+  "prior_full_generations": 25,
+  "prior_checkpoint_receipts": 384,
+  "prior_partial_files": 2,
+  "snapshot_exported_at": "2026-12-22T21:31:21.029680+00:00",
+  "expires_at": "2026-12-23T03:31:21.029680+00:00",
+  "maximum_reuse_seconds": 21600,
+  "QA_disabled": true,
+  "QA_sessions": 0,
+  "hosted_business_writes": false,
+  "Auth_activation": false,
+  "Cloudflare_changes": false,
+  "all_capture_and_recovery_owners_closed": true,
+  "full_current345_invocation_qualified": false,
+  "actual_product_flows": 0,
+  "execution_ready": false,
+  "qualified_at": "2026-12-22T21:44:37.824214+00:00",
+  "date": "2026-12-22",
+  "status": "fresh-full-recovery-and-cold-preservation-qualified",
+  "qualification": {
+    "path": "/private/tmp/family-retained345-recovery-refresh-ffc2429e8a60/qualification.json",
+    "sha256": "d269f0d767aa9990c7cf9d68c4759278a1b08f91d27225bd5e4c8b12f4d4aa24"
+  },
+  "existing_approval": {
+    "path": "/private/tmp/family-recovery343-refresh-c19c4522c185/full-backup-approval.json",
+    "sha256": "53e8e7a32565d9b5b2c79b190fd12d5ba3ff1a3a4e8e8df62772e2e5c12c2935"
+  },
+  "tests": 1197,
+  "suites": 39,
+  "implementation_source_commit": "9a14b01010fbeff97764cd2f119f87d44ad7df2f",
+  "same_approved_project_payload_and_backup_parent": true,
+  "next": "B05d3c4c2b: prepare one fresh protected-preview metadata attempt using the new recovery descriptor and TLS-cause implementation 9a14b0101. While waiting for normal Cloudflare renewal, the existing full-payload approval was reused for the same project/database/Auth/roles/settings/private-Storage payload and backup parent. The new separate generation verifies77,075 objects/30,091,770,717 original bytes. Both isolated345 preservation passes agree on480 projections/312998 rows, preserving every original column, duplicate multiplicity, sequence, role and snapshot-consistent setting. Every original media object was written/reread. The exact temporary target, raw SQL and bounded scratch were removed; protected containers/volumes and25 previous full generations,384 checkpoint receipts and2 partial files remain intact. The new server snapshot export 2026-12-22T21:31:21.029680+00:00 expires 2026-12-23T03:31:21.029680+00:00 after the unchanged21600 seconds. It replaces the active recovery descriptor through an explicit pair; the original expired seed descriptor/records stay archival and unchanged, and default substitution remains refused. Managed-platform/Storage HTTP restoration, post-use downgrade and the complete current345 invocation remain unqualified. The latest preview passed exact static preflight and desktop ordinary sign-in before an unresolved TLS callback failure, and is independently fully retired. TLS-cause diagnostics are locally qualified by1197 tests/39 suites with all936 source files and415 recovery sources exact throughout this refresh. The next packet must bind this new descriptor explicitly, with a fresh action/session/inspection and the approved one-hour two-app lease. Use normal Cloudflare renewal only after actual expiry; next normal check not before2026-12-22T22:05:26.500+00:00. Require the same3863-file artifact and candidate/rollback, current advisories, strict service-token setting, owner MFA/Auth last, >2280-second initial runway and both actual grants >1800 seconds at opening/browser dispatch. Preserve every original deadline, source bound and cache cap; do not replay a consumed action, coordinator, seed, migration, uncertain write or cleanup. Zero of14 complete hosted flows is accepted. Source publication/production activation and TREK v5.2.2 remain deferred. No manual action or approval is pending."
+}

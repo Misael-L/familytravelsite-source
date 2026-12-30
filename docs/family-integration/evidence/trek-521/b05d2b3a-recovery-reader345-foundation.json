@@ -1,0 +1,138 @@
+{
+  "format": "family.b05d2b3a-recovery-reader345-foundation.v1",
+  "date": "2026-12-11",
+  "unit": "B05d2b3a",
+  "parent": "B05d2b3",
+  "status": "local_tested",
+  "source_commit": "ce8f186b283c7efa106e69f6686263bf5dfcde17",
+  "implementation_commit": "6e8d02e431349adbd3195dcb32c4e841f46fd1b2",
+  "source_parent": "b377c4ae398c79d56250bbe1867437a7ab52f387",
+  "scope": {
+    "profile": "primary-trip-governance-recovery-read-v1",
+    "mode": "read",
+    "approved_backend_origin_sha256": "49541fb74cbba4a2bfa2313e79c3163d8f68682a46f458b554633c3ac7d3f40d",
+    "approved_website_origins": [
+      "existing production site hash",
+      "existing preview site hash"
+    ],
+    "browser_database_version": 23,
+    "original_command_archive_version": 30,
+    "managed_export_reader_version": 25,
+    "complete_writer_capabilities_enabled": false,
+    "automatic_replay": false,
+    "new_ordinary_mutations": false,
+    "new_export_jobs": false,
+    "uploads_and_photo_selection": false,
+    "cancellation_dispatch": false,
+    "client_flags_are_database_authority": false,
+    "legacy_fallback_reinterpreted": false,
+    "mixed_profile_legacy_fallthrough": false
+  },
+  "qualified_foundation": [
+    "Exact named empty-argument account bootstrap/preference reads, typed current planner/people/policy reads and existing export-list/authorization reads.",
+    "Typed non-cancelling result checks for New Trip and its cover, header/cover v1-v2, trip people, guest Copy and sharing/invitation originals; malformed originals and p_cancel modes other than false refuse before dispatch.",
+    "Existing export25 signing and bounded exact-byte download through the installed SDK and both transport fences; checksum, wrong Family, changed session, changed profile and retired visibility refuse publication.",
+    "Real source-owned IndexedDB closes/reopens at version23 under the recovery profile; archive30 sharing originals, original image bytes/digests and New Trip drafts/submission chains export without downgrade or local rewrite.",
+    "Account/Family/Person/source retirement invalidates prepared exports; stale writer closures and the automatic queue remain paused.",
+    "Existing writer profiles remain separately qualified; native, wrong source/site, mixed local profile and qualification flags refuse recovery admission."
+  ],
+  "verification": {
+    "tests_passed": 578,
+    "test_files_passed": 12,
+    "optional_live_service_tests_skipped": 1,
+    "new_recovery_tests_passed": 132,
+    "new_recovery_test_files": 3,
+    "client_typecheck": "passed",
+    "lint_errors": 0,
+    "lint_existing_complexity_warnings": 2,
+    "formatting": "passed",
+    "python_producer_syntax": "passed",
+    "public_client_config_JS_syntax": "passed",
+    "changed_source_scan": {
+      "files": 14,
+      "findings": 0,
+      "read_errors": 0,
+      "rules_or_hits_suppressed": false,
+      "report_sha256": "17c9bc3b023734019ed3915ff0ee4d1a918753d878017ad1d389cda835ce9aeb"
+    },
+    "test_log_sha256": "c4ffbf3334f7fe6aefdaab5c92b66a0bae46a7f4e1a8192902dc7fe7f0a9e036",
+    "typecheck_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "lint_log_sha256": "82391c0cb253a20cef37be4827d534c1cbb50ec84ee72b74eb1b5f99a336c7bf",
+    "client_test_inputs_unchanged_by_producer_label_fix": true,
+    "complete_source_documentation_scan": {
+      "files": 17,
+      "raw_failed": true,
+      "raw_findings": 1,
+      "read_errors": 0,
+      "known_reference_kind": "unchanged official public changelog URL",
+      "unchanged_reference_line_sha256": "62f5e818c0beeffa3967492fdb08492fe505d6999174c967ecdaf00255674105",
+      "other_findings": 0,
+      "scanner_rules_or_hits_suppressed": false,
+      "accepted_known_public_reference_only": true
+    }
+  },
+  "artifact": {
+    "version": "family-2026.12.11.345-rc.1",
+    "cohort": "recovery",
+    "source_files_verified": 22761,
+    "javascript_chunks_parsed": 428,
+    "independently_verified_files": 3840,
+    "asset_manifest_sha256": "10b558610ef82e87b780259a0398c33ccd715b13bc1b0f4b62dab803e643e8ef",
+    "entry_hash_and_size_verified": true,
+    "changed_source_files_independently_verified": 14,
+    "Cloudflare_dry_run_no_upload": true,
+    "source_bound_distribution_scan": "passed",
+    "execution_ready": false,
+    "browser_acceptance_pending": true,
+    "producer_proof_sha256": "513ae968d8a9469de59148cb55db7b67273aa3f592b0dd3d889e1bb4d55cc4ff",
+    "independent_verification_sha256": "ed3a141bf7bd36d9422f72d0395f684149ed38c6e03fa7c9849584449a326433"
+  },
+  "source_sha256": {
+    "client/corePrimaryProfiles.json": "aeb5862c2ea8fa5356626ad41aa53749b4dcb1125ba3f336ffd273d868127acb",
+    "client/publicClientConfig.mjs": "be117d15b2c603061a2593ed6db6c26da7776f590c251a02f84b3bfe2be99aaf",
+    "client/src/integrations/family/completeCostsProfile.ts": "9241d1da377e40de843dc6709b2ac20ea3ffa920568e72fe5828d820a62bd879",
+    "client/src/integrations/family/completeTripGovernanceProfile.ts": "a39e16762034a3c2b426857856b8b664c5fd3a8b78b77884703d9f713974f251",
+    "client/src/integrations/family/coreHttpsPlannerPackingBoundary.ts": "9980c943e5acd0cb16301f73b649c915cb8ed410f94491e45172369467dd74b9",
+    "client/src/integrations/family/corePrimaryProfile.ts": "523a2343344b9c15da3f3322a65d277b6e065e6b895c73ee8ed579b4c646f3b9",
+    "client/src/integrations/family/tripGovernanceFallback.test.ts": "682ccdb55a55d75fa4dcd754844c26847fccc897e147e6b950b11974c7b53763",
+    "client/src/integrations/family/tripGovernanceFallbackBoundary.ts": "95f87ea723e14da15c290693058ef5ae4ac066d5c727cd78ee9fd443f57ab2d7",
+    "client/src/integrations/family/tripGovernanceFallbackExport.test.ts": "26ac356265c81dd8f900964f070f9e448afb6b179d68cc05d1cfd8632eae3a16",
+    "client/src/integrations/family/tripGovernanceFallbackPreservation.test.ts": "b369e7d4235c484a23b2cfef6408f11620ea86a2bd00d33b71ff3153f174759a",
+    "client/src/integrations/family/tripGovernanceFallbackProfile.ts": "f100ea6cd3e3c156f60cae52406e3bff81a0f20e141cce19e9edaeea89a49f35",
+    "client/src/integrations/family/tripLinkExportQualification.ts": "e77ac742edb51d72f2d84fa94a39fc4d4a8f85ddf9f7a46a117e38bab19a6a4e",
+    "client/tests/unit/family/publicClientConfig.test.ts": "e572d0240226e272acbf9aafcbad3cc8050c327fffc3ed4fed26fe18a06fb664",
+    "scripts/backend/build_https_trip_governance343.py": "08cc74b17ce79e9f73ba3c8402861aba1f0099aa6f4d0b9785b4ec0f624c3dcc"
+  },
+  "not_yet_qualified": [
+    "Authenticated recovery-only product screen, its original-result controller and current-role/visibility lifecycle.",
+    "The exact fallback artifact in a real desktop or phone browser against the actual local Auth/MFA/PostgREST/Storage services.",
+    "Recovery outcomes for older domains beyond the explicit governance/New Trip allowlist; all their original bytes remain preservable.",
+    "Recovery UI behavior when the schema344 permission admission has been returned to closed343; flags cannot restore revoked RPC authority.",
+    "Hosted capability/JWT-gateway acceptance, source publication, Cloudflare upload or activation, and whole-release qualification."
+  ],
+  "admission_layers": {
+    "last_qualified_production_schema": 306,
+    "base_business_schema": 343,
+    "reviewed_RPC_permission_layer": 344,
+    "reviewed_photo_worker_discovery_layer": 345,
+    "website_fallback_changes_database_grants": false,
+    "closed_RPCs_remain_closed": true,
+    "requires_returned_permission_product_case": true
+  },
+  "changes": {
+    "hosted_database": false,
+    "Edge_functions": false,
+    "Cloudflare": false,
+    "source_publication": false,
+    "QA_account": false,
+    "backup_drive": false,
+    "fresh_hosted_readback_claimed": false
+  },
+  "retained_failed_build": {
+    "source_commit": "6e8d02e43",
+    "reason": "producer used a version label outside the existing release grammar",
+    "release_validator_relaxed": false,
+    "later_corrected_build_only_is_qualified": true
+  },
+  "next": "B05d2b3b: implement the authenticated recovery-only screen and explicit result-check controller, retain unsupported originals with an archive path, then qualify the exact rebuilt desktop/phone artifact with real local services and both admitted/returned permission states. B05d2c and B05d3 remain later; TREK v5.2.2/native stays deferred. No outside-chat action is needed."
+}

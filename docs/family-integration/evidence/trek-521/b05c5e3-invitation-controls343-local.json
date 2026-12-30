@@ -1,0 +1,194 @@
+{
+  "format": "family.invitation-controls343-local-receipt.v1",
+  "date": "2026-12-10",
+  "unit": "B05c5e3",
+  "status": "local_tested",
+  "source_commit": "81b98cec593af1425356a713332c5ade2af36561",
+  "local_target_schema": 343,
+  "last_qualified_production_schema": 306,
+  "managed_export_schema": 25,
+  "browser_schema": 23,
+  "original_archive_version": 30,
+  "new_migrations": 0,
+  "source_sha256": {
+    "client/src/components/Trips/TripShareDialog.tsx": "cf93e4aa637a3fe78f348bcccf0187edba2086fa690ec85cedeaf85058bf42d3",
+    "client/src/integrations/family/FamilyPublicTripPage.test.tsx": "ac4a3a3e8a83ade34f319024e4464d31ef79506a900c5b5ce1b32bf27dbd4ffa",
+    "client/src/integrations/family/FamilyTripInvitationPage.test.tsx": "75abf32469ef9e0bc9c136fc050816f7f72f269755d8c34d55d1b6726b703818",
+    "client/src/integrations/family/FamilyTripInvitationPage.tsx": "db8619ad7849a064839882b572f396ad533a601671be646f398cc7d6596c92f6",
+    "client/src/integrations/family/FamilyTripSharingEditor.test.tsx": "172ee3e1362b8e6339fea906506a9fdb5217edfff42790df8ba0ef87bf047f9c",
+    "client/src/integrations/family/FamilyTripSharingEditor.tsx": "b49eadbcc5fd10908f85e62549853fbe562b155570ab3c81d68a12a539335c0f",
+    "client/src/integrations/family/tripCapabilityRoutes.test.tsx": "94d7bee1157196832a9acb69e5d2ea9b10ea528408c3baddc3e4182b7febeba3",
+    "client/src/integrations/family/tripInvitationEditor.live.test.tsx": "d3ed07cab533c1c7ae6fa4caa86d8d013670ce2ed6b90435aae1db3ca602c8a7",
+    "client/src/integrations/family/tripInvitationEditorBinding.ts": "c46398379f188bf161e02888c84cfb89c5d803b11d4f6f1927bd9c806833388b",
+    "client/src/integrations/family/tripPeopleEditorSurfaces.test.tsx": "51489da90d615c41d40818d618f36aa486fb375e4ec823af0665be89c79c7fc9",
+    "client/src/integrations/family/tripSharingEditorBinding.ts": "8a12bbab7fd43707def53497b42f6849b3e83deba03ea3eadefd06819b771d7e",
+    "client/src/integrations/family/useTripInvitationEditor.ts": "e25383e1e40e0f85ad47e2540910d2849dd3babae2ac836252dd19cbce783f6e",
+    "client/src/integrations/family/useTripSharingEditor.ts": "4d16cd73a55ac97ac57100a2d6ace4948e7985e1db0665559f8bae813bb937cd",
+    "client/src/mobile/screens/trip/sheets/MTripSettingsSheet.tsx": "9ff692de70670f643704cfa1ccb5a8b8b77b6305f5c65e5d47f5e0b20117620b",
+    "client/src/pages/JoinTripPage.tsx": "e760f36069a48116f3040c396c472e24c5308ddbbebefa67f4820856d9963665",
+    "client/src/pages/SharedTripPage.tsx": "f9fc54b036d4b0956f947093718b1b32a81af5e51e708aee09250a20e2ff31a5",
+    "family-shared/src/i18n/en/share.ts": "f00255efe35d0e40a432ee322399ff18aeeff4cc35052efb5e85a0ab01ae2d17",
+    "supabase/tests/invitation_controls343_qualification.py": "c8701a4b8c51effd2efa3e1a62e34781c6060e6ec9346312ba7e0bc69aae40c0"
+  },
+  "implementation": [
+    "Desktop Trip settings and phone sheet select a second purpose-bound instance of the reviewed sharing controls for invitation issue/replacement/revocation. Invitation commands use ti1 secrets and null public-section permissions; public-read originals remain purpose-separated and unchanged.",
+    "A private minimal preview binds current Auth user/session, Family and Person, validates the exact token digest/subject digest and discloses only the Trip name and self attendance. It never needs an active private Trip/header read, enrolls no account or Family member, and never auto-accepts an invitation on page open.",
+    "Self attendance requires explicit review and confirmation. The original is retained before an attempted marker precedes the real acceptance RPC. Duplicate clicks share one intent/flight. Cold recovery and successor inspection/cancellation preserve the original session and exact bytes; an invalid/revoked preview does not hide an already retained original.",
+    "Actor/logout, source, route lifetime and layer changes fence every await and late publication. Local unsent withdrawal remains offline-only. An acknowledgement is historical evidence, not current planner data: opening a Trip is explicit and delegates fresh authorization/read to the protected destination; no acknowledgement-derived roster/planner cache is published.",
+    "Both ordinary join and public route selectors recognize both new token prefixes even when the new profile is off, then reject the wrong purpose locally. A new capability is never sent to the legacy join/public reader. Selected/unqualified Family cohorts remain closed with no legacy mutation fallback.",
+    "Raw invitation URLs remain caller-owned and volatile; commands/context/journal/export retain no raw token. Missing URLs require explicit replacement. Sharing recovery lists show their own link purpose while blocking a new change if another sharing original needs resolution."
+  ],
+  "validation": {
+    "regression_selection": {
+      "passed": 366,
+      "skipped": 2,
+      "files": 16,
+      "log": "/private/tmp/invitation-controls343-regressions-final.log",
+      "skip_reason": "The optional historical link329 and invitation-preview342 fixture readers require separate predecessor inputs; genuine343 contexts, originals, acceptance and recovery ran in this service check."
+    },
+    "genuine_invitation_editor": {
+      "complete": true,
+      "checks": [
+        "reviewed_owner_issues_purpose_separated_invitation_without_retaining_raw_bearer",
+        "child_preview_discloses_minimal_self_state_without_private_trip_read_or_auto_accept",
+        "explicit_confirmation_retains_exact_self_only_attempt_before_lost_commit_reply",
+        "cold_successor_inspects_committed_original_without_rebind_resend_or_automatic_navigation",
+        "opening_the_current_plan_is_explicit_and_uses_destination_authorization",
+        "real_other_Family_identity_cannot_preview_or_accept_the_valid_invitation",
+        "phone_owner_explicitly_replaces_and_revokes_without_changing_existing_attendance",
+        "all_four_real_mutations_follow_their_exact_durable_marker"
+      ],
+      "link_mutations": 3,
+      "acceptance_mutations": 1,
+      "server_calls": 30,
+      "mutation_markers": 4,
+      "ordinary_App_qualified": false,
+      "real_browser": false,
+      "IndexedDB_model": "fake-indexeddb",
+      "Web_Locks_model": "controlled_test_implementation"
+    },
+    "genuine_sharing_editor_regression": {
+      "complete": true,
+      "checks": [
+        "visibility_and_review_perform_no_mutation",
+        "desktop_review_saves_once_with_exact_durable_attempt",
+        "retained_original_and_proof_contain_no_raw_bearer",
+        "phone_reopen_explains_missing_URL_without_reissuing",
+        "lost_reply_preserves_exact_attempted_original",
+        "cold_browser_recovery_confirms_without_resend_or_token_invention",
+        "phone_explicit_revocation_retains_three_exact_terminal_originals",
+        "every_actual_mutation_followed_its_retained_marker"
+      ],
+      "actual_mutations": 3,
+      "server_calls": 18,
+      "mutation_markers": 3,
+      "ordinary_App_qualified": false,
+      "real_browser": false,
+      "IndexedDB_model": "fake-indexeddb",
+      "Web_Locks_model": "controlled_test_implementation"
+    },
+    "genuine_SDK_regression": {
+      "complete": true,
+      "checks": [
+        "preparation_retains_original_without_authenticated_mutation",
+        "duplicate_clicks_share_one_original_and_one_mutation",
+        "cold_lost_reply_recovery_keeps_exact_original_and_never_resends",
+        "durable_cancellation_marker_refuses_retry_before_authoritative_cancellation",
+        "local_withdrawal_is_offline_and_does_not_invent_server_cancellation",
+        "contending_workspaces_serialize_through_the_shared_Web_Lock",
+        "scope_retired_after_server_commit_preserves_pending_original_until_inspection",
+        "successor_signin_inspects_and_cancels_without_rebinding_or_resending",
+        "issued_invitation_journal_contains_only_the_digest_not_the_bearer",
+        "SDK_signer_reader_reauthorization_delivers_exact_preserve_only25_bytes",
+        "exact25_request_selection_has_no_predecessor_fallback",
+        "child_acceptance_lost_reply_and_cold_recovery_share_one_canonical_outcome",
+        "ordinary_cache_eviction_keeps_terminal_original_and_historical_proof",
+        "every_authenticated_mutation_had_a_durable_exact_attempt_or_cancel_marker",
+        "revoked_signin_refuses_recovery_before_the_business_RPC"
+      ],
+      "mutation_markers": 11,
+      "server_calls": 38,
+      "export_deliveries": 1,
+      "ordinary_App_qualified": false,
+      "real_browser": false,
+      "Web_Locks_model": "controlled_test_implementation",
+      "IndexedDB_model": "fake-indexeddb"
+    },
+    "fixture_checks": [
+      "fresh343_without_source_Family_Auth_media",
+      "compiled25_artifact_retains_owned_cancelled_original",
+      "actual_SDK_journal_workspace_and_private_export_qualified",
+      "actual_desktop_phone_sharing_controls_qualified",
+      "controls_preserve_Person_Family_roles_and_Trip_owner",
+      "genuine_invitation_management_preview_acceptance_and_successor_UI_qualified",
+      "invitation_UI_preserves_Person_Family_roles_and_Trip_owners",
+      "invitation_UI_has_one_canonical_child_attendance_after_revoke",
+      "one_canonical_child_roster",
+      "no_Person_Family_role_or_Trip_owner_changes",
+      "one_managed25_job_retained_after_SDK_request",
+      "retained_request_completes_normally",
+      "all_synthetic_sessions_retired",
+      "only_fixture_grants_retired_and_catalog_exact",
+      "security_advisers_add_no_findings",
+      "frozen_source_exact"
+    ],
+    "client_TypeScript": "passed",
+    "shared_package_build": "passed",
+    "format": {
+      "result": "passed",
+      "files": 13
+    },
+    "lint": {
+      "errors": 0,
+      "warnings": 18,
+      "files": 16,
+      "no_suppressions_added": true
+    },
+    "code_scan": {
+      "files": 18,
+      "findings": 0,
+      "read_errors": 0,
+      "report": "/private/tmp/family-invitation-controls343-code-source-scan.json",
+      "sha256": "f9da677210947d0e1ffd802d361a756e35f6192ea7ee3b9d3434ea850d769fd7"
+    }
+  },
+  "services": {
+    "stage": "/private/tmp/family-invitation-controls343-622400c06759e918",
+    "proof_sha256": "8db8d6d433bff7381a4df0eb64de7392210f8c6d09af16c470b737f2e76c6750",
+    "invitation_editor_proof_sha256": "2d023e916d5c6ea9a479251e7c90beabfe44ec31904c0943a711ea2f2b84ae88",
+    "sharing_editor_proof_sha256": "2746d915f061aa24df595feb381fc30328eff66479dd23497b94875f6b363e8e",
+    "SDK_proof_sha256": "874140d266484c2f37da6537ca7fbfbb113830a4a80f1e91e0fe5666017e61ee",
+    "cleanup_complete": true,
+    "temporary_grants_retired": 7,
+    "synthetic_sessions_remaining": 0,
+    "security_advisers_before": 1,
+    "security_advisers_after": 1,
+    "protected_containers": 286
+  },
+  "limits": [
+    "The genuine backend is a fresh nonce-owned PostgreSQL/Auth/MFA/PostgREST/Storage343 stack with the matching compiled export dispatcher/download. React controls run in jsdom with fake-indexeddb and controlled Web Locks. This is not real-browser, full ordinary App, exact production-artifact, real IndexedDB/Web Locks/cross-tab, native or hosted acceptance.",
+    "The invitation test destination is a route placeholder. Its proof label mentioning destination authorization verifies an explicit transition only; actual destination permission checks and fresh planner reads are reserved for B05c5f. No current-role or current-Trip authorization is inferred from a historical acknowledgement.",
+    "Existing public reader and export25 regressions passed. This batch does not requalify the actual public HTTP/image Edge in a compiled App or real map renderer. The source wrappers and actual reader refusal tests cover wrong-purpose route exclusion.",
+    "One initial genuine run passed all eight invitation UI scenarios but failed its zero-session check because the synthetic child/foreign sessions had not been individually signed out. It is unaccepted with successful complete fixture removal. The final harness signs those actors out before switching and passes the strict zero-session check; no production account or application guard was changed.",
+    "An early new harness parameter used an imprecise session type and was corrected to the exact access/refresh-token shape. No runtime request grammar or original/session check was weakened.",
+    "No database migration, original dialect or browser/archive/export version change. Hosted/default admission, source publication, Supabase/Cloudflare settings, Edge deployment, provider scheduler, native and backup-drive state are unchanged."
+  ],
+  "unaccepted_attempts": [
+    {
+      "stage": "/private/tmp/family-invitation-controls343-46e41da6862951be",
+      "proof_sha256": "2b80e91e40c3a3d4cb9db9ba9cfcd6eb0cd033af8b8cee591fa6625caba3410e",
+      "complete": false,
+      "cleanup_complete": true,
+      "reason": "synthetic Auth sessions were not individually retired before the zero-session check; complete owned fixture removed"
+    }
+  ],
+  "documentation_scan": {
+    "raw_findings": 1,
+    "review": "Existing official public documentation link in the delivery plan; retain the raw report. No project credential or private Family information and no suppressed scanner rule."
+  },
+  "execution_ready": false,
+  "ordinary_App_qualified": false,
+  "hosted_changes": false,
+  "user_action_needed": false,
+  "next": "B05c5f: qualify the exact compiled website candidate on real desktop/phone browsers with genuine local343 services, real IndexedDB/Web Locks and cross-tab recovery. Include ordinary App authentication and protected-route behavior, both purpose-separated link controls, current destination authorization after explicit invitation acceptance, lost-reply/cancellation/session successor flows, public HTTP/image/credit and signed export25 delivery. Resolve candidate defects before B05c6 combined lifecycle/governance and B05d fresh recovery/coordinated rollout. Production remains last-qualified306; local target343, managed-export25, browser23 and archive30. Rollback after browser23 use requires a compatible reader. TREK v5.2.2/native remains deferred. No outside-chat action is needed now."
+}

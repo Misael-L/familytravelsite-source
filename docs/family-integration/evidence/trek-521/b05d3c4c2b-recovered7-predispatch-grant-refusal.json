@@ -1,0 +1,64 @@
+{
+  "format": "family.recovered7-predispatch-grant-refusal.v1",
+  "complete": true,
+  "source_commit": "55aaa6cb0537c4ad5185336d72055a581cf1f941",
+  "documentation_commit_before_attempt": "c48bbbf39bbb6a50443f6346dfa20e6468f06fa6",
+  "private_stage": "/private/tmp/family-current343-recovered7-f3d651dc0e02",
+  "action_plan": {
+    "path": "/private/tmp/family-current343-recovered7-f3d651dc0e02/action-plan.json",
+    "sha256": "780c405c75314d680e65ff6507faab8edcfca6725c79c3877594ae0a070472cc"
+  },
+  "action_packet_backup": {
+    "complete": true,
+    "destination": "/Volumes/FamilyTravel Backup/pre-files249-cutover-20261204/recovery-94e17f5ba5c398f6195988ca9820a363/recovered7-entry343-c48bbbf39/action-packet-780c405c7531",
+    "receipt": {
+      "path": "/Volumes/FamilyTravel Backup/pre-files249-cutover-20261204/recovery-94e17f5ba5c398f6195988ca9820a363/recovered7-entry343-c48bbbf39/action-packet-780c405c7531/receipt.json",
+      "sha256": "94242e37e60f2cee0cc3236271bd10e8da7f07013ea0bc5c989a11532f0584a6"
+    },
+    "action_plan_sha256": "780c405c75314d680e65ff6507faab8edcfca6725c79c3877594ae0a070472cc",
+    "files": 18,
+    "earlier_checkpoint_unchanged": true
+  },
+  "source_checkpoint": {
+    "complete": true,
+    "source_commit": "55aaa6cb0537c4ad5185336d72055a581cf1f941",
+    "documentation_commit": "c48bbbf39bbb6a50443f6346dfa20e6468f06fa6",
+    "checkpoint_receipt": {
+      "path": "/Volumes/FamilyTravel Backup/pre-files249-cutover-20261204/recovery-94e17f5ba5c398f6195988ca9820a363/recovered7-entry343-c48bbbf39/receipt.json",
+      "sha256": "1c2f0bb8da147aa1c9123042b6556bbaa7237e83ebd7efbc44bd173e18aaa670"
+    },
+    "final_verification": {
+      "path": "/Volumes/FamilyTravel Backup/pre-files249-cutover-20261204/recovery-94e17f5ba5c398f6195988ca9820a363/recovered7-entry343-c48bbbf39/final-verification.json",
+      "sha256": "426cedec3ab5658ded32f39221fe25c8c46de0d781e54471b68836c27f8033ff"
+    },
+    "previous_receipts_preserved": 132,
+    "hosted_changes": false,
+    "execution_ready": false
+  },
+  "refusal": {
+    "path": "/private/tmp/family-current343-recovered7-f3d651dc0e02/pre-dispatch-grant-refusal.json",
+    "sha256": "d4c4f8415184db2c3a83f7ff35c9a561dc6894f6d94750cb307f142f1b6078bc"
+  },
+  "required_grant_runway_seconds": 1800,
+  "minimum_runway_guard_unchanged": true,
+  "old_grants_expire_at": "2026-12-21T01:07:06.908Z",
+  "original_constructed": false,
+  "original_clock_started": false,
+  "QA_activated": false,
+  "preview_changed": false,
+  "Supabase_migrations_applied": [],
+  "Edge_updates": [],
+  "runtime_pair_created": false,
+  "all_loaded_owners_closed": true,
+  "provider_lease_released": true,
+  "hosted_configuration_changes": 0,
+  "source_published": false,
+  "production_activation": false,
+  "personal_signin_started": false,
+  "automatic_retry": false,
+  "unit_tests": 130,
+  "managed_rehearsals": 3,
+  "execution_ready": false,
+  "recorded_at": "2026-12-21T00:41:55.553456+00:00",
+  "next": "B05d3c4c2b: obtain newly refreshed existing Workers/Access grants through the supported vendor flow, then prepare a new action packet and nonce. The old pre-dispatch attempt is consumed and must not restart. Require the unchanged minimum 1,800-second grant runway, fresh owner/Auth/provider/native/Cloudflare preimages, the qualified v7 entry and frozen 3,863-asset candidate, and the saved recovery within its original six-hour limit before one new fourteen-flow original. Preserve all 600/300/120-second lifetimes, raw source/counter guards, prior-preview restoration and complete QA retirement. No interactive sign-in was started. Source publication and production activation remain pending; TREK v5.2.2 stays deferred."
+}

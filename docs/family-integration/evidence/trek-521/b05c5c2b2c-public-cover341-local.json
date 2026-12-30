@@ -1,0 +1,226 @@
+{
+  "format": "family.b05c5c2b2c-public-cover341-local.v1",
+  "date": "2026-12-10",
+  "unit": "B05c5c2b2c",
+  "status": "local_tested",
+  "source_commit": "cb8957d94233320e1a710cc4ed7d9aed70c11ee9",
+  "execution_branch": "codex/fx-export-recovery",
+  "active_checkout": "/Users/Misael/.codex/worktrees/family-fx-export-recovery/FamilyTravelSite",
+  "local_schema": 341,
+  "last_qualified_production_schema": 306,
+  "managed_export_version": 24,
+  "browser_native_version": 22,
+  "source_sha256": {
+    "client/scripts/check-public-cover341-browser.mjs": "2ae66d9f1e566e40cc8e70985567921320e6e8818ed79d7f58d7651b3ab00018",
+    "client/scripts/fixtures/public-cover341.tsx": "9b822f8f357e134127080cab846aaa7334e495e15e854f97ac1151d02f8848e5",
+    "client/src/integrations/family/PublicTripExternalCover.test.tsx": "6906ef67e1903a6968c08cfcb5c5cf94091f457cde76c6e957fe41bfe4c03363",
+    "client/src/integrations/family/PublicTripExternalCover.tsx": "5e79115267ce4ff205aabf1b6865f7c203f996ca15a5784e25b2f3148ce861bc",
+    "client/src/integrations/family/publicTripReader.ts": "3156697859d632c02c5d92d7f8f3c7cbb05506c599b50a398bc744cb5c93f5bf",
+    "supabase/functions/public-trip/credited.test.ts": "511bdd4f2c72e02ab365d7cd862869817760fa65092040b409f1209e53d494bc",
+    "supabase/functions/public-trip/handler.ts": "5d621d2423e611a2bff86c20bf34580f86910c8fb01d9f1e87c1af4b0c9488bf",
+    "supabase/functions/public-trip/index.ts": "174f33166319062e1cf644be36bfe3b0e1477fb82f22fb8c759c998207081e33",
+    "supabase/functions/public-trip/projection.ts": "12c99c443334c3e8b557a438a684758cb38dae0c352e9cbaef9981afe2b4ff41",
+    "supabase/functions/public-trip/test-fixtures/credited.json": "1806c689f4caa6b60ea42282905f863f5afc81ebf2a13eb09eac07418eeff76a",
+    "supabase/migrations/20261211023417_family_public_trip_credited_cover.sql": "56953617f644e467240d3b4f575f69ef1a4b2b45f1d20b3272418e622cc996ea",
+    "supabase/rollback_family_public_trip_credited_cover.sql": "ecfb1172d424fe9e37fb7cffc2a5a0df4cfaf04863fca9e8a00c1bd0203dddb8",
+    "supabase/tests/public_cover341_fixture.py": "9a3c819984ede6b788afa3fc4bb569e81525aa30f5b6ea0b72028e1534c3d8ab",
+    "supabase/tests/public_cover341_qualification.py": "e74d9691f1cd38795df89dc94269e35d23dd53ffacff7e726ff62e64ff19d3a5"
+  },
+  "architecture": [
+    "Three additive service/private read functions reuse immutable verified photo facts, regular renditions and current Trip references. No new business table, backfill, index, writer, Storage object or export dialect is introduced. The public v1 routines/permissions remain byte-exact.",
+    "The v2 document adds one exact nullable credited-cover object: provider, photo ID, returned image URL, public author name and public author username. Raw historical URLs cannot certify a photo. Hidden images or a current private cover suppress the provider object; no Family/Auth identity, fact/hash, thumbnail, download URL or storage path is added to the public contract.",
+    "A final v2 authorization RPC re-resolves live capability/issuer/Trip eligibility and compares both the Trip revision and a digest of the complete projected document. Visibility changes that leave the Trip revision alone still withhold a stale response. Expired/revoked links, archived/trashed Trips and banned or no-longer-authorized issuers cannot publish new responses.",
+    "The Edge and memory-only guest reader require matching explicit local v1/v2 profiles and document versions. They retain bounded JSON/media, no-store, no-referrer, cancellation and the existing private-media rules. The server never fetches or proxies provider image bytes, and ordinary public reads add no download-tracking use or dispatch.",
+    "The public-only presentation validates the document, uses the exact returned rendition, and renders photographer/Unsplash links with fixed referral parameters and opener/referrer protection. Provider text uses React text escaping. The guest reader and presentation are compiled together in a qualification entry; integration into the ordinary shared page remains B05c5e/f.",
+    "Migration preflight pins the existing projection/eligibility/provenance chain. The exact guarded stateless return removes only the three new read functions and its ledger receipt, preserving all covered original/business/media/tracking data after use. Release-time return must coordinate the matching v1 Edge/website profile."
+  ],
+  "verification": {
+    "unit_and_regression_checks": 88,
+    "Edge_handler_checks": 55,
+    "client_reader_and_presentation_checks": 33,
+    "genuine_service_checks": 29,
+    "genuine_check_names": [
+      "fresh340_has_no_original_Family_Auth_or_media",
+      "failed_install_is_atomic",
+      "install_refuses_predecessor_authority_drift",
+      "failed_return_is_atomic",
+      "return_refuses_new_reader_authority_drift",
+      "unused_return_restores_exact340_catalog",
+      "reinstall_is_exact341",
+      "new_reads_are_service_only_and_private_projection_has_no_application_grant",
+      "exact_offline_compiled_Edge_has_closed_legacy_and_v2_profiles",
+      "closed_and_nonfixture_sources_refuse_without_hosted_calls",
+      "anonymous_AAL1_authenticated_and_foreign_roles_cannot_invoke_service_projection",
+      "only_verified_selected_visible_cover_exposes_exact_rendition_and_public_credit",
+      "legacy_projection_and_private_media_policy_remain_exact",
+      "provider_image_is_not_proxied_downloaded_or_exposed_as_private_Storage",
+      "compiled_guest_reader_and_credited_presentation_pass_desktop_and_phone",
+      "all_guest_reads_leave_business_media_and_tracking_history_unchanged",
+      "exact_projection_digest_rejects_visibility_change_without_Trip_revision_change",
+      "final_authorization_withholds_changed_revoke",
+      "final_authorization_withholds_changed_hide",
+      "final_authorization_withholds_changed_archive",
+      "final_authorization_withholds_changed_issuer_role",
+      "fresh_read_refuses_expiry",
+      "fresh_read_refuses_trash",
+      "fresh_read_refuses_banned",
+      "stateless_used_return_preserves_covered_history_and340_reader",
+      "temporary_grants_retire_and_exact340_catalog_returns",
+      "all_synthetic_sessions_retire",
+      "security_advisers_add_no_findings",
+      "frozen_source_and_protected_inputs_remain_exact"
+    ],
+    "compiled_guest_browser_checks": 6,
+    "browser_checks": [
+      {
+        "profile": "desktop",
+        "case": "selected",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "case": "hidden",
+        "passed": true
+      },
+      {
+        "profile": "desktop",
+        "case": "unverified",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "case": "selected",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "case": "hidden",
+        "passed": true
+      },
+      {
+        "profile": "phone",
+        "case": "unverified",
+        "passed": true
+      }
+    ],
+    "uncaught_browser_errors": 0,
+    "guest_data_cache_writes": 0,
+    "guest_cookies": 0,
+    "guest_Authorization_headers": 0,
+    "provider_tracking_from_reads": 0,
+    "compiled_Edge_sha256": "9e83908cf1a07e4ef66bca9b71c4105880de4afd7ad1e870cc46d345774f8d84",
+    "guest_bundle_sha256": "eb15cfb563c1e9d8e2048bcdf49c706e06db9f7de4ccdd295ff5cf48c68c7b51",
+    "whole_App_qualified": false,
+    "application_functions_patched": 0,
+    "private_media_gateway_regressions_preserved": true,
+    "client_types": "passed",
+    "strict_projection_handler_types": "passed",
+    "format": "passed",
+    "targeted_lint_errors": 0,
+    "targeted_lint_warnings": 1,
+    "source_scan_files": 14,
+    "source_scan_findings": 0,
+    "temporary_grants_retired": 6,
+    "synthetic_sessions_remaining": 0,
+    "security_advisers_before": 1,
+    "security_advisers_after": 1,
+    "protected_containers": 286
+  },
+  "private_evidence": {
+    "stage": "/private/tmp/family-public-cover341-1dcd0f07c2b14705",
+    "proof_sha256": "e6d92b8630a141ad178a6b2236f012442f8ac2ab83035faa3893d073fb13f181",
+    "browser_proof_sha256": "544641e57fc5e2d01a1532e0e986f4155f5b7a142a425804eb00b59f0d878724",
+    "guest_build_proof_sha256": "3ecd98665abd1c526bf4ccd7f9a6eca26dca44079684382b9a2d13d4e2811f95",
+    "log_sha256": {
+      "handler": "11488ac453c9b6d37ea416ecb0d1f209e701a699a3eb34cac4be607927a97b75",
+      "client": "d6751f9a4b63e98f48de6976eff60c116ef379b78fd7b1e248f4022c8dfcc4b8",
+      "client_types": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "edge_types": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lint": "f1e4b42a3d9d865267766db79dd8604dda9bd9eb4fc060cd44d6320bec39b13b",
+      "format": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+      "entry_build": "03ea5eded35e0158f55ab5d874e3ecec67aec2fc25b922e614717dfd74f2efb2"
+    },
+    "source_scan": "/private/tmp/family-public-cover341-code-source-scan.json",
+    "source_scan_sha256": "f7fc84ae3aa28fca020679bc29b4ce040f79920c909c1a760a6d6876d5d54968",
+    "failed_or_interrupted_unaccepted_attempts": [
+      {
+        "stage": "/private/tmp/family-public-cover341-786c6f1baab1aa20",
+        "proof_sha256": "b1929f9040c9a5c1b9c756114a7303a6f2ae722e97734850a2d0fa0333eb4110",
+        "failure_sha256": "28fc19506e4c65ad12454156ddbe3c63fdb32a9160cd565a8d74dbc0f9b6efed",
+        "accepted": false,
+        "cleanup_complete": true
+      },
+      {
+        "stage": "/private/tmp/family-public-cover341-a1bf177a07afb13a",
+        "proof_sha256": "91fcfbc9d81eae20b8710936e6a511f215fd9a621c309f7b1bdc6e42b65bf001",
+        "failure_sha256": "6230e56a0ea65acf228111f68e15010167a18f348f7236c621f424c15e49bd6e",
+        "accepted": false,
+        "cleanup_complete": true
+      },
+      {
+        "stage": "/private/tmp/family-public-cover341-c0ce04c391724c15",
+        "proof_sha256": "3b0ff488eddd4cc2f9b9ffc1fee3b19b0585a584cff4001b5c189f064b475ce9",
+        "failure_sha256": "4efbb5f5521163b08459311ca2ea7210ecb05d7b583a4ce0bea4ace93bd3c094",
+        "accepted": false,
+        "cleanup_complete": true
+      },
+      {
+        "stage": "/private/tmp/family-public-cover341-e1423ff8b3e81033",
+        "proof_sha256": "ee00652dd8cef2571986b54abfb5fc44e05a16b9934a3a1ce01f47c5e89bff20",
+        "failure_sha256": "669d9464b52d8ca238a0a562ddef7c477bbe14e93f6991b0ea36b1748de23060",
+        "accepted": false,
+        "cleanup_complete": true
+      }
+    ]
+  },
+  "research": [
+    {
+      "title": "Unsplash API guidelines",
+      "url": "https://help.unsplash.com/en/articles/2511245-unsplash-api-guidelines",
+      "checked": "2026-12-10",
+      "application": "Retain returned hotlink URLs and visible linked photographer/Unsplash credit; keep selection tracking separate from viewing."
+    },
+    {
+      "title": "Supabase changelog",
+      "url": "https://supabase.com/changelog.md",
+      "checked": "2026-12-10",
+      "application": "No relevant breaking change to the pinned database/JS APIs used by this local read-only addition."
+    }
+  ],
+  "limits": [
+    "Synthetic local Auth/PostgREST/Storage/compiled Deno Edge only. No hosted database, real provider, production sharing URL, owner family data or native acceptance was exercised.",
+    "The browser run compiles actual guest reader/presentation modules in a qualification entry. It is not whole-App/shared-page or deployed-artifact acceptance; those remainB05c5e/f.",
+    "Only the owned public Edge address is translated. Provider image GETs receive an owned one-pixel PNG; actual image-CDN availability is not qualified. No provider credentials or tracking request participate.",
+    "The final gate prevents stale or newly ineligible responses; it cannot withdraw a provider URL or image bytes already delivered to a recipient.",
+    "Four failed/interrupted fixture attempts remain unaccepted with successful cleanup. Corrections cover guarded Trip setup, preservation of pre-existing grants, browser navigation/address handling and use of canonical tracking-table names. No business authorization function was patched.",
+    "No source publication, hosted migration/Edge/permission change, Cloudflare activation, active scheduler or backup-drive change occurred."
+  ],
+  "execution_ready": false,
+  "hosted_changes": false,
+  "source_published": false,
+  "production_changed": false,
+  "user_action_needed": false,
+  "next": "B05c5d: implement and qualify same-Family canonical attendance invitation acceptance, preserving exact originals, current membership/Trip eligibility and outcome recovery. Reviewed sharing/invitation website controls and complete compiled sharing flows follow underB05c5e/f, before combined governance and fresh recovery/coordinated rollout. Production remains last-qualified306; local target341, managed-export24 and browser22. TREK v5.2.2/native remains deferred. No outside-chat action is needed now.",
+  "complete_source_scan_review": {
+    "raw_failed": true,
+    "findings": 2,
+    "reviewed_public_documentation_hits": 2,
+    "classification": "Both exact lines contain the official public Supabase changelog URL; no project hostname or credential is present. No scanner rule is modified or finding suppressed. Source publication is not admitted.",
+    "initial_report": "/private/tmp/family-public-cover341-complete-source-scan-initial.json",
+    "initial_report_sha256": "49a299e950d29bd674805282da1336a140e5a08251f625ff86e43f9520b20abe",
+    "initial_hits": [
+      {
+        "cls": "HIT",
+        "kind": "SUPABASE_CO",
+        "path": "docs/family-integration/evidence/trek-521/b05c5c2b2c-public-cover341-local.json",
+        "line": 185
+      },
+      {
+        "cls": "HIT",
+        "kind": "SUPABASE_CO",
+        "path": "docs/family-integration/trek-v5.2.1-delivery-plan.json",
+        "line": 42519
+      }
+    ]
+  }
+}

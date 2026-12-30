@@ -1,0 +1,284 @@
+{
+  "format": "family.governance343-offline-dispatcher-preparation-qualification.v1",
+  "complete": true,
+  "source_commit": "320aed271e3887d44672dfab4b29146bee479faa",
+  "source_files": 892,
+  "source_manifest": {
+    "path": "/private/tmp/family-dispatcher-preparation-8d283c8895ef/candidate-source.json",
+    "sha256": "59a643a907e95ea6356d34a8a4fc3af36421208ecf3a99fef76a19aae1d66b77"
+  },
+  "unit_tests": 90,
+  "unit_suites": 3,
+  "new_boundary_tests": 30,
+  "unit_results": {
+    "path": "/private/tmp/family-dispatcher-preparation-8d283c8895ef/unit-results.json",
+    "sha256": "ea46f955a4a537ffd6009425a19c3c2018ff77c8b1d11902779cc442b035d034"
+  },
+  "initial_regression_tests": 298,
+  "initial_regression_suites": 9,
+  "initial_regression_source": {
+    "path": "/private/tmp/family-dispatcher-preparation-8d283c8895ef/initial-candidate-source.json",
+    "sha256": "0066850e947ea5adc1b67bcd196936b97567475ef9866fe871dbab12e070677d"
+  },
+  "initial_regression_results": {
+    "path": "/private/tmp/family-dispatcher-preparation-8d283c8895ef/initial-unit-results.json",
+    "sha256": "15ee11e624fb77db68c43da0b8321fb275c8915ca6527fb31a5e8aa94f29fe7c"
+  },
+  "initial_regression_proof_not_reclassified_as_final_source": true,
+  "owned_local_rehearsals": 3,
+  "local_results": {
+    "complete": true,
+    "observed_entry": {
+      "path": "/private/tmp/family-service21-restore-stop-555a20a8d7c2/provider-source-readback-74d1dba41a60/provider-current-private.json",
+      "sha256": "50956f03161745a9318e6d66f6d6361c49dde068ee22510578d82932c64b376e",
+      "copied_fields": [
+        "version"
+      ],
+      "synthetic_identities_and_services": true
+    },
+    "rows": [
+      {
+        "mode": "normal",
+        "entry": "v23-d49",
+        "passed": true,
+        "complete": true,
+        "cleanup_complete": true,
+        "protected_containers_preserved": true,
+        "seconds": 326.9869380411692,
+        "stage": "/private/tmp/family-governance345-qa-auth-resume343-1e127820e82b03b0",
+        "proofs": [
+          {
+            "path": "/private/tmp/family-governance345-qa-auth-resume343-1e127820e82b03b0/proof.json",
+            "sha256": "634d2179e8a81d6f26471bb42f4840341ff24396184eba9ec949e7583db80a9d"
+          },
+          {
+            "path": "/private/tmp/family-governance345-qa-auth-resume343-1e127820e82b03b0/known/provider-return/restore-timing-proof.json",
+            "sha256": "a7c1b765172a37b3fc30e5b199d2015fe251c992d765ce82b41e456ed1b75f4a"
+          },
+          {
+            "path": "/private/tmp/family-governance345-qa-auth-resume343-1e127820e82b03b0/known/provider-return/reopen-catalog-proof.json",
+            "sha256": "02c5fbb0d2af6dfc0947c7666bdace25566b4efc271a6e3dcffbf442e600d43a"
+          },
+          {
+            "path": "/private/tmp/family-governance345-qa-auth-resume343-1e127820e82b03b0/known/provider-return/reopen-statement-boundaries.json",
+            "sha256": "4f8d4ee3ea1324bed522ac79f315d248bfa69e84c3516df07cb4373f43395b03"
+          },
+          {
+            "path": "/private/tmp/family-governance345-qa-auth-resume343-1e127820e82b03b0/known/provider-return/dispatcher-preparation-proof.json",
+            "sha256": "3ae40f8e29f7bdbfb6a26fe29b03b3ab7deebf77a0dd698ba23b12b20f3a833b"
+          }
+        ],
+        "hosted_calls": false
+      },
+      {
+        "mode": "lost-final",
+        "entry": "v23-d49",
+        "passed": true,
+        "complete": true,
+        "cleanup_complete": true,
+        "protected_containers_preserved": true,
+        "seconds": 233.31131958402693,
+        "stage": "/private/tmp/family-governance345-qa-auth-resume343-3c29302c1c03f9fd",
+        "proofs": [
+          {
+            "path": "/private/tmp/family-governance345-qa-auth-resume343-3c29302c1c03f9fd/proof.json",
+            "sha256": "d5235e0cd9e208d703303b40c18c8fe7e72f131f14f22195782deb3ef7b0ec5f"
+          },
+          {
+            "path": "/private/tmp/family-governance345-qa-auth-resume343-3c29302c1c03f9fd/known/provider-return/restore-timing-proof.json",
+            "sha256": "cb341f96cb8bda84f6784bde9079f67f0e025f988c37ad84226127bcac70f680"
+          },
+          {
+            "path": "/private/tmp/family-governance345-qa-auth-resume343-3c29302c1c03f9fd/known/provider-return/reopen-catalog-proof.json",
+            "sha256": "704ba985bff22b0b334edd1987b5e366e75d4823c94352a94fe432642149a20e"
+          },
+          {
+            "path": "/private/tmp/family-governance345-qa-auth-resume343-3c29302c1c03f9fd/known/provider-return/dispatcher-preparation-proof.json",
+            "sha256": "ca90eb7c921a00d9a726d2ca9102f6b0e90d04b1fcb13331f269891788e150c6"
+          }
+        ],
+        "hosted_calls": false
+      },
+      {
+        "mode": "combined-return",
+        "entry": "v23-d49",
+        "passed": true,
+        "complete": true,
+        "cleanup_complete": true,
+        "protected_containers_preserved": true,
+        "seconds": 253.35679795779288,
+        "stage": "/private/tmp/family-governance345-qa-auth-resume343-fb082ad574faab48",
+        "proofs": [
+          {
+            "path": "/private/tmp/family-governance345-qa-auth-resume343-fb082ad574faab48/proof.json",
+            "sha256": "b41baec40414f4c2a8dc0258458847dc10977f1e2a16ab6458db2a50cc0b1db2"
+          },
+          {
+            "path": "/private/tmp/family-governance345-qa-auth-resume343-fb082ad574faab48/known/provider-return/restore-timing-proof.json",
+            "sha256": "5c849a7bb8e78da836d7299be7419442acf792a48d5126a7d3b75a6d4b77603e"
+          },
+          {
+            "path": "/private/tmp/family-governance345-qa-auth-resume343-fb082ad574faab48/known/provider-return/dispatcher-preparation-proof.json",
+            "sha256": "44c461f5a19da64843d8d8331739eb31b40a93df277608fb45b81e5d230248dd"
+          }
+        ],
+        "hosted_calls": false
+      }
+    ]
+  },
+  "dispatcher_preparations": [
+    {
+      "mode": "normal",
+      "proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-1e127820e82b03b0/known/provider-return/dispatcher-preparation-proof.json",
+        "sha256": "3ae40f8e29f7bdbfb6a26fe29b03b3ab7deebf77a0dd698ba23b12b20f3a833b"
+      },
+      "complete": true,
+      "offline_compile_seconds": 0.5428286250680685,
+      "prepared_compilation": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-1e127820e82b03b0/known/provider-return/early-dispatcher-compile/complete.json",
+        "sha256": "258bb939e4821bb8dac1508ab69104f83e7d5d6bbaaa1ee51695b7e2189d10f0"
+      },
+      "fresh_original_link": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-1e127820e82b03b0/known/managed-operator/backend/providers/edges/dispatcher-compile/complete.json",
+        "sha256": "5f3452d1ce7f4d81b0b0c4cc6610e642754b4d8f2d67243fc705ba557b5f425b"
+      },
+      "compilation_before_third_issuance": true,
+      "full_fresh_preimage_match": true,
+      "compiler_runs_at_write_boundary": 0,
+      "original_seconds": 600,
+      "credential_seconds": 300,
+      "restore_seconds": 90,
+      "final_reserve_seconds": 100,
+      "hosted_latency_qualified": false,
+      "execution_ready": false
+    },
+    {
+      "mode": "lost-final",
+      "proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-3c29302c1c03f9fd/known/provider-return/dispatcher-preparation-proof.json",
+        "sha256": "ca90eb7c921a00d9a726d2ca9102f6b0e90d04b1fcb13331f269891788e150c6"
+      },
+      "complete": true,
+      "offline_compile_seconds": 0.4513219576328993,
+      "prepared_compilation": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-3c29302c1c03f9fd/known/provider-return/early-dispatcher-compile/complete.json",
+        "sha256": "d2776ef8e5f4849c2a469023728fd3c4f888c73912f3a6f85dd57172b352eb0c"
+      },
+      "fresh_original_link": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-3c29302c1c03f9fd/known/managed-operator/backend/providers/edges/dispatcher-compile/complete.json",
+        "sha256": "7e1154e3e4c619e969d15994b5aaf90d93635127149daccd15bc2bc48f519987"
+      },
+      "compilation_before_third_issuance": true,
+      "full_fresh_preimage_match": true,
+      "compiler_runs_at_write_boundary": 0,
+      "original_seconds": 600,
+      "credential_seconds": 300,
+      "restore_seconds": 90,
+      "final_reserve_seconds": 100,
+      "hosted_latency_qualified": false,
+      "execution_ready": false
+    },
+    {
+      "mode": "combined-return",
+      "proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-fb082ad574faab48/known/provider-return/dispatcher-preparation-proof.json",
+        "sha256": "44c461f5a19da64843d8d8331739eb31b40a93df277608fb45b81e5d230248dd"
+      },
+      "complete": true,
+      "offline_compile_seconds": 0.5255623334087431,
+      "prepared_compilation": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-fb082ad574faab48/known/provider-return/early-dispatcher-compile/complete.json",
+        "sha256": "1183abb989acce62ebf5c5ae6877f9a9d1d03b9f3562bcb668caf3359bc3ef8b"
+      },
+      "fresh_original_link": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-fb082ad574faab48/known/managed-operator/providers/edges/dispatcher-compile/complete.json",
+        "sha256": "1b13a35fb89ee041a79e786e96d125883af9bc7869cba79b50ea1d80026fac7a"
+      },
+      "compilation_before_third_issuance": true,
+      "full_fresh_preimage_match": true,
+      "compiler_runs_at_write_boundary": 0,
+      "original_seconds": 600,
+      "credential_seconds": 300,
+      "restore_seconds": 90,
+      "final_reserve_seconds": 100,
+      "hosted_latency_qualified": false,
+      "execution_ready": false
+    }
+  ],
+  "critical_window_observations": {
+    "path": "/private/tmp/family-dispatcher-preparation-8d283c8895ef/critical-window-observations.json",
+    "sha256": "79b25c2be7b8e13c4efa3fcc4adb6dd23b8e0b3a0768928e42519d4ae110ae2e"
+  },
+  "isolated_linked_validation": {
+    "path": "/private/tmp/family-dispatcher-preparation-8d283c8895ef/isolated-linked-validation.json",
+    "sha256": "208e3fdad1981ce61fb21799c3e7697db487fe125801013fdfd573bd256a7e1c"
+  },
+  "local_profile_comparison": {
+    "path": "/private/tmp/family-dispatcher-preparation-8d283c8895ef/local-profile-comparison.json",
+    "sha256": "509ff9d10589177f14237720fccd14e7ba9c6530596bf104d285efdecd31a86b"
+  },
+  "local_net_elapsed_improvement_established": false,
+  "normal_whole_rehearsal_seconds": 326.9869380411692,
+  "previous_normal_whole_rehearsal_seconds": 306.6351020000875,
+  "whole_rehearsal_includes_fixture_preparation_intentional_waits_and_cleanup": true,
+  "structural_review": {
+    "complete": true,
+    "existing_class_methods_changed": [
+      "Baseline.__init__",
+      "Baseline.record",
+      "Baseline.unchanged",
+      "Install.capture_dispatcher"
+    ],
+    "all_existing_profile_predicates_AST_identical": true,
+    "all_actual_write_readiness_source_capture_and_deadline_methods_AST_identical": true,
+    "legacy306_345_sources_unchanged": true,
+    "common_pinned_compiler_unchanged": true,
+    "all_other_existing_qualified_source_bytes_unchanged": true,
+    "added_source_files": [
+      "scripts/backend/governance343_dispatcher_preparation.py",
+      "scripts/backend/governance343_dispatcher_preparation.test.py",
+      "supabase/tests/governance343_dispatcher_preparation_qualification.py"
+    ],
+    "old_route_default_preserved": true,
+    "recovery_source_files_unchanged": 412
+  },
+  "private_source_scan": {
+    "complete": true,
+    "changed_and_new_files": [
+      "scripts/backend/governance343_dispatcher_preparation.py",
+      "scripts/backend/governance343_dispatcher_preparation.test.py",
+      "scripts/backend/governance343_providers.py",
+      "supabase/tests/governance343_dispatcher_preparation_qualification.py"
+    ],
+    "new_private_source_findings": 0,
+    "existing_finding_source_lines_and_multiplicity_preserved": true
+  },
+  "recovery_source_continuity": {
+    "complete": true,
+    "recovery_source_files": 412,
+    "all_fixed_recovery_source_bytes_unchanged": true,
+    "clock_extended": false,
+    "snapshot_exported_at": "2026-12-21T19:02:54.271971+00:00",
+    "expires_at": "2026-12-22T01:02:54.271971+00:00"
+  },
+  "compile_source_executed": false,
+  "compiler_network": "none",
+  "pinned_compiler_unchanged": true,
+  "compiler_proof_fully_checked_at_baseline_construction_and_fresh_original_binding": true,
+  "linked_compiler_proof_fully_checked_by_existing_installation_guard": true,
+  "fresh_original_full_source_and_metadata_required": true,
+  "all_actual_write_readiness_and_deadline_methods_unchanged": true,
+  "all_original_lifetimes_caps_and_reserves_preserved": true,
+  "all_local_owners_closed": true,
+  "hosted_latency_qualified": false,
+  "hosted_reopening_timing_qualified": false,
+  "final_SQL_reserve_seconds": 100,
+  "managed_product_flows": 0,
+  "hosted_calls": false,
+  "source_published": false,
+  "production_frontend_activation": false,
+  "execution_ready": false,
+  "user_manual_action_required": false,
+  "recorded_at": "2026-12-21T22:51:00.324160+00:00"
+}

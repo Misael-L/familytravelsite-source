@@ -1,0 +1,216 @@
+{
+  "format": "family.governance343-hosted15-restore-budget-failure.v1",
+  "complete": true,
+  "recorded_at": "2026-12-21T11:35:42.355836+00:00",
+  "source_commit": "462b7043e0b042be1ad9ba094aca824a24b836b4",
+  "action_source_HEAD": "b53cc9ddce09e99ebb6a1115b5bb79bb6c64cd59",
+  "source_files_unchanged": 871,
+  "source_manifest": {
+    "path": "/private/tmp/family-recovered15-97b960151264/qualified-source.json",
+    "sha256": "4d71349090735ff011226be61be4772aff82f49a0d08e57014975f7e7241ae60"
+  },
+  "action_sha256": "0bd00612c45fd82efd3029d1f51eea2e4aefe987653eb60ec326d2f1893ab09a",
+  "action_checkpoint": {
+    "complete": true,
+    "receipt": {
+      "path": "/Volumes/FamilyTravel Backup/pre-files249-cutover-20261204/recovery-94e17f5ba5c398f6195988ca9820a363/recovered15-462b7043e/fresh-action-0bd00612c45f-27a848f0/receipt.json",
+      "sha256": "24ffdf077e94ca36f0ace27be9c1b3e6a74a019dfd3a2181ec79b75d6a41b463"
+    },
+    "files": 38,
+    "prior_receipts_preserved": 1,
+    "action_plan_sha256": "0bd00612c45fd82efd3029d1f51eea2e4aefe987653eb60ec326d2f1893ab09a",
+    "hosted_changes": false
+  },
+  "accepted_steps": [
+    "pause",
+    "before-database",
+    "database",
+    "after-database",
+    "edges",
+    "runtime",
+    "website-preparation",
+    "service"
+  ],
+  "service": {
+    "accepted": true,
+    "gateway_private_Storage_exchanges": 10,
+    "normal_policy_admission": true,
+    "repaused": true,
+    "opening_transition_seconds": 13.653520822525024,
+    "previous_opening_transition_seconds": 36.391860246658325,
+    "repause_transition_seconds": 5.1006810665130615,
+    "timing": {
+      "path": "/private/tmp/family-current343-hosted15-72ad8c63cbe4/service-restore-failure-timing.json",
+      "sha256": "8cd9c80472b172e47e393700bd17dae4a08d740138b3d74f54c02b621110e785"
+    }
+  },
+  "failure": {
+    "step": "restore",
+    "pending_constructor": "snapshot",
+    "before_first_snapshot_query": true,
+    "snapshot_stage_empty": true,
+    "error": "Release I/O deadline expired or clock changed",
+    "observed_cause": "Snapshot asks through the completed service controller after its carried60-second re-pause deadline has expired",
+    "pending_constructor_not_cleared": true,
+    "original_remains_failed": true,
+    "failed_root": {
+      "path": "/private/tmp/family-current343-hosted15-72ad8c63cbe4/live/original/failed.json",
+      "sha256": "127e71f29d5c66f0a1bfe0ec3ce29ef90104862002d370b29f3c53e4ada5be70"
+    }
+  },
+  "return_path": {
+    "inspected_failure_return_attempted": true,
+    "dispatcher_restore_and_runtime_removal_accepted": true,
+    "old_native_reopen_unacknowledged": true,
+    "old_reopen_allocation_not_inferred_from_ordinary_cap": true,
+    "old_reopen_noncommit_proved_by_fresh_unchanged_preimage": true,
+    "outcome_proof": {
+      "path": "/private/tmp/family-current343-hosted15-72ad8c63cbe4/native-only-8a41d7dd2de3/outcome-proof.json",
+      "sha256": "bc92346d206d617fbef6d12b4e4b28e58470203357245435ba9d68eceb4ffeae"
+    },
+    "new_distinct_native_only_incident_seconds": 120,
+    "new_native_reopen_acknowledged": true,
+    "native_return": {
+      "path": "/private/tmp/family-current343-hosted15-72ad8c63cbe4/native-only-8a41d7dd2de3/complete.json",
+      "sha256": "fdc6675f5a3df9a7b7bea5bac512265eda010834c361c390e207d5851ed84278"
+    },
+    "native_plan_checkpoint": {
+      "complete": true,
+      "receipt": {
+        "path": "/Volumes/FamilyTravel Backup/pre-files249-cutover-20261204/recovery-94e17f5ba5c398f6195988ca9820a363/recovered15-462b7043e/native-only-8a41d7dd2de3/receipt.json",
+        "sha256": "c1377760fef3a5027c98fb12a707d254bcd796b416cdd0b926ec1c4f58bebfc8"
+      }
+    },
+    "old_original_and_returns_remain_failed": true,
+    "provider_write_replays": 0
+  },
+  "returned_state": {
+    "complete": true,
+    "normal_schema": 343,
+    "normal_hook_and_cron": true,
+    "all_public_tables_under_RLS": true,
+    "QA_disabled": true,
+    "QA_sessions": 0,
+    "all_original_and_recovery_owners_closed": true,
+    "operator_process_exited": true,
+    "production_website_unchanged": true,
+    "preview_unchanged": true,
+    "temporary_Access_tokens": 0,
+    "temporary_Access_policies": 0,
+    "dispatcher_original_source_restored": true,
+    "runtime_pair_absent": true,
+    "retained_public_versions": [
+      17
+    ],
+    "dispatcher_version": 37,
+    "current_provider_entry_admitted": false,
+    "all_older_and_generic_entries_refused": [
+      null,
+      "v5",
+      "v7",
+      "v9",
+      "v9-d21",
+      "v11-d25",
+      "v13-d29",
+      "v15-d33"
+    ],
+    "complete_source_packages": 7,
+    "health_issue_groups_unchanged": true,
+    "source_files_unchanged": 871,
+    "provider_write_replays": 0,
+    "hosted_product_flows": 0,
+    "source_published": false,
+    "production_activated": false,
+    "observed_at": "2026-12-21T11:30:43.011236+00:00"
+  },
+  "independent_readbacks": {
+    "native-readiness.json": {
+      "path": "/private/tmp/family-current343-hosted15-72ad8c63cbe4/post-return-readback/native-readiness.json",
+      "sha256": "f26d4987a4e4229d3b671546aee4db5c7318e62b48c90293101993665a468684"
+    },
+    "provider-readback.json": {
+      "path": "/private/tmp/family-current343-hosted15-72ad8c63cbe4/post-return-readback/provider-readback.json",
+      "sha256": "6c71819529453170741d2bbd0a46b65ad54d70dd355eb87652aa7031641caa34"
+    },
+    "Cloudflare-readiness.json": {
+      "path": "/private/tmp/family-current343-hosted15-72ad8c63cbe4/post-return-readback/Cloudflare-readiness.json",
+      "sha256": "229bbc3ade09160172a31799825f9dbac32b4efcef2d8875e861d3d1a29fe0ec"
+    },
+    "platform-health.json": {
+      "path": "/private/tmp/family-current343-hosted15-72ad8c63cbe4/post-return-readback/platform-health.json",
+      "sha256": "6d5081afb71338ed6a167a4746002f13e765e285b52267e357733b0c67c6f707"
+    }
+  },
+  "normal_return_verification": {
+    "path": "/private/tmp/family-current343-hosted15-72ad8c63cbe4/normal-return-verified.json",
+    "sha256": "6331fb78110cf0ea78e4d683b5e6673e48534cd186e180243b1779e6491e4bba"
+  },
+  "operator_closure": {
+    "path": "/private/tmp/family-current343-hosted15-72ad8c63cbe4/closed-operator-facts.json",
+    "sha256": "360e92a375d642911aeeb6a6fbfc6f08908fb7e00f9b27fcd7138fd580b4cad2"
+  },
+  "operator_exit": {
+    "path": "/private/tmp/family-current343-hosted15-72ad8c63cbe4/operator-process-exited.json",
+    "sha256": "9ab8e521a5babb80513496560561c76bc02a0bb8e342726e89b9af5f49f7bffa"
+  },
+  "current_provider": {
+    "retained_public_versions": [
+      17
+    ],
+    "dispatcher_version": 37,
+    "functions": 20,
+    "runtime_keys": 9,
+    "complete_source_packages": 7,
+    "original_dispatcher_restored": true,
+    "owned_runtime_pair_absent": true,
+    "entry_qualified": false,
+    "execution_admitted": false,
+    "older_and_generic_entries_refused": [
+      null,
+      "v5",
+      "v7",
+      "v9",
+      "v9-d21",
+      "v11-d25",
+      "v13-d29",
+      "v15-d33"
+    ]
+  },
+  "guards": {
+    "original_seconds": 600,
+    "credential_seconds": 300,
+    "incident_seconds": 120,
+    "API_seconds": 40,
+    "repause_seconds": 60,
+    "opening_reserve_seconds": 100,
+    "native_ordinary_seconds": 30,
+    "native_atomic_maximum_seconds": 120,
+    "Cloudflare_original_start_runway_seconds": 1800,
+    "source_and_authority_checks_preserved": true,
+    "armed_deadlines_reset": false
+  },
+  "validation": {
+    "source_files_unchanged": 871,
+    "recovery_source_files_unchanged": 412,
+    "documentation_only": true,
+    "new_tests_run": 0,
+    "prior_local_tests_not_hosted_product_acceptance": true,
+    "health_issue_groups_unchanged": true,
+    "health_does_not_imply_no_existing_advisories": true
+  },
+  "hosted_product_flows": 0,
+  "website_cohorts_dispatched": 0,
+  "website_candidate_unchanged_assets": 3863,
+  "Cloudflare_preview_unchanged": true,
+  "Cloudflare_production_unchanged": true,
+  "temporary_Access_objects": 0,
+  "QA_disabled": true,
+  "QA_sessions": 0,
+  "all_owners_closed": true,
+  "operator_process_exited": true,
+  "source_publication": false,
+  "production_activation": false,
+  "original_recovery_expires_at": "2026-12-21T12:09:00.431667Z",
+  "snapshot_lifetime_reset": false,
+  "next": "B05d3c4c2b: fix and qualify the complete service-to-restore snapshot schedule and independent native-return timing before another hosted original or qualification of the returned17/37 provider image. The service completed, but Snapshot attempted its first native read through the completed service controller after the carried60-second re-pause deadline expired. Preserve the original600-second deadline, credential300-second lifetime, distinct incident120-second lifetime,40/60 API/re-pause caps,100-second final SQL opening reserve,30/120 native request limits and1800-second Cloudflare original-start runway. Do not extend/reset an armed budget or remove source, physical, catalog/history, policy, authority or non-replay checks. Qualify the whole constructor, service/restore and failure-return path at observed hosted latencies, not only an isolated guard. Keep action0bd00612 and every earlier consumed original failed; do not revive owners or replay uncertain writes. Current returned retained/public17 and dispatcher37 have complete independent raw/source readback but no admitted entry; all older/generic entries refuse them. Refresh source/artifact/recovery/provider/owner/MFA/Auth/native/Cloudflare/health facts before a newly bound action. The existing recovery expires2026-12-21T12:09:00.431667Z on its original fixed six-hour clock; checkpoints never refresh it. Four protected-preview cohorts/fourteen product flows, prior-preview restoration, normal service and QA retirement remain prerequisites to publication and activation. TREK v5.2.2 remains deferred. No outside-chat action is currently required."
+}

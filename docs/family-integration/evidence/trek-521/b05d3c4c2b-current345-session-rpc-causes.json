@@ -1,0 +1,81 @@
+{
+  "complete": true,
+  "format": "family.retained345-session-RPC-cause-qualification.v1",
+  "source_commit": "bed693f0535cec645ddbe85b38dfe688fd4878e5",
+  "source_files": 936,
+  "tests": 1188,
+  "suites": 39,
+  "new_cases": 10,
+  "additional_existing_bridge_tests": 11,
+  "test_evidence": {
+    "path": "/private/tmp/family-retained345-session-causes-e482a116eb60/qualified-test-results.json",
+    "sha256": "d79501e1ad7f196611a05312af398b2b6c89bf3bb128c6c4ba1d4b53a1a02378"
+  },
+  "source_integrity": {
+    "path": "/private/tmp/family-retained345-session-causes-e482a116eb60/source-integrity.json",
+    "sha256": "f613a45917bf13ee5cac42c7afd0e5be12e654cf1ab8b0557dfa3adbb1a9016a"
+  },
+  "private_source_scan": {
+    "path": "/private/tmp/family-retained345-session-causes-e482a116eb60/implementation-scan-verification.json",
+    "sha256": "7319d2f5ef4e5b5c655e5f2bb820bf97e2a15fb556cf31ce07ee96e8bd313e28"
+  },
+  "new_private_source_findings": 0,
+  "observer_revision": {
+    "path": "/private/tmp/family-retained345-session-causes-e482a116eb60/observer-revision.json",
+    "sha256": "e80951b28a904474e6eaabe7d74e9992a91e82b484f660a8cee016981fc4201e"
+  },
+  "RPC_revision": {
+    "path": "/private/tmp/family-retained345-session-causes-e482a116eb60/bridge-revision.json",
+    "sha256": "c1a8c1d175546127c58e3028aad114926685fe04e7228ce0f2a1b5dea8821825"
+  },
+  "exact_reviewed_revisions": {
+    "path": "/private/tmp/family-retained345-session-causes-e482a116eb60/reviewed-source-revision.json",
+    "sha256": "14d06d392a1f5b793b498854e4ceffd7d6579448810a73e12b982e2b5012453b"
+  },
+  "only_error_causes_preserved": true,
+  "original_errors_checks_cleanup_and_timeouts_unchanged": true,
+  "one_request_no_retry_behavior_preserved": true,
+  "real_local_request_reset_response_interruption_and_parse_failures_tested": true,
+  "raw_messages_and_credentials_excluded_from_bounded_recorder": true,
+  "initial_observer_only_selection_preserved": {
+    "path": "/private/tmp/family-retained345-session-causes-e482a116eb60/test-results.json",
+    "sha256": "e06d9ceb80f8db9868301faa5409fc65d2b80e3c33b94ef585fd18133d012288"
+  },
+  "all415_recovery_sources_unchanged": true,
+  "other906_seed_sources_unchanged": true,
+  "other931_qualified_sources_unchanged": true,
+  "old_source_maps_and_receipts_unchanged": true,
+  "offline_history_and_recovery": {
+    "path": "/private/tmp/family-retained345-session-causes-e482a116eb60/offline-inspection/offline-packet-verification.json",
+    "sha256": "2ac9d0afd78bd404a51cb1331cb6b3b776ef5cc2443919aa7f4044ace4e2cbb7"
+  },
+  "local_only": true,
+  "hosted_calls": false,
+  "diagnostic_hosted_qualified": false,
+  "initiating_cause_known": false,
+  "all_local_owners_closed": true,
+  "prior_hosted_retirement": {
+    "path": "/private/tmp/family-current345-native-verifier-pilot-435431e5db86/independently-reconciled-stop.json",
+    "sha256": "17117a4f510e769000e7ccfe4fdcd77211b7be3b0f7b97d23af9509eeff7d735"
+  },
+  "QA_disabled": true,
+  "QA_sessions": 0,
+  "temporary_Access_objects": 0,
+  "retained_Trip_and_protected_rows_unchanged": true,
+  "production_unchanged": true,
+  "actual_product_flows": 0,
+  "required_product_flows": 14,
+  "source_published": false,
+  "production_activation": false,
+  "current_recovery": {
+    "path": "/private/tmp/family-retained345-recovery-refresh-fc33a12f066e/recovery-descriptor.json",
+    "sha256": "dfd85068d4056513ea4040c125401a3ed372bbfa6c770a762effd07417cf82ec"
+  },
+  "recovery_expires_at": "2026-12-22T22:25:56.647884+00:00",
+  "next_normal_grant_check_not_before": "2026-12-22T20:04:40.035+00:00",
+  "execution_ready": false,
+  "qualified_at": "2026-12-22T19:51:07.330087+00:00",
+  "date": "2026-12-22",
+  "status": "session-and-RPC-causes-locally-qualified",
+  "next": "B05d3c4c2b: prepare a fresh protected-preview metadata attempt on source bed693f05 with the control, session-observer and local-RPC exception causes preserved for the existing bounded failure recorder. The initiating failure remains unresolved. The previous attempt passed exact static preflight and stopped before a product assertion; its exact bootstrap body matches the fixed-QA context. It remains failed and independently fully retired. The new observer and RPC changes preserve only Error.cause through existing request/response/parse failures. Outer messages, original rejection and owner cleanup, one-request behavior, response bounds,30-second RPC timeout, HTTPS/TLS checks and every existing deadline/cap remain unchanged. Real local malformed-reply, reset and partial-response tests exercise those paths without hosted traffic or retries. All1188 tests/39 suites pass, including ten new cases and11 added existing bridge tests. Five exact immutable before/after revisions are explicitly qualified; historical source maps/receipts, all415 recovery sources and906 other seed sources remain exact. The source scan adds no findings, and archived-history/current-recovery construction passes offline. No QA account, preview lease or hosted setting changed in this local unit. Normal345, QA disabled/zero sessions, banned retained subjects, unchanged retained Trips/protected rows, zero metadata ledgers, absent temporary Access and restored prior preview/owner policies were independently verified after the previous attempt. The pending older offline packet must be refreshed for this source before any live action. Ordinary Cloudflare renewal may be checked after2026-12-22T20:04:40.035+00:00; do not renew early or extend limits. Revalidate owner MFA/Auth/advisories/native/provider facts and the same3863-file artifact/rollback plan, append a new packet, and create a fresh action/session/inspection and one-hour two-app lease only with full opening runway. Never reuse the consumed action/coordinator, seed, migration or uncertain write. Keep recovery anchored to the original server export and expiry2026-12-22T22:25:56.647884+00:00. Zero of14 hosted flows is accepted. Production activation/source publication and TREK v5.2.2 remain deferred; no manual action or user approval is pending."
+}

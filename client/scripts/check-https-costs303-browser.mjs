@@ -1,3 +1,4 @@
+import { holdTripLifecycleWithPending, qualifyTripLifecycle } from './helpers/compiledTripLifecycle308.mjs';
 /* global Buffer, URL, console, fetch, process, window */
 /** Actual HTTPS web candidate with owned TLS/Auth/Storage services and synthetic families only. */
 import assert from 'node:assert/strict';
@@ -15,18 +16,25 @@ import {
   until,
 } from './helpers/compiledHttpsCosts303.mjs';
 const contract = process.argv[3] ?? 'schema303-preview';
-assert(['schema303-preview', 'schema305-production'].includes(contract));
+assert(['schema303-preview', 'schema305-production', 'schema308-trip-lifecycle'].includes(contract));
 assert(process.argv.length === (contract === 'schema303-preview' ? 3 : 4));
-const production = contract === 'schema305-production';
-const format = production ? 17 : 16;
-const relationCount = production ? 173 : 167;
-const exportRequest = production
-  ? 'request_family_booking_lifecycle_export_v1'
-  : 'request_family_removal_copy_cancellation_export_v2';
+const production = contract !== 'schema303-preview';
+const lifecycle = contract === 'schema308-trip-lifecycle';
+const format = lifecycle ? 18 : production ? 17 : 16;
+const relationCount = lifecycle ? 176 : production ? 173 : 167;
+const exportRequest = lifecycle
+  ? 'request_family_trip_lifecycle_export_v1'
+  : production
+    ? 'request_family_booking_lifecycle_export_v1'
+    : 'request_family_removal_copy_cancellation_export_v2';
 const file = path.resolve(process.argv[2]);
 assert(
   file.startsWith(
-    production ? '/private/tmp/family-https-costs305-site-' : '/private/tmp/family-https-costs303-site-'
+    lifecycle
+      ? '/private/tmp/family-https-trip-lifecycle308-site-'
+      : production
+        ? '/private/tmp/family-https-costs305-site-'
+        : '/private/tmp/family-https-costs303-site-'
   ) && path.basename(file) === 'browser-input-private.json'
 );
 const input = JSON.parse(await readFile(file, 'utf8')),
@@ -227,6 +235,7 @@ async function boundary(ctx, profile, f) {
           'save_family_payment_command_v1',
           'save_family_settlement_batch_v1',
           'copy_family_trip_with_removal_history_v2',
+          'save_family_trip_lifecycle_v1',
         ].includes(name)
       ) {
         const body = req.postDataJSON(),
@@ -248,7 +257,11 @@ async function boundary(ctx, profile, f) {
       }
       if (
         req.method() === 'POST' &&
-        ['get_family_expense_fx_outcome_v1', 'get_family_expense_fx_delete_outcome_v1'].includes(name)
+        [
+          'get_family_expense_fx_outcome_v1',
+          'get_family_expense_fx_delete_outcome_v1',
+          'get_family_trip_lifecycle_outcome_v1',
+        ].includes(name)
       ) {
         const body = req.postDataJSON(),
           auth = await session(req.frame().page());
@@ -630,6 +643,17 @@ try {
           await coldAdminStartup(a, fa, profile, 'cold_Admin_startup_with_delayed_real_Auth_round_' + round);
         }
       }
+      if (lifecycle)
+        await qualifyTripLifecycle({
+          page: a,
+          profile,
+          site: servers.site,
+          case: c,
+          fault: fa,
+          commands,
+          record,
+          output,
+        });
       await mixedOperations(a, r, profile, c);
       await receiptAcrossSignIn(a, fa, profile, c);
       if (production) {
@@ -642,11 +666,24 @@ try {
       }
       record(profile, 'actual_expense_review_author_refresh_planning_payment_settlement_and_copy_share_one_history');
       await operator(profile, 'seal');
+      // Sign-out cleared read caches while retaining exact originals. Observe
+      // the real dashboard before creating work that must hold replacement.
+      if (lifecycle) {
+        await a.goto(servers.site + '/dashboard');
+        await a.getByText(c.lifecycle_title, { exact: true }).first().waitFor();
+        record(profile, 'fresh_dashboard_is_observed_before_pending_work_holds_its_cache');
+      }
       let d = await edit(a, c.trip, c.expense, '90071992547409.93', 'Unsent mixed original 旅程é🙂');
       fa.before = SAVE;
       await d.getByRole('button', { name: 'Save changes', exact: true }).click();
       await until(async () => (await rows(a)).length === 1);
       await close(a, d);
+      if (lifecycle) {
+        await holdTripLifecycleWithPending({ page: a, profile, site: servers.site, case: c, commands, record });
+        // Pending work deliberately holds the planner/Costs surface. Return to
+        // the Trip's retained-work recovery controls without demanding that dock.
+        await a.goto(servers.site + '/trips/' + c.trip);
+      }
       await a.reload();
       await a.getByRole('button', { name: 'Export retained work', exact: true }).first().waitFor();
       const original = await mixedLocalExport(a, profile);
@@ -700,6 +737,12 @@ try {
           profile,
           'format17_preserves_genuine_booking_history_with_requester_private_commands_and_redacted_references'
         );
+      }
+      if (lifecycle) {
+        assert(small.doc.tables.trip_lifecycle_operations_v1.length >= 7);
+        assert(small.doc.tables.trip_lifecycle_operations_v1.some((row) => row.status === 'cancelled'));
+        assert(small.doc.tables.trip_lifecycle_operation_references_v1.length > 0);
+        record(profile, 'compiled_format18_preserves_lifecycle_originals_and_redacts_peer_history');
       }
       record(profile, 'downloaded_managed_artifact_preserves_exact_mixed_money_provenance_and_private_history');
       await operator(profile, 'padding', CAP - 65536 - small.bytes.length);

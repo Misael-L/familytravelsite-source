@@ -1,0 +1,431 @@
+{
+  "format": "family.b04e-trip-refresh306-local.v1",
+  "complete": true,
+  "completion_scope": "Recovered both startup-fixed candidate attempts; locally fixed and verified confirmed-proposal dashboard refresh race; qualified corrected compiled rc.2 locally. This is not successful production Costs acceptance.",
+  "recorded_at": "2026-12-09T13:51:57.046801+00:00",
+  "qualified_source": "9b39c88848370a3ffe79bdfa8ebc9dca651448dc",
+  "schema": 306,
+  "model": {
+    "schema": 306,
+    "ddl_sha256": "5dee1dad906d36e197eb529dc93cd3b81b0f6219aa03bea7c3b6c43ad645136f",
+    "ledger_sha256": "da2176a3462634a4c20da45ef4b792e76b54c5c8fdccd03629f3577b26377f5d",
+    "functions_sha256": "f7ba1082affca15e953bca915776d3d9f1288ea35a2580ce0bd445f40da3866f"
+  },
+  "active_Cloudflare_version": "ba5c7ff6-f8fc-4c84-80db-bc089252b814",
+  "active_build_version": "family-2026.12.04.3-rc.1",
+  "active_website_source": "7d16dcb31ec858705f9cd1d9452bd47c11afc9df",
+  "published_candidate_source": "77b86c793cd7858445122ffa06b2bb6703bbef26",
+  "published_candidate_tag": "source-20261209-77b86c7",
+  "published_candidate_version": "b3a849ea-7f11-47c5-93a6-38045b3937e0",
+  "published_candidate_active": false,
+  "corrected_source_published": false,
+  "corrected_artifact_uploaded": false,
+  "migrations_applied": 0,
+  "Edge_updates": 0,
+  "worker306_preserved": true,
+  "worker_timeout": "30s",
+  "ordinary_API_timeout": "8s",
+  "all_saved_data_preserved": true,
+  "normal_Costs_flags_enabled": 0,
+  "normal_Costs_flags_disabled": 6,
+  "QA_disabled": true,
+  "QA_sessions": 0,
+  "QA_overrides": 0,
+  "active_exports": 0,
+  "temporary_Access_resources_created": 0,
+  "organization_owner_MFA_verified": true,
+  "preview_owner_policy_preserved": true,
+  "production_acceptance": false,
+  "full_B04_complete": false,
+  "full_B04e_complete": false,
+  "attempts": [
+    {
+      "stage": "/private/tmp/family-costs305-production-rollout-428e0c9cf09b41ae",
+      "accepted": false,
+      "completed_checks": 23,
+      "failure": {
+        "action": "phone: managed export",
+        "type": "Error",
+        "message": "Expected compiled App state did not arrive"
+      },
+      "QA_disabled": true,
+      "QA_sessions": 0,
+      "website_rollback": "ba5c7ff6-f8fc-4c84-80db-bc089252b814",
+      "financial_flags_disabled": 6,
+      "migrations_reversed": 0
+    },
+    {
+      "stage": "/private/tmp/family-costs306-production-3944396a926e540f",
+      "accepted": false,
+      "completed_checks": 16,
+      "failure": {
+        "action": "phone: create undated trip",
+        "type": "TimeoutError",
+        "message": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Costs', exact: true }).last() to be visible\u001b[22m\n"
+      },
+      "QA_disabled": true,
+      "QA_sessions": 0,
+      "website_rollback": "ba5c7ff6-f8fc-4c84-80db-bc089252b814",
+      "financial_flags_disabled": 6,
+      "migrations_reversed": 0
+    },
+    {
+      "stage": "/private/tmp/family-costs306-production-retry-5cbb78dc398e102f",
+      "accepted": false,
+      "completed_checks": 23,
+      "failure": {
+        "action": "phone: managed export",
+        "type": "TimeoutError",
+        "message": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Open navigation', exact: true })\u001b[22m\n"
+      },
+      "QA_disabled": true,
+      "QA_sessions": 0,
+      "website_rollback": "ba5c7ff6-f8fc-4c84-80db-bc089252b814",
+      "financial_flags_disabled": 6,
+      "migrations_reversed": 0
+    },
+    {
+      "stage": "/private/tmp/family-startup306-rollout-cb1ed36956447e05",
+      "accepted": false,
+      "completed_checks": 8,
+      "desktop_checks": 8,
+      "phone_checks": 0,
+      "failure": {
+        "action": "desktop: edit expense",
+        "type": "TimeoutError",
+        "message": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: 'Edit expense', exact: true }) to be detached\u001b[22m\n\u001b[2m    63 \u00d7 locator resolved to visible <div role=\"dialog\" tabindex=\"-1\" aria-labelledby=\"_r_d_\" class=\"trek-modal-enter relative flex max-h-full w-full max-w-[720px] flex-col overflow-hidden rounded-[22px] bg-surface-card shadow-2xl outline-none\">\u2026</div>\u001b[22m\n"
+      },
+      "original_retirement_acknowledgement_complete": false,
+      "independent_retirement_resolution": {
+        "complete": true,
+        "original_acknowledgement_uncertain": true,
+        "original_retirement_record_preserved": true,
+        "independent_QA_disabled": true,
+        "independent_QA_sessions": 0,
+        "successful_edit_not_resent": true,
+        "committed_expense_rows": [
+          {
+            "id": "a058d5d3-4610-4f68-9b40-f9f71089bba8",
+            "total_amount": "0.40"
+          }
+        ],
+        "scope": "Desired account retirement independently verified after the logout transport acknowledgement failed."
+      },
+      "QA_disabled": true,
+      "QA_sessions": 0,
+      "website_rollback": "ba5c7ff6-f8fc-4c84-80db-bc089252b814",
+      "financial_flags_disabled": 6,
+      "migrations_reversed": 0
+    },
+    {
+      "stage": "/private/tmp/family-startup306-isolated-retry-b0e494ad25feb3e6",
+      "accepted": false,
+      "completed_checks": 23,
+      "desktop_checks": 18,
+      "phone_checks": 5,
+      "failure": {
+        "action": "phone: create undated trip",
+        "type": "TimeoutError",
+        "message": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('Financial305 phone 90e96e4ae7', { exact: true }).first()\u001b[22m\n"
+      },
+      "original_retirement_acknowledgement_complete": true,
+      "independent_retirement_resolution": null,
+      "QA_disabled": true,
+      "QA_sessions": 0,
+      "website_rollback": "ba5c7ff6-f8fc-4c84-80db-bc089252b814",
+      "financial_flags_disabled": 6,
+      "migrations_reversed": 0
+    }
+  ],
+  "latest_attempt_new_trip": {
+    "committed_once": true,
+    "dated": false,
+    "days": 3,
+    "currency": "USD",
+    "card_missing": true,
+    "replayed": false
+  },
+  "latest_failure_causality": "A matching stale-list race is independently reproduced in the local hook and actual Family repository/dialog boundary. The production interleaving was not captured in full; complete corrected production acceptance remains required.",
+  "earlier_timeouts_causality_unconfirmed": true,
+  "QA_workload_isolated_in_last_attempt": true,
+  "local_fix": {
+    "pending_pre_submit_list_invalidated_before_refresh": true,
+    "old_dashboard_completion_cannot_replace_latest_list": true,
+    "old_failure_cannot_set_latest_error": true,
+    "loading_settles_after_replacement": true,
+    "create_edit_and_vote_share_correct_trip_invalidation": true,
+    "proposal_action_IDs_type_safe": true,
+    "original_actor_and_source_fences_preserved": true,
+    "new_regression_cases": 6,
+    "affected_tests": 139,
+    "TypeScript": true,
+    "lint_errors": 0,
+    "lint_warnings_before": 17,
+    "lint_warnings_after": 17,
+    "new_test_bus_warning": 1,
+    "unsafe_optional_ID_assertion_warning_removed": 1,
+    "source_scan": {
+      "complete": true,
+      "source": "9b39c88848370a3ffe79bdfa8ebc9dca651448dc",
+      "files": [
+        "client/src/integrations/family/FamilyProposalDialog.dates.test.tsx",
+        "client/src/integrations/family/FamilyProposalDialog.lifecycle.test.tsx",
+        "client/src/integrations/family/FamilyProposalDialog.tsx",
+        "client/src/pages/dashboard/useDashboard.test.tsx",
+        "client/src/pages/dashboard/useDashboard.ts"
+      ],
+      "hits": []
+    }
+  },
+  "compiled_local": {
+    "complete": true,
+    "build_version": "family-2026.12.09.306-rc.2",
+    "source_commit": "9b39c88848370a3ffe79bdfa8ebc9dca651448dc",
+    "browser_checks": 32,
+    "checks_by_profile": {
+      "desktop": 16,
+      "phone": 16
+    },
+    "all_8_delayed_real_Auth_cold_starts": true,
+    "managed_export_format": 17,
+    "export_relations": 173,
+    "cap_bytes": 8388608,
+    "JS_chunks": 420,
+    "asset_files": 3827,
+    "manifest_sha256": "44ee705c02201099a132e95eae1e42d9a14529f144d7bd122ca61afa6664bda4",
+    "zero_hosted_connections": true,
+    "all_synthetic_sessions_retired": true,
+    "all_owned_services_retired": true,
+    "protected_services_preserved": true,
+    "full_corresponding_source_parity_review_pending": false,
+    "corresponding_source_parity": {
+      "format": "family.costs305-production-source-qualification.v1",
+      "complete": true,
+      "source_commit": "9b39c88848370a3ffe79bdfa8ebc9dca651448dc",
+      "asset_manifest_sha256": "44ee705c02201099a132e95eae1e42d9a14529f144d7bd122ca61afa6664bda4",
+      "profile": "primary-complete-costs-production-v1",
+      "synthetic_public_configuration": false,
+      "hosted_calls": false,
+      "source_published": false,
+      "production_changed": false,
+      "execution_ready": false,
+      "checks": [
+        "exact_complete_website_source_and_private_boundary_verified",
+        "actual_production_profile_rebuild_matches_every_qualified_asset",
+        "public_website_component_produces_exact_tested_production_bytes_without_private_backend",
+        "all_actual_runtime_dependencies_match_locked_offline_SRI_and_MapLibre_distribution",
+        "complete_source_and_identical_actual_distribution_scans_pass"
+      ],
+      "source_files_retained": 20688,
+      "source_policy_sha256": "b55a6eb321fa298597534c67af8984ef0af832400b1e8cca6e152cc41c081b33",
+      "runtime": {
+        "packages": 181,
+        "chunks": 410,
+        "verified_dependency_files": 2977,
+        "sha256": "5acd6d7314ff8b8583cca45860fa291b3a9276369028fa5467deb22e2b7a91c5"
+      },
+      "excerpt_review": {
+        "paths": 18,
+        "pairs": 18,
+        "changed_paths": [
+          "scripts/family/website-source-publication-policy.json"
+        ]
+      },
+      "asset_files": 3827,
+      "check_count": 5
+    },
+    "compiled_New_Trip_overlap_regression_pending": true
+  },
+  "fresh_backup": {
+    "complete": true,
+    "source_commit": "77b86c793cd7858445122ffa06b2bb6703bbef26",
+    "destination": "/Volumes/FamilyTravel Backup/pre-files249-cutover-20261204/recovery-6d5c7e9f872779f09d1b5d9df1d981ce",
+    "previous": "/Volumes/FamilyTravel Backup/pre-files249-cutover-20261204/recovery-b4d9c8f520b27d2d801d398c5b9e7e18",
+    "schema": 306,
+    "target_schema": 306,
+    "database_read_only": true,
+    "hosted_business_changes": false,
+    "QA_reactivated": false,
+    "restore_qualified": false,
+    "database_dump_sha256": "70f57747bc4495ce5333ec5042790000a1f6611230af9005b37c7c758392b8fc",
+    "object_manifest_sha256": "ad6fd3a8f5f2e972f8ad1c1419ed2d40ae4741f8f263a4378506cc44fc3edb56",
+    "verified_objects": 77077,
+    "recorded_media_bytes": 30102028421,
+    "snapshot_created_at": "2026-12-09T12:58:30.051867+00:00",
+    "completed_at": "2026-12-09T13:02:02.539387+00:00",
+    "previous_preserved": true,
+    "CLI_credential_cleared": true,
+    "catalog_unchanged": true
+  },
+  "critical_issues": 0,
+  "issue_coverage": [
+    {
+      "type": "security",
+      "status": "complete"
+    },
+    {
+      "type": "performance",
+      "status": "complete"
+    },
+    {
+      "type": "health",
+      "status": "complete"
+    }
+  ],
+  "existing_warnings": [
+    {
+      "id": "auth_rls_initplan",
+      "severity": "warning",
+      "affected_count": 34
+    },
+    {
+      "id": "authenticated_security_definer_function_executable",
+      "severity": "warning",
+      "affected_count": 416
+    },
+    {
+      "id": "multiple_permissive_policies",
+      "severity": "warning",
+      "affected_count": 397
+    }
+  ],
+  "evidence": [
+    {
+      "path": "/private/tmp/family-startup306-isolated-retry-b0e494ad25feb3e6/independent-new-trip-readback.json",
+      "sha256": "7b411714a2a9dbe780599eab3d2ce201fb894b53218c163bed8adcb2f64d66cd"
+    },
+    {
+      "path": "/private/tmp/family-startup306-isolated-retry-b0e494ad25feb3e6/independent-final-database.json",
+      "sha256": "5458d552b1a9e815f2d98c34dca4360c4dfc42ad3c2738af5159d342913f65c1"
+    },
+    {
+      "path": "/private/tmp/family-startup306-isolated-retry-b0e494ad25feb3e6/independent-rollback-provider.json",
+      "sha256": "f3fbbe56f34c5a3d14f9b27521c383dd5a5fd2ef67e2707cb3b4ff840674773d"
+    },
+    {
+      "path": "/private/tmp/family-startup306-isolated-retry-b0e494ad25feb3e6/independent-final-preview-owner.json",
+      "sha256": "8b63cb0caa4367878e1ae005dfac6c9dc58f07e2d9303a1863f779c681e76bed"
+    },
+    {
+      "path": "/private/tmp/family-startup306-isolated-retry-b0e494ad25feb3e6/independent-postrollback-issues.json",
+      "sha256": "54ca083205b13fac36bea01952f966b12facf8c243b337c2aa938e0c4d84608f"
+    },
+    {
+      "path": "/private/tmp/family-startup306-isolated-retry-b0e494ad25feb3e6/fresh-capture/fresh-capture-proof.json",
+      "sha256": "867edf7b15a98aea49f8649ca303891f9082eb32360c1c971872f08a45add1e5"
+    },
+    {
+      "path": "/private/tmp/family-startup306-isolated-retry-b0e494ad25feb3e6/fresh-capture/supervisor-result.json",
+      "sha256": "6ad723d9a6b872d15a3ea4ff8de589f7ed471069664949bc37a1930425e3580c"
+    },
+    {
+      "path": "/private/tmp/family-startup306-isolated-retry-b0e494ad25feb3e6/source-preservation.json",
+      "sha256": "b0ef54694a09dc0b31e5d19a4b04d26adafd8dbd7f06287a9f9e49f64a48ff0e"
+    },
+    {
+      "path": "/private/tmp/family-startup306-isolated-retry-b0e494ad25feb3e6/source-published.json",
+      "sha256": "f8a692375e88b3bd198756e9306c9b4903af432b7779dfd9c030e5c99f93e71d"
+    },
+    {
+      "path": "/private/tmp/family-startup306-isolated-retry-b0e494ad25feb3e6/independent-source-remote.json",
+      "sha256": "a529d7a955355d643f09e3a548ddab4351a6d5aca0ddc55819941bd3d0e8a883"
+    },
+    {
+      "path": "/private/tmp/family-startup306-isolated-retry-b0e494ad25feb3e6/retry-admission.json",
+      "sha256": "720fb6af4d57b9d23bd0e07cdc4af35bc056b7e1347d5ac5af775e7d74e017ae"
+    },
+    {
+      "path": "/private/tmp/family-https-costs305-site-a8dfe64c82a23bb7/proof.json",
+      "sha256": "47d599a828c808a064cf8451441ed0f45bd9675c4322fa5b13213a59e6343a98"
+    },
+    {
+      "path": "/private/tmp/family-https-costs305-site-a8dfe64c82a23bb7/independent-cleanup.json",
+      "sha256": "4681e48c1757f1e3605bfedde9ed5bb70697953900f21546afae096d6744e72c"
+    },
+    {
+      "path": "/private/tmp/family-https-costs305-build-3d8f82c9b611c2fc/proof.json",
+      "sha256": "9cec648adadb015491907e45728c5195e4ac9453781123e7825113f9e6dfbfe6"
+    },
+    {
+      "path": "/private/tmp/startup306-trip-refresh-final-tests.log",
+      "sha256": "0d41e02be4859e99676ef2e175182bbdb69967ef727ac94b850f565ed564726e"
+    },
+    {
+      "path": "/private/tmp/startup306-trip-refresh-dashboard-final.log",
+      "sha256": "c84969891762ccd94ac88d53684324c579c13697144ae2494db01165dc155d3f"
+    },
+    {
+      "path": "/private/tmp/startup306-trip-refresh-red-qualified.log",
+      "sha256": "2a1f15fc10d71b471a0889865ea7e61c0b59ad0f7d18c848b67ec456f1a8cd25"
+    },
+    {
+      "path": "/private/tmp/startup306-trip-refresh-final-typecheck.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/private/tmp/startup306-trip-refresh-lint-baseline.json",
+      "sha256": "def325ae0fb4fc85da2a2a81175b1529b044f732b80aeae15f0f3e4998de4511"
+    },
+    {
+      "path": "/private/tmp/startup306-trip-refresh-exact-source-scan.json",
+      "sha256": "696180a29b5b1c74a50ae9e3268c798587cb6dcea07c44856dd9081f76c7934a"
+    },
+    {
+      "path": "/private/tmp/family-startup306-rollout-cb1ed36956447e05/production-qa/browser-a748f1a2bbf6d95d/financial-browser-proof.json",
+      "sha256": "2a9f60f3416fbd802622e6d0198cc49acc05fcdb2951412f9d699f2e2004a8f3"
+    },
+    {
+      "path": "/private/tmp/family-startup306-rollout-cb1ed36956447e05/production-qa/QA-retirement.json",
+      "sha256": "21d7ba0e87e854199f3c6086ead19862e61e05b02d0a180c4e9047abd2efe2c5"
+    },
+    {
+      "path": "/private/tmp/family-startup306-rollout-cb1ed36956447e05/production-qa/Chromium-retirement.json",
+      "sha256": "6611a957dbb7672ecceb3323d42755a35a77f7648a597a55d924842c944defaf"
+    },
+    {
+      "path": "/private/tmp/family-startup306-rollout-cb1ed36956447e05/rollback-complete.json",
+      "sha256": "547257daa33211cdd47b7dd8e84c2086faaeb6362a5976475e7a1c0e337516a5"
+    },
+    {
+      "path": "/private/tmp/family-startup306-rollout-cb1ed36956447e05/independent-retirement-resolution.json",
+      "sha256": "f6b514fde9c5836864814766bfee8988eff56d817dfbd68e77b9673bd3b9d369"
+    },
+    {
+      "path": "/private/tmp/family-startup306-isolated-retry-b0e494ad25feb3e6/production-qa/browser-c7429b530f33c8e4/financial-browser-proof.json",
+      "sha256": "f14ed79c372615b963ffa6014f1681ea750271faf6f917b2f5e35b388673ee6f"
+    },
+    {
+      "path": "/private/tmp/family-startup306-isolated-retry-b0e494ad25feb3e6/production-qa/QA-retirement.json",
+      "sha256": "65c9306a3c8aab2399f4127506964ebdf54282e78bffcd827dd456564598fd9c"
+    },
+    {
+      "path": "/private/tmp/family-startup306-isolated-retry-b0e494ad25feb3e6/production-qa/Chromium-retirement.json",
+      "sha256": "886c015a7ff62113d75d5d04d8698cd3c2b59e376e1ebf371d3add9d1b4fcdfc"
+    },
+    {
+      "path": "/private/tmp/family-startup306-isolated-retry-b0e494ad25feb3e6/rollback-complete.json",
+      "sha256": "6478094ed74a004cf6f504a67708e88bbba3c1155d93caca112fa25d1efa4d4b"
+    },
+    {
+      "path": "/private/tmp/family-triprefresh306-source-review-6e6f6a9cfe93f709/source-qualification/proof.json",
+      "sha256": "64b7ab1d7f4cd7839a204ed262b33e5ce4ef89eb203cb4fbc93cab2e26c9cc87"
+    },
+    {
+      "path": "/private/tmp/family-triprefresh306-source-review-6e6f6a9cfe93f709/source-qualification/full-assets.json",
+      "sha256": "a3d35ea8215b022f3087d0b9422a227581d30831cafbc0e9eca56b4ce6788faf"
+    },
+    {
+      "path": "/private/tmp/family-triprefresh306-source-review-6e6f6a9cfe93f709/source-qualification/website-assets.json",
+      "sha256": "a3d35ea8215b022f3087d0b9422a227581d30831cafbc0e9eca56b4ce6788faf"
+    },
+    {
+      "path": "/private/tmp/family-triprefresh306-source-review-6e6f6a9cfe93f709/source-qualification/source-scan.log",
+      "sha256": "f3a765367c85616a0cb7eba516c2f1fcfb81b80f0765ea5730e9e801fcd19689"
+    },
+    {
+      "path": "/private/tmp/family-triprefresh306-source-review-6e6f6a9cfe93f709/source-qualification/distribution-scan.log",
+      "sha256": "4d0be9feff1840fcb178a9c4d048c83b857fb604ce789697ba1bfaa83fe2bc19"
+    }
+  ],
+  "next_work": "First extend compiled local New Trip qualification with the observed overlap: keep a pre-submit dashboard list pending while completing a proposal, then require its confirmed card to remain after the old response retires on desktop and phone. Requalify any resulting changed source/artifact. Then refresh the recovery capture and prepare a fresh execution packet bound to the corrected artifact. Publish its exact reviewed corresponding source before activation, then complete controlled actual production desktop/phone acceptance including New Trip, delayed Auth, Costs and export17. Never repeat unchanged failed b3a849ea acceptance. Keep B04/B04e open until complete acceptance and QA retirement. B05, B06 and TREK v5.2.2 remain later in plan order. Do not replay253\u2013306."
+}

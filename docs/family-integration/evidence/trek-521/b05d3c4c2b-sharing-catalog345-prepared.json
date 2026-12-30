@@ -1,0 +1,108 @@
+{
+  "format": "family.governance345-sharing-catalog-preparation.v1",
+  "unit": "B05d3c4c2b",
+  "unit_complete": false,
+  "component": "read_only_existing_public_catalog_selection",
+  "component_status": "connected_owned_native_TLS_and_public_browser_qualified",
+  "source_commit": "caee21a5b2d5081095105dbbf8e0f2fedc6ed5d1",
+  "source_files": {
+    "scripts/backend/governance345_managed_sequence.py": "37c039cecdb15fc2d0328a5e841f866925e63879692a1f9e95961b347b016bc5",
+    "supabase/tests/governance345_sharing_flow_qualification.py": "430de7e68bab06a42bb04bc83fe5bf9ad51ad9154f524bd11b5027d9fb625535",
+    "scripts/backend/governance345_sharing_catalog.py": "95276122a1012f44c22ee37483ba7f93aa452aec8b3b850a631ab56506082018",
+    "scripts/backend/governance345_sharing_catalog.test.py": "e31aaf7ffd9718fdb50be597f4fd65e2be6a9ff38cc9139c95648d636c0be4a6",
+    "supabase/tests/governance345_sharing_catalog_qualification.py": "e8e89ebc4f803b930853b3fc574d91a326c067620019f909f60168f45f7c807e"
+  },
+  "source_closure_files": 100,
+  "focused_tests": 1531,
+  "Python_tests": 1264,
+  "Node_tests": 267,
+  "Python_test_files": 49,
+  "Node_test_files": 14,
+  "additional_checks": 30,
+  "maximum_selector_seconds": 20,
+  "reserved_phase_seconds": 180,
+  "statement_timeout_seconds": 15,
+  "lock_timeout_seconds": 2,
+  "selection_isolation": "repeatable read read only",
+  "catalog_rows_created_by_release_selector": 0,
+  "Storage_writes_by_release_selector": 0,
+  "credential_issuances_by_selector": 0,
+  "ordinary_auth_requests_by_selector": 0,
+  "permanent_privilege_or_DDL_or_RLS_changes": false,
+  "automatic_retry": false,
+  "missing_candidate_fallback": false,
+  "current_public_reader_policy_reused": true,
+  "matching_registered_object_required": true,
+  "archived_place_and_unready_variant_refused": true,
+  "relation_scoped_UUID_identity_preserved": true,
+  "catalog_selection_records": [
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-3e08f5bb4caceb47/sharing-catalog-owned.json",
+      "sha256": "90e95e849431ce92ce5aab5101716855d45f8ffdb5df62229c5339cde67683ca"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-3e08f5bb4caceb47/catalog-selection/prepared.json",
+      "sha256": "955ccda8d15d0a28938c3f04ec231d57ca9d56f2ba500fa0bfcc59330ce321fe"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-3e08f5bb4caceb47/catalog-selection/intent.json",
+      "sha256": "084ffc82d6d5fb2ea799cb2aaf53f48262bec7e38a9eaf87f91f55a596f836a3"
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-3e08f5bb4caceb47/catalog-selection/complete.json",
+      "sha256": "6d9e140f44e7635abae383274a717446cdab30a93ad76aa46fa3f42176adb9f8"
+    }
+  ],
+  "actual_owned_catalog_selector_queries": 1,
+  "actual_owned_catalog_native_reads": 3,
+  "actual_owned_catalog_exclusion_probes": 2,
+  "catalog_metadata_and_registered_object_unchanged_by_selection": true,
+  "sharing_media_digest_bound_to_existing_catalog": true,
+  "source_scan_files": 5,
+  "source_scan_raw_findings": 3,
+  "source_scan_public_hostname_findings": 3,
+  "new_sensitive_findings": 0,
+  "scanner_rules_unchanged": true,
+  "owned_rehearsal": {
+    "stage": "/private/tmp/family-governance345-qa-auth-edges-1f8716204ac18521",
+    "proof_sha256": "f7780a799adaf2d3ddbf2c1e2575dc7e6b82c97902c34ba49434feda1a5086e7",
+    "ordinary_browser_checks": 76,
+    "canonical_originals": 56,
+    "product_native_session_checks": 28,
+    "product_flows": 14,
+    "tracking_worker_calls": 6,
+    "participant_MFA_setups": 2,
+    "QA_and_participants_disabled": true,
+    "sessions_remaining": 0,
+    "cleanup_complete": true,
+    "protected_existing_containers_preserved": 286
+  },
+  "original_managed_parent_and_logical_Target_binding_modeled": true,
+  "actual_managed_sequence_executions": 0,
+  "actual_managed_product_acceptance": false,
+  "execution_ready": false,
+  "earlier_receipts_rebound": false,
+  "limits": [
+    "Synthetic catalog rows and bytes are prepared only by the explicitly owned local fixture. The release selector reads an existing eligible place/asset/variant/object and makes no global catalog or Storage mutation.",
+    "The original managed sequence/producer and observation-owner admission and logical Target mapping are modeled in the owned qualifier; actual SQL executes over owned native TLS. Positive managed admission remains unqualified.",
+    "The two explicit local exclusion mutations occur before the selector baseline. The selector itself preserves the exact chosen catalog metadata and registered object. The ordinary public Edge/browser verifies the bound image digest.",
+    "Sharing business/private-media provisioning, the complete original callback, live provider permission success, protected-preview acceptance and Access retirement remain pending.",
+    "No earlier receipts are rebound and no schema/RLS/permanent privilege change is introduced."
+  ],
+  "actions": {
+    "hosted_business_writes": false,
+    "hosted_private_data_reads": false,
+    "hosted_credentials_issued": false,
+    "Supabase_migrations": false,
+    "hosted_Edge_deployment": false,
+    "hosted_QA_reactivation": false,
+    "Cloudflare_Access_changes": false,
+    "Worker_upload": false,
+    "Worker_activation": false,
+    "website_rebuild": false,
+    "source_published": false,
+    "scheduler_activated": false
+  },
+  "user_outside_chat_action_needed": false,
+  "next": "B05d3c4c2b: finish sharing Trip/location/guest/expense/private-cover provisioning through canonical business APIs or narrowly controlled original setup where required. Existing catalog selection and foreign participant provisioning are connected; do not introduce release-time global catalog publication. Then compose the original operator callback using the dataset, catalog selection, participant MFA setup, fixed-QA lifecycle, preview open/bind/finally retirement, observation/tracking owners, sharing delivery, bounded child, collectors/effects and finalizer. Qualify all four actual managed cohorts, health and exact Access retirement within the original budgets. Confirm fresh provider permission/configuration in the separately admitted hosted window; this owned run does not resolve the earlier HTTP403. The complete callback precedes B05d3c4c3 actual hosted/default-transport and protected-preview acceptance with fresh recovery/preimages. Keep345 inactive and TREK v5.2.2/native deferred."
+}

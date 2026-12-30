@@ -1,0 +1,131 @@
+{
+  "format": "family.current343-input-inspection.v1",
+  "date": "2026-12-18",
+  "source_commit": "f466a67afc26c311e5716fc3353ef0076d205bf7",
+  "status": "owned_normal_qualified_timing_failure_and_managed_qualification_pending",
+  "changes": [
+    "Anchor each artifact directory with a read-only descriptor and open child directories and files without following symlinks",
+    "Check every SHA-256 and recheck file/directory identities before closing their descriptors",
+    "Stream large files; bound small-file reads to the observed length plus one and refuse length or identity changes",
+    "Limit simultaneous descriptors by depth; preserve the original path scanner for unusually deep manifests",
+    "Keep independent full initial/final scans inside the existing pure guard",
+    "Bound only the last original credential check within a pure source/tool inspection; discard it before the unchanged monotonic check and completion record",
+    "Consolidate the pure input handoff within one bounded source/tool inspection, preserving both ownership locks through fresh exit reads and ending before the caller writes its input"
+  ],
+  "fresh_python_tests": 588,
+  "python_suites": 14,
+  "new_filesystem_tests": 16,
+  "new_final_guard_tests": 6,
+  "new_input_scope_tests": 8,
+  "input_inspection_ends_before_file_write": true,
+  "both_owner_locks_held_through_source_exit_reads": true,
+  "fixed_CA_and_project_selector_restored_with_original_pin": true,
+  "readonly_fixture_locators_recreated_from_hash_matched_existing_backup": true,
+  "final_credential_check_reserve": 60,
+  "final_completion_write_outside_inspection": true,
+  "final_budget_unit_model": {
+    "median_seconds": {
+      "unscoped": 0.09849945921450853,
+      "scoped": 0.09871808299794793
+    },
+    "measurable_speedup": false,
+    "returned_budget_identical": true,
+    "issuance_and_native_calls_added": false,
+    "qualification_admission": false
+  },
+  "source_sha256": {
+    "scripts/backend/governance345_driver_input.py": "1d9621396e3ee5dbe52952cd02fc715fef73d80c474cf2d937916c737019f404",
+    "scripts/backend/governance345_driver_input.test.py": "f97de053eb2d9956113d483fa8eaf77a287d7ec0d5aafb5dced9f77e6925e642",
+    "scripts/backend/governance345_browser_child.py": "4c3986f14e91c9d932c8c5d5e85a0f49e20e4ee5db01f1b8bdbec057b99342f3",
+    "scripts/backend/governance343_browser_child.py": "1362453f11ecf5ab78f261f9f19a7be9f0bb272c27fb70431ad1131aa201c497",
+    "scripts/backend/governance343_browser_child.test.py": "6dd5155391c7c52795e11cf65fca481ffb957da4e364129d707066bf7428a0df",
+    "scripts/backend/governance343_driver_input.py": "0e6c819a8506ebcb159cfa3ee98ca965fa829be97516ffa1625893adb2971ae1",
+    "scripts/backend/governance343_driver_input.test.py": "a203d04a44a6175239cd9355e325a92a6f9fc2011c489d3054bc028a65d2380f"
+  },
+  "source_scan_new_findings": 0,
+  "other_prior_source_files_unchanged": 455,
+  "staged_artifact_files": 3863,
+  "staged_artifact_bytes": 237956489,
+  "staged_artifact_and_browser_drivers_unchanged": true,
+  "all_original_API_native_credential_preview_and_phase_rules_unchanged": true,
+  "guard_profile_diagnostic": {
+    "source_commit": "b5373cf81e119c9a3de793f54dc1eaf14914a709",
+    "profiles": 5,
+    "collector_seconds": [
+      0.5654021669179201,
+      0.625134417321533,
+      0.5187093745917082,
+      0.514931374695152
+    ],
+    "media_key_seconds": 1.7978778746910393,
+    "full_artifact_scans": 2,
+    "artifact_scan_cumulative_seconds": 0.91,
+    "original_remains_rejected": true,
+    "qualification_admission": false
+  },
+  "benchmark_diagnostic": {
+    "rounds": 5,
+    "checks_per_guard": 4,
+    "full_initial_and_final_scans": true,
+    "median_seconds": {
+      "committed": 0.8033496248535812,
+      "candidate": 0.5829268330708146
+    },
+    "reduction_percent": 27.437965359471093,
+    "credentials_used": false,
+    "qualification_admission": false
+  },
+  "normal_complete": true,
+  "normal_original_proof_sha256": "fdc36868838f49f238e4b72e11d6e0c47a4c1cb9398d6f46286c80ad27849c7b",
+  "normal_elapsed_seconds": 1080.124487916939,
+  "browser_cohorts": {
+    "metadata": {
+      "browser_assertions": 10,
+      "browser_UI_milliseconds": 71354,
+      "parent_completion_written": true,
+      "client_completion_written": true
+    },
+    "cover": {
+      "browser_assertions": 18,
+      "browser_UI_milliseconds": 88269,
+      "parent_completion_written": true,
+      "client_completion_written": true
+    },
+    "sharing": {
+      "browser_assertions": 26,
+      "browser_UI_milliseconds": 106036,
+      "parent_completion_written": true,
+      "client_completion_written": true
+    },
+    "recovery": {
+      "browser_assertions": 22,
+      "browser_UI_milliseconds": 138132,
+      "parent_completion_written": true,
+      "client_completion_written": true
+    }
+  },
+  "source_inventory_sha256": "9cbe4c26aa256cb00f725c0f41839d8667858cf3a3b52228ba8cb982b85ff428",
+  "older_originals_remain_rejected": true,
+  "QA_and_two_participants_disabled_zero_sessions": true,
+  "fixture_cleanup_complete": true,
+  "retained_containers_preserved": 286,
+  "management_Cloudflare_DNS_CA_and_admission_modeled": true,
+  "actual_managed_entrypoint_exercised": false,
+  "failure_lifecycle_pending": true,
+  "managed_lifecycle_qualified": false,
+  "source_published": false,
+  "hosted_changes": false,
+  "execution_ready": false,
+  "user_manual_action_required": false,
+  "next": "B05d3c4c2b: address and qualify the observed narrow recovery timing margin before hosted admission; then qualify the changed-source failure lifecycle and actual managed entrypoint against current Admission. The fresh owned normal route is qualified locally; management, Cloudflare, DNS/CA and admission are modeled. Preserve original resource witnesses, every rejected original and all existing lifetimes. Hosted readiness/recovery refresh, source readmission and exact protected-preview acceptance follow. TREK v5.2.2 remains deferred.",
+  "ordinary_App_checks": 76,
+  "raw_flows": 14,
+  "bound_proof_files": 71,
+  "recovery_timing": {
+    "computed_child_budget_milliseconds": 163240,
+    "parent_receipt_seconds_after_intent": 163.141,
+    "approximate_difference_seconds_by_file_timestamps": 0.099,
+    "file_timestamps_not_a_monotonic_runway_measurement": true,
+    "margin_requires_further_qualification": true
+  }
+}

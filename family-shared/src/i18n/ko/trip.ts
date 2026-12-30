@@ -153,5 +153,15 @@ const trip: TranslationStrings = {
   'trip.governance.status.skipped': 'skipped',
   'trip.explore.detail.showDisplay': '미리 보기 이미지 표시',
   'trip.explore.detail.viewOriginal': '원본 보기',
+  'trip.metadata.expired': '이 여행 편집이 종료되었습니다. 닫았다가 다시 열어 계속하세요.',
+  'trip.metadata.saved': '저장했습니다. 현재 여행 정보를 새로 불러왔습니다.',
+  'trip.metadata.readOnly': '여기서는 여행 정보를 읽기만 할 수 있습니다.',
+  'trip.metadata.refresh': '여행 정보 새로고침',
+  'trip.metadata.reviewCover': '표지 변경 검토',
+  'trip.metadata.reviewHeader': '여행 정보 검토',
+  'trip.metadata.clearCover': '표지 이미지 제거',
+  'trip.metadata.privateCover': '비공개 표지 이미지가 선택되어 있습니다.',
+  'trip.metadata.selectedPhoto': '선택한 사진',
+
 };
 export default trip;

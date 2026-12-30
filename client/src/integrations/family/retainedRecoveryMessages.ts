@@ -94,6 +94,9 @@ export const domainRecoveryParts = [
 ] as const;
 export type DomainRecoveryPart = (typeof domainRecoveryParts)[number];
 type CatalogueKey =
+  | `share.family.${'recoveryPublic' | 'recoveryInvitation' | 'recoveryAcceptance' | 'recoveryConfirmed' | 'recoveryCancelled'}`
+  | 'trip.settings.title'
+  | `members.family.${'addGuest' | 'renameGuest' | 'ownership' | 'join' | 'retire' | 'inspect' | 'cancelRequest' | 'withdraw' | 'unknown' | 'saved' | 'cancelled'}`
   | 'costs.exact.expense'
   | 'costs.receipts.one'
   | 'costs.payment'

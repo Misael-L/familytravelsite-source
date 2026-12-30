@@ -1,0 +1,77 @@
+{
+  "complete": true,
+  "format": "family.retained345-native-question-encoding-qualification.v1",
+  "source_commit": "8e85a9d9fd1f55070519dbb557b102f47de912a3",
+  "source_files": 936,
+  "tests": 1190,
+  "suites": 39,
+  "new_cases": 2,
+  "before_fix_regression_failures": 2,
+  "before_fix_evidence": {
+    "path": "/private/tmp/family-retained345-native-question-d634004a4b47/regression-before.log",
+    "sha256": "aff4fe69cde7125972a3a925b86a478873444da139b7844a923fcd256bb7f7c1"
+  },
+  "test_evidence": {
+    "path": "/private/tmp/family-retained345-native-question-d634004a4b47/qualified-test-results.json",
+    "sha256": "ce537076b03a43cb43b7158025b737e3e660194f61a18eb0753b1e985df98c71"
+  },
+  "source_integrity": {
+    "path": "/private/tmp/family-retained345-native-question-d634004a4b47/source-integrity.json",
+    "sha256": "92e9c4548d08bbe063e4a9e66c976dd27c253f2acf22e048a53c43a1cee7aaf3"
+  },
+  "private_source_scan": {
+    "path": "/private/tmp/family-retained345-native-question-d634004a4b47/implementation-scan-verification.json",
+    "sha256": "548872ee245f7f83f736320969367d4b02eea87b15d6f74f0f2e81eafbb5d84c"
+  },
+  "new_private_source_findings": 0,
+  "actual_python_collector_and_actual_JavaScript_journal_tested": true,
+  "all_four_ordered_native_questions_checked": true,
+  "old_question_encoding_refused_by_closed_history": true,
+  "producer_and_closed_history_use_existing_journal_contract": true,
+  "browser_and_metadata_consumers_unchanged": true,
+  "all415_recovery_sources_unchanged": true,
+  "other906_seed_sources_unchanged": true,
+  "other934_qualified_sources_unchanged": true,
+  "five_historical_mechanical_revisions_unchanged": true,
+  "historical_receipts_unchanged": true,
+  "offline_history_and_recovery": {
+    "path": "/private/tmp/family-retained345-native-question-d634004a4b47/offline-inspection/offline-packet-verification.json",
+    "sha256": "a006120e059d0b6383a2290a5cc0c48fecda0f55c1fa7fd4ce0fe8339cc0ffcd"
+  },
+  "local_only": true,
+  "hosted_calls": false,
+  "adapter_hosted_qualified": false,
+  "contract_mismatch_confirmed": true,
+  "original_hosted_native_reply_captured": false,
+  "exact_original_failed_predicate_separately_recorded": false,
+  "prior_control_cause": {
+    "path": "/private/tmp/family-current345-session-rpc-pilot-6b76414ef738/bound-control-cause.json",
+    "sha256": "1abb3d864ae2ae334ac01475a0523f8ee87c274c5c8378d281117eb483d58938"
+  },
+  "all_local_owners_closed": true,
+  "prior_hosted_retirement": {
+    "path": "/private/tmp/family-current345-session-rpc-pilot-6b76414ef738/independently-reconciled-stop.json",
+    "sha256": "9eb0bc34eeebf2455e8cf8b1651454189cc133cd41eb78d1058bdd95b6b696fd"
+  },
+  "prior_failed_action_sha256": "7e3d413840c0359712c7c131c45a898e4598e784eabab047063d52b68eafac7b",
+  "QA_disabled": true,
+  "QA_sessions": 0,
+  "temporary_Access_objects": 0,
+  "retained_Trip_and_protected_rows_unchanged": true,
+  "production_unchanged": true,
+  "actual_product_flows": 0,
+  "required_product_flows": 14,
+  "source_published": false,
+  "production_activation": false,
+  "current_recovery": {
+    "path": "/private/tmp/family-retained345-recovery-refresh-fc33a12f066e/recovery-descriptor.json",
+    "sha256": "dfd85068d4056513ea4040c125401a3ed372bbfa6c770a762effd07417cf82ec"
+  },
+  "recovery_expires_at": "2026-12-22T22:25:56.647884+00:00",
+  "next_normal_grant_check_not_before": "2026-12-22T21:05:09.842+00:00",
+  "execution_ready": false,
+  "qualified_at": "2026-12-22T20:26:20.033790+00:00",
+  "date": "2026-12-22",
+  "status": "native-question-contract-corrected-locally",
+  "next": "B05d3c4c2b: prepare a fresh protected-preview metadata attempt on source 8e85a9d9f. The previous attempt passed exact static preflight and reached native-response validation before the first product assertion; it failed and is independently fully retired. Offline inspection found the retained native adapter emitted question_sha256 using the edge encoding, while both browser hooks and the existing metadata verifier require the journal encoding. The two-line producer/closed-history correction uses native.journal.digest without changing the consumer. Both new regression tests fail against the previous code; the actual synthetic collector produces all four ordered questions for the actual JavaScript journal encoder, and closed-history validation rejects the previous encoding. All1190 tests/39 suites pass, with no source-scan increase. All415 recovery sources,906 other seed sources and the five existing historical mechanical revisions remain exact; archived-history/current-recovery construction passes offline. The original hosted native reply was not captured, so the exact failed predicate is not claimed as a separately recorded runtime fact. The corrected adapter remains unqualified on hosted product flows. Revalidate the same3863-file artifact, owner MFA/Auth/advisories/native/provider facts and preview rollback. Refresh owner authority late in preparation, then append the new source/test/proof packet before creating a fresh action/session/inspection and one-hour two-app lease with full opening runway. Do not reuse any consumed action, coordinator, snapshot, seed, migration or uncertain write. Keep original deadlines, >1800-second opening/dispatch grant checks and the conservative >2280-second initial runway. Current grants expire2026-12-22T21:05:04.560+00:00 and2026-12-22T21:05:07.842+00:00; normal renewal may be checked after21:05:09.842+00:00 only if needed. Recovery remains bound to its original server export and expiry2026-12-22T22:25:56.647884+00:00. Zero of14 hosted flows is accepted. Production/source publication and TREK v5.2.2 remain deferred. No manual action or approval is pending."
+}

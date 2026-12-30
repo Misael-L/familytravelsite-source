@@ -1,0 +1,320 @@
+{
+  "format": "family.b05d2b3b2-recovery-browser345.v1",
+  "unit": "B05d2b3b2",
+  "parent": "B05d2b3b",
+  "status": "local_tested",
+  "source_commit": "682ef8f295fbbc46457c02e7d15f6ea8e7f9644c",
+  "source_parent": "c95689c874968ec926f9ad93b02874b10d4b4a13",
+  "fixes": [
+    "Hide the ordinary queue sync badge in selected recovery mode; the recovery page supplies its own offline status and never claims retained work is being replayed.",
+    "Classify only current SQLSTATE 42501 export-history denials as no access, return no cached jobs and refuse before the signer; preserve genuine service failures and stale-session refusal."
+  ],
+  "scope": {
+    "exact_compiled_App": true,
+    "desktop_viewport": [1440, 1000],
+    "phone_viewport": [390, 844],
+    "phone_Chromium_emulation": true,
+    "physical_phone_or_native_app": false,
+    "genuine_local_services": [
+      "Auth/password",
+      "TOTP MFA",
+      "PostgREST",
+      "PostgreSQL345/returned343",
+      "private Storage",
+      "compiled get-family-export-download Edge with owned TLS API"
+    ],
+    "site_fulfilled_from_verified_artifact": true,
+    "browser_API_forwarded_only_to_owned_services": true,
+    "compiled_public_key_mapped_to_synthetic_anon_key": true,
+    "authenticated_JWT_command_and_response_bytes_unchanged": true,
+    "live_provider_or_hosted_calls": false,
+    "manual_application_grants": 0,
+    "business_function_patches": 0
+  },
+  "verification": {
+    "focused_tests_passed": 184,
+    "focused_test_files": 5,
+    "client_TypeScript": "passed",
+    "Node_heap_MB": 12288,
+    "targeted_TypeScript_lint_errors": 0,
+    "targeted_TypeScript_lint_warnings": 0,
+    "browser_script_lint": "ignored by existing configuration; syntax and formatting validated",
+    "lint_ignored_file_warnings": 1,
+    "browser_flow_checks": 38,
+    "artifact_checks": 2,
+    "service_catalog_cleanup_checks": 7,
+    "uncaught_page_errors": 0,
+    "routing_failures": 0,
+    "tracked_sources_unchanged_during_fixture": true,
+    "synthetic_sessions_remaining": 0,
+    "owned_services_retired": true,
+    "protected_containers_preserved": 286,
+    "exact345_catalog_restored": true,
+    "source_scan_files": 8,
+    "source_scan_findings": 0,
+    "source_scan_read_errors": 0,
+    "scanner_rules_suppressed": false,
+    "complete_source_documentation_scan": {
+      "files": 11,
+      "raw_failed": true,
+      "raw_findings": 1,
+      "read_errors": 0,
+      "known_reference_kind": "unchanged official public changelog URL",
+      "unchanged_reference_line_sha256": "62f5e818c0beeffa3967492fdb08492fe505d6999174c967ecdaf00255674105",
+      "other_findings": 0,
+      "scanner_rules_or_hits_suppressed": false,
+      "accepted_known_public_reference_only": true
+    }
+  },
+  "browser_checks": [
+    {
+      "profile": "artifact",
+      "name": "writer_all_exact_manifest_bytes_verified"
+    },
+    {
+      "profile": "artifact",
+      "name": "recovery_all_exact_manifest_bytes_verified"
+    },
+    {
+      "profile": "desktop",
+      "name": "genuine_writer_password_TOTP_login"
+    },
+    {
+      "profile": "desktop",
+      "name": "ordinary_NewTrip_UI_retains_binary_original_draft"
+    },
+    {
+      "profile": "desktop",
+      "name": "genuine_header_commit_lost_reply_has_exact_pending_original"
+    },
+    {
+      "profile": "desktop",
+      "name": "exact_recovery_cold_start_keeps_all_rows_and_original_image"
+    },
+    {
+      "profile": "desktop",
+      "name": "explicit_successor_result_read_confirms_real_commit_without_settlement_or_replay"
+    },
+    {
+      "profile": "desktop",
+      "name": "original_work_download_preserves_original_command_and_binary_draft"
+    },
+    {
+      "profile": "desktop",
+      "name": "actual_browser_offline_keeps_local_archive_and_disables_remote_checks"
+    },
+    {
+      "profile": "desktop",
+      "name": "permission_return343_denies_result_and_keeps_exact_originals"
+    },
+    {
+      "profile": "desktop",
+      "name": "exact_readmission_restores_only_explicit_read"
+    },
+    {
+      "profile": "desktop",
+      "name": "actual_Edge_signed_Storage_export25_download_passes_strict_reader"
+    },
+    {
+      "profile": "desktop",
+      "name": "stale_visible_export_button_reauthorizes_and_refuses_before_signer"
+    },
+    {
+      "profile": "desktop",
+      "name": "lost_real_manager_role_removes_saved_exports_without_losing_originals"
+    },
+    {
+      "profile": "desktop",
+      "name": "responsive_layout_without_horizontal_overflow"
+    },
+    {
+      "profile": "desktop",
+      "name": "recovery_added_no_header_effect_or_new_export_request"
+    },
+    {
+      "profile": "desktop",
+      "name": "real_signout_clears_private_view_and_session"
+    },
+    {
+      "profile": "desktop",
+      "name": "AAL1_password_step_never_mounts_private_recovery"
+    },
+    {
+      "profile": "desktop",
+      "name": "cold_recovery_password_TOTP_and_successor_session_reopen_same_originals"
+    },
+    {
+      "profile": "desktop",
+      "name": "different_Family_account_never_discovers_previous_owners_originals"
+    },
+    {
+      "profile": "desktop",
+      "name": "actual_child_role_cannot_discover_owner_work_or_download_manager_export"
+    },
+    {
+      "profile": "phone",
+      "name": "genuine_writer_password_TOTP_login"
+    },
+    {
+      "profile": "phone",
+      "name": "ordinary_NewTrip_UI_retains_binary_original_draft"
+    },
+    {
+      "profile": "phone",
+      "name": "genuine_header_commit_lost_reply_has_exact_pending_original"
+    },
+    {
+      "profile": "phone",
+      "name": "exact_recovery_cold_start_keeps_all_rows_and_original_image"
+    },
+    {
+      "profile": "phone",
+      "name": "explicit_successor_result_read_confirms_real_commit_without_settlement_or_replay"
+    },
+    {
+      "profile": "phone",
+      "name": "original_work_download_preserves_original_command_and_binary_draft"
+    },
+    {
+      "profile": "phone",
+      "name": "actual_browser_offline_keeps_local_archive_and_disables_remote_checks"
+    },
+    {
+      "profile": "phone",
+      "name": "permission_return343_denies_result_and_keeps_exact_originals"
+    },
+    {
+      "profile": "phone",
+      "name": "exact_readmission_restores_only_explicit_read"
+    },
+    {
+      "profile": "phone",
+      "name": "actual_Edge_signed_Storage_export25_download_passes_strict_reader"
+    },
+    {
+      "profile": "phone",
+      "name": "stale_visible_export_button_reauthorizes_and_refuses_before_signer"
+    },
+    {
+      "profile": "phone",
+      "name": "lost_real_manager_role_removes_saved_exports_without_losing_originals"
+    },
+    {
+      "profile": "phone",
+      "name": "responsive_layout_without_horizontal_overflow"
+    },
+    {
+      "profile": "phone",
+      "name": "recovery_added_no_header_effect_or_new_export_request"
+    },
+    {
+      "profile": "phone",
+      "name": "real_signout_clears_private_view_and_session"
+    },
+    {
+      "profile": "phone",
+      "name": "AAL1_password_step_never_mounts_private_recovery"
+    },
+    {
+      "profile": "phone",
+      "name": "cold_recovery_password_TOTP_and_successor_session_reopen_same_originals"
+    },
+    {
+      "profile": "phone",
+      "name": "different_Family_account_never_discovers_previous_owners_originals"
+    },
+    {
+      "profile": "phone",
+      "name": "actual_child_role_cannot_discover_owner_work_or_download_manager_export"
+    }
+  ],
+  "artifact": {
+    "version": "family-2026.12.11.345-rc.2",
+    "source_commit": "682ef8f295fbbc46457c02e7d15f6ea8e7f9644c",
+    "source_files_verified": 22771,
+    "javascript_chunks_parsed": 440,
+    "independently_verified_files": 3863,
+    "independently_verified_changed_source_files": 8,
+    "asset_manifest_sha256": "9c91afa0e06e0d95fd28d9b1fafed75be3f4368f5ec4d5d4f8a4cdedf632d363",
+    "Cloudflare_dry_run_no_upload": true,
+    "source_bound_distribution_scan": "passed",
+    "execution_ready": false,
+    "earlier_recovery_artifact_30b4f1a15f_unpromoted": true
+  },
+  "source_sha256": {
+    "client/scripts/check-recovery-screen345-browser.mjs": "a6045709b7716a0dec2d364b297e02199a6a0e2d1e93943d7894eaf177cf7df9",
+    "client/src/App.familyStartup.test.tsx": "12e0a0a2821ab1e3c06c52ae543841d226e522ae2c38ec249b57778451c6748c",
+    "client/src/App.tsx": "a64bf0a986b9b90f0874c04c220783b78c08b178c08c9c1e531d509a1a02d98e",
+    "client/src/integrations/family/FamilyRecoveryPage.test.tsx": "476ac46971d85f058ed4c423540a583af349baf62e37d3563b88af15068fdf34",
+    "client/src/integrations/family/FamilyRecoveryPage.tsx": "1c95666017b6cd91ff93fc3816c1542cbc02a55579383fa9d2999b25bd236c99",
+    "client/src/integrations/family/tripGovernanceRecovery.test.ts": "08d72c02cd6f71d6c3b97e147bdb71ab22c79748917f18275659257acc613953",
+    "client/src/integrations/family/tripGovernanceRecovery.ts": "8e4117fe93d2a4c05a03be46e3afb818cef7980c51ee8afc396b561559267059",
+    "supabase/tests/recovery_screen345_qualification.py": "20cadc423ec4068f504ceed509b409261b624869e577f206574faadeea311317"
+  },
+  "compiled_Edge_sha256": {
+    "public-trip": "a6d0979c2a6dbda9aa433151b8a93951bbb05430da9b0e0a3a19665346b7e1ba",
+    "get-family-export-download": "632cb6d7a254f2709b2ee01208e38d29b005565e29193f9f1f7557078832d0ba"
+  },
+  "proof_sha256": {
+    "service_fixture": "a71082175327c5c2ada6a0cb0f2aff2d40038e6ef22d880aab13cb8414db27aa",
+    "browser": "112dfba51e509f839bf3b9fcb284fe48354a6a45fa58a40f3221de5ceb46b3bc",
+    "qualifier": "20cadc423ec4068f504ceed509b409261b624869e577f206574faadeea311317",
+    "browser_driver": "a6045709b7716a0dec2d364b297e02199a6a0e2d1e93943d7894eaf177cf7df9",
+    "build": "7d9cbfd0c0ccec09577c25345e63918644eee9e220855ddc3ea1b6f2e25b59a6",
+    "independent_verification": "7a68787b4594407a637acd76d832b9f21d7edb6c002c10f6623854a4f80e29a1",
+    "focused_tests": "dc2e1ec0ca5eaeb665427ae125959c153fed11c717b163159bd968117c37449b",
+    "TypeScript": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "lint": "86bd55a5146f2e6a647f5e43b508847c0a9d3453019e76a22345778fbc03e8f9",
+    "source_scan": "e98f93a1b9fea8ba0be09b0081a0715e0f01659d42f92a0d76efc470652a72d3",
+    "desktop_image": "0f2fe40614595df34d790ff923d03c6623714ca6ab9747f166667ac959a7e7d4",
+    "phone_image": "bd15c5c65164d1690bca85697b60d05769aafdd19c52a6f943c6563799fb52d1"
+  },
+  "retained_check_history": [
+    {
+      "stage_id": "ca5462ac9e495bb9",
+      "reason": "Fixture worker selector skipped public-trip; corrected test-only selector.",
+      "proof_sha256": "7ca298dc9ab62a92aa0d2f87ac3e5c15b6be5f5337b2abc4e5247d337cccdd86",
+      "complete": false,
+      "cleanup_complete": true
+    },
+    {
+      "stage_id": "f95eb56fcc98b181",
+      "reason": "Synthetic Family export feature prerequisites were absent; the backend correctly refused the request.",
+      "proof_sha256": "78c5a012a5cbc6244ff70eab02945ffc5ec5081f78edca52505180749bd1f93c",
+      "complete": false,
+      "cleanup_complete": true
+    },
+    {
+      "stage_id": "49d7001aa61e8ee9",
+      "reason": "Isolated HTTPS signer required the existing owned relay instead of a direct host-published port.",
+      "proof_sha256": "69f3321cc4c458b23334a50646df86e2c012d4c443ec5748220268c2a7513334",
+      "complete": false,
+      "cleanup_complete": true
+    },
+    {
+      "stage_id": "72b528ea8249ee32",
+      "reason": "Actual child-role export-history denial was mislabeled as an outage; corrected UI and retained regression coverage.",
+      "proof_sha256": "f5855121cfd0c1ee0ca64dea066e7be10424ca2a6ba6cb444c2fffda2d50f7b9",
+      "complete": false,
+      "cleanup_complete": true
+    }
+  ],
+  "default_heap_TypeScript_failure_preserved": true,
+  "test_timeouts_or_assertions_relaxed": false,
+  "limits": [
+    "This is local acceptance. Browser site/TLS edge headers and the hosted managed JWT gateway are not qualified by Playwright transport forwarding.",
+    "The exact browser scenarios retain a genuine lost-response header command and a binary New Trip draft, and download an existing export25. They do not individually exercise every supported original codec or export14-24 in a genuine browser; their separately recorded lower-level checks remain distinct.",
+    "The first result read keeps the producer Auth session; the later cold password/TOTP sign-in checks the same original from a genuine successor Auth session.",
+    "The ordinary writer/preview, whole-release, source-publication and hosted/actual-site acceptance are not completed here. Execution readiness remains false."
+  ],
+  "changes": {
+    "hosted_database": false,
+    "Edge_deployment": false,
+    "Cloudflare": false,
+    "source_publication": false,
+    "production_QA": false,
+    "backup_drive": false,
+    "fresh_hosted_readback_claimed": false
+  },
+  "next": "B05d2c: qualify the exact ordinary writer/preview artifact, prepare reviewed source publication and rollout/return inputs, and retain the tested recovery artifact as the non-destructive fallback. B05d3 still requires fresh capture and hosted/actual-site acceptance. TREK v5.2.2/native remains deferred. No outside-chat action is needed now."
+}

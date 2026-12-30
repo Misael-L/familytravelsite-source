@@ -1,0 +1,152 @@
+{
+  "format": "family.b05c2b3c-trip-owner-commands316-local.v1",
+  "date": "2026-12-09",
+  "status": "local_tested",
+  "scope": "Reviewed canonical responsibility assignment with current target eligibility and immutable original recovery. Application and website handover admission remain closed.",
+  "production": {
+    "changed": false,
+    "schema": 306,
+    "staged_migrations": [
+      307,
+      308,
+      309,
+      310,
+      311,
+      312,
+      313,
+      314,
+      315,
+      316
+    ],
+    "QA_reactivated": false,
+    "source_published": false,
+    "Cloudflare_activated": false,
+    "Edge_deployed": false
+  },
+  "decision": {
+    "selected": "Observed handover over the existing sparse explicit-owner relation, retaining immutable authorship and independent participation.",
+    "permissions": "Use existing trip.travelers.manage Direct authority under current Family-head/configured-reviewer policy. Becoming an owner never grants Family permissions or bypasses Auth/MFA.",
+    "eligibility": "Target is a same-Family linked, unarchived Person with active non-guest Family membership and an existing unbanned, undeleted Auth account. Child members may carry responsibility without becoming managers. Attendance is not required or added.",
+    "existing_responsibility": "Later Family/account suspension is allowed and does not silently erase an owner or authorship. It prevents new assignment/reassertion until eligible; original terminal recovery remains available to its current private actor.",
+    "source": "Absent explicit owner means canonical creator default, or unassigned when creator is null. A no-op preserves that source. Handover back to a creator retains an explicit row and historical handovers; no override is deleted.",
+    "normalized_history": "Typed immutable actor, Trip, Family, target, original session, revision/digests, prior effective owner/source and terminal result. Result owner/source are derived from target and changed/prior source instead of duplicated columns.",
+    "observation": "Trip revision and a SHA256 of current canonical ownership plus target identity, displayed name, archive status and eligibility. Raw Auth ban/deletion administration fields are not exposed.",
+    "locking": "Operation lock, Trip recovery lock/root, current actor session/membership/Person, short policy-table SHARE lock, then target membership/account/Person and its MVCC identity latch. Initial target account link is checked again after locks.",
+    "shared_rule": "The table assignment trigger and command share one observation/eligibility helper. This also closes managed assignment of newly banned/deleted accounts while preserving existing rows.",
+    "alternatives": [
+      "Rewriting created_by_person_id loses historical authorship and is rejected.",
+      "Adding/removing attendance or Family roles as an ownership side effect is rejected.",
+      "Using owner status as authorization is rejected.",
+      "Deleting explicit overrides to mimic a reset discards responsibility state and is rejected."
+    ]
+  },
+  "implementation": {
+    "migration": "20261209203731",
+    "predecessor": 315,
+    "target": 316,
+    "new_private_table": "family_auth.trip_owner_operations_v1",
+    "new_routines": 8,
+    "existing_routines_changed": [
+      "family_auth.tg_trip_owner_scope_v1()",
+      "public.build_family_export_v1(uuid)"
+    ],
+    "new_public_RPC": [
+      "get_family_trip_owner_context_v1",
+      "save_family_trip_owner_v1",
+      "get_family_trip_owner_outcome_v1"
+    ],
+    "application_execute_grants": 0,
+    "invariants": "Same-Family canonical FK references, indexed reverse lookups, bounded digests/revisions, precise committed/cancelled shape and prior source/person consistency. Forced RLS; all application privileges revoked; immutable update/delete/truncate history.",
+    "outcome": "Exact original retry returns its original result after target or later owner changes. Changed intent cannot reuse the operation. New current session may recover/cancel without relabeling original session; permission loss and Trash deny new writes while own private reconciliation remains available.",
+    "export": "Unused316 retains export18 compatibility. Any ownership operation, including no-op default-owner assignment or cancellation, refuses incomplete old export without an artifact; sparse ownership rows alone are insufficient to detect that history.",
+    "return_to315": "Exact unused return verifies routine source/owner/ACL/config and table/collector authority, restores the original assignment guard and preserves existing explicit owners. Retained originals or active exports prevent return."
+  },
+  "validation": {
+    "genuine_service_checks": 43,
+    "http_calls": 164,
+    "checks": [
+      "exact315_without_original_accounts_or_Families",
+      "authority_drift_and_failed_forward_preserve_exact315",
+      "eight_new_routines_only_assignment_guard_and_collector_changed",
+      "journal_forced_RLS_all_application_execution_closed",
+      "unused_return_restores_exact315_catalog_guard_and_existing_assignment",
+      "creator_default_and_target_eligibility_are_reviewed_without_Auth_admin_details",
+      "cross_Family_low_assurance_and_unauthorized_child_dispatch_refused",
+      "strict_command_identity_digest_safe_revision_and_recovery_mode",
+      "unlinked_Family_Person_Trip_guest_and_guest_role_are_ineligible",
+      "target_name_change_invalidates_review_without_Trip_revision_change",
+      "handover_assigns_nonparticipant_without_attendance_role_or_authorship_changes",
+      "being_owner_does_not_grant_traveler_management",
+      "original_retry_and_outcome_are_exact_without_business_replay",
+      "already_responsible_target_is_receipted_noop",
+      "suspended_membership_refuses_new_assignment_but_retains_responsibility_and_original",
+      "archived_Person_refuses_new_assignment_but_retains_responsibility_and_original",
+      "banned_account_refuses_new_assignment_but_retains_responsibility_and_original",
+      "deleted_account_refuses_new_assignment_but_retains_responsibility_and_original",
+      "handover_back_to_creator_retains_explicit_assignment_and_original_authorship",
+      "unassigned_Trip_gets_owner_without_fabricated_creator_or_roster",
+      "money_booking_roster_days_and_private_original_bytes_survive_handover",
+      "financial_and_Copy_original_retry_stays_exact_after_handover",
+      "reviewer_authority_loss_blocks_new_handover_but_keeps_own_terminal_original",
+      "unknown_original_can_cancel_after_rights_loss_and_never_redispatch",
+      "policy_revocation_committing_while_handover_waits_is_rechecked",
+      "target_membership_changed_while_waiting_invalidates_review",
+      "target_Auth_changed_while_waiting_invalidates_review",
+      "membership_then_Person_editor_finishes_without_inverse_lock_deadlock",
+      "Trip_revision_changed_while_waiting_is_rechecked",
+      "parallel_same_original_has_one_exact_receipt",
+      "parallel_distinct_handover_originals_have_one_revision_winner",
+      "handover_cancel_race_has_one_terminal_original",
+      "revoked_live_session_cannot_finish_waiting_handover",
+      "new_current_session_recovers_exact_original",
+      "new_session_cancels_unknown_without_rebinding_or_redispatch",
+      "Trash_keeps_original_recovery_and_cancellation_but_denies_handover",
+      "ownership_history_update_delete_and_truncate_are_refused",
+      "unused_ownership_commands_preserve_export18_private_download",
+      "no_op_original_without_explicit_owner_refuses_incomplete_export",
+      "used_return_preserves_all_originals_and_responsibility_rows",
+      "all_fixture_execute_grants_retired",
+      "no_new_security_advisor_findings",
+      "tested_sources_and_migration_inventory_unchanged"
+    ],
+    "synthetic_grants": "Exactly three new RPC EXECUTE grants were modeled only in owned disposable services, then revoked before final return/advisor checks. No hosted grant or rollout profile changed.",
+    "identity": "Nonparticipant handover leaves attendance/People/Family roles unchanged. Owner status does not authorize traveler management. Creator default, explicit return-to-creator and unassigned authorship behave distinctly.",
+    "eligibility": "Unlinked Person, Trip guest and Family guest-role targets are refused. Suspended membership, archived Person, banned and deleted account refuse new assignments without erasing old responsibility or original receipt. Raw managed assignments enforce the same eligibility.",
+    "concurrency": "Real HTTP waits qualify policy revocation, target membership/Auth changes, Trip revision and global session logout. A membership editor can update its Person and commit while handover waits without an inverse lock deadlock. Same-original retry, competing handovers and Save/cancel serialize.",
+    "originals": "Real observed USD8.50 child-payer expense, booking allocation, Trip days/roster and private media bytes remain intact across handovers. Financial and committed Copy original retry/outcome stay exact.",
+    "recovery": "Real GoTrue/TOTP current/fresh session and Trash reconciliation; no stale-session redispatch; unknown cancellation after permission loss; history rewrite/delete/truncate refused.",
+    "exports": "Real unused export18 private download succeeds; a no-op-only Family without any explicit owner row refuses incomplete export permanently with no artifact.",
+    "security_advisors": {
+      "before": 1,
+      "after": 1,
+      "new": 0
+    },
+    "owned_services_retired": true,
+    "protected_containers_preserved": 286,
+    "carryover": "Unchanged carryover validator passes; no carried backend, provenance patch or TypeScript changes.",
+    "source_scan": {
+      "exact_changed_files": 6,
+      "unreviewed_findings": 0,
+      "private_commit_receipt_binds_final_scan": true
+    }
+  },
+  "unpromoted_candidates": {
+    "count": 1,
+    "retained_privately": true,
+    "execution_admitted": false,
+    "reason": "The initial local candidate passed42 checks but was not promoted after lock-order review. The final candidate centralizes membership/account-before-Person eligibility in both command and table trigger and adds a genuine concurrent membership-plus-Person editor regression."
+  },
+  "limits": [
+    "RPC execution and website controls remain closed pending complete preservation and website qualification.",
+    "Explicit guest-aware Copy identity mapping and versioned ownership/guest/participation/original-history export/recovery remain required.",
+    "Active roster/directory/assignment/draft-reset integration, original-data rehearsal, website qualification and actual production acceptance remain subsequent units.",
+    "No hosted migration, Edge update, source publication or Cloudflare activation occurred."
+  ],
+  "next": "B05c2b3d explicit source/destination guest identity mapping in retained Copy and original recovery/history. Then B05c2c versioned guest/state/operation preservation and B05c2d active roster/directory/assignment/draft-reset/website qualification before application admission. B05c3–c6/B05d precede B06. Production stays schema306; migrations307–316 staged only. TREK v5.2.2/native acceptance deferred. Do not replay253–306.",
+  "source_parent": "3d303af45ce6603b5859d76aded718261acff059",
+  "source_sha256": {
+    "supabase/migrations/20261209203731_family_observed_trip_ownership.sql": "cabe8175d422ed40a665bc2a255f51e743bd72d41b77994fda4403bdd2f75245",
+    "supabase/rollback_family_observed_trip_ownership.sql": "f384b96469b1ee0f289008247924c5ef4bfc42c5b3ec325717bd9b1d771a1ccb",
+    "supabase/tests/trip_owner_commands316_qualification.py": "8c0e92b731360f63e867deb00c93a77fd7c3963446faa8502eda386caee6fefb"
+  }
+}

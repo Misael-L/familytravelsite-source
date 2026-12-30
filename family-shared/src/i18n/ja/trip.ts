@@ -153,5 +153,15 @@ const trip: TranslationStrings = {
   'trip.governance.status.skipped': 'skipped',
   'trip.explore.detail.showDisplay': 'プレビュー画像を表示',
   'trip.explore.detail.viewOriginal': '元の画像を表示',
+  'trip.metadata.expired': 'この旅行の編集は終了しました。閉じてからもう一度開いてください。',
+  'trip.metadata.saved': '保存しました。現在の旅行の詳細を更新しました。',
+  'trip.metadata.readOnly': 'ここでは旅行の詳細は読み取り専用です。',
+  'trip.metadata.refresh': '旅行の詳細を更新',
+  'trip.metadata.reviewCover': 'カバーの変更を確認',
+  'trip.metadata.reviewHeader': '旅行の詳細を確認',
+  'trip.metadata.clearCover': 'カバー画像を削除',
+  'trip.metadata.privateCover': '非公開のカバー画像が選択されています。',
+  'trip.metadata.selectedPhoto': '選択した写真',
+
 };
 export default trip;

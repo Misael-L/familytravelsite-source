@@ -1,0 +1,101 @@
+{
+  "format": "family.retained345-browser-stop-and-policy202-local-fix.v1",
+  "complete": true,
+  "source_commit": "938c0eb26f43e0e535f0622b228dea4edfd42f07",
+  "source_files": 927,
+  "tests": 888,
+  "suites": 30,
+  "new_cases": 14,
+  "tests_evidence": {
+    "path": "/private/tmp/family-retained345-browser-stop-fix-e5cd49f75e51/test-results.json",
+    "sha256": "6f76fafa0b1a38f0212e8d7213273e1cdea075b8fe2c41063ce282b529096297"
+  },
+  "source_integrity": {
+    "path": "/private/tmp/family-retained345-browser-stop-fix-e5cd49f75e51/source-integrity.json",
+    "sha256": "1c0d99b98939e444d8090bdc61bdae80a74aa26151e39c646407e3d148bfc465"
+  },
+  "private_source_scan": {
+    "path": "/private/tmp/family-retained345-browser-stop-fix-e5cd49f75e51/implementation-scan-verification.json",
+    "sha256": "f40d99eb36c71eb0319c4845474400fc67c2e0a64c47385934a146216c6a7e1c"
+  },
+  "new_private_source_findings": 0,
+  "prior919_sources_unchanged": true,
+  "recovery415_sources_unchanged": true,
+  "hosted_failed_source_commit": "62e2d4e10181d4e7404d2d304479489595fc113c",
+  "hosted_failed_action": {
+    "path": "/private/tmp/family-retained345-pilot4-aba3ed394db1/pilot-plan.json",
+    "sha256": "d7a137a7c1878e79d0b936b51c88ddb1d283be2946ab875241db676a3ef631a4"
+  },
+  "hosted_failed_result": {
+    "path": "/private/tmp/family-retained345-pilot4-aba3ed394db1/hosted-process-result.json",
+    "sha256": "99d9062b0b6f87d1b87aff5086c9b2b3cdf9fe4e487a467228dabec78379ff26"
+  },
+  "independently_reconciled_stop": {
+    "path": "/private/tmp/family-retained345-pilot4-aba3ed394db1/independently-reconciled-stop.json",
+    "sha256": "b02cfc88bef8fb81b1a895befb98121d8fab3289552c252ac0a0bc512a51f525"
+  },
+  "native": {
+    "path": "/private/tmp/family-retained345-pilot4-aba3ed394db1/native-verification2/independent-final-native.json",
+    "sha256": "c1b9d7eaa703819847c481332d64c99e6b8bb2f1345263de5e5ab7b78c491aa4"
+  },
+  "Access_and_preview": {
+    "path": "/private/tmp/family-retained345-pilot4-aba3ed394db1/independent-cleanup-complete.json",
+    "sha256": "bd44a7563f18142716ee16ecaff225c2fc2e710d89232fc169027086e7aea319"
+  },
+  "retired_private_handoff": {
+    "path": "/private/tmp/family-retained345-pilot4-aba3ed394db1/retired-private-handoff.json",
+    "sha256": "0934772b1a00eb470ab6bf30d65336d9858982d0bcae3308a5b696efae28f25a"
+  },
+  "original_browser_and_RPC_constructed": true,
+  "original_browser_failed": true,
+  "original_browser_root_cause_known": false,
+  "original_browser_failure_detail_not_retained": true,
+  "original_run_and_retirement_failures_preserved": true,
+  "complete_Auth_process_count_available": false,
+  "normal345": true,
+  "QA_disabled": true,
+  "QA_sessions": 0,
+  "both_retained_subjects_banned": true,
+  "retained_subject_sessions": 0,
+  "retained_Trips_unchanged": true,
+  "retained_metadata_operations": 0,
+  "protected_business_rows_unchanged": true,
+  "temporary_tokens": 0,
+  "temporary_policies": 0,
+  "owner_Access_restored": true,
+  "previous_preview_restored": true,
+  "all_local_owners_closed": true,
+  "all_hosted_owners_independently_reconciled": true,
+  "Access_disable_and_detach_actual_replies": 200,
+  "Access_policy_delete_actual_reply": 202,
+  "independent_final_token_delete_actual_reply": 200,
+  "original_failed_cleanup_not_resumed": true,
+  "policy202_requires_exact_owned_ack_and_complete_inventory_absence": true,
+  "policy202_never_proves_completion_alone": true,
+  "other_methods_still_require200": true,
+  "unknown_or_lost_replies_not_retried_or_reconstructed": true,
+  "new_diagnostic_entrypoint_delegates_original_runner": true,
+  "uncaught_monitor_preserves_default_fatal_exit": true,
+  "diagnostics_contain_no_message_or_credentials": true,
+  "diagnostics_contain_fixed_categories_source_locations_and_hashes_only": true,
+  "actual_local_Node_caught_uncaught_exit_and_success_cases": true,
+  "actual_local_Chromium_launcher_passed": true,
+  "actual_local_worker_and_RPC_retirement_passed": true,
+  "original_timing_caps_and_cache_limits_unchanged": true,
+  "new_Access_and_diagnostic_hosted_success_qualified": false,
+  "actual_product_flows": 0,
+  "required_product_flows": 14,
+  "hosted_business_writes": false,
+  "migrations_applied": 0,
+  "source_published": false,
+  "production_frontend_activated": false,
+  "managed_product_acceptance": false,
+  "execution_ready": false,
+  "qualified_at": "2026-12-22T08:53:25.784875+00:00",
+  "date": "2026-12-22",
+  "status": "hosted-browser-stop-independently-reconciled-local-policy202-and-diagnostics-qualified",
+  "documentation_checked": [
+    "https://developers.cloudflare.com/api/zero-trust/access/policies/methods/delete/"
+  ],
+  "next": "B05d3c4c2b: prepare a fresh source/artifact/authority/Workers-Access packet for a new protected-preview metadata pilot on source938c0eb26. The prior run actually constructed Node, Chromium and collector RPC but produced no qualifying browser result. Its default child discarded the failure detail; the root cause remains unknown. Preserve the failed run and original Access-retirement receipts. Independent reconciliation confirms normal345, disabled QA/zero sessions, both retained subjects banned without sessions/factors, unchanged retained Trip projections, zero metadata-operation rows, unchanged protected rows, no temporary token/policy, restored owner access and previous preview, and unchanged production. The retained diagnostic entrypoint delegates the original runner and records only bound fixed error categories, source locations, exit status and hashes. It observes default fatal exits without swallowing them; no credential or error-message text is recorded. Policy DELETE202 is accepted only for the exact owned policy acknowledgment, followed by complete bounded inventory proving absence before token deletion. Pending, mismatched, lost or unknown replies remain failed without write retries. These changes passed888 local tests in30 suites, including14 new cases, but await a new hosted run. At actual start require fresh owner-MFA/Auth/native/provider checks, the unchanged3863-asset artifact, exact owned public/retained24, dispatcher51, twenty functions, eleven runtime keys and seven source packages. Both real grants must exceed1800 seconds and authority/action ages stay below600 seconds. Preserve120/75-second QA opening/retirement,600-second observation,300-second native role,240-second metadata use,120-second cleanup,180-second child with60-second reserve,90-second health and240-second provider-operation caps; preserve the optional256-file/32-MiB cache limits. Never extend original clocks, recreate seeds, normalize membership counts, reuse retired sessions or reconstruct consumed343 history. The existing345 recovery export remains2026-12-22T04:40:53.599141+00:00 and expires2026-12-22T10:40:53.599141+00:00 under its21600-second maximum; recheck freshness before dispatch. Zero of fourteen hosted product flows is accepted. After metadata acceptance, complete participant/tracking, cover/sharing/recovery and finalization adapters and all fourteen flows. Whole-current345 invocation, managed-platform/Storage HTTP restoration and post-use downgrade remain unqualified. Source publication and production frontend activation await all acceptance/recovery gates. TREK v5.2.2 remains deferred."
+}

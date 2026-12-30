@@ -1,0 +1,352 @@
+{
+  "format": "family.b05b3b-trip-lifecycle-site308-local.v1",
+  "date": "2026-12-09",
+  "status": "local_tested",
+  "scope": "Complete compiled website using coordinated lifecycle/export18 source/site profiles, genuine owned HTTPS/Auth/MFA/REST/Storage and synthetic Families; remaining B05 governance and rollout are separate.",
+  "production": {
+    "schema": 306,
+    "Cloudflare_version": "6c026d61-d596-47ea-b173-2bf6841c9073",
+    "changed": false,
+    "QA_reactivated": false,
+    "source_published": false
+  },
+  "implementation": {
+    "new_migrations": 0,
+    "new_Edge_changes": 0,
+    "preview_profile": "primary-complete-trip-lifecycle-candidate-v1",
+    "production_profile": "primary-complete-trip-lifecycle-production-v1",
+    "local_qualification_flags_in_artifact": false,
+    "inherits_existing_planner_booking_Files_and_Costs_profiles": true,
+    "source_and_site_hash_bound": true,
+    "mixed_configuration_refused": true,
+    "native_admission_changed": false,
+    "old_Costs_profile_lifecycle_admission_changed": false,
+    "shared_Trash_dialog_accessible_name_and_role": true,
+    "normal_hosted_admission_changed": false,
+    "owned_test_gateway_HEAD_forwards_real_REST_counts": true,
+    "existing_pending_original_cache_barrier_preserved": true
+  },
+  "artifact": {
+    "source_commit": "b045a9a27a3de30adc9df306432353978214615a",
+    "build_version": "family-2026.12.09.308-rc.1",
+    "private_build_directory": "/private/tmp/family-https-trip-lifecycle308-build-34f1ca8a9c48d4d9",
+    "proof_sha256": "5082d0c5497d1b19ce6e4f0504f65a77652753ef67fceb166bd2481ecf5ef21e",
+    "asset_manifest_sha256": "283ef4b1f1ac05799481109afccb6012603f03411c8fade7eb06309f0f62e01b",
+    "source_files_verified": 22209,
+    "asset_count": 3831,
+    "JavaScript_chunks_parsed": 422,
+    "Cloudflare_dry_run": true,
+    "distribution_source_scan": true,
+    "release_execution_ready": false
+  },
+  "validation": {
+    "complete": true,
+    "focused_test_files": 28,
+    "focused_tests_passed": 934,
+    "focused_tests_failed": 0,
+    "focused_service_test_skipped_in_unit_selection": 1,
+    "client_TypeScript": true,
+    "new_lint_findings": 0,
+    "shared_Trash_existing_complexity_warning_unchanged": true,
+    "new_profile_test_cases": 18,
+    "wrapper_checks": 12,
+    "browser_checks": 46,
+    "profiles": ["desktop", "phone"],
+    "normal_password_and_TOTP_UI": true,
+    "whole_App": true,
+    "exact_compiled_artifact": true,
+    "installed_source_site_SDK_fence": true,
+    "local_preserve_only_export_format": 18,
+    "managed_export_collections": 176,
+    "completed_managed_exports": 4,
+    "permanent_oversize_refusals": 2,
+    "compiled_lifecycle_lost_reply_and_cancellation": true,
+    "unresolved_financial_original_preserved": true,
+    "private_original_bytes_metadata_and_numbered_day_IDs_preserved": true,
+    "normal_financial_booking_and_Files_flows_regression_tested": true,
+    "routine_definitions_owners_and_ACLs_unchanged": true,
+    "hosted_connections": 0,
+    "independently_verified_TLS_requests": 38,
+    "uncaught_browser_errors": 0,
+    "external_browser_requests": 0,
+    "synthetic_sessions_globally_retired": true,
+    "owned_services_retired": true,
+    "protected_containers_preserved": true,
+    "Chromium_retirement": {
+      "status": "already-absent",
+      "group_stopped": true,
+      "receipt_validated": true,
+      "pid": 60719,
+      "pgid": 60719
+    },
+    "private_proof_directory": "/private/tmp/family-https-trip-lifecycle308-site-74bd98ff0a8a169a",
+    "proof_sha256": "c64ea0bf7ed84e91748c419ea9b5ea4015943ef9ad9ac76c52cca6131ab9b186",
+    "browser_proof_sha256": "45f2ee50adfb53b0c89be45e72bb0f6b0b14062c785b2ac23d6322816185f1c7",
+    "unit_report_sha256": "012b47824e011a2121a1f7cbe8ce7855655cff930041caceef754634b208951a",
+    "retained_cache_test_report_sha256": "641463c439b83232a8f8a8e978aed5e0177666361829f71287175bf0f3f672d4",
+    "checks": [
+      "exact308_without_original_Family_Auth_or_media",
+      "owned_gateway_HEAD_preserves_real_REST_count_and_CORS",
+      "genuine_Auth_Storage_and_unchanged_receipt_and_export_Edge_runtimes_ready",
+      "exact_MapLibre_build_and_Cloudflare_dry_run_without_upload",
+      "actual_compiled_mixed_history_and_export_UI",
+      "lifecycle_roundtrips_preserve_original_Trip_day_and_private_file_bytes_metadata",
+      "all_export_paths_preserve_exact_financial_state_and_private_receipt_bytes",
+      "only_six_format18_jobs_and_two_permanent_size_refusals",
+      "size_refusals_never_publish_partial_Storage_artifacts",
+      "all_synthetic_sessions_globally_retired",
+      "all_routine_definitions_owners_and_ACLs_unchanged",
+      "all_frozen_source_and308_migrations_unchanged"
+    ],
+    "browser_checks_detail": [
+      {
+        "profile": "desktop",
+        "name": "cold_Admin_startup_with_delayed_real_Auth_round_1"
+      },
+      {
+        "profile": "desktop",
+        "name": "cold_Admin_startup_with_delayed_real_Auth_round_2"
+      },
+      {
+        "profile": "desktop",
+        "name": "cold_Admin_startup_with_delayed_real_Auth_round_3"
+      },
+      {
+        "profile": "desktop",
+        "name": "compiled_dashboard_archive_unarchive_Trash_and_shared_restore_use_observed_requests"
+      },
+      {
+        "profile": "desktop",
+        "name": "compiled_cold_reload_recovers_exact_lost_reply_without_another_send"
+      },
+      {
+        "profile": "desktop",
+        "name": "compiled_unknown_outcome_is_cancelled_explicitly_without_replay"
+      },
+      {
+        "profile": "desktop",
+        "name": "compiled_lifecycle_history_is_retained_in_its_source_owned_archive"
+      },
+      {
+        "profile": "desktop",
+        "name": "HTTPS_receipt_bytes_commit_once_and_original_recovers_after_cold_reload_and_new_UI_sign_in"
+      },
+      {
+        "profile": "desktop",
+        "name": "cold_Admin_after_retained_write_and_new_signin_preserves_all_originals"
+      },
+      {
+        "profile": "desktop",
+        "name": "actual_expense_review_author_refresh_planning_payment_settlement_and_copy_share_one_history"
+      },
+      {
+        "profile": "desktop",
+        "name": "fresh_dashboard_is_observed_before_pending_work_holds_its_cache"
+      },
+      {
+        "profile": "desktop",
+        "name": "compiled_lifecycle_control_preserves_an_unresolved_financial_original"
+      },
+      {
+        "profile": "desktop",
+        "name": "real_original_work_download_preserves_all_five_journals_and_unsent_command_without_replay"
+      },
+      {
+        "profile": "desktop",
+        "name": "lost_export_request_reply_has_one_active_format18_job_and_no_legacy_fallback"
+      },
+      {
+        "profile": "desktop",
+        "name": "another_export_manager_neither_lists_nor_downloads_requester_private_history"
+      },
+      {
+        "profile": "desktop",
+        "name": "format17_preserves_genuine_booking_history_with_requester_private_commands_and_redacted_references"
+      },
+      {
+        "profile": "desktop",
+        "name": "compiled_format18_preserves_lifecycle_originals_and_redacts_peer_history"
+      },
+      {
+        "profile": "desktop",
+        "name": "downloaded_managed_artifact_preserves_exact_mixed_money_provenance_and_private_history"
+      },
+      {
+        "profile": "desktop",
+        "name": "actual_compiled_reader_downloads_complete_near8MiB_artifact_with_all176_relations"
+      },
+      {
+        "profile": "desktop",
+        "name": "truncated_actual_Storage_response_is_refused_without_download_or_original_loss"
+      },
+      {
+        "profile": "desktop",
+        "name": "over_cap_managed_job_fails_clearly_and_never_delivers_partial_content"
+      },
+      {
+        "profile": "desktop",
+        "name": "prior_completed_artifact_and_all_retained_originals_survive_size_refusal"
+      },
+      {
+        "profile": "desktop",
+        "name": "explicit_original_cancellation_after_exports_preserves_exact_command_and_current_financial_state"
+      },
+      {
+        "profile": "phone",
+        "name": "cold_Admin_startup_with_delayed_real_Auth_round_1"
+      },
+      {
+        "profile": "phone",
+        "name": "cold_Admin_startup_with_delayed_real_Auth_round_2"
+      },
+      {
+        "profile": "phone",
+        "name": "cold_Admin_startup_with_delayed_real_Auth_round_3"
+      },
+      {
+        "profile": "phone",
+        "name": "compiled_dashboard_archive_unarchive_Trash_and_shared_restore_use_observed_requests"
+      },
+      {
+        "profile": "phone",
+        "name": "compiled_cold_reload_recovers_exact_lost_reply_without_another_send"
+      },
+      {
+        "profile": "phone",
+        "name": "compiled_unknown_outcome_is_cancelled_explicitly_without_replay"
+      },
+      {
+        "profile": "phone",
+        "name": "compiled_lifecycle_history_is_retained_in_its_source_owned_archive"
+      },
+      {
+        "profile": "phone",
+        "name": "HTTPS_receipt_bytes_commit_once_and_original_recovers_after_cold_reload_and_new_UI_sign_in"
+      },
+      {
+        "profile": "phone",
+        "name": "cold_Admin_after_retained_write_and_new_signin_preserves_all_originals"
+      },
+      {
+        "profile": "phone",
+        "name": "actual_expense_review_author_refresh_planning_payment_settlement_and_copy_share_one_history"
+      },
+      {
+        "profile": "phone",
+        "name": "fresh_dashboard_is_observed_before_pending_work_holds_its_cache"
+      },
+      {
+        "profile": "phone",
+        "name": "compiled_lifecycle_control_preserves_an_unresolved_financial_original"
+      },
+      {
+        "profile": "phone",
+        "name": "real_original_work_download_preserves_all_five_journals_and_unsent_command_without_replay"
+      },
+      {
+        "profile": "phone",
+        "name": "lost_export_request_reply_has_one_active_format18_job_and_no_legacy_fallback"
+      },
+      {
+        "profile": "phone",
+        "name": "another_export_manager_neither_lists_nor_downloads_requester_private_history"
+      },
+      {
+        "profile": "phone",
+        "name": "format17_preserves_genuine_booking_history_with_requester_private_commands_and_redacted_references"
+      },
+      {
+        "profile": "phone",
+        "name": "compiled_format18_preserves_lifecycle_originals_and_redacts_peer_history"
+      },
+      {
+        "profile": "phone",
+        "name": "downloaded_managed_artifact_preserves_exact_mixed_money_provenance_and_private_history"
+      },
+      {
+        "profile": "phone",
+        "name": "actual_compiled_reader_downloads_complete_near8MiB_artifact_with_all176_relations"
+      },
+      {
+        "profile": "phone",
+        "name": "truncated_actual_Storage_response_is_refused_without_download_or_original_loss"
+      },
+      {
+        "profile": "phone",
+        "name": "over_cap_managed_job_fails_clearly_and_never_delivers_partial_content"
+      },
+      {
+        "profile": "phone",
+        "name": "prior_completed_artifact_and_all_retained_originals_survive_size_refusal"
+      },
+      {
+        "profile": "phone",
+        "name": "explicit_original_cancellation_after_exports_preserves_exact_command_and_current_financial_state"
+      }
+    ],
+    "source_scanned_files": 24,
+    "source_scan_unreviewed_hits": 0
+  },
+  "unaccepted_attempts": [
+    {
+      "directory": "/private/tmp/family-https-trip-lifecycle308-site-5f28263d52048591",
+      "reason": "Shared Trash modal lacked an accessible dialog role/name; fixed in the product and existing recovery regression. Partial pass is not acceptance."
+    },
+    {
+      "directory": "/private/tmp/family-https-trip-lifecycle308-site-e2268874c301f3e9",
+      "reason": "Runner Close selector matched header and footer controls; disambiguated the intended footer control. Partial pass is not acceptance."
+    },
+    {
+      "directory": "/private/tmp/family-https-trip-lifecycle308-site-65f1c3f78726b7a4",
+      "reason": "The existing cache barrier correctly refused replacement after logout with pending originals and no cached list. The runner now visits the real dashboard before creating the pending edit. Owned gateway HEAD/count support also repaired. Partial pass is not acceptance."
+    },
+    {
+      "directory": "/private/tmp/family-https-trip-lifecycle308-site-9cf28bf69f730932",
+      "reason": "Pending-work runner targeted a different Trip and incorrectly expected a refusal. The corrected test targets the edited Trip and scopes lifecycle dialogs separately from closing phone menus. Partial pass is not acceptance."
+    },
+    {
+      "directory": "/private/tmp/family-https-trip-lifecycle308-site-a34148c6c0df3ae4",
+      "reason": "Same-Trip pending-work hold passed; the runner then remained on the dashboard while expecting a Costs-only export control. It now returns through real Costs navigation before resuming exports. Partial pass is not acceptance."
+    },
+    {
+      "directory": "/private/tmp/family-https-trip-lifecycle308-site-c9e260f5d9b79d7c",
+      "reason": "The Trip correctly exposed retained-work recovery/export while its planner/Costs read was held. The runner now uses that recovery screen rather than demanding the Costs dock. Partial pass is not acceptance."
+    },
+    {
+      "directory": "/private/tmp/family-https-trip-lifecycle308-site-239418d6729532c1",
+      "reason": "Desktop full matrix passed; phone dashboard Archived uses role tab. The runner now recognizes the actual desktop button or phone tab. Combined acceptance remains false for this attempt."
+    }
+  ],
+  "limits": [
+    "Synthetic local schema308 services and owned TLS do not establish hosted source/site acceptance.",
+    "Original-data forward/return rehearsal and current recovery/rollout remain B05d.",
+    "Existing lifecycle/governance/compatibility gaps remain B05c; B05 is not complete.",
+    "Candidate remains unpublished and non-executable for release; migrations307/308 remain unapplied hosted.",
+    "Local browser contexts block service workers; actual-site service-worker/cache acceptance remains B05d.",
+    "TREK v5.2.2 and official native-client acceptance remain deferred."
+  ],
+  "next": "B05c existing lifecycle/governance/compatibility gaps and complete-flow qualification; then B05d recovery and rollout.",
+  "source_sha256": {
+    "client/corePrimaryProfiles.json": "d149ed8b1a143438c6e78cee47284ece02a84eef3c41738618927b8e217db28e",
+    "client/publicClientConfig.mjs": "2ccc406882589fb62e5a89d8a5c767c22be23f2726061f3613cc4c86bcce8eb9",
+    "client/scripts/check-https-costs303-browser.mjs": "053af62c05e78a482f027bfc5f665ac88be2ddbf20f4b39c8a4cb99bfdf64939",
+    "client/scripts/helpers/compiledHttpsCosts303.mjs": "fad7d484ee8958117b528887ed35f30827095b40ce72209fc1b71411cb113b09",
+    "client/scripts/helpers/compiledTripLifecycle308.mjs": "f7825127bee9131287aea07676cddb2839da2ecbb084b28a6ba5e220466fd58d",
+    "client/src/integrations/family/FamilyAggregateTrash.tsx": "daf6723f164ce0ec5fd447bc1fafb13bae702e86f0f8e6117a7172179ae3845f",
+    "client/src/integrations/family/bookingLifecycleProfile.ts": "241c20ef9aea3b377e81abb7934dd9cd31c5fbbddaa26c0a03296542ec886851",
+    "client/src/integrations/family/completeBookingProfile.ts": "fad353c1fd5eec49377ed3a86bb59c0fa46969d5375c908ab7f91712634c9f83",
+    "client/src/integrations/family/completeCostsProfile.ts": "42c80149aa70d1a71c143ef278e813f2629f760d9a96524b5a770ec9059a8d2d",
+    "client/src/integrations/family/completeFilesProfile.ts": "47bf28d85c6603b039408d1e452b80672f140b46ab46af528c27070096c5a94a",
+    "client/src/integrations/family/completePlannerProfile.ts": "7a2ca7a7ffc6b140ab7a79a6b91b9d2c97d41fe38b760a14d9fbf82ab6accb0d",
+    "client/src/integrations/family/completeTripLifecycleProfile.test.ts": "9b6d4c3ddc21ad6568c56cde148d7d73a61f0d3e250fb6c01163220186fa7d6d",
+    "client/src/integrations/family/completeTripLifecycleProfile.ts": "9375eb8dd9c1efd1b3036e7aaf8b6ff798969642833315a885d08660153808fa",
+    "client/src/integrations/family/corePrimaryProfile.ts": "09f13957b515d17f88f4870f873f44fcd192729b1be864cb8e99d7ed312eb160",
+    "client/src/integrations/family/tripLifecycleExportQualification.ts": "2ef64b3d427b9d5b5021f1762b1dfd44f3c1e1d936be20c229b986fe1a160021",
+    "client/src/integrations/family/tripLifecycleQualification.ts": "d8471768c94f7ac4788e322cd359cd89bd37716030157c83909fe2967cb23bfa",
+    "client/src/integrations/family/tripRecovery.test.tsx": "c4b184b586702ae837b93a25c2fa0e822457a9b14e66ddcd7e50b56acf61933d",
+    "client/tests/unit/family/publicClientConfig.test.ts": "b4c96202e7351e8e80820d029945e10ac4fab14ce115c4d758b942b51ca32925",
+    "scripts/backend/build_trip_lifecycle_app308.py": "8dfa60d909de711300fa45bf5f615de5f2a26f4e3f0e1c7167b476c1d9f42e7d",
+    "supabase/tests/expense_services258_qualification.py": "60807320b1812e6af8f43846e8835039cd12d74187db3089a95f4108a7d8ed4d",
+    "supabase/tests/trip_lifecycle_site308_qualification.py": "7677391818f187c4336ca7d63b3a73c33a2e967b833bb02d39b2b8c3b198fc3b"
+  }
+}

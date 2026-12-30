@@ -153,5 +153,15 @@ const trip: TranslationStrings = {
   'trip.governance.status.skipped': 'skipped',
   'trip.explore.detail.showDisplay': 'Zobrazit náhledový obrázek',
   'trip.explore.detail.viewOriginal': 'Zobrazit originál',
+  'trip.metadata.expired': 'Tato úprava cesty skončila. Zavřete ji a znovu otevřete.',
+  'trip.metadata.saved': 'Uloženo. Aktuální podrobnosti cesty byly obnoveny.',
+  'trip.metadata.readOnly': 'Podrobnosti cesty jsou zde jen pro čtení.',
+  'trip.metadata.refresh': 'Obnovit podrobnosti cesty',
+  'trip.metadata.reviewCover': 'Zkontrolovat změnu obálky',
+  'trip.metadata.reviewHeader': 'Zkontrolovat podrobnosti cesty',
+  'trip.metadata.clearCover': 'Odebrat úvodní obrázek',
+  'trip.metadata.privateCover': 'Je vybrán soukromý úvodní obrázek.',
+  'trip.metadata.selectedPhoto': 'Vybraná fotografie',
+
 };
 export default trip;

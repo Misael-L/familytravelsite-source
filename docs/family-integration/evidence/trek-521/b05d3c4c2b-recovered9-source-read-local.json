@@ -1,0 +1,115 @@
+{
+  "format": "family.current343-recovered9-local-qualification.v1",
+  "complete": true,
+  "observed_at": "2026-12-21T02:45:25.366371+00:00",
+  "source_commit": "a84dd96546e0226477bbf9326f3f75bdf451c447",
+  "qualified_source_files": 853,
+  "qualified_source_manifest": {
+    "path": "/private/tmp/family-current343-recovered9-0148b8e029d1/qualified-source.json",
+    "sha256": "759e3ad87a8abc07435d6a10ef8ce30dc150e6492dd56560fab66fc6e61e0c1f"
+  },
+  "changed_source_files": [
+    "scripts/backend/governance343_providers.py",
+    "scripts/backend/governance343_providers.test.py",
+    "scripts/backend/governance343_recovered5.test.py",
+    "scripts/backend/governance343_recovered7.test.py",
+    "scripts/backend/governance343_recovered9.test.py",
+    "scripts/backend/governance343_runtime_counters.py",
+    "scripts/backend/governance343_source_reads.test.py",
+    "supabase/tests/governance343_provider_return_qualification.py",
+    "supabase/tests/governance343_recovered9_qualification.py"
+  ],
+  "unit_tests": 343,
+  "unit_suites": 8,
+  "unit_results": {
+    "path": "/private/tmp/family-v9-source-runway-a8745cfa0439/qualified-unit-results.json",
+    "sha256": "d42f40d5dc369e4b5bd39331b22161cbd3cdbf4ee5588346262fbaf891cadf2d"
+  },
+  "managed_rehearsals": [
+    {
+      "mode": "normal",
+      "passed": true,
+      "stage": "/private/tmp/family-governance345-qa-auth-resume343-a671c6730cd7fe0a",
+      "elapsed_seconds": 141.99389124987647,
+      "proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-a671c6730cd7fe0a/proof.json",
+        "sha256": "d5cbcb61ba5e53b9765ded0ccffcc4bd210f9de43bfb8bd0aa652bc4f1e82c31"
+      },
+      "cleanup_complete": true,
+      "protected_containers_preserved": true,
+      "provider_proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-a671c6730cd7fe0a/known/provider-return/proof.json",
+        "sha256": "234557d5d2f152c49de486decc8bbe0195b3ba37c6db88212c7bc25125b27896"
+      }
+    },
+    {
+      "mode": "lost-restore",
+      "passed": true,
+      "stage": "/private/tmp/family-governance345-qa-auth-resume343-d0e3e4a22a328547",
+      "elapsed_seconds": 149.581737708766,
+      "proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-d0e3e4a22a328547/proof.json",
+        "sha256": "c5c088524794af735c430d38919d934a442da83ffa0f0758670d724ac0d3bb1d"
+      },
+      "cleanup_complete": true,
+      "protected_containers_preserved": true,
+      "provider_proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-d0e3e4a22a328547/known/provider-return/proof.json",
+        "sha256": "32176e34a3666f11fa072108a1ab20eaeec61d5298fc5e60bbb62f61a9365848"
+      }
+    },
+    {
+      "mode": "partial-runtime",
+      "passed": true,
+      "stage": "/private/tmp/family-governance345-qa-auth-resume343-2ea77b7d2f6bd974",
+      "elapsed_seconds": 133.13028725003824,
+      "proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-2ea77b7d2f6bd974/proof.json",
+        "sha256": "8f53dc3f5e4848f2e591ac5b0ce407cd178aa608aba5041a5087eb3e86170975"
+      },
+      "cleanup_complete": true,
+      "protected_containers_preserved": true,
+      "provider_proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-2ea77b7d2f6bd974/known/provider-return/proof.json",
+        "sha256": "9584f3db1337c9c0d5d34e165992ee6b3f16b544f18a1cb4aa44e3490777077f"
+      }
+    }
+  ],
+  "entry": "recovered20-v9",
+  "retained_and_public_version": 9,
+  "dispatcher_version": 19,
+  "raw_provider_image_matches_sealed_normal_return": true,
+  "five_retained_uploads_forbidden": true,
+  "raw_timestamps_preserved": true,
+  "legacy_v3_v5_v7_guards_preserved": true,
+  "max_read_workers": 3,
+  "readback_protocol": "metadata/body/metadata",
+  "source_read_performance": {
+    "path": "/private/tmp/family-v9-source-runway-a8745cfa0439/source-read-performance.json",
+    "sha256": "ac4aa84fefc587d127dc97c27ed0abc02b1888db24ab0a864df5010cd9bf351c"
+  },
+  "all_timing_guards_unchanged": true,
+  "source_private_scan": {
+    "path": "/private/tmp/family-v9-source-runway-a8745cfa0439/code-scan-verification.json",
+    "sha256": "4a76769391d55ae2da3170e288fc88db7898e3ace29b9c651b5a45a67f17a469"
+  },
+  "recovery_freshness": {
+    "path": "/private/tmp/family-current343-recovered9-0148b8e029d1/recovery-freshness.json",
+    "sha256": "de39106740a1d1653cc25c50661c834ec0cd9bf9efd851e2e60093531dae6e5c"
+  },
+  "candidate": {
+    "path": "/private/tmp/family-current343-recovered9-0148b8e029d1/frozen-artifact-verification.json",
+    "sha256": "77242673fa8eea00fa97c3e147bdb3b9a603cc7365a5288a3cde2515ed2fc92e"
+  },
+  "compatibility": {
+    "path": "/private/tmp/family-current343-recovered9-0148b8e029d1/compatibility-recovery.json",
+    "sha256": "4fc97554aca822edb1feaca3dd564b184acbaa7d52608337157a5d464138a1f9"
+  },
+  "private_stage": "/private/tmp/family-current343-recovered9-0148b8e029d1",
+  "actual_hosted_product_flows": 0,
+  "hosted_configuration_changes": 0,
+  "source_published": false,
+  "production_activation": false,
+  "execution_ready": false,
+  "next": "B05d3c4c2b: bind the qualified recovered20-v9 entry and unchanged3863-asset candidate to one fresh action/nonce/process and append its exact private source/test/proof packet to the already approved drive. Require current owner/Auth, native/provider/Cloudflare/health facts, at least1800 seconds of existing Cloudflare grant runway, and the saved recovery within its original six-hour server-snapshot limit. Run one new four-cohort/fourteen-flow protected-preview original. Preserve40/60 API/re-pause budgets,600/300/120 original/credential/independent-return limits and the100-second SQL opening reserve. Never reuse a consumed original or replay an uncertain write. Verify normal service, prior-preview restoration and complete QA retirement before source publication or production activation. TREK v5.2.2 stays deferred."
+}

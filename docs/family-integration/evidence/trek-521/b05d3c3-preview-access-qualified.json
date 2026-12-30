@@ -1,0 +1,181 @@
+{
+  "format": "family.b05d3c3-preview-access-qualified.v1",
+  "unit": "B05d3c3",
+  "status": "in_progress",
+  "unit_complete": false,
+  "Access_rehearsal_qualified": true,
+  "current_schema_QA_Auth_retirement_binding_pending": true,
+  "source_commit": "9877fe9f2700db67acf200c0bfdc337460dc1726",
+  "guard_source_sha256": {
+    "scripts/backend/governance345_qa_access.py": "6b1fa9ac21a73c831472444f4f0ae30333f2c731c4c2a2c3150f737c4af46319",
+    "scripts/backend/governance345_qa_access.test.py": "fdd425d448f7e42cdbe7ac1d46d7c1fed234c79a6a2f7381ca1b2b1eeed2e2e9"
+  },
+  "earlier_readiness": "docs/family-integration/evidence/trek-521/b05d3c3-qa-access-readiness.json",
+  "earlier_Wrangler_refusal": "docs/family-integration/evidence/trek-521/b05d3c3-qa-access-attempt.json",
+  "authorization": {
+    "earlier_rehearsal_go_ahead_retained": true,
+    "new_OAuth_or_management_grant": false,
+    "new_personal_sign_in": false,
+    "existing_encrypted_cf_profile_reused": true,
+    "expected_account_verified": true,
+    "existing_Access_read_write_scopes_verified": true,
+    "original_Wrangler_credential_unchanged": true,
+    "CLI": "cf@1.1.0",
+    "CLI_install": "isolated temporary prefix; lifecycle scripts disabled; website pinned dependencies unchanged",
+    "CLI_package_integrity": "sha512-c271h/ZYq/icFbb2SieCNHlY17VQWrMXHntX8lYyMTvGpL04E6MS29wRGYoq4Jm1VObW/xFMGM18a9Yp+MIgQA==",
+    "telemetry_disabled": true
+  },
+  "verification": {
+    "guard_tests": 16,
+    "staging_regression_tests": 14,
+    "exact_HTTPS_descriptor_checks": [
+      {
+        "cohort": "preview",
+        "path": "/family-build.json",
+        "status": 200,
+        "sha256": "661399ed81e650429e44d24ff5806a15eb52a04af51938dd3f34bbba74c492b9",
+        "exact_bytes": true,
+        "no_service_cookie": true,
+        "readiness_polls": 7,
+        "other_cookie_names": []
+      },
+      {
+        "cohort": "preview",
+        "path": "/family-map-profile.json",
+        "status": 200,
+        "sha256": "13a0a3aaa1585800af11f3ce0b9b79ad1f6ba532c4b26a3093737187713263c7",
+        "exact_bytes": true,
+        "no_service_cookie": true,
+        "readiness_polls": 1,
+        "other_cookie_names": []
+      },
+      {
+        "cohort": "production",
+        "path": "/family-build.json",
+        "status": 200,
+        "sha256": "c86f2b692e8e16f9cd281132415ca33bfb30737dfc89dfbc60d4aae849855a74",
+        "exact_bytes": true,
+        "no_service_cookie": true,
+        "readiness_polls": 1,
+        "other_cookie_names": []
+      },
+      {
+        "cohort": "production",
+        "path": "/family-map-profile.json",
+        "status": 200,
+        "sha256": "13a0a3aaa1585800af11f3ce0b9b79ad1f6ba532c4b26a3093737187713263c7",
+        "exact_bytes": true,
+        "no_service_cookie": true,
+        "readiness_polls": 1,
+        "other_cookie_names": []
+      },
+      {
+        "cohort": "recovery",
+        "path": "/family-build.json",
+        "status": 200,
+        "sha256": "55b74bc0c54f11f8e3cfaf742aba75e95738c263bbd575e4e19930876c845514",
+        "exact_bytes": true,
+        "no_service_cookie": true,
+        "readiness_polls": 1,
+        "other_cookie_names": []
+      },
+      {
+        "cohort": "recovery",
+        "path": "/family-map-profile.json",
+        "status": 200,
+        "sha256": "13a0a3aaa1585800af11f3ce0b9b79ad1f6ba532c4b26a3093737187713263c7",
+        "exact_bytes": true,
+        "no_service_cookie": true,
+        "readiness_polls": 1,
+        "other_cookie_names": []
+      }
+    ],
+    "token_lifetime_seconds": 3600.0,
+    "unattached_token_refused_status": 401,
+    "successful_replies_have_no_Set_Cookie": true,
+    "transport_retries": 0,
+    "mutation_retries": 0,
+    "finite_readiness_polling": {
+      "interval_seconds": 2,
+      "initial_statuses": [
+        401,
+        401,
+        401,
+        401,
+        401,
+        401,
+        200
+      ],
+      "polling_deadline_seconds": 60,
+      "per_request_transport_max_seconds": 15,
+      "deadline_checked_after_each_reply": true
+    },
+    "retirement": {
+      "owned_tokens_deleted": 1,
+      "order": [
+        "detach_policies",
+        "delete_policies",
+        "delete_token"
+      ],
+      "former_token_refused_all_three": true,
+      "empty_token_inventory": true,
+      "empty_reusable_policy_inventory": true,
+      "both_owner_policies_exact": true,
+      "all_unrelated_application_settings_exact": true,
+      "anonymous_previews_challenged": true,
+      "live_deployments_unchanged": true
+    }
+  },
+  "first_run": {
+    "qualified": false,
+    "path": "/private/tmp/family345-access-rehearsal-2bf300b2bebb5e82",
+    "proof_sha256": "86ad25ff62e6642b42fa1edfcb64a1e2bcec4d1f5f86ddbfb1008a12d7d2e6c9",
+    "initial_descriptor_reply_not_recorded": true,
+    "deletion_error": "Cloudflare400/code12139 service_token_in_use: references must be removed before token deletion",
+    "cleanup_rescue_proof_sha256": "c3c5c93750cd3f0622f7cc06cc9ebe9098f21b26aa6c41b89200b9bd17bcef8d",
+    "cleanup_complete": true,
+    "original_failure_and_source_preserved": true
+  },
+  "scope": {
+    "live_deployments_changed": false,
+    "all_three345_versions_inactive": true,
+    "temporary_token_creations_across_both_runs": 2,
+    "temporary_policy_creations_across_both_runs": 4,
+    "remaining_tokens": 0,
+    "remaining_reusable_policies": 0,
+    "both_owner_policies_and_unrelated_app_settings_restored_exactly": true,
+    "application_generated_updated_at_excluded_from_exact_comparison": true,
+    "Supabase_schema_after": 306,
+    "latest_migration_after": "20261209113353",
+    "QA_disabled_after": true,
+    "QA_sessions_after": 0,
+    "Supabase_changes": 0,
+    "Edge_updates": 0,
+    "Worker_uploads": 0,
+    "source_publication": false,
+    "backup_drive_changed": false
+  },
+  "qualified_harness_snapshot": {
+    "path": "docs/family-integration/evidence/trek-521/source/b05d3c3-preview-access-qualified.py.txt",
+    "sha256": "a580ca2d6164aca4a8c73870cf77c62494c77736168ac71943034fdab0b051e9",
+    "reference_only": true,
+    "environment_bound_rehearsal_not_production_execution_adapter": true
+  },
+  "private_proof": {
+    "path": "/private/tmp/family345-access-rehearsal-058cc17b99b01f7e/proof.json",
+    "sha256": "cf5390349d9625523832647dc380838512dc7936ea7b152dc5aa9fa57270817e",
+    "source_scan_sha256": "7192fa9d6f1bf6583a680e49b8fcd8b354c1c01795e0fd8350a23d63341e842e"
+  },
+  "limits": [
+    "This qualifies temporary Access, six exact static descriptors and cleanup; it is not full-site browser/product acceptance.",
+    "No QA Auth activation, password/MFA reset, managed JWT acceptance, Supabase change, production rollout or physical/native device test occurred.",
+    "B05d3c3 remains incomplete for source-bound current306/343/345 QA Auth and retirement handoffs. Historical249-only admission/retirement assertions cannot be reused unchanged.",
+    "Fresh active one-hour access must be issued for later accepted QA; all service credentials used here are retired.",
+    "The first run is retained as unqualified. Successful final replies satisfy the original no-cookie requirement; the diagnostic observer distinguishes service cookies without relying on a relaxed successful outcome."
+  ],
+  "provider_blocker_resolved": true,
+  "approval_pending": false,
+  "execution_ready": false,
+  "hosted_product_acceptance": false,
+  "user_outside_chat_action_needed": false
+}

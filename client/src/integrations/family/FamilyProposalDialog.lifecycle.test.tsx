@@ -12,6 +12,11 @@ const mocks = vi.hoisted(() => ({
   invalidate: vi.fn<(id: string) => void>(),
   list: vi.fn<(family: string) => Promise<OpenTripProposal[]>>(),
 }));
+vi.mock('./FamilyTripMetadataEditor', () => ({
+  FamilyTripMetadataDialog: ({ tripId, phone }: { tripId: number; phone?: boolean }) => (
+    <div role="dialog" aria-label="Reviewed trip details" data-trip-id={tripId} data-phone={Boolean(phone)} />
+  ),
+}));
 vi.mock('./repository', () => ({
   familyAuthStore: (select: (state: typeof mocks.auth) => unknown) => select(mocks.auth),
   familyFrontend: { tripUuid: mocks.tripUuid, invalidate: mocks.invalidate },
@@ -38,14 +43,14 @@ vi.mock('./legacy/components/Trips/FamilyProposeTripModal', () => ({
     const [notes, setNotes] = useState('');
     return (
       <>
-      <button onClick={() => onSubmitted(editingTripId ?? tripA, Boolean(editingTripId))}>Submit proposal</button>
-      <input
-        aria-label="proposal notes"
-        data-trip={editingTripId}
-        data-proposal={editingProposalId}
-        value={notes}
-        onChange={(e) => setNotes(e.currentTarget.value)}
-      />
+        <button onClick={() => onSubmitted(editingTripId ?? tripA, Boolean(editingTripId))}>Submit proposal</button>
+        <input
+          aria-label="proposal notes"
+          data-trip={editingTripId}
+          data-proposal={editingProposalId}
+          value={notes}
+          onChange={(e) => setNotes(e.currentTarget.value)}
+        />
       </>
     );
   },
@@ -100,6 +105,7 @@ function retire(view: ReturnType<typeof render>, mode: RetireMode, onClose: () =
   );
 }
 beforeEach(() => {
+  vi.stubEnv('VITE_FAMILY_TRIP_METADATA_EDITOR_QUALIFICATION', '');
   mocks.auth = { familyId: 'family-a', personId: 'person-a' };
   mocks.t = (key) => 'en:' + key;
   mocks.error.mockReset();
@@ -107,7 +113,10 @@ beforeEach(() => {
   mocks.list.mockReset().mockResolvedValue([]);
   mocks.invalidate.mockReset();
 });
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.unstubAllEnvs();
+});
 
 describe('proposal opening read lifecycle', () => {
   it.each(['published', 'failure'] as const)(
@@ -209,20 +218,26 @@ describe('proposal opening read lifecycle', () => {
   });
 });
 
-
 describe('confirmed proposal dashboard refresh', () => {
   it.each(['create', 'edit', 'vote'] as const)(
-    'retires the pre-save Family list before announcing the confirmed %s result', async kind => {
-      if (kind !== 'create') mocks.list.mockResolvedValue([
-        { ...proposal(), proposedByPersonId: kind === 'vote' ? 'another-person' : 'person-a' },
-      ]);
+    'retires the pre-save Family list before announcing the confirmed %s result',
+    async (kind) => {
+      if (kind !== 'create')
+        mocks.list.mockResolvedValue([
+          { ...proposal(), proposedByPersonId: kind === 'vote' ? 'another-person' : 'person-a' },
+        ]);
       const onClose = vi.fn();
       // Capture at dispatch time without throwing inside a DOM listener.
-      const changed = vi.fn(() => ({ invalidated: [...mocks.invalidate.mock.calls], closed: onClose.mock.calls.length }));
+      const changed = vi.fn(() => ({
+        invalidated: [...mocks.invalidate.mock.calls],
+        closed: onClose.mock.calls.length,
+      }));
       window.addEventListener('family:trips-changed', changed);
       try {
         render(<FamilyProposalDialog open trip={kind === 'create' ? null : { id: 11 }} onClose={onClose} />);
-        fireEvent.click(await screen.findByRole('button', { name: kind === 'vote' ? 'Accept proposal' : 'Submit proposal' }));
+        fireEvent.click(
+          await screen.findByRole('button', { name: kind === 'vote' ? 'Accept proposal' : 'Submit proposal' })
+        );
         expect(changed).toHaveBeenCalledOnce();
         expect(changed.mock.results[0].value).toEqual({ invalidated: [[tripA]], closed: 0 });
         expect(mocks.invalidate).toHaveBeenCalledExactlyOnceWith(tripA);
@@ -234,9 +249,9 @@ describe('confirmed proposal dashboard refresh', () => {
   );
 });
 
-
 it('starts a fresh actual Family repository read after submission while old enrichment is pending', async () => {
-  const { FamilyFrontendRepository, familyReaders } = await vi.importActual<typeof import('./repository')>('./repository');
+  const { FamilyFrontendRepository, familyReaders } =
+    await vi.importActual<typeof import('./repository')>('./repository');
   const session = {
     userId: '10000000-0000-4000-8000-000000000001',
     personId: '10000000-0000-4000-8000-000000000002',
@@ -244,17 +259,22 @@ it('starts a fresh actual Family repository read after submission while old enri
     user: { username: 'Fixture', email: 'fixture@example.invalid', avatar_url: null, created_at: '2026-01-01' },
   };
   type List = Awaited<ReturnType<typeof familyReaders.trips.listFamilyTrips>>;
-  const old = deferred<List>(), fresh = deferred<List>();
+  const old = deferred<List>(),
+    fresh = deferred<List>();
   const list = vi.fn().mockReturnValueOnce(old.promise).mockReturnValueOnce(fresh.promise);
-  const repo = new FamilyFrontendRepository(async () => session,
+  const repo = new FamilyFrontendRepository(
+    async () => session,
     { ...familyReaders, trips: { ...familyReaders.trips, listFamilyTrips: list } },
-    () => ({ source: 'https://fixture.invalid', ...session }));
-  mocks.invalidate.mockImplementation(id => repo.invalidate(id));
+    () => ({ source: 'https://fixture.invalid', ...session })
+  );
+  mocks.invalidate.mockImplementation((id) => repo.invalidate(id));
   const first = repo.listTrips();
   const retired = expect(first).rejects.toMatchObject({ status: 409, code: 'stale_read' });
   await waitFor(() => expect(list).toHaveBeenCalledOnce());
   let replacement: ReturnType<typeof repo.listTrips> | undefined;
-  const refresh = () => { replacement = repo.listTrips(); };
+  const refresh = () => {
+    replacement = repo.listTrips();
+  };
   window.addEventListener('family:trips-changed', refresh);
   try {
     render(<FamilyProposalDialog open trip={null} onClose={vi.fn()} />);
@@ -262,11 +282,24 @@ it('starts a fresh actual Family repository read after submission while old enri
     await waitFor(() => expect(list).toHaveBeenCalledTimes(2));
     old.resolve({ trips: [], archivedTrips: [] });
     await retired;
-    fresh.resolve({ trips: [{
-      id: tripA, family_id: session.familyId, title: 'Confirmed proposal', description: null,
-      start_date: null, end_date: null, cover_image: null, is_archived: 0,
-      currency: 'USD', reminder_days: 3, status: 'planned',
-    }], archivedTrips: [] });
+    fresh.resolve({
+      trips: [
+        {
+          id: tripA,
+          family_id: session.familyId,
+          title: 'Confirmed proposal',
+          description: null,
+          start_date: null,
+          end_date: null,
+          cover_image: null,
+          is_archived: 0,
+          currency: 'USD',
+          reminder_days: 3,
+          status: 'planned',
+        },
+      ],
+      archivedTrips: [],
+    });
     expect((await replacement)?.trips[0]).toMatchObject({ title: 'Confirmed proposal', family_uuid: tripA });
     expect(list).toHaveBeenCalledTimes(2);
   } finally {
@@ -274,4 +307,30 @@ it('starts a fresh actual Family repository read after submission while old enri
     old.resolve({ trips: [], archivedTrips: [] });
     fresh.resolve({ trips: [], archivedTrips: [] });
   }
+});
+
+it.each([true, false])('routes published trips to the selected metadata editor, desktop=%s', async (desktop) => {
+  vi.stubEnv('VITE_FAMILY_TRIP_METADATA_EDITOR_QUALIFICATION', 'local-reviewed-v1');
+  const close = vi.fn();
+  const view = render(<FamilyProposalDialog open trip={{ id: 11 }} wideCreate={desktop} onClose={close} />);
+  const editor = await screen.findByRole('dialog', { name: 'Reviewed trip details' });
+  expect(editor).toHaveAttribute('data-trip-id', '11');
+  expect(editor).toHaveAttribute('data-phone', String(!desktop));
+  expect(mocks.error).not.toHaveBeenCalled();
+  expect(close).not.toHaveBeenCalled();
+  view.rerender(<FamilyProposalDialog open={false} trip={{ id: 11 }} wideCreate={desktop} onClose={close} />);
+  expect(screen.queryByRole('dialog', { name: 'Reviewed trip details' })).not.toBeInTheDocument();
+});
+it('keeps proposals on their existing route when the metadata editor is selected', async () => {
+  vi.stubEnv('VITE_FAMILY_TRIP_METADATA_EDITOR_QUALIFICATION', 'local-reviewed-v1');
+  mocks.list.mockResolvedValue([proposal()]);
+  render(<FamilyProposalDialog open trip={{ id: 11 }} onClose={vi.fn()} />);
+  await screen.findByLabelText('proposal notes');
+  expect(screen.queryByRole('dialog', { name: 'Reviewed trip details' })).not.toBeInTheDocument();
+});
+it('selected but unsupported editor cannot fall back to the old published-trip route', async () => {
+  vi.stubEnv('VITE_FAMILY_TRIP_METADATA_EDITOR_QUALIFICATION', 'future');
+  render(<FamilyProposalDialog open trip={{ id: 11 }} onClose={vi.fn()} />);
+  await screen.findByRole('dialog', { name: 'Reviewed trip details' });
+  expect(mocks.error).not.toHaveBeenCalled();
 });

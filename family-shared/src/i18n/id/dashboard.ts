@@ -1,6 +1,8 @@
 import type { TranslationStrings } from '../types';
 
 const dashboard: TranslationStrings = {
+  'dashboard.confirm.copy.guest.people':
+    'Anggota keluarga tetap terhubung. Setiap tamu disalin terpisah untuk perjalanan baru. Kehadiran dan pelancong dalam pemesanan tetap dipertahankan.',
   'dashboard.confirm.copy.removal.omits':
     'Penugasan pribadi, tanda terima, pembayaran, rute perjalanan darat, tur, dan Jurnal.',
   'dashboard.confirm.copy.removal.history':

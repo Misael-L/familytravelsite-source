@@ -6,24 +6,61 @@ import {
 } from '@family/backend/lib/exports/expenseRemovalExport';
 import { readFamilyRemovalCopyCancellationExportDocument } from '@family/backend/lib/exports/removalCopyCancellationExport';
 import { readFamilyRemovalCopyExportDocument } from '@family/backend/lib/exports/removalCopyExport';
+import { readFamilyTripLifecycleExportDocument } from '@family/backend/lib/exports/tripLifecycleExport';
+import { getSupabaseUrl } from '@family/backend/supabase/env';
 import {
   checkedBookingLifecycleExportJob,
+  checkedNewTripExportJob,
+  checkedPhotoTrackingExportJob,
   checkedRemovalCopyCancellationExportJob,
   checkedRemovalCopyExportJob,
   checkedRemovalExportJob,
+  checkedTripExternalCoverExportJob,
+  checkedTripIdentityExportJob,
+  checkedTripInvitationExportJob,
+  checkedTripLifecycleExportJob,
+  checkedTripLinkExportJob,
+  checkedTripMetadataExportJob,
   createBookingLifecycleExportTransport,
   createExpenseRemovalExportTransport,
+  createNewTripExportReadTransport,
+  createPhotoTrackingExportTransport,
   createRemovalCopyCancellationExportTransport,
   createRemovalCopyExportTransport,
+  createTripExternalCoverExportTransport,
+  createTripIdentityExportTransport,
+  createTripInvitationExportTransport,
+  createTripLifecycleExportTransport,
+  createTripLinkExportTransport,
+  createTripMetadataExportTransport,
 } from '@family/backend/supabase/expenseRemovalExportRpc';
 import type { FamilyExportJob } from '@family/backend/supabase/familyExport';
 import { withFamilyOperationContext } from '@family/backend/supabase/operationContext';
 import { isNativeApp } from '../../native/platform';
 import { isEffectivelyOffline } from '../../sync/networkMode';
 import { costsQualificationEnabled } from './completeCostsProfile';
+import {
+  tripGovernanceHostedProfileSelected,
+  tripGovernanceQualificationEnabled,
+} from './completeTripGovernanceProfile';
 import { expenseFxRecoveryQualificationEnabled } from './expenseFxQualification';
-const failure = () =>
-  Error('The removal-history export changed or is unavailable. Refresh Family exports before continuing.');
+import { photoTrackingExportRequestQualified, photoTrackingExportSelected } from './photoTrackingExportQualification';
+import { tripExternalCoverExportRequestQualified } from './tripExternalCoverExportQualification';
+import { readFamilyTripIdentityExportDocument } from './tripIdentityExport';
+import { readFamilyTripInvitationExportDocument } from './tripInvitationExport';
+import { tripLifecycleExportQualified } from './tripLifecycleExportQualification';
+import {
+  readFamilyNewTripExportDocument,
+  readFamilyPhotoTrackingExportDocument,
+  readFamilyTripExternalCoverExportDocument,
+  readFamilyTripLinkExportDocument,
+} from './tripLinkExport';
+import { tripLinkExportReadQualified, tripLinkExportRequestQualified } from './tripLinkExportQualification';
+import { readFamilyTripMetadataExportDocument } from './tripMetadataExport';
+import { tripInvitationExportRequestQualified, tripInvitationExportSelected } from './tripSharingQualification';
+export const familyPhotoTrackingExportSelected = photoTrackingExportSelected;
+export const familyPhotoTrackingExportRequestEnabled = photoTrackingExportRequestQualified;
+const failure = () => Error('The Family export changed or is unavailable. Refresh Family exports before continuing.');
 /** Request opt-in selects the latest qualified web cohort or its separate local qualification. Downloading an existing job
  * does not depend on command admission or the current request qualification. */
 export const familyRemovalExportRequestEnabled = () =>
@@ -44,20 +81,70 @@ export const familyBookingLifecycleExportRequestEnabled = () =>
       expenseFxRecoveryQualificationEnabled() &&
       import.meta.env.VITE_FAMILY_BOOKING_LIFECYCLE_EXPORT_QUALIFICATION === 'local-preserve-v17'
   );
-const ownerFor = (current: () => boolean, request = false, version: 14 | 15 | 16 | 17 = 14) => ({
+export const familyTripLifecycleExportRequestEnabled = tripLifecycleExportQualified;
+/** Selection is separate from admission: an invalid selected19 profile cannot
+ * silently queue an older export. Hosted and local qualification remain separate. */
+export const familyTripIdentityExportSelected = () =>
+  tripGovernanceHostedProfileSelected() || !!import.meta.env.VITE_FAMILY_TRIP_IDENTITY_EXPORT_QUALIFICATION;
+export const familyTripIdentityExportRequestEnabled = () =>
+  tripGovernanceQualificationEnabled(
+    () =>
+      !isNativeApp() &&
+      getSupabaseUrl() === 'http://127.0.0.1:58071' &&
+      import.meta.env.VITE_FAMILY_TRIP_IDENTITY_EXPORT_QUALIFICATION === 'local-preserve-v19' &&
+      expenseFxRecoveryQualificationEnabled()
+  );
+/** A selected but unqualified20 request refuses before Auth/I/O. No downgrade. */
+export const familyTripMetadataExportSelected = () =>
+  tripGovernanceHostedProfileSelected() || !!import.meta.env.VITE_FAMILY_TRIP_METADATA_EXPORT_QUALIFICATION;
+export const familyTripMetadataExportRequestEnabled = () =>
+  tripGovernanceQualificationEnabled(
+    () =>
+      !isNativeApp() &&
+      getSupabaseUrl() === 'http://127.0.0.1:58071' &&
+      import.meta.env.VITE_FAMILY_TRIP_METADATA_EXPORT_QUALIFICATION === 'local-preserve-v20' &&
+      expenseFxRecoveryQualificationEnabled()
+  );
+export const familyTripLinkExportSelected = () =>
+  tripGovernanceHostedProfileSelected() || !!import.meta.env.VITE_FAMILY_TRIP_LINK_EXPORT_QUALIFICATION;
+export const familyTripLinkExportRequestEnabled = tripLinkExportRequestQualified;
+export const familyTripExternalCoverExportSelected = () =>
+  tripGovernanceHostedProfileSelected() || !!import.meta.env.VITE_FAMILY_TRIP_EXTERNAL_COVER_EXPORT_QUALIFICATION;
+export const familyTripExternalCoverExportRequestEnabled = tripExternalCoverExportRequestQualified;
+const ownerFor = (
+  current: () => boolean,
+  request = false,
+  version: 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 = 14
+) => ({
   assertCurrent() {
     if (
       !current() ||
       isNativeApp() ||
       isEffectivelyOffline() ||
       (request &&
-        !(version === 17
-          ? familyBookingLifecycleExportRequestEnabled()
-          : version === 16
-            ? familyRemovalCopyCancellationExportRequestEnabled()
-            : version === 15
-              ? familyRemovalCopyExportRequestEnabled()
-              : familyRemovalExportRequestEnabled()))
+        !(version === 25
+          ? tripInvitationExportRequestQualified()
+          : version === 24
+            ? familyPhotoTrackingExportRequestEnabled()
+            : version === 23
+              ? false
+              : version === 22
+                ? familyTripExternalCoverExportRequestEnabled()
+                : version === 21
+                  ? familyTripLinkExportRequestEnabled()
+                  : version === 20
+                    ? familyTripMetadataExportRequestEnabled()
+                    : version === 19
+                      ? familyTripIdentityExportRequestEnabled()
+                      : version === 18
+                        ? familyTripLifecycleExportRequestEnabled()
+                        : version === 17
+                          ? familyBookingLifecycleExportRequestEnabled()
+                          : version === 16
+                            ? familyRemovalCopyCancellationExportRequestEnabled()
+                            : version === 15
+                              ? familyRemovalCopyExportRequestEnabled()
+                              : familyRemovalExportRequestEnabled()))
     )
       throw failure();
   },
@@ -145,27 +232,60 @@ async function downloadHistoryExport(
   familyId: string,
   rawJob: FamilyExportJob,
   current: () => boolean,
-  version: 14 | 15 | 16 | 17
+  version: 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25
 ) {
   expenseId(familyId);
+  if (version >= 19 && !tripLinkExportReadQualified()) throw failure();
   const owner = ownerFor(current),
     job =
-      version === 17
-        ? checkedBookingLifecycleExportJob(rawJob)
-        : version === 16
-          ? checkedRemovalCopyCancellationExportJob(rawJob)
-          : version === 15
-            ? checkedRemovalCopyExportJob(rawJob)
-            : checkedRemovalExportJob(rawJob);
+      version === 25
+        ? checkedTripInvitationExportJob(rawJob)
+        : version === 24
+          ? checkedPhotoTrackingExportJob(rawJob)
+          : version === 23
+            ? checkedNewTripExportJob(rawJob)
+            : version === 22
+              ? checkedTripExternalCoverExportJob(rawJob)
+              : version === 21
+                ? checkedTripLinkExportJob(rawJob)
+                : version === 20
+                  ? checkedTripMetadataExportJob(rawJob)
+                  : version === 19
+                    ? checkedTripIdentityExportJob(rawJob)
+                    : version === 18
+                      ? checkedTripLifecycleExportJob(rawJob)
+                      : version === 17
+                        ? checkedBookingLifecycleExportJob(rawJob)
+                        : version === 16
+                          ? checkedRemovalCopyCancellationExportJob(rawJob)
+                          : version === 15
+                            ? checkedRemovalCopyExportJob(rawJob)
+                            : checkedRemovalExportJob(rawJob);
   owner.assertCurrent();
   const result = await withFamilyOperationContext(owner, () =>
-    (version === 17
-      ? createBookingLifecycleExportTransport()
-      : version === 16
-        ? createRemovalCopyCancellationExportTransport()
-        : version === 15
-          ? createRemovalCopyExportTransport()
-          : createExpenseRemovalExportTransport()
+    (version === 25
+      ? createTripInvitationExportTransport()
+      : version === 24
+        ? createPhotoTrackingExportTransport()
+        : version === 23
+          ? createNewTripExportReadTransport()
+          : version === 22
+            ? createTripExternalCoverExportTransport()
+            : version === 21
+              ? createTripLinkExportTransport()
+              : version === 20
+                ? createTripMetadataExportTransport()
+                : version === 19
+                  ? createTripIdentityExportTransport()
+                  : version === 18
+                    ? createTripLifecycleExportTransport()
+                    : version === 17
+                      ? createBookingLifecycleExportTransport()
+                      : version === 16
+                        ? createRemovalCopyCancellationExportTransport()
+                        : version === 15
+                          ? createRemovalCopyExportTransport()
+                          : createExpenseRemovalExportTransport()
     ).readArtifact(familyId, job, async (artifact, readOwner) => {
       const check = () => {
         owner.assertCurrent();
@@ -186,13 +306,29 @@ async function downloadHistoryExport(
       if (hash !== artifact.sha256) throw failure();
       const text = new TextDecoder('utf-8', { fatal: true }).decode(bytes),
         document =
-          version === 17
-            ? readFamilyBookingLifecycleExportDocument(text)
-            : version === 16
-              ? readFamilyRemovalCopyCancellationExportDocument(text)
-              : version === 15
-                ? readFamilyRemovalCopyExportDocument(text)
-                : readFamilyExpenseRemovalExportDocument(text);
+          version === 25
+            ? await readFamilyTripInvitationExportDocument(text)
+            : version === 24
+              ? await readFamilyPhotoTrackingExportDocument(text)
+              : version === 23
+                ? await readFamilyNewTripExportDocument(text)
+                : version === 22
+                  ? await readFamilyTripExternalCoverExportDocument(text)
+                  : version === 21
+                    ? await readFamilyTripLinkExportDocument(text)
+                    : version === 20
+                      ? await readFamilyTripMetadataExportDocument(text)
+                      : version === 19
+                        ? readFamilyTripIdentityExportDocument(text)
+                        : version === 18
+                          ? readFamilyTripLifecycleExportDocument(text)
+                          : version === 17
+                            ? readFamilyBookingLifecycleExportDocument(text)
+                            : version === 16
+                              ? readFamilyRemovalCopyCancellationExportDocument(text)
+                              : version === 15
+                                ? readFamilyRemovalCopyExportDocument(text)
+                                : readFamilyExpenseRemovalExportDocument(text);
       check();
       if (
         document.snapshot.family_id !== familyId ||
@@ -243,4 +379,81 @@ export function downloadFamilyBookingLifecycleExport(
   current: () => boolean
 ) {
   return downloadHistoryExport(familyId, rawJob, current, 17);
+}
+
+export function requestFamilyTripLifecycleExport(familyId: string, current: () => boolean): Promise<FamilyExportJob> {
+  expenseId(familyId);
+  const owner = ownerFor(current, true, 18);
+  owner.assertCurrent();
+  return withFamilyOperationContext(owner, () => createTripLifecycleExportTransport().request(familyId));
+}
+export function downloadFamilyTripLifecycleExport(familyId: string, job: FamilyExportJob, current: () => boolean) {
+  return downloadHistoryExport(familyId, job, current, 18);
+}
+
+export function requestFamilyTripIdentityExport(familyId: string, current: () => boolean): Promise<FamilyExportJob> {
+  expenseId(familyId);
+  const owner = ownerFor(current, true, 19);
+  owner.assertCurrent();
+  return withFamilyOperationContext(owner, () => createTripIdentityExportTransport().request(familyId));
+}
+export function downloadFamilyTripIdentityExport(familyId: string, job: FamilyExportJob, current: () => boolean) {
+  return downloadHistoryExport(familyId, job, current, 19);
+}
+
+export function requestFamilyTripMetadataExport(familyId: string, current: () => boolean): Promise<FamilyExportJob> {
+  expenseId(familyId);
+  const owner = ownerFor(current, true, 20);
+  owner.assertCurrent();
+  return withFamilyOperationContext(owner, () => createTripMetadataExportTransport().request(familyId));
+}
+export function downloadFamilyTripMetadataExport(familyId: string, job: FamilyExportJob, current: () => boolean) {
+  return downloadHistoryExport(familyId, job, current, 20);
+}
+
+export function requestFamilyTripLinkExport(familyId: string, current: () => boolean): Promise<FamilyExportJob> {
+  expenseId(familyId);
+  const owner = ownerFor(current, true, 21);
+  owner.assertCurrent();
+  return withFamilyOperationContext(owner, () => createTripLinkExportTransport().request(familyId));
+}
+export function downloadFamilyTripLinkExport(familyId: string, job: FamilyExportJob, current: () => boolean) {
+  return downloadHistoryExport(familyId, job, current, 21);
+}
+
+export function requestFamilyTripExternalCoverExport(
+  familyId: string,
+  current: () => boolean
+): Promise<FamilyExportJob> {
+  expenseId(familyId);
+  const owner = ownerFor(current, true, 22);
+  owner.assertCurrent();
+  return withFamilyOperationContext(owner, () => createTripExternalCoverExportTransport().request(familyId));
+}
+export function downloadFamilyTripExternalCoverExport(familyId: string, job: FamilyExportJob, current: () => boolean) {
+  return downloadHistoryExport(familyId, job, current, 22);
+}
+
+export function requestFamilyPhotoTrackingExport(familyId: string, current: () => boolean): Promise<FamilyExportJob> {
+  expenseId(familyId);
+  const owner = ownerFor(current, true, 24);
+  owner.assertCurrent();
+  return withFamilyOperationContext(owner, () => createPhotoTrackingExportTransport().request(familyId));
+}
+export function downloadFamilyPhotoTrackingExport(familyId: string, job: FamilyExportJob, current: () => boolean) {
+  return downloadHistoryExport(familyId, job, current, 24);
+}
+export function downloadFamilyNewTripExport(familyId: string, job: FamilyExportJob, current: () => boolean) {
+  return downloadHistoryExport(familyId, job, current, 23);
+}
+
+export const familyTripInvitationExportSelected = tripInvitationExportSelected;
+export function requestFamilyTripInvitationExport(familyId: string, current: () => boolean): Promise<FamilyExportJob> {
+  expenseId(familyId);
+  const owner = ownerFor(current, true, 25);
+  owner.assertCurrent();
+  return withFamilyOperationContext(owner, () => createTripInvitationExportTransport().request(familyId));
+}
+export function downloadFamilyTripInvitationExport(familyId: string, job: FamilyExportJob, current: () => boolean) {
+  return downloadHistoryExport(familyId, job, current, 25);
 }

@@ -1,0 +1,159 @@
+{
+  "format": "family.b05d3c4c2b.cover-hooks345-local.v1",
+  "unit": "B05d3c4c2b",
+  "parent": "B05d3c4c2",
+  "unit_complete": false,
+  "component": "cover_four_session_driver_hooks",
+  "component_status": "local_tested",
+  "source_commit": "59b74b24a109a6adb754e90bb7ab1a98d4fcc5dc",
+  "date": "2026-12-12",
+  "verification": {
+    "focused_tests": 308,
+    "Python_tests": 208,
+    "Node_tests": 100,
+    "owned_browser_hook_checks": 46,
+    "owned_SQL_protocol_checks": 8,
+    "cover_ordered_sessions": 4,
+    "cover_native_reads": 6,
+    "unchanged_cover_session_normalizer_accepts_four_sessions": true,
+    "full_metadata_regression_browser_checks": 10,
+    "full_metadata_regression_integration_checks": 19,
+    "full_metadata_regression_schema345": true,
+    "full_metadata_regression_real_local_Auth_TOTP_REST_native_TLS": true,
+    "source_sha256": {
+      "client/scripts/check-trip-cover-app340-browser.mjs": "174d0263a9b938150fbbcbfd65980e6bd93c25d9a7c5b452e6b83c6b0748b2b6",
+      "scripts/backend/governance345_browser_hooks.mjs": "0a87e56bc11a30fd8fc27a02b1101de145831494156133f1c324281445564088",
+      "scripts/backend/governance345_browser_hooks.test.mjs": "11136c0f2bb0aca61cd310dc3a69ed2e2d7185048c0e8f3563256f1fbeadb111",
+      "supabase/tests/governance345_driver_hooks_qualification.mjs": "a437deb141e4ba342f72265792cc223143c68287c83b97fe4293be0f34417634",
+      "supabase/tests/governance345_driver_hooks_qualification.py": "de4bce980ea4be9e08904666d20d3cf215bec0fbda93fdebae90a78fdfe5dfb8"
+    },
+    "qualification_source_closure_sha256": {
+      "scripts/backend/governance345_metadata_readbacks.py": "d03c62250ffcdc69f28d44da6d2be885967337d84fab97300a1875c21afa5dd8",
+      "scripts/backend/governance345_native_sessions.py": "cccd02bb30a1c8f317ac193d659271ad715fa7cca2aef2a752ae62d2093a8eae",
+      "scripts/backend/psql_channel.py": "1154755d80c591710c714e04c1db7001397ceabbef9961d0cdd02e59bb32ec3c",
+      "scripts/backend/governance345_qa_auth.py": "9005d95134f64d0fce068fb1a889a42cafed66f9834a9490409839f37fe2ad6a",
+      "scripts/backend/release_admission.py": "01f03f4195140cb2265a12be5883ad0a320ca16de9faeccc357866bd15310327",
+      "scripts/backend/release_journal.py": "f53cd70b853143a00c90124317e09c605fb7d8b95cb43005ab7d71542ae7d009",
+      "scripts/family/channel_protocol.py": "b62d6222ac972b1bfec7e8955c9ebe549b801597fd365c34e3d4dae157e2f3e0",
+      "scripts/backend/governance345_product_people.py": "c3ce0802725f30080bd76230a2f5f8934bfdca5a0252fa668ca1c60adac6f406",
+      "scripts/backend/governance345_product_browser.py": "21b9816f112eef2b7da661acc9a9af00551b87c84a517698cdb5d6c0e2c6cbc9",
+      "scripts/backend/governance345_product_health.py": "2d5e17fe995169c260312508597c77994ed72358de265f55078187ca23029193",
+      "scripts/backend/governance345_reopen.py": "2d39bef279c1283581113221ce5c7d5791a80a9bf2bc24f369a370fc354aeee6",
+      "scripts/backend/governance345_transition.py": "2af6c35ff4493a70bc8b32ea5fc31e67ddc2ce48b164f6103901439799364885",
+      "scripts/backend/release249_catalog.py": "40245477db7cb5773514bef3baac008a2ddd90d01681ad2c9a3fbd4dae1fd019",
+      "scripts/backend/governance345_edges.py": "03affd848d802e505c09be46b1874dbca766f450c50f20b68614e5b18b28f037",
+      "supabase/migrations/20261209185057_family_trip_ownership_model.sql": "20a0f2b5d727a57163208e23937235698ecb9ac8c32b0f2dce331e45e0271161",
+      "scripts/backend/governance345_metadata_flow.py": "1369045eda2b5717c19c5b3973d94aa9c715f79a0696f7e94ec92e2655123a72",
+      "scripts/backend/governance345_metadata_flow.mjs": "c5aebaa2a87edc089c4d83d8e8ad92eea234c62d16fa72319bc3cb276703907e",
+      "scripts/backend/governance345_browser_hooks.mjs": "0a87e56bc11a30fd8fc27a02b1101de145831494156133f1c324281445564088",
+      "scripts/backend/governance345_managed_sessions.mjs": "f044bdc739e0765f89b34aba633a8fa4fc7287fb868de5bd248bb371a15073ac",
+      "scripts/backend/governance345_browser_transport.mjs": "3a3a114f107e3459b75be1110b4c5e368efb4d9ab8aba0475c3c829c4acbf1d5",
+      "client/scripts/check-governance-app343-browser.mjs": "e67301b6f051764345762f1b65f127df1409bf7c5f1791e6a2df07a7f3f2ae19",
+      "scripts/backend/governance345_browser_trace.py": "51d3a5a5d49d01ab34544df12e6fa16c8583dadc2b721b87b8db008d2efcd7fd",
+      "client/corePrimaryProfiles.json": "aeb5862c2ea8fa5356626ad41aa53749b4dcb1125ba3f336ffd273d868127acb",
+      "docs/family-integration/evidence/trek-521/b05d3c1-staged345-bindings.json": "9f47098af7cf24f345a4464702ea42296ace168ac9db45ef89ad4973592d3af6",
+      "client/scripts/check-trip-cover-app340-browser.mjs": "174d0263a9b938150fbbcbfd65980e6bd93c25d9a7c5b452e6b83c6b0748b2b6",
+      "supabase/tests/governance345_driver_hooks_qualification.py": "de4bce980ea4be9e08904666d20d3cf215bec0fbda93fdebae90a78fdfe5dfb8",
+      "supabase/tests/governance345_driver_hooks_qualification.mjs": "a437deb141e4ba342f72265792cc223143c68287c83b97fe4293be0f34417634"
+    },
+    "qualification": {
+      "path": "/private/tmp/family-governance345-managed-driver-b3708702eedd4636/qualification-proof.json",
+      "sha256": "12d2b178e3f4e4cc029725ff5d133ad0e7cce61fa2f9d5e8bc52aee7c413adf6"
+    },
+    "browser_hook_proof": {
+      "path": "/private/tmp/family-governance345-managed-driver-b3708702eedd4636/browser-hooks-proof.json",
+      "sha256": "5ce03de6a41bd0c27fc8518cf027423b945ab3752f3b528cac720f2b1292c76d"
+    },
+    "metadata_regression": {
+      "path": "/private/tmp/family-governance345-managed-driver-2e912819e6088926/qualification-proof.json",
+      "sha256": "8e48326440ac94ebf3c4f00a0ff88cc7c8c6134f2a2cf15ce946fa1441b4caa5"
+    },
+    "all_ten_original_cover_driver_assertions_preserved": true,
+    "all_twenty_eight_original_metadata_driver_assertions_preserved": true,
+    "original195_operator_sources_unchanged": 193,
+    "previously_reviewed_metadata_driver_unchanged": true,
+    "newly_reviewed_cover_driver_changed": true,
+    "previous24_metadata_flow_sources_unchanged": 23,
+    "shared_hooks_extended_and_requalified": true,
+    "syntax_format_and_diff_checks": true
+  },
+  "behavior": {
+    "same_factory_owned_transport_and_one_shot_driver_claim": true,
+    "driver_and_cohort_both_bound": true,
+    "four_ordered_initial_successor_sessions": true,
+    "acknowledged_original_browser_logout_before_successor": true,
+    "current_live_and_predecessor_physically_absent": true,
+    "desktop_successor_retires_and_phone_successor_stays_live": true,
+    "facts_and_tracking_are_distinct_scoped_controls": true,
+    "tracking_allowed_only_after_successor_checks": true,
+    "tracking_callback_receives_only_run_and_profile": true,
+    "duplicate_or_uncertain_tracking_never_dispatches_again": true,
+    "tracking_intent_records_uncertain_before_dispatch": true,
+    "closing_inflight_tracking_never_emits_completed_receipt": true,
+    "facts_refuse_result_after_owner_closes": true,
+    "old_local_driver_path_preserved": true,
+    "existing_local_only_verifiers_and_release_gates_unchanged": true
+  },
+  "qualification": {
+    "cover_hooks_use_frozen_legal_document": true,
+    "cover_ordinary_Trip_App": false,
+    "cover_Auth_HTTP_replies_and_browser_JWTs_synthetic": true,
+    "cover_native_reads_execute_on_actual_minimal_PostgreSQL": true,
+    "cover_full_schema345": false,
+    "cover_real_provider_dispatch": false,
+    "cover_actual_media_readbacks": false,
+    "actual_hosted_Auth": false,
+    "actual_managed_native_TLS": false,
+    "full_metadata_regression_ordinary_App": true,
+    "full_metadata_regression_source_static_catalog_bootstrap_only": true,
+    "full_metadata_regression_QA_globally_signed_out_disabled_zero_sessions": true,
+    "owned_Chrome_and_TLS_keys_removed": true,
+    "owned_database_and_services_removed": true,
+    "retained_containers_preserved": 286,
+    "retained_volumes_preserved": 141,
+    "cleanup_complete": true
+  },
+  "intermediate_passes": [
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-1b0e41ad8f840776/qualification-proof.json",
+      "sha256": "c6d49dcf8d4fac62a59a337cf085115b3340389ddd945667f08f9cbae4106797",
+      "complete": true,
+      "exact_sources_preserved": true
+    },
+    {
+      "path": "/private/tmp/family-governance345-managed-driver-ba2f29f8649b4277/qualification-proof.json",
+      "sha256": "36141ff2f060ebd6a3825773015fa789e50deb7eba12d1c2b631d62a91076f48",
+      "complete": true,
+      "exact_sources_preserved": true
+    }
+  ],
+  "source_review": {
+    "files": 5,
+    "raw_findings": 0,
+    "read_errors": 0,
+    "escapes": 0,
+    "scan_rules_unchanged": true,
+    "source_publication_admitted": false
+  },
+  "actions": {
+    "hosted_queries_or_writes": false,
+    "Supabase_migrations_applied": false,
+    "hosted_QA_Auth_reactivation": false,
+    "Access_mutations": false,
+    "Worker_upload_or_activation": false,
+    "website_bundle_changed": false,
+    "source_published": false
+  },
+  "limits": [
+    "This qualifies the cover driver/session/control hooks, not the complete cover UI, private media, actual provider dispatch or managed product admission.",
+    "The cover rehearsal renders the frozen legal document with synthetic Auth replies/JWTs and a minimal real PostgreSQL session catalog. Four normalized observations pass the unchanged cover session validator. Its tracking callback is an owned counter model, not a provider request; tracking_dispatch_qualified remains false.",
+    "The full current-source metadata regression uses genuine local GoTrue/TOTP/PostgREST and native TLS on full345 with twelve canonical originals. It establishes metadata regression coverage; it does not substitute for complete cover/provider App acceptance.",
+    "Earlier successful hook passes and their source bytes are preserved. The accepted final run includes the in-flight cancellation check. No prior successful or failed receipt has been relabeled."
+  ],
+  "managed_browser_acceptance": false,
+  "managed_product_acceptance": false,
+  "source_publication_admitted": false,
+  "execution_ready": false,
+  "user_outside_chat_action_needed": false,
+  "next": "B05d3c4c2b: add canonical cover/media readbacks and the supplied provider-dispatch connection to the now-connected four-session cover driver, then qualify its complete ordinary App flow with actual local media and provider callbacks. The hook callback rehearsal does not establish real tracking delivery. Continue sharing/participant and uncertain-recovery connections, and bind managed observations to coordinated Snapshot/restoration/final-health evidence. Then B05d3c4c3 qualifies actual hosted backend/protected-preview flows and platform asset/cache/range behavior. Reobserve native/provider/owner preimages and decide recovery freshness before the hosted306-to345 window. Publication/production stays B05d3d; final live normal-access/health/QA retirement stays B05d3e. Keep345 candidates inactive and TREK v5.2.2/native deferred. No outside-chat action is needed for the next local implementation."
+}

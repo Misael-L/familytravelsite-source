@@ -1,0 +1,188 @@
+{
+  "format": "family.b05d3a-hosted306-readback.v1",
+  "unit": "B05d3a",
+  "parent": "B05d3",
+  "status": "local_tested",
+  "source_parent_commit": "b22a18a798d845e3d9544fc5cdc31438e54f9afa",
+  "database": {
+    "schema": 306,
+    "latest_migration": "20261209113353",
+    "version": "17.12",
+    "locale": {
+      "ctype": "en_US.UTF-8",
+      "locale": "en-US",
+      "collate": "en_US.UTF-8",
+      "encoding": "UTF8",
+      "provider": "i"
+    },
+    "public_tables": 171,
+    "public_tables_without_RLS": 0,
+    "ledger_rows_compared": 306,
+    "all_version_name_and_statement_bytes_match_preserved306_capture": true,
+    "original_archive_sha256": "3804d284bc50e238db1833c3a8f21bda900cbaf01ab2e019c518282aca47bdaa",
+    "legacy_label": {
+      "version": "20260714000000",
+      "captured_and_hosted_name": "fix_table_ownership",
+      "source_filename_name": "invite_only_access_requests",
+      "historical_receipt_preserved_without_repair": true
+    },
+    "API_guard_configuration": "postgres/authenticator pgrst.db_pre_request",
+    "current_MCP_session_setting_is_not_API_role_configuration": true,
+    "session_guard_source_and_owner_attributes_match": true,
+    "guard_count": 3
+  },
+  "production": {
+    "version_id": "6c026d61-d596-47ea-b173-2bf6841c9073",
+    "percentage": 100,
+    "unchanged": true,
+    "entry_sha256": "b09ead4a2c418351c0cd0b079e84ccf432dd9a8b414d1f21cc570269b2baae9f",
+    "entry_bytes": 1953223,
+    "actual_public_entry_matches_descriptor": true,
+    "map_profile": "maplibre-only-v1",
+    "public_descriptor_security_headers_present": [
+      "content-security-policy",
+      "x-content-type-options",
+      "referrer-policy",
+      "strict-transport-security"
+    ]
+  },
+  "preview_Access": {
+    "integration_anonymous_challenged": true,
+    "production_version_preview_anonymous_challenged": true,
+    "integration_policy_count": 1,
+    "integration_policy_action": "Allow",
+    "integration_include": "single owner email",
+    "integration_service_rule_visible": false,
+    "owner_policy_observed_in_dashboard": true,
+    "dashboard_signin": "existing saved Google session; no manual action",
+    "settings_saved": false,
+    "API_direct_application_read_status": 403,
+    "API_empty_list_not_used_as_absence_proof": true,
+    "API_policy_management_not_qualified": true,
+    "OAuth_scopes_or_permissions_expanded": false
+  },
+  "authority": {
+    "project_healthy": true,
+    "organization_owner_count": 1,
+    "all_owners_MFA_enabled": true,
+    "QA_disabled": true,
+    "QA_sessions": 0,
+    "password_hibp_enabled": true,
+    "totp_enroll_and_verify_enabled": true
+  },
+  "issues": {
+    "checks": [
+      {
+        "type": "security",
+        "status": "complete"
+      },
+      {
+        "type": "performance",
+        "status": "complete"
+      },
+      {
+        "type": "health",
+        "status": "complete"
+      }
+    ],
+    "critical": 0,
+    "warning_groups": [
+      {
+        "id": "auth_rls_initplan",
+        "affected_count": 34
+      },
+      {
+        "id": "authenticated_security_definer_function_executable",
+        "affected_count": 416
+      },
+      {
+        "id": "multiple_permissive_policies",
+        "affected_count": 397
+      }
+    ],
+    "groups_and_counts_match_prior306_observation": true,
+    "not_a_complete_project_authorization_audit": true
+  },
+  "Edge": {
+    "active_functions": 14,
+    "versions_JWT_flags_and_bundle_fingerprints_recorded_privately": true,
+    "pending_six_new_entries_absent": true,
+    "current_export_dispatch_version": 3,
+    "preserved_download_signer_version": 2,
+    "bundle_source_readback_or_gateway_acceptance_not_claimed": true
+  },
+  "capture_prerequisites": {
+    "ready": true,
+    "Storage_objects": 77074,
+    "Storage_bytes": 30091770668,
+    "database_bytes": 369112755,
+    "missing_or_invalid_Storage_sizes": 0,
+    "prior_capture_delta": {
+      "catalog_family_and_journey_aggregate_unchanged": true,
+      "export_objects_removed": 8,
+      "trip_file_objects_added": 2,
+      "trip_file_bytes_added": 1170,
+      "live_data_difference_not_a_restore_instruction": true
+    },
+    "drive_mounted": true,
+    "drive_read_only": false,
+    "drive_free_bytes": 1945638436864,
+    "minimum_free_bytes": 54028219496,
+    "two_preserved_access_inputs_hash_verified": true,
+    "CLI_version": "2.109.1",
+    "fresh_metadata_target_project_and_CA_bound": true,
+    "sslmode": "verify-full",
+    "old_removed_workdirs_not_reused": true,
+    "database_credential_issued": false,
+    "database_connection_tested": false,
+    "capture_time_credential_and_readonly_TLS_probe_still_required": true,
+    "fresh_capture_complete": false
+  },
+  "verification": {
+    "preflight_regression_tests": 15,
+    "exact_legacy_three_and_six_column_COPY_supported": true,
+    "unknown_columns_or_escapes_refused": true,
+    "source_and_test_syntax": "passed",
+    "source_SHA256": {
+      "governance345_readonly_preflight.py": "93275faa21f4424b32c5b1c6d3b2f4df20a0a3f8a7157aa1e1ed36f9d585fe48",
+      "governance345_readonly_preflight.test.py": "175480121c3e9da3fdf0e9307b8ce82bc9a68a9756e894b3d92677195c0b849f"
+    },
+    "test_log_sha256": "dfe4fedb90c607062ae4e1109920a5f2f30962a59b7e7e1e76c21f4a4a0a2758"
+  },
+  "proof_sha256": {
+    "preflight-proof.json": "729f25574a4702aa3c6bd12b322a9df8a6f8fb2d1afd4dfa3524a4ccd514f689",
+    "preflight-facts-private.json": "1e8b1b5584d0ff715ed971cdc1c2985556b2f159fde7f958855d704884abec60",
+    "MCP-observations-private.json": "6012a75cc21bf3ff59525b9bc21b55bcfd3bb344da28349e5d09943bbc1f8386",
+    "MCP-prerequisites-private.json": "4ddc8fbcf95845c435ad6728d3d4407bb085307905749c4d0691ade32203469a",
+    "MCP-guards-private.json": "2fb38702437a604c80a22e33b913f01908f3c594efcc1a92f39a9ee458e415c2",
+    "MCP-capacity-private.json": "b3d743266837e690556f15ed43a0562df1ffab940167cf251feabf4532853aab",
+    "MCP-ledger-fingerprints-private.json": "af9baa79a2c0fd2a0a4f5e4b7a0448271f61f2821b07416c63dc0db125d51de8",
+    "captured306-ledger-fingerprints-private.json": "8b82f28532ca3c7b95654c520bec318c253876a790c216d110cdc1b5e75550db",
+    "expected-session-guards-qualified.json": "ef28e66e23806fe425fc5e8ea54fd7b955399991fcffe6f04cee1d48d758859e",
+    "Cloudflare-private.json": "885ea7e352ae14145a1fcdc4da8d10035ec8bb819f8c53f474cf33e166830af8",
+    "Supabase-authority-proof.json": "9c0fc7ac2c90981ff28372c36fd2ed407e036790ac729ee3c48d9a7a0f0916ee",
+    "Auth-settings-private.json": "0f4e7cb9b99f1adf61fa4eb99b8676e2fb167a18213af455f57f167c6331a729",
+    "Access-dashboard-observation.json": "b95f68060703c6b9307a9afe319cbb7476a5e39232fb7f38a19b1c8a8de839fc",
+    "public-site-probes-private.json": "5eaf6575e5358b1ce9b8a10513a26314269433c0bef9b7142b8c01d7b84c343a",
+    "production-integrity-proof.json": "921a4a2c5ff1a70161952d48788c71f9808e6e3b372d0f1656e549609b84d0ef",
+    "capture-target-private.json": "a0476cc4890726d4d3d3a2f2592864d307c75ce9e8ed1d26b42799a9e36b7845",
+    "backup-drive-prerequisites.json": "c71ab866e7516c0e009bc67d1624030cc422fef95dec00bdd44d0131bc3e564b"
+  },
+  "limits": [
+    "This is a current read-only observation and capture prerequisite qualification, not a fresh original-data backup, complete database catalog drift comparison, hosted upgrade or managed-gateway acceptance.",
+    "The three deployed session guards are compared to current reviewed source. Other current database objects and private media bytes must be captured and qualified in B05d3b; lint coverage and migration receipts alone do not prove all authorization behavior.",
+    "The integration owner policy was read in the dashboard after the existing API credential returned403. The production preview policy inventory and anonymous challenge were observed, but its full rule was not re-read. Automated Access policy management remains unqualified; no scopes or credentials were expanded.",
+    "The metadata-only CLI target is newly initialized and project/CA-bound. It has not issued a database credential or proved a direct database connection. The next capture must perform the managed credential and verified read-only TLS probe.",
+    "Existing Storage aggregates differ from the retained snapshot by eight export objects removed and two trip-file objects added. This is live data drift to capture, not evidence of photo loss or authorization to overwrite current data.",
+    "Preview, production and recovery345 artifacts stay non-executable. Fresh capture/recovery, coordinated preview, managed JWT/provider checks, publication and controlled production acceptance still precede activation."
+  ],
+  "execution_ready": false,
+  "hosted_database_changed": false,
+  "Edge_deployed": false,
+  "Cloudflare_changed": false,
+  "source_published": false,
+  "QA_reactivated": false,
+  "backup_drive_written": false,
+  "user_action_needed": false,
+  "next": "B05d3b: create a fresh original database/Auth/Storage/settings recovery capture and rehearse through345. Issue a managed capture-time CLI credential using the new project-bound metadata target, verify TLS/read-only database access, preserve existing backups, and validate the fresh capture before coordinated hosted preview. Production remains306 and all345 release outputs remain non-executable. TREK v5.2.2/native remains deferred. No outside-chat action is needed now."
+}

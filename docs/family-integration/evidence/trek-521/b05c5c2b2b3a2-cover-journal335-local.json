@@ -1,0 +1,172 @@
+{
+  "format": "family.b05c5c2b2b3a2-cover-journal335-local.v1",
+  "unit": "B05c5c2b2b3a2",
+  "date": "2026-12-10",
+  "status": "local_tested",
+  "source_commit": "026e56c05ff0b6f75f44243db1938c6efa8c691d",
+  "execution_branch": "codex/fx-export-recovery",
+  "active_worktree": "/Users/Misael/.codex/worktrees/family-fx-export-recovery/FamilyTravelSite",
+  "local_schema": 335,
+  "production_schema_last_qualified": 306,
+  "new_migrations": 0,
+  "local_original_archive_version": 29,
+  "original_work_export_version_unchanged": 9,
+  "IndexedDB_stores_unchanged": true,
+  "source_sha256": {
+    "client/src/db/originalCommandArchive.ts": "caf5032b101e0edfb621f9c54a42da3f2c971c5deff04cdec859629d19280e58",
+    "client/src/db/originalCommandArchiveCoverV2.test.ts": "7543e3f45062eebacf3162ed276a8ebba529eee46d1f4a21afe9508f2486cb65",
+    "client/src/integrations/family/authenticatedTripCoverWorkspace.test.ts": "6c0f96959268f2e881026524b52ccd6aa78f7cd1dde2f4349542a7348508e7f1",
+    "client/src/integrations/family/authenticatedTripCoverWorkspace.ts": "afd7e8ec9e17cce3f6ecfee99ddc4eb0f81bda959a1927204dfe54e161968156",
+    "client/src/integrations/family/authenticatedTripMetadataWorkspace.ts": "9b35dc1d2b428e4386234eb40e71c114dcbd8fb00c60771c5d740bd95f2cc08e",
+    "client/src/integrations/family/plannerCommandRecovery.ts": "0d0421b3017868709a17de8a0ca63971f7a0e61112c50aa6252f25440a898acf",
+    "client/src/integrations/family/plannerTripCoverRecovery.ts": "eb271ebf6ff13a3a7bb60ed4688e44d6be8b7e5390985d0bc08ee994ff4f845e",
+    "client/src/integrations/family/plannerTripMetadataRecovery.ts": "dba5f3949c163cb00fffafc0eccd509da68015dfd93f491c6cb28161a654b767",
+    "client/src/integrations/family/tripCoverCommandContract.ts": "a6380d5713928da98fc29d0a1b00f6129de7c1522b857de99d896bb6b21ba6f9",
+    "client/src/integrations/family/tripCoverJournal.test.ts": "8f2479991dd68ab476c82b6f41986a466e812247a42a3da54a555d8a743d81c9",
+    "client/src/integrations/family/tripCoverRecovery.live.test.ts": "55ae7d12a5965f4a6baef04ff8d64faa69e994122d1a5dfa1ebb54e42f39e470",
+    "client/src/integrations/family/tripMetadataCommandContract.ts": "8d073a8f4068d9973cc927b77ad3968c615a3f64190d57d12cc6ece722d9751e",
+    "client/src/integrations/family/tripMetadataEditorBinding.ts": "e248971af760489b94929a44232bc3246ba18fc5ad249ebf8f66bdc764b2470b",
+    "client/src/integrations/family/tripMetadataJournal.ts": "f856c1fa4f20629c2ada489ebc4b547e8a983dea689115795dab133a544f4351",
+    "client/src/integrations/family/tripMetadataOriginal.ts": "2a2314cb9f5906a6de8a4d4e616113955a9543b520dc892113c63ec86c9b22bb",
+    "client/tests/fixtures/originalCommandArchive-0167ba90.ts": "3b7e5196ce1e550be9c713f199a1033bd562184d8345357c871e31673ebbb171",
+    "supabase/tests/cover_journal335_qualification.py": "5d8e8ccf166750f7f7b2515ae2a5f427d81fd28205d53ffc1da36aed2f4928a7"
+  },
+  "architecture": [
+    "An explicit family.trip-metadata-original.v2 envelope accepts only the strict observed v2 cover command. Existing v1 parsers remain strict. The shared trip_metadata journal validates each original/outcome through its own dialect and preserves exact source, actor, Family, Person, Trip, original session, revision, provider fact/hash and observed cover hash.",
+    "Archive29 reuses all28 domain fields and is selected only for retained v2 work or a prior29 archive. It remains29 after emptying or another domain update. The actual frozen28 predecessor refuses29 as unsupported pending work and cannot silently rewrite or downgrade it. Existing v1 writes across every predecessor domain keep their exact earlier output.",
+    "The same transactional journal, queue URL, ownership fences and content-addressed image store retain originals and bytes before send. V1/v2 references to the same Trip/SHA share one exact image row. No new image store, eviction, automatic replay, revision rebase or v1 fallback is introduced. Retained original-work export9 preserves the complete lossless29 graph and original image bytes.",
+    "The explicit v2 workspace persists attempted/cancellation-pending markers before actual requests, checks current Auth/owner/source and exact rows around asynchronous work, and preserves unknown or lost replies for explicit inspection. A successor session may discover/cancel the old original but cannot resend it. Current context is required before confirming current selection.",
+    "Held-planner discovery can find a pending v2 request without publishing a stale Trip. Stopping a prepared request acquires the local original lock and compares the exact current row; it never creates an authenticated workspace or sends HTTP. Attempted requests use authoritative outcome/cancellation recovery. Unqualified v2 upload originals can be retained/withdrawn but cannot be sent.",
+    "The existing strict Zod scope schema is shared directly by v1/v2 contracts, preserving runtime validation and avoiding optional-field inference from an unknown transform. No database, grant, managed export22/financial19 dialect or enabled website control changed."
+  ],
+  "validation": {
+    "unit_tests_passed": 770,
+    "unit_test_files_passed": 24,
+    "unit_tests_skipped": 0,
+    "actual_local_service_checks": 10,
+    "service_checks": [
+      "exact335_without_original_Family_Auth_or_media",
+      "genuine_SDK_primary_boundary_Auth_REST_and_successor_recovery",
+      "all_three_cold_recovered_v2_original_hashes_and_acknowledgements_match_SQL",
+      "legacy_v1_originals_remain_byte_identical",
+      "same_image_credit_revision_preserved_without_duplicating_provider_facts",
+      "undated_days_and_private_Storage_untouched",
+      "all_synthetic_private_sessions_retired",
+      "all_six_temporary_grants_retired_and_exact_catalog_restored",
+      "security_advisers_add_no_findings",
+      "all_frozen_sources_and_protected_source_metadata_preserved"
+    ],
+    "actual_client_checks": [
+      "v1_original_and_image_are_retained_before29_upgrade",
+      "cold_reopen_preserves_exact_attempt_and_recovers_committed_v2_without_resend",
+      "held_planner_discovers_and_withdraws_prepared_v2_without_HTTP",
+      "lost_cancellation_reply_keeps_marker_and_recovers_terminal_fact_identity",
+      "successor_recovers_commit_after_owner_disposal_without_rebasing_or_retry",
+      "v1_terminal_original_stays_recoverable_inside_mixed29_journal",
+      "v1_v2_share_exact_image_bytes_while_unqualified_upload_dispatch_is_closed",
+      "cache_eviction_and_account_deletion_preserve29_originals_and_lossless_v9_export"
+    ],
+    "actual_client_service_tests": 1,
+    "actual_HTTP_calls": 26,
+    "durable_markers_before_actual_requests": [
+      "attempted",
+      "attempted",
+      "cancellation_pending",
+      "attempted"
+    ],
+    "exact_server_backed_original_hashes_and_acknowledgements_matching_SQL": 3,
+    "actual_service_proof": {
+      "path": "/private/tmp/family-cover-journal335-d76b29602fb757e6/proof.json",
+      "sha256": "34a3961413de5dc0f63f1321228ab91a17b791c44cfb42f82592cc2df6570507"
+    },
+    "actual_client_proof": {
+      "path": "/private/tmp/family-cover-journal335-d76b29602fb757e6/client-proof.json",
+      "sha256": "770cb19700620e00779bf0ea296acf60055f77fd782820a557669e35613b782d"
+    },
+    "owned_service_cleanup": {
+      "path": "/private/tmp/family-cover-journal335-d76b29602fb757e6/fixture/cleanup-proof.json",
+      "sha256": "5243b201679818bfb4717a7728db5202117584d2bb2c8ad63e3e2af8d62ff4f2"
+    },
+    "retained_v1_originals_and_shared_image_preserved": true,
+    "frozen_predecessor_matches_actual_0b5d480b3_source": true,
+    "prepared_stop_forced_offline_and_no_authenticated_workspace": true,
+    "full_client_TypeScript": true,
+    "strict_program": {
+      "zero_error_claim": false,
+      "baseline_commit": "0b5d480b3",
+      "baseline_diagnostics": 44,
+      "current_diagnostics": 44,
+      "no_new_diagnostics": true,
+      "comparison": {
+        "path": "/private/tmp/cover-journal335-strict-baseline.json",
+        "sha256": "16c6668fb75143e5f5263a8601d1ddc6c6ba682aed5651b4af83faf409e7128a"
+      },
+      "configuration": {
+        "path": "/private/tmp/cover-journal335-strict-tsconfig.json",
+        "sha256": "eb3156bd1b6f7ff3e54b85ac4e0b6e4449eedac35ae903f8d5d638660ba37e19"
+      }
+    },
+    "lint_errors": 0,
+    "lint_warnings": 54,
+    "logs": {
+      "unit_tests": {
+        "path": "/private/tmp/cover-journal335-regression-complete.log",
+        "sha256": "23159197c423c4c98b13964ebd2fef00d0917d9547c26b4bdf7b7b4121cb6b27"
+      },
+      "full_client_TypeScript": {
+        "path": "/private/tmp/cover-journal335-client-ts-complete.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "strict_program": {
+        "path": "/private/tmp/cover-journal335-strict-ts-final.log",
+        "sha256": "a1977372b81af2d2443b5be3571979ff7d7367eb248b5428468d06e7d2298379"
+      },
+      "lint": {
+        "path": "/private/tmp/cover-journal335-lint-complete.log",
+        "sha256": "4c23e468b739a406bef819a8df92e938b1ee280a0c91bb19cd4bb12d8dbb31bf"
+      },
+      "genuine_service": {
+        "path": "/private/tmp/cover-journal335-qualified-complete.log",
+        "sha256": "3194c395176c1be6ea05c61eb264f14bf46cb7d1d526a05dc974719ffc002641"
+      },
+      "strict_baseline_checker": {
+        "path": "/private/tmp/check-cover-journal335-strict-baseline.mjs",
+        "sha256": "144dd3832b3136f60591b6f0dca1586e6b626374c1fa8812863f77c4c2f4be5f"
+      }
+    },
+    "source_scan": {
+      "path": "/private/tmp/family-cover-journal335-code-source-scan.json",
+      "sha256": "207518569032e48d63427d09fb2e85fda21a0c06c37a15dfcd8616e512655035"
+    },
+    "source_scan_findings": 0,
+    "source_scan_read_errors": 0,
+    "temporary_fixture_grants_retired": 6,
+    "synthetic_sessions_remaining": 0,
+    "synthetic_credentials_removed": true,
+    "owned_services_removed": true,
+    "protected_containers_preserved": 286,
+    "security_advisers_before": 1,
+    "security_advisers_after": 1
+  },
+  "qualification_limits": [
+    "Genuine local GoTrue/MFA and REST exercise the installed SDK and primary request guard. IndexedDB is the actual Dexie journal using fakeIndexedDB, with cold workspace reopen; source/client/native getters and the synthetic repository are injected. This does not qualify a compiled browser artifact, real device storage persistence or end-to-end editor flow.",
+    "The first unpromoted service run passed client scenarios but its proof incorrectly counted local withdrawals as server cancellation receipts. Local withdrawals have no acknowledgement. The final proof compares only the three actual server-backed originals/acks; the earlier fixture is cleaned and preserved. A later complete pass was superseded by the offline local-stop fix. The final fresh run binds all17 code files including that fix; no predecessor proof substitutes for it.",
+    "All six application grants were temporary in the disposable335 fixture. The exact routine catalog returns to its closed baseline, all synthetic sessions and owned services/credentials are removed, and286 protected containers/source metadata remain intact. Original Family/Auth/media data, live provider APIs, hosted Supabase and Cloudflare are unused.",
+    "The earlier full client TypeScript check remains distinct from the scoped strict program: the latter has44 identical pre-existing diagnostics and zero new ones. Upload Edge admission, verified picker/New Trip/reviewed edit wiring, durable provider download tracking and compiled desktop/phone acceptance remain separate next units."
+  ],
+  "local_protocol_SDK_qualified": true,
+  "durable_v2_journal_qualified": true,
+  "request_admission_default_closed": true,
+  "hosted_execution_admission_enabled": false,
+  "v2_upload_Edge_qualified": false,
+  "picker_New_Trip_edit_qualified": false,
+  "provider_tracking_qualified": false,
+  "compiled_product_acceptance": false,
+  "production_qualified": false,
+  "hosted_changes": false,
+  "Cloudflare_changes": false,
+  "source_published": false,
+  "provider_network_calls": 0,
+  "backup_drive_changes": false,
+  "next": "B05c5c2b2b3b: qualify the inspected v2 cover upload Edge path and exact registered-byte/outcome recovery. Retain known v1 recovery and identical image content; preserve the immutable observed cover command and original session before binary dispatch. Then B05c5c2b2b3c verified picker/New Trip and reviewed edit integration;3d durable provider download tracking;3e exact compiled desktop/phone cover acceptance. Restricted credited public hotlinks, invitations, reviewed sharing, combined governance and fresh recovery/coordinated rollout remain before B06. Production remains last-qualified306;307–335 are local. TREK v5.2.2/native remains deferred. No outside-chat action is needed now."
+}

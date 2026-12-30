@@ -53,6 +53,7 @@ function CopyDialog({ tripId, tripTitle, onClose, onCopied, repo = familyFronten
           {t('dashboard.confirm.copy.willCopy')}
         </p>
         <p>{key('includes')}</p>
+        {port?.guestPeople?.(state.entry) && <p className="mt-2">{t('dashboard.confirm.copy.guest.people')}</p>}
         {port?.removalHistory?.(state.entry) && <p className="mt-2">{t('dashboard.confirm.copy.removal.history')}</p>}
       </div>
       <div className="rounded-xl border border-edge-secondary p-3">

@@ -6,6 +6,7 @@ import TripLoadingSplash from '../../components/shared/TripLoadingSplash';
 import MobileShell from '../../mobile/MobileShell';
 import { useIsPhone } from '../../mobile/useIsPhone';
 import { lazyWithRetry } from '../../utils/lazyWithRetry';
+import { completePlannerQualificationEnabled } from './completePlannerQualification';
 import { canonicalFamilyDestination } from './navigation';
 import { offlineTripQualificationEnabled } from './offlineTripQualification';
 import { createOfflineTripSession, type OfflineTripSession } from './offlineTripSession';
@@ -15,7 +16,9 @@ const PhoneTrip = lazyWithRetry(() => import('../../mobile/screens/trip/MTripShe
 export function FamilyOfflineTripEntry({ fallback }: { fallback: ReactNode }) {
   const { pathname } = useLocation(),
     trip = pathname.match(/^\/trips\/([0-9a-f-]{36})$/)?.[1];
-  if (!offlineTripQualificationEnabled() || !trip) return <>{fallback}</>;
+  // Earlier coherent saved formats do not contain the complete native facts.
+  // Refuse before reading any head, including one retained by another local build.
+  if (completePlannerQualificationEnabled() || !offlineTripQualificationEnabled() || !trip) return <>{fallback}</>;
   return <OfflineOwner key={trip} trip={trip} fallback={fallback} />;
 }
 function OfflineOwner({ trip, fallback }: { trip: string; fallback: ReactNode }) {

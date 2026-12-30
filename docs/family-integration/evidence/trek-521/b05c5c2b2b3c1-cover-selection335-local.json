@@ -1,0 +1,169 @@
+{
+  "format": "family.b05c5c2b2b3c1-cover-selection335-local.v1",
+  "unit": "B05c5c2b2b3c1",
+  "date": "2026-12-10",
+  "status": "local_tested",
+  "source_commit": "74c61ca4a23a37dceebac8c64c4f7ce5e32f12b5",
+  "execution_branch": "codex/fx-export-recovery",
+  "active_worktree": "/Users/Misael/.codex/worktrees/family-fx-export-recovery/FamilyTravelSite",
+  "local_schema": 335,
+  "production_schema_last_qualified": 306,
+  "new_migrations": 0,
+  "local_archive_version_unchanged": 29,
+  "source_sha256": {
+    "client/src/integrations/family/coreHttpsPlannerPackingBoundary.ts": "7d14f12170973d1404edcb279fecbe8d2bcaf538b1dc598991c5f0268e9351b9",
+    "client/src/integrations/family/tripCoverCommandQualification.ts": "12129e0f009201265928562c6b0253c57b82cb07acfae10bb3e2c6ebd1e0cb38",
+    "client/src/integrations/family/tripCoverSelection.live.test.ts": "d1a4d65ded72edbf0fe9c8f7aee422ed885834155be30913bc5fdc9c398bacb5",
+    "client/src/integrations/family/tripCoverSelectionContract.test.ts": "809b6810bc9bdaa6c29f99a59d72841ac1c3fc308f7e4cf2e8a161c96e96b788",
+    "client/src/integrations/family/tripCoverSelectionContract.ts": "d1708534d24f06dd69b1a6f10a7c0b3855f07c6c18dfe54634f3cd54375d341f",
+    "client/src/integrations/family/tripCoverSelectionRpc.test.ts": "d6da5cf63bf9c56b9c6b918b495be8eb448378acbaa86979d540fb289b2d2bf3",
+    "client/src/integrations/family/tripCoverSelectionRpc.ts": "f1f1de155cad86bfe5defe97782779405f2fe63c52852b7659a789c97cf60fc6",
+    "client/src/integrations/family/tripCoverSelectionSdkBoundary.ts": "a7f6a6dbb4752abab29d4cfcd9065ec8422792c06a1bfae72c0c4f18be1c6270",
+    "client/tests/helpers/tripCoverSelection.ts": "96858d0d54049ccad8c216a52201ff658b9781759cdcd2136095058bd48750c0",
+    "supabase/tests/cover_selection_sdk335_qualification.py": "3a3ef079842d840d3f4f0a19d0846b5fc922dd702ca9a26f8924cb23015008b9"
+  },
+  "architecture": [
+    "A strict minimal selection DTO preserves provider/photo identity, immutable fact ID/hash, exact Trip identity, bounded image roles/dimensions and verified credit. Author/photo/provider referral links have fixed allowed forms; unknown fields, foreign selectors, control/invalid Unicode and unsafe URLs refuse. The returned display data and nested credit are copied and frozen. Conversion to an external desired value retains only the immutable fact ID/hash.",
+    "One exact verifier request captures the current source/SDK/host owner and private Auth/session. Full current v2 Trip scope and Direct cover-edit authority are checked before and after the compiled producer request. Source, account, Family, Person, session, permission, owner or selected-profile changes withhold a late result. Unknown replies are not retried, downgraded to raw URLs or interpreted as saved covers.",
+    "The exact local-verified-v1 flag is additional to the existing local v2 command/export cohort. The SDK boundary admits only bounded exact JSON selectors on the fixed write-only verification endpoint. Browser service-only fact RPCs stay closed; read mode, malformed selectors, wrong headers/query/method/profile and hosted/native sources cannot perform verification registration.",
+    "The existing server verifier re-fetches only fixed-host provider metadata, normalizes it, registers an immutable fact through its service-only API, and repeats current actor checks. Its compiled source and existing authority model are unchanged. Selection alone does not save a cover, fetch an image or perform provider download tracking. Three explicit observed v2 saves in the service rehearsal qualify fact identity/no-op/changed-credit integration.",
+    "This prerequisite precedes UI admission. The current New Trip dialog selects before a Trip exists and the existing verifier requires an editable Trip; creation/proposal rights must be preserved explicitly instead of passing a fake ID or treating proposal authority as Direct metadata-edit authority. The delivery unit is split into verified-client, reviewed-editor/picker, and New Trip creation/recovery subunits."
+  ],
+  "validation": {
+    "regression_tests_passed": 863,
+    "regression_test_files_passed": 27,
+    "regression_tests_skipped": 0,
+    "new_contract_and_SDK_tests_passed": 65,
+    "actual_client_service_tests": 1,
+    "actual_local_service_checks": 11,
+    "service_checks": [
+      "exact335_has_no_original_Family_Auth_or_media",
+      "actual_compiled_verifier_and_owned_fixed_hostname_TLS_provider_started",
+      "genuine_SDK_primary_boundary_real_Auth_REST_and_compiled_provider_verification",
+      "all_three_typed_save_originals_and_acknowledgements_match_SQL",
+      "both_verified_selection_hashes_and_credits_match_immutable_registered_facts",
+      "provider_gets_only_fixed_photo_metadata_requests_without_Family_credentials_images_or_tracking",
+      "undated_days_and_private_Storage_are_unchanged",
+      "all_synthetic_sessions_retired",
+      "all_four_temporary_grants_retired_and_exact_catalog_restored",
+      "security_advisers_add_no_findings",
+      "all_frozen_sources_and_retained_source_metadata_preserved"
+    ],
+    "actual_client_checks": [
+      "unqualified_profile_and_invalid_selector_refuse_before_authenticated_HTTP",
+      "genuine_SDK_compiled_Edge_provider_TLS_and_current_scope_return_exact_verified_credit",
+      "exact_reselection_keeps_one_immutable_fact_and_identity",
+      "verified_fact_selection_saves_and_exact_same_fact_is_a_noop",
+      "same_photo_URL_changed_credit_creates_and_saves_a_distinct_fact",
+      "foreign_response_identity_is_withheld_after_real_verification_without_save",
+      "captured_owner_disposal_withholds_late_verified_reply",
+      "primary_read_mode_never_dispatches_metadata_registration",
+      "provider_refusal_is_not_retried_or_replaced_with_raw_search_URL",
+      "successor_can_reverify_and_discover_prior_cover_without_rebinding_its_original",
+      "real_readonly_and_foreign_actors_refuse_before_provider_dispatch",
+      "server_revoked_session_refuses_despite_intact_cached_SDK_identity"
+    ],
+    "actual_HTTP_calls": 35,
+    "actual_verification_HTTP_calls": 7,
+    "owned_provider_metadata_requests": 7,
+    "exact_client_command_hashes_and_acknowledgements_matching_SQL": 3,
+    "verified_selections_matching_full_immutable_fact_records": 2,
+    "actual_service_proof": {
+      "path": "/private/tmp/family-cover-selection335-2a117eec2c458c49/proof.json",
+      "sha256": "115097ee44ef5c25bc66f2b69b278a930e9eb0c0b0e3deeedd8544844ff064bd"
+    },
+    "actual_client_proof": {
+      "path": "/private/tmp/family-cover-selection335-2a117eec2c458c49/client-proof.json",
+      "sha256": "3136b15489efe5f30c0a4af430bbf563ab0bd742d34370ef869494b93f2c5f8a"
+    },
+    "owned_service_cleanup": {
+      "path": "/private/tmp/family-cover-selection335-2a117eec2c458c49/fixture/cleanup-proof.json",
+      "sha256": "5243b201679818bfb4717a7728db5202117584d2bb2c8ad63e3e2af8d62ff4f2"
+    },
+    "owned_TLS_key_retirement": {
+      "path": "/private/tmp/family-cover-selection335-2a117eec2c458c49/fixture/TLS-key-retirement-proof.json",
+      "sha256": "f0e5c8faa14aeaee9ac67f373eb84710bb91a4fb3c5355eb25344d589866e7ed"
+    },
+    "compiled_verifier_eszip_sha256": "38d8ae3be953a6a400646f054ac9f6183283ca6653baf30d0e0c55cc41bff872",
+    "owned_public_CA_sha256": "f3d5eb19f7320fe573dc3a36f51e7f0cb9b904d4a26952b8a6279f7fef34a065",
+    "full_client_TypeScript": true,
+    "strict_client_program": {
+      "zero_error_claim": false,
+      "baseline_commit": "a9da3d3a9",
+      "baseline_diagnostics": 44,
+      "current_diagnostics": 44,
+      "no_new_diagnostics": true,
+      "comparison": {
+        "path": "/private/tmp/cover-selection335-strict-baseline.json",
+        "sha256": "2778caa71b879b53176feb556834c887ec9053966356bf86b8a6357d1693338a"
+      },
+      "configuration": {
+        "path": "/private/tmp/cover-selection335-strict-tsconfig.json",
+        "sha256": "2616a49d9926eadaaca5f3d29564efb80ed8adc64f1805f301b52de3a15035b6"
+      },
+      "baseline_mapping": "New selection contract/RPC/boundary roots use the prior v2 contract/RPC/boundary counterparts; existing modified sources are read from the prior commit."
+    },
+    "lint_errors": 0,
+    "lint_warnings": 8,
+    "logs": {
+      "unit_and_regression": {
+        "path": "/private/tmp/cover-selection335-regression.log",
+        "sha256": "391447b16eac41fb57c46647ebbf49cd3e6cdb229564005d9af7698445392fde"
+      },
+      "full_client_TypeScript": {
+        "path": "/private/tmp/cover-selection335-client-ts.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "strict_client": {
+        "path": "/private/tmp/cover-selection335-strict-ts-accepted.log",
+        "sha256": "a1977372b81af2d2443b5be3571979ff7d7367eb248b5428468d06e7d2298379"
+      },
+      "strict_baseline_checker": {
+        "path": "/private/tmp/check-cover-selection335-strict-baseline.mjs",
+        "sha256": "88cf64c7b0e9fbb3f782429fc19944e525fe588965f18d3fd761f8d26e0011a9"
+      },
+      "lint": {
+        "path": "/private/tmp/cover-selection335-lint.log",
+        "sha256": "12df2b39ef3b51098cd29786595dca52577505464f6c4eec9031f6ea8dbd1048"
+      },
+      "genuine_service": {
+        "path": "/private/tmp/cover-selection335-service.log",
+        "sha256": "0357f4ae42ca6a40f553085643b956fd342aef08be30d2051c68912aa1984bbc"
+      }
+    },
+    "source_scan": {
+      "path": "/private/tmp/family-cover-selection335-code-source-scan.json",
+      "sha256": "2cf391d06297a9c2d206d818314d8e4d0242c96e9a2ee1793887549bba995eab"
+    },
+    "source_scan_findings": 0,
+    "source_scan_read_errors": 0,
+    "temporary_fixture_grants_retired": 4,
+    "synthetic_sessions_remaining": 0,
+    "private_client_credential_file_removed": true,
+    "owned_TLS_private_keys_removed": true,
+    "owned_services_removed": true,
+    "protected_containers_preserved": 286,
+    "security_advisers_before": 1,
+    "security_advisers_after": 1
+  },
+  "qualification_limits": [
+    "The actual installed SDK uses real disposable GoTrue/MFA/REST, the real primary request boundary, the exact compiled verifier and an owned TLS provider at the fixed HTTPS hostname. Client/source/native getters and primary mode are injected; a loopback bridge maps the fixed API function path to the compiled Edge. Provider metadata changes and one foreign response/late-owner fault are controlled synthetic inputs, not business-function patches or live provider calls.",
+    "The minimal DTO does not contain the complete normalized fact, so a client cannot recompute its metadata hash from this response alone. Authenticity depends on the trusted verification response, and actual save SQL verifies the full immutable fact/hash. Both returned selections and all three typed save originals/acks are independently compared with actual SQL records in this rehearsal.",
+    "The strict dependency comparison initially included two artificial missing-export diagnostics because new modules were compiled against the prior qualification module. Mapping all new roots to their prior v2 counterparts yields44 identical existing diagnostics and zero new ones. No production source, runtime guard or type-check setting was weakened.",
+    "No picker, New Trip or reviewed-editor control is enabled or represented as completed by this client batch. Current v1 UI callers and New Trip creation semantics remain unchanged. The broader3c unit remains in progress, followed by tracking and compiled product acceptance. No schema, managed export, hosted permission, real Family/Auth/media data, Cloudflare/source publication or backup-drive change occurred."
+  ],
+  "local_verified_selection_SDK_qualified": true,
+  "request_admission_default_closed": true,
+  "hosted_execution_admission_enabled": false,
+  "picker_New_Trip_edit_qualified": false,
+  "provider_tracking_qualified": false,
+  "compiled_product_acceptance": false,
+  "production_qualified": false,
+  "hosted_changes": false,
+  "Cloudflare_changes": false,
+  "source_published": false,
+  "live_provider_calls": false,
+  "provider_image_or_tracking_calls": 0,
+  "backup_drive_changes": false,
+  "next": "B05c5c2b2b3c2: integrate the qualified verified-photo client and inspected v2 uploads into the reviewed existing-Trip editor/picker. Preserve v1 header and known-original recovery; handle normalized current provider covers, verified attribution, review/confirmation, retained image bytes, late responses and actor/source/session changes. Then B05c5c2b2b3c3 handles New Trip covers with exact creation-receipt/draft recovery and the creator/proposal permission model: the verifier currently requires an existing editable Trip, so do not invent a Trip or silently grant Direct metadata-edit authority to a proposer. Durable tracking3d, exact compiled desktop/phone cover acceptance3e, restricted credited public hotlinks, invitations, reviewed sharing, combined governance and fresh recovery/coordinated rollout remain before B06. Production remains last-qualified306;307–335 are local. TREK v5.2.2/native remains deferred. No outside-chat action is needed now."
+}

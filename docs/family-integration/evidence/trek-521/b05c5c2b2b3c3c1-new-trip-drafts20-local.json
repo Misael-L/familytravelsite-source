@@ -1,0 +1,102 @@
+{
+  "format": "family.b05c5c2b2b3c3c1-new-trip-drafts20-local.v1",
+  "unit": "B05c5c2b2b3c3c1",
+  "date": "2026-12-10",
+  "status": "local_tested",
+  "source_commit": "484ff6894352436d7b7c48b41e1a2968a821766d",
+  "execution_branch": "codex/fx-export-recovery",
+  "active_worktree": "/Users/Misael/.codex/worktrees/family-fx-export-recovery/FamilyTravelSite",
+  "native_indexeddb_version": 20,
+  "local_supabase_schema": 338,
+  "production_schema_last_qualified": 306,
+  "new_supabase_migrations": 0,
+  "source_sha256": {
+    "client/src/db/newTripDraftRows.ts": "0db895379c581542ffcecaca44843c4d63e0e743d9d5ba4692f9fc6fb11187ba",
+    "client/src/db/offlineDb.ts": "7ad7dfef4b66f8d43873942b94d0be21b92d9135c182fac3978fb3b450d2f524",
+    "client/src/db/sourceDatabase.ts": "f05ea0f4fc6979a6fc8fe667928048146935f024246cf6ff41e355de07c15987",
+    "client/src/integrations/family/newTripDraftContract.ts": "8a6f995e115d09bb50fade084d2fb72d051349b36a7a03726c2ddd099c8d40d0",
+    "client/src/integrations/family/newTripDraftStore.test.ts": "5d45bdc77e4797b2e160c724a2eafdb35a6449182d7dbc4ff84dc2478e8550ad",
+    "client/src/integrations/family/newTripDraftStore.ts": "41e336e2150d7a2773684d37995ced37938a85a36106a520b329cbfe1a6e868b",
+    "client/src/sync/originalWorkExport.ts": "0e86290089c3db22a3f2deb5a29dfeb91a6281976f63ee178e7bcdeb962ec503",
+    "client/src/sync/originalWorkPackage.ts": "0a3fbfa5e2ca4f60f5efeab5f2dea83f430075868a2a4b05469b26626c05733f",
+    "client/src/sync/queueStatus.ts": "f10ec7df5898bfec433d22846a16fbd687f48753dc2ce0b3d082986428f683b5",
+    "client/tests/browser/family-offline-lifecycle/original-work-reader.mjs": "c681e2941e5abd24ef55aa1d9ee0355b5d00eb2f3b1efc3348811e3b4ee2ecb0",
+    "client/tests/unit/db/blobCacheCompatibility.test.ts": "56d6eafcaf07452aa1ec341993ea40ba2528a668513445298e5bcc7ac04e0711",
+    "client/tests/unit/db/offlineDb.upgrade.test.ts": "04f6113e4e41d6ec6656f5edb721fd2012eabff63746a7682cc5f3ddd695c3a2"
+  },
+  "architecture": [
+    "Dedicated source/User/Family/Person-owned stores retain pre-Trip draft heads, immutable hashed form revisions and image originals. No placeholder Trip or generic mutation is allocated. A possibly incomplete form, civil-date strings, blank duration/currency, selection order, labels, queries, custom reminder state and normalized image file metadata survive without becoming a submission command.",
+    "Every save captures the current write/source context, detaches form values and synchronously copies input bytes. Hashing and complete relationship/owner/digest/budget checks run outside the write transaction. A single IndexedDB write transaction re-reads the exact snapshot, compares bytes, then commits image, revision and head together. Expected revision and complete snapshot checks reject competing tabs and stale saves; quota failure or late owner retirement aborts the whole transaction.",
+    "Image keys are content-addressed within a draft. Changing/removing the selected cover retains earlier image bytes and revision links. Explicit archive/restore compares the complete observed head and retains originals. Unknown/future/corrupt/foreign/orphaned rows refuse interpretation and new writes, while generic preservation export retains exact keys and opaque row values.",
+    "IndexedDB20 is additive, with only head listing and relationship lookup indexes. Source ownership middleware, cache/account/logout retention, retained-work status and original-work exports cover all three stores. Generic flushing never sees a draft. No automatic execution, restore or replay capability is introduced.",
+    "Inline original-work v10 includes all three keyed stores and their row counts. The existing independently read binary v6 container carries larger image originals; its budget accounts for the additional separately bounded128MiB. Earlier archive versions and schema history remain intact."
+  ],
+  "bounds": {
+    "draft_heads": 32,
+    "immutable_revisions": 2048,
+    "head_and_revision_metadata_bytes": 16777216,
+    "draft_snapshot_bytes": 262144,
+    "image_rows": 32,
+    "image_total_bytes": 134217728,
+    "one_image_bytes": 8388608,
+    "eviction": "refuse further writes without pruning originals"
+  },
+  "verification": {
+    "draft_storage_tests": 29,
+    "native_upgrade_tests": 30,
+    "regression_files": 15,
+    "regression_passed": 292,
+    "regression_skipped": 1,
+    "skipped_reason": "Existing requester-owned live Supabase export338 fixture requires FAMILY_NEW_TRIP_EXPORT338_CONFIG; no hosted database or new fixture was started for this browser-storage-only change. Prior genuine338 qualification remains separately recorded.",
+    "ordinary_whole_client_typecheck": "passed",
+    "targeted_lint_errors": 0,
+    "targeted_lint_warnings": 0,
+    "new_and_formatted_changed_files_style": "passed",
+    "optional_strict_dependency_diagnostics": 44,
+    "optional_strict_same_file_diagnostic_pairs_as_prior_transport338": true,
+    "optional_strict_new_draft_diagnostics": 0,
+    "source_scan_files": 12,
+    "source_scan_findings": 0,
+    "source_scan_read_errors": 0
+  },
+  "qualification_limits": [
+    "Storage tests use real Dexie transactions and independent connections over fake-indexeddb. They verify reopen/later selection, races, rollback, source replacement, logout/eviction preservation, future/corrupt rows and independent lossless export. They are not a real-browser/product acceptance claim.",
+    "This first3c3c substep supports no-cover and normalized uploaded-image draft selections. Verified provider selection metadata, exact original-command/attempt/outcome journals, cold network recovery and actual modal/picker integration remain3c3c2/3. No production or website writer admission follows from the storage result.",
+    "The ordinary whole-client type check passes. The additional strict dependency probe still reports the same44 file/diagnostic pairs recorded by the earlier transport338 broad probe, all in unchanged dependencies and none in new draft files. This is not a strict-clean whole-application claim.",
+    "The first large-buffer test used per-element assertion formatting and timed out; it now uses exact Buffer comparison and passes. A native blob compatibility fixture still expected version18; it is corrected to20 while legacy version4 and historical schemas remain unchanged. These exploratory failures are excluded from the final regression result."
+  ],
+  "logs": {
+    "regression": {
+      "path": "/private/tmp/new-trip-drafts340-regression.log",
+      "sha256": "9e3411ce78e2ca9c488853e4c79f1398e1b589f8cf56e7d385f4d7826fcc42be"
+    },
+    "whole_client_types": {
+      "path": "/private/tmp/new-trip-drafts340-types.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "optional_strict_types": {
+      "path": "/private/tmp/new-trip-drafts340-strict-types.log",
+      "sha256": "a1977372b81af2d2443b5be3571979ff7d7367eb248b5428468d06e7d2298379"
+    },
+    "lint": {
+      "path": "/private/tmp/new-trip-drafts340-lint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "format": {
+      "path": "/private/tmp/new-trip-drafts340-format-check.log",
+      "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    }
+  },
+  "private_source_scan": {
+    "path": "/private/tmp/family-new-trip-drafts20-code-source-scan.json",
+    "sha256": "9fd9c02e19820b066be3ddc6a733399985eb32f14abb366118ac82a5f2a5b663"
+  },
+  "hosted_changes": false,
+  "cloudflare_changes": false,
+  "supabase_changes": false,
+  "source_published": false,
+  "backup_drive_changes": false,
+  "docker_services_started": false,
+  "user_action_needed": false,
+  "next": "B05c5c2b2b3c3c2: add the durable exact New Trip submission journal and recovery controller. Bind every immutable command to its retained draft revision and copied image before the first request; retain independent creation/image attempts, outcome receipts and cancellation intent. Later private sign-in may inspect/stop its own originals without rebinding their session or automatically dispatching them. Then3c3c3 connects the verified pre-Trip picker and modal to retained drafts and the qualified exact SDK, with cold close/reload/later-sign-in coverage. Provider tracking3d and exact compiled desktop/phone product acceptance3e follow, then the remaining B05/B06 delivery plan. Production remains last-qualified306; local Supabase schema338 and browser IndexedDB20. TREK v5.2.2/native remains deferred. No outside-chat action is needed now."
+}

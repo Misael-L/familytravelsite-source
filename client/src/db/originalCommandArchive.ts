@@ -35,6 +35,11 @@ export type OriginalCommandDomain =
   | 'expense_planning_commands'
   | 'expense_planning_deletions'
   | 'expense_planning_delete_reviews'
+  | 'trip_lifecycle'
+  | 'trip_people'
+  | 'trip_metadata'
+  | 'trip_sharing'
+  | 'guest_copies'
   | 'removal_copies'
   | 'trip_planning_copies'
   | 'trip_fx_copies'
@@ -68,6 +73,11 @@ const emptyDomains = (): Domains => ({
   expense_planning_commands: [],
   expense_planning_deletions: [],
   expense_planning_delete_reviews: [],
+  trip_lifecycle: [],
+  trip_people: [],
+  guest_copies: [],
+  trip_metadata: [],
+  trip_sharing: [],
   removal_copies: [],
   trip_planning_copies: [],
   trip_fx_copies: [],
@@ -89,9 +99,48 @@ function pendingProof(
     | 'planning-governance'
     | 'planning-delete'
     | 'planning-delete-review'
-    | 'removal' = false
+    | 'removal'
+    | 'trip-lifecycle'
+    | 'trip-people'
+    | 'trip-metadata'
+    | 'trip-sharing'
+    | 'guest-copy' = false
 ) {
   if (proof === null) return true;
+  if (copy === 'trip-sharing')
+    return (
+      object(proof) &&
+      Object.keys(proof).join(',') === 'format' &&
+      ['family.trip-sharing-attempt.v1', 'family.trip-sharing-cancellation-pending.v1'].includes(String(proof.format))
+    );
+  if (copy === 'trip-metadata')
+    return (
+      object(proof) &&
+      Object.keys(proof).join(',') === 'format' &&
+      ['family.trip-metadata-attempt.v1', 'family.trip-metadata-cancellation-pending.v1'].includes(String(proof.format))
+    );
+  if (copy === 'guest-copy')
+    return (
+      object(proof) &&
+      Object.keys(proof).join(',') === 'format' &&
+      ['family.trip-planning-copy-attempt.v3', 'family.trip-planning-copy-cancellation-pending.v3'].includes(
+        String(proof.format)
+      )
+    );
+  if (copy === 'trip-people')
+    return (
+      object(proof) &&
+      Object.keys(proof).join(',') === 'format' &&
+      ['family.trip-people-attempt.v1', 'family.trip-people-cancellation-pending.v1'].includes(String(proof.format))
+    );
+  if (copy === 'trip-lifecycle')
+    return (
+      object(proof) &&
+      Object.keys(proof).join(',') === 'format' &&
+      ['family.trip-lifecycle-attempt.v1', 'family.trip-lifecycle-cancellation-pending.v1'].includes(
+        String(proof.format)
+      )
+    );
   if (copy === 'removal')
     return (
       object(proof) &&
@@ -167,7 +216,12 @@ function validEntries(
     | 'planning-governance'
     | 'planning-delete'
     | 'planning-delete-review'
-    | 'removal' = false,
+    | 'removal'
+    | 'trip-lifecycle'
+    | 'trip-people'
+    | 'trip-metadata'
+    | 'trip-sharing'
+    | 'guest-copy' = false,
   payment: false | 'direct' | 'governance' = false
 ): value is OriginalCommandEntry[] {
   return (
@@ -338,8 +392,35 @@ archiveFields.set('family.original-command-archive.v24', [
   ...requiredArchiveFields('family.original-command-archive.v23'),
   'removal_copies',
 ]);
+archiveFields.set('family.original-command-archive.v25', [
+  ...requiredArchiveFields('family.original-command-archive.v24'),
+  'trip_lifecycle',
+]);
+archiveFields.set('family.original-command-archive.v26', [
+  ...requiredArchiveFields('family.original-command-archive.v25'),
+  'trip_people',
+]);
+archiveFields.set('family.original-command-archive.v27', [
+  ...requiredArchiveFields('family.original-command-archive.v26'),
+  'guest_copies',
+]);
+archiveFields.set('family.original-command-archive.v28', [
+  ...requiredArchiveFields('family.original-command-archive.v27'),
+  'trip_metadata',
+]);
+archiveFields.set('family.original-command-archive.v29', [
+  ...requiredArchiveFields('family.original-command-archive.v28'),
+]);
+archiveFields.set('family.original-command-archive.v30', [
+  ...requiredArchiveFields('family.original-command-archive.v29'),
+  'trip_sharing',
+]);
 function withoutPayments<T extends Partial<Domains>>(domains: T) {
   const {
+    trip_lifecycle: _tripLifecycle,
+    trip_people: _tripPeople,
+    trip_metadata: _tripMetadata,
+    guest_copies: _guestCopies,
     removal_copies: _removalCopies,
     expense_planning_deletions: _planningDeletes,
     expense_planning_delete_reviews: _planningDeleteReviews,
@@ -477,6 +558,12 @@ function archiveDomains(a: Record<string, unknown>): Domains | null {
           'family.original-command-archive.v22',
           'family.original-command-archive.v23',
           'family.original-command-archive.v24',
+          'family.original-command-archive.v25',
+          'family.original-command-archive.v26',
+          'family.original-command-archive.v27',
+          'family.original-command-archive.v28',
+          'family.original-command-archive.v29',
+          'family.original-command-archive.v30',
         ].includes(String(a.format)) && key === 'booking_lifecycle',
         [
           'expense_commands',
@@ -499,25 +586,44 @@ function archiveDomains(a: Record<string, unknown>): Domains | null {
             : key === 'expense_bundles'
               ? 'bundle'
               : key === 'receipt_commands',
-        key === 'removal_copies'
-          ? 'removal'
-          : key === 'expense_planning_deletions'
-            ? 'planning-delete'
-            : key === 'expense_planning_delete_reviews'
-              ? 'planning-delete-review'
-              : key === 'planning_governance'
-                ? 'planning-governance'
-                : key === 'expense_planning_commands'
-                  ? 'counts'
-                  : key === 'trip_planning_copies'
-                    ? 'planning'
-                    : key === 'trip_fx_copies',
+        key === 'trip_sharing'
+          ? 'trip-sharing'
+          : key === 'trip_metadata'
+            ? 'trip-metadata'
+            : key === 'guest_copies'
+              ? 'guest-copy'
+              : key === 'trip_people'
+                ? 'trip-people'
+                : key === 'trip_lifecycle'
+                  ? 'trip-lifecycle'
+                  : key === 'removal_copies'
+                    ? 'removal'
+                    : key === 'expense_planning_deletions'
+                      ? 'planning-delete'
+                      : key === 'expense_planning_delete_reviews'
+                        ? 'planning-delete-review'
+                        : key === 'planning_governance'
+                          ? 'planning-governance'
+                          : key === 'expense_planning_commands'
+                            ? 'counts'
+                            : key === 'trip_planning_copies'
+                              ? 'planning'
+                              : key === 'trip_fx_copies',
         paymentArchiveDomains.includes(key as (typeof paymentArchiveDomains)[number])
           ? key === 'payment_governance' || key === 'settlement_governance'
             ? 'governance'
             : 'direct'
           : false
       )
+    )
+  )
+    return null;
+  if (
+    !['family.original-command-archive.v29', 'family.original-command-archive.v30'].includes(String(a.format)) &&
+    Array.isArray(a.trip_metadata) &&
+    a.trip_metadata.some(
+      (e) =>
+        object(e) && object(e.row) && object(e.row.body) && e.row.body.format === 'family.trip-metadata-original.v2'
     )
   )
     return null;
@@ -646,6 +752,11 @@ function receiptArchiveRequired(domain: OriginalCommandDomain, prior: unknown, d
     domains.receipt_reviews.length > 0
   );
 }
+function tripLifecycleArchiveRequired(domain: OriginalCommandDomain, prior: unknown, domains: Domains) {
+  return (
+    domain === 'trip_lifecycle' || prior === 'family.original-command-archive.v25' || domains.trip_lifecycle.length > 0
+  );
+}
 /** Merge one domain without normalizing or rewriting another protocol's original. */
 export function originalCommandMetadata(
   meta: unknown,
@@ -656,6 +767,8 @@ export function originalCommandMetadata(
   if (!domains) throw new Error('Original command preservation journal is unsupported. Nothing was removed.');
   domains[domain] = entries;
   const prior = priorArchiveFormat(meta);
+  if (domain === 'trip_sharing' || prior === 'family.original-command-archive.v30' || domains.trip_sharing.length > 0)
+    return checkedOriginalCommandMetadata({ format: 'family.original-command-archive.v30', ...domains });
   const conversion =
     prior === 'family.original-command-archive.v9' ||
     [...domains.booking_units, ...domains.booking_unit_reviews].some((e) => (e.row.schemaVersion ?? 0) >= 17);
@@ -708,7 +821,24 @@ export function originalCommandMetadata(
     expensePlanningDeleteArchiveDomains.some((d) => domains[d].length > 0);
   const removalCopies =
     domain === 'removal_copies' || prior === 'family.original-command-archive.v24' || domains.removal_copies.length > 0;
-  const { removal_copies: _removalCopies, ...preRemovalCopies } = domains;
+  const tripLifecycle = tripLifecycleArchiveRequired(domain, prior, domains);
+  const tripPeople =
+    domain === 'trip_people' || prior === 'family.original-command-archive.v26' || domains.trip_people.length > 0;
+  const guestCopies =
+    domain === 'guest_copies' || prior === 'family.original-command-archive.v27' || domains.guest_copies.length > 0;
+  const coverV2 =
+    prior === 'family.original-command-archive.v29' ||
+    domains.trip_metadata.some((e) => object(e.row.body) && e.row.body.format === 'family.trip-metadata-original.v2');
+  const metadata =
+    domain === 'trip_metadata' ||
+    prior === 'family.original-command-archive.v28' ||
+    coverV2 ||
+    domains.trip_metadata.length > 0;
+  const { trip_metadata: _tripMetadata, ...preMetadata } = domains;
+  const { guest_copies: _guestCopies, ...preGuests } = preMetadata;
+  const { trip_people: _tripPeople, ...prePeople } = preGuests;
+  const { trip_lifecycle: _tripLifecycle, ...preTripLifecycle } = prePeople;
+  const { removal_copies: _removalCopies, ...preRemovalCopies } = preTripLifecycle;
   const {
     expense_planning_deletions: _deletions,
     expense_planning_delete_reviews: _deleteReviews,
@@ -717,41 +847,59 @@ export function originalCommandMetadata(
   const { planning_governance: _planningGovernance, ...preGovernance } = preDeletes;
   const { expense_planning_commands: _planningCommands, ...preCounts } = preGovernance;
   const { trip_planning_copies: _planningCopies, ...prePlanning } = preCounts;
-  const archive = removalCopies
-    ? { format: 'family.original-command-archive.v24', ...domains }
-    : planningDeletes
-      ? { format: 'family.original-command-archive.v23', ...preRemovalCopies }
-      : planningGovernance
-        ? { format: 'family.original-command-archive.v22', ...preDeletes }
-        : planningCommands
-          ? { format: 'family.original-command-archive.v21', ...preGovernance }
-          : planningCopies
-            ? { format: 'family.original-command-archive.v20', ...preCounts }
-            : payments
-              ? { format: 'family.original-command-archive.v19', ...prePlanning }
-              : copies
-                ? { format: 'family.original-command-archive.v18', ...withoutPayments(domains) }
-                : fx
-                  ? { format: 'family.original-command-archive.v17', ...withoutCopies(domains) }
-                  : bundles
-                    ? { format: 'family.original-command-archive.v16', ...withoutFx(domains) }
-                    : receipts
-                      ? { format: 'family.original-command-archive.v15', ...receiptDomains(domains) }
-                      : reviews
-                        ? { format: 'family.original-command-archive.v14', ...expenseReviewDomains(domains) }
-                        : expenses
-                          ? { format: 'family.original-command-archive.v13', ...expenseDomains(domains) }
-                          : files
-                            ? { format: 'family.original-command-archive.v12', ...fileDomains(domains) }
-                            : governance
-                              ? { format: 'family.original-command-archive.v11', ...governanceDomains(domains) }
-                              : lifecycle
-                                ? { format: 'family.original-command-archive.v10', ...lifecycleDomains(domains) }
-                                : conversion
-                                  ? { format: 'family.original-command-archive.v9', ...legacyDomains(domains) }
-                                  : ordinaryArchiveRequired(domains, prior)
-                                    ? { format: 'family.original-command-archive.v8', ...legacyDomains(domains) }
-                                    : legacyArchive(domains, prior, domain, entries);
+  const archive = metadata
+    ? { format: coverV2 ? 'family.original-command-archive.v29' : 'family.original-command-archive.v28', ...domains }
+    : guestCopies
+      ? { format: 'family.original-command-archive.v27', ...preMetadata }
+      : tripPeople
+        ? { format: 'family.original-command-archive.v26', ...preGuests }
+        : tripLifecycle
+          ? { format: 'family.original-command-archive.v25', ...prePeople }
+          : removalCopies
+            ? { format: 'family.original-command-archive.v24', ...preTripLifecycle }
+            : planningDeletes
+              ? { format: 'family.original-command-archive.v23', ...preRemovalCopies }
+              : planningGovernance
+                ? { format: 'family.original-command-archive.v22', ...preDeletes }
+                : planningCommands
+                  ? { format: 'family.original-command-archive.v21', ...preGovernance }
+                  : planningCopies
+                    ? { format: 'family.original-command-archive.v20', ...preCounts }
+                    : payments
+                      ? { format: 'family.original-command-archive.v19', ...prePlanning }
+                      : copies
+                        ? { format: 'family.original-command-archive.v18', ...withoutPayments(domains) }
+                        : fx
+                          ? { format: 'family.original-command-archive.v17', ...withoutCopies(domains) }
+                          : bundles
+                            ? { format: 'family.original-command-archive.v16', ...withoutFx(domains) }
+                            : receipts
+                              ? { format: 'family.original-command-archive.v15', ...receiptDomains(domains) }
+                              : reviews
+                                ? { format: 'family.original-command-archive.v14', ...expenseReviewDomains(domains) }
+                                : expenses
+                                  ? { format: 'family.original-command-archive.v13', ...expenseDomains(domains) }
+                                  : files
+                                    ? { format: 'family.original-command-archive.v12', ...fileDomains(domains) }
+                                    : governance
+                                      ? { format: 'family.original-command-archive.v11', ...governanceDomains(domains) }
+                                      : lifecycle
+                                        ? {
+                                            format: 'family.original-command-archive.v10',
+                                            ...lifecycleDomains(domains),
+                                          }
+                                        : conversion
+                                          ? { format: 'family.original-command-archive.v9', ...legacyDomains(domains) }
+                                          : ordinaryArchiveRequired(domains, prior)
+                                            ? {
+                                                format: 'family.original-command-archive.v8',
+                                                ...legacyDomains(domains),
+                                              }
+                                            : legacyArchive(domains, prior, domain, entries);
+  const { trip_sharing: _tripSharing, ...olderArchive } = archive as Record<string, unknown>;
+  return checkedOriginalCommandMetadata(olderArchive);
+}
+function checkedOriginalCommandMetadata(archive: unknown): SyncMeta {
   const result: SyncMeta = {
     tripId: ORIGINAL_COMMAND_ARCHIVE_KEY,
     status: 'idle',

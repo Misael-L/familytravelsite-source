@@ -236,5 +236,15 @@ const trip: TranslationStrings = {
   'features.unavailable.back': 'Back to My Trips',
   'trip.explore.detail.showDisplay': 'Show display image',
   'trip.explore.detail.viewOriginal': 'View original',
+  'trip.metadata.expired': 'This trip editor has ended. Close and reopen it to continue.',
+  'trip.metadata.saved': 'Saved. The current trip details have been refreshed.',
+  'trip.metadata.readOnly': 'Trip details are read only here.',
+  'trip.metadata.refresh': 'Refresh trip details',
+  'trip.metadata.reviewCover': 'Review cover change',
+  'trip.metadata.reviewHeader': 'Review trip details',
+  'trip.metadata.clearCover': 'Remove cover image',
+  'trip.metadata.privateCover': 'A private cover image is selected.',
+  'trip.metadata.selectedPhoto': 'Selected photo',
+
 };
 export default trip;

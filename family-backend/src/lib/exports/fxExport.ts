@@ -1,4 +1,9 @@
 import {
+  exportTripIndex,
+  exportDeletedTripIds,
+  type ExportGraphReferences,
+} from "./exportReferences";
+import {
   expenseId,
   expenseIdentity,
   parseExactExpenseState,
@@ -289,6 +294,7 @@ export function checkedFxExportGraph(
   snapshot: Row,
   expenses: ReturnType<typeof parseExactExpenseState>[],
   paymentQuoteIds: readonly string[] = [],
+  references?: ExportGraphReferences,
 ) {
   const t = object(snapshot.tables),
     intents = new Map<unknown, Row>(
@@ -303,7 +309,7 @@ export function checkedFxExportGraph(
         r,
       ]),
     ),
-    trips = new Set(rows(t.trips).map((r) => expenseId(r.id))),
+    trips = new Set(exportTripIndex(snapshot, references).keys()),
     headers = new Map(expenses.map((e) => [e.id, e]));
   const facts = rows(t.expense_fx_facts_v1),
     quotes = rows(t.expense_fx_provider_quotes_v1),
@@ -315,7 +321,11 @@ export function checkedFxExportGraph(
   keyed(effects, ["actor_user_id", "operation_id"]);
   keyed(copies, ["actor_user_id", "operation_id", "source_expense_id"]);
   keyed(outcomes, ["proposal_id"]);
-  check(facts.length === expenses.length);
+  const retainedTrips = exportDeletedTripIds(snapshot, references);
+  // Every current header needs exactly one fact; extra facts are retained Trash history only.
+  const factIds = new Set(facts.map((f) => expenseId(f.expense_id)));
+  check(expenses.every((e) => factIds.has(e.id)));
+  if (!references) check(facts.length === expenses.length);
   const qm = new Map<unknown, Row>(
       quotes.map((raw) => {
         const q = quote(raw);
@@ -356,9 +366,12 @@ export function checkedFxExportGraph(
   for (const raw of facts) {
     const f = factQuote(raw),
       e = headers.get(f.expense_id);
+    if (!e) {
+      check(retainedTrips.has(f.trip_id));
+      continue;
+    }
     check(
-      e &&
-        trips.has(f.trip_id) &&
+      trips.has(f.trip_id) &&
         f.trip_id === e.trip_id &&
         f.source.currency_code === e.currency_code &&
         f.source.minor_unit === e.currency_minor_unit &&

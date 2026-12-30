@@ -1,0 +1,101 @@
+{
+  "format": "family.retained345-hosted-read-stop.v1",
+  "operational_retirement_complete": true,
+  "metadata_flow_qualified": false,
+  "source_commit": "9aa38f17c5656c12a08f8a9955bca6459822f5c7",
+  "source_files": 945,
+  "recovery_source_files": 415,
+  "all_runtime_and_recovery_sources_unchanged": true,
+  "first_action": {
+    "path": "/private/tmp/family-retained345-hosted-continuation-j7opiztv/pilot-plan.json",
+    "sha256": "a9bbfe2294b53fde5bbd4f84ab944b25dbf64dd1bd30005e088c2736deccb2d9"
+  },
+  "first_stop": {
+    "path": "/private/tmp/family-retained345-hosted-continuation-j7opiztv/independently-reconciled-stop.json",
+    "sha256": "c2ac5420f225a53b6dbc0fbad56d4e7bd57e5c2f63e51995eb3eeb2a43b04b9d"
+  },
+  "first_refusal": "authority_age_600_guard_before_browser_constructor",
+  "first_browser_dispatched": false,
+  "second_action": {
+    "path": "/private/tmp/family-retained345-fresh-authority-f3txwu6b/pilot-plan.json",
+    "sha256": "d77c55f6747be37db303a5f510a53303ea4e311a633c0751948d6dcaafe1c3a6"
+  },
+  "second_stop": {
+    "path": "/private/tmp/family-retained345-fresh-authority-f3txwu6b/independently-reconciled-stop.json",
+    "sha256": "fbfe8ba04ceb51f61e14c7136e9ab0f91089e3b75ea74107ebe1cf3fd3420d20"
+  },
+  "second_dispatch_passed_authority_and_grant_gates": true,
+  "second_browser_dispatched": true,
+  "second_failure": "original_browser_deadline_before_first_metadata_edit",
+  "browser_handoff_milliseconds": 82731,
+  "communication_timeout_seconds": 78.52044079173356,
+  "browser_partial_total_ms": 64812,
+  "first_checkpoint_ms": 40702,
+  "completed_browser_checks": 1,
+  "managed_native_session_checks": 1,
+  "API_responses": 826,
+  "transport_exchanges": 1208,
+  "Trip_reads": 98,
+  "Trip_day_reads": 91,
+  "Trip_place_reads": 92,
+  "API_errors": [],
+  "routing_errors": [],
+  "Trip_mutation_requests": 0,
+  "old_three_operations_guest_People_rosters_and_Trips_exactly_unchanged": true,
+  "old_failed_protected_fingerprint_unchanged": true,
+  "independent_before_after_partial_digest_equal": true,
+  "QA_disabled": true,
+  "QA_sessions": 0,
+  "retained_subjects_banned": true,
+  "retained_subject_sessions": 0,
+  "retained_subject_factors": 0,
+  "temporary_Access_retired": true,
+  "preview_restored": true,
+  "all_hosted_and_local_owners_closed": true,
+  "household_context_read": {
+    "path": "/private/tmp/family-retained345-QA-context-xuhrmckw/proof.json",
+    "sha256": "236191ceea33c1bea9e6941a55068f9cba27d0159df399b2895fb26061fc1452"
+  },
+  "household_hypothesis": {
+    "local_evidence": {
+      "path": "/private/tmp/family-retained345-household-diagnostic-j555iaxp/absent-2/proof.json",
+      "sha256": "c2eb6c2bfa4a532932e8e8b34eecf9ab3bdf3471e66fdf4766401c3ae6865d12"
+    },
+    "absent_household_fixture_passed": true,
+    "ordinary_App_checks": 10,
+    "browser_total_ms": 61530,
+    "metadata_total_seconds": 65.908,
+    "old_originals": 3,
+    "new_local_originals": 12,
+    "all3863_frozen_bytes_identical": true,
+    "hosted_cause_explained": false,
+    "hosted_admission": false
+  },
+  "read_amplification_cause_known": false,
+  "root_cause_fix_qualified": false,
+  "original_timing_source_cache_and_grant_guards_unchanged": true,
+  "no_old_or_uncertain_write_replayed": true,
+  "prior_regression_tests": 1273,
+  "prior_regression_suites": 44,
+  "prior_regression_rerun": false,
+  "full_recovery_qualified": {
+    "path": "/private/tmp/family-retained345-partial-recovery-995tufq2/qualification.json",
+    "sha256": "5af30da328676337c2627eed43f32862a533c730647f3ebd7b6158407ae40a64"
+  },
+  "current_recovery_expires_at": "2026-12-23T06:50:11.964776+00:00",
+  "full_generations": 27,
+  "checkpoint_receipts": 394,
+  "accepted_full_product_flows": 0,
+  "required_full_product_flows": 14,
+  "production_activation": false,
+  "source_publication": false,
+  "trek_v522_deferred": true,
+  "execution_ready": false,
+  "recorded_at": "2026-12-23T02:15:19.165818+00:00",
+  "API_response_statuses": {
+    "200": 826
+  },
+  "hosted_family_feature_or_household_changes": false,
+  "original_managed_collector_refusal_is_secondary_to_browser_timeout": true,
+  "next": "B05d3c4c2b: diagnose the hosted Trip-ready wait and repeated read traffic before another metadata write attempt. The fresh-authority sequence now dispatches under the original600-second guard; keep taking owner-MFA/Auth facts after all unaffected preparation and immediately before the new action/checkpoint/launch. Both source-bound hosted attempts retired completely; the first stopped before browser construction on authority age, and the second reached the ordinary AAL2 desktop sign-in checkpoint but exhausted its original82.731-second child handoff/78.520-second communication allowance before its first metadata edit. The captured browser trace contains826 API responses and1208 transport exchanges, including98 Trip,91 Trip-day and92 Trip-place reads, with zero save_family_trip mutation requests. No API/page or routing errors were captured. This establishes repeated reads and an unmet Trip-settings wait, not a confirmed infinite loop or root cause. Independent post-retirement native reads exactly match all three saved originals, old guest People, roster rows, Trips and the original failed protected fingerprint. QA and both retained subjects are banned with zero sessions; target factors remain zero, temporary Access is gone and the preview is restored. The hosted QA account has no household link. Repeating the real isolated345/frozen3863-file renderer without a household and with the six effective financial feature states enabled passed all ten desktop/phone checks:61.530 seconds browser,65.908 seconds metadata, twelve fresh local originals plus three preserved originals. This rules out the missing-household hypothesis for that local path; do not change hosted household links or feature flags on this evidence. The managed/native-control path and other hosted differences still need diagnosis. Next prepare bounded read-only Trip-page readiness/response diagnostics and a local reproduction of the responsible reader or lifecycle before another hosted candidate. Preserve all old failed actions/receipts and exact partial data; no replay, reset/reseed, guest recreation, count normalization, stitched acceptance or deadline/cache/grant enlargement. Source945/recovery415 and prior1273 tests in44 suites remain unchanged; the prior regression was not rerun. Recovery generation27 still covers the retained starting data and expires at2026-12-23T06:50:11.964776+00:00. Preserve its original21600-second clock. Last observed provider grants no longer meet conservative>2280-second opening runway; allow normal renewal only after their actual expiry, conservatively recheck after2026-12-23T02:24:00Z. Continue local work meanwhile. Keep both actual grants>1800 at opening/dispatch, window600/native300/metadata240/browser180/reserve60/health90/cleanup120/provider240-per-operation, the bounded source cache and all current source/ownership/freshness checks. Zero of14 full hosted product flows is accepted. Production/source publication and TREK v5.2.2 remain deferred. No outside-chat action or new approval is required for the local diagnosis."
+}

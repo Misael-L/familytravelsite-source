@@ -153,5 +153,15 @@ const trip: TranslationStrings = {
   'trip.governance.status.skipped': 'skipped',
   'trip.explore.detail.showDisplay': 'Показать изображение для просмотра',
   'trip.explore.detail.viewOriginal': 'Посмотреть оригинал',
+  'trip.metadata.expired': 'Редактирование поездки завершено. Закройте и откройте окно снова.',
+  'trip.metadata.saved': 'Сохранено. Текущие сведения о поездке обновлены.',
+  'trip.metadata.readOnly': 'Здесь сведения о поездке доступны только для чтения.',
+  'trip.metadata.refresh': 'Обновить сведения о поездке',
+  'trip.metadata.reviewCover': 'Проверить изменение обложки',
+  'trip.metadata.reviewHeader': 'Проверить сведения о поездке',
+  'trip.metadata.clearCover': 'Удалить обложку',
+  'trip.metadata.privateCover': 'Выбрана личная обложка.',
+  'trip.metadata.selectedPhoto': 'Выбранная фотография',
+
 };
 export default trip;

@@ -1,3 +1,7 @@
+import {
+  exportTripIndex,
+  type ExportGraphReferences,
+} from "./exportReferences";
 import { expenseId, expenseIdentity } from "../costs/expenseContract";
 import { parseRemovalCopyCancellation } from "../costs/removalCopyCancellation";
 import { parseFamilyRemovalCopyExport } from "./removalCopyExport";
@@ -28,7 +32,10 @@ const same = (a: unknown, b: unknown) =>
   expenseIdentity(a) === expenseIdentity(b);
 /** The complete submitted command was never applied or retained in this journal.
  * Its digest prevents reuse; this export never invents source money or an effect. */
-export function parseFamilyRemovalCopyCancellationExport(value: unknown) {
+export function parseFamilyRemovalCopyCancellationExport(
+  value: unknown,
+  references?: ExportGraphReferences,
+) {
   const d = object(value);
   check(
     new TextEncoder().encode(JSON.stringify(d)).length <= 8388608 &&
@@ -55,7 +62,7 @@ export function parseFamilyRemovalCopyCancellationExport(value: unknown) {
   delete compatibility.removal_copy_cancellation_restore_policy;
   delete compatibility.tables[TABLE];
   delete compatibility.row_counts[TABLE];
-  const previous = parseFamilyRemovalCopyExport(compatibility),
+  const previous = parseFamilyRemovalCopyExport(compatibility, references),
     t = object(owned.tables);
   check(
     Array.isArray(t[TABLE]) &&
@@ -68,7 +75,7 @@ export function parseFamilyRemovalCopyCancellationExport(value: unknown) {
     fid = expenseId(d.family_id),
     seen = new Set<string>();
   const people = new Map<string, Row>(t.people.map((p: Row) => [p.id, p])),
-    trips = new Map<string, Row>(t.trips.map((p: Row) => [p.id, p]));
+    trips = exportTripIndex(owned, references);
   const ownedCopies = new Set<string>(
     [
       ...t.expense_copy_operations_v1,

@@ -1,0 +1,91 @@
+{
+  "format": "family.b05d3c4c2b.managed-sessions345-local.v1",
+  "unit": "B05d3c4c2b",
+  "parent": "B05d3c4c2",
+  "unit_complete": false,
+  "component": "Read-only managed product session observer",
+  "component_status": "local_tested",
+  "source_commit": "4362a8e6617d0ee40f21ceb154f8695653fc9a97",
+  "date": "2026-12-12",
+  "scope": "Actual session-observer code on the prepared first-party wire; owned HTTPS qualification and unchanged legacy normalization",
+  "verification": {
+    "focused_tests": 222,
+    "new_session_guards": 39,
+    "transport_guards": 54,
+    "existing_admission_tests": 129,
+    "owned_session_qualification_checks": 26,
+    "transport_regression_checks": 22,
+    "owned_desktop_phone_renderer_checks": 16,
+    "separate_real_unauthenticated_public_static_GETs": 3,
+    "unchanged_Python_normalizer_samples": 2,
+    "source_sha256": {
+      "scripts/backend/governance345_browser_transport.mjs": "f2ca24e9423e8a91bce4dfbc9b792b5ba16ffb9e31083db03c3e6c4eb5a019b3",
+      "scripts/backend/governance345_managed_sessions.mjs": "f044bdc739e0765f89b34aba633a8fa4fc7287fb868de5bd248bb371a15073ac",
+      "scripts/backend/governance345_managed_sessions.test.mjs": "36dceefcb6247173df0fba43e68da041586763dfc1a0554ee44304e291fe55b2",
+      "supabase/tests/governance345_managed_sessions_qualification.mjs": "8b1a885a46b61944009e20bb8474ec8c779a5bb9650dfefd02de412dab84b619"
+    },
+    "session_qualification_sha256": "5d050f598fe049912bb9bbb76af774c7eb37f438b7bfad5a39bbeba95d0df59a",
+    "transport_regression": {
+      "path": "/private/tmp/family-governance345-managed-transport-sessions-bdde305b74f037e8/qualification-proof.json",
+      "sha256": "bc4f3c1542318da9c830a5cf81d8f392f36d219212db59022393ad1769a7890f"
+    },
+    "source_scan_files": 4,
+    "source_scan_findings": 0,
+    "source_scan_read_errors": 0,
+    "source_scan_escapes": 0,
+    "previous_operator_sources_unchanged": 195,
+    "syntax_format_and_diff_checks": true
+  },
+  "behavior": {
+    "factory_bound_frozen_transport_owner": true,
+    "single_product_run_per_transport": true,
+    "exact_QA_AAL2_input_scope": true,
+    "JWT_parsing_is_not_signature_authority": true,
+    "actual_Auth_account_and_Family_bootstrap_replies_required": true,
+    "original_tokens_and_public_key_preserved": true,
+    "only_two_GETs_per_session": true,
+    "ordered_distinct_profile_sessions": true,
+    "two_metadata_or_sharing_sessions": true,
+    "four_cover_or_recovery_sessions": true,
+    "failed_and_concurrent_observations_close_without_pass": true,
+    "background_App_reads_cannot_replace_reply_evidence": true,
+    "reply_evidence_cannot_cross_owners": true,
+    "source_and_driver_drift_refused_before_Auth": true,
+    "established_session_fact_format_and_journal_hashes_preserved": true,
+    "no_JWT_key_or_private_Auth_fields_in_durable_records": true
+  },
+  "qualification": {
+    "owned_TLS_transport_override_explicit": true,
+    "synthetic_Auth_and_Family_replies": true,
+    "actual_hosted_Auth": false,
+    "ordinary_Trip_App": false,
+    "session_retirement_observed": false,
+    "intermediate_passes_preserved": true,
+    "current_final_proof_matches_source": true,
+    "cleanup_complete": true,
+    "temporary_TLS_keys_removed": true,
+    "system_CA_installed": false
+  },
+  "actions": {
+    "hosted_business_writes": false,
+    "Supabase_migrations": false,
+    "hosted_QA_Auth_reactivation": false,
+    "Access_lease_or_policy_mutations": false,
+    "Worker_upload_or_activation": false,
+    "website_bytes_changed": false,
+    "source_published": false
+  },
+  "limits": [
+    "This locally qualifies the observer implementation, not real hosted Auth, native session liveness/retirement, driver control integration or a complete product flow.",
+    "JWT claims limit the supplied credential scope. Actual Auth/bootstrap replies determine account and Family context; separate native session checks remain required.",
+    "The owned qualification uses synthetic Auth/Family JSON over an explicit owned HTTPS fixture. Its observations remain owned-local-synthetic and cannot qualify managed product acceptance.",
+    "The separate transport regression renders the frozen legal document and synthetic API probe on owned desktop/phone Chrome. Its three public default-TLS GETs qualify production static bytes only.",
+    "The original local-only cover/people/sharing/recovery verifiers, writer deadlines, frozen artifact bindings and release admission rules are unchanged."
+  ],
+  "managed_browser_acceptance": false,
+  "managed_product_acceptance": false,
+  "source_publication_admitted": false,
+  "execution_ready": false,
+  "user_outside_chat_action_needed": false,
+  "next": "B05d3c4c2b: connect the managed session observer to the ordinary browser driver/control hooks and existing native current/predecessor session checks. Complete genuine managed cover/provider, metadata/people, sharing and recovery producers using exact reply evidence; preserve all local-only positive-verifier guards. Then B05d3c4c3 performs coordinated hosted backend and protected-preview desktop/phone/product qualification. Reobserve native/provider/owner preimages and decide recovery freshness before opening the hosted306-to345 window. Publication/production stays B05d3d and final live normal-access/health/QA retirement B05d3e. Keep345 candidates inactive and TREK v5.2.2/native deferred during this preparation. No outside-chat action is needed for the next implementation."
+}

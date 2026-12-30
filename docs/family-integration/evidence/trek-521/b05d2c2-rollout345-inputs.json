@@ -1,0 +1,441 @@
+{
+  "format": "family.trip-governance345-rollout-preparation.v1",
+  "source_commit": "b84433abb4b10a924dd05a6249143ccf60b71159",
+  "execution_ready": false,
+  "hosted_actions_executed": false,
+  "baseline": {
+    "last_recorded_schema": 306,
+    "last_recorded_migration": "20261209113353",
+    "fresh_readback_required": true,
+    "observations_are_not_current": true
+  },
+  "target": {
+    "schema": 345,
+    "pending_migrations": 39,
+    "browser_schema": 23,
+    "original_archive": 30,
+    "managed_export": 25,
+    "map_profile": "maplibre-only-v1"
+  },
+  "migrations": [
+    {
+      "ordinal": 307,
+      "path": "supabase/migrations/20261209144032_family_observed_trip_lifecycle.sql",
+      "version": "20261209144032",
+      "sha256": "d710006e872ef2f5a84e0a1f3c882936425f31224059750f0ca4221eca51ed43"
+    },
+    {
+      "ordinal": 308,
+      "path": "supabase/migrations/20261209150019_family_trip_lifecycle_exports.sql",
+      "version": "20261209150019",
+      "sha256": "e8e6b036dca2117fa2797d18092e9f2c3be5328b0a4f378e46dd9e8b8f3f5374"
+    },
+    {
+      "ordinal": 309,
+      "path": "supabase/migrations/20261209174514_family_retire_legacy_trip_duplicate.sql",
+      "version": "20261209174514",
+      "sha256": "bd00f59f063d56d147e93fab783d381a4abd3553c56bc9b6e8edd2f4bbbdbf37"
+    },
+    {
+      "ordinal": 310,
+      "path": "supabase/migrations/20261209181910_family_canonical_trip_traveler_identity.sql",
+      "version": "20261209181910",
+      "sha256": "bfb3a6a75af05ac107817f7d59043b17614ba92ba057d40ceb1afce6242364b5"
+    },
+    {
+      "ordinal": 311,
+      "path": "supabase/migrations/20261209185057_family_trip_ownership_model.sql",
+      "version": "20261209185057",
+      "sha256": "20a0f2b5d727a57163208e23937235698ecb9ac8c32b0f2dce331e45e0271161"
+    },
+    {
+      "ordinal": 312,
+      "path": "supabase/migrations/20261209191407_family_retained_trip_participation.sql",
+      "version": "20261209191407",
+      "sha256": "c6f76d305294f6382a3ce5fb76d6ab1d989d05bc59378e503c059cc1ea848660"
+    },
+    {
+      "ordinal": 313,
+      "path": "supabase/migrations/20261209193501_family_trip_guest_identity.sql",
+      "version": "20261209193501",
+      "sha256": "e5d4c722898e2e6f14cbd79c2dd8dd7345068c5bc1e5ad2416720e28fab22ba3"
+    },
+    {
+      "ordinal": 314,
+      "path": "supabase/migrations/20261209200513_family_observed_trip_participation.sql",
+      "version": "20261209200513",
+      "sha256": "b001d4a40c8f8b93157cc6326a1ac55da28521575fc1998e4356410242ba2716"
+    },
+    {
+      "ordinal": 315,
+      "path": "supabase/migrations/20261209202251_family_observed_trip_guest_commands.sql",
+      "version": "20261209202251",
+      "sha256": "55303bc516c850534e5c81265a9634261a5a57bc8bab588f2d46d0775d2b3e69"
+    },
+    {
+      "ordinal": 316,
+      "path": "supabase/migrations/20261209203731_family_observed_trip_ownership.sql",
+      "version": "20261209203731",
+      "sha256": "cabe8175d422ed40a665bc2a255f51e743bd72d41b77994fda4403bdd2f75245"
+    },
+    {
+      "ordinal": 317,
+      "path": "supabase/migrations/20261209205331_family_guest_copy_observation.sql",
+      "version": "20261209205331",
+      "sha256": "33495faba02a0bf06b1e0dc3089f74d67d51a3c8fa6918658c33ac69988e59fb"
+    },
+    {
+      "ordinal": 318,
+      "path": "supabase/migrations/20261209211816_family_guest_copy_execution.sql",
+      "version": "20261209211816",
+      "sha256": "81f9f987223b3caeeb6d06f516427de422b76cdd4fd86c5d52fe4d3d2b17fd79"
+    },
+    {
+      "ordinal": 319,
+      "path": "supabase/migrations/20261209220645_family_trip_identity_exports.sql",
+      "version": "20261209220645",
+      "sha256": "4fdfc60aeea6442c2550fbc16a9a0802df69cf57d37a7df5c1a198686838eff8"
+    },
+    {
+      "ordinal": 320,
+      "path": "supabase/migrations/20261209231441_family_trip_people_read.sql",
+      "version": "20261209231441",
+      "sha256": "55902abdf3638f3511eb390e79a5274c6c9c78f1d876f8e6d0089e09a64200ad"
+    },
+    {
+      "ordinal": 321,
+      "path": "supabase/migrations/20261209234707_family_active_trip_assignments.sql",
+      "version": "20261209234707",
+      "sha256": "f33b3928ad116361056d8c7f126bde336237fe686b81db2d539c000d1843b5e3"
+    },
+    {
+      "ordinal": 322,
+      "path": "supabase/migrations/20261210013646_family_guest_copy_client_admission.sql",
+      "version": "20261210013646",
+      "sha256": "fa38608324234d95c5fdad803abbbe67feecbdf68e404f70ca268cb1735fbc39"
+    },
+    {
+      "ordinal": 323,
+      "path": "supabase/migrations/20261210043657_family_observed_trip_header.sql",
+      "version": "20261210043657",
+      "sha256": "096aeb599d3ecc8a5f2d2eac8850e44373ad33cb5c72601c962d7410a2933af9"
+    },
+    {
+      "ordinal": 324,
+      "path": "supabase/migrations/20261210053221_family_retained_trip_cover_files.sql",
+      "version": "20261210053221",
+      "sha256": "3f938cc5fa7421145b7015eb0cda96f2064fd231061a620ee79dafd3c4fa7fc6"
+    },
+    {
+      "ordinal": 325,
+      "path": "supabase/migrations/20261210060402_family_observed_trip_cover.sql",
+      "version": "20261210060402",
+      "sha256": "73247d2b9eafd7835091d4b75670b95d6fff42b3b804b6f7b3d91b439669c917"
+    },
+    {
+      "ordinal": 326,
+      "path": "supabase/migrations/20261210071721_family_trip_metadata_exports.sql",
+      "version": "20261210071721",
+      "sha256": "4c395711cf5d6d032e5396c317117d23777ddeda145a0f658336ddd19f15caf4"
+    },
+    {
+      "ordinal": 327,
+      "path": "supabase/migrations/20261210080444_family_canonical_header_scope.sql",
+      "version": "20261210080444",
+      "sha256": "b2a88c50dff88038393395c96329d8724ed174660898b891da025bcf268cfc53"
+    },
+    {
+      "ordinal": 328,
+      "path": "supabase/migrations/20261210111118_family_trip_place_search_read.sql",
+      "version": "20261210111118",
+      "sha256": "4b68c4d97e4b602c768e48e0536ec95a76a578c3904c122f9ebf60b64793f31b"
+    },
+    {
+      "ordinal": 329,
+      "path": "supabase/migrations/20261210124830_family_trip_link_lifecycle.sql",
+      "version": "20261210124830",
+      "sha256": "35abd15f8afee7d43bee2917517b9402a27cd178e4143132138740b5893e9414"
+    },
+    {
+      "ordinal": 330,
+      "path": "supabase/migrations/20261210131427_family_trip_link_exports.sql",
+      "version": "20261210131427",
+      "sha256": "73d0423bb6ff87f7a7ba9bb983d20a37d01de1d1fcc94ca886ebba4134b36396"
+    },
+    {
+      "ordinal": 331,
+      "path": "supabase/migrations/20261210141131_family_public_trip_projection.sql",
+      "version": "20261210141131",
+      "sha256": "62b3e9ef80dacd49d955db6008cfd8d2ecd455aec31679918230109ac1fdd217"
+    },
+    {
+      "ordinal": 332,
+      "path": "supabase/migrations/20261210150220_family_public_trip_delivery.sql",
+      "version": "20261210150220",
+      "sha256": "a7f187aa21f215c317b561e9bbc48e031b49c00e9d0d47f5e626456b1a4cc706"
+    },
+    {
+      "ordinal": 333,
+      "path": "supabase/migrations/20261210160349_family_external_photo_provenance.sql",
+      "version": "20261210160349",
+      "sha256": "cf20829add4c960a1de89837f8af2bb3f82c5a40c956beb1f171f54b0ac66bd8"
+    },
+    {
+      "ordinal": 334,
+      "path": "supabase/migrations/20261210165604_family_observed_external_trip_cover.sql",
+      "version": "20261210165604",
+      "sha256": "500e624649de715f6181631ce784298d4819021ca0baef3acf04f7278488a759"
+    },
+    {
+      "ordinal": 335,
+      "path": "supabase/migrations/20261210173320_family_trip_external_cover_exports.sql",
+      "version": "20261210173320",
+      "sha256": "21330b377b68ae11473636018de9b1951249aa5a71796a28b7e9eebb96e16f0f"
+    },
+    {
+      "ordinal": 336,
+      "path": "supabase/migrations/20261210203158_family_new_trip_photo_selection.sql",
+      "version": "20261210203158",
+      "sha256": "481abb0cb70770f14e0f0386b84563f279a886880501b9b311cded8aa8b7a3a2"
+    },
+    {
+      "ordinal": 337,
+      "path": "supabase/migrations/20261210204622_family_new_trip_originals.sql",
+      "version": "20261210204622",
+      "sha256": "4953c6d07286600c928db4a768bed4f8aa90319405d9cd06515a1ebbbf5a0fb6"
+    },
+    {
+      "ordinal": 338,
+      "path": "supabase/migrations/20261210213213_family_new_trip_exports.sql",
+      "version": "20261210213213",
+      "sha256": "20fd659b2936ad2bd83bff2b54d6cf793ff26e7849f0066c09d77f51bbf21bc6"
+    },
+    {
+      "ordinal": 339,
+      "path": "supabase/migrations/20261211001953_family_photo_download_outbox.sql",
+      "version": "20261211001953",
+      "sha256": "b7a789572a2040984555dfef7c8cc4ec464dc91665d03e0f031495e9111c36b4"
+    },
+    {
+      "ordinal": 340,
+      "path": "supabase/migrations/20261211005002_family_photo_tracking_exports.sql",
+      "version": "20261211005002",
+      "sha256": "d7b9eabe5240ab3878597f1db8c27c87765c7ed17743ba07acfd2312be6018e8"
+    },
+    {
+      "ordinal": 341,
+      "path": "supabase/migrations/20261211023417_family_public_trip_credited_cover.sql",
+      "version": "20261211023417",
+      "sha256": "56953617f644e467240d3b4f575f69ef1a4b2b45f1d20b3272418e622cc996ea"
+    },
+    {
+      "ordinal": 342,
+      "path": "supabase/migrations/20261211030346_family_trip_invitation_acceptance.sql",
+      "version": "20261211030346",
+      "sha256": "81ad3dfd6d135bed1334078edfaf4f6b953cd89f8b8e457b7c3d9da395214564"
+    },
+    {
+      "ordinal": 343,
+      "path": "supabase/migrations/20261211032201_family_trip_invitation_recovery.sql",
+      "version": "20261211032201",
+      "sha256": "917e57661ad8bfa70644c43694e93122af5924b5c985d00c994528f176e0b312"
+    },
+    {
+      "ordinal": 344,
+      "path": "supabase/migrations/20261211183846_family_trip_governance_rpc_admission.sql",
+      "version": "20261211183846",
+      "sha256": "c1acb974403a8816523ffa45f9689e4afee147c2a16a9498b6112e92a973edf1"
+    },
+    {
+      "ordinal": 345,
+      "path": "supabase/migrations/20261211185955_family_trip_edge_https_protocol.sql",
+      "version": "20261211185955",
+      "sha256": "a64f2065b66414da997b734b30e1ed5edf65f65d5967da103f1561f4f77382db"
+    }
+  ],
+  "Edge": {
+    "deploy_functions": {
+      "public-trip": {
+        "compiled_eszip_sha256": "a6d0979c2a6dbda9aa433151b8a93951bbb05430da9b0e0a3a19665346b7e1ba",
+        "actual_local_HTTPS_backend_exercised": true,
+        "transport_selector_required": true,
+        "authentication": "capability token plus current public projection authorization"
+      },
+      "save-existing-trip-cover": {
+        "compiled_eszip_sha256": "2d56b81af0b63524441969486f7fde08ec9ec31400346b168f165343d373125a",
+        "actual_local_HTTPS_backend_exercised": true,
+        "transport_selector_required": true,
+        "authentication": "user JWT plus real Auth and current database session/Family/command authority"
+      },
+      "save-new-trip-cover": {
+        "compiled_eszip_sha256": "c46cc50b4f4b24cfcaf680b5e45b02adadbb674c08def14de1058212d396c5a0",
+        "actual_local_HTTPS_backend_exercised": true,
+        "transport_selector_required": true,
+        "authentication": "user JWT plus real Auth and current database session/Family/command authority"
+      },
+      "verify-trip-cover-photo": {
+        "compiled_eszip_sha256": "2043b2bc1000298ddf6d4ea971d2f0cf6db5e7a383c0a1daf73b08ab273e1ba1",
+        "actual_local_HTTPS_backend_exercised": true,
+        "transport_selector_required": true,
+        "authentication": "user JWT plus real Auth and current database session/Family/command authority"
+      },
+      "verify-new-trip-cover-photo": {
+        "compiled_eszip_sha256": "a7acbf2faf8a23b3a12036ef28d37321e6739a0f71b4108a2ac3e9534158d264",
+        "actual_local_HTTPS_backend_exercised": true,
+        "transport_selector_required": true,
+        "authentication": "user JWT plus real Auth and current database session/Family/command authority"
+      },
+      "dispatch-photo-downloads": {
+        "compiled_eszip_sha256": "27cb896c3f0be4038db44e74e038b203373367a99c09b13887b7a229c547cf8c",
+        "actual_local_HTTPS_backend_exercised": true,
+        "transport_selector_required": true,
+        "authentication": "independent cron secret plus service-only protocol v2"
+      },
+      "dispatch-family-exports": {
+        "compiled_eszip_sha256": "f6c17e94819b2faeecdeb75d794f14b6f4c33d3ab2cd19e7ea47c60dc37c773c",
+        "actual_local_HTTPS_backend_exercised": true,
+        "transport_selector_required": false,
+        "authentication": "existing cron secret plus lease-bound versioned export builder"
+      }
+    },
+    "compatibility_signer_preserved": "get-family-export-download",
+    "complete_function_source_sha256": {
+      "supabase/functions/_shared/coverUploadBytes.ts": "b52c7a17389b6f44f747f629b5cd19819bfcd8de901a1958daed53dfbfa632f1",
+      "supabase/functions/_shared/externalPhoto.test.ts": "da719319658fafe635d50b3ae8a3bd797609262ae02771cc8e2c45e93641efe6",
+      "supabase/functions/_shared/externalPhoto.ts": "41a28428f6d1e3b4c44bda03efa6a281e9c78fe0cff5ede164c6979fc998d6d5",
+      "supabase/functions/_shared/newTripProtocol.ts": "04203be40294723e9a31ecd36810a9501383e0d0c22afe506b1b8f9c9df06800",
+      "supabase/functions/_shared/tripEdgeAdmission.test.ts": "9bd74813ea5b96228f490fe4d85ae8be02ee075d225863d64fade545ac1f8c46",
+      "supabase/functions/_shared/tripEdgeAdmission.ts": "244eab4d193dc6a2927558e9a7de7d496748c8637940789303ff1717c2b8b2de",
+      "supabase/functions/approve-access-request/index.test.ts": "2a367fbca023b0da65afc82527f207d7263d70cde3d24673de929fa9d2393aff",
+      "supabase/functions/approve-access-request/index.ts": "1a17915e311672e85365dcea4da771ee2128f8fce1144a05a6159d74769082af",
+      "supabase/functions/approve-access-request/lookup.test.ts": "cafac9f7fcfd0e4c70a5fa56db4f95891807b3d33a4d7e27357f2bc33c6966f4",
+      "supabase/functions/calendar-feed/index.ts": "3b085a2248662099fd8e93b6820ad2e3605664cf1961fadedbdaf75e192d8209",
+      "supabase/functions/deny-access-request/index.ts": "f99ff734904ef84e7a5df8684a9fd9770cc8444645bb028dc697c40c943a867a",
+      "supabase/functions/dispatch-family-exports/cleanup.test.ts": "82a7bedc1997ae26e856550991116cdd1c54c817ebe9aa6d425180efef0175e2",
+      "supabase/functions/dispatch-family-exports/cleanup.ts": "62c72020dcebb2765e58db0531ec13253e8c06bc08aa21f7a2a41b2ec61c9bbd",
+      "supabase/functions/dispatch-family-exports/guards.test.ts": "52c95e3ed2f7b1538fe62a02b307a2b77c0591604d66ca5f27f73284dcd28b31",
+      "supabase/functions/dispatch-family-exports/guards.ts": "9a59875325d10da9aca4a1ed3a86b6f3630f839f23ba87b7b0d49259be878d17",
+      "supabase/functions/dispatch-family-exports/index.ts": "e99a27b63a49be1a4358baa88cbf54ec239c76ce3e58fa1cd38dc6f55a60996b",
+      "supabase/functions/dispatch-normal-storage-cleanup/index.ts": "fa373ba938b13bc0cd1db09d226096527024a002962af8b2a21a4db13b6524a7",
+      "supabase/functions/dispatch-normal-storage-cleanup/normal.test.ts": "9a1ca381c79a7faf54415701ca1184fbe49e7db9b8095e9ef19ebfb8b3685d06",
+      "supabase/functions/dispatch-normal-storage-cleanup/normal.ts": "808c3489357b2a904bef8fdabceaf3f5a6165d2d6320117d90f2ecf495b1bfc0",
+      "supabase/functions/dispatch-notifications/apns.test.ts": "833def895030b8788f9ace71e15d875494fcdcefd3ebca8541d2f748c515a1ad",
+      "supabase/functions/dispatch-notifications/apns.ts": "f798ed6ba7fe2fc516d9ce485bc04edf5a0e81213a7073c7bb4fcfc172cb2ddb",
+      "supabase/functions/dispatch-notifications/index.ts": "ebc1238b4dcad72acc59c72650f4d6660b31b59ae84cdde4f4543b2c22262686",
+      "supabase/functions/dispatch-photo-downloads/handler.ts": "7d774be50a6677dc0d86dcac51b05739e03540255b2eaf74a10b32270670ea5d",
+      "supabase/functions/dispatch-photo-downloads/index.ts": "e89b107ab68778824857bd86f92e1966ab5787ac81b9bdd96b1765ef6373ee95",
+      "supabase/functions/dispatch-photo-downloads/worker.test.ts": "71568caaabd225bb93068022e6f56e15bad93065a3db2b014096d4ef066e50cd",
+      "supabase/functions/dispatch-photo-downloads/worker.ts": "c0936c58fba8d81b68a1223507c543cd5fbb5e1ec74efacc98faab22f3e5a3ae",
+      "supabase/functions/dispatch-scoped-storage-cleanup/index.ts": "56550551365617e8136c2b8483e3c1d0a6444a72bb4a22e1a02463f7a0ef071a",
+      "supabase/functions/dispatch-scoped-storage-cleanup/scoped.test.ts": "5feb43026a7123eddd3db28883da138dfe6fc422c10b693e460e09fe25a84953",
+      "supabase/functions/dispatch-scoped-storage-cleanup/scoped.ts": "cccb3ab717b4cf0ca9fab5e65272c22d5a8b4d9943a43c84ea801ba2e7430506",
+      "supabase/functions/dispatch-storage-cleanup/index.ts": "f1fc5c8b6b3b26da30ae4d9f219b73a7dbc1f928dfeedf994b9d7b66009b0765",
+      "supabase/functions/dispatch-storage-cleanup/observe.test.ts": "b3c7803dfd7043fcb5f9f720f2ce38e537ab517d5c477dc037fb47f86afca704",
+      "supabase/functions/dispatch-storage-cleanup/observe.ts": "f63709f6a8ce26c43d0335efbb8e404a3d0a9c46dfc39220d6b429da7f685f24",
+      "supabase/functions/dispatch-storage-cleanup/worker.test.ts": "e8bf60e82529e81e3744a68f113e79b4c7852163c4fcdbb42e1e570606d71087",
+      "supabase/functions/dispatch-storage-cleanup/worker.ts": "85b566962c1610ac812effd1342e58e9bc66ffa7a4dbbb6a02f87c40609b0065",
+      "supabase/functions/finalize-private-upload/index.test.ts": "19ecd77ddcfd1c3faa9bde3fa2bc87575367e862b6848e8dc68e8e79f07cf2f2",
+      "supabase/functions/finalize-private-upload/index.ts": "b9c94fb866c273bb301a823e26667c43978327dee72bdb703886589351f61717",
+      "supabase/functions/finalize-private-upload/inspect.test.ts": "08cc1eda0df4e5d00a52428be87d5b06f7dae2c713475776c028592f8d62e979",
+      "supabase/functions/finalize-private-upload/inspect.ts": "db8b3b86ca52ee00ee5ec507d49dd473eb56b079134fb305a827a656ac36b9c1",
+      "supabase/functions/fx-rates/index.ts": "4d39d0ae0759abf9dc4719a457b78c43a09b893f52292ef9ef1dfcc7045b4f36",
+      "supabase/functions/get-family-export-download/guards.test.ts": "1b9bcbdcad223b79874c9a7b1e6a4533aeb55f302f0db4ff32846dc6d83c475e",
+      "supabase/functions/get-family-export-download/guards.ts": "5649bfd67189b30d5c0e6ab549d1df77bd5d2e95c61f43fe444c3ef823a1361d",
+      "supabase/functions/get-family-export-download/index.test.ts": "a2fa30daf6ba3daf27b597a0ba02670eacf455fb099b208fff8b7debf93840d9",
+      "supabase/functions/get-family-export-download/index.ts": "05a36c7373a44e8e436c90e7353f9c09abf60666345b371554cb626314798b38",
+      "supabase/functions/manage-calendar-feed/index.ts": "e351be7572cefe93ce9e85759eef307e3a3f16a640a25dd000aeebd23d2faf88",
+      "supabase/functions/maps-pois/index.ts": "a1cf6878a19ca5f386a1f97bfe33ec2f7b362a2e77c73c94454ba99e4434c0fe",
+      "supabase/functions/public-trip/bytes.ts": "9313620a0b51835c52e907f55632f7ee89005a7b55e3c820e00a1a224b2836bb",
+      "supabase/functions/public-trip/credited.test.ts": "511bdd4f2c72e02ab365d7cd862869817760fa65092040b409f1209e53d494bc",
+      "supabase/functions/public-trip/handler.test.ts": "50f71b56df9cd2e7e88980ed46e8aac7a7578799075691e61f44c25661c6e65a",
+      "supabase/functions/public-trip/handler.ts": "d9d6660e4f8f3b9887f75661b76aed219c1a63a2a09bc6f7373a3a7181e3e6ef",
+      "supabase/functions/public-trip/index.ts": "81030599a3ec9f9a540b0c6c1f9e09188ca5a45330fb840a3df02a08c29f2f2c",
+      "supabase/functions/public-trip/projection.ts": "12c99c443334c3e8b557a438a684758cb38dae0c352e9cbaef9981afe2b4ff41",
+      "supabase/functions/public-trip/test-fixtures/credited.json": "1806c689f4caa6b60ea42282905f863f5afc81ebf2a13eb09eac07418eeff76a",
+      "supabase/functions/public-trip/test-fixtures/projection.json": "1447d7822972c299d47c10b62d4ed4caab1c74118dac9b7fa9665c5c82d89b09",
+      "supabase/functions/public-trip/webp.ts": "5022e1b9de3bf0ef3c09366a9300aaaf5ab13fda4f1c229c8b599ac34627f20b",
+      "supabase/functions/save-existing-trip-cover/handler.test.ts": "31d91d26d4d6217276eb5a3d9492d4c7d0acffbb7b32bf459a48786f9df10a57",
+      "supabase/functions/save-existing-trip-cover/handler.ts": "46538e4bdc1019f6e4dbd42fb832e68783c509c9ed279f6ca5e11b4a0dec32a6",
+      "supabase/functions/save-existing-trip-cover/handlerV2.test.ts": "24b9f0202d7016e76a92f74f8c5e20d9c636dedc352fcf8e3fdb3348c7bef671",
+      "supabase/functions/save-existing-trip-cover/index.ts": "f517211acf9d6295c070d20db80ca4053b915a6adbfd174b5472f2be439582a2",
+      "supabase/functions/save-new-trip-cover/handler.test.ts": "9c12fdd04b2c2c5e045b9a234060af159e8eb8bbf005f925491eaabebd6fa2d4",
+      "supabase/functions/save-new-trip-cover/handler.ts": "89d39215096d14920765bfce2119b6a3c88bc5d876b9d7af819323e6a7440e49",
+      "supabase/functions/save-new-trip-cover/index.ts": "9be201bcfd442547e1ab25d5ee0ca89a65932243bf59f75627bb11e2e043f3a0",
+      "supabase/functions/save-trip-cover/index.ts": "5894ac3d7156675668b20c62d77209c213e87093a27294aab1368a93671b2061",
+      "supabase/functions/search-unsplash/index.ts": "f9dcbb049611749c13b7a2fc6071212eea995f68d00196ff69b3833988c0f8ce",
+      "supabase/functions/verify-new-trip-cover-photo/handler.test.ts": "b692b6ca78991b74c657866aa6a670e5a44fea5e4be3af80e59095e80454fd3f",
+      "supabase/functions/verify-new-trip-cover-photo/index.ts": "f24cf384c89632259b3d22af36700dd8a49c3ae0962aa5dc304418da99fc0a8b",
+      "supabase/functions/verify-trip-cover-photo/handler.test.ts": "ec5aacc66d566b18f724326ed3c2a3b5b97078d95e4e5990769dde6d23dc73ec",
+      "supabase/functions/verify-trip-cover-photo/handler.ts": "4dd629a87fccc24efe8bd73931a653c667f52d406ca8d0acdd32ea144636dc59",
+      "supabase/functions/verify-trip-cover-photo/index.ts": "3c55619d10be1669527cfec70058502acc8b346cb8b096399736b1d5bfd28d97"
+    },
+    "configuration_sha256": "93c200b7089d8be225e155e049e15f9bcb02c93f71bc4fb9bddbd4226e474ee3",
+    "managed_JWT_gateway_acceptance_pending": true
+  },
+  "artifacts": {
+    "preview_manifest": "5371ef5fd846e8c01b896d356b4a3c748650261315ff379d80db49297a890c95",
+    "production_manifest": "d02e58b2dda72f2cb694ba5ef3717706d2e191c3355a7d1a7c41312da7d4c288",
+    "recovery_manifest": "9c91afa0e06e0d95fd28d9b1fafed75be3f4368f5ec4d5d4f8a4cdedf632d363",
+    "preview_site_sha256": "200a2d02dd62a995dc800c8afb4bfcb5dd885401ac815b7322121674fd09de31",
+    "production_site_sha256": "44bc2eef320d6e287380bdb5adbfb9d46f831c42a9ae3bee9a4ce77a1d3e3794",
+    "API_origin_sha256": "49541fb74cbba4a2bfa2313e79c3163d8f68682a46f458b554633c3ac7d3f40d",
+    "actual_Worker_version_ids_pending": true,
+    "source_publication_refs_pending": true
+  },
+  "required_order": [
+    "Read back current hosted migration/ACL/source/configuration, owner MFA, Auth/session/Storage prerequisites and actual Cloudflare version; refuse unexplained drift from the last recorded306 baseline.",
+    "Capture fresh database, Auth, private media and settings on the approved private backup destination; independently verify and rehearse the capture through345 before changing hosted state.",
+    "Stage exact preview/production/recovery website and source inputs. Rehearse a coordinated backend change window, pausing dispatch and refusing ordinary writes where existing hosted APIs cannot stage inactive versions.",
+    "Apply the exact39 migration bodies and seven reviewed Edge source closures only in the coordinated sequence validated against current306 compatibility. Keep permission/protocol admission explicit; retain the generic signer.",
+    "Qualify the actual restricted preview against managed Auth/JWT, RLS, Storage, all seven Edge contracts, provider delivery, ordinary desktop/phone flows and retained recovery.",
+    "Publish the exact corresponding-source offers using actual staged Worker version IDs, immutable source/scope commits and a fresh mirror-main lease. Do not substitute placeholders.",
+    "Complete controlled actual-production-origin acceptance before returning ordinary access, including source/profile/hash binding and the compatible recovery path.",
+    "Confirm normal access, health and database state, globally retire QA sessions, disable the QA account and remove temporary automation tokens/policies used by this rollout."
+  ],
+  "return_path": {
+    "preconditions": [
+      "Close ordinary mutation admission.",
+      "Pause dispatch and drain already admitted workers before returning the discovery/permission layers.",
+      "Preserve browser23 retained originals and archive30/export25 read/download support; use the exact qualified recovery artifact and its corresponding source."
+    ],
+    "guarded_layer_return_order": [
+      {
+        "path": "supabase/rollback_family_trip_edge_https_protocol.sql",
+        "sha256": "1e38966d30537675cffd40fdb13d17fc96415e4ba09d1ee149abb167593b390d"
+      },
+      {
+        "path": "supabase/rollback_family_trip_governance_rpc_admission.sql",
+        "sha256": "68f8389820b184689cfa6be1c717d6edceacb4896f087841b5ac34ca2bb5f0f9"
+      }
+    ],
+    "business_schema_return_target": 343,
+    "used_business_migrations307_through343_must_not_be_reversed": true,
+    "preserve_existing_trips_original_day_IDs_operation_history_Auth_and_media": true
+  },
+  "remaining_B05d3_inputs": [
+    "fresh hosted readback and drift decision",
+    "fresh original-data recovery capture/rehearsal through345",
+    "hosted staging and exact Worker version IDs",
+    "source mirror lease and published refs",
+    "actual managed JWT/provider/preview/production acceptance",
+    "QA access/session retirement evidence"
+  ],
+  "new_website_features": false,
+  "TREK_v522_deferred": true,
+  "source_packages": {
+    "ordinary": {
+      "source_commit": "b84433abb4b10a924dd05a6249143ccf60b71159",
+      "scope_commit": "d72ad2fc4dee3f5d1fc83cef0af5699bd7f93295",
+      "retained_files": 21099,
+      "source_archive_sha256": "774ffb6d73780a926fcb308afe0b050c142c8265ceeabeee892e2ef71a577726"
+    },
+    "recovery": {
+      "source_commit": "682ef8f295fbbc46457c02e7d15f6ea8e7f9644c",
+      "scope_commit": "826b3201e0f2938cdfe886e0451a3028bdb1f6dc",
+      "retained_files": 21096,
+      "source_archive_sha256": "e3988e07747697a674c171aba574bcef1a28ccf13113b01bbe0898ac36e5b5f1"
+    },
+    "trusted_source_review_tools_commit": "4e366f4163f44a11def64f1d22194eb0df99ab5a"
+  },
+  "preparation_evidence": "docs/family-integration/evidence/trek-521/b05d2c2-source-packages345-local.json"
+}

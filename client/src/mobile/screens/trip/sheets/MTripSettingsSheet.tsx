@@ -1,3 +1,8 @@
+import { FamilyTripSharingEditor } from '../../../../integrations/family/FamilyTripSharingEditor';
+import { tripSharingEditorSelected } from '../../../../integrations/family/tripSharingQualification';
+import { FamilyTripMetadataLauncher } from '../../../../integrations/family/FamilyTripMetadataEditor';
+import { FamilyTripPeopleEditor } from '../../../../integrations/family/FamilyTripPeopleEditor';
+import { tripPeopleReadSelected } from '../../../../integrations/family/tripPeopleReadQualification';
 import {
   Check,
   Crown,
@@ -199,7 +204,7 @@ function questionWords(question: Question | null, t: Translate): { text: string;
 function MemberActions({ member, m, ask }: { member: ListedMember; m: Members; ask: Ask }) {
   const { t } = useTranslation();
   const self = member.id === m.user?.id;
-  const canRemove = self || (m.canManageMembers && member.role !== 'owner');
+  const canRemove = m.memberManagementEnabled !== false && (self || (m.canManageMembers && member.role !== 'owner'));
   return (
     <>
       {m.isCurrentOwner && member.role !== 'owner' && (
@@ -430,10 +435,12 @@ export default function MTripSettingsSheet({
         </div>
 
         <div className="m-scroll-fade mt-2 flex min-h-0 flex-1 flex-col gap-2.5 overflow-y-auto px-[18px] pb-[18px] pt-[14px]">
-          <AccessSection m={m} ask={setQuestion} />
-          <GuestsSection m={m} ask={setQuestion} />
-          {m.canManageShare && <ShareLinkSection tripId={tripId} />}
-          {m.canManageShare && <InviteLinkSection tripId={tripId} />}
+          <FamilyTripMetadataLauncher tripId={tripId} phone open={open} />
+          {tripPeopleReadSelected() ? open && <FamilyTripPeopleEditor tripId={tripId} phone onMembersChanged={()=>m.refreshMembers()} /> : <>
+            <AccessSection m={m} ask={setQuestion} />
+            <GuestsSection m={m} ask={setQuestion} />
+          </>}
+          {tripSharingEditorSelected() ? open && <><FamilyTripSharingEditor tripId={tripId} phone /><FamilyTripSharingEditor tripId={tripId} phone purpose="trip_invite" /></> : <>{m.canManageShare && <ShareLinkSection tripId={tripId} />}{m.canManageShare && <InviteLinkSection tripId={tripId} />}</>}
           <TripJournalLinkSection tripId={tripId} />
         </div>
       </MSheet>

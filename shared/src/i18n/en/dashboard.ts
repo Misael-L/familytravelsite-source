@@ -1,6 +1,9 @@
 import type { TranslationStrings } from '../types';
 
 const dashboard: TranslationStrings = {
+  'dashboard.search.unavailable': 'Place search is unavailable. Title and date matches are still shown.',
+  'dashboard.search.localOnly': 'Only titles and dates are searched while offline or for searches over 200 characters.',
+
   'dashboard.confirm.copy.recovery.details': 'What this copy includes',
   'dashboard.confirm.copy.recovery.loading': 'Reading saved copy requests…',
   'dashboard.confirm.copy.recovery.expired': 'This view ended. Reopen Copy trip in your current account.',

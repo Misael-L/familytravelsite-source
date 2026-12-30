@@ -1,3 +1,5 @@
+import { createTripPeopleReader } from './tripPeopleRead';
+import { tripPeopleReadSelected } from './tripPeopleReadQualification';
 import { expenseReadQualificationEnabled } from './expenseReadQualification';
 import { createFamilyExpenseReader } from './expenseRead';
 import { projectExactExpenses } from './exactExpenseProjection';
@@ -104,6 +106,7 @@ function staleContext() {
 
 /** The only owner of canonical records used by the copied frontend and preserved map. */
 export class FamilyFrontendRepository {
+  private tripPeopleRead: ReturnType<typeof createTripPeopleReader> | undefined;
   private exactExpenseRead: ReturnType<typeof createFamilyExpenseReader> | undefined;
   private sessionTask: Promise<FamilySession> | null = null;
   private scope: string | null = null;
@@ -561,14 +564,24 @@ export class FamilyFrontendRepository {
       { tripId } = context;
     context.assertCurrent();
     return this.resource(tripId, 'reservations', async () => {
-      const [a, b, v, core] = await Promise.all([
+      // Dashboard reads every Trip's upcoming reservations. Verify its header
+      // without loading places, schedule and notes for an otherwise empty Trip.
+      const coreTask = this.cores.get(tripId);
+      const [a, b, v] = await Promise.all([
         this.canonicalBookings(tripId),
         this.canonicalTransports(tripId),
         this.views(),
-        this.core(tripId),
+        coreTask ?? this.tripHeader(tripId),
       ]);
+      const records = [...a, ...b];
+      const tripDays = records.length
+        ? await context.perform(async () => {
+            const currentCore = this.cores.get(tripId);
+            return currentCore ? (await currentCore).days : this.readers.days.listTripDays(tripId);
+          })
+        : [];
       context.assertCurrent();
-      return { reservations: [...a, ...b].map((r) => v.reservation(r, core.days)) };
+      return { reservations: records.map((r) => v.reservation(r, tripDays)) };
     });
   }
   async expenseList(value: number | string) {
@@ -646,6 +659,10 @@ export class FamilyFrontendRepository {
     return observation.perform(() => this.readers.files.signedTripFileUrl(observation.row.storagePath, 120));
   }
   async members(value: number | string) {
+    if (tripPeopleReadSelected()) {
+      this.tripPeopleRead ??= createTripPeopleReader(this);
+      return this.tripPeopleRead(value);
+    }
     const context = await this.tripContext(value),
       { tripId, views: v } = context;
     const rows = await context.perform(() => this.readers.listTripTravelers(tripId));

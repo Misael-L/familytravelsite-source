@@ -1,0 +1,116 @@
+{
+  "format": "family.governance343-recovered21-dispatcher45-local.v1",
+  "complete": true,
+  "source_commit": "975dc5468a3339be985a3c5e272d6512b61d752c",
+  "source_files": 883,
+  "source_manifest": {
+    "path": "/private/tmp/family-recovered21-service-stop-9e47f2a2f987/qualified-source.json",
+    "sha256": "5b36db750d27558bb262696a46da8dc01be55777c7dc138e8c7020446a3c5feb"
+  },
+  "unit_tests": 209,
+  "unit_suites": 5,
+  "unit_results": {
+    "path": "/private/tmp/family-recovered21-service-stop-9e47f2a2f987/unit-results.json",
+    "sha256": "3b475d9e12730e76317fd621803b61198edf3a9406d68cc22a7d00db5674f3cf"
+  },
+  "local_TLS_SQL_rehearsals": [
+    {
+      "mode": "normal",
+      "passed": true,
+      "complete": true,
+      "cleanup_complete": true,
+      "protected_containers_preserved": true,
+      "stage": "/private/tmp/family-governance345-qa-auth-resume343-e34749674b38ba70",
+      "seconds": 132.6348550422117,
+      "proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-e34749674b38ba70/proof.json",
+        "sha256": "47e73bc1a31295ca57b0f0af5fce50012ddb6b59f1d779796402bbd05f921237"
+      },
+      "provider_proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-e34749674b38ba70/known/provider-return/proof.json",
+        "sha256": "79d09bcdf50b994afb2e946912f7516781b39f90494c2af350b5e84b4512ca58"
+      },
+      "hosted_calls": false
+    },
+    {
+      "mode": "lost-restore",
+      "passed": true,
+      "complete": true,
+      "cleanup_complete": true,
+      "protected_containers_preserved": true,
+      "stage": "/private/tmp/family-governance345-qa-auth-resume343-7c1fb9c45bc7248e",
+      "seconds": 132.5744381248951,
+      "proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-7c1fb9c45bc7248e/proof.json",
+        "sha256": "036239263f22849427f7371a60c02026cdc7240a3788ec45740ffd067029c45b"
+      },
+      "provider_proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-7c1fb9c45bc7248e/known/provider-return/proof.json",
+        "sha256": "2584fc5f594cb311f7aaa50abeaf6eb4754c3e5e4b598ba228b2620e996afcb5"
+      },
+      "hosted_calls": false
+    },
+    {
+      "mode": "partial-runtime",
+      "passed": true,
+      "complete": true,
+      "cleanup_complete": true,
+      "protected_containers_preserved": true,
+      "stage": "/private/tmp/family-governance345-qa-auth-resume343-4611e0904cedfb1a",
+      "seconds": 125.24504920793697,
+      "proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-4611e0904cedfb1a/proof.json",
+        "sha256": "a60325b95b50ae71a31aa091917745641df91e720ff22d60430dceb179dc51a8"
+      },
+      "provider_proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-4611e0904cedfb1a/known/provider-return/proof.json",
+        "sha256": "e50eb711e426b004c075ed2ad69714039f77476c409c3ce0ded709730ed4b801"
+      },
+      "hosted_calls": false
+    }
+  ],
+  "profile_rehearsals": 3,
+  "synthetic_identities_and_services": true,
+  "only_observed_provider_counters_copied": true,
+  "managed_product_acceptance": false,
+  "managed_product_flows": 0,
+  "production_activation": false,
+  "source_published": false,
+  "old_and_generic_profiles_refuse_new_counters": true,
+  "retained_uploads_forbidden": true,
+  "source_packages_verified": 7,
+  "provider_entry": "v21-d45",
+  "formal_readback": {
+    "path": "/private/tmp/family-recovered21-service-stop-9e47f2a2f987/provider-final-readback/Supabase-readiness.json",
+    "sha256": "492cec6fa902ef100412d290b7ffb232228bb0c7b7e07dafa4e73701b503b3f8"
+  },
+  "structural_review": {
+    "path": "/private/tmp/family-recovered21-service-stop-9e47f2a2f987/structural-review.json",
+    "sha256": "174d3470572bb46d0df1da77ab199d5280af9ddeae839867a60d08155ca1beae"
+  },
+  "private_source_scan": {
+    "complete": true,
+    "changed_and_new_files": [
+      "scripts/backend/governance343_providers.py",
+      "scripts/backend/governance343_recovered21_dispatcher45.test.py",
+      "supabase/tests/governance343_provider_return_qualification.py",
+      "supabase/tests/governance343_recovered21_dispatcher45_qualification.py"
+    ],
+    "new_private_source_findings": 0,
+    "existing_finding_source_lines_and_multiplicity_preserved": true
+  },
+  "all_local_owners_closed": true,
+  "hosted_stop": {
+    "path": "/private/tmp/family-recovered21-service-stop-9e47f2a2f987/hosted-stop-redacted.json",
+    "sha256": "1b16a1e56d3b1963c47fc62ac5bf69a47d7d1eb165339146adf688930e1c588a"
+  },
+  "service_budget_analysis": {
+    "path": "/private/tmp/family-recovered21-service-stop-9e47f2a2f987/service-budget-analysis.json",
+    "sha256": "8b510f4cb36d7b1c1804246288766f1dce6ddc45c105894909a479f03b502c41"
+  },
+  "service_timeout_fixed": false,
+  "all_existing_deadlines_unchanged": true,
+  "new_hosted_original_dispatched": false,
+  "execution_ready": false,
+  "recorded_at": "2026-12-21T17:52:02.152289+00:00"
+}

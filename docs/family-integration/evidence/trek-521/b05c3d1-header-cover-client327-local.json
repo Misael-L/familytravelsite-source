@@ -1,0 +1,129 @@
+{
+  "format": "family.b05c3d1-header-cover-client327-local.v1",
+  "date": "2026-12-10",
+  "unit": "B05c3d1",
+  "status": "local_tested",
+  "source_commit": "dabf8d1e74cad5a231d9d082b5d0e5082b61660e",
+  "local_schema": 327,
+  "new_migrations": 0,
+  "architecture": {
+    "scope": "Shared prerequisite for both editor surfaces: exact header/cover context, command, receipt, outcome and fixed browser SDK transport. The UI and durable journal are deliberately separate subsequent deliverables.",
+    "review": "Full current actor/Family/Person/Trip/session scope, safe revision and independent PostgreSQL-jsonb observation digest bind review. Header values preserve null/empty notes; only name/notes/occasion/reminder are accepted. Cover clear, bounded HTTPS reference and digest/MIME/size uploads remain distinct. Canonical lowercase UUID encoding matches the SQL command grammar.",
+    "terminal_evidence": "Versioned strict receipt and outcome parsers validate domain, original operation/Trip/session, revisions, changed/no-op consistency and private file identity. Uploads require the complete family.trip-cover-upload-response.v1 envelope. Unknown or malformed evidence never confirms success.",
+    "transport": "Fixed six public context/save/outcome RPCs, copied SDK/source and original scope with host-owner and current session checks around awaits and before byte dispatch. Same-actor successor inspection/cancellation is allowed; successor send is refused. Errors and lost replies never trigger automatic retry, downgrade, rebase or raw table fallback.",
+    "upload": "Four-byte big-endian UTF-8 command length followed by exact reviewed image bytes, with 32768-byte command and8 MiB image bounds. Client copies/hashes bytes; captured host ownership survives hashing. Only the unchanged inspecting save-existing-trip-cover Edge may receive a binary upload. Direct browser upload saves and internal upload-target calls are refused.",
+    "admission": "Exact owned loopback web qualification plus export20 flag only; hosted/native defaults remain closed. SDK request boundary checks exact RPC args, binary grammar, MIME, path and query. Read-mode SDKs permit context/inspection but refuse save, cancellation and upload. Seven fixture grants are temporary; no hosted request or editor control is activated."
+  },
+  "validation": {
+    "client_tests": 338,
+    "client_test_files": 8,
+    "golden_SQL_originals": 12,
+    "client_TypeScript": true,
+    "client_TypeScript_heap_MiB": 12288,
+    "lint_errors": 0,
+    "lint_warnings": 3,
+    "genuine_fixture_checks": 8,
+    "checks": [
+      "exact327_without_source_Family_Auth_or_media",
+      "genuine_SDK_boundary_Auth_REST_inspected_Edge_and_Storage",
+      "deselected_cover_file_and_history_retained",
+      "undated_calendar_untouched",
+      "all_synthetic_sessions_retired",
+      "all_seven_fixture_grants_retired_and_exact_catalog_restored",
+      "security_advisors_add_no_findings",
+      "source_and_retained_source_metadata_unchanged"
+    ],
+    "genuine_client": {
+      "complete": true,
+      "checks": [
+        "exact_reviewed_header_commit_and_current_read",
+        "header_noop_retains_original_without_revision_bump",
+        "null_and_empty_notes_remain_distinct",
+        "lost_header_reply_recovers_original_without_resending",
+        "remote_cover_uses_exact_reviewed_reference",
+        "binary_upload_passes_real_inspector_and_selects_registered_file",
+        "same_bytes_reselection_preserves_file_identity",
+        "lost_clear_reply_inspects_without_reupload_or_resend",
+        "cancelled_upload_stays_cancelled_at_real_Edge_preflight",
+        "successor_session_inspects_and_cancels_without_rebasing_or_sending",
+        "profile_loss_prevents_authenticated_I_O",
+        "signed_out_session_cannot_read_or_save"
+      ],
+      "real_HTTP_calls": 34,
+      "header_save_HTTP_calls": 5,
+      "cover_save_HTTP_calls": 2,
+      "cover_Edge_HTTP_calls": 3,
+      "hosted_calls": false,
+      "exact_compiled_website": false,
+      "ordinary_editor_UI_qualified": false,
+      "SDK_boundary_qualified": true,
+      "topology_mapping": "Fixed function path to nonce-owned Edge loopback port; exact request method/headers/body and actual Auth/REST/Storage unchanged"
+    },
+    "security_advisors_before": 1,
+    "security_advisors_after": 1,
+    "temporary_fixture_grants": 7,
+    "temporary_fixture_grants_retired": true,
+    "new_application_grants": 0,
+    "synthetic_private_sessions_remaining": 0,
+    "cleanup_complete": true,
+    "protected_containers": 286,
+    "frozen_sources_unchanged": true,
+    "private_source_scan_hits": 0,
+    "carryover_verified": true
+  },
+  "source_sha256": {
+    "client/src/integrations/family/coreHttpsPlannerPackingBoundary.ts": "ff606d5a4eba8a6b10ef7c638f4fc3fba0892ecbdb91d7e38ee1823b1c4d5aa2",
+    "client/src/integrations/family/tripMetadataCommand.live.test.ts": "0b6c420dd0f6c30c5c5595ef6c580e9f09a964db3525545b0cb3e6b40405a589",
+    "client/src/integrations/family/tripMetadataCommandContract.test.ts": "489420b673067746aead0fc4be242ec46b39ff1e636fbb73039f32008aeafca7",
+    "client/src/integrations/family/tripMetadataCommandContract.ts": "b7bd366dc612b4cacf34e6acf016ac2adeb7af40ed78d62b22db8d9cd426414d",
+    "client/src/integrations/family/tripMetadataCommandQualification.ts": "22e48d5f62904bee201cea36e69029c9d368f933696e2ea4410b39092c56b23c",
+    "client/src/integrations/family/tripMetadataRpc.test.ts": "e8298d6c3056f0f863367173d493d29f1559c945eeeec7155b862c7659782520",
+    "client/src/integrations/family/tripMetadataRpc.ts": "3ef2f3ac809cda8afacc33a3617e1afae8ef8cc82153ab28fd8d8d670dba371e",
+    "client/src/integrations/family/tripMetadataRpcContract.ts": "22990784815c2f6c7f1d69c8c39265ed57e1d5ce04faeae352fb9f792ced4316",
+    "client/src/integrations/family/tripMetadataSdkBoundary.test.ts": "4a2459006e09d42f189e821ffb9c1c0af071f1218160f2760173aac0df1f8c63",
+    "client/src/integrations/family/tripMetadataSdkBoundary.ts": "8b76aba6c9d7a6f80e6e100fe1dd7e646513b865f93120b10c6492b71a7c2285",
+    "client/src/integrations/family/tripMetadataUploadFrame.ts": "4cedb019c1aeac9414dbf25cf36854935e54234cea83e0ba1adbbf89f04039bf",
+    "client/tests/helpers/tripMetadataCommand.ts": "443912bf4ef47882efb3313c4251a4fad00008ca0c18e2ff3bd6507611fd8258",
+    "supabase/tests/trip_metadata_command327_qualification.py": "808b5bfeb709231a27e5187db3cd077fd3c32daa9ba36c712be7eaf8f8225a68"
+  },
+  "bundled_eszip_sha256": {
+    "save-existing-trip-cover": "8c525272435e8da1919a2ea4449db79303bbc6d957880eff18cddaa604e04fdc",
+    "save-trip-cover": "a54e8a479c145cb762ce3d0402b242560456ce878837b8ffae933defa8b63c2f"
+  },
+  "private_proof": {
+    "path": "/private/tmp/family-metadata-command327-28500b3faaacda63/proof.json",
+    "sha256": "824396379ff0b4a03493468ee63dff2003b48248b8d68d0678a5fd105db2be1a"
+  },
+  "private_source_scan": "/private/tmp/family-metadata-command327-source-scan.json",
+  "validation_logs": {
+    "client_tests": {
+      "path": "/private/tmp/metadata-command-qualified-regression327.log",
+      "sha256": "2738542db26a0f3d5ea6add26a9ddc1d97781a68f9275af3b047912cd122c77b"
+    },
+    "client_TypeScript": {
+      "path": "/private/tmp/metadata-command-qualified-ts327.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lint": {
+      "path": "/private/tmp/metadata-command-qualified-lint327.json",
+      "sha256": "1317bd669cb71fbdbf0f00e09aad819548e82a4d4a770b525eef4afec06ec857"
+    },
+    "carryover": {
+      "path": "/private/tmp/metadata-command-carryover327.log",
+      "sha256": "5ffe106e4f512a1867c89464b45a912b15e0fd04823fb3559f8d56dbb4aac017"
+    }
+  },
+  "limits": [
+    "The real SDK invokes nonce-owned Auth/REST and the bundled Edge/Storage. A test-only fixed function-path-to-loopback-port mapping preserves original method, headers, command and bytes.",
+    "Local primary policy is selected in the test; exact compiled website cohort admission and full browser UI acceptance belong to B05c3e.",
+    "Originals are held in the test process here. Durable/cold/local-export recovery is B05c3d2, not a qualification claimed by this transport batch.",
+    "Desktop and phone editor integration remains B05c3d3; B05c3d stays in progress. No hosted, production, native or publication changes."
+  ],
+  "hosted_calls": false,
+  "production_changed": false,
+  "execution_ready": false,
+  "website_controls_enabled": false,
+  "editor_UI_qualified": false,
+  "exact_compiled_website_qualified": false,
+  "next": "B05c3d2: durable header/cover original retention, upload-byte ownership, cold/successor-session recovery and held-planner recovery. Then B05c3d3: integrate reviewed desktop/phone editors and verify their UI; B05c3e exact compiled/genuine combined acceptance follows. B05c4-c6/B05d before B06. Production remains last-qualified schema306; migrations307-327 staged only. TREK v5.2.2/native work deferred. No outside-chat action is required now."
+}

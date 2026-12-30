@@ -152,5 +152,15 @@ const trip: TranslationStrings = {
   'trip.governance.status.skipped': 'skipped',
   'trip.explore.detail.showDisplay': '显示预览图片',
   'trip.explore.detail.viewOriginal': '查看原图',
+  'trip.metadata.expired': '本次行程编辑已结束。请关闭后重新打开以继续。',
+  'trip.metadata.saved': '已保存。当前行程详情已刷新。',
+  'trip.metadata.readOnly': '此处的行程详情为只读。',
+  'trip.metadata.refresh': '刷新行程详情',
+  'trip.metadata.reviewCover': '检查封面更改',
+  'trip.metadata.reviewHeader': '检查行程详情',
+  'trip.metadata.clearCover': '移除封面图片',
+  'trip.metadata.privateCover': '已选择私密封面图片。',
+  'trip.metadata.selectedPhoto': '所选照片',
+
 };
 export default trip;

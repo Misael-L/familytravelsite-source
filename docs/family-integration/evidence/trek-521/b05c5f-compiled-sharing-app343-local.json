@@ -1,0 +1,282 @@
+{
+  "format": "family.compiled-sharing-app343-local-receipt.v1",
+  "date": "2026-12-11",
+  "unit": "B05c5f",
+  "status": "local_tested",
+  "source_commit": "d07cfae7b358d98ef9a052f379772e2e49b9fde1",
+  "local_target_schema": 343,
+  "last_qualified_production_schema": 306,
+  "managed_export_schema": 25,
+  "browser_schema": 23,
+  "original_archive_version": 30,
+  "new_migrations": 0,
+  "source_sha256": {
+    "client/scripts/check-trip-sharing-app343-browser.mjs": "d02023b3697d783253f4694319690a7c6360f1e52f2bd32149a0d27b0360192c",
+    "client/scripts/helpers/compiledHistoryApp303.mjs": "fce79f1702c36417a58057ca0be51fbdb045dea9d27a2adb1bb962d0e0a63e4f",
+    "client/src/integrations/family/FamilyTripSharingEditor.test.tsx": "a9dbeeeecd174f627993c26baa09e6eada82ac59c303ed9ab6d6a0f93560cdb2",
+    "client/src/integrations/family/localFinancialAppProfile.test.ts": "47ff915f12f9d3acaec55950545a42c588ee253f7e29a21fd1d1bf6434e4813c",
+    "client/src/integrations/family/localFinancialAppProfile.ts": "4336ebc43040b0612ad781abf233fa74da58b023e416e03aeffcfe5f99e343e1",
+    "client/src/integrations/family/localTripSharingApp343Profile.json": "fa68807bc24111e79d254fc30dfd5e9d03d2e6f347a9d70ab44b5d7d2aedf11a",
+    "client/src/integrations/family/plannerCommandRecovery.ts": "af817f17c4319b1d17ae42b3786cf88a6426b60dcfdfa3554bdb838feab76960",
+    "client/src/integrations/family/plannerTripSharingRecovery.ts": "625aa5f2b0fd06b439109330a3dcca192b6346aa9cdbde864eec2d5544dd8902",
+    "client/src/integrations/family/retainedRecoveryMessages.ts": "f58cec1e195c6816e4dd0f718bfed5a69ccd92c48f2002157c52e61ad3aa922c",
+    "family-shared/src/i18n/en/share.ts": "bb9398d8189a87b27f11757ce0d9de70e1d72879fe838af1bd9d6eb63ab048c1",
+    "scripts/backend/build_trip_sharing_app343.py": "75ff1177b604334f2153314d7cfa0a81475a2fb70df615160c7628e7d359c38a",
+    "supabase/tests/expense_services258_qualification.py": "e5c63efd6c1b382b2a846c3b34bcea06156bbaac0764d5022bf53ab1001514d3",
+    "supabase/tests/trip_sharing_app343_qualification.py": "db851ab6680a8185539887bd817c81f4739fd50bcba8268b9f0501ab4a6a7dd1"
+  },
+  "implementation": [
+    "Cold ordinary planner now discovers an exact held sharing/invitation original and offers authenticated inspection, cancellation or unsent withdrawal. Discovery performs no business mutation or private Trip/header read. Original actor/source/Family/Person/Trip/session bytes and existing journal/locking contracts remain intact; no replay or rebase is admitted.",
+    "A loopback-only343 build profile binds all qualified feature flags and refuses hosted/default/native execution. Frozen Git source is archived, every source blob verified, pinned dependencies copied locally without installs, and the normal full index/main/App built with MapLibre. All emitted JavaScript parses, the entry and every emitted asset are hashed, and Cloudflare deploy --dry-run performs no upload.",
+    "The real-browser harness uses normal email/password and TOTP login, actual Auth/REST/Storage and compiled public/export Edge services, real IndexedDB23 and real Web Locks. It verifies exact durable attempt/cancellation markers before every actual sharing/acceptance mutation and tests real two-tab lock contention.",
+    "Public response headers are forwarded unchanged by the owned test gateway. No application response validation was weakened. The mobile destination assertion validates a fresh complete-planner-v8 response for the accepting child plus exact route and actual mobile itinerary instead of assuming the desktop title layout."
+  ],
+  "validation": {
+    "regression_selection": {
+      "passed": 441,
+      "skipped": 0,
+      "files": 6,
+      "log": "/private/tmp/sharing-app343-regressions.log"
+    },
+    "client_TypeScript": {
+      "passed": true,
+      "log": "/private/tmp/sharing-app343-types2.log"
+    },
+    "formatting": {
+      "passed": true,
+      "log": "/private/tmp/sharing-app343-format.log"
+    },
+    "targeted_lint": {
+      "errors": 0,
+      "warnings": 11,
+      "files": 6,
+      "report": "/private/tmp/sharing-app343-lint-final.json"
+    },
+    "code_source_scan": {
+      "findings": 0,
+      "read_errors": 0,
+      "files": 13,
+      "report": "/private/tmp/family-sharing-app343-code-source-scan.json",
+      "sha256": "3e9e0d5f839efb9076dcaeca452327c6665a7714e7051cc954a4aef264ed7ac9"
+    },
+    "compiled_build": {
+      "stage": "/private/tmp/family-trip-sharing-app343-build-105ff19899864262",
+      "proof_sha256": "3944ab7388a05332181279a696d8a28015ec8efd15b2b1720331cee2a08f92a5",
+      "checks": [
+        "all_extracted_source_blobs_match_frozen_Git",
+        "pinned_toolchain_copied_with_current_workspace_links",
+        "standard_MapLibre_combined_source_build_and_entry_hash",
+        "all_generated_JS_parses_and_financial_recovery_modules_present",
+        "Cloudflare_local_dry_run_no_upload"
+      ],
+      "source_files_verified": 22728,
+      "JS_chunks": 428,
+      "asset_count": 3838,
+      "asset_manifest_sha256": "0d429a4a3b4250eb81eb432f72b89d14623bcf1e85252926c2c16653cbc53b56",
+      "version": "family-2026.12.11.343-rc.1",
+      "Cloudflare_dry_run": true,
+      "upload": false
+    },
+    "real_browser": {
+      "check_count": 28,
+      "checks": [
+        {
+          "profile": "desktop",
+          "name": "ordinary_password_TOTP_signin_into_exact_compiled_App"
+        },
+        {
+          "profile": "desktop",
+          "name": "ordinary_desktop_phone_reviewed_visibility_issue_and_digest_only_original"
+        },
+        {
+          "profile": "desktop",
+          "name": "real_browser_copy_rechecks_current_link_before_clipboard_delivery"
+        },
+        {
+          "profile": "desktop",
+          "name": "ordinary_guest_page_uses_actual_public_Edge_registered_media_exact_costs_and_visible_credit"
+        },
+        {
+          "profile": "desktop",
+          "name": "real_IDB23_cold_recovery_and_cross_tab_Web_Locks_preserve_original_without_replay"
+        },
+        {
+          "profile": "desktop",
+          "name": "replaced_public_link_is_denied_by_the_actual_HTTP_gateway"
+        },
+        {
+          "profile": "desktop",
+          "name": "lost_cancellation_and_real_successor_signin_never_rearm_or_resend"
+        },
+        {
+          "profile": "desktop",
+          "name": "ordinary_invitation_issue_has_a_separate_purpose_and_no_public_permissions"
+        },
+        {
+          "profile": "desktop",
+          "name": "different_Family_signin_cannot_preview_or_accept_the_live_invitation"
+        },
+        {
+          "profile": "desktop",
+          "name": "ordinary_protected_route_login_and_reviewed_self_acceptance_recover_one_exact_original"
+        },
+        {
+          "profile": "desktop",
+          "name": "real_current_authorized_planner_loads_after_explicit_acceptance_destination"
+        },
+        {
+          "profile": "desktop",
+          "name": "revocation_closes_new_invitation_preview_without_retiring_attendance"
+        },
+        {
+          "profile": "desktop",
+          "name": "ordinary_export25_request_signed_verified_download_preserves_history_without_raw_bearers"
+        },
+        {
+          "profile": "desktop",
+          "name": "public_revocation_removes_guest_access_on_the_same_compiled_candidate"
+        },
+        {
+          "profile": "phone",
+          "name": "ordinary_password_TOTP_signin_into_exact_compiled_App"
+        },
+        {
+          "profile": "phone",
+          "name": "ordinary_desktop_phone_reviewed_visibility_issue_and_digest_only_original"
+        },
+        {
+          "profile": "phone",
+          "name": "real_browser_copy_rechecks_current_link_before_clipboard_delivery"
+        },
+        {
+          "profile": "phone",
+          "name": "ordinary_guest_page_uses_actual_public_Edge_registered_media_exact_costs_and_visible_credit"
+        },
+        {
+          "profile": "phone",
+          "name": "real_IDB23_cold_recovery_and_cross_tab_Web_Locks_preserve_original_without_replay"
+        },
+        {
+          "profile": "phone",
+          "name": "replaced_public_link_is_denied_by_the_actual_HTTP_gateway"
+        },
+        {
+          "profile": "phone",
+          "name": "lost_cancellation_and_real_successor_signin_never_rearm_or_resend"
+        },
+        {
+          "profile": "phone",
+          "name": "ordinary_invitation_issue_has_a_separate_purpose_and_no_public_permissions"
+        },
+        {
+          "profile": "phone",
+          "name": "different_Family_signin_cannot_preview_or_accept_the_live_invitation"
+        },
+        {
+          "profile": "phone",
+          "name": "ordinary_protected_route_login_and_reviewed_self_acceptance_recover_one_exact_original"
+        },
+        {
+          "profile": "phone",
+          "name": "real_current_authorized_planner_loads_after_explicit_acceptance_destination"
+        },
+        {
+          "profile": "phone",
+          "name": "revocation_closes_new_invitation_preview_without_retiring_attendance"
+        },
+        {
+          "profile": "phone",
+          "name": "ordinary_export25_request_signed_verified_download_preserves_history_without_raw_bearers"
+        },
+        {
+          "profile": "phone",
+          "name": "public_revocation_removes_guest_access_on_the_same_compiled_candidate"
+        }
+      ],
+      "HTTP_calls": 881,
+      "mutation_markers": 18,
+      "signer_origin_mappings": 2,
+      "uncaught_errors": 0,
+      "unexpected_external_requests": 0,
+      "routing_errors": 0,
+      "ordinary_App": true,
+      "Auth_replaced": false,
+      "SDK_replaced": false,
+      "repository_replaced": false,
+      "IndexedDB": "real browser",
+      "Web_Locks": "real browser"
+    },
+    "fixture_checks": [
+      "exact343_without_original_Auth_Family_or_media",
+      "synthetic_undated_trips_verified_credit_catalog_media_and_roles_seeded",
+      "exact_compiled_public_and_export_workers_share_owned_transport",
+      "frozen_MapLibre_ordinary_App_and_local_Cloudflare_dry_run",
+      "actual_compiled_desktop_phone_sharing_invitation_public_and_export",
+      "one_child_attendance_desktop",
+      "one_child_attendance_phone",
+      "Person_Family_role_and_Trip_owner_unchanged",
+      "all_synthetic_sessions_retired",
+      "temporary_grants_retired_and_exact343_catalog_restored",
+      "security_advisors_add_no_findings",
+      "all_source_bytes_unchanged"
+    ]
+  },
+  "services": {
+    "stage": "/private/tmp/family-trip-sharing-app343-site-def493d332f48311",
+    "proof_sha256": "add16e604cc6913fb7454adaee84e99da0077fe8d8b425b6228e7465e27e31c7",
+    "browser_proof_sha256": "59841dfd3d50f73d81db36220b77fda8fd23c5b954bd0392d5e3e1293fab201e",
+    "public_Edge_sha256": "9e83908cf1a07e4ef66bca9b71c4105880de4afd7ad1e870cc46d345774f8d84",
+    "cleanup_complete": true,
+    "synthetic_sessions_remaining": 0,
+    "temporary_grants_retired": 10,
+    "security_advisors_before": 1,
+    "security_advisors_after": 1,
+    "protected_containers": 286
+  },
+  "limits": [
+    "Local synthetic services and fresh owned desktop/phone Chrome contexts only. No personal account, original Family/Auth/media, hosted grant, source publication, database migration application, Edge deployment or Cloudflare activation changed.",
+    "Service workers are blocked. This does not qualify service-worker availability, native operation or hosted/default admission. Known map/FX/weather network dependencies and WebSockets are blocked; map-provider availability is not inferred.",
+    "The credited external cover uses owned synthetic pixels for the exact verified image URL; no real provider call is made. Catalog image bytes come from genuine private local Storage through the compiled public media gateway and decode in the browser.",
+    "The local Storage signer hostname is translated from its Docker-only origin to owned loopback while preserving its signed path/query/token and document bytes; actual signed verified export25 download is exercised.",
+    "Combined lifecycle/governance qualification and fresh recovery/coordinated rollout remainB05c6/B05d. Production is last-qualified306; local343/browser23/archive30/export25 and their compatible rollback-reader requirements remain unchanged."
+  ],
+  "unaccepted_attempts": [
+    {
+      "stage": "/private/tmp/family-trip-sharing-app343-site-3f1e9c3e4f35fef6",
+      "proof_sha256": "d858eeee9ee02a10bd18663c663c12aad35c4b913d57108e86b6513bd240c606",
+      "complete": false,
+      "cleanup_complete": true,
+      "reason": "Synthetic desktop and phone seeds duplicated a globally unique media content hash; normalized the fixture to share one canonical catalog asset."
+    },
+    {
+      "stage": "/private/tmp/family-trip-sharing-app343-site-899dd21660bdb407",
+      "proof_sha256": "cde745719cd678228b7cf4f35064e8014ca0463bc2b297db890e8343ceecfb26",
+      "complete": false,
+      "cleanup_complete": true,
+      "reason": "Retained build-tool cache lacked its manifest and tools. Recovered dependencies from a completed immutable build with all eight package bindings unchanged; incomplete cache preserved."
+    },
+    {
+      "stage": "/private/tmp/family-trip-sharing-app343-site-465306ac83a4c251",
+      "proof_sha256": "3bfd27b437f5da409fbc42e940c771b8252a06c61c7c049821a2e8388f7d2a69",
+      "complete": false,
+      "cleanup_complete": true,
+      "reason": "Local QA gateway dropped actual public response/cache headers; public service response was correct. Fixed forwarding without fabricating a response or weakening reader checks."
+    },
+    {
+      "stage": "/private/tmp/family-trip-sharing-app343-site-1696deae5b471bbc",
+      "proof_sha256": "837f7c62d21cabd6c0ce86e3d5bcf9775d9d76f167a2ab2d508286fa85b5e39c",
+      "complete": false,
+      "cleanup_complete": true,
+      "reason": "Desktop14 checks and phone10 checks passed, but a mobile destination assertion incorrectly expected a desktop-only title. Replaced it with exact current authorized v8 response/scope, exact route and visible itinerary checks."
+    }
+  ],
+  "documentation_scan": {
+    "raw_findings": 1,
+    "review": "Existing official public documentation link in the delivery plan; retain the raw report. No project credential or private Family information and no suppressed scanner rule."
+  },
+  "execution_ready": false,
+  "ordinary_App_qualified": true,
+  "hosted_changes": false,
+  "user_action_needed": false,
+  "next": "B05c6: qualify the combined Trip lifecycle and governance flows against the completed local sharing, invitation, people, metadata, cover, copy and retained-original contracts. Resolve combined-flow defects before B05d fresh recovery, coordinated source/database/Edge/website rollout and actual production acceptance. Production remains last-qualified306; local target343, managed-export25, browser23 and archive30. Rollback after browser23 use requires a compatible reader. TREK v5.2.2/native remains deferred. No outside-chat action is needed now."
+}

@@ -6,17 +6,39 @@ import {
 } from '../../../familyFxExport';
 import {
   downloadFamilyBookingLifecycleExport,
+  downloadFamilyNewTripExport,
+  downloadFamilyPhotoTrackingExport,
   downloadFamilyRemovalCopyCancellationExport,
   downloadFamilyRemovalCopyExport,
   downloadFamilyRemovalExport,
+  downloadFamilyTripExternalCoverExport,
+  downloadFamilyTripIdentityExport,
+  downloadFamilyTripInvitationExport,
+  downloadFamilyTripLifecycleExport,
+  downloadFamilyTripLinkExport,
+  downloadFamilyTripMetadataExport,
   familyBookingLifecycleExportRequestEnabled,
+  familyPhotoTrackingExportSelected,
   familyRemovalCopyCancellationExportRequestEnabled,
   familyRemovalCopyExportRequestEnabled,
   familyRemovalExportRequestEnabled,
+  familyTripExternalCoverExportSelected,
+  familyTripIdentityExportSelected,
+  familyTripInvitationExportSelected,
+  familyTripLifecycleExportRequestEnabled,
+  familyTripLinkExportSelected,
+  familyTripMetadataExportSelected,
   requestFamilyBookingLifecycleExport,
+  requestFamilyPhotoTrackingExport,
   requestFamilyRemovalCopyCancellationExport,
   requestFamilyRemovalCopyExport,
   requestFamilyRemovalExport,
+  requestFamilyTripExternalCoverExport,
+  requestFamilyTripIdentityExport,
+  requestFamilyTripInvitationExport,
+  requestFamilyTripLifecycleExport,
+  requestFamilyTripLinkExport,
+  requestFamilyTripMetadataExport,
 } from '../../../familyRemovalExport';
 import { useToast } from '../../components/shared/Toast';
 import {
@@ -104,7 +126,15 @@ export function useFamilyExport() {
       runAction(null, 'admin.familyExport.requestError', async (familyId, current) => {
         if (latest.current?.snapshot.jobs.some((job) => isActiveExportJob(job.status))) return;
         try {
-          if (familyBookingLifecycleExportRequestEnabled())
+          if (familyTripInvitationExportSelected()) await requestFamilyTripInvitationExport(familyId, current);
+          else if (familyPhotoTrackingExportSelected()) await requestFamilyPhotoTrackingExport(familyId, current);
+          else if (familyTripExternalCoverExportSelected())
+            await requestFamilyTripExternalCoverExport(familyId, current);
+          else if (familyTripLinkExportSelected()) await requestFamilyTripLinkExport(familyId, current);
+          else if (familyTripMetadataExportSelected()) await requestFamilyTripMetadataExport(familyId, current);
+          else if (familyTripIdentityExportSelected()) await requestFamilyTripIdentityExport(familyId, current);
+          else if (familyTripLifecycleExportRequestEnabled()) await requestFamilyTripLifecycleExport(familyId, current);
+          else if (familyBookingLifecycleExportRequestEnabled())
             await requestFamilyBookingLifecycleExport(familyId, current);
           else if (familyRemovalCopyCancellationExportRequestEnabled())
             await requestFamilyRemovalCopyCancellationExport(familyId, current);
@@ -150,6 +180,38 @@ export function useFamilyExport() {
             ]) === descriptor
           );
         };
+        if (job.schemaVersion === 25) {
+          await downloadFamilyTripInvitationExport(familyId, job, sameArtifact);
+          return;
+        }
+        if (job.schemaVersion === 24) {
+          await downloadFamilyPhotoTrackingExport(familyId, job, sameArtifact);
+          return;
+        }
+        if (job.schemaVersion === 23) {
+          await downloadFamilyNewTripExport(familyId, job, sameArtifact);
+          return;
+        }
+        if (job.schemaVersion === 22) {
+          await downloadFamilyTripExternalCoverExport(familyId, job, sameArtifact);
+          return;
+        }
+        if (job.schemaVersion === 21) {
+          await downloadFamilyTripLinkExport(familyId, job, sameArtifact);
+          return;
+        }
+        if (job.schemaVersion === 20) {
+          await downloadFamilyTripMetadataExport(familyId, job, sameArtifact);
+          return;
+        }
+        if (job.schemaVersion === 19) {
+          await downloadFamilyTripIdentityExport(familyId, job, sameArtifact);
+          return;
+        }
+        if (job.schemaVersion === 18) {
+          await downloadFamilyTripLifecycleExport(familyId, job, sameArtifact);
+          return;
+        }
         if (job.schemaVersion === 17) {
           await downloadFamilyBookingLifecycleExport(familyId, job, sameArtifact);
           return;
@@ -180,11 +242,18 @@ export function useFamilyExport() {
     busy: saving,
     active,
     fx:
+      familyPhotoTrackingExportSelected() ||
+      familyTripExternalCoverExportSelected() ||
+      familyTripLinkExportSelected() ||
+      familyTripMetadataExportSelected() ||
+      familyTripIdentityExportSelected() ||
+      familyTripLifecycleExportRequestEnabled() ||
       familyBookingLifecycleExportRequestEnabled() ||
       familyFxExportRequestEnabled() ||
       familyRemovalExportRequestEnabled() ||
       familyRemovalCopyExportRequestEnabled() ||
       familyRemovalCopyCancellationExportRequestEnabled(),
+    cover: familyPhotoTrackingExportSelected() || familyTripExternalCoverExportSelected(),
     requestExport,
     downloadExport,
   };

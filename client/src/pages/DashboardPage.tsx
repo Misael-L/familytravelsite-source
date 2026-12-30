@@ -1,3 +1,5 @@
+import { TripSearchFeedback } from './dashboard/TripSearchFeedback'
+import { FamilyTripLifecycleDialog } from '../integrations/family/FamilyTripLifecycleDialog'
 import React from 'react'
 import { useTranslation } from '../i18n'
 import Navbar from '../components/Layout/Navbar'
@@ -170,11 +172,7 @@ function dashboardTripList({
               {/* "No trips yet" only when there really are none — a user whose trips are
                   all finished has a hero, and telling them to create their first trip is
                   simply wrong (#1706). Same condition the mobile dashboard already uses. */}
-              {search.active && gridTrips.length === 0 && (
-                <div className="trips-empty">
-                  <EmptyState scene="dashboard" title={t('dashboard.search.empty', { query: search.query.trim() })} />
-                </div>
-              )}
+              <TripSearchFeedback search={search} count={gridTrips.length} />
 
               {!search.active && gridTrips.length === 0 && !spotlight && tripFilter === 'planned' && !isLoading && !loadError && (
                 <div className="trips-empty">
@@ -255,6 +253,7 @@ function DashboardPageDesktop(): React.ReactElement {
     loadError, retryLoad, refreshQuietly,
     tripFilter, setTripFilter, viewMode, toggleViewMode,
     showForm, setShowForm, editingTrip, setEditingTrip,
+    lifecycleTrip, setLifecycleTrip, acceptLifecycle,
     deleteTrip, setDeleteTrip, copyTrip, setCopyTrip, familyCopy, retainedCopy, acceptRetainedCopy, copyBusy, copyRetry, applyCoverUpdate,
     handleCreate, handleUpdate, confirmDelete, handleArchive, handleUnarchive, confirmCopy,
     search,
@@ -360,6 +359,7 @@ function DashboardPageDesktop(): React.ReactElement {
           onCoverUpdate={applyCoverUpdate}
         />
       )}
+      {lifecycleTrip && <FamilyTripLifecycleDialog tripId={lifecycleTrip.trip.id} tripTitle={lifecycleTrip.trip.title} action={lifecycleTrip.action} onClose={() => setLifecycleTrip(null)} onConfirmed={acceptLifecycle}/>}
       {deleteTrip && (
         <ConfirmDialog
           isOpen={!!deleteTrip}
@@ -510,6 +510,7 @@ function BoardingPassHero({ trip, bundle, locale, onOpen, onEdit, onCopy, onArch
 
   return (
     <div
+      data-dashboard-featured
       className="hero-trip"
       onClick={onOpen}
       role="button"

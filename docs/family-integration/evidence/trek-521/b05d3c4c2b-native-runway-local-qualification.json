@@ -1,0 +1,289 @@
+{
+  "format": "family.governance343-native-runway-local-qualification.v1",
+  "complete": true,
+  "source_commit": "e5457e6e31e835e911d1f7e07cd2f227321c2107",
+  "qualified_sources": 857,
+  "local_tests": 413,
+  "unit_suites": 12,
+  "units": {
+    "path": "/private/tmp/family-native-runway-082dda6d85a7/qualified-unit-results.json",
+    "sha256": "c051a997c7df45f57f340ac6a5d1bb35cf93eb2218db1e22e84ebdfc44c56f6c"
+  },
+  "managed_rehearsals": [
+    {
+      "mode": "normal",
+      "passed": true,
+      "stage": "/private/tmp/family-governance345-qa-auth-resume343-68dc06eaf28cfb2e",
+      "elapsed_seconds": 349.1820084583014,
+      "complete": true,
+      "cleanup_complete": true,
+      "protected_containers_preserved": true,
+      "hosted_calls": false,
+      "proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-68dc06eaf28cfb2e/proof.json",
+        "sha256": "105ff4842df1f0ee556b9d9fd9f6c0ab5a24628c23095cdb3046f919e36ee09e"
+      },
+      "latency": {
+        "mode": "normal",
+        "pre_open_readiness_calls": 4,
+        "real_paused_delay_seconds": 140.0260049593635,
+        "opening": [
+          {
+            "credential_runway_seconds": 131.014424,
+            "required_seconds": 100,
+            "API_budget_seconds": 40,
+            "repause_budget_seconds": 60,
+            "native_request_cap": 30,
+            "original_seconds": 600,
+            "credential_seconds": 300,
+            "independent_return_seconds": 120
+          }
+        ],
+        "delays": [
+          {
+            "step": "providers",
+            "real_delay_seconds": 35.00510754203424,
+            "original_deadline_unchanged": true,
+            "credential_renewed": false
+          },
+          {
+            "step": "providers",
+            "real_delay_seconds": 35.00499804224819,
+            "original_deadline_unchanged": true,
+            "credential_renewed": false
+          },
+          {
+            "step": "runtime",
+            "real_delay_seconds": 35.005317291710526,
+            "original_deadline_unchanged": true,
+            "credential_renewed": false
+          },
+          {
+            "step": "runtime",
+            "real_delay_seconds": 35.01058208337054,
+            "original_deadline_unchanged": true,
+            "credential_renewed": false
+          }
+        ],
+        "clock_changed": false,
+        "deadlines_extended": false,
+        "preopening_latency_modeled": true,
+        "postopening_latency_modeled": false,
+        "hosted_latency_qualified": false,
+        "hosted_product_acceptance": false
+      },
+      "provider_proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-68dc06eaf28cfb2e/known/provider-return/proof.json",
+        "sha256": "8039e67af30518ab24f0652103f97aac0f80ed8385d2254753c81ccfeec0f8bc"
+      }
+    },
+    {
+      "mode": "observation-failure",
+      "passed": true,
+      "stage": "/private/tmp/family-governance345-qa-auth-resume343-f0071f46b8888ea8",
+      "elapsed_seconds": 183.83190929191187,
+      "complete": true,
+      "cleanup_complete": true,
+      "protected_containers_preserved": true,
+      "hosted_calls": false,
+      "proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-f0071f46b8888ea8/proof.json",
+        "sha256": "d41e9ca2b8790932241678190b03e895c21af8b9f0b897447765b7dec3139f25"
+      },
+      "latency": {
+        "mode": "observation-failure",
+        "pre_open_readiness_calls": 0,
+        "real_paused_delay_seconds": 0,
+        "opening": [
+          {
+            "credential_runway_seconds": 273.292415,
+            "required_seconds": 100,
+            "API_budget_seconds": 40,
+            "repause_budget_seconds": 60,
+            "native_request_cap": 30,
+            "original_seconds": 600,
+            "credential_seconds": 300,
+            "independent_return_seconds": 120
+          }
+        ],
+        "delays": [],
+        "clock_changed": false,
+        "deadlines_extended": false,
+        "preopening_latency_modeled": false,
+        "postopening_latency_modeled": false,
+        "hosted_latency_qualified": false,
+        "hosted_product_acceptance": false
+      },
+      "provider_proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-f0071f46b8888ea8/known/provider-return/proof.json",
+        "sha256": "0c509b4e059ca8ee7c81609a7f937b07fd8fdc8faef7fc5d7eb30aa3607d183d"
+      }
+    },
+    {
+      "mode": "lost-open-after",
+      "passed": true,
+      "stage": "/private/tmp/family-governance345-qa-auth-resume343-7ef4209d42a4a231",
+      "elapsed_seconds": 313.94437087513506,
+      "complete": true,
+      "cleanup_complete": true,
+      "protected_containers_preserved": true,
+      "hosted_calls": false,
+      "proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-7ef4209d42a4a231/proof.json",
+        "sha256": "3cfb3fa4b1f30057e2c8f4611b14e7e1edd64b123831ec47b3fcae040e68b931"
+      },
+      "latency": {
+        "mode": "lost-open-after",
+        "pre_open_readiness_calls": 4,
+        "real_paused_delay_seconds": 140.02434074878693,
+        "opening": [
+          {
+            "credential_runway_seconds": 129.979127,
+            "required_seconds": 100,
+            "API_budget_seconds": 40,
+            "repause_budget_seconds": 60,
+            "native_request_cap": 30,
+            "original_seconds": 600,
+            "credential_seconds": 300,
+            "independent_return_seconds": 120
+          }
+        ],
+        "delays": [
+          {
+            "step": "providers",
+            "real_delay_seconds": 35.01050829188898,
+            "original_deadline_unchanged": true,
+            "credential_renewed": false
+          },
+          {
+            "step": "providers",
+            "real_delay_seconds": 35.00536483293399,
+            "original_deadline_unchanged": true,
+            "credential_renewed": false
+          },
+          {
+            "step": "runtime",
+            "real_delay_seconds": 35.00709570804611,
+            "original_deadline_unchanged": true,
+            "credential_renewed": false
+          },
+          {
+            "step": "runtime",
+            "real_delay_seconds": 35.001371915917844,
+            "original_deadline_unchanged": true,
+            "credential_renewed": false
+          }
+        ],
+        "clock_changed": false,
+        "deadlines_extended": false,
+        "preopening_latency_modeled": true,
+        "postopening_latency_modeled": false,
+        "hosted_latency_qualified": false,
+        "hosted_product_acceptance": false
+      },
+      "provider_proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-7ef4209d42a4a231/known/provider-return/proof.json",
+        "sha256": "1bb80f6ae6de3509a52d40c418e5b17be0821e756fa392e882002c6a1ac68cd3"
+      }
+    },
+    {
+      "mode": "combined-failure-return",
+      "passed": true,
+      "stage": "/private/tmp/family-governance345-qa-auth-resume343-f6fa735e5754546a",
+      "elapsed_seconds": 182.4015838750638,
+      "complete": true,
+      "cleanup_complete": true,
+      "protected_containers_preserved": true,
+      "hosted_calls": false,
+      "proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-f6fa735e5754546a/proof.json",
+        "sha256": "193d046e3c746c87a7f2f9d96054396991b397bb70d7b29c3325d11accd18e4b"
+      },
+      "provider_proof": {
+        "path": "/private/tmp/family-governance345-qa-auth-resume343-f6fa735e5754546a/known/provider-return/proof.json",
+        "sha256": "d119d53177bcfca43769be5db7a8e5ffd02d1b64ae904018292cf52fe2dc1648"
+      },
+      "combined": {
+        "independent_issuances": 1,
+        "incident_seconds": 120,
+        "normalization_and_provider_return_share_same_incident": true,
+        "total_return_seconds": 36.544785249978304,
+        "armed_incident_elapsed_seconds": 30.102804,
+        "dispatcher_restorations": 1,
+        "runtime_removals": 1,
+        "normal_schema": 343,
+        "outer_Run_binding_modeled": true,
+        "fresh_live_inspection_factory_modeled": true
+      }
+    }
+  ],
+  "combined_failure_return": {
+    "independent_issuances": 1,
+    "incident_seconds": 120,
+    "normalization_and_provider_return_share_same_incident": true,
+    "total_return_seconds": 36.544785249978304,
+    "armed_incident_elapsed_seconds": 30.102804,
+    "dispatcher_restorations": 1,
+    "runtime_removals": 1,
+    "normal_schema": 343,
+    "outer_Run_binding_modeled": true,
+    "fresh_live_inspection_factory_modeled": true
+  },
+  "qualified_source": {
+    "path": "/private/tmp/family-native-runway-082dda6d85a7/qualified-source.json",
+    "sha256": "bd684e7e867447bac9ad20c2679d0e5d6bb45658acd03901018ff6a734603d44"
+  },
+  "source_scan": {
+    "path": "/private/tmp/family-native-runway-082dda6d85a7/code-scan-verification.json",
+    "sha256": "6559ed8aacf00da70234556d3eb54b818b837dec114b214bef9e0b63e5d212e4"
+  },
+  "changes": [
+    "Post-database handoff acknowledges its own full native checks without repeating readiness.",
+    "Provider construction binds sources locally; every actual Edge/runtime write keeps fresh readiness and complete metadata/source checks.",
+    "Service construction binds durable outcomes; physical/native/provider/idle and live three-role checks run at the opening write boundary.",
+    "A finite native credential readback refuses a short opening reserve before opening intent or the40-second API clock; the SQL independently retains its100-second reserve.",
+    "Stopped native/provider/service histories are frozen before the one new120-second recovery incident is armed; its native preimage is re-read, and an armed/failed/closed return cannot reset the incident."
+  ],
+  "limits": {
+    "original_seconds": 600,
+    "credential_seconds": 300,
+    "independent_incident_seconds": 120,
+    "opening_reserve_seconds": 100,
+    "API_seconds": 40,
+    "repause_seconds": 60,
+    "native_request_seconds": 30,
+    "native_atomic_maximum_seconds": 120,
+    "cloudflare_start_grant_seconds": 1800,
+    "all_unchanged": true
+  },
+  "negative_stress": {
+    "path": "/private/tmp/family-native-runway-082dda6d85a7/stress-refusal.json",
+    "sha256": "8d47dfa49f03792a765f876692e03daffe9e74ed43f9b5e7ae19bf3e2dd09c46",
+    "qualified_service": false,
+    "refused_before_opening_intent": true,
+    "cleanup_complete": true
+  },
+  "read_only_hosted_timing": {
+    "path": "/private/tmp/family-native-runway-082dda6d85a7/hosted-readonly-profile-corrected.json",
+    "sha256": "7808889e4d49b5995b0ee746e3edcab1bb02fd5095cc472a6acfc4807c3d9f81",
+    "normal_schema": 343,
+    "QA_sessions": 0,
+    "QA_reactivated": false,
+    "configuration_changes": 0
+  },
+  "qualification_limits": [
+    "Management/provider behavior, credential issuance and DNS are modeled in local fixtures.",
+    "Two cases add140 real seconds before opening; post-opening hosted latency is not qualified.",
+    "The combined case executes the actual FailureReturn with one incident; outer Run binding and reuse of a fresh live inspection factory are modeled.",
+    "The fixture entry is pinned9/21; the current hosted11/25 entry is not admitted."
+  ],
+  "all_qualification_fixtures_and_owned_resources_cleaned": true,
+  "previous_containers_preserved": true,
+  "hosted_product_flows": 0,
+  "source_publication": false,
+  "production_activation": false,
+  "full_recovery_snapshot_expired": true,
+  "trek_v522_deferred": true,
+  "next": "B05d3c4c2b: qualify the exact independently recovered retained/public11 and dispatcher25 image with all20 raw function rows, nine runtime keys and seven full source packages. Keep old profiles strict and never reuse the consumedfb627df1 or8fb84586 actions. Obtain and rehearse a fresh normal343 database/Auth/private-Storage recovery generation before another hosted original: the prior server snapshot expired at2026-12-21T04:31:27.720763Z, and this source/proof checkpoint does not refresh it. Bind the qualified operator source and unchanged3863-asset candidate to a fresh action/nonce/checkpoint after current owner/MFA, Auth, native/provider/Cloudflare/health readbacks and the existing1800-second grant-runway check. The local opening-delay qualification does not establish hosted end-to-end timing; retain all600/300/120 lifetimes,100-second SQL opening reserve,40/60 service/re-pause budgets,30/120 native request caps, complete source/physical/metadata checks and non-replay guards. Complete four protected-preview cohorts/fourteen flows, verified normal service, prior-preview restoration and complete actor/session retirement before source publication or production activation. TREK v5.2.2 remains deferred. No outside-chat action is currently required.",
+  "recorded_at": "2026-12-21T05:35:29.890385+00:00"
+}

@@ -1,0 +1,94 @@
+{
+  "complete": true,
+  "format": "family.retained345-current-recovery-qualification.v1",
+  "source_commit": "8c3a67741333ba2bd04dfd65e8e3152d98a311ce",
+  "source_files": 936,
+  "recovery_source_files": 415,
+  "recovery_sources_unchanged": true,
+  "current_capture_profile_verified": true,
+  "capture": {
+    "path": "/private/tmp/family-installed345-capture-250d42fbf6d6200a/fresh-capture-proof.json",
+    "sha256": "c12535fd874315cd3886d53a2344d1c894f24313dd6fc7feda33c4dfe4afe3b4"
+  },
+  "cold_restore": {
+    "path": "/private/tmp/family-installed345-original-recovery-3c8362a3a5f45053/proof.json",
+    "sha256": "b87cca922e30242498c93eec1c0901a8c7e4c342da0a58924df19dda744b175e"
+  },
+  "recovery_descriptor": {
+    "path": "/private/tmp/family-retained345-recovery-refresh-fc33a12f066e/recovery-descriptor.json",
+    "sha256": "dfd85068d4056513ea4040c125401a3ed372bbfa6c770a762effd07417cf82ec"
+  },
+  "handover_plan": {
+    "path": "/private/tmp/family-retained345-recovery-refresh-fc33a12f066e/current-recovery-handover.json",
+    "sha256": "986c15643053f92ba7a04304887403b7d38819e35575abab5e455565d2e0d6b3"
+  },
+  "historical_descriptor": {
+    "path": "/private/tmp/family-installed345-recovery-6977a03d8eec/recovery-descriptor.json",
+    "sha256": "d5a770bf18fb561adf3d737dfd785fba980c768f3ed1c476a59135d83ed2a296"
+  },
+  "historical_binding": "8433ab02dacfbf46e38be4f6e43847e8ed8464d21ffcd19b247d530df61e2403",
+  "historical_snapshot_exported_at": "2026-12-22T04:40:53.599141+00:00",
+  "historical_expires_at": "2026-12-22T10:40:53.599141+00:00",
+  "historical_expired_active_recovery_refused": true,
+  "default_fresh_descriptor_substitution_refused": true,
+  "explicit_fresh_pair_verified": true,
+  "original_seed_retirement_and_recovery_records_unchanged": true,
+  "historical_seed_replayed": false,
+  "original_clock_reset": false,
+  "normal_schema": 345,
+  "preservation_phases": 2,
+  "original_projections": 480,
+  "original_rows": 312916,
+  "all_original_columns_and_duplicate_multiplicity_preserved": true,
+  "sequences_roles_and_snapshot_consistent_settings_preserved": true,
+  "media": {
+    "objects": 77075,
+    "bytes": 30091770717,
+    "every_original_written_and_reread": true,
+    "metadata_bijection": true,
+    "peak_detached_file_bytes": 189878371,
+    "bulk_Storage_HTTP_restore_qualified": false
+  },
+  "cleanup": {
+    "only_exact_owned_target_removed": true,
+    "RAM_copy_discarded": true,
+    "no_hosted_changes": true,
+    "errors": []
+  },
+  "protected_containers_preserved": 286,
+  "protected_volumes_preserved": 141,
+  "raw_SQL_removed": true,
+  "bounded_media_scratch_removed": true,
+  "full_generations": 25,
+  "prior_full_generations": 24,
+  "prior_checkpoint_receipts": 370,
+  "prior_partial_files": 2,
+  "snapshot_exported_at": "2026-12-22T16:25:56.647884+00:00",
+  "expires_at": "2026-12-22T22:25:56.647884+00:00",
+  "maximum_reuse_seconds": 21600,
+  "QA_disabled": true,
+  "QA_sessions": 0,
+  "hosted_business_writes": false,
+  "Auth_activation": false,
+  "Cloudflare_changes": false,
+  "all_capture_and_recovery_owners_closed": true,
+  "full_current345_invocation_qualified": false,
+  "actual_product_flows": 0,
+  "execution_ready": false,
+  "qualified_at": "2026-12-22T16:40:22.389101+00:00",
+  "date": "2026-12-22",
+  "status": "fresh-full-recovery-and-cold-preservation-qualified",
+  "qualification": {
+    "path": "/private/tmp/family-retained345-recovery-refresh-fc33a12f066e/qualification.json",
+    "sha256": "dbc00f0e202eb95d8ed74bf7f299b96d956c21adf39891d8942cc3e27c45db03"
+  },
+  "existing_approval": {
+    "path": "/private/tmp/family-recovery343-refresh-c19c4522c185/full-backup-approval.json",
+    "sha256": "53e8e7a32565d9b5b2c79b190fd12d5ba3ff1a3a4e8e8df62772e2e5c12c2935"
+  },
+  "tests": 1042,
+  "suites": 36,
+  "implementation_source_commit": "96c1f5f2b1a6415f97eb615209fa29c3e829c4bd",
+  "same_approved_project_payload_and_backup_parent": true,
+  "next": "B05d3c4c2b: finish request attribution for the native-error diagnostic, then prepare a fresh exact metadata preview using the new recovery descriptor. The newly approved read-only generation captured77,075 Storage originals/30,091,770,717 bytes plus database/Auth/roles/settings. Both isolated345 preservation passes match480 projections and312,916 original rows with every original column, duplicate multiplicity, sequence, role and supplemented setting preserved. Every original media object was written/reread; only the exact temporary Docker/RAM target and scratch were removed. All25 full generations,370 prior checkpoint receipts and2 partial files are preserved. The fresh server snapshot anchor2026-12-22T16:25:56.647884+00:00 expires22:25:56.647884+00:00 after the unchanged21600 seconds. Historical seed recovery remains archival; default fresh-descriptor substitution is refused and the explicit original-seed/current-recovery pair is verified without changing any old receipt or replaying a seed. Managed-platform/Storage HTTP restoration, post-use downgrade and whole-current345 invocation remain unqualified. Source96c1f5f2b and its passive native observer are locally qualified by1042 tests in36 suites; all936 source files and415 cold-restore sources remain exact during capture/restore. Action9f24837d proved the first-route cause record through the HTTPS wire failure handler at line399, but the exact native network condition is still unknown. A native error can also be emitted during cleanup, so correlate it with the original failed request and retain response-stream errors without consuming them before assigning causality. Preserve the original HTTPS/TLS transport, failed verdict, success assertions, source/history bounds and every clock. Check ordinary Cloudflare renewal after2026-12-22T16:51:15+00:00, then require fresh owner-MFA/Auth/native/provider proofs, both actual grants above1800 seconds at opening/browser dispatch, the exact3863 frozen artifact files and same two-app candidate/rollback plan. Do not force early renewal, extend time, reuse a failed action, reconstruct an old coordinator, replay uncertain writes or normalize family counts. QA is disabled with zero sessions, temporary Access is absent, prior preview/owner access restored and production unchanged. Then finish metadata, participant/tracking, cover/sharing/recovery/finalization adapters and all14 hosted product flows. Zero of14 is accepted. Source publication and production activation await acceptance/recovery gates. TREK v5.2.2 remains deferred."
+}

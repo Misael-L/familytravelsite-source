@@ -1,0 +1,220 @@
+{
+  "format": "family.b05c5c2b2b3c3b3-new-trip-transport338-local.v1",
+  "unit": "B05c5c2b2b3c3b3",
+  "date": "2026-12-10",
+  "status": "local_tested",
+  "source_commit": "6e42392ac3e2526ee2e7ef52760c06f21802c522",
+  "execution_branch": "codex/fx-export-recovery",
+  "active_worktree": "/Users/Misael/.codex/worktrees/family-fx-export-recovery/FamilyTravelSite",
+  "local_schema": 338,
+  "production_schema_last_qualified": 306,
+  "new_migrations": 0,
+  "source_sha256": {
+    "client/src/integrations/family/coreHttpsPlannerPackingBoundary.ts": "9a7af546536aa3586a02eb9683181e295f02f11a65bbceea668b80df31fcb87f",
+    "client/src/integrations/family/newTripCommand.live.test.ts": "735fc9cdbd8c2f7d1ccf3daffc97a2ec0ce4486d92ab33d6c91d55fe885fb08f",
+    "client/src/integrations/family/newTripCommandContract.ts": "cc2bd0bd4e1a50b724f40bde4a7feb52419b703f9f25cbf175bd96d3112b5437",
+    "client/src/integrations/family/newTripCommandQualification.ts": "3ee4f3507f48d3232bdcf8230841bbfe7e3f5beaa811ae1009aad0b0182927d1",
+    "client/src/integrations/family/newTripRpc.test.ts": "37f344fee621764cc175262865db3b2e9d65e9a58d30fb0d568ac13414f2d735",
+    "client/src/integrations/family/newTripRpc.ts": "cc1f5508a78c987efbc61456dbef41664af280885afe3b91d2b16b7ac820c7d4",
+    "client/src/integrations/family/newTripSdkBoundary.test.ts": "779796ed772592a7157c7ad744b042880317bb63e1f9a8fb97ba7613a476212a",
+    "client/src/integrations/family/newTripSdkBoundary.ts": "a04b6abb4358a6e57cfc0382a9e4877deedd21dc5e9996be610486e2a6dbed89",
+    "client/src/integrations/family/newTripUploadFrame.ts": "27412b8d396bdcca511104de2fccba4245eecda9fa753b20125b429f192b0b5c",
+    "supabase/functions/_shared/coverUploadBytes.ts": "b52c7a17389b6f44f747f629b5cd19819bfcd8de901a1958daed53dfbfa632f1",
+    "supabase/functions/_shared/newTripProtocol.ts": "04203be40294723e9a31ecd36810a9501383e0d0c22afe506b1b8f9c9df06800",
+    "supabase/functions/save-existing-trip-cover/handler.ts": "46538e4bdc1019f6e4dbd42fb832e68783c509c9ed279f6ca5e11b4a0dec32a6",
+    "supabase/functions/save-new-trip-cover/handler.test.ts": "9c12fdd04b2c2c5e045b9a234060af159e8eb8bbf005f925491eaabebd6fa2d4",
+    "supabase/functions/save-new-trip-cover/handler.ts": "89d39215096d14920765bfce2119b6a3c88bc5d876b9d7af819323e6a7440e49",
+    "supabase/functions/save-new-trip-cover/index.ts": "7425b2c9991cc44d8440fd898851a5ac2effb1b9e4c7aff5f0e7d27f53d2fade",
+    "supabase/tests/cover_upload335_qualification.py": "0fa703b381cbaf5b098c82babaca24ebc0229a3d6a014d5f01673cc111779a18",
+    "supabase/tests/new_trip_protocol338_corpus.mjs": "dde54d4b34e78a6bbde444e1b26c2153112cd1a399e587dfa8f703f771c86f28",
+    "supabase/tests/new_trip_transport338_qualification.py": "46329725fc1c7d2a6820a2ea28fa0485c3f70d64ec1e8e41f60856d04ff4bb44"
+  },
+  "endpoint": "save-new-trip-cover",
+  "command_format": "family.new-trip-command.v1",
+  "frame_format": "family.new-trip-cover-upload.v1",
+  "content_type": "application/vnd.family.new-trip-cover-upload.v1",
+  "inspection": "Bounded MIME magic, exact length and SHA256; no image-decoder claim",
+  "maximum_image_bytes": 8388608,
+  "architecture": [
+    "One portable strict protocol validates the exact normalized schema337 creation command, proposal-only actor scope, civil dates/undated count, currency, complete sorted relationship sets, cover intent and separate creation/image receipts. SDK, Edge and frame parsing share this grammar. In-process command data is detached before validation; image ArrayBuffers are copied synchronously before hashing. A binary frame includes the complete original and its exact committed creation acknowledgement, followed by the declared image bytes.",
+    "The separate inspected endpoint verifies real Auth, then asks the qualified user-scoped SQL for the original receipt-bound target. Family, created Trip, manifest hash/MIME/length and content-derived path must all match the submitted creation receipt. Bounded streamed metadata/image reads enforce limits, fatal UTF8 and exact end-of-body; length, MIME magic and SHA256 are inspected before Storage. The existing endpoint reuses the extracted byte reader with unchanged behavior.",
+    "Storage writes are immutable with upsert false. An uncertain or duplicate object upload is confirmed only by bounded download of the same path, MIME, length and digest. A conflicting/unreadable existing object returns503 with outcome_required, never replacement/deletion. Final attachment uses exactly one user-scoped completion RPC, where current private session, proposal authority, original identity and fresh creation state are checked again. Neither denied authority nor lost replies permit automatic mutation retry.",
+    "The exact SDK port captures lifecycle owner, source URL, installed client and current identity across async hashing, Auth, dispatch and response parsing. Original-session execution remains distinct from same-actor later-session outcome inspection or explicit stop. Creation and image acknowledgements are separate; cancelling an image preserves the created Trip. SDK parsing and the installed HTTPS boundary deny raw target/completion shortcuts and malformed commands/frames. There is no older RPC/endpoint fallback or session rebinding.",
+    "Independent local qualification flags admit only the owned loopback SDK cohort and proxy-only Edge environment. Native/hosted sources, missing flags and write-denied modes remain closed for these new commands. Existing legacy New Trip UI is unchanged; durable draft/image retention, picker integration, provider tracking and compiled product acceptance remain separate prerequisites."
+  ],
+  "validation": {
+    "actual_local_service_checks": 19,
+    "service_checks": [
+      "exact338_has_no_original_Family_Auth_or_Storage_data",
+      "exact_compiled_candidate_and_default_closed_profile_run_on_genuine_services",
+      "missing_invalid_AAL1_peer_and_foreign_callers_refuse_without_storage_or_receipt_changes",
+      "ordinary_proposer_applies_inspected_private_bytes_without_Direct_edit",
+      "exact_repeat_returns_immutable_image_receipt_without_duplicate_Trip_file_or_resolution",
+      "creation_receipt_for_another_Trip_refuses_before_any_upload",
+      "changed_image_digest_refuses_without_Storage_or_resolution_changes",
+      "discarded_finalization_reply_recovers_original_image_ack_without_resend",
+      "lost_immutable_upload_reply_verifies_existing_bytes_then_finishes_once",
+      "permission_loss_during_inspection_and_storage_prevents_final_attachment",
+      "maximum_8MiB_inspected_image_is_accepted_at_exact_boundary",
+      "conflicting_immutable_storage_bytes_are_not_overwritten_or_attached",
+      "later_real_sign_in_can_stop_but_cannot_upload_old_original",
+      "installed_SDK_and_HTTP_boundary_use_genuine_Auth_creation_and_compiled_upload",
+      "all_actual_SDK_originals_and_both_receipt_types_equal_normalized_SQL_history",
+      "globally_revoked_unexpired_token_cannot_upload_or_inspect",
+      "eight_temporary_grants_retired_exact338_catalog_and_sessions_zero",
+      "security_advisers_add_no_findings",
+      "frozen_source_and_protected_inputs_preserved"
+    ],
+    "actual_service_proof": {
+      "path": "/private/tmp/family-new-trip-transport338-03468af6befae605/proof.json",
+      "sha256": "e599355f07f9a30497d9738869bc497c8f704cdc335daa024217c9b4493ee732"
+    },
+    "owned_service_cleanup": {
+      "path": "/private/tmp/family-new-trip-transport338-03468af6befae605/fixture/cleanup-proof.json",
+      "sha256": "5243b201679818bfb4717a7728db5202117584d2bb2c8ad63e3e2af8d62ff4f2"
+    },
+    "actual_installed_SDK_tests": 1,
+    "actual_installed_SDK_flow_checks": [
+      "lost_creation_reply_recovers_one_exact_original_without_resend",
+      "verified_provider_selection_uses_exact_typed_creation",
+      "lost_binary_reply_recovers_image_without_changing_creation_receipt",
+      "later_session_inspects_and_stops_without_old_session_creation_or_upload",
+      "ended_lifecycle_owner_cannot_dispatch_creation",
+      "installed_SDK_boundary_refuses_raw_cover_completion"
+    ],
+    "exact_SDK_original_and_acknowledgement_vectors": 5,
+    "actual_compiled_SDK_image_dispatches": 1,
+    "automatic_retries_observed": 0,
+    "handler_tests_passed": 82,
+    "handler_tests_skipped": 0,
+    "client_regression_tests_passed": 1006,
+    "client_regression_files_passed": 32,
+    "client_regression_tests_skipped": 0,
+    "whole_client_TypeScript_passed": true,
+    "direct_SDK_dependency_strict_TypeScript_passed": true,
+    "Edge_handler_and_entrypoint_strict_TypeScript_passed": true,
+    "client_TypeScript_heap_MiB": 8192,
+    "targeted_client_lint_errors": 0,
+    "targeted_client_lint_warnings": 12,
+    "targeted_Edge_lint_errors": 0,
+    "targeted_Edge_lint_warnings": 0,
+    "formatting_passed": true,
+    "optional_broad_strict_probe": {
+      "status": "existing_dependency_diagnostics",
+      "diagnostic_count": 44,
+      "diagnostics_in_new_files": 0,
+      "scope": "Includes the entire existing application HTTP boundary via the two integration tests; this scope also lacks some main-program global declarations. The direct SDK/port dependency graph is strictly clean. No claim of a strict-clean whole application is made.",
+      "log": {
+        "path": "/private/tmp/new-trip-transport338-client-strict-types.log",
+        "sha256": "a1977372b81af2d2443b5be3571979ff7d7367eb248b5428468d06e7d2298379"
+      }
+    },
+    "logs": {
+      "genuine_service": {
+        "path": "/private/tmp/new-trip-transport338-genuine.log",
+        "sha256": "70440657132dd1e20a4691449db52d2f6a7eca93d6b5a569e45712d164898ae2"
+      },
+      "actual_SDK": {
+        "path": "/private/tmp/family-new-trip-transport338-03468af6befae605/client-live-private.log",
+        "sha256": "5460065e017795a254706c63cb58f76fa4d2bd02d535f61ee9179f548b8078af"
+      },
+      "actual_SDK_proof": {
+        "path": "/private/tmp/family-new-trip-transport338-03468af6befae605/client-proof.json",
+        "sha256": "a9a45679ff0a1a13b0068ddf08082de39b2e0cfceff0037a982136601a132156"
+      },
+      "handler_tests": {
+        "path": "/private/tmp/new-trip-transport338-handler.log",
+        "sha256": "6b5f901a034c12f129a71b9561593178e374f0d211741719f667dc667e38a5d7"
+      },
+      "client_regressions": {
+        "path": "/private/tmp/new-trip-transport338-regression.log",
+        "sha256": "d809e7775c9fdeb19ac405ec9b4c43936234b8c4404bad90152ff5ed4e59eac5"
+      },
+      "whole_client_types": {
+        "path": "/private/tmp/new-trip-transport338-client-types.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "strict_SDK_types": {
+        "path": "/private/tmp/new-trip-transport338-sdk-strict-types.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "strict_Edge_types": {
+        "path": "/private/tmp/new-trip-transport338-edge-types.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "client_lint": {
+        "path": "/private/tmp/new-trip-transport338-client-lint.log",
+        "sha256": "03f10af5dedfc719d2db818d241e27ae097441825db2042c27340ce4dbfa604d"
+      },
+      "Edge_lint": {
+        "path": "/private/tmp/new-trip-transport338-edge-lint.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "formatting": {
+        "path": "/private/tmp/new-trip-transport338-format-check.log",
+        "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+      }
+    },
+    "strict_SDK_configuration": {
+      "path": "/private/tmp/new-trip-transport338-sdk-strict-tsconfig.json",
+      "sha256": "fb93fb94a2d10ec276fdbed9bcecb663e4c5b63612cfa569c395d73a894e9393"
+    },
+    "strict_Edge_configuration": {
+      "path": "/private/tmp/new-trip-transport338-edge-tsconfig.json",
+      "sha256": "25eb08353d41ce7abdfdc9fa94c83d4d98fefe3f3ea45d56138b85004c55a121"
+    },
+    "strict_Deno_shape": {
+      "path": "/private/tmp/new-trip-transport338-deno.d.ts",
+      "sha256": "b4c90d92bd40323f2e6bba894d31b62a54131c020383e87edf059921b9015560"
+    },
+    "regression_selection": {
+      "path": "/private/tmp/new-trip-transport338-regression-selection.json",
+      "sha256": "3e07648b74946ccd2099175ae33e7cb3d7b0e34978c8a33cfd6cff065498905e"
+    },
+    "maximum_size_actual_response": {
+      "path": "/private/tmp/family-new-trip-transport338-03468af6befae605/maximum-reply-private.json",
+      "sha256": "6b7b9a8a9cc72295156007c02887f7bbbe76138262d64ce510e707b6b314ab87"
+    },
+    "immutable_conflict_actual_response": {
+      "path": "/private/tmp/family-new-trip-transport338-03468af6befae605/conflict-reply-private.json",
+      "sha256": "c90bb8369e7922112ea6f26a8a7eb596256ba66fd6bfaf27ecd3be3e8bcf25a9"
+    },
+    "source_scan": {
+      "path": "/private/tmp/family-new-trip-transport338-code-source-scan.json",
+      "sha256": "250488fd7032c1361aad25d2f31a21d8ed5ed97fd1fb8ed1b111ee82a2a80d7b"
+    },
+    "source_scan_findings": 0,
+    "source_scan_read_errors": 0,
+    "temporary_fixture_RPC_grants_retired": 8,
+    "synthetic_sessions_remaining": 0,
+    "owned_services_removed": true,
+    "protected_containers_preserved": 286,
+    "security_advisers_before": 1,
+    "security_advisers_after": 1,
+    "compiled_Edge_eszip_sha256": {
+      "save-new-trip-cover": "8a56ecadaf8f865770ec76ac4aae43232863ec043a6707dcf20e37f025f7fcc9"
+    },
+    "pinned_Edge_SDK_sha256": "d9f371683cbc5a3396d5766fa2608e6a8333281f7b97da241d3a68b06a076be7"
+  },
+  "qualification_limits": [
+    "The final disposable338 fixture uses genuine GoTrue/TOTP/PostgREST/Storage, the installed browser SDK and a freshly bundled Edge with pinned2.49.1 SDK bytes. No hosted URL, original Family/Auth/media or positive claim injection/authorization replacement is used. Transport faults discard only owned replies or pause the final RPC while an actual synthetic role changes. The eight temporary RPC grants and all synthetic sessions retire; exact338 catalog returns, advisers remain1→1 and286 protected containers are preserved.",
+    "The fixture Storage bucket is configured privately through its API for the8MiB bound. The maximum synthetic image includes PNG magic and padding and is tested for bounded length/digest, not decoding. An intentionally conflicting synthetic service-owned object proves no overwrite/attachment. Metadata inspection does not establish a new full image decoder or antivirus capability; the established private-image policy is reused.",
+    "The genuine installed-SDK check proves lost creation reply recovery, atomic verified fact selection, lost image reply recovery with a stable creation receipt, later-session inspect/stop without old-session dispatch, ended-owner refusal and raw-completion denial. Five SDK originals and both receipt types match normalized SQL exactly. This qualifies transport and outcome discovery, not durable browser draft/image persistence or the actual New Trip picker/modal.",
+    "Earlier exploratory runs were cleaned and excluded: the size fixture first passed a byte count to a color helper, then needed the owned bucket limit configured; the object-conflict check exposed a response classification issue. The final endpoint now reports existing-object failures as unconfirmed503 without replacing bytes. Ordinary whole-client and strict Edge/direct-SDK checks pass. An additional broader strict probe reports44 diagnostics in unchanged application dependencies; no new-file diagnostics and no strict-clean whole-application claim. Twelve client lint warnings remain (test explicit-any and existing/new complexity/non-null conventions); Edge lint is clean.",
+    "No schema migration, hosted Edge deployment, Cloudflare/source publication, backup-drive write or real user setting changed. Default local-only flags remain closed for hosted execution. New Trip durable originals, verified picker, provider tracking, exact compiled desktop/phone acceptance and coordinated rollout are still required."
+  ],
+  "atomic_creation_SQL_qualified": true,
+  "managed_export_complete": true,
+  "new_binary_Edge_qualified": true,
+  "SDK_boundary_qualified": true,
+  "New_Trip_UI_qualified": false,
+  "durable_client_creation_recovery_qualified": false,
+  "provider_tracking_qualified": false,
+  "compiled_product_acceptance": false,
+  "hosted_execution_admission_enabled": false,
+  "hosted_changes": false,
+  "Cloudflare_changes": false,
+  "source_published": false,
+  "backup_drive_changes": false,
+  "next": "B05c5c2b2b3c3c: integrate durable New Trip draft/image originals, the pre-Trip verified picker and exact creation/cover recovery across dialog close, page reload and later private sign-in. Persist the exact original and copied normalized bytes before the first uncertain request; preserve independent creation and image outcomes, cancellation intent and source/Family/User/Person/session ownership. Use the qualified typed SDK/inspected endpoint without legacy URL-only fallback, original-session rebinding or a transient modal ref as recovery storage. Provider tracking3d and exact compiled desktop/phone product acceptance3e follow, then restricted credited hotlinks, invitations, sharing, governance and fresh recovery/coordinated rollout before B06. Production remains last-qualified306; local schema338. TREK v5.2.2/native remains deferred. No outside-chat action is needed now."
+}
